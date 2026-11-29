@@ -1775,7 +1775,7 @@ c["100% chance to Intimidate Enemies for 4 seconds on Hit"]={{}," to Intimidate 
 c["100% chance to Intimidate Enemies for 4 seconds on Hit +20% of Armour also applies to Chaos Damage"]={{[1]={flags=4,keywordFlags=0,name="Armour",type="BASE",value=100}}," to Intimidate Enemies   +20% of  also applies to Chaos Damage "}
 c["100% chance to Pierce an Enemy"]={{[1]={flags=0,keywordFlags=0,name="PierceChance",type="BASE",value=100}},nil}
 c["100% chance to Poison on Hit with Spell Damage"]={{[1]={flags=2,keywordFlags=0,name="PoisonChance",type="BASE",value=100}},nil}
-c["100% chance to Trigger Level 1 Raise Spiders on Kill"]={{},nil}
+c["100% chance to Trigger Level 1 Raise Spiders on Kill"]={{}," to Trigger Level 1 Raise Spiders  "}
 c["100% chance to create Consecrated Ground when you Block"]={{}," to create Consecrated Ground when you Block "}
 c["100% chance to create Desecrated Ground when you Block"]={{}," to create Desecrated Ground when you Block "}
 c["100% chance to knockback on Counterattack"]={{}," to knockback on Counterattack "}
@@ -2761,11 +2761,11 @@ c["20% chance to Pierce an Enemy"]={{[1]={flags=0,keywordFlags=0,name="PierceCha
 c["20% chance to Poison on Hit"]={{[1]={flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=20}},nil}
 c["20% chance to Poison on Hit with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="PoisonChance",type="BASE",value=20}},nil}
 c["20% chance to Poison on Hit with this weapon"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="PoisonChance",type="BASE",value=20}},nil}
-c["20% chance to Trigger Level 16 Molten Burst on Melee Hit"]={{},nil}
-c["20% chance to Trigger Level 20 Shade Form when you Use a Socketed Skill"]={{},nil}
-c["20% chance to Trigger Level 20 Summon Volatile Anomaly on Kill"]={{},nil}
-c["20% chance to Trigger Level 20 Tentacle Whip on Kill"]={{},nil}
-c["20% chance to Trigger Level 25 Summon Spectral Wolf on Critical Hit with this Weapon"]={{[1]={[1]={type="SkillId"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="triggerOnCrit",value=true}}}}},nil}
+c["20% chance to Trigger Level 16 Molten Burst on Melee Hit"]={{}," to Trigger Level 16 Molten Burst  "}
+c["20% chance to Trigger Level 20 Shade Form when you Use a Socketed Skill"]={{}," to Trigger Level 20 Shade Form when you Use a Socketed Skill "}
+c["20% chance to Trigger Level 20 Summon Volatile Anomaly on Kill"]={{}," to Trigger Level 20 Summon Volatile Anomaly  "}
+c["20% chance to Trigger Level 20 Tentacle Whip on Kill"]={{}," to Trigger Level 20 Tentacle Whip  "}
+c["20% chance to Trigger Level 25 Summon Spectral Wolf on Critical Hit with this Weapon"]={{}," to Trigger Level 25 Summon Spectral Wolf  "}
 c["20% chance to cause Bleeding on Hit"]={{[1]={flags=0,keywordFlags=0,name="BleedChance",type="BASE",value=20}},nil}
 c["20% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks"]={{[1]={flags=288,keywordFlags=0,name="Damage",type="BASE",value=20}}," to deal your  to Enemies you Hit  "}
 c["20% chance to gain Onslaught for 3 seconds when you kill an"]={{[1]={flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},"  when you kill an "}
@@ -3186,7 +3186,7 @@ c["25% chance that if you would gain Power Charges, you instead gain up to your 
 c["25% chance that when Volatility on you explodes, you regain an equivalent amount of Volatility"]={{}," that when Volatility on you explodes, you regain an equivalent amount of Volatility "}
 c["25% chance to Avoid Fire Damage from Hits"]={{[1]={flags=0,keywordFlags=0,name="AvoidFireDamageChance",type="BASE",value=25}},nil}
 c["25% chance to Avoid being Chilled"]={{[1]={flags=0,keywordFlags=0,name="AvoidChill",type="BASE",value=25}},nil}
-c["25% chance to Curse Non-Cursed Enemies with Enfeeble on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="EnfeeblePlayer",triggered=true}}},nil}
+c["25% chance to Curse Non-Cursed Enemies with Enfeeble on Hit"]={{}," to Curse Non-Cursed Enemies with "}
 c["25% chance to Curse you with Punishment on Kill"]={{}," to Curse you with Punishment  "}
 c["25% chance to Intimidate Enemies for 4 seconds on Hit"]={{}," to Intimidate Enemies   "}
 c["25% chance to Intimidate Enemies for 4 seconds on Hit 100% chance to Intimidate Enemies for 4 seconds on Hit"]={{}," to Intimidate Enemies   100% chance to Intimidate Enemies  on Hit "}
@@ -3196,7 +3196,7 @@ c["25% chance to Pierce an Enemy"]={{[1]={flags=0,keywordFlags=0,name="PierceCha
 c["25% chance to Poison on Hit"]={{[1]={flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=25}},nil}
 c["25% chance to Poison on Hit with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="PoisonChance",type="BASE",value=25}},nil}
 c["25% chance to Shock"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockChance",type="BASE",value=25}},nil}
-c["25% chance to Trigger Level 10 Summon Raging Spirit on Kill"]={{},nil}
+c["25% chance to Trigger Level 10 Summon Raging Spirit on Kill"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="Spirit",type="BASE",value=25}}," to Trigger Level 10 Summon Raging   "}
 c["25% chance to be inflicted with Bleeding when Hit"]={{}," to be inflicted  when Hit "}
 c["25% chance to cause Bleeding on Hit"]={{[1]={flags=0,keywordFlags=0,name="BleedChance",type="BASE",value=25}},nil}
 c["25% chance to create a Smoke Cloud when Hit"]={{}," to create a Smoke Cloud when Hit "}
@@ -4703,7 +4703,7 @@ c["500% increased Intelligence Requirement"]={{[1]={flags=0,keywordFlags=0,name=
 c["500% increased Strength Requirement"]={{[1]={flags=0,keywordFlags=0,name="StrRequirement",type="INC",value=500}},nil}
 c["500% increased effect of Socketed Soul Cores"]={{[1]={flags=0,keywordFlags=0,name="SocketedSoulCoreEffect",type="INC",value=500}},nil}
 c["501 Physical Damage taken on Minion Death"]={{[1]={flags=0,keywordFlags=0,name="HeartboundLoopSelfDamage",type="LIST",value={baseDamage=501,damageType="physical"}}},nil}
-c["51% chance to Trigger Level 1 Create Lesser Shrine when you Kill an Enemy"]={{},nil}
+c["51% chance to Trigger Level 1 Create Lesser Shrine when you Kill an Enemy"]={{}," to Trigger Level 1 Create Lesser Shrine  "}
 c["51% increased Charges"]={{[1]={flags=0,keywordFlags=0,name="FlaskCharges",type="INC",value=51}},nil}
 c["51% increased Charges gained"]={{[1]={flags=0,keywordFlags=0,name="FlaskChargesGained",type="INC",value=51}},nil}
 c["51% increased Duration of Lightning Ailments"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockDuration",type="INC",value=51},[2]={flags=0,keywordFlags=0,name="EnemySapDuration",type="INC",value=51}},nil}
@@ -6988,7 +6988,7 @@ c["Consecrated Ground created by this Flask has Tripled Radius"]={nil,"Consecrat
 c["Consecrated Ground created during Effect applies 9% increased Damage taken to Enemies"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="OnConsecratedGround"},flags=0,keywordFlags=0,name="DamageTakenConsecratedGround",type="INC",value=9}}}},nil}
 c["Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed"]={nil,"Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed "}
 c["Consumes Frenzy Charges on use"]={nil,"Consumes Frenzy Charges on use "}
-c["Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill"]={{},nil}
+c["Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill"]={nil,"Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill "}
 c["Consuming Glory grants you 3% increased Attack damage per Glory consumed for 6 seconds, up to 60%"]={nil,"Consuming Glory grants you 3% increased Attack damage per Glory consumed for 6 seconds, up to 60% "}
 c["Convert 1% of maximum Life to twice as much Armour per 1% Chaos Resistance above 0%"]={{[1]={[1]={div=1,stat="ChaosResist",type="PerStat"},flags=0,keywordFlags=0,name="LifeConvertToArmour",type="BASE",value=1},[2]={[1]={div=1,stat="ChaosResist",type="PerStat"},flags=0,keywordFlags=0,name="LifeGainAsArmour",type="BASE",value=1}},nil}
 c["Convert 100% of Fire Damage with Mace Skills to Cold Damage"]={nil,"Convert 100% of Fire Damage with Mace Skills to Cold Damage "}
@@ -9649,50 +9649,48 @@ c["Traps and Mines have a 25% chance to Poison on Hit"]={{[1]={flags=0,keywordFl
 c["Trigger Ancestral Spirits when you Summon a Totem"]={{},nil}
 c["Trigger Decompose every 1.2 metres travelled"]={nil,"Trigger Decompose every 1.2 metres travelled "}
 c["Trigger Detonation on Hit"]={nil,"Trigger Detonation on Hit "}
-c["Trigger Elemental Expression on Melee Critical Hit"]={nil,"Trigger Elemental Expression on Melee Critical Hit "}
-c["Trigger Elemental Expression on Melee Critical Hit Grants Skill: Elemental Expression"]={nil,"Trigger Elemental Expression on Melee Critical Hit Grants Skill: Elemental Expression "}
-c["Trigger Elemental Storm on Critical Hit with Spells"]={nil,"Trigger Elemental Storm on Critical Hit with Spells "}
-c["Trigger Elemental Storm on Critical Hit with Spells Grants Skill: Elemental Storm"]={nil,"Trigger Elemental Storm on Critical Hit with Spells Grants Skill: Elemental Storm "}
+c["Trigger Elemental Expression on Melee Critical Hit"]={{[1]={[1]={skillId="ElementalExpressionTriggeredPlayer",type="SkillId"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="triggered",value=true}}}},[2]={[1]={skillId="ElementalExpressionTriggeredPlayer",type="SkillId"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="triggerOnCrit",value=true}}}}},nil}
+c["Trigger Elemental Storm on Critical Hit with Spells"]={{[1]={[1]={skillId="ElementalStormPlayer",type="SkillId"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="triggered",value=true}}}},[2]={[1]={skillId="ElementalStormPlayer",type="SkillId"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="triggerOnCrit",value=true}}}}},nil}
 c["Trigger Ember Fusillade Skill on casting a Spell"]={nil,"Trigger Ember Fusillade Skill on casting a Spell "}
-c["Trigger Level 1 Create Lesser Shrine when you Kill an Enemy"]={{},nil}
-c["Trigger Level 1 Fire Burst on Kill"]={{},nil}
-c["Trigger Level 1 Intimidating Cry on Hit"]={{},nil}
-c["Trigger Level 10 Summon Spectral Wolf on Kill"]={{},nil}
-c["Trigger Level 10 Void Gaze when you use a Skill"]={{},nil}
-c["Trigger Level 12 Lightning Bolt when you deal a Critical Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=12,skillId="UniqueBreachLightningBoltPlayer",triggered=true}}},nil}
-c["Trigger Level 15 Lightning Warp on Hit with this Weapon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=15,skillId="LightningWarpPlayer",triggered=true}}},nil}
-c["Trigger Level 20 Bone Nova when you Hit a Bleeding Enemy"]={{},nil}
+c["Trigger Level 1 Create Lesser Shrine when you Kill an Enemy"]={nil,"Trigger Level 1 Create Lesser Shrine when you Kill an Enemy "}
+c["Trigger Level 1 Fire Burst on Kill"]={nil,"Trigger Level 1 Fire Burst on Kill "}
+c["Trigger Level 1 Intimidating Cry on Hit"]={nil,"Trigger Level 1 Intimidating Cry on Hit "}
+c["Trigger Level 10 Summon Spectral Wolf on Kill"]={nil,"Trigger Level 10 Summon Spectral Wolf on Kill "}
+c["Trigger Level 10 Void Gaze when you use a Skill"]={nil,"Trigger Level 10 Void Gaze when you use a Skill "}
+c["Trigger Level 12 Lightning Bolt when you deal a Critical Hit"]={nil,"Trigger Level 12 Lightning Bolt when you deal a Critical Hit "}
+c["Trigger Level 15 Lightning Warp on Hit with this Weapon"]={nil,"Trigger Level 15 Lightning Warp on Hit with this Weapon "}
+c["Trigger Level 20 Bone Nova when you Hit a Bleeding Enemy"]={nil,"Trigger Level 20 Bone Nova when you Hit a Bleeding Enemy "}
 c["Trigger Level 20 Darktongue's Kiss when you Cast a Curse Spell"]={nil,"Trigger Level 20 Darktongue's Kiss when you Cast a Curse Spell "}
-c["Trigger Level 20 Death Aura when Equipped"]={{},nil}
-c["Trigger Level 20 Fog of War when your Trap is triggered"]={{},nil}
-c["Trigger Level 20 Glimpse of Eternity when Hit"]={{},nil}
-c["Trigger Level 20 Icicle Burst when you Hit a Frozen Enemy"]={{},nil}
-c["Trigger Level 20 Shade Form when Hit"]={{},nil}
-c["Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge"]={{},nil}
-c["Trigger Level 20 Storm Cascade when you Attack"]={{},nil}
-c["Trigger Level 20 Twister when you gain Avian's Might or Avian's Flight"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="TwisterPlayer",triggered=true}}},nil}
-c["Trigger Level 30 Lightning Bolt when you deal a Critical Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=30,skillId="UniqueBreachLightningBoltPlayer",triggered=true}}},nil}
+c["Trigger Level 20 Death Aura when Equipped"]={nil,"Trigger Level 20 Death Aura when Equipped "}
+c["Trigger Level 20 Fog of War when your Trap is triggered"]={nil,"Trigger Level 20 Fog of War when your Trap is triggered "}
+c["Trigger Level 20 Glimpse of Eternity when Hit"]={nil,"Trigger Level 20 Glimpse of Eternity when Hit "}
+c["Trigger Level 20 Icicle Burst when you Hit a Frozen Enemy"]={nil,"Trigger Level 20 Icicle Burst when you Hit a Frozen Enemy "}
+c["Trigger Level 20 Shade Form when Hit"]={nil,"Trigger Level 20 Shade Form when Hit "}
+c["Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge"]={nil,"Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge "}
+c["Trigger Level 20 Storm Cascade when you Attack"]={nil,"Trigger Level 20 Storm Cascade when you Attack "}
+c["Trigger Level 20 Twister when you gain Avian's Might or Avian's Flight"]={nil,"Trigger Level 20 Twister when you gain Avian's Might or Avian's Flight "}
+c["Trigger Level 30 Lightning Bolt when you deal a Critical Hit"]={nil,"Trigger Level 30 Lightning Bolt when you deal a Critical Hit "}
 c["Trigger Lightning Bolt Skill on Critical Hit"]={nil,"Trigger Lightning Bolt Skill on Critical Hit "}
-c["Trigger Socketed Curse Spell when you Cast a Curse Spell, with a 0.25 second Cooldown"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=1,skillId="SupportUniqueCastCurseOnCurse"}}},nil}
+c["Trigger Socketed Curse Spell when you Cast a Curse Spell, with a 0.25 second Cooldown"]={nil,"Trigger Socketed Curse Spell when you Cast a Curse Spell, with a 0.25 second Cooldown "}
 c["Trigger Socketed Minion Spells on Kill with this Weapon Minion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses"]={nil,"Trigger Socketed Minion Spells on Kill with this Weapon Minion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses "}
 c["Trigger Spark Skill on killing a Shocked Enemy"]={nil,"Trigger Spark Skill on killing a Shocked Enemy "}
 c["Trigger a Socketed Bow Skill when you Attack with a Bow, with a 1 second Cooldown"]={nil,"Trigger a Socketed Bow Skill when you Attack with a Bow, with a 1 second Cooldown "}
 c["Trigger a Socketed Bow Skill when you Cast a Spell while wielding a Bow, with a 1 second Cooldown"]={nil,"Trigger a Socketed Bow Skill when you Cast a Spell while wielding a Bow, with a 1 second Cooldown "}
-c["Trigger a Socketed Cold Spell on Melee Critical Hit, with a 0.25 second Cooldown"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=1,skillId="SupportUniqueCosprisMaliceColdSpellsCastOnMeleeCriticalStrike"}}},nil}
+c["Trigger a Socketed Cold Spell on Melee Critical Hit, with a 0.25 second Cooldown"]={nil,"Trigger a Socketed Cold Spell on Melee Critical Hit, with a 0.25 second Cooldown "}
 c["Trigger skills refund half of Energy spent"]={{[1]={[1]={skillType=32,type="SkillType"},flags=0,keywordFlags=0,name="EnergyRefundChance",type="BASE",value=100}},nil}
 c["Triggered Spells deal 14% increased Spell Damage"]={{[1]={[1]={skillType=37,type="SkillType"},flags=2,keywordFlags=131072,name="Damage",type="INC",value=14}},nil}
 c["Triggered Spells deal 16% increased Spell Damage"]={{[1]={[1]={skillType=37,type="SkillType"},flags=2,keywordFlags=131072,name="Damage",type="INC",value=16}},nil}
 c["Triggered Spells deal 33% increased Spell Damage"]={{[1]={[1]={skillType=37,type="SkillType"},flags=2,keywordFlags=131072,name="Damage",type="INC",value=33}},nil}
 c["Triggered Spells deal 40% increased Spell Damage"]={{[1]={[1]={skillType=37,type="SkillType"},flags=2,keywordFlags=131072,name="Damage",type="INC",value=40}},nil}
 c["Triggers Gas Cloud on Hit"]={nil,"Triggers Gas Cloud on Hit "}
-c["Triggers Level 15 Manifest Dancing Dervishes on Rampage"]={{},nil}
-c["Triggers Level 20 Cold Aegis when Equipped"]={{},nil}
-c["Triggers Level 20 Death Walk when Equipped"]={{},nil}
-c["Triggers Level 20 Elemental Aegis when Equipped"]={{},nil}
-c["Triggers Level 20 Fire Aegis when Equipped"]={{},nil}
-c["Triggers Level 20 Lightning Aegis when Equipped"]={{},nil}
-c["Triggers Level 20 Physical Aegis when Equipped"]={{},nil}
-c["Triggers Level 7 Abberath's Fury when Equipped"]={{},nil}
+c["Triggers Level 15 Manifest Dancing Dervishes on Rampage"]={nil,"Triggers Level 15 Manifest Dancing Dervishes on Rampage "}
+c["Triggers Level 20 Cold Aegis when Equipped"]={nil,"Triggers Level 20 Cold Aegis when Equipped "}
+c["Triggers Level 20 Death Walk when Equipped"]={nil,"Triggers Level 20 Death Walk when Equipped "}
+c["Triggers Level 20 Elemental Aegis when Equipped"]={nil,"Triggers Level 20 Elemental Aegis when Equipped "}
+c["Triggers Level 20 Fire Aegis when Equipped"]={nil,"Triggers Level 20 Fire Aegis when Equipped "}
+c["Triggers Level 20 Lightning Aegis when Equipped"]={nil,"Triggers Level 20 Lightning Aegis when Equipped "}
+c["Triggers Level 20 Physical Aegis when Equipped"]={nil,"Triggers Level 20 Physical Aegis when Equipped "}
+c["Triggers Level 7 Abberath's Fury when Equipped"]={nil,"Triggers Level 7 Abberath's Fury when Equipped "}
 c["Triple Attribute requirements of Martial Weapons"]={{[1]={flags=0,keywordFlags=0,name="GlobalWeaponAttributeRequirements",type="MORE",value=200}},nil}
 c["Trusted Kinship"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Trusted Kinship"},[2]={flags=0,keywordFlags=0,name="Condition:HaveTrustedKinship",type="FLAG",value=true}},nil}
 c["Unaffected by Chill during Dodge Roll"]={nil,"Unaffected by Chill during Dodge Roll "}
@@ -10003,9 +10001,9 @@ c["as being boosted by Chilled Ground"]={nil,"as being boosted by Chilled Ground
 c["as being boosted by Ignited Ground"]={nil,"as being boosted by Ignited Ground "}
 c["as being boosted by Ignited, Shocked, and Chilled Ground"]={nil,"as being boosted by Ignited, Shocked, and Chilled Ground "}
 c["as being boosted by Shocked Ground"]={nil,"as being boosted by Shocked Ground "}
-end)();(function()
 c["being Shapeshifted for at least 8 seconds"]={nil,"being Shapeshifted for at least 8 seconds "}
 c["for 4 seconds, every 0.25 seconds while raised"]={nil,"for 4 seconds, every 0.25 seconds while raised "}
+end)();(function()
 c["gain 6 Cold Surges or 6 Fire Surges"]={{}," Cold Surges or 6 Fire Surges "}
 c["the enemy's Power for 20 seconds, up to a total of 500"]={nil,"the enemy's Power for 20 seconds, up to a total of 500 "}
 c["their Explicit Modifiers are transformed into more powerful related Modifiers"]={nil,"their Explicit Modifiers are transformed into more powerful related Modifiers "}
