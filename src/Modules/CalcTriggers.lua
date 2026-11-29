@@ -10,6 +10,7 @@ local calcs = require("Modules.CalcBase")
 local ipairs = ipairs
 local t_insert = table.insert
 local m_min = math.min
+local m_max = math.max
 local m_floor = math.floor
 local m_ceil = math.ceil
 local m_sqrt = math.sqrt
@@ -167,28 +168,44 @@ local function calcHitEnergy(env, cachedData, metaData, config)
 	return metaData[config.energyStat] * getMonsterPower(env) * damage / output.EnemyAilmentThreshold, rate
 end
 
+-- Only hits made by the player themselves can trigger things
+---@param env Env
+---@param skill ActiveSkill
+---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
+local function isHitSource(env, skill, sourceCond)
+	local flags = getSkillFlags(env, skill)
+	local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
+	return canHit(skill) and not isTriggered(skill) and usedByPlayer and not flags.disable and (not sourceCond or sourceCond(skill))
+end
+
+-- Source skill calculations, shared by one calculator override's passes
+---@param env Env
+---@param skill ActiveSkill
+---@return CachedSkillData?
+local function getSourceData(env, skill)
+	local uuid = cacheSkillUUID(skill, env)
+	local sourceCache = env.triggerSourceCache
+	local cachedData = sourceCache and sourceCache[uuid]
+	if not cachedData then
+		if not GlobalCache.cachedData[env.mode][uuid] or env.mode == "CALCULATOR" then
+			calcs.buildActiveSkill(env, env.mode, skill, uuid)
+		end
+		cachedData = GlobalCache.cachedData[env.mode][uuid]
+		if sourceCache then
+			sourceCache[uuid] = cachedData
+		end
+	end
+	return cachedData
+end
+
 -- Pick the skill whose hits trigger the meta gem most often.
 -- Energy beyond maximum is discarded, so sources are compared by trigger rate
 ---@type MetaGemEnergyFunc
 local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config)
 	local source, bestEnergy, bestRate, bestTriggerRate = nil, 0, 0, 0
 	for _, skill in ipairs(env.player.activeSkillList) do
-		local flags = getSkillFlags(env, skill)
-		-- Only hits made by the player themselves generate Energy
-		local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
-		if canHit(skill) and not isTriggered(skill) and usedByPlayer and not flags.disable and (not config.sourceCond or config.sourceCond(skill)) then
-			local uuid = cacheSkillUUID(skill, env)
-			local sourceCache = env.triggerSourceCache
-			local cachedData = sourceCache and sourceCache[uuid]
-			if not cachedData then
-				if not GlobalCache.cachedData[env.mode][uuid] or env.mode == "CALCULATOR" then
-					calcs.buildActiveSkill(env, env.mode, skill, uuid)
-				end
-				cachedData = GlobalCache.cachedData[env.mode][uuid]
-				if sourceCache then
-					sourceCache[uuid] = cachedData
-				end
-			end
+		if isHitSource(env, skill, config.sourceCond) then
+			local cachedData = getSourceData(env, skill)
 			if cachedData then
 				local energy, rate = calcHitEnergy(env, cachedData, metaData, config)
 				local energyPerHit = energy and m_floor(energy * energyMult * 100 + 1e-9) / 100
@@ -362,15 +379,432 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 	end
 end
 
+-- Triggers based on how often another skill is used or hits, ported from PoB1.
+-- Kept close to PoB1's defaultTriggerHandler, with PoE1-only mechanics removed.
+
+---@param cachedData CachedSkillData
+---@param sourceData CachedSkillData?
+local function defaultComparer(cachedData, sourceData)
+	local cachedSpeed = cachedData.HitSpeed or cachedData.Speed
+	return (not sourceData and cachedSpeed) or (cachedSpeed and cachedSpeed > (sourceData.HitSpeed or sourceData.Speed or 0))
+end
+
+---@param data CachedSkillData
+local function critRate(data)
+	return (data.HitSpeed or data.Speed or 0) * (data.CritChance or 0)
+end
+
+-- A fast skill that rarely crits triggers less often than a slower one that crits more
+---@param cachedData CachedSkillData
+---@param sourceData CachedSkillData?
+local function critComparer(cachedData, sourceData)
+	return critRate(cachedData) > (sourceData and critRate(sourceData) or 0)
+end
+
+---@param data CachedSkillData
+local function elementalCritRate(data)
+	local output = data.Env.player.output
+	local dealsElemental = (output.FireHitAverage or 0) + (output.ColdHitAverage or 0) + (output.LightningHitAverage or 0) > 0
+	return dealsElemental and critRate(data) or 0
+end
+
+-- Only Critical Hits that deal Elemental Damage can trigger
+---@param cachedData CachedSkillData
+---@param sourceData CachedSkillData?
+local function elementalCritComparer(cachedData, sourceData)
+	return elementalCritRate(cachedData) > (sourceData and elementalCritRate(sourceData) or 0)
+end
+
+-- Identify the trigger action skill for trigger conditions, take highest Attack Per Second
+---@return ActiveSkill? source
+---@return CachedSkillData? sourceData
+local function findTriggerSkill(env, skill, source, sourceData, comparer)
+	local comparer = comparer or defaultComparer
+	local cachedData = getSourceData(env, skill)
+	if cachedData and comparer(cachedData, sourceData) and not getSkillFlags(env, skill).disable and not skill.skillTypes[SkillType.OtherThingUsesSkill] then
+		return skill, cachedData
+	end
+	return source, sourceData
+end
+
+-- Replaces PoB1's calcMultiSpellRotationImpact for a single triggered skill.
+-- Source events during the cooldown are wasted, so the cooldown rounds up to a whole number of events.
+-- The chance to trigger then adds the expected wait of a geometric distribution, as in PoB1 (#7244)
+---@param sourceRate number
+---@param cooldown number
+---@param chance number
+---@param noConsumeChance number Chance for a trigger to not start the cooldown
+---@return number
+local function calcCooldownAlignmentImpact(sourceRate, cooldown, chance, noConsumeChance)
+	local interval = 1 / sourceRate
+	local eventsPerCooldown = m_max(m_ceil(cooldown / interval - 1e-9), 1)
+	return 1 / ((eventsPerCooldown - 1) * interval * (1 - noConsumeChance) + interval / chance * 100)
+end
+
+---@param env Env
+local function defaultTriggerHandler(env, config)
+	local actor = config.actor
+	local output = config.actor.output
+	---@class Breakdown
+	local breakdown = config.actor.breakdown
+	local source = config.source
+	local trigRate = config.trigRate
+	local sourceData
+	local skillFlags = getSkillFlags(env, actor.mainSkill)
+
+	-- Find trigger skill
+	if config.triggerSkillCond then
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if config.triggerSkillCond(env, skill) and (not isTriggered(skill) or skillFlags.globalTrigger or config.allowTriggered) and skill ~= actor.mainSkill then
+				source, sourceData = findTriggerSkill(env, skill, source, sourceData, config.comparer)
+			end
+		end
+		if sourceData then
+			trigRate = sourceData.HitSpeed or sourceData.Speed
+		end
+	end
+	if not source then
+		actor.mainSkill.skillData.triggered = nil
+		actor.mainSkill.infoMessage2 = "DPS reported assuming Self-Cast"
+		actor.mainSkill.infoMessage = s_format("No %s Triggering Skill Found", config.triggerName)
+		actor.mainSkill.infoTrigger = ""
+		return
+	end
+	actor.mainSkill.skillData.triggered = true
+
+	if breakdown then
+		breakdown.EffectiveSourceRate = {}
+		if trigRate and source then
+			if config.assumingEveryHitKills then
+				t_insert(breakdown.EffectiveSourceRate, "Assuming every attack kills")
+			end
+			t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, config.sourceName or source.activeEffect.grantedEffect.name, (config.useCastRate or source.skillTypes[SkillType.Spell]) and "cast rate" or "attack rate"))
+		end
+	end
+
+	local skillModList, skillCfg, skillData = actor.mainSkill.skillModList, actor.mainSkill.skillCfg, actor.mainSkill.skillData
+	local icdr = calcLib.mod(skillModList, skillCfg, "CooldownRecovery") or 1
+	local addedCooldown = skillModList:Sum("BASE", skillCfg, "CooldownRecovery")
+	addedCooldown = addedCooldown ~= 0 and addedCooldown or nil
+	local temporalisCooldown = skillData.cooldown and skillModList:Sum("BASE", skillCfg, "CooldownRecoveryFromTemporalis") or 0
+	local cooldownOverride = skillModList:Override(skillCfg, "CooldownRecovery")
+	local triggerCD = actor.mainSkill.triggeredBy and env.player.mainSkill.triggeredBy.grantedEffect.levels[env.player.mainSkill.triggeredBy.level].cooldown
+	triggerCD = triggerCD or source and source.triggeredBy and source.triggeredBy.grantedEffect.levels[source.triggeredBy.level].cooldown
+	local triggeredCD = skillData.cooldown
+	local triggeredCDTickRounded, rounded, _, noCooldownChance, triggeredCDAdjusted = calcSkillCooldown(skillModList, skillCfg, skillData)
+	skillData.ignoresTickRate = skillData.ignoresTickRate or not rounded
+	if skillData.ignoresTickRate then
+		triggeredCDTickRounded = triggeredCDAdjusted
+	end
+
+	local triggeredName = (actor.mainSkill.activeEffect.grantedEffect and actor ~= env.minion and actor.mainSkill.activeEffect.grantedEffect.name) or "Triggered skill"
+
+	local triggerCDAdjusted = (triggerCD or 0) / icdr
+	local triggerCDTickRounded = actor.mainSkill.triggeredBy and actor.mainSkill.triggeredBy.ignoresTickRate and triggerCDAdjusted or m_ceil(triggerCDAdjusted * data.misc.ServerTickRate) / data.misc.ServerTickRate
+	local actionCooldown = cooldownOverride or m_max(triggerCD or 0, (triggeredCD or 0) + (addedCooldown or 0) + temporalisCooldown)
+	local actionCooldownAdjusted = cooldownOverride or m_max(triggerCDAdjusted, triggeredCDAdjusted)
+	local actionCooldownTickRounded = cooldownOverride and (m_ceil(cooldownOverride * data.misc.ServerTickRate) / data.misc.ServerTickRate) or m_max(triggerCDTickRounded, triggeredCDTickRounded)
+	-- A chance to not consume the triggered skill's cooldown only matters when that cooldown is the limit
+	local noConsumeChance = env.configInput.cooldownMode == "AVERAGE" and triggeredCDTickRounded >= triggerCDTickRounded and noCooldownChance or 0
+
+	output.TriggerRateCap = source == actor.mainSkill and skillData.triggerRateCapOverride or m_huge
+	if actionCooldownTickRounded ~= 0 then
+		output.TriggerRateCap = 1 / (actionCooldownTickRounded * (1 - noConsumeChance))
+	end
+
+	if breakdown and not breakdown.TriggerRateCap then
+		breakdown.TriggerRateCap = {}
+
+		if cooldownOverride then
+			t_insert(breakdown.TriggerRateCap, s_format("%.2f ^8(hard override of cooldown of %s)", cooldownOverride, triggeredName))
+		elseif triggeredCDAdjusted == 0 then
+			t_insert(breakdown.TriggerRateCap, triggeredName .. " has no base cooldown or cooldown override")
+		else -- triggeredCDAdjusted ~= 0 triggered skill has some kind of cooldown
+			if triggeredCD then
+				t_insert(breakdown.TriggerRateCap, s_format("%.2f ^8(base cooldown of triggered skill)", triggeredCD))
+			else
+				t_insert(breakdown.TriggerRateCap, triggeredName .. " has no base cooldown or cooldown override")
+			end
+			if addedCooldown then
+				t_insert(breakdown.TriggerRateCap, s_format("+ %.2f ^8(flat added cooldown)", addedCooldown))
+			end
+			if temporalisCooldown ~= 0 then
+				t_insert(breakdown.TriggerRateCap, s_format("+ %.2f ^8(seconds to cooldown, minimum 0.1s)", temporalisCooldown))
+			end
+			t_insert(breakdown.TriggerRateCap, s_format("/ %.2f ^8(increased/reduced cooldown recovery)", icdr))
+			t_insert(breakdown.TriggerRateCap, s_format("= %.4f ^8(final cooldown of triggered skill)", triggeredCDAdjusted))
+		end
+
+		t_insert(breakdown.TriggerRateCap, "")
+
+		if actor ~= env.minion then -- Minion triggers have internal triggers
+			if triggerCDAdjusted == 0 then
+				t_insert(breakdown.TriggerRateCap, s_format("Trigger rate based on %s cooldown", triggeredName))
+			else -- triggerCDAdjusted ~= 0 trigger has some kind of cooldown
+				if triggerCD then
+					t_insert(breakdown.TriggerRateCap, s_format("%.2f ^8(base cooldown of %s)", triggerCD, config.triggerName))
+				else
+					t_insert(breakdown.TriggerRateCap, config.triggerName .. " has no base cooldown")
+				end
+				t_insert(breakdown.TriggerRateCap, s_format("/ %.2f ^8(increased/reduced cooldown recovery)", icdr))
+				t_insert(breakdown.TriggerRateCap, s_format("= %.4f ^8(final cooldown of trigger)", triggerCDAdjusted))
+			end
+		end
+
+		t_insert(breakdown.TriggerRateCap, "")
+
+		if triggeredCDAdjusted ~= 0 and triggerCDAdjusted ~= 0 then
+			t_insert(breakdown.TriggerRateCap, s_format("%.3f ^8(biggest of trigger cooldown and triggered skill cooldown)", actionCooldownAdjusted))
+		end
+
+		local displayCooldownRounding = (actor.mainSkill.skillData and not actor.mainSkill.skillData.ignoresTickRate and triggeredCDAdjusted ~= 0) or (actor.mainSkill.triggeredBy and not actor.mainSkill.triggeredBy.ignoresTickRate and triggerCDAdjusted ~= 0)
+		if displayCooldownRounding then
+			t_insert(breakdown.TriggerRateCap, s_format("%.3f ^8(adjusted for server tick rate)", actionCooldownTickRounded))
+		end
+
+		local function extraIncreaseNeeded(affectedCD)
+			if not cooldownOverride then
+				local nextBreakpoint = actionCooldownTickRounded - data.misc.ServerTickTime
+				local timeOverBreakpoint = actionCooldownAdjusted - nextBreakpoint
+				local alreadyReducedTime = actionCooldown - actionCooldownAdjusted
+				if timeOverBreakpoint < affectedCD then
+					local divNeeded = affectedCD / (affectedCD - timeOverBreakpoint - alreadyReducedTime)
+					local incTotal = m_ceil((divNeeded - 1) * 100)
+					return incTotal - (icdr - 1) * 100
+				end
+			end
+		end
+
+		local extraICDRNeeded = extraIncreaseNeeded(actionCooldown)
+		if extraICDRNeeded then
+			t_insert(breakdown.TriggerRateCap, s_format("^8(extra ICDR of %d%% would reach next breakpoint)", extraICDRNeeded))
+		end
+
+		t_insert(breakdown.TriggerRateCap, "")
+
+		if not (triggeredCD or triggerCD or cooldownOverride) then
+			t_insert(breakdown.TriggerRateCap, "Assuming cast on every kill/attack/hit")
+		else
+			t_insert(breakdown.TriggerRateCap, "Trigger rate:")
+			if noConsumeChance > 0 then
+				t_insert(breakdown.TriggerRateCap, s_format("1 / (%.3f * %.2f) ^8(%d%% chance to not consume cooldown)", actionCooldownTickRounded, 1 - noConsumeChance, noConsumeChance * 100))
+			else
+				t_insert(breakdown.TriggerRateCap, s_format("1 / %.3f", actionCooldownTickRounded))
+			end
+			t_insert(breakdown.TriggerRateCap, s_format("= %.2f ^8per second", output.TriggerRateCap))
+		end
+	end
+
+	if trigRate ~= nil and not skillFlags.globalTrigger then
+		output.EffectiveSourceRate = trigRate
+	else
+		output.EffectiveSourceRate = output.TriggerRateCap
+		skillFlags.globalTrigger = true
+	end
+
+	if breakdown then
+		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", output.EffectiveSourceRate))
+	end
+
+	local skillName = (source and source.activeEffect.grantedEffect.name) or (actor.mainSkill.triggeredBy and actor.mainSkill.triggeredBy.grantedEffect.name) or actor.mainSkill.activeEffect.grantedEffect.name
+
+	if output.EffectiveSourceRate ~= 0 then
+		local triggerChance = 100
+		local triggerChanceBreakdown = {}
+
+		--Accuracy and crit chance
+		if source and (source.skillTypes[SkillType.Melee] or source.skillTypes[SkillType.Attack] or actor.mainSkill.skillData.triggerOnCrit) and sourceData and not config.triggerOnUse then
+			local sourceOutput = sourceData.Env.player.output
+			local bothWeapons = env.player.weaponData1.type and env.player.weaponData2.type and source.skillData.doubleHitsWhenDualWielding
+			-- Unlike PoB1, Critical Hit chance already includes the hit check, so it replaces hit chance instead of stacking with it
+			if not actor.mainSkill.skillData.triggerOnCrit then
+				local sourceHitChance = sourceData.HitChance or 0
+				if sourceHitChance ~= 100 then
+					-- Some skills hit with both weapons at the same time. Each weapon rolls accuracy and crit independently
+					if bothWeapons then
+						local mainHandHit = sourceOutput.MainHand.HitChance
+						local offHandHit = sourceOutput.OffHand.HitChance
+						local bothHit = mainHandHit * offHandHit / 100
+						local mainHandMiss = (100 - mainHandHit)
+						local offHandMiss = (100 - offHandHit)
+						local effectiveHitChance = bothHit + mainHandHit * offHandMiss / 100 + mainHandMiss * offHandHit / 100
+						triggerChance = triggerChance * effectiveHitChance / 100
+						if breakdown then
+							t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(%s effective hit chance for skills that hit with both weapons)", effectiveHitChance, source.activeEffect.grantedEffect.name))
+						end
+					else
+						triggerChance = triggerChance * (sourceHitChance or 0) / 100
+						if breakdown then
+							t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(%s hit chance)", sourceHitChance, source.activeEffect.grantedEffect.name))
+						end
+					end
+				end
+			else
+				config.triggerChance = config.triggerChance or actor.mainSkill.skillData.chanceToTriggerOnCrit or sourceData.Env.player.mainSkill.skillData.chanceToTriggerOnCrit
+
+				local sourceCritChance = sourceData.CritChance or 0
+				if sourceCritChance ~= 100 then
+					-- Some skills hit with both weapons at the same time. Each weapon rolls accuracy and crit independently
+					if bothWeapons then
+						local mainHandCrit = sourceOutput.MainHand.CritChance
+						local offHandCrit = sourceOutput.OffHand.CritChance
+						local bothHit = mainHandCrit * offHandCrit / 100
+						local mainHandMiss = (100 - mainHandCrit)
+						local offHandMiss = (100 - offHandCrit)
+						local effectiveCritChance = bothHit + mainHandCrit * offHandMiss / 100 + mainHandMiss * offHandCrit / 100
+						triggerChance = triggerChance * effectiveCritChance / 100
+						if breakdown then
+							t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(%s effective crit chance for skills that hit with both weapons)", effectiveCritChance, source.activeEffect.grantedEffect.name))
+						end
+					else
+						triggerChance = triggerChance * (sourceCritChance or 0) / 100
+						if breakdown then
+							t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(%s crit chance)", sourceCritChance, source.activeEffect.grantedEffect.name))
+						end
+					end
+				end
+			end
+		end
+
+		--Trigger chance
+		if config.triggerChance and config.triggerChance ~= 100 then
+			triggerChance = triggerChance * config.triggerChance / 100
+			if breakdown then
+				t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(chance to trigger)", config.triggerChance))
+			end
+		end
+
+		-- If the current triggered skill ignores tick rate use charge based calcs
+		if actor.mainSkill.skillData.ignoresTickRate then
+			-- Unlike PoB1, the chance to trigger applies here too
+			output.SkillTriggerRate = m_min(output.TriggerRateCap, output.EffectiveSourceRate * triggerChance / 100)
+			if breakdown then
+				breakdown.SkillTriggerRate = {
+					s_format("min(%.2f, %.2f * %.2f%%)", output.TriggerRateCap, output.EffectiveSourceRate, triggerChance)
+				}
+			end
+		elseif skillFlags.globalTrigger then -- Trigger does not use source rate breakpoints for one reason or another
+			output.SkillTriggerRate = output.EffectiveSourceRate
+		else
+			output.SkillTriggerRate = calcCooldownAlignmentImpact(output.EffectiveSourceRate, actionCooldownTickRounded, triggerChance, noConsumeChance)
+			if breakdown then
+				breakdown.SkillTriggerRate = {
+					s_format("%.2f ^8(%s)", output.EffectiveSourceRate, (not trigRate and s_format("%s triggers per second", skillName)) or "Effective source rate"),
+					s_format("/ %.2f ^8(Estimated impact of cooldown alignment and trigger chance)", m_max(output.EffectiveSourceRate / output.SkillTriggerRate, 1)),
+					s_format("= %.2f ^8per second", output.SkillTriggerRate),
+				}
+				if triggerChance ~= 100 then
+					t_insert(breakdown.SkillTriggerRate, 1, "")
+					t_insert(breakdown.SkillTriggerRate, 1, s_format("= %.2f%% ^8(Effective chance to trigger)", triggerChance))
+					for _, line in ipairs(triggerChanceBreakdown) do
+						t_insert(breakdown.SkillTriggerRate, 1, line)
+					end
+					t_insert(breakdown.SkillTriggerRate, 1, "100% ^8(Base chance)")
+				end
+			end
+		end
+
+		-- Share of the triggers that use the selected effect of a skill with several random effects
+		local rateMult, rateMultName = 1, nil
+		if config.rateMult then
+			rateMult, rateMultName = config.rateMult(env, actor)
+		end
+		if rateMult and rateMult ~= 1 then
+			output.SkillTriggerRate = output.SkillTriggerRate * rateMult
+			if breakdown then
+				t_insert(breakdown.SkillTriggerRate, s_format("x %.2f%% ^8(%s)", rateMult * 100, rateMultName))
+				t_insert(breakdown.SkillTriggerRate, s_format("= %.2f ^8per second", output.SkillTriggerRate))
+			end
+		end
+	else
+		if breakdown then
+			breakdown.SkillTriggerRate = {
+				s_format("The trigger needs to be triggered for any skill to be triggered."),
+			}
+		end
+		output.SkillTriggerRate = 0
+	end
+	actor.mainSkill.skillData.triggerRate = output.SkillTriggerRate
+
+	-- Account for Trigger-related INC/MORE modifiers
+	output.Speed = actor.mainSkill.skillData.triggerRate
+	addTriggerIncMoreMods(actor.mainSkill, source or actor.mainSkill)
+	if source and source ~= actor.mainSkill then
+		actor.mainSkill.skillData.triggerSourceUUID = cacheSkillUUID(source, env)
+		actor.mainSkill.infoMessage = (config.customTriggerName or ((config.triggerName ~= source.activeEffect.grantedEffect.name and config.triggerName or triggeredName) .. (actor == env.minion and "'s attack Trigger: " or "'s Trigger: "))) .. source.activeEffect.grantedEffect.name
+	else
+		actor.mainSkill.infoMessage = actor.mainSkill.triggeredBy and actor.mainSkill.triggeredBy.grantedEffect.name or config.triggerName .. " Trigger"
+	end
+
+	actor.mainSkill.infoTrigger = config.triggerName
+end
+
+---@param skill ActiveSkill
+local function isSpell(skill)
+	return skill.skillTypes[SkillType.Spell]
+end
+
+
+local elementalExpressionAttributes = {
+	["Fiery Explosion"] = "Str",
+	["Icy Wave"] = "Int",
+	["Arcing Bolt"] = "Dex",
+}
+
+local configTable = {
+	-- Invoker
+	["ElementalExpressionTriggeredPlayer"] = function(env)
+		return {
+			comparer = critComparer,
+			triggerSkillCond = function(env, skill) return isHitSource(env, skill, isMeleeAttack) end,
+			rateMult = function(env, actor)
+				-- Each Elemental Expression effect has a chance proportional to its attribute
+				local activeEffect = actor.mainSkill.activeEffect
+				local statSet = env.mode == "CALCS" and activeEffect.statSetCalcs.statSet or activeEffect.statSet.statSet
+				local attribute = statSet and elementalExpressionAttributes[statSet.label]
+				if attribute then
+					local output = actor.output
+					local total = (output.Str or 0) + (output.Dex or 0) + (output.Int or 0)
+					return total > 0 and (output[attribute] or 0) / total or 1 / 3, s_format("%s chance, %s / total attributes", statSet.label, attribute)
+				end
+			end,
+		}
+	end,
+	-- Stormweaver
+	["ElementalStormPlayer"] = function(env)
+		-- There is no storm limit, so storms keep hitting for their whole duration and overlap
+		env.player.mainSkill.skillData.triggerOverlapsDuration = true
+		return {
+			comparer = elementalCritComparer,
+			triggerSkillCond = function(env, skill) return isHitSource(env, skill, isSpell) end,
+		}
+	end,
+	-- Martial Artist
+	["HollowResonancePlayer"] = function(env)
+		return {
+			comparer = critComparer,
+			triggerSkillCond = function(env, skill) return isHitSource(env, skill) end,
+		}
+	end,
+}
 ---@param env Env
 ---@param actor Actor?
 function calcs.triggers(env, actor)
-	if not actor then
+	if not actor or getSkillFlags(env, actor.mainSkill).disable then
+		return
+	end
+	local skillId = actor.mainSkill.activeEffect.grantedEffect.id
+	local config = configTable[skillId] and configTable[skillId](env)
+	if config then
+		config.actor = config.actor or actor
+		config.triggerName = config.triggerName or actor.mainSkill.activeEffect.grantedEffect.name
+		config.triggerChance = config.triggerChance or (actor.mainSkill.activeEffect.srcInstance and actor.mainSkill.activeEffect.srcInstance.triggerChance)
+		defaultTriggerHandler(env, config)
 		return
 	end
 	-- Only Energy based meta gems are handled here. Other triggers such as Blasphemy keep their own flags
 	local triggeredBy = actor.mainSkill.triggeredBy
-	if not (triggeredBy and actor.mainSkill.skillData.energyPerCastTimeMs) or getSkillFlags(env, actor.mainSkill).disable then
+	if not (triggeredBy and actor.mainSkill.skillData.energyPerCastTimeMs) then
 		return
 	end
 	local config = metaGemConfigs[triggeredBy.grantedEffect.id]

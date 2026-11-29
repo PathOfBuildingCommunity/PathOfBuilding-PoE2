@@ -433,4 +433,219 @@ describe("TestTriggers", function()
 			assertNear(2 * 1.57 * 10, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 	end)
+
+	local function allocAscendancyNode(className, ascendancyName, nodeId)
+		build.spec:SelectClass(build.spec.tree.classNameMap[className])
+		for ascendClassId, ascendClass in pairs(build.spec.curClass.classes) do
+			if ascendClass.name == ascendancyName then
+				build.spec:SelectAscendClass(ascendClassId)
+				break
+			end
+		end
+		local node = build.spec.nodes[nodeId]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+	end
+
+	local function selectMainSkillStatSet(groupLabel, index)
+		local activeEffect = build.calcsTab.mainEnv.player.mainSkill.activeEffect
+		activeEffect.srcInstance.statSet = { [activeEffect.grantedEffect.id] = index }
+		activeEffect.srcInstance.statSetCalcs = { [activeEffect.grantedEffect.id] = index }
+		selectSkill(groupIndex(groupLabel), 1)
+	end
+
+	local function triggerSourceData()
+		local env = build.calcsTab.mainEnv
+		return GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
+	end
+
+	describe("Elemental Expression", function()
+		local function setupElementalExpression()
+			allocAscendancyNode("Monk", "Invoker", 52448)
+			build.itemsTab:CreateDisplayItemFromRaw([[
+				New Item
+				Wrapped Quarterstaff
+				Adds 200 to 300 Physical Damage
+			]])
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Elemental Expression"), 1)
+		end
+
+		local function selectStatSet(index)
+			selectMainSkillStatSet("Elemental Expression", index)
+		end
+
+		local function sourceData()
+			local cached = triggerSourceData()
+			return cached.HitSpeed or cached.Speed, cached.CritChance / 100
+		end
+
+		it("is triggered by melee Critical Hits", function()
+			setupElementalExpression()
+			-- Set by the passive's "Trigger Elemental Expression on Melee Critical Hit"
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.triggerOnCrit)
+			assert.are.equals("Elemental Expression's Trigger: Quarterstaff Strike", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.is_true(build.calcsTab.mainOutput.SkillTriggerRate > 0)
+		end)
+
+		it("ignores sources that are not melee attacks", function()
+			setupElementalExpression()
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			local strike = build.skillsTab.socketGroupList[groupIndex("Quarterstaff Strike")]
+			strike.enabled = false
+			selectSkill(groupIndex("Elemental Expression"), 1)
+			assert.are.equals("No Elemental Expression Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("triggers on the first Critical Hit after its cooldown", function()
+			setupElementalExpression()
+			local output = build.calcsTab.mainOutput
+			local hitRate, critChance = sourceData()
+			local interval = 1 / hitRate
+			local cooldown = 1 / output.TriggerRateCap
+			-- Hits during the cooldown are wasted, then each one has the Critical Hit chance to trigger
+			local hitsPerCooldown = math.max(math.ceil(cooldown / interval - 1e-9), 1)
+			assertNear(1 / ((hitsPerCooldown - 1 + 1 / critChance) * interval), output.SkillTriggerRate)
+		end)
+
+		it("is capped by its cooldown at 100% Critical Hit chance", function()
+			build.configTab.input.customMods = "10000% increased Critical Hit Chance\nYour hits can't be Evaded"
+			build.configTab:BuildModList()
+			setupElementalExpression()
+			local output = build.calcsTab.mainOutput
+			local hitRate, critChance = sourceData()
+			assert.are.equals(1, critChance)
+			-- 0.25 second cooldown rounded up to server ticks
+			assertNear(1 / (math.ceil(0.25 / 0.033) * 0.033), output.TriggerRateCap)
+			assertNear(hitRate / math.ceil(hitRate / output.TriggerRateCap - 1e-9), output.SkillTriggerRate)
+			assert.is_true(output.SkillTriggerRate <= output.TriggerRateCap)
+		end)
+
+		it("splits triggers between effects by attribute", function()
+			build.configTab.input.customMods = "+100 to Strength\n+50 to Dexterity"
+			build.configTab:BuildModList()
+			setupElementalExpression()
+			local totalRate = build.calcsTab.mainOutput.SkillTriggerRate
+			local output = build.calcsTab.mainEnv.player.output
+			local totalAttributes = output.Str + output.Dex + output.Int
+			local shares = { [2] = output.Str, [3] = output.Int, [4] = output.Dex }
+			local sum = 0
+			for index, attribute in pairs(shares) do
+				selectStatSet(index)
+				assertNear(totalRate * attribute / totalAttributes, build.calcsTab.mainOutput.SkillTriggerRate)
+				assert.is_true(build.calcsTab.mainOutput.TotalDPS > 0)
+				sum = sum + build.calcsTab.mainOutput.SkillTriggerRate
+			end
+			assertNear(totalRate, sum)
+		end)
+	end)
+
+	describe("Elemental Storm", function()
+		local function setupElementalStorm(spell)
+			allocAscendancyNode("Sorceress", "Stormweaver", 12882)
+			build.skillsTab:PasteSocketGroup(spell .. " 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Elemental Storm"), 1)
+		end
+
+		it("is triggered by Critical Hits with Spells", function()
+			setupElementalStorm("Spark")
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.is_true(mainSkill.skillData.triggerOnCrit)
+			assert.are.equals("Elemental Storm's Trigger: Spark", mainSkill.infoMessage)
+		end)
+
+		it("ignores Spells that deal no Elemental Damage", function()
+			setupElementalStorm("Essence Drain")
+			assert.are.equals("No Elemental Storm Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("triggers on the first Critical Hit after its cooldown", function()
+			setupElementalStorm("Spark")
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			local interval = 1 / (cached.HitSpeed or cached.Speed)
+			-- 3 second cooldown rounded up to server ticks
+			local cooldown = math.ceil(3 / 0.033) * 0.033
+			assertNear(1 / cooldown, output.TriggerRateCap)
+			local hitsPerCooldown = math.ceil(cooldown / interval - 1e-9)
+			assertNear(1 / ((hitsPerCooldown - 1 + 100 / cached.CritChance) * interval), output.SkillTriggerRate)
+		end)
+
+		it("applies flat seconds to cooldown", function()
+			build.configTab.input.customMods = "Skills have -1 seconds to Cooldown"
+			build.configTab:BuildModList()
+			setupElementalStorm("Spark")
+			local output = build.calcsTab.mainOutput
+			assertNear(1 / (math.ceil(2 / 0.033) * 0.033), output.TriggerRateCap)
+			assertNear(output.Cooldown, 1 / output.TriggerRateCap)
+		end)
+
+		it("averages the chance to not consume the cooldown", function()
+			build.configTab.input.customMods = "Skills have 50% chance to not consume a cooldown when used"
+			build.configTab:BuildModList()
+			setupElementalStorm("Spark")
+			local output = build.calcsTab.mainOutput
+			local cooldown = math.ceil(3 / 0.033) * 0.033
+			assertNear(1 / cooldown, output.TriggerRateCap)
+			setConfig("cooldownMode", "AVERAGE")
+			output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			local interval = 1 / (cached.HitSpeed or cached.Speed)
+			assertNear(1 / (cooldown * 0.5), output.TriggerRateCap)
+			assertNear(cooldown * 0.5, output.EffectiveCooldown)
+			-- Only triggers that consume the cooldown waste the hits during it
+			local hitsPerCooldown = math.ceil(cooldown / interval - 1e-9)
+			assertNear(1 / (((hitsPerCooldown - 1) * 0.5 + 100 / cached.CritChance) * interval), output.SkillTriggerRate)
+		end)
+
+		it("scales damage with the number of overlapping storms", function()
+			setupElementalStorm("Spark")
+			selectMainSkillStatSet("Elemental Storm", 3)
+			local output = build.calcsTab.mainOutput
+			assertNear(output.SkillTriggerRate * output.Duration, output.TriggerOverlaps)
+			assertNear(output.TriggerOverlaps, output.DpsMultiplier)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+	end)
+
+	describe("Hollow Resonance", function()
+		local function setupHollowResonance()
+			allocAscendancyNode("Monk", "Martial Artist", 17356)
+			build.itemsTab:CreateDisplayItemFromRaw([[
+				New Item
+				Wrapped Quarterstaff
+				Adds 200 to 300 Physical Damage
+			]])
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Hollow Resonance"), 1)
+		end
+
+		it("is triggered by Critical Hits from any other skill", function()
+			setupHollowResonance()
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.is_truthy(mainSkill.skillData.triggerOnCrit)
+			-- Spark crits more often than Quarterstaff Strike, which also misses most of its hits here
+			assert.are.equals("Hollow Resonance's Trigger: Spark", mainSkill.infoMessage)
+			assert.is_true(build.calcsTab.mainOutput.TotalDPS > 0)
+		end)
+
+		it("uses its stored uses to trigger on every Critical Hit up to its cooldown", function()
+			setupHollowResonance()
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			-- Skills that store several uses are not rounded to server ticks
+			assertNear(1 / 0.5, output.TriggerRateCap)
+			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.CritChance / 100), output.SkillTriggerRate)
+		end)
+	end)
 end)
