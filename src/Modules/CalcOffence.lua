@@ -3180,6 +3180,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("Speed", "HARMONICMEAN")
 		combineStat("HitSpeed", "OR")
 		combineStat("HitTime", "OR")
+		combineStat("TriggerTime", "OR")
 		if output.Speed == 0 then
 			output.Time = 0
 		else
