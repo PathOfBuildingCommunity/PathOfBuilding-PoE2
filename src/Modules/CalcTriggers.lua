@@ -275,12 +275,15 @@ end
 ---@param skill ActiveSkill
 ---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
 ---@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
-local function isHitSource(env, skill, sourceCond, allowFakeHit)
+---@param allowTriggered boolean? Also accept skills that are themselves triggered
+local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
 	local flags = getSkillFlags(env, skill)
 	local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
 	local weaponSet = skill.socketGroup and skill.socketGroup.usingSkillSet
 	local inWeaponSet = not weaponSet or weaponSet == env.weaponSet
-	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and not isTriggered(skill) and usedByPlayer and inWeaponSet and not flags.disable and (not sourceCond or sourceCond(skill))
+	-- Skills whose calculation is waiting on this one can't trigger it, so triggers can't feed each other forever
+	local limited = env.limitedSkills and env.limitedSkills[cacheSkillUUID(skill, env)]
+	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and (allowTriggered or not isTriggered(skill)) and usedByPlayer and inWeaponSet and not flags.disable and not limited and (not sourceCond or sourceCond(skill))
 end
 
 -- Source skill calculations, shared by one calculator override's passes
@@ -293,7 +296,7 @@ local function getSourceData(env, skill)
 	local cachedData = sourceCache and sourceCache[uuid]
 	if not cachedData then
 		if not GlobalCache.cachedData[env.mode][uuid] or env.mode == "CALCULATOR" then
-			calcs.buildActiveSkill(env, env.mode, skill, uuid)
+			calcs.buildActiveSkill(env, env.mode, skill, uuid, { [cacheSkillUUID(env.player.mainSkill, env)] = true })
 		end
 		cachedData = GlobalCache.cachedData[env.mode][uuid]
 		if sourceCache then
@@ -678,6 +681,26 @@ end
 ---@field assumingEveryHitKills boolean? On kill triggers, shown in the breakdown
 ---@field triggerOverlapsDuration boolean? Triggered skill keeps hitting for its duration, overlapping with earlier triggers
 ---@field rateMult (fun(env: Env, actor: Actor): number?, string?)? Share of the triggers that use the selected effect
+---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
+---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
+---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
+
+-- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
+---@param skill ActiveSkill
+---@param srcInstance table?
+local function isSupportedBy(skill, srcInstance)
+	-- Skills granted by the same gem, including the triggered skill itself
+	if skill.activeEffect.srcInstance == srcInstance then
+		return false
+	end
+	for _, effect in ipairs(skill.effectList) do
+		if effect.srcInstance == srcInstance then
+			return true
+		end
+	end
+	return false
+end
+
 ---@param env Env
 ---@param actor Actor
 ---@param config TriggerConfig
@@ -692,7 +715,7 @@ local function defaultTriggerHandler(env, actor, config)
 
 	local source, sourceData
 	for _, candidate in ipairs(env.player.activeSkillList) do
-		if isHitSource(env, candidate, config.sourceCond) then
+		if candidate ~= skill and isHitSource(env, candidate, config.sourceCond, nil, config.allowTriggered) and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance)) then
 			source, sourceData = findTriggerSkill(env, candidate, source, sourceData, config.comparer or defaultComparer)
 		end
 	end
@@ -704,6 +727,10 @@ local function defaultTriggerHandler(env, actor, config)
 	skillData.triggerOverlapsDuration = config.triggerOverlapsDuration
 	local sourceName = source.activeEffect.grantedEffect.name
 	local trigRate = sourceData.HitSpeed or sourceData.Speed
+	-- Once per use, not on each of its hits
+	if config.triggerOnUse then
+		trigRate = sourceData.Speed
+	end
 
 	local icdr = calcLib.mod(skillModList, skillCfg, "CooldownRecovery")
 	local addedCooldown = skillModList:Sum("BASE", skillCfg, "CooldownRecovery")
@@ -787,6 +814,9 @@ local function defaultTriggerHandler(env, actor, config)
 		local triggerChance = 100
 		local triggerChanceBreakdown = {}
 		local chanceToTrigger = skill.activeEffect.srcInstance and skill.activeEffect.srcInstance.triggerChance
+		if config.chanceFromMods then
+			chanceToTrigger = skillModList:Sum("BASE", skillCfg, "TriggerChance")
+		end
 
 		-- Accuracy or Critical Hit chance. Unlike PoB1, Critical Hit chance already includes the hit check,
 		-- so it replaces hit chance instead of stacking with it
@@ -818,8 +848,17 @@ local function defaultTriggerHandler(env, actor, config)
 			end
 		end
 
+		if triggerChance <= 0 then
+			output.SkillTriggerRate = 0
+			if breakdown then
+				breakdown.SkillTriggerRate = { "100% ^8(Base chance)" }
+				for _, line in ipairs(triggerChanceBreakdown) do
+					t_insert(breakdown.SkillTriggerRate, line)
+				end
+				t_insert(breakdown.SkillTriggerRate, "= 0% ^8(Effective chance to trigger)")
+			end
 		-- If the current triggered skill ignores tick rate use charge based calcs
-		if skillData.ignoresTickRate then
+		elseif skillData.ignoresTickRate then
 			-- Unlike PoB1, the chance to trigger applies here too
 			output.SkillTriggerRate = m_min(output.TriggerRateCap, trigRate * triggerChance / 100)
 			if breakdown then
@@ -838,8 +877,8 @@ local function defaultTriggerHandler(env, actor, config)
 				if triggerChance ~= 100 then
 					t_insert(breakdown.SkillTriggerRate, 1, "")
 					t_insert(breakdown.SkillTriggerRate, 1, s_format("= %.2f%% ^8(Effective chance to trigger)", triggerChance))
-					for _, line in ipairs(triggerChanceBreakdown) do
-						t_insert(breakdown.SkillTriggerRate, 1, line)
+					for i = #triggerChanceBreakdown, 1, -1 do
+						t_insert(breakdown.SkillTriggerRate, 1, triggerChanceBreakdown[i])
 					end
 					t_insert(breakdown.SkillTriggerRate, 1, "100% ^8(Base chance)")
 				end
@@ -890,10 +929,12 @@ local elementalExpressionAttributes = {
 
 ---@type table<string, TriggerConfig>
 local configTable = {
+	-- Unless the wording excludes them, triggered skills can trigger these. Energy can't be gained from triggered skills
 	-- Invoker
 	["ElementalExpressionTriggeredPlayer"] = {
 		comparer = critComparer,
 		sourceCond = isMeleeAttack,
+		allowTriggered = true,
 		-- Each Elemental Expression effect has a chance proportional to its attribute
 		rateMult = function(env, actor)
 			local activeEffect = actor.mainSkill.activeEffect
@@ -907,11 +948,23 @@ local configTable = {
 		end,
 	},
 	-- Stormweaver. There is no storm limit, so storms keep hitting for their whole duration and overlap
-	["ElementalStormPlayer"] = { comparer = elementalCritComparer, sourceCond = isSpell, triggerOverlapsDuration = true },
-	-- Martial Artist
-	["HollowResonancePlayer"] = { comparer = critComparer },
+	["ElementalStormPlayer"] = { comparer = elementalCritComparer, sourceCond = isSpell, triggerOverlapsDuration = true, allowTriggered = true },
+	-- Martial Artist. Critical Hits with other Skills
+	["HollowResonancePlayer"] = { comparer = critComparer, allowTriggered = true },
 	-- Assumes the Buff is active
-	["RainOfBladesTriggeredPlayer"] = { sourceCond = isProjectileAttack },
+	["RainOfBladesTriggeredPlayer"] = { sourceCond = isProjectileAttack, allowTriggered = true },
+	-- TODO: Item granted triggers whose skill shares its name with another skill. "Grants Skill" lines resolve by name,
+	-- so the item needs to pick the right skill before these can be configured:
+	-- Choir of the Storm's Lightning Bolt (UniqueBreachLightningBoltPlayer) also replaces Voltaic Staff's LightningBoltPlayer.
+	-- Dusk Vigil's Ember Fusillade is UniqueDuskVigilTriggeredBlazingClusterPlayer, which isn't exported yet. Would trigger on Spell casts
+	-- Support gems
+	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer, allowTriggered = true },
+	-- Melee Strike Skills you use yourself
+	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
+	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesPlayerTwo"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredBrambleslamPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCraterPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 }
 
 ---@param env Env
