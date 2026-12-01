@@ -907,6 +907,36 @@ describe("TestTriggers", function()
 		end)
 	end)
 
+	describe("Rain of Blades", function()
+		local function setupRainOfBlades(skill, weapon)
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon)
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup(skill .. " 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Rain of Blades 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Rain of Blades"), 2)
+		end
+
+		it("is triggered by Hits with Projectile Attacks up to its cooldown", function()
+			setupRainOfBlades("Lightning Arrow", "Shortbow")
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			assert.is_true(cached.ActiveSkill.skillTypes[SkillType.Projectile] and cached.ActiveSkill.skillTypes[SkillType.Attack])
+			-- Skills that store several uses are not rounded to server ticks
+			assertNear(1 / 0.3, output.TriggerRateCap)
+			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.HitChance / 100), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("ignores Spells and melee Attacks", function()
+			-- The mace's default attack is melee
+			setupRainOfBlades("Spark", "Wooden Club")
+			assert.are.equals("No Falling Blade Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+	end)
+
 	describe("Fake hits", function()
 		local function setupMeta(meta)
 			build.skillsTab:PasteSocketGroup("Flame Wall 20/0  1")
