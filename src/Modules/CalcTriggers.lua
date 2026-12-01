@@ -143,6 +143,7 @@ end
 ---@field energyStat string? hitEnergy: skillData key of the meta gem's Energy per Monster Power
 ---@field onCrit boolean? hitEnergy: only Critical Hits generate Energy
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? hitEnergy: which skills can generate Energy
+---@field keepExcessEnergy boolean? Energy beyond maximum counts towards the next trigger instead of being discarded
 ---@field sourceEnergy (fun(env: Env, cachedData: CachedSkillData, metaData: table<string, any>, config: MetaGemConfig): number?, number?, string[]?)? hitEnergy: Energy per event and events per second for a source, defaults to Energy from hit damage
 
 -- Energy gained from our own hits scales with the share of the enemy's Ailment Threshold
@@ -310,7 +311,7 @@ local metaGemConfigs = {
 	["SupportMetaCastOnCritPlayer"] = { eventName = "Critical Hit", energy = hitEnergy, energyStat = "energyPerPowerOnCrit", onCrit = true },
 	["SupportMetaCastFireSpellOnHitPlayer"] = { eventName = "melee Hit", energy = hitEnergy, energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
 	["SupportMetaCastLightningSpellOnHitPlayer"] = { eventName = "melee Hit", energy = hitEnergy, energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
-	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", energy = hitEnergy, sourceEnergy = calcAilmentEnergy },
+	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", energy = hitEnergy, sourceEnergy = calcAilmentEnergy, keepExcessEnergy = true },
 	["SupportMetaCastOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastCurseOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastOnDodgePlayer"] = { eventName = "dodge roll metre", energy = function(env, actor, metaData)
@@ -383,10 +384,13 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 			refunds = nextRefunds
 		end
 	end
-	-- Excess Energy is discarded when the meta gem triggers, so each trigger takes a whole number of events
+	-- Excess Energy is usually discarded when the meta gem triggers, so each trigger takes a whole
+	-- number of events. This is correct for meta gems that don't have large variations in energy
+	-- event size, but it is disabled for e.g. Cast on Elemental Ailment
 	local events = 0
 	for refund, chance in pairs(refunds) do
-		events += chance * m_ceil((maxEnergy - refund) / energyPerEvent - 1e-9)
+		local eventsToMax = (maxEnergy - refund) / energyPerEvent
+		events += chance * (config.keepExcessEnergy and eventsToMax or m_ceil(eventsToMax - 1e-9))
 	end
 	output.EnergyPerSecond = energyPerEvent * eventRate
 	output.MaxEnergy = maxEnergy
@@ -452,6 +456,8 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 		}
 		if refundChance > 0 then
 			t_insert(breakdown.SkillTriggerRate, s_format("/ %.2f ^8(average %ss to reach %.0f maximum Energy, %d%% chance per skill to refund half its cost)", events, config.eventName, maxEnergy, refundChance * 100))
+		elseif config.keepExcessEnergy then
+			t_insert(breakdown.SkillTriggerRate, s_format("/ %.2f ^8(%ss to reach %.0f maximum Energy, keeping Energy beyond maximum)", events, config.eventName, maxEnergy))
 		else
 			t_insert(breakdown.SkillTriggerRate, s_format("/ %d ^8(%ss to reach %.0f maximum Energy)", events, config.eventName, maxEnergy))
 		end
