@@ -27,6 +27,7 @@ return calcs
 ---@field EffectiveBlockChance number?
 ---@field EffectiveProjectileBlockChance number?
 ---@field EffectiveSpellBlockChance number?
+---@field EffectiveSourceRate number?
 ---@field EffectiveSpellProjectileBlockChance number?
 ---@field EnergyPerSecond number?
 ---@field EnergyShieldLeechDuration number?
