@@ -741,4 +741,43 @@ describe("TestTriggers", function()
 			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.CritChance / 100), output.SkillTriggerRate)
 		end)
 	end)
+
+	describe("Fake hits", function()
+		local function setupMeta(meta)
+			build.skillsTab:PasteSocketGroup("Flame Wall 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup(meta .. " 20/0  1\nComet 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(2, 2)
+		end
+
+		it("do not Hit, but still Ignite", function()
+			build.skillsTab:PasteSocketGroup("Flame Wall 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(1, 1)
+			local output = build.calcsTab.mainOutput
+			assert.are.equals(0, output.AverageHit)
+			assert.are.equals(0, output.TotalDPS)
+			assert.are.equals(100, output.HitChance)
+			assert.is_true(output.IgniteDPS > 0)
+		end)
+
+		it("cannot trigger Cast on Critical", function()
+			setupMeta("Cast on Critical")
+			assert.are.equals("No Cast on Critical Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("trigger Cast on Elemental Ailment with the source's less Energy generated", function()
+			setupMeta("Cast on Elemental Ailment")
+			setConfig("monsterPower", 20)
+			assert.are.equals("Cast on Elemental Ailment's Trigger: Flame Wall", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local cached = triggerSourceData()
+			local output = cached.Env.player.output
+			local hitRate = (cached.HitSpeed or cached.Speed) * output.DpsMultiplier * output.HitChance / 100
+			-- Flame Wall generates 50% less Energy, and the meta gem 57% increased
+			local energy = math.floor(20 * output.IgniteUnmitigatedDamage / output.EnemyAilmentThreshold * 0.5 * 1.57 * 100 + 1e-9) / 100
+			assert.is_true(energy > 0)
+			assertNear(energy * hitRate * output.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+	end)
 end)

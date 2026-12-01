@@ -135,7 +135,7 @@ local function getMonsterPower(env)
 	return env.modDB:Override(nil, "MonsterPower") or env.modDB:Sum("BASE", nil, "MonsterPower")
 end
 
----@alias MetaGemEnergyFunc fun(env: Env, actor: Actor, metaData: table<string, any>, energyMult: number, maxEnergy: number, config: MetaGemConfig): energyPerEvent: number?, eventRate: number?, source: ActiveSkill?, breakdown: string[]?
+---@alias MetaGemEnergyFunc fun(env: Env, actor: Actor, metaData: table<string, any>, energyMult: number, maxEnergy: number, config: MetaGemConfig): energyPerEvent: number?, eventRate: number?, source: ActiveSkill?, breakdown: string[]?, sourceEnergyMult: number?
 
 ---@class MetaGemConfig
 ---@field eventName string What gains the Energy, used in breakdowns
@@ -144,6 +144,7 @@ end
 ---@field onCrit boolean? hitEnergy: only Critical Hits generate Energy
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? hitEnergy: which skills can generate Energy
 ---@field keepExcessEnergy boolean? Energy beyond maximum counts towards the next trigger instead of being discarded
+---@field allowFakeHit boolean? hitEnergy: skills that only inflict Ailments as though Hitting can generate Energy
 ---@field sourceEnergy (fun(env: Env, cachedData: CachedSkillData, metaData: table<string, any>, config: MetaGemConfig): number?, number?, string[]?)? hitEnergy: Energy per event and events per second for a source, defaults to Energy from hit damage
 
 -- Energy gained from our own hits scales with the share of the enemy's Ailment Threshold
@@ -201,6 +202,7 @@ end
 ---@return number? ailmentRate
 ---@return string[]? breakdown
 local function calcAilmentEnergy(env, cachedData, metaData)
+	-- TODO: fake hit Ignites only apply once Flammability reaches 50%: https://www.poe2wiki.net/wiki/Fake_hit
 	local output = cachedData.Env.player.output
 	local hitRate = (cachedData.HitSpeed or cachedData.Speed or 0) * (output.DpsMultiplier or 1) * (output.HitChance or 100) / 100
 	if hitRate <= 0 then
@@ -241,10 +243,11 @@ end
 ---@param env Env
 ---@param skill ActiveSkill
 ---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
-local function isHitSource(env, skill, sourceCond)
+---@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
+local function isHitSource(env, skill, sourceCond, allowFakeHit)
 	local flags = getSkillFlags(env, skill)
 	local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
-	return canHit(skill) and not isTriggered(skill) and usedByPlayer and not flags.disable and (not sourceCond or sourceCond(skill))
+	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and not isTriggered(skill) and usedByPlayer and not flags.disable and (not sourceCond or sourceCond(skill))
 end
 
 -- Source skill calculations, shared by one calculator override's passes
@@ -271,22 +274,24 @@ end
 -- Energy beyond maximum is discarded, so sources are compared by trigger rate
 ---@type MetaGemEnergyFunc
 local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config)
-	local source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown = nil, 0, 0, 0, nil
+	local source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown, bestSourceMult = nil, 0, 0, 0, nil, 1
 	for _, skill in ipairs(env.player.activeSkillList) do
-		if isHitSource(env, skill, config.sourceCond) then
+		if isHitSource(env, skill, config.sourceCond, config.allowFakeHit) then
 			local cachedData = getSourceData(env, skill)
 			if cachedData then
 				local energy, rate, energyBreakdown = (config.sourceEnergy or calcHitEnergy)(env, cachedData, metaData, config)
-				local energyPerHit = energy and m_floor(energy * energyMult * 100 + 1e-9) / 100
+				local sourceSkill = cachedData.ActiveSkill
+				local sourceMult = sourceSkill.skillModList:More(sourceSkill.skillCfg, "EnergyGeneratedFromSkill")
+				local energyPerHit = energy and m_floor(energy * sourceMult * energyMult * 100 + 1e-9) / 100
 				local triggerRate = energyPerHit and energyPerHit > 0 and rate / m_ceil(maxEnergy / energyPerHit - 1e-9)
 				if triggerRate and triggerRate > bestTriggerRate then
-					source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown = skill, energy, rate, triggerRate, energyBreakdown
+					source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown, bestSourceMult = skill, energy, rate, triggerRate, energyBreakdown, sourceMult
 				end
 			end
 		end
 	end
 	if source then
-		return bestEnergy, bestRate, source, bestBreakdown
+		return bestEnergy, bestRate, source, bestBreakdown, bestSourceMult
 	end
 end
 
@@ -311,7 +316,7 @@ local metaGemConfigs = {
 	["SupportMetaCastOnCritPlayer"] = { eventName = "Critical Hit", energy = hitEnergy, energyStat = "energyPerPowerOnCrit", onCrit = true },
 	["SupportMetaCastFireSpellOnHitPlayer"] = { eventName = "melee Hit", energy = hitEnergy, energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
 	["SupportMetaCastLightningSpellOnHitPlayer"] = { eventName = "melee Hit", energy = hitEnergy, energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
-	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", energy = hitEnergy, sourceEnergy = calcAilmentEnergy, keepExcessEnergy = true },
+	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", energy = hitEnergy, sourceEnergy = calcAilmentEnergy, keepExcessEnergy = true, allowFakeHit = true },
 	["SupportMetaCastOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastCurseOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastOnDodgePlayer"] = { eventName = "dodge roll metre", energy = function(env, actor, metaData)
@@ -354,15 +359,16 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 		return
 	end
 	local energyMult = calcLib.mod(metaSkill.skillModList, metaSkill.skillCfg, "EnergyGenerated")
-	local energyPerEvent, eventRate, source, energyBreakdown = config.energy(env, actor, metaSkill.skillData, energyMult, maxEnergy, config)
+	local energyPerEvent, eventRate, source, energyBreakdown, sourceMult = config.energy(env, actor, metaSkill.skillData, energyMult, maxEnergy, config)
 	if not energyPerEvent then
 		assumeSelfCast(skill, s_format("No %s Triggering Skill Found", triggerName))
 		return
 	end
+	sourceMult = sourceMult or 1
 
 	-- Energy gains round down to 0.01
 	local baseEnergyPerEvent = energyPerEvent
-	energyPerEvent = m_floor(energyPerEvent * energyMult * 100 + 1e-9) / 100
+	energyPerEvent = m_floor(energyPerEvent * sourceMult * energyMult * 100 + 1e-9) / 100
 	if energyPerEvent * eventRate <= 0 then
 		assumeSelfCast(skill, s_format("%s gains no Energy from %ss", triggerName, config.eventName))
 		return
@@ -442,8 +448,13 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 		else
 			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(base Energy per %s)", baseEnergyPerEvent, config.eventName))
 		end
+		if sourceMult ~= 1 then
+			t_insert(breakdown.EnergyPerSecond, s_format("x %.2f ^8(Energy generated by %s)", sourceMult, source.activeEffect.grantedEffect.name))
+		end
 		if energyMult ~= 1 then
 			t_insert(breakdown.EnergyPerSecond, s_format("x %.2f ^8(increased Energy gained)", energyMult))
+		end
+		if sourceMult ~= 1 or energyMult ~= 1 then
 			t_insert(breakdown.EnergyPerSecond, s_format("= %.2f ^8(Energy per %s, rounded down to 0.01)", energyPerEvent, config.eventName))
 		end
 		t_insert(breakdown.EnergyPerSecond, s_format("x %.2f ^8(%ss per second)", eventRate, config.eventName))
