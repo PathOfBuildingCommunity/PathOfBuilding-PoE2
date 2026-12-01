@@ -462,7 +462,7 @@ describe("TestTriggers", function()
 			local sourceOutput, hitRate = sourceData()
 			local shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
 			assertNear(roundEnergy(20) * shocksPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
-			assertNear(shocksPerSecond / math.ceil(300 / roundEnergy(20)), build.calcsTab.mainOutput.SkillTriggerRate)
+			assertNear(shocksPerSecond * roundEnergy(20) / 300, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
 		it("scales Ignite Energy by the Ignite's unmitigated damage share of the Ailment Threshold", function()
@@ -472,6 +472,11 @@ describe("TestTriggers", function()
 			local energy = roundEnergy(20 * sourceOutput.IgniteUnmitigatedDamage / sourceOutput.EnemyAilmentThreshold)
 			assert.is_true(energy > 0)
 			assertNear(energy * hitRate * sourceOutput.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("keeps Energy beyond maximum towards the next trigger", function()
+			setupCastOnElementalAilment("Fireball")
+			assertNear(build.calcsTab.mainOutput.EnergyPerSecond / 300, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
 		it("ignores enemy resistance for Ignite Energy", function()

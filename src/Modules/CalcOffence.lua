@@ -4403,9 +4403,7 @@ function calcs.offence(env, actor, activeSkill)
 						damageTypeHitMin = damageTypeHitMin * effMult
 						damageTypeHitMax = damageTypeHitMax * effMult
 						damageTypeHitAvg = damageTypeHitAvg * effMult
-						if env.mode == "CALCS" then
-							output[damageType.."EffMult"] = effMult
-						end
+						output[damageType.."EffMult"] = effMult
 						local breakdownResist = invertChance > 0 and resist or normalHitResist
 						if pass == 2 and breakdown and (effMult ~= 1 or sourceRes ~= damageType or invertChance > 0) and cannotElePenIgnore then
 							t_insert(breakdown[damageType], s_format("x %.3f ^8(effective DPS modifier)", effMult))
@@ -5050,15 +5048,16 @@ function calcs.offence(env, actor, activeSkill)
 		---Calculates damage to be used in damaging ailment calculations
 		---@param ailment string
 		---@param defaultDamageTypes table
+		---@param afterMitigation boolean? Apply the enemy's resistances and damage taken modifiers
 		---@return number, number, number, number min / max hit, min / max crit damage
-		local function calcMinMaxUnmitigatedAilmentSourceDamage(ailment, defaultDamageTypes)
+		local function calcMinMaxUnmitigatedAilmentSourceDamage(ailment, defaultDamageTypes, afterMitigation)
 			local canCrit = not skillModList:Flag(cfg, "AilmentsAreNeverFromCrit")
 			local hitMin, hitMax = 0, 0
 			local critMin, critMax = 0, 0
 			for _, damageType in ipairs(dmgTypeList) do
 				if canDoAilment(ailment, damageType, defaultDamageTypes) then
 					local override = skillModList:Override(cfg, ailment .. damageType .. "HitDamage")
-					local more = skillModList:More(cfg, damageType .. ailment .. "Buildup")
+					local more = skillModList:More(cfg, damageType .. ailment .. "Buildup") * (afterMitigation and output[damageType .. "EffMult"] or 1)
 					local ailmentHitMin = override or output[damageType.."StoredHitMin"] or 0
 					local ailmentHitMax = override or output[damageType.."StoredHitMax"] or 0
 					hitMin = hitMin + ailmentHitMin * more
@@ -5366,6 +5365,8 @@ function calcs.offence(env, actor, activeSkill)
 			local ailmentCritChance = 100 * (1 - m_pow(1 - output.CritChance / 100, m_max(globalOutput[ailment .. "StackPotential"], 1)))
 			globalOutput[ailment .. "MagnitudeEffect"] = calcLib.mod(skillModList, dotCfg, "AilmentMagnitude")
 			local ailmentPercentBase = data.misc[ailment .. "PercentBase"] * globalOutput[ailment .. "MagnitudeEffect"]
+			-- A single application, unlike baseVal which favours the strongest of overlapping ailments
+			local applicationVal = calcAilmentDamage(ailment, output.CritChance, (hitMin + hitMax) / 2, (critMin + critMax) / 2, true) * ailmentPercentBase
 			local baseMinVal = calcAilmentDamage(ailment, ailmentCritChance, hitMin, 0, true) * ailmentPercentBase
 			local baseMaxVal = calcAilmentDamage(ailment, 100, hitMax, critMax, true) * ailmentPercentBase
 			local baseVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg, critAvg) * ailmentPercentBase
@@ -5410,7 +5411,7 @@ function calcs.offence(env, actor, activeSkill)
 				end
 
 				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
-				globalOutput[ailment .. "UnmitigatedDamage"] = baseVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
+				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
 				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult
 				local ailmentDPSCapped = m_min(ailmentDPSUncapped, data.misc.DotDpsCap)
@@ -5627,7 +5628,8 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Calculate scaling threshold ailment chance
 		for _, ailment in ipairs({"Ignite", "Shock"}) do
-			local hitMin, hitMax, critMin, critMax = calcMinMaxUnmitigatedAilmentSourceDamage(ailment, data.defaultAilmentDamageTypes[ailment]["ScalesFrom"])
+			-- Flammability uses damage before mitigation, but shock chance uses damage after it
+			local hitMin, hitMax, critMin, critMax = calcMinMaxUnmitigatedAilmentSourceDamage(ailment, data.defaultAilmentDamageTypes[ailment]["ScalesFrom"], ailment == "Shock")
 			-- TODO: average for now, can do more complicated calculation later
 			local hitAvg = hitMin + (hitMax - hitMin) / 2
 			local critAvg = critMin + (critMax - critMin) / 2
@@ -5638,6 +5640,15 @@ function calcs.offence(env, actor, activeSkill)
 			hitElementalAilmentChance = (hitElementalAilmentChance + base) * (1 + inc / 100) * more
 			local critElementalAilmentChance = critAvg / enemyThreshold * data.gameConstants[ailment .. "ChanceMultiplier"]
 			critElementalAilmentChance = (critElementalAilmentChance + base) * (1 + inc / 100) * more
+			if ailment == "Ignite" then
+				-- Each hit inflicts Flammability of this magnitude, and the chance to Ignite is the total Flammability
+				-- on the target, including stacks from other hits in the last 8 seconds
+				local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
+				local averageFlammability = hitElementalAilmentChance * (1 - output.CritChance / 100) + critElementalAilmentChance * output.CritChance / 100
+				local otherFlammability = averageFlammability * hitRate * data.gameConstants.BaseFlammabilityDuration
+				hitElementalAilmentChance = hitElementalAilmentChance + otherFlammability
+				critElementalAilmentChance = critElementalAilmentChance + otherFlammability
+			end
 
 			if skillFlags.hit and not skillModList:Flag(cfg, "Cannot"..ailment) then
 				output[ailment.."ChanceOnHit"] = m_min(100, hitElementalAilmentChance)
