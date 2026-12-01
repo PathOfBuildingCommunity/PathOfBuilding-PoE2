@@ -87,12 +87,12 @@ describe("TestTriggers", function()
 		end)
 
 		it("falls back to self-cast for meta gems that are not supported", function()
-			build.skillsTab:PasteSocketGroup("Cast on Elemental Ailment 20/0  1\nComet 20/0  1")
+			build.skillsTab:PasteSocketGroup("Cast on Minion Death 20/0  1\nComet 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
 			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
 			assert.is_nil(mainSkill.skillData.triggered)
-			assert.are.equals("Cast on Elemental Ailment is not supported yet", mainSkill.infoMessage)
+			assert.are.equals("Cast on Minion Death is not supported yet", mainSkill.infoMessage)
 			assert.are.equals("DPS reported assuming Self-Cast", mainSkill.infoMessage2)
 		end)
 
@@ -431,6 +431,94 @@ describe("TestTriggers", function()
 			selectSkill(groupIndex("Cast on Charm Use, Spark"), 2)
 			setConfig("multiplierCharmChargesUsedPerSecond", 10)
 			assertNear(2 * 1.57 * 10, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+	end)
+
+	describe("Cast on Elemental Ailment", function()
+		local function setupCastOnElementalAilment(source)
+			build.skillsTab:PasteSocketGroup(source .. " 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Cast on Elemental Ailment 20/0  1\nComet 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(2, 2)
+		end
+
+		local function sourceData()
+			local env = build.calcsTab.mainEnv
+			local cached = GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
+			local output = cached.Env.player.output
+			return output, (cached.HitSpeed or cached.Speed) * output.DpsMultiplier * output.HitChance / 100
+		end
+
+		-- Energy gains round down to 0.01, after 57% increased Energy gained at level 20
+		local function roundEnergy(energy)
+			return math.floor(energy * 1.57 * 100 + 1e-9) / 100
+		end
+
+		it("gains 1 Energy per Monster Power on each Shock", function()
+			setupCastOnElementalAilment("Spark")
+			setConfig("monsterPower", 20)
+			assert.are.equals("Cast on Elemental Ailment's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local sourceOutput, hitRate = sourceData()
+			local shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
+			assertNear(roundEnergy(20) * shocksPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
+			assertNear(shocksPerSecond / math.ceil(300 / roundEnergy(20)), build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
+
+		it("scales Ignite Energy by the Ignite's unmitigated damage share of the Ailment Threshold", function()
+			setupCastOnElementalAilment("Fireball")
+			setConfig("monsterPower", 20)
+			local sourceOutput, hitRate = sourceData()
+			local energy = roundEnergy(20 * sourceOutput.IgniteUnmitigatedDamage / sourceOutput.EnemyAilmentThreshold)
+			assert.is_true(energy > 0)
+			assertNear(energy * hitRate * sourceOutput.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("ignores enemy resistance for Ignite Energy", function()
+			setupCastOnElementalAilment("Fireball")
+			local baseEnergy = build.calcsTab.mainOutput.EnergyPerSecond
+			setConfig("enemyFireResist", 75)
+			assertNear(baseEnergy, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("gains 10 Energy per Monster Power on each Freeze, with the Freeze threshold recovering after each Freeze", function()
+			setupCastOnElementalAilment("Frostbolt")
+			setConfig("enemyLevel", 1)
+			local sourceOutput, hitRate = sourceData()
+			local buildup = sourceOutput.FreezeBuildupAvg
+			local frozenTime = 4 * sourceOutput.FreezeDurationMod
+			-- Simulate each hit after the Freeze ends against the multiplied threshold
+			local hits, total = 0, 0
+			while total < 100 do
+				local time = frozenTime + hits / hitRate
+				total = total + buildup / (1 + 4 * math.max(0, 1 - time / 14))
+				hits = hits + 1
+			end
+			assert.is_true(hits > 1)
+			local freezesPerSecond = build.calcsTab.mainOutput.EnergyPerSecond / roundEnergy(200)
+			local calculatedHits = (1 / freezesPerSecond - frozenTime) * hitRate
+			assertNear(hits, calculatedHits)
+		end)
+
+		it("needs no extra Freeze buildup once Freeze outlasts the threshold recovery", function()
+			setupCastOnElementalAilment("Frostbolt")
+			build.configTab.input.customMods = "300% increased Freeze Duration"
+			setConfig("enemyLevel", 1)
+			local sourceOutput, hitRate = sourceData()
+			local frozenTime = 4 * sourceOutput.FreezeDurationMod
+			assert.is_true(frozenTime >= 14)
+			local freezesPerSecond = 1 / (frozenTime + math.ceil(100 / sourceOutput.FreezeBuildupAvg) / hitRate)
+			assertNear(roundEnergy(200) * freezesPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("combines every Elemental Ailment the source inflicts", function()
+			setupCastOnElementalAilment("Frostbolt")
+			local coldOnly = build.calcsTab.mainOutput.EnergyPerSecond
+			build.configTab.input.customMods = "Gain 100% of Damage as Extra Lightning Damage"
+			setConfig("monsterPower", 20)
+			local sourceOutput, hitRate = sourceData()
+			assert.is_true(sourceOutput.ShockChance > 0)
+			assert.is_true(build.calcsTab.mainOutput.EnergyPerSecond > coldOnly)
 		end)
 	end)
 
