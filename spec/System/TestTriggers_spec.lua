@@ -960,6 +960,92 @@ describe("TestTriggers", function()
 		end)
 	end)
 
+	describe("Support gem triggers", function()
+		-- The supported skill's group, with the support's triggered skill as the second skill
+		local function setupSupport(skill, support, weapon)
+			if weapon then
+				build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon)
+				build.itemsTab:AddDisplayItem()
+				runCallback("OnFrame")
+			end
+			build.skillsTab:PasteSocketGroup(skill .. " 20/0  1\n" .. support .. " 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex(skill), 2)
+		end
+
+		it("Mana Flare triggers on the first Critical Hit after its cooldown with the supported Spell", function()
+			setupSupport("Spark", "Mana Flare")
+			assert.are.equals("Mana Flare's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			local interval = 1 / (cached.HitSpeed or cached.Speed)
+			local hitsPerCooldown = math.max(math.ceil(1 / output.TriggerRateCap / interval - 1e-9), 1)
+			assertNear(1 / ((hitsPerCooldown - 1 + 100 / cached.CritChance) * interval), output.SkillTriggerRate)
+		end)
+
+		it("can be triggered by a supported skill that is itself triggered", function()
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nComet 20/0  1\nMana Flare 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(2, 2)
+			local cometRate = build.calcsTab.mainOutput.SkillTriggerRate
+			assert.is_true(cometRate > 0)
+			selectSkill(2, 3)
+			assert.are.equals("Mana Flare's Trigger: Comet", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			-- Comet is used as often as Cast on Critical triggers it
+			assertNear(cometRate, build.calcsTab.mainOutput.EffectiveSourceRate)
+		end)
+
+		it("does not recurse when two triggers can trigger each other", function()
+			-- Elemental Storm can be triggered by Mana Flare's Critical Hits, and Mana Flare by the storm it supports
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Elemental Storm 20/0  1\nMana Flare 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(2, 1)
+			assert.are.equals("Elemental Storm's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			selectSkill(2, 2)
+			assert.is_not_nil(build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("ignores skills the support doesn't support", function()
+			setupSupport("Spark", "Mana Flare")
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			-- Only Mana Flare is left in the supported group
+			build.skillsTab.socketGroupList[1].gemList[1].enabled = false
+			selectSkill(1, 1)
+			assert.are.equals("No Mana Flare Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		for _, case in ipairs({
+			{ "Volcanic Eruption", "Boneshatter", "Wooden Club" },
+			{ "Fan The Flames", "Wind Blast", "Wrapped Quarterstaff" },
+			{ "Fan The Flames II", "Wind Blast", "Wrapped Quarterstaff" },
+		}) do
+			it(case[1] .. " only triggers on Hits against Ignited enemies", function()
+				setupSupport(case[2], case[1], case[3])
+				assert.is_not_nil(build.calcsTab.mainEnv.enemyConditionsUsed.Ignited)
+				assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+				setConfig("conditionEnemyIgnited", true)
+				local output = build.calcsTab.mainOutput
+				local cached = triggerSourceData()
+				assert.is_true(output.SkillTriggerRate > 0)
+				assert.is_true(output.SkillTriggerRate <= math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.HitChance / 100) + 1e-9)
+				assert.is_true(output.TotalDPS > 0)
+			end)
+		end
+
+		for _, case in ipairs({ { "Brambleslam", "Rolling Slam" }, { "Crater", "Leap Slam" } }) do
+			it(case[1] .. " triggers once per use of the supported skill", function()
+				setupSupport(case[2], case[1], "Wooden Club")
+				local output = build.calcsTab.mainOutput
+				assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
+			end)
+		end
+	end)
+
 	describe("Fake hits", function()
 		local function setupMeta(meta)
 			build.skillsTab:PasteSocketGroup("Flame Wall 20/0  1")
