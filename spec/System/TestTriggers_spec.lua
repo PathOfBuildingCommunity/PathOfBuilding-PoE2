@@ -557,6 +557,109 @@ describe("TestTriggers", function()
 		end)
 	end)
 
+	describe("Elemental Invocation", function()
+		local function setupElementalInvocation(socketed)
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Elemental Invocation 20/0  1\n" .. socketed)
+			runCallback("OnFrame")
+			selectSkill(2, 2)
+		end
+
+		local function invocationEnergyMult()
+			for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				if skill.activeEffect.grantedEffect.name == "Elemental Invocation" then
+					return calcLib.mod(skill.skillModList, skill.skillCfg, "EnergyGenerated")
+				end
+			end
+		end
+
+		it("gains Energy from Elemental Ailments like Cast on Elemental Ailment", function()
+			setupElementalInvocation("Comet 20/0  1")
+			setConfig("monsterPower", 20)
+			assert.are.equals("Elemental Invocation's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local env = build.calcsTab.mainEnv
+			local cached = GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
+			local sourceOutput = cached.Env.player.output
+			local shocksPerSecond = (cached.HitSpeed or cached.Speed) * sourceOutput.DpsMultiplier * sourceOutput.HitChance / 100 * sourceOutput.ShockChance / 100
+			local energyPerShock = math.floor(20 * invocationEnergyMult() * 100 + 1e-9) / 100
+			assertNear(energyPerShock * shocksPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("spends the socketed skills' total Energy cost, keeping unspent Energy", function()
+			setupElementalInvocation("Comet 20/0  1")
+			local output = build.calcsTab.mainOutput
+			-- Comet costs 300 Energy, out of the 500 Elemental Invocation can store
+			assert.are.equals(300, output.MaxEnergy)
+			assertNear(output.EnergyPerSecond / 300, output.SkillTriggerRate)
+		end)
+
+		it("cannot trigger skills costing more Energy than it can store", function()
+			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1")
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.is_nil(mainSkill.skillData.triggered)
+			assert.are.equals("Elemental Invocation cannot store enough Energy to trigger its socketed skills", mainSkill.infoMessage)
+		end)
+
+		it("can store more Energy with increased Maximum Energy", function()
+			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1")
+			build.configTab.input.customMods = "Invocated skills have 30% increased Maximum Energy"
+			setConfig("monsterPower", 20)
+			-- 600 Energy for both Comets fits in 500 * 1.3 = 650
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.triggered)
+			assert.are.equals(600, build.calcsTab.mainOutput.MaxEnergy)
+		end)
+
+		it("can store more Energy with Energy Capacitor", function()
+			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1\nEnergy Capacitor 1/0  1")
+			setConfig("monsterPower", 20)
+			-- 600 Energy for both Comets fits in 500 * 1.8 = 900
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.triggered)
+			assert.are.equals(600, build.calcsTab.mainOutput.MaxEnergy)
+		end)
+
+		it("cannot gain more Energy from one Ailment than it can store", function()
+			setupElementalInvocation("Comet 20/0  1")
+			setConfig("monsterPower", 1000)
+			local env = build.calcsTab.mainEnv
+			local cached = GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
+			local sourceOutput = cached.Env.player.output
+			local shocksPerSecond = (cached.HitSpeed or cached.Speed) * sourceOutput.DpsMultiplier * sourceOutput.HitChance / 100 * sourceOutput.ShockChance / 100
+			assert.is_true(1000 * invocationEnergyMult() > 500)
+			assertNear(500 * shocksPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("triggers at most as many times per use as its stored Energy pays for", function()
+			setupElementalInvocation("Comet 20/0  1")
+			setConfig("monsterPower", 1000)
+			local output = build.calcsTab.mainOutput
+			-- One 300 Energy Comet per use out of 500 stored, every 0.2s rounded up to server ticks
+			local cooldown = math.ceil(0.2 * data.misc.ServerTickRate) / data.misc.ServerTickRate
+			assertNear(1 / cooldown, output.TriggerRateCap)
+			assert.is_true(output.SkillTriggerRate <= output.TriggerRateCap)
+		end)
+
+		it("spends less Energy on average with a chance to consume half as much", function()
+			setupElementalInvocation("Comet 20/0  1")
+			build.configTab.input.customMods = "Invocated Spells have 40% chance to consume half as much Energy"
+			setConfig("monsterPower", 20)
+			local output = build.calcsTab.mainOutput
+			assertNear(output.EnergyPerSecond / (300 * (1 - 0.4 / 2)), output.SkillTriggerRate)
+		end)
+
+		it("does not let other meta gems consume half as much Energy", function()
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Cast on Elemental Ailment 20/0  1\nComet 20/0  1")
+			runCallback("OnFrame")
+			build.configTab.input.customMods = "Invocated Spells have 40% chance to consume half as much Energy"
+			setConfig("monsterPower", 20)
+			selectSkill(2, 2)
+			local output = build.calcsTab.mainOutput
+			assertNear(output.EnergyPerSecond / 300, output.SkillTriggerRate)
+		end)
+	end)
+
 	local function allocAscendancyNode(className, ascendancyName, nodeId)
 		build.spec:SelectClass(build.spec.tree.classNameMap[className])
 		for ascendClassId, ascendClass in pairs(build.spec.curClass.classes) do
@@ -581,6 +684,38 @@ describe("TestTriggers", function()
 		local env = build.calcsTab.mainEnv
 		return GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
 	end
+
+	describe("Modifiers for triggered skills", function()
+		local function setupElementalInvocation(socketed)
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Elemental Invocation 20/20  1\nComet 20/0  1" .. (socketed or ""))
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Elemental Invocation, Comet"), 2)
+		end
+
+		local function damageFrom(modType, source)
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			for _, value in ipairs(mainSkill.skillModList:Tabulate(modType, mainSkill.skillCfg, "Damage")) do
+				if value.mod.source == source then
+					return value.mod.value
+				end
+			end
+		end
+
+		it("applies the meta gem's alternate quality damage to the triggered skill", function()
+			allocAscendancyNode("Mercenary", "Gemling Legionnaire", 14429)
+			setupElementalInvocation()
+			assert.are.equals("Comet", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
+			-- 1% increased damage of triggered skills per quality
+			assert.are.equals(20, damageFrom("INC", "Skill:MetaElementalInvocationPlayer"))
+		end)
+
+		it("uses normal quality without the alternate quality effect", function()
+			setupElementalInvocation()
+			assert.is_nil(damageFrom("INC", "Skill:MetaElementalInvocationPlayer"))
+		end)
+	end)
 
 	describe("Elemental Expression", function()
 		local function setupElementalExpression()

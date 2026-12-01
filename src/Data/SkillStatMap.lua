@@ -204,6 +204,9 @@ return function(mod, flag, skill)
 ["generic_ongoing_trigger_maximum_energy"] = {
 	skill("maxEnergy", nil),
 },
+["skill_maximum_energy_+%"] = {
+	mod("MaximumEnergy", "INC", nil),
+},
 -- Applied by the hidden support to each skill socketed in the meta gem
 ["generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time"] = {
 	skill("energyPerCastTimeMs", nil),
@@ -247,6 +250,18 @@ return function(mod, flag, skill)
 	div = 100,
 },
 ["cast_on_freeze_gain_X_centienergy_per_monster_power_on_freeze"] = {
+	skill("energyPerPowerOnFreeze", nil),
+	div = 100,
+},
+["elemental_invocation_gain_X_centienergy_per_monster_power_on_shock"] = {
+	skill("energyPerPowerOnShock", nil),
+	div = 100,
+},
+["elemental_invocation_gain_X_centienergy_per_monster_power_on_ignite"] = {
+	skill("energyPerPowerOnIgnite", nil),
+	div = 100,
+},
+["elemental_invocation_gain_X_centienergy_per_monster_power_on_freeze"] = {
 	skill("energyPerPowerOnFreeze", nil),
 	div = 100,
 },
@@ -2950,7 +2965,7 @@ return function(mod, flag, skill)
 },
 -- Other
 ["triggered_skill_damage_+%"] = {
-	mod("TriggeredDamage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Triggered }),
+	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),
 },
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),
