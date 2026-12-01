@@ -135,7 +135,7 @@ local function getMonsterPower(env)
 	return env.modDB:Override(nil, "MonsterPower") or env.modDB:Sum("BASE", nil, "MonsterPower")
 end
 
----@alias MetaGemEnergyFunc fun(env: Env, actor: Actor, metaData: table<string, any>, energyMult: number, maxEnergy: number, config: MetaGemConfig): energyPerEvent: number?, eventRate: number?, source: ActiveSkill?
+---@alias MetaGemEnergyFunc fun(env: Env, actor: Actor, metaData: table<string, any>, energyMult: number, maxEnergy: number, config: MetaGemConfig): energyPerEvent: number?, eventRate: number?, source: ActiveSkill?, breakdown: string[]?
 
 ---@class MetaGemConfig
 ---@field eventName string What gains the Energy, used in breakdowns
@@ -143,6 +143,7 @@ end
 ---@field energyStat string? hitEnergy: skillData key of the meta gem's Energy per Monster Power
 ---@field onCrit boolean? hitEnergy: only Critical Hits generate Energy
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? hitEnergy: which skills can generate Energy
+---@field sourceEnergy (fun(env: Env, cachedData: CachedSkillData, metaData: table<string, any>, config: MetaGemConfig): number?, number?, string[]?)? hitEnergy: Energy per event and events per second for a source, defaults to Energy from hit damage
 
 -- Energy gained from our own hits scales with the share of the enemy's Ailment Threshold
 -- the hit deals, so harder hits generate more
@@ -168,6 +169,73 @@ local function calcHitEnergy(env, cachedData, metaData, config)
 	return metaData[config.energyStat] * getMonsterPower(env) * damage / output.EnemyAilmentThreshold, rate
 end
 
+-- Hits after a Freeze ends until Freeze buildup reaches 100% again. Freezing multiplies the target's
+-- Freeze threshold, which then returns to normal over time
+---@param hitRate number
+---@param buildup number Freeze buildup per hit against the unmodified threshold, in percent
+---@param frozenTime number
+---@return integer
+local function calcHitsToFreeze(hitRate, buildup, frozenTime)
+	local mult = data.gameConstants.FreezeThresholdModifier / 100
+	local decayTime = data.gameConstants.FreezeModifierDuration
+	local decayRate = (mult - 1) / decayTime
+	local hits, total, time = 0, 0, frozenTime
+	while time < decayTime do
+		total = total + buildup / (mult - decayRate * time)
+		hits = hits + 1
+		if total >= 100 - 1e-9 then
+			return hits
+		end
+		time = frozenTime + hits / hitRate
+	end
+	-- The threshold is back to normal, so the rest builds up at the full rate
+	return hits + m_ceil((100 - total) / buildup - 1e-9)
+end
+
+-- Energy per Elemental Ailment inflicted with hits, averaged over the Ailments the skill inflicts
+---@param env Env
+---@param cachedData CachedSkillData
+---@param metaData table<string, any>
+---@return number? energyPerAilment
+---@return number? ailmentRate
+---@return string[]? breakdown
+local function calcAilmentEnergy(env, cachedData, metaData)
+	local output = cachedData.Env.player.output
+	local hitRate = (cachedData.HitSpeed or cachedData.Speed or 0) * (output.DpsMultiplier or 1) * (output.HitChance or 100) / 100
+	if hitRate <= 0 then
+		return
+	end
+	local power = getMonsterPower(env)
+	local shockRate = hitRate * (output.ShockChance or 0) / 100
+	local igniteRate = hitRate * (output.IgniteChancePerHit or 0) / 100
+	local freezeRate, frozenTime = 0, 0
+	if (output.FreezeBuildupAvg or 0) > 0 then
+		frozenTime = data.gameConstants.FreezeDuration * (output.FreezeDurationMod or 1)
+		freezeRate = 1 / (frozenTime + calcHitsToFreeze(hitRate, output.FreezeBuildupAvg, frozenTime) / hitRate)
+	end
+	local rate = shockRate + igniteRate + freezeRate
+	if rate <= 0 then
+		return
+	end
+	local shockEnergy = metaData.energyPerPowerOnShock * power
+	local igniteEnergy = metaData.energyPerPowerOnIgnite * power * (output.IgniteUnmitigatedDamage or 0) / output.EnemyAilmentThreshold
+	local freezeEnergy = metaData.energyPerPowerOnFreeze * power
+	local breakdown
+	if env.player.breakdown then
+		breakdown = {}
+		if shockRate > 0 then
+			t_insert(breakdown, s_format("^8%.2f Shocks per second, %.2f base Energy each (Monster Power)", shockRate, shockEnergy))
+		end
+		if igniteRate > 0 then
+			t_insert(breakdown, s_format("^8%.2f Ignites per second, %.2f base Energy each (Monster Power x unmitigated Ignite damage / enemy Ailment Threshold)", igniteRate, igniteEnergy))
+		end
+		if freezeRate > 0 then
+			t_insert(breakdown, s_format("^8%.2f Freezes per second, %.2f base Energy each (Monster Power x %d)", freezeRate, freezeEnergy, metaData.energyPerPowerOnFreeze))
+			t_insert(breakdown, s_format("^8(frozen for %.2fs, Freeze threshold x%d after each Freeze, returning to normal over %ds)", frozenTime, data.gameConstants.FreezeThresholdModifier / 100, data.gameConstants.FreezeModifierDuration))
+		end
+	end
+	return (shockRate * shockEnergy + igniteRate * igniteEnergy + freezeRate * freezeEnergy) / rate, rate, breakdown
+end
 -- Only hits made by the player themselves can trigger things
 ---@param env Env
 ---@param skill ActiveSkill
@@ -202,22 +270,22 @@ end
 -- Energy beyond maximum is discarded, so sources are compared by trigger rate
 ---@type MetaGemEnergyFunc
 local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config)
-	local source, bestEnergy, bestRate, bestTriggerRate = nil, 0, 0, 0
+	local source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown = nil, 0, 0, 0, nil
 	for _, skill in ipairs(env.player.activeSkillList) do
 		if isHitSource(env, skill, config.sourceCond) then
 			local cachedData = getSourceData(env, skill)
 			if cachedData then
-				local energy, rate = calcHitEnergy(env, cachedData, metaData, config)
+				local energy, rate, energyBreakdown = (config.sourceEnergy or calcHitEnergy)(env, cachedData, metaData, config)
 				local energyPerHit = energy and m_floor(energy * energyMult * 100 + 1e-9) / 100
 				local triggerRate = energyPerHit and energyPerHit > 0 and rate / m_ceil(maxEnergy / energyPerHit - 1e-9)
 				if triggerRate and triggerRate > bestTriggerRate then
-					source, bestEnergy, bestRate, bestTriggerRate = skill, energy, rate, triggerRate
+					source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown = skill, energy, rate, triggerRate, energyBreakdown
 				end
 			end
 		end
 	end
 	if source then
-		return bestEnergy, bestRate, source
+		return bestEnergy, bestRate, source, bestBreakdown
 	end
 end
 
@@ -242,6 +310,7 @@ local metaGemConfigs = {
 	["SupportMetaCastOnCritPlayer"] = { eventName = "Critical Hit", energy = hitEnergy, energyStat = "energyPerPowerOnCrit", onCrit = true },
 	["SupportMetaCastFireSpellOnHitPlayer"] = { eventName = "melee Hit", energy = hitEnergy, energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
 	["SupportMetaCastLightningSpellOnHitPlayer"] = { eventName = "melee Hit", energy = hitEnergy, energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
+	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", energy = hitEnergy, sourceEnergy = calcAilmentEnergy },
 	["SupportMetaCastOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastCurseOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastOnDodgePlayer"] = { eventName = "dodge roll metre", energy = function(env, actor, metaData)
@@ -284,13 +353,14 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 		return
 	end
 	local energyMult = calcLib.mod(metaSkill.skillModList, metaSkill.skillCfg, "EnergyGenerated")
-	local energyPerEvent, eventRate, source = config.energy(env, actor, metaSkill.skillData, energyMult, maxEnergy, config)
+	local energyPerEvent, eventRate, source, energyBreakdown = config.energy(env, actor, metaSkill.skillData, energyMult, maxEnergy, config)
 	if not energyPerEvent then
 		assumeSelfCast(skill, s_format("No %s Triggering Skill Found", triggerName))
 		return
 	end
 
 	-- Energy gains round down to 0.01
+	local baseEnergyPerEvent = energyPerEvent
 	energyPerEvent = m_floor(energyPerEvent * energyMult * 100 + 1e-9) / 100
 	if energyPerEvent * eventRate <= 0 then
 		assumeSelfCast(skill, s_format("%s gains no Energy from %ss", triggerName, config.eventName))
@@ -356,13 +426,26 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 
 		breakdown.EnergyPerSecond = {}
 		if source then
-			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(Energy per %s from %s)", energyPerEvent, config.eventName, source.activeEffect.grantedEffect.name))
-			t_insert(breakdown.EnergyPerSecond, s_format("^8(Monster Power x unmitigated %s damage / enemy Ailment Threshold)", config.eventName))
+			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(base Energy per %s from %s)", baseEnergyPerEvent, config.eventName, source.activeEffect.grantedEffect.name))
+			if energyBreakdown then
+				t_insert(breakdown.EnergyPerSecond, s_format("^8(average over %ss inflicted)", config.eventName))
+				for _, line in ipairs(energyBreakdown) do
+					t_insert(breakdown.EnergyPerSecond, line)
+				end
+			else
+				t_insert(breakdown.EnergyPerSecond, s_format("^8(Monster Power x unmitigated %s damage / enemy Ailment Threshold)", config.eventName))
+			end
 		else
-			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(Energy per %s)", energyPerEvent, config.eventName))
+			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(base Energy per %s)", baseEnergyPerEvent, config.eventName))
+		end
+		if energyMult ~= 1 then
+			t_insert(breakdown.EnergyPerSecond, s_format("x %.2f ^8(increased Energy gained)", energyMult))
+			t_insert(breakdown.EnergyPerSecond, s_format("= %.2f ^8(Energy per %s, rounded down to 0.01)", energyPerEvent, config.eventName))
 		end
 		t_insert(breakdown.EnergyPerSecond, s_format("x %.2f ^8(%ss per second)", eventRate, config.eventName))
 		t_insert(breakdown.EnergyPerSecond, s_format("= %.2f ^8(Energy per second)", output.EnergyPerSecond))
+		-- Energy modifiers are on the meta gem, not the triggered skill the calcs show
+		breakdown.EnergyPerSecond.modList = metaSkill.skillModList:Tabulate(nil, metaSkill.skillCfg, "EnergyGenerated")
 
 		breakdown.SkillTriggerRate = {
 			s_format("%.2f ^8(%ss per second)", eventRate, config.eventName),
