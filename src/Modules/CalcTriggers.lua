@@ -295,13 +295,36 @@ local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config)
 	end
 end
 
+-- Enemy hit types with the outputs for avoiding them. "Average" uses an equal mix of the first four
+local blockHitTypes = {
+	{ name = "Melee", evade = "MeleeEvadeChance", dodge = "EffectiveAttackDodgeChance", block = "EffectiveBlockChance" },
+	{ name = "Projectile", evade = "ProjectileEvadeChance", dodge = "EffectiveAttackDodgeChance", block = "EffectiveProjectileBlockChance" },
+	{ name = "Spell", evade = "SpellEvadeChance", dodge = "EffectiveSpellDodgeChance", block = "EffectiveSpellBlockChance" },
+	{ name = "SpellProjectile", evade = "SpellProjectileEvadeChance", dodge = "EffectiveSpellDodgeChance", block = "EffectiveSpellProjectileBlockChance" },
+	{ name = "Untyped", block = "EffectiveBlockChance" },
+}
+
 ---@type MetaGemEnergyFunc
 local function blockEnergy(env, actor, metaData)
-	local enemySkillTime = actor.output.enemySkillTime or 0
+	local output = actor.output
+	local enemySkillTime = output.enemySkillTime or 0
+	local damageCategory = env.configInput.enemyDamageType or "Average"
 	if enemySkillTime <= 0 then
 		return metaData.energyOnBlock, 0
 	end
-	return metaData.energyOnBlock, (actor.output.EffectiveBlockChance or 0) / 100 / enemySkillTime
+	-- Hits that are evaded or dodged can't be blocked
+	local blockChance, hitTypes = 0, 0
+	for _, hitType in ipairs(blockHitTypes) do
+		if hitType.name == damageCategory or (damageCategory == "Average" and hitType.name ~= "Untyped") then
+			local hitChance = (1 - (output[hitType.evade] or 0) / 100) * (1 - (output[hitType.dodge] or 0) / 100)
+			blockChance = blockChance + hitChance * (output[hitType.block] or 0) / 100
+			hitTypes = hitTypes + 1
+		end
+	end
+	if hitTypes == 0 then
+		return metaData.energyOnBlock, 0
+	end
+	return metaData.energyOnBlock, blockChance / hitTypes / enemySkillTime
 end
 
 ---@param skill ActiveSkill

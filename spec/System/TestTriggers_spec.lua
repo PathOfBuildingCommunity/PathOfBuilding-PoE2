@@ -392,11 +392,41 @@ describe("TestTriggers", function()
 
 		it("gains a flat 25 Energy per Block, with no Monster Power term", function()
 			setupCastOnBlock()
-			local blockChance = build.calcsTab.mainOutput.BlockChance
-			assert.is_true(blockChance > 0)
+			setConfig("enemyDamageType", "Melee")
+			local output = build.calcsTab.mainOutput
+			assert.is_true(output.EffectiveBlockChance > 0)
 			-- 25 Energy, +57% from gem level 20, at the default 700ms enemy attack time
-			local expected = 25 * 1.57 * (1000 / 700) * blockChance / 100
-			assertNear(expected, build.calcsTab.mainOutput.EnergyPerSecond)
+			local blockChance = (1 - output.MeleeEvadeChance / 100) * (1 - output.EffectiveAttackDodgeChance / 100) * output.EffectiveBlockChance / 100
+			assertNear(25 * 1.57 * (1000 / 700) * blockChance, output.EnergyPerSecond)
+		end)
+
+		it("averages Block chance over the enemy's hit types", function()
+			setupCastOnBlock()
+			local output = build.calcsTab.mainOutput
+			local blockChance = 0
+			for _, hitType in ipairs({ { "Melee", "Attack", "" }, { "Projectile", "Attack", "Projectile" }, { "Spell", "Spell", "Spell" }, { "SpellProjectile", "Spell", "SpellProjectile" } }) do
+				local hitChance = (1 - output[hitType[1] .. "EvadeChance"] / 100) * (1 - output["Effective" .. hitType[2] .. "DodgeChance"] / 100)
+				blockChance = blockChance + hitChance * output["Effective" .. hitType[3] .. "BlockChance"] / 100 / 4
+			end
+			assertNear(25 * 1.57 * (1000 / 700) * blockChance, output.EnergyPerSecond)
+		end)
+
+		it("cannot Block hits that are evaded", function()
+			setupCastOnBlock()
+			setConfig("enemyDamageType", "Melee")
+			local baseEnergy = build.calcsTab.mainOutput.EnergyPerSecond
+			build.itemsTab:CreateDisplayItemFromRaw([[
+				New Item
+				Leather Vest
+				Quality: 0
+				+1000 to Evasion Rating
+			]])
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Cast on Block, Spark"), 2)
+			local evadeChance = build.calcsTab.mainOutput.MeleeEvadeChance
+			assert.is_true(evadeChance > 0)
+			assertNear(baseEnergy * (1 - evadeChance / 100), build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
 		it("is unaffected by Monster Power", function()
