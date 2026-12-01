@@ -838,6 +838,11 @@ local function isSpell(skill)
 	return skill.skillTypes[SkillType.Spell]
 end
 
+---@param skill ActiveSkill
+local function isProjectileAttack(skill)
+	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
+end
+
 local elementalExpressionAttributes = {
 	["Fiery Explosion"] = "Str",
 	["Icy Wave"] = "Int",
@@ -866,6 +871,8 @@ local configTable = {
 	["ElementalStormPlayer"] = { comparer = elementalCritComparer, sourceCond = isSpell, triggerOverlapsDuration = true },
 	-- Martial Artist
 	["HollowResonancePlayer"] = { comparer = critComparer },
+	-- Assumes the Buff is active
+	["RainOfBladesTriggeredPlayer"] = { sourceCond = isProjectileAttack },
 }
 
 ---@param env Env
