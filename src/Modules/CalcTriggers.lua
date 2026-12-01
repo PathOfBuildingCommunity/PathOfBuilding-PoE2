@@ -9,6 +9,7 @@ local calcs = require("Modules.CalcBase")
 
 local ipairs = ipairs
 local t_insert = table.insert
+local t_remove = table.remove
 local m_min = math.min
 local m_max = math.max
 local m_floor = math.floor
@@ -175,27 +176,44 @@ local function calcHitEnergy(env, cachedData, metaData, config, maxAward)
 	return m_min(metaData[config.energyStat] * getMonsterPower(env) * damage / output.EnemyAilmentThreshold, maxAward or m_huge), rate
 end
 
--- Hits after a Freeze ends until Freeze buildup reaches 100% again. Freezing multiplies the target's
--- Freeze threshold, which then returns to normal over time
+-- Sustained Freezes per second from evenly spaced hits. A Frozen target gains no buildup. Each Freeze resets
+-- buildup and adds a penalty that lasts its full duration, dividing buildup by 1 + the sum of active penalties
 ---@param hitRate number
 ---@param buildup number Freeze buildup per hit against the unmodified threshold, in percent
 ---@param frozenTime number
----@return integer
-local function calcHitsToFreeze(hitRate, buildup, frozenTime)
-	local mult = data.gameConstants.FreezeThresholdModifier / 100
-	local decayTime = data.gameConstants.FreezeModifierDuration
-	local decayRate = (mult - 1) / decayTime
-	local hits, total, time = 0, 0, frozenTime
-	while time < decayTime do
-		total = total + buildup / (mult - decayRate * time)
-		hits = hits + 1
-		if total >= 100 - 1e-9 then
-			return hits
+---@return number
+local function calcFreezeRate(hitRate, buildup, frozenTime)
+	local penalty = data.gameConstants.FreezeThresholdModifier / 100
+	local penaltyDuration = data.gameConstants.FreezeModifierDuration
+	-- We skip the first Freezes, where fewer penalties stack so that we can measure the sustained
+	-- freeze rate
+	local skippedFreezes, measuredFreezes = 32, 32
+	local expiries = {}
+	local hit, measureStart = 0, 0
+	for freeze = 1, skippedFreezes + measuredFreezes do
+		if freeze == skippedFreezes + 1 then
+			measureStart = hit
 		end
-		time = frozenTime + hits / hitRate
+		t_insert(expiries, hit / hitRate + penaltyDuration)
+		hit = hit + m_max(m_ceil(frozenTime * hitRate - 1e-9), 1)
+		local total = 0
+		while true do
+			while expiries[1] and expiries[1] * hitRate <= hit + 1e-9 do
+				t_remove(expiries, 1)
+			end
+			local perHit = buildup / (1 + penalty * #expiries)
+			local needed = m_ceil((100 - total) / perHit - 1e-9)
+			-- Hits before the next penalty expires all use the same threshold
+			local available = expiries[1] and m_ceil(expiries[1] * hitRate - hit - 1e-9) or m_huge
+			if needed <= available then
+				hit = hit + needed - 1
+				break
+			end
+			total = total + available * perHit
+			hit = hit + available
+		end
 	end
-	-- The threshold is back to normal, so the rest builds up at the full rate
-	return hits + m_ceil((100 - total) / buildup - 1e-9)
+	return measuredFreezes * hitRate / (hit - measureStart)
 end
 
 -- Energy per Elemental Ailment inflicted with hits, averaged over the Ailments the skill inflicts
@@ -220,7 +238,7 @@ local function calcAilmentEnergy(env, cachedData, metaData, config, maxAward)
 	local freezeRate, frozenTime = 0, 0
 	if (output.FreezeBuildupAvg or 0) > 0 then
 		frozenTime = data.gameConstants.FreezeDuration * (output.FreezeDurationMod or 1)
-		freezeRate = 1 / (frozenTime + calcHitsToFreeze(hitRate, output.FreezeBuildupAvg, frozenTime) / hitRate)
+		freezeRate = calcFreezeRate(hitRate, output.FreezeBuildupAvg, frozenTime)
 	end
 	local rate = shockRate + igniteRate + freezeRate
 	if rate <= 0 then
@@ -243,7 +261,7 @@ local function calcAilmentEnergy(env, cachedData, metaData, config, maxAward)
 		end
 		if freezeRate > 0 then
 			t_insert(breakdown, s_format("^8%.2f Freezes per second, %.2f base Energy each (Monster Power x %d)", freezeRate, freezeEnergy, metaData.energyPerPowerOnFreeze))
-			t_insert(breakdown, s_format("^8(frozen for %.2fs, Freeze threshold x%d after each Freeze, returning to normal over %ds)", frozenTime, data.gameConstants.FreezeThresholdModifier / 100, data.gameConstants.FreezeModifierDuration))
+			t_insert(breakdown, s_format("^8(frozen for %.2fs, each Freeze adds %d%% to the Freeze threshold for %ds, stacking)", frozenTime, data.gameConstants.FreezeThresholdModifier, data.gameConstants.FreezeModifierDuration))
 		end
 		if capped then
 			t_insert(breakdown, s_format("^8(each capped at %.2f base Energy, as no more can be stored)", maxAward))
@@ -368,11 +386,29 @@ local metaGemConfigs = {
 	["SupportMetaCastOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastCurseOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastOnDodgePlayer"] = { eventName = "dodge roll metre", energy = function(env, actor, metaData)
-		-- Roll distance scales with the square root of movement speed. Energy is gained at each whole metre,
-		-- and metres left in a roll after a trigger count towards the next one
-			local distance = m_floor(calcLib.val(env.modDB, "DodgeRollDistance", { skillCond = { DodgeRolledRecently = true } }) * m_sqrt(actor.output.MovementSpeedMod or 1) + 1e-9)
-		local rollsPerSecond = env.modDB:Override(nil, "DodgeRollsPerSecond") or env.modDB:Sum("BASE", nil, "DodgeRollsPerSecond")
-		return metaData.energyPerMetreDodgeRolling, distance * rollsPerSecond
+			-- Roll distance scales with the square root of movement speed, and roll time with the inverse square root of
+			-- movement and roll speed. Energy is gained at each whole metre, and metres left in a roll after a trigger count towards the next one
+			local cfg = { skillCond = { DodgeRolledRecently = true } }
+			local movementSpeed = actor.output.MovementSpeedMod or 1
+			local rollSpeed = calcLib.mod(env.modDB, cfg, "DodgeRollSpeed") * movementSpeed
+			if env.modDB:Flag(nil, "Condition:CannotDodgeRoll") or rollSpeed <= 0 then
+				return metaData.energyPerMetreDodgeRolling, 0
+			end
+			-- Roll distance is truncated to 0.1 metres
+			local distance = m_floor(calcLib.val(env.modDB, "DodgeRollDistance", cfg) * m_sqrt(movementSpeed) * 10 + 1e-9) / 10
+			local metres = m_floor(distance + 1e-9)
+			local actionSpeed = actor.output.ActionSpeedMod or 1
+			local rollTime = calcLib.val(env.modDB, "DodgeRollTime", cfg) / m_sqrt(rollSpeed) / actionSpeed
+			-- Assumes rolling continuously
+			local rollsPerSecond = 1 / rollTime
+			local breakdown
+			if actor.breakdown then
+				breakdown = {
+					s_format("^8(%d whole metres of a %.2fm roll, %.2f rolls per second)", metres, distance, rollsPerSecond),
+					s_format("^8(%.3fs roll time, 1s / sqrt(%.2f roll speed x movement speed) / %.2f action speed)", rollTime, rollSpeed, actionSpeed),
+				}
+			end
+			return metaData.energyPerMetreDodgeRolling, metres * rollsPerSecond, nil, breakdown
 	end },
 	["SupportMetaCastOnCharmUsePlayer"] = { eventName = "Charm Charge", energy = function(env, actor, metaData)
 		return metaData.energyPerCharmCharge, env.modDB:Sum("BASE", nil, "Multiplier:CharmChargesUsedPerSecond")
@@ -534,6 +570,9 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 			end
 		else
 			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(base Energy per %s)", baseEnergyPerEvent, config.eventName))
+			for _, line in ipairs(energyBreakdown or {}) do
+				t_insert(breakdown.EnergyPerSecond, line)
+			end
 		end
 		if energyMult ~= 1 then
 			t_insert(breakdown.EnergyPerSecond, s_format("x %.2f ^8(increased Energy gained)", energyMult))

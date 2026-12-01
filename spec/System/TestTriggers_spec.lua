@@ -113,7 +113,6 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			-- 4.6m base distance rounds down to 4m, 2 Energy each, +57% from gem level 20
 			assertNear(2 * 1.57 * 4, build.calcsTab.mainOutput.EnergyPerSecond)
 			-- 70 Energy takes 23 metres, carried over between rolls. Energy past the maximum is discarded
@@ -135,47 +134,57 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/20  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			-- +1 metre from 20% quality, 5.6m rounds down to 5m
 			assertNear(2 * 5 * 1.57, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
-		it("scales linearly with the number of dodge rolls per second", function()
+		it("rolls continuously, faster with roll speed and action speed", function()
+			build.configTab.input.customMods = "25% faster Dodge Roll\n10% increased Action Speed"
+			build.configTab:BuildModList()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
-			local baseRate = build.calcsTab.mainOutput.SkillTriggerRate
-			setConfig("dodgeRollsPerSecond", 2)
-			assert.are.equals(baseRate * 2, build.calcsTab.mainOutput.SkillTriggerRate)
+			-- A 1 second roll, divided by the square root of roll speed and by action speed
+			local rollsPerSecond = math.sqrt(1.25) * 1.1
+			assertNear(2 * 1.57 * 4 * rollsPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
+			assertNear(4 * rollsPerSecond / 23, build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
+
+		it("gains no Energy if you cannot Dodge Roll", function()
+			build.configTab.input.customMods = "Cannot Dodge Roll or Sprint"
+			build.configTab:BuildModList()
+			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(1, 2)
+			assert.are.equals("Cast on Dodge gains no Energy from dodge roll metres", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 		end)
 
 		it("does not lose a metre to floating point error", function()
 			build.configTab.input.customMods = "+0.1 metres to Dodge Roll distance\n+0.3 metres to Dodge Roll distance"
+			build.configTab:BuildModList()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			-- 4.6 + 0.1 + 0.3 sums to 4.999... in floating point
 			assertNear(2 * 5 * 1.57, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
-		it("scales distance with the square root of movement speed", function()
+		it("scales distance and roll speed with the square root of movement speed", function()
 			build.configTab.input.customMods = "44% increased Movement Speed"
+			build.configTab:BuildModList()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
-			-- 4.6m * sqrt(1.44) = 5.52m rounds down to 5m
-			assertNear(2 * 5 * 1.57, build.calcsTab.mainOutput.EnergyPerSecond)
+			-- 4.6m * sqrt(1.44) = 5.52m rounds down to 5m, at sqrt(1.44) rolls per second
+			assertNear(2 * 5 * 1.57 * 1.2, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
 		it("applies dodge roll distance as if you have Dodge Rolled Recently", function()
 			build.configTab.input.customMods = "+1 metre to Dodge Roll distance if you've Dodge Rolled Recently\n+2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently"
+			build.configTab:BuildModList()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			-- 4.6m + 1m rounds down to 5m
 			assertNear(2 * 5 * 1.57, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
@@ -184,7 +193,6 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			local output = build.calcsTab.mainOutput
 			assert.is_true(output.SkillTriggerRate > 0)
 			assert.are.equals(output.SkillTriggerRate, output.Speed)
@@ -199,7 +207,6 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1\nEnergy Retention 1/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			-- 70 Energy takes 23 metres, or 12 metres after a refund of 35
 			local metres = 0.65 * math.ceil(70 / energyPerMetre) + 0.35 * math.ceil(35 / energyPerMetre)
 			assertNear(4 / metres, build.calcsTab.mainOutput.SkillTriggerRate)
@@ -209,7 +216,6 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nComet 20/0  1\nSpark 20/0  1\nEnergy Retention 1/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			-- Comet refunds 150 and Spark refunds 35 of the 370 maximum Energy
 			local metres = 0
 			for _, outcome in ipairs({ { 0, 0.65 * 0.65 }, { 35, 0.65 * 0.35 }, { 150, 0.35 * 0.65 }, { 185, 0.35 * 0.35 } }) do
@@ -226,24 +232,23 @@ describe("TestTriggers", function()
 			assert.are.equals(SkillType.Triggers, mods[1][1].skillType)
 
 			build.configTab.input.customMods = "25% chance for Trigger skills to refund half of Energy Spent"
+			build.configTab:BuildModList()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			local metres = 0.75 * math.ceil(70 / energyPerMetre) + 0.25 * math.ceil(35 / energyPerMetre)
 			assertNear(4 / metres, build.calcsTab.mainOutput.SkillTriggerRate)
 
-			build.configTab.input.customMods = "Trigger skills refund half of Energy spent"
-			setConfig("dodgeRollsPerSecond", 1)
+			setConfig("customMods", "Trigger skills refund half of Energy spent")
 			assertNear(4 / math.ceil(35 / energyPerMetre), build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
 		it("caps the refund chance at 100%", function()
 			build.configTab.input.customMods = "Trigger skills refund half of Energy spent"
+			build.configTab:BuildModList()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1\nEnergy Retention 1/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			setConfig("dodgeRollsPerSecond", 1)
 			assertNear(4 / math.ceil(35 / energyPerMetre), build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 	end)
@@ -516,34 +521,52 @@ describe("TestTriggers", function()
 			assertNear(baseEnergy, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
-		it("gains 10 Energy per Monster Power on each Freeze, with the Freeze threshold recovering after each Freeze", function()
+		it("gains 10 Energy per Monster Power on each Freeze, with stacking Freeze threshold penalties", function()
+			build.configTab.input.customMods = "300% increased Freeze Buildup"
+			build.configTab:BuildModList()
 			setupCastOnElementalAilment("Frostbolt")
 			setConfig("enemyLevel", 1)
 			local sourceOutput, hitRate = sourceData()
 			local buildup = sourceOutput.FreezeBuildupAvg
 			local frozenTime = 4 * sourceOutput.FreezeDurationMod
-			-- Simulate each hit after the Freeze ends against the multiplied threshold
-			local hits, total = 0, 0
-			while total < 100 do
-				local time = frozenTime + hits / hitRate
-				total = total + buildup / (1 + 4 * math.max(0, 1 - time / 14))
-				hits = hits + 1
+			-- Simulate each hit. Frozen enemies gain no buildup, and each Freeze adds +500% to the threshold for 14 seconds
+			local freezes, penalties, total, frozenUntil = { 0 }, { 14 }, 0, frozenTime
+			local hit = 0
+			while #freezes < 65 do
+				hit = hit + 1
+				local time = hit / hitRate
+				if time >= frozenUntil - 1e-9 then
+					local active = 0
+					for _, expiry in ipairs(penalties) do
+						if expiry > time + 1e-9 then
+							active = active + 1
+						end
+					end
+					total = total + buildup / (1 + 5 * active)
+					if total >= 100 - 1e-9 then
+						total = 0
+						frozenUntil = time + frozenTime
+						table.insert(freezes, hit)
+						table.insert(penalties, time + 14)
+					end
+				end
 			end
-			assert.is_true(hits > 1)
-			local freezesPerSecond = build.calcsTab.mainOutput.EnergyPerSecond / roundEnergy(200)
-			local calculatedHits = (1 / freezesPerSecond - frozenTime) * hitRate
-			assertNear(hits, calculatedHits)
+			local freezesPerSecond = 32 * hitRate / (freezes[65] - freezes[33])
+			-- Freezes come often enough for penalties to stack
+			assert.is_true(1 / freezesPerSecond < 14)
+			assertNear(roundEnergy(200) * freezesPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
-		it("needs no extra Freeze buildup once Freeze outlasts the threshold recovery", function()
+		it("needs no extra Freeze buildup once Freeze outlasts the threshold penalty", function()
 			setupCastOnElementalAilment("Frostbolt")
 			build.configTab.input.customMods = "300% increased Freeze Duration"
 			setConfig("enemyLevel", 1)
 			local sourceOutput, hitRate = sourceData()
 			local frozenTime = 4 * sourceOutput.FreezeDurationMod
 			assert.is_true(frozenTime >= 14)
-			local freezesPerSecond = 1 / (frozenTime + math.ceil(100 / sourceOutput.FreezeBuildupAvg) / hitRate)
-			assertNear(roundEnergy(200) * freezesPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
+			-- The first hit after the Freeze ends starts building up again
+			local hits = math.ceil(frozenTime * hitRate - 1e-9) + math.ceil(100 / sourceOutput.FreezeBuildupAvg - 1e-9) - 1
+			assertNear(roundEnergy(200) * hitRate / hits, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
 		it("combines every Elemental Ailment the source inflicts", function()
