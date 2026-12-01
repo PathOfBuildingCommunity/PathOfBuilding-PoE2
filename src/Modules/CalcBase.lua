@@ -198,6 +198,7 @@ return calcs
 ---@field mode_effective boolean
 ---@field allocNodes table<number, Node>
 ---@field useAltGemQualityStats boolean?
+---@field weaponSet integer The weapon set being calculated
 ---@field requirementsTableItems table[]
 ---@field requirementsTableGems table[]
 ---@field requirementsTable table[]

@@ -945,4 +945,34 @@ describe("TestTriggers", function()
 			assertNear(energy * hitRate * output.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 	end)
+
+	describe("Weapon sets", function()
+		-- Spark as the only Critical Hit source, used in the given weapon sets
+		local function setupSets(sparkSet1, sparkSet2)
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nComet 20/0  1")
+			runCallback("OnFrame")
+			local sparkGroup = build.skillsTab.socketGroupList[groupIndex("Spark")]
+			sparkGroup.set1, sparkGroup.set2 = sparkSet1, sparkSet2
+			local metaGroup = build.skillsTab.socketGroupList[groupIndex("Cast on Critical, Comet")]
+			metaGroup.set1, metaGroup.set2 = true, false
+			selectSkill(groupIndex("Cast on Critical, Comet"), 2)
+		end
+
+		it("uses sources from the meta gem's weapon set", function()
+			setupSets(true, false)
+			assert.are.equals("Cast on Critical's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("uses sources available in both weapon sets", function()
+			setupSets(true, true)
+			assert.are.equals("Cast on Critical's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("ignores sources only used in the other weapon set", function()
+			setupSets(false, true)
+			assert.are.equals("No Cast on Critical Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+	end)
 end)

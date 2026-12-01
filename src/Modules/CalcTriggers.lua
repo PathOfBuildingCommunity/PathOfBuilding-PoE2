@@ -251,7 +251,7 @@ local function calcAilmentEnergy(env, cachedData, metaData, config, maxAward)
 	end
 	return (shockRate * shockEnergy + igniteRate * igniteEnergy + freezeRate * freezeEnergy) / rate, rate, breakdown
 end
--- Only hits made by the player themselves can trigger things
+-- Only hits made by the player themselves, with the weapon set the triggered skill is used in, can trigger things
 ---@param env Env
 ---@param skill ActiveSkill
 ---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
@@ -259,7 +259,9 @@ end
 local function isHitSource(env, skill, sourceCond, allowFakeHit)
 	local flags = getSkillFlags(env, skill)
 	local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
-	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and not isTriggered(skill) and usedByPlayer and not flags.disable and (not sourceCond or sourceCond(skill))
+	local weaponSet = skill.socketGroup and skill.socketGroup.usingSkillSet
+	local inWeaponSet = not weaponSet or weaponSet == env.weaponSet
+	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and not isTriggered(skill) and usedByPlayer and inWeaponSet and not flags.disable and (not sourceCond or sourceCond(skill))
 end
 
 -- Source skill calculations, shared by one calculator override's passes
