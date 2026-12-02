@@ -27,6 +27,21 @@ describe("TestItemParse", function()
 		assert.are.equals(5, item.grantedSkills[1].level)
 	end)
 
+	it("parses per-pierce projectile mods worded with 'they have Pierced'", function()
+		local lines = {
+			{ "Projectiles deal 50% increased Damage with Hits for each time they have Pierced", "Damage" },
+			{ "Projectiles have 50% increased Critical Hit chance for each time they have Pierced", "CritChance" },
+		}
+		for _, entry in ipairs(lines) do
+			local mods, extra = modLib.parseMod(entry[1])
+			assert.is_nil(extra)
+			assert.are.equals(1, #mods)
+			assert.are.equals(entry[2], mods[1].name)
+			assert.are.equals(50, mods[1].value)
+			assert.are.same({ type = "PerStat", stat = "PiercedCount" }, mods[1][1])
+		end
+	end)
+
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
 	--	assert.are.equals(25, item.armourData.Armour)
