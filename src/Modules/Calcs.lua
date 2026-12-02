@@ -324,7 +324,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
-			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered)
+			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]

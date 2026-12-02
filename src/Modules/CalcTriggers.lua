@@ -967,6 +967,13 @@ local configTable = {
 	["TriggeredCraterPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 }
 
+-- Results of these skills depend on other skills, so they can't be cached by their own mods
+---@param skill ActiveSkill
+---@return boolean
+function calcs.hasTriggerConfig(skill)
+	return configTable[skill.activeEffect.grantedEffect.id] ~= nil
+end
+
 ---@param env Env
 ---@param actor Actor?
 function calcs.triggers(env, actor)

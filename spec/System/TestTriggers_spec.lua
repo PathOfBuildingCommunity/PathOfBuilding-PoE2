@@ -450,6 +450,13 @@ describe("TestTriggers", function()
 			assertNear(baseRate * 2, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
+		it("is triggered when defence estimations are skipped", function()
+			setupCastOnBlock()
+			local output = build.calcsTab:GetMiscCalculator()(nil, false, { skipEHP = true })
+			assert.is_true(output.SkillTriggerRate > 0)
+			assertNear(build.calcsTab.mainOutput.SkillTriggerRate, output.SkillTriggerRate)
+		end)
+
 		it("falls back to self-cast when the enemy attack time is 0", function()
 			setupCastOnBlock()
 			setConfig("enemySpeed", 0)
