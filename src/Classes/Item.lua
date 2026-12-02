@@ -468,6 +468,21 @@ end
 ---@field rarity ItemRarity Defaults to unique, if not given in item string or constructor.
 
 local getRangedModList
+local function getAffixLimitChange(line)
+	local change, affixType = line:match("([+-]%d+) (%a+) modifiers? allowed")
+	if affixType == "prefix" or affixType == "suffix" then
+		return affixType, tonumber(change)
+	end
+end
+
+local function addAffixLimitChange(self, line)
+	local affixType, change = getAffixLimitChange(line)
+	local list = affixType == "prefix" and self.prefixes or affixType == "suffix" and self.suffixes
+	if list then
+		list.limit = (list.limit or 0) + change
+	end
+end
+
 -- Parse raw item data and extract item name, base type, quality, and modifiers
 function ItemClass:ParseRaw(raw, rarity, highQuality)
 	self.raw = raw
@@ -481,6 +496,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	self.runicItem = nil
 	self.quality = nil
 	self.canBeAnointed = nil
+	self.fractured = nil
 	self.rawLines = { }
 	-- Find non-blank lines and trim whitespace
 	for line in raw:gmatch("%s*([^\n]*%S)") do
@@ -666,6 +682,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	local flaskBuffLines
 	local charmBuffLines
 	local deferJewelRadiusIndexAssignment
+	local hasSerializedCraftedAffixes
 	local gameModeStage = "FINDIMPLICIT"
 	local foundExplicit, foundImplicit
 	local linePrefix = ""
@@ -908,6 +925,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 				elseif specName == "Implicit" then
 					self.implicit = true
 				elseif specName == "Prefix" or specName == "Suffix" then
+					hasSerializedCraftedAffixes = true
 					local affixes = specName == "Prefix" and self.prefixes or self.suffixes
 					local fractured = specVal:match("^{fractured}") and true
 					specVal = specVal:gsub("^{fractured}", "")
@@ -1260,10 +1278,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					"([%a%s]*) modifier magnitudes are doubled" }
 				if lineLower == "implicit modifiers cannot be changed" then
 					self.implicitsCannotBeChanged = true
-				elseif lineLower:match(" prefix modifiers? allowed") then
-					self.prefixes.limit = (self.prefixes.limit or 0) + (tonumber(lineLower:match("%+(%d+) prefix modifiers? allowed")) or 0) - (tonumber(lineLower:match("%-(%d+) prefix modifiers? allowed")) or 0)
-				elseif lineLower:match(" suffix modifiers? allowed") then
-					self.suffixes.limit = (self.suffixes.limit or 0) + (tonumber(lineLower:match("%+(%d+) suffix modifiers? allowed")) or 0) - (tonumber(lineLower:match("%-(%d+) suffix modifiers? allowed")) or 0)
 				elseif lineLower == "this item can be anointed by cassia" or lineLower == "raven-touched" then
 					self.canBeAnointed = true
 				elseif (lineLower == "can have 1 additional instilled modifier" or lineLower == "can have an additional instilled modifier") then
@@ -1275,6 +1289,9 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					self.canHaveTwoEnchants = true
 					self.canHaveThreeEnchants = true
 					self.canHaveFourEnchants = true
+				end
+				if not modLine.rune then
+					addAffixLimitChange(self, lineLower)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
@@ -1748,6 +1765,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		self.requirements.level = self.requirements.level or self.requirements.naturalLevel
 		self.requirements.level = m_max(self.requirements.level, self.requirements.naturalLevel, self.requirements.runeLevel)
 	end
+	-- Count rune capacity after named and inferred runes have been resolved.
+	for _, modLine in ipairs(self.runeModLines) do
+		if not modLine.disabled and not modLine.bonded and self:CheckModLineVariant(modLine) then
+			addAffixLimitChange(self, modLine.line:lower())
+		end
+	end
+	local trimmedAffixes, needsRecraft
 	self.affixLimit = 0
 	if self.crafted then
 		if not self.affixes then
@@ -1772,7 +1796,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		end
 		if self.crafted then
 			for _, list in ipairs({self.prefixes,self.suffixes}) do
-				for i = 1, (list.limit or (self.affixLimit / 2)) do
+				local limit = list.limit or (self.affixLimit / 2)
+				for i = #list, limit + 1, -1 do
+					needsRecraft = needsRecraft or list[i].modId ~= "None"
+					list[i] = nil
+					trimmedAffixes = true
+				end
+				for i = 1, limit do
 					if not list[i] then
 						list[i] = { modId = "None" }
 					elseif list[i].modId ~= "None" and not self.affixes[list[i].modId] then
@@ -1816,12 +1846,20 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			self:NormaliseQuality()
 		end
 	end
+	-- Advanced copies can infer more affixes than the controls support. Keep their imported lines.
+	if hasSerializedCraftedAffixes and needsRecraft then
+		-- Craft reparses the rebuilt item. Each retry has fewer selected affixes.
+		return self:Craft()
+	end
 	self:BuildModList()
 	if deferJewelRadiusIndexAssignment then
 		self.jewelRadiusIndex = self.jewelData.radiusIndex
 	end
 	if self.jewelData and self.jewelData.timeLostJewelRadiusOverride then
 		self.jewelRadiusIndex = self.jewelData.timeLostJewelRadiusOverride
+	end
+	if hasSerializedCraftedAffixes and trimmedAffixes then
+		self.raw = self:BuildRaw()
 	end
 end
 
@@ -2255,11 +2293,13 @@ end
 
 -- Rebuild explicit modifiers using the item's affixes
 function ItemClass:Craft()
-	-- Save off any custom mods so they can be re-added at the end
 	local savedMods = {}
+	local disabledCapacityLines = { }
 	for _, mod in ipairs(self.explicitModLines) do
 		if mod.custom then
 			t_insert(savedMods, mod)
+		elseif mod.disabled and getAffixLimitChange(mod.line:lower()) then
+			disabledCapacityLines[mod.line] = true
 		end
 	end
 
@@ -2309,6 +2349,9 @@ function ItemClass:Craft()
 		end
 	end
 
+	for _, mod in ipairs(self.explicitModLines) do
+		mod.disabled = disabledCapacityLines[mod.line]
+	end
 	-- Restore the custom mods
 	for _, mod in ipairs(savedMods) do
 		t_insert(self.explicitModLines, mod)
