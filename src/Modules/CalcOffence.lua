@@ -5653,7 +5653,7 @@ function calcs.offence(env, actor, activeSkill)
 				-- on the target, including stacks from other hits in the last 8 seconds
 				local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
 				local averageFlammability = hitElementalAilmentChance * (1 - output.CritChance / 100) + critElementalAilmentChance * output.CritChance / 100
-				local otherFlammability = averageFlammability * hitRate * data.gameConstants.BaseFlammabilityDuration
+				local otherFlammability = averageFlammability * m_max(hitRate * data.gameConstants.BaseFlammabilityDuration - 1, 0)
 				hitElementalAilmentChance = hitElementalAilmentChance + otherFlammability
 				critElementalAilmentChance = critElementalAilmentChance + otherFlammability
 			end

@@ -59,8 +59,9 @@ describe("TestAilments", function()
 		local fasterOutput = build.calcsTab.mainOutput
 		assert.are.equals(2, (fasterOutput.HitSpeed or fasterOutput.Speed) / (output.HitSpeed or output.Speed))
 
-		-- chance = magnitude * (1 + hits per second * 8), with the same magnitude per hit
-		local magnitude = chance / (1 + hitRate * 8)
-		assert.True(math.abs(magnitude * (1 + 2 * hitRate * 8) - fasterOutput.IgniteChanceOnHit) < 1e-9)
+		-- chance = magnitude * hits in the last 8 seconds, including this one
+		assert.True(hitRate * 8 >= 1)
+		local magnitude = chance / (hitRate * 8)
+		assert.True(math.abs(magnitude * 2 * hitRate * 8 - fasterOutput.IgniteChanceOnHit) < 1e-9)
 	end)
 end)
