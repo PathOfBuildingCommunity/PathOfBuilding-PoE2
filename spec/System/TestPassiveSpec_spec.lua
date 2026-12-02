@@ -674,4 +674,31 @@ Item Level: 80
 		assert.are.equals(1, spec.nodes[35660].allocMode)
 		assert.are.equals(1, spec.nodes[18548].allocMode)
 	end)
+
+	it("switching an attribute node's attribute leaves the tree every spec shares as it was", function()
+		local spec = build.spec
+		local attributeId
+		for nodeId, treeNode in pairs(spec.tree.nodes) do
+			if treeNode.isAttribute and spec.nodes[nodeId] and (not attributeId or nodeId < attributeId) then
+				attributeId = nodeId
+			end
+		end
+		local modList = rawget(spec.tree.nodes[attributeId], "modList")
+		local function fields(object)
+			local list = { }
+			for key, value in next, object do
+				table.insert(list, tostring(key) .. "=" .. tostring(value))
+			end
+			table.sort(list)
+			return table.concat(list, " ")
+		end
+		local before = fields(modList)
+		for i = 1, 6 do
+			spec:SwitchAttributeNode(attributeId, (i % 3) + 1)
+		end
+		spec:SwitchAttributeNode(attributeId, 3)
+		assert.are.equals(before, fields(modList))
+		assert.are.equals("Intelligence", spec.hashOverrides[attributeId].dn)
+		assert.are.same({ "+5 to Intelligence" }, spec.hashOverrides[attributeId].sd)
+	end)
 end)

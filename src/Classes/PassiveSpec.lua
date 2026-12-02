@@ -2750,7 +2750,9 @@ end
 
 function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
 	if self.tree.nodes[nodeId] then --Make sure node exists on current tree
-		local newNode = copyTableSafe(self.tree.nodes[nodeId], false, true)
+		-- A shallow copy: ReplaceNode and ProcessStats give it its own stats and mods. A deep copy would copy the
+		-- tree node's ModList, whose class proxies write back into the shared tree node, which then grows with every copy.
+		local newNode = copyTableSafe(self.tree.nodes[nodeId], true, true)
 		if not newNode.isAttribute then return end -- safety check
 		
 		local option = newNode.options[attributeIndex]
