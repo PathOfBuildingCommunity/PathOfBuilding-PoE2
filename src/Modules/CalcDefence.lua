@@ -1037,10 +1037,11 @@ function calcs.defence(env, actor)
 		output.BlockChanceOverCap = m_max(0, totalBlockChance - output.BlockChanceMax)
 	end
 	output.ProjectileBlockChance = m_min(output.BlockChance + modDB:Sum("BASE", nil, "ProjectileBlockChance") * calcLib.mod(modDB, nil, "BlockChance"), output.BlockChanceMax)
+	local spellBlockMaxBonus = modDB:Sum("BASE", nil, "SpellBlockChanceMax")
 	if modDB:Flag(nil, "SpellBlockChanceMaxIsBlockChanceMax") then
 		output.SpellBlockChanceMax = output.BlockChanceMax
 	else
-		output.SpellBlockChanceMax = m_min(modDB:Override(nil, "BlockChanceMax") or (modDB:Sum("BASE", nil, "BaseSpellBlockChanceMax") + modDB:Sum("BASE", nil, "SpellBlockChanceMax")), data.misc.BlockChanceCap)
+		output.SpellBlockChanceMax = m_min(modDB:Override(nil, "BlockChanceMax") or (modDB:Sum("BASE", nil, "BaseSpellBlockChanceMax") + spellBlockMaxBonus), data.misc.BlockChanceCap)
 	end
 	if modDB:Flag(nil, "MaxSpellBlockIfNotBlockedRecently") then
 		output.SpellBlockChance = output.SpellBlockChanceMax
@@ -1051,12 +1052,18 @@ function calcs.defence(env, actor)
 		output.SpellBlockChanceOverCap = output.BlockChanceOverCap
 	else
 		local inc = modDB:Sum("INC", nil, "BlockChance")
+		local baseSpellBlockChance = modDB:Sum("BASE", nil, "SpellBlockChance")
 		local more = modDB:More(nil, "BlockChance")
-		local totalSpellBlockChance = round(modDB:Sum("BASE", nil, "SpellBlockChance") * (1 + inc/100) * more)
+		local totalSpellBlockChance = round(baseSpellBlockChance * (1 + inc/100) * more)
 		output.SpellBlockChance = m_min(totalSpellBlockChance, output.SpellBlockChanceMax)
 		output.SpellBlockChanceOverCap = m_max(0, totalSpellBlockChance - output.SpellBlockChanceMax)
 		local spellProjectileBlockChance = m_min(output.SpellBlockChance + modDB:Sum("BASE", nil, "ProjectileSpellBlockChance") * calcLib.mod(modDB, nil, "SpellBlockChance"), output.SpellBlockChanceMax)
 		output.SpellProjectileBlockChance = m_max(spellProjectileBlockChance, output.ProjectileBlockChance, 0)
+		if baseSpellBlockChance == 0 and spellBlockMaxBonus == 0 then
+			output.SpellBlockChance = output.BlockChance
+			output.SpellBlockChanceMax = output.BlockChanceMax
+			output.SpellBlockChanceOverCap = output.BlockChanceOverCap
+		end
 	end
 	if breakdown then
 		breakdown.BlockChance = {

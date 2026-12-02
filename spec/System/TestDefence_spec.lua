@@ -717,7 +717,7 @@ describe("TestDefence", function()
 		assert.are.equals(0, floor(poolsRemaining.OverkillDamage))
 	end)
 	
-	it("uses block chance against projectile spells", function()
+	it("uses ordinary block chance against blockable spell hits", function()
 		build.configTab.input.enemyIsBoss = "None"
 		build.configTab.input.enemyDamageType = "SpellProjectile"
 		build.configTab.input.customMods = [[
@@ -730,13 +730,38 @@ describe("TestDefence", function()
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveProjectileBlockChance)
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellProjectileBlockChance)
 		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		build.configTab.input.enemyDamageType = "Spell"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
+		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
 
 		build.configTab.input.enemyDamageType = "Average"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(15, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
-		assert.are.equals(85, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
+		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+	end)
+
+	it("uses the ordinary block cap and respects unblockable spell hits", function()
+		build.configTab.input.enemyDamageType = "Spell"
+		build.configTab.input.customMods = "+70% to Block chance\n+10% to maximum Block chance"
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equals(60, output.EffectiveSpellBlockChance)
+		assert.are.equals(60, output.SpellBlockChanceMax)
+		assert.are.equals(10, output.SpellBlockChanceOverCap)
+		assert.are.equals(40, output.ConfiguredDamageChance)
+
+		build.configTab.enemyModList:NewMod("CannotBeBlocked", "FLAG", true, "Test")
+		build.calcsTab:BuildOutput()
+
+		output = build.calcsTab.calcsOutput
+		assert.are.equals(0, output.EffectiveSpellBlockChance)
+		assert.are.equals(100, output.ConfiguredDamageChance)
 	end)
 
 	it("limits EHP speedup when hit damage is delayed", function()
@@ -773,7 +798,7 @@ describe("TestDefence", function()
 		newBuild()
 
 		assertClose(base.TotalEHP, 17582.417582418)
-		assertClose(block.TotalEHP, 19008.019008019)
+		assertClose(block.TotalEHP, 19536.01953602)
 		assertClose(block.EffectiveBlockChance, 10)
 		assert.is_true(block.TotalEHP > base.TotalEHP)
 	end)
