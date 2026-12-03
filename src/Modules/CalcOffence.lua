@@ -4537,7 +4537,7 @@ function calcs.offence(env, actor, activeSkill)
 						return leech and leech or 0
 					end
 
-					if skillFlags.mine or skillFlags.trap or skillFlags.totem then
+					if skillFlags.totem and not noLifeLeech then
 						output["LifeLeechFrom" .. damageType] = skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
 					else
 						output["LifeLeechFrom" .. damageType] = noLifeLeech and 0 or getBaseLeechPercent("Life", damageType)
@@ -4700,7 +4700,7 @@ function calcs.offence(env, actor, activeSkill)
 		-- Leech Part 3 end
 
 		-- Calculate gain on hit
-		if skillFlags.mine or skillFlags.trap or skillFlags.totem then
+		if skillFlags.totem then
 			output.LifeOnHit = 0
 			output.EnergyShieldOnHit = 0
 			output.ManaOnHit = 0
@@ -4714,7 +4714,7 @@ function calcs.offence(env, actor, activeSkill)
 		output.ManaOnHitRate = output.ManaOnHit * hitRate
 
 		-- Calculate gain on kill
-		if skillFlags.mine or skillFlags.trap or skillFlags.totem then
+		if skillFlags.totem then
 			output.LifeOnKill = 0
 			output.EnergyShieldOnKill = 0
 			output.ManaOnKill = 0
