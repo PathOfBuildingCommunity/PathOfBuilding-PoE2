@@ -6409,6 +6409,35 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	-- Mirror of Refraction: Spell Projectiles shatter Mirrors, and each shattered Mirror copies the
+	-- Projectile in a nova. Mirrors appear once per cooldown, so the copies add a fixed hit rate.
+	local mirrorCopiesHit = skillModList:Sum("BASE", nil, "MirrorOfRefractionCopiesHit")
+	if mirrorCopiesHit > 0 and skillFlags.spell and skillFlags.projectile and skillFlags.hit and (output.AverageDamage or 0) > 0 then
+		for _, mirrorSkill in ipairs(actor.activeSkillList or { }) do
+			if mirrorSkill.activeEffect.grantedEffect.id == "MirrorOfRefractionPlayer" and not (mirrorSkill.skillFlags and mirrorSkill.skillFlags.disable) then
+				local mirrorCooldown = calcSkillCooldown(mirrorSkill.skillModList, mirrorSkill.skillCfg, mirrorSkill.skillData)
+				local mirrorCopies = m_floor(mirrorSkill.skillModList:Sum("BASE", mirrorSkill.skillCfg, "ProjectileCount") * mirrorSkill.skillModList:More(mirrorSkill.skillCfg, "ProjectileCount"))
+				if mirrorCooldown > 0 and mirrorCopies > 0 then
+					local copiesHit = m_min(mirrorCopiesHit, mirrorCopies)
+					output.MirrorOfRefractionCooldown = mirrorCooldown
+					output.MirrorOfRefractionCopies = mirrorCopies
+					output.MirrorOfRefractionHitRate = copiesHit / mirrorCooldown
+					output.MirrorOfRefractionDPS = output.AverageDamage * output.MirrorOfRefractionHitRate
+					output.CombinedDPS = output.CombinedDPS + output.MirrorOfRefractionDPS
+					if breakdown then
+						breakdown.MirrorOfRefractionDPS = {
+							s_format("%.1f ^8(average hit)", output.AverageDamage),
+							s_format("x %.2f ^8(copied projectiles hitting per Mirror, of %d)", copiesHit, mirrorCopies),
+							s_format("/ %.3fs ^8(Mirror of Refraction cooldown)", mirrorCooldown),
+							s_format("= %.1f", output.MirrorOfRefractionDPS),
+						}
+					end
+				end
+				break
+			end
+		end
+	end
+
 	local bestCull = 1
 	if activeSkill.mirage and activeSkill.mirage.output and activeSkill.mirage.output.TotalDPS then
 		local mirageCount = activeSkill.mirage.count or 1
