@@ -625,6 +625,26 @@ describe("TestSkills", function()
 		assert.are.equals(0, build.calcsTab.mainOutput.ManaCost)
 	end)
 
+	it("Gem Studded applies every most numerous support colour", function()
+		build.configTab.input.customMods = "Skills Cost Life instead of Mana\nBlue: Skills have 30% less cost"
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Ball Lightning 1/0  1\n")
+		runCallback("OnFrame")
+		local conditions = build.calcsTab.mainEnv.modDB.conditions
+		assert.is_not_true(conditions.MostNumerousRedSocketedSupports)
+		assert.is_not_true(conditions.MostNumerousGreenSocketedSupports)
+		assert.is_not_true(conditions.MostNumerousBlueSocketedSupports)
+		assert.are.equals(9, build.calcsTab.mainOutput.LifeCost)
+
+		build.skillsTab:PasteSocketGroup("Fireball 1/0  1\nAftershock I 1/0  1\nControlled Destruction 1/0  1\n")
+		runCallback("OnFrame")
+		conditions = build.calcsTab.mainEnv.modDB.conditions
+		assert.is_true(conditions.MostNumerousRedSocketedSupports)
+		assert.is_not_true(conditions.MostNumerousGreenSocketedSupports)
+		assert.is_true(conditions.MostNumerousBlueSocketedSupports)
+		assert.are.equals(7, build.calcsTab.mainOutput.LifeCost)
+	end)
+
 	it("Test socket group pasting with corruption levels and count", function()
 		build.skillsTab:PasteSocketGroup("Wave of Frost 20/0  3 C+1\n Culmination I 1/0  1")
 		assert.are.equals(3, build.skillsTab.socketGroupList[1].gemList[1].count)

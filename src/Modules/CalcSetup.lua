@@ -2592,12 +2592,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 	end
 
 	-- Gem Studded, Gemling notable support
-	if (slotSupportGemSocketsCount.R >= slotSupportGemSocketsCount.G) and (slotSupportGemSocketsCount.R >= slotSupportGemSocketsCount.B) then
-		env.modDB.conditions["MostNumerousRedSocketedSupports"] = true;
-	elseif (slotSupportGemSocketsCount.G >= slotSupportGemSocketsCount.R) and (slotSupportGemSocketsCount.G >= slotSupportGemSocketsCount.B) then
-		env.modDB.conditions["MostNumerousGreenSocketedSupports"] = true;
-	elseif (slotSupportGemSocketsCount.B >= slotSupportGemSocketsCount.R) and (slotSupportGemSocketsCount.B >= slotSupportGemSocketsCount.G) then
-		env.modDB.conditions["MostNumerousBlueSocketedSupports"] = true;
+	local mostNumerousSupportCount = m_max(slotSupportGemSocketsCount.R, slotSupportGemSocketsCount.G, slotSupportGemSocketsCount.B)
+	if mostNumerousSupportCount > 0 then
+		env.modDB.conditions["MostNumerousRedSocketedSupports"] = slotSupportGemSocketsCount.R == mostNumerousSupportCount
+		env.modDB.conditions["MostNumerousGreenSocketedSupports"] = slotSupportGemSocketsCount.G == mostNumerousSupportCount
+		env.modDB.conditions["MostNumerousBlueSocketedSupports"] = slotSupportGemSocketsCount.B == mostNumerousSupportCount
 	end
 
 	return env, cachedPlayerDB, cachedEnemyDB, cachedMinionDB
