@@ -122,6 +122,63 @@ describe("TestSkills", function()
 		assert.are.equals(3, build.calcsTab.mainOutput.WardPerSecondCost)
 	end)
 
+	it("models Fusillade skills accumulating projectiles over several casts", function()
+		local tick = data.misc.ServerTickTime
+		build.skillsTab:PasteSocketGroup("Ember Fusillade 20/0  1")
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(2.5, output.Speed)
+		-- 10 casts reach the 10 Ember maximum, then the Fusillade fires 1.3s + 9 x 0.1s after the last cast
+		assert.are.equals(10, output.EmberFusilladeCasts)
+		assert.are.equals(10, output.EmberFusilladeEmbers)
+		assert.are.equals(22.5, output.EmberFusilladeAvgMoreMult)
+		assert.are.near(10 / (9 * 0.4 + math.ceil(2.2 / tick) * tick), output.HitSpeed, 1e-9)
+
+		build.configTab.input.emberFusilladeCasts = 1
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		output = build.calcsTab.mainOutput
+		assert.are.equals(1, output.EmberFusilladeEmbers)
+		assert.are.equals(0, output.EmberFusilladeAvgMoreMult)
+		assert.are.near(1 / (math.ceil(1.3 / tick) * tick), output.HitSpeed, 1e-9)
+
+		-- Embers fire between casts once the hover duration is shorter than the cast interval
+		build.configTab.input.emberFusilladeCasts = nil
+		build.configTab.input.customMods = "80% reduced Skill Effect Duration"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		output = build.calcsTab.mainOutput
+		assert.are.equals(1, output.EmberFusilladeCasts)
+		assert.are.near(2.5, output.HitSpeed, 1e-9)
+
+		-- Scattering Calamity fires 1.2s apart after a 0.7s hover, so recasting once the first one fires beats waiting for the rest
+		newBuild()
+		build.skillsTab:PasteSocketGroup("His Scattering Calamity 20/0  1")
+		build.configTab.input.customMods = "Skills fire 2 additional Projectiles"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		output = build.calcsTab.mainOutput
+		assert.are.equals(1, output.EmberFusilladeCasts)
+		assert.are.equals(1, output.EmberFusilladeEmbers)
+		assert.are.near(1 / (math.ceil(0.7 / tick) * tick), output.HitSpeed, 1e-9)
+
+		build.configTab.input.emberFusilladeCasts = 10
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		output = build.calcsTab.mainOutput
+		assert.are.equals(10, output.EmberFusilladeCasts)
+		assert.are.equals(10, output.EmberFusilladeEmbers)
+
+		-- Duration modifiers also shorten the delay between projectiles
+		build.configTab.input.emberFusilladeCasts = nil
+		build.configTab.input.customMods = "Skills fire 1 additional Projectiles\n70% reduced Skill Effect Duration"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		output = build.calcsTab.mainOutput
+		assert.are.equals(2, output.EmberFusilladeEmbers)
+		assert.are.near(2 / (math.ceil((0.21 + 0.36) / tick) * tick), output.HitSpeed, 1e-9)
+	end)
+
 	it("applies Advanced Thaumaturgy quality stats only when enabled", function()
 		local advancedThaumaturgy = build.spec.nodes[14429]
 		assert.is_not_nil(advancedThaumaturgy)

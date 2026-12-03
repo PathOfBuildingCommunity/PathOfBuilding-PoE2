@@ -6138,105 +6138,91 @@ skills["EmberFusilladePlayer"] = {
 					name = "1 Projectile"
 				},
 			},
-			preDamageFunc = function(activeSkill, output, breakdown)
+			postCritFunc = function(activeSkill, output, breakdown)
+				if (activeSkill.skillPart or 1) ~= 1 or (output.Speed or 0) <= 0 or output.ProjectileCount <= 0 then
+					return
+				end
 				local skillData = activeSkill.skillData
-				local t_insert = table.insert
-				local s_format = string.format
+				local skillModList, skillCfg = activeSkill.skillModList, activeSkill.skillCfg
+				local s_format, t_insert = string.format, table.insert
+				local m_min, m_max, m_ceil, m_floor = math.min, math.max, math.ceil, math.floor
+				local tick = data.misc.ServerTickTime
 
-				if activeSkill.skillPart == 1 then
-					-- Set base dpsMultiplier for projectile count
-					activeSkill.skillData.dpsMultiplier = output.ProjectileCount
+				-- Each cast adds projectiles to a shared pool, discarding the oldest above the maximum, and resets the hover timer of the pool.
+				-- When the timer expires, the pool fires in sequence. Casting faster than the hover duration therefore never fires anything,
+				-- so a cycle is a burst of casts followed by waiting for some of the projectiles to fire
+				local granted = activeSkill.activeEffect.grantedEffect
+				local baseHover = calcLib.buildSkillInstanceStats(activeSkill.activeEffect, granted, granted.statSets[1]).base_skill_effect_duration / 1000
+				local hover = baseHover * output.DurationMod
+				-- Scattering Calamity uses its secondary duration as the delay between projectiles
+				local delay = skillData.delayPerProjectile or skillData.durationSecondary * calcLib.mod(skillModList, skillCfg, "Duration", "SecondaryDuration")
+				local dmgPer = skillData.damagePerProjectile or 0
+				local perCast = output.ProjectileCount
+				local maxProj = skillModList:Override(skillCfg, "ProjectileCountMaximum") or perCast
+				local castInterval = 1 / output.Speed
+				-- Returns DPS relative to a single projectile hit
+				local function cycle(casts, fired)
+					local fireTime = m_ceil((hover + (fired - 1) * delay) / tick) * tick
+					local period = (casts - 1) * castInterval + m_max(castInterval, fireTime)
+					local dps = fired * (1 + dmgPer * (fired - 1) / 200) / period
+					return dps, fireTime, period
+				end
 
-					-- Calculate average damage scaling for sequential projectiles
-					-- Each projectile does more damage based on how many came before it
-					local moreDamagePerProj = skillData.damagePerProjectile or 0
-					if moreDamagePerProj ~= 0 and output.ProjectileCount > 1 then
-						-- Average multiplier: sum of (0, X, 2X, 3X, ..., (n-1)X) / n
-						-- This equals: X * (0 + 1 + 2 + ... + (n-1)) / n = X * n(n-1)/2 / n = X * (n-1)/2
-						local avgMoreMult = moreDamagePerProj * (output.ProjectileCount - 1) / 2
-						activeSkill.skillModList:NewMod("Damage", "MORE", avgMoreMult, "Skill:EmberFusilladePlayer")
-
-						-- Store the average multiplier for display
-						output.EmberFusilladeAvgMoreMult = avgMoreMult
-
-						if breakdown then
-							local breakdownSequential = {}
-							t_insert(breakdownSequential, s_format("^8Each projectile deals^7 %d%%^8 more damage per previous projectile", moreDamagePerProj))
-							t_insert(breakdownSequential, s_format("^8With^7 %d^8 projectiles, damage progression is:^7", output.ProjectileCount))
-							for i = 1, output.ProjectileCount do
-								local projMult = moreDamagePerProj * (i - 1)
-								t_insert(breakdownSequential, s_format("  ^8Projectile %d:^7 %d%%^8 more damage", i, projMult))
-							end
-							t_insert(breakdownSequential, s_format("^8Average more multiplier:^7 %.1f%%", avgMoreMult))
-							breakdown.EmberFusilladeSequentialBreakdown = breakdownSequential
-							breakdown.ProjectileCount = breakdown.ProjectileCount or {}
-							t_insert(breakdown.ProjectileCount, s_format("^8Maximum number of Ember Fusillade projectiles:^7 %d", activeSkill.skillModList:Override(activeSkill.skillCfg, "ProjectileCountMaximum")))
-						end
+				-- Projectiles only accumulate across casts if the next cast happens before the first one fires.
+				-- Recasting before all of them have fired can be better when the delay between them is longer than the hover duration
+				local canAccumulate = castInterval < m_ceil(hover / tick) * tick
+				local fixedCasts
+				if not canAccumulate then
+					fixedCasts = 1
+				elseif skillData.emberFusilladeCasts then
+					fixedCasts = m_max(m_floor(skillData.emberFusilladeCasts), 1)
+				end
+				local casts, fired, bestDps = 1, 1, 0
+				for j = 1, m_floor(m_min((fixedCasts or maxProj) * perCast, maxProj)) do
+					local c = fixedCasts or m_ceil(j / perCast)
+					local relDps = cycle(c, j)
+					if relDps > bestDps then
+						casts, fired, bestDps = c, j, relDps
 					end
 				end
-			end,
-			postCritFunc = function(activeSkill, output, breakdown)
-				local skillData = activeSkill.skillData
-				local t_insert = table.insert
-				local s_format = string.format
-
-				local baseDelayBetweenProjectiles = skillData.delayPerProjectile
-				local projectileCount = 1
-
-				if activeSkill.skillPart == 1 then
-					projectileCount = output.ProjectileCount
+				local _, fireTime, period = cycle(casts, fired)
+				local hovering = m_min(casts * perCast, maxProj)
+				local recastEarly = fired < hovering
+				local avgMore = dmgPer * (fired - 1) / 2
+				if avgMore ~= 0 then
+					skillModList:NewMod("Damage", "MORE", avgMore, "Skill:" .. granted.id)
 				end
-
-				-- Calculate effective attack rate accounting for delayed projectile firing
-				-- Projectiles orbit for base_skill_effect_duration before firing
-				-- Recasting resets the timer, so attacking too fast wastes potential damage
-				-- Formula: totalTime = (hoverDelay + delayBetweenProj * nProj) * durationMod
-				local ge = activeSkill.activeEffect.grantedEffect
-				local stats = calcLib.buildSkillInstanceStats(activeSkill.activeEffect, ge, ge.statSets[1])
-				local hoverDelay = (stats.base_skill_effect_duration) / 1000
-				local durationMod = output.DurationMod
-				local baseTimeForAllProjectiles = baseDelayBetweenProjectiles * (projectileCount - 1)
-				local effectiveDelay = (hoverDelay) * durationMod + baseTimeForAllProjectiles
-				local effectiveDelayRounded = math.ceil(effectiveDelay / data.misc.ServerTickTime) * data.misc.ServerTickTime
-				local maxEffectiveAPS = 1 / effectiveDelayRounded
-				local currentAPS = output.Speed
-
-				output.EmberFusilladeMaxEffectiveAPS = maxEffectiveAPS
+				output.EmberFusilladeAvgMoreMult = avgMore
+				output.EmberFusilladeCasts = casts
+				output.EmberFusilladeEmbers = fired
+				output.HitSpeed = fired / period
 
 				if breakdown then
-					local breakdownAPS = {}
-					t_insert(breakdownAPS, s_format("^8Base hover delay:^7 %.1fs", hoverDelay))
-					t_insert(breakdownAPS, s_format("^8Base delay between projectiles:^7 %.2fs", baseDelayBetweenProjectiles))
-					t_insert(breakdownAPS, s_format("^8Base time for^7 %d added ^8projectiles:^7 %.2fs x %d = %.1fs", (projectileCount - 1), baseDelayBetweenProjectiles, (projectileCount - 1), baseTimeForAllProjectiles))
-					t_insert(breakdownAPS, s_format("^8Duration modifier:^7 %.4f", durationMod))
-					t_insert(breakdownAPS, "")
-					t_insert(breakdownAPS, s_format("^6Lockstep"))
-					t_insert(breakdownAPS, s_format("^8Effective delay:^7 (%.1f + %.2f) x %.4f = %.4fs", hoverDelay, baseTimeForAllProjectiles, durationMod, effectiveDelay))
-					t_insert(breakdownAPS, s_format("^8Rounded up to nearest server tick^7 = %.4fs", effectiveDelayRounded))
-					t_insert(breakdownAPS, s_format("^8Max effective attack rate:^7 1 / %.4f = %.2f", effectiveDelayRounded, maxEffectiveAPS))
-					if currentAPS then
-						local currentInc = activeSkill.skillModList:Sum("INC", activeSkill.skillCfg, "Speed")
-						local neededInc = ((maxEffectiveAPS / currentAPS) * (1 + currentInc / 100) - 1) * 100
-						local additionalInc = neededInc - currentInc
-						if currentAPS > maxEffectiveAPS then
-							t_insert(breakdownAPS, s_format("^1Current attack rate (%.2f) exceeds max effective rate!", currentAPS))
-							t_insert(breakdownAPS, s_format("^1Reduce attack speed by at least^7 %d%% ^1", math.ceil(-additionalInc)))
-							t_insert(breakdownAPS, s_format("^1DPS is reduced by %.1f%%", (1 - maxEffectiveAPS / currentAPS) * 100))
-						else
-							t_insert(breakdownAPS, s_format("^2Current attack rate (%.2f) is within effective limits", currentAPS))
-							t_insert(breakdownAPS, s_format("^2You can add up to^7 %d%% ^2increased attack speed", math.floor(additionalInc)))
-						end
+					breakdown.EmberFusilladeSequentialBreakdown = {
+						s_format("%g%% ^8more damage per previous projectile fired in sequence", dmgPer),
+						s_format("x %g ^8(average previous projectiles: (%g - 1) / 2)", (fired - 1) / 2, fired),
+						s_format("= %g%%", avgMore),
+					}
+					local castsSource = "highest DPS"
+					if not canAccumulate then
+						castsSource = "cast interval exceeds the hover duration, projectiles fire between casts"
+					elseif skillData.emberFusilladeCasts then
+						castsSource = "from config"
 					end
-					breakdown.EmberFusilladeMaxEffectiveAPS = breakdownAPS
-				end
-
-				-- Adjust dpsMultiplier if attacking too fast (only for "All Projectiles" mode)
-				if activeSkill.skillPart == 1 then
-					if currentAPS and currentAPS > maxEffectiveAPS then
-						local efficiencyRatio = maxEffectiveAPS / currentAPS
-						local originalMultiplier = skillData.dpsMultiplier or output.ProjectileCount
-						skillData.dpsMultiplier = originalMultiplier * efficiencyRatio
+					breakdown.HitSpeed = {
+						s_format("%.2fs x %.4f = %.3fs ^8(hover duration)", baseHover, output.DurationMod, hover),
+						s_format("%.3fs ^8(delay between projectiles)", delay),
+						s_format("%g ^8projectiles per cast, accumulating up to %g", perCast, maxProj),
+						s_format("%d ^8casts per Fusillade (%s)", casts, castsSource),
+					}
+					if recastEarly then
+						t_insert(breakdown.HitSpeed, s_format("%g ^8of %g projectiles fired before recasting, the rest keep hovering", fired, hovering))
+					else
+						t_insert(breakdown.HitSpeed, s_format("min(%d x %g, %g) = %g ^8projectiles fired per Fusillade", casts, perCast, maxProj, fired))
 					end
+					t_insert(breakdown.HitSpeed, s_format("%.3f + (%g - 1) x %.3f = %.3fs ^8(time from last cast until the last projectile fires, rounded up to server ticks)", hover, fired, delay, fireTime))
+					t_insert(breakdown.HitSpeed, s_format("(%d - 1) x %.3f + max(%.3f, %.3f) = %.3fs ^8(Fusillade cycle, from casts at %.3fs intervals)", casts, castInterval, castInterval, fireTime, period, castInterval))
+					t_insert(breakdown.HitSpeed, s_format("%g / %.3f = %.2f ^8projectiles per second", fired, period, output.HitSpeed))
 				end
 			end,
 	statSets = {
@@ -6246,21 +6232,6 @@ skills["EmberFusilladePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_0",
-			statMap = {
-				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
-					skill("damagePerProjectile", nil),
-				},
-				["blazing_cluster_delay_between_projectiles_ms"] = {
-					skill("delayPerProjectile", nil),
-					div = 1000,
-				},
-				["quality_display_ember_fusilade_is_gem"] = {
-					-- Display only
-				},
-				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
-					mod("ProjectileCountMaximum", "OVERRIDE", nil),
-				},
-			},
 			baseFlags = {
 				spell = true,
 				duration = true,
@@ -6339,25 +6310,11 @@ skills["EmberFusilladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_1",
-			statMap = {
-				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
-					skill("damagePerProjectile", nil),
-				},
-				["blazing_cluster_delay_between_projectiles_ms"] = {
-					skill("delayPerProjectile", nil),
-					div = 1000,
-				},
-				["quality_display_ember_fusilade_is_gem"] = {
-					-- Display only
-				},
-				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
-					mod("ProjectileCountMaximum", "OVERRIDE", nil),
-				},
-			},
 			baseFlags = {
 				spell = true,
 				area = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -6433,24 +6390,10 @@ skills["EmberFusilladePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_2",
-			statMap = {
-				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
-					skill("damagePerProjectile", nil),
-				},
-				["blazing_cluster_delay_between_projectiles_ms"] = {
-					skill("delayPerProjectile", nil),
-					div = 1000,
-				},
-				["quality_display_ember_fusilade_is_gem"] = {
-					-- Display only
-				},
-				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
-					mod("ProjectileCountMaximum", "OVERRIDE", nil),
-				},
-			},
 			baseFlags = {
 				spell = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -12405,6 +12348,7 @@ skills["ScatteringCalamityPlayer"] = {
 		[39] = { critChance = 11, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { critChance = 11, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
+			postCritFunc = skills["EmberFusilladePlayer"].postCritFunc,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -12415,6 +12359,7 @@ skills["ScatteringCalamityPlayer"] = {
 			baseFlags = {
 				spell = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 700 },
@@ -12492,6 +12437,7 @@ skills["ScatteringCalamityPlayer"] = {
 				spell = true,
 				area = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_secondary_skill_effect_duration", 1200 },
