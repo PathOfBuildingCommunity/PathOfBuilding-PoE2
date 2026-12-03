@@ -1277,7 +1277,12 @@ function calcs.perform(env, skipEHP)
 
 	local minionTypeCount, ammoTypeCount, grenadeTypeCount = 0, 0, 0
 	local minionCount, minionType, ammoType, grenadeType = { }, { }, { }, { }
-	local maxPurpleFlameChaosGain = 0
+	local minionRemnantDB
+	-- Mist Ravens count as allies even though the flock uses a hidden monster.
+	if env.minion and not env.minion.hostile and (env.minion.type == "MistRaven" or not env.minion.modDB:Flag(nil, "HiddenMonster")) then
+		minionRemnantDB = env.minion.modDB
+	end
+	local purpleFlameChaosGainByRecipient = { }
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		local skillFlags
 		if env.mode == "CALCS" then
@@ -1425,14 +1430,19 @@ function calcs.perform(env, skipEHP)
 			-- Set trigger time to 1 min in ms ( == 6000 ). Technically any large value would do.
 			activeSkill.skillData.triggerTime = 60 * 1000
 		end
-		-- Into the Breach: only purple flames get calculated
-		if activeSkill.activeEffect.grantedEffect.name == "Into the Breach" and not modDB:Flag(nil, "BreachFlameOnlyRed") and not modDB:Flag(nil, "BreachFlameOnlyBlue") then
-			local baseChaosGain = activeSkill.skillModList:Sum("BASE", nil, "BreachFlameChaosGain")
-			if baseChaosGain > 0 then
-				local remnantEffectMod = calcLib.mod(activeSkill.skillModList, nil, "RemnantEffect")
-				local doubled = modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
+		-- Purple flames grant a lasting buff to the recipient of this skill's remnants.
+		if activeSkill.activeEffect.grantedEffect.id == "IntoTheBreachPlayer" and not modDB:Flag(nil, "BreachFlameOnlyRed") and not modDB:Flag(nil, "BreachFlameOnlyBlue") then
+			local skillModList, skillCfg = activeSkill.skillModList, activeSkill.skillCfg
+			local recipient = modDB
+			if skillModList:Flag(skillCfg, "RemnantsAffectAllies") then
+				recipient = minionRemnantDB
+			end
+			if recipient then
+				local baseChaosGain = skillModList:Sum("BASE", skillCfg, "BreachFlameChaosGain")
+				local remnantEffectMod = calcLib.mod(skillModList, skillCfg, "RemnantEffect")
+				local doubled = recipient == modDB and modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
 				local chaosGainPerFlame = m_floor(baseChaosGain * remnantEffectMod * doubled)
-				maxPurpleFlameChaosGain = m_max(maxPurpleFlameChaosGain, chaosGainPerFlame)
+				purpleFlameChaosGainByRecipient[recipient] = m_max(purpleFlameChaosGainByRecipient[recipient] or 0, chaosGainPerFlame)
 			end
 		end
 		-- The Saviour
@@ -1442,8 +1452,12 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 	local purpleFlameCount = modDB:Sum("BASE", nil, "Multiplier:PurpleFlamesCount")
-	if purpleFlameCount > 0 and maxPurpleFlameChaosGain > 0 then
-		modDB:NewMod("DamageGainAsChaos", "BASE", maxPurpleFlameChaosGain * purpleFlameCount, "Into the Breach", { type = "GlobalEffect", effectType = "Buff", effectName = "Into the Breach" })
+	if purpleFlameCount > 0 then
+		for recipient, chaosGainPerFlame in pairs(purpleFlameChaosGainByRecipient) do
+			if chaosGainPerFlame > 0 then
+				recipient:NewMod("DamageGainAsChaos", "BASE", chaosGainPerFlame * purpleFlameCount, "Into the Breach", { type = "GlobalEffect", effectType = "Buff", effectName = "Into the Breach" })
+			end
+		end
 	end
 
 	-- Stat sorting category calcs
@@ -2153,7 +2167,7 @@ function calcs.perform(env, skipEHP)
 				if env.mode_buffs and (not skillFlags.totem or buff.allowTotemBuff) then
 					local skillCfg = buff.activeSkillBuff and skillCfg
 					local modStore = buff.activeSkillBuff and skillModList or modDB
-				 	if not buff.applyNotPlayer then
+					if not buff.applyNotPlayer and not buff.remnantsAffectMinions then
 						activeSkill.buffSkill = true
 						modDB.conditions["AffectedBy"..buff.name:gsub(" ","")] = true
 						local srcList = new("ModList"):ModList()
@@ -2165,7 +2179,10 @@ function calcs.perform(env, skipEHP)
 							buffs[buff.name].notBuff = true
 						end
 					end
-					if env.minion and not env.minion.hostile and (buff.applyMinions or buff.applyAllies or skillModList:Flag(nil, "BuffAppliesToAllies") and not env.minion.modDB:Flag(nil, "HiddenMonster")) then
+					if env.minion and not env.minion.hostile and (
+						buff.applyMinions or buff.applyAllies or (buff.remnantsAffectMinions and minionRemnantDB)
+						or (skillModList:Flag(nil, "BuffAppliesToAllies") and not env.minion.modDB:Flag(nil, "HiddenMonster"))
+					) then
 						activeSkill.minionBuffSkill = true
 						env.minion.modDB.conditions["AffectedBy"..buff.name:gsub(" ","")] = true
 						local srcList = new("ModList"):ModList()

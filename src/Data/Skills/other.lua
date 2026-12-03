@@ -15492,7 +15492,7 @@ skills["SanguineRevelryPlayer"] = {
 			statDescriptionScope = "sanguine_revelry",
 			statMap = {
 				["sanguine_revelry_rage_gain_per_pickup"] = {
-					flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Sanguine Revelry" }),
+					flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Sanguine Revelry", remnant = true }),
 				},
 			},
 			baseFlags = {
