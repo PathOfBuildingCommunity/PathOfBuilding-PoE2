@@ -227,13 +227,21 @@ local function captureCouplingSurface(env)
 	local surface = { mods = { }, meta = { } }
 	for _, skill in ipairs(env.player.activeSkillList) do
 		for _, buff in ipairs(skill.buffList or { }) do
-			surface.meta[#surface.meta + 1] = tostring(buff.type) .. "/" .. tostring(buff.name)
+			surface.meta[#surface.meta + 1] = tostring(buff.type) .. "/" .. tostring(buff.name) .. (buff.remnantsAffectMinions and "/minionRemnants" or "")
 			for _, mod in ipairs(buff.modList or { }) do
 				surface.mods[#surface.mods + 1] = mod
 			end
 		end
 		local modList = skill.baseSkillModList
 		if modList then
+			if skill.activeEffect.grantedEffect.id == "IntoTheBreachPlayer" then
+				surface.meta[#surface.meta + 1] = "PurpleFlames"
+				for _, mod in ipairs(modList) do
+					if mod.name == "BreachFlameChaosGain" or mod.name == "RemnantEffect" or mod.name == "RemnantsAffectAllies" then
+						surface.mods[#surface.mods + 1] = mod
+					end
+				end
+			end
 			if modList:HasMod("FLAG", nil, "InflictExposure") then
 				surface.meta[#surface.meta + 1] = "expoFlag"
 			end

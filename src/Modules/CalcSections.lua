@@ -831,6 +831,7 @@ return {
 		{ breakdown = "RemnantEffectMod" },
 		{ modName = "RemnantEffect", cfg = "skill" },
 	}, },
+	{ label = "Remnant Recipient", haveOutput = "RemnantsAffectMinions", { format = "Minions", { modName = "RemnantsAffectAllies", cfg = "skill" }, }, },
 	{ label = "Life per Remnant", haveOutput = "LifeGainPerRemnant", { format = "{0:output:LifeGainPerRemnant}",
 		{ breakdown = "LifeGainPerRemnant" },
 	}, },

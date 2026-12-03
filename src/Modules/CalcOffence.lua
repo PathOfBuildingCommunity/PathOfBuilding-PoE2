@@ -1659,6 +1659,8 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if activeSkill.skillTypes[SkillType.GeneratesRemnants] then
 		local remnantEffectMod = calcLib.mod(skillModList, skillCfg, "RemnantEffect")
+		local remnantsAffectMinions = skillModList:Flag(skillCfg, "RemnantsAffectAllies")
+		output.RemnantsAffectMinions = remnantsAffectMinions or nil
 		output.RemnantEffectMod = remnantEffectMod
 		if breakdown then
 			breakdown.RemnantEffectMod = breakdown.mod(skillModList, skillCfg, "RemnantEffect")
@@ -1686,8 +1688,8 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		local baseChaosGainPerFlame = skillModList:Sum("BASE", skillCfg, "BreachFlameChaosGain")
-		local doubled = modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
 		if baseChaosGainPerFlame > 0 then
+			local doubled = not remnantsAffectMinions and modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
 			output.ChaosGainPerFlame = m_floor(baseChaosGainPerFlame * remnantEffectMod * doubled)
 			if breakdown then
 				breakdown.ChaosGainPerFlame = {
