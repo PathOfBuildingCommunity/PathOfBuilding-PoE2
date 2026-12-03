@@ -1940,6 +1940,19 @@ return function(mod, flag, skill)
 	mod("SkillMineThrowingTime", "MORE", nil, 0, 0, { type = "PerStat", stat = "ProjectileCount" }),
 	mod("SkillTrapThrowingTime", "MORE", nil, 0, 0, { type = "PerStat", stat = "ProjectileCount" }),
 },
+["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
+	mod("ProjectileCountMaximum", "OVERRIDE", nil),
+},
+["blazing_cluster_delay_between_projectiles_ms"] = {
+	skill("delayPerProjectile", nil),
+	div = 1000,
+},
+["ember_fusillade_damage_+%_final_per_ember_fired"] = {
+	skill("damagePerProjectile", nil),
+},
+["quality_display_ember_fusilade_is_gem"] = {
+	-- Display only
+},
 -- Self modifiers
 ["chance_to_be_pierced_%"] = {
 	mod("SelfPierceChance", "BASE", nil),

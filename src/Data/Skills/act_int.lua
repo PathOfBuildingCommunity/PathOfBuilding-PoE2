@@ -6130,6 +6130,101 @@ skills["EmberFusilladePlayer"] = {
 		[39] = { critChance = 7, levelRequirement = 90, cost = { Mana = 206, }, },
 		[40] = { critChance = 7, levelRequirement = 90, cost = { Mana = 225, }, },
 	},
+			parts = {
+				{
+					name = "All Projectiles",
+				},
+				{
+					name = "1 Projectile"
+				},
+			},
+			postCritFunc = function(activeSkill, output, breakdown)
+				if (activeSkill.skillPart or 1) ~= 1 or (output.Speed or 0) <= 0 or output.ProjectileCount <= 0 then
+					return
+				end
+				local skillData = activeSkill.skillData
+				local skillModList, skillCfg = activeSkill.skillModList, activeSkill.skillCfg
+				local s_format, t_insert = string.format, table.insert
+				local m_min, m_max, m_ceil, m_floor = math.min, math.max, math.ceil, math.floor
+				local tick = data.misc.ServerTickTime
+
+				-- Each cast adds projectiles to a shared pool, discarding the oldest above the maximum, and resets the hover timer of the pool.
+				-- When the timer expires, the pool fires in sequence. Casting faster than the hover duration therefore never fires anything,
+				-- so a cycle is a burst of casts followed by waiting for some of the projectiles to fire
+				local granted = activeSkill.activeEffect.grantedEffect
+				local baseHover = calcLib.buildSkillInstanceStats(activeSkill.activeEffect, granted, granted.statSets[1]).base_skill_effect_duration / 1000
+				local hover = baseHover * output.DurationMod
+				-- Scattering Calamity uses its secondary duration as the delay between projectiles
+				local delay = skillData.delayPerProjectile or skillData.durationSecondary * calcLib.mod(skillModList, skillCfg, "Duration", "SecondaryDuration")
+				local dmgPer = skillData.damagePerProjectile or 0
+				local perCast = output.ProjectileCount
+				local maxProj = skillModList:Override(skillCfg, "ProjectileCountMaximum") or perCast
+				local castInterval = 1 / output.Speed
+				-- Returns DPS relative to a single projectile hit
+				local function cycle(casts, fired)
+					local fireTime = m_ceil((hover + (fired - 1) * delay) / tick) * tick
+					local period = (casts - 1) * castInterval + m_max(castInterval, fireTime)
+					local dps = fired * (1 + dmgPer * (fired - 1) / 200) / period
+					return dps, fireTime, period
+				end
+
+				-- Projectiles only accumulate across casts if the next cast happens before the first one fires.
+				-- Recasting before all of them have fired can be better when the delay between them is longer than the hover duration
+				local canAccumulate = castInterval < m_ceil(hover / tick) * tick
+				local fixedCasts
+				if not canAccumulate then
+					fixedCasts = 1
+				elseif skillData.emberFusilladeCasts then
+					fixedCasts = m_max(m_floor(skillData.emberFusilladeCasts), 1)
+				end
+				local casts, fired, bestDps = 1, 1, 0
+				for j = 1, m_floor(m_min((fixedCasts or maxProj) * perCast, maxProj)) do
+					local c = fixedCasts or m_ceil(j / perCast)
+					local relDps = cycle(c, j)
+					if relDps > bestDps then
+						casts, fired, bestDps = c, j, relDps
+					end
+				end
+				local _, fireTime, period = cycle(casts, fired)
+				local hovering = m_min(casts * perCast, maxProj)
+				local recastEarly = fired < hovering
+				local avgMore = dmgPer * (fired - 1) / 2
+				if avgMore ~= 0 then
+					skillModList:NewMod("Damage", "MORE", avgMore, "Skill:" .. granted.id)
+				end
+				output.EmberFusilladeAvgMoreMult = avgMore
+				output.EmberFusilladeCasts = casts
+				output.EmberFusilladeEmbers = fired
+				output.HitSpeed = fired / period
+
+				if breakdown then
+					breakdown.EmberFusilladeSequentialBreakdown = {
+						s_format("%g%% ^8more damage per previous projectile fired in sequence", dmgPer),
+						s_format("x %g ^8(average previous projectiles: (%g - 1) / 2)", (fired - 1) / 2, fired),
+						s_format("= %g%%", avgMore),
+					}
+					local castsSource = "highest DPS"
+					if not canAccumulate then
+						castsSource = "cast interval exceeds the hover duration, projectiles fire between casts"
+					elseif skillData.emberFusilladeCasts then
+						castsSource = "from config"
+					end
+					breakdown.HitSpeed = {
+						s_format("%.2fs x %.4f = %.3fs ^8(hover duration)", baseHover, output.DurationMod, hover),
+						s_format("%.3fs ^8(delay between projectiles)", delay),
+						s_format("%g ^8projectiles per cast, accumulating up to %g", perCast, maxProj),
+						s_format("%d ^8casts per Fusillade (%s)", casts, castsSource),
+					}
+					if recastEarly then
+						t_insert(breakdown.HitSpeed, s_format("%g ^8of %g projectiles fired before recasting, the rest keep hovering", fired, hovering))
+					else
+						t_insert(breakdown.HitSpeed, s_format("min(%d x %g, %g) = %g ^8projectiles fired per Fusillade", casts, perCast, maxProj, fired))
+					end
+					t_insert(breakdown.HitSpeed, s_format("%.3f + (%g - 1) x %.3f = %.3fs ^8(time from last cast until the last projectile fires, rounded up to server ticks)", hover, fired, delay, fireTime))
+					t_insert(breakdown.HitSpeed, s_format("(%d - 1) x %.3f + max(%.3f, %.3f) = %.3fs ^8(Fusillade cycle, from casts at %.3fs intervals)", casts, castInterval, castInterval, fireTime, period, castInterval))
+					t_insert(breakdown.HitSpeed, s_format("%g / %.3f = %.2f ^8projectiles per second", fired, period, output.HitSpeed))
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -6219,6 +6314,7 @@ skills["EmberFusilladePlayer"] = {
 				spell = true,
 				area = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -6297,6 +6393,7 @@ skills["EmberFusilladePlayer"] = {
 			baseFlags = {
 				spell = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -12251,6 +12348,7 @@ skills["ScatteringCalamityPlayer"] = {
 		[39] = { critChance = 11, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { critChance = 11, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
+			postCritFunc = skills["EmberFusilladePlayer"].postCritFunc,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -12261,6 +12359,7 @@ skills["ScatteringCalamityPlayer"] = {
 			baseFlags = {
 				spell = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 700 },
@@ -12338,6 +12437,7 @@ skills["ScatteringCalamityPlayer"] = {
 				spell = true,
 				area = true,
 				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_secondary_skill_effect_duration", 1200 },
