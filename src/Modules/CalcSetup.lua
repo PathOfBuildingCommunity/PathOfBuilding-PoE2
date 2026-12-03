@@ -2105,6 +2105,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 					i = i + 1
 				end
 			end
+			-- Groups may have been adopted, merged or removed above; refresh the gem group
+			-- count so this pass's warnings do not use the count from before the merge.
+			build.skillsTab:UpdateGlobalGemCountAssignments()
 
 			-- Generated groups can become the selected main group, most notably when an
 			-- imported build contains only a skill granted by a swapped weapon. Restart
