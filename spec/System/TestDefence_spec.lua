@@ -736,12 +736,21 @@ describe("TestDefence", function()
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
 		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
 
+		build.configTab.input.customMods = [[
+			20% chance to block
+			+10% chance to block spells
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(30, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
+		assert.are.equals(70, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+
 		build.configTab.input.enemyDamageType = "Average"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
-		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		assert.are.equals(25, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
+		assert.are.equals(75, build.calcsTab.calcsOutput.ConfiguredDamageChance)
 	end)
 
 	it("uses the ordinary block cap and respects unblockable spell hits", function()
@@ -753,7 +762,7 @@ describe("TestDefence", function()
 		local output = build.calcsTab.calcsOutput
 		assert.are.equals(60, output.EffectiveSpellBlockChance)
 		assert.are.equals(60, output.SpellBlockChanceMax)
-		assert.are.equals(10, output.SpellBlockChanceOverCap)
+		assert.are.equals(0, output.SpellBlockChanceOverCap)
 		assert.are.equals(40, output.ConfiguredDamageChance)
 
 		build.configTab.enemyModList:NewMod("CannotBeBlocked", "FLAG", true, "Test")
