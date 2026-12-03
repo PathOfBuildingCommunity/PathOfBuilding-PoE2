@@ -357,11 +357,6 @@ local configSettings = {
 	{ var = "demonFormStacks", type = "count", label = "Demonflame Stacks", ifSkill = "Demon Form", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:DemonFlameStacks", "BASE", val, "Config", { type = "Condition", var = "DemonForm" } )
 	end },
-	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
-	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")
-	end },
-	{ label = "Eye of Winter:", ifSkill = "Eye of Winter" },
 	{ var = "eyeOfWinterCold", type = "check", label = "Eye of Winter gained ^x3F6DB3Cold^7 Damage:", ifSkill = "Eye of Winter", tooltip = "Eye of Winter has passed over ^x3F6DB3Cold^7 Ground Effect or Orb.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:EyeOfWinterCold", "FLAG", true, "Config")
 	end },
