@@ -6620,6 +6620,110 @@ for gemId, gemData in pairs(data.gems) do
 	end
 end
 
+-- Returns the literal substrings that must appear in any string matched by the pattern
+local function getPatternLiterals(pattern, plain)
+	if plain then
+		return { pattern }
+	end
+	local literals = { }
+	local current = ""
+	local i = pattern:sub(1, 1) == "^" and 2 or 1
+	while i <= #pattern do
+		local char = pattern:sub(i, i)
+		local nextI = i + 1
+		local literal
+		if char == "(" or char == ")" or (char == "$" and i == #pattern) then
+			literal = "" -- zero-width
+		elseif char == "%" then
+			local class = pattern:sub(i + 1, i + 1)
+			nextI = class == "b" and i + 4 or i + 2
+			literal = not class:match("%w") and class or nil
+		elseif char == "[" then
+			if pattern:sub(nextI, nextI) == "^" then
+				nextI = nextI + 1
+			end
+			repeat
+				if pattern:sub(nextI, nextI) == "%" then
+					nextI = nextI + 1
+				end
+				nextI = nextI + 1
+			until pattern:sub(nextI, nextI) == "]" or nextI > #pattern
+			nextI = nextI + 1
+		elseif char ~= "." then
+			literal = char
+		end
+		if literal ~= "" then
+			if pattern:sub(nextI, nextI):match("[%*%+%-%?]") then
+				nextI = nextI + 1
+				literal = nil
+			end
+			if literal then
+				current = current .. literal
+			elseif current ~= "" then
+				t_insert(literals, current)
+				current = ""
+			end
+		end
+		i = nextI
+	end
+	if current ~= "" then
+		t_insert(literals, current)
+	end
+	return literals
+end
+
+-- Pattern lists are indexed by the least common trigram from each pattern's literals, so that scanning a line
+-- only has to try the patterns whose trigram appears in it
+local patternIndexes = { [true] = { }, [false] = { } }
+local function indexPatternList(patternList, plain)
+	local patternTrigrams = { }
+	local trigramCounts = { }
+	for pattern in pairs(patternList) do
+		local trigrams = { }
+		for _, literal in ipairs(getPatternLiterals(pattern, plain)) do
+			for i = 1, #literal - 2 do
+				local a, b, c = literal:byte(i, i + 2)
+				trigrams[a * 65536 + b * 256 + c] = true
+			end
+		end
+		for trigram in pairs(trigrams) do
+			trigramCounts[trigram] = (trigramCounts[trigram] or 0) + 1
+		end
+		patternTrigrams[pattern] = trigrams
+	end
+	local index = { unkeyed = { } }
+	for pattern, trigrams in pairs(patternTrigrams) do
+		local bestTrigram = "unkeyed"
+		for trigram in pairs(trigrams) do
+			if bestTrigram == "unkeyed" or trigramCounts[trigram] < trigramCounts[bestTrigram] then
+				bestTrigram = trigram
+			end
+		end
+		index[bestTrigram] = index[bestTrigram] or { }
+		t_insert(index[bestTrigram], pattern)
+	end
+	patternIndexes[plain == true][patternList] = index
+	return index
+end
+
+-- Returns the patterns from the pattern list that could match the line
+local function getCandidatePatterns(lineLower, patternList, plain)
+	local index = patternIndexes[plain == true][patternList] or indexPatternList(patternList, plain)
+	local candidates = { unpack(index.unkeyed) }
+	local seen = { }
+	for i = 1, #lineLower - 2 do
+		local a, b, c = lineLower:byte(i, i + 2)
+		local bucket = index[a * 65536 + b * 256 + c]
+		if bucket and not seen[bucket] then
+			seen[bucket] = true
+			for _, pattern in ipairs(bucket) do
+				t_insert(candidates, pattern)
+			end
+		end
+	end
+	return candidates
+end
+
 -- Scan a line for the earliest and longest match from the pattern list
 -- If a match is found, returns the corresponding value from the pattern list, plus the remainder of the line and a table of captures
 local function scan(line, patternList, plain)
@@ -6627,7 +6731,8 @@ local function scan(line, patternList, plain)
 	local bestPattern = ""
 	local bestVal, bestStart, bestEnd, bestCaps
 	local lineLower = line:lower()
-	for pattern, patternVal in pairs(patternList) do
+	for _, pattern in ipairs(getCandidatePatterns(lineLower, patternList, plain)) do
+		local patternVal = patternList[pattern]
 		local index, endIndex, cap1, cap2, cap3, cap4, cap5 = lineLower:find(pattern, 1, plain)
 		if index and (not bestIndex or index < bestIndex or (index == bestIndex and (endIndex > bestEndIndex or (endIndex == bestEndIndex and #pattern > #bestPattern)))) then
 			bestIndex = index
@@ -6652,7 +6757,8 @@ local jewelFuncList = { }
 local function parseMod(line, order)
 	-- Check if this is a special modifier
 	local lineLower = line:lower()
-	for pattern, patternVal in pairs(jewelFuncList) do
+	for _, pattern in ipairs(getCandidatePatterns(lineLower, jewelFuncList)) do
+		local patternVal = jewelFuncList[pattern]
 		local _, _, cap1, cap2, cap3, cap4, cap5 = lineLower:find(pattern, 1)
 		if cap1 then
 			return {mod("JewelFunc", "LIST", {func = patternVal.func(cap1, cap2, cap3, cap4, cap5), type = patternVal.type }) }
