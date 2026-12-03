@@ -572,6 +572,7 @@ local modNameList = {
 	["mana leech is instant"] = "InstantManaLeech",
 	["amount of mana leeched"] = "ManaLeechAmount",
 	["amount of life leeched"] = "LifeLeechAmount",
+	["amount of energy shield leeched"] = "EnergyShieldLeechAmount",
 	["energy shield leech is instant"] = { "InstantEnergyShieldLeech" },
 	["leech is instant"] = { "InstantEnergyShieldLeech", "InstantManaLeech", "InstantLifeLeech" },
 	["to impale enemies on hit"] = "ImpaleChance",
@@ -2252,6 +2253,20 @@ local explodeFunc = function(chance, amount, type, ...)
 	}
 end
 
+--- Build leech rate modifier mod for "leech <resource> X% faster/slower/more quickly/less quickly" patterns.
+---@param resStr "life" | "mana" | "energy shield" captured resource name
+---@param numStr string captured percentage value
+---@param modType "INC" | "MORE"
+---@param neg boolean|nil whether mod value is negative, i.e. "slower" or "less"
+---@return table|nil
+local function parseLeechRateMod(resStr, numStr, modType, neg)
+	local num = tonumber(numStr)
+	if not num or (resStr ~= "life" and resStr ~= "mana" and resStr ~= "energy shield") then
+		return nil
+	end
+	return { mod(combineToUpper(resStr) .. "LeechRate", modType, neg and -num or num) }
+end
+
 -- forward declarations
 local dmgTypes
 -- List of special modifiers
@@ -2389,8 +2404,10 @@ local specialModList = {
 		mod("ChaosDamageTaken", "MORE", -100),
 		flag("BleedImmune"),
 	},
-	["leech life (%d+)%% slower"] = function(num) return {mod("LifeLeechRate", "INC", -num)} end,
-	["leech life (%d+)%% faster"] = function(num) return {mod("LifeLeechRate", "INC", num)} end,
+	["leech ([%a ]+) (%d+)%% faster"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "INC", false) end,
+	["leech ([%a ]+) (%d+)%% slower"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "INC", true) end,
+	["leech ([%a ]+) (%d+)%% more quickly"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "MORE", false) end,
+	["leech ([%a ]+) (%d+)%% less quickly"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "MORE", true) end,
 	["life regeneration is applied to energy shield instead"] = { flag("ZealotsOath") },
 	["mana recovery from regeneration is also applied to runic ward"] = { flag("ManaRegenerationRecoversWard") },
 	["excess life recovery from regeneration is applied to energy shield"] = { flag("ZealotsOath", { type = "Condition", var = "FullLife" }) },
