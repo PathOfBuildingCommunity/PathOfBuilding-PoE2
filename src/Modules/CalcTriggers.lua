@@ -1036,10 +1036,9 @@ local configTable = {
 	["HollowResonancePlayer"] = { comparer = critComparer, allowTriggered = true },
 	-- Assumes the Buff is active
 	["RainOfBladesTriggeredPlayer"] = { sourceCond = isProjectileAttack, allowTriggered = true },
-	-- TODO: Item granted triggers whose skill shares its name with another skill. "Grants Skill" lines resolve by name,
-	-- so the item needs to pick the right skill before these can be configured:
-	-- Choir of the Storm's Lightning Bolt (UniqueBreachLightningBoltPlayer) also replaces Voltaic Staff's LightningBoltPlayer.
-	-- Dusk Vigil's Ember Fusillade is UniqueDuskVigilTriggeredBlazingClusterPlayer, which isn't exported yet. Would trigger on Spell casts
+	-- Unique items. Choir of the Storm's Lightning Bolt can't trigger itself
+	["UniqueBreachLightningBoltPlayer"] = { comparer = critComparer, allowTriggered = true },
+	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
 	-- Impending Doom. Curses you cast yourself trigger it when they end

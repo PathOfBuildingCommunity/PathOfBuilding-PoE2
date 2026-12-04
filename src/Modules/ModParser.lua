@@ -2196,11 +2196,18 @@ for id in pairs(data.gems) do
 end
 table.sort(gems)
 local gemIdLookup = { }
+local triggeredGemIdLookup = { }
 for _, gem in ipairs(gems) do
 	local gemData = data.gems[gem]
 	local grantedEffect = gemData.grantedEffect
 	local gemName = grantedEffect.fromItem and grantedEffect.baseTypeName and grantedEffect.baseTypeName:lower() or gemData.name:lower()
-	gemIdLookup[gemName] = grantedEffect.id
+	if gemData.uniqueTriggered then
+		triggeredGemIdLookup[gemName] = grantedEffect.id
+	end
+	-- Supports and triggered versions don't replace an active skill with the same name
+	if not gemIdLookup[gemName] or not (grantedEffect.support or gemData.uniqueTriggered) then
+		gemIdLookup[gemName] = grantedEffect.id
+	end
 end
 local function grantedExtraSkill(name, level, noSupports)
 	name = name:gsub(" skill","")
@@ -2224,6 +2231,13 @@ local function triggerExtraSkill(name, level, options)
 		t_insert(mods, mod("ExtraSkillMod", "LIST", { mod = mod("SkillData", "LIST", { key = "triggerOnCrit", value = true })}, { type = "SkillId", skillId = gemIdLookup[name] }))
 	end
 	return mods
+end
+-- The "Grants Skill" line on the same item resolves to the skill gem, so the item swaps it for its triggered version
+local function triggeredSkillVariant(name)
+	if triggeredGemIdLookup[name] then
+		return { mod("ExtraSkillVariant", "LIST", { skillId = gemIdLookup[name], variantId = triggeredGemIdLookup[name] }) }
+	end
+	return nil, name
 end
 local function extraSupport(name, level, slot)
 	local skillId = gemIdLookup[name] or gemIdLookup[name:gsub("^increased ","")] or gemIdLookup[name:gsub(" support$","")]
@@ -3611,6 +3625,8 @@ local specialModList = {
 	["grants skill: spear throw"] = { }, -- Display-only; granted by CharacterMeleeSkills.
 	["trigger (.+) on melee critical hit"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) on critical hit with spells"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
+	["trigger (.+) skill on .+"] = function(_, skill) return triggeredSkillVariant(skill) end,
+	["trigger (.+) every [%d%.]+ metres travelled"] = function(_, skill) return triggeredSkillVariant(skill) end,
 	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill, 1) end,
 	["grants skill: level (%d+) (.+)"] = function(num, _, skill) return grantedExtraSkill(skill, num) end,
 	["curse enemies with (%D+) on %a+"] = function(_, skill) return triggerExtraSkill(skill, 1, {noSupports = true}) end,
