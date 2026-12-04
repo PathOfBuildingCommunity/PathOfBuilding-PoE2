@@ -746,6 +746,7 @@ local function defaultTriggerHandler(env, actor, config)
 		assumeSelfCast(skill, s_format("No %s Triggering Skill Found", triggerName))
 		return
 	end
+	addTriggerSkillMods(skill, source)
 	skillData.triggered = true
 	skillData.triggerOverlapsDuration = config.triggerOverlapsDuration
 	local sourceName = source.activeEffect.grantedEffect.name
@@ -1039,10 +1040,21 @@ local configTable = {
 	-- Unique items. Choir of the Storm's Lightning Bolt can't trigger itself
 	["UniqueBreachLightningBoltPlayer"] = { comparer = critComparer, allowTriggered = true },
 	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
+	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
 	-- Impending Doom. Curses you cast yourself trigger it when they end
 	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
+	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
+	["TriggeredDecayingHexPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCorruptingCryPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCorruptingCryTwoPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCorruptingCryThreePlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	-- On killing an Ignited, Frozen, Pinned or Electrocuted enemy
+	["TriggeredFieryDeathPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredLightningDetonateDeadPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredBoneShrapnelPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
 	-- Melee Strike Skills you use yourself
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
 	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },

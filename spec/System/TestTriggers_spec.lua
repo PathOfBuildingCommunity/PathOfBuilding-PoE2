@@ -1047,6 +1047,17 @@ describe("TestTriggers", function()
 			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
 		end)
+
+		it("Earthbound triggers Spark on killing a Shocked enemy, assuming every Hit kills", function()
+			equipUnique("staff", "Earthbound")
+			selectSkill(groupIndex("Spark"), 1)
+			assert.are.equals("Spark's Trigger: Lightning Bolt", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("conditionEnemyShocked", true)
+			local output = build.calcsTab.mainOutput
+			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
 	end)
 
 	describe("Support gem triggers", function()
@@ -1122,7 +1133,29 @@ describe("TestTriggers", function()
 			end)
 		end
 
-		for _, case in ipairs({ { "Brambleslam", "Rolling Slam" }, { "Crater", "Leap Slam" } }) do
+		for _, case in ipairs({
+			{ "Fiery Death", "Fireball", nil, "conditionEnemyIgnited", 0.6 },
+			{ "Frozen Spite", "Ice Strike", "Wrapped Quarterstaff", "conditionEnemyFrozen", 1 },
+			{ "Bone Shrapnel", "Spark", nil, "conditionEnemyPinned", 1 },
+			{ "Eonyr's Thunder", "Spark", nil, "conditionEnemyElectrocuted", 1 },
+		}) do
+			it(case[1] .. " triggers on kills, assuming every Hit kills an enemy with the right condition", function()
+				setupSupport(case[2], case[1], case[3])
+				assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+				setConfig(case[4], true)
+				local output = build.calcsTab.mainOutput
+				local cached = triggerSourceData()
+				local hitChance = cached.ActiveSkill.skillTypes[SkillType.Attack] and cached.HitChance / 100 or 1
+				assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * hitChance * case[5]), output.SkillTriggerRate)
+				assert.is_true(output.TotalDPS > 0)
+			end)
+		end
+
+		-- Curses and Warcries don't Hit
+		for _, case in ipairs({
+			{ "Brambleslam", "Rolling Slam" }, { "Crater", "Leap Slam" }, { "Decaying Hex", "Despair" },
+			{ "Corrupting Cry I", "Seismic Cry" }, { "Corrupting Cry II", "Seismic Cry" }, { "Paquate's Pact", "Seismic Cry" },
+		}) do
 			it(case[1] .. " triggers once per use of the supported skill", function()
 				setupSupport(case[2], case[1], "Wooden Club")
 				local output = build.calcsTab.mainOutput

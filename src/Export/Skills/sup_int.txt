@@ -188,6 +188,15 @@ statMap = {
 
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
+#flags hit area
+statMap = {
+	["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 100,
+	},
+},
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Physical")
 #mods
 #skillEnd
 
