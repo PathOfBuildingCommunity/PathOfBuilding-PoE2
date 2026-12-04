@@ -51,13 +51,13 @@ describe("BaryanicLeylines", function()
 		end
 	end
 
-	local function findOverlappingSocketsAndNode(spec, radiusIndex, wantType)
+	local function findOverlappingSocketsAndNode(spec, radiusIndex, radiusScale, wantType)
 		local sockets = normalJewelSockets(spec)
 		for i = 1, #sockets do
-			local nodesA = sockets[i].node.nodesInRadius[radiusIndex]
+			local nodesA = spec.tree:GetNodesInRadius(sockets[i].node, radiusIndex, radiusScale)
 			if nodesA then
 				for j = i + 1, #sockets do
-					local nodesB = sockets[j].node.nodesInRadius[radiusIndex]
+					local nodesB = spec.tree:GetNodesInRadius(sockets[j].node, radiusIndex, radiusScale)
 					if nodesB then
 						for nodeId, node in pairs(nodesA) do
 							if nodesB[nodeId] and node.type == wantType and not node.isAttribute then
@@ -191,13 +191,71 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 		assert.True(build.calcsTab.mainOutput.Life >= lifeWithout + 20)
 	end)
 
+	it("scales non-unique Time-Lost jewel radius arbitrarily from gear and stacks with Baryanic Leylines", function()
+		local socketId, socketNode
+		local farNodeId, farNode
+		for _, entry in ipairs(normalJewelSockets(build.spec)) do
+			local nodes140 = build.spec.tree:GetNodesInRadius(entry.node, 1, 1.4)
+			local nodes340 = build.spec.tree:GetNodesInRadius(entry.node, 1, 3.4)
+			for nodeId, node in pairs(nodes340) do
+				if not nodes140[nodeId] and node.type == "Normal" and not node.isAttribute then
+					socketId, socketNode = entry.nodeId, entry.node
+					farNodeId, farNode = nodeId, build.spec.nodes[nodeId]
+					break
+				end
+			end
+			if farNodeId then break end
+		end
+		assert.is_not_nil(farNodeId)
+
+		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
+		assert.is_not_nil(baryanicNode)
+		build.spec:AllocNode(baryanicNode)
+		build.spec:AllocNode(socketNode)
+		build.spec:AllocNode(farNode)
+		local jewel = socketJewel(socketId, [[
+Rarity: RARE
+Test Time-Lost
+Time-Lost Ruby
+--------
+Radius: Small
+--------
+Item Level: 80
+--------
+Small Passive Skills in Radius also grant +20 to Maximum Life
+]])
+		runCallback("OnFrame")
+
+		local lifeAt140 = build.calcsTab.mainOutput.Life
+		assert.are.equals(1.4, build.spec:GetNonUniqueTimeLostJewelRadiusScale(jewel))
+
+		local amulet = new("Item"):Item([[
+Rarity: RARE
+Test Amulet
+Gold Amulet
+--------
+Item Level: 80
+--------
+Non-Unique Time-Lost Jewels have 200% increased radius
+]])
+		build.itemsTab:AddItem(amulet, true)
+		build.itemsTab.slots["Amulet"]:SetSelItemId(amulet.id)
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.equals(3.4, build.spec:GetNonUniqueTimeLostJewelRadiusScale(jewel))
+		assert.True(build.calcsTab.mainOutput.Life >= lifeAt140 + 20)
+	end)
+
 	it("applies modifiers from multiple overlapping Time-Lost jewels to a shared node", function()
-		local socketAId, socketANode, socketBId, socketBNode, sharedNodeId, sharedNode = findOverlappingSocketsAndNode(build.spec, 16, "Normal")
+		local socketAId, socketANode, socketBId, socketBNode, sharedNodeId, sharedNode = findOverlappingSocketsAndNode(build.spec, 4, 3.4, "Normal")
 		assert.is_not_nil(sharedNodeId)
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
 		build.spec:AllocNode(baryanicNode)
+		build.configTab.input.customMods = "Non-Unique Time-Lost Jewels have 200% increased radius"
+		build.configTab:BuildModList()
 		build.spec:AllocNode(socketANode)
 		build.spec:AllocNode(socketBNode)
 		build.spec:AllocNode(sharedNode)

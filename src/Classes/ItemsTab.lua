@@ -3971,7 +3971,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 				and self.build.calcsTab and self.build.calcsTab.mainEnv and self.build.calcsTab.mainEnv.modDB then
 				local upgradePct = self.build.calcsTab.mainEnv.modDB:Sum("INC", nil, "NonUniqueTimeLostJewelRadius")
 				if upgradePct > 0 then
-					radiusLine = radiusLine .. " ^x7F7F7F(+"..upgradePct.."% from tree)"
+					radiusLine = radiusLine .. " ^x7F7F7F(+"..upgradePct.."%)"
 				end
 			end
 			tooltip:AddLine(fontSizeBig, radiusLine, "FONTIN SC")
