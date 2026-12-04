@@ -484,7 +484,9 @@ describe("TestLeech", function()
 			]])
 			local expectedInstantPerHit = exactOutput.MainHand.PhysicalHitAverage * 0.05 * enemyLeechResMult(1)
 
+			assert.are.equals(0, exactOutput.LifeLeechDuration, "100% instant zeroes LifeLeechDuration")
 			assert.are.equals(0, exactOutput.LifeLeechRateOverTime, "100% instant zeroes LifeLeechRateOverTime")
+			assert.are.near(exactOutput.MainHand.LifeLeechAmountAvg, exactOutput.MainHand.LifeLeechBaseEffective, 1e-4, "100% instant keeps LifeLeechBaseEffective at average hit")
 			assert.are.near(expectedInstantPerHit, exactOutput.LifeLeechAmountInstant, 1e-4, "100% instant LifeLeechAmountInstant")
 			assert.are.near(expectedInstantPerHit * exactOutput.Speed, exactOutput.LifeLeechRateTotal, 1e-4, "100% instant LifeLeechRateTotal")
 
@@ -589,11 +591,15 @@ describe("TestLeech", function()
 			local instances = output.Speed * output.LifeLeechDuration
 			local expectedCritActive = 1 - (1 - critChance) ^ instances
 			local linearAvgBase = critChance * output.MainHand.LifeLeechAmountCritAvg + (1 - critChance) * output.MainHand.LifeLeechAmountHitAvg
+			local expectedCritEff = expectedEffectiveRoll(output.MainHand.LifeLeechAmountCritMin, output.MainHand.LifeLeechAmountCritMax, instances * critChance)
+			local expectedNonCritEff = expectedEffectiveRoll(output.MainHand.LifeLeechAmountHitMin, output.MainHand.LifeLeechAmountHitMax, instances)
+			local expectedBaseEff = expectedCritActive * expectedCritEff + (1 - expectedCritActive) * expectedNonCritEff
 
 			assertGreater(instances, 1, "multiple active instances")
 			assertGreater(critChance, 0, "crit chance > 0")
 			assertLess(critChance, 1, "crit chance < 1")
 			assert.are.near(expectedCritActive, output.MainHand.LifeLeechCritActiveChance, 1e-4, "LifeLeechCritActiveChance")
+			assert.are.near(expectedBaseEff, output.MainHand.LifeLeechBaseEffective, 1e-4, "LifeLeechBaseEffective uses N rolls in non-crit branch")
 			assertGreater(output.MainHand.LifeLeechBaseEffective, linearAvgBase, "crit dominance raises effective base leech above linear crit average")
 		end)
 
@@ -801,7 +807,7 @@ describe("TestLeech", function()
 			assert.are.near(expectedAmt * totalInst, output.LifeLeechRateOverTime, 1e-4, "non-overlapping rate scales by total uptime")
 		end)
 
-		it("picks strongest hand for doubleHitsWhenDualWielding without diluting MainHand leech", function()
+		it("handles single-hand and cross-hand expected max roll for doubleHitsWhenDualWielding", function()
 			equipItem([[
 				Leech Mace
 				Marauding Mace
@@ -822,6 +828,28 @@ describe("TestLeech", function()
 			local expectedAmt = output.MainHand.LifeLeechBaseEffective * enemyLeechResMult(1)
 			assert.are.equals(0, output.OffHand.LifeLeechBaseEffective, "OffHand has 0 leech")
 			assert.are.near(expectedAmt, output.LifeLeechAmountTotal, 1e-4, "double-hit dual wield keeps full MainHand leech")
+
+			-- Two identical wide-range weapons: simultaneous hits boost E[max(MH, OH)] above single-hand effective roll
+			newBuild()
+			local wideMace = [[
+				Wide Leech Mace
+				Marauding Mace
+				Quality: 0
+				Adds 100 to 2000 Physical Damage
+				Leeches 5% of Physical Damage as Life
+			]]
+			equipItem(wideMace, "Weapon 1")
+			equipItem(wideMace, "Weapon 2")
+			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+			setEnemyLevel(1)
+			local dualOutput = setCustomMods("")
+			local singleHandAmt = dualOutput.MainHand.LifeLeechBaseEffective * enemyLeechResMult(1)
+			local effPerHand = math.max(dualOutput.MainHand.LifeLeechActiveInstances, 1)
+			local expectedCombinedRaw = expectedEffectiveRoll(dualOutput.MainHand.LifeLeechAmountHitMin, dualOutput.MainHand.LifeLeechAmountHitMax, 2 * effPerHand)
+			local expectedCombinedAmt = expectedCombinedRaw * enemyLeechResMult(1)
+
+			assertGreater(dualOutput.LifeLeechAmountTotal, singleHandAmt, "cross-hand simultaneous hits boost effective leech above single hand")
+			assert.are.near(expectedCombinedAmt, dualOutput.LifeLeechAmountTotal, 1e-3, "identical simultaneous weapons match E[max(MH, OH)]")
 		end)
 
 		it("sums MH and OH leech below 40k cap and enforces a single 40k cap above it for combinesHitsWhenDualWielding", function()
@@ -862,12 +890,16 @@ describe("TestLeech", function()
 			]], "Weapon 2")
 			addSkill("Armour Breaker 20/0  1")
 			setEnemyLevel(1)
-			setCustomMods("Leech 5% of Physical Damage as Life")
+			setCustomMods([[
+				Leech 5% of Physical Damage as Life
+				20% of Life Leech is Instant
+			]])
 			build.configTab.modList:NewMod("SkillData", "LIST", { key = "combinesHitsWhenDualWielding", value = true }, "Test")
 			local overCapOutput = recalculate()
 
 			local maxSingleHitAmt = data.misc.LeechDmgCap * 0.05 * enemyLeechResMult(1)
 			assert.are.near(maxSingleHitAmt, overCapOutput.LifeLeechAmountTotal, 1e-2, "combined hits above 40k cap cannot exceed single 40k cap")
+			assert.are.near(maxSingleHitAmt * 0.20, overCapOutput.LifeLeechAmountInstant, 1e-2, "combined hits instant leech also respects single 40k cap")
 		end)
 	end)
 

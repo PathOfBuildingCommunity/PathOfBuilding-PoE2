@@ -417,41 +417,39 @@ end
 ---@param rollMax number
 ---@param numInstances number
 ---@param instanceCap number|nil defaults to 1
----@return number
+---@return number effectiveRoll expected effective roll value
+---@return number rollFactor expected roll position in [0, 1]
 local function getEffectiveRoll(rollMin, rollMax, numInstances, instanceCap)
 	instanceCap = instanceCap or 1
 	if (rollMax or 0) <= 0 or (numInstances or 0) <= 0 or instanceCap <= 0 then
-		return 0
+		return 0, 0
 	end
 	if numInstances <= instanceCap then
-		return (rollMin + rollMax) / 2
+		return (rollMin + rollMax) / 2, 0.5
 	end
 	local rollFactor = (numInstances - (instanceCap - 1) / 2) / (numInstances + 1)
-	return rollMin + rollFactor * (rollMax - rollMin)
+	return rollMin + rollFactor * (rollMax - rollMin), rollFactor
 end
 
---- Calculates leech amount for highest active instance per a hand/skill,
---- accounts for damage variance and crit share.
----@param handOutput table output table (globalOutput, output.MainHand, or output.OffHand)
----@param res "Life" | "Mana" | "EnergyShield"
----@return number effectiveAmount effective over-time leech amount per active instance
----@return number activeInstances expected number of simultaneously active leech instances
----@return number critActiveChance probability (0 to 1) that the active instance came from a crit
-local function calcHandEffectiveLeech(handOutput, res)
-	if not handOutput then
+--- Calculates expected average value of active instances (up to `instanceCap`) across `totalInstances` hits,
+--- accounting for uniform damage variance and crit dominance.
+---@param hitMin number minimum non-crit instance value
+---@param hitMax number maximum non-crit instance value
+---@param critMin number minimum crit instance value
+---@param critMax number maximum crit instance value
+---@param critChance number crit probability in [0, 1]
+---@param totalInstances number expected number of simultaneously active instances
+---@param instanceCap number|nil max simultaneously active instances (defaults to 1)
+---@param wantBreakdown boolean|nil when true, also returns intermediate roll breakdown data
+---@return number effectiveAmount expected average value per active instance
+---@return number activeInstances total expected overlapping instances before capping
+---@return number critActiveChance share/probability (0 to 1) of active instance(s) coming from crits
+---@return table|nil rollData intermediate crit/non-crit roll values and factors when `wantBreakdown` is true
+local function calcEffectiveInstanceRoll(hitMin, hitMax, critMin, critMax, critChance, totalInstances, instanceCap, wantBreakdown)
+	instanceCap = instanceCap or 1
+	if totalInstances <= 0 or instanceCap <= 0 then
 		return 0, 0, 0
 	end
-	local duration = handOutput[res .. "LeechDuration"] or 0
-	local totalInstances = handOutput[res .. "LeechInstances"] or 0
-	if duration <= 0 or totalInstances <= 0 then
-		return 0, 0, 0
-	end
-
-	local critChance = (handOutput.CritChance or 0) / 100
-	local hitMin = handOutput[res .. "LeechAmountHitMin"] or 0
-	local hitMax = handOutput[res .. "LeechAmountHitMax"] or 0
-	local critMin = handOutput[res .. "LeechAmountCritMin"] or 0
-	local critMax = handOutput[res .. "LeechAmountCritMax"] or 0
 
 	local critInstances = critMax > 0 and (totalInstances * critChance) or 0
 	local nonCritInstances = hitMax > 0 and (totalInstances * (1 - critChance)) or 0
@@ -460,12 +458,87 @@ local function calcHandEffectiveLeech(handOutput, res)
 		return 0, 0, 0
 	end
 
-	local critActiveChance = 1 - (1 - critInstances / activeInstances) ^ m_max(activeInstances, 1)
-	local critEffective = getEffectiveRoll(critMin, critMax, critInstances)
-	local nonCritEffective = getEffectiveRoll(hitMin, hitMax, nonCritInstances)
+	local critActiveChance, critEffective, critRollFactor, nonCritRollInstances, nonCritEffective, nonCritRollFactor
+	if instanceCap == 1 then
+		critActiveChance = 1 - (1 - critInstances / activeInstances) ^ m_max(activeInstances, 1)
+		critEffective, critRollFactor = getEffectiveRoll(critMin, critMax, critInstances, 1)
+		nonCritRollInstances = hitMax > 0 and activeInstances or 0
+		nonCritEffective, nonCritRollFactor = getEffectiveRoll(hitMin, hitMax, nonCritRollInstances, 1)
+	else
+		-- NOTE: Multi-instance cap (> 1) is not currently relevant for leech,
+		-- but is kept generic here so it can be reused for multi-stack mechanics (e.g. ailments like Poison).
+		local filledSlots = m_min(activeInstances, instanceCap)
+		local critSlots = m_min(critInstances, filledSlots)
+		local nonCritSlots = filledSlots - critSlots
+		critActiveChance = critSlots / filledSlots
+		critEffective, critRollFactor = getEffectiveRoll(critMin, critMax, critInstances, critSlots)
+		nonCritRollInstances = nonCritInstances
+		nonCritEffective, nonCritRollFactor = getEffectiveRoll(hitMin, hitMax, nonCritInstances, nonCritSlots)
+	end
 	local effectiveAmount = critActiveChance * critEffective + (1 - critActiveChance) * nonCritEffective
 
+	if wantBreakdown then
+		return effectiveAmount, activeInstances, critActiveChance, {
+			critEffective = critEffective,
+			nonCritEffective = nonCritEffective,
+			critRollFactor = critRollFactor,
+			nonCritRollFactor = nonCritRollFactor,
+			critInstances = critInstances,
+			nonCritRollInstances = nonCritRollInstances,
+		}
+	end
 	return effectiveAmount, activeInstances, critActiveChance
+end
+
+--- Calculates leech amount for highest active instance per a hand/skill,
+--- accounts for damage variance and crit share.
+---@param handOutput table output table (globalOutput, output.MainHand, or output.OffHand)
+---@param res "Life" | "Mana" | "EnergyShield"
+---@param wantBreakdown boolean|nil when true, also returns intermediate roll breakdown data
+---@return number effectiveAmount effective over-time leech amount per active instance
+---@return number activeInstances expected number of simultaneously active leech instances
+---@return number critActiveChance probability (0 to 1) that the active instance came from a crit
+---@return table|nil rollData intermediate crit/non-crit roll values and factors when `wantBreakdown` is true
+local function calcHandEffectiveLeech(handOutput, res, wantBreakdown)
+	if not handOutput then
+		return 0, 0, 0
+	end
+	local duration = handOutput[res .. "LeechDuration"] or 0
+	local totalInstances = handOutput[res .. "LeechInstances"] or 0
+	if duration <= 0 or totalInstances <= 0 then
+		return 0, 0, 0
+	end
+	return calcEffectiveInstanceRoll(
+		handOutput[res .. "LeechAmountHitMin"] or 0,
+		handOutput[res .. "LeechAmountHitMax"] or 0,
+		handOutput[res .. "LeechAmountCritMin"] or 0,
+		handOutput[res .. "LeechAmountCritMax"] or 0,
+		(handOutput.CritChance or 0) / 100,
+		totalInstances,
+		1,
+		wantBreakdown
+	)
+end
+
+--- Estimates expected highest leech roll across both hands for simultaneous dual-wield hits
+--- by pooling both hands' rolls into their averaged range.
+---@param mhOutput table output.MainHand table
+---@param ohOutput table output.OffHand table
+---@param res "Life" | "Mana" | "EnergyShield"
+---@param mhInstances number active instances from Main Hand
+---@param ohInstances number active instances from Off Hand
+---@return number
+local function calcPooledDualWieldLeech(mhOutput, ohOutput, res, mhInstances, ohInstances)
+	local pooledInstances = m_max(mhInstances, 1) + m_max(ohInstances, 1)
+	local pooledAmount = calcEffectiveInstanceRoll(
+		((mhOutput[res .. "LeechAmountHitMin"] or 0) + (ohOutput[res .. "LeechAmountHitMin"] or 0)) / 2,
+		((mhOutput[res .. "LeechAmountHitMax"] or 0) + (ohOutput[res .. "LeechAmountHitMax"] or 0)) / 2,
+		((mhOutput[res .. "LeechAmountCritMin"] or 0) + (ohOutput[res .. "LeechAmountCritMin"] or 0)) / 2,
+		((mhOutput[res .. "LeechAmountCritMax"] or 0) + (ohOutput[res .. "LeechAmountCritMax"] or 0)) / 2,
+		((mhOutput.CritChance or 0) + (ohOutput.CritChance or 0)) / 200,
+		pooledInstances
+	)
+	return pooledAmount
 end
 
 function calcSkillCooldown(skillModList, skillCfg, skillData)
@@ -4463,8 +4536,8 @@ function calcs.offence(env, actor, activeSkill)
 					output["ManaLeechFrom" .. damageType] = 0
 					output["EnergyShieldLeechFrom" .. damageType] = 0
 
-					if skillFlags.totem and not noLifeLeech then
-						output["LifeLeechFrom" .. damageType] = skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
+					if skillFlags.totem then
+						output["LifeLeechFrom" .. damageType] = noLifeLeech and 0 or skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
 					else
 						output["LifeLeechFrom" .. damageType] = noLifeLeech and 0 or getDmgTypeLeechPercent("Life", damageType, skillModList, cfg, enemyDB)
 						output["ManaLeechFrom" .. damageType] = noManaLeech and 0 or getDmgTypeLeechPercent("Mana", damageType, skillModList, cfg, enemyDB)
@@ -4635,10 +4708,14 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Base leech range & breakdown per resource (Stage 1 output & breakdown)
 		for _, res in ipairs(baseResourceList) do
+			if (output[res .. "LeechInstantProportion"] or 0) >= 1 then
+				output[res .. "LeechDuration"] = 0
+				output[res .. "LeechInstances"] = 0
+			end
 			local handEffective, activeInst, critActive = calcHandEffectiveLeech(output, res)
 			output[res .. "LeechActiveInstances"] = activeInst
 			output[res .. "LeechCritActiveChance"] = critActive
-			output[res .. "LeechBaseEffective"] = handEffective
+			output[res .. "LeechBaseEffective"] = (output[res .. "LeechInstantProportion"] or 0) >= 1 and (output[res .. "LeechAmountAvg"] or 0) or handEffective
 			local hitMinAmt = output[res .. "LeechAmountHitMin"] or 0
 			local hitMaxAmt = output[res .. "LeechAmountHitMax"] or 0
 			local critMinAmt = output[res .. "LeechAmountCritMin"] or 0
@@ -5048,6 +5125,9 @@ function calcs.offence(env, actor, activeSkill)
 			combineStat(res .. "LeechAmountAvg", "DPS")
 			combineStat(res .. "LeechAmountPerUse", "OR")
 			combineStat(res .. "LeechDuration", "OR")
+			if skillFlags.bothWeaponAttack and (output[res .. "LeechInstantProportion"] or 0) < 1 and (output[res .. "LeechDuration"] or 0) <= 0 then
+				output[res .. "LeechDuration"] = m_max(output.MainHand[res .. "LeechDuration"] or 0, output.OffHand[res .. "LeechDuration"] or 0)
+			end
 
 			mhAmount, mhInstances = calcHandEffectiveLeech(output.MainHand, res)
 			ohAmount, ohInstances = calcHandEffectiveLeech(output.OffHand, res)
@@ -5060,17 +5140,22 @@ function calcs.offence(env, actor, activeSkill)
 					local combinedHit = mhHit + ohHit
 					local cap = data.misc.LeechDmgCap
 					if combinedHit > cap and mhHit > 0 and ohHit > 0 then
-						local mhUncapped = mhAmount * (mhHit / m_min(cap, mhHit))
-						local ohUncapped = ohAmount * (ohHit / m_min(cap, ohHit))
-						effectiveRaw = (mhUncapped + ohUncapped) * (cap / combinedHit)
+						local mhCapScale = mhHit / m_min(cap, mhHit)
+						local ohCapScale = ohHit / m_min(cap, ohHit)
+						local combinedScale = cap / combinedHit
+						effectiveRaw = (mhAmount * mhCapScale + ohAmount * ohCapScale) * combinedScale
+						local mhAvg = output.MainHand[res .. "LeechAmountAvg"] or 0
+						local ohAvg = output.OffHand[res .. "LeechAmountAvg"] or 0
+						output[res .. "LeechAmountAvg"] = (mhAvg * mhCapScale + ohAvg * ohCapScale) * combinedScale
 						combinedHitCapped = true
 					else
 						effectiveRaw = mhAmount + ohAmount
 					end
 					activeInstances = m_max(mhInstances, ohInstances)
 				elseif skillData.doubleHitsWhenDualWielding then
-					-- Both weapons hit separately on the same attack: strongest instance applies, simultaneous hits share duration
-					effectiveRaw = m_max(mhAmount, ohAmount)
+					-- Both weapons hit separately on the same attack: strongest instance applies, with pooled roll boost when both hands overlap
+					local pooledAmount = (mhAmount > 0 and ohAmount > 0) and calcPooledDualWieldLeech(output.MainHand, output.OffHand, res, mhInstances, ohInstances) or 0
+					effectiveRaw = m_max(mhAmount, ohAmount, pooledAmount)
 					activeInstances = m_max(mhInstances, ohInstances)
 				else
 					-- Alternating weapons
