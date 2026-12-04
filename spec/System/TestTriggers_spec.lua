@@ -304,7 +304,7 @@ describe("TestTriggers", function()
 			assert.are.equals(0.8, mainSkill.skillModList:More(mainSkill.skillCfg, "Damage"))
 		end)
 
-		it("falls back to self-cast when nothing can Critically Hit", function()
+		it("falls back to self-cast when no skill can trigger it", function()
 			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nComet 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
@@ -312,6 +312,16 @@ describe("TestTriggers", function()
 			assert.is_nil(mainSkill.skillData.triggered)
 			assert.are.equals("No Cast on Critical Triggering Skill Found", mainSkill.infoMessage)
 			assert.are.equals("DPS reported assuming Self-Cast", mainSkill.infoMessage2)
+		end)
+
+		it("never triggers from a source that can't Critically Hit", function()
+			build.configTab.input.customMods = "Never deal Critical Hits"
+			build.configTab:BuildModList()
+			setupCastOnCritical()
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("Cast on Critical's Trigger: Spark", mainSkill.infoMessage)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			assert.are.equals(0, build.calcsTab.mainOutput.TotalDPS)
 		end)
 
 		it("ignores hits from skills used by totems", function()
@@ -1014,6 +1024,19 @@ describe("TestTriggers", function()
 			assert.are.equals("Elemental Storm's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 			selectSkill(2, 2)
 			assert.is_not_nil(build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("Critical Hit triggers never trigger from Spells that can't Critically Hit", function()
+			build.configTab.input.customMods = "Never deal Critical Hits"
+			build.configTab:BuildModList()
+			allocAscendancyNode("Sorceress", "Stormweaver", 12882)
+			setupSupport("Spark", "Mana Flare")
+			for _, skill in ipairs({ { "Spark", 2 }, { "Elemental Storm", 1 } }) do
+				selectSkill(groupIndex(skill[1]), skill[2])
+				assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.triggered)
+				assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+				assert.are.equals(0, build.calcsTab.mainOutput.TotalDPS)
+			end
 		end)
 
 		it("ignores skills the support doesn't support", function()
