@@ -216,23 +216,28 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 		refreshJewelStatCache(env)
 	end
 	-- Run first pass radius jewels // jewel functions caught by jewelOtherFuncs
+	local appliedTimeLostSockets
 	for _, rad in pairs(env.radiusJewelList) do
 		if rad.type == "Other" and rad.nodes[node.id] and rad.nodes[node.id].type ~= "Mastery" then
 			if rad.item.baseName:find("Time%-Lost") == nil and rad.item.baseName:find("Timeless Jewel") == nil then
 				runRadiusJewelFunc(rad, node, modList, rad.data)
 			elseif node.type == "Normal" or node.type == "Notable" then
-				local cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
-				if not cache or (cache.hash ~= rad.jewelHash) then
-					refreshJewelStatCache(env)
+				if not appliedTimeLostSockets or not appliedTimeLostSockets[rad.nodeId] then
+					appliedTimeLostSockets = appliedTimeLostSockets or { }
+					appliedTimeLostSockets[rad.nodeId] = true
+					local cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
+					if not cache or (cache.hash ~= rad.jewelHash) then
+						refreshJewelStatCache(env)
+						cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
+					end
+					if node.type == "Normal" and node.isAttribute and cache and #cache.attributeModList > 0 then
+						modList:CopyList(cache.attributeModList)
+					elseif node.type == "Normal" and not node.isAttribute and cache and #cache.smallModList > 0 then
+						modList:CopyList(cache.smallModList)
+					elseif node.type == "Notable" and cache and #cache.notableModList > 0 then
+						modList:CopyList(cache.notableModList)
+					end
 				end
-				if node.type == "Normal" and node.isAttribute and cache and #cache.attributeModList > 0 then
-					modList:CopyList(cache.attributeModList)
-				elseif node.type == "Normal" and not node.isAttribute and cache and #cache.smallModList > 0 then
-					modList:CopyList(cache.smallModList)
-				elseif node.type == "Notable" and cache and #cache.notableModList > 0 then
-					modList:CopyList(cache.notableModList)
-				end
-				break
 			end
 		end
 	end
@@ -1291,30 +1296,23 @@ function calcs.initEnv(build, mode, override, specEnv)
 						end
 					end
 					if item and not (node and node.sinister) and ( item.jewelRadiusIndex or (override and override.extraJewelFuncs and #override.extraJewelFuncs > 0) ) then
-						-- Non-unique Time-Lost Jewels use an upgraded radius tier when the build
-						-- has e.g. Baryanic Leylines allocated.
-						local effectiveRadiusIndex = item.jewelRadiusIndex
-						if effectiveRadiusIndex and item.base and item.base.subType == "Radius"
-							and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
-							effectiveRadiusIndex = data.resolveTimeLostRadiusIndex(effectiveRadiusIndex, nodesModsList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius"))
-						end
 						-- Jewel has a radius, add it to the list
 						local funcList = (item.jewelData and item.jewelData.funcList) or { { type = "Self", func = defaultRadiusJewelFunc } }
 						for _, func in ipairs(funcList) do
 							t_insert(env.radiusJewelList, {
-								nodes = node.nodesInRadius and node.nodesInRadius[effectiveRadiusIndex] or { },
+								nodes = node.nodesInRadius and node.nodesInRadius[item.jewelRadiusIndex] or { },
 								func = func.func,
 								type = func.type,
 								item = item,
 								nodeId = slot.nodeId,
-								attributes = node.attributesInRadius and node.attributesInRadius[effectiveRadiusIndex] or { },
+								attributes = node.attributesInRadius and node.attributesInRadius[item.jewelRadiusIndex] or { },
 								data = { },
 								-- store this to compare with cache later
 								jewelHash = getHashFromString(item.modSource..item.raw)
 							})
 							if func.type ~= "Self" and node.nodesInRadius then
 								-- Add nearby unallocated nodes to the extra node list
-								for nodeId, node in pairs(node.nodesInRadius[effectiveRadiusIndex]) do
+								for nodeId, node in pairs(node.nodesInRadius[item.jewelRadiusIndex]) do
 									if not env.allocNodes[nodeId] then
 										env.extraRadiusNodeList[nodeId] = env.spec.nodes[nodeId]
 									end
@@ -1789,6 +1787,29 @@ function calcs.initEnv(build, mode, override, specEnv)
 			end
 		else
 			matchedName[name] = { side = ascTbl.side, matched = false }
+		end
+	end
+
+	-- Apply generic "% increased radius" scaling to non-unique Time-Lost jewels after
+	-- passives, config/custom modifiers, and equipped gear modifiers are all available.
+	local nonUniqueTimeLostRadiusInc = nodesModsList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius") + env.modDB:Sum("INC", nil, "NonUniqueTimeLostJewelRadius")
+	env.nonUniqueTimeLostRadiusScale = 1 + nonUniqueTimeLostRadiusInc / 100
+	if env.nonUniqueTimeLostRadiusScale ~= 1 then
+		for _, rad in ipairs(env.radiusJewelList) do
+			local item = rad.item
+			if item and item.jewelRadiusIndex and item.base and item.base.subType == "Radius"
+				and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
+				local socketNode = env.spec.nodes[rad.nodeId]
+				local scaledNodes = env.spec.tree:GetNodesInRadius(socketNode, item.jewelRadiusIndex, env.nonUniqueTimeLostRadiusScale)
+				rad.nodes = scaledNodes
+				if rad.type ~= "Self" then
+					for nodeId in pairs(scaledNodes) do
+						if not env.allocNodes[nodeId] then
+							env.extraRadiusNodeList[nodeId] = env.spec.nodes[nodeId]
+						end
+					end
+				end
+			end
 		end
 	end
 

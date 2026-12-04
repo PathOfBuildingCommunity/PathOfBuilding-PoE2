@@ -877,3 +877,53 @@ function PassiveTreeClass:GetNodeTargetSize(node)
 		return { width = 0, height = 0 }
 	end
 end
+
+-- Returns the map of nodes within the given radius of a socket, supporting arbitrary radius scaling
+-- (e.g. Baryanic Leylines, custom modifiers, or gear mods).
+function PassiveTreeClass:GetNodesInRadius(socket, radiusIndex, radiusScale)
+	if not socket or not radiusIndex then
+		return { }
+	end
+	if not radiusScale or radiusScale == 1 then
+		return socket.nodesInRadius and socket.nodesInRadius[radiusIndex] or { }
+	end
+	if radiusScale <= 0 then
+		return { }
+	end
+	local radiusInfo = data.jewelRadius[radiusIndex]
+	if not radiusInfo or not socket.x or not socket.y then
+		return { }
+	end
+
+	local cacheHost = self.sockets[socket.id] or socket
+	cacheHost.scaledNodesInRadius = cacheHost.scaledNodesInRadius or { }
+	cacheHost.scaledNodesInRadius[radiusIndex] = cacheHost.scaledNodesInRadius[radiusIndex] or { }
+	local cached = cacheHost.scaledNodesInRadius[radiusIndex][radiusScale]
+	if cached then
+		return cached
+	end
+
+	local distMult = data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
+	local outer = radiusInfo.outer * distMult * radiusScale
+	local inner = radiusInfo.inner * distMult * radiusScale
+	local outerSquared = outer * outer
+	local innerSquared = inner * inner
+	local minX, maxX = socket.x - outer, socket.x + outer
+	local minY, maxY = socket.y - outer, socket.y + outer
+
+	local nodesInRadius = { }
+	for _, node in pairs(self.nodes) do
+		if node.x and node.x >= minX and node.x <= maxX and node.y and node.y >= minY and node.y <= maxY
+			and node.id ~= socket.id and not node.isBlighted and node.group and not node.isProxy
+			and not node.group.isProxy and not node.isMastery then
+			local vX, vY = node.x - socket.x, node.y - socket.y
+			local distSquared = vX * vX + vY * vY
+			if distSquared <= outerSquared and innerSquared <= distSquared then
+				nodesInRadius[node.id] = node
+			end
+		end
+	end
+
+	cacheHost.scaledNodesInRadius[radiusIndex][radiusScale] = nodesInRadius
+	return nodesInRadius
+end
