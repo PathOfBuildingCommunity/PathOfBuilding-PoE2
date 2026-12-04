@@ -1,6 +1,7 @@
 describe("BaryanicLeylines", function()
 	before_each(function()
 		newBuild()
+		build.characterLevelAutoMode = false
 	end)
 
 	teardown(function()
