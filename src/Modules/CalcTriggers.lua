@@ -269,20 +269,28 @@ local function calcAilmentEnergy(env, cachedData, metaData, config, maxAward)
 	return (shockRate * shockEnergy + igniteRate * igniteEnergy + freezeRate * freezeEnergy) / rate, rate, breakdown
 end
 
--- Only hits made by the player themselves, with the weapon set the triggered skill is used in, can trigger things
+-- Only skills used by the player themselves, with the weapon set the triggered skill is used in, can trigger things
 ---@param env Env
 ---@param skill ActiveSkill
 ---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
----@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
 ---@param allowTriggered boolean? Also accept skills that are themselves triggered
-local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
+local function isUseSource(env, skill, sourceCond, allowTriggered)
 	local flags = getSkillFlags(env, skill)
 	local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
 	local weaponSet = skill.socketGroup and skill.socketGroup.usingSkillSet
 	local inWeaponSet = not weaponSet or weaponSet == env.weaponSet
 	-- Skills whose calculation is waiting on this one can't trigger it, so triggers can't feed each other forever
 	local limited = env.limitedSkills and env.limitedSkills[cacheSkillUUID(skill, env)]
-	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and (allowTriggered or not isTriggered(skill)) and usedByPlayer and inWeaponSet and not flags.disable and not limited and (not sourceCond or sourceCond(skill))
+	return (allowTriggered or not isTriggered(skill)) and usedByPlayer and inWeaponSet and not flags.disable and not limited and (not sourceCond or sourceCond(skill))
+end
+
+---@param env Env
+---@param skill ActiveSkill
+---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
+---@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
+---@param allowTriggered boolean? Also accept skills that are themselves triggered
+local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
+	return canHit(skill) and (allowFakeHit or not getSkillFlags(env, skill).fakeHit) and isUseSource(env, skill, sourceCond, allowTriggered)
 end
 
 -- Source skill calculations, shared by one calculator override's passes
@@ -691,6 +699,7 @@ end
 ---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
 ---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
 ---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
+---@field sourceRate (fun(env: Env, actor: Actor, sourceData: CachedSkillData): number, string[])? Triggering events per second when they aren't the source's uses or hits, with breakdown lines
 
 -- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
 ---@param skill ActiveSkill
@@ -722,7 +731,14 @@ local function defaultTriggerHandler(env, actor, config)
 
 	local source, sourceData
 	for _, candidate in ipairs(env.player.activeSkillList) do
-		if candidate ~= skill and isHitSource(env, candidate, config.sourceCond, nil, config.allowTriggered) and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance)) then
+		local isSource
+		-- Skills that trigger on use don't need to Hit, such as Curses and Warcries
+		if config.triggerOnUse then
+			isSource = isUseSource(env, candidate, config.sourceCond, config.allowTriggered)
+		else
+			isSource = isHitSource(env, candidate, config.sourceCond, nil, config.allowTriggered)
+		end
+		if candidate ~= skill and isSource and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance)) then
 			source, sourceData = findTriggerSkill(env, candidate, source, sourceData, config.comparer or defaultComparer)
 		end
 	end
@@ -737,6 +753,10 @@ local function defaultTriggerHandler(env, actor, config)
 	-- Once per use, not on each of its hits
 	if config.triggerOnUse then
 		trigRate = sourceData.Speed
+	end
+	local sourceRateBreakdown
+	if config.sourceRate then
+		trigRate, sourceRateBreakdown = config.sourceRate(env, actor, sourceData)
 	end
 
 	local icdr = calcLib.mod(skillModList, skillCfg, "CooldownRecovery")
@@ -813,7 +833,13 @@ local function defaultTriggerHandler(env, actor, config)
 		if config.assumingEveryHitKills then
 			t_insert(breakdown.EffectiveSourceRate, "Assuming every attack kills")
 		end
-		t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
+		if sourceRateBreakdown then
+			for _, line in ipairs(sourceRateBreakdown) do
+				t_insert(breakdown.EffectiveSourceRate, line)
+			end
+		else
+			t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
+		end
 		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", trigRate))
 	end
 
@@ -928,6 +954,56 @@ local function isProjectileAttack(skill)
 	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
 end
 
+-- Adapted from PoB1's Doom Blast trigger sources. Curses end when they expire, when they are
+-- replaced (e.g. Cursed Ground with limit), or when Hexblast detonates them
+---@param env Env
+---@param actor Actor
+---@param sourceData CachedSkillData
+local function doomBlastRate(env, actor, sourceData)
+	local curseName = sourceData.ActiveSkill.activeEffect.grantedEffect.name
+	local curseOutput = sourceData.Env.player.output
+	local castRate = sourceData.Speed
+	local rate, lines = castRate, { s_format("%.2f ^8(%s cast rate)", castRate, curseName) }
+	local mode = env.configInput.doomBlastSource or "expiration"
+	local curseData = sourceData.ActiveSkill.skillData
+	if curseData.curseZone then
+		-- Each Cursed Ground area ends once, when it expires or when a new area over the limit replaces it
+		local areas = (1 + 2 * (curseData.spellCascadesPerSide or 0)) * (curseOutput.Repeats or 1)
+		rate = castRate * areas
+		t_insert(lines, s_format("x %d ^8(Cursed Ground areas per cast)", areas))
+		mode = "replacement"
+	elseif mode == "expiration" then
+		local expirationRate = 1 / curseOutput.Duration
+		if expirationRate < castRate then
+			rate, lines = expirationRate, { s_format("1 / %.2f ^8(%s duration)", curseOutput.Duration, curseName) }
+		else
+			-- If a curse expires before it can be cast again, curse expiration is equivalent to curse replacement
+			mode = "replacement"
+		end
+	elseif mode == "hexblast" then
+		local hexblast, hexblastData
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id == "HexblastPlayer" and isUseSource(env, skill) then
+				hexblast, hexblastData = findTriggerSkill(env, skill, hexblast, hexblastData, defaultComparer)
+			end
+		end
+		if hexblastData then
+			-- Unlike in PoE1, Hexblast can only detonate Curses that are at least half expired
+			local wait = m_max(1 / hexblastData.Speed, (curseOutput.CurseDelay or 0) + curseOutput.Duration / 2)
+			rate = 1 / (1 / castRate + wait)
+			lines = { s_format("1 / (%.2f + %.2f) ^8(%s cast time, then Hexblast once the curse is half expired)", 1 / castRate, wait, curseName) }
+		end
+	end
+	if mode == "replacement" then
+		actor.mainSkill.skillModList:NewMod("UsesCurseOverlaps", "FLAG", true, "Config")
+		local overlaps = m_max(env.player.modDB:Sum("BASE", nil, "Multiplier:CurseOverlaps"), 1)
+		if overlaps > 1 then
+			rate = rate * overlaps
+			t_insert(lines, s_format("x %d ^8(curse overlaps)", overlaps))
+		end
+	end
+	return rate, lines
+end
 local elementalExpressionAttributes = {
 	["Fiery Explosion"] = "Str",
 	["Icy Wave"] = "Int",
@@ -966,6 +1042,8 @@ local configTable = {
 	-- Dusk Vigil's Ember Fusillade is UniqueDuskVigilTriggeredBlazingClusterPlayer, which isn't exported yet. Would trigger on Spell casts
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
+	-- Impending Doom. Curses you cast yourself trigger it when they end
+	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
 	-- Melee Strike Skills you use yourself
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
 	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },

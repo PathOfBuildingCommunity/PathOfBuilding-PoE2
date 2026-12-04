@@ -1088,6 +1088,46 @@ describe("TestTriggers", function()
 				assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
 			end)
 		end
+
+		it("Impending Doom triggers Doom Blast when the supported Curse expires or is replaced", function()
+			setupSupport("Despair", "Impending Doom")
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local cached = triggerSourceData()
+			assertNear(1 / cached.Env.player.output.Duration, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("doomBlastSource", "replacement")
+			assertNear(triggerSourceData().Speed, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("curseOverlaps", 3)
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Impending Doom triggers Doom Blast once for each Cursed Ground area", function()
+			build.skillsTab:PasteSocketGroup("Despair 20/0  1\nDoedre's Undoing 1/0  1\nImpending Doom 20/0  1\nSpell Cascade 20/0  1")
+			runCallback("OnFrame")
+			local index = groupIndex("Despair")
+			for i, skill in ipairs(build.skillsTab.socketGroupList[index].displaySkillList) do
+				if skill.activeEffect.grantedEffect.id == "DoomBlastPlayer" then
+					selectSkill(index, i)
+				end
+			end
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			-- Spell Cascade adds an area to either side, and each new area replaces one over the limit
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Impending Doom triggers Doom Blast when Hexblast detonates a half expired Curse", function()
+			build.skillsTab:PasteSocketGroup("Hexblast 20/0  1")
+			runCallback("OnFrame")
+			setupSupport("Despair", "Impending Doom")
+			setConfig("doomBlastSource", "hexblast")
+			local cached = triggerSourceData()
+			local curseOutput = cached.Env.player.output
+			local wait = curseOutput.CurseDelay + curseOutput.Duration / 2
+			assertNear(1 / (1 / cached.Speed + wait), build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
 	end)
 
 	describe("Fake hits", function()
