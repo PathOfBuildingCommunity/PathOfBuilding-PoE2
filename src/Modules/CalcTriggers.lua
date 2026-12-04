@@ -164,11 +164,8 @@ local function calcHitEnergy(env, cachedData, metaData, config, maxAward)
 	local output = cachedData.Env.player.output
 	local rate = (cachedData.HitSpeed or cachedData.Speed or 0) * (output.DpsMultiplier or 1)
 	if config.onCrit then
-		if (output.CritChance or 0) <= 0 then
-			return
-		end
 		-- Critical Hit chance already accounts for missing
-		rate = rate * output.CritChance / 100
+		rate = rate * (output.CritChance or 0) / 100
 	else
 		rate = rate * (output.HitChance or 100) / 100
 	end
@@ -327,8 +324,9 @@ local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config, ca
 				local maxAward = capacity and sourceMult * energyMult > 0 and capacity / (sourceMult * energyMult) or nil
 				local energy, rate, energyBreakdown = (config.sourceEnergy or calcHitEnergy)(env, cachedData, metaData, config, maxAward)
 				local energyPerHit = energy and roundEnergy(energy, sourceMult * energyMult)
-				local triggerRate = energyPerHit and energyPerHit > 0 and rate / m_ceil(maxEnergy / energyPerHit - 1e-9)
-				if energy and rate and triggerRate and triggerRate > bestTriggerRate then
+				local triggerRate = energyPerHit and energyPerHit > 0 and rate / m_ceil(maxEnergy / energyPerHit - 1e-9) or 0
+				-- A source that never triggers, such as one that can't Critically Hit, still beats having none
+				if energy and rate and (triggerRate > bestTriggerRate or not source) then
 					source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown, bestSourceMult = skill, energy, rate, triggerRate, energyBreakdown, sourceMult
 				end
 			end
@@ -465,7 +463,20 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 	local baseEnergyPerEvent = energyPerEvent
 	energyPerEvent = roundEnergy(energyPerEvent, sourceMult * energyMult)
 	if energyPerEvent * eventRate <= 0 then
-		assumeSelfCast(skill, s_format("%s gains no Energy from %ss", triggerName, config.eventName))
+		if not source then
+			assumeSelfCast(skill, s_format("%s gains no Energy from %ss", triggerName, config.eventName))
+			return
+		end
+		output.SkillTriggerRate = 0
+		skill.skillData.triggered = true
+		skill.skillData.triggerRate = 0
+		skill.skillData.triggerSourceUUID = cacheSkillUUID(source, env)
+		skill.infoMessage = triggerName .. "'s Trigger: " .. source.activeEffect.grantedEffect.name
+		skill.infoTrigger = triggerName
+		addTriggerSkillMods(skill, metaSkill)
+		if breakdown then
+			breakdown.SkillTriggerRate = { s_format("%s gains no Energy from %ss with %s", triggerName, config.eventName, source.activeEffect.grantedEffect.name) }
+		end
 		return
 	end
 	-- Each triggered skill separately rolls to refund half of the Energy it spent, and for Invocations
@@ -632,21 +643,15 @@ end
 ---@param cachedData CachedSkillData
 ---@param sourceData CachedSkillData?
 local function critComparer(cachedData, sourceData)
-	return critRate(cachedData) > (sourceData and critRate(sourceData) or 0)
-end
-
----@param data CachedSkillData
-local function elementalCritRate(data)
-	local output = data.Env.player.output
-	local dealsElemental = (output.FireHitAverage or 0) + (output.ColdHitAverage or 0) + (output.LightningHitAverage or 0) > 0
-	return dealsElemental and critRate(data) or 0
+	return not sourceData or critRate(cachedData) > critRate(sourceData)
 end
 
 -- Only Critical Hits that deal Elemental Damage can trigger
 ---@param cachedData CachedSkillData
 ---@param sourceData CachedSkillData?
 local function elementalCritComparer(cachedData, sourceData)
-	return elementalCritRate(cachedData) > (sourceData and elementalCritRate(sourceData) or 0)
+	local output = cachedData.Env.player.output
+	return (output.FireHitAverage or 0) + (output.ColdHitAverage or 0) + (output.LightningHitAverage or 0) > 0 and critComparer(cachedData, sourceData)
 end
 
 -- Identify the trigger action skill for trigger conditions, take highest Attack Per Second
