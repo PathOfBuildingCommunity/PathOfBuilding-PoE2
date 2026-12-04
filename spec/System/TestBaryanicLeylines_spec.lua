@@ -20,7 +20,6 @@ describe("BaryanicLeylines", function()
 	local function allocSingleNode(spec, node)
 		node.alloc = true
 		spec.allocNodes[node.id] = node
-		spec:BuildAllDependsAndPaths()
 	end
 
 	local function findNodeByName(spec, name)
