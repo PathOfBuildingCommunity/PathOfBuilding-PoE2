@@ -1301,7 +1301,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						local effectiveRadiusIndex = item.jewelRadiusIndex
 						if effectiveRadiusIndex and item.base and item.base.subType == "Radius"
 							and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
-							effectiveRadiusIndex = data.resolveTimeLostRadiusIndex(effectiveRadiusIndex, nodesModsList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius"))
+							effectiveRadiusIndex = data.resolveTimeLostRadiusIndex(effectiveRadiusIndex, nodesModsList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius") + modDB:Sum("INC", nil, "NonUniqueTimeLostJewelRadius"))
 						end
 						-- Jewel has a radius, add it to the list
 						local funcList = (item.jewelData and item.jewelData.funcList) or { { type = "Self", func = defaultRadiusJewelFunc } }

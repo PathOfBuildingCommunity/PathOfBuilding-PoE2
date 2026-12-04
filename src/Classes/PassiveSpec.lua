@@ -1473,12 +1473,16 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 end
 
 -- Returns the radius index a jewel uses in this spec, accounting for Time-Lost
--- radius upgrades from allocated passives (e.g. Baryanic Leylines)
+-- radius upgrades from allocated passives (e.g. Baryanic Leylines) and config/custom modifiers
 function PassiveSpecClass:GetJewelRadiusIndex(item)
 	local radiusIndex = item.jewelRadiusIndex
 	if radiusIndex and item.base and item.base.subType == "Radius"
 		and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
-		return data.resolveTimeLostRadiusIndex(radiusIndex, self.timeLostJewelRadiusIncrease)
+		local upgradePct = self.timeLostJewelRadiusIncrease or 0
+		if self.build and self.build.configTab and self.build.configTab.modList then
+			upgradePct = upgradePct + self.build.configTab.modList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius")
+		end
+		return data.resolveTimeLostRadiusIndex(radiusIndex, upgradePct)
 	end
 	return radiusIndex
 end
