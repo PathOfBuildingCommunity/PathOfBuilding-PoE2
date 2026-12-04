@@ -753,7 +753,8 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Evasion", "MORE", m_floor(baseBlind * effect), "Blind")
 			end
 		end
-		if modDB:Flag(nil, "Chill") then
+		-- The enemy's Chill is applied with the other non-damaging ailments
+		if modDB:Flag(nil, "Chill") and actor ~= env.enemy then
 			local ailmentData = data.nonDamagingAilment
 			local chillValue = modDB:Override(nil, "ChillVal") or ailmentData.Chill.default
 
@@ -762,7 +763,11 @@ local function doActorMisc(env, actor)
 
 			local effect = m_min(m_max(m_floor(chillValue *  totalChillSelfEffect), 0), modDB:Override(nil, "ChillMax") or ailmentData.Chill.max)
 
-			modDB:NewMod("ActionSpeed", "INC", effect * (modDB:Flag(nil, "SelfChillEffectIsReversed") and 1 or -1), "Chill")
+			if modDB:Flag(nil, "SelfChillEffectIsReversed") then
+				modDB:NewMod("ActionSpeed", "INC", effect, "Chill")
+			else
+				modDB:NewMod("ActionSpeed", "INC", -effect * calcLib.mod(modDB, nil, "SlowEffectOnSelf"), "Chill")
+			end
 		end
 		if modDB:Flag(nil, "Freeze") then
 			local effect = m_max(m_floor(70 * calcLib.mod(modDB, nil, "SelfChillEffect")), 0)
@@ -3277,14 +3282,16 @@ function calcs.perform(env, skipEHP)
 			condition = "Chilled",
 			mods = function(num)
 				local mods = {  }
+				-- Reduced Slowing Potency, such as on Unique enemies, lessens the slow but not the Chill magnitude
+				local slow = num * calcLib.mod(enemyDB, nil, "SlowEffectOnSelf")
 
 				if modDB:Flag(nil, "ChillCanStack") then
 					output["CurrentChill"] = num * m_min(enemyDB:Sum("BASE", nil, "Multiplier:ChillStacks"), modDB:Override(nil, "ChillStacksMax") or modDB:Sum("BASE", nil, "ChillStacksMax"))
 					if breakdown then
-						t_insert(mods, modLib.createMod("ActionSpeed", "INC", -num, "Chill Stacks", { type = "Condition", var = "Chilled" }, { type = "Multiplier", var = "ShockStacks", limit = modDB:Override(nil, "ShockStacksMax") or modDB:Sum("BASE", nil, "ShockStacksMax")}))
+						t_insert(mods, modLib.createMod("ActionSpeed", "INC", -slow, "Chill Stacks", { type = "Condition", var = "Chilled" }, { type = "Multiplier", var = "ShockStacks", limit = modDB:Override(nil, "ShockStacksMax") or modDB:Sum("BASE", nil, "ShockStacksMax")}))
 					end
 				else
-					t_insert(mods, modLib.createMod("ActionSpeed", "INC", -num, "Chill", { type = "Condition", var = "Chilled" }))
+					t_insert(mods, modLib.createMod("ActionSpeed", "INC", -slow, "Chill", { type = "Condition", var = "Chilled" }))
 				end
 
 				if output.HasBonechill and (hasGuaranteedBonechill or enemyDB:Sum("BASE", nil, "ChillVal") > 0) then
