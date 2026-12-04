@@ -322,6 +322,10 @@ return function(mod, flag, skill)
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
 },
+["triggered_on_critical_strike_%"] = {
+	skill("triggerOnCrit", true),
+	skill("chanceToTriggerOnCrit", nil),
+},
 ["triggered_by_mana_flare_support_%"] = {
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),

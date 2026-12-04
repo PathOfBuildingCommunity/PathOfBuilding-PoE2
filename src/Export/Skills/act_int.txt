@@ -372,6 +372,25 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
+#skill CorpsewadeCorpseCloudPlayer
+#set CorpsewadeCorpseCloudPlayer
+#flags area duration
+#baseMod mod("PoisonChance", "BASE", 100)
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Chaos")
+statMap = {
+	["corpse_explosion_monster_life_permillage_chaos"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 1000,
+	},
+},
+#mods
+#set CorpsewadeCorpseCloudExplosionPlayer
+#flags spell area
+#mods
+#skillEnd
+
 #skill DespairPlayer
 #set DespairPlayer
 #flags spell curse area duration
@@ -440,6 +459,19 @@ statMap = {
 
 #skill EmberFusilladePlayer
 #set EmberFusilladePlayer
+#flags spell duration projectile
+#mods
+#set EmberFusilladeExplosionPlayer
+#flags spell area projectile
+#mods
+#set EmberFusilladeBeamPlayer
+#flags spell projectile
+#mods
+#skillEnd
+
+#from item
+#skill UniqueDuskVigilTriggeredBlazingClusterPlayer
+#set UniqueDuskVigilTriggeredBlazingClusterPlayer
 #flags spell duration projectile
 #mods
 #set EmberFusilladeExplosionPlayer
@@ -1378,6 +1410,16 @@ statMap = {
 #flags spell projectile duration
 #mods
 #set SparkColdInfusedPlayer
+#flags spell projectile duration
+#mods
+#skillEnd
+
+#from item
+#skill UniqueEarthboundTriggeredSparkPlayer
+#set UniqueEarthboundTriggeredSparkPlayer
+#flags spell projectile duration
+#mods
+#set UniqueEarthboundTriggeredSparkColdInfusedPlayer
 #flags spell projectile duration
 #mods
 #skillEnd

@@ -977,6 +977,47 @@ describe("TestTriggers", function()
 		end)
 	end)
 
+	describe("Unique item triggers", function()
+		local function equipUnique(list, name)
+			for _, rawUnique in ipairs(data.uniques[list]) do
+				if rawUnique:match("^" .. name) then
+					build.itemsTab:CreateDisplayItemFromRaw(rawUnique)
+					build.itemsTab:AddDisplayItem()
+					runCallback("OnFrame")
+					return
+				end
+			end
+		end
+
+		it("Choir of the Storm triggers Lightning Bolt on Critical Hits up to its cooldown", function()
+			equipUnique("amulet", "Choir of the Storm")
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Lightning Bolt"), 1)
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("UniqueBreachLightningBoltPlayer", mainSkill.activeEffect.grantedEffect.id)
+			assert.is_truthy(mainSkill.skillData.triggerOnCrit)
+			assert.are.equals("Lightning Bolt's Trigger: Spark", mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			-- Skills that store several uses are not rounded to server ticks
+			assertNear(1 / 0.5, output.TriggerRateCap)
+			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.CritChance / 100), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Dusk Vigil triggers Ember Fusillade on every Spell cast", function()
+			equipUnique("staff", "Dusk Vigil")
+			selectSkill(groupIndex("Ember Fusillade"), 1)
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("UniqueDuskVigilTriggeredBlazingClusterPlayer", mainSkill.activeEffect.grantedEffect.id)
+			assert.are.equals("Ember Fusillade's Trigger: Firebolt", mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+	end)
+
 	describe("Support gem triggers", function()
 		-- The supported skill's group, with the support's triggered skill as the second skill
 		local function setupSupport(skill, support, weapon)
