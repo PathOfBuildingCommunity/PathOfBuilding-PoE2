@@ -115,8 +115,6 @@ describe("BaryanicLeylines", function()
 		assert.is_not_nil(socketId)
 		assert.is_not_nil(expandedNodeId)
 
-		allocSingleNode(build.spec, socketNode)
-		allocSingleNode(build.spec, expandedNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: RARE
 Test Time-Lost
@@ -128,6 +126,8 @@ Item Level: 80
 --------
 Small Passive Skills in Radius also grant +20 to Maximum Life
 ]])
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, expandedNode)
 		runCallback("OnFrame")
 
 		local lifeWithout = build.calcsTab.mainOutput.Life
@@ -149,8 +149,6 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 		assert.is_not_nil(socketId)
 		assert.is_not_nil(expandedNodeId)
 
-		allocSingleNode(build.spec, socketNode)
-		allocSingleNode(build.spec, expandedNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: UNIQUE
 Against the Darkness
@@ -162,6 +160,8 @@ Item Level: 80
 --------
 Small Passive Skills in Radius also grant +20 to Maximum Life
 ]])
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, expandedNode)
 		runCallback("OnFrame")
 
 		local lifeWithout = build.calcsTab.mainOutput.Life
@@ -181,8 +181,6 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 		assert.is_not_nil(socketId)
 		assert.is_not_nil(expandedNodeId)
 
-		allocSingleNode(build.spec, socketNode)
-		allocSingleNode(build.spec, expandedNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: RARE
 Test Time-Lost
@@ -194,6 +192,8 @@ Item Level: 80
 --------
 Small Passive Skills in Radius also grant +20 to Maximum Life
 ]])
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, expandedNode)
 		runCallback("OnFrame")
 
 		local lifeWithout = build.calcsTab.mainOutput.Life
@@ -228,9 +228,6 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
-		allocSingleNode(build.spec, baryanicNode)
-		allocSingleNode(build.spec, socketNode)
-		allocSingleNode(build.spec, farNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: RARE
 Test Time-Lost
@@ -242,6 +239,9 @@ Item Level: 80
 --------
 Small Passive Skills in Radius also grant +20 to Maximum Life
 ]])
+		allocSingleNode(build.spec, baryanicNode)
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, farNode)
 		runCallback("OnFrame")
 
 		local lifeAt140 = build.calcsTab.mainOutput.Life
@@ -272,9 +272,9 @@ Non-Unique Time-Lost Jewels have 200% increased radius
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
-		allocSingleNode(build.spec, baryanicNode)
 		build.configTab.input.customMods = "Non-Unique Time-Lost Jewels have 200% increased radius"
 		build.configTab:BuildModList()
+		allocSingleNode(build.spec, baryanicNode)
 		allocSingleNode(build.spec, socketANode)
 		allocSingleNode(build.spec, socketBNode)
 		allocSingleNode(build.spec, sharedNode)
@@ -308,6 +308,11 @@ Item Level: 80
 Upgrades Radius to Very Large
 Small Passive Skills in Radius also grant +15 to Maximum Mana
 ]])
+		allocSingleNode(build.spec, baryanicNode)
+		allocSingleNode(build.spec, socketANode)
+		allocSingleNode(build.spec, socketBNode)
+		allocSingleNode(build.spec, sharedNode)
+		build.buildFlag = true
 		runCallback("OnFrame")
 
 		assert.True(build.calcsTab.mainOutput.Life >= lifeBefore + 20)
