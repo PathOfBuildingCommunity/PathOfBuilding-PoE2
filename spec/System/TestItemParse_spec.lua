@@ -217,6 +217,25 @@ describe("TestItemParse", function()
 		assert.are.equals("+12 to Dexterity", item.explicitModLines[1].line)
 	end)
 
+	it("keeps the first unsupported mod of a unique without an Implicits line (issue #2156)", function()
+		-- Same format as the unique database entries, which are re-parsed without a rarity line when added to a build
+		local item = new("Item"):Item([[
+			Opportunity
+			Ultimate Life Flask
+			League: Runes of Aldur
+			Effect is not removed when Unreserved Life is Filled
+			Cannot be Used manually
+			Used when you release a skill with Perfect Timing
+			Skills have (80-120)% longer Perfect Timing window during effect
+			(100-150)% increased Amount Recovered
+			(25-50)% reduced Recovery rate
+			(50-75)% reduced Charges per use
+			]])
+		assert.are.equals(0, #item.implicitModLines)
+		assert.are.equals(7, #item.explicitModLines)
+		assert.are.equals("Effect is not removed when Unreserved Life is Filled", item.explicitModLines[1].line)
+	end)
+
 	it("Pasted separated base granted skills stay implicit", function()
 		local item = new("Item"):Item([[
 			Item Class: Spears
