@@ -2408,6 +2408,7 @@ local specialModList = {
 	["leech ([%a ]+) (%d+)%% slower"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "INC", true) end,
 	["leech ([%a ]+) (%d+)%% more quickly"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "MORE", false) end,
 	["leech ([%a ]+) (%d+)%% less quickly"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "MORE", true) end,
+	["leech (%d+)%% faster"] = function(num) return { mod("LifeLeechRate", "INC", num), mod("ManaLeechRate", "INC", num), mod("EnergyShieldLeechRate", "INC", num) } end,
 	["life regeneration is applied to energy shield instead"] = { flag("ZealotsOath") },
 	["mana recovery from regeneration is also applied to runic ward"] = { flag("ManaRegenerationRecoversWard") },
 	["excess life recovery from regeneration is applied to energy shield"] = { flag("ZealotsOath", { type = "Condition", var = "FullLife" }) },
