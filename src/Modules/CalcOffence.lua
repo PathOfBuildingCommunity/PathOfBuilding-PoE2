@@ -5077,7 +5077,7 @@ function calcs.offence(env, actor, activeSkill)
 	-- Leech Part 4: Combine leech stats, calculate amounts, and fill breakdowns
 	-- This part handles, "LeechRate" mods, "LeechAmount" mods, and enemy "LeechResistance"
 
-	local useRate = (skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding) and ((globalOutput.Speed or 0) / 2) or (globalOutput.Speed or 0)
+	local useRate = globalOutput.Speed or 0
 	local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * (output.DpsMultiplier or 1)
 	
 	local enemyLeechResistance = data.monsterLeechResistanceTable[env.enemyLevel] / 100
