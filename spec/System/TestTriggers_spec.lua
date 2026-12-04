@@ -1152,13 +1152,12 @@ describe("TestTriggers", function()
 		it("Impending Doom triggers Doom Blast when the supported Curse expires or is replaced", function()
 			setupSupport("Despair", "Impending Doom")
 			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.is_truthy(build.configTab.varControls.doomBlastSource.shown())
 			local cached = triggerSourceData()
 			assertNear(1 / cached.Env.player.output.Duration, build.calcsTab.mainOutput.SkillTriggerRate)
 			setConfig("doomBlastSource", "replacement")
-			assertNear(triggerSourceData().Speed, build.calcsTab.mainOutput.SkillTriggerRate)
-			setConfig("curseOverlaps", 3)
 			local output = build.calcsTab.mainOutput
-			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)
+			assertNear(triggerSourceData().Speed / 2, output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
 		end)
 
@@ -1172,6 +1171,7 @@ describe("TestTriggers", function()
 				end
 			end
 			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.is_falsy(build.configTab.varControls.doomBlastSource.shown())
 			-- Spell Cascade adds an area to either side, and each new area replaces one over the limit
 			local output = build.calcsTab.mainOutput
 			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)

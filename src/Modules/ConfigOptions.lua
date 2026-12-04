@@ -360,10 +360,7 @@ local configSettings = {
 		modList:NewMod("Multiplier:DemonFlameStacks", "BASE", val, "Config", { type = "Condition", var = "DemonForm" } )
 	end },
 	{ label = "Doom Blast:", ifSkill = "Doom Blast" },
-	{ var = "doomBlastSource", type = "list", label = "Doom Blast Trigger Source:", ifSkill = "Doom Blast", list = {{val="expiration",label="Curse Expiration"},{val="replacement",label="Curse Replacement"},{val="hexblast",label="Hexblast Replacement"}} },
-	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkill = "Doom Blast", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:CurseOverlaps", "BASE", val, "Config", { type = "Condition", var = "Effective" })
-	end },
+	{ var = "doomBlastSource", type = "list", label = "Doom Blast Trigger Source:", ifSkill = "Doom Blast", ifSkillData = "doomBlastSourceSelectable", tooltip = "Controls how often the Curse supported by Impending Doom ends and triggers Doom Blast.\n\tCurse Expiration: the Curse is recast once it expires.\n\tCurse Replacement: the Curse is rotated with other Curses that replace it.\n\tHexblast Replacement: Hexblast detonates the Curse once it is half expired, then the Curse is recast.\nCursed Ground areas always trigger Doom Blast when they end, so this does not apply to them.", list = {{val="expiration",label="Curse Expiration"},{val="replacement",label="Curse Replacement"},{val="hexblast",label="Hexblast Replacement"}} },
 	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
 	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")
