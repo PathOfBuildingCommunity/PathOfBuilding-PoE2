@@ -4322,6 +4322,7 @@ function calcs.offence(env, actor, activeSkill)
 		local totalHitMin, totalHitMax, totalHitAvg = 0, 0, 0
 		local totalCritMin, totalCritMax, totalCritAvg = 0, 0, 0
 		local ghostReaver = skillModList:Flag(nil, "GhostReaver")
+		local leechPassData = breakdown and { Hit = { }, Crit = { } } or nil
 		for _, res in ipairs(baseResourceList) do
 			output[res .. "LeechAmountAvg"] = 0
 			output[res .. "LeechAmountInstant"] = 0
@@ -4615,12 +4616,13 @@ function calcs.offence(env, actor, activeSkill)
 					local leechableMax = m_min(data.misc.LeechDmgCap, allDmgAssumedMax) * dmgTypeRatioMax
 					
 					
-					output[dmgType .. "LeechableDmg" .. passTag .. "Avg"] = leechableAvg
-					output[dmgType .. "LeechableDmg" .. passTag .. "Min"] = leechableMin
-					output[dmgType .. "LeechableDmg" .. passTag .. "Max"] = leechableMax
-					if breakdown then
-						output[dmgType .. "LeechShare" .. passTag .. "Min"] = dmgTypeRatioMin
-						output[dmgType .. "LeechShare" .. passTag .. "Max"] = dmgTypeRatioMax
+					if leechPassData then
+						leechPassData[passTag][dmgType] = {
+							leechableMin = leechableMin,
+							leechableMax = leechableMax,
+							shareMin = dmgTypeRatioMin,
+							shareMax = dmgTypeRatioMax,
+						}
 					end
 					
 					-- add resource-specific output values for each pass
@@ -4712,7 +4714,7 @@ function calcs.offence(env, actor, activeSkill)
 				output[res .. "LeechDuration"] = 0
 				output[res .. "LeechInstances"] = 0
 			end
-			local handEffective, activeInst, critActive = calcHandEffectiveLeech(output, res)
+			local handEffective, activeInst, critActive, rollData = calcHandEffectiveLeech(output, res, breakdown ~= nil)
 			output[res .. "LeechActiveInstances"] = activeInst
 			output[res .. "LeechCritActiveChance"] = critActive
 			output[res .. "LeechBaseEffective"] = (output[res .. "LeechInstantProportion"] or 0) >= 1 and (output[res .. "LeechAmountAvg"] or 0) or handEffective
@@ -4733,7 +4735,7 @@ function calcs.offence(env, actor, activeSkill)
 			output[res .. "LeechBaseMax"] = baseMax
 
 			if breakdown and baseMax > 0 then
-				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate)
+				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate, leechPassData, totalCritMax, rollData)
 			end
 		end
 
@@ -5285,11 +5287,11 @@ function calcs.offence(env, actor, activeSkill)
 		local leechFlagMap = { Life = skillFlags.leechLife, EnergyShield = skillFlags.leechES, Mana = skillFlags.leechMana }
 		for _, res in ipairs(baseResourceList) do
 			if leechFlagMap[res] then
-				local bd = leechBreakdownData[res]
+				local leechData = leechBreakdownData[res]
 				local rawSpeedMod = calcLib.mod(skillModList, skillCfg, res .. "LeechRate")
 				breakdown[res .. "LeechDuration"] = breakdown.leechDuration(res, rawSpeedMod)
-				breakdown[res .. "LeechAmount"] = breakdown.leechAmount(res, bd, enemyLeechResistance, env.enemyLevel)
-				breakdown[res .. "Leech"] = breakdown.leech(res, hitRate, useRate, bd)
+				breakdown[res .. "LeechAmount"] = breakdown.leechAmount(res, leechData, enemyLeechResistance, env.enemyLevel)
+				breakdown[res .. "Leech"] = breakdown.leechRate(res, hitRate, useRate, leechData)
 			end
 			if (output[res .. "OnHitRate"] or 0) > 0 then
 				breakdown[res .. "OnHitRate"] = {
