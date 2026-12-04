@@ -1496,7 +1496,7 @@ function PassiveSpecClass:GetJewelRadiusIndex(item)
 	local radiusIndex = item.jewelRadiusIndex
 	if radiusIndex and item.base and item.base.subType == "Radius"
 		and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
-		local upgradePct = (self:GetNonUniqueTimeLostJewelRadiusScale(item) - 1) * 100
+		local upgradePct = m_floor((self:GetNonUniqueTimeLostJewelRadiusScale(item) - 1) * 100 + 0.5)
 		return data.resolveTimeLostRadiusIndex(radiusIndex, upgradePct)
 	end
 	return radiusIndex

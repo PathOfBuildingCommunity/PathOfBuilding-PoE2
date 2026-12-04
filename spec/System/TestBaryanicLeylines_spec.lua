@@ -7,6 +7,22 @@ describe("BaryanicLeylines", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	local function selectDiscipleOfVarashta(spec)
+		spec:SelectClass(spec.tree.classNameMap.Sorceress)
+		for ascendClassId, ascendClass in pairs(spec.curClass.classes) do
+			if ascendClass.name == "Disciple of Varashta" then
+				spec:SelectAscendClass(ascendClassId)
+				break
+			end
+		end
+	end
+
+	local function allocSingleNode(spec, node)
+		node.alloc = true
+		spec.allocNodes[node.id] = node
+		spec:BuildAllDependsAndPaths()
+	end
+
 	local function findNodeByName(spec, name)
 		for nodeId, node in pairs(spec.nodes) do
 			if node.name == name or node.dn == name then
@@ -95,12 +111,13 @@ describe("BaryanicLeylines", function()
 	end)
 
 	it("expands non-unique Time-Lost jewel radius when Baryanic Leylines is allocated", function()
+		selectDiscipleOfVarashta(build.spec)
 		local socketId, socketNode, expandedNodeId, expandedNode = findExpandedBandNode(build.spec, 1, 13, "Normal")
 		assert.is_not_nil(socketId)
 		assert.is_not_nil(expandedNodeId)
 
-		build.spec:AllocNode(socketNode)
-		build.spec:AllocNode(expandedNode)
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, expandedNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: RARE
 Test Time-Lost
@@ -119,7 +136,7 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
-		build.spec:AllocNode(baryanicNode)
+		allocSingleNode(build.spec, baryanicNode)
 		build.buildFlag = true
 		runCallback("OnFrame")
 
@@ -128,12 +145,13 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 	end)
 
 	it("does not expand Unique Time-Lost jewel radius when Baryanic Leylines is allocated", function()
+		selectDiscipleOfVarashta(build.spec)
 		local socketId, socketNode, expandedNodeId, expandedNode = findExpandedBandNode(build.spec, 1, 13, "Normal")
 		assert.is_not_nil(socketId)
 		assert.is_not_nil(expandedNodeId)
 
-		build.spec:AllocNode(socketNode)
-		build.spec:AllocNode(expandedNode)
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, expandedNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: UNIQUE
 Against the Darkness
@@ -151,7 +169,7 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
-		build.spec:AllocNode(baryanicNode)
+		allocSingleNode(build.spec, baryanicNode)
 		build.buildFlag = true
 		runCallback("OnFrame")
 
@@ -164,8 +182,8 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 		assert.is_not_nil(socketId)
 		assert.is_not_nil(expandedNodeId)
 
-		build.spec:AllocNode(socketNode)
-		build.spec:AllocNode(expandedNode)
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, expandedNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: RARE
 Test Time-Lost
@@ -192,6 +210,7 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 	end)
 
 	it("scales non-unique Time-Lost jewel radius arbitrarily from gear and stacks with Baryanic Leylines", function()
+		selectDiscipleOfVarashta(build.spec)
 		local socketId, socketNode
 		local farNodeId, farNode
 		for _, entry in ipairs(normalJewelSockets(build.spec)) do
@@ -210,9 +229,9 @@ Small Passive Skills in Radius also grant +20 to Maximum Life
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
-		build.spec:AllocNode(baryanicNode)
-		build.spec:AllocNode(socketNode)
-		build.spec:AllocNode(farNode)
+		allocSingleNode(build.spec, baryanicNode)
+		allocSingleNode(build.spec, socketNode)
+		allocSingleNode(build.spec, farNode)
 		local jewel = socketJewel(socketId, [[
 Rarity: RARE
 Test Time-Lost
@@ -248,17 +267,18 @@ Non-Unique Time-Lost Jewels have 200% increased radius
 	end)
 
 	it("applies modifiers from multiple overlapping Time-Lost jewels to a shared node", function()
+		selectDiscipleOfVarashta(build.spec)
 		local socketAId, socketANode, socketBId, socketBNode, sharedNodeId, sharedNode = findOverlappingSocketsAndNode(build.spec, 4, 3.4, "Normal")
 		assert.is_not_nil(sharedNodeId)
 
 		local _, baryanicNode = findNodeByName(build.spec, "Baryanic Leylines")
 		assert.is_not_nil(baryanicNode)
-		build.spec:AllocNode(baryanicNode)
+		allocSingleNode(build.spec, baryanicNode)
 		build.configTab.input.customMods = "Non-Unique Time-Lost Jewels have 200% increased radius"
 		build.configTab:BuildModList()
-		build.spec:AllocNode(socketANode)
-		build.spec:AllocNode(socketBNode)
-		build.spec:AllocNode(sharedNode)
+		allocSingleNode(build.spec, socketANode)
+		allocSingleNode(build.spec, socketBNode)
+		allocSingleNode(build.spec, sharedNode)
 		build.buildFlag = true
 		runCallback("OnFrame")
 
