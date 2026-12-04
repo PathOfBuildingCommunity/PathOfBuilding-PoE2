@@ -216,23 +216,28 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 		refreshJewelStatCache(env)
 	end
 	-- Run first pass radius jewels // jewel functions caught by jewelOtherFuncs
+	local appliedTimeLostSockets
 	for _, rad in pairs(env.radiusJewelList) do
 		if rad.type == "Other" and rad.nodes[node.id] and rad.nodes[node.id].type ~= "Mastery" then
 			if rad.item.baseName:find("Time%-Lost") == nil and rad.item.baseName:find("Timeless Jewel") == nil then
 				runRadiusJewelFunc(rad, node, modList, rad.data)
 			elseif node.type == "Normal" or node.type == "Notable" then
-				local cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
-				if not cache or (cache.hash ~= rad.jewelHash) then
-					refreshJewelStatCache(env)
+				if not appliedTimeLostSockets or not appliedTimeLostSockets[rad.nodeId] then
+					appliedTimeLostSockets = appliedTimeLostSockets or { }
+					appliedTimeLostSockets[rad.nodeId] = true
+					local cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
+					if not cache or (cache.hash ~= rad.jewelHash) then
+						refreshJewelStatCache(env)
+						cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
+					end
+					if node.type == "Normal" and node.isAttribute and cache and #cache.attributeModList > 0 then
+						modList:CopyList(cache.attributeModList)
+					elseif node.type == "Normal" and not node.isAttribute and cache and #cache.smallModList > 0 then
+						modList:CopyList(cache.smallModList)
+					elseif node.type == "Notable" and cache and #cache.notableModList > 0 then
+						modList:CopyList(cache.notableModList)
+					end
 				end
-				if node.type == "Normal" and node.isAttribute and cache and #cache.attributeModList > 0 then
-					modList:CopyList(cache.attributeModList)
-				elseif node.type == "Normal" and not node.isAttribute and cache and #cache.smallModList > 0 then
-					modList:CopyList(cache.smallModList)
-				elseif node.type == "Notable" and cache and #cache.notableModList > 0 then
-					modList:CopyList(cache.notableModList)
-				end
-				break
 			end
 		end
 	end
