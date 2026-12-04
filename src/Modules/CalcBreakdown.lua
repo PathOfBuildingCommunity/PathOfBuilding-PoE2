@@ -289,8 +289,7 @@ return function(modDB, output, actor)
 			else
 				t_insert(out, s_format("50.0%% ^8(expected roll; <= 1 %s)", singleLabel))
 			end
-			t_insert(out, s_format("%d + (%d - %d) x %.1f%%", rMin, rMax, rMin, rollPct))
-			t_insert(out, "^8min + (max - min) x expected roll")
+			t_insert(out, s_format("%d + (%d - %d) x %.1f%% ^8(min + (max - min) x expected roll)", rMin, rMax, rMin, rollPct))
 		end
 		t_insert(out, s_format("= %d", m_floor(effectiveAmt + 0.5)))
 	end
@@ -519,25 +518,37 @@ return function(modDB, output, actor)
 				end
 				t_insert(out, hasPerUseInstant and "Instant Leech Amount (from hits):" or "Instant Leech Amount (average instance):")
 				t_insert(out, "^8(uses average instance, not strongest active instance)")
-				breakdown.multiChain(out, {
+				local hitInstantLines = breakdown.multiChain(out, {
 					base = { "%d ^8(average base leech)", m_floor(leechData.avgBasePerHit + 0.5) },
 					{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
 					{ "%.4f ^8(level %d enemy leech resistance: %.2f%%)", enemyLeechResMod, enemyLevel or 1, enemyLeechResistance },
-					{ "%.2f ^8(instant portion)", instantProp },
-					total = s_format("= %.1f", leechData.hitInstantPerHit),
+					noTotal = true,
 				})
+				if instantProp < 1 then
+					if hitInstantLines > 0 then
+						t_insert(out, s_format("= %.1f", (leechData.avgBasePerHit or 0) * leechData.amountMod * enemyLeechResMod))
+					end
+					t_insert(out, s_format("x %.2f ^8(instant portion)", instantProp))
+				end
+				t_insert(out, s_format("= %.1f", leechData.hitInstantPerHit))
 			end
 			if hasPerUseInstant then
 				if #out > 0 then
 					t_insert(out, "")
 				end
-				breakdown.multiChain(out, {
+				local perUseInstantLines = breakdown.multiChain(out, {
 					label = hasHitInstant and "Instant Leech Amount (from skill use):" or "Instant Leech Amount (per use):",
 					base = { "%.1f ^8(base leech per use)", leechData.perUseRawAmount },
 					{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
-					{ "%.2f ^8(instant portion)", instantProp },
-					total = s_format("= %.1f", leechData.perUseInstant),
+					noTotal = true,
 				})
+				if instantProp < 1 then
+					if perUseInstantLines > 0 then
+						t_insert(out, s_format("= %.1f", perUseScaled))
+					end
+					t_insert(out, s_format("x %.2f ^8(instant portion)", instantProp))
+				end
+				t_insert(out, s_format("= %.1f", leechData.perUseInstant))
 			end
 
 			if overTimeAmt > 0 or (hasHitInstant and hasPerUseInstant) then
