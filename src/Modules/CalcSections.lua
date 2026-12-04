@@ -46,6 +46,23 @@ local coldConvert = fillConvert("Cold")
 local fireConvert = fillConvert("Fire")
 local chaosConvert = fillConvert("Chaos")
 
+---@param res "Life" | "EnergyShield" | "Mana"
+---@return string[]
+local function fillLeechConvert(res)
+	local mods = {}
+	for _, dmgType in ipairs({ "Physical", "Cold", "Fire", "Lightning", "Elemental", "Chaos" }) do
+		table.insert(mods, res .. "LeechBasedOn" .. dmgType .. "Damage")
+	end
+	for _, dmgType in ipairs({ "Physical", "Cold", "Fire", "Lightning", "Elemental", "Chaos" }) do
+		table.insert(mods, "Condition:No" .. res .. "LeechFrom" .. dmgType .. "Damage")
+	end
+	return mods
+end
+
+local lifeLeechConvert = fillLeechConvert("Life")
+local energyShieldLeechConvert = fillLeechConvert("EnergyShield")
+local manaLeechConvert = fillLeechConvert("Mana")
+
 ---@class CalcSectionEntry A single description which is in the shown breakdown popup
 ---@field breakdown? string Key indicating which output breakdown should be displayed
 ---@field modName? string|string[]
@@ -1227,7 +1244,7 @@ return {
 		{ label = "Player modifiers", notFlag = "totem", modName = { "DamageLeech", "DamageLifeLeech", "PhysicalDamageLifeLeech", "LightningDamageLifeLeech", "ColdDamageLifeLeech", "FireDamageLifeLeech", "ChaosDamageLifeLeech", "ElementalDamageLifeLeech" }, modType = "BASE", cfg = "skill" },
 		{ label = "Totem modifiers", flag = "totem", modName = { "DamageLifeLeechToPlayer" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageLifeLeech" }, modType = "BASE", enemy = true },
-		{ label = "Leech Conversion", modName = { "LifeLeechBasedOnPhysicalDamage", "LifeLeechBasedOnColdDamage", "LifeLeechBasedOnFireDamage", "LifeLeechBasedOnLightningDamage", "LifeLeechBasedOnElementalDamage", "LifeLeechBasedOnChaosDamage", "Condition:NoLifeLeechFromPhysicalDamage", "Condition:NoLifeLeechFromColdDamage", "Condition:NoLifeLeechFromFireDamage", "Condition:NoLifeLeechFromLightningDamage", "Condition:NoLifeLeechFromElementalDamage", "Condition:NoLifeLeechFromChaosDamage" }, cfg = "skill" },
+		{ label = "Leech Conversion", modName = lifeLeechConvert, cfg = "skill" },
 	}, },
 	{ label = "MH Life Leech Base", bgCol = colorCodes.MAINHANDBG, flagList = { "leechLife", "weapon1Attack" }, haveOutput = "MainHand.LifeLeechBaseMax", { format = "{0:output:MainHand.LifeLeechBaseEffective}",
 		{ breakdown = "MainHand.LifeLeechBase" },
@@ -1235,7 +1252,7 @@ return {
 		{ label = "Main Hand", notFlag = "totem", modName = { "DamageLeech", "DamageLifeLeech", "PhysicalDamageLifeLeech", "LightningDamageLifeLeech", "ColdDamageLifeLeech", "FireDamageLifeLeech", "ChaosDamageLifeLeech", "ElementalDamageLifeLeech" }, modType = "BASE", cfg = "weapon1" },
 		{ label = "Totem modifiers", flag = "totem", modName = { "DamageLifeLeechToPlayer" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageLifeLeech" }, modType = "BASE", enemy = true },
-		{ label = "Leech Conversion", modName = { "LifeLeechBasedOnPhysicalDamage", "LifeLeechBasedOnColdDamage", "LifeLeechBasedOnFireDamage", "LifeLeechBasedOnLightningDamage", "LifeLeechBasedOnElementalDamage", "LifeLeechBasedOnChaosDamage", "Condition:NoLifeLeechFromPhysicalDamage", "Condition:NoLifeLeechFromColdDamage", "Condition:NoLifeLeechFromFireDamage", "Condition:NoLifeLeechFromLightningDamage", "Condition:NoLifeLeechFromElementalDamage", "Condition:NoLifeLeechFromChaosDamage" }, cfg = "weapon1" },
+		{ label = "Leech Conversion", modName = lifeLeechConvert, cfg = "weapon1" },
 	}, },
 	{ label = "OH Life Leech Base", bgCol = colorCodes.OFFHANDBG, flagList = { "leechLife", "weapon2Attack" }, haveOutput = "OffHand.LifeLeechBaseMax", { format = "{0:output:OffHand.LifeLeechBaseEffective}",
 		{ breakdown = "OffHand.LifeLeechBase" },
@@ -1243,7 +1260,7 @@ return {
 		{ label = "Off Hand", notFlag = "totem", modName = { "DamageLeech", "DamageLifeLeech", "PhysicalDamageLifeLeech", "LightningDamageLifeLeech", "ColdDamageLifeLeech", "FireDamageLifeLeech", "ChaosDamageLifeLeech", "ElementalDamageLifeLeech" }, modType = "BASE", cfg = "weapon2" },
 		{ label = "Totem modifiers", flag = "totem", modName = { "DamageLifeLeechToPlayer" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageLifeLeech" }, modType = "BASE", enemy = true },
-		{ label = "Leech Conversion", modName = { "LifeLeechBasedOnPhysicalDamage", "LifeLeechBasedOnColdDamage", "LifeLeechBasedOnFireDamage", "LifeLeechBasedOnLightningDamage", "LifeLeechBasedOnElementalDamage", "LifeLeechBasedOnChaosDamage", "Condition:NoLifeLeechFromPhysicalDamage", "Condition:NoLifeLeechFromColdDamage", "Condition:NoLifeLeechFromFireDamage", "Condition:NoLifeLeechFromLightningDamage", "Condition:NoLifeLeechFromElementalDamage", "Condition:NoLifeLeechFromChaosDamage" }, cfg = "weapon2" },
+		{ label = "Leech Conversion", modName = lifeLeechConvert, cfg = "weapon2" },
 	}, },
 	{ label = "Life Leech Duration", flag = "leechLife", { format = "{2:output:LifeLeechDuration}s",
 		{ breakdown = "LifeLeechDuration" },
@@ -1287,7 +1304,7 @@ return {
 		{ label = "Player modifiers", notFlag = "totem", modName = { "DamageEnergyShieldLeech", "PhysicalDamageEnergyShieldLeech", "LightningDamageEnergyShieldLeech", "ColdDamageEnergyShieldLeech", "FireDamageEnergyShieldLeech", "ChaosDamageEnergyShieldLeech", "ElementalDamageEnergyShieldLeech" }, modType = "BASE", cfg = "skill" },
 		{ label = "Totem modifiers", flag = "totem", modName = { "DamageEnergyShieldLeechToPlayer" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageEnergyShieldLeech" }, modType = "BASE", enemy = true },
-		{ label = "Leech Conversion", modName = { "EnergyShieldLeechBasedOnPhysicalDamage", "EnergyShieldLeechBasedOnColdDamage", "EnergyShieldLeechBasedOnFireDamage", "EnergyShieldLeechBasedOnLightningDamage", "EnergyShieldLeechBasedOnElementalDamage", "EnergyShieldLeechBasedOnChaosDamage", "Condition:NoEnergyShieldLeechFromPhysicalDamage", "Condition:NoEnergyShieldLeechFromColdDamage", "Condition:NoEnergyShieldLeechFromFireDamage", "Condition:NoEnergyShieldLeechFromLightningDamage", "Condition:NoEnergyShieldLeechFromElementalDamage", "Condition:NoEnergyShieldLeechFromChaosDamage" }, cfg = "skill" },
+		{ label = "Leech Conversion", modName = energyShieldLeechConvert, cfg = "skill" },
 	}, },
 	{ label = "MH ES Leech Base", bgCol = colorCodes.MAINHANDBG, flagList = { "leechES", "weapon1Attack" }, haveOutput = "MainHand.EnergyShieldLeechBaseMax", { format = "{0:output:MainHand.EnergyShieldLeechBaseEffective}",
 		{ breakdown = "MainHand.EnergyShieldLeechBase" },
@@ -1295,7 +1312,7 @@ return {
 		{ label = "Main Hand", notFlag = "totem", modName = { "DamageEnergyShieldLeech", "PhysicalDamageEnergyShieldLeech", "LightningDamageEnergyShieldLeech", "ColdDamageEnergyShieldLeech", "FireDamageEnergyShieldLeech", "ChaosDamageEnergyShieldLeech", "ElementalDamageEnergyShieldLeech" }, modType = "BASE", cfg = "weapon1" },
 		{ label = "Totem modifiers", flag = "totem", modName = { "DamageEnergyShieldLeechToPlayer" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageEnergyShieldLeech" }, modType = "BASE", enemy = true },
-		{ label = "Leech Conversion", modName = { "EnergyShieldLeechBasedOnPhysicalDamage", "EnergyShieldLeechBasedOnColdDamage", "EnergyShieldLeechBasedOnFireDamage", "EnergyShieldLeechBasedOnLightningDamage", "EnergyShieldLeechBasedOnElementalDamage", "EnergyShieldLeechBasedOnChaosDamage", "Condition:NoEnergyShieldLeechFromPhysicalDamage", "Condition:NoEnergyShieldLeechFromColdDamage", "Condition:NoEnergyShieldLeechFromFireDamage", "Condition:NoEnergyShieldLeechFromLightningDamage", "Condition:NoEnergyShieldLeechFromElementalDamage", "Condition:NoEnergyShieldLeechFromChaosDamage" }, cfg = "weapon1" },
+		{ label = "Leech Conversion", modName = energyShieldLeechConvert, cfg = "weapon1" },
 	}, },
 	{ label = "OH ES Leech Base", bgCol = colorCodes.OFFHANDBG, flagList = { "leechES", "weapon2Attack" }, haveOutput = "OffHand.EnergyShieldLeechBaseMax", { format = "{0:output:OffHand.EnergyShieldLeechBaseEffective}",
 		{ breakdown = "OffHand.EnergyShieldLeechBase" },
@@ -1303,7 +1320,7 @@ return {
 		{ label = "Off Hand", notFlag = "totem", modName = { "DamageEnergyShieldLeech", "PhysicalDamageEnergyShieldLeech", "LightningDamageEnergyShieldLeech", "ColdDamageEnergyShieldLeech", "FireDamageEnergyShieldLeech", "ChaosDamageEnergyShieldLeech", "ElementalDamageEnergyShieldLeech" }, modType = "BASE", cfg = "weapon2" },
 		{ label = "Totem modifiers", flag = "totem", modName = { "DamageEnergyShieldLeechToPlayer" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageEnergyShieldLeech" }, modType = "BASE", enemy = true },
-		{ label = "Leech Conversion", modName = { "EnergyShieldLeechBasedOnPhysicalDamage", "EnergyShieldLeechBasedOnColdDamage", "EnergyShieldLeechBasedOnFireDamage", "EnergyShieldLeechBasedOnLightningDamage", "EnergyShieldLeechBasedOnElementalDamage", "EnergyShieldLeechBasedOnChaosDamage", "Condition:NoEnergyShieldLeechFromPhysicalDamage", "Condition:NoEnergyShieldLeechFromColdDamage", "Condition:NoEnergyShieldLeechFromFireDamage", "Condition:NoEnergyShieldLeechFromLightningDamage", "Condition:NoEnergyShieldLeechFromElementalDamage", "Condition:NoEnergyShieldLeechFromChaosDamage" }, cfg = "weapon2" },
+		{ label = "Leech Conversion", modName = energyShieldLeechConvert, cfg = "weapon2" },
 	}, },
 	{ label = "ES Leech Duration", flag = "leechES", { format = "{2:output:EnergyShieldLeechDuration}s",
 		{ breakdown = "EnergyShieldLeechDuration" },
@@ -1346,21 +1363,21 @@ return {
 		{ breakdown = "ManaLeechBaseCrit" },
 		{ label = "Player modifiers", modName = { "DamageLeech", "DamageManaLeech", "PhysicalDamageManaLeech", "LightningDamageManaLeech", "ColdDamageManaLeech", "FireDamageManaLeech", "ChaosDamageManaLeech", "ElementalDamageManaLeech" }, modType = "BASE", cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageManaLeech" }, modType = "BASE", cfg = "skill", enemy = true },
-		{ label = "Leech Conversion", modName = { "ManaLeechBasedOnPhysicalDamage", "ManaLeechBasedOnColdDamage", "ManaLeechBasedOnFireDamage", "ManaLeechBasedOnLightningDamage", "ManaLeechBasedOnElementalDamage", "ManaLeechBasedOnChaosDamage", "Condition:NoManaLeechFromPhysicalDamage", "Condition:NoManaLeechFromColdDamage", "Condition:NoManaLeechFromFireDamage", "Condition:NoManaLeechFromLightningDamage", "Condition:NoManaLeechFromElementalDamage", "Condition:NoManaLeechFromChaosDamage" }, cfg = "skill" },
+		{ label = "Leech Conversion", modName = manaLeechConvert, cfg = "skill" },
 	}, },
 	{ label = "MH Mana Leech Base", bgCol = colorCodes.MAINHANDBG, flagList = { "leechMana", "weapon1Attack" }, haveOutput = "MainHand.ManaLeechBaseMax", { format = "{0:output:MainHand.ManaLeechBaseEffective}",
 		{ breakdown = "MainHand.ManaLeechBase" },
 		{ breakdown = "MainHand.ManaLeechBaseCrit" },
 		{ label = "Main Hand", modName = { "DamageLeech", "DamageManaLeech", "PhysicalDamageManaLeech", "LightningDamageManaLeech", "ColdDamageManaLeech", "FireDamageManaLeech", "ChaosDamageManaLeech", "ElementalDamageManaLeech" }, modType = "BASE", cfg = "weapon1" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageManaLeech" }, modType = "BASE", cfg = "skill", enemy = true },
-		{ label = "Leech Conversion", modName = { "ManaLeechBasedOnPhysicalDamage", "ManaLeechBasedOnColdDamage", "ManaLeechBasedOnFireDamage", "ManaLeechBasedOnLightningDamage", "ManaLeechBasedOnElementalDamage", "ManaLeechBasedOnChaosDamage", "Condition:NoManaLeechFromPhysicalDamage", "Condition:NoManaLeechFromColdDamage", "Condition:NoManaLeechFromFireDamage", "Condition:NoManaLeechFromLightningDamage", "Condition:NoManaLeechFromElementalDamage", "Condition:NoManaLeechFromChaosDamage" }, cfg = "weapon1" },
+		{ label = "Leech Conversion", modName = manaLeechConvert, cfg = "weapon1" },
 	}, },
 	{ label = "OH Mana Leech Base", bgCol = colorCodes.OFFHANDBG, flagList = { "leechMana", "weapon2Attack" }, haveOutput = "OffHand.ManaLeechBaseMax", { format = "{0:output:OffHand.ManaLeechBaseEffective}",
 		{ breakdown = "OffHand.ManaLeechBase" },
 		{ breakdown = "OffHand.ManaLeechBaseCrit" },
 		{ label = "Off Hand", modName = { "DamageLeech", "DamageManaLeech", "PhysicalDamageManaLeech", "LightningDamageManaLeech", "ColdDamageManaLeech", "FireDamageManaLeech", "ChaosDamageManaLeech", "ElementalDamageManaLeech" }, modType = "BASE", cfg = "weapon2" },
 		{ label = "Enemy modifiers", modName = { "SelfDamageManaLeech" }, modType = "BASE", cfg = "skill", enemy = true },
-		{ label = "Leech Conversion", modName = { "ManaLeechBasedOnPhysicalDamage", "ManaLeechBasedOnColdDamage", "ManaLeechBasedOnFireDamage", "ManaLeechBasedOnLightningDamage", "ManaLeechBasedOnElementalDamage", "ManaLeechBasedOnChaosDamage", "Condition:NoManaLeechFromPhysicalDamage", "Condition:NoManaLeechFromColdDamage", "Condition:NoManaLeechFromFireDamage", "Condition:NoManaLeechFromLightningDamage", "Condition:NoManaLeechFromElementalDamage", "Condition:NoManaLeechFromChaosDamage" }, cfg = "weapon2" },
+		{ label = "Leech Conversion", modName = manaLeechConvert, cfg = "weapon2" },
 	}, },
 	{ label = "Mana Leech Duration", flag = "leechMana", { format = "{2:output:ManaLeechDuration}s",
 		{ breakdown = "ManaLeechDuration" },

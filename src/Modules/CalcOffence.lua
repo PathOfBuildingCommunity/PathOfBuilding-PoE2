@@ -535,11 +535,14 @@ local function calcHitResist(resist, minPen, pen, cannotElePenIgnore, ignoreNonN
 	return cannotElePenIgnore and resist or calcPenResist(resist, minPen, pen)
 end
 
--- Determine base leech value according to resource (using function to avoid repetition)
----@param resource string "Life" | "Mana" | "EnergyShield"
----@param dmgType string "Physical" | "Cold" | "Fire" | "Lightning" | "Chaos"
----@return number
-local function getBaseLeech(resource, dmgType, skillModList, cfg, enemyDB)
+-- Determine base "% of `dmgType` leeched as `resource`" value
+---@param resource "Life" | "Mana" | "EnergyShield"
+---@param dmgType "Physical" | "Cold" | "Fire" | "Lightning" | "Chaos"
+---@param skillModList ModList
+---@param cfg table
+---@param enemyDB ModDB
+---@return number @percent value of leech for given `resource` and `dmgType`
+local function getDmgTypeLeechPercent(resource, dmgType, skillModList, cfg, enemyDB)
 	local leech = 0
 	if (not skillModList:Flag(cfg, "Condition:No" .. resource .. "LeechFrom" .. dmgType .. "Damage")) and not (isElemental[dmgType] and skillModList:Flag(cfg, "No" .. resource .. "LeechFromElementalDamage")) then
 		-- Check if converted physical leech (most PoE2 leech is physical only by default)
@@ -3398,14 +3401,6 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
-	-- Calculate leech
-	local function getLeechInstances(amount, total, hitRate)
-		if total == 0 then
-			return 0, 0
-		end
-		local duration = amount / total / data.misc.LeechRateBase
-		return duration, duration * hitRate
-	end
 	-- dynamic way of calculating the Ancestral Boost from a single source without duplicating the code
 	-- uptimeOverride: Ancestral Empowerment
 	-- combinedCalcs: ignore INC AoE as we will run that in calcCombinedAncestralBoost
@@ -4468,59 +4463,12 @@ function calcs.offence(env, actor, activeSkill)
 					output["ManaLeechFrom" .. damageType] = 0
 					output["EnergyShieldLeechFrom" .. damageType] = 0
 
-					-- Determine base "% of `dmgType` leeched as `resource`" value
-					---@param resource "Life" | "Mana" | "EnergyShield"
-					---@param dmgType "Physical" | "Cold" | "Fire" | "Lightning" | "Chaos"
-					---@return number @returns percent value of leech for given `resource` and `dmgType`
-					local function getBaseLeechPercent(resource, dmgType)
-						local leech = 0
-						if (not skillModList:Flag(cfg, "Condition:No" .. resource .. "LeechFrom" .. dmgType .. "Damage" )) and not (isElemental[dmgType] and skillModList:Flag(cfg, "No" .. resource .. "LeechFromElementalDamage" )) then
-							-- Check if converted physical leech (most PoE2 leech is physical only by default)
-							local convertModName, convertFlag
-							if isElemental[dmgType] and skillModList:Flag(cfg, resource .. "LeechBasedOnElementalDamage") then
-								convertFlag = resource .. "LeechBasedOnElementalDamage"
-								convertModName = "ElementalDamage" .. resource .. "Leech"
-							elseif skillModList:Flag(cfg, resource .. "LeechBasedOn".. dmgType .. "Damage") then
-								convertFlag = resource .. "LeechBasedOn" .. dmgType .. "Damage"
-								convertModName = dmgType .. "Damage" .. resource .. "Leech"
-							end
-							if convertModName and convertFlag then
-								local tempCfg = copyTable(cfg, true)
-								tempCfg.overrideCond = { ["No" .. resource .. "LeechFromPhysicalDamage"] = false } -- Need to force Condition to `false`, to calculate original phys leech values
-								local physLeechMods = skillModList:Tabulate("BASE", tempCfg , "PhysicalDamage" .. resource .. "Leech") 
-								for _, entry in ipairs(physLeechMods) do
-									-- Add new leech mods for that damage type with the same conditions, source, etc.
-									local newMod = copyTable(entry.mod)
-									newMod.name = convertModName
-									-- Tags that specifically disable Physical Damage leech need to be removed
-									local hasNoPhysLeech, tagIndex = modLib.hasTag(newMod, { type = "Condition", var = "No" .. resource .. "LeechFromPhysicalDamage", neg = true })
-									if hasNoPhysLeech then
-										t_remove(newMod, tagIndex)
-									end
-									if not skillModList:ReplaceModInternal(newMod) then -- using `ReplaceModInternal` instead of `ReplaceMod`, so I don't have to unpack the mod first
-										skillModList:AddMod(newMod)
-									end
-								end
-							end
-							leech = skillModList:Sum("BASE", cfg, "Damage" .. resource .. "Leech", dmgType.."Damage" .. resource .. "Leech", isElemental[dmgType] and "ElementalDamage" .. resource .. "Leech" or nil) + enemyDB:Sum("BASE", cfg, "SelfDamage" .. resource .. "Leech") / 100
-						elseif skillModList:Flag(cfg, "Condition:No" .. resource .. "LeechFrom" .. dmgType .. "Damage" ) then
-							-- dmgType leech should not apply, but still needs to exist for possible conversion so adding additional condition tag instead
-							local noLeechFlagTag = { type = "Condition", var = "No" .. resource .. "LeechFrom" .. dmgType .. "Damage", neg = true }
-							for _, entry in ipairs(skillModList:Tabulate("BASE", cfg, dmgType .. "Damage" .. resource .. "Leech")) do
-								if not modLib.hasTag(entry.mod, noLeechFlagTag) then
-									t_insert(entry.mod, noLeechFlagTag )
-								end
-							end
-						end
-						return leech and leech or 0
-					end
-
 					if skillFlags.totem and not noLifeLeech then
 						output["LifeLeechFrom" .. damageType] = skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
 					else
-						output["LifeLeechFrom" .. damageType] = noLifeLeech and 0 or getBaseLeechPercent("Life", damageType)
-						output["ManaLeechFrom" .. damageType] = noManaLeech and 0 or getBaseLeechPercent("Mana", damageType)
-						output["EnergyShieldLeechFrom" .. damageType] = noEnergyShieldLeech and 0 or getBaseLeechPercent("EnergyShield", damageType)
+						output["LifeLeechFrom" .. damageType] = noLifeLeech and 0 or getDmgTypeLeechPercent("Life", damageType, skillModList, cfg, enemyDB)
+						output["ManaLeechFrom" .. damageType] = noManaLeech and 0 or getDmgTypeLeechPercent("Mana", damageType, skillModList, cfg, enemyDB)
+						output["EnergyShieldLeechFrom" .. damageType] = noEnergyShieldLeech and 0 or getDmgTypeLeechPercent("EnergyShield", damageType, skillModList, cfg, enemyDB)
 					end
 
 					if ghostReaver and not noLifeLeech then
