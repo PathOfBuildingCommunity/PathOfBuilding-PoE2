@@ -972,15 +972,16 @@ local function doomBlastRate(env, actor, sourceData)
 		local areas = (1 + 2 * (curseData.spellCascadesPerSide or 0)) * (curseOutput.Repeats or 1)
 		rate = castRate * areas
 		t_insert(lines, s_format("x %d ^8(Cursed Ground areas per cast)", areas))
-		mode = "replacement"
 	elseif mode == "expiration" then
 		local expirationRate = 1 / curseOutput.Duration
 		if expirationRate < castRate then
 			rate, lines = expirationRate, { s_format("1 / %.2f ^8(%s duration)", curseOutput.Duration, curseName) }
-		else
-			-- If a curse expires before it can be cast again, curse expiration is equivalent to curse replacement
-			mode = "replacement"
 		end
+	elseif mode == "replacement" then
+		-- Only other curses replace it, so it is cast once per rotation of curse limit + 1 curses
+		local rotation = (curseOutput.EnemyCurseLimit or 1) + 1
+		rate = castRate / rotation
+		t_insert(lines, s_format("/ %d ^8(rotating curse limit + 1 curses)", rotation))
 	elseif mode == "hexblast" then
 		local hexblast, hexblastData
 		for _, skill in ipairs(env.player.activeSkillList) do
@@ -993,14 +994,6 @@ local function doomBlastRate(env, actor, sourceData)
 			local wait = m_max(1 / hexblastData.Speed, (curseOutput.CurseDelay or 0) + curseOutput.Duration / 2)
 			rate = 1 / (1 / castRate + wait)
 			lines = { s_format("1 / (%.2f + %.2f) ^8(%s cast time, then Hexblast once the curse is half expired)", 1 / castRate, wait, curseName) }
-		end
-	end
-	if mode == "replacement" then
-		actor.mainSkill.skillModList:NewMod("UsesCurseOverlaps", "FLAG", true, "Config")
-		local overlaps = m_max(env.player.modDB:Sum("BASE", nil, "Multiplier:CurseOverlaps"), 1)
-		if overlaps > 1 then
-			rate = rate * overlaps
-			t_insert(lines, s_format("x %d ^8(curse overlaps)", overlaps))
 		end
 	end
 	return rate, lines
