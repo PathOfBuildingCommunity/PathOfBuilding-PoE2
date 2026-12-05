@@ -1890,7 +1890,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		elseif self.compareViewMode == "SKILLS" then
 			self:DrawSkills(contentVP, compareEntry)
 		elseif self.compareViewMode == "CALCS" then
-			self:DrawCalcs(contentVP, compareEntry)
+			self:DrawCalcs(contentVP, compareEntry, inputEvents)
 		elseif self.compareViewMode == "CONFIG" then
 			self:DrawConfig(contentVP, compareEntry)
 		end
@@ -4580,7 +4580,7 @@ local function subSectionExtraMatches(subSecData, primaryActor, compareActor)
 	return primaryExtraOk and compareExtraOk and tostring(primaryExtraText or "") == tostring(compareExtraText or "")
 end
 
-function CompareTabClass:DrawCalcs(vp, compareEntry)
+function CompareTabClass:DrawCalcs(vp, compareEntry, inputEvents)
 	-- Use calcsEnv for both values and tooltips (has breakdown data + respects Calcs skill selection)
 	local primaryEnv = self.primaryBuild.calcsTab.calcsEnv
 	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.calcsEnv
@@ -4703,6 +4703,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 	local hoverColData = nil
 	local hoverRowLabel = nil
 	local hoverRowX, hoverRowY, hoverRowW, hoverRowH = 0, 0, 0, 0
+	local pinnedRowLabel, pinnedRowX, pinnedRowY
 
 	-- Draw section cards
 	for _, sec in ipairs(sections) do
@@ -4753,12 +4754,21 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 						and vpCursorY >= lineY and vpCursorY < lineY + 18
 						and vpCursorY >= 0 and vpCursorY < vp.height
 					local rowHovered = isHovered and colData
-					if rowHovered then
+					local rowPinned = colData and colData == self.calcsPinnedColData
+					local rowHighlighted = rowHovered or rowPinned
+					if rowHighlighted then
 						-- Draw green border around hovered row (matching normal CalcsTab style)
 						SetDrawColor(0.25, 1, 0.25)
 						DrawImage(nil, x + 2, lineY, cardWidth - 4, 18)
 						SetDrawColor(rowData.bgCol or "^0")
 						DrawImage(nil, x + 3, lineY + 1, cardWidth - 6, 16)
+					end
+					if rowPinned and lineY + 18 > 0 and lineY < vp.height then
+						pinnedRowLabel = rowData.label
+						pinnedRowX = x
+						pinnedRowY = lineY
+					end
+					if rowHovered then
 						hoverColData = colData
 						hoverRowLabel = rowData.label
 						hoverRowX = x
@@ -4769,7 +4779,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 
 					-- Label background and text
 					local bgCol = rowData.bgCol or "^0"
-					if not rowHovered then
+					if not rowHighlighted then
 						SetDrawColor(bgCol)
 						DrawImage(nil, x + 2, lineY, labelWidth - 2, 18)
 					end
@@ -4777,7 +4787,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 					DrawString(x + labelWidth, lineY + 1, "RIGHT_X", 16, "VAR", textColor .. rowData.label .. "^7:")
 
 					-- Primary value column
-					if not rowHovered then
+					if not rowHighlighted then
 						SetDrawColor(sec.colour)
 						DrawImage(nil, x + valCol1X - sepW, lineY, sepW, 18)
 						SetDrawColor(bgCol)
@@ -4791,7 +4801,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 					end
 
 					-- Compare value column
-					if not rowHovered then
+					if not rowHighlighted then
 						SetDrawColor(sec.colour)
 						DrawImage(nil, x + valCol2X - sepW, lineY, sepW, 18)
 						SetDrawColor(bgCol)
@@ -4811,6 +4821,24 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 				end
 			end
 		end
+	end
+
+	if inputEvents then
+		for id, event in ipairs(inputEvents) do
+			if event.type == "KeyUp" and event.key == "LEFTBUTTON" then
+				if hoverColData then
+					self.calcsPinnedColData = self.calcsPinnedColData ~= hoverColData and hoverColData or nil
+					inputEvents[id] = nil
+				else
+					self.calcsPinnedColData = nil
+				end
+			end
+		end
+	end
+	if pinnedRowY and self.calcsPinnedColData and self.calcsPinnedColData ~= hoverColData then
+		hoverColData = self.calcsPinnedColData
+		hoverRowLabel = pinnedRowLabel
+		hoverRowX, hoverRowY, hoverRowW, hoverRowH = pinnedRowX, pinnedRowY, cardWidth, 18
 	end
 
 	-- Draw hover tooltip for calcs breakdown (reset viewport first so tooltip can extend beyond)
