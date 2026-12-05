@@ -2318,4 +2318,38 @@ Elemental Weakness 20/0  1]])
 		assert.True(build.calcsTab.calcsOutput.TotalDPS > 0)
 		assert.True(build.calcsTab.calcsOutput.HitSpeed > 0)
 	end)
+
+	it("Bitter Dead damage stat sets are affected by increased Spell Damage (issue #2567)", function()
+		build.skillsTab:PasteSocketGroup("Bitter Dead 20/0  1")
+		build.mainSocketGroup = 1
+
+		local function getDamage(statSetIndex, customMods)
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { BitterDeadPlayer = statSetIndex }
+			build.configTab.input.customMods = customMods
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local output = build.calcsTab.mainOutput
+			return output.AverageHit or 0, output.TotalDot or 0
+		end
+
+		-- Explosion and Core are spell hits, Rune is a spell damage over time
+		for _, case in ipairs({ { 2, "Explosion" }, { 3, "Core" }, { 4, "Rune" } }) do
+			local statSetIndex, label = case[1], case[2]
+			local baseHit, baseDot = getDamage(statSetIndex, "")
+			local statSet = build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet
+			assert.are.equals(label, statSet.statSet.label)
+			assert.is_true(statSet.skillFlags.spell)
+			assert.is_true(statSet.skillFlags.area)
+
+			local spellHit, spellDot = getDamage(statSetIndex, "100% increased Spell Damage")
+			if label == "Rune" then
+				assert.is_true(baseDot > 0)
+				assert.are.near(baseDot * 2, spellDot, 0.01)
+			else
+				assert.is_true(baseHit > 0)
+				assert.are.near(baseHit * 2, spellHit, 0.01)
+			end
+		end
+	end)
 end)
