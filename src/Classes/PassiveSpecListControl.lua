@@ -6,6 +6,7 @@
 local t_insert = table.insert
 local t_remove = table.remove
 local m_max = math.max
+local AutoAttribute = require("Modules.AutoAttribute")
 
 ---@class PassiveSpecListControl: ListControl
 local PassiveSpecListClass = newClass("PassiveSpecListControl", "ListControl")
@@ -19,6 +20,7 @@ function PassiveSpecListClass:PassiveSpecListControl(anchor, rect, treeTab)
 		newSpec.jewels = copyTable(self.selValue.jewels)
 		newSpec:RestoreUndoState(self.selValue:CreateUndoState())
 		newSpec:BuildClusterJewelGraphs()
+		AutoAttribute.CopyConfigs(self.selValue, newSpec)
 		self:RenameSpec(newSpec, "Copy Tree", true)
 	end)
 	self.controls.copy.enabled = function()
