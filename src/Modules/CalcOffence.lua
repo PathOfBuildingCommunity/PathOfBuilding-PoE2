@@ -4654,6 +4654,11 @@ function calcs.offence(env, actor, activeSkill)
 								leechableMax = leechableMax,
 								shareMin = dmgTypeRatioMin,
 								shareMax = dmgTypeRatioMax,
+								leechPct = {
+									Life = output["LifeLeechFrom" .. dmgType] or 0,
+									Mana = output["ManaLeechFrom" .. dmgType] or 0,
+									EnergyShield = output["EnergyShieldLeechFrom" .. dmgType] or 0,
+								},
 							}
 						end
 

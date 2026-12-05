@@ -244,8 +244,8 @@ return function(modDB, output, actor)
 			local preMin = handOutput[dmgType .. minMaxTag .. "Min"] or 0
 			local preMax = handOutput[dmgType .. minMaxTag .. "Max"] or 0
 			if preMax > 0 then
-				local leechPct = handOutput[res .. "LeechFrom" .. dmgType] or 0
 				local entry = passTable and passTable[dmgType]
+				local leechPct = (entry and entry.leechPct and entry.leechPct[res]) or handOutput[res .. "LeechFrom" .. dmgType] or 0
 				local leechDmgMin = entry and entry.leechableMin or 0
 				local leechDmgMax = entry and entry.leechableMax or 0
 				local shareMin = (entry and entry.shareMin or 0) * 100
