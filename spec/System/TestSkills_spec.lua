@@ -647,6 +647,25 @@ describe("TestSkills", function()
 		assert.are.equals(-1, build.skillsTab.socketGroupList[1].gemList[2].corruptLevel)
 	end)
 
+	it("Support granted skills don't inherit the corruption level of the supported gem", function()
+		local function doomBlastLevel(corruption)
+			newBuild()
+			build.skillsTab:PasteSocketGroup("Despair 20/0  1" .. corruption .. "\nImpending Doom 1/0  1")
+			runCallback("OnFrame")
+			local levels = { }
+			for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				levels[skill.activeEffect.grantedEffect.name] = skill.activeEffect.level
+			end
+			return levels["Despair"], levels["Doom Blast"]
+		end
+
+		local despair, doomBlast = doomBlastLevel("")
+		local corruptedDespair, corruptedDoomBlast = doomBlastLevel(" C+1")
+
+		assert.are.equals(despair + 1, corruptedDespair)
+		assert.are.equals(doomBlast, corruptedDoomBlast)
+	end)
+
 	it("Fractional skill count scales Full DPS", function()
 		build.skillsTab:PasteSocketGroup("Ball Lightning 20/0  1")
 		build.skillsTab.socketGroupList[1].includeInFullDPS = true
