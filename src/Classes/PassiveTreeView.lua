@@ -18,6 +18,7 @@ local b_rshift = bit.rshift
 local unseenPathHover = false
 
 local gemTooltip = LoadModule("Classes/GemTooltip")
+local AutoAttribute = require("Modules.AutoAttribute")
 local JEWEL_RADIUS_TINT_NEUTRAL = { 1, 1, 1, 0.7 }
 local JEWEL_RADIUS_TINT_PRIMARY_ONLY = { 1, 0, 0, 0.7 }
 local JEWEL_RADIUS_TINT_COMPARE_ONLY = { 0, 1, 0, 0.7 }
@@ -535,15 +536,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				end
 				if hoverNode.path and not shouldBlockGlobalNodeAllocation(hoverNode) then
 					-- Handle allocation of unallocated nodes
-					if hoverNode.isAttribute and not hotkeyPressed then
+					if hoverNode.isAttribute and not hotkeyPressed and not AutoAttribute.IsEnabledForAllocMode(build, spec.allocMode) then
+						-- if no hotkey or automatic allocation, show selection popup
 						build.treeTab:ModifyAttributePopup(hoverNode)
 					else
 						-- the odd conditional here is so the popup only calls AllocNode inside and to avoid duplicating some code
-						-- same flow for hotkey attribute and non attribute nodes
+						-- same flow for hotkey attribute, automatic attributes, and non-attribute nodes
 						if hotkeyPressed then
 							processAttributeHotkeys(hoverNode.isAttribute)
 						end
-						spec:AllocNode(hoverNode, self.tracePath and hoverNode == self.tracePath[#self.tracePath] and self.tracePath)
+						spec:AllocNode(hoverNode, self.tracePath and hoverNode == self.tracePath[#self.tracePath] and self.tracePath, hotkeyPressed)
 						spec:AddUndoState()
 						build.buildFlag = true
 					end
@@ -587,7 +589,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					end
 					spec:SwitchAttributeNode(hoverNode.id, spec.attributeIndex or 1)
 				end
-				spec:AllocNode(hoverNode, self.tracePath and hoverNode == self.tracePath[#self.tracePath] and self.tracePath)
+				spec:AllocNode(hoverNode, self.tracePath and hoverNode == self.tracePath[#self.tracePath] and self.tracePath, true) -- passing `true` because both right-click and hotkey have priority over auto attribute allocation
 				spec:AddUndoState()
 				build.buildFlag = true
 			end
@@ -1989,6 +1991,11 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if socket ~= nil and socket:IsEnabled() then
 			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
 		end
+	end
+
+	-- Attribute Allocation hints
+	if node.isAttribute then
+		AutoAttribute.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
 	end
 
 	-- Reminder text
