@@ -617,4 +617,27 @@ describe("TestAttacks", function()
 		local combinedCritChance = mainHandCritChance + offHandCritChance - (mainHandCritChance * offHandCritChance / 100)
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end) ]]
+
+	it("Supercharged Slam uses its own attack time, not the weapon's (issue #2530)", function()
+		local function slamTime(base)
+			newBuild()
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. base)
+			build.itemsTab:AddDisplayItem()
+			build.skillsTab:PasteSocketGroup("Supercharged Slam 20/0  1")
+			build.mainSocketGroup = 1
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.Time
+		end
+		-- Oak Greathammer and Temple Maul have different base attack speeds
+		local oakTime = slamTime("Oak Greathammer")
+		local templeTime = slamTime("Temple Maul")
+		assert.are.equals(oakTime, templeTime)
+		assert.is_true(math.abs(oakTime - 0.85) < 0.0001)
+
+		-- increased attack speed still applies
+		build.configTab.input.customMods = "20% increased Attack Speed"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.is_true(math.abs(build.calcsTab.mainOutput.Time - 0.85 / 1.2) < 0.0001)
+	end)
 end)

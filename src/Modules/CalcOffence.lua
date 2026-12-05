@@ -2540,6 +2540,10 @@ function calcs.offence(env, actor, activeSkill)
 			if skillData.CritChance then
 				source.CritChance = skillData.CritChance
 			end
+			-- Skills with their own attack time ignore the weapon's attack speed
+			if skillData.fixedAttackTime and skillData.attackTime then
+				source.AttackRate = 1000 / skillData.attackTime
+			end
 			t_insert(passList, {
 				label = "Main Hand",
 				source = source,

@@ -18911,6 +18911,7 @@ skills["SuperchargedSlamPlayer"] = {
 			},
 			baseMods = {
 				mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" }),
+				skill("fixedAttackTime", true),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -18994,6 +18995,7 @@ skills["SuperchargedSlamPlayer"] = {
 			},
 			baseMods = {
 				mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" }),
+				skill("fixedAttackTime", true),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
