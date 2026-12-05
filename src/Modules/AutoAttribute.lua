@@ -1,0 +1,947 @@
+-- Path of Building
+--
+-- Module: Auto Attribute
+-- Automatic attribute allocation configuration, calculation, persistence, and UI.
+--
+local t_insert = table.insert
+local t_sort = table.sort
+local m_max = math.max
+local m_floor = math.floor
+
+local M = { }
+
+local ATTRIBUTE_LIST = { "str", "dex", "int" }
+local ATTRIBUTE_INFO = {
+	str = { stat = "Str", name = "Strength", colorKey = "STRENGTH", reqKey = "ReqStr", defaultId = 1 },
+	dex = { stat = "Dex", name = "Dexterity", colorKey = "DEXTERITY", reqKey = "ReqDex", defaultId = 2 },
+	int = { stat = "Int", name = "Intelligence", colorKey = "INTELLIGENCE", reqKey = "ReqInt", defaultId = 3 },
+}
+local ATTRIBUTE_NAME_TO_KEY = {
+	Strength = "str",
+	Dexterity = "dex",
+	Intelligence = "int",
+}
+
+-- Create the default autoAttributeConfigs in case the popup is opened for the first time
+---@return table defaultConfigs @returns table with indices 1, 2 `[1] = defaultSet, [2] = defaultSet`
+function M.CreateDefaultConfigs()
+	local defaultSet = {
+		enabled = false,
+		ignoreItemMods = false, -- Whether to calculate player totals without the effects from items
+		useAttrReq = false, -- Whether weights are auto-populated based on current attribute requirements
+		useForBothSets = false, -- Whether config from this weapon set is used for both
+		dex = { weight = nil, max = nil, useMaxVal = false }, -- "weight" and "max" determined by user
+		int = { weight = nil, max = nil, useMaxVal = false },
+		str = { weight = nil, max = nil, useMaxVal = false },
+	}
+	return { [1] = defaultSet, [2] = copyTable(defaultSet) }
+end
+
+-- Copy autoAttributeConfigs from one PassiveSpec to another (if present)
+---@param sourceSpec table
+---@param targetSpec table
+function M.CopyConfigs(sourceSpec, targetSpec)
+	if sourceSpec and sourceSpec.autoAttributeConfigs then
+		targetSpec.autoAttributeConfigs = copyTable(sourceSpec.autoAttributeConfigs)
+		targetSpec.autoAttributeConfigsSaved = copyTable(sourceSpec.autoAttributeConfigs) -- assume copied config is saved
+	end
+end
+
+-- Resolve the option index for an attribute on a passive tree node by name (not dependent on hard-coded index values 1,2,3)
+---@param treeNode table | nil passive tree node from `spec.tree.nodes`
+---@param attrKey "str" | "dex" | "int"
+---@return number optionIndex
+function M.GetOptionIndex(treeNode, attrKey)
+	local info = ATTRIBUTE_INFO[attrKey]
+	if not info then
+		return 1
+	end
+	if treeNode and treeNode.options then
+		for index, option in ipairs(treeNode.options) do
+			if option.dn == info.name or option.name == info.name then
+				return index
+			end
+		end
+	end
+	return info.defaultId
+end
+
+-- Load `<AutoAttributeConfigs>` XML node into a config table
+---@param node table XML node for `AutoAttributeConfigs`
+---@param dbFileName string | nil build filename for error reporting
+---@return table | nil autoAttributeConfigs, string | nil errMsg
+function M.LoadFromXML(node, dbFileName)
+	local autoAttributeConfigs = M.CreateDefaultConfigs()
+	-- loop over "WeaponSet1" and "WeaponSet2"
+	for _, weaponSetNode in ipairs(node) do
+		if type(weaponSetNode) == "table" and weaponSetNode.elem and weaponSetNode.elem:match("^WeaponSet%d$") then
+			local weaponSetIdx = tonumber(weaponSetNode.elem:match("^WeaponSet(%d)"))
+			if weaponSetIdx and autoAttributeConfigs[weaponSetIdx] then
+				if weaponSetNode.attrib then
+					autoAttributeConfigs[weaponSetIdx].enabled = weaponSetNode.attrib.enabled == "true"
+					autoAttributeConfigs[weaponSetIdx].ignoreItemMods = weaponSetNode.attrib.ignoreItemMods == "true"
+					autoAttributeConfigs[weaponSetIdx].useAttrReq = weaponSetNode.attrib.useAttrReq == "true"
+					autoAttributeConfigs[weaponSetIdx].useForBothSets = weaponSetNode.attrib.useForBothSets == "true"
+					for _, attrEntry in ipairs(weaponSetNode) do
+						if (not attrEntry.elem) or (not attrEntry.attrib) then
+							return nil, string.format("^1Error parsing '%s': '%s' element has invalid structure^7", tostring(dbFileName), tostring(attrEntry.elem or "AutoAttributeConfigs"))
+						end
+						if ATTRIBUTE_INFO[attrEntry.elem] then
+							autoAttributeConfigs[weaponSetIdx][attrEntry.elem] = {
+								max = attrEntry.attrib.max ~= "nil" and tonumber(attrEntry.attrib.max) or nil,
+								weight = attrEntry.attrib.weight ~= "nil" and tonumber(attrEntry.attrib.weight) or nil,
+								useMaxVal = attrEntry.attrib.useMaxVal == "true",
+							}
+						end
+					end
+				else
+					return nil, string.format("^1Error parsing '%s': 'AutoAttributeConfigs' element missing 'attrib' attribute^7", tostring(dbFileName))
+				end
+			end
+		end
+	end
+	return autoAttributeConfigs
+end
+
+-- Convert `autoAttributeConfigs` into `<AutoAttributeConfigs>` XML element for saving
+---@param configs table | nil
+---@return table | nil xmlElem
+function M.SaveToXML(configs)
+	if not (configs and configs[1] and configs[2]) then
+		return nil
+	end
+	local autoAttributeConfigs = {
+		elem = "AutoAttributeConfigs"
+	}
+	-- Loop through weapon sets 1 and 2
+	for weaponSet = 1, 2 do
+		local configSet = configs[weaponSet]
+		local weaponSetEntry = {
+			elem = "WeaponSet" .. weaponSet,
+			attrib = {
+				enabled = tostring(configSet.enabled),
+				ignoreItemMods = tostring(configSet.ignoreItemMods),
+				useAttrReq = tostring(configSet.useAttrReq),
+				useForBothSets = tostring(configSet.useForBothSets),
+			}
+		}
+		-- Save attribute entries for this weapon set
+		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			local attrEntry = {
+				elem = tostring(attr),
+				attrib = {
+					weight = tostring(configSet[attr].weight),
+					max = tostring(configSet[attr].max),
+					useMaxVal = tostring(configSet[attr].useMaxVal),
+				}
+			}
+			t_insert(weaponSetEntry, attrEntry)
+		end
+		t_insert(autoAttributeConfigs, weaponSetEntry)
+	end
+	return autoAttributeConfigs
+end
+
+-- Return the currently active weapon set
+---@param build table
+---@return 1 | 2
+function M.GetActiveWeaponSet(build)
+	local mainEnv = build and build.calcsTab and build.calcsTab.mainEnv
+	if mainEnv and mainEnv.weaponSet then
+		return mainEnv.weaponSet
+	end
+	return build and build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1
+end
+
+-- Return which weapon set a given allocation mode targets
+---@param build table
+---@param allocMode 0 | 1 | 2 | nil
+---@return 1 | 2
+function M.ResolveTargetWeaponSet(build, allocMode)
+	allocMode = allocMode or 0 -- nil check
+	-- use allocMode directly when allocating weapon-set passives, otherwise fall back to active weapon set
+	if allocMode == 1 or allocMode == 2 then
+		return allocMode
+	end
+	return M.GetActiveWeaponSet(build)
+end
+
+-- Return index of autoAttributeConfigs set that is supposed to be used for next allocation.
+---@param build table
+---@param allocMode 0 | 1 | 2 | nil number that specifies if allocating generic passives (`0`), or weapon set `1` / `2` specific passives
+---@param autoAttributeConfigs table | nil the autoAttributeConfigs you want to access
+---@return 1 | 2 @returns index of the autoAttributeConfigs set that should be used
+function M.ActiveAutoAttributeSetIdx(build, allocMode, autoAttributeConfigs)
+	local targetWeaponSet = M.ResolveTargetWeaponSet(build, allocMode)
+
+	-- check for overrides
+	local overrideIdx
+	if autoAttributeConfigs and autoAttributeConfigs[1] and autoAttributeConfigs[1].useForBothSets then
+		overrideIdx = 1
+	elseif autoAttributeConfigs and autoAttributeConfigs[2] and autoAttributeConfigs[2].useForBothSets then
+		overrideIdx = 2
+	end
+
+	return overrideIdx or targetWeaponSet
+end
+
+-- Return true if automatic attribute allocation is currently enabled for the given allocMode
+---@param build table
+---@param allocMode 0 | 1 | 2 | nil
+---@return boolean
+function M.IsEnabledForAllocMode(build, allocMode)
+	local configs = build and build.spec and build.spec.autoAttributeConfigs
+	if not configs then
+		return false
+	end
+	local attrConfigIdx = M.ActiveAutoAttributeSetIdx(build, allocMode, configs)
+	local autoAttributeSet = configs[attrConfigIdx]
+	return autoAttributeSet ~= nil and autoAttributeSet.enabled == true
+end
+
+-- Return a calc env for `targetSet`, reusing `mainEnv` when matching or calculate new one if not
+---@param build table
+---@param targetSet 1 | 2
+---@param envCache table | nil optional cache keyed by weapon set index
+---@return table | nil env
+function M.GetWeaponSetEnv(build, targetSet, envCache)
+	local mainEnv = build and build.calcsTab and build.calcsTab.mainEnv
+	if mainEnv and mainEnv.weaponSet == targetSet then
+		return mainEnv
+	end
+	if envCache and envCache[targetSet] then
+		return envCache[targetSet]
+	end
+	if build and build.calcsTab and build.calcsTab.calcs then
+		local env = build.calcsTab.calcs.initEnv(build, "CALCULATOR", { weaponSet = targetSet })
+		build.calcsTab.calcs.perform(env)
+		if envCache then
+			envCache[targetSet] = env
+		end
+		return env
+	end
+	return mainEnv
+end
+
+-- Return effective attribute weights for `autoAttributeSet` given a weapon-set calculation environment
+---@param autoAttributeSet table
+---@param env table | nil
+---@return table weights `{ str = number, dex = number, int = number }`
+function M.GetEffectiveWeights(autoAttributeSet, env)
+	local output = env and env.player and env.player.output
+	local weights = { }
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		if autoAttributeSet.useAttrReq then
+			weights[attr] = output and (output[ATTRIBUTE_INFO[attr].reqKey] or 0) or (autoAttributeSet[attr].weight or 0)
+		else
+			weights[attr] = autoAttributeSet[attr].weight or 0
+		end
+	end
+	return weights
+end
+
+-- Analyzes a node's ModList from a path with respect to effects on dex / int / str for use in GetAutoAttribute
+---@param modList table
+---@param cachedAttrResults table | nil
+---@return table attrResults
+function M.GetTempPathAttributeResults(modList, cachedAttrResults)
+	local attrResults = cachedAttrResults or { dex = { }, int = { }, str = { } }
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		local attrUpper = ATTRIBUTE_INFO[attr].stat
+		attrResults[attr].base = (attrResults[attr].base or 0) + modList:Sum("BASE", nil, attrUpper)
+		attrResults[attr].inc = (attrResults[attr].inc or 0) + modList:Sum("INC", nil, attrUpper)
+		attrResults[attr].more = (attrResults[attr].more or 1) * modList:More(nil, attrUpper)
+	end
+
+	return attrResults
+end
+
+-- Precalculate effects on attributes from unallocated passives along the path (including radius jewel effects), if necessary
+---@param build table
+---@param env table | nil
+---@param path table
+---@return table | nil cachedPathAttrResults
+function M.PrecalcPathAttrResults(build, env, path)
+	if not (env and path and #path > 1) then
+		return nil
+	end
+	local cachedPathAttrResults = nil
+	local playerModDB = env.player and env.player.modDB
+	local incSmallPassive = playerModDB and playerModDB:Sum("INC", nil, "SmallPassiveSkillEffect") or 0
+	local hasRadiusJewels = env.radiusJewelList and #env.radiusJewelList > 0
+	local useFullNodeBuild = (hasRadiusJewels or incSmallPassive ~= 0) and build and build.calcsTab and build.calcsTab.calcs and build.calcsTab.calcs.buildModListForNode
+	local reuseModList = useFullNodeBuild and new("ModList"):ModList() or nil
+	local safeEnv = useFullNodeBuild and setmetatable({ explodeSources = { } }, { __index = env }) or nil
+
+	for _, pathNode in ipairs(path) do
+		if not pathNode.alloc then
+			local nodeModList
+			if useFullNodeBuild then
+				nodeModList = build.calcsTab.calcs.buildModListForNode(safeEnv, pathNode, reuseModList, incSmallPassive)
+			else
+				nodeModList = pathNode.modList
+			end
+			if nodeModList and #nodeModList > 0 then
+				-- Choosing a function to return results, rather than passing the ModList itself because I don't want to modify the playerModDB later
+				cachedPathAttrResults = M.GetTempPathAttributeResults(nodeModList, cachedPathAttrResults)
+			end
+		end
+	end
+
+	return cachedPathAttrResults
+end
+
+-- Calculates initial total effects of player attribute mods, which is cached to avoid parsing mods on each pass
+---@param env table calculation environment containing `player.modDB` and `itemModDB`
+---@param ignoreItemMods boolean whether item mods affecting attributes should be ignored
+---@param attrOffset table | nil optional table `{str/dex/int = { base = number, inc = number, more = number } }`. Used to manually offset certain stats, e.g. when re-allocating entire tree. Ignored if `nil`
+---@return table playerAttr table with subtable for each attribute: `{str/dex/int = {base = number, inc = number, more = number, itemBase = number, itemInc = number, itemMore = number, mult = number, total = number} }`
+function M.InitAutoAttributePlayerCache(env, ignoreItemMods, attrOffset)
+	local playerModDB = env.player.modDB
+	local itemModDB = env.itemModDB
+
+	-- Initialize player attribute values
+	local playerAttr = { }
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		local attrUpper = ATTRIBUTE_INFO[attr].stat
+		playerAttr[attr] = { }
+
+		-- Calculating individual factor values instead of just using `mainOutput` because they are used to "simulate" effects for multi-node allocation
+		playerAttr[attr].base = playerModDB:Sum("BASE", nil, attrUpper)
+		playerAttr[attr].inc = playerModDB:Sum("INC", nil, attrUpper)
+		playerAttr[attr].more = playerModDB:More(nil, attrUpper)
+
+		-- Remove item effects if configured
+		-- NOTE: I believe this currently wouldn't work with "override" mods or "Omniscience", but I don't think those exist in PoE2 atm
+		if ignoreItemMods and itemModDB then
+			playerAttr[attr].itemBase = itemModDB:Sum("BASE", nil, attrUpper)
+			playerAttr[attr].itemInc = itemModDB:Sum("INC", nil, attrUpper)
+			playerAttr[attr].itemMore = itemModDB:More(nil, attrUpper)
+			playerAttr[attr].base = playerAttr[attr].base - playerAttr[attr].itemBase
+			playerAttr[attr].inc = playerAttr[attr].inc - playerAttr[attr].itemInc
+			playerAttr[attr].more = playerAttr[attr].itemMore ~= 0 and (playerAttr[attr].more / playerAttr[attr].itemMore) or 0
+		end
+
+		-- Apply offset if provided
+		if attrOffset and attrOffset[attr] then
+			playerAttr[attr].base = playerAttr[attr].base + (attrOffset[attr].base or 0)
+			playerAttr[attr].inc = playerAttr[attr].inc + (attrOffset[attr].inc or 0)
+			playerAttr[attr].more = playerAttr[attr].more * (attrOffset[attr].more or 1)
+		end
+
+		playerAttr[attr].mult = (1 + (playerAttr[attr].inc / 100)) * playerAttr[attr].more
+		playerAttr[attr].total = playerAttr[attr].base * playerAttr[attr].mult
+	end
+
+	return playerAttr
+end
+
+-- Function to auto calculate which attribute to allocate based on desired user weights
+-- Should only be called if `autoAttributeSet.enabled`
+---@param autoAttributeSet table Active autoAttributeSet that is to be used for the calculation
+---@param env table calculation environment for the targeted weapon set
+---@param cachedPlayerAttr table | nil optional table with cached playerAttribute values. Used when iterating over multiple attribute nodes without having to recalculate each time. Ignored if `nil`
+---@param cachedPathAttrResults table | nil optional table that contains cumulative effects from unallocated nodes on the path that need to be taken into account for attribute total estimation
+---@param effectiveWeights table | nil optional pre-resolved weights table `{ str, dex, int }`
+---@return "str" | "dex" | "int" attrKey, table playerAttr returns the chosen attribute key and the `playerAttr` table for future iterations
+function M.GetAutoAttribute(autoAttributeSet, env, cachedPlayerAttr, cachedPathAttrResults, effectiveWeights)
+	local defaultAttrNodeValue = data.misc.DefaultAttrNodeValue
+	local playerAttr
+
+	-- Mod-based analysis is only performed once per path to reduce performance impact, otherwise cachedPlayerAttr is used
+	if cachedPlayerAttr ~= nil then
+		playerAttr = cachedPlayerAttr
+	else
+		playerAttr = M.InitAutoAttributePlayerCache(env, autoAttributeSet.ignoreItemMods, cachedPathAttrResults)
+	end
+
+	local weights = effectiveWeights or M.GetEffectiveWeights(autoAttributeSet, env)
+
+	-- Mark attributes ineligible if the max value is set and already exceeded.
+	local effConfigWeightTotal = 0
+	local eligibleCount = 0
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		if autoAttributeSet[attr].max ~= nil and autoAttributeSet[attr].useMaxVal and (playerAttr[attr].total >= autoAttributeSet[attr].max) then
+			playerAttr[attr].eligible = false
+			playerAttr[attr].effTotal = 0
+		else
+			playerAttr[attr].eligible = true
+			playerAttr[attr].effTotal = playerAttr[attr].total
+			effConfigWeightTotal = effConfigWeightTotal + (weights[attr] or 0)
+			eligibleCount = eligibleCount + 1
+		end
+	end
+
+	-- Calculating effective totals and ratios that exclude attributes that already exceed max
+	playerAttr.effSumTotal = m_max(1, playerAttr.dex.effTotal + playerAttr.int.effTotal + playerAttr.str.effTotal) -- use m_max to protect against division by 0 (e.g. in "Omniscience"-like scenarios)
+	playerAttr.dex.effRatio = playerAttr.dex.effTotal / playerAttr.effSumTotal
+	playerAttr.int.effRatio = playerAttr.int.effTotal / playerAttr.effSumTotal
+	playerAttr.str.effRatio = playerAttr.str.effTotal / playerAttr.effSumTotal
+
+	local neededAttr = nil
+
+	-- First: check if there is an absolute deficit in requirements that supersedes relative differences
+	if autoAttributeSet.useAttrReq then
+		local maxDeficit = 0 -- based on absolute value
+		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			if playerAttr[attr].eligible then
+				local currentDeficit = (weights[attr] or 0) - playerAttr[attr].effTotal
+				if currentDeficit > maxDeficit then
+					maxDeficit = currentDeficit
+					neededAttr = attr
+				end
+			end
+		end
+	end
+
+	-- Second: if no deficit found, find attribute with greatest diff relative from effective target ratio
+	if neededAttr == nil then
+		local maxDiff = nil -- based on relative values
+		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			if playerAttr[attr].eligible then
+				local effConfigRatio = effConfigWeightTotal == 0 and (1 / m_max(eligibleCount, 1)) or ((weights[attr] or 0) / effConfigWeightTotal)
+				local diff = effConfigRatio - playerAttr[attr].effRatio
+				if (maxDiff == nil) or (diff > maxDiff) then
+					maxDiff = diff
+					neededAttr = attr
+				end
+			end
+		end
+	end
+
+	-- Add effect of new attribute node to `playerAttr` for further iterations
+	if neededAttr ~= nil then
+		playerAttr[neededAttr].base = playerAttr[neededAttr].base + defaultAttrNodeValue
+		playerAttr[neededAttr].total = playerAttr[neededAttr].base * playerAttr[neededAttr].mult
+	end
+
+	return neededAttr or "str", playerAttr
+end
+
+-- Prepare auto-allocation state for a path in `PassiveSpec:AllocNode` and return a callback to assign each attribute node
+---@param spec table PassiveSpec instance
+---@param path table array of nodes along the allocation path (must be passed before `pathNode.alloc` is mutated)
+---@return fun(attrNode: table) | nil allocateNode
+function M.CreatePathAllocator(spec, path)
+	local build = spec.build
+	local configs = spec.autoAttributeConfigs
+	if not (configs and path and M.IsEnabledForAllocMode(build, spec.allocMode)) then
+		return nil
+	end
+
+	-- Snapshot unallocated nodes before AllocNode sets `pathNode.alloc = true`
+	local unallocatedPath = { }
+	local hasUnallocatedAttr = false
+	for _, pathNode in ipairs(path) do
+		if not pathNode.alloc then
+			t_insert(unallocatedPath, pathNode)
+			if pathNode.isAttribute then
+				hasUnallocatedAttr = true
+			end
+		end
+	end
+	if not hasUnallocatedAttr then
+		return nil
+	end
+
+	local targetSet = M.ResolveTargetWeaponSet(build, spec.allocMode)
+	local autoAttrIdx = M.ActiveAutoAttributeSetIdx(build, spec.allocMode, configs)
+	local autoAttributeSet = configs[autoAttrIdx]
+	if not (autoAttributeSet and autoAttributeSet.enabled) then
+		return nil
+	end
+
+	-- re-used local vars for automatic attribute allocation
+	local env = M.GetWeaponSetEnv(build, targetSet)
+	if not env then
+		return nil
+	end
+	local weights = M.GetEffectiveWeights(autoAttributeSet, env)
+	local cachedPlayerAttr = nil -- Used for iterative, automatic determination of desired attribute nodes
+	-- Precalculate effects on attributes from unallocated passives along the path (including radius jewel effects), if necessary
+	local cachedPathAttrResults = M.PrecalcPathAttrResults(build, env, unallocatedPath) -- Used for temp storage of mod effects gained from the nodes, which are not yet included in the playerModDb until after allocation
+
+	return function(attrNode)
+		if not attrNode.isAttribute then
+			return
+		end
+		local attrKey
+		-- NOTE: cachedPathAttrResults is passed every time, but only used if `cachedPlayerAttr == nil`
+		attrKey, cachedPlayerAttr = M.GetAutoAttribute(autoAttributeSet, env, cachedPlayerAttr, cachedPathAttrResults, weights)
+		spec.attributeIndex = M.GetOptionIndex(spec.tree.nodes[attrNode.id], attrKey)
+		spec:SwitchAttributeNode(attrNode.id, spec.attributeIndex)
+	end
+end
+
+-- Collect allocated basic Str/Dex/Int attribute nodes eligible for reallocation, sorted deterministically by node ID
+---@param spec table PassiveSpec instance
+---@param targetWeaponSet 1 | 2
+---@param includeShared boolean whether generic (`allocMode == 0`) attribute nodes should also be included
+---@return table attrNodes sorted array of nodes
+---@return table attrModOffsets `{ str = { base = ... }, dex = { base = ... }, int = { base = ... } }`
+function M.GetReallocatableNodes(spec, targetWeaponSet, includeShared)
+	local defaultAttrValue = data.misc.DefaultAttrNodeValue
+	local allNodes = spec.allocNodes
+	local attrModOffsets = {
+		str = { base = 0 },
+		dex = { base = 0 },
+		int = { base = 0 },
+	} -- only contains offsets for 'base' values
+	local attrNodes = { }
+
+	-- Check for currently allocated base attribute nodes and record their effects
+	for _, node in pairs(allNodes) do
+		if node.isAttribute then
+			-- Affects targeted weapon set passives by default, shared passives only affected if `includeShared` is true
+			local nodeMode = node.allocMode or 0
+			local isAffectedAttr = (nodeMode == targetWeaponSet) or (includeShared and nodeMode == 0)
+			local attrKey = ATTRIBUTE_NAME_TO_KEY[node.dn]
+			if not attrKey then
+				-- isAttribute in current set, but not set to str/dex/int likely means something like Pathfinder's "Traveler's Wisdom" or otherwise modified
+				isAffectedAttr = false
+			end
+
+			-- add to list for re-allocation
+			if isAffectedAttr then
+				attrModOffsets[attrKey].base = attrModOffsets[attrKey].base - defaultAttrValue
+				t_insert(attrNodes, node)
+			end
+		end
+	end
+
+	t_sort(attrNodes, function(a, b)
+		return a.id < b.id
+	end)
+
+	return attrNodes, attrModOffsets
+end
+
+-- Check whether any allocated basic attribute nodes belong specifically to `targetWeaponSet`
+---@param spec table PassiveSpec instance
+---@param targetWeaponSet 1 | 2
+---@return boolean
+function M.HasWeaponSetAttributeNodes(spec, targetWeaponSet)
+	for _, node in pairs(spec.allocNodes) do
+		if node.isAttribute and node.allocMode == targetWeaponSet and ATTRIBUTE_NAME_TO_KEY[node.dn] then
+			return true
+		end
+	end
+	return false
+end
+
+-- Reallocates all basic attribute nodes, based on desired user weights
+---@param spec table PassiveSpec instance
+---@param targetWeaponSet 1 | 2 weapon set to reallocate for
+---@param includeShared boolean | nil whether generic (`allocMode == 0`) attribute nodes should also be re-allocated (defaults to `true`)
+---@param envCache table | nil optional env cache
+function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, envCache)
+	if includeShared == nil then
+		includeShared = true
+	end
+	local configs = spec.autoAttributeConfigs
+	local autoAttrIdx = M.ActiveAutoAttributeSetIdx(spec.build, targetWeaponSet, configs)
+	local autoAttributeSet = configs and configs[autoAttrIdx]
+	if not autoAttributeSet or not autoAttributeSet.enabled then
+		return
+	end
+
+	-- init player attribute cache with current tree, items, and config
+	local env = M.GetWeaponSetEnv(spec.build, targetWeaponSet, envCache)
+	if not env then
+		return
+	end
+	local weights = M.GetEffectiveWeights(autoAttributeSet, env)
+	local attrNodes, attrModOffsets = M.GetReallocatableNodes(spec, targetWeaponSet, includeShared)
+
+	-- Initialise "corrected" playerAttrCache, i.e. player stats, but with attributes from base attribute passives subtracted
+	local playerAttrCache = M.InitAutoAttributePlayerCache(env, autoAttributeSet.ignoreItemMods, attrModOffsets)
+
+	-- Do actual re-allocation
+	local attrKey
+	for _, attrNode in ipairs(attrNodes) do
+		attrKey, playerAttrCache = M.GetAutoAttribute(autoAttributeSet, env, playerAttrCache, nil, weights)
+		local attrIndex = M.GetOptionIndex(spec.tree.nodes[attrNode.id], attrKey)
+		spec:SwitchAttributeNode(attrNode.id, attrIndex)
+	end
+
+	-- Rebuild/refresh paths and update stats
+	if spec.build.treeTab and spec.build.treeTab.viewer then
+		spec.build.treeTab.viewer.searchStrCached = ""
+	end
+	spec:BuildAllDependsAndPaths()
+	spec:AddUndoState()
+	spec.build.buildFlag = true
+end
+
+-- Helper function to add information about currently active auto attribute allocation config
+---@param tooltip table
+---@param node table
+---@param build table
+function M.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
+	if not node.isAttribute then
+		return
+	end
+	local configs = build.spec.autoAttributeConfigs
+	if not configs then
+		return
+	end
+	local targetSet = M.ResolveTargetWeaponSet(build, build.spec.allocMode)
+	local attrConfigIdx = M.ActiveAutoAttributeSetIdx(build, build.spec.allocMode, configs)
+	local autoAttributeSet = configs[attrConfigIdx]
+
+	if autoAttributeSet and autoAttributeSet.enabled then
+		local hintTxt = colorCodes.TIP .. "Automatic Attribute Allocation is " .. colorCodes.POSITIVE .. "enabled^7"
+		local mainEnv = build.calcsTab and build.calcsTab.mainEnv
+		local configTxt
+		if autoAttributeSet.useAttrReq and (not mainEnv or mainEnv.weaponSet ~= targetSet) then
+			configTxt = "^7Weights: ^8Using Set " .. targetSet .. " Attribute Requirements^7"
+		else
+			local weights = M.GetEffectiveWeights(autoAttributeSet, mainEnv)
+			configTxt = "^7Weights: "
+			configTxt = configTxt .. colorCodes.STRENGTH .. "Str: ^7" .. (weights.str or 0) .. (autoAttributeSet.str.useMaxVal and (" ^8[max: " .. (autoAttributeSet.str.max or "0") .. "]") or "") .. " ^7| "
+			configTxt = configTxt .. colorCodes.DEXTERITY .. "Dex: ^7" .. (weights.dex or 0) .. (autoAttributeSet.dex.useMaxVal and (" ^8[max: " .. (autoAttributeSet.dex.max or "0") .. "]") or "") .. " ^7| "
+			configTxt = configTxt .. colorCodes.INTELLIGENCE .. "Int: ^7" .. (weights.int or 0) .. (autoAttributeSet.int.useMaxVal and (" ^8[max: " .. (autoAttributeSet.int.max or "0") .. "]") or "") .. "^7"
+		end
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, hintTxt)
+		tooltip:AddLine(14, configTxt)
+		tooltip:AddSeparator(14)
+	end
+end
+
+-- Popup for configuration of automatic attribute allocation
+---@param treeTab table TreeTab instance
+function M.ConfigureAutoAttributePopup(treeTab)
+	local build = treeTab.build
+	local spec = build.spec
+	local selectedSet = M.GetActiveWeaponSet(build)
+	local envCache = { }
+
+	-- returns currently active set of the attribute config
+	---@return 1 | 2
+	local function cfgSet()
+		return selectedSet
+	end
+
+	local controls = { }
+	local configs = copyTable(spec.autoAttributeConfigs or M.CreateDefaultConfigs()) -- will initialize if not yet set
+	local backupConfigs = { } -- stores backups to restore values after set gets "overridden" via `useForBothSets`
+
+	-- Check if one set takes priority for both
+	---@return 1 | 2 | nil
+	local function getOverrideSet()
+		if configs[1].useForBothSets then
+			return 1
+		elseif configs[2].useForBothSets then
+			return 2
+		end
+
+		return nil
+	end
+
+	-- used to disable/enable config fields when main option is set
+	local function toggleOptions(state)
+		local isOverriden = getOverrideSet() and getOverrideSet() ~= cfgSet()
+		local currentSet = configs[cfgSet()]
+
+		-- loop over all controls and switch all except always active ones like "save" and "cancel" or special conditions
+		for key, control in pairs(controls) do
+			if not (key:find("enabled") or key:find("apply") or key:find("cancel") or key:find("weaponSwap") or key:find("reallocateAll")) then
+				if key:find("Weight") and currentSet.useAttrReq then
+					control.enabled = false
+				else
+					control.enabled = state
+				end
+			elseif key:find("enabled") then
+				-- always disable overall `enabled` checkbox if set is overridden, otherwise always enable
+				if isOverriden then
+					control.enabled = false
+				else
+					control.enabled = true
+				end
+			elseif key:find("reallocateAll") then
+				-- reallocation still possible from overriden set based on values from other set
+				if isOverriden then
+					control.enabled = configs[getOverrideSet()].enabled
+				else
+					control.enabled = state
+				end
+			end
+		end
+	end
+
+	local function updateControlValues()
+		local nominalSetIdx = cfgSet()
+		local effectiveSetIdx = getOverrideSet() or nominalSetIdx
+		local isOverride = effectiveSetIdx ~= nominalSetIdx
+
+		if isOverride then
+			-- copy a backup of overriden set
+			if not backupConfigs[nominalSetIdx] then
+				backupConfigs[nominalSetIdx] = configs[nominalSetIdx]
+			end
+			-- populate UI with copied stats from effective set, except `useForBothSets`
+			configs[nominalSetIdx] = copyTable(configs[effectiveSetIdx])
+			configs[nominalSetIdx].useForBothSets = false -- set to false, as this is just the "clone"
+		else
+			-- if no longer overriden, retrieve and delete stored backup
+			if backupConfigs[nominalSetIdx] then
+				configs[nominalSetIdx] = backupConfigs[nominalSetIdx]
+				backupConfigs[nominalSetIdx] = nil
+			end
+		end
+
+		local currentSet = configs[nominalSetIdx]
+		local env = currentSet.useAttrReq and M.GetWeaponSetEnv(build, nominalSetIdx, envCache) or nil
+		local output = env and env.player and env.player.output
+
+		-- Update general toggle controls
+		controls.enabledCheck.state = currentSet.enabled
+		controls.useAttrReqCheck.state = currentSet.useAttrReq
+		controls.ignoreItemModsCheck.state = currentSet.ignoreItemMods
+		controls.useForBothSetsCheck.state = currentSet.useForBothSets
+
+		-- Update dynamically generated attribute rows
+		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			local displayWeight
+			if currentSet.useAttrReq then
+				displayWeight = tostring(output and output[ATTRIBUTE_INFO[attr].reqKey] or 0)
+			else
+				displayWeight = tostring(currentSet[attr].weight or "")
+			end
+			controls[attr .. "Weight"]:SetText(displayWeight, false)
+			controls[attr .. "MaxVal"]:SetText(tostring(currentSet[attr].max or ""), false)
+			controls[attr .. "UseMaxVal"].state = currentSet[attr].useMaxVal
+		end
+
+		-- Correctly toggle controls based on whether the current set is not overridden & enabled
+		toggleOptions((not isOverride) and currentSet.enabled)
+	end
+
+	-- UI dimensions
+	-- Main popup window
+	local window = {
+		width = 450,
+		height = 350,
+	}
+	-- 'save' and 'cancel' buttons
+	local mainButton = {
+		width = 100,
+		height = 20,
+		x = { }, -- left/right/center button x values assigned after
+		y = 310,
+	}
+	mainButton.x.center = 0
+	mainButton.x.left = m_floor(-mainButton.width - (mainButton.width * 0.1))
+	mainButton.x.right = m_floor(mainButton.width + (mainButton.width * 0.1))
+
+	-- config settings
+	local settingsSection = {
+		width = 400,
+		height = 165,
+		gapTop = 80,
+		marginX = 45,
+		marginY = 20,
+	}
+	local settingsColumns = {
+		[1] = {
+			id = "attribute",
+			header = "Attribute",
+			width = 110,
+			height = 16,
+		},
+		[2] = {
+			id = "weight",
+			header = "Weight",
+			width = 65,
+			height = 16,
+		},
+		[3] = {
+			id = "maxVal",
+			header = "Max Value",
+			width = 65,
+			height = 16,
+		},
+		[4] = {
+			id = "useMaxVal",
+			header = "Limit to Max?",
+			width = 65,
+			height = 16,
+		},
+	}
+
+	-- Actual control elements
+	-- Main Checkbox (for generally enabling auto config)
+	controls.enabledLabel = new("LabelControl"):LabelControl(nil, { -90, 35, 135, 16 }, "^7Enable Automatic Allocation")
+	controls.enabledCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.enabledLabel, "RIGHT" }, { 10, 0, 18 }, "",
+		function(value)
+			configs[cfgSet()].enabled = value
+			toggleOptions(value)
+		end,
+		"^7Enabling this option will automatically decide which attribute to allocate on travel nodes, \naccording to the configured weights and current total attributes",
+		configs[cfgSet()].enabled
+	)
+
+	-- Weapon Set swap controls
+	controls.weaponSwapLabel = new("LabelControl"):LabelControl(nil, { 170, 14, 80, 16 }, "^7Weapon Set")
+	controls.weaponSwapButton1 = new("ButtonControl"):ButtonControl({ "RIGHT", controls.enabledCheck, "LEFT" }, { 160, 0, 18, 18 }, "I",
+		function()
+			selectedSet = 1
+			updateControlValues()
+		end
+	)
+	controls.weaponSwapButton1.overSizeText = 3
+	controls.weaponSwapButton1.locked = function() return cfgSet() == 1 end
+
+	controls.weaponSwapButton2 = new("ButtonControl"):ButtonControl({ "LEFT", controls.weaponSwapButton1, "RIGHT" }, { 2, 0, 18, 18 }, "II",
+		function()
+			selectedSet = 2
+			updateControlValues()
+		end
+	)
+	controls.weaponSwapButton2.overSizeText = 3
+	controls.weaponSwapButton2.locked = function() return cfgSet() == 2 end
+
+	controls.weaponSetHint = new("LabelControl"):LabelControl({ "TOP", controls.weaponSwapLabel, "BOTTOM" }, { 0, 30, 80, 16 },
+		function()
+			return colorCodes.TIP .. "Using Set " .. (tostring(getOverrideSet() or 0))
+		end
+	)
+	controls.weaponSetHint.shown = function()
+		local override = getOverrideSet()
+		return override and override ~= cfgSet()
+	end
+
+	-- Section for config settings
+	-- Header columns
+	controls.settingsSection = new("SectionControl"):SectionControl(nil, { 0, settingsSection.gapTop, settingsSection.width, settingsSection.height }, "^8Allocation Settings")
+	for i, column in ipairs(settingsColumns) do
+		local anchor = i == 1 and { "TOPLEFT", controls.settingsSection, "TOPLEFT" } or { "LEFT", controls[settingsColumns[i - 1].id .. "Label"], "RIGHT" }
+		local marginY = i == 1 and settingsSection.marginY or 0
+		controls[column.id .. "Label"] = new("LabelControl"):LabelControl(anchor, { i ~= 1 and settingsSection.marginX or 8, marginY, column.width, column.height }, "^7" .. column.header)
+	end
+	-- Attribute settings
+	local attrEditTabGroup = { }
+	for i, attr in ipairs(ATTRIBUTE_LIST) do
+		local attrInfo = ATTRIBUTE_INFO[attr]
+		controls[attr .. "Label"] = new("LabelControl"):LabelControl({ "TOPLEFT", i == 1 and controls.attributeLabel or controls[ATTRIBUTE_LIST[i - 1] .. "Label"], "BOTTOMLEFT" }, { 0, settingsSection.marginY / 2, settingsColumns[1].width, settingsColumns[1].height - 2 }, colorCodes[attrInfo.colorKey] .. attrInfo.name .. ":^7")
+		controls[attr .. "Weight"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Label"], "LEFT" }, { settingsSection.marginX + controls.attributeLabel.width(), 0, settingsColumns[2].width, settingsColumns[2].height }, configs[cfgSet()][attr].weight, nil, "%D", nil, function(value)
+			if not configs[cfgSet()].useAttrReq then
+				configs[cfgSet()][attr].weight = tonumber(value)
+			end
+		end, nil, nil, true)
+		controls[attr .. "Weight"]:AddToTabGroup(attrEditTabGroup)
+		controls[attr .. "MaxVal"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Weight"], "LEFT" }, { settingsSection.marginX + controls.weightLabel.width(), 0, settingsColumns[3].width, settingsColumns[3].height }, configs[cfgSet()][attr].max, nil, "%D", nil, function(value) configs[cfgSet()][attr].max = tonumber(value) end, nil, nil, true)
+		controls[attr .. "MaxVal"]:AddToTabGroup(attrEditTabGroup)
+		controls[attr .. "UseMaxVal"] = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls[attr .. "MaxVal"], "LEFT" }, { settingsSection.marginX + controls.maxValLabel.width(), 0, settingsColumns[4].height }, "", function(state)
+			if state then -- If box is switched to 'checked', only allow change if less than two boxes are checked
+				local maxCheckCount = (configs[cfgSet()].str.useMaxVal and 1 or 0) + (configs[cfgSet()].dex.useMaxVal and 1 or 0) + (configs[cfgSet()].int.useMaxVal and 1 or 0)
+				if maxCheckCount < 2 then
+					configs[cfgSet()][attr].useMaxVal = state
+				else
+					controls[attr .. "UseMaxVal"].state = false
+				end
+			else
+				configs[cfgSet()][attr].useMaxVal = state
+			end
+		end, "Enabling a \"Max Value\" will ignore the weight and stop allocating this attribute once the threshold is exceeded\n^8(no more than two attributes can be limited this way)^7", configs[cfgSet()][attr].useMaxVal)
+	end
+
+	-- Extra Options Section
+	local extraOptionsXOffset = controls[settingsColumns[1].id .. "Label"].width() + controls[settingsColumns[2].id .. "Label"].width() + (2 * settingsSection.marginX) -- sum of dynamic widths and margins
+
+	-- Use Attribute Requirements option
+	controls.useAttrReqLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.intLabel, "BOTTOMLEFT" }, { 0, settingsSection.marginY, settingsColumns[1].width, settingsColumns[1].height }, "^7Use Attribute Requirements")
+	controls.useAttrReqCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.useAttrReqLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(state)
+		configs[cfgSet()].useAttrReq = state
+		updateControlValues()
+	end,
+	"^7Enabling this option will automatically set the weights to current attribute requirements\n^8(You can still manually set \"Max Value\")^7", configs[cfgSet()].useAttrReq
+	)
+	-- Ignore Item Mods option
+	controls.ignoreItemModsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.useAttrReqLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Ignore Item Mods")
+	controls.ignoreItemModsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.ignoreItemModsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(value) configs[cfgSet()].ignoreItemMods = value end, "^7Enabling this option will ignore attributes gained from items, jewels, and character runes when calculating total player attributes\n^8(This includes both flat and percentage modifiers)^7", configs[cfgSet()].ignoreItemMods)
+
+	-- Use for both weapon sets option
+	controls.useForBothSetsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.ignoreItemModsLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Use for both Weapon Sets")
+	controls.useForBothSetsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.useForBothSetsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
+		function(value)
+			local activeSet = cfgSet()
+			configs[activeSet].useForBothSets = value
+			-- make sure setting isn't true for both
+			if value then
+				configs[activeSet == 1 and 2 or 1].useForBothSets = false
+			end
+		end,
+		"^7Enabling this option will use the settings from this set regardless of active weapon set\n^8(Attribute requirements will still be based on each respective weapon set)^7",
+		configs[cfgSet()].useForBothSets
+	)
+
+	-- function to make sure changes are saved
+	local function applyChanges()
+		-- restore backups if any exist
+		if backupConfigs[1] then configs[1] = backupConfigs[1] end
+		if backupConfigs[2] then configs[2] = backupConfigs[2] end
+
+		spec.autoAttributeConfigs = copyTable(configs)
+
+		-- Enable "Save" build button, if autoAttributeConfig changed
+		if not tableDeepEquals(spec.autoAttributeConfigs, spec.autoAttributeConfigsSaved) then
+			treeTab.autoAttrFlag = true
+		end
+	end
+
+	-- Apply changes button
+	controls.apply = new("ButtonControl"):ButtonControl(nil, { mainButton.x.left, mainButton.y, mainButton.width, mainButton.height }, "Save Config", function()
+		applyChanges()
+		main:ClosePopup()
+	end)
+
+	-- Re-allocate all button
+	controls.reallocateAll = new("ButtonControl"):ButtonControl(nil, { mainButton.x.center, mainButton.y, mainButton.width, mainButton.height }, "Re-Allocate All",
+		function()
+			local targetSet = cfgSet()
+			local function runRealloc(includeShared)
+				applyChanges() -- save changes first
+				M.AutoReallocAllAttributeNodes(spec, targetSet, includeShared, envCache)
+				main:ClosePopup() -- close main popup
+			end
+			-- Open confirmation popup first
+			if M.HasWeaponSetAttributeNodes(spec, targetSet) then
+				main:OpenConfirmPopup(
+					"Confirm Re-Allocation",
+					"Re-allocate attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSet .. ".\n\nChoose whether to re-allocate both shared and Weapon Set " .. targetSet .. " nodes, or only Weapon Set " .. targetSet .. " nodes.",
+					"Shared + Set " .. targetSet,
+					function()
+						runRealloc(true)
+					end,
+					"Set " .. targetSet .. " Only",
+					function()
+						runRealloc(false)
+					end
+				)
+			else
+				main:OpenConfirmPopup(
+					"Confirm Re-Allocation",
+					"This will re-allocate all attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSet .. ".\n\nContinue?",
+					"Confirm",
+					function()
+						runRealloc(true)
+					end
+				)
+			end
+		end
+	)
+
+	-- Cancel button
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, { mainButton.x.right, mainButton.y, mainButton.width, mainButton.height }, "Cancel", function()
+		main:ClosePopup()
+	end)
+
+	main:OpenPopup(window.width, window.height, "Auto Attribute Config", controls, "apply", nil, "cancel")
+
+	-- do an initial update upon first opening
+	updateControlValues()
+end
+
+return M
