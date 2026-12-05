@@ -3976,7 +3976,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 		SetDrawLayer(nil, 0)
 	end
 
-	self.itemsTotalContentHeight = drawY
+	self.itemsTotalContentHeight = drawY + self.scrollY + 36
 	SetViewport()
 end
 
