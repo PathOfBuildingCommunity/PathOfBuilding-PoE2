@@ -617,4 +617,16 @@ describe("TestAttacks", function()
 		local combinedCritChance = mainHandCritChance + offHandCritChance - (mainHandCritChance * offHandCritChance / 100)
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end) ]]
+
+	it("builds the accuracy breakdown for long enemy distances", function()
+		build.configTab.input.enemyDistance = 1005
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		build.calcsTab:BuildOutput()
+
+		local breakdown = build.calcsTab.calcsEnv.player.breakdown
+		local accuracyBreakdown = breakdown.AccuracyHitChance or breakdown.MainHand.AccuracyHitChance
+		assert.truthy(accuracyBreakdown)
+		assert.truthy(accuracyBreakdown[#accuracyBreakdown]:find("100.5m: ", 1, true))
+	end)
 end)
