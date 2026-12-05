@@ -567,30 +567,12 @@ local modNameList = {
 	["life and mana gained for each enemy hit"] = { "LifeOnHit", "ManaOnHit", flags = ModFlag.Hit },
 	["life and mana for each enemy hit"] = { "LifeOnHit", "ManaOnHit", flags = ModFlag.Hit },
 	["damage as life"] = "DamageLifeLeech",
-	["life leeched per second"] = "LifeLeechRate",
-	["mana leeched per second"] = "ManaLeechRate",
-	["total recovery per second from life leech"] = "LifeLeechRate",
-	["recovery per second from life leech"] = "LifeLeechRate",
-	["total recovery per second from energy shield leech"] = "EnergyShieldLeechRate",
-	["recovery per second from energy shield leech"] = "EnergyShieldLeechRate",
-	["total recovery per second from mana leech"] = "ManaLeechRate",
-	["recovery per second from mana leech"] = "ManaLeechRate",
-	["total recovery per second from life, mana, or energy shield leech"] = { "LifeLeechRate", "ManaLeechRate", "EnergyShieldLeechRate" },
-	["maximum recovery per life leech"] = "MaxLifeLeechInstance",
-	["maximum recovery per energy shield leech"] = "MaxEnergyShieldLeechInstance",
-	["maximum recovery per mana leech"] = "MaxManaLeechInstance",
-	["maximum total recovery per second from life leech"] = "MaxLifeLeechRate",
-	["maximum total life recovery per second from leech"] = "MaxLifeLeechRate",
-	["maximum total recovery per second from energy shield leech"] = "MaxEnergyShieldLeechRate",
-	["maximum total energy shield recovery per second from leech"] = "MaxEnergyShieldLeechRate",
-	["maximum total recovery per second from mana leech"] = "MaxManaLeechRate",
-	["maximum total mana recovery per second from leech"] = "MaxManaLeechRate",
-	["maximum total life, mana and energy shield recovery per second from leech"] = { "MaxLifeLeechRate", "MaxManaLeechRate", "MaxEnergyShieldLeechRate" },
 	["life and mana leech is instant"] = { "InstantManaLeech", "InstantLifeLeech" },
 	["life leech is instant"] = "InstantLifeLeech",
 	["mana leech is instant"] = "InstantManaLeech",
-	["amount of mana leeched"] = "MaxManaLeechRate",
-	["amount of life leeched"] = "MaxLifeLeechRate",
+	["amount of mana leeched"] = "ManaLeechAmount",
+	["amount of life leeched"] = "LifeLeechAmount",
+	["amount of energy shield leeched"] = "EnergyShieldLeechAmount",
 	["energy shield leech is instant"] = { "InstantEnergyShieldLeech" },
 	["leech is instant"] = { "InstantEnergyShieldLeech", "InstantManaLeech", "InstantLifeLeech" },
 	["to impale enemies on hit"] = "ImpaleChance",
@@ -2272,6 +2254,20 @@ local explodeFunc = function(chance, amount, type, ...)
 	}
 end
 
+--- Build leech rate modifier mod for "leech <resource> X% faster/slower/more quickly/less quickly" patterns.
+---@param resStr "life" | "mana" | "energy shield" captured resource name
+---@param numStr string captured percentage value
+---@param modType "INC" | "MORE"
+---@param neg boolean|nil whether mod value is negative, i.e. "slower" or "less"
+---@return table|nil
+local function parseLeechRateMod(resStr, numStr, modType, neg)
+	local num = tonumber(numStr)
+	if not num or (resStr ~= "life" and resStr ~= "mana" and resStr ~= "energy shield") then
+		return nil
+	end
+	return { mod(combineToUpper(resStr) .. "LeechRate", modType, neg and -num or num) }
+end
+
 -- forward declarations
 local dmgTypes
 -- List of special modifiers
@@ -2365,13 +2361,7 @@ local specialModList = {
 		flag("Condition:CanGainRage"),
 	} end,
 	["(%w+) recovery from regeneration is not applied"] = function(_, type) return { flag("UnaffectedBy" .. firstToUpper(type) .. "Regen") } end,
-	["(%d+)%% less damage taken for every (%d+)%% life recovery per second from leech"] = function(num, _, div)
-		return { mod("DamageTaken", "MORE", -num, { type = "PerStat", stat = "MaxLifeLeechRatePercent", div = tonumber(div) }) }
-	end,
 	["(%w+) recovery from non%-instant leech is not applied"] = function(_, type) return { flag("UnaffectedByNonInstant" .. firstToUpper(type) .. "Leech") } end,
-	["(%d+)%% additional physical damage reduction for every (%d+)%% life recovery per second from leech"] = function(num, _, div)
-		return { mod("PhysicalDamageReduction", "BASE", num, { type = "PerStat", stat = "MaxLifeLeechRatePercent", div = tonumber(div) }, { type = "Condition", var = "Leeching"}) }
-	end,
 	["modifiers to chance to suppress spell damage instead apply to chance to dodge spell hits at 50%% of their value"] = {
 		flag("ConvertSpellSuppressionToSpellDodge"),
 		mod("SpellSuppressionChance", "OVERRIDE", 0, "Acrobatics"),
@@ -2415,8 +2405,11 @@ local specialModList = {
 		mod("ChaosDamageTaken", "MORE", -100),
 		flag("BleedImmune"),
 	},
-	["leech life (%d+)%% slower"] = function(num) return {mod("LifeLeechRate", "INC", -num)} end,
-	["leech life (%d+)%% faster"] = function(num) return {mod("LifeLeechRate", "INC", num)} end,
+	["leech ([%a ]+) (%d+)%% faster"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "INC", false) end,
+	["leech ([%a ]+) (%d+)%% slower"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "INC", true) end,
+	["leech ([%a ]+) (%d+)%% more quickly"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "MORE", false) end,
+	["leech ([%a ]+) (%d+)%% less quickly"] = function(_, resStr, numStr) return parseLeechRateMod(resStr, numStr, "MORE", true) end,
+	["leech (%d+)%% faster"] = function(num) return { mod("LifeLeechRate", "INC", num), mod("ManaLeechRate", "INC", num), mod("EnergyShieldLeechRate", "INC", num) } end,
 	["life regeneration is applied to energy shield instead"] = { flag("ZealotsOath") },
 	["mana recovery from regeneration is also applied to runic ward"] = { flag("ManaRegenerationRecoversWard") },
 	["excess life recovery from regeneration is applied to energy shield"] = { flag("ZealotsOath", { type = "Condition", var = "FullLife" }) },
@@ -2715,15 +2708,33 @@ local specialModList = {
 	["life leech is instant"] = { mod("InstantLifeLeech", "BASE", 100), },
 	["mana leech is instant"] = { mod("InstantManaLeech", "BASE", 100), },
 	["mana leech effects also recover energy shield"] = { flag("ManaLeechRecoversEnergyShield") },
-	["leeche?s? ([%d%.]+)%% of (%a+) damage as mana"] = function(num, _, dmgType) return {
+	["leech ([%d%.]+)%% of (%a+) damage as mana"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageManaLeech", "BASE", num),
 	} end,
-	["leeche?s? ([%d%.]+)%% of (%a+) damage as life"] = function(num, _, dmgType) return {
+	["leech ([%d%.]+)%% of (%a+) damage as life"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num),
 	} end,
-	["leeche?s? ([%d%.]+)%% of (%a+) damage as energy shield"] = function(num, _, dmgType) return {
+	["leech ([%d%.]+)%% of (%a+) damage as energy shield"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageEnergyShieldLeech", "BASE", num),
 	} end,
+	["leeches ([%d%.]+)%% of (%a+) damage as mana"] = function(num, _, dmgType) return {
+		mod(firstToUpper(dmgType) .. "DamageManaLeech", "BASE", num, nil, ModFlag.Attack, 0),
+	} end,
+	["leeches ([%d%.]+)%% of (%a+) damage as life"] = function(num, _, dmgType) return {
+		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num, nil, ModFlag.Attack, 0),
+	} end,
+	["leeches ([%d%.]+)%% of (%a+) damage as energy shield"] = function(num, _, dmgType) return {
+		mod(firstToUpper(dmgType) .. "DamageEnergyShieldLeech", "BASE", num, nil, ModFlag.Attack, 0),
+	} end,
+	["leeche?s? ([%d%.]+)%% of maximum ([%a ]+) when you cast a spell"] = function(num, _, resStr)
+		local res = combineToUpper(resStr)
+		if res ~= "Life" and res ~= "Mana" and res ~= "EnergyShield" then
+			return nil
+		end
+		return {
+			mod(res .. "LeechAmountPerUse", "BASE", 1, nil, ModFlag.Spell, 0, { type = "PercentStat", stat = res, percent = num }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }),
+		}
+	end,
 	["leeche?s? ([%d%.]+)%% of (%a+) attack damage as mana"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageManaLeech", "BASE", num, nil, ModFlag.Attack, 0),
 	} end,
@@ -4728,7 +4739,6 @@ local specialModList = {
 	["can [hs][au][vm][em]o?n? 1 additional siege ballista totem per (%d+) dexterity"] = function(num) return { mod("ActiveBallistaLimit", "BASE", 1, { type = "SkillName", skillName = "Siege Ballista", includeTransfigured = true }, { type = "PerStat", stat = "Dex", div = num }) } end,
 	["totems fire (%d+) additional projectiles"] = function(num) return { mod("ProjectileCount", "BASE", num, nil, 0, KeywordFlag.Totem) } end,
 	["([%d%.]+)%% of damage dealt by y?o?u?r? ?totems is leeched to you as life"] = function(num) return { mod("DamageLifeLeechToPlayer", "BASE", num, nil, 0, KeywordFlag.Totem) } end,
-	["([%d%.]+)%% of damage dealt by y?o?u?r? ?mines is leeched to you as life"] = function(num) return { mod("DamageLifeLeechToPlayer", "BASE", num, nil, 0, KeywordFlag.Mine) } end,
 	["you can cast an additional brand"] = { mod("ActiveBrandLimit", "BASE", 1) },
 	["you can cast (%d+) additional brands"] = function(num) return { mod("ActiveBrandLimit", "BASE", num) } end,
 	["(%d+)%% increased damage while you are wielding a bow and have a totem"] = function(num) return { mod("Damage", "INC", num, { type = "Condition", var = "HaveTotem" }, { type = "Condition", var = "UsingBow" }) } end,
