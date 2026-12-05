@@ -1490,6 +1490,29 @@ function CompareTabClass:GetJewelComparisonSlots(compareEntry)
 	return result
 end
 
+function CompareTabClass:GetItemJewelComparisonSlots(compareEntry)
+	local pItemsTab = self.primaryBuild.itemsTab
+	local cItemsTab = compareEntry.itemsTab
+	local result = {}
+	if not pItemsTab or not cItemsTab then return result end
+	for _, pSlot in ipairs(pItemsTab.orderedSlots) do
+		local cSlot = pSlot.parentSlot and cItemsTab.slots[pSlot.slotName]
+		local pShown = cSlot and pSlot.shown()
+		local cShown = cSlot and cSlot.shown()
+		if pShown or cShown then
+			t_insert(result, {
+				label = pSlot.label,
+				parentSlotName = pSlot.parentSlot.slotName,
+				slotName = pSlot.slotName,
+				pItem = pShown and pItemsTab.items[pSlot.selItemId] or nil,
+				cItem = cShown and cItemsTab.items[cSlot.selItemId] or nil,
+				slotMissing = not pShown,
+			})
+		end
+	end
+	return result
+end
+
 -- Copy a compared build's item into the primary build
 function CompareTabClass:CopyCompareItemToPrimary(slotName, compareEntry, andUse)
 	local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots and compareEntry.itemsTab.slots[slotName]
@@ -3675,6 +3698,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local primaryHasRing3 = primaryEnv and primaryEnv.modDB:Flag(nil, "AdditionalRingSlot")
 	local lineHeight = 20
 	local jewelSlots = self:GetJewelComparisonSlots(compareEntry)
+	local itemJewelSlots = self:GetItemJewelComparisonSlots(compareEntry)
 
 	-- Pre-compute slot label widths for alignment. Keep base item rows
 	-- independent from long jewel socket labels so the compare columns don't
@@ -3859,6 +3883,11 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 
 		local slotMissing = slotName == "Ring 3" and not primaryHasRing3
 		drawSlotEntry(slotName, pItem, cItem, slotName, slotName, maxBaseLabelW, nil, nil, slotMissing)
+		for _, jEntry in ipairs(itemJewelSlots) do
+			if jEntry.parentSlotName == slotName then
+				drawSlotEntry(jEntry.label, jEntry.pItem, jEntry.cItem, jEntry.slotName, jEntry.slotName, maxBaseLabelW, nil, nil, jEntry.slotMissing)
+			end
+		end
 	end
 
 	-- === TREE SET DROPDOWNS ===
