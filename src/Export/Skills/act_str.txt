@@ -1134,6 +1134,7 @@ statMap = {
 	},
 },
 #baseMod mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" })
+#baseMod skill("fixedAttackTime", true)
 #mods
 #set SuperchargedSlamAftershockPlayer
 #flags attack area melee channelRelease
@@ -1151,6 +1152,7 @@ statMap = {
 	},
 },
 #baseMod mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" })
+#baseMod skill("fixedAttackTime", true)
 #mods
 #skillEnd
 
