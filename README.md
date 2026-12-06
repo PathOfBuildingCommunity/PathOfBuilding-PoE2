@@ -3,7 +3,7 @@
 
 Desde la lista de personajes, pulsa **Sugerir builds**. Escoge clase, ascendencia, gema y prioridad. **Abrir build editable** crea un personaje con su equipo, grupos de habilidades, árbol y notas. En Windows, el ejecutable de esta copia está en `runtime/Path{space}of{space}Building-PoE2.exe`. Extrae el directorio completo antes de abrirlo.
 
-El catálogo local usa el árbol 0.5 y siete personajes publicados de Deadeye, Pathfinder, Chronomancer, Stormweaver, Titan e Invoker. Cada ficha enlaza la guía original y la entrada de la gema en PoE2DB. Para otras combinaciones, **Guía publicada** abre la búsqueda de PoB Archives con los filtros elegidos.
+El catálogo local usa el árbol 0.5 y siete personajes publicados de Deadeye, Pathfinder, Chronomancer, Stormweaver, Titan e Invoker. Cada ficha enlaza la guía original y la entrada de la gema en PoE2DB. Para otras combinaciones, **Buscar guías** abre la búsqueda de PoB Archives con los filtros elegidos.
 
 La prioridad de mapas ordena por cobertura estimada de la habilidad, movilidad efectiva y daño. La prioridad de jefes ordena por DPS de la habilidad seleccionada frente a un jefe estándar en PoB, con las recompensas de misión del personaje y sin activar condiciones manuales de combate. La métrica excluye el daño adicional de una rotación completa. Los tiempos de mapa dependen del trazado, los modificadores y la ejecución del jugador.
 

@@ -15,6 +15,7 @@ local m_cos = math.cos
 local m_pi = math.pi
 
 LoadModule("GameVersions")
+DrawString, DrawStringWidth, DrawStringCursorIndex = LoadModule("Modules/SpanishFont", DrawString, DrawStringWidth, DrawStringCursorIndex)
 LoadModule("Modules/Common")
 LoadModule("Modules/CalcFormat")
 LoadModule("Modules/Data")

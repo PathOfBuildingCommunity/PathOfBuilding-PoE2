@@ -166,7 +166,9 @@ function advisor.open()
 		OpenURL("https://poe2db.tw/us/" .. urlEncode(skill:gsub(" ", "_")))
 	end)
 	controls.database.enabled = function() return selection("result") ~= nil or controls.gem.selIndex > 1 end
-	controls.guides = new("ButtonControl"):ButtonControl(nil, {-194, 425, 126, 22}, "Guía publicada", function()
+	controls.guides = new("ButtonControl"):ButtonControl(nil, {-194, 425, 126, 22}, function()
+		return selection("result") and "Ver guía" or "Buscar guías"
+	end, function()
 		local match = selection("result")
 		local url = "https://pobarchives.com/builds/poe2?tree=0.5&ascendancy=" .. urlEncode(selection("asc"))
 		if controls.gem.selIndex > 1 then url = url .. "&mainSkill=" .. urlEncode(selection("gem")) end
