@@ -5851,9 +5851,9 @@ local specialModList = {
 		mod("ChaosMin", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Spell }),
 		mod("ChaosMax", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Spell }),
 	} end,
-	["attacks have added physical damage equal to (%d+)%% of maximum life"] = function(num) return {
-		mod("PhysicalMin", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Attack }),
-		mod("PhysicalMax", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Attack }),
+	["attacks have added (%a+) damage equal to (%d+)%% of maximum life"] = function(_, dmgType, num) local damageType = firstToUpper(dmgType) return {
+		mod(damageType.."Min", "BASE", 1, { type = "PercentStat", stat = "Life", percent = tonumber(num) }, { type = "SkillType", skillType = SkillType.Attack }),
+		mod(damageType.."Max", "BASE", 1, { type = "PercentStat", stat = "Life", percent = tonumber(num) }, { type = "SkillType", skillType = SkillType.Attack }),
 	} end,
 	["every 16 seconds you gain iron reflexes for 8 seconds"] = {
 		flag("Condition:HaveArborix"),
