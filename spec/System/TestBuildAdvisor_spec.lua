@@ -15,7 +15,9 @@ describe("Build advisor", function()
 		main:SetMode("LIST")
 		runCallback("OnFrame")
 		main.modes.LIST.controls.advisor:Click()
-		local controls = main.popups[1].controls
+		local popup = main.popups[1]
+		popup:Draw(main.viewPort)
+		local controls = popup.controls
 		local function choose(key, value, field)
 			local control = controls[key]
 			control:SelByValue(value, field)
@@ -25,6 +27,7 @@ describe("Build advisor", function()
 		choose("asc", "Titan")
 		choose("gem", "Spark")
 		assert.is_false(controls.open:IsEnabled())
+		popup:Draw(main.viewPort)
 		choose("class", "Ranger", "label")
 		choose("asc", "Deadeye")
 		choose("gem", "Ice Shot")

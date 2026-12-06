@@ -79,8 +79,8 @@ end
 function advisor.open()
 	local controls = {}
 	local function dropdown(key, label, y, list, changed)
-		controls[key .. "Label"] = new("LabelControl"):LabelControl({"TOPLEFT"}, {18, y + 2, 0, 16}, label)
-		controls[key] = new("DropDownControl"):DropDownControl({"TOPLEFT"}, {156, y, 324, 21}, list, changed)
+		controls[key .. "Label"] = new("LabelControl"):LabelControl({ "TOPLEFT", nil, "TOPLEFT" }, {18, y + 2, 0, 16}, label)
+		controls[key] = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, {156, y, 324, 21}, list, changed)
 	end
 	local function selection(key)
 		local control = controls[key]
@@ -145,7 +145,7 @@ function advisor.open()
 
 	controls.result.enabled = function() return #controls.result.list > 0 end
 	local function line(y, value)
-		table.insert(controls, new("LabelControl"):LabelControl({"TOPLEFT"}, {18, y, 0, 16}, function()
+		table.insert(controls, new("LabelControl"):LabelControl({ "TOPLEFT", nil, "TOPLEFT" }, {18, y, 0, 16}, function()
 			local match = selection("result")
 			return match and value(match.profile, match.variant) or ""
 		end))
@@ -181,7 +181,7 @@ function advisor.open()
 	end)
 	controls.open.enabled = function() return selection("result") ~= nil end
 	controls.close = new("ButtonControl"):ButtonControl(nil, {194, 425, 90, 22}, "Cerrar", function() main:ClosePopup() end)
-	main:OpenPopup(740, 466, "Recomendador de builds · Árbol 0.5", controls, nil, nil, "close")
+	main:OpenPopup(740, 466, "Recomendador de builds (pasivas 0.5)", controls, nil, nil, "close")
 end
 
 return advisor
