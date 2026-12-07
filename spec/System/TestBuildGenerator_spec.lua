@@ -6,6 +6,58 @@ describe("Local build generator", function()
 		assert.is_falsy(generator.generate("Ranger", "Deadeye", "Fork", true))
 	end)
 
+	it("offers engraved utility gems and hides skills granted only by weapons", function()
+		local visible = {}
+		for _, gem in pairs(data.gems) do
+			if generator.isActiveGem(gem) then visible[gem.name] = true end
+		end
+		assert.is_true(visible.Blink)
+		assert.is_true(visible.Arc)
+		assert.is_falsy(visible["Mace Strike"])
+		assert.is_falsy(visible["Tame Beast"])
+		assert.is_falsy(visible["Cooldown Recovery I"])
+	end)
+
+	it("evaluates the complete engraving snapshot, including charges, shapeshifting and meta skills", function()
+		local tiers = LoadModule("Data/BuildGeneratorGems")
+		local all, visible = {}, {}
+		for _, gem in pairs(data.gems) do
+			if generator.isActiveGem(gem) then
+				assert.is_truthy(tiers[gem.name])
+				visible[gem.name] = true
+			end
+		end
+		for name in pairs(tiers) do
+			if not visible[name] then all[name] = true end
+		end
+		assert.is_truthy(visible["Spell Totem"])
+		assert.is_truthy(visible["Charged Staff"])
+		assert.is_truthy(visible["Trinity"])
+		assert.is_truthy(visible["Feral Invocation"])
+		assert.is_truthy(all["Bind Spectre"])
+		assert.is_truthy(all["Living Bomb"])
+		assert.is_truthy(all["Tame Beast"])
+	end)
+
+	it("preserves Blink, its real cooldown and its separate damage skill after saving", function()
+		local xml = assert(generator.generate("Sorceress", "Stormweaver", "Blink", true))
+		loadBuildFromXML(xml, "Blink")
+		loadBuildFromXML(assert(build:SaveDB("Blink")), "Blink")
+		local groups = build.skillsTab.socketGroupList
+		assert.are.equal("Blink", groups[2].gemList[1].nameSpec)
+		assert.is_true(groups[1].gemList[1].nameSpec ~= "Blink")
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+		assert.is_true(build.calcsTab.mainOutput.SpiritUnreserved >= 0)
+		assert.are.equal(5, build.treeTab.activeSpec)
+		build.mainSocketGroup = 2
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal("BlinkPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+		local cooldown = build.calcsTab.mainOutput.Cooldown
+		assert.is_true(cooldown > 0)
+		assert.is_truthy(build.notesTab.controls.edit.buf:find(string.format("Blink: %.2f s", cooldown), 1, true))
+	end)
+
 	it("meets a bow's secondary attribute requirement after reopening a boss build", function()
 		local xml = assert(generator.generate("Sorceress", "Stormweaver", "Lightning Arrow", false))
 		loadBuildFromXML(xml, "local bow")
@@ -56,9 +108,32 @@ describe("Local build generator", function()
 		local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
 		assert.are.equal("Arc", group.gemList[1].nameSpec)
 		assert.is_true(#group.gemList > 1 and #group.gemList <= 5)
-		local passive, ascendancy = build.spec:CountAllocNodes()
-		assert.is_true(passive > 0 and passive <= 89)
-		assert.is_true(ascendancy > 0 and ascendancy <= 8)
+		assert.are.equal(5, #build.treeTab.specList)
+		assert.are.equal(5, build.treeTab.activeSpec)
+		local previous
+		for i, stage in ipairs({{20,23,0}, {30,37,2}, {50,61,4}, {70,93,6}, {90,113,8}}) do
+			build.treeTab:SetActiveSpec(i)
+			local spec = build.spec
+			assert.is_truthy(spec.title:find("Nivel "..stage[1], 1, true))
+			local passive, ascendancy = spec:CountAllocNodes()
+			assert.are.equal(stage[2], passive)
+			assert.are.equal(stage[3], ascendancy)
+			if previous then
+				for id in pairs(previous.allocNodes) do assert.is_truthy(spec.allocNodes[id]) end
+				for id, node in pairs(previous.hashOverrides) do assert.are.equal(node.dn, spec.hashOverrides[id].dn) end
+			end
+			previous = spec
+		end
+		local roles = {}
+		for _, g in ipairs(build.skillsTab.socketGroupList) do
+			if g.label then roles[g.label:match("^(.-) %-") or g.label] = g end
+		end
+		assert.is_truthy(roles.Movimiento)
+		assert.is_truthy(roles["Daño a jefes"])
+		local auxiliary = roles["Daño a jefes"]
+		assert.is_true(auxiliary.gemList[1].nameSpec ~= "Arc")
+		assert.is_false(auxiliary.includeInFullDPS)
+		runCallback("OnFrame")
 		local out = build.calcsTab.mainOutput
 		assert.is_true(out.CombinedDPS > 0)
 		assert.is_truthy(build.notesTab.controls.edit.buf:find(string.format("DPS de la habilidad: %.0f.", out.CombinedDPS), 1, true))

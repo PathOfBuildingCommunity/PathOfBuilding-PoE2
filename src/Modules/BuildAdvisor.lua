@@ -96,13 +96,13 @@ function advisor.open()
 		replace("result", advisor.find(selection("class").label, selection("asc"),
 			gem ~= "Cualquiera" and gem or nil, controls.priority.selIndex == 2))
 	end
-	local allGems = {}
+	local allGems, seen = {}, {}
 	local function changeAscendancy()
 		local previous = selection("gem")
 		local ordered, featured = {"Cualquiera"}, {}
 		for _, match in ipairs(advisor.find(selection("class").label, selection("asc"))) do
 			local skill = match.variant.skill
-			if not featured[skill] then
+			if seen[skill] and not featured[skill] then
 				table.insert(ordered, skill)
 				featured[skill] = true
 			end
@@ -128,7 +128,6 @@ function advisor.open()
 		end
 	end
 	table.sort(classes, function(a, b) return a.label < b.label end)
-	local seen = {}
 	for _, gem in pairs(data.gems) do
 		if generator.isActiveGem(gem) and not seen[gem.name] then
 			seen[gem.name] = true
@@ -138,7 +137,7 @@ function advisor.open()
 	table.sort(allGems)
 	dropdown("class", "Clase", 22, classes, changeClass)
 	dropdown("asc", "Ascendencia", 50, {}, changeAscendancy)
-	dropdown("gem", "Gema principal", 78, {}, refresh)
+	dropdown("gem", "Gema objetivo", 78, {}, refresh)
 	dropdown("priority", "Prioridad", 106, {"Limpieza de mapas", "Daño a jefes"}, refresh)
 	controls.generate = new("ButtonControl"):ButtonControl({ "TOPLEFT", nil, "TOPLEFT" }, { 496, 78, 214, 21 }, "Generar build local", function()
 		generator.open(selection("class").label, selection("asc"),
