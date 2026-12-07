@@ -529,11 +529,28 @@ function M.HasWeaponSetAttributeNodes(spec, targetWeaponSet)
 	return false
 end
 
+-- Create an empty reallocation summary
+---@return table
+local function createReallocateSummary()
+	return {
+		nodeCount = 0,
+		changed = 0,
+		before = { str = 0, dex = 0, int = 0 },
+		after = { str = 0, dex = 0, int = 0 },
+		transitions = {
+			str = { str = 0, dex = 0, int = 0 },
+			dex = { str = 0, dex = 0, int = 0 },
+			int = { str = 0, dex = 0, int = 0 },
+		},
+	}
+end
+
 -- Reallocates all basic attribute nodes, based on desired user weights
 ---@param spec table PassiveSpec instance
 ---@param targetWeaponSet 1 | 2 weapon set to reallocate for
 ---@param includeShared boolean | nil whether generic (`allocMode == 0`) attribute nodes should also be re-allocated (defaults to `true`)
 ---@param envCache table | nil optional env cache
+---@return table | nil summary reallocation summary table (or `nil` if disabled/unavailable)
 function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, envCache)
 	if includeShared == nil then
 		includeShared = true
@@ -542,35 +559,266 @@ function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, en
 	local autoAttrIdx = M.ActiveAutoAttributeSetIdx(spec.build, targetWeaponSet, configs)
 	local autoAttributeSet = configs and configs[autoAttrIdx]
 	if not autoAttributeSet or not autoAttributeSet.enabled then
-		return
+		return nil
 	end
 
 	-- init player attribute cache with current tree, items, and config
 	local env = M.GetWeaponSetEnv(spec.build, targetWeaponSet, envCache)
 	if not env then
-		return
+		return nil
 	end
+	local beforeOutput = env.player and env.player.output
+	local beforeAttrs = {
+		str = (beforeOutput and beforeOutput.Str) or 0,
+		dex = (beforeOutput and beforeOutput.Dex) or 0,
+		int = (beforeOutput and beforeOutput.Int) or 0,
+	}
+	local hasWeaponSetNodes = M.HasWeaponSetAttributeNodes(spec, targetWeaponSet)
 	local weights = M.GetEffectiveWeights(autoAttributeSet, env)
 	local attrNodes, attrModOffsets = M.GetReallocatableNodes(spec, targetWeaponSet, includeShared)
 
 	-- Initialise "corrected" playerAttrCache, i.e. player stats, but with attributes from base attribute passives subtracted
 	local playerAttrCache = M.InitAutoAttributePlayerCache(env, autoAttributeSet.ignoreItemMods, attrModOffsets)
 
-	-- Do actual re-allocation
-	local attrKey
-	for _, attrNode in ipairs(attrNodes) do
+	-- Pass 1: Determine target attribute counts across all eligible nodes
+	local targetCounts = { str = 0, dex = 0, int = 0 }
+	for _ = 1, #attrNodes do
+		local attrKey
 		attrKey, playerAttrCache = M.GetAutoAttribute(autoAttributeSet, env, playerAttrCache, nil, weights)
-		local attrIndex = M.GetOptionIndex(spec.tree.nodes[attrNode.id], attrKey)
-		spec:SwitchAttributeNode(attrNode.id, attrIndex)
+		targetCounts[attrKey] = targetCounts[attrKey] + 1
 	end
 
-	-- Rebuild/refresh paths and update stats
-	if spec.build.treeTab and spec.build.treeTab.viewer then
-		spec.build.treeTab.viewer.searchStrCached = ""
+	-- Order Shared nodes before Weapon Set N nodes so Shared nodes are preserved preferentially
+	local orderedNodes = { }
+	for _, attrNode in ipairs(attrNodes) do
+		if (attrNode.allocMode or 0) == 0 then
+			t_insert(orderedNodes, attrNode)
+		end
 	end
-	spec:BuildAllDependsAndPaths()
-	spec:AddUndoState()
-	spec.build.buildFlag = true
+	for _, attrNode in ipairs(attrNodes) do
+		if (attrNode.allocMode or 0) == targetWeaponSet then
+			t_insert(orderedNodes, attrNode)
+		end
+	end
+
+	-- Pass 2: Preserve nodes whose current attribute is still needed, and collect excess nodes for reassignment
+	local remaining = { str = targetCounts.str, dex = targetCounts.dex, int = targetCounts.int }
+	local nodesToReassign = { }
+	local sharedReallocated = createReallocateSummary()
+	local weaponSetReallocated = createReallocateSummary()
+
+	for _, attrNode in ipairs(orderedNodes) do
+		local oldKey = ATTRIBUTE_NAME_TO_KEY[attrNode.dn]
+		local scope = (attrNode.allocMode or 0) == targetWeaponSet and weaponSetReallocated or sharedReallocated
+		scope.nodeCount = scope.nodeCount + 1
+		scope.before[oldKey] = scope.before[oldKey] + 1
+		if remaining[oldKey] > 0 then
+			remaining[oldKey] = remaining[oldKey] - 1
+			scope.after[oldKey] = scope.after[oldKey] + 1
+		else
+			t_insert(nodesToReassign, { node = attrNode, oldKey = oldKey, scope = scope })
+		end
+	end
+
+	-- Do actual re-allocation only for excess nodes
+	local totalChanged = #nodesToReassign
+	local afterAttrs
+	if totalChanged > 0 then
+		local nextAttrIdx = 1
+		for _, entry in ipairs(nodesToReassign) do
+			while nextAttrIdx <= #ATTRIBUTE_LIST and remaining[ATTRIBUTE_LIST[nextAttrIdx]] <= 0 do
+				nextAttrIdx = nextAttrIdx + 1
+			end
+			local newKey = ATTRIBUTE_LIST[nextAttrIdx]
+			remaining[newKey] = remaining[newKey] - 1
+
+			local attrIndex = M.GetOptionIndex(spec.tree.nodes[entry.node.id], newKey)
+			spec:SwitchAttributeNode(entry.node.id, attrIndex)
+
+			entry.scope.after[newKey] = entry.scope.after[newKey] + 1
+			entry.scope.changed = entry.scope.changed + 1
+			entry.scope.transitions[entry.oldKey][newKey] = entry.scope.transitions[entry.oldKey][newKey] + 1
+		end
+
+		-- Rebuild/refresh paths and update stats
+		if spec.build.treeTab and spec.build.treeTab.viewer then
+			spec.build.treeTab.viewer.searchStrCached = ""
+		end
+		spec:BuildAllDependsAndPaths()
+		spec:AddUndoState()
+		spec.build.buildFlag = true
+
+		if envCache then
+			envCache[targetWeaponSet] = nil
+		end
+		local calcs = spec.build.calcsTab and spec.build.calcsTab.calcs
+		local afterOutput
+		if calcs then
+			local afterEnv = calcs.initEnv(spec.build, "CALCULATOR", { weaponSet = targetWeaponSet })
+			calcs.perform(afterEnv)
+			afterOutput = afterEnv and afterEnv.player and afterEnv.player.output
+		end
+		afterAttrs = {
+			str = (afterOutput and afterOutput.Str) or 0,
+			dex = (afterOutput and afterOutput.Dex) or 0,
+			int = (afterOutput and afterOutput.Int) or 0,
+		}
+	else
+		afterAttrs = copyTable(beforeAttrs)
+	end
+
+	return {
+		targetWeaponSet = targetWeaponSet,
+		includeShared = includeShared,
+		hasWeaponSetNodes = hasWeaponSetNodes,
+		totalChanged = totalChanged,
+		attributes = {
+			before = beforeAttrs,
+			after = afterAttrs,
+		},
+		scopes = {
+			shared = sharedReallocated,
+			weaponSet = weaponSetReallocated,
+		},
+	}
+end
+
+-- Show a post-reallocation summary popup with total attribute changes and shared/set-specific node transition tables
+---@param treeTab table TreeTab instance
+---@param summary table | nil summary returned by `AutoReallocAllAttributeNodes`
+function M.ShowReallocateSummaryPopup(treeTab, summary)
+	if not summary or summary.totalChanged == 0 then
+		main:OpenMessagePopup("Re-Allocation Summary", "No attribute travel nodes needed to be changed.")
+		return
+	end
+
+	local build = treeTab.build
+	local spec = build.spec
+	local controls = { }
+	local ctrlIdx = 0
+
+	local function addLabel(x, y, height, text)
+		ctrlIdx = ctrlIdx + 1
+		controls["lbl" .. ctrlIdx] = new("LabelControl"):LabelControl({ "TOPLEFT", nil, "TOPLEFT" }, { x, y, 0, height }, text)
+	end
+
+	local function formatDelta(delta)
+		if delta > 0 then
+			return colorCodes.POSITIVE .. "+" .. delta .. "^7"
+		elseif delta < 0 then
+			return colorCodes.NEGATIVE .. tostring(delta) .. "^7"
+		end
+		return "^80^7"
+	end
+
+	local colX = {
+		attr = 20,
+		before = 120,
+		after = 180,
+		change = 240,
+		toStr = 310,
+		toDex = 370,
+		toInt = 430,
+	}
+	local targetColKeys = { str = "toStr", dex = "toDex", int = "toInt" }
+	local windowWidth = 490
+	local y = 24
+
+	local nodeWord = summary.totalChanged == 1 and "node" or "nodes"
+	addLabel(colX.attr, y, 16, "^7Re-allocated " .. summary.totalChanged .. " attribute " .. nodeWord .. " for Weapon Set " .. summary.targetWeaponSet .. ".")
+	y = y + 26
+
+	-- Section 1: Total character attributes for target weapon set
+	addLabel(colX.attr, y, 16, "^7Total Attributes (Weapon Set " .. summary.targetWeaponSet .. ")")
+	y = y + 20
+	addLabel(colX.before, y, 14, "^8Before")
+	addLabel(colX.after, y, 14, "^8After")
+	addLabel(colX.change, y, 14, "^8Change")
+	y = y + 18
+
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		local info = ATTRIBUTE_INFO[attr]
+		local beforeVal = summary.attributes.before[attr] or 0
+		local afterVal = summary.attributes.after[attr] or 0
+		addLabel(colX.attr, y, 14, colorCodes[info.colorKey] .. info.name)
+		addLabel(colX.before, y, 14, "^7" .. beforeVal)
+		addLabel(colX.after, y, 14, "^7" .. afterVal)
+		addLabel(colX.change, y, 14, formatDelta(afterVal - beforeVal))
+		y = y + 18
+	end
+	y = y + 12
+
+	-- Section 2+: Node change tables
+	local scopeTables = { }
+	if summary.hasWeaponSetNodes then
+		if summary.includeShared then
+			local n = summary.scopes.shared.nodeCount
+			t_insert(scopeTables, {
+				title = "Shared Node Changes (" .. n .. " " .. (n == 1 and "node" or "nodes") .. ")",
+				data = summary.scopes.shared,
+			})
+		end
+		local n = summary.scopes.weaponSet.nodeCount
+		t_insert(scopeTables, {
+			title = "Weapon Set " .. summary.targetWeaponSet .. " Node Changes (" .. n .. " " .. (n == 1 and "node" or "nodes") .. ")",
+			data = summary.scopes.weaponSet,
+		})
+	else
+		local n = summary.scopes.shared.nodeCount
+		t_insert(scopeTables, {
+			title = "Attribute Node Changes (" .. n .. " " .. (n == 1 and "node" or "nodes") .. ")",
+			data = summary.scopes.shared,
+		})
+	end
+
+	for _, tableSpec in ipairs(scopeTables) do
+		local scope = tableSpec.data
+		addLabel(colX.attr, y, 16, "^7" .. tableSpec.title)
+		y = y + 20
+		addLabel(colX.before, y, 14, "^8Before")
+		addLabel(colX.after, y, 14, "^8After")
+		addLabel(colX.change, y, 14, "^8Change")
+		addLabel(colX.toStr, y, 14, "^8to " .. colorCodes.STRENGTH .. "Str")
+		addLabel(colX.toDex, y, 14, "^8to " .. colorCodes.DEXTERITY .. "Dex")
+		addLabel(colX.toInt, y, 14, "^8to " .. colorCodes.INTELLIGENCE .. "Int")
+		y = y + 18
+
+		for _, sourceAttr in ipairs(ATTRIBUTE_LIST) do
+			local info = ATTRIBUTE_INFO[sourceAttr]
+			local beforeVal = scope.before[sourceAttr] or 0
+			local afterVal = scope.after[sourceAttr] or 0
+			addLabel(colX.attr, y, 14, colorCodes[info.colorKey] .. info.name)
+			addLabel(colX.before, y, 14, "^7" .. beforeVal)
+			addLabel(colX.after, y, 14, "^7" .. afterVal)
+			addLabel(colX.change, y, 14, formatDelta(afterVal - beforeVal))
+
+			for _, targetAttr in ipairs(ATTRIBUTE_LIST) do
+				local cellText
+				if targetAttr == sourceAttr then
+					cellText = "^8/"
+				else
+					local count = scope.transitions[sourceAttr][targetAttr] or 0
+					cellText = count > 0 and ("^7" .. count) or "^80"
+				end
+				addLabel(colX[targetColKeys[targetAttr]], y, 14, cellText)
+			end
+			y = y + 18
+		end
+		y = y + 12
+	end
+
+	y = y + 6
+	controls.ok = new("ButtonControl"):ButtonControl(nil, { -45, y, 80, 20 }, "OK", function()
+		main:ClosePopup()
+	end)
+	controls.undo = new("ButtonControl"):ButtonControl(nil, { 45, y, 80, 20 }, "Undo", function()
+		spec:Undo()
+		build.buildFlag = true
+		main:ClosePopup()
+		M.ConfigureAutoAttributePopup(treeTab, summary.targetWeaponSet)
+	end)
+
+	main:OpenPopup(windowWidth, y + 36, "Re-Allocation Summary", controls, "ok", nil, "ok")
 end
 
 -- Helper function to add information about currently active auto attribute allocation config
@@ -611,10 +859,11 @@ end
 
 -- Popup for configuration of automatic attribute allocation
 ---@param treeTab table TreeTab instance
-function M.ConfigureAutoAttributePopup(treeTab)
+---@param initialSet 1 | 2 | nil optional weapon set tab to open on (defaults to active weapon set)
+function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	local build = treeTab.build
 	local spec = build.spec
-	local selectedSet = M.GetActiveWeaponSet(build)
+	local selectedSet = (initialSet == 1 or initialSet == 2) and initialSet or M.GetActiveWeaponSet(build)
 	local envCache = { }
 
 	-- returns currently active set of the attribute config
@@ -903,8 +1152,9 @@ function M.ConfigureAutoAttributePopup(treeTab)
 			local targetSet = cfgSet()
 			local function runRealloc(includeShared)
 				applyChanges() -- save changes first
-				M.AutoReallocAllAttributeNodes(spec, targetSet, includeShared, envCache)
+				local summary = M.AutoReallocAllAttributeNodes(spec, targetSet, includeShared, envCache)
 				main:ClosePopup() -- close main popup
+				M.ShowReallocateSummaryPopup(treeTab, summary)
 			end
 			-- Open confirmation popup first
 			if M.HasWeaponSetAttributeNodes(spec, targetSet) then

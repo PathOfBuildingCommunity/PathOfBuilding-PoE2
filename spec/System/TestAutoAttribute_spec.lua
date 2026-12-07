@@ -51,6 +51,7 @@ local function allocNextAttributeNodes(spec, count, allocMode)
 		assert.is_not_nil(best)
 		spec:AllocNode(best)
 		table.insert(allocated, best)
+		spec.build.buildFlag = true
 		runCallback("OnFrame")
 	end
 	return allocated
@@ -228,6 +229,76 @@ describe("TestAutoAttribute", function()
 		assert.are.equals("Traveller's Wisdom Bonus", spec.nodes[sharedNodes[1].id].dn)
 		assert.are.equals("Intelligence", spec.nodes[sharedNodes[2].id].dn)
 		assert.are.equals("Intelligence", spec.nodes[set2Nodes[1].id].dn)
+	end)
+
+	it("returns an accurate reallocation summary and skips work when no nodes need to change", function()
+		local spec = build.spec
+		spec.attributeIndex = 1 -- Strength
+		allocNextAttributeNodes(spec, 2, 0)
+
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 0
+		configs[1].dex.weight = 0
+		configs[1].int.weight = 100
+		spec.autoAttributeConfigs = configs
+
+		local summary = AutoAttribute.AutoReallocAllAttributeNodes(spec, 1, true)
+		assert.is_not_nil(summary)
+		assert.are.equals(1, summary.targetWeaponSet)
+		assert.is_true(summary.includeShared)
+		assert.is_false(summary.hasWeaponSetNodes)
+		assert.are.equals(2, summary.totalChanged)
+		assert.are.equals(2, summary.scopes.shared.nodeCount)
+		assert.are.equals(2, summary.scopes.shared.changed)
+		assert.are.equals(2, summary.scopes.shared.before.str)
+		assert.are.equals(0, summary.scopes.shared.after.str)
+		assert.are.equals(2, summary.scopes.shared.after.int)
+		assert.are.equals(2, summary.scopes.shared.transitions.str.int)
+		assert.is_true(summary.attributes.after.str < summary.attributes.before.str)
+		assert.is_true(summary.attributes.after.int > summary.attributes.before.int)
+
+		-- Second run when already optimal should make 0 changes and not push an undo state
+		runCallback("OnFrame")
+		local undoCountBefore = #spec.undo
+		local noopSummary = AutoAttribute.AutoReallocAllAttributeNodes(spec, 1, true)
+		assert.is_not_nil(noopSummary)
+		assert.are.equals(0, noopSummary.totalChanged)
+		assert.are.equals(0, noopSummary.scopes.shared.changed)
+		assert.are.equals(noopSummary.attributes.before.int, noopSummary.attributes.after.int)
+		assert.are.equals(undoCountBefore, #spec.undo)
+	end)
+
+	it("preserves existing node assignments and keeps Shared nodes preferentially over Weapon Set N nodes", function()
+		local spec = build.spec
+		spec.attributeIndex = 1 -- Strength
+		local sharedNodes = allocNextAttributeNodes(spec, 1, 0)
+		local set1Nodes = allocNextAttributeNodes(spec, 1, 1)
+
+		-- Cap Strength at (current Str - 5) so target counts are 1 Strength + 1 Intelligence
+		local currentStr = build.calcsTab.mainEnv.player.output.Str
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str = { weight = 100, max = currentStr - 5, useMaxVal = true }
+		configs[1].dex = { weight = 0, max = nil, useMaxVal = false }
+		configs[1].int = { weight = 100, max = nil, useMaxVal = false }
+		spec.autoAttributeConfigs = configs
+
+		local summary = AutoAttribute.AutoReallocAllAttributeNodes(spec, 1, true)
+		assert.is_not_nil(summary)
+		assert.is_true(summary.hasWeaponSetNodes)
+		assert.are.equals(1, summary.totalChanged)
+
+		-- Shared node stays Strength; Weapon Set 1 node absorbs the change to Intelligence
+		assert.are.equals("Strength", spec.nodes[sharedNodes[1].id].dn)
+		assert.are.equals("Intelligence", spec.nodes[set1Nodes[1].id].dn)
+		assert.are.equals(0, summary.scopes.shared.changed)
+		assert.are.equals(1, summary.scopes.shared.before.str)
+		assert.are.equals(1, summary.scopes.shared.after.str)
+		assert.are.equals(1, summary.scopes.weaponSet.changed)
+		assert.are.equals(1, summary.scopes.weaponSet.before.str)
+		assert.are.equals(1, summary.scopes.weaponSet.after.int)
+		assert.are.equals(1, summary.scopes.weaponSet.transitions.str.int)
 	end)
 
 	it("precalculates attribute bonuses from unallocated non-attribute nodes along a path", function()
