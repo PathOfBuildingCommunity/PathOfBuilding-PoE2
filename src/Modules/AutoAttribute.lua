@@ -697,9 +697,9 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 	local controls = { }
 	local ctrlIdx = 0
 
-	local function addLabel(x, y, height, text)
+	local function addLabel(x, y, height, text, point)
 		ctrlIdx = ctrlIdx + 1
-		controls["lbl" .. ctrlIdx] = new("LabelControl"):LabelControl({ "TOPLEFT", nil, "TOPLEFT" }, { x, y, 0, height }, text)
+		controls["lbl" .. ctrlIdx] = new("LabelControl"):LabelControl({ point or "TOPLEFT", nil, "TOPLEFT" }, { x, y, 0, height }, text)
 	end
 
 	local function formatDelta(delta)
@@ -713,27 +713,30 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 
 	local colX = {
 		attr = 20,
-		before = 120,
-		after = 180,
-		change = 240,
-		toStr = 310,
-		toDex = 370,
-		toInt = 430,
+		-- Right edges for right-aligned Total Attributes columns
+		before = 165,
+		after = 235,
+		change = 310,
+		-- Centers for centered Node Changes columns
+		toStr = 146,
+		toDex = 216,
+		toInt = 288,
 	}
 	local targetColKeys = { str = "toStr", dex = "toDex", int = "toInt" }
-	local windowWidth = 490
+	local windowWidth = 350
 	local y = 24
 
+	local weaponSetRoman = summary.targetWeaponSet == 2 and "II" or "I"
 	local nodeWord = summary.totalChanged == 1 and "node" or "nodes"
-	addLabel(colX.attr, y, 16, "^7Re-allocated " .. summary.totalChanged .. " attribute " .. nodeWord .. " for Weapon Set " .. summary.targetWeaponSet .. ".")
+	addLabel(colX.attr, y, 16, "^7Re-allocated " .. summary.totalChanged .. " attribute " .. nodeWord .. " for Weapon Set " .. weaponSetRoman .. ".")
 	y = y + 26
 
 	-- Section 1: Total character attributes for target weapon set
-	addLabel(colX.attr, y, 16, "^7Total Attributes (Weapon Set " .. summary.targetWeaponSet .. ")")
+	addLabel(colX.attr, y, 16, "^7Total Attributes (Weapon Set " .. weaponSetRoman .. ")")
 	y = y + 20
-	addLabel(colX.before, y, 14, "^8Before")
-	addLabel(colX.after, y, 14, "^8After")
-	addLabel(colX.change, y, 14, "^8Change")
+	addLabel(colX.before, y, 14, "^8Before", "TOPRIGHT")
+	addLabel(colX.after, y, 14, "^8After", "TOPRIGHT")
+	addLabel(colX.change, y, 14, "^8Change", "TOPRIGHT")
 	y = y + 18
 
 	for _, attr in ipairs(ATTRIBUTE_LIST) do
@@ -741,66 +744,68 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 		local beforeVal = summary.attributes.before[attr] or 0
 		local afterVal = summary.attributes.after[attr] or 0
 		addLabel(colX.attr, y, 14, colorCodes[info.colorKey] .. info.name)
-		addLabel(colX.before, y, 14, "^7" .. beforeVal)
-		addLabel(colX.after, y, 14, "^7" .. afterVal)
-		addLabel(colX.change, y, 14, formatDelta(afterVal - beforeVal))
+		addLabel(colX.before, y, 14, "^7" .. beforeVal, "TOPRIGHT")
+		addLabel(colX.after, y, 14, "^7" .. afterVal, "TOPRIGHT")
+		addLabel(colX.change, y, 14, formatDelta(afterVal - beforeVal), "TOPRIGHT")
 		y = y + 18
 	end
+
+	-- Horizontal separator between Total Attributes and Individual Node Changes
+	y = y + 6
+	local separator = new("Control"):Control({ "TOPLEFT", nil, "TOPLEFT" }, { colX.attr, y, windowWidth - (colX.attr * 2), 1 })
+	separator.Draw = function(self)
+		local x, yPos = self:GetPos()
+		local w, h = self:GetSize()
+		SetDrawColor(0.5, 0.5, 0.5)
+		DrawImage(nil, x, yPos, w, h)
+	end
+	controls.separator = separator
 	y = y + 12
 
-	-- Section 2+: Node change tables
+	-- Section 2+: Individual node change tables
+	addLabel(colX.attr, y, 16, "^7Indiv. Node Changes ^8(for in-game respec)")
+	y = y + 22
+
 	local scopeTables = { }
 	if summary.hasWeaponSetNodes then
 		if summary.includeShared then
-			local n = summary.scopes.shared.nodeCount
 			t_insert(scopeTables, {
-				title = "Shared Node Changes (" .. n .. " " .. (n == 1 and "node" or "nodes") .. ")",
+				title = "Shared - [" .. summary.scopes.shared.changed .. "]",
 				data = summary.scopes.shared,
 			})
 		end
-		local n = summary.scopes.weaponSet.nodeCount
 		t_insert(scopeTables, {
-			title = "Weapon Set " .. summary.targetWeaponSet .. " Node Changes (" .. n .. " " .. (n == 1 and "node" or "nodes") .. ")",
+			title = "Set " .. weaponSetRoman .. " - [" .. summary.scopes.weaponSet.changed .. "]",
 			data = summary.scopes.weaponSet,
 		})
 	else
-		local n = summary.scopes.shared.nodeCount
 		t_insert(scopeTables, {
-			title = "Attribute Node Changes (" .. n .. " " .. (n == 1 and "node" or "nodes") .. ")",
+			title = "Shared - [" .. summary.scopes.shared.changed .. "]",
 			data = summary.scopes.shared,
 		})
 	end
 
 	for _, tableSpec in ipairs(scopeTables) do
 		local scope = tableSpec.data
-		addLabel(colX.attr, y, 16, "^7" .. tableSpec.title)
-		y = y + 20
-		addLabel(colX.before, y, 14, "^8Before")
-		addLabel(colX.after, y, 14, "^8After")
-		addLabel(colX.change, y, 14, "^8Change")
-		addLabel(colX.toStr, y, 14, "^8to " .. colorCodes.STRENGTH .. "Str")
-		addLabel(colX.toDex, y, 14, "^8to " .. colorCodes.DEXTERITY .. "Dex")
-		addLabel(colX.toInt, y, 14, "^8to " .. colorCodes.INTELLIGENCE .. "Int")
+		addLabel(colX.attr, y, 14, "^7" .. tableSpec.title)
+		addLabel(colX.toStr, y, 14, "^8to " .. colorCodes.STRENGTH .. "Str", "TOP")
+		addLabel(colX.toDex, y, 14, "^8to " .. colorCodes.DEXTERITY .. "Dex", "TOP")
+		addLabel(colX.toInt, y, 14, "^8to " .. colorCodes.INTELLIGENCE .. "Int", "TOP")
 		y = y + 18
 
 		for _, sourceAttr in ipairs(ATTRIBUTE_LIST) do
 			local info = ATTRIBUTE_INFO[sourceAttr]
-			local beforeVal = scope.before[sourceAttr] or 0
-			local afterVal = scope.after[sourceAttr] or 0
 			addLabel(colX.attr, y, 14, colorCodes[info.colorKey] .. info.name)
-			addLabel(colX.before, y, 14, "^7" .. beforeVal)
-			addLabel(colX.after, y, 14, "^7" .. afterVal)
-			addLabel(colX.change, y, 14, formatDelta(afterVal - beforeVal))
 
 			for _, targetAttr in ipairs(ATTRIBUTE_LIST) do
 				local cellText
 				if targetAttr == sourceAttr then
-					cellText = "^8/"
+					cellText = "^8X"
 				else
 					local count = scope.transitions[sourceAttr][targetAttr] or 0
 					cellText = count > 0 and ("^7" .. count) or "^80"
 				end
-				addLabel(colX[targetColKeys[targetAttr]], y, 14, cellText)
+				addLabel(colX[targetColKeys[targetAttr]], y, 14, cellText, "TOP")
 			end
 			y = y + 18
 		end
