@@ -21,6 +21,7 @@ local ATTRIBUTE_NAME_TO_KEY = {
 	Dexterity = "dex",
 	Intelligence = "int",
 }
+local WEAPON_SET_LABEL = { [1] = "I", [2] = "II" }
 
 -- Create the default autoAttributeConfigs in case the popup is opened for the first time
 ---@return table defaultConfigs @returns table with indices 1, 2 `[1] = defaultSet, [2] = defaultSet`
@@ -726,7 +727,7 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 	local windowWidth = 350
 	local y = 24
 
-	local weaponSetRoman = summary.targetWeaponSet == 2 and "II" or "I"
+	local weaponSetRoman = WEAPON_SET_LABEL[summary.targetWeaponSet] or tostring(summary.targetWeaponSet)
 	local nodeWord = summary.totalChanged == 1 and "node" or "nodes"
 	addLabel(colX.attr, y, 16, "^7Re-allocated " .. summary.totalChanged .. " attribute " .. nodeWord .. " for Weapon Set " .. weaponSetRoman .. ".")
 	y = y + 26
@@ -847,7 +848,7 @@ function M.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
 		local mainEnv = build.calcsTab and build.calcsTab.mainEnv
 		local configTxt
 		if autoAttributeSet.useAttrReq and (not mainEnv or mainEnv.weaponSet ~= targetSet) then
-			configTxt = "^7Weights: ^8Using Set " .. targetSet .. " Attribute Requirements^7"
+			configTxt = "^7Weights: ^8Using Set " .. (WEAPON_SET_LABEL[targetSet] or tostring(targetSet)) .. " Attribute Requirements^7"
 		else
 			local weights = M.GetEffectiveWeights(autoAttributeSet, mainEnv)
 			configTxt = "^7Weights: "
@@ -1058,7 +1059,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 
 	controls.weaponSetHint = new("LabelControl"):LabelControl({ "TOP", controls.weaponSwapLabel, "BOTTOM" }, { 0, 30, 80, 16 },
 		function()
-			return colorCodes.TIP .. "Using Set " .. (tostring(getOverrideSet() or 0))
+			return colorCodes.TIP .. "Using Set " .. (WEAPON_SET_LABEL[getOverrideSet()] or "")
 		end
 	)
 	controls.weaponSetHint.shown = function()
@@ -1162,15 +1163,16 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 				M.ShowReallocateSummaryPopup(treeTab, summary)
 			end
 			-- Open confirmation popup first
+			local targetSetLabel = WEAPON_SET_LABEL[targetSet] or tostring(targetSet)
 			if M.HasWeaponSetAttributeNodes(spec, targetSet) then
 				main:OpenConfirmPopup(
 					"Confirm Re-Allocation",
-					"Re-allocate attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSet .. ".\n\nChoose whether to re-allocate both shared and Weapon Set " .. targetSet .. " nodes, or only Weapon Set " .. targetSet .. " nodes.",
-					"Shared + Set " .. targetSet,
+					"Re-allocate attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSetLabel .. ".\n\nChoose whether to re-allocate both shared and Weapon Set " .. targetSetLabel .. " nodes, or only Weapon Set " .. targetSetLabel .. " nodes.",
+					"Shared + Set " .. targetSetLabel,
 					function()
 						runRealloc(true)
 					end,
-					"Set " .. targetSet .. " Only",
+					"Set " .. targetSetLabel .. " Only",
 					function()
 						runRealloc(false)
 					end
@@ -1178,7 +1180,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			else
 				main:OpenConfirmPopup(
 					"Confirm Re-Allocation",
-					"This will re-allocate all attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSet .. ".\n\nContinue?",
+					"This will re-allocate all attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSetLabel .. ".\n\nContinue?",
 					"Confirm",
 					function()
 						runRealloc(true)
