@@ -1,4 +1,5 @@
 local advisor = {}
+local generator = LoadModule("Modules/BuildGenerator")
 local profiles = LoadModule("Data/BuildAdvisor")
 
 function advisor.find(className, ascendancy, gem, bossFirst)
@@ -129,7 +130,7 @@ function advisor.open()
 	table.sort(classes, function(a, b) return a.label < b.label end)
 	local seen = {}
 	for _, gem in pairs(data.gems) do
-		if gem.tags.grants_active_skill and not gem.isLegacy and not seen[gem.name] then
+		if generator.isActiveGem(gem) and not seen[gem.name] then
 			seen[gem.name] = true
 			table.insert(allGems, gem.name)
 		end
@@ -139,7 +140,13 @@ function advisor.open()
 	dropdown("asc", "Ascendencia", 50, {}, changeAscendancy)
 	dropdown("gem", "Gema principal", 78, {}, refresh)
 	dropdown("priority", "Prioridad", 106, {"Limpieza de mapas", "Daño a jefes"}, refresh)
-	dropdown("result", "Recomendación", 145, {})
+	controls.generate = new("ButtonControl"):ButtonControl({ "TOPLEFT", nil, "TOPLEFT" }, { 496, 78, 214, 21 }, "Generar build local", function()
+		generator.open(selection("class").label, selection("asc"),
+			selection("gem"), controls.priority.selIndex == 1)
+	end)
+	controls.generate.enabled = function() return controls.gem.selIndex > 1 end
+	controls.generate.tooltipText = "Selecciona una gema. PoB calculará equipo, soportes y pasivas en este PC."
+	dropdown("result", "Guía del catálogo", 145, {})
 	controls.class:SelByValue("Ranger", "label")
 	changeClass()
 
@@ -158,7 +165,7 @@ function advisor.open()
 		line(214 + (i-1)*39, function() return colorCodes.TIP .. titles[i] end)
 		line(231 + (i-1)*39, function(p, v) return v[field] or p[field] end)
 	end
-	controls.empty = new("LabelControl"):LabelControl(nil, {0, 240, 0, 16}, "Sin perfil local para esta selección. Consulta las guías de la comunidad.")
+	controls.empty = new("LabelControl"):LabelControl(nil, {0, 240, 0, 16}, "Sin guía de catálogo. Elige una gema y pulsa Generar build local.")
 	controls.empty.shown = function() return not selection("result") end
 	controls.database = new("ButtonControl"):ButtonControl(nil, {-74, 425, 92, 22}, "PoE2DB", function()
 		local match = selection("result")

@@ -1,7 +1,13 @@
 # Path of Building 2 Community
 ## Recomendador de builds para PoE2
 
-Desde la lista de personajes, pulsa **Sugerir builds**. Escoge clase, ascendencia, gema y prioridad. **Abrir build editable** crea un personaje con su equipo, grupos de habilidades, árbol y notas. En Windows, el ejecutable de esta copia está en `runtime/Path{space}of{space}Building-PoE2.exe`. Extrae el directorio completo antes de abrirlo.
+Desde la lista de personajes, pulsa **Sugerir builds** y escoge clase, ascendencia, gema principal y prioridad. En Windows, extrae el ZIP completo y abre `runtime/Path{space}of{space}Building-PoE2.exe`.
+
+**Generar build local** crea un personaje nuevo con los datos instalados y el motor de cálculo de PoB. Puedes elegir una gema aunque la combinación carezca de guía publicada. El generador compara armas y afijos de equipo raro, rutas conectadas del árbol y hasta cuatro soportes compatibles. Reserva hasta 89 pasivas y 8 puntos de ascendencia para un personaje de nivel 90. Las piezas son objetivos de equipo con tiradas medias. **Skills**, **Items** y **Tree** muestran el resultado editable. **Notes** recoge el DPS contra un jefe estándar, la movilidad, las resistencias por reforzar y, si hay una alternativa compatible, el efecto de cambiar una pieza por un único.
+
+La prioridad de mapas favorece cobertura y movimiento. La prioridad de jefes favorece daño contra un objetivo. La búsqueda compara un conjunto limitado de opciones y construye en torno a una habilidad principal. Las auras sin daño, las rotaciones con varias habilidades y las activaciones que requieren otra habilidad quedan fuera de ese modelo. Los tiempos de mapa y el rendimiento en combate requieren pruebas en el juego.
+
+**Abrir build editable** abre la variante seleccionada de una guía del catálogo.
 
 El catálogo local usa el árbol 0.5 y siete personajes publicados de Deadeye, Pathfinder, Chronomancer, Stormweaver, Titan e Invoker. Cada ficha enlaza la guía original y la entrada de la gema en PoE2DB. Para otras combinaciones, **Buscar guías** abre la búsqueda de PoB Archives con los filtros elegidos.
 
