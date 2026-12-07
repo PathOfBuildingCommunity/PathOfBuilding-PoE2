@@ -18291,9 +18291,6 @@ skills["SupportMetaTotemSpellTotemPlayer"] = {
 			},
 			baseFlags = {
 			},
-			baseMods = {
-				mod("ActiveTotemLimit", "OVERRIDE", 2) -- Should fix to take from active part of gem,
-			},
 			constantStats = {
 				{ "skill_disabled_unless_cloned", 2 },
 				{ "support_spell_totem_cast_speed_+%_final", -25 },
