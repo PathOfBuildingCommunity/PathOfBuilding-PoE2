@@ -1560,6 +1560,10 @@ function SkillsTabClass:SetDisplayGroup(socketGroup)
 			self.gemSlots[index].count:SetText(gemInstance.count or 1)
 			self.gemSlots[index].corruptLevel.selIndex = self:GetCorruptIndex(gemInstance)
 		end
+	else
+		-- UpdateGemSlots returns early without a group, so refresh the counts here
+		-- to drop the ones left over from the previously open build
+		self:UpdateGlobalGemCountAssignments()
 	end
 end
 

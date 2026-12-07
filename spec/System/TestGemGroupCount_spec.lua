@@ -70,4 +70,23 @@ describe("TestGemGroupCount", function()
 		group.enabled = false
 		assert.are.equals(0, groupCount())
 	end)
+
+	-- GlobalGemAssignments is global, so a build with no socket groups must not
+	-- inherit the count of the build that was open before it.
+	it("does not keep the previous build's count on a build with no skills", function()
+		for _ = 1, 10 do
+			addGroup(ICE_SHOT)
+		end
+		build.skillsTab:SetDisplayGroup(build.skillsTab.socketGroupList[1])
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(10, GlobalGemAssignments["GemGroupCount"])
+		assert.is_not_nil(build.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning)
+
+		newBuild()
+		runCallback("OnFrame")
+		assert.are.equals(0, #build.skillsTab.socketGroupList)
+		assert.are.equals(0, GlobalGemAssignments["GemGroupCount"])
+		assert.is_nil(build.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning)
+	end)
 end)
