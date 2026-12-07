@@ -441,7 +441,11 @@ local function generateCandidate(classId, ascId, gem, companion, utility, maps, 
 		local role = utility and "Objetivo - " or "Preparación - "
 		local required = skillXML(companion, role..companion.name, utility and 16 or rules.tiers[companion.name])
 		table.insert(set, required)
-		if rules.endurance[companion.name] then
+		local extra = rules.extraSkills[companion.name]
+		if extra then
+			local requiredGem = findGem(extra.name)
+			table.insert(set, skillXML(requiredGem, extra.role.." - "..extra.name, rules.tiers[extra.name]))
+		elseif rules.endurance[companion.name] then
 			local stun = skillXML(findGem("Boneshatter"), "Generar aguante - Boneshatter", rules.tiers.Boneshatter)
 			for _, support in pairsSortByKey(data.gems) do
 				if support.name == "Enduring Impact I" and rules.supports[support.name] then

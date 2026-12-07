@@ -45,7 +45,7 @@ return function(build, mainGem, progress, rules, companion, utility)
 		for _, group in ipairs(groups) do
 			for _, instance in ipairs(group.gemList) do used[instance.nameSpec] = true end
 		end
-		if companion.name == "Cast on Dodge" or companion.name == "Mirage Archer" then used.Blink = true end
+		if rules.needsRoll[companion.name] then used.Blink = true end
 	end
 	for _, gem in pairsSortByKey(data.gems) do
 		local effect = gem.grantedEffect
@@ -237,7 +237,7 @@ return function(build, mainGem, progress, rules, companion, utility)
 		if best then families[best.gemData.gemFamily] = true end
 		selectGroup(1)
 	end
-	local dodgeFocus = companion and (companion.name == "Cast on Dodge" or companion.name == "Mirage Archer")
+	local dodgeFocus = companion and rules.needsRoll[companion.name]
 	local travel = dodgeFocus and "voltereta normal para activar la gema objetivo" or blinkFocus and "Blink" or addRole("Movimiento", movement, "movement")
 	table.insert(notes, travel and ("Movimiento: "..travel..".") or "Movimiento: usa la voltereta. Ninguna de las gemas de desplazamiento probadas encaja con este equipo y su reserva.")
 	local curse = not (companion and (companion.tags.curse or companion.tags.mark or companion.name == "Blasphemy")) and addRole("Debilitar al jefe", curses, "debuff")

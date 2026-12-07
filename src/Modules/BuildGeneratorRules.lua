@@ -40,6 +40,9 @@ rules.requirements = {
 	["Spell Totem"]="Acumula tres cargas con Boneshatter y Enduring Impact. Coloca el tótem para que lance su hechizo engarzado.",
 	["Feral Invocation"]="Gasta maná para acumular energía y activa la invocación para ejecutar el ataque de transformación engarzado.",
 	["Hand of Chayula"]="Golpea al jefe con la palma para aplicarle la marca o maldición engarzada.",
+	["Berserk"]="Mantén Eternal Rage para generar rabia. Vigila la pérdida de vida de Berserk cuando tu rabia deje de bajar.",
+	["Soul Offering"]="Empala un esqueleto y lanza tú el hechizo de daño mientras viva la espina. La bonificación corresponde a tus hechizos.",
+	["Briarpatch"]="Almacena daño físico con el ataque principal y lanza Unearth para crear terreno espinoso. El enemigo tiene que moverse sobre él.",
 	["Trinity"]="La afinidad depende del elemento con mayor daño en cada golpe. Comprueba los tipos de golpe en Calcs antes de contar con varias afinidades simultáneas.",
 	["Blink"]="Necesitas 60 de espíritu antes de aplicar modificadores de reserva y debes habilitarlo en ambos juegos de armas.",
 }
@@ -77,6 +80,13 @@ end
 
 -- Keep only partners which can supply the selected gem's mechanical condition.
 -- Within a condition all independently damaging candidates compete.
+rules.needsRoll = {["Cast on Dodge"]=true, ["Mirage Archer"]=true, ["Lingering Illusion"]=true, ["Trail of Caltrops"]=true}
+rules.extraSkills = {
+	["Berserk"]={name="Eternal Rage", role="Generar rabia"},
+	["Lunar Blessing"]={name="Eternal Rage", role="Generar rabia"},
+	["Soul Offering"]={name="Skeletal Sniper", role="Esqueleto para la ofrenda"},
+	["Briarpatch"]={name="Unearth", role="Liberar daño acumulado"},
+}
 rules.endurance = { ["Ancestral Warrior Totem"]=true, ["Spell Totem"]=true, ["Charge Regulation"]=true }
 function rules.driverFits(focus, candidate)
 	if focus.name == candidate.name or not rules.direct(candidate) then return false end
@@ -92,6 +102,9 @@ function rules.driverFits(focus, candidate)
 		if not shared then return false end
 	end
 	local description = focus.grantedEffect.description or ""
+	if focus.name == "Soul Offering" then return c.spell and not c.minion end
+	if focus.name == "Briarpatch" then return c.attack and c.physical end
+	if focus.name == "Mantra of Destruction" then return candidate.grantedEffect.skillTypes[SkillType.MeleeSingleTarget] and c.attack end
 	if f.offering or focus.name == "Grim Feast" or focus.name == "Skeletal Cleric" then
 		return candidate.name:match("^Skeletal ") and candidate.name ~= "Skeletal Cleric"
 	end
