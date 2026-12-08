@@ -105,6 +105,55 @@ describe("TestSkills", function()
 		assert.are.equals(1.7, build.calcsTab.mainOutput.AreaOfEffectRadiusMetres)
 	end)
 
+	it("applies Barrage's Frenzy Charge repeats based on which skill Inhibitor supports", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nHunting Spear")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Lightning Spear 20/0 1\nInhibitor 1/0 1")
+		build.skillsTab:PasteSocketGroup("Barrage 20/0 1\nInhibitor 1/0 1")
+		runCallback("OnFrame")
+		local spearGroup, barrageGroup = unpack(build.skillsTab.socketGroupList)
+
+		build.configTab.input.useFrenzyCharges = true
+		build.configTab.input.overrideFrenzyCharges = 3
+		build.configTab:BuildModList()
+
+		local function checkRepeats(spearInhibited, barrageInhibited, expectedRepeats)
+			spearGroup.gemList[2].enabled = spearInhibited
+			barrageGroup.gemList[2].enabled = barrageInhibited
+			build.skillsTab:ProcessSocketGroup(spearGroup)
+			build.skillsTab:ProcessSocketGroup(barrageGroup)
+			assert.is_not_nil(selectActiveSkillById(spearGroup, "LightningSpearPlayer"))
+			local mainSkill = build.calcsTab.calcsEnv.player.mainSkill
+			assert.are.equals(3, build.calcsTab.mainOutput.RemovableFrenzyCharges)
+			assert.are.equals(expectedRepeats, mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "BarrageRepeats"))
+		end
+
+		checkRepeats(false, true, 2)
+		checkRepeats(true, false, 5)
+	end)
+
+	it("prevents an inhibited spell from spending a Power Charge for more damage", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0 1\nInhibitor 1/0 1")
+		build.skillsTab:PasteSocketGroup("Fireball 20/0 1")
+		runCallback("OnFrame")
+		local inhibitedGroup, uninhibitedGroup = unpack(build.skillsTab.socketGroupList)
+		build.configTab.input.usePowerCharges = true
+		build.configTab.input.overridePowerCharges = 1
+		build.configTab:BuildModList()
+
+		assert.is_not_nil(selectActiveSkillById(inhibitedGroup, "FireballPlayer"))
+		local inhibitedHit = build.calcsTab.mainOutput.AverageHit
+		assert.is_not_nil(selectActiveSkillById(uninhibitedGroup, "FireballPlayer"))
+		local uninhibitedHit = build.calcsTab.mainOutput.AverageHit
+
+		build.configTab.input.customMods = "Spells consume a Power Charge if able to deal 40% more Damage"
+		build.configTab:BuildModList()
+		assert.is_not_nil(selectActiveSkillById(inhibitedGroup, "FireballPlayer"))
+		assert.are.equals(inhibitedHit, build.calcsTab.mainOutput.AverageHit)
+		assert.is_not_nil(selectActiveSkillById(uninhibitedGroup, "FireballPlayer"))
+		assert.is_near(uninhibitedHit * 1.4, build.calcsTab.mainOutput.AverageHit, 0.0001)
+	end)
+
 	it("evaluates GemTag mod tags against active skill gem tags", function()
 		local modDB = build.calcsTab.mainEnv.modDB
 

@@ -1071,7 +1071,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				break
 			end
 		end
-		if effectTag and effectTag.modCond and not skillModList:GetCondition(effectTag.modCond, activeSkill.skillCfg) then
+		if effectTag and (
+			(effectTag.modCond and not skillModList:GetCondition(effectTag.modCond, activeSkill.skillCfg))
+			or (effectTag.requiresChargeConsumption and (activeSkill.skillCfg.skillCond.CannotConsumeCharges
+				or skillModList:GetCondition("CannotConsumeCharges", activeSkill.skillCfg)))
+		) then
 			t_remove(skillModList, i)
 		elseif effectType then
 			local buff
