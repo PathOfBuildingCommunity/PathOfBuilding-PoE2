@@ -1864,8 +1864,8 @@ function ItemClass:ResolveBaseCandidate(savedBaseId, reportedLevel, reportedAttr
 			implicitKeys[implicitMatchKey(modLine.line)] = true
 		end
 	end
-	local bestBase, bestScore
-	-- Sort candidates by scoring them for matching implicits, levels, and attributes.
+	-- Score candidates for matching implicits, levels, and attributes, keeping all that tie for the best score
+	local bestBases, bestScore = { }
 	for _, base in ipairs(self.baseCandidates) do
 		local score = 0
 		for _, line in ipairs(base.implicitLines) do
@@ -1882,17 +1882,27 @@ function ItemClass:ResolveBaseCandidate(savedBaseId, reportedLevel, reportedAttr
 		for attribute, value in pairs(reportedAttributeReq) do
 			score += value == (base.req[attribute] or 0) and 1 or -1
 		end
-		if base.weapon and next(reportedWeaponStats) then
-			-- Pasted weapon stats include local mods, so compare against a copy of this item on the candidate base
-			local copy = new("Item")
-			copy:ParseRaw(self.raw, nil, nil, base.id)
-			local weaponData = copy.weaponData and copy.weaponData[1] or { }
-			for stat, value in pairs(reportedWeaponStats) do
-				score += m_abs((weaponData[stat] or 0) - value) < 0.01 and 1 or -1
-			end
-		end
 		if not bestScore or score > bestScore then
-			bestBase, bestScore = base, score
+			bestBases, bestScore = { base }, score
+		elseif score == bestScore then
+			t_insert(bestBases, base)
+		end
+	end
+	if #bestBases == 1 or not bestBases[1].weapon or not next(reportedWeaponStats) then
+		return bestBases[1]
+	end
+	-- Pasted weapon stats include local mods, so compare against a copy of this item on each tied base
+	local bestBase, bestWeaponScore
+	for _, base in ipairs(bestBases) do
+		local copy = new("Item")
+		copy:ParseRaw(self.raw, nil, nil, base.id)
+		local weaponData = copy.weaponData and copy.weaponData[1] or { }
+		local score = 0
+		for stat, value in pairs(reportedWeaponStats) do
+			score += m_abs((weaponData[stat] or 0) - value) < 0.01 and 1 or -1
+		end
+		if not bestWeaponScore or score > bestWeaponScore then
+			bestBase, bestWeaponScore = base, score
 		end
 	end
 	return bestBase
