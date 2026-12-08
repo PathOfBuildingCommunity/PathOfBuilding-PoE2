@@ -138,10 +138,12 @@ function main:Init()
 		if #self.datFileList == 0 then
 			error("No .dat files loaded; set GGPK path first")
 		end
-		if not self.datFileByName[name] then
+		local datFile = self.datFileByName[name]
+		if not datFile then
 			error(name..".dat not found")
 		end
-		return self.datFileByName[name]
+		datFile:CheckSpecSize()
+		return datFile
 	end
 	function getFile(name)
 		name = name:lower()
@@ -159,6 +161,8 @@ function main:Init()
 		end
 		return self.ggpk.txt[name]
 	end
+	-- SkillGems.GemType
+	GemTypes = { Active = 0, Support = 1, Meta = 2 }
 
 	self.typeDrop = { "Bool", "Int", "UInt16", "UInt", "Interval", "Float", "String", "Enum", "ShortKey", "Key" }
 

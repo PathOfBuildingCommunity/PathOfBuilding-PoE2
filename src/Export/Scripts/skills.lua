@@ -921,7 +921,7 @@ for skillGem in dat("SkillGems"):Rows() do
 			out:write('\t["', "Metadata/Items/Gems/SkillGem" .. gemEffect.Id, '"] = {\n')
 			out:write('\t\tname = "', sanitiseText(fullNameGems[skillGem.BaseItemType.Id] and skillGem.BaseItemType.Name or trueGemNames[gemEffect.Id] or skillGem.BaseItemType.Name:gsub(" Support","")), '",\n')
 			-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
-			if not skillGem.IsSupport then
+			if skillGem.GemType ~= GemTypes.Support then
 				out:write('\t\tbaseTypeName = "', gemEffect.GrantedEffect.ActiveSkill.DisplayName, '",\n')
 			end
 			out:write('\t\tgameId = "', skillGem.BaseItemType.Id, '",\n')
@@ -980,7 +980,7 @@ for skillGem in dat("SkillGems"):Rows() do
 				end
 			end
 			out:write('\t\tgemType = "', gemType, '",\n')
-			if skillGem.IsSupport then
+			if skillGem.GemType == GemTypes.Support then
 				local gemFamily = { }
 				local supportGem = dat("SupportGems"):GetRow("SkillGem", dat("SkillGems"):GetRow("BaseItemType", dat("BaseItemTypes"):GetRow("Id", skillGem.BaseItemType.Id)))
 				for _, type in ipairs(supportGem.Family) do
@@ -999,7 +999,7 @@ for skillGem in dat("SkillGems"):Rows() do
 			out:write('\t\treqInt = ', skillGem.Int, ',\n')
 			out:write('\t\tTier = ', skillGem.Tier, ',\n')
 			-- overriding level to 1 if support because dat currently has incorrect progression for most supports
-			local naturalMaxLevel = skillGem.IsSupport and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", skillGem.GemLevelProgression)
+			local naturalMaxLevel = skillGem.GemType == GemTypes.Support and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", skillGem.GemLevelProgression)
 			out:write('\t\tnaturalMaxLevel = ', naturalMaxLevel > 0 and naturalMaxLevel or 1, ',\n')
 			out:write('\t},\n')
 		end

@@ -156,6 +156,13 @@ function Dat64FileClass:OnSpecChanged()
 	}
 end
 
+function Dat64FileClass:CheckSpecSize()
+	if self.rowCount > 0 and self.specSize ~= self.rowSize and not self.specSizeWarned then
+		self.specSizeWarned = true
+		ConPrintf("Warning: spec for %s is out of date (row size %d, spec size %d)", self.name, self.rowSize, self.specSize)
+	end
+end
+
 function Dat64FileClass:GetRow(key, value)
 	local keyIndex = self.colMap[key]
 	if not keyIndex then
@@ -247,13 +254,14 @@ function Dat64FileClass:ReadValue(spec, offset)
 	if val == 0xFEFEFEFE or val == 0xFEFEFEFEFEFEFEFE then
 		return
 	end
+	if spec.type == "Enum" and spec.refTo:lower() ~= self.name then
+		return val
+	end
 	local other = main.datFileByName[spec.refTo:lower()]
 	if not other then
 		return
 	end
-	if spec.type == "Enum" and spec.refTo:lower() ~= self.name then
-		return val
-	end
+	other:CheckSpecSize()
 	return other.rowCache[val + 1]
 end
 

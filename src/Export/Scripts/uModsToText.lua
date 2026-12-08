@@ -191,7 +191,7 @@ for _, name in ipairs(itemTypes) do
 			local grantedSkillLine
 			if grantedSkill then
 				local skillName = grantedSkill.SkillGem.GemEffects[1].GrantedEffect.ActiveSkill.DisplayName
-				local naturalMaxLevel = grantedSkill.SkillGem.IsSupport and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", grantedSkill.SkillGem.GemLevelProgression)
+				local naturalMaxLevel = grantedSkill.SkillGem.GemType == GemTypes.Support and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", grantedSkill.SkillGem.GemLevelProgression)
 				naturalMaxLevel = naturalMaxLevel > 0 and naturalMaxLevel or 1
 				grantedSkillLine = "Grants Skill: "..(naturalMaxLevel == 1 and "" or "Level (1-"..naturalMaxLevel..") ")..skillName
 			end

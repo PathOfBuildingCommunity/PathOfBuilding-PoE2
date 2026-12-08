@@ -193,7 +193,7 @@ directiveTable.base = function(state, args, out)
 		for index, skill in ipairs(inherentSkillType.Skill) do
 			local skillGem = dat("SkillGems"):GetRow("BaseItemType", skill.BaseItemType)
 			local skillName = skillGem.GemEffects[1].GrantedEffect.ActiveSkill.DisplayName
-			local naturalMaxLevel = skillGem.IsSupport and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", skillGem.GemLevelProgression)
+			local naturalMaxLevel = skillGem.GemType == GemTypes.Support and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", skillGem.GemLevelProgression)
 			naturalMaxLevel = naturalMaxLevel > 0 and naturalMaxLevel or 1
 			local implicitLine = "Grants Skill: " .. (naturalMaxLevel == 1 and "" or "Level (1-" .. naturalMaxLevel .. ") ") .. skillName
 			if hasVariants then

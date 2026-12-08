@@ -6,6 +6,7 @@ describe("Unique variant export", function()
 		local env = setmetatable({
 			table = setmetatable({ containsId = true }, { __index = table }),
 			print = function() end,
+			GemTypes = { Active = 0, Support = 1, Meta = 2 },
 			LoadModule = function(path)
 				if path:find("/Bases/", 1, true) then
 					return function(bases)
@@ -127,7 +128,7 @@ Variant: Skill
 			Mods = { GetRow = function(_, _, name) return name == "SkillMod" and rawMod or nil end },
 			ModGrantedSkills = { GetRow = function()
 				return { SkillGem = {
-					IsSupport = true,
+					GemType = 1,
 					GemEffects = { { GrantedEffect = { ActiveSkill = { DisplayName = "Test Skill" } } } },
 				} }
 			end },

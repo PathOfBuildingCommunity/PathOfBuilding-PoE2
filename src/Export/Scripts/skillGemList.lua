@@ -72,8 +72,8 @@ for i, _ in ipairs(types) do
 				goto continue
 			end
 
-			local supportMatch = (skillGem.IsSupport and skillGem.GemColour == i)
-			local activeMatch = (not skillGem.IsSupport and types[i] == colour)
+			local supportMatch = (skillGem.GemType == GemTypes.Support and skillGem.GemColour == i)
+			local activeMatch = (skillGem.GemType ~= GemTypes.Support and types[i] == colour)
 
 			if supportMatch then
 				local baseItemType = dat("BaseItemTypes"):GetRow("Id", skillGem.BaseItemType.Id)

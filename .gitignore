@@ -50,3 +50,6 @@ runtime/SimpleGraphic/Screenshots
 
 .emmyrc.json
 .luarc.json
+
+# Schema JSON used for updating spec.lua
+src/Export/schema-poe2.min.json
