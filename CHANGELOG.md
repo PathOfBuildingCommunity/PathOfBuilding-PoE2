@@ -80,7 +80,7 @@
 ### Accuracy Improvements
 - Parse "+#% to Maximum Quality" [\#2417](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2417) ([lucaskarsten](https://github.com/lucaskarsten))
 - Fix several incorrect values on uniques [\#2499](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2499) ([vaisest](https://github.com/vaisest))
-- Fix "Buy similar" not working with Magalomaniac [\#2527](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2527) ([vaisest](https://github.com/vaisest))
+- Fix "Buy similar" not working with Megalomaniac [\#2527](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2527) ([vaisest](https://github.com/vaisest))
 - Fix Drillneck per-pierce mods not being parsed [\#2607](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2607) ([rajtik76](https://github.com/rajtik76))
 ### Fixed Bugs
 - Fix crash and stuck rate limit when the PoE login can't be refreshed [\#2604](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2604) ([zediir](https://github.com/zediir))

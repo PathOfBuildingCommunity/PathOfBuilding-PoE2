@@ -79,7 +79,7 @@ VERSION[0.24.0][2026/12/08]
 --- Accuracy Improvements ---
 * Parse "+#% to Maximum Quality" (lucaskarsten)
 * Fix several incorrect values on uniques (vaisest)
-* Fix "Buy similar" not working with Magalomaniac (vaisest)
+* Fix "Buy similar" not working with Megalomaniac (vaisest)
 * Fix Drillneck per-pierce mods not being parsed (rajtik76)
 
 --- Fixed Bugs ---
