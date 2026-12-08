@@ -1252,7 +1252,6 @@
 	<File name="SimpleGraphic/Fonts/Liberation Sans.56.tga" part="runtime" sha1="4fe2ce621b23324a134957473c788a52fdd017e3" />
 	<File name="SimpleGraphic/Fonts/Liberation Sans.64.tga" part="runtime" sha1="301ad24fae1b872d28632b9bfcb9f3e0889a0925" />
 	<File name="SimpleGraphic/Fonts/Liberation Sans.tgf" part="runtime" sha1="4048906c89ff0fd7f8799d038978b96e5e7b40b9" />
-	<File name="SimpleGraphic/SimpleGraphic.log" part="runtime" sha1="2e418c15c3eaeddc5f31f43836f6c1d451dd9e7f" />
 	<File name="socket.dll" part="runtime" runtime="win32" sha1="58ef7ab8a7d084826e9929fd7f1b661ea058739e" />
 	<File name="vcruntime140.dll" part="runtime" runtime="win32" sha1="1098f2a834146995df7a91c78f72f210d8d2d12d" />
 	<File name="vcruntime140_1.dll" part="runtime" runtime="win32" sha1="b7b4b6e7045caccc0f790e3395e1f514d01f6b2f" />
