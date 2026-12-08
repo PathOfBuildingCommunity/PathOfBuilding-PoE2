@@ -900,6 +900,19 @@ function PassiveSpecClass:CanPathThroughAllocMode(allocMode, node)
 	return nodeMode == 0 or allocMode > 0 and nodeMode == allocMode
 end
 
+-- Keystones and jewel sockets are always global, so weapon set allocation cannot path through them
+local function isUnallocGlobalNode(node)
+	return not node.alloc and (node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket)
+end
+
+local function pathHasUnallocGlobalNode(path)
+	for _, pathNode in ipairs(path) do
+		if isUnallocGlobalNode(pathNode) then
+			return true
+		end
+	end
+	return false
+end
 function PassiveSpecClass:GetAllocationPath(target, allocMode, allocatedOnly, skipRoot)
 	-- Build a shortest path using only roots and allocated nodes that are valid for the requested alloc mode.
 	local visited = { }
@@ -946,7 +959,7 @@ function PassiveSpecClass:GetAllocationPath(target, allocMode, allocatedOnly, sk
 				end
 			end
 			local otherMode = other.allocMode or 0
-			local canVisit = allocatedOnly and other.alloc and self:CanPathThroughAllocMode(allocMode, other) and (otherMode > 0 or other.type ~= "ClassStart" and other.type ~= "AscendClassStart") or not allocatedOnly and (not other.alloc or self:CanPathThroughAllocMode(allocMode, other))
+			local canVisit = allocatedOnly and other.alloc and self:CanPathThroughAllocMode(allocMode, other) and (otherMode > 0 or other.type ~= "ClassStart" and other.type ~= "AscendClassStart") or not allocatedOnly and (not other.alloc or self:CanPathThroughAllocMode(allocMode, other)) and not (allocMode > 0 and isUnallocGlobalNode(other))
 			-- Keep the normal tree, weapon set 1, and weapon set 2 as separate pathing graphs.
 			if canPath and canVisit and not visited[other] and node.type ~= "Mastery" and other.type ~= "ClassStart" and other.type ~= "AscendClassStart" and (node.ascendancyName == other.ascendancyName or (not prev[node] and not other.ascendancyName)) then
 				visited[other] = true
@@ -960,15 +973,20 @@ end
 
 function PassiveSpecClass:GetEffectiveAllocationPath(node, altPath)
 	local path = altPath or node.path
+	if altPath and self.allocMode > 0 and pathHasUnallocGlobalNode(altPath) then
+		return nil
+	end
 	if altPath or #node.intuitiveLeapLikesAffecting > 0 then
 		return path
 	end
 	local pathRoot = node.pathRoot
 	local pathRootMode = pathRoot and pathRoot.allocMode or 0
-	if pathRootMode == 0 then
-		return path
-	end
-	if self.allocMode == 0 and pathRoot.alloc then
+	if self.allocMode > 0 then
+		if pathRootMode ~= 0 and pathRootMode ~= self.allocMode or pathHasUnallocGlobalNode(path) then
+			-- Weapon set paths cannot start from the other weapon set or pass through keystones/jewel sockets.
+			path = self:GetAllocationPath(node, self.allocMode)
+		end
+	elseif pathRootMode ~= 0 and pathRoot.alloc then
 		-- Normal allocation through a weapon-set branch promotes that branch back to normal pathing.
 		path = { unpack(path) }
 		local rootPath = self:GetAllocationPath(pathRoot, pathRootMode, true, pathRoot)
@@ -978,9 +996,6 @@ function PassiveSpecClass:GetEffectiveAllocationPath(node, altPath)
 				t_insert(path, pathNode)
 			end
 		end
-	elseif self.allocMode > 0 and pathRootMode ~= self.allocMode then
-		-- Weapon-set paths cannot start from the other weapon set, so recalculate from compatible roots.
-		path = self:GetAllocationPath(node, self.allocMode)
 	end
 	return path
 end
