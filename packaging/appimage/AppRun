@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+APPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+APP_ROOT="$APPDIR/usr/share/pathofbuilding"
+
+export APPIMAGE="${APPIMAGE:-$APPDIR}"
+export REGENERATE_MOD_CACHE="${REGENERATE_MOD_CACHE:-0}"
+export USERPROFILE="${USERPROFILE:-${HOME:?HOME must be set}}"
+export LD_LIBRARY_PATH="$APPDIR/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LUA_PATH="$APP_ROOT/runtime/lua/?.lua;$APP_ROOT/runtime/lua/?/init.lua;$APP_ROOT/src/?.lua;$APP_ROOT/src/?/init.lua;;"
+export LUA_CPATH="$APPDIR/usr/lib/?.so;$APPDIR/usr/lib/lib?.so;$APPDIR/usr/lib/?/?.so;;"
+
+cd "$APP_ROOT"
+exec "$APPDIR/usr/bin/pathofbuilding" "$APP_ROOT/src/Launch.lua" "$@"

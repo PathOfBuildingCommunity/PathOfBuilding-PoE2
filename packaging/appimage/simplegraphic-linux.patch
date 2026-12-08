@@ -1,0 +1,300 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eab6776..66b050d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,5 +1,9 @@
+ cmake_minimum_required(VERSION 3.15)
+ project(SimpleGraphic C CXX)
++if(UNIX)
++    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
++endif()
++
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_CXX_STANDARD 23)
+ 
+@@ -254,11 +258,11 @@ target_link_libraries(SimpleGraphic
+     Threads::Threads
+     WebP::webpdecoder
+     ZLIB::ZLIB
+-    zstd::libzstd_shared
++    zstd::libzstd
+ )
+ 
+ install(FILES $<TARGET_RUNTIME_DLLS:SimpleGraphic> DESTINATION ".")
+-install(TARGETS SimpleGraphic RUNTIME DESTINATION ".")
++install(TARGETS SimpleGraphic RUNTIME DESTINATION "." LIBRARY DESTINATION ".")
+ 
+ if (WIN32)
+     set(DEPS_DIR "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
+@@ -308,17 +312,19 @@ target_link_libraries(lcurl
+     LuaJIT::LuaJIT
+ )
+ 
+-install(TARGETS lcurl RUNTIME DESTINATION ".")
++install(TARGETS lcurl RUNTIME DESTINATION "." LIBRARY DESTINATION ".")
+ install(FILES $<TARGET_RUNTIME_DLLS:lcurl> DESTINATION ".")
+ 
+ # luautf8 module
+ 
+ add_library(lua-utf8 SHARED libs/luautf8/lutf8lib.c)
+ 
+-target_compile_definitions(lua-utf8
+-    PRIVATE
+-    LUA_BUILD_AS_DLL
+-)
++if(WIN32)
++    target_compile_definitions(lua-utf8
++        PRIVATE
++        LUA_BUILD_AS_DLL
++    )
++endif()
+ 
+ target_include_directories(lua-utf8
+     PRIVATE
+@@ -329,11 +335,17 @@ target_link_libraries(lua-utf8
+     LuaJIT::LuaJIT
+ )
+ 
+-install(TARGETS lua-utf8 RUNTIME DESTINATION ".")
++install(TARGETS lua-utf8 RUNTIME DESTINATION "." LIBRARY DESTINATION ".")
+ install(FILES $<TARGET_RUNTIME_DLLS:lua-utf8> DESTINATION ".")
+ 
+ # luasocket module
+ 
++if (WIN32)
++    set(POB_SOCKET_SOURCE "wsocket.c")
++else()
++    set(POB_SOCKET_SOURCE "usocket.c")
++endif()
++
+ add_library(luasocket SHARED
+    "libs/luasocket/src/auxiliar.c"
+    "libs/luasocket/src/buffer.c"
+@@ -347,7 +359,7 @@ add_library(luasocket SHARED
+    "libs/luasocket/src/tcp.c"
+    "libs/luasocket/src/timeout.c"
+    "libs/luasocket/src/udp.c"
+-   "libs/luasocket/src/wsocket.c"
++   "libs/luasocket/src/${POB_SOCKET_SOURCE}"
+ )
+ 
+ target_include_directories(luasocket
+@@ -358,12 +370,14 @@ target_include_directories(luasocket
+ target_link_libraries(luasocket
+     PRIVATE
+     LuaJIT::LuaJIT
+-    wsock32
+-    ws2_32
+ )
+ 
++if (WIN32)
++    target_link_libraries(luasocket PRIVATE wsock32 ws2_32)
++endif()
++
+ set_target_properties( luasocket PROPERTIES OUTPUT_NAME "socket" ) 
+-install(TARGETS luasocket RUNTIME DESTINATION ".")
++install(TARGETS luasocket RUNTIME DESTINATION "." LIBRARY DESTINATION ".")
+ install(FILES $<TARGET_RUNTIME_DLLS:luasocket> DESTINATION ".")
+ 
+ # lzip module
+@@ -380,5 +394,5 @@ target_link_libraries(lzip
+     ZLIB::ZLIB
+ )
+ 
+-install(TARGETS lzip RUNTIME DESTINATION ".")
++install(TARGETS lzip RUNTIME DESTINATION "." LIBRARY DESTINATION ".")
+ install(FILES $<TARGET_RUNTIME_DLLS:lzip> DESTINATION ".")
+diff --git a/cmake/FindLuaJIT.cmake b/cmake/FindLuaJIT.cmake
+index a037bf5..de64c7b 100644
+--- a/cmake/FindLuaJIT.cmake
++++ b/cmake/FindLuaJIT.cmake
+@@ -9,15 +9,21 @@ if (DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
+ 
+     find_path(LuaJIT_INCLUDE_DIR luajit.h
+         PATHS ${LuaJIT_SEARCH_ROOT}/include
+-        PATH_SUFFIXES luajit
++        PATH_SUFFIXES luajit luajit-2.1
+         NO_DEFAULT_PATH)
+ 
+-    find_library(LuaJIT_LIBRARY_RELEASE NAMES lua51
++    if(WIN32)
++        set(LuaJIT_LIBRARY_NAMES lua51)
++    else()
++        set(LuaJIT_LIBRARY_NAMES luajit-5.1)
++    endif()
++
++    find_library(LuaJIT_LIBRARY_RELEASE NAMES ${LuaJIT_LIBRARY_NAMES}
+         PATHS ${LuaJIT_SEARCH_ROOT}
+         PATH_SUFFIXES lib
+         NO_DEFAULT_PATH)
+ 
+-    find_library(LuaJIT_LIBRARY_DEBUG NAMES lua51
++    find_library(LuaJIT_LIBRARY_DEBUG NAMES ${LuaJIT_LIBRARY_NAMES}
+         PATHS ${LuaJIT_SEARCH_ROOT}
+         PATH_SUFFIXES debug/lib
+         NO_DEFAULT_PATH)
+diff --git a/engine/common/base64.c b/engine/common/base64.c
+index c02a2b6..9e3ddf3 100644
+--- a/engine/common/base64.c
++++ b/engine/common/base64.c
+@@ -29,6 +29,7 @@
+ #include "base64.h"
+ 
+ #include <stdlib.h>
++#include <string.h>
+ 
+ /* ---- Base64 Encoding/Decoding Table --- */
+ /* Padding character string starts at offset 64. */
+diff --git a/engine/common/base64.h b/engine/common/base64.h
+index 5cb097f..e23e374 100644
+--- a/engine/common/base64.h
++++ b/engine/common/base64.h
+@@ -26,6 +26,7 @@
+ // Modified for standalone inclusion in SimpleGraphic.
+ 
+ #include <stdbool.h>
++#include <stddef.h>
+ 
+ #ifdef __cplusplus
+ extern "C" {
+diff --git a/engine/common/common.cpp b/engine/common/common.cpp
+index 48d8df3..7923a61 100644
+--- a/engine/common/common.cpp
++++ b/engine/common/common.cpp
+@@ -437,6 +437,8 @@ char* NarrowUTF8String(const wchar_t* str)
+ 	return NarrowCodepageString(str, CP_UTF8);
+ }
+ 
++#endif
++
+ IndexedUTF32String IndexUTF8ToUTF32(std::string_view input)
+ {
+ 	IndexedUTF32String ret{};
+@@ -501,4 +503,3 @@ IndexedUTF32String IndexUTF8ToUTF32(std::string_view input)
+ 	return ret;
+ }
+ 
+-#endif
+diff --git a/engine/core/core_compress.cpp b/engine/core/core_compress.cpp
+index 813de37..246840e 100644
+--- a/engine/core/core_compress.cpp
++++ b/engine/core/core_compress.cpp
+@@ -1,5 +1,7 @@
+ #include "core_compress.h"
+ 
++#include <cstring>
++
+ std::optional<std::vector<char>> CompressZstandard(gsl::span<const std::byte> src, std::optional<int> level)
+ {
+ 	if (!level)
+@@ -34,7 +36,7 @@ std::optional<std::vector<char>> DecompressZstandard(gsl::span<const std::byte>
+ 			dst.reserve((size_t)(newSize * 1.5));
+ 		}
+ 		dst.resize(newSize);
+-		memcpy(dst.data() + oldSize, output.dst, output.pos);
++		std::memcpy(dst.data() + oldSize, output.dst, output.pos);
+ 	}
+ 
+ 	dst.shrink_to_fit();
+diff --git a/engine/render/r_main.cpp b/engine/render/r_main.cpp
+index 60c8673..91fd2fc 100644
+--- a/engine/render/r_main.cpp
++++ b/engine/render/r_main.cpp
+@@ -1421,7 +1421,7 @@ void r_renderer_c::GetShaderImageSize(r_shaderHnd_c* hnd, int& width, int& heigh
+ 	if (hnd)
+ 	{
+ 		while (hnd->sh->tex->status < r_tex_c::SIZE_KNOWN) {
+-			Sleep(1);
++			sys->Sleep(1);
+ 		}
+ 		width = hnd->sh->tex->fileWidth;
+ 		height = hnd->sh->tex->fileHeight;
+diff --git a/engine/render/r_texture.cpp b/engine/render/r_texture.cpp
+index 5c5e1e3..a0330e7 100644
+--- a/engine/render/r_texture.cpp
++++ b/engine/render/r_texture.cpp
+@@ -5,6 +5,7 @@
+ //
+ 
+ #include <mutex>
++#include <thread>
+ #include <vector>
+ #include <atomic>
+ #include "r_local.h"
+@@ -504,7 +505,7 @@ static gli::texture2d_array TranscodeTexture(gli::texture2d_array src, gli::form
+ 
+ 			for (size_t blockRow = 0; blockRow < srcBlocksPerRow; ++blockRow) {
+ 				const size_t rowBase = blockRow * srcBlockSize.y;
+-				const size_t rowsLeft = (std::min)(4ull, dstExtent.y - rowBase);
++				const size_t rowsLeft = (std::min<size_t>)(4, dstExtent.y - rowBase);
+ 
+ 				for (size_t blockCol = 0; blockCol < srcBlocksPerColumn; ++blockCol) {
+ 					// Read source 4x4 texel block, no branching needed.
+@@ -524,7 +525,7 @@ static gli::texture2d_array TranscodeTexture(gli::texture2d_array src, gli::form
+ 
+ 						// Here we work off that dstData points at the top left pixel of the block row in the destination.
+ 						const size_t colBase = blockCol * srcBlockSize.x;
+-						const size_t colsLeft = (std::min)(4ull, dstExtent.x - colBase);
++						const size_t colsLeft = (std::min<size_t>)(4, dstExtent.x - colBase);
+ 						const size_t colBytesLeft = colsLeft * 4;
+ 						for (size_t innerRow = 0; innerRow < rowsLeft; ++innerRow) {
+ 							auto* dstPtr = dstData + dstRowStride * innerRow + colBase * 4;
+diff --git a/libs/Lua-cURLv3 b/libs/Lua-cURLv3
+--- a/libs/Lua-cURLv3
++++ b/libs/Lua-cURLv3
+@@ -1 +1 @@
+-Subproject commit 9f8b6dba8b5ef1b26309a571ae75cda4034279e5
++Subproject commit 9f8b6dba8b5ef1b26309a571ae75cda4034279e5-dirty
+diff --git a/vcpkg-ports/ports/luajit/2026-07-20_1/portfile.cmake b/vcpkg-ports/ports/luajit/2026-07-20_1/portfile.cmake
+index aff10ba..07ebdb4 100644
+--- a/vcpkg-ports/ports/luajit/2026-07-20_1/portfile.cmake
++++ b/vcpkg-ports/ports/luajit/2026-07-20_1/portfile.cmake
+@@ -76,6 +76,9 @@ else()
+     endif()
+ 
+     file(COPY "${CMAKE_CURRENT_LIST_DIR}/configure" DESTINATION "${SOURCE_PATH}")
++    if(VCPKG_TARGET_IS_LINUX)
++        file(CHMOD "${SOURCE_PATH}/configure" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
++    endif()
+     vcpkg_configure_make(SOURCE_PATH "${SOURCE_PATH}"
+         COPY_SOURCE
+         OPTIONS
+@@ -102,7 +105,9 @@ file(REMOVE_RECURSE
+     "${CURRENT_PACKAGES_DIR}/share/man"
+ )
+ 
+-vcpkg_copy_tools(TOOL_NAMES luajit AUTO_CLEAN)
++if(NOT VCPKG_TARGET_IS_LINUX)
++    vcpkg_copy_tools(TOOL_NAMES luajit AUTO_CLEAN)
++endif()
+ 
+ vcpkg_fixup_pkgconfig()
+ 
+diff --git a/libs/Lua-cURLv3/src/l52util.c b/libs/Lua-cURLv3/src/l52util.c
+index 6373687..d7bf2b8 100644
+--- a/libs/Lua-cURLv3/src/l52util.c
++++ b/libs/Lua-cURLv3/src/l52util.c
+@@ -9,6 +9,7 @@
+ ******************************************************************************/
+ 
+ #include "l52util.h"
++#include "luajit.h"
+ 
+ #include <memory.h>
+ #include <string.h> /* for memset */
+@@ -33,6 +34,7 @@ void luaL_register (lua_State *L, const char *libname, const luaL_Reg *l){
+ 
+ #else 
+ 
++#ifndef LUAJIT_VERSION
+ void luaL_setfuncs (lua_State *L, const luaL_Reg *l, int nup){
+   luaL_checkstack(L, nup, "too many upvalues");
+   for (; l->name != NULL; l++) {  /* fill the table with given functions */
+@@ -44,6 +46,7 @@ void luaL_setfuncs (lua_State *L, const luaL_Reg *l, int nup){
+   }
+   lua_pop(L, nup);  /* remove upvalues */
+ }
++#endif
+ 
+ void lua_rawgetp(lua_State *L, int index, const void *p){
+   index = lua_absindex(L, index);

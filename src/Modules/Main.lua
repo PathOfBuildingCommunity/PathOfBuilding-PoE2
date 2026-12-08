@@ -405,7 +405,8 @@ function main:OnFrame()
 	self:CallMode("OnFrame", self.inputEvents, self.viewPort)
 
 	if launch.updateErrMsg then
-		t_insert(self.toastMessages, string.format("Update check failed!\n%s", launch.updateErrMsg))
+		local message = launch.appImageMode and launch.updateErrMsg or string.format("Update check failed!\n%s", launch.updateErrMsg)
+		t_insert(self.toastMessages, message)
 		launch.updateErrMsg = nil
 	end
 	if launch.updateAvailable then

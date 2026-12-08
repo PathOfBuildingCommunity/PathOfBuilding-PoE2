@@ -7,7 +7,7 @@
 </p>
 
 ## Download
-Head over to the [Releases](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases) page to download the install wizard or portable zip.
+Head over to the [Releases](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases) page to download the Windows install wizard or portable zip. Linux AppImages are also published there when available.
 
 ## Features
 * Comprehensive offence + defence calculations:

@@ -50,3 +50,6 @@ runtime/SimpleGraphic/Screenshots
 
 .emmyrc.json
 .luarc.json
+
+# Local Linux AppImage build output
+dist/appimage/

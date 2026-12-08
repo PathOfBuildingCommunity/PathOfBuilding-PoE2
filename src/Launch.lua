@@ -22,6 +22,7 @@ collectgarbage("setpause", 400)
 function launch:OnInit()
 	self.devMode = false
 	self.installedMode = false
+	self.appImageMode = os.getenv("APPIMAGE") ~= nil
 	self.versionNumber = "?"
 	self.versionBranch = "?"
 	self.versionPlatform = "?"
@@ -31,6 +32,8 @@ function launch:OnInit()
 	local firstRunFile = io.open("first.run", "r")
 	if firstRunFile then
 		firstRunFile:close()
+	end
+	if firstRunFile and not self.appImageMode then
 		os.remove("first.run")
 		-- This is a fresh installation
 		-- Perform an immediate update to download the latest version
@@ -57,7 +60,7 @@ function launch:OnInit()
 			end
 		end
 	end
-	if localManXML and not self.versionBranch and not self.versionPlatform then
+	if localManXML and not self.versionBranch and not self.versionPlatform and not self.appImageMode then
 		-- Looks like a remote manifest, so we're probably running from a repository
 		-- Enable dev mode to disable updates and set user path to be the script path
 		self.devMode = true
@@ -82,7 +85,7 @@ function launch:OnInit()
 		end
 	end
 
-	if not self.devMode and not firstRunFile then
+	if not self.devMode and not firstRunFile and not self.appImageMode then
 		-- Run a background update check if developer mode is off
 		self:CheckForUpdate(true)
 	end
@@ -131,7 +134,7 @@ function launch:OnFrame()
 		DrawString(0, screenH/2, "CENTER", 24, "FIXED", self.doRestart)
 		Restart()
 	end
-	if not self.devMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then
+	if not self.devMode and not self.appImageMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then
 		-- Do an update check every 12 hours if the user keeps the program open
 		self:CheckForUpdate(true)
 	end
@@ -321,6 +324,9 @@ function launch:DownloadPage(url, callback, params)
 end
 
 function launch:ApplyUpdate(mode)
+	if self.appImageMode then
+		return
+	end
 	if mode == "basic" then
 		-- Need to revert to the basic environment to fully apply the update
 		LoadModule("UpdateApply")("Update/opFile.txt")
@@ -335,6 +341,10 @@ function launch:ApplyUpdate(mode)
 end
 
 function launch:CheckForUpdate(inBackground)
+	if self.appImageMode then
+		self.updateErrMsg = "Download a new AppImage from the GitHub Releases page to update."
+		return
+	end
 	if self.updateCheckRunning then
 		return
 	end

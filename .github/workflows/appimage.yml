@@ -1,0 +1,107 @@
+name: Build Linux AppImage
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing release tag to upload the AppImage to (leave empty for a build artifact only)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag_name || github.ref }}
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            build-essential \
+            cmake \
+            curl \
+            file \
+            git \
+            libegl1-mesa-dev \
+            libx11-dev \
+            libxdamage-dev \
+            libxext-dev \
+            libxfixes-dev \
+            libxinerama-dev \
+            libxkbcommon-dev \
+            libxrandr-dev \
+            libxcursor-dev \
+            libxi-dev \
+            libxcomposite-dev \
+            mesa-common-dev \
+            ninja-build \
+            perl \
+            pkg-config \
+            python3 \
+            python3-venv \
+            rsync \
+            x11-utils \
+            xvfb \
+            zip \
+            unzip \
+            wayland-protocols \
+            libwayland-dev \
+            uuid-dev
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: vcpkg-appimage-linux-${{ hashFiles('packaging/appimage/simplegraphic-linux.patch') }}-${{ github.run_id }}
+          restore-keys: vcpkg-appimage-linux-${{ hashFiles('packaging/appimage/simplegraphic-linux.patch') }}-
+
+      - name: Build AppImage
+        env:
+          BUILD_ROOT: ${{ runner.temp }}/pob-appimage-build
+          VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/vcpkg-cache
+          APP_VERSION: ${{ github.event.release.tag_name || inputs.tag_name || github.sha }}
+        run: |
+          export VCPKG_BINARY_SOURCES="clear;files,$VCPKG_DEFAULT_BINARY_CACHE,readwrite"
+          packaging/appimage/build-appimage.sh "$RUNNER_TEMP/appimage-output" "$APP_VERSION"
+
+      - name: Smoke-test AppImage
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=5 20s xvfb-run -a \
+            env APPIMAGE_EXTRACT_AND_RUN=1 "$RUNNER_TEMP"/appimage-output/*.AppImage --no-jit \
+            > "$RUNNER_TEMP/appimage-smoke.log" 2>&1
+          result=$?
+          set -e
+          if [ "$result" -ne 124 ]; then
+            cat "$RUNNER_TEMP/appimage-smoke.log"
+            echo "AppImage exited unexpectedly with status $result" >&2
+            exit 1
+          fi
+          if ! grep -q "Loading passive tree data" "$RUNNER_TEMP/appimage-smoke.log"; then
+            cat "$RUNNER_TEMP/appimage-smoke.log"
+            echo "AppImage did not reach passive tree loading" >&2
+            exit 1
+          fi
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PathOfBuilding-PoE2-AppImage
+          path: ${{ runner.temp }}/appimage-output/*.AppImage
+          if-no-files-found: error
+
+      - name: Upload to GitHub release
+        if: github.event_name == 'release' || inputs.tag_name != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag_name }}
+        run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP"/appimage-output/*.AppImage --clobber

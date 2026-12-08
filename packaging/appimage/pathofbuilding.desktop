@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Path of Building 2
+Comment=Path of Exile 2 build planner
+Exec=pathofbuilding %U
+Icon=pathofbuilding
+Type=Application
+Categories=Game;Utility;
+Terminal=false
+StartupNotify=true

@@ -29,7 +29,7 @@ local function treeVersionSuffix(treeVersion)
 end
 
 function M.DefaultDir()
-	local home = os.getenv("USERPROFILE") or (GetScriptPath() .. "/../") or ""
+	local home = os.getenv("USERPROFILE") or os.getenv("HOME") or (GetScriptPath() .. "/../") or ""
 	local sep = home:find("\\") and "\\" or "/"
 	return home .. sep .. "Documents" .. sep .. "My Games" .. sep
 	     .. "Path of Exile 2" .. sep .. "BuildPlanner" .. sep

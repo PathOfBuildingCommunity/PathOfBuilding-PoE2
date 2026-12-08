@@ -1,0 +1,4 @@
+scripts:
+  - name: Build Linux AppImage
+    command: |
+      gh workflow run appimage.yml
