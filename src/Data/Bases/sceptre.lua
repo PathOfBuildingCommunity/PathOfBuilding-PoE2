@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Rattling Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1"] = {
+	name = "Rattling Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -12,7 +13,8 @@ itemBases["Rattling Sceptre"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Stoic Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre2"] = {
+	name = "Stoic Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -22,7 +24,8 @@ itemBases["Stoic Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 6, int = 12, },
 }
-itemBases["Lupine Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre3"] = {
+	name = "Lupine Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -32,7 +35,8 @@ itemBases["Lupine Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 12, int = 24, },
 }
-itemBases["Omen Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre4"] = {
+	name = "Omen Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -42,7 +46,8 @@ itemBases["Omen Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 16, str = 12, int = 25, },
 }
-itemBases["Ochre Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre5"] = {
+	name = "Ochre Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -52,7 +57,8 @@ itemBases["Ochre Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 21, int = 40, },
 }
-itemBases["Shrine Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6a"] = {
+	name = "Shrine Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -62,7 +68,8 @@ itemBases["Shrine Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 26, str = 17, int = 38, },
 }
-itemBases["Shrine Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6b"] = {
+	name = "Shrine Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -72,7 +79,8 @@ itemBases["Shrine Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 26, str = 17, int = 38, },
 }
-itemBases["Shrine Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6c"] = {
+	name = "Shrine Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -82,7 +90,8 @@ itemBases["Shrine Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 26, str = 17, int = 38, },
 }
-itemBases["Devouring Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre7"] = {
+	name = "Devouring Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -92,7 +101,8 @@ itemBases["Devouring Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 33, int = 60, },
 }
-itemBases["Clasped Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre8"] = {
+	name = "Clasped Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -102,7 +112,8 @@ itemBases["Clasped Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 36, int = 65, },
 }
-itemBases["Devotional Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre9"] = {
+	name = "Devotional Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -112,7 +123,8 @@ itemBases["Devotional Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 45, str = 26, int = 63, },
 }
-itemBases["Wrath Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre10"] = {
+	name = "Wrath Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -122,7 +134,8 @@ itemBases["Wrath Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 49, int = 87, },
 }
-itemBases["Aromatic Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre11"] = {
+	name = "Aromatic Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -132,7 +145,8 @@ itemBases["Aromatic Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 52, int = 92, },
 }
-itemBases["Pious Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12"] = {
+	name = "Pious Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -142,7 +156,8 @@ itemBases["Pious Sceptre"] = {
 	implicitModTypes = { },
 	req = { level = 58, int = 102, },
 }
-itemBases["Hallowed Sceptre"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre13"] = {
+	name = "Hallowed Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
@@ -151,70 +166,5 @@ itemBases["Hallowed Sceptre"] = {
 	implicit = "Grants Skill: Level (1-20) Skeletal Warrior Minion",
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
-}
-
-itemBases["Shrine Sceptre"] = {
-	type = "Sceptre",
-	quality = 20,
-	spirit = 100,
-	hidden = true,
-	socketLimit = 3,
-	tags = { default = true, fire_implicit_skill = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Purity of Fire",
-	implicitModTypes = { },
-	req = { level = 26, str = 17, int = 38, },
-}
-itemBases["Shrine Sceptre"] = {
-	type = "Sceptre",
-	quality = 20,
-	spirit = 100,
-	hidden = true,
-	socketLimit = 3,
-	tags = { cold_implicit_skill = true, default = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Purity of Ice",
-	implicitModTypes = { },
-	req = { level = 26, str = 17, int = 38, },
-}
-itemBases["Shrine Sceptre"] = {
-	type = "Sceptre",
-	quality = 20,
-	spirit = 100,
-	hidden = true,
-	socketLimit = 3,
-	tags = { default = true, lightning_implicit_skill = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Purity of Lightning",
-	implicitModTypes = { },
-	req = { level = 26, str = 17, int = 38, },
-}
-
-itemBases["Shrine Sceptre (Purity of Fire)"] = {
-	type = "Sceptre",
-	quality = 20,
-	spirit = 100,
-	socketLimit = 3,
-	tags = { default = true, fire_implicit_skill = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Purity of Fire",
-	implicitModTypes = { },
-	req = { level = 26, str = 17, int = 38, },
-}
-itemBases["Shrine Sceptre (Purity of Cold)"] = {
-	type = "Sceptre",
-	quality = 20,
-	spirit = 100,
-	socketLimit = 3,
-	tags = { cold_implicit_skill = true, default = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Purity of Ice",
-	implicitModTypes = { },
-	req = { level = 26, str = 17, int = 38, },
-}
-itemBases["Shrine Sceptre (Purity of Lighting)"] = {
-	type = "Sceptre",
-	quality = 20,
-	spirit = 100,
-	socketLimit = 3,
-	tags = { default = true, lightning_implicit_skill = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Purity of Lightning",
-	implicitModTypes = { },
-	req = { level = 26, str = 17, int = 38, },
 }
 			end

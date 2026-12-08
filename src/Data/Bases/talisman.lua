@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Changeling Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman1"] = {
+	name = "Changeling Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -11,7 +12,8 @@ itemBases["Changeling Talisman"] = {
 	weapon = { PhysicalMin = 9, PhysicalMax = 15, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { },
 }
-itemBases["Nettle Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman2"] = {
+	name = "Nettle Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -20,7 +22,8 @@ itemBases["Nettle Talisman"] = {
 	weapon = { PhysicalMin = 12, PhysicalMax = 20, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 5, str = 9, int = 8, },
 }
-itemBases["Cinderbark Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman3"] = {
+	name = "Cinderbark Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -30,7 +33,8 @@ itemBases["Cinderbark Talisman"] = {
 	weapon = { PhysicalMin = 12, PhysicalMax = 25, FireMin = 5, FireMax = 10, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 10, str = 15, int = 11, },
 }
-itemBases["Familial Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman4"] = {
+	name = "Familial Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -40,7 +44,8 @@ itemBases["Familial Talisman"] = {
 	weapon = { PhysicalMin = 20, PhysicalMax = 34, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 16, str = 21, int = 16, },
 }
-itemBases["Frenzied Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5"] = {
+	name = "Frenzied Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -49,7 +54,8 @@ itemBases["Frenzied Talisman"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 38, CritChanceBase = 8, AttackRateBase = 1.4, Range = 12, },
 	req = { level = 22, str = 28, int = 20, },
 }
-itemBases["Primal Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6"] = {
+	name = "Primal Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -59,7 +65,8 @@ itemBases["Primal Talisman"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 46, CritChanceBase = 9, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 28, str = 34, int = 25, },
 }
-itemBases["Rabid Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7"] = {
+	name = "Rabid Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -69,7 +76,8 @@ itemBases["Rabid Talisman"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 58, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 34, str = 40, int = 29, },
 }
-itemBases["Vicious Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8"] = {
+	name = "Vicious Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -78,7 +86,8 @@ itemBases["Vicious Talisman"] = {
 	weapon = { PhysicalMin = 43, PhysicalMax = 71, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 40, str = 47, int = 34, },
 }
-itemBases["Voltfang Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman9"] = {
+	name = "Voltfang Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -88,7 +97,8 @@ itemBases["Voltfang Talisman"] = {
 	weapon = { PhysicalMin = 16, PhysicalMax = 91, LightningMin = 6, LightningMax = 39, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 46, str = 53, int = 38, },
 }
-itemBases["Lumbering Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman10"] = {
+	name = "Lumbering Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -97,7 +107,8 @@ itemBases["Lumbering Talisman"] = {
 	weapon = { PhysicalMin = 71, PhysicalMax = 107, CritChanceBase = 5, AttackRateBase = 1.1, Range = 12, },
 	req = { level = 52, str = 60, int = 43, },
 }
-itemBases["Roaring Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman11"] = {
+	name = "Roaring Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -107,7 +118,8 @@ itemBases["Roaring Talisman"] = {
 	weapon = { PhysicalMin = 57, PhysicalMax = 96, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 58, str = 66, int = 47, },
 }
-itemBases["Wingbeat Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman12"] = {
+	name = "Wingbeat Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -116,7 +128,8 @@ itemBases["Wingbeat Talisman"] = {
 	weapon = { PhysicalMin = 45, PhysicalMax = 83, CritChanceBase = 7, AttackRateBase = 1.45, Range = 12, },
 	req = { level = 65, str = 74, int = 52, },
 }
-itemBases["Condemned Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman13"] = {
+	name = "Condemned Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -126,7 +139,8 @@ itemBases["Condemned Talisman"] = {
 	weapon = { PhysicalMin = 68, PhysicalMax = 113, CritChanceBase = 9, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 65, str = 74, int = 52, },
 }
-itemBases["Howling Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6Cruel"] = {
+	name = "Howling Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -136,7 +150,8 @@ itemBases["Howling Talisman"] = {
 	weapon = { PhysicalMin = 52, PhysicalMax = 78, CritChanceBase = 9, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 55, str = 63, int = 45, },
 }
-itemBases["Fury Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7Cruel"] = {
+	name = "Fury Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -146,7 +161,8 @@ itemBases["Fury Talisman"] = {
 	weapon = { PhysicalMin = 49, PhysicalMax = 91, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 59, str = 67, int = 48, },
 }
-itemBases["Cruel Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8Cruel"] = {
+	name = "Cruel Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -155,7 +171,8 @@ itemBases["Cruel Talisman"] = {
 	weapon = { PhysicalMin = 62, PhysicalMax = 103, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 63, str = 72, int = 51, },
 }
-itemBases["Runeforged Changeling Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium1"] = {
+	name = "Runeforged Changeling Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -164,7 +181,8 @@ itemBases["Runeforged Changeling Talisman"] = {
 	weapon = { PhysicalMin = 91, PhysicalMax = 151, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 38, str = 45, int = 32, },
 }
-itemBases["Runeforged Nettle Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium2a"] = {
+	name = "Runeforged Nettle Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -173,7 +191,8 @@ itemBases["Runeforged Nettle Talisman"] = {
 	weapon = { PhysicalMin = 51, PhysicalMax = 86, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 38, str = 45, int = 32, },
 }
-itemBases["Runemastered Nettle Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium2b"] = {
+	name = "Runemastered Nettle Talisman",
 	type = "Talisman",
 	quality = 20,
 	hidden = true,
@@ -183,7 +202,8 @@ itemBases["Runemastered Nettle Talisman"] = {
 	weapon = { PhysicalMin = 68, PhysicalMax = 114, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 55, str = 63, int = 45, },
 }
-itemBases["Runeforged Familial Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium4a"] = {
+	name = "Runeforged Familial Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -193,7 +213,8 @@ itemBases["Runeforged Familial Talisman"] = {
 	weapon = { PhysicalMin = 54, PhysicalMax = 91, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 38, str = 45, int = 32, },
 }
-itemBases["Runemastered Familial Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium4b"] = {
+	name = "Runemastered Familial Talisman",
 	type = "Talisman",
 	quality = 20,
 	hidden = true,
@@ -204,7 +225,8 @@ itemBases["Runemastered Familial Talisman"] = {
 	weapon = { PhysicalMin = 73, PhysicalMax = 122, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 55, str = 63, int = 45, },
 }
-itemBases["Runeforged Vicious Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium8"] = {
+	name = "Runeforged Vicious Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -213,7 +235,8 @@ itemBases["Runeforged Vicious Talisman"] = {
 	weapon = { PhysicalMin = 123, PhysicalMax = 205, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 65, str = 74, int = 52, },
 }
-itemBases["Spiny Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman2Endgame"] = {
+	name = "Spiny Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -222,7 +245,8 @@ itemBases["Spiny Talisman"] = {
 	weapon = { PhysicalMin = 60, PhysicalMax = 99, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 67, str = 86, int = 65, },
 }
-itemBases["Ashbark Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman3Endgame"] = {
+	name = "Ashbark Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -232,7 +256,8 @@ itemBases["Ashbark Talisman"] = {
 	weapon = { PhysicalMin = 50, PhysicalMax = 105, FireMin = 21, FireMax = 45, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 72, str = 94, int = 67, },
 }
-itemBases["Fang Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman4Endgame"] = {
+	name = "Fang Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -242,7 +267,8 @@ itemBases["Fang Talisman"] = {
 	weapon = { PhysicalMin = 70, PhysicalMax = 116, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 77, str = 89, int = 68, },
 }
-itemBases["Fungal Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5Endgame"] = {
+	name = "Fungal Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -251,7 +277,8 @@ itemBases["Fungal Talisman"] = {
 	weapon = { PhysicalMin = 59, PhysicalMax = 98, CritChanceBase = 8, AttackRateBase = 1.4, Range = 12, },
 	req = { level = 78, str = 96, int = 70, },
 }
-itemBases["Alpha Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6Endgame"] = {
+	name = "Alpha Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -261,7 +288,8 @@ itemBases["Alpha Talisman"] = {
 	weapon = { PhysicalMin = 63, PhysicalMax = 94, CritChanceBase = 9, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 75, str = 98, int = 72, },
 }
-itemBases["Maji Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7Endgame"] = {
+	name = "Maji Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -271,7 +299,8 @@ itemBases["Maji Talisman"] = {
 	weapon = { PhysicalMin = 61, PhysicalMax = 114, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 79, str = 100, int = 67, },
 }
-itemBases["Wildwood Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8Endgame"] = {
+	name = "Wildwood Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -280,7 +309,8 @@ itemBases["Wildwood Talisman"] = {
 	weapon = { PhysicalMin = 67, PhysicalMax = 112, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 70, str = 98, int = 72, },
 }
-itemBases["Thunder Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman9Endgame"] = {
+	name = "Thunder Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
@@ -290,7 +320,8 @@ itemBases["Thunder Talisman"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 130, LightningMin = 9, LightningMax = 56, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 77, str = 102, int = 72, },
 }
-itemBases["Jade Talisman"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman10Endgame"] = {
+	name = "Jade Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,

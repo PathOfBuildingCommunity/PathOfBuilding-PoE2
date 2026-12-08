@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Makeshift Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow1"] = {
+	name = "Makeshift Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -11,7 +12,8 @@ itemBases["Makeshift Crossbow"] = {
 	weapon = { PhysicalMin = 7, PhysicalMax = 12, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { },
 }
-itemBases["Tense Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow2"] = {
+	name = "Tense Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -21,7 +23,8 @@ itemBases["Tense Crossbow"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 15, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { str = 8, dex = 8, },
 }
-itemBases["Sturdy Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow3"] = {
+	name = "Sturdy Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -30,7 +33,8 @@ itemBases["Sturdy Crossbow"] = {
 	weapon = { PhysicalMin = 11, PhysicalMax = 26, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 10, str = 13, dex = 13, },
 }
-itemBases["Varnished Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow4"] = {
+	name = "Varnished Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -39,7 +43,8 @@ itemBases["Varnished Crossbow"] = {
 	weapon = { PhysicalMin = 12, PhysicalMax = 36, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 16, str = 19, dex = 19, },
 }
-itemBases["Dyad Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow5"] = {
+	name = "Dyad Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -49,7 +54,8 @@ itemBases["Dyad Crossbow"] = {
 	weapon = { PhysicalMin = 9, PhysicalMax = 37, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
 	req = { level = 20, str = 22, dex = 22, },
 }
-itemBases["Alloy Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow6"] = {
+	name = "Alloy Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -58,7 +64,8 @@ itemBases["Alloy Crossbow"] = {
 	weapon = { PhysicalMin = 12, PhysicalMax = 50, CritChanceBase = 5, AttackRateBase = 1.7, Range = 120, ReloadTimeBase = 0.7, },
 	req = { level = 26, str = 28, dex = 28, },
 }
-itemBases["Bombard Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow7"] = {
+	name = "Bombard Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -68,7 +75,8 @@ itemBases["Bombard Crossbow"] = {
 	weapon = { PhysicalMin = 14, PhysicalMax = 56, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 33, str = 34, dex = 34, },
 }
-itemBases["Construct Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8"] = {
+	name = "Construct Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -77,7 +85,8 @@ itemBases["Construct Crossbow"] = {
 	weapon = { PhysicalMin = 18, PhysicalMax = 72, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 38, str = 39, dex = 39, },
 }
-itemBases["Blackfire Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow9"] = {
+	name = "Blackfire Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -86,7 +95,8 @@ itemBases["Blackfire Crossbow"] = {
 	weapon = { PhysicalMin = 20, PhysicalMax = 80, CritChanceBase = 7, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 45, str = 45, dex = 45, },
 }
-itemBases["Piercing Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow10"] = {
+	name = "Piercing Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -96,7 +106,8 @@ itemBases["Piercing Crossbow"] = {
 	weapon = { PhysicalMin = 21, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 50, str = 49, dex = 49, },
 }
-itemBases["Cumbrous Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow11"] = {
+	name = "Cumbrous Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -106,7 +117,8 @@ itemBases["Cumbrous Crossbow"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.9, },
 	req = { level = 52, str = 51, dex = 51, },
 }
-itemBases["Dedalian Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow12"] = {
+	name = "Dedalian Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -115,7 +127,8 @@ itemBases["Dedalian Crossbow"] = {
 	weapon = { PhysicalMin = 25, PhysicalMax = 99, CritChanceBase = 7, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 56, str = 55, dex = 55, },
 }
-itemBases["Esoteric Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow13"] = {
+	name = "Esoteric Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -124,7 +137,8 @@ itemBases["Esoteric Crossbow"] = {
 	weapon = { PhysicalMin = 28, PhysicalMax = 113, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 65, str = 63, dex = 63, },
 }
-itemBases["Taut Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow2Cruel"] = {
+	name = "Taut Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -134,7 +148,8 @@ itemBases["Taut Crossbow"] = {
 	weapon = { PhysicalMin = 20, PhysicalMax = 79, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 45, str = 45, dex = 45, },
 }
-itemBases["Robust Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow3Cruel"] = {
+	name = "Robust Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -143,7 +158,8 @@ itemBases["Robust Crossbow"] = {
 	weapon = { PhysicalMin = 22, PhysicalMax = 89, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 48, str = 48, dex = 48, },
 }
-itemBases["Painted Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow4Cruel"] = {
+	name = "Painted Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -152,7 +168,8 @@ itemBases["Painted Crossbow"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 92, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 51, str = 50, dex = 50, },
 }
-itemBases["Twin Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow5Cruel"] = {
+	name = "Twin Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -162,7 +179,8 @@ itemBases["Twin Crossbow"] = {
 	weapon = { PhysicalMin = 20, PhysicalMax = 82, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
 	req = { level = 54, str = 53, dex = 53, },
 }
-itemBases["Cannonade Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow7Cruel"] = {
+	name = "Cannonade Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -172,7 +190,8 @@ itemBases["Cannonade Crossbow"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 90, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 59, str = 58, dex = 58, },
 }
-itemBases["Bleak Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8Cruel"] = {
+	name = "Bleak Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -181,7 +200,8 @@ itemBases["Bleak Crossbow"] = {
 	weapon = { PhysicalMin = 27, PhysicalMax = 109, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 62, str = 60, dex = 60, },
 }
-itemBases["Runeforged Makeshift Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium1"] = {
+	name = "Runeforged Makeshift Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -190,7 +210,8 @@ itemBases["Runeforged Makeshift Crossbow"] = {
 	weapon = { PhysicalMin = 41, PhysicalMax = 77, ColdMin = 33, ColdMax = 63, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 38, str = 39, dex = 39, },
 }
-itemBases["Runeforged Tense Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium2a"] = {
+	name = "Runeforged Tense Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -199,7 +220,8 @@ itemBases["Runeforged Tense Crossbow"] = {
 	weapon = { PhysicalMin = 44, PhysicalMax = 83, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 38, str = 39, dex = 39, },
 }
-itemBases["Runemastered Tense Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium2b"] = {
+	name = "Runemastered Tense Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	hidden = true,
@@ -209,7 +231,8 @@ itemBases["Runemastered Tense Crossbow"] = {
 	weapon = { PhysicalMin = 62, PhysicalMax = 115, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.6, },
 	req = { level = 55, str = 54, dex = 54, },
 }
-itemBases["Runeforged Sturdy Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium3"] = {
+	name = "Runeforged Sturdy Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -218,7 +241,8 @@ itemBases["Runeforged Sturdy Crossbow"] = {
 	weapon = { PhysicalMin = 4, PhysicalMax = 41, LightningMin = 26, LightningMax = 234, LightningMax = 67, CritChanceBase = 7, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 38, str = 39, dex = 39, },
 }
-itemBases["Runeforged Dyad Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium5a"] = {
+	name = "Runeforged Dyad Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -227,7 +251,8 @@ itemBases["Runeforged Dyad Crossbow"] = {
 	weapon = { PhysicalMin = 32, PhysicalMax = 127, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
 	req = { level = 40, str = 40, dex = 40, },
 }
-itemBases["Runemastered Dyad Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium5b"] = {
+	name = "Runemastered Dyad Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	hidden = true,
@@ -237,7 +262,8 @@ itemBases["Runemastered Dyad Crossbow"] = {
 	weapon = { PhysicalMin = 43, PhysicalMax = 171, CritChanceBase = 7, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 65, str = 63, dex = 63, },
 }
-itemBases["Runeforged Bombard Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium7"] = {
+	name = "Runeforged Bombard Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -246,7 +272,8 @@ itemBases["Runeforged Bombard Crossbow"] = {
 	weapon = { PhysicalMin = 21, PhysicalMax = 85, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 55, str = 54, dex = 54, },
 }
-itemBases["Stout Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow3Endgame"] = {
+	name = "Stout Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -255,7 +282,8 @@ itemBases["Stout Crossbow"] = {
 	weapon = { PhysicalMin = 30, PhysicalMax = 119, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 67, str = 74, dex = 74, },
 }
-itemBases["Engraved Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow4Endgame"] = {
+	name = "Engraved Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -264,7 +292,8 @@ itemBases["Engraved Crossbow"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 124, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 72, str = 82, dex = 82, },
 }
-itemBases["Flexed Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow2Endgame"] = {
+	name = "Flexed Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -274,7 +303,8 @@ itemBases["Flexed Crossbow"] = {
 	weapon = { PhysicalMin = 32, PhysicalMax = 127, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 77, str = 89, dex = 89, },
 }
-itemBases["Gemini Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow5Endgame"] = {
+	name = "Gemini Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -284,7 +314,8 @@ itemBases["Gemini Crossbow"] = {
 	weapon = { PhysicalMin = 28, PhysicalMax = 112, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
 	req = { level = 78, str = 89, dex = 89, },
 }
-itemBases["Siege Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow7Endgame"] = {
+	name = "Siege Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -294,7 +325,8 @@ itemBases["Siege Crossbow"] = {
 	weapon = { PhysicalMin = 29, PhysicalMax = 115, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 79, str = 89, dex = 89, },
 }
-itemBases["Desolate Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8Endgame"] = {
+	name = "Desolate Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -303,7 +335,8 @@ itemBases["Desolate Crossbow"] = {
 	weapon = { PhysicalMin = 33, PhysicalMax = 132, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 77, str = 89, dex = 89, },
 }
-itemBases["Elegant Crossbow"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow10Endgame"] = {
+	name = "Elegant Crossbow",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
@@ -313,7 +346,8 @@ itemBases["Elegant Crossbow"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 123, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 78, str = 89, dex = 89, },
 }
-itemBases["Trarthan Cannon"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow14Endgame"] = {
+	name = "Trarthan Cannon",
 	type = "Crossbow",
 	quality = 20,
 	socketLimit = 4,
