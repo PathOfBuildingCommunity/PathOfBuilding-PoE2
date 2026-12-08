@@ -1394,14 +1394,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			self.variantAlt5 = m_min(#self.variantList, self.variantAlt5 or #self.variantList)
 		end
 	end
-	for _, runeName in ipairs(self.runes) do
-		local runeData = data.itemMods.Runes[runeName]
-		if runeData then
-			for _, slotData in pairs(runeData) do
-				self.requirements.runeLevel = m_max(self.requirements.runeLevel, slotData.levelReq)
-			end
-		end
-	end
 	if self.baseCandidates then
 		local base = self:ResolveBaseCandidate(savedBaseId or self.baseTypeIds and self.baseTypeIds[self.selectedBase], self.requirements.level or importedLevelReq, reportedAttributeReq, reportedWeaponStats)
 		if base ~= self.base then
@@ -1751,6 +1743,14 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 		end
 	end
 
+	for _, runeName in ipairs(self.runes) do
+		local runeData = data.itemMods.Runes[runeName]
+		if runeData then
+			for _, slotData in pairs(runeData) do
+				self.requirements.runeLevel = m_max(self.requirements.runeLevel, slotData.levelReq)
+			end
+		end
+	end
 	if self.base then
 		local dbItem = self:GetUniqueDBItem()
 		if dbItem then
@@ -1839,7 +1839,7 @@ function ItemClass:SetBase(base)
 	self.affixes = (base.subType and data.itemMods[base.type .. base.subType])
 		or data.itemMods[base.type]
 		or data.itemMods.Item
-	self.corruptible = base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
+	self.corruptible = not self.sanctified and base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
 	self.requirements.str = base.req.str or 0
 	self.requirements.dex = base.req.dex or 0
 	self.requirements.int = base.req.int or 0
@@ -1872,7 +1872,7 @@ function ItemClass:ResolveBaseCandidate(savedBaseId, reportedLevel, reportedAttr
 			score += implicitKeys[implicitMatchKey(line)] and 1 or -1
 		end
 		if reportedLevel then
-			local baseLevel = m_max(base.req.level or 1, self.requirements.runeLevel)
+			local baseLevel = base.req.level or 1
 			if baseLevel == reportedLevel then
 				score += 1
 			elseif baseLevel > reportedLevel then

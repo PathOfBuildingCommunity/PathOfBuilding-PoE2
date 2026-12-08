@@ -519,8 +519,11 @@ describe("TestItemParse", function()
 			+14% to Cold and Lightning Resistances (implicit)
 			--------
 			+10 to maximum Life
+			--------
+			Sanctified
 		]])
 		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
+		assert.is_false(ring.corruptible)
 
 		local sceptre = new("Item"):Item([[
 			Item Class: Sceptres
