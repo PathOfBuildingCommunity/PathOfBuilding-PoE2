@@ -14,7 +14,7 @@ VERSION[0.24.0][2026/12/08]
 * Add items filter by loadout (xoxorwr)
 * Add Light Radius to weighted trade stats (ZenJediMind)
 * Fix item modifier classification on character import (czarandy)
-* Increase wait time for OAuth login and copy URL to clipboard (kylhuk)
+* Increase wait time for OAuth login and copy URL to clipboard (kylhuk, apYdr6uxv)
 * Update gem control to lazily sort by DPS (xoxorwr)
 * Implement scoring % breakdown to Trader result dropdown (Lawlzer)
 * Add Minion Rage configuration support (kylande01)
