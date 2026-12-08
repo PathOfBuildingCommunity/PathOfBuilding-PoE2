@@ -230,6 +230,11 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 		end
 	end
 
+	-- The player's payload keeps its own cooldown even when several entities use it.
+	-- UsedByProxy alone can also tag the skill that creates the entity.
+	local skillTypes = activeSkill.skillTypes
+	activeSkill.usesSharedCooldown = actor == env.player
+		and (skillTypes[SkillType.UsedByTotem] or skillTypes[SkillType.UsedByClone] or skillTypes[SkillType.Trapped])
 	return activeSkill
 end
 
