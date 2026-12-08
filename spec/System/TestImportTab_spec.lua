@@ -95,7 +95,7 @@ describe("ImportTab", function()
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
 	end)
 
-	it("imports the Runic Ward item property", function()
+	it("imports the Runic Ward item property and same-named bases", function()
 		build.importTab:ImportItem({
 			id = "runic-ward-test",
 			frameType = 0,
@@ -108,6 +108,18 @@ describe("ImportTab", function()
 
 		local item = build.itemsTab.items[build.itemsTab.slots["Helmet"].selItemId]
 		assert.is_truthy(item.raw:match("Runic Ward: 180"))
+
+		build.importTab:ImportItem({
+			id = "two-stone-ring-test",
+			frameType = 2,
+			name = "Doom Loop",
+			typeLine = "Two-Stone Ring",
+			inventoryId = "Ring",
+			ilvl = 60,
+			implicitMods = { "+14% to Cold and Lightning Resistances" },
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
 	end)
 end)
 

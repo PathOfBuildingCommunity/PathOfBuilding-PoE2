@@ -796,7 +796,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			local levelReq = line:match("^Requires:? Level (%d+)")
 			if levelReq then
 				self.requirements.level = tonumber(levelReq)
-				for value, attribute in line:gmatch("(%d+) (%a%a%a)") do
+				-- e.g. 115 (unmet) Dex
+				for value, attribute in line:gmatch("(%d+) ?%(?%a*%)? (%a%a%a)") do
 					reportedAttributeReq[attribute:lower()] = tonumber(value)
 				end
 				goto continue
@@ -1075,6 +1076,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				if not baseName then
 					baseName = line:gsub("^Superior ", "")
+				end
+				if not data.itemBasesByName[baseName] then
+					-- Older builds saved some same-named bases with a suffix, e.g. "Shrine Sceptre (Purity of Fire)"
+					baseName = baseName:gsub(" %(.+%)$", "")
 				end
 				local baseCandidates = data.itemBasesByName[baseName]
 				if baseCandidates then
@@ -2082,8 +2087,8 @@ function ItemClass:BuildRaw()
 			t_insert(rawLines, "Base Variant: " .. baseName)
 		end
 		for index = 1, #self.baseList do
-			local baseTypeId = self.baseTypeIds and self.baseTypeIds[index]
-			if baseTypeId and #data.itemBasesByName[data.itemBases[baseTypeId].name] > 1 then
+			local baseTypeId = self.baseTypeIds?.[index]
+			if #(data.itemBasesByName[data.itemBases[baseTypeId]?.name] or { }) > 1 then
 				t_insert(rawLines, "Base Type Id: " .. index .. "=" .. baseTypeId)
 			end
 		end

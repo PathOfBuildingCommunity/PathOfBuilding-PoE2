@@ -534,8 +534,18 @@ describe("TestItemParse", function()
 			Grants Skill: Level 10 Purity of Ice
 		]])
 		assert.are.equals("Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6b", sceptre.base.id)
+		-- Older builds saved these bases with a suffix
+		local oldSceptre = new("Item"):Item([[
+			Rarity: Rare
+			Foo Bar
+			Shrine Sceptre (Purity of Cold)
+			Implicits: 1
+			Grants Skill: Level 10 Purity of Ice
+		]])
+		assert.are.equals(sceptre.base, oldSceptre.base)
 
-		for level, id in pairs({ [45] = "FourBodyDexInt1Cruel", [51] = "FourBodyDexInt8" }) do
+		-- A level raised by mods leaves only the attributes to tell these apart
+		for _, id in ipairs({ "FourBodyDexInt1Cruel", "FourBodyDexInt8" }) do
 			local base = data.itemBases["Metadata/Items/Armours/BodyArmours/" .. id]
 			local garb = new("Item"):Item(([[
 				Item Class: Body Armours
@@ -543,15 +553,13 @@ describe("TestItemParse", function()
 				Grim Shell
 				Ascetic Garb
 				--------
-				Requires: Level %d, %d Dex, %d Int
+				Requires: Level 60 (unmet), %d (unmet) Dex, %d (augmented) Int
 				--------
 				Item Level: 60
 				--------
 				+80 to maximum Life
-			]]):format(level, base.req.dex, base.req.int))
+			]]):format(base.req.dex, base.req.int))
 			assert.are.equals(base, garb.base)
-			-- A higher requirement from mods can no longer tell the bases apart, so the Id is saved
-			garb.requirements.level = 60
 			garb:BuildAndParseRaw()
 			assert.matches("Base Type Id: " .. base.id, garb.raw, 1, true)
 			assert.are.equals(base, new("Item"):Item(garb.raw).base)

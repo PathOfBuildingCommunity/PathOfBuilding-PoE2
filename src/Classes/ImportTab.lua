@@ -1562,6 +1562,8 @@ function ImportTabClass:ImportItem(itemData, slotName)
 	end
 
 	-- Add and equip the new item
+	-- Leave same-named bases to be resolved from the imported implicits instead of saving the default
+	item.base = nil
 	item:BuildAndParseRaw()
 	--ConPrintf("%s", item.raw)
 	if item.base then
