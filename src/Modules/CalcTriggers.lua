@@ -965,7 +965,7 @@ local configTable = {
 	-- Choir of the Storm's Lightning Bolt (UniqueBreachLightningBoltPlayer) also replaces Voltaic Staff's LightningBoltPlayer.
 	-- Dusk Vigil's Ember Fusillade is UniqueDuskVigilTriggeredBlazingClusterPlayer, which isn't exported yet. Would trigger on Spell casts
 	-- Support gems
-	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer, allowTriggered = true },
+	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
 	-- Melee Strike Skills you use yourself
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
 	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },

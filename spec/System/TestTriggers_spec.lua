@@ -1021,30 +1021,13 @@ describe("TestTriggers", function()
 			assertNear(1 / ((hitsPerCooldown - 1 + 100 / cached.CritChance) * interval), output.SkillTriggerRate)
 		end)
 
-		it("can be triggered by a supported skill that is itself triggered", function()
+		it("Mana Flare is not triggered by a supported skill that is itself triggered", function()
 			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 			runCallback("OnFrame")
 			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nComet 20/0  1\nMana Flare 20/0  1")
 			runCallback("OnFrame")
-			selectSkill(2, 2)
-			local cometRate = build.calcsTab.mainOutput.SkillTriggerRate
-			assert.is_true(cometRate > 0)
 			selectSkill(2, 3)
-			assert.are.equals("Mana Flare's Trigger: Comet", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
-			-- Comet is used as often as Cast on Critical triggers it
-			assertNear(cometRate, build.calcsTab.mainOutput.EffectiveSourceRate)
-		end)
-
-		it("does not recurse when two triggers can trigger each other", function()
-			-- Elemental Storm can be triggered by Mana Flare's Critical Hits, and Mana Flare by the storm it supports
-			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
-			runCallback("OnFrame")
-			build.skillsTab:PasteSocketGroup("Elemental Storm 20/0  1\nMana Flare 20/0  1")
-			runCallback("OnFrame")
-			selectSkill(2, 1)
-			assert.are.equals("Elemental Storm's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
-			selectSkill(2, 2)
-			assert.is_not_nil(build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.are.equals("No Mana Flare Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 		end)
 
 		it("Critical Hit triggers never trigger from Spells that can't Critically Hit", function()
