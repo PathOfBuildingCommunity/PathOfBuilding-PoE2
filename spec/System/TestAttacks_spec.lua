@@ -7,6 +7,70 @@ describe("TestAttacks", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	describe("attack use time", function()
+		before_each(function()
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nOak Greathammer")
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			build.configTab.modList:NewMod("Speed", "BASE", 0.4, "Test", ModFlag.Attack)
+			build.configTab.modList:NewMod("Speed", "INC", 100, "Test", ModFlag.Attack)
+		end)
+
+		it("scales added time with global attack speed and only the weapon portion with local speed", function()
+			build.calcsTab:BuildOutput()
+			assert.are.near(0.7, build.calcsTab.mainOutput.Time, 0.00001)
+
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nOak Greathammer\n100% increased Attack Speed")
+			local fasterWeapon = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem()
+			build.itemsTab.slots["Weapon 1"]:SetSelItemId(fasterWeapon.id)
+			build.calcsTab:BuildOutput()
+			assert.are.near(0.45, build.calcsTab.mainOutput.Time, 0.00001)
+
+			build.configTab.modList:NewMod("Speed", "MORE", 50, "Test", ModFlag.Attack)
+			build.calcsTab:BuildOutput()
+			assert.are.near(0.3, build.calcsTab.mainOutput.Time, 0.00001)
+		end)
+
+		it("includes added time when the skill supplies its own base attack time", function()
+			-- Give the weapon and the skill different base rates.
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "attackSpeedMultiplier", value = 100 }, "Test")
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "castTimeOverridesAttackTime", value = true }, "Test")
+			build.calcsTab:BuildOutput()
+			local skill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.near((skill.activeEffect.grantedEffect.castTime + 0.4) / 2, build.calcsTab.mainOutput.Time, 0.00001)
+		end)
+
+		it("floors the use time after action speed only when the skill has a minimum", function()
+			build.configTab.modList:NewMod("ActionSpeed", "INC", 100, "Test")
+			build.calcsTab:BuildOutput()
+			local uncapped = build.calcsTab.mainOutput
+			assert.are.near(0.35, uncapped.Time, 0.00001)
+
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "minAttackTime", value = 0.5 }, "Test")
+			build.calcsTab:BuildOutput()
+			local capped = build.calcsTab.mainOutput
+			assert.are.equals(0.5, capped.Time)
+			assert.are.equals(2, capped.Speed)
+			assert.are.equals(2, capped.MainHand.CastRate)
+			assert.are.near(uncapped.TotalDPS * 0.35 / 0.5, capped.TotalDPS, 0.00001)
+
+			build.configTab.modList:NewMod("ActionSpeed", "INC", -100, "Test")
+			build.calcsTab:BuildOutput()
+			assert.are.near(0.7, build.calcsTab.mainOutput.Time, 0.00001)
+		end)
+
+		it("keeps a longer cooldown as the limit on sustained attack rate", function()
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "minAttackTime", value = 0.8 }, "Test")
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "cooldown", value = 1 }, "Test")
+			build.calcsTab:BuildOutput()
+			local output = build.calcsTab.mainOutput
+			assert.are.equals(1.25, output.MainHand.CastRate)
+			assert.is_true(output.Cooldown >= 1)
+			assert.are.near(output.Cooldown, output.Time, 0.00001)
+		end)
+	end)
+
 	it("creates an item and has the correct crit chance", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, data.unarmedWeaponData[0].CritChance * build.calcsTab.mainOutput.HitChance / 100)
 		build.itemsTab:CreateDisplayItemFromRaw([[
