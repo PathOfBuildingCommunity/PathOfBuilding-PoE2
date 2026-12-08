@@ -699,7 +699,6 @@ end
 ---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
 ---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
 ---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
----@field sourceRate (fun(env: Env, actor: Actor, sourceData: CachedSkillData): number, string[])? Triggering events per second when they aren't the source's uses or hits, with breakdown lines
 
 -- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
 ---@param skill ActiveSkill
@@ -754,10 +753,6 @@ local function defaultTriggerHandler(env, actor, config)
 	-- Once per use, not on each of its hits
 	if config.triggerOnUse then
 		trigRate = sourceData.Speed
-	end
-	local sourceRateBreakdown
-	if config.sourceRate then
-		trigRate, sourceRateBreakdown = config.sourceRate(env, actor, sourceData)
 	end
 
 	local icdr = calcLib.mod(skillModList, skillCfg, "CooldownRecovery")
@@ -832,15 +827,9 @@ local function defaultTriggerHandler(env, actor, config)
 	if breakdown then
 		breakdown.EffectiveSourceRate = {}
 		if config.assumingEveryHitKills then
-			t_insert(breakdown.EffectiveSourceRate, "Assuming every attack kills")
+			t_insert(breakdown.EffectiveSourceRate, config.triggerOnUse and "Assuming every use kills" or "Assuming every attack kills")
 		end
-		if sourceRateBreakdown then
-			for _, line in ipairs(sourceRateBreakdown) do
-				t_insert(breakdown.EffectiveSourceRate, line)
-			end
-		else
-			t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
-		end
+		t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
 		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", trigRate))
 	end
 
@@ -955,49 +944,6 @@ local function isProjectileAttack(skill)
 	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
 end
 
--- Adapted from PoB1's Doom Blast trigger sources. Curses end when they expire, when they are
--- replaced (e.g. Cursed Ground with limit), or when Hexblast detonates them
----@param env Env
----@param actor Actor
----@param sourceData CachedSkillData
-local function doomBlastRate(env, actor, sourceData)
-	local curseName = sourceData.ActiveSkill.activeEffect.grantedEffect.name
-	local curseOutput = sourceData.Env.player.output
-	local castRate = sourceData.Speed
-	local rate, lines = castRate, { s_format("%.2f ^8(%s cast rate)", castRate, curseName) }
-	local mode = env.configInput.doomBlastSource or "expiration"
-	local curseData = sourceData.ActiveSkill.skillData
-	if curseData.curseZone then
-		-- Each Cursed Ground area ends once, when it expires or when a new area over the limit replaces it
-		local areas = (1 + 2 * (curseData.spellCascadesPerSide or 0)) * (curseOutput.Repeats or 1)
-		rate = castRate * areas
-		t_insert(lines, s_format("x %d ^8(Cursed Ground areas per cast)", areas))
-	elseif mode == "expiration" then
-		local expirationRate = 1 / curseOutput.Duration
-		if expirationRate < castRate then
-			rate, lines = expirationRate, { s_format("1 / %.2f ^8(%s duration)", curseOutput.Duration, curseName) }
-		end
-	elseif mode == "replacement" then
-		-- Only other curses replace it, so it is cast once per rotation of curse limit + 1 curses
-		local rotation = (curseOutput.EnemyCurseLimit or 1) + 1
-		rate = castRate / rotation
-		t_insert(lines, s_format("/ %d ^8(rotating curse limit + 1 curses)", rotation))
-	elseif mode == "hexblast" then
-		local hexblast, hexblastData
-		for _, skill in ipairs(env.player.activeSkillList) do
-			if skill.activeEffect.grantedEffect.id == "HexblastPlayer" and isUseSource(env, skill) then
-				hexblast, hexblastData = findTriggerSkill(env, skill, hexblast, hexblastData, defaultComparer)
-			end
-		end
-		if hexblastData then
-			-- Unlike in PoE1, Hexblast can only detonate Curses that are at least half expired
-			local wait = m_max(1 / hexblastData.Speed, (curseOutput.CurseDelay or 0) + curseOutput.Duration / 2)
-			rate = 1 / (1 / castRate + wait)
-			lines = { s_format("1 / (%.2f + %.2f) ^8(%s cast time, then Hexblast once the curse is half expired)", 1 / castRate, wait, curseName) }
-		end
-	end
-	return rate, lines
-end
 local elementalExpressionAttributes = {
 	["Fiery Explosion"] = "Str",
 	["Icy Wave"] = "Int",
@@ -1036,8 +982,8 @@ local configTable = {
 	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
-	-- Impending Doom. Curses you cast yourself trigger it when they end
-	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
+	-- Impending Doom. Curses you cast yourself trigger it when the Cursed enemy is killed
+	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, assumingEveryHitKills = true },
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
 	["TriggeredDecayingHexPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	["TriggeredCorruptingCryPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },

@@ -2894,16 +2894,6 @@ return function(mod, flag, skill)
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
 },
-["curse_apply_as_curse_zone"] = {
-	skill("curseZone", true),
-},
-["support_spell_cascade_number_of_cascades_per_side"] = {
-	skill("spellCascadesPerSide", nil),
-},
-["trigger_vicious_hex_explosion_when_curse_ends"] = {
-	-- Cursed Ground supports add Limit. Their areas always trigger Doom Blast when they end, so the config doesn't apply
-	skill("doomBlastSourceSelectable", true, { type = "SkillType", skillType = SkillType.Limit, neg = true }),
-},
 ["triggered_vicious_hex_explosion"] = {
 	skill("triggeredWhenHexEnds", nil, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }),
 },
