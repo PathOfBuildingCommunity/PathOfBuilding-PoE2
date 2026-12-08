@@ -376,9 +376,21 @@ describe("TestTriggers", function()
 			end
 			local threshold = build.data.monsterAilmentThresholdTable[env.enemyLevel]
 			local hitsPerSecond = (cached.HitSpeed or cached.Speed) * sourceOutput.HitChance / 100
-			local energyPerHit = math.floor(3 * 20 * damage / threshold * 1.57 * 100 + 1e-9) / 100
+			local energyPerHit = math.floor(math.min(3 * 20 * damage / threshold, 20) * 1.57 * 100 + 1e-9) / 100
 			assertNear(energyPerHit * hitsPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
 			assertNear(hitsPerSecond / math.ceil(70 / energyPerHit), build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
+
+		it("caps base Energy per hit at Monster Power", function()
+			build.configTab.input.customMods = "100000% more Damage"
+			setupThundergodsWrath()
+			setConfig("monsterPower", 20)
+			local env = build.calcsTab.mainEnv
+			local cached = GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
+			local sourceOutput = cached.Env.player.output
+			assert.is_true(sourceOutput.MainHand.PhysicalStoredCombinedAvg > sourceOutput.EnemyAilmentThreshold)
+			local hitsPerSecond = (cached.HitSpeed or cached.Speed) * sourceOutput.HitChance / 100
+			assertNear(20 * 1.57 * hitsPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
 		it("ignores sources that are not melee attacks", function()
@@ -521,9 +533,18 @@ describe("TestTriggers", function()
 			setupCastOnElementalAilment("Fireball")
 			setConfig("monsterPower", 20)
 			local sourceOutput, hitRate = sourceData()
-			local energy = roundEnergy(20 * sourceOutput.IgniteUnmitigatedDamage / sourceOutput.EnemyAilmentThreshold)
+			local energy = roundEnergy(math.min(20 * sourceOutput.IgniteUnmitigatedDamage / sourceOutput.EnemyAilmentThreshold, 20))
 			assert.is_true(energy > 0)
 			assertNear(energy * hitRate * sourceOutput.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
+		end)
+
+		it("caps base Ignite Energy at Monster Power", function()
+			build.configTab.input.customMods = "100000% more Damage"
+			setupCastOnElementalAilment("Fireball")
+			setConfig("monsterPower", 20)
+			local sourceOutput, hitRate = sourceData()
+			assert.is_true(sourceOutput.IgniteUnmitigatedDamage > sourceOutput.EnemyAilmentThreshold)
+			assertNear(roundEnergy(20) * hitRate * sourceOutput.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
 
 		it("keeps Energy beyond maximum towards the next trigger", function()
