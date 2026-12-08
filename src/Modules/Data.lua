@@ -69,16 +69,33 @@ end
 local function makeSkillDataMod(dataKey, dataValue, ...)
 	return makeSkillMod("SkillData", "LIST", { key = dataKey, value = dataValue }, 0, 0, ...)
 end
+local removableChargeMultiplier = {
+	RemovablePowerCharge = true,
+	RemovableFrenzyCharge = true,
+	RemovableEnduranceCharge = true,
+	RemovableTotalCharges = true,
+}
 local function processMod(grantedEffect, mod, statName)
 	mod.source = grantedEffect.modSource
 	if type(mod.value) == "table" and mod.value.mod then
 		mod.value.mod.source = "Skill:"..grantedEffect.id
 	end
 
+	local isGlobal
 	for _, tag in ipairs(mod) do
 		if tag.type == "GlobalEffect" then
 			grantedEffect.hasGlobalEffect = true
+			isGlobal = true
 			break
+		end
+	end
+	-- Gate a skill's own consumption. A global buff such as Charged Staff
+	-- still reflects the charges spent by the skill that granted it.
+	if not isGlobal then
+		for _, tag in ipairs(mod) do
+			if removableChargeMultiplier[tag.var] and (tag.type == "Multiplier" or tag.type == "MultiplierThreshold") then
+				tag.zeroIfCondition = "CannotConsumeCharges"
+			end
 		end
 	end
 

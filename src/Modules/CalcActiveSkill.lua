@@ -698,7 +698,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		skillGrantedEffect = activeGrantedEffect,
 		skillPart = activeSkill.skillPart,
 		skillTypes = activeSkill.skillTypes,
-		skillCond = { },
+		skillCond = { CannotConsumeCharges = skillTypes[SkillType.CannotConsumeCharges] },
 		skillDist = env.mode_effective and effectiveRange,
 		slotName = activeSkill.slotName,
 	}
