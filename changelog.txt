@@ -1,3 +1,90 @@
+VERSION[0.24.0][2026/12/08]
+
+--- New to Path of Building ---
+* Name the weapon set that has points available (lucaskarsten)
+* Add Path of Exile 2 BuildPlanner (.build) export (vaisest)
+* Improve "Buy Similar" matching (vaisest)
+* Use Currency Exchange API instead of poe.ninja in trader (vaisest)
+* Improve stat search with pseudo stats and word order ignore (vaisest)
+* Add NOT filters to trader (vaisest)
+* Add support for increased mod magnitude mods and Unborn Lich (vaisest)
+* Add support for Grip of Kulemak's Abyssal Wasting (vaisest)
+* Add sorting for modifier dropdowns in crafting UI (vaisest)
+* Allow recursive build list search with class filtering (xoxorwr)
+* Add items filter by loadout (xoxorwr)
+* Add Light Radius to weighted trade stats (ZenJediMind)
+* Fix item modifier classification on character import (czarandy)
+* Increase wait time for OAuth login and copy URL to clipboard (kylhuk, apYdr6uxv)
+* Update gem control to lazily sort by DPS (xoxorwr)
+* Implement scoring % breakdown to Trader result dropdown (Lawlzer)
+* Add Minion Rage configuration support (kylande01)
+* Add support for Runic ward (Blitz54)
+* Add support for Idolatry and change how Bonded lines are parsed (LocalIdentity)
+* Add Martial Artist Rune slots (vaisest)
+* Added support for Decree of Loyalty mods (ntcarlson)
+* Add individual skill weapon set handling (LocalIdentity)
+* Parse desecrated flag from imported items (vaisest)
+* Add support for Onslaught on Kill essence (vaisest)
+* Add Rune influenced mods to crafter (vaisest)
+* Add support for Geofri's Sanctuary and Sunken Vessel (vaisest)
+* Add catalyst box for jewels (vaisest)
+* Add gem quality breakdown and break down quality in tooltips (vaisest)
+* Add Runeforged and Runemastered variants for Unique items (vaisest)
+* Add support for various additional rune mods (vaisest)
+* Add support for Baryanic Leylines (Disciple of Varashta) (awlego)
+
+--- Fixed Crashes ---
+* Fix crash when using Adonia's Ego (juddisjudd)
+
+--- User Interface ---
+* Allow calc panes to become overlay windows (xoxorwr)
+* Add breakdowns to the build sidebar on mouseover (vaisest)
+* Add comparisons to config tab tooltips (vaisest)
+* Refactor custom modifiers block into toggleable blocks (vaisest)
+* Fix trader row hiding logic (vaisest)
+* Allow toggling individual item mods just by clicking on them (xoxorwr)
+* Show augmented Armour/Evasion/Ward/Energy Shield in blue on item tooltip (Blitz54)
+* Clarify stat-difference shortcut context (mcagnion)
+* Change "Mirrored" text colour to blue (Blitz54)
+* Allow config tab sections to be collapsed and expanded (vaisest)
+
+--- Fixed Calculations ---
+* Fix Shield block chance calcs (Blitz54)
+* Fix precision of Critical Strike Chance value (LocalIdentity)
+* Fix Mana cost efficiency rounding (LocalIdentity)
+* Fix skill Area of Effect rounding and minion skill AoE values (LocalIdentity)
+* Fix "x to Total Mana Cost" mods not working correctly with Life / ES cost conversion (LocalIdentity)
+* Fix rounding of scaled damage conversion percentages (LocalIdentity)
+* Fix calculation of Rakiatas Flow and sources of "ignore non-negative elemental resistances" (emptywalls)
+* Fix Ancestrally Boosted Strikes incorrectly having a base More Damage Multiplier (Peechey)
+* Fix radius jewel functions accumulating across mod list rebuilds (Rhaki)
+* Fix infinite DPS when using Doedre's Undoing (vaisest)
+* Fix gem level behaviour of support granted skills (vaisest)
+* Apply passive block to blockable spell hits (kylande01)
+
+--- Fixed Behaviours ---
+* Don't count support gems when deciding if a gem group is provided (lucaskarsten)
+* Fix Exposure mod on Whisper Ice not working (lucaskarsten)
+* Fix being unable to set Enemy Resistance to 0 in config tab (cupkax)
+* Fix mirrored items missing "Mirrored" text when using API character import (AdamZ-8113)
+* Fix allocated nodes appearing in unallocated power report list (mcagnion)
+* Fix reimport of skills showing old gem data (vaisest)
+* Fix various issues with advanced copy/paste (LocalIdentity)
+* Fix crash when adding +1 Suffix Rune (sengokudaikon)
+* Fix 2H weapons not removing off-hand items in comparisons (vaisest)
+* Fix Bringer of Rain not importing off hand Shield (LocalIdentity)
+* Fix Turning of the Seasons not applying Exposure (Visp1024)
+* Fix being able to path through sockets with weapon set active (vaisest)
+
+--- Accuracy Improvements ---
+* Parse "+#% to Maximum Quality" (lucaskarsten)
+* Fix several incorrect values on uniques (vaisest)
+* Fix "Buy similar" not working with Megalomaniac (vaisest)
+* Fix Drillneck per-pierce mods not being parsed (rajtik76)
+
+--- Fixed Bugs ---
+* Fix crash and stuck rate limit when the PoE login can't be refreshed (zediir)
+
 VERSION[0.23.1][2026/07/28]
 
 --- Fixed Crashes ---
