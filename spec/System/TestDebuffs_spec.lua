@@ -68,4 +68,36 @@ describe("TestAilments", function()
 		local temporalChainsSlowedDmg = build.calcsTab.mainOutput.TotalDPS
 		assert.True(temporalChainsSlowedDmg > nonSlowedDmg, "damage should be higher with Temporal Chains curse")
 	end)
+
+	it("adds Critical Weakness after percentage crit scaling and caps the stack count", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.itemsTab:AddItem(new("Item"):Item([[
+Rarity: NORMAL
+Omen Sceptre
+Implicits: 1
+Grants Skill: Level 15 Malice
+]]))
+		build.configTab.input.customMods = "200% increased Critical Hit Chance"
+
+		local function critChance(enabled, stacks)
+			build.configTab.input.conditionEnemyCriticalWeakness = enabled
+			build.configTab.input.enemyCriticalWeaknessStacks = stacks
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.CritChance
+		end
+
+		local baseline = critChance(false, 10)
+		assert.is_true(build.calcsTab.mainEnv.player.modDB:Flag(nil, "ApplyCriticalWeakness"))
+		assert.are.equal(21, baseline)
+		assert.are.equal(baseline, critChance(true, 0))
+		assert.are.equal(baseline + 1, critChance(true, 1))
+		assert.are.equal(baseline + 10, critChance(true, 10))
+		assert.are.equal(baseline + 10, critChance(true, 20))
+		assert.are.equal(baseline + 10, critChance(true, nil))
+
+		build.configTab.input.customMods = "1300% increased Critical Hit Chance"
+		assert.are.equal(98, critChance(false, 10))
+		assert.are.equal(100, critChance(true, 10))
+	end)
 end)
