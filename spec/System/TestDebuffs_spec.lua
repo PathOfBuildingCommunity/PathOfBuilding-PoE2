@@ -69,6 +69,51 @@ describe("TestAilments", function()
 		assert.True(temporalChainsSlowedDmg > nonSlowedDmg, "damage should be higher with Temporal Chains curse")
 	end)
 
+	it("increases damage over time against Withered enemies without scaling hits", function()
+		build.skillsTab:PasteSocketGroup("Flame Wall 15/0  1")
+		build.skillsTab:PasteSocketGroup("Essence Drain 15/0  1")
+		build.skillsTab:PasteSocketGroup("Withering Presence 15/0  1")
+
+		local function outputAtStacks(group, stacks)
+			build.mainSocketGroup = group
+			build.configTab.input.multiplierWitheredStackCount = stacks
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local baseFireDot = outputAtStacks(1, 0).TotalDot
+		local baseChaosHit = outputAtStacks(2, 0).AverageHit
+		assert.is_true(baseFireDot > 0 and baseChaosHit > 0)
+		assert.near(baseFireDot * 1.05, outputAtStacks(1, 1).TotalDot, 0.0001)
+		assert.near(baseFireDot * 1.5, outputAtStacks(1, 10).TotalDot, 0.0001)
+		assert.near(baseFireDot * 1.5, outputAtStacks(1, 15).TotalDot, 0.0001)
+		assert.are.equal(10, build.calcsTab.mainEnv.enemy.modDB:GetMultiplier("WitheredStack"))
+		assert.are.equal(baseChaosHit, outputAtStacks(2, 10).AverageHit)
+	end)
+
+	it("increases the Withered player's damage taken over time without scaling hits", function()
+		build.configTab.input.enemyChaosDamage = 100
+
+		local function outputAtStacks(stacks)
+			build.configTab.input.multiplierWitheredStackCountSelf = stacks
+			build.configTab:BuildModList()
+			local profane = data.mapMods.AffixData.Profane
+			profane.apply(2, 0, 1, profane.values, build.configTab.modList, build.configTab.enemyModList)
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local baseline = outputAtStacks(0)
+		local baseFireDot, baseChaosHit = baseline.FireTakenDotMult, baseline.ChaosTakenHit
+		assert.is_true(baseFireDot > 0 and baseChaosHit > 0)
+		assert.are.equal(baseFireDot, outputAtStacks(-1).FireTakenDotMult)
+		assert.near(baseFireDot * 1.05, outputAtStacks(1).FireTakenDotMult, 0.0001)
+		local capped = outputAtStacks(15)
+		assert.near(baseFireDot * 1.5, capped.FireTakenDotMult, 0.0001)
+		assert.are.equal(baseChaosHit, capped.ChaosTakenHit)
+	end)
+
 	it("adds Critical Weakness after percentage crit scaling and caps the stack count", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		build.itemsTab:AddItem(new("Item"):Item([[

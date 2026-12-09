@@ -1026,11 +1026,11 @@ describe("TetsItemMods", function()
 			build.configTab.input.multiplierWitheredStackCount = 10
 
 			local env = setMods(wither)
-			assert.are.equals(0, env.enemyDB:Sum("INC", nil, "ChaosDamageTaken"))
+			assert.are.equals(0, env.enemyDB:Sum("INC", nil, "DamageTakenOverTime"))
 
 			env = setMods(implicit .. wither)
 			assert.is_true(env.player.mainSkill.skillModList:Flag(nil, "Condition:CanWither") == true)
-			assert.are.equals(50, env.enemyDB:Sum("INC", nil, "ChaosDamageTaken"))
+			assert.are.equals(50, env.enemyDB:Sum("INC", nil, "DamageTakenOverTime"))
 		end)
 
 		it("prevents the wasted enemy from inflicting elemental ailments", function()
