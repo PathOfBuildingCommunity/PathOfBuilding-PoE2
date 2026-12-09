@@ -2661,8 +2661,7 @@ skills["SupportInnervatePlayer"] = {
 					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Innervate" }),
 				},
 				["support_innervate_buff_base_duration_ms"] = {
-					mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff" }),
-					div = 1000,
+					-- Display Only
 				},
 			},
 			baseFlags = {
