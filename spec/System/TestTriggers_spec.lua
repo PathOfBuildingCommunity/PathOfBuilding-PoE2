@@ -526,7 +526,7 @@ describe("TestTriggers", function()
 			local sourceOutput, hitRate = sourceData()
 			local shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
 			assertNear(roundEnergy(20) * shocksPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
-			assertNear(shocksPerSecond * roundEnergy(20) / 300, build.calcsTab.mainOutput.SkillTriggerRate)
+			assertNear(shocksPerSecond / math.ceil(300 / roundEnergy(20) - 1e-9), build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
 		it("scales Ignite Energy by the Ignite's unmitigated damage share of the Ailment Threshold", function()
@@ -546,10 +546,19 @@ describe("TestTriggers", function()
 			assert.is_true(sourceOutput.IgniteUnmitigatedDamage > sourceOutput.EnemyAilmentThreshold)
 			assertNear(roundEnergy(20) * hitRate * sourceOutput.IgniteChancePerHit / 100, build.calcsTab.mainOutput.EnergyPerSecond)
 		end)
-
-		it("keeps Energy beyond maximum towards the next trigger", function()
-			setupCastOnElementalAilment("Fireball")
-			assertNear(build.calcsTab.mainOutput.EnergyPerSecond / 300, build.calcsTab.mainOutput.SkillTriggerRate)
+		it("discards excess Energy after triggering", function()
+			setupCastOnElementalAilment("Spark")
+			setConfig("monsterPower", 45)
+			local sourceOutput, hitRate = sourceData()
+			local shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
+			local energy = roundEnergy(45)
+			assert.is_true(energy < 300 and 300 % energy > 0)
+			assertNear(shocksPerSecond / math.ceil(300 / energy - 1e-9), build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("monsterPower", 200)
+			sourceOutput, hitRate = sourceData()
+			shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
+			assert.is_true(roundEnergy(200) > 300)
+			assertNear(shocksPerSecond, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
 		it("ignores enemy resistance for Ignite Energy", function()
@@ -713,11 +722,12 @@ describe("TestTriggers", function()
 			runCallback("OnFrame")
 			build.skillsTab:PasteSocketGroup("Cast on Elemental Ailment 20/0  1\nComet 20/0  1")
 			runCallback("OnFrame")
-			build.configTab.input.customMods = "Invocated Spells have 40% chance to consume half as much Energy"
 			setConfig("monsterPower", 20)
 			selectSkill(2, 2)
-			local output = build.calcsTab.mainOutput
-			assertNear(output.EnergyPerSecond / 300, output.SkillTriggerRate)
+			local triggerRate = build.calcsTab.mainOutput.SkillTriggerRate
+			assert.is_true(triggerRate > 0)
+			setConfig("customMods", "Invocated Spells have 40% chance to consume half as much Energy")
+			assertNear(triggerRate, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 	end)
 

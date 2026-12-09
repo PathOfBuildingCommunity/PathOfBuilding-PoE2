@@ -384,7 +384,7 @@ local metaGemConfigs = {
 	["SupportMetaCastOnCritPlayer"] = { eventName = "Critical Hit", energyStat = "energyPerPowerOnCrit", onCrit = true },
 	["SupportMetaCastFireSpellOnHitPlayer"] = { eventName = "melee Hit", energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
 	["SupportMetaCastLightningSpellOnHitPlayer"] = { eventName = "melee Hit", energyStat = "energyPerPowerOnMeleeHit", sourceCond = isMeleeAttack },
-	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", sourceEnergy = calcAilmentEnergy, keepExcessEnergy = true, allowFakeHit = true },
+	["SupportMetaCastOnElementalAilmentPlayer"] = { eventName = "Elemental Ailment", sourceEnergy = calcAilmentEnergy, allowFakeHit = true },
 	["SupportElementalInvocationPlayer"] = { eventName = "Elemental Ailment", sourceEnergy = calcAilmentEnergy, allowFakeHit = true },
 	["SupportMetaCastOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
 	["SupportMetaCastCurseOnBlockPlayer"] = { eventName = "Block", energy = blockEnergy },
