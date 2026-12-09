@@ -2511,6 +2511,17 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 end
 
 function buildMode:InsertItemWarnings()
+	local enabledCharms = 0
+	for _, slot in ipairs(self.itemsTab.orderedSlots) do
+		local item = slot.active and self.itemsTab.items[slot.selItemId]
+		if item and item.type == "Charm" then
+			enabledCharms = enabledCharms + 1
+		end
+	end
+	local charmLimit = self.calcsTab.mainOutput.CharmLimit
+	if enabledCharms > charmLimit then
+		InsertIfNew(self.controls.warnings.lines, s_format("Enabled charms exceed available charm slots (%d enabled, %d available).", enabledCharms, charmLimit))
+	end
 	if self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning) do
 			InsertIfNew(self.controls.warnings.lines, "You are exceeding jewel limit with the jewel "..warning)

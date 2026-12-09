@@ -1778,12 +1778,13 @@ function calcs.perform(env, skipEHP)
 
 	local effectInc = modDB:Sum("INC", {actor = "player"}, "CharmEffect")
 	local effectIncMagic = modDB:Sum("INC", {actor = "player"}, "MagicCharmEffect")
-	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 3)
+	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6)
+
+	output.CharmLimit = charmLimit
 
 	-- charm breakdown
 	if breakdown then
 		output.CharmEffect = effectInc
-		output.CharmLimit = charmLimit
 	end
 
 
