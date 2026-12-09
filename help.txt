@@ -254,5 +254,5 @@ Use for both Weapon Sets:
 Re-Allocate All:
     Re-allocates existing basic attribute travel nodes for the selected weapon set (or both shared and
     weapon-set nodes when weapon-set attribute passives are present). Existing node assignments are preserved
-    where possible (preferring to keep shared nodes unchanged) to minimize in-game respecs, and a summary
+    where possible (preferring to keep shared nodes unchanged) to minimize in-game re-specs, and a summary
     popup shows total attribute changes, per-attribute respec counts, and an Undo button.

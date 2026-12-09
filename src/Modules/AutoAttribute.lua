@@ -353,7 +353,7 @@ end
 ---@param env table calculation environment containing `player.modDB` and `itemModDB`
 ---@param ignoreConfig table | boolean | nil autoAttributeSet config (`ignoreEquipmentMods`/`ignoreJewelMods`), or legacy boolean to ignore all item mods
 ---@param attrOffset table | nil optional table `{str/dex/int = { base = number, inc = number, more = number } }`. Used to manually offset certain stats, e.g. when re-allocating entire tree. Ignored if `nil`
----@return table playerAttr table with subtable for each attribute: `{str/dex/int = {base = number, inc = number, more = number, itemBase = number, itemInc = number, itemMore = number, mult = number, total = number} }`
+---@return table playerAttr table with sub-table for each attribute: `{str/dex/int = {base = number, inc = number, more = number, itemBase = number, itemInc = number, itemMore = number, mult = number, total = number} }`
 function M.InitAutoAttributePlayerCache(env, ignoreConfig, attrOffset)
 	local playerModDB = env and env.player and env.player.modDB
 	local ignoreEquipmentMods, ignoreJewelMods
@@ -548,7 +548,7 @@ end
 ---@param includeShared boolean whether generic (`allocMode == 0`) attribute nodes should also be included
 ---@return table attrNodes sorted array of nodes
 ---@return table attrModOffsets `{ str = { base = ... }, dex = { base = ... }, int = { base = ... } }`
-function M.GetReallocatableNodes(spec, targetWeaponSet, includeShared)
+function M.GetEligibleAttributeNodes(spec, targetWeaponSet, includeShared)
 	local defaultAttrValue = data.misc.DefaultAttrNodeValue
 	local allNodes = spec.allocNodes
 	local attrModOffsets = {
@@ -644,7 +644,7 @@ function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, en
 	}
 	local hasWeaponSetNodes = M.HasWeaponSetAttributeNodes(spec, targetWeaponSet)
 	local weights = M.GetEffectiveWeights(autoAttributeSet, env)
-	local attrNodes, attrModOffsets = M.GetReallocatableNodes(spec, targetWeaponSet, includeShared)
+	local attrNodes, attrModOffsets = M.GetEligibleAttributeNodes(spec, targetWeaponSet, includeShared)
 
 	-- Initialise "corrected" playerAttrCache, i.e. player stats, but with attributes from base attribute passives subtracted
 	local playerAttrCache = M.InitAutoAttributePlayerCache(env, autoAttributeSet, attrModOffsets)
@@ -838,7 +838,7 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 	y = y + 12
 
 	-- Section 2+: Individual node change tables
-	addLabel(colX.attr, y, 16, "^7Indiv. Node Changes ^8(for in-game respec)")
+	addLabel(colX.attr, y, 16, "^7Individual Node Changes ^8(for in-game respec)")
 	y = y + 22
 
 	local scopeTables = { }
