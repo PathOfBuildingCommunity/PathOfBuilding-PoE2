@@ -756,6 +756,18 @@ local configSettings = {
 	{ var = "windDancerStacks", type = "countAllowZero", label = "# of Wind Dancer Stacks:", ifSkill = "Wind Dancer", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:WindDancerStacks", "BASE", val, "Config")
 	end },
+	{ var = "arcticArmourStages", type = "countAllowZero", label = "# of Arctic Armour Stages:", ifSkill = "Arctic Armour", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ArcticArmourStages", "BASE", val, "Config")
+		if val > 0 then
+			modList:NewMod("Condition:ArcticArmourHasStages", "FLAG", true, "Config")
+		end
+	end },
+	{ var = "conditionEmergencyReloadEmpowered", type = "check", label = "Are your bolts Empowered by Emergency Reload?", ifSkill = "Emergency Reload", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EmergencyReloadEmpowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionTriskelionCascadeEmpowered", type = "check", label = "Is your spell Empowered by Triskelion Cascade?", ifSkill = "Triskelion Cascade", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:TriskelionCascadeEmpowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionEmpowered", type = "check", label = "Is the skill Empowered?", ifCond = "Empowered", tooltip = "Skills can be temporarily Empowered by certain buff skills.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Empowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },

@@ -7435,6 +7435,11 @@ skills["FireballPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "fireball",
+			statMap = {
+				["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"] = {
+					mod("EightAdditionalProjectilesChance", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				projectile = true,
@@ -23341,6 +23346,8 @@ skills["WitheringPresencePlayer"] = {
 			statMap = {
 				["skill_withering_presence_frequency_ms"] = {
 					flag("Condition:CanWither"),
+					mod("WitherInterval", "BASE", nil),
+					div = 1000,
 				},
 			},
 			baseFlags = {

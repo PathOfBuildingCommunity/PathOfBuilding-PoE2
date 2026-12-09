@@ -144,6 +144,297 @@ describe("TestSkills", function()
 		assert.are.equals(20, stats["alchemists_boon_cast_speed_granted_+%_during_mana_flask"])
 	end)
 
+	it("applies alternate quality only to the gas explosion", function()
+		for _, id in ipairs({ "GasArrowPlayer", "ToxicGrenadePlayer" }) do
+			local effect = { grantedEffect = data.skills[id], level = 20, quality = 20 }
+			for index, statSet in ipairs(effect.grantedEffect.statSets) do
+				local mods = new("ModList")
+				build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, mods, effect, statSet)
+				assert.are.near(index == 3 and 1.2 or 1, mods:More(nil, "FireDamage"), 0.0001)
+			end
+		end
+	end)
+
+	it("separates Magma Barrier increased block from maximum block", function()
+		local effect = { grantedEffect = data.skills["MagmaBarrierPlayer"], level = 20, quality = 20 }
+		local statSet = effect.grantedEffect.statSets[1]
+		for _, enabled in ipairs({ false, true }) do
+			local mods = new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = enabled }, mods, effect, statSet)
+			assert.are.equals(30, mods:Sum("INC", nil, "BlockChance"))
+			assert.are.equals(enabled and 5 or 0, mods:Sum("BASE", nil, "BlockChanceMax"))
+		end
+	end)
+
+	it("includes Fireball's nova chance in average projectile count", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/20  1")
+		runCallback("OnFrame")
+		local before = build.calcsTab.mainOutput.ProjectileCount
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.equals(10, build.calcsTab.mainOutput.EightAdditionalProjectiles)
+		assert.are.near(before + 0.8, build.calcsTab.mainOutput.ProjectileCount, 0.0001)
+	end)
+
+	it("applies Emergency Reload damage only to fired bolts", function()
+		local crossbow = new("Item"):Item("New Item\nMakeshift Crossbow")
+		build.itemsTab:AddItem(crossbow, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(crossbow.id)
+		build.skillsTab:PasteSocketGroup("Rapid Shot 20/20  1")
+		build.skillsTab:PasteSocketGroup("Gas Grenade 20/20  1")
+		build.skillsTab:PasteSocketGroup("Emergency Reload 20/20  1")
+
+		local function reloadDamageFor(skillId)
+			local env = build.calcsTab.calcsEnv
+			for _, skill in ipairs(env.player.activeSkillList) do
+				if skill.activeEffect.grantedEffect.id == skillId then
+					for _, entry in ipairs(skill.skillModList:Tabulate("MORE", skill.skillCfg, "Damage")) do
+						if entry.mod.source == "Skill:EmergencyReloadPlayer" then
+							return entry.value
+						end
+					end
+					return 0
+				end
+			end
+		end
+
+		runCallback("OnFrame")
+		assert.are.equals(0, reloadDamageFor("RapidShotPlayer"))
+		build.configTab.input.conditionEmergencyReloadEmpowered = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(31, reloadDamageFor("RapidShotPlayer"))
+
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(41, reloadDamageFor("RapidShotPlayer"))
+		assert.are.equals(0, reloadDamageFor("RapidShotAmmoPlayer"))
+		assert.are.equals(0, reloadDamageFor("ToxicGrenadePlayer"))
+	end)
+
+	it("grants Frost Darts alternate quality forks without support", function()
+		build.skillsTab:PasteSocketGroup("Frost Darts 20/20  1")
+		runCallback("OnFrame")
+		assert.are.equals("0", build.calcsTab.mainOutput.ForkCountString)
+
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		local group = build.skillsTab.socketGroupList[1]
+		for _, case in ipairs({ { 0, 0 }, { 5, 0 }, { 10, 1 }, { 20, 2 } }) do
+			group.gemList[1].quality = case[1]
+			build.skillsTab:ProcessSocketGroup(group)
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equals(case[2], build.calcsTab.mainOutput.ForkCountMax or 0)
+		end
+
+		local effect = { grantedEffect = data.skills["FrostDartsPlayer"], level = 20, quality = 20 }
+		for index, statSet in ipairs(effect.grantedEffect.statSets) do
+			local mods = new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, mods, effect, statSet)
+			assert.are.equals(index == 1 and 2 or 0, mods:Sum("BASE", nil, "BaseForkCount"))
+		end
+
+		build.configTab.input.customMods = "Projectiles cannot Pierce, Fork or Chain"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals("Cannot fork", build.calcsTab.mainOutput.ForkCountString)
+	end)
+
+	it("applies Withering Presence alternate quality to its application interval", function()
+		local effect = { grantedEffect = data.skills["WitheringPresencePlayer"], level = 20, quality = 20 }
+		local statSet = effect.grantedEffect.statSets[1]
+		for _, enabled in ipairs({ false, true }) do
+			local mods = new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = enabled }, mods, effect, statSet)
+			assert.True(mods:Flag(nil, "Condition:CanWither"))
+			assert.are.near(enabled and 0.92 or 1.42, mods:Sum("BASE", nil, "WitherInterval"), 0.0001)
+		end
+	end)
+
+	it("applies alternate quality and Overabundance to Frost Bomb's active limit", function()
+		build.skillsTab:PasteSocketGroup("Frost Bomb 20/20  1\nOverabundance I 1/0  1")
+		runCallback("OnFrame")
+		assert.are.equals(2, build.calcsTab.mainOutput.ActiveSkillLimit)
+		assert.are.equals(1, build.calcsTab.mainOutput.StoredUses)
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(5, build.calcsTab.mainOutput.ActiveSkillLimit)
+		assert.are.equals(1, build.calcsTab.mainOutput.StoredUses)
+	end)
+
+	it("keeps genuine cooldown uses on Frost Bomb with Overabundance", function()
+		build.skillsTab:PasteSocketGroup("Frost Bomb 20/20  1\nOverabundance II 1/0  1\nUhtred's Constellation 1/0  1")
+		runCallback("OnFrame")
+		assert.are.equals(2, build.calcsTab.mainOutput.ActiveSkillLimit)
+		assert.are.equals(3, build.calcsTab.mainOutput.StoredUses)
+	end)
+
+	it("makes Elemental Weakness activate faster with alternate quality", function()
+		build.skillsTab:PasteSocketGroup("Elemental Weakness 20/20  1")
+		runCallback("OnFrame")
+		local before = build.calcsTab.mainOutput.CurseDelay
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.True(build.calcsTab.mainOutput.CurseDelay < before)
+	end)
+
+	it("raises the Ghost Dance shroud limit with alternate quality", function()
+		build.configTab.input.customMods = "+30 to Spirit"
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Ghost Dance 20/20  1")
+		runCallback("OnFrame")
+		assert.are.equals(3, build.calcsTab.mainOutput.GhostShroudsMax)
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(4, build.calcsTab.mainOutput.GhostShroudsMax)
+	end)
+
+	it("combines charge retention from Perpetual Charge and alternate quality", function()
+		build.skillsTab:PasteSocketGroup("Bonestorm 20/20  1\nPerpetual Charge 1/0  1")
+		runCallback("OnFrame")
+		assert.are.equals(25, build.calcsTab.mainOutput.ChargeRetentionChance)
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(45, build.calcsTab.mainOutput.ChargeRetentionChance)
+	end)
+
+	it("keeps Falling Thunder's charge retention on its projectile part", function()
+		local effect = { grantedEffect = data.skills["FallingThunderPlayer"], level = 20, quality = 20 }
+		for index, statSet in ipairs(effect.grantedEffect.statSets) do
+			local mods = new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, mods, effect, statSet)
+			assert.are.equals(index == 2 and 20 or 0, mods:Sum("BASE", nil, "ChargeRetentionChance"))
+		end
+	end)
+
+	it("increases Tempest Bell's hit limit only in the bell stat set", function()
+		local effect = { grantedEffect = data.skills["TempestBellPlayer"], level = 20, quality = 20 }
+		for index, statSet in ipairs(effect.grantedEffect.statSets) do
+			local baseMods, altMods = new("ModList"), new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ }, baseMods, effect, statSet)
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, altMods, effect, statSet)
+			assert.are.equals(index == 1 and 10 or 0, altMods:Sum("BASE", nil, "TempestBellHitLimit") - baseMods:Sum("BASE", nil, "TempestBellHitLimit"))
+		end
+	end)
+
+	it("adds two seconds to Incinerate's maximum fuel at 20 quality", function()
+		build.skillsTab:PasteSocketGroup("Incinerate 20/20  1")
+		runCallback("OnFrame")
+		assert.are.equals(5, build.calcsTab.mainOutput.IncinerateMaximumFuel)
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(7, build.calcsTab.mainOutput.IncinerateMaximumFuel)
+	end)
+
+	it("caps Arctic Armour's alternate quality armour bonus at the available stages", function()
+		build.configTab.input.customMods = "+30 to Spirit"
+		build.configTab.input.arcticArmourStages = 99
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Arctic Armour 20/20  1")
+		runCallback("OnFrame")
+		local before = build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Armour")
+		local node = build.spec.nodes[14429]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local modDB = build.calcsTab.mainEnv.player.modDB
+		local maxStages = modDB:Sum("BASE", nil, "Multiplier:ArcticArmourStageLimit")
+		assert.True(maxStages > 0 and maxStages < 99)
+		assert.are.equals(20 * maxStages, modDB:Sum("INC", nil, "Armour") - before)
+	end)
+
+	it("reduces Runic Reprieve's blocked-hit damage at 20 quality", function()
+		local effect = { grantedEffect = data.skills["RunicReprievePlayer"], level = 20, quality = 20 }
+		local statSet = effect.grantedEffect.statSets[1]
+		local baseMods, altMods = new("ModList"), new("ModList")
+		build.calcsTab.calcs.mergeSkillInstanceMods({ }, baseMods, effect, statSet)
+		build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, altMods, effect, statSet)
+		assert.are.equals(2, baseMods:Sum("BASE", nil, "RunicReprieveBlockedDamageTaken") - altMods:Sum("BASE", nil, "RunicReprieveBlockedDamageTaken"))
+	end)
+
+	it("applies Earthquake alternate quality to damaging ailments from both parts", function()
+		local effect = { grantedEffect = data.skills["EarthquakePlayer"], level = 20, quality = 20 }
+		local cfg = { keywordFlags = KeywordFlag.Bleed }
+		for _, statSet in ipairs(effect.grantedEffect.statSets) do
+			local baseMods, altMods = new("ModList"), new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ }, baseMods, effect, statSet)
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, altMods, effect, statSet)
+			assert.are.near(1.4, altMods:More(cfg, "AilmentMagnitude") / baseMods:More(cfg, "AilmentMagnitude"), 0.0001)
+		end
+	end)
+
+	it("retains the amount of Armour Break from alternate quality", function()
+		for _, case in ipairs({
+			{ "PoisonBurstArrowPlayer", "ArmourBreakFromPoisonDamage", 20 },
+			{ "RollingSlamPlayer", "ArmourBreakFromPhysicalDamage", 40 },
+		}) do
+			local effect = { grantedEffect = data.skills[case[1]], level = 20, quality = 20 }
+			for _, statSet in ipairs(effect.grantedEffect.statSets) do
+				local baseMods, altMods = new("ModList"), new("ModList")
+				build.calcsTab.calcs.mergeSkillInstanceMods({ }, baseMods, effect, statSet)
+				build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, altMods, effect, statSet)
+				assert.are.equals(case[3], altMods:Sum("BASE", nil, case[2]) - baseMods:Sum("BASE", nil, case[2]))
+				assert.True(altMods:Flag(nil, "Condition:CanArmourBreak"))
+			end
+		end
+	end)
+
+	it("preserves alternate quality effects that already use the shared stat map", function()
+		local function getQualityMods(id, part)
+			local effect = { grantedEffect = data.skills[id], level = 20, quality = 20 }
+			local statSet = effect.grantedEffect.statSets[part or 1]
+			local baseMods, altMods = new("ModList"), new("ModList")
+			build.calcsTab.calcs.mergeSkillInstanceMods({ }, baseMods, effect, statSet)
+			build.calcsTab.calcs.mergeSkillInstanceMods({ useAltGemQualityStats = true }, altMods, effect, statSet)
+			return baseMods, altMods
+		end
+
+		local baseMods, altMods = getQualityMods("FlashGrenadePlayer")
+		assert.are.equals(10, altMods:Sum("BASE", nil, "DamageGainAsCold") - baseMods:Sum("BASE", nil, "DamageGainAsCold"))
+		assert.are.equals(10, altMods:Sum("BASE", nil, "DamageGainAsLightning") - baseMods:Sum("BASE", nil, "DamageGainAsLightning"))
+
+		baseMods, altMods = getQualityMods("SparkPlayer")
+		assert.are.equals(4, altMods:Sum("BASE", nil, "ProjectileCount") - baseMods:Sum("BASE", nil, "ProjectileCount"))
+
+		baseMods, altMods = getQualityMods("ContagionPlayer")
+		assert.are.near(1.5, altMods:More(nil, "AreaOfEffect") / baseMods:More(nil, "AreaOfEffect"), 0.0001)
+
+		baseMods, altMods = getQualityMods("EssenceDrainPlayer")
+		assert.are.equals(4, altMods:Sum("BASE", nil, "ChainCountMax") - baseMods:Sum("BASE", nil, "ChainCountMax"))
+
+		baseMods, altMods = getQualityMods("MoltenBlastPlayer")
+		assert.are.equals(2, altMods:Sum("BASE", nil, "ProjectileCount") - baseMods:Sum("BASE", nil, "ProjectileCount"))
+		baseMods, altMods = getQualityMods("MoltenBlastPlayer", 2)
+		assert.are.equals(baseMods:Sum("BASE", nil, "ProjectileCount"), altMods:Sum("BASE", nil, "ProjectileCount"))
+	end)
+
 	it("describes quality stats from secondary skill stat sets", function()
 		local grantedEffect = data.skills["ExplosiveSpearPlayer"]
 		local qualityStat = grantedEffect.qualityStats[1]
@@ -1020,6 +1311,8 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.True(build.calcsTab.calcsOutput.Cooldown == 10)
+		local skill = build.calcsTab.calcsEnv.player.mainSkill
+		assert.are.equals(1, skill.skillModList:Sum("BASE", skill.skillCfg, "AdditionalCooldownUses"))
 	end)
 
 	it("does not count item or tree granted active skills as gem groups", function()

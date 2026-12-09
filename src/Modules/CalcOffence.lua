@@ -521,6 +521,13 @@ local function getBaseLeech(resource, dmgType, skillModList, cfg, enemyDB)
 	end
 	return leech and leech or 0
 end
+local function calcAverageProjectileCount(skillModList, skillCfg)
+	return skillModList:Sum("BASE", skillCfg, "ProjectileCount")
+		+ (2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance")
+			+ 8 * m_min(skillModList:Sum("BASE", skillCfg, "EightAdditionalProjectilesChance"), 100)
+			+ skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance")) / 100
+end
+
 -- Performs all offensive calculations
 ---@param env Env
 ---@param actor Actor
@@ -556,6 +563,21 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- Calculate armour break
 	output.ArmourBreakPerHit = calcLib.val(skillModList, "ArmourBreakPerHit", skillCfg)
+	output.ArmourBreakFromPhysicalDamage = skillModList:Sum("BASE", skillCfg, "ArmourBreakFromPhysicalDamage")
+	output.ArmourBreakFromPoisonDamage = skillModList:Sum("BASE", skillCfg, "ArmourBreakFromPoisonDamage")
+
+	local witherInterval = skillModList:Sum("BASE", skillCfg, "WitherInterval")
+	if witherInterval > 0 then
+		output.WitherInterval = witherInterval
+	end
+	local chargeRetentionChance = skillModList:Sum("BASE", skillCfg, "ChargeRetentionChance")
+	if chargeRetentionChance > 0 then
+		output.ChargeRetentionChance = m_min(chargeRetentionChance, 100)
+	end
+	local infusionRetentionChance = skillModList:Sum("BASE", skillCfg, "InfusionRetentionChance")
+	if infusionRetentionChance > 0 then
+		output.InfusionRetentionChance = m_min(infusionRetentionChance, 100)
+	end
 
 	local function getSkillNameFromFlag(skillModList, flag)
 		local sourceMod = skillModList:Tabulate("FLAG", nil, flag)
@@ -1118,12 +1140,13 @@ function calcs.offence(env, actor, activeSkill)
 			local dpsMulti = (1 + skillModList:Sum("BASE", skillCfg, "BarrageRepeats")) * (calcLib.mod(skillModList, skillCfg, "BarrageRepeatDamage"))
 			skillModList:NewMod("DPS", "MORE", dpsMulti, "Barrage Repeats")
 		else
-			local additionalProjectiles = (skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100 - 1) * skillModList:More(skillCfg, "ProjectileCount")
+			local averageProjectileCount = calcAverageProjectileCount(skillModList, skillCfg)
+			local additionalProjectiles = (averageProjectileCount - 1) * skillModList:More(skillCfg, "ProjectileCount")
 			if additionalProjectiles > 0 then
 				local barrageAttackTimePenalty = skillModList:Sum("BASE", skillCfg, "BarrageAttackTimePenalty")
 				if barrageAttackTimePenalty == 0 then barrageAttackTimePenalty = 100 end -- If not otherwise specified on the skill, each additional projectile adds 100% of attack time
 				skillModList:ReplaceMod("SkillAttackTime", "MORE", barrageAttackTimePenalty * additionalProjectiles, activeSkill.activeEffect.grantedEffect.name .. s_format(": %d%% attack time per add. projectile", barrageAttackTimePenalty) )
-				skillModList:NewMod("DPS", "MORE", skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100, "Barrage Repeats")
+				skillModList:NewMod("DPS", "MORE", averageProjectileCount, "Barrage Repeats")
 			end
 		end
 	end
@@ -1416,6 +1439,44 @@ function calcs.offence(env, actor, activeSkill)
 	runSkillFunc("preSkillTypeFunc")
 
 	-- Calculate skill type stats
+	output.SavageFuryPerHit = skillModList:Sum("BASE", skillCfg, "SavageFuryPerHit")
+	output.MaxAnimusExchangeWardGain = skillModList:Sum("BASE", skillCfg, "AnimusExchangeLifeSacrificeLimit") * skillModList:Sum("BASE", skillCfg, "AnimusExchangeLifeAsWard") / 100
+	output.RunicReprieveBlockedDamageTaken = skillModList:Sum("BASE", skillCfg, "RunicReprieveBlockedDamageTaken")
+	output.BloodLossDealtAsLifeLoss = skillModList:Sum("BASE", skillCfg, "BloodLossDealtAsLifeLoss")
+	output.LightningConduitExtraBolts = skillModList:Sum("BASE", skillCfg, "LightningConduitExtraBolts")
+	output.LivingBombDamageThreshold = skillModList:Sum("BASE", skillCfg, "LivingBombDamageThreshold")
+	output.ManaTempestDrainIncrease = skillModList:Sum("BASE", skillCfg, "ManaTempestDrainIncrease")
+	output.TempestFlurryAdditionalTargets = skillModList:Sum("BASE", skillCfg, "TempestFlurryAdditionalTargets")
+	local guardPerFivePower = skillModList:Sum("BASE", skillCfg, "FortifyingCryGuardPerFivePower")
+	if guardPerFivePower > 0 then
+		local warcryPower = modDB:Override(nil, "WarcryPower") or m_max(calcLib.val(modDB, "WarcryPower"), modDB:Sum("BASE", nil, "MinimumWarcryPower"))
+		local powerCap = skillModList:Sum("BASE", skillCfg, "FortifyingCryGuardPowerCap")
+		output.FortifyingCryGuard = m_floor(m_min(warcryPower, powerCap) / 5) * guardPerFivePower * skillModList:More(skillCfg, "FortifyingCryGuard")
+	end
+	output.ExtraRandomChargeChance = m_min(skillModList:Sum("BASE", skillCfg, "ExtraRandomChargeChance"), 100)
+	output.RemnantPickupRange = skillModList:Sum("INC", skillCfg, "RemnantPickupRange")
+	output.EmpoweredAttackRetentionChance = m_min(skillModList:Sum("BASE", skillCfg, "EmpoweredAttackRetentionChance"), 100)
+	output.GloryRetentionChance = m_min(skillModList:Sum("BASE", skillCfg, "GloryRetentionChance"), 100)
+	output.CorpseRetentionChance = m_min(skillModList:Sum("BASE", skillCfg, "CorpseRetentionChance"), 100)
+	output.ExtraInfusionChance = m_min(skillModList:Sum("BASE", skillCfg, "ExtraInfusionChance"), 100)
+	output.RemnantOnStunCooldown = skillModList:Sum("BASE", skillCfg, "RemnantOnStunCooldown")
+	output.BlinkDistance = skillModList:Sum("BASE", skillCfg, "BlinkDistance")
+	output.DodgeRollDistanceBonus = modDB:Sum("BASE", { source = "Skill" }, "DodgeRollDistance")
+	output.ShieldChargeTravelDistanceInc = skillModList:Sum("BASE", skillCfg, "ShieldChargeTravelDistanceInc")
+	output.ToxicBloomLingerDuration = skillModList:Sum("BASE", skillCfg, "ToxicBloomLingerDuration")
+	output.IncinerateMaximumFuel = skillModList:Sum("BASE", skillCfg, "IncinerateMaximumFuel")
+	output.OrbOfStormsHitLimit = skillModList:Sum("BASE", skillCfg, "OrbOfStormsHitLimit")
+	output.TempestBellHitLimit = skillModList:Sum("BASE", skillCfg, "TempestBellHitLimit")
+	output.MaximumCrossbowHeat = skillModList:Sum("BASE", skillCfg, "MaximumCrossbowHeat")
+	output.IceTippedArrowsEmpoweredAttacks = skillModList:Sum("BASE", skillCfg, "IceTippedArrowsEmpoweredAttacks")
+	local activeSkillLimit = skillModList:Sum("BASE", skillCfg, "ActiveSkillLimit")
+	if activeSkillLimit > 0 then
+		output.ActiveSkillLimit = activeSkillLimit + skillModList:Sum("BASE", skillCfg, "ActiveSkillLimitBonus")
+	end
+	local bleedAggravationChance = skillModList:Sum("BASE", skillCfg, "BleedAggravationChance")
+	if bleedAggravationChance > 0 then
+		output.BleedAggravationChance = m_min(bleedAggravationChance, 100)
+	end
 	if skillFlags.minion then
 		if activeSkill.minion and activeSkill.minion.minionData.limit then
 			output.ActiveMinionLimit = m_floor(env.modDB:Override(nil, activeSkill.minion.minionData.limit) or (calcLib.val(skillModList, activeSkill.minion.minionData.limit, skillCfg) + calcLib.val(skillModList, "ActiveMinionLimit", skillCfg)))
@@ -1432,7 +1493,7 @@ function calcs.offence(env, actor, activeSkill)
 			output.ChainMax = (skillModList:Sum("BASE", skillCfg, "ChainCountMax", not skillFlags.projectile and "BeamChainCountMax" or nil) + skillModList:Sum("BASE", skillCfg, "ChainChance") / 100) * skillModList:More(skillCfg, "ChainCountMax", not skillFlags.projectile and "BeamChainCountMax" or nil)
 			output.TerrainChain = m_min(skillModList:Sum("BASE", skillCfg, "TerrainChainChance"), 100)
 			if skillModList:Flag(skillCfg, "AdditionalProjectilesAddChainsInstead") then
-				output.ChainMax = output.ChainMax + (skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100 - 1) * skillModList:More(skillCfg, "ProjectileCount")
+				output.ChainMax = output.ChainMax + (calcAverageProjectileCount(skillModList, skillCfg) - 1) * skillModList:More(skillCfg, "ProjectileCount")
 			end
 			output.ChainMaxString = output.ChainMax
 			output.Chain = m_min(output.ChainMax, skillModList:Sum("BASE", skillCfg, "ChainCount"))
@@ -1449,12 +1510,12 @@ function calcs.offence(env, actor, activeSkill)
 		if skillModList:Flag(skillCfg, "NoAdditionalProjectiles") then
 			output.ProjectileCount = 1
 		else
-			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100
+			local projBase = calcAverageProjectileCount(skillModList, skillCfg)
 			local projMore = skillModList:More(skillCfg, "ProjectileCount")
 			output.ProjectileCount = projBase * projMore
 		end
 		if skillModList:Flag(skillCfg, "AdditionalProjectilesAddBouncesInstead") then
-			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100 + skillModList:Sum("BASE", skillCfg, "BounceCount") - 1
+			local projBase = calcAverageProjectileCount(skillModList, skillCfg) + skillModList:Sum("BASE", skillCfg, "BounceCount") - 1
 			local projMore = skillModList:More(skillCfg, "ProjectileCount")
 			output.BounceCount = projBase * projMore
 		end
@@ -1468,22 +1529,20 @@ function calcs.offence(env, actor, activeSkill)
 		else
 			output.SplitCount = skillModList:Sum("BASE", skillCfg, "SplitCount") + enemyDB:Sum("BASE", skillCfg, "SelfSplitCount")
 			if skillModList:Flag(skillCfg, "AdditionalProjectilesAddSplitsInstead") then
-				output.SplitCount = output.SplitCount + (skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100 - 1) * skillModList:More(skillCfg, "ProjectileCount")
+				output.SplitCount = output.SplitCount + (calcAverageProjectileCount(skillModList, skillCfg) - 1) * skillModList:More(skillCfg, "ProjectileCount")
 			end
 			if skillModList:Flag(skillCfg, "AdditionalChainsAddSplitsInstead") then
 				output.SplitCount = output.SplitCount + skillModList:Sum("BASE", skillCfg, "ChainCountMax")
 			end
 			output.SplitCountString = output.SplitCount
 		end
+		local baseForkCount = skillModList:Sum("BASE", skillCfg, "BaseForkCount")
 		if skillModList:Flag(skillCfg, "CannotFork") then
 			output.ForkCountString = "Cannot fork"
-		elseif skillModList:Flag(skillCfg, "ForkOnce") then
+		elseif baseForkCount > 0 or skillModList:Flag(skillCfg, "ForkOnce") then
 			skillFlags.forking = true
-			if skillModList:Flag(skillCfg, "ForkTwice") then
-				output.ForkCountMax = m_min(skillModList:Sum("BASE", skillCfg, "ForkCountMax"), 2)
-			else
-				output.ForkCountMax = m_min(skillModList:Sum("BASE", skillCfg, "ForkCountMax"), 1)
-			end
+			local forkLimit = (baseForkCount > 0 or skillModList:Flag(skillCfg, "ForkTwice")) and 2 or 1
+			output.ForkCountMax = m_min(baseForkCount + skillModList:Sum("BASE", skillCfg, "ForkCountMax"), forkLimit)
 			output.ForkedCount = m_min(output.ForkCountMax, skillModList:Sum("BASE", skillCfg, "ForkedCount"))
 			output.ForkCountString = output.ForkCountMax
 			output.ForkRemaining = m_max(0, output.ForkCountMax - output.ForkedCount)
@@ -1511,6 +1570,14 @@ function calcs.offence(env, actor, activeSkill)
 			breakdown.ProjectileSpeedMod = breakdown.mod(skillModList, skillCfg, "ProjectileSpeed")
 		end
 		output.TwoAdditionalProjectiles = m_min(skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance"), 100)
+		local projectileReturnChance = skillModList:Sum("BASE", skillCfg, "ProjectileReturnChance")
+		if projectileReturnChance > 0 then
+			output.ProjectileReturnChance = m_min(projectileReturnChance, 100)
+		end
+		local eightAdditionalProjectilesChance = skillModList:Sum("BASE", skillCfg, "EightAdditionalProjectilesChance")
+		if eightAdditionalProjectilesChance > 0 then
+			output.EightAdditionalProjectiles = m_min(eightAdditionalProjectilesChance, 100)
+		end
 	end
 	if skillFlags.melee then
 		if skillFlags.weapon1Attack then

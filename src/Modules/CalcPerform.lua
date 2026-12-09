@@ -975,8 +975,10 @@ local function doActorCharges(env, actor)
 	if actor == env.player then
 		output.InspirationCharges = modDB:Override(nil, "InspirationCharges") or output.InspirationChargesMax
 	end
+	local ghostShroudsMax = modDB:Sum("BASE", nil, "GhostShroudsMax")
+	output.GhostShroudsMax = ghostShroudsMax > 0 and ghostShroudsMax or nil
 	if modDB:Flag(nil, "UseGhostShrouds") then
-		output.GhostShrouds = modDB:Override(nil, "GhostShrouds") or 3
+		output.GhostShrouds = modDB:Override(nil, "GhostShrouds") or output.GhostShroudsMax or 3
 	end
 	output.BloodCharges = m_min(modDB:Override(nil, "BloodCharges") or output.BloodChargesMax, output.BloodChargesMax)
 	output.SpiritCharges = m_min(modDB:Override(nil, "SpiritCharges") or 0, output.SpiritChargesMax)

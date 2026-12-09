@@ -168,9 +168,13 @@ function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, 
 			end
 		end
 		qualityStats = grantedEffect.altQualityStats
-		if includeAltQualityStats and qualityStats then
+		if includeAltQualityStats and qualityStats and #qualityStats > 0 then
+			local statSetIndex = isValueInArray(grantedEffect.statSets, statSet)
 			for _, stat in ipairs(qualityStats) do
-				stats[stat[1]] = (stats[stat[1]] or 0) + math.modf(stat[2] * skillInstance.quality)
+				local statSetIndexes = stat[3]
+				if not statSetIndexes or #statSetIndexes == 0 or (statSetIndex and isValueInArray(statSetIndexes, statSetIndex - 1)) then
+					stats[stat[1]] = (stats[stat[1]] or 0) + math.modf(stat[2] * skillInstance.quality)
+				end
 			end
 		end
 	end

@@ -528,6 +528,11 @@ statMap = {
 #skill FireballPlayer
 #set FireballPlayer
 #flags spell projectile
+statMap = {
+	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"] = {
+		mod("EightAdditionalProjectilesChance", "BASE", nil),
+	},
+},
 #mods
 #set FireballExplosionPlayer
 #flags spell area projectile
@@ -1597,6 +1602,8 @@ statMap = {
 statMap = {
 	["skill_withering_presence_frequency_ms"] = {
 		flag("Condition:CanWither"),
+		mod("WitherInterval", "BASE", nil),
+		div = 1000,
 	},
 },
 #mods

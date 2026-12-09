@@ -5777,11 +5777,6 @@ skills["PoisonBurstArrowPlayer"] = {
 			label = "Arrow",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_burst_arrow",
-			statMap = {
-				["armour_break_for_%_of_poison_damage_over_poison_duration"] = {
-					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
-				},
-			},
 			baseFlags = {
 				attack = true,
 				projectile = true,
