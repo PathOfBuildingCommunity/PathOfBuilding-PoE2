@@ -106,7 +106,7 @@ local modVeiled = LoadModule("../Data/ModVeiled.lua")
 
 for _, name in ipairs(itemTypes) do
 	local out = io.open("../Data/Uniques/"..name..".lua", "w")
-	local useCatalystTags = name == "amulet" or name == "ring"
+	local useCatalystTags = name == "amulet" or name == "ring" or name == "jewel"
 	local lines = { }
 	local implicitLines = { }
 	local grantedSkillLines = { }
