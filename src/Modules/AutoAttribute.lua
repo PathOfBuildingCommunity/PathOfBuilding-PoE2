@@ -93,7 +93,11 @@ function M.LoadFromXML(node, dbFileName)
 					autoAttributeConfigs[weaponSetIdx].useForBothSets = weaponSetNode.attrib.useForBothSets == "true"
 					for _, attrEntry in ipairs(weaponSetNode) do
 						if (not attrEntry.elem) or (not attrEntry.attrib) then
-							return nil, string.format("^1Error parsing '%s': '%s' element has invalid structure^7", tostring(dbFileName), tostring(attrEntry.elem or "AutoAttributeConfigs"))
+							return nil, string.format(
+								"^1Error parsing '%s': '%s' element has invalid structure^7",
+								tostring(dbFileName),
+								tostring(attrEntry.elem or "AutoAttributeConfigs")
+							)
 						end
 						if ATTRIBUTE_INFO[attrEntry.elem] then
 							autoAttributeConfigs[weaponSetIdx][attrEntry.elem] = {
@@ -104,7 +108,10 @@ function M.LoadFromXML(node, dbFileName)
 						end
 					end
 				else
-					return nil, string.format("^1Error parsing '%s': 'AutoAttributeConfigs' element missing 'attrib' attribute^7", tostring(dbFileName))
+					return nil, string.format(
+						"^1Error parsing '%s': 'AutoAttributeConfigs' element missing 'attrib' attribute^7",
+						tostring(dbFileName)
+					)
 				end
 			end
 		end
@@ -286,7 +293,8 @@ function M.PrecalcPathAttrResults(build, env, path)
 	local playerModDB = env.player and env.player.modDB
 	local incSmallPassive = playerModDB and playerModDB:Sum("INC", nil, "SmallPassiveSkillEffect") or 0
 	local hasRadiusJewels = env.radiusJewelList and #env.radiusJewelList > 0
-	local useFullNodeBuild = (hasRadiusJewels or incSmallPassive ~= 0) and build and build.calcsTab and build.calcsTab.calcs and build.calcsTab.calcs.buildModListForNode
+	local useFullNodeBuild = (hasRadiusJewels or incSmallPassive ~= 0)
+		and build and build.calcsTab and build.calcsTab.calcs and build.calcsTab.calcs.buildModListForNode
 	local reuseModList = useFullNodeBuild and new("ModList"):ModList() or nil
 	local safeEnv = useFullNodeBuild and setmetatable({ explodeSources = { } }, { __index = env }) or nil
 
@@ -435,7 +443,8 @@ function M.GetAutoAttribute(autoAttributeSet, env, cachedPlayerAttr, cachedPathA
 	end
 
 	-- Calculating effective totals and ratios that exclude attributes that already exceed max
-	playerAttr.effSumTotal = m_max(1, playerAttr.dex.effTotal + playerAttr.int.effTotal + playerAttr.str.effTotal) -- use m_max to protect against division by 0 (e.g. in "Omniscience"-like scenarios)
+	-- use m_max to protect against division by 0 (e.g. in "Omniscience"-like scenarios)
+	playerAttr.effSumTotal = m_max(1, playerAttr.dex.effTotal + playerAttr.int.effTotal + playerAttr.str.effTotal)
 	playerAttr.dex.effRatio = playerAttr.dex.effTotal / playerAttr.effSumTotal
 	playerAttr.int.effRatio = playerAttr.int.effTotal / playerAttr.effSumTotal
 	playerAttr.str.effRatio = playerAttr.str.effTotal / playerAttr.effSumTotal
@@ -522,7 +531,8 @@ function M.CreatePathAllocator(spec, path)
 	local weights = M.GetEffectiveWeights(autoAttributeSet, env)
 	local cachedPlayerAttr = nil -- Used for iterative, automatic determination of desired attribute nodes
 	-- Precalculate effects on attributes from unallocated passives along the path (including radius jewel effects), if necessary
-	local cachedPathAttrResults = M.PrecalcPathAttrResults(build, env, unallocatedPath) -- Used for temp storage of mod effects gained from the nodes, which are not yet included in the playerModDb until after allocation
+	-- Used for temp storage of mod effects gained from the nodes, which are not yet included in the playerModDb until after allocation
+	local cachedPathAttrResults = M.PrecalcPathAttrResults(build, env, unallocatedPath)
 
 	return function(attrNode)
 		if not attrNode.isAttribute then
@@ -791,7 +801,10 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 
 	local weaponSetRoman = WEAPON_SET_LABEL[summary.targetWeaponSet] or tostring(summary.targetWeaponSet)
 	local nodeWord = summary.totalChanged == 1 and "node" or "nodes"
-	addLabel(colX.attr, y, 16, "^7Re-allocated " .. summary.totalChanged .. " attribute " .. nodeWord .. " for Weapon Set " .. weaponSetRoman .. ".")
+	addLabel(
+		colX.attr, y, 16,
+		"^7Re-allocated " .. summary.totalChanged .. " attribute " .. nodeWord .. " for Weapon Set " .. weaponSetRoman .. "."
+	)
 	y = y + 26
 
 	-- Section 1: Total character attributes for target weapon set
@@ -908,15 +921,19 @@ function M.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
 	if autoAttributeSet and autoAttributeSet.enabled then
 		local hintTxt = colorCodes.TIP .. "Automatic Attribute Allocation is " .. colorCodes.POSITIVE .. "enabled^7"
 		local weights = M.GetEffectiveWeights(autoAttributeSet)
-		local configTxt = "^7Weights: "
-		configTxt = configTxt .. colorCodes.STRENGTH .. "Str: ^7" .. (weights.str or 0) .. (autoAttributeSet.str.useMaxVal and (" ^8[max: " .. (autoAttributeSet.str.max or "0") .. "]") or "") .. " ^7| "
-		configTxt = configTxt .. colorCodes.DEXTERITY .. "Dex: ^7" .. (weights.dex or 0) .. (autoAttributeSet.dex.useMaxVal and (" ^8[max: " .. (autoAttributeSet.dex.max or "0") .. "]") or "") .. " ^7| "
-		configTxt = configTxt .. colorCodes.INTELLIGENCE .. "Int: ^7" .. (weights.int or 0) .. (autoAttributeSet.int.useMaxVal and (" ^8[max: " .. (autoAttributeSet.int.max or "0") .. "]") or "") .. "^7"
+		local parts = { }
+		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			local info = ATTRIBUTE_INFO[attr]
+			local maxStr = autoAttributeSet[attr].useMaxVal and (" ^8[max: " .. (autoAttributeSet[attr].max or "0") .. "]") or ""
+			t_insert(parts, colorCodes[info.colorKey] .. info.stat .. ": ^7" .. (weights[attr] or 0) .. maxStr)
+		end
+		local configTxt = "^7Weights: " .. table.concat(parts, " ^7| ") .. "^7"
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, hintTxt)
 		tooltip:AddLine(14, configTxt)
 		if autoAttributeSet.useAttrReq then
-			tooltip:AddLine(14, "^8Prioritising Weapon Set " .. (WEAPON_SET_LABEL[targetSet] or tostring(targetSet)) .. " Attribute Requirements^7")
+			local setLabel = WEAPON_SET_LABEL[targetSet] or tostring(targetSet)
+			tooltip:AddLine(14, "^8Prioritising Weapon Set " .. setLabel .. " Attribute Requirements^7")
 		end
 		tooltip:AddSeparator(14)
 	end
@@ -961,7 +978,8 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			local maxCtrl = controls[attr .. "MaxVal"]
 			if maxCtrl then
 				local attrCfg = currentSet[attr]
-				local isConflict = currentSet.enabled and currentSet.useAttrReq and attrCfg.useMaxVal and attrCfg.max ~= nil and attrCfg.max < (currentReqs[attr] or 0)
+				local isConflict = currentSet.enabled and currentSet.useAttrReq
+					and attrCfg.useMaxVal and attrCfg.max ~= nil and attrCfg.max < (currentReqs[attr] or 0)
 				maxCtrl.textCol = isConflict and colorCodes.NEGATIVE or "^7"
 				maxCtrl.inactiveCol = isConflict and colorCodes.NEGATIVE or "^8"
 			end
@@ -1093,12 +1111,14 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	-- Actual control elements
 	-- Main Checkbox (for generally enabling auto config)
 	controls.enabledLabel = new("LabelControl"):LabelControl(nil, { -90, 35, 135, 16 }, "^7Enable Automatic Allocation")
-	controls.enabledCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.enabledLabel, "RIGHT" }, { 10, 0, 18 }, "",
+	controls.enabledCheck = new("CheckBoxControl"):CheckBoxControl(
+		{ "LEFT", controls.enabledLabel, "RIGHT" }, { 10, 0, 18 }, "",
 		function(value)
 			configs[cfgSet()].enabled = value
 			toggleOptions(value)
 		end,
-		"^7Enabling this option will automatically decide which attribute to allocate on travel nodes, \naccording to the configured weights and current total attributes",
+		"^7Automatically decides which attribute to allocate on travel nodes,\n"
+			.. "according to your configured weights and current total attributes.",
 		configs[cfgSet()].enabled
 	)
 
@@ -1134,84 +1154,166 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 
 	-- Section for config settings
 	-- Header columns
-	controls.settingsSection = new("SectionControl"):SectionControl(nil, { 0, settingsSection.gapTop, settingsSection.width, settingsSection.height }, "^8Allocation Settings")
+	controls.settingsSection = new("SectionControl"):SectionControl(
+		nil, { 0, settingsSection.gapTop, settingsSection.width, settingsSection.height }, "^8Allocation Settings"
+	)
 	for i, column in ipairs(settingsColumns) do
-		local anchor = i == 1 and { "TOPLEFT", controls.settingsSection, "TOPLEFT" } or { "LEFT", controls[settingsColumns[i - 1].id .. "Label"], "RIGHT" }
+		local anchor = i == 1
+			and { "TOPLEFT", controls.settingsSection, "TOPLEFT" }
+			or { "LEFT", controls[settingsColumns[i - 1].id .. "Label"], "RIGHT" }
 		local marginY = i == 1 and settingsSection.marginY or 0
-		controls[column.id .. "Label"] = new("LabelControl"):LabelControl(anchor, { i ~= 1 and settingsSection.marginX or 8, marginY, column.width, column.height }, "^7" .. column.header)
+		controls[column.id .. "Label"] = new("LabelControl"):LabelControl(
+			anchor, { i ~= 1 and settingsSection.marginX or 8, marginY, column.width, column.height }, "^7" .. column.header
+		)
 	end
 	-- Attribute settings
 	local attrEditTabGroup = { }
 	for i, attr in ipairs(ATTRIBUTE_LIST) do
 		local attrInfo = ATTRIBUTE_INFO[attr]
-		controls[attr .. "Label"] = new("LabelControl"):LabelControl({ "TOPLEFT", i == 1 and controls.attributeLabel or controls[ATTRIBUTE_LIST[i - 1] .. "Label"], "BOTTOMLEFT" }, { 0, settingsSection.marginY / 2, settingsColumns[1].width, settingsColumns[1].height - 2 }, colorCodes[attrInfo.colorKey] .. attrInfo.name .. ":^7")
-		controls[attr .. "Weight"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Label"], "LEFT" }, { settingsSection.marginX + controls.attributeLabel.width(), 0, settingsColumns[2].width, settingsColumns[2].height }, configs[cfgSet()][attr].weight, nil, "%D", nil, function(value)
-			configs[cfgSet()][attr].weight = tonumber(value)
-		end, nil, nil, true)
+		local prevLabel = i == 1 and controls.attributeLabel or controls[ATTRIBUTE_LIST[i - 1] .. "Label"]
+		controls[attr .. "Label"] = new("LabelControl"):LabelControl(
+			{ "TOPLEFT", prevLabel, "BOTTOMLEFT" },
+			{ 0, settingsSection.marginY / 2, settingsColumns[1].width, settingsColumns[1].height - 2 },
+			colorCodes[attrInfo.colorKey] .. attrInfo.name .. ":^7"
+		)
+		controls[attr .. "Weight"] = new("EditControl"):EditControl(
+			{ "LEFT", controls[attr .. "Label"], "LEFT" },
+			{ settingsSection.marginX + controls.attributeLabel.width(), 0, settingsColumns[2].width, settingsColumns[2].height },
+			configs[cfgSet()][attr].weight, nil, "%D", nil,
+			function(value)
+				configs[cfgSet()][attr].weight = tonumber(value)
+			end,
+			nil, nil, true
+		)
 		controls[attr .. "Weight"]:AddToTabGroup(attrEditTabGroup)
-		controls[attr .. "MaxVal"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Weight"], "LEFT" }, { settingsSection.marginX + controls.weightLabel.width(), 0, settingsColumns[3].width, settingsColumns[3].height }, configs[cfgSet()][attr].max, nil, "%D", nil, function(value)
-			configs[cfgSet()][attr].max = tonumber(value)
-			updateMaxValHighlights()
-		end, nil, nil, true)
+		controls[attr .. "MaxVal"] = new("EditControl"):EditControl(
+			{ "LEFT", controls[attr .. "Weight"], "LEFT" },
+			{ settingsSection.marginX + controls.weightLabel.width(), 0, settingsColumns[3].width, settingsColumns[3].height },
+			configs[cfgSet()][attr].max, nil, "%D", nil,
+			function(value)
+				configs[cfgSet()][attr].max = tonumber(value)
+				updateMaxValHighlights()
+			end,
+			nil, nil, true
+		)
 		controls[attr .. "MaxVal"].tooltipFunc = function(tooltip)
 			tooltip:Clear()
 			local currentSet = configs[cfgSet()]
 			local attrCfg = currentSet[attr]
 			local reqVal = currentReqs[attr] or 0
-			if currentSet.enabled and currentSet.useAttrReq and attrCfg.useMaxVal and attrCfg.max ~= nil and attrCfg.max < reqVal then
+			if currentSet.enabled and currentSet.useAttrReq and attrCfg.useMaxVal
+				and attrCfg.max ~= nil and attrCfg.max < reqVal then
 				local setLabel = WEAPON_SET_LABEL[cfgSet()] or tostring(cfgSet())
-				tooltip:AddLine(16, colorCodes.NEGATIVE .. string.format("Max Value (%d) is below the current %s requirement (%d) for Weapon Set %s.", attrCfg.max, attrInfo.name, reqVal, setLabel))
-				tooltip:AddLine(16, "^7Manual Max Value takes priority and will stop allocating " .. attrInfo.name .. " before the requirement is met.")
+				tooltip:AddLine(16, colorCodes.NEGATIVE .. string.format(
+					"Max Value (%d) is below the current %s requirement (%d) for Weapon Set %s.",
+					attrCfg.max, attrInfo.name, reqVal, setLabel
+				))
+				tooltip:AddLine(16, "^7Manual Max Value takes priority and will stop allocating\n"
+					.. attrInfo.name .. " before the requirement is met.")
 			end
 		end
 		controls[attr .. "MaxVal"]:AddToTabGroup(attrEditTabGroup)
-		controls[attr .. "UseMaxVal"] = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls[attr .. "MaxVal"], "LEFT" }, { settingsSection.marginX + controls.maxValLabel.width(), 0, settingsColumns[4].height }, "", function(state)
-			if state then -- If box is switched to 'checked', only allow change if less than two boxes are checked
-				local maxCheckCount = (configs[cfgSet()].str.useMaxVal and 1 or 0) + (configs[cfgSet()].dex.useMaxVal and 1 or 0) + (configs[cfgSet()].int.useMaxVal and 1 or 0)
-				if maxCheckCount < 2 then
-					configs[cfgSet()][attr].useMaxVal = state
+		controls[attr .. "UseMaxVal"] = new("CheckBoxControl"):CheckBoxControl(
+			{ "LEFT", controls[attr .. "MaxVal"], "LEFT" },
+			{ settingsSection.marginX + controls.maxValLabel.width(), 0, settingsColumns[4].height },
+			"",
+			function(state)
+				if state then -- If box is switched to 'checked', only allow change if less than two boxes are checked
+					local cur = configs[cfgSet()]
+					local maxCheckCount = (cur.str.useMaxVal and 1 or 0)
+						+ (cur.dex.useMaxVal and 1 or 0)
+						+ (cur.int.useMaxVal and 1 or 0)
+					if maxCheckCount < 2 then
+						cur[attr].useMaxVal = state
+					else
+						controls[attr .. "UseMaxVal"].state = false
+					end
 				else
-					controls[attr .. "UseMaxVal"].state = false
+					configs[cfgSet()][attr].useMaxVal = state
 				end
-			else
-				configs[cfgSet()][attr].useMaxVal = state
-			end
-			updateMaxValHighlights()
-		end, "Enabling a \"Max Value\" will ignore the weight and stop allocating this attribute once the threshold is exceeded\n^7Takes priority over \"Meet Requirements First\" (highlighted in red if below current requirement)\n^8(no more than two attributes can be limited this way)^7", configs[cfgSet()][attr].useMaxVal)
+				updateMaxValHighlights()
+			end,
+			"^7Ignores the weight and stops allocating this attribute\nonce the Max Value threshold is reached.\n"
+				.. "^8(No more than two attributes can be limited this way)^7",
+			configs[cfgSet()][attr].useMaxVal
+		)
 	end
 
 	-- Extra Options Section
-	local extraOptionsXOffset = controls[settingsColumns[1].id .. "Label"].width() + controls[settingsColumns[2].id .. "Label"].width() + (2 * settingsSection.marginX) -- sum of dynamic widths and margins
+	-- Sum of dynamic widths and margins
+	local extraOptionsXOffset = controls[settingsColumns[1].id .. "Label"].width()
+		+ controls[settingsColumns[2].id .. "Label"].width()
+		+ (2 * settingsSection.marginX)
 
 	-- Meet Attribute Requirements First option
-	controls.useAttrReqLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.intLabel, "BOTTOMLEFT" }, { 0, settingsSection.marginY, settingsColumns[1].width, settingsColumns[1].height }, "^7Meet Requirements First")
-	controls.useAttrReqCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.useAttrReqLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(state)
-		configs[cfgSet()].useAttrReq = state
-		updateControlValues()
-	end,
-	"^7Enabling this option will prioritise satisfying current attribute requirements (Str/Dex/Int) before distributing remaining nodes using your configured Weights\n^8(Manual \"Max Value\" limits still take priority over requirements)^7", configs[cfgSet()].useAttrReq
+	controls.useAttrReqLabel = new("LabelControl"):LabelControl(
+		{ "TOPLEFT", controls.intLabel, "BOTTOMLEFT" },
+		{ 0, settingsSection.marginY, settingsColumns[1].width, settingsColumns[1].height },
+		"^7Meet Requirements First"
 	)
-	controls.attrReqHint = new("LabelControl"):LabelControl({ "LEFT", controls.useAttrReqCheck, "RIGHT" }, { 8, 0, 0, 16 }, function()
-		return "^8(Req: " .. colorCodes.STRENGTH .. (currentReqs.str or 0) .. "^8 / " .. colorCodes.DEXTERITY .. (currentReqs.dex or 0) .. "^8 / " .. colorCodes.INTELLIGENCE .. (currentReqs.int or 0) .. "^8)"
-	end)
+	controls.useAttrReqCheck = new("CheckBoxControl"):CheckBoxControl(
+		{ "LEFT", controls.useAttrReqLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
+		function(state)
+			configs[cfgSet()].useAttrReq = state
+			updateControlValues()
+		end,
+		"^7Prioritises satisfying current attribute requirements (Str/Dex/Int)\n"
+			.. "before distributing remaining nodes using your configured Weights.\n"
+			.. "^8(Manual \"Max Value\" limits still take priority over requirements)^7",
+		configs[cfgSet()].useAttrReq
+	)
+	controls.attrReqHint = new("LabelControl"):LabelControl(
+		{ "LEFT", controls.useAttrReqCheck, "RIGHT" }, { 8, 0, 0, 16 },
+		function()
+			return "^8(Req: "
+				.. colorCodes.STRENGTH .. (currentReqs.str or 0) .. "^8 / "
+				.. colorCodes.DEXTERITY .. (currentReqs.dex or 0) .. "^8 / "
+				.. colorCodes.INTELLIGENCE .. (currentReqs.int or 0) .. "^8)"
+		end
+	)
 	controls.attrReqHint.shown = function()
 		return configs[cfgSet()].useAttrReq
 	end
 
 	-- Ignore Mods options (Equipment / Jewels)
-	controls.ignoreModsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.useAttrReqLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Ignore Mods")
-	controls.ignoreEquipmentModsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.ignoreModsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(value)
-		configs[cfgSet()].ignoreEquipmentMods = value
-	end, "^7Enabling this option will ignore attribute modifiers gained from equipped gear, flasks/charms, and runes when calculating total player attributes\n^8(This includes both flat and percentage modifiers)^7", configs[cfgSet()].ignoreEquipmentMods)
-	controls.ignoreEquipmentModsLabel = new("LabelControl"):LabelControl({ "LEFT", controls.ignoreEquipmentModsCheck, "RIGHT" }, { 5, 0, 0, 16 }, "^7Equipment")
-	controls.ignoreJewelModsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.ignoreEquipmentModsLabel, "RIGHT" }, { 14, 0, 18 }, "", function(value)
-		configs[cfgSet()].ignoreJewelMods = value
-	end, "^7Enabling this option will ignore attribute modifiers gained from socketed jewels when calculating total player attributes\n^8(This includes both flat and percentage modifiers)^7", configs[cfgSet()].ignoreJewelMods)
-	controls.ignoreJewelModsLabel = new("LabelControl"):LabelControl({ "LEFT", controls.ignoreJewelModsCheck, "RIGHT" }, { 5, 0, 0, 16 }, "^7Jewels")
+	controls.ignoreModsLabel = new("LabelControl"):LabelControl(
+		{ "TOPLEFT", controls.useAttrReqLabel, "BOTTOMLEFT" },
+		{ 0, 10, settingsColumns[1].width, settingsColumns[1].height },
+		"^7Ignore Item Mods"
+	)
+	controls.ignoreEquipmentModsCheck = new("CheckBoxControl"):CheckBoxControl(
+		{ "LEFT", controls.ignoreModsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
+		function(value)
+			configs[cfgSet()].ignoreEquipmentMods = value
+		end,
+		"^7Ignores attribute modifiers gained from equipped gear,\nflasks/charms, and runes when calculating total attributes.\n"
+			.. "^8(Includes both flat and percentage modifiers)^7",
+		configs[cfgSet()].ignoreEquipmentMods
+	)
+	controls.ignoreEquipmentModsLabel = new("LabelControl"):LabelControl(
+		{ "LEFT", controls.ignoreEquipmentModsCheck, "RIGHT" }, { 5, 0, 0, 14 }, "^7Equipment"
+	)
+	controls.ignoreJewelModsCheck = new("CheckBoxControl"):CheckBoxControl(
+		{ "LEFT", controls.ignoreEquipmentModsLabel, "RIGHT" }, { 14, 0, 18 }, "",
+		function(value)
+			configs[cfgSet()].ignoreJewelMods = value
+		end,
+		"^7Ignores attribute modifiers gained from socketed jewels\nwhen calculating total player attributes.\n"
+			.. "^8(Includes both flat and percentage modifiers)^7",
+		configs[cfgSet()].ignoreJewelMods
+	)
+	controls.ignoreJewelModsLabel = new("LabelControl"):LabelControl(
+		{ "LEFT", controls.ignoreJewelModsCheck, "RIGHT" }, { 5, 0, 0, 14 }, "^7Jewels"
+	)
 
 	-- Use for both weapon sets option
-	controls.useForBothSetsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.ignoreModsLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Use for both Weapon Sets")
-	controls.useForBothSetsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.useForBothSetsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
+	controls.useForBothSetsLabel = new("LabelControl"):LabelControl(
+		{ "TOPLEFT", controls.ignoreModsLabel, "BOTTOMLEFT" },
+		{ 0, 10, settingsColumns[1].width, settingsColumns[1].height },
+		"^7Use for both Weapon Sets"
+	)
+	controls.useForBothSetsCheck = new("CheckBoxControl"):CheckBoxControl(
+		{ "LEFT", controls.useForBothSetsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
 		function(value)
 			local activeSet = cfgSet()
 			configs[activeSet].useForBothSets = value
@@ -1220,7 +1322,8 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 				configs[activeSet == 1 and 2 or 1].useForBothSets = false
 			end
 		end,
-		"^7Enabling this option will use the settings from this set regardless of active weapon set\n^8(Attribute requirements will still be based on each respective weapon set)^7",
+		"^7Uses the settings from this set regardless of active weapon set.\n"
+			.. "^8(Attribute requirements will still be based on each respective weapon set)^7",
 		configs[cfgSet()].useForBothSets
 	)
 
@@ -1239,13 +1342,17 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	end
 
 	-- Apply changes button
-	controls.apply = new("ButtonControl"):ButtonControl(nil, { mainButton.x.left, mainButton.y, mainButton.width, mainButton.height }, "Save Config", function()
-		applyChanges()
-		main:ClosePopup()
-	end)
+	controls.apply = new("ButtonControl"):ButtonControl(
+		nil, { mainButton.x.left, mainButton.y, mainButton.width, mainButton.height }, "Save Config",
+		function()
+			applyChanges()
+			main:ClosePopup()
+		end
+	)
 
 	-- Re-allocate all button
-	controls.reallocateAll = new("ButtonControl"):ButtonControl(nil, { mainButton.x.center, mainButton.y, mainButton.width, mainButton.height }, "Re-Allocate All",
+	controls.reallocateAll = new("ButtonControl"):ButtonControl(
+		nil, { mainButton.x.center, mainButton.y, mainButton.width, mainButton.height }, "Re-Allocate All",
 		function()
 			local targetSet = cfgSet()
 			local function runRealloc(includeShared)
@@ -1259,7 +1366,10 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			if M.HasWeaponSetAttributeNodes(spec, targetSet) then
 				main:OpenConfirmPopup(
 					"Confirm Re-Allocation",
-					"Re-allocate attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSetLabel .. ".\n\nChoose whether to re-allocate both shared and Weapon Set " .. targetSetLabel .. " nodes, or only Weapon Set " .. targetSetLabel .. " nodes.",
+					"Re-allocate attribute travel nodes based on your Auto Attribute settings for Weapon Set "
+						.. targetSetLabel .. ".\n\n"
+						.. "Choose whether to re-allocate both shared and Weapon Set " .. targetSetLabel
+						.. " nodes, or only Weapon Set " .. targetSetLabel .. " nodes.",
 					"Shared + Set " .. targetSetLabel,
 					function()
 						runRealloc(true)
@@ -1272,7 +1382,8 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			else
 				main:OpenConfirmPopup(
 					"Confirm Re-Allocation",
-					"This will re-allocate all attribute travel nodes based on your Auto Attribute settings for Weapon Set " .. targetSetLabel .. ".\n\nContinue?",
+					"This will re-allocate all attribute travel nodes based on your Auto Attribute settings\n"
+						.. "for Weapon Set " .. targetSetLabel .. ".\n\nContinue?",
 					"Confirm",
 					function()
 						runRealloc(true)
@@ -1283,9 +1394,12 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	)
 
 	-- Cancel button
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, { mainButton.x.right, mainButton.y, mainButton.width, mainButton.height }, "Cancel", function()
-		main:ClosePopup()
-	end)
+	controls.cancel = new("ButtonControl"):ButtonControl(
+		nil, { mainButton.x.right, mainButton.y, mainButton.width, mainButton.height }, "Cancel",
+		function()
+			main:ClosePopup()
+		end
+	)
 
 	main:OpenPopup(window.width, window.height, "Auto Attribute Config", controls, "apply", nil, "cancel")
 
