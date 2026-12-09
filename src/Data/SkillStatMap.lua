@@ -1924,8 +1924,7 @@ return function(mod, flag, skill)
 	mod("ForkCountMax", "BASE", nil),
 },
 ["number_of_additional_forks_base"] = {
-	flag("ForkTwice"),
-	mod("ForkCountMax", "BASE", nil),
+	mod("BaseForkCount", "BASE", nil),
 },
 ["active_skill_returning_projectile_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "ReturningProjectile" }),
@@ -2769,6 +2768,9 @@ return function(mod, flag, skill)
 ["base_curse_delay_+%"] = {
 	mod("CurseDelay", "INC", nil),
 },
+["curse_delay_+%"] = {
+	mod("CurseDelay", "INC", nil),
+},
 -- Hex
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
@@ -2928,10 +2930,153 @@ return function(mod, flag, skill)
 	mod("AdditionalCooldownUses", "BASE", nil)
 },
 ["base_limit_+"] = {
-	mod("AdditionalCooldownUses", "BASE", nil),
+	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillName", skillName = "Frost Bomb", neg = true }),
+	mod("ActiveSkillLimitBonus", "BASE", nil),
 },
 ["support_storm_skill_limit_+"] = {
 	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
+	mod("ActiveSkillLimitBonus", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
+},
+["base_maximum_number_of_frost_bombs"] = {
+	mod("ActiveSkillLimit", "BASE", nil),
+},
+["base_number_of_frozen_locus_allowed"] = {
+	mod("ActiveSkillLimit", "BASE", nil),
+},
+["base_number_of_entangle_roots_allowed"] = {
+	mod("ActiveSkillLimit", "BASE", nil),
+},
+["base_number_of_tornado_shots_allowed"] = {
+	mod("ActiveSkillLimit", "BASE", nil),
+},
+["number_of_tornados_allowed"] = {
+	mod("ActiveSkillLimit", "BASE", nil),
+},
+["ghost_dance_max_stacks"] = {
+	mod("GhostShroudsMax", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Ghost Dance", unscalable = true }),
+},
+["base_aggravate_bleeding_on_attack_hit_chance_%"] = {
+	mod("BleedAggravationChance", "BASE", nil, ModFlag.Attack),
+},
+["projectile_return_%_chance"] = {
+	mod("ProjectileReturnChance", "BASE", nil),
+},
+["blink_travel_distance"] = {
+	mod("BlinkDistance", "BASE", nil),
+	div = 10,
+},
+["cast_on_dodge_dodge_roll_distance_granted_+"] = {
+	mod("DodgeRollDistanceBonus", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	div = 10,
+},
+["shield_charge_extra_distance"] = {
+	mod("ShieldChargeTravelDistanceInc", "BASE", nil),
+},
+["toxic_domain_buff_linger_duration_ms"] = {
+	mod("ToxicBloomLingerDuration", "BASE", nil),
+	div = 1000,
+},
+["incinerate_maximum_fuel"] = {
+	mod("IncinerateMaximumFuel", "BASE", nil),
+	div = 1000,
+},
+["orb_of_storms_maximum_number_of_hits"] = {
+	mod("OrbOfStormsHitLimit", "BASE", nil),
+},
+["bell_hit_limit"] = {
+	mod("TempestBellHitLimit", "BASE", nil),
+},
+["maximum_number_of_crossbow_heat_stacks"] = {
+	mod("MaximumCrossbowHeat", "BASE", nil),
+},
+["shearing_bolts_number_of_empowered_attacks"] = {
+	mod("IceTippedArrowsEmpoweredAttacks", "BASE", nil),
+},
+["base_number_of_verisium_runes_allowed"] = {
+	mod("ActiveSkillLimit", "BASE", nil),
+},
+["chance_to_gain_1_more_random_charge_%"] = {
+	mod("ExtraRandomChargeChance", "BASE", nil),
+},
+["remnant_pickup_range_+%"] = {
+	mod("RemnantPickupRange", "INC", nil),
+},
+["chance_for_exerted_attacks_to_not_reduce_count_%"] = {
+	mod("EmpoweredAttackRetentionChance", "BASE", nil),
+},
+["chance_to_not_consume_glory_%"] = {
+	mod("GloryRetentionChance", "BASE", nil),
+},
+["base_chance_to_not_consume_corpse_%"] = {
+	mod("CorpseRetentionChance", "BASE", nil),
+},
+["base_ward_cost_efficiency_+%"] = {
+	mod("WardCostEfficiency", "INC", nil),
+},
+["additional_infusion_gain_chance_%"] = {
+	mod("ExtraInfusionChance", "BASE", nil),
+},
+["ward_remnants_spawn_remnant_on_stun_cooldown_ms"] = {
+	mod("RemnantOnStunCooldown", "BASE", nil),
+	div = 1000,
+},
+["blood_hunt_explosion_%_blood_loss_to_deal_as_life_loss"] = {
+	mod("BloodLossDealtAsLifeLoss", "BASE", nil),
+},
+["lightning_conduit_x_additional_strikes_if_consumed_a_shock"] = {
+	mod("LightningConduitExtraBolts", "BASE", nil),
+},
+["living_bomb_damage_threshold_%_of_ailment_threshold"] = {
+	mod("LivingBombDamageThreshold", "BASE", nil),
+},
+["mana_tempest_mana_cost_%_to_add_to_cost_per_second"] = {
+	mod("ManaTempestDrainIncrease", "BASE", nil),
+},
+["final_strike_number_of_spirit_strikes"] = {
+	mod("TempestFlurryAdditionalTargets", "BASE", nil),
+},
+["arctic_armour_armour_granted_+%_per_stage"] = {
+	mod("Armour", "INC", nil, 0, 0, { type = "Multiplier", var = "ArcticArmourStages", limitVar = "ArcticArmourStageLimit" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Arctic Armour", effectCond = "ArcticArmourHasStages" }),
+},
+["maximum_number_of_arctic_armour_stationary_stacks"] = {
+	mod("Multiplier:ArcticArmourStageLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Arctic Armour", effectCond = "ArcticArmourHasStages", unscalable = true }),
+},
+["gem_quality_ancestral_cry_global_fire_damage_granted_+%_final"] = {
+	mod("FireDamage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Ancestral Cry" }),
+},
+["emergency_reload_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0,
+		{ type = "SkillType", skillType = SkillType.CrossbowSkill },
+		{ type = "SkillType", skillType = SkillType.Grenade, neg = true },
+		{ type = "SkillType", skillType = SkillType.CrossbowAmmoSkill, neg = true },
+		{ type = "GlobalEffect", effectType = "Buff", effectName = "Emergency Reload", effectCond = "EmergencyReloadEmpowered" }),
+},
+["shielding_cry_grant_X_guard_per_5_mp"] = {
+	mod("FortifyingCryGuardPerFivePower", "BASE", nil),
+},
+["shielding_cry_grant_X_guard_per_5_mp_mp_cap"] = {
+	mod("FortifyingCryGuardPowerCap", "BASE", nil),
+},
+["fortifying_cry_guard_gained_+%_final"] = {
+	mod("FortifyingCryGuard", "MORE", nil),
+},
+["stun_threshold_+%_while_channelling"] = {
+	mod("ChannellingStunThreshold", "INC", nil, 0, 0, { type = "Condition", var = "Channelling" }),
+},
+["wild_beast_energy_per_hit"] = {
+	mod("SavageFuryPerHit", "BASE", nil),
+},
+["animus_exchange_gain_%_maximum_life_spent_as_ward"] = {
+	mod("AnimusExchangeLifeAsWard", "BASE", nil),
+},
+["animus_exchange_spend_up_to_X_life"] = {
+	mod("AnimusExchangeLifeSacrificeLimit", "BASE", nil),
+},
+["rune_ward_block_%_damage_taken"] = {
+	mod("RunicReprieveBlockedDamageTaken", "BASE", nil),
+},
+["triskelion_cascade_next_skill_area_of_effect_+%_final"] = {
+	mod("AreaOfEffect", "MORE", nil, ModFlag.Spell, 0, { type = "SkillType", skillType = SkillType.Cascadable }, { type = "GlobalEffect", effectType = "Buff", effectName = "Triskelion Cascade", effectCond = "TriskelionCascadeEmpowered", unscalable = true }),
 },
 ["kill_enemy_on_hit_if_under_10%_life"] = {
 	flag("CanCull"), -- none of the skills with this stat say anything about a 10% threshold
@@ -2973,6 +3118,14 @@ return function(mod, flag, skill)
 },
 ["armour_break_physical_damage_%_dealt_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+	mod("ArmourBreakFromPhysicalDamage", "BASE", nil),
+},
+["armour_break_for_%_of_poison_damage_over_poison_duration"] = {
+	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+	mod("ArmourBreakFromPoisonDamage", "BASE", nil),
+},
+["gem_quality_earthquake_damaging_ailment_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
 },
 ["chaos_damage_%_dealt_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
@@ -3050,8 +3203,14 @@ return function(mod, flag, skill)
 ["cannot_consume_power_frenzy_endurance_charges"] = {
 	flag("Condition:CannotConsumeCharges"),
 },
+["charge_skip_consume_chance_%"] = {
+	mod("ChargeRetentionChance", "BASE", nil),
+},
 ["cannot_consume_infusions"] = {
 	flag("Condition:CannotConsumeInfusion"),
+},
+["chance_to_not_consume_infusion_%"] = {
+	mod("InfusionRetentionChance", "BASE", nil),
 },
 ["set_base_heavy_stun_duration_ms"] = {
 	mod("StunDuration", "OVERRIDE", nil),

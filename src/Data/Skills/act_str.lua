@@ -4132,9 +4132,6 @@ skills["EarthquakePlayer"] = {
 					skill("duration", nil),
 					div = 1000,
 				},
-				["gem_quality_earthquake_damaging_ailment_effect_+%_final"] = {
-					mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
-				},
 			},
 			baseFlags = {
 				attack = true,
@@ -13514,7 +13511,7 @@ skills["MagmaBarrierPlayer"] = {
 					mod("BlockChance", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Magma Barrier" }),
 				},
 				["magma_barrier_maximum_block_chance_granted_%"] = {
-					mod("BlockChance", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Magma Barrier" }),
+					mod("BlockChanceMax", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Magma Barrier" }),
 				},
 			},
 			baseFlags = {

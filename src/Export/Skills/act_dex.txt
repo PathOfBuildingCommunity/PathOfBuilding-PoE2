@@ -387,11 +387,6 @@ statMap = {
 #skill PoisonBurstArrowPlayer
 #set PoisonBurstArrowPlayer
 #flags attack projectile
-statMap = {
-	["armour_break_for_%_of_poison_damage_over_poison_duration"] = {
-		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
-	},
-},
 #mods
 #set PoisonBurstArrowCloudPlayer
 #flags attack projectile area duration
