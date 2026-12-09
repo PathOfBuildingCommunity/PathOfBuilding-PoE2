@@ -18,6 +18,23 @@ describe("TestAttacks", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, 5 * build.calcsTab.mainOutput.HitChance / 100)
 	end)
 
+	it("adds attack damage of any type equal to a percentage of maximum life", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Rare
+			Test Ring
+			Ruby Ring
+			+1000 to maximum Life
+			Attacks have added Chaos damage equal to 3% of maximum Life
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+		local mainHand = build.calcsTab.mainOutput.MainHand
+		local expected = build.calcsTab.mainOutput.Life * 3 / 100
+		assert.True(mainHand.ChaosMinBase > 0)
+		assert.are.equals(mainHand.ChaosMinBase, mainHand.ChaosMaxBase)
+		assert.True(math.abs(mainHand.ChaosMinBase - expected) <= 1)
+	end)
+
 	it("creates an item and has the correct crit multi", function()
 		assert.are.equals(2, build.calcsTab.mainOutput.CritMultiplier)
 		build.itemsTab:CreateDisplayItemFromRaw([[
