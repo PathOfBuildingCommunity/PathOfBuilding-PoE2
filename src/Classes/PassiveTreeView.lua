@@ -552,7 +552,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if hoverNode.path and not shouldBlockGlobalNodeAllocation(hoverNode) then
 					-- Handle allocation of unallocated nodes
 					if hoverNode.isAttribute and not hotkeyPressed then
-						build.treeTab:ModifyAttributePopup(hoverNode)
+						build.treeTab:ModifyAttributePopup(hoverNode, spec.allocMode)
 					else
 						-- the odd conditional here is so the popup only calls AllocNode inside and to avoid duplicating some code
 						-- same flow for hotkey attribute and non attribute nodes
