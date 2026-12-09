@@ -389,12 +389,20 @@ function ConfigTabClass:ConfigTab(build)
 				t_insert(tooltipFuncs, varData.tooltip)
 			end
 
-			local optionMods
+			local conditionSources
 			if varData.type == "check" and varData.apply then
-				optionMods = { player = new("ModList"):ModList(), enemy = new("ModList"):ModList() }
+				local optionMods = { player = new("ModList"):ModList(), enemy = new("ModList"):ModList() }
 				varData.apply(true, optionMods.player, optionMods.enemy, self.build)
+				local sourcesRevision, sources
+				conditionSources = function()
+					if sourcesRevision ~= self.build.outputRevision then
+						sourcesRevision = self.build.outputRevision
+						sources = self:GetConditionSources(optionMods)
+					end
+					return sources
+				end
 				t_insert(tooltipFuncs, function()
-					local sources = self:GetConditionSources(optionMods)
+					local sources = conditionSources()
 					return sources and colorCodes.TIP .. "Already active from: " .. sources
 				end)
 			end
@@ -848,11 +856,11 @@ function ConfigTabClass:ConfigTab(build)
 				end
 			end
 
-			if optionMods then
+			if conditionSources then
 				local unmarkedLabel = control.label
 				control.label = function()
 					local label = type(unmarkedLabel) == "function" and unmarkedLabel() or unmarkedLabel
-					return self:GetConditionSources(optionMods) and colorCodes.TIP .. label:gsub("%^7", colorCodes.TIP) or label
+					return conditionSources() and colorCodes.TIP .. label:gsub("%^7", colorCodes.TIP) or label
 				end
 			end
 

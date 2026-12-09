@@ -98,6 +98,17 @@ describe("TestConfig", function()
 			recalc("")
 			assert.falsy(tooltip("buffArcaneSurge"):find("Already active", 1, true))
 		end)
+
+		it("looks up the sources only once per calculation", function()
+			recalc("You have Onslaught")
+			local control = build.configTab.varControls.buffOnslaught
+			control:GetProperty("label")
+			local tabulate = spy.on(build.calcsTab.mainEnv.player.modDB, "Tabulate")
+			control:GetProperty("label")
+			tooltip("buffOnslaught")
+			assert.spy(tabulate).was_not_called()
+			tabulate:revert()
+		end)
 	end)
 
 	describe("ConfigTab", function()
