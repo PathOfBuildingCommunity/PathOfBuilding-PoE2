@@ -407,9 +407,9 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					end
 				end
 				if nextSkill then
-					if fullEnv.weaponSetEnvs or nextSkill.socketGroup.usingSkillSet ~= fullEnv.weaponSet then
-						-- Per-set databases cannot be reused across a set transition, and paired
-						-- environments share auxiliary skill objects mutated by perform().
+					if (skillEnv ~= fullEnv and fullEnv.weaponSetEnvs) or nextSkill.socketGroup.usingSkillSet ~= fullEnv.weaponSet then
+						-- Per-set databases cannot be reused across a set transition, and a pass on
+						-- the paired environment leaves its database dirty for the composed skill list.
 						fullEnv, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, nextSkill.socketGroup))
 					else
 						local accelerationTbl = {
