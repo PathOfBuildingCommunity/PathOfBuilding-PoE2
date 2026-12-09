@@ -2725,15 +2725,6 @@ local specialModList = {
 	["leeches ([%d%.]+)%% of (%a+) damage as energy shield"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageEnergyShieldLeech", "BASE", num, nil, ModFlag.Attack, 0),
 	} end,
-	["leeche?s? ([%d%.]+)%% of maximum ([%a ]+) when you cast a spell"] = function(num, _, resStr)
-		local res = combineToUpper(resStr)
-		if res ~= "Life" and res ~= "Mana" and res ~= "EnergyShield" then
-			return nil
-		end
-		return {
-			mod(res .. "LeechAmountPerUse", "BASE", 1, nil, ModFlag.Spell, 0, { type = "PercentStat", stat = res, percent = num }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }),
-		}
-	end,
 	["leeche?s? ([%d%.]+)%% of (%a+) attack damage as mana"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageManaLeech", "BASE", num, nil, ModFlag.Attack, 0),
 	} end,

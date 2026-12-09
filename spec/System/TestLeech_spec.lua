@@ -625,129 +625,6 @@ describe("TestLeech", function()
 		end)
 	end)
 
-	describe("per-use leech (Lifesprig)", function()
-		local LIFESPRIG_WAND = [[
-			Lifesprig
-			Attuned Wand
-			Leeches 1% of maximum Life when you Cast a Spell
-		]]
-
-		it("applies Lifesprig per-use leech to self-cast spells, not attacks or triggered spells", function()
-			equipItem(LIFESPRIG_WAND, "Weapon 1")
-			addSkill("Bone Cage 10/0  1")
-			setEnemyLevel(1)
-			local spellOutput = setCustomMods("")
-
-			assert.are.near(math.ceil(spellOutput.Life * 0.01), spellOutput.LifeLeechAmountPerUse, 1e-4, "self-cast spell LifeLeechAmountPerUse")
-			assertGreater(spellOutput.LifeLeechRateTotal, 0, "self-cast spell LifeLeechRateTotal > 0")
-
-			-- Triggered spell must not trigger Lifesprig ("when you Cast a Spell")
-			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nBone Cage 10/0  1")
-			recalculate()
-			local triggeredBoneCage
-			for _, activeSkill in ipairs(build.calcsTab.calcsEnv.player.activeSkillList) do
-				if activeSkill.activeEffect.grantedEffect.name == "Bone Cage" and activeSkill.skillTypes[SkillType.Triggered] then
-					triggeredBoneCage = activeSkill
-					break
-				end
-			end
-			assert.is_not_nil(triggeredBoneCage, "triggered Bone Cage active skill found")
-			assert.are.equals(0, triggeredBoneCage.skillModList:Sum("BASE", triggeredBoneCage.skillCfg, "LifeLeechAmountPerUse"), "triggered spell gets 0 LifeLeechAmountPerUse")
-
-			-- Shield attack while Lifesprig is still equipped must not get spell-cast leech
-			equipItem([[
-				Test Shield
-				Splintered Tower Shield
-			]], "Weapon 2")
-			local attackOutput = addSkill("Shield Charge 10/0  1")
-			assert.is_true(build.itemsTab.slots["Weapon 1"].selItemId ~= 0, "Lifesprig remains equipped in Weapon 1")
-			assert.are.equals(0, attackOutput.LifeLeechAmountPerUse, "shield attack gets 0 spell-cast LifeLeechAmountPerUse")
-			assert.are.equals(0, attackOutput.LifeLeechRateTotal, "shield attack gets 0 spell-cast LifeLeechRateTotal")
-		end)
-
-		it("bypasses enemy leech resistance and scales with leech amount, speed, recovery rate, and instant leech", function()
-			equipItem(LIFESPRIG_WAND, "Weapon 1")
-			addSkill("Bone Cage 10/0  1")
-			setEnemyLevel(1)
-			local lvl1Output = setCustomMods("+900 to maximum Life")
-			local basePerUse = math.ceil(lvl1Output.Life * 0.01)
-
-			-- Enemy level leech resistance must not affect per-use leech
-			setEnemyLevel(84)
-			local lvl84Output = recalculate()
-			assert.are.near(basePerUse, lvl84Output.LifeLeechAmountTotal, 1e-4, "per-use leech bypasses enemy leech res")
-			assert.are.near(lvl1Output.LifeLeechRateTotal, lvl84Output.LifeLeechRateTotal, 1e-4, "per-use leech rate unchanged at level 84")
-
-			-- Scales with LeechAmount, LeechRate (faster), RecoveryRate, and InstantLeech
-			local scaledOutput = setCustomMods([[
-				+900 to maximum Life
-				50% increased amount of Life Leeched
-				Leech Life 25% faster
-				20% increased Life Recovery Rate
-				20% of Life Leech is Instant
-			]])
-			local expectedScaledTotal = basePerUse * 1.5
-			local expectedInstantPerUse = expectedScaledTotal * 0.20
-			local expectedOverTimeAmt = expectedScaledTotal * 0.80
-			local expectedDuration = 1 / 1.25
-			local uptime = math.min(scaledOutput.Speed * expectedDuration, 1)
-			local expectedOverTimeRate = (expectedOverTimeAmt / expectedDuration) * 1.20 * uptime
-			local expectedInstantRate = expectedInstantPerUse * scaledOutput.Speed
-
-			assert.are.near(expectedDuration, scaledOutput.LifeLeechDuration, 1e-6, "scaled per-use duration")
-			assert.are.near(expectedInstantPerUse, scaledOutput.LifeLeechAmountInstant, 1e-4, "scaled per-use instant amount")
-			assert.are.near(expectedInstantRate, scaledOutput.LifeLeechRateInstant, 1e-4, "scaled per-use instant rate")
-			assert.are.near(expectedOverTimeRate, scaledOutput.LifeLeechRateOverTime, 1e-4, "scaled per-use over-time rate")
-		end)
-
-		it("competes via max() for over-time rate while summing instant rates independently with hit-based leech", function()
-			equipItem(LIFESPRIG_WAND, "Weapon 1")
-			addSkill("Bone Cage 10/0  1")
-			setEnemyLevel(84)
-
-			-- Case 1: High max life + high enemy leech res => per-use over-time > hit-based over-time
-			local perUseOnly = setCustomMods([[
-				+5000 to maximum Life
-				20% of Life Leech is Instant
-			]])
-			local perUseOT = perUseOnly.LifeLeechRateOverTime
-			local perUseInst = perUseOnly.LifeLeechRateInstant
-
-			local hitOnly = setCustomMods([[
-				+5000 to maximum Life
-				Leech 2% of Physical Damage as Life
-				20% of Life Leech is Instant
-			]])
-			-- Remove Lifesprig to measure pure hit-based leech cleanly
-			build.itemsTab.slots["Weapon 1"]:SetSelItemId(0)
-			hitOnly = recalculate()
-			local hitOT = hitOnly.LifeLeechRateOverTime
-			local hitInst = hitOnly.LifeLeechRateInstant
-
-			assertGreater(perUseOT, hitOT, "setup check: per-use over-time > hit over-time")
-
-			-- Re-equip Lifesprig so both hit-based and per-use leech are active
-			equipItem(LIFESPRIG_WAND, "Weapon 1")
-			local combinedPerUseWins = setCustomMods([[
-				+5000 to maximum Life
-				Leech 2% of Physical Damage as Life
-				20% of Life Leech is Instant
-			]])
-			assert.are.near(perUseOT, combinedPerUseWins.LifeLeechRateOverTime, 1e-4, "over-time picks winning per-use rate (does not sum)")
-			assert.are.near(perUseInst + hitInst, combinedPerUseWins.LifeLeechRateInstant, 1e-4, "instant rates sum independently")
-
-			-- Case 2: Low enemy leech res + strong hit leech => hit-based over-time > per-use over-time
-			setEnemyLevel(1)
-			local combinedHitWins = setCustomMods([[
-				Adds 2000 to 2000 Physical Damage to Spells
-				Leech 10% of Physical Damage as Life
-				20% of Life Leech is Instant
-			]])
-			local perUseAtLowLife = combinedHitWins.Life * 0.01 * 0.80 * math.min(combinedHitWins.Speed, 1)
-			assertGreater(combinedHitWins.LifeLeechRateOverTime, perUseAtLowLife, "hit-based over-time wins when stronger than per-use")
-		end)
-	end)
-
 	describe("dual-wielding modes", function()
 		it("picks strongest active hand for overlapping alternating weapons with different attack speeds", function()
 			equipItem([[
@@ -932,12 +809,7 @@ describe("TestLeech", function()
 			assertLess(insteadOutput.LifeLeechAmountTotal, asWellAsOutput.LifeLeechAmountTotal, "instead drops physical contribution")
 		end)
 
-		it("redirects hit-based and per-use Life leech to Energy Shield with Ghost Reaver", function()
-			equipItem([[
-				Lifesprig
-				Attuned Wand
-				Leeches 1% of maximum Life when you Cast a Spell
-			]], "Weapon 1")
+		it("redirects hit-based Life leech to Energy Shield with Ghost Reaver", function()
 			addSkill("Bone Cage 10/0  1")
 			setEnemyLevel(1)
 
@@ -945,9 +817,7 @@ describe("TestLeech", function()
 				+500 to maximum Life
 				Leech 5% of Physical Damage as Life
 			]])
-			local baseLifePerUse = baseOutput.LifeLeechAmountPerUse
 			local baseLifeRate = baseOutput.LifeLeechRateTotal
-			assertGreater(baseLifePerUse, 0, "baseline LifeLeechAmountPerUse > 0")
 			assertGreater(baseLifeRate, 0, "baseline LifeLeechRateTotal > 0")
 
 			local grOutput = setCustomMods([[
@@ -958,8 +828,6 @@ describe("TestLeech", function()
 
 			assert.are.equals(0, grOutput.LifeLeechFromPhysical, "Ghost Reaver zeroes LifeLeechFromPhysical")
 			assert.are.equals(5, grOutput.EnergyShieldLeechFromPhysical, "Ghost Reaver redirects to EnergyShieldLeechFromPhysical")
-			assert.are.equals(0, grOutput.LifeLeechAmountPerUse, "Ghost Reaver zeroes LifeLeechAmountPerUse")
-			assert.are.near(baseLifePerUse, grOutput.EnergyShieldLeechAmountPerUse, 1e-4, "Ghost Reaver redirects per-use leech to ES")
 			assert.are.equals(0, grOutput.LifeLeechRateTotal, "Ghost Reaver zeroes LifeLeechRateTotal")
 			assert.are.near(baseLifeRate, grOutput.EnergyShieldLeechRateTotal, 1e-4, "Ghost Reaver transfers full rate to ES")
 		end)
@@ -1020,11 +888,6 @@ describe("TestLeech", function()
 		end)
 
 		it("blocks leech under CannotLeech, CannotGain, and enemy CannotLeechFromSelf flags", function()
-			equipItem([[
-				Lifesprig
-				Attuned Wand
-				Leeches 1% of maximum Life when you Cast a Spell
-			]], "Weapon 1")
 			addSkill("Bone Cage 10/0  1")
 			setEnemyLevel(1)
 
@@ -1034,7 +897,6 @@ describe("TestLeech", function()
 				Cannot Leech Life
 			]])
 			assert.are.equals(0, cannotLeechOutput.LifeLeechRateTotal, "CannotLeechLife zeroes LifeLeechRateTotal")
-			assert.are.equals(0, cannotLeechOutput.LifeLeechAmountPerUse, "CannotLeechLife zeroes LifeLeechAmountPerUse")
 			assertGreater(cannotLeechOutput.ManaLeechRateTotal, 0, "CannotLeechLife preserves ManaLeechRateTotal")
 
 			local cannotGainOutput = setCustomMods([[
@@ -1098,12 +960,7 @@ describe("TestLeech", function()
 			assert.are.near(avgOutput.LifeLeechAmountPerHit + avgOutput.LifeOnHit, avgOutput.LifeLeechGainPerHit, 1e-4, "LifeLeechGainPerHit = LeechAmountPerHit + OnHit")
 		end)
 
-		it("generates CALCS leech breakdowns without errors for single, dual-wield, instant, and mixed per-use setups", function()
-			equipItem([[
-				Lifesprig
-				Attuned Wand
-				Leeches 1% of maximum Life when you Cast a Spell
-			]], "Weapon 1")
+		it("generates CALCS leech breakdowns without errors for single, dual-wield, and instant setups", function()
 			addSkill("Bone Cage 10/0  1")
 			setEnemyLevel(1)
 			setCustomMods([[

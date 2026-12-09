@@ -294,38 +294,6 @@ return function(modDB, output, actor)
 		t_insert(out, s_format("= %d", m_floor(effectiveAmt + 0.5)))
 	end
 
-	--- Appends over-time leech result lines (active/inactive competition status and optional non-instant split).
-	---@param out table breakdown output array
-	---@param scaledAmt number scaled pre-instant over-time amount
-	---@param overTimeAmt number final over-time amount after non-instant proportion
-	---@param overTimeRate number resulting over-time recovery rate per second
-	---@param isActive boolean whether this source wins single-instance over-time competition
-	---@param hasBothOverTime boolean whether both hit-based and per-use over-time sources exist
-	---@param hasInstant boolean whether an instant leech proportion applies
-	---@param hasMult boolean whether amount/resistance multipliers were printed above
-	---@param instantProp number instant leech proportion (0..1)
-	---@param rateOrderMatchesAmount boolean whether higher amount also corresponds to higher rate
-	local function appendLeechOverTimeResult(out, scaledAmt, overTimeAmt, overTimeRate, isActive, hasBothOverTime, hasInstant, hasMult, instantProp, rateOrderMatchesAmount)
-		if hasBothOverTime then
-			local statusPrefix = isActive and "active instance" or "inactive instance"
-			local cmpWord = isActive and "higher" or "lower"
-			local status = rateOrderMatchesAmount and (statusPrefix .. "; " .. cmpWord) or s_format("%s; %s rate: %.1f/s", statusPrefix, cmpWord, overTimeRate or 0)
-			t_insert(out, s_format("= %.1f ^8(%s)", scaledAmt, status))
-			if isActive and hasInstant then
-				t_insert(out, s_format("x %.2f ^8(non-instant portion)", 1 - instantProp))
-				t_insert(out, s_format("= %.1f ^8(over-time)", overTimeAmt))
-			end
-		else
-			if hasInstant then
-				if hasMult then
-					t_insert(out, s_format("= %.1f", scaledAmt))
-				end
-				t_insert(out, s_format("x %.2f ^8(non-instant portion)", 1 - instantProp))
-			end
-			t_insert(out, s_format("= %.1f", overTimeAmt))
-		end
-	end
-
 	--- Creates breakdown for Stage 1: per-hand / skill base leech (damage types, 40k cap, base leech before amount/res mods).
 	--- Returns an optional second breakdown table for Critical Hits when crit and non-crit leech differ.
 	---@param handOutput table output table (globalOutput, output.MainHand, or output.OffHand)
@@ -446,14 +414,9 @@ return function(modDB, output, actor)
 		local hasInstant = instantProp > 0 and instantAmt > 0
 		local enemyLeechResMod = m_max((100 - enemyLeechResistance) / 100, 0)
 
-		local hasHitOverTime = overTimeAmt > 0 and (leechData.hitOverTimeAmount or 0) > 0
-		local hasPerUseOverTime = overTimeAmt > 0 and (leechData.perUseOverTimeAmount or 0) > 0
-		local hasBothOverTime = hasHitOverTime and hasPerUseOverTime
 		local hitScaled = leechData.hitOverTimeScaled or 0
-		local perUseScaled = leechData.perUseOverTimeScaled or 0
-		local rateOrderMatchesAmount = (leechData.perUseWins and perUseScaled >= hitScaled) or (not leechData.perUseWins and hitScaled >= perUseScaled)
 
-		if hasHitOverTime then
+		if overTimeAmt > 0 and (leechData.hitOverTimeAmount or 0) > 0 then
 			local combinedRounded = m_floor(leechData.hitRawAmount + 0.5)
 			if leechData.isDualWield then
 				if leechData.combinesHits then
@@ -482,8 +445,7 @@ return function(modDB, output, actor)
 				end
 				t_insert(out, "")
 			end
-			local hitLabel = hasBothOverTime and "Leech Amount (from hits):"
-				or (hasInstant and "Over-Time Leech Amount (from hits):")
+			local hitLabel = hasInstant and "Over-Time Leech Amount:"
 				or (leechData.isDualWield and "Final Leech Amount:")
 				or nil
 			local hitLines = breakdown.multiChain(out, {
@@ -493,84 +455,40 @@ return function(modDB, output, actor)
 				{ "%.4f ^8(level %d enemy leech resistance: %.2f%%)", enemyLeechResMod, enemyLevel or 1, enemyLeechResistance },
 				noTotal = true,
 			})
-			appendLeechOverTimeResult(out, hitScaled, leechData.hitOverTimeAmount, leechData.hitOverTimeRate, not leechData.perUseWins, hasBothOverTime, hasInstant, hitLines > 0, instantProp, rateOrderMatchesAmount)
-		end
-
-		if hasPerUseOverTime then
-			if #out > 0 then
-				t_insert(out, "")
+			if hasInstant then
+				if hitLines > 0 then
+					t_insert(out, s_format("= %.1f", hitScaled))
+				end
+				t_insert(out, s_format("x %.2f ^8(non-instant portion)", 1 - instantProp))
 			end
-			local perUseLines = breakdown.multiChain(out, {
-				label = (hasInstant and not hasBothOverTime) and "Over-Time Leech Amount (from skill use):" or "Leech Amount (from skill use):",
-				base = { "%.1f ^8(base leech per use; bypasses 40k cap & enemy leech res)", leechData.perUseRawAmount },
-				{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
-				noTotal = true,
-			})
-			appendLeechOverTimeResult(out, perUseScaled, leechData.perUseOverTimeAmount, leechData.perUseOverTimeRate, leechData.perUseWins, hasBothOverTime, hasInstant, perUseLines > 0, instantProp, rateOrderMatchesAmount)
+			t_insert(out, s_format("= %.1f", leechData.hitOverTimeAmount))
 		end
 
 		if hasInstant then
-			local hasHitInstant = (leechData.hitInstantPerHit or 0) > 0
-			local hasPerUseInstant = (leechData.perUseInstant or 0) > 0
-			if hasHitInstant then
-				if #out > 0 then
-					t_insert(out, "")
-				end
-				t_insert(out, hasPerUseInstant and "Instant Leech Amount (from hits):" or "Instant Leech Amount (average instance):")
-				t_insert(out, "^8(uses average instance, not strongest active instance)")
-				local hitInstantLines = breakdown.multiChain(out, {
-					base = { "%d ^8(average base leech)", m_floor(leechData.avgBasePerHit + 0.5) },
-					{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
-					{ "%.4f ^8(level %d enemy leech resistance: %.2f%%)", enemyLeechResMod, enemyLevel or 1, enemyLeechResistance },
-					noTotal = true,
-				})
-				if instantProp < 1 then
-					if hitInstantLines > 0 then
-						t_insert(out, s_format("= %.1f", (leechData.avgBasePerHit or 0) * leechData.amountMod * enemyLeechResMod))
-					end
-					t_insert(out, s_format("x %.2f ^8(instant portion)", instantProp))
-				end
-				t_insert(out, s_format("= %.1f", leechData.hitInstantPerHit))
+			if #out > 0 then
+				t_insert(out, "")
 			end
-			if hasPerUseInstant then
-				if #out > 0 then
-					t_insert(out, "")
+			t_insert(out, "Instant Leech Amount (average instance):")
+			t_insert(out, "^8(uses average instance, not strongest active instance)")
+			local hitInstantLines = breakdown.multiChain(out, {
+				base = { "%d ^8(average base leech)", m_floor(leechData.avgBasePerHit + 0.5) },
+				{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
+				{ "%.4f ^8(level %d enemy leech resistance: %.2f%%)", enemyLeechResMod, enemyLevel or 1, enemyLeechResistance },
+				noTotal = true,
+			})
+			if instantProp < 1 then
+				if hitInstantLines > 0 then
+					t_insert(out, s_format("= %.1f", (leechData.avgBasePerHit or 0) * leechData.amountMod * enemyLeechResMod))
 				end
-				local perUseInstantLines = breakdown.multiChain(out, {
-					label = hasHitInstant and "Instant Leech Amount (from skill use):" or "Instant Leech Amount (per use):",
-					base = { "%.1f ^8(base leech per use)", leechData.perUseRawAmount },
-					{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
-					noTotal = true,
-				})
-				if instantProp < 1 then
-					if perUseInstantLines > 0 then
-						t_insert(out, s_format("= %.1f", perUseScaled))
-					end
-					t_insert(out, s_format("x %.2f ^8(instant portion)", instantProp))
-				end
-				t_insert(out, s_format("= %.1f", leechData.perUseInstant))
+				t_insert(out, s_format("x %.2f ^8(instant portion)", instantProp))
 			end
+			t_insert(out, s_format("= %.1f", leechData.hitInstantPerHit))
 
-			if overTimeAmt > 0 or (hasHitInstant and hasPerUseInstant) then
+			if overTimeAmt > 0 then
 				t_insert(out, "")
 				t_insert(out, "Total:")
-				local first = true
-				local function addPart(val, label)
-					t_insert(out, s_format("%s%.1f ^8(%s)", first and "" or "+ ", val, label))
-					first = false
-				end
-				if overTimeAmt > 0 then
-					local overTimeLabel = hasBothOverTime
-						and (leechData.perUseWins and "over-time, skill use" or "over-time, hits")
-						or "over-time"
-					addPart(overTimeAmt, overTimeLabel)
-				end
-				if hasHitInstant then
-					addPart(leechData.hitInstantPerHit, hasPerUseInstant and "instant, hits" or "instant")
-				end
-				if hasPerUseInstant then
-					addPart(leechData.perUseInstant, hasHitInstant and "instant, skill use" or "instant")
-				end
+				t_insert(out, s_format("%.1f ^8(over-time)", overTimeAmt))
+				t_insert(out, s_format("+ %.1f ^8(instant)", leechData.hitInstantPerHit))
 				t_insert(out, s_format("= %.1f", totalAmt))
 			end
 		end
@@ -581,10 +499,9 @@ return function(modDB, output, actor)
 	--- Creates breakdown for Stage 3: leech recovery rate per second (or per hit when showAverage).
 	---@param res "Life" | "Mana" | "EnergyShield"
 	---@param hitRate number effective hits per second
-	---@param useRate number skill uses per second
 	---@param leechData table breakdown data table from CalcOffence Part 4
 	---@return table breakdown
-	function breakdown.leechRate(res, hitRate, useRate, leechData)
+	function breakdown.leechRate(res, hitRate, leechData)
 		local out = { }
 		local instantAmt = output[res .. "LeechAmountInstant"] or 0
 		local instantRate = output[res .. "LeechRateInstant"] or 0
@@ -593,12 +510,9 @@ return function(modDB, output, actor)
 		local instantProp = output[res .. "LeechInstantProportion"] or 0
 		local duration = output[res .. "LeechDuration"] or 0
 		local recoveryRateMod = output[res .. "RecoveryRateMod"] or 1
-		local overTimeAmount = leechData.overTimeAmount or 0
+		local overTimeAmount = leechData.hitOverTimeAmount or 0
 		local activeInstances = leechData.overTimeInstances or 0
 		local hitInstantPerHit = leechData.hitInstantPerHit or 0
-		local perUseInstant = leechData.perUseInstant or 0
-		local hitInstantRate = leechData.hitInstantRate or 0
-		local perUseInstantRate = leechData.perUseInstantRate or 0
 
 		if actor.mainSkill.skillData.showAverage then
 			local perHit = output[res .. "LeechAmountPerHit"] or 0
@@ -627,36 +541,18 @@ return function(modDB, output, actor)
 			end
 		else
 			if instantRate > 0 then
-				if hitInstantRate > 0 and perUseInstantRate > 0 then
-					t_insert(out, "Instant Leech Rate:")
-					t_insert(out, s_format("%.1f x %.2f = %.1f ^8(from hits)", hitInstantPerHit, hitRate, hitInstantRate))
-					t_insert(out, s_format("+ %.1f x %.2f = %.1f ^8(from skill use)", perUseInstant, useRate, perUseInstantRate))
-					t_insert(out, s_format("= %.1f ^8per second", instantRate))
-				elseif perUseInstantRate > 0 then
-					breakdown.multiChain(out, {
-						label = "Instant Leech Rate:",
-						base = { "%.1f ^8(instant leech per use; %d%% instant)", perUseInstant, m_floor(instantProp * 100 + 0.5) },
-						{ "%.2f ^8(uses per second)", useRate },
-						total = s_format("= %.1f ^8per second", instantRate),
-					})
-				else
-					breakdown.multiChain(out, {
-						label = "Instant Leech Rate:",
-						base = { "%.1f ^8(instant leech per instance; %d%% instant)", hitInstantPerHit, m_floor(instantProp * 100 + 0.5) },
-						{ "%.2f ^8(hits per second)", hitRate },
-						total = s_format("= %.1f ^8per second", instantRate),
-					})
-				end
+				breakdown.multiChain(out, {
+					label = "Instant Leech Rate:",
+					base = { "%.1f ^8(instant leech per instance; %d%% instant)", hitInstantPerHit, m_floor(instantProp * 100 + 0.5) },
+					{ "%.2f ^8(hits per second)", hitRate },
+					total = s_format("= %.1f ^8per second", instantRate),
+				})
 			end
 			if overTimeRate > 0 then
 				if instantRate > 0 then
 					t_insert(out, "")
 				end
-				local hasBothOverTime = (leechData.hitOverTimeRate or 0) > 0 and (leechData.perUseOverTimeRate or 0) > 0
-				local overTimeHeader = hasBothOverTime
-					and (leechData.perUseWins and "Over-Time Leech Rate (from skill use):" or "Over-Time Leech Rate (from hits):")
-					or "Over-Time Leech Rate:"
-				t_insert(out, overTimeHeader)
+				t_insert(out, "Over-Time Leech Rate:")
 				t_insert(out, s_format("%.1f ^8(active instance over-time amount)", overTimeAmount))
 				t_insert(out, s_format("/ %.2fs ^8(leech duration)", duration))
 				breakdown.multiChain(out, {
