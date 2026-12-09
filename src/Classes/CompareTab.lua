@@ -3433,7 +3433,7 @@ function CompareTabClass:DrawTree(vp, inputEvents, compareEntry)
 	if layout.overlay then
 		-- ========== OVERLAY MODE ==========
 		-- Uses the primary build's viewer with compareSpec set to the compare entry's spec.
-		-- PassiveTreeView automatically renders green (added), red (removed), blue (mastery differs).
+		-- PassiveTreeView automatically renders green (added), red (removed), blue (weapon set, mastery or jewel differs).
 		local treeAbsX = vp.x
 		local treeAbsY = vp.y + headerHeight
 		local treeHeight = vp.height - headerHeight - footerHeight
