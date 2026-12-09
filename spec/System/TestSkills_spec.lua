@@ -2164,6 +2164,24 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.calcsOutput.TotalDPS > basePinnacleDamage)
 	end)
 
+	it("Test Pinnacle of Power granted by Adonia's Ego", function()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: Unique\nAdonia's Ego\nSiphoning Wand\nImplicits: 0\nGrants Skill: Pinnacle of Power\n")
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		local pinnacle
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			for _, gem in ipairs(group.gemList) do
+				if gem.nameSpec == "Pinnacle of Power" then
+					pinnacle = gem
+				end
+			end
+		end
+		assert.is_not_nil(pinnacle)
+		assert.are.equals(20, pinnacle.level)
+		assert.is_not_nil(build.calcsTab.mainOutput)
+	end)
+
 	it("Flame Wall Projectile Buff", function()
 		build.skillsTab:PasteSocketGroup("Flame Wall 20/0  1")
 
