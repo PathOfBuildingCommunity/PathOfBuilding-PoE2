@@ -9,6 +9,7 @@ local t_remove = table.remove
 local m_min = math.min
 local m_max = math.max
 local m_floor = math.floor
+local m_abs = math.abs
 
 local dmgTypeList = {"Physical", "Lightning", "Cold", "Fire", "Chaos"}
 local catalystList = {"Flesh", "Neural", "Carapace", "Uul-Netol's", "Xoph's", "Tul's", "Esh's", "Chayula's", "Reaver", "Sibilant", "Skittering", "Adaptive", "Necrotic"}
@@ -113,13 +114,12 @@ local lineFlags = {
 	["suffix"] = true,
 }
 
-local function baseHasImplicitLine(base, line)
-	if not base or not base.implicit then
-		return false
-	end
-	for implicitLine in base.implicit:gmatch("[^\n]+") do
-		if implicitLine:match("^Grants Skill:") and (implicitLine == line or line:match("^" .. implicitLine:gsub("%(%d+%-%d+%)", "%%d+") .. "$")) then
-			return true
+local function baseHasImplicitLine(item, line)
+	for _, base in ipairs(item.baseCandidates or { item.base }) do
+		for implicitLine in (base.implicit or ""):gmatch("[^\n]+") do
+			if implicitLine:match("^Grants Skill:") and (implicitLine == line or line:match("^" .. implicitLine:gsub("%(%d+%-%d+%)", "%%d+") .. "$")) then
+				return true
+			end
 		end
 	end
 	return false
@@ -446,7 +446,8 @@ function ItemClass:GetUniqueDBItem()
 	if (self.rarity == "UNIQUE" or self.rarity == "RELIC") and main.uniqueDB then
 		local dbItem = main.uniqueDB.list[self.name]
 		if not dbItem and self.title and self.baseName then
-			local originalBaseName = self.baseName:match("^Runeforged (.+)") or self.baseName:match("^Runemastered (.+)")
+			local prefix = itemLib.getRuneforgedPrefix(self.baseName)
+			local originalBaseName = prefix and self.baseName:sub(#prefix + 2)
 			dbItem = originalBaseName and main.uniqueDB.list[self.title .. ", " .. originalBaseName]
 		end
 		return dbItem
@@ -469,7 +470,7 @@ end
 
 local getRangedModList
 -- Parse raw item data and extract item name, base type, quality, and modifiers
-function ItemClass:ParseRaw(raw, rarity, highQuality)
+function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	self.raw = raw
 	self.name = "?"
 	self.namePrefix = ""
@@ -520,8 +521,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		-- Determine if "Unidentified" item
 		local unidentified = false
 		if self.rarity == "UNIQUE" then
-			local unidentifiedBase = data.itemBases[self.rawLines[l]]
-			local identifiedBase = data.itemBases[self.rawLines[l+1]]
+			local unidentifiedBase = data.getItemBase(self.rawLines[l])
+			local identifiedBase = data.getItemBase(self.rawLines[l + 1])
 			if unidentifiedBase and not identifiedBase then
 				unidentified = true
 				self.name = "Unidentified item"
@@ -572,6 +573,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	local skippedRuneLines = 0
 	self.variantList = nil
 	self.baseList = nil
+	self.baseTypeIds = nil
 	self.versionList = nil
 	-- group ID -> variant ID -> eligible version IDs; version 0 means every version.
 	---@type table<number, table<number, table<number, boolean>>>
@@ -662,7 +664,11 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	self.requirements.dex = 0
 	self.requirements.int = 0
 	self.baseLines = { }
+	self.baseCandidates = nil
 	local importedLevelReq
+	local savedBaseId = forcedBaseId
+	local reportedAttributeReq = {}
+	local reportedWeaponStats = {}
 	local flaskBuffLines
 	local charmBuffLines
 	local deferJewelRadiusIndexAssignment
@@ -768,7 +774,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			end
 		else
 			line = linePrefix .. line .. linePostfix
-			local lineIsBaseImplicit = mode == "GAME" and not self.crafted and baseHasImplicitLine(self.base, line)
+			local lineIsBaseImplicit = mode == "GAME" and not self.crafted and baseHasImplicitLine(self, line)
 			if self.checkSection then
 				if gameModeStage == "IMPLICIT" then
 					if foundImplicit and not lineIsBaseImplicit then
@@ -790,12 +796,26 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			local levelReq = line:match("^Requires:? Level (%d+)")
 			if levelReq then
 				self.requirements.level = tonumber(levelReq)
+				-- e.g. 115 (unmet) Dex
+				for value, attribute in line:gmatch("(%d+) ?%(?%a*%)? (%a%a%a)") do
+					reportedAttributeReq[attribute:lower()] = tonumber(value)
+				end
 				goto continue
 			end
 			local specName, specVal = parseItemSpec(line)
 			if specName then
 				if specName == "Unique ID" then
 					self.uniqueID = specVal
+					goto continue
+				elseif specName == "Base Type Id" then
+					-- Base variants save one Id per option as "<option>=<id>"
+					local index, id = specVal:match("^(%d+)=(.+)$")
+					if index and tonumber(index) then
+						self.baseTypeIds = self.baseTypeIds or { }
+						self.baseTypeIds[tonumber(index)] = id
+					else
+						savedBaseId = savedBaseId or specVal
+					end
 					goto continue
 				elseif specName == "Item Level" then
 					self.itemLevel = specToNumber(specVal)
@@ -849,18 +869,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 				elseif specName == "Armour" or specName == "Evasion Rating" or specName == "Evasion" or specName == "Energy Shield" or specName == "Ward" or specName == "Runic Ward" then
 					if specName == "Evasion Rating" then
 						specName = "Evasion"
-						if self.baseName == "Two-Toned Boots (Armour/Energy Shield)" then
-							-- Another hack for Two-Toned Boots
-							self.baseName = "Two-Toned Boots (Armour/Evasion)"
-							self.base = data.itemBases[self.baseName]
-						end
 					elseif specName == "Energy Shield" then
 						specName = "EnergyShield"
-						if self.baseName == "Two-Toned Boots (Armour/Evasion)" then
-							-- Yet another hack for Two-Toned Boots
-							self.baseName = "Two-Toned Boots (Evasion/Energy Shield)"
-							self.base = data.itemBases[self.baseName]
-						end
 					elseif specName == "Runic Ward" then
 						specName = "Ward"
 					end
@@ -964,6 +974,14 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					   specName == "Reload Time" or specName == "Chance to Block" or specName == "Block chance" or
 					   specName == "Armour" or specName == "Energy Shield" or specName == "Evasion" or specName == "Requires" then
 					self.hidden_specs = true
+					if specName == "Attacks per Second" then
+						reportedWeaponStats.AttackRate = specToNumber(specVal)
+					elseif specName == "Critical Hit Chance" then
+						reportedWeaponStats.CritChance = specToNumber(specVal)
+					elseif specName == "Physical Damage" then
+						local min, max = specVal:match("^(%d+)%-(%d+)")
+						reportedWeaponStats.PhysicalMin, reportedWeaponStats.PhysicalMax = tonumber(min), tonumber(max)
+					end
 				-- Anything else is an explicit with a colon in it (Fortress Covenant, Pure Talent, etc) unless it's part of the custom name
 				elseif not lineIsBaseImplicit and not (self.name:match(specName) and self.name:match(specVal)) then
 					foundExplicit = true
@@ -1034,12 +1052,12 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					if self.name:match("Energy Blade") and itemClass then -- Special handling for energy blade base.
 						self.name = itemClass:match("One Hand") and "Energy Blade One Handed" or "Energy Blade Two Handed"
 					end
-					if data.itemBases[self.name] then
+					if data.itemBasesByName[self.name] then
 						baseName = self.name
 					else
 						local bestMatch = {length = -1}
 						-- Partial match (magic items with affixes)
-						for itemBaseName, baseData in pairs(data.itemBases) do
+						for itemBaseName in pairs(data.itemBasesByName) do
 							local s, e = self.name:find(itemBaseName, 1, true)
 							if s and e and (e-s > bestMatch.length) then
 								bestMatch.match = itemBaseName
@@ -1054,25 +1072,17 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 							baseName = bestMatch.match
 						end
 					end
-					if not baseName then
-						local s, e = self.name:find("Two-Toned Boots", 1, true)
-						if s then
-							-- Hack for Two-Toned Boots
-							baseName = "Two-Toned Boots"
-							self.namePrefix = self.name:sub(1, s - 1)
-							self.nameSuffix = self.name:sub(e + 1)
-						end
-					end
 					self.name = self.name:gsub(" %(.+%)","")
 				end
 				if not baseName then
 					baseName = line:gsub("^Superior ", "")
 				end
-				if baseName == "Two-Toned Boots" then
-					baseName = "Two-Toned Boots (Armour/Energy Shield)"
+				if not data.itemBasesByName[baseName] then
+					-- Older builds saved some same-named bases with a suffix, e.g. "Shrine Sceptre (Purity of Fire)"
+					baseName = baseName:gsub(" %(.+%)$", "")
 				end
-				local base = data.itemBases[baseName]
-				if base then
+				local baseCandidates = data.itemBasesByName[baseName]
+				if baseCandidates then
 					-- Items with variants can have multiple bases
 					self.baseLines[baseName] = {
 						line = baseName,
@@ -1094,19 +1104,9 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 						if not (self.rarity == "NORMAL" or self.rarity == "MAGIC") then
 							self.title = self.name
 						end
-						self.type = base.type
-						self.base = base
-						self.charmLimit = base.charmLimit
-						self.spiritValue = base.spirit
-						self.affixes = (self.base.subType and data.itemMods[self.base.type..self.base.subType])
-								or data.itemMods[self.base.type]
-								or data.itemMods.Item
-						self.corruptible = self.base.type ~= "Flask" and self.base.type ~= "Charm" and self.base.type ~= "Transcendent Limb"
-						self.requirements.str = self.base.req.str or 0
-						self.requirements.dex = self.base.req.dex or 0
-						self.requirements.int = self.base.req.int or 0
-						local maxReq = m_max(self.requirements.str, self.requirements.dex, self.requirements.int)
-						self.defaultSocketColor = "S"
+						-- Same-named bases are resolved after all lines are parsed
+						self.baseCandidates = #baseCandidates > 1 and baseCandidates or nil
+						self:SetBase(baseCandidates[1])
 						if self.base.flask and self.base.flask.buff and not flaskBuffLines then
 							flaskBuffLines = { }
 							for _, line in ipairs(self.base.flask.buff) do
@@ -1359,14 +1359,15 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 						foundExplicit = true
 					end
 				elseif mode == "GAME" then
-					if gameModeStage == "IMPLICIT" or gameModeStage == "EXPLICIT" or (gameModeStage == "FINDIMPLICIT" and (not data.itemBases[line]) and not (self.name == line) and not line:find("Two%-Toned") and not (self.base and (line == self.base.type or self.base.subType and line == self.base.subType .. " " .. self.base.type))) then
+					if gameModeStage == "IMPLICIT" or gameModeStage == "EXPLICIT" or (gameModeStage == "FINDIMPLICIT" and (not data.itemBasesByName[line]) and not (self.name == line) and not line:find("Two%-Toned") and not (self.base and (line == self.base.type or self.base.subType and line == self.base.subType .. " " .. self.base.type))) then
 						modLine.modList = { }
 						modLine.extra = line
 						t_insert(modLines, modLine)
 					elseif gameModeStage == "FINDEXPLICIT" then
 						gameModeStage = "DONE"
 					end
-				elseif foundExplicit or (not foundExplicit and gameModeStage == "EXPLICIT") then
+				elseif foundExplicit or gameModeStage == "EXPLICIT" or self.base then
+					-- Outside of game mode every line after the base line is a modifier, so keep unsupported ones
 					modLine.modList = { }
 					modLine.extra = line
 					t_insert(modLines, modLine)
@@ -1376,7 +1377,31 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		::continue::
 		l = l + 1
 	end
-	if self.baseName and (self.baseName:find("Runeforged") or self.baseName:find("Runemastered")) then
+	if not self:UsesVersionedOrGroupedVariants() and self.variantList then
+		self.variant = m_min(#self.variantList, self.variant or #self.variantList)
+		if self.hasAltVariant then
+			self.variantAlt = m_min(#self.variantList, self.variantAlt or #self.variantList)
+		end
+		if self.hasAltVariant2 then
+			self.variantAlt2 = m_min(#self.variantList, self.variantAlt2 or #self.variantList)
+		end
+		if self.hasAltVariant3 then
+			self.variantAlt3 = m_min(#self.variantList, self.variantAlt3 or #self.variantList)
+		end
+		if self.hasAltVariant4 then
+			self.variantAlt4 = m_min(#self.variantList, self.variantAlt4 or #self.variantList)
+		end
+		if self.hasAltVariant5 then
+			self.variantAlt5 = m_min(#self.variantList, self.variantAlt5 or #self.variantList)
+		end
+	end
+	if self.baseCandidates then
+		local base = self:ResolveBaseCandidate(savedBaseId or self.baseTypeIds and self.baseTypeIds[self.selectedBase], self.requirements.level or importedLevelReq, reportedAttributeReq, reportedWeaponStats)
+		if base ~= self.base then
+			self:SetBase(base)
+		end
+	end
+	if self.baseName and itemLib.getRuneforgedPrefix(self.baseName) then
 		self.runicItem = true
 	end
 	if self.baseName and self.title then
@@ -1790,24 +1815,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			end
 		end
 	end
-	if not self:UsesVersionedOrGroupedVariants() and self.variantList then
-		self.variant = m_min(#self.variantList, self.variant or #self.variantList)
-		if self.hasAltVariant then
-			self.variantAlt = m_min(#self.variantList, self.variantAlt or #self.variantList)
-		end
-		if self.hasAltVariant2 then
-			self.variantAlt2 = m_min(#self.variantList, self.variantAlt2 or #self.variantList)
-		end
-		if self.hasAltVariant3 then
-			self.variantAlt3 = m_min(#self.variantList, self.variantAlt3 or #self.variantList)
-		end
-		if self.hasAltVariant4 then
-			self.variantAlt4 = m_min(#self.variantList, self.variantAlt4 or #self.variantList)
-		end
-		if self.hasAltVariant5 then
-			self.variantAlt5 = m_min(#self.variantList, self.variantAlt5 or #self.variantList)
-		end
-	end
 	if not self.quality then
 		self:NormaliseQuality()
 		if highQuality then
@@ -1825,6 +1832,82 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	end
 end
 
+function ItemClass:SetBase(base)
+	self.type = base.type
+	self.base = base
+	self.charmLimit = base.charmLimit
+	self.spiritValue = base.spirit
+	self.affixes = (base.subType and data.itemMods[base.type .. base.subType])
+		or data.itemMods[base.type]
+		or data.itemMods.Item
+	self.corruptible = not self.sanctified and base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
+	self.requirements.str = base.req.str or 0
+	self.requirements.dex = base.req.dex or 0
+	self.requirements.int = base.req.int or 0
+	self.defaultSocketColor = "S"
+end
+
+-- Base implicits can carry tags, e.g. "{variant:1}Grants Skill: Level (1-20) Arctic Armour"
+local function implicitMatchKey(line)
+	return normaliseModLine(line:gsub("{[^}]*}", ""))
+end
+
+-- Picks the base among same-named candidates that best fits the parsed implicits and requirements
+function ItemClass:ResolveBaseCandidate(savedBaseId, reportedLevel, reportedAttributeReq, reportedWeaponStats)
+	for _, base in ipairs(self.baseCandidates) do
+		if base.id == savedBaseId then
+			return base
+		end
+	end
+	local implicitKeys = {}
+	for _, modLine in ipairs(self.implicitModLines) do
+		if self:CheckModLineVariant(modLine) then
+			implicitKeys[implicitMatchKey(modLine.line)] = true
+		end
+	end
+	-- Score candidates for matching implicits, levels, and attributes, keeping all that tie for the best score
+	local bestBases, bestScore = { }
+	for _, base in ipairs(self.baseCandidates) do
+		local score = 0
+		for _, line in ipairs(base.implicitLines) do
+			score += implicitKeys[implicitMatchKey(line)] and 1 or -1
+		end
+		if reportedLevel then
+			local baseLevel = base.req.level or 1
+			if baseLevel == reportedLevel then
+				score += 1
+			elseif baseLevel > reportedLevel then
+				score -= 1
+			end
+		end
+		for attribute, value in pairs(reportedAttributeReq) do
+			score += value == (base.req[attribute] or 0) and 1 or -1
+		end
+		if not bestScore or score > bestScore then
+			bestBases, bestScore = { base }, score
+		elseif score == bestScore then
+			t_insert(bestBases, base)
+		end
+	end
+	if #bestBases == 1 or not bestBases[1].weapon or not next(reportedWeaponStats) then
+		return bestBases[1]
+	end
+	-- Pasted weapon stats include local mods, so compare against a copy of this item on each tied base
+	local bestBase, bestWeaponScore
+	for _, base in ipairs(bestBases) do
+		local copy = new("Item")
+		copy:ParseRaw(self.raw, nil, nil, base.id)
+		local weaponData = copy.weaponData and copy.weaponData[1] or { }
+		local score = 0
+		for stat, value in pairs(reportedWeaponStats) do
+			score += m_abs((weaponData[stat] or 0) - value) < 0.01 and 1 or -1
+		end
+		if not bestWeaponScore or score > bestWeaponScore then
+			bestBase, bestWeaponScore = base, score
+		end
+	end
+	return bestBase
+end
 function ItemClass:NormaliseQuality()
 	if self.base and self.base.quality then
 		if not self.quality then
@@ -1866,6 +1949,10 @@ function ItemClass:BuildRaw()
 		t_insert(rawLines, self.baseName)
 	else
 		t_insert(rawLines, (self.namePrefix or "") .. self.baseName .. (self.nameSuffix or ""))
+	end
+	-- Items with base variants re-resolve from their tagged implicits instead
+	if self.base and self.base.id and not self.baseList and #(data.itemBasesByName[self.baseName] or {}) > 1 then
+		t_insert(rawLines, "Base Type Id: " .. self.base.id)
 	end
 	if self.charmLimit then
 		t_insert(rawLines, "Charm Slots: " .. self.charmLimit)
@@ -2009,6 +2096,12 @@ function ItemClass:BuildRaw()
 	if self.baseList then
 		for _, baseName in ipairs(self.baseList) do
 			t_insert(rawLines, "Base Variant: " .. baseName)
+		end
+		for index = 1, #self.baseList do
+			local baseTypeId = self.baseTypeIds?.[index]
+			if #(data.itemBasesByName[data.itemBases[baseTypeId]?.name] or { }) > 1 then
+				t_insert(rawLines, "Base Type Id: " .. index .. "=" .. baseTypeId)
+			end
 		end
 		if self.selectedBase then
 			t_insert(rawLines, "Selected Base Variant: " .. self.selectedBase)

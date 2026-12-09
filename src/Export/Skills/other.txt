@@ -156,13 +156,13 @@ statMap = {
 #flags
 #mods
 #set BitterDeadExplosionPlayer
-#flags
+#flags spell area
 #mods
 #set BitterDeadChillAuraPlayer
-#flags
+#flags spell area
 #mods
 #set BitterDeadRuneAuraPlayer
-#flags
+#flags spell area
 #mods
 #skillEnd
 

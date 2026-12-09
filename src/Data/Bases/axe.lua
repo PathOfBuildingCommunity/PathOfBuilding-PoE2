@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Dull Hatchet"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe1"] = {
+	name = "Dull Hatchet",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -11,7 +12,8 @@ itemBases["Dull Hatchet"] = {
 	weapon = { PhysicalMin = 4, PhysicalMax = 10, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { },
 }
-itemBases["Hook Axe"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe2"] = {
+	name = "Hook Axe",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -21,7 +23,8 @@ itemBases["Hook Axe"] = {
 	weapon = { PhysicalMin = 5, PhysicalMax = 14, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { str = 9, },
 }
-itemBases["Bearded Axe"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe3"] = {
+	name = "Bearded Axe",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -30,7 +33,8 @@ itemBases["Bearded Axe"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 21, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 10, str = 17, dex = 9, },
 }
-itemBases["Extended Cleaver"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe4"] = {
+	name = "Extended Cleaver",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -40,7 +44,8 @@ itemBases["Extended Cleaver"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 25, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 16, str = 25, dex = 12, },
 }
-itemBases["Bandit Hatchet"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe5"] = {
+	name = "Bandit Hatchet",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -49,7 +54,8 @@ itemBases["Bandit Hatchet"] = {
 	weapon = { PhysicalMin = 13, PhysicalMax = 31, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 20, str = 30, dex = 14, },
 }
-itemBases["Crescent Axe"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe6"] = {
+	name = "Crescent Axe",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -58,7 +64,8 @@ itemBases["Crescent Axe"] = {
 	weapon = { PhysicalMin = 18, PhysicalMax = 37, CritChanceBase = 6.5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 26, str = 38, dex = 17, },
 }
-itemBases["Carving Hatchet"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe7"] = {
+	name = "Carving Hatchet",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -67,7 +74,8 @@ itemBases["Carving Hatchet"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 44, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 33, str = 47, dex = 20, },
 }
-itemBases["Sacrificial Axe"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe8"] = {
+	name = "Sacrificial Axe",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -77,7 +85,8 @@ itemBases["Sacrificial Axe"] = {
 	weapon = { PhysicalMin = 20, PhysicalMax = 42, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 37, str = 52, dex = 22, },
 }
-itemBases["Boarding Hatchet"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe9"] = {
+	name = "Boarding Hatchet",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -86,7 +95,8 @@ itemBases["Boarding Hatchet"] = {
 	weapon = { PhysicalMin = 24, PhysicalMax = 55, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
 	req = { level = 45, str = 63, dex = 26, },
 }
-itemBases["Fury Cleaver"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe10"] = {
+	name = "Fury Cleaver",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -96,7 +106,8 @@ itemBases["Fury Cleaver"] = {
 	weapon = { PhysicalMin = 30, PhysicalMax = 62, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
 	req = { level = 48, str = 67, dex = 27, },
 }
-itemBases["Battle Axe"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe11"] = {
+	name = "Battle Axe",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -105,7 +116,8 @@ itemBases["Battle Axe"] = {
 	weapon = { PhysicalMin = 28, PhysicalMax = 65, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 52, str = 72, dex = 29, },
 }
-itemBases["Profane Cleaver"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe12"] = {
+	name = "Profane Cleaver",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -114,7 +126,8 @@ itemBases["Profane Cleaver"] = {
 	weapon = { PhysicalMin = 26, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 54, str = 75, dex = 30, },
 }
-itemBases["Dread Hatchet"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe13"] = {
+	name = "Dread Hatchet",
 	type = "One Hand Axe",
 	quality = 20,
 	socketLimit = 3,
@@ -124,7 +137,8 @@ itemBases["Dread Hatchet"] = {
 	req = { level = 65, str = 89, dex = 36, },
 }
 
-itemBases["Splitting Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe1"] = {
+	name = "Splitting Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -133,7 +147,8 @@ itemBases["Splitting Greataxe"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 20, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { },
 }
-itemBases["Light Halberd"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe2"] = {
+	name = "Light Halberd",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -142,7 +157,8 @@ itemBases["Light Halberd"] = {
 	weapon = { PhysicalMin = 10, PhysicalMax = 25, CritChanceBase = 5, AttackRateBase = 1.25, Range = 15, },
 	req = { str = 9, },
 }
-itemBases["Executioner Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe3"] = {
+	name = "Executioner Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -152,7 +168,8 @@ itemBases["Executioner Greataxe"] = {
 	weapon = { PhysicalMin = 10, PhysicalMax = 41, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 10, str = 17, dex = 9, },
 }
-itemBases["Arched Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe4"] = {
+	name = "Arched Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -161,7 +178,8 @@ itemBases["Arched Greataxe"] = {
 	weapon = { PhysicalMin = 17, PhysicalMax = 59, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 16, str = 25, dex = 12, },
 }
-itemBases["Elegant Glaive"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe5"] = {
+	name = "Elegant Glaive",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -170,7 +188,8 @@ itemBases["Elegant Glaive"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 64, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 20, str = 30, dex = 14, },
 }
-itemBases["Savage Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe6"] = {
+	name = "Savage Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -180,7 +199,8 @@ itemBases["Savage Greataxe"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 70, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 27, str = 39, dex = 17, },
 }
-itemBases["Rending Halberd"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe7"] = {
+	name = "Rending Halberd",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -189,7 +209,8 @@ itemBases["Rending Halberd"] = {
 	weapon = { PhysicalMin = 27, PhysicalMax = 91, CritChanceBase = 6.5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 33, str = 47, dex = 20, },
 }
-itemBases["Jagged Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe8"] = {
+	name = "Jagged Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -199,7 +220,8 @@ itemBases["Jagged Greataxe"] = {
 	weapon = { PhysicalMin = 43, PhysicalMax = 99, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 40, str = 56, dex = 23, },
 }
-itemBases["Reaver Glaive"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe9"] = {
+	name = "Reaver Glaive",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -208,7 +230,8 @@ itemBases["Reaver Glaive"] = {
 	weapon = { PhysicalMin = 43, PhysicalMax = 113, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 45, str = 63, dex = 26, },
 }
-itemBases["Ember Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe10"] = {
+	name = "Ember Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -217,7 +240,8 @@ itemBases["Ember Greataxe"] = {
 	weapon = { FireMin = 58, FireMax = 154, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 50, str = 70, dex = 28, },
 }
-itemBases["Ceremonial Halberd"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe11"] = {
+	name = "Ceremonial Halberd",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -227,7 +251,8 @@ itemBases["Ceremonial Halberd"] = {
 	weapon = { PhysicalMin = 53, PhysicalMax = 123, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 52, str = 72, dex = 29, },
 }
-itemBases["Monument Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe12"] = {
+	name = "Monument Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,
@@ -236,7 +261,8 @@ itemBases["Monument Greataxe"] = {
 	weapon = { PhysicalMin = 48, PhysicalMax = 143, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 57, str = 79, dex = 32, },
 }
-itemBases["Vile Greataxe"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxe13"] = {
+	name = "Vile Greataxe",
 	type = "Two Hand Axe",
 	quality = 20,
 	socketLimit = 4,

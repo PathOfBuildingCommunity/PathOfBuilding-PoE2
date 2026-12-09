@@ -18,6 +18,23 @@ describe("TestAttacks", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, 5 * build.calcsTab.mainOutput.HitChance / 100)
 	end)
 
+	it("adds attack damage of any type equal to a percentage of maximum life", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Rare
+			Test Ring
+			Ruby Ring
+			+1000 to maximum Life
+			Attacks have added Chaos damage equal to 3% of maximum Life
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+		local mainHand = build.calcsTab.mainOutput.MainHand
+		local expected = build.calcsTab.mainOutput.Life * 3 / 100
+		assert.True(mainHand.ChaosMinBase > 0)
+		assert.are.equals(mainHand.ChaosMinBase, mainHand.ChaosMaxBase)
+		assert.True(math.abs(mainHand.ChaosMinBase - expected) <= 1)
+	end)
+
 	it("creates an item and has the correct crit multi", function()
 		assert.are.equals(2, build.calcsTab.mainOutput.CritMultiplier)
 		build.itemsTab:CreateDisplayItemFromRaw([[
@@ -57,6 +74,40 @@ describe("TestAttacks", function()
 
 		-- the weapon-local crit damage must NOT reach the spell (it isn't using the weapon)
 		assert.are.equals(baseSpellCritMulti, build.calcsTab.mainOutput.CritMultiplier)
+	end)
+
+	it("Herald of Blood explosion is affected by increased Area of Effect for Attacks (issue #2573)", function()
+		-- the explosion needs a usable weapon equipped
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Heavy Bow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Herald of Blood 20/0  1")
+		build.mainSocketGroup = 1
+		-- select the Explosion stat set
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { HeraldOfBloodPlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local statSet = build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet
+		assert.are.equals("Explosion", statSet.statSet.label)
+		local skillFlags = statSet.skillFlags
+		assert.is_true(skillFlags.attack)
+		assert.is_true(skillFlags.area)
+		local baseAreaMod = build.calcsTab.mainOutput.AreaOfEffectMod
+		local baseRadius = build.calcsTab.mainOutput.AreaOfEffectRadius
+
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Ring
+			50% increased Area of Effect for Attacks
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		assert.are.equals(baseAreaMod + 0.5, build.calcsTab.mainOutput.AreaOfEffectMod)
+		assert.is_true(build.calcsTab.mainOutput.AreaOfEffectRadius > baseRadius)
 	end)
 
 	it("correctly converts spell damage per stat to attack damage", function()
@@ -534,6 +585,46 @@ describe("TestAttacks", function()
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end)
 
+	it("scales Drillneck per-pierce damage and crit chance with times pierced", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Shortbow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Unique
+			Drillneck
+			Penetrating Quiver
+			Implicits: 0
+			100% chance to Pierce an Enemy
+			Projectiles Pierce an additional Target
+			Projectiles deal 50% increased Damage with Hits for each time they have Pierced
+			Projectiles have 50% increased Critical Hit chance for each time they have Pierced
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 1/0  1")
+		build.mainSocketGroup = 1
+
+		local function incAtPierceCount(count)
+			build.configTab.input.skillPierceCount = count
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals(count, build.calcsTab.mainOutput.PiercedCount)
+			return mainSkill.skillModList:Sum("INC", mainSkill.skillCfg, "Damage"), mainSkill.skillModList:Sum("INC", mainSkill.skillCfg, "CritChance")
+		end
+
+		local baseDamage, baseCrit = incAtPierceCount(0)
+		local damage1, crit1 = incAtPierceCount(1)
+		local damage2, crit2 = incAtPierceCount(2)
+
+		-- Each pierce adds the full 50% to both stats
+		assert.are.equals(baseDamage + 50, damage1)
+		assert.are.equals(baseDamage + 100, damage2)
+		assert.are.equals(baseCrit + 50, crit1)
+		assert.are.equals(baseCrit + 100, crit2)
+	end)
+
 	--[[
 		NOTE: the following section contains tests for "combined hits", which PoE2 doesn't have as of 2026-06-02,
 		which means the tests were written for a temporary test skill that will not be committed.
@@ -577,4 +668,16 @@ describe("TestAttacks", function()
 		local combinedCritChance = mainHandCritChance + offHandCritChance - (mainHandCritChance * offHandCritChance / 100)
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end) ]]
+
+	it("builds the accuracy breakdown for long enemy distances", function()
+		build.configTab.input.enemyDistance = 1005
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		build.calcsTab:BuildOutput()
+
+		local breakdown = build.calcsTab.calcsEnv.player.breakdown
+		local accuracyBreakdown = breakdown.AccuracyHitChance or breakdown.MainHand.AccuracyHitChance
+		assert.truthy(accuracyBreakdown)
+		assert.truthy(accuracyBreakdown[#accuracyBreakdown]:find("100.5m: ", 1, true))
+	end)
 end)

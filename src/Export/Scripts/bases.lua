@@ -7,6 +7,9 @@ local s_format = string.format
 
 local directiveTable = { }
 local bases = { All = { } }
+-- Each base Id is written once. Explicit #base directives take precedence over #baseMatch
+local emittedIds = {}
+local explicitIds = {}
 
 directiveTable.type = function(state, args, out)
 	state.type = args
@@ -94,8 +97,14 @@ directiveTable.base = function(state, args, out)
 	if displayName:find("DNT") then
 		return
 	end
+	if emittedIds[baseTypeId] then
+		printf("Duplicate base Id %s", baseTypeId)
+		return
+	end
+	emittedIds[baseTypeId] = true
 	local hidden = (state.forceHide and not baseTypeId:match("Talisman") and not state.forceShow) or baseTypeId:find("Unique", 1, true) or displayName:find("Runemastered", 1, true)
-	out:write('itemBases["', displayName, '"] = {\n')
+	out:write('itemBases["', baseTypeId, '"] = {\n')
+	out:write('\tname = "', displayName, '",\n')
 	out:write('\ttype = "', state.type, '",\n')
 	if state.subType and #state.subType > 0 then
 		out:write('\tsubType = "', state.subType, '",\n')
@@ -412,7 +421,9 @@ directiveTable.baseMatch = function(state, argstr, out)
 		value = args[2]
 	end
 	for i, baseItemType in ipairs(dat("BaseItemTypes"):GetRowList(key, value, true)) do
-		directiveTable.base(state, baseItemType.Id, out)
+		if not explicitIds[baseItemType.Id] then
+			directiveTable.base(state, baseItemType.Id, out)
+		end
 	end
 end
 
@@ -518,6 +529,12 @@ local itemTypes = {
 	"incursionlimb",
 }
 for _, name in pairs(itemTypes) do
+	for line in io.lines("Bases/" .. name .. ".txt") do
+		local baseTypeId = line:match("^#base ([%w/_]+)")
+		if baseTypeId then
+			explicitIds[baseTypeId] = true
+		end
+	end
 	processTemplateFile(name, "Bases/", "../Data/Bases/", directiveTable)
 end
 

@@ -53,6 +53,9 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("IgniteStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("BleedStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("PoisonStacksMax", "BASE", 1, "Base")
+	modDB:NewMod("DodgeRollDistance", "BASE", 4.6, "Base")
+	modDB:NewMod("DodgeRollTime", "BASE", 1, "Base")
+	modDB:NewMod("MonsterPower", "BASE", 20, "Base") -- Power of a Unique enemy
 	modDB:NewMod("TrapThrowingTime", "BASE", 0.6, "Base")
 	modDB:NewMod("MineLayingTime", "BASE", 0.3, "Base")
 	modDB:NewMod("WarcryCastTime", "BASE", 0.8, "Base")
@@ -712,6 +715,23 @@ local function getCharacterMeleeSkillClass(item)
 	return "Unarmed"
 end
 
+-- True if one of the item's active implicit or explicit modifiers grants the given resistance
+-- (for "per Equipped Item with a <Type> Resistance Modifier"); "all Elemental Resistances" counts for each element
+local function itemHasResistModifier(item, resist)
+	for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+		for _, modLine in ipairs(modLines or { }) do
+			if modLine.modList and item:CheckModLineVariant(modLine) then
+				for _, mod in ipairs(modLine.modList) do
+					if mod.type == "BASE" and (mod.name == resist .. "Resist" or (resist ~= "Chaos" and mod.name == "ElementalResist")) then
+						return true
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
 local thornsStats = { "PhysicalMin", "PhysicalMax", "FireMin", "FireMax", "ColdMin", "ColdMax", "LightningMin", "LightningMax", "ChaosMin", "ChaosMax" }
 local function modDBHasThornsDamage(modDB)
 	for _, stat in ipairs(thornsStats) do
@@ -858,6 +878,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		env.mode = mode
 		env.buildBreakdown = mode == "MAIN" or mode == "CALCS"
 		env.spec = override.spec or build.spec
+		env.override = override
 		env.classId = env.spec.curClassId
 
 		modDB = new("ModDB"):ModDB()
@@ -1285,23 +1306,30 @@ function calcs.initEnv(build, mode, override, specEnv)
 						end
 					end
 					if item and not (node and node.sinister) and ( item.jewelRadiusIndex or (override and override.extraJewelFuncs and #override.extraJewelFuncs > 0) ) then
+						-- Non-unique Time-Lost Jewels use an upgraded radius tier when the build
+						-- has e.g. Baryanic Leylines allocated.
+						local effectiveRadiusIndex = item.jewelRadiusIndex
+						if effectiveRadiusIndex and item.base and item.base.subType == "Radius"
+							and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
+							effectiveRadiusIndex = data.resolveTimeLostRadiusIndex(effectiveRadiusIndex, nodesModsList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius"))
+						end
 						-- Jewel has a radius, add it to the list
 						local funcList = (item.jewelData and item.jewelData.funcList) or { { type = "Self", func = defaultRadiusJewelFunc } }
 						for _, func in ipairs(funcList) do
 							t_insert(env.radiusJewelList, {
-								nodes = node.nodesInRadius and node.nodesInRadius[item.jewelRadiusIndex] or { },
+								nodes = node.nodesInRadius and node.nodesInRadius[effectiveRadiusIndex] or { },
 								func = func.func,
 								type = func.type,
 								item = item,
 								nodeId = slot.nodeId,
-								attributes = node.attributesInRadius and node.attributesInRadius[item.jewelRadiusIndex] or { },
+								attributes = node.attributesInRadius and node.attributesInRadius[effectiveRadiusIndex] or { },
 								data = { },
 								-- store this to compare with cache later
 								jewelHash = getHashFromString(item.modSource..item.raw)
 							})
 							if func.type ~= "Self" and node.nodesInRadius then
 								-- Add nearby unallocated nodes to the extra node list
-								for nodeId, node in pairs(node.nodesInRadius[item.jewelRadiusIndex]) do
+								for nodeId, node in pairs(node.nodesInRadius[effectiveRadiusIndex]) do
 									if not env.allocNodes[nodeId] then
 										env.extraRadiusNodeList[nodeId] = env.spec.nodes[nodeId]
 									end
@@ -1555,7 +1583,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						local name = info.oneHand and "Energy Blade One Handed" or "Energy Blade Two Handed"
 						local item = new("Item"):Item()
 						item.name = name
-						item.base = data.itemBases[name]
+						item.base = data.getItemBase(name)
 						item.baseName = name
 						item.classRequirementModLines = { }
 						item.buffModLines = { }
@@ -1706,6 +1734,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
+					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
+						if itemHasResistModifier(item, resist) then
+							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1
+						end
+					end
 				end
 			end
 		end

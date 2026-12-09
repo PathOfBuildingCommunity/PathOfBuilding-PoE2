@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Rough Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr1"] = {
+	name = "Rough Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -13,7 +14,8 @@ itemBases["Rough Greaves"] = {
 	armour = { Armour = 22, },
 	req = { },
 }
-itemBases["Iron Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr2"] = {
+	name = "Iron Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -23,7 +25,8 @@ itemBases["Iron Greaves"] = {
 	armour = { Armour = 57, },
 	req = { level = 11, str = 17, },
 }
-itemBases["Bronze Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr3"] = {
+	name = "Bronze Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -33,7 +36,8 @@ itemBases["Bronze Greaves"] = {
 	armour = { Armour = 74, },
 	req = { level = 16, str = 23, },
 }
-itemBases["Trimmed Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4"] = {
+	name = "Trimmed Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -43,7 +47,8 @@ itemBases["Trimmed Greaves"] = {
 	armour = { Armour = 112, },
 	req = { level = 27, str = 38, },
 }
-itemBases["Stone Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5"] = {
+	name = "Stone Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -53,7 +58,8 @@ itemBases["Stone Greaves"] = {
 	armour = { Armour = 133, },
 	req = { level = 33, str = 45, },
 }
-itemBases["Reefsteel Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr6"] = {
+	name = "Reefsteel Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -63,7 +69,8 @@ itemBases["Reefsteel Greaves"] = {
 	armour = { Armour = 174, },
 	req = { level = 45, str = 60, },
 }
-itemBases["Monument Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr7"] = {
+	name = "Monument Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -73,7 +80,8 @@ itemBases["Monument Greaves"] = {
 	armour = { Armour = 199, },
 	req = { level = 52, str = 69, },
 }
-itemBases["Totemic Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr8"] = {
+	name = "Totemic Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -83,7 +91,8 @@ itemBases["Totemic Greaves"] = {
 	armour = { Armour = 244, },
 	req = { level = 65, str = 86, },
 }
-itemBases["Plated Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr2Cruel"] = {
+	name = "Plated Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -93,7 +102,8 @@ itemBases["Plated Greaves"] = {
 	armour = { Armour = 174, },
 	req = { level = 45, str = 60, },
 }
-itemBases["Lionheart Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr3Cruel"] = {
+	name = "Lionheart Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -103,7 +113,8 @@ itemBases["Lionheart Greaves"] = {
 	armour = { Armour = 195, },
 	req = { level = 51, str = 68, },
 }
-itemBases["Elegant Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4Cruel"] = {
+	name = "Elegant Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -113,7 +124,8 @@ itemBases["Elegant Greaves"] = {
 	armour = { Armour = 206, },
 	req = { level = 54, str = 72, },
 }
-itemBases["Carved Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5Cruel"] = {
+	name = "Carved Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -123,7 +135,8 @@ itemBases["Carved Greaves"] = {
 	armour = { Armour = 223, },
 	req = { level = 59, str = 78, },
 }
-itemBases["Bulwark Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr2Endgame"] = {
+	name = "Bulwark Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -133,7 +146,8 @@ itemBases["Bulwark Greaves"] = {
 	armour = { Armour = 244, },
 	req = { level = 65, str = 86, },
 }
-itemBases["Ornate Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4Endgame"] = {
+	name = "Ornate Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -143,7 +157,8 @@ itemBases["Ornate Greaves"] = {
 	armour = { Armour = 256, },
 	req = { level = 70, str = 93, },
 }
-itemBases["Vaal Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5Endgame"] = {
+	name = "Vaal Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -153,7 +168,8 @@ itemBases["Vaal Greaves"] = {
 	armour = { Armour = 268, },
 	req = { level = 75, str = 101, },
 }
-itemBases["Tasalian Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr6Endgame"] = {
+	name = "Tasalian Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -163,7 +179,8 @@ itemBases["Tasalian Greaves"] = {
 	armour = { Armour = 280, },
 	req = { level = 80, str = 108, },
 }
-itemBases["Runeforged Rough Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr1Verisium"] = {
+	name = "Runeforged Rough Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -173,7 +190,8 @@ itemBases["Runeforged Rough Greaves"] = {
 	armour = { Armour = 22, Ward = 14, },
 	req = { },
 }
-itemBases["Runeforged Iron Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr2Verisium"] = {
+	name = "Runeforged Iron Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -183,7 +201,8 @@ itemBases["Runeforged Iron Greaves"] = {
 	armour = { Armour = 57, Ward = 21, },
 	req = { level = 11, str = 17, },
 }
-itemBases["Runeforged Bronze Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr3Verisium"] = {
+	name = "Runeforged Bronze Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -193,7 +212,8 @@ itemBases["Runeforged Bronze Greaves"] = {
 	armour = { Armour = 74, Ward = 26, },
 	req = { level = 16, str = 23, },
 }
-itemBases["Runeforged Trimmed Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4Verisium"] = {
+	name = "Runeforged Trimmed Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -203,7 +223,8 @@ itemBases["Runeforged Trimmed Greaves"] = {
 	armour = { Armour = 112, Ward = 31, },
 	req = { level = 27, str = 38, },
 }
-itemBases["Runeforged Stone Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5Verisium"] = {
+	name = "Runeforged Stone Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -213,7 +234,8 @@ itemBases["Runeforged Stone Greaves"] = {
 	armour = { Armour = 133, Ward = 36, },
 	req = { level = 33, str = 45, },
 }
-itemBases["Runeforged Reefsteel Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr6Verisium"] = {
+	name = "Runeforged Reefsteel Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -223,7 +245,8 @@ itemBases["Runeforged Reefsteel Greaves"] = {
 	armour = { Armour = 174, Ward = 39, },
 	req = { level = 45, str = 60, },
 }
-itemBases["Runeforged Monument Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr7Verisium"] = {
+	name = "Runeforged Monument Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -233,7 +256,8 @@ itemBases["Runeforged Monument Greaves"] = {
 	armour = { Ward = 175, },
 	req = { level = 52, str = 69, },
 }
-itemBases["Runeforged Totemic Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr8Verisium"] = {
+	name = "Runeforged Totemic Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -243,7 +267,8 @@ itemBases["Runeforged Totemic Greaves"] = {
 	armour = { Ward = 211, },
 	req = { level = 65, str = 86, },
 }
-itemBases["Runeforged Elegant Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4CruelVerisium"] = {
+	name = "Runeforged Elegant Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -253,7 +278,8 @@ itemBases["Runeforged Elegant Greaves"] = {
 	armour = { Armour = 189, Ward = 45, },
 	req = { level = 54, str = 72, },
 }
-itemBases["Runeforged Carved Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5CruelVerisium"] = {
+	name = "Runeforged Carved Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -263,7 +289,8 @@ itemBases["Runeforged Carved Greaves"] = {
 	armour = { Armour = 178, Ward = 78, },
 	req = { level = 59, str = 78, },
 }
-itemBases["Runeforged Bulwark Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr2EndgameVerisium"] = {
+	name = "Runeforged Bulwark Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -273,7 +300,8 @@ itemBases["Runeforged Bulwark Greaves"] = {
 	armour = { Armour = 229, Ward = 42, },
 	req = { level = 65, str = 86, },
 }
-itemBases["Runeforged Ornate Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4EndgameVerisium"] = {
+	name = "Runeforged Ornate Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -283,7 +311,8 @@ itemBases["Runeforged Ornate Greaves"] = {
 	armour = { Armour = 161, Ward = 116, },
 	req = { level = 70, str = 93, },
 }
-itemBases["Runeforged Vaal Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5EndgameVerisium"] = {
+	name = "Runeforged Vaal Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -293,7 +322,8 @@ itemBases["Runeforged Vaal Greaves"] = {
 	armour = { Armour = 253, Ward = 42, },
 	req = { level = 75, str = 101, },
 }
-itemBases["Runeforged Tasalian Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr6EndgameVerisium"] = {
+	name = "Runeforged Tasalian Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -303,7 +333,8 @@ itemBases["Runeforged Tasalian Greaves"] = {
 	armour = { Armour = 127, Ward = 180, },
 	req = { level = 80, str = 108, },
 }
-itemBases["Runemastered Rough Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr1VerisiumUnique1"] = {
+	name = "Runemastered Rough Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -315,7 +346,8 @@ itemBases["Runemastered Rough Greaves"] = {
 	armour = { Armour = 150, Ward = 27, },
 	req = { level = 38, str = 51, },
 }
-itemBases["Runemastered Iron Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr2VerisiumUnique1"] = {
+	name = "Runemastered Iron Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -327,7 +359,8 @@ itemBases["Runemastered Iron Greaves"] = {
 	armour = { Armour = 120, Ward = 27, },
 	req = { level = 38, str = 51, },
 }
-itemBases["Runemastered Bronze Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr3VerisiumUnique1"] = {
+	name = "Runemastered Bronze Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -339,7 +372,8 @@ itemBases["Runemastered Bronze Greaves"] = {
 	armour = { Armour = 135, Ward = 20, },
 	req = { level = 38, str = 51, },
 }
-itemBases["Runemastered Trimmed Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr4VerisiumUnique1"] = {
+	name = "Runemastered Trimmed Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -351,7 +385,8 @@ itemBases["Runemastered Trimmed Greaves"] = {
 	armour = { Armour = 79, Ward = 71, },
 	req = { level = 40, str = 54, },
 }
-itemBases["Runemastered Stone Greaves"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStr5VerisiumUnique1"] = {
+	name = "Runemastered Stone Greaves",
 	type = "Boots",
 	subType = "Armour",
 	quality = 20,
@@ -363,7 +398,8 @@ itemBases["Runemastered Stone Greaves"] = {
 	req = { level = 55, str = 73, },
 }
 
-itemBases["Rawhide Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex1"] = {
+	name = "Rawhide Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -373,7 +409,8 @@ itemBases["Rawhide Boots"] = {
 	armour = { Evasion = 15, },
 	req = { },
 }
-itemBases["Laced Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2"] = {
+	name = "Laced Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -383,7 +420,8 @@ itemBases["Laced Boots"] = {
 	armour = { Evasion = 47, },
 	req = { level = 11, dex = 17, },
 }
-itemBases["Embossed Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex3"] = {
+	name = "Embossed Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -393,7 +431,8 @@ itemBases["Embossed Boots"] = {
 	armour = { Evasion = 63, },
 	req = { level = 16, dex = 23, },
 }
-itemBases["Steeltoe Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4"] = {
+	name = "Steeltoe Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -403,7 +442,8 @@ itemBases["Steeltoe Boots"] = {
 	armour = { Evasion = 102, },
 	req = { level = 28, dex = 39, },
 }
-itemBases["Lizardscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5"] = {
+	name = "Lizardscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -413,7 +453,8 @@ itemBases["Lizardscale Boots"] = {
 	armour = { Evasion = 118, },
 	req = { level = 33, dex = 45, },
 }
-itemBases["Flared Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex6"] = {
+	name = "Flared Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -423,7 +464,8 @@ itemBases["Flared Boots"] = {
 	armour = { Evasion = 157, },
 	req = { level = 45, dex = 60, },
 }
-itemBases["Leatherplate Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex7"] = {
+	name = "Leatherplate Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -433,7 +475,8 @@ itemBases["Leatherplate Boots"] = {
 	armour = { Evasion = 180, },
 	req = { level = 52, dex = 69, },
 }
-itemBases["Embroidered Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex8"] = {
+	name = "Embroidered Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -443,7 +486,8 @@ itemBases["Embroidered Boots"] = {
 	armour = { Evasion = 222, },
 	req = { level = 65, dex = 86, },
 }
-itemBases["Bound Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2Cruel"] = {
+	name = "Bound Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -453,7 +497,8 @@ itemBases["Bound Boots"] = {
 	armour = { Evasion = 157, },
 	req = { level = 45, dex = 60, },
 }
-itemBases["Sleek Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex3Cruel"] = {
+	name = "Sleek Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -463,7 +508,8 @@ itemBases["Sleek Boots"] = {
 	armour = { Evasion = 177, },
 	req = { level = 51, dex = 68, },
 }
-itemBases["Studded Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4Cruel"] = {
+	name = "Studded Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -473,7 +519,8 @@ itemBases["Studded Boots"] = {
 	armour = { Evasion = 186, },
 	req = { level = 54, dex = 72, },
 }
-itemBases["Serpentscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5Cruel"] = {
+	name = "Serpentscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -483,7 +530,8 @@ itemBases["Serpentscale Boots"] = {
 	armour = { Evasion = 203, },
 	req = { level = 59, dex = 78, },
 }
-itemBases["Cinched Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2Endgame"] = {
+	name = "Cinched Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -493,7 +541,8 @@ itemBases["Cinched Boots"] = {
 	armour = { Evasion = 222, },
 	req = { level = 65, dex = 86, },
 }
-itemBases["Cavalry Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4Endgame"] = {
+	name = "Cavalry Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -503,7 +552,8 @@ itemBases["Cavalry Boots"] = {
 	armour = { Evasion = 233, },
 	req = { level = 70, dex = 93, },
 }
-itemBases["Dragonscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5Endgame"] = {
+	name = "Dragonscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -513,7 +563,8 @@ itemBases["Dragonscale Boots"] = {
 	armour = { Evasion = 244, },
 	req = { level = 75, dex = 101, },
 }
-itemBases["Drakeskin Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex6Endgame"] = {
+	name = "Drakeskin Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -523,7 +574,8 @@ itemBases["Drakeskin Boots"] = {
 	armour = { Evasion = 255, },
 	req = { level = 80, dex = 108, },
 }
-itemBases["Runeforged Rawhide Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex1Verisium"] = {
+	name = "Runeforged Rawhide Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -533,7 +585,8 @@ itemBases["Runeforged Rawhide Boots"] = {
 	armour = { Evasion = 15, Ward = 14, },
 	req = { },
 }
-itemBases["Runeforged Laced Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2Verisium"] = {
+	name = "Runeforged Laced Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -543,7 +596,8 @@ itemBases["Runeforged Laced Boots"] = {
 	armour = { Evasion = 47, Ward = 21, },
 	req = { level = 11, dex = 17, },
 }
-itemBases["Runeforged Embossed Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex3Verisium"] = {
+	name = "Runeforged Embossed Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -553,7 +607,8 @@ itemBases["Runeforged Embossed Boots"] = {
 	armour = { Evasion = 63, Ward = 26, },
 	req = { level = 16, dex = 23, },
 }
-itemBases["Runeforged Steeltoe Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4Verisium"] = {
+	name = "Runeforged Steeltoe Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -563,7 +618,8 @@ itemBases["Runeforged Steeltoe Boots"] = {
 	armour = { Evasion = 102, Ward = 32, },
 	req = { level = 28, dex = 39, },
 }
-itemBases["Runeforged Lizardscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5Verisium"] = {
+	name = "Runeforged Lizardscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -573,7 +629,8 @@ itemBases["Runeforged Lizardscale Boots"] = {
 	armour = { Evasion = 118, Ward = 36, },
 	req = { level = 33, dex = 45, },
 }
-itemBases["Runeforged Flared Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex6Verisium"] = {
+	name = "Runeforged Flared Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -583,7 +640,8 @@ itemBases["Runeforged Flared Boots"] = {
 	armour = { Evasion = 157, Ward = 39, },
 	req = { level = 45, dex = 60, },
 }
-itemBases["Runeforged Leatherplate Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex7Verisium"] = {
+	name = "Runeforged Leatherplate Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -593,7 +651,8 @@ itemBases["Runeforged Leatherplate Boots"] = {
 	armour = { Ward = 175, },
 	req = { level = 52, dex = 69, },
 }
-itemBases["Runeforged Embroidered Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex8Verisium"] = {
+	name = "Runeforged Embroidered Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -603,7 +662,8 @@ itemBases["Runeforged Embroidered Boots"] = {
 	armour = { Ward = 211, },
 	req = { level = 65, dex = 86, },
 }
-itemBases["Runeforged Studded Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4CruelVerisium"] = {
+	name = "Runeforged Studded Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -613,7 +673,8 @@ itemBases["Runeforged Studded Boots"] = {
 	armour = { Evasion = 179, Ward = 36, },
 	req = { level = 54, dex = 72, },
 }
-itemBases["Runeforged Serpentscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5CruelVerisium"] = {
+	name = "Runeforged Serpentscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -623,7 +684,8 @@ itemBases["Runeforged Serpentscale Boots"] = {
 	armour = { Evasion = 170, Ward = 68, },
 	req = { level = 59, dex = 78, },
 }
-itemBases["Runeforged Cinched Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2EndgameVerisium"] = {
+	name = "Runeforged Cinched Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -633,7 +695,8 @@ itemBases["Runeforged Cinched Boots"] = {
 	armour = { Evasion = 209, Ward = 42, },
 	req = { level = 65, dex = 86, },
 }
-itemBases["Runeforged Cavalry Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4EndgameVerisium"] = {
+	name = "Runeforged Cavalry Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -643,7 +706,8 @@ itemBases["Runeforged Cavalry Boots"] = {
 	armour = { Evasion = 146, Ward = 116, },
 	req = { level = 70, dex = 93, },
 }
-itemBases["Runeforged Dragonscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5EndgameVerisium"] = {
+	name = "Runeforged Dragonscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -653,7 +717,8 @@ itemBases["Runeforged Dragonscale Boots"] = {
 	armour = { Evasion = 222, Ward = 53, },
 	req = { level = 75, dex = 101, },
 }
-itemBases["Runeforged Drakeskin Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex6EndgameVerisium"] = {
+	name = "Runeforged Drakeskin Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -663,7 +728,8 @@ itemBases["Runeforged Drakeskin Boots"] = {
 	armour = { Evasion = 124, Ward = 169, },
 	req = { level = 80, dex = 108, },
 }
-itemBases["Runemastered Laced Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2VerisiumUnique1"] = {
+	name = "Runemastered Laced Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -675,7 +741,8 @@ itemBases["Runemastered Laced Boots"] = {
 	armour = { Evasion = 54, Ward = 81, },
 	req = { level = 38, dex = 51, },
 }
-itemBases["Runemastered Embossed Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex3VerisiumUnique1"] = {
+	name = "Runemastered Embossed Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -687,7 +754,8 @@ itemBases["Runemastered Embossed Boots"] = {
 	armour = { Evasion = 94, Ward = 41, },
 	req = { level = 38, dex = 51, },
 }
-itemBases["Runemastered Steeltoe Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1"] = {
+	name = "Runemastered Steeltoe Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -698,7 +766,8 @@ itemBases["Runemastered Steeltoe Boots"] = {
 	armour = { Evasion = 113, Ward = 28, },
 	req = { level = 40, dex = 54, },
 }
-itemBases["Runemastered Lizardscale Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex5VerisiumUnique1"] = {
+	name = "Runemastered Lizardscale Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -709,7 +778,8 @@ itemBases["Runemastered Lizardscale Boots"] = {
 	armour = { Evasion = 99, Ward = 42, },
 	req = { level = 40, dex = 54, },
 }
-itemBases["Runemastered Cinched Boots"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDex2EndgameVerisiumUnique1"] = {
+	name = "Runemastered Cinched Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -721,7 +791,8 @@ itemBases["Runemastered Cinched Boots"] = {
 	req = { level = 65, dex = 86, },
 }
 
-itemBases["Straw Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt1"] = {
+	name = "Straw Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -731,7 +802,8 @@ itemBases["Straw Sandals"] = {
 	armour = { EnergyShield = 14, },
 	req = { },
 }
-itemBases["Wrapped Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt2"] = {
+	name = "Wrapped Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -741,7 +813,8 @@ itemBases["Wrapped Sandals"] = {
 	armour = { EnergyShield = 22, },
 	req = { level = 11, int = 17, },
 }
-itemBases["Lattice Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt3"] = {
+	name = "Lattice Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -751,7 +824,8 @@ itemBases["Lattice Sandals"] = {
 	armour = { EnergyShield = 27, },
 	req = { level = 16, int = 23, },
 }
-itemBases["Silk Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4"] = {
+	name = "Silk Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -761,7 +835,8 @@ itemBases["Silk Slippers"] = {
 	armour = { EnergyShield = 36, },
 	req = { level = 27, int = 38, },
 }
-itemBases["Feathered Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5"] = {
+	name = "Feathered Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -771,7 +846,8 @@ itemBases["Feathered Sandals"] = {
 	armour = { EnergyShield = 41, },
 	req = { level = 33, int = 45, },
 }
-itemBases["Flax Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt6"] = {
+	name = "Flax Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -781,7 +857,8 @@ itemBases["Flax Sandals"] = {
 	armour = { EnergyShield = 51, },
 	req = { level = 45, int = 60, },
 }
-itemBases["Studded Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt7"] = {
+	name = "Studded Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -791,7 +868,8 @@ itemBases["Studded Sandals"] = {
 	armour = { EnergyShield = 57, },
 	req = { level = 52, int = 69, },
 }
-itemBases["Elaborate Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt8"] = {
+	name = "Elaborate Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -801,7 +879,8 @@ itemBases["Elaborate Sandals"] = {
 	armour = { EnergyShield = 68, },
 	req = { level = 65, int = 86, },
 }
-itemBases["Laced Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt2Cruel"] = {
+	name = "Laced Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -811,7 +890,8 @@ itemBases["Laced Sandals"] = {
 	armour = { EnergyShield = 51, },
 	req = { level = 45, int = 60, },
 }
-itemBases["Bangled Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt3Cruel"] = {
+	name = "Bangled Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -821,7 +901,8 @@ itemBases["Bangled Sandals"] = {
 	armour = { EnergyShield = 56, },
 	req = { level = 51, int = 68, },
 }
-itemBases["Elegant Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4Cruel"] = {
+	name = "Elegant Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -831,7 +912,8 @@ itemBases["Elegant Slippers"] = {
 	armour = { EnergyShield = 58, },
 	req = { level = 54, int = 72, },
 }
-itemBases["Dunerunner Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5Cruel"] = {
+	name = "Dunerunner Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -841,7 +923,8 @@ itemBases["Dunerunner Sandals"] = {
 	armour = { EnergyShield = 63, },
 	req = { level = 59, int = 78, },
 }
-itemBases["Bound Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt2Endgame"] = {
+	name = "Bound Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -851,7 +934,8 @@ itemBases["Bound Sandals"] = {
 	armour = { EnergyShield = 68, },
 	req = { level = 65, int = 86, },
 }
-itemBases["Luxurious Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4Endgame"] = {
+	name = "Luxurious Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -861,7 +945,8 @@ itemBases["Luxurious Slippers"] = {
 	armour = { EnergyShield = 73, },
 	req = { level = 70, int = 93, },
 }
-itemBases["Sandsworn Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5Endgame"] = {
+	name = "Sandsworn Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -871,7 +956,8 @@ itemBases["Sandsworn Sandals"] = {
 	armour = { EnergyShield = 78, },
 	req = { level = 75, int = 101, },
 }
-itemBases["Sekhema Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt6Endgame"] = {
+	name = "Sekhema Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -881,7 +967,8 @@ itemBases["Sekhema Sandals"] = {
 	armour = { EnergyShield = 83, },
 	req = { level = 80, int = 108, },
 }
-itemBases["Runeforged Straw Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt1Verisium"] = {
+	name = "Runeforged Straw Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -891,7 +978,8 @@ itemBases["Runeforged Straw Sandals"] = {
 	armour = { EnergyShield = 14, Ward = 14, },
 	req = { },
 }
-itemBases["Runeforged Wrapped Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt2Verisium"] = {
+	name = "Runeforged Wrapped Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -901,7 +989,8 @@ itemBases["Runeforged Wrapped Sandals"] = {
 	armour = { EnergyShield = 22, Ward = 21, },
 	req = { level = 11, int = 17, },
 }
-itemBases["Runeforged Lattice Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt3Verisium"] = {
+	name = "Runeforged Lattice Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -911,7 +1000,8 @@ itemBases["Runeforged Lattice Sandals"] = {
 	armour = { EnergyShield = 27, Ward = 26, },
 	req = { level = 16, int = 23, },
 }
-itemBases["Runeforged Silk Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4Verisium"] = {
+	name = "Runeforged Silk Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -921,7 +1011,8 @@ itemBases["Runeforged Silk Slippers"] = {
 	armour = { EnergyShield = 36, Ward = 31, },
 	req = { level = 27, int = 38, },
 }
-itemBases["Runeforged Feathered Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5Verisium"] = {
+	name = "Runeforged Feathered Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -931,7 +1022,8 @@ itemBases["Runeforged Feathered Sandals"] = {
 	armour = { EnergyShield = 41, Ward = 36, },
 	req = { level = 33, int = 45, },
 }
-itemBases["Runeforged Flax Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt6Verisium"] = {
+	name = "Runeforged Flax Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -941,7 +1033,8 @@ itemBases["Runeforged Flax Sandals"] = {
 	armour = { EnergyShield = 51, Ward = 39, },
 	req = { level = 45, int = 60, },
 }
-itemBases["Runeforged Studded Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt7Verisium"] = {
+	name = "Runeforged Studded Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -951,7 +1044,8 @@ itemBases["Runeforged Studded Sandals"] = {
 	armour = { Ward = 175, },
 	req = { level = 52, int = 69, },
 }
-itemBases["Runeforged Elaborate Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt8Verisium"] = {
+	name = "Runeforged Elaborate Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -961,7 +1055,8 @@ itemBases["Runeforged Elaborate Sandals"] = {
 	armour = { Ward = 211, },
 	req = { level = 65, int = 86, },
 }
-itemBases["Runeforged Elegant Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4CruelVerisium"] = {
+	name = "Runeforged Elegant Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -971,7 +1066,8 @@ itemBases["Runeforged Elegant Slippers"] = {
 	armour = { EnergyShield = 51, Ward = 54, },
 	req = { level = 54, int = 72, },
 }
-itemBases["Runeforged Dunerunner Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5CruelVerisium"] = {
+	name = "Runeforged Dunerunner Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -981,7 +1077,8 @@ itemBases["Runeforged Dunerunner Sandals"] = {
 	armour = { EnergyShield = 58, Ward = 49, },
 	req = { level = 59, int = 78, },
 }
-itemBases["Runeforged Bound Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt2EndgameVerisium"] = {
+	name = "Runeforged Bound Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -991,7 +1088,8 @@ itemBases["Runeforged Bound Sandals"] = {
 	armour = { EnergyShield = 64, Ward = 42, },
 	req = { level = 65, int = 86, },
 }
-itemBases["Runeforged Luxurious Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4EndgameVerisium"] = {
+	name = "Runeforged Luxurious Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1001,7 +1099,8 @@ itemBases["Runeforged Luxurious Slippers"] = {
 	armour = { EnergyShield = 45, Ward = 116, },
 	req = { level = 70, int = 93, },
 }
-itemBases["Runeforged Sandsworn Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5EndgameVerisium"] = {
+	name = "Runeforged Sandsworn Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1011,7 +1110,8 @@ itemBases["Runeforged Sandsworn Sandals"] = {
 	armour = { EnergyShield = 69, Ward = 49, },
 	req = { level = 75, int = 101, },
 }
-itemBases["Runeforged Sekhema Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt6EndgameVerisium"] = {
+	name = "Runeforged Sekhema Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1021,7 +1121,8 @@ itemBases["Runeforged Sekhema Sandals"] = {
 	armour = { EnergyShield = 34, Ward = 184, },
 	req = { level = 80, int = 108, },
 }
-itemBases["Runemastered Straw Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt1VerisiumUnique1"] = {
+	name = "Runemastered Straw Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1033,7 +1134,8 @@ itemBases["Runemastered Straw Sandals"] = {
 	armour = { EnergyShield = 45, Ward = 34, },
 	req = { level = 38, int = 51, },
 }
-itemBases["Runemastered Wrapped Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt2VerisiumUnique1"] = {
+	name = "Runemastered Wrapped Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1045,7 +1147,8 @@ itemBases["Runemastered Wrapped Sandals"] = {
 	armour = { EnergyShield = 41, Ward = 41, },
 	req = { level = 38, int = 51, },
 }
-itemBases["Runemastered Lattice Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt3VerisiumUnique1"] = {
+	name = "Runemastered Lattice Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1057,7 +1160,8 @@ itemBases["Runemastered Lattice Sandals"] = {
 	armour = { EnergyShield = 34, Ward = 34, },
 	req = { level = 38, int = 51, },
 }
-itemBases["Runemastered Silk Slippers"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt4VerisiumUnique1"] = {
+	name = "Runemastered Silk Slippers",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1068,7 +1172,8 @@ itemBases["Runemastered Silk Slippers"] = {
 	armour = { EnergyShield = 36, Ward = 54, },
 	req = { level = 38, int = 51, },
 }
-itemBases["Runemastered Feathered Sandals"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsInt5VerisiumUnique1"] = {
+	name = "Runemastered Feathered Sandals",
 	type = "Boots",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1080,7 +1185,8 @@ itemBases["Runemastered Feathered Sandals"] = {
 	req = { level = 40, int = 54, },
 }
 
-itemBases["Mail Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1"] = {
+	name = "Mail Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1090,7 +1196,8 @@ itemBases["Mail Sabatons"] = {
 	armour = { Armour = 22, Evasion = 17, },
 	req = { level = 6, str = 7, dex = 7, },
 }
-itemBases["Braced Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex2"] = {
+	name = "Braced Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1100,7 +1207,8 @@ itemBases["Braced Sabatons"] = {
 	armour = { Armour = 41, Evasion = 35, },
 	req = { level = 16, str = 14, dex = 14, },
 }
-itemBases["Stacked Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3"] = {
+	name = "Stacked Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1110,7 +1218,8 @@ itemBases["Stacked Sabatons"] = {
 	armour = { Armour = 73, Evasion = 65, },
 	req = { level = 33, str = 26, dex = 26, },
 }
-itemBases["Covered Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex4"] = {
+	name = "Covered Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1120,7 +1229,8 @@ itemBases["Covered Sabatons"] = {
 	armour = { Armour = 96, Evasion = 86, },
 	req = { level = 45, str = 34, dex = 34, },
 }
-itemBases["Flexile Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex5"] = {
+	name = "Flexile Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1130,7 +1240,8 @@ itemBases["Flexile Sabatons"] = {
 	armour = { Armour = 109, Evasion = 99, },
 	req = { level = 52, str = 38, dex = 38, },
 }
-itemBases["Bold Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex6"] = {
+	name = "Bold Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1140,7 +1251,8 @@ itemBases["Bold Sabatons"] = {
 	armour = { Armour = 134, Evasion = 122, },
 	req = { level = 65, str = 47, dex = 47, },
 }
-itemBases["Soldiering Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1Cruel"] = {
+	name = "Soldiering Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1150,7 +1262,8 @@ itemBases["Soldiering Sabatons"] = {
 	armour = { Armour = 96, Evasion = 86, },
 	req = { level = 45, str = 34, dex = 34, },
 }
-itemBases["Goldwork Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex2Cruel"] = {
+	name = "Goldwork Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1160,7 +1273,8 @@ itemBases["Goldwork Sabatons"] = {
 	armour = { Armour = 107, Evasion = 97, },
 	req = { level = 51, str = 38, dex = 38, },
 }
-itemBases["Bastion Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3Cruel"] = {
+	name = "Bastion Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1170,7 +1284,8 @@ itemBases["Bastion Sabatons"] = {
 	armour = { Armour = 123, Evasion = 111, },
 	req = { level = 59, str = 44, dex = 44, },
 }
-itemBases["Veteran Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1Endgame"] = {
+	name = "Veteran Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1180,7 +1295,8 @@ itemBases["Veteran Sabatons"] = {
 	armour = { Armour = 134, Evasion = 122, },
 	req = { level = 65, str = 47, dex = 47, },
 }
-itemBases["Noble Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex2Endgame"] = {
+	name = "Noble Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1190,7 +1306,8 @@ itemBases["Noble Sabatons"] = {
 	armour = { Armour = 141, Evasion = 128, },
 	req = { level = 70, str = 51, dex = 51, },
 }
-itemBases["Fortress Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3Endgame"] = {
+	name = "Fortress Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1200,7 +1317,8 @@ itemBases["Fortress Sabatons"] = {
 	armour = { Armour = 147, Evasion = 134, },
 	req = { level = 75, str = 56, dex = 56, },
 }
-itemBases["Blacksteel Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex4Endgame"] = {
+	name = "Blacksteel Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1210,7 +1328,8 @@ itemBases["Blacksteel Sabatons"] = {
 	armour = { Armour = 154, Evasion = 140, },
 	req = { level = 80, str = 59, dex = 59, },
 }
-itemBases["Runeforged Mail Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1Verisium"] = {
+	name = "Runeforged Mail Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1220,7 +1339,8 @@ itemBases["Runeforged Mail Sabatons"] = {
 	armour = { Armour = 22, Evasion = 17, Ward = 18, },
 	req = { level = 6, str = 7, dex = 7, },
 }
-itemBases["Runeforged Braced Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex2Verisium"] = {
+	name = "Runeforged Braced Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1230,7 +1350,8 @@ itemBases["Runeforged Braced Sabatons"] = {
 	armour = { Armour = 41, Evasion = 35, Ward = 26, },
 	req = { level = 16, str = 14, dex = 14, },
 }
-itemBases["Runeforged Stacked Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3Verisium"] = {
+	name = "Runeforged Stacked Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1240,7 +1361,8 @@ itemBases["Runeforged Stacked Sabatons"] = {
 	armour = { Armour = 73, Evasion = 65, Ward = 34, },
 	req = { level = 33, str = 26, dex = 26, },
 }
-itemBases["Runeforged Covered Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex4Verisium"] = {
+	name = "Runeforged Covered Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1250,7 +1372,8 @@ itemBases["Runeforged Covered Sabatons"] = {
 	armour = { Armour = 96, Evasion = 86, Ward = 39, },
 	req = { level = 45, str = 34, dex = 34, },
 }
-itemBases["Runeforged Flexile Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex5Verisium"] = {
+	name = "Runeforged Flexile Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1260,7 +1383,8 @@ itemBases["Runeforged Flexile Sabatons"] = {
 	armour = { Ward = 175, },
 	req = { level = 52, str = 38, dex = 38, },
 }
-itemBases["Runeforged Bold Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex6Verisium"] = {
+	name = "Runeforged Bold Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1270,7 +1394,8 @@ itemBases["Runeforged Bold Sabatons"] = {
 	armour = { Ward = 211, },
 	req = { level = 65, str = 47, dex = 47, },
 }
-itemBases["Runeforged Bastion Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3CruelVerisium"] = {
+	name = "Runeforged Bastion Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1280,7 +1405,8 @@ itemBases["Runeforged Bastion Sabatons"] = {
 	armour = { Armour = 118, Evasion = 107, Ward = 39, },
 	req = { level = 59, str = 44, dex = 44, },
 }
-itemBases["Runeforged Veteran Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1EndgameVerisium"] = {
+	name = "Runeforged Veteran Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1290,7 +1416,8 @@ itemBases["Runeforged Veteran Sabatons"] = {
 	armour = { Armour = 133, Evasion = 121, Ward = 42, },
 	req = { level = 65, str = 47, dex = 47, },
 }
-itemBases["Runeforged Noble Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex2EndgameVerisium"] = {
+	name = "Runeforged Noble Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1300,7 +1427,8 @@ itemBases["Runeforged Noble Sabatons"] = {
 	armour = { Armour = 95, Evasion = 87, Ward = 116, },
 	req = { level = 70, str = 51, dex = 51, },
 }
-itemBases["Runeforged Fortress Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3EndgameVerisium"] = {
+	name = "Runeforged Fortress Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1310,7 +1438,8 @@ itemBases["Runeforged Fortress Sabatons"] = {
 	armour = { Armour = 129, Evasion = 117, Ward = 63, },
 	req = { level = 75, str = 56, dex = 56, },
 }
-itemBases["Runeforged Blacksteel Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex4EndgameVerisium"] = {
+	name = "Runeforged Blacksteel Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1320,7 +1449,8 @@ itemBases["Runeforged Blacksteel Sabatons"] = {
 	armour = { Armour = 64, Evasion = 59, Ward = 190, },
 	req = { level = 80, str = 59, dex = 59, },
 }
-itemBases["Runemastered Mail Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1VerisiumUnique1"] = {
+	name = "Runemastered Mail Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1332,7 +1462,8 @@ itemBases["Runemastered Mail Sabatons"] = {
 	armour = { Armour = 50, Evasion = 44, Ward = 54, },
 	req = { level = 38, str = 29, dex = 29, },
 }
-itemBases["Runemastered Braced Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex2VerisiumUnique1"] = {
+	name = "Runemastered Braced Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1344,7 +1475,8 @@ itemBases["Runemastered Braced Sabatons"] = {
 	armour = { Armour = 66, Evasion = 59, Ward = 34, },
 	req = { level = 38, str = 29, dex = 29, },
 }
-itemBases["Runemastered Stacked Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3VerisiumUnique1"] = {
+	name = "Runemastered Stacked Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1356,7 +1488,8 @@ itemBases["Runemastered Stacked Sabatons"] = {
 	armour = { Armour = 173, Evasion = 155, Ward = 21, },
 	req = { level = 40, str = 30, dex = 30, },
 }
-itemBases["Runemastered Covered Sabatons"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex4VerisiumUnique1"] = {
+	name = "Runemastered Covered Sabatons",
 	type = "Boots",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1368,7 +1501,8 @@ itemBases["Runemastered Covered Sabatons"] = {
 	req = { level = 55, str = 41, dex = 41, },
 }
 
-itemBases["Padded Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt1"] = {
+	name = "Padded Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1378,7 +1512,8 @@ itemBases["Padded Leggings"] = {
 	armour = { Armour = 20, EnergyShield = 10, },
 	req = { level = 5, str = 7, int = 7, },
 }
-itemBases["Secured Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt2"] = {
+	name = "Secured Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1388,7 +1523,8 @@ itemBases["Secured Leggings"] = {
 	armour = { Armour = 41, EnergyShield = 15, },
 	req = { level = 16, str = 14, int = 14, },
 }
-itemBases["Pelt Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3"] = {
+	name = "Pelt Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1398,7 +1534,8 @@ itemBases["Pelt Leggings"] = {
 	armour = { Armour = 73, EnergyShield = 22, },
 	req = { level = 33, str = 26, int = 26, },
 }
-itemBases["Weaver Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt4"] = {
+	name = "Weaver Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1408,7 +1545,8 @@ itemBases["Weaver Leggings"] = {
 	armour = { Armour = 96, EnergyShield = 28, },
 	req = { level = 45, str = 34, int = 34, },
 }
-itemBases["Gilt Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt5"] = {
+	name = "Gilt Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1418,7 +1556,8 @@ itemBases["Gilt Leggings"] = {
 	armour = { Armour = 109, EnergyShield = 31, },
 	req = { level = 52, str = 38, int = 38, },
 }
-itemBases["Pious Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt6"] = {
+	name = "Pious Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1428,7 +1567,8 @@ itemBases["Pious Leggings"] = {
 	armour = { Armour = 134, EnergyShield = 37, },
 	req = { level = 65, str = 47, int = 47, },
 }
-itemBases["Adherent Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt1Cruel"] = {
+	name = "Adherent Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1438,7 +1578,8 @@ itemBases["Adherent Leggings"] = {
 	armour = { Armour = 96, EnergyShield = 28, },
 	req = { level = 45, str = 34, int = 34, },
 }
-itemBases["Bound Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt2Cruel"] = {
+	name = "Bound Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1448,7 +1589,8 @@ itemBases["Bound Leggings"] = {
 	armour = { Armour = 107, EnergyShield = 31, },
 	req = { level = 51, str = 38, int = 38, },
 }
-itemBases["Shamanistic Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3Cruel"] = {
+	name = "Shamanistic Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1458,7 +1600,8 @@ itemBases["Shamanistic Leggings"] = {
 	armour = { Armour = 123, EnergyShield = 34, },
 	req = { level = 59, str = 44, int = 44, },
 }
-itemBases["Faithful Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt1Endgame"] = {
+	name = "Faithful Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1468,7 +1611,8 @@ itemBases["Faithful Leggings"] = {
 	armour = { Armour = 134, EnergyShield = 37, },
 	req = { level = 65, str = 47, int = 47, },
 }
-itemBases["Apostle Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt2Endgame"] = {
+	name = "Apostle Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1478,7 +1622,8 @@ itemBases["Apostle Leggings"] = {
 	armour = { Armour = 134, EnergyShield = 37, },
 	req = { level = 70, str = 51, int = 51, },
 }
-itemBases["Warlock Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3Endgame"] = {
+	name = "Warlock Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1488,7 +1633,8 @@ itemBases["Warlock Leggings"] = {
 	armour = { Armour = 134, EnergyShield = 37, },
 	req = { level = 75, str = 56, int = 56, },
 }
-itemBases["Cryptic Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt4Endgame"] = {
+	name = "Cryptic Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1498,7 +1644,8 @@ itemBases["Cryptic Leggings"] = {
 	armour = { Armour = 134, EnergyShield = 37, },
 	req = { level = 80, str = 59, int = 59, },
 }
-itemBases["Runeforged Padded Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt1Verisium"] = {
+	name = "Runeforged Padded Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1508,7 +1655,8 @@ itemBases["Runeforged Padded Leggings"] = {
 	armour = { Armour = 20, EnergyShield = 10, Ward = 17, },
 	req = { level = 5, str = 7, int = 7, },
 }
-itemBases["Runeforged Secured Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt2Verisium"] = {
+	name = "Runeforged Secured Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1518,7 +1666,8 @@ itemBases["Runeforged Secured Leggings"] = {
 	armour = { Armour = 41, EnergyShield = 15, Ward = 26, },
 	req = { level = 16, str = 14, int = 14, },
 }
-itemBases["Runeforged Pelt Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3Verisium"] = {
+	name = "Runeforged Pelt Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1528,7 +1677,8 @@ itemBases["Runeforged Pelt Leggings"] = {
 	armour = { Armour = 73, EnergyShield = 22, Ward = 34, },
 	req = { level = 33, str = 26, int = 26, },
 }
-itemBases["Runeforged Weaver Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt4Verisium"] = {
+	name = "Runeforged Weaver Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1538,7 +1688,8 @@ itemBases["Runeforged Weaver Leggings"] = {
 	armour = { Armour = 96, EnergyShield = 28, Ward = 39, },
 	req = { level = 45, str = 34, int = 34, },
 }
-itemBases["Runeforged Gilt Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt5Verisium"] = {
+	name = "Runeforged Gilt Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1548,7 +1699,8 @@ itemBases["Runeforged Gilt Leggings"] = {
 	armour = { Ward = 175, },
 	req = { level = 52, str = 38, int = 38, },
 }
-itemBases["Runeforged Pious Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt6Verisium"] = {
+	name = "Runeforged Pious Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1558,7 +1710,8 @@ itemBases["Runeforged Pious Leggings"] = {
 	armour = { Ward = 211, },
 	req = { level = 65, str = 47, int = 47, },
 }
-itemBases["Runeforged Shamanistic Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3CruelVerisium"] = {
+	name = "Runeforged Shamanistic Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1568,7 +1721,8 @@ itemBases["Runeforged Shamanistic Leggings"] = {
 	armour = { Armour = 113, EnergyShield = 32, Ward = 49, },
 	req = { level = 59, str = 44, int = 44, },
 }
-itemBases["Runeforged Faithful Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt1EndgameVerisium"] = {
+	name = "Runeforged Faithful Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1578,7 +1732,8 @@ itemBases["Runeforged Faithful Leggings"] = {
 	armour = { Armour = 126, EnergyShield = 35, Ward = 42, },
 	req = { level = 65, str = 47, int = 47, },
 }
-itemBases["Runeforged Apostle Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt2EndgameVerisium"] = {
+	name = "Runeforged Apostle Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1588,7 +1743,8 @@ itemBases["Runeforged Apostle Leggings"] = {
 	armour = { Armour = 88, EnergyShield = 25, Ward = 116, },
 	req = { level = 70, str = 51, int = 51, },
 }
-itemBases["Runeforged Warlock Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3EndgameVerisium"] = {
+	name = "Runeforged Warlock Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1598,7 +1754,8 @@ itemBases["Runeforged Warlock Leggings"] = {
 	armour = { Armour = 139, EnergyShield = 39, Ward = 42, },
 	req = { level = 75, str = 56, int = 56, },
 }
-itemBases["Runeforged Cryptic Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt4EndgameVerisium"] = {
+	name = "Runeforged Cryptic Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1608,7 +1765,8 @@ itemBases["Runeforged Cryptic Leggings"] = {
 	armour = { Armour = 59, EnergyShield = 16, Ward = 201, },
 	req = { level = 80, str = 59, int = 59, },
 }
-itemBases["Runemastered Secured Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt2VerisiumUnique1"] = {
+	name = "Runemastered Secured Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1620,7 +1778,8 @@ itemBases["Runemastered Secured Leggings"] = {
 	armour = { Armour = 58, EnergyShield = 17, Ward = 41, },
 	req = { level = 38, str = 29, int = 29, },
 }
-itemBases["Ancient Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrIntUnique1"] = {
+	name = "Ancient Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1631,7 +1790,8 @@ itemBases["Ancient Leggings"] = {
 	armour = { Armour = 134, EnergyShield = 37, },
 	req = { level = 65, str = 56, int = 56, },
 }
-itemBases["Runemastered Ancient Leggings"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrIntVerisiumUnique1"] = {
+	name = "Runemastered Ancient Leggings",
 	type = "Boots",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1643,7 +1803,8 @@ itemBases["Runemastered Ancient Leggings"] = {
 	req = { level = 65, str = 56, int = 56, },
 }
 
-itemBases["Frayed Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt1"] = {
+	name = "Frayed Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1653,7 +1814,8 @@ itemBases["Frayed Shoes"] = {
 	armour = { Evasion = 15, EnergyShield = 10, },
 	req = { level = 5, dex = 7, int = 7, },
 }
-itemBases["Threaded Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt2"] = {
+	name = "Threaded Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1663,7 +1825,8 @@ itemBases["Threaded Shoes"] = {
 	armour = { Evasion = 35, EnergyShield = 15, },
 	req = { level = 16, dex = 14, int = 14, },
 }
-itemBases["Hunting Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3"] = {
+	name = "Hunting Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1673,7 +1836,8 @@ itemBases["Hunting Shoes"] = {
 	armour = { Evasion = 65, EnergyShield = 22, },
 	req = { level = 33, dex = 26, int = 26, },
 }
-itemBases["Steelpoint Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt4"] = {
+	name = "Steelpoint Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1683,7 +1847,8 @@ itemBases["Steelpoint Shoes"] = {
 	armour = { Evasion = 86, EnergyShield = 28, },
 	req = { level = 45, dex = 34, int = 34, },
 }
-itemBases["Velour Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt5"] = {
+	name = "Velour Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1693,7 +1858,8 @@ itemBases["Velour Shoes"] = {
 	armour = { Evasion = 99, EnergyShield = 31, },
 	req = { level = 52, dex = 38, int = 38, },
 }
-itemBases["Bladed Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt6"] = {
+	name = "Bladed Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1703,7 +1869,8 @@ itemBases["Bladed Shoes"] = {
 	armour = { Evasion = 122, EnergyShield = 37, },
 	req = { level = 65, dex = 47, int = 47, },
 }
-itemBases["Wayfarer Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt1Cruel"] = {
+	name = "Wayfarer Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1713,7 +1880,8 @@ itemBases["Wayfarer Shoes"] = {
 	armour = { Evasion = 86, EnergyShield = 28, },
 	req = { level = 45, dex = 34, int = 34, },
 }
-itemBases["Silverbuckled Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt2Cruel"] = {
+	name = "Silverbuckled Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1723,7 +1891,8 @@ itemBases["Silverbuckled Shoes"] = {
 	armour = { Evasion = 97, EnergyShield = 31, },
 	req = { level = 51, dex = 38, int = 38, },
 }
-itemBases["Treerunner Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3Cruel"] = {
+	name = "Treerunner Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1733,7 +1902,8 @@ itemBases["Treerunner Shoes"] = {
 	armour = { Evasion = 111, EnergyShield = 34, },
 	req = { level = 59, dex = 44, int = 44, },
 }
-itemBases["Wanderer Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt1Endgame"] = {
+	name = "Wanderer Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1743,7 +1913,8 @@ itemBases["Wanderer Shoes"] = {
 	armour = { Evasion = 122, EnergyShield = 37, },
 	req = { level = 65, dex = 47, int = 47, },
 }
-itemBases["Charmed Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt2Endgame"] = {
+	name = "Charmed Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1753,7 +1924,8 @@ itemBases["Charmed Shoes"] = {
 	armour = { Evasion = 128, EnergyShield = 39, },
 	req = { level = 70, dex = 51, int = 51, },
 }
-itemBases["Quickslip Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3Endgame"] = {
+	name = "Quickslip Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1763,7 +1935,8 @@ itemBases["Quickslip Shoes"] = {
 	armour = { Evasion = 134, EnergyShield = 41, },
 	req = { level = 75, dex = 56, int = 56, },
 }
-itemBases["Daggerfoot Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt4Endgame"] = {
+	name = "Daggerfoot Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1773,7 +1946,8 @@ itemBases["Daggerfoot Shoes"] = {
 	armour = { Evasion = 140, EnergyShield = 43, },
 	req = { level = 80, dex = 59, int = 59, },
 }
-itemBases["Runeforged Frayed Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt1Verisium"] = {
+	name = "Runeforged Frayed Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1783,7 +1957,8 @@ itemBases["Runeforged Frayed Shoes"] = {
 	armour = { Evasion = 15, EnergyShield = 10, Ward = 17, },
 	req = { level = 5, dex = 7, int = 7, },
 }
-itemBases["Runeforged Threaded Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt2Verisium"] = {
+	name = "Runeforged Threaded Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1793,7 +1968,8 @@ itemBases["Runeforged Threaded Shoes"] = {
 	armour = { Evasion = 35, EnergyShield = 15, Ward = 26, },
 	req = { level = 16, dex = 14, int = 14, },
 }
-itemBases["Runeforged Hunting Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3Verisium"] = {
+	name = "Runeforged Hunting Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1803,7 +1979,8 @@ itemBases["Runeforged Hunting Shoes"] = {
 	armour = { Evasion = 65, EnergyShield = 22, Ward = 34, },
 	req = { level = 33, dex = 26, int = 26, },
 }
-itemBases["Runeforged Steelpoint Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt4Verisium"] = {
+	name = "Runeforged Steelpoint Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1813,7 +1990,8 @@ itemBases["Runeforged Steelpoint Shoes"] = {
 	armour = { Evasion = 86, EnergyShield = 28, Ward = 39, },
 	req = { level = 45, dex = 34, int = 34, },
 }
-itemBases["Runeforged Velour Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt5Verisium"] = {
+	name = "Runeforged Velour Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1823,7 +2001,8 @@ itemBases["Runeforged Velour Shoes"] = {
 	armour = { Ward = 175, },
 	req = { level = 52, dex = 38, int = 38, },
 }
-itemBases["Runeforged Bladed Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt6Verisium"] = {
+	name = "Runeforged Bladed Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1833,7 +2012,8 @@ itemBases["Runeforged Bladed Shoes"] = {
 	armour = { Ward = 211, },
 	req = { level = 65, dex = 47, int = 47, },
 }
-itemBases["Runeforged Treerunner Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3CruelVerisium"] = {
+	name = "Runeforged Treerunner Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1843,7 +2023,8 @@ itemBases["Runeforged Treerunner Shoes"] = {
 	armour = { Evasion = 98, EnergyShield = 30, Ward = 58, },
 	req = { level = 59, dex = 44, int = 44, },
 }
-itemBases["Runeforged Wanderer Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt1EndgameVerisium"] = {
+	name = "Runeforged Wanderer Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1853,7 +2034,8 @@ itemBases["Runeforged Wanderer Shoes"] = {
 	armour = { Evasion = 115, EnergyShield = 35, Ward = 42, },
 	req = { level = 65, dex = 47, int = 47, },
 }
-itemBases["Runeforged Charmed Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt2EndgameVerisium"] = {
+	name = "Runeforged Charmed Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1863,7 +2045,8 @@ itemBases["Runeforged Charmed Shoes"] = {
 	armour = { Evasion = 81, EnergyShield = 25, Ward = 116, },
 	req = { level = 70, dex = 51, int = 51, },
 }
-itemBases["Runeforged Quickslip Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3EndgameVerisium"] = {
+	name = "Runeforged Quickslip Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1873,7 +2056,8 @@ itemBases["Runeforged Quickslip Shoes"] = {
 	armour = { Evasion = 132, EnergyShield = 40, Ward = 32, },
 	req = { level = 75, dex = 56, int = 56, },
 }
-itemBases["Runeforged Daggerfoot Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt4EndgameVerisium"] = {
+	name = "Runeforged Daggerfoot Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1883,7 +2067,8 @@ itemBases["Runeforged Daggerfoot Shoes"] = {
 	armour = { Evasion = 56, EnergyShield = 17, Ward = 194, },
 	req = { level = 80, dex = 59, int = 59, },
 }
-itemBases["Runemastered Threaded Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt2VerisiumUnique1"] = {
+	name = "Runemastered Threaded Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1895,7 +2080,8 @@ itemBases["Runemastered Threaded Shoes"] = {
 	armour = { Evasion = 55, EnergyShield = 19, Ward = 34, },
 	req = { level = 38, dex = 29, int = 29, },
 }
-itemBases["Runemastered Hunting Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3VerisiumUnique1"] = {
+	name = "Runemastered Hunting Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1906,7 +2092,8 @@ itemBases["Runemastered Hunting Shoes"] = {
 	armour = { Evasion = 70, EnergyShield = 23, Ward = 28, },
 	req = { level = 40, dex = 30, int = 30, },
 }
-itemBases["Runemastered Velour Shoes"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt5VerisiumUnique1"] = {
+	name = "Runemastered Velour Shoes",
 	type = "Boots",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1918,7 +2105,8 @@ itemBases["Runemastered Velour Shoes"] = {
 	req = { level = 65, dex = 47, int = 47, },
 }
 
-itemBases["Grand Cuisses"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDexInt1"] = {
+	name = "Grand Cuisses",
 	type = "Boots",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -1928,7 +2116,8 @@ itemBases["Grand Cuisses"] = {
 	armour = { Armour = 89, Evasion = 81, EnergyShield = 25, },
 	req = { level = 65, str = 34, dex = 34, int = 34, },
 }
-itemBases["Runeforged Grand Cuisses"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDexInt1Verisium"] = {
+	name = "Runeforged Grand Cuisses",
 	type = "Boots",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -1938,7 +2127,8 @@ itemBases["Runeforged Grand Cuisses"] = {
 	armour = { Armour = 67, Evasion = 61, EnergyShield = 19, Ward = 53, },
 	req = { level = 65, str = 34, dex = 34, int = 34, },
 }
-itemBases["Runemastered Grand Cuisses"] = {
+itemBases["Metadata/Items/Armours/Boots/FourBootsStrDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Grand Cuisses",
 	type = "Boots",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -1950,7 +2140,8 @@ itemBases["Runemastered Grand Cuisses"] = {
 	req = { level = 65, str = 34, dex = 34, int = 34, },
 }
 
-itemBases["Golden Caligae"] = {
+itemBases["Metadata/Items/Armours/Boots/BootsDemigods1"] = {
+	name = "Golden Caligae",
 	type = "Boots",
 	quality = 20,
 	socketLimit = 3,
