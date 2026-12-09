@@ -1366,7 +1366,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					elseif gameModeStage == "FINDEXPLICIT" then
 						gameModeStage = "DONE"
 					end
-				elseif foundExplicit or (not foundExplicit and gameModeStage == "EXPLICIT") then
+				elseif foundExplicit or gameModeStage == "EXPLICIT" or self.base then
+					-- Outside of game mode every line after the base line is a modifier, so keep unsupported ones
 					modLine.modList = { }
 					modLine.extra = line
 					t_insert(modLines, modLine)
