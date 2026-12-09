@@ -3877,13 +3877,15 @@ function calcs.offence(env, actor, activeSkill)
 				local base = 0
 				local inc = 0
 				local more = 1
+				local enemyCritChance = 0
 				if not critOverride then
-					base = skillModList:Sum("BASE", cfg, "CritChance") + (env.mode_effective and enemyDB:Sum("BASE", nil, "SelfCritChance") or 0)
+					base = skillModList:Sum("BASE", cfg, "CritChance")
+					enemyCritChance = env.mode_effective and enemyDB:Sum("BASE", nil, "SelfCritChance") or 0
 					inc = skillModList:Sum("INC", cfg, "CritChance") + (env.mode_effective and enemyDB:Sum("INC", nil, "SelfCritChance") or 0)
 					more = skillModList:More(cfg, "CritChance")
 				end
 				-- The game uses an integer permyriad chance for each critical strike roll.
-				output.CritChance = round((baseCrit + base) * (1 + inc / 100) * more * 100) / 100
+				output.CritChance = round(((baseCrit + base) * (1 + inc / 100) * more + enemyCritChance) * 100) / 100
 				local preCapCritChance = output.CritChance
 				output.CritChance = m_min(output.CritChance, skillModList:Override(nil, "CritChanceCap") or skillModList:Sum("BASE", cfg, "CritChanceCap"))
 				if (baseCrit + base) > 0 then
@@ -3945,6 +3947,9 @@ function calcs.offence(env, actor, activeSkill)
 					end
 					if more ~= 1 then
 						t_insert(breakdown.CritChance, s_format("x %.2f", more).." ^8(more/less)")
+					end
+					if enemyCritChance ~= 0 then
+						t_insert(breakdown.CritChance, s_format("+ %g ^8(Critical Weakness)", enemyCritChance))
 					end
 					t_insert(breakdown.CritChance, s_format("= %.2f%% ^8(crit chance)", output.PreEffectiveCritChance))
 					if preCapCritChance > 100 then
