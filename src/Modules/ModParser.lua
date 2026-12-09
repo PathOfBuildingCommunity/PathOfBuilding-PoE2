@@ -612,6 +612,7 @@ local modNameList = {
 	["totem placement speed"] = "TotemPlacementSpeed",
 	["totem life"] = "TotemLife",
 	["totem duration"] = "TotemDuration",
+	["your totem limit"] = "ActiveTotemLimit",
 	["maximum number of summoned totems"] = "ActiveTotemLimit",
 	["maximum number of summoned totems."] = "ActiveTotemLimit", -- Mark plz
 	["maximum number of summoned ballista totems"] = { "ActiveBallistaLimit", tag = { type = "SkillType", skillType = SkillType.TotemsAreBallistae } },
@@ -808,6 +809,7 @@ local modNameList = {
 	["effect of poisons you inflict"] = { "AilmentEffect", keywordFlags = KeywordFlag.Poison },
 	["magnitude of ailments"] = "AilmentMagnitude",
 	["magnitude of ailments you inflict"] = "AilmentMagnitude",
+	["magnitude of damaging ailments"] = { "AilmentMagnitude", keywordFlags = bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite) },
 	["magnitude of damaging ailments you inflict"] = { "AilmentMagnitude", keywordFlags = bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite) },
 	["effect of lightning ailments"] = "EnemyShockMagnitude",
 	["effect of chill and shock on you"] = { "SelfChillEffect", "SelfShockEffect" },
@@ -1518,6 +1520,7 @@ local modTagList = {
 	["per equipped mace"] = { tag = { type = "Multiplier", var = "MaceItem" } },
 	["per equipped sceptre"] = { tag = { type = "Multiplier", var = "SceptreItem" } },
 	["per equipped wand"] = { tag = { type = "Multiplier", var = "WandItem" } },
+	["per equipped item with a (%a+) resistance modifier"] = function(resist) return { tag = { type = "Multiplier", var = firstToUpper(resist) .. "ResistModItem" } } end,
 	["per claw"] = { tag = { type = "Multiplier", var = "ClawItem" } },
 	["per dagger"] = { tag = { type = "Multiplier", var = "DaggerItem" } },
 	["per axe"] = { tag = { type = "Multiplier", var = "AxeItem" } },
@@ -3804,6 +3807,16 @@ local specialModList = {
 	} end,
 	["non%-channelling spells have (%d+)%% increased magnitude of ailments per (%d+) maximum life"] = function(num, _, div) return { mod("AilmentMagnitude", "INC", num, nil, 0, KeywordFlag.Spell, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "PerStat", stat = "Life", div = tonumber(div) }) } end,
 	["non%-channelling spells have (%d+)%% reduced magnitude of ailments per (%d+) maximum life"] = function(num, _, div) return { mod("AilmentMagnitude", "INC", -num, nil, 0, KeywordFlag.Spell, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "PerStat", stat = "Life", div = tonumber(div) }) } end,
+	["(%d+)%% (%a+) magnitude of elemental ailments you inflict"] = function(num, _, dir) local val = dir == "reduced" and -num or num return {
+		mod("AilmentMagnitude", "INC", val, nil, 0, KeywordFlag.Ignite),
+		mod("EnemyShockMagnitude", "INC", val),
+		mod("EnemyChillMagnitude", "INC", val),
+	} end,
+	["(%d+)%% (%a+) magnitude of elemental ailments you inflict with spells"] = function(num, _, dir) local val = dir == "reduced" and -num or num return {
+		mod("AilmentMagnitude", "INC", val, nil, 0, bor(KeywordFlag.Ignite, KeywordFlag.Spell, KeywordFlag.MatchAll)),
+		mod("EnemyShockMagnitude", "INC", val, nil, 0, KeywordFlag.Spell),
+		mod("EnemyChillMagnitude", "INC", val, nil, 0, KeywordFlag.Spell),
+	} end,
 	-- Elemental Ailments
 	["enemies take (%d+)%% increased damage for each elemental ailment type among your ailments on them"] = function(num) return {
 		mod("EnemyModifier", "LIST", { mod = mod("DamageTaken", "INC", num) }, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
@@ -5781,9 +5794,9 @@ local specialModList = {
 		mod("ChaosMin", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Spell }),
 		mod("ChaosMax", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Spell }),
 	} end,
-	["attacks have added physical damage equal to (%d+)%% of maximum life"] = function(num) return {
-		mod("PhysicalMin", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Attack }),
-		mod("PhysicalMax", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "SkillType", skillType = SkillType.Attack }),
+	["attacks have added (%a+) damage equal to (%d+)%% of maximum life"] = function(_, dmgType, num) local damageType = firstToUpper(dmgType) return {
+		mod(damageType.."Min", "BASE", 1, { type = "PercentStat", stat = "Life", percent = tonumber(num) }, { type = "SkillType", skillType = SkillType.Attack }),
+		mod(damageType.."Max", "BASE", 1, { type = "PercentStat", stat = "Life", percent = tonumber(num) }, { type = "SkillType", skillType = SkillType.Attack }),
 	} end,
 	["every 16 seconds you gain iron reflexes for 8 seconds"] = {
 		flag("Condition:HaveArborix"),

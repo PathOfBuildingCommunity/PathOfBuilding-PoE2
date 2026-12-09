@@ -745,6 +745,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	for _, skillEffect in pairs(activeSkill.effectList) do
 		if skillEffect.grantedEffect.support then
 			calcs.mergeSkillInstanceMods(env, skillModList, skillEffect)
+			if skillEffect.grantedEffect.id == "SupportMetaTotemSpellTotemPlayer" then
+				local totemEffect = skillEffect.gemData.grantedEffect
+				local stats = calcLib.buildSkillInstanceStats(skillEffect, totemEffect, totemEffect.statSets[1], env.useAltGemQualityStats)
+				skillModList:NewMod("ActiveTotemLimit", "BASE", stats.base_number_of_totems_allowed, "Skill:" .. totemEffect.id)
+			end
 			local level = skillEffect.grantedEffect.levels[skillEffect.level]
 			if level.manaMultiplier then
 				skillModList:NewMod("SupportManaMultiplier", "MORE", level.manaMultiplier, skillEffect.grantedEffect.modSource)

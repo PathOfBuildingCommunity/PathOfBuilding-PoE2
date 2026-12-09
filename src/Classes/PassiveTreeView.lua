@@ -139,20 +139,25 @@ local function compareJewelsEqual(a, b)
 end
 
 -- Returns the draw color for a node when compare overlay is active.
--- Handles diff coloring for allocated/unallocated, mastery changes, and jewel socket differences.
+-- Handles diff coloring for allocated/unallocated, weapon set changes, mastery changes, and jewel socket differences.
+-- Nodes without a difference are drawn white.
 ---@param node Node
 ---@param compareNode Node?
 ---@param spec PassiveSpec
 ---@param build Build
----@param nodeDefaultColor any
-function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build, nodeDefaultColor)
+function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build)
 	if not compareNode then
-		return nodeDefaultColor
+		return 1, 1, 1
 	end
 	if compareNode.alloc and not node.alloc then
+		-- Base has, current has not, color green (take these nodes to match)
 		return 0, 1, 0
 	elseif not compareNode.alloc and node.alloc then
+		-- Base has not, current has, color red (Remove nodes to match)
 		return 1, 0, 0
+	elseif compareNode.alloc and node.alloc and (node.allocMode or 0) ~= (compareNode.allocMode or 0) then
+		-- Both have, but in a different weapon set (or one has it outside of weapon sets)
+		return 0, 0, 1
 	elseif node.type == "Mastery" and compareNode.alloc and node.alloc and node.sd ~= compareNode.sd then
 		return 0, 0, 1
 	elseif node.type == "Socket" and compareNode.alloc and node.alloc then
@@ -163,7 +168,7 @@ function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build
 			return 0, 0, 1
 		end
 	end
-	return nodeDefaultColor
+	return 1, 1, 1
 end
 
 ---@param build Build
@@ -594,7 +599,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
-	main:DrawBackground(viewPort)
+	-- Draw on the caller's sublayer so embedded views (e.g. breakdown node preview) aren't covered
+	main:DrawBackground(viewPort, true)
 
 	-- draw allocMode text
 	self:DrawAllocMode(spec.allocMode, viewPort)
@@ -1029,20 +1035,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					end
 				end
 			else
-				if compareNode then
-					if compareNode.alloc and not node.alloc then
-						-- Base has, current has not, color green (take these nodes to match)
-						SetDrawColor(0, 1, 0)
-					elseif not compareNode.alloc and node.alloc then
-						-- Base has not, current has, color red (Remove nodes to match)
-						SetDrawColor(1, 0, 0)
-					else
-						-- Both have or both have not, use white
-						SetDrawColor(1, 1, 1)
-					end
-				else
-					SetDrawColor(1, 1, 1)
-				end
+				SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build))
 			end
 		elseif launch.devModeAlt then
 			-- Debug display
@@ -1054,20 +1047,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				SetDrawColor(0, 0, 0)
 			end
 		else
-			if compareNode then
-				if compareNode.alloc and not node.alloc then
-					-- Base has, current has not, color green (take these nodes to match)
-					SetDrawColor(0, 1, 0)
-				elseif not compareNode.alloc and node.alloc then
-					-- Base has not, current has, color red (Remove nodes to match)
-					SetDrawColor(1, 0, 0)
-				else
-					-- Both have or both have not, use white
-					SetDrawColor(1, 1, 1)
-				end
-			else
-				SetDrawColor(1, 1, 1)
-			end
+			SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build))
 		end
 
 		-- Draw mastery effect artwork

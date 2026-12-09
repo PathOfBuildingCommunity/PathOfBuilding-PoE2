@@ -85,13 +85,19 @@ local function writeLines(out, lines)
 	end
 end
 
-local itemBases = { }
+local itemBasesById = { }
 for _, name in ipairs(itemTypes) do
 	local baseFileName = "../Data/Bases/"..name..".lua"
 	local baseFile = io.open(baseFileName, "r")
 	if baseFile then
 		baseFile:close()
-		LoadModule(baseFileName)(itemBases)
+		LoadModule(baseFileName)(itemBasesById)
+	end
+end
+local itemBases = { }
+for _, base in pairs(itemBasesById) do
+	if not itemBases[base.name] or itemBases[base.name].hidden then
+		itemBases[base.name] = base
 	end
 end
 

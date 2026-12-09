@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Splintered Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail1"] = {
+	name = "Splintered Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -11,7 +12,8 @@ itemBases["Splintered Flail"] = {
 	weapon = { PhysicalMin = 6, PhysicalMax = 9, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { },
 }
-itemBases["Chain Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail2"] = {
+	name = "Chain Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -20,7 +22,8 @@ itemBases["Chain Flail"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 14, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 6, str = 12, },
 }
-itemBases["Holy Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail3"] = {
+	name = "Holy Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -29,7 +32,8 @@ itemBases["Holy Flail"] = {
 	weapon = { PhysicalMin = 10, PhysicalMax = 17, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 11, str = 18, int = 9, },
 }
-itemBases["Iron Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail4"] = {
+	name = "Iron Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -38,7 +42,8 @@ itemBases["Iron Flail"] = {
 	weapon = { PhysicalMin = 14, PhysicalMax = 23, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 16, str = 25, int = 12, },
 }
-itemBases["Twin Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail5"] = {
+	name = "Twin Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -48,7 +53,8 @@ itemBases["Twin Flail"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 18, CritChanceBase = 10, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 20, str = 30, int = 14, },
 }
-itemBases["Slender Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail6"] = {
+	name = "Slender Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -57,7 +63,8 @@ itemBases["Slender Flail"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 32, CritChanceBase = 8, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 26, str = 38, int = 17, },
 }
-itemBases["Stone Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail7"] = {
+	name = "Stone Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -67,7 +74,8 @@ itemBases["Stone Flail"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 38, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 33, str = 47, int = 20, },
 }
-itemBases["Ring Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail8"] = {
+	name = "Ring Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -76,7 +84,8 @@ itemBases["Ring Flail"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 44, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 38, str = 54, int = 23, },
 }
-itemBases["Guarded Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail9"] = {
+	name = "Guarded Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -85,7 +94,8 @@ itemBases["Guarded Flail"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 57, CritChanceBase = 10, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 45, str = 63, int = 26, },
 }
-itemBases["Icicle Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail10"] = {
+	name = "Icicle Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -94,7 +104,8 @@ itemBases["Icicle Flail"] = {
 	weapon = { ColdMin = 24, ColdMax = 55, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 47, str = 66, int = 27, },
 }
-itemBases["Tearing Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail11"] = {
+	name = "Tearing Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -103,7 +114,8 @@ itemBases["Tearing Flail"] = {
 	weapon = { PhysicalMin = 27, PhysicalMax = 56, CritChanceBase = 12.5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 52, str = 72, int = 29, },
 }
-itemBases["Great Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail12"] = {
+	name = "Great Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,
@@ -112,7 +124,8 @@ itemBases["Great Flail"] = {
 	weapon = { PhysicalMin = 35, PhysicalMax = 58, CritChanceBase = 10, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 58, str = 80, int = 32, },
 }
-itemBases["Abyssal Flail"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail13"] = {
+	name = "Abyssal Flail",
 	type = "Flail",
 	quality = 20,
 	socketLimit = 3,

@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Golden Obi"] = {
+itemBases["Metadata/Items/Belts/BeltDemigods1"] = {
+	name = "Golden Obi",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, demigods = true, genesis_tree_caster = true, genesis_tree_minion = true, not_for_sale = true, },
@@ -10,7 +11,8 @@ itemBases["Golden Obi"] = {
 	implicitModTypes = { { "drop" }, { "charm" }, },
 	req = { },
 }
-itemBases["Rawhide Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt1"] = {
+	name = "Rawhide Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -18,7 +20,8 @@ itemBases["Rawhide Belt"] = {
 	implicitModTypes = { { "flask", "resource", "life" }, { "charm" }, },
 	req = { },
 }
-itemBases["Linen Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt2"] = {
+	name = "Linen Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -26,7 +29,8 @@ itemBases["Linen Belt"] = {
 	implicitModTypes = { { "flask", "resource", "mana" }, { "charm" }, },
 	req = { },
 }
-itemBases["Wide Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt3"] = {
+	name = "Wide Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -34,7 +38,8 @@ itemBases["Wide Belt"] = {
 	implicitModTypes = { { "charm" }, { "flask" }, },
 	req = { level = 14, },
 }
-itemBases["Long Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt4"] = {
+	name = "Long Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -42,7 +47,8 @@ itemBases["Long Belt"] = {
 	implicitModTypes = { { "charm" }, { "charm" }, },
 	req = { level = 20, },
 }
-itemBases["Plate Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt5"] = {
+	name = "Plate Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -50,7 +56,8 @@ itemBases["Plate Belt"] = {
 	implicitModTypes = { { "defences", "armour" }, { "charm" }, },
 	req = { level = 24, },
 }
-itemBases["Ornate Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt6"] = {
+	name = "Ornate Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -58,7 +65,8 @@ itemBases["Ornate Belt"] = {
 	implicitModTypes = { { "charm" }, { "charm" }, },
 	req = { level = 31, },
 }
-itemBases["Mail Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt7"] = {
+	name = "Mail Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -66,7 +74,8 @@ itemBases["Mail Belt"] = {
 	implicitModTypes = { { "flask" }, { "charm" }, },
 	req = { level = 40, },
 }
-itemBases["Double Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt8"] = {
+	name = "Double Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -74,7 +83,8 @@ itemBases["Double Belt"] = {
 	implicitModTypes = { { "charm" }, { "charm" }, },
 	req = { level = 44, },
 }
-itemBases["Heavy Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt9"] = {
+	name = "Heavy Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -82,7 +92,8 @@ itemBases["Heavy Belt"] = {
 	implicitModTypes = { {  }, { "charm" }, },
 	req = { level = 50, },
 }
-itemBases["Runemastered Heavy Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique1"] = {
+	name = "Runemastered Heavy Belt",
 	type = "Belt",
 	charmLimit = 0,
 	hidden = true,
@@ -91,7 +102,8 @@ itemBases["Runemastered Heavy Belt"] = {
 	implicitModTypes = { {  }, { "charm" }, {  }, },
 	req = { level = 50, },
 }
-itemBases["Runemastered Heavy Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique2"] = {
+	name = "Runemastered Heavy Belt",
 	type = "Belt",
 	charmLimit = 0,
 	hidden = true,
@@ -100,7 +112,8 @@ itemBases["Runemastered Heavy Belt"] = {
 	implicitModTypes = { {  }, { "charm" }, { "runic_ward" }, },
 	req = { level = 50, },
 }
-itemBases["Runemastered Heavy Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique3"] = {
+	name = "Runemastered Heavy Belt",
 	type = "Belt",
 	charmLimit = 0,
 	hidden = true,
@@ -109,7 +122,8 @@ itemBases["Runemastered Heavy Belt"] = {
 	implicitModTypes = { {  }, { "charm" }, {  }, },
 	req = { level = 50, },
 }
-itemBases["Runemastered Heavy Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique4"] = {
+	name = "Runemastered Heavy Belt",
 	type = "Belt",
 	charmLimit = 0,
 	hidden = true,
@@ -118,7 +132,8 @@ itemBases["Runemastered Heavy Belt"] = {
 	implicitModTypes = { {  }, { "charm" }, {  }, },
 	req = { level = 50, },
 }
-itemBases["Utility Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt10"] = {
+	name = "Utility Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -126,7 +141,8 @@ itemBases["Utility Belt"] = {
 	implicitModTypes = { { "charm" }, {  }, },
 	req = { level = 55, },
 }
-itemBases["Fine Belt"] = {
+itemBases["Metadata/Items/Belts/FourBelt11"] = {
+	name = "Fine Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -134,7 +150,8 @@ itemBases["Fine Belt"] = {
 	implicitModTypes = { { "charm" }, {  }, },
 	req = { level = 62, },
 }
-itemBases["Stalking Belt"] = {
+itemBases["Metadata/Items/Belts/FourBeltB1"] = {
+	name = "Stalking Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -142,7 +159,8 @@ itemBases["Stalking Belt"] = {
 	implicitModTypes = { { "charm" }, {  }, },
 	req = { level = 40, },
 }
-itemBases["Invoking Belt"] = {
+itemBases["Metadata/Items/Belts/FourBeltB2"] = {
+	name = "Invoking Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -150,7 +168,8 @@ itemBases["Invoking Belt"] = {
 	implicitModTypes = { { "caster_speed", "caster", "speed" }, { "charm" }, },
 	req = { level = 32, },
 }
-itemBases["Sinew Belt"] = {
+itemBases["Metadata/Items/Belts/FourBeltB3"] = {
+	name = "Sinew Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
@@ -158,7 +177,8 @@ itemBases["Sinew Belt"] = {
 	implicitModTypes = { { "attribute" }, { "charm" }, },
 	req = { level = 32, },
 }
-itemBases["Forking Belt"] = {
+itemBases["Metadata/Items/Belts/FourBeltB4"] = {
+	name = "Forking Belt",
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },

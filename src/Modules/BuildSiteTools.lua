@@ -22,6 +22,10 @@ buildSites.websiteList = {
 		codeOut = "https://maxroll.gg/poe2/pob/", postUrl = "https://maxroll.gg/poe2/api/pob", postFields = "pobCode=", linkURL = "maxroll%.gg/poe2/pob/%1"
 	},
 	{
+		label = "pob.codes", id = "PoBCodes", matchURL = "^https://pob%.codes/b/[%w_-]+%f[/?#%s%z]", regexURL = "pob%.codes/b/([%w_-]+)%f[/?#%s%z].*$", downloadURL = "api.pob.codes/%1/raw",
+		codeOut = "https://pob.codes/b/", postUrl = "https://api.pob.codes/pob/plain", postFields = "", linkURL = "pob.codes/b/%1"
+	},
+	{
 		label = "pobb.in", id = "POBBin", matchURL = "^https://pobb%.in/.+", regexURL = "pobb%.in/(.+)%s*$", downloadURL = "pobb.in/pob/%1",
 		codeOut = "https://pobb.in/", postUrl = "https://pobb.in/pob/", postFields = "", linkURL = "pobb.in/%1"
 	},

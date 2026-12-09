@@ -1139,23 +1139,90 @@ data.printMissingMinionSkills = function()
 end
 
 data.runeforgingCrafts = require("Data.VerisiumCrafts")
--- Item bases
+-- Item bases, keyed by GGG base type Id
 ---@type table<string, table>
 data.itemBases = { }
 for _, type in pairs(itemTypes) do
 	LoadModule("Data/Bases/" .. type)(data.itemBases)
 end
+-- Bases sharing a display name, best default first
+---@type table<string, table[]>
+data.itemBasesByName = { }
+for id, base in pairs(data.itemBases) do
+	base.id = id
+	base.implicitLines = { }
+	for line in (base.implicit or ""):gmatch("[^\n]+") do
+		table.insert(base.implicitLines, line)
+	end
+	data.itemBasesByName[base.name] = data.itemBasesByName[base.name] or { }
+	table.insert(data.itemBasesByName[base.name], base)
+end
+for _, list in pairs(data.itemBasesByName) do
+	table.sort(list, function(a, b)
+		if not a.hidden ~= not b.hidden then
+			return not a.hidden
+		end
+		if (a.req.level or 1) ~= (b.req.level or 1) then
+			return (a.req.level or 1) < (b.req.level or 1)
+		end
+		return a.id < b.id
+	end)
+end
+
+-- Returns the default (first) base for a display name
+function data.getItemBase(name)
+	local list = name and (data.itemBasesByName[name] or data.itemBasesByName[name:gsub(" %(.+%)$", "")])
+	return list and list[1]
+end
+
+-- Returns a suffix that tells apart bases sharing a name: an implicit or level no other base has, or the base index
+function data.getItemBaseDistinction(base, others)
+	for index, line in ipairs(base.implicitLines) do
+		local unique = true
+		for _, other in ipairs(others) do
+			if other ~= base and other.implicitLines[index] == line then
+				unique = false
+				break
+			end
+		end
+		if unique then
+			return (line:gsub("^Grants Skill: Level %(%d+%-%d+%) ", ""))
+		end
+	end
+	local uniqueLevel = true
+	for _, other in ipairs(others) do
+		if other ~= base and other.req.level == base.req.level then
+			uniqueLevel = false
+			break
+		end
+	end
+	if uniqueLevel then
+		return "Level " .. (base.req.level or 1)
+	end
+	for index, other in ipairs(data.itemBasesByName[base.name]) do
+		if other == base then
+			return "#" .. index
+		end
+	end
+end
 
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
-for name, base in pairs(data.itemBases) do
-	if not base.hidden then
+for name, list in pairs(data.itemBasesByName) do
+	local visible = { }
+	for _, base in ipairs(list) do
+		if not base.hidden then
+			table.insert(visible, base)
+		end
+	end
+	for _, base in ipairs(visible) do
 		local type = base.type
 		if base.subType then
 			type = type .. ": " .. base.subType
 		end
+		local label = #visible > 1 and name .. " (" .. data.getItemBaseDistinction(base, visible) .. ")" or name
 		data.itemBaseLists[type] = data.itemBaseLists[type] or { }
-		table.insert(data.itemBaseLists[type], { label = name:gsub(" %(.+%)",""), name = name, base = base })
+		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base })
 	end
 end
 data.itemBaseTypeList = { }
@@ -1164,7 +1231,7 @@ for type, list in pairs(data.itemBaseLists) do
 	table.sort(list, function(a, b)
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
-				return a.name < b.name
+				return a.label < b.label
 			else
 				return (a.base.req.level or 1) > (b.base.req.level or 1)
 			end
@@ -1173,7 +1240,7 @@ for type, list in pairs(data.itemBaseLists) do
 		elseif b.base.req and not a.base.req then
 			return false
 		else
-			return a.name < b.name
+			return a.label < b.label
 		end
 	end)
 end
