@@ -333,10 +333,10 @@ local function getIgnoredItemModDB(env, ignoreEquipmentMods, ignoreJewelMods)
 
 	for _, attr in ipairs(ATTRIBUTE_LIST) do
 		local attrUpper = ATTRIBUTE_INFO[attr].stat
-		local modList = itemModDB.mods[attrUpper]
+		local modList = itemModDB.mods and itemModDB.mods[attrUpper]
 		if modList then
 			for _, mod in ipairs(modList) do
-				local itemId = mod.source and tonumber(mod.source:match("^Item:(%d+):"))
+				local itemId = type(mod.source) == "string" and tonumber(mod.source:match("^Item:(%d+):"))
 				local item = itemId and items and items[itemId]
 				local isJewel = item and item.type == "Jewel"
 				if (isJewel and ignoreJewelMods) or (not isJewel and ignoreEquipmentMods) then
@@ -355,7 +355,7 @@ end
 ---@param attrOffset table | nil optional table `{str/dex/int = { base = number, inc = number, more = number } }`. Used to manually offset certain stats, e.g. when re-allocating entire tree. Ignored if `nil`
 ---@return table playerAttr table with subtable for each attribute: `{str/dex/int = {base = number, inc = number, more = number, itemBase = number, itemInc = number, itemMore = number, mult = number, total = number} }`
 function M.InitAutoAttributePlayerCache(env, ignoreConfig, attrOffset)
-	local playerModDB = env.player.modDB
+	local playerModDB = env and env.player and env.player.modDB
 	local ignoreEquipmentMods, ignoreJewelMods
 	if type(ignoreConfig) == "table" then
 		ignoreEquipmentMods = ignoreConfig.ignoreEquipmentMods and true or false
@@ -364,7 +364,7 @@ function M.InitAutoAttributePlayerCache(env, ignoreConfig, attrOffset)
 		ignoreEquipmentMods = ignoreConfig and true or false
 		ignoreJewelMods = ignoreConfig and true or false
 	end
-	local ignoredModDB = getIgnoredItemModDB(env, ignoreEquipmentMods, ignoreJewelMods)
+	local ignoredModDB = env and getIgnoredItemModDB(env, ignoreEquipmentMods, ignoreJewelMods) or nil
 
 	-- Initialize player attribute values
 	local playerAttr = { }
@@ -373,9 +373,9 @@ function M.InitAutoAttributePlayerCache(env, ignoreConfig, attrOffset)
 		playerAttr[attr] = { }
 
 		-- Calculating individual factor values instead of just using `mainOutput` because they are used to "simulate" effects for multi-node allocation
-		playerAttr[attr].base = playerModDB:Sum("BASE", nil, attrUpper)
-		playerAttr[attr].inc = playerModDB:Sum("INC", nil, attrUpper)
-		playerAttr[attr].more = playerModDB:More(nil, attrUpper)
+		playerAttr[attr].base = playerModDB and playerModDB:Sum("BASE", nil, attrUpper) or 0
+		playerAttr[attr].inc = playerModDB and playerModDB:Sum("INC", nil, attrUpper) or 0
+		playerAttr[attr].more = playerModDB and playerModDB:More(nil, attrUpper) or 1
 
 		-- Remove item/jewel effects if configured
 		-- NOTE: I believe this currently wouldn't work with "override" mods or "Omniscience", but I don't think those exist in PoE2 atm
@@ -521,7 +521,7 @@ function M.CreatePathAllocator(spec, path)
 
 	-- re-used local vars for automatic attribute allocation
 	local env = M.GetWeaponSetEnv(build, targetSet)
-	if not env then
+	if not (env and env.player and env.player.modDB) then
 		return nil
 	end
 	local weights = M.GetEffectiveWeights(autoAttributeSet, env)
@@ -633,7 +633,7 @@ function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, en
 
 	-- init player attribute cache with current tree, items, and config
 	local env = M.GetWeaponSetEnv(spec.build, targetWeaponSet, envCache)
-	if not env then
+	if not (env and env.player and env.player.modDB) then
 		return nil
 	end
 	local beforeOutput = env.player and env.player.output
@@ -699,6 +699,9 @@ function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, en
 				nextAttrIdx = nextAttrIdx + 1
 			end
 			local newKey = ATTRIBUTE_LIST[nextAttrIdx]
+			if not newKey then
+				break
+			end
 			remaining[newKey] = remaining[newKey] - 1
 
 			local attrIndex = M.GetOptionIndex(spec.tree.nodes[entry.node.id], newKey)
@@ -903,11 +906,8 @@ end
 ---@param node table
 ---@param build table
 function M.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
-	if not node.isAttribute then
-		return
-	end
-	local configs = build.spec.autoAttributeConfigs
-	if not configs then
+	local configs = build and build.spec and build.spec.autoAttributeConfigs
+	if not (node and node.isAttribute and configs) then
 		return
 	end
 	local targetSet = M.ResolveTargetWeaponSet(build, build.spec.allocMode)
