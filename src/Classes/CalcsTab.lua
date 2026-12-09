@@ -552,6 +552,12 @@ function CalcsTabClass:PowerBuilder()
 	-- local timer_start = GetTime()
 	local useFullDPS = self.powerStat and self.powerStat.stat == "FullDPS"
 	local calcFunc, calcBase = self:GetMiscCalculator()
+	if useFullDPS and calcBase.FullDPS then
+		-- Only the Full DPS roll-up is read, so the main skill pass can be skipped
+		local miscCalcFunc = calcFunc
+		local fastCalcOptions = { fullDPSOnly = true }
+		calcFunc = function(override) return miscCalcFunc(override, true, fastCalcOptions) end
+	end
 	local cache = { }
 	local distanceMap = { }
 	local distanceList = { }
