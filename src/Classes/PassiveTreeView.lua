@@ -1085,12 +1085,17 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				self:DrawAsset(base, scrX, scrY, scale)
 			else
 
-				if not self.showHeatMap and not launch.devModeAlt and not node.alloc then
+				local shouldFadeOut = not self.showHeatMap
+					and not launch.devModeAlt
+					and not node.alloc
+					and not (node.name == hoverNode?.name)
+				if shouldFadeOut then
 					SetDrawColor(halfGray)
 				end
 
 				self:DrawAsset(base, scrX, scrY, scale)
-				if not self.showHeatMap and not launch.devModeAlt and not node.alloc then
+
+				if shouldFadeOut then
 					SetDrawColor(1, 1, 1, 1);
 				end
 			end
