@@ -329,13 +329,131 @@ describe("TestAutoAttribute", function()
 		assert.are.equals(1, summary.scopes.weaponSet.transitions.str.int)
 	end)
 
-	it("precalculates attribute bonuses from unallocated non-attribute nodes along a path", function()
+	it("restores previous attribute node assignments via spec:Undo() after reallocation", function()
+		local spec = build.spec
+		spec.attributeIndex = 1 -- Strength
+		local nodes = allocNextAttributeNodes(spec, 2, 0)
+		spec:AddUndoState()
+
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 0
+		configs[1].dex.weight = 0
+		configs[1].int.weight = 100
+		spec.autoAttributeConfigs = configs
+
+		local summary = AutoAttribute.AutoReallocAllAttributeNodes(spec, 1, true)
+		assert.are.equals(2, summary.totalChanged)
+		assert.are.equals("Intelligence", spec.nodes[nodes[1].id].dn)
+		assert.are.equals("Intelligence", spec.nodes[nodes[2].id].dn)
+
+		spec:Undo()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.equals("Strength", spec.nodes[nodes[1].id].dn)
+		assert.are.equals("Strength", spec.nodes[nodes[2].id].dn)
+	end)
+
+	it("preserves autoAttributeConfigs when resetting the passive tree", function()
+		local spec = build.spec
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 3
+		configs[1].dex.weight = 1
+		configs[1].int.weight = 0
+		spec.autoAttributeConfigs = configs
+
+		allocNextAttributeNodes(spec, 2, 0)
+		spec:ResetNodes()
+		runCallback("OnFrame")
+
+		assert.are.same(configs, spec.autoAttributeConfigs)
+	end)
+
+	it("applies useForBothSets override when allocating and reallocating for the other weapon set", function()
+		local spec = build.spec
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].useForBothSets = true
+		configs[1].str.weight = 0
+		configs[1].dex.weight = 100
+		configs[1].int.weight = 0
+		-- Set 2 is disabled and configured for Intelligence, but Set 1 overrides both sets
+		configs[2].enabled = false
+		configs[2].str.weight = 0
+		configs[2].dex.weight = 0
+		configs[2].int.weight = 100
+		spec.autoAttributeConfigs = configs
+
+		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(build, 2, configs))
+		assert.is_true(AutoAttribute.IsEnabledForAllocMode(build, 2))
+
+		local set2Nodes = allocNextAttributeNodes(spec, 1, 2)
+		assert.are.equals("Dexterity", spec.nodes[set2Nodes[1].id].dn)
+
+		-- Switch Set 1 preference to Strength and reallocate Set 2 Only -> Set 1 override applies
+		configs[1].str.weight = 100
+		configs[1].dex.weight = 0
+		local summary = AutoAttribute.AutoReallocAllAttributeNodes(spec, 2, false)
+		assert.is_not_nil(summary)
+		assert.are.equals(1, summary.totalChanged)
+		assert.are.equals("Strength", spec.nodes[set2Nodes[1].id].dn)
+	end)
+
+	it("bypasses auto-allocation when manualAttribute is true (hotkey override)", function()
+		local spec = build.spec
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 0
+		configs[1].dex.weight = 0
+		configs[1].int.weight = 100
+		spec.autoAttributeConfigs = configs
+
+		local candidates = findReachableAttributeNodes(spec, 4)
+		local target = candidates[1]
+		assert.is_not_nil(target)
+
+		spec.allocMode = 0
+		spec.attributeIndex = AutoAttribute.GetOptionIndex(spec.tree.nodes[target.id], "str")
+		spec:AllocNode(target, nil, true)
+		runCallback("OnFrame")
+
+		assert.are.equals("Strength", spec.nodes[target.id].dn)
+	end)
+
+	it("auto-allocates attribute nodes along an explicit altPath", function()
+		local spec = build.spec
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 0
+		configs[1].dex.weight = 100
+		configs[1].int.weight = 0
+		spec.autoAttributeConfigs = configs
+
+		local candidates = findReachableAttributeNodes(spec, 4)
+		local target = candidates[1]
+		assert.is_not_nil(target)
+		assert.is_not_nil(target.path)
+
+		local explicitPath = { }
+		for _, pathNode in ipairs(target.path) do
+			table.insert(explicitPath, pathNode)
+		end
+		spec.allocMode = 0
+		spec:AllocNode(target, explicitPath)
+		runCallback("OnFrame")
+
+		assert.are.equals("Dexterity", spec.nodes[target.id].dn)
+	end)
+
+	it("precalculates attribute bonuses from unallocated non-attribute nodes along a path (including small passive effect)", function()
 		local env = build.calcsTab.mainEnv
 		local modList = new("ModList"):ModList()
 		modList:NewMod("Str", "BASE", 30, "TestNode")
-		local unallocNode = { id = 999991, alloc = false, type = "Normal", modList = modList }
-		local allocNode = { id = 999992, alloc = true, type = "Normal", modList = modList }
-		local attrNode = { id = 999993, alloc = false, isAttribute = true, type = "Normal", modList = new("ModList"):ModList() }
+		local unallocNode = { id = 999991, alloc = false, allocMode = 0, type = "Normal", modList = modList }
+		local allocNode = { id = 999992, alloc = true, allocMode = 0, type = "Normal", modList = modList }
+		local attrNode = { id = 999993, alloc = false, allocMode = 0, isAttribute = true, type = "Normal", modList = new("ModList"):ModList() }
 
 		-- Only unallocNode should be counted; already-allocated node must be skipped
 		local offsets = AutoAttribute.PrecalcPathAttrResults(build, env, { unallocNode, allocNode, attrNode })
@@ -343,6 +461,12 @@ describe("TestAutoAttribute", function()
 		assert.are.equals(30, offsets.str.base)
 		assert.are.equals(0, offsets.dex.base)
 		assert.are.equals(0, offsets.int.base)
+
+		-- With +50% increased SmallPassiveSkillEffect (e.g. Time-Lost jewel), buildModListForNode scales small passive Str
+		env.player.modDB:NewMod("SmallPassiveSkillEffect", "INC", 50, "TestTimeLostJewel")
+		local scaledOffsets = AutoAttribute.PrecalcPathAttrResults(build, env, { unallocNode, attrNode })
+		assert.is_not_nil(scaledOffsets)
+		assert.are.equals(45, scaledOffsets.str.base)
 	end)
 
 	it("resolves off-set weapon set env via CALCULATOR pass without mutating useSecondWeaponSet", function()

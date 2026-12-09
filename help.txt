@@ -232,19 +232,27 @@ Weights:
 
 Max Value:
     If a "Max Value" is entered and the "Limit to Max?" checkbox is ticked, no more nodes will be allocated
-    to that attribute, once the maximum value is reached
+    to that attribute once the maximum value is reached. Manual Max Values also take priority over
+    "Meet Requirements First" (the field will highlight in red if set below the current requirement).
 
-Attribute Requirements:
-    For ease of use, the "Use Attribute Requirements" checkbox can be ticked. This will result in weights
-    automatically being based on current attribute requirements from gems and gear.
+Meet Requirements First:
+    If the "Meet Requirements First" checkbox is ticked, attribute travel nodes will first be allocated to
+    satisfy your current attribute requirements from gems and gear (even for attributes with a weight of 0).
+    Once all requirements are met, any remaining nodes are distributed according to your configured Weights.
 
-Item Mods:
-    If you want your attribute allocation to be gear-agnostic, you can tick the "Ignore Item Mods"
-    checkbox. Any attribute bonuses gained from equipment, jewels, and character runes will then not be taken
-    into account during allocation.
+Ignore Item Mods:
+    If you want your attribute allocation to be gear- or jewel-agnostic, you can tick the "Equipment"
+    (gear, flasks/charms, and runes) and/or "Jewels" checkboxes. Attribute bonuses from the selected
+    sources will then not be taken into account during allocation.
     Note: This does not affect modifiers to attribute requirements found on gear.
 
 Use for both Weapon Sets:
     If you want the settings from one weapon set to be used for both, you can tick the "Use for both Weapon
     Sets" checkbox. This will use the settings from the current set regardless of active weapon set.
     Note: Attribute requirements will still be based on each respective weapon set.
+
+Re-Allocate All:
+    Re-allocates existing basic attribute travel nodes for the selected weapon set (or both shared and
+    weapon-set nodes when weapon-set attribute passives are present). Existing node assignments are preserved
+    where possible (preferring to keep shared nodes unchanged) to minimize in-game respecs, and a summary
+    popup shows total attribute changes, per-attribute respec counts, and an Undo button.
