@@ -493,7 +493,7 @@ statMap = {
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 

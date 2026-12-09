@@ -76,6 +76,40 @@ describe("TestAttacks", function()
 		assert.are.equals(baseSpellCritMulti, build.calcsTab.mainOutput.CritMultiplier)
 	end)
 
+	it("Herald of Blood explosion is affected by increased Area of Effect for Attacks (issue #2573)", function()
+		-- the explosion needs a usable weapon equipped
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Heavy Bow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Herald of Blood 20/0  1")
+		build.mainSocketGroup = 1
+		-- select the Explosion stat set
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { HeraldOfBloodPlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local statSet = build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet
+		assert.are.equals("Explosion", statSet.statSet.label)
+		local skillFlags = statSet.skillFlags
+		assert.is_true(skillFlags.attack)
+		assert.is_true(skillFlags.area)
+		local baseAreaMod = build.calcsTab.mainOutput.AreaOfEffectMod
+		local baseRadius = build.calcsTab.mainOutput.AreaOfEffectRadius
+
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Ring
+			50% increased Area of Effect for Attacks
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		assert.are.equals(baseAreaMod + 0.5, build.calcsTab.mainOutput.AreaOfEffectMod)
+		assert.is_true(build.calcsTab.mainOutput.AreaOfEffectRadius > baseRadius)
+	end)
+
 	it("correctly converts spell damage per stat to attack damage", function()
 		assert.are.equals(0, build.calcsTab.mainEnv.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Damage"))
 		build.itemsTab:CreateDisplayItemFromRaw([[
