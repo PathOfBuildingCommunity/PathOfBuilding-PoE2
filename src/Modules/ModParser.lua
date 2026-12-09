@@ -807,6 +807,7 @@ local modNameList = {
 	["effect of poisons you inflict"] = { "AilmentEffect", keywordFlags = KeywordFlag.Poison },
 	["magnitude of ailments"] = "AilmentMagnitude",
 	["magnitude of ailments you inflict"] = "AilmentMagnitude",
+	["magnitude of damaging ailments"] = { "AilmentMagnitude", keywordFlags = bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite) },
 	["magnitude of damaging ailments you inflict"] = { "AilmentMagnitude", keywordFlags = bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite) },
 	["effect of lightning ailments"] = "EnemyShockMagnitude",
 	["effect of chill and shock on you"] = { "SelfChillEffect", "SelfShockEffect" },
@@ -3865,6 +3866,16 @@ local specialModList = {
 	} end,
 	["non%-channelling spells have (%d+)%% increased magnitude of ailments per (%d+) maximum life"] = function(num, _, div) return { mod("AilmentMagnitude", "INC", num, nil, 0, KeywordFlag.Spell, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "PerStat", stat = "Life", div = tonumber(div) }) } end,
 	["non%-channelling spells have (%d+)%% reduced magnitude of ailments per (%d+) maximum life"] = function(num, _, div) return { mod("AilmentMagnitude", "INC", -num, nil, 0, KeywordFlag.Spell, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "PerStat", stat = "Life", div = tonumber(div) }) } end,
+	["(%d+)%% (%a+) magnitude of elemental ailments you inflict"] = function(num, _, dir) local val = dir == "reduced" and -num or num return {
+		mod("AilmentMagnitude", "INC", val, nil, 0, KeywordFlag.Ignite),
+		mod("EnemyShockMagnitude", "INC", val),
+		mod("EnemyChillMagnitude", "INC", val),
+	} end,
+	["(%d+)%% (%a+) magnitude of elemental ailments you inflict with spells"] = function(num, _, dir) local val = dir == "reduced" and -num or num return {
+		mod("AilmentMagnitude", "INC", val, nil, 0, bor(KeywordFlag.Ignite, KeywordFlag.Spell, KeywordFlag.MatchAll)),
+		mod("EnemyShockMagnitude", "INC", val, nil, 0, KeywordFlag.Spell),
+		mod("EnemyChillMagnitude", "INC", val, nil, 0, KeywordFlag.Spell),
+	} end,
 	-- Elemental Ailments
 	["enemies take (%d+)%% increased damage for each elemental ailment type among your ailments on them"] = function(num) return {
 		mod("EnemyModifier", "LIST", { mod = mod("DamageTaken", "INC", num) }, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
