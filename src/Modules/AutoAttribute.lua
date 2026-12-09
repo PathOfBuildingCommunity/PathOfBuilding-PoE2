@@ -69,17 +69,20 @@ function M.GetOptionIndex(treeNode, attrKey)
 end
 
 -- Load `<AutoAttributeConfigs>` XML node into a config table
+-- Skips malformed/unrecognized sub-nodes and falls back to defaults to prevent blocking a build from loading
 ---@param node table XML node for `AutoAttributeConfigs`
----@param dbFileName string | nil build filename for error reporting
----@return table | nil autoAttributeConfigs, string | nil errMsg
-function M.LoadFromXML(node, dbFileName)
+---@return table autoAttributeConfigs
+function M.LoadFromXML(node)
 	local autoAttributeConfigs = M.CreateDefaultConfigs()
+	if type(node) ~= "table" then
+		return autoAttributeConfigs
+	end
 	-- loop over "WeaponSet1" and "WeaponSet2"
 	for _, weaponSetNode in ipairs(node) do
 		if type(weaponSetNode) == "table" and weaponSetNode.elem and weaponSetNode.elem:match("^WeaponSet%d$") then
 			local weaponSetIdx = tonumber(weaponSetNode.elem:match("^WeaponSet(%d)"))
 			if weaponSetIdx and autoAttributeConfigs[weaponSetIdx] then
-				if weaponSetNode.attrib then
+				if type(weaponSetNode.attrib) == "table" then
 					autoAttributeConfigs[weaponSetIdx].enabled = weaponSetNode.attrib.enabled == "true"
 					if weaponSetNode.attrib.ignoreEquipmentMods ~= nil or weaponSetNode.attrib.ignoreJewelMods ~= nil then
 						autoAttributeConfigs[weaponSetIdx].ignoreEquipmentMods = weaponSetNode.attrib.ignoreEquipmentMods == "true"
@@ -91,27 +94,15 @@ function M.LoadFromXML(node, dbFileName)
 					end
 					autoAttributeConfigs[weaponSetIdx].useAttrReq = weaponSetNode.attrib.useAttrReq == "true"
 					autoAttributeConfigs[weaponSetIdx].useForBothSets = weaponSetNode.attrib.useForBothSets == "true"
-					for _, attrEntry in ipairs(weaponSetNode) do
-						if (not attrEntry.elem) or (not attrEntry.attrib) then
-							return nil, string.format(
-								"^1Error parsing '%s': '%s' element has invalid structure^7",
-								tostring(dbFileName),
-								tostring(attrEntry.elem or "AutoAttributeConfigs")
-							)
-						end
-						if ATTRIBUTE_INFO[attrEntry.elem] then
-							autoAttributeConfigs[weaponSetIdx][attrEntry.elem] = {
-								max = attrEntry.attrib.max ~= "nil" and tonumber(attrEntry.attrib.max) or nil,
-								weight = attrEntry.attrib.weight ~= "nil" and tonumber(attrEntry.attrib.weight) or nil,
-								useMaxVal = attrEntry.attrib.useMaxVal == "true",
-							}
-						end
+				end
+				for _, attrEntry in ipairs(weaponSetNode) do
+					if type(attrEntry) == "table" and attrEntry.elem and type(attrEntry.attrib) == "table" and ATTRIBUTE_INFO[attrEntry.elem] then
+						autoAttributeConfigs[weaponSetIdx][attrEntry.elem] = {
+							max = attrEntry.attrib.max ~= "nil" and tonumber(attrEntry.attrib.max) or nil,
+							weight = attrEntry.attrib.weight ~= "nil" and tonumber(attrEntry.attrib.weight) or nil,
+							useMaxVal = attrEntry.attrib.useMaxVal == "true",
+						}
 					end
-				else
-					return nil, string.format(
-						"^1Error parsing '%s': 'AutoAttributeConfigs' element missing 'attrib' attribute^7",
-						tostring(dbFileName)
-					)
 				end
 			end
 		end
@@ -144,13 +135,18 @@ function M.SaveToXML(configs)
 		}
 		-- Save attribute entries for this weapon set
 		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			local attrAttrib = {
+				useMaxVal = tostring(configSet[attr].useMaxVal),
+			}
+			if configSet[attr].weight ~= nil then
+				attrAttrib.weight = tostring(configSet[attr].weight)
+			end
+			if configSet[attr].max ~= nil then
+				attrAttrib.max = tostring(configSet[attr].max)
+			end
 			local attrEntry = {
 				elem = tostring(attr),
-				attrib = {
-					weight = tostring(configSet[attr].weight),
-					max = tostring(configSet[attr].max),
-					useMaxVal = tostring(configSet[attr].useMaxVal),
-				}
+				attrib = attrAttrib,
 			}
 			t_insert(weaponSetEntry, attrEntry)
 		end

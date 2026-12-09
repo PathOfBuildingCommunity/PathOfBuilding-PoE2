@@ -174,11 +174,7 @@ function PassiveSpecClass:Load(xml, dbFileName)
 					end
 				end
 			elseif node.elem == "AutoAttributeConfigs" then
-				local autoAttributeConfigs, errMsg = AutoAttribute.LoadFromXML(node, dbFileName)
-				if not autoAttributeConfigs then
-					launch:ShowErrMsg("%s", errMsg)
-					return true
-				end
+				local autoAttributeConfigs = AutoAttribute.LoadFromXML(node)
 				self.autoAttributeConfigs = copyTable(autoAttributeConfigs)
 				self.autoAttributeConfigsSaved = copyTable(autoAttributeConfigs) --extra entry to detect changes later
 			end

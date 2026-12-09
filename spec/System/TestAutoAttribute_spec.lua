@@ -423,9 +423,11 @@ describe("TestAutoAttribute", function()
 		assert.are.equals("str", xmlNode[1][1].elem)
 		assert.are.equals("dex", xmlNode[1][2].elem)
 		assert.are.equals("int", xmlNode[1][3].elem)
+		-- Nil max/weight values are omitted from XML attributes
+		assert.is_nil(xmlNode[1][2].attrib.max)
+		assert.is_nil(xmlNode[2][1].attrib.weight)
 
-		local loaded, errMsg = AutoAttribute.LoadFromXML(xmlNode, "test.xml")
-		assert.is_nil(errMsg)
+		local loaded = AutoAttribute.LoadFromXML(xmlNode)
 		assert.are.same(configs, loaded)
 
 		-- Legacy ignoreItemMods="true" maps to both ignoreEquipmentMods and ignoreJewelMods
@@ -436,10 +438,27 @@ describe("TestAutoAttribute", function()
 				attrib = { enabled = "true", ignoreItemMods = "true", useAttrReq = "false", useForBothSets = "false" },
 			},
 		}
-		local legacyLoaded, legacyErr = AutoAttribute.LoadFromXML(legacyXml, "legacy.xml")
-		assert.is_nil(legacyErr)
+		local legacyLoaded = AutoAttribute.LoadFromXML(legacyXml)
 		assert.is_true(legacyLoaded[1].ignoreEquipmentMods)
 		assert.is_true(legacyLoaded[1].ignoreJewelMods)
+
+		-- Unexpected/malformed XML structure uses defaults instead of failing
+		local malformedXml = {
+			elem = "AutoAttributeConfigs",
+			"unexpected text node",
+			{
+				elem = "WeaponSet1",
+				-- missing attrib table
+				"unexpected inner text",
+				{ elem = "unknownChild" },
+				{ elem = "str", attrib = { weight = "5", max = "nil", useMaxVal = "false" } },
+			},
+		}
+		local malformedLoaded = AutoAttribute.LoadFromXML(malformedXml)
+		assert.is_not_nil(malformedLoaded)
+		assert.are.equals(5, malformedLoaded[1].str.weight)
+		assert.is_nil(malformedLoaded[1].str.max)
+		assert.is_false(malformedLoaded[1].enabled)
 
 		-- TreeTab:CopyTree preserves configs
 		local copiedSpec = build.treeTab:CopyTree(build.treeTab.activeSpec, "Copied Tree")
