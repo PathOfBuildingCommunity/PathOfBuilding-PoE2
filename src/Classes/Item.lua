@@ -482,6 +482,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	self.runicItem = nil
 	self.quality = nil
 	self.canBeAnointed = nil
+	self.canHaveCatalyst = nil
 	self.rawLines = { }
 	-- Find non-blank lines and trim whitespace
 	for line in raw:gmatch("%s*([^\n]*%S)") do
@@ -1266,6 +1267,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					self.suffixes.limit = (self.suffixes.limit or 0) + (tonumber(lineLower:match("%+(%d+) suffix modifiers? allowed")) or 0) - (tonumber(lineLower:match("%-(%d+) suffix modifiers? allowed")) or 0)
 				elseif lineLower == "this item can be anointed by cassia" or lineLower == "raven-touched" then
 					self.canBeAnointed = true
+				elseif lineLower == "catalysts can be applied to this item" then
+					self.canHaveCatalyst = true
 				elseif (lineLower == "can have 1 additional instilled modifier" or lineLower == "can have an additional instilled modifier") then
 					self.canHaveTwoEnchants = true
 				elseif lineLower == "can have 2 additional instilled modifiers" then
