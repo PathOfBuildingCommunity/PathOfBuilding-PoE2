@@ -255,6 +255,7 @@ statMap = {
 
 #skill HeraldOfThunderPlayer
 #set HeraldOfThunderPlayer
+#hideSet
 #flags
 statMap = {
 	["herald_of_thunder_storm_max_hits"] = {

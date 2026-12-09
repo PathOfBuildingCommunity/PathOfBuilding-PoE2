@@ -803,6 +803,13 @@ directiveTable.flags = function(state, args, out)
 	end
 end
 
+-- #hideSet
+-- Prevents the current set from being offered as a stat set choice
+-- Its global effects are still applied when another set of the skill is selected
+directiveTable.hideSet = function(state, args, out)
+	out:write('\t\t\thidden = true,\n')
+end
+
 -- #baseMod <mod definition>
 -- Adds a base modifier to the set
 directiveTable.baseMod = function(state, args, out)

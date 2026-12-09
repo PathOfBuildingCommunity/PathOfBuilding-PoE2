@@ -465,6 +465,7 @@ statMap = {
 
 #skill HeraldOfAshPlayer
 #set HeraldOfAshPlayer
+#hideSet
 #flags
 statMap = {
 	["herald_of_ash_overkill_threshold_%"] = {
@@ -482,6 +483,7 @@ statMap = {
 
 #skill HeraldOfBloodPlayer
 #set HeraldOfBloodPlayer
+#hideSet
 #flags
 statMap = {
 	["display_herald_of_blood_behaviour"] = {

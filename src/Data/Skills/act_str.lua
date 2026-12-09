@@ -7334,6 +7334,7 @@ skills["HeraldOfAshPlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_ash",
+			hidden = true,
 			statMap = {
 				["herald_of_ash_overkill_threshold_%"] = {
 					mod("HeraldOfAshBuff", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ash" }),
@@ -7531,6 +7532,7 @@ skills["HeraldOfBloodPlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_blood",
+			hidden = true,
 			statMap = {
 				["display_herald_of_blood_behaviour"] = {
 					flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" } ),

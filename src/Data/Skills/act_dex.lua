@@ -3576,6 +3576,7 @@ skills["HeraldOfThunderPlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_thunder_statset_0",
+			hidden = true,
 			statMap = {
 				["herald_of_thunder_storm_max_hits"] = {
 					mod("HeraldOfThunderHits", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Thunder" }),

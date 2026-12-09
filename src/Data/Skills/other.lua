@@ -8428,6 +8428,7 @@ skills["UniqueAtziriHeraldPlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "atziri_herald",
+			hidden = true,
 			baseFlags = {
 			},
 			constantStats = {
