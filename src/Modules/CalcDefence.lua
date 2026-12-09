@@ -459,10 +459,27 @@ function calcs.takenHitFromDamage(rawDamage, damageType, actor)
 	return receivedDamageSum, damages
 end
 
-local function calcLifeHitPoolWithLossPrevention(life, maxLife, lifeLossPrevented, lifeLossBelowHalfPrevented)
-	local halfLife = maxLife * 0.5
-	local aboveLow = m_max(life - halfLife, 0)
-	return aboveLow / (1 - lifeLossPrevented / 100) + m_min(life, halfLife) / (1 - lifeLossBelowHalfPrevented / 100) / (1 - lifeLossPrevented / 100)
+local function lifeLossPreventionRate(prevented)
+	return m_max(m_min(prevented, 100), 0) / 100
+end
+
+local function lifeDamageCapacity(life, lossMultiplier, belowHalfMultiplier)
+	-- A nonempty segment with full prevention has infinite damage capacity.
+	return life > 0 and life / belowHalfMultiplier / lossMultiplier or 0
+end
+
+local function lifeDamageCapacities(life, lifeFloor, halfLife, lossMultiplier, belowHalfMultiplier)
+	if belowHalfMultiplier == 1 then
+		return lifeDamageCapacity(life - lifeFloor, lossMultiplier, 1), 0, lifeFloor
+	end
+	local aboveFloor = m_max(halfLife, lifeFloor)
+	return lifeDamageCapacity(life - aboveFloor, lossMultiplier, 1),
+		lifeDamageCapacity(m_min(life, halfLife) - lifeFloor, lossMultiplier, belowHalfMultiplier), aboveFloor
+end
+
+local function calcLifeHitPoolWithLossPrevention(life, halfLife, lossMultiplier, belowHalfMultiplier)
+	local aboveCapacity, belowCapacity = lifeDamageCapacities(life, 0, halfLife, lossMultiplier, belowHalfMultiplier)
+	return aboveCapacity + belowCapacity
 end
 
 ---Helper function that reduces pools according to damage taken
@@ -527,13 +544,68 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 	local energyShield = poolTbl.EnergyShield or output.EnergyShieldRecoveryCap
 	local mana = poolTbl.Mana or output.ManaUnreserved or 0
 	local life = poolTbl.Life or output.LifeRecoverable or 0
-	local lifeLossBelowHalfPrevented = modDB:Sum("BASE", nil, "LifeLossBelowHalfPrevented")
+	local halfLife = output.Life * 0.5
+	local preventionRate = lifeLossPreventionRate(output.preventedLifeLoss)
+	local belowHalfPreventionRate = lifeLossPreventionRate(modDB:Sum("BASE", nil, "LifeLossBelowHalfPrevented"))
+	local lossMultiplier = 1 - preventionRate
+	local belowHalfMultiplier = 1 - belowHalfPreventionRate
 	local LifeLossLostOverTime = poolTbl.LifeLossLostOverTime or 0
 	local LifeBelowHalfLossLostOverTime = poolTbl.LifeBelowHalfLossLostOverTime or 0
 	local overkillDamage = 0
 	local resourcesLostToTypeDamage = { Physical = { }, Lightning = { }, Cold = { }, Fire = { }, Chaos = { } }
 	local MoMPoolRemaining = m_huge
-	local esPoolRemaining = m_huge
+	local esHitPoolRemaining
+
+	local function spendLife(damage, lifeFloor, losses)
+		if damage <= 0 or life <= lifeFloor then
+			return damage
+		end
+		if preventionRate == 0 and belowHalfPreventionRate == 0 then
+			local availableLife = life - lifeFloor
+			if damage >= availableLife then
+				life = lifeFloor
+				return damage - availableLife
+			end
+			life = life - damage
+			return 0
+		end
+
+		local aboveCapacity, belowCapacity, aboveFloor = lifeDamageCapacities(life, lifeFloor, halfLife, lossMultiplier, belowHalfMultiplier)
+		local capacity = aboveCapacity + belowCapacity
+		local aboveDamage, belowDamage, remainingDamage = 0, 0, 0
+		-- Compare in damage units and assign exhausted boundaries exactly.
+		if capacity < m_huge and damage >= capacity then
+			aboveDamage, belowDamage = aboveCapacity, belowCapacity
+			life = lifeFloor
+			remainingDamage = damage - capacity
+		elseif aboveCapacity == m_huge then
+			aboveDamage = damage
+		elseif damage < aboveCapacity then
+			aboveDamage = damage
+			life = m_max(life - aboveDamage * lossMultiplier, aboveFloor)
+		else
+			aboveDamage = aboveCapacity
+			belowDamage = damage - aboveDamage
+			life = m_min(life, halfLife)
+			if belowCapacity < m_huge then
+				life = m_max(life - belowDamage * lossMultiplier * belowHalfMultiplier, lifeFloor)
+			end
+		end
+
+		local prevented, preventedBelowHalf = 0, 0
+		if preventionRate > 0 then
+			prevented = (aboveDamage + belowDamage) * preventionRate
+			LifeLossLostOverTime = LifeLossLostOverTime + prevented
+		end
+		if belowHalfPreventionRate > 0 and lossMultiplier > 0 then
+			preventedBelowHalf = belowDamage * lossMultiplier * belowHalfPreventionRate
+			LifeBelowHalfLossLostOverTime = LifeBelowHalfLossLostOverTime + preventedBelowHalf
+		end
+		if prevented > 0 or preventedBelowHalf > 0 then
+			losses.lifeLossPrevented = (losses.lifeLossPrevented or 0) + prevented + preventedBelowHalf
+		end
+		return remainingDamage
+	end
 
 	local damageRemaindersBeforeES = {}
 	for _, damageType in ipairs(dmgTypeList) do
@@ -590,21 +662,36 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 		local damageRemainder = damageRemaindersBeforeES[damageType]
 		if damageRemainder then
 			local esDamageTypeMultiplier = damageType == "Chaos" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") and 2 or 1
-			local esBypass = output[damageType.."EnergyShieldBypass"] / 100 or 0
-			local lifeHitPool = calcLifeHitPoolWithLossPrevention(life, output.Life, output.preventedLifeLoss, lifeLossBelowHalfPrevented)
+			local esBypass = (output[damageType.."EnergyShieldBypass"] or 0) / 100
+			local lifeHitPool = calcLifeHitPoolWithLossPrevention(life, halfLife, lossMultiplier, belowHalfMultiplier)
 			local MoMEffect = m_min(output.sharedMindOverMatter + output[damageType.."MindOverMatter"], 100) / 100
-			local MoMPool = MoMEffect < 1 and m_min(lifeHitPool / (1 - MoMEffect) - lifeHitPool, mana) or mana
+			local MoMPool = 0
+			if MoMEffect >= 1 then
+				MoMPool = mana
+			elseif MoMEffect > 0 then
+				MoMPool = m_min(lifeHitPool * MoMEffect / (1 - MoMEffect), mana)
+			end
 			if energyShield > 0 and modDB:Flag(nil, "EternalLife") then
-				local tempDamage = m_min(damageRemainder, energyShield / (1 - esBypass) / esDamageTypeMultiplier)
-				energyShield = energyShield - tempDamage * (1 - esBypass) * esDamageTypeMultiplier
-				esPoolRemaining = m_min(esPoolRemaining, energyShield)
-				damageRemainder = damageRemainder - tempDamage
-				resourcesLostToTypeDamage[damageType].energyShield = tempDamage >= 1 and tempDamage * (1 - esBypass) * esDamageTypeMultiplier or nil
+				local esCostPerDamage = (1 - esBypass) * esDamageTypeMultiplier
+				local esHitPool = energyShield / esCostPerDamage
+				local tempDamage = m_min(damageRemainder, esHitPool)
+				local esSpent = esCostPerDamage > 0 and tempDamage * esCostPerDamage or 0
+				energyShield = energyShield - esSpent
+				local remaining = esHitPool < m_huge and esHitPool - tempDamage or m_huge
+				esHitPoolRemaining = m_min(esHitPoolRemaining or m_huge, remaining)
+				damageRemainder = damageRemainder > tempDamage and damageRemainder - tempDamage or 0
+				resourcesLostToTypeDamage[damageType].energyShield = tempDamage >= 1 and esSpent or nil
 				resourcesLostToTypeDamage[damageType].eternalLifePrevented = tempDamage >= 1 and tempDamage * esBypass or nil
 			elseif energyShield > 0 and esBypass < 1 then
-				local MoMEBPool = esBypass > 0 and m_min((MoMPool + lifeHitPool) / esBypass * esDamageTypeMultiplier - (MoMPool + lifeHitPool), energyShield) or energyShield
-				local tempDamage = m_min(damageRemainder * (1 - esBypass), MoMEBPool / esDamageTypeMultiplier)
-				esPoolRemaining = m_min(esPoolRemaining, MoMEBPool - tempDamage * esDamageTypeMultiplier)
+				local MoMEBPool = energyShield
+				local combinedPool = MoMPool + lifeHitPool
+				if esBypass > 0 and combinedPool < m_huge then
+					local esCap = combinedPool * ((1 - esBypass) / esBypass) * esDamageTypeMultiplier
+					MoMEBPool = m_min(esCap, energyShield)
+				end
+				local esHitPool = MoMEBPool / esDamageTypeMultiplier
+				local tempDamage = m_min(damageRemainder * (1 - esBypass), esHitPool)
+				esHitPoolRemaining = m_min(esHitPoolRemaining or m_huge, esHitPool - tempDamage)
 				energyShield = energyShield - tempDamage * esDamageTypeMultiplier
 				damageRemainder = damageRemainder - tempDamage
 				resourcesLostToTypeDamage[damageType].energyShield = tempDamage >= 1 and tempDamage * esDamageTypeMultiplier or nil
@@ -619,67 +706,38 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 			else
 				MoMPoolRemaining = 0
 			end
-			if output.preventedLifeLossTotal > 0 then
-				local halfLife = output.Life * 0.5
-				local lifeOverHalfLife = m_max(life - halfLife, 0)
-				local preventPercent = output.preventedLifeLoss / 100
-				local poolAboveLow = lifeOverHalfLife / (1 - preventPercent)
-				local preventBelowHalfPercent = lifeLossBelowHalfPrevented / 100
-				local damageThatLifeCanStillTake = poolAboveLow + m_max(m_min(life, halfLife), 0) / (1 - preventBelowHalfPercent) / (1 - output.preventedLifeLoss / 100)
-				if damageThatLifeCanStillTake < damageRemainder  then
-					overkillDamage = overkillDamage + damageRemainder - damageThatLifeCanStillTake
-					damageRemainder = damageThatLifeCanStillTake
-				end
-				if output.preventedLifeLossBelowHalf ~= 0 then
-					local damageToSplit = m_min(damageRemainder, poolAboveLow)
-					local lostLife = damageToSplit * (1 - preventPercent)
-					local preventedLoss = damageToSplit * preventPercent
-					damageRemainder = damageRemainder - damageToSplit
-					LifeLossLostOverTime = LifeLossLostOverTime + preventedLoss
-					life = life - lostLife
-					resourcesLostToTypeDamage[damageType].life = lostLife
-					resourcesLostToTypeDamage[damageType].lifeLossPrevented = preventedLoss
-					if life <= halfLife then
-						local unspecificallyLowLifePreventedDamage = damageRemainder * preventPercent
-						LifeLossLostOverTime = LifeLossLostOverTime + unspecificallyLowLifePreventedDamage
-						damageRemainder = damageRemainder - unspecificallyLowLifePreventedDamage
-						local specificallyLowLifePreventedDamage = damageRemainder * preventBelowHalfPercent
-						LifeBelowHalfLossLostOverTime = LifeBelowHalfLossLostOverTime + specificallyLowLifePreventedDamage
-						damageRemainder = damageRemainder - specificallyLowLifePreventedDamage
-						resourcesLostToTypeDamage[damageType].lifeLossPrevented = resourcesLostToTypeDamage[damageType].lifeLossPrevented + unspecificallyLowLifePreventedDamage + specificallyLowLifePreventedDamage
-					end
-					resourcesLostToTypeDamage[damageType].lifeLossPrevented = resourcesLostToTypeDamage[damageType].lifeLossPrevented >= 1 and resourcesLostToTypeDamage[damageType].lifeLossPrevented or nil
+			local lifeBeforeDamage = life
+			local losses = resourcesLostToTypeDamage[damageType]
+			if damageRemainder > 0 and life > 0 and ward > 0 and wardApplies then
+				local lethalDamage = lifeHitPool + ward
+				if lethalDamage < m_huge and damageRemainder >= lethalDamage then
+					-- A lethal hit exhausts both pools. Charge the full life capacity once.
+					spendLife(lifeHitPool, 0, losses)
+					losses.runicWard = ward
+					ward = 0
+					damageRemainder = damageRemainder - lethalDamage
 				else
-					local tempDamage = damageRemainder * output.preventedLifeLoss / 100
-					LifeLossLostOverTime = LifeLossLostOverTime + tempDamage
-					damageRemainder = damageRemainder - tempDamage
-					resourcesLostToTypeDamage[damageType].lifeLossPrevented = tempDamage >= 1 and tempDamage or nil
+					damageRemainder = spendLife(damageRemainder, 1, losses)
+					local wardDamage = m_min(damageRemainder, ward)
+					if wardDamage > 0 then
+						losses.runicWard = wardDamage
+						ward = ward - wardDamage
+					end
+					damageRemainder = spendLife(damageRemainder - wardDamage, 0, losses)
 				end
+			else
+				damageRemainder = spendLife(damageRemainder, 0, losses)
 			end
-			if life > 0 then
-				local tempDamage = m_min(damageRemainder, life - 1)
-				life = life - tempDamage
-				damageRemainder = damageRemainder - tempDamage
-				resourcesLostToTypeDamage[damageType].life = (resourcesLostToTypeDamage[damageType].life or 0) + (tempDamage > 0 and tempDamage or 0)
-				if ward > 0 and wardApplies then
-					local tempDamage = m_min(damageRemainder, ward)
-					ward = ward - tempDamage
-					damageRemainder = damageRemainder - tempDamage
-					resourcesLostToTypeDamage[damageType].runicWard = tempDamage >= 1 and tempDamage or nil
-				end
-				if damageRemainder > 0 then
-					local tempDamage = m_min(damageRemainder, life)
-					life = life - tempDamage
-					damageRemainder = damageRemainder - tempDamage
-					resourcesLostToTypeDamage[damageType].life = (resourcesLostToTypeDamage[damageType].life or 0) + (tempDamage > 0 and tempDamage or 0)
-				end
+			local lifeLost = lifeBeforeDamage - life
+			losses.life = lifeLost > 0 and lifeLost or nil
+			if damageRemainder > 0 then
+				overkillDamage = overkillDamage + damageRemainder
+				losses.overkill = damageRemainder
 			end
-			overkillDamage = overkillDamage + damageRemainder
-			resourcesLostToTypeDamage[damageType].overkill = damageRemainder >= 1 and damageRemainder or nil
 		end
 	end
-	local hitPoolRemaining = calcLifeHitPoolWithLossPrevention(life, output.Life, output.preventedLifeLoss, lifeLossBelowHalfPrevented) +
-		(MoMPoolRemaining ~= m_huge and MoMPoolRemaining or 0) + (esPoolRemaining ~= m_huge and esPoolRemaining or 0) + (wardApplies and ward or 0)
+	local hitPoolRemaining = calcLifeHitPoolWithLossPrevention(life, halfLife, lossMultiplier, belowHalfMultiplier) +
+		(MoMPoolRemaining ~= m_huge and MoMPoolRemaining or 0) + (esHitPoolRemaining or 0) + (life > 0 and wardApplies and ward or 0)
 
 	return {
 		AlliesTakenBeforeYou = alliesTakenBeforeYou,
@@ -756,8 +814,9 @@ local function incomingDamageBreakdown(breakdownTable, poolsRemaining, output)
 	if output.ManaUnreserved ~= poolsRemaining.Mana and output.ManaUnreserved and output.ManaUnreserved > 0 then
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.MANA.."Mana ^7(%d remaining)", output.ManaUnreserved - poolsRemaining.Mana, poolsRemaining.Mana))
 	end
-	if poolsRemaining.LifeLossLostOverTime + poolsRemaining.LifeBelowHalfLossLostOverTime > 0 then
-		t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life ^7Loss Prevented", poolsRemaining.LifeLossLostOverTime + poolsRemaining.LifeBelowHalfLossLostOverTime))
+	local lifeLossPrevented = poolsRemaining.LifeLossLostOverTime + poolsRemaining.LifeBelowHalfLossLostOverTime
+	if lifeLossPrevented >= 1 then
+		t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life ^7Loss Prevented", lifeLossPrevented))
 	end
 	t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life ^7(%d remaining)", output.LifeRecoverable - poolsRemaining.Life, poolsRemaining.Life))
 	if output.Ward and output.Ward > 0 then
@@ -2892,7 +2951,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		else
 			output["preventedLifeLossTotal"] = output["preventedLifeLoss"] + output["preventedLifeLossBelowHalf"]
 		end
-		output.LifeHitPool = calcLifeHitPoolWithLossPrevention(recoverable, output.Life, preventedLifeLoss, initialLifeLossBelowHalfPrevented)
+		output.LifeHitPool = calcLifeHitPoolWithLossPrevention(recoverable, output.Life * 0.5, 1 - lifeLossPreventionRate(preventedLifeLoss), 1 - lifeLossPreventionRate(initialLifeLossBelowHalfPrevented))
 
 		if breakdown then
 			breakdown["preventedLifeLossTotal"] = {
@@ -4364,20 +4423,18 @@ function calcs.buildDefenceEstimations(env, actor)
 				resourcesLostSum = resourcesLostSum + resourcesLost.mana
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.MANA.."Mana", resourcesLost.mana))
 			end
-			if resourcesLost.lifeLossPrevented and resourcesLost.lifeLossPrevented > 0 then
-				resourcesLostSum = resourcesLostSum + resourcesLost.lifeLossPrevented
+			resourcesLostSum = resourcesLostSum + (resourcesLost.lifeLossPrevented or 0) + (resourcesLost.runicWard or 0) + (resourcesLost.overkill or 0)
+			if resourcesLost.lifeLossPrevented and resourcesLost.lifeLossPrevented >= 1 then
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life ^7Loss Prevented", resourcesLost.lifeLossPrevented))
 			end
 			if resourcesLost.life and resourcesLost.life > 0 then
 				resourcesLostSum = resourcesLostSum + resourcesLost.life
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life", resourcesLost.life))
 			end
-			if resourcesLost.runicWard then
-				resourcesLostSum = resourcesLostSum + resourcesLost.runicWard
+			if resourcesLost.runicWard and resourcesLost.runicWard >= 1 then
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.WARD.."Runic Ward", resourcesLost.runicWard))
 			end
-			if resourcesLost.overkill then
-				resourcesLostSum = resourcesLostSum + resourcesLost.overkill
+			if resourcesLost.overkill and resourcesLost.overkill >= 1 then
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.NEGATIVE.."Overkill damage", resourcesLost.overkill))
 			end
 			t_insert(breakdownTable, s_format("\t^8(%d total)", resourcesLostSum))

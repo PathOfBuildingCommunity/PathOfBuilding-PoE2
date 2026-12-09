@@ -773,6 +773,176 @@ describe("TestDefence", function()
 		assert.are.equals(100, output.ConfiguredDamageChance)
 	end)
 
+	describe("life loss prevention and Runic Ward", function()
+		local function hit(life, ward, damage, prevent, preventBelowHalf, maxLife)
+			prevent = prevent or 0
+			preventBelowHalf = preventBelowHalf or 0
+			local modDB = new("ModDB"):ModDB()
+			modDB:NewMod("LifeLossBelowHalfPrevented", "BASE", preventBelowHalf, "Test")
+			local effectiveBelowHalf = (1 - prevent / 100) * preventBelowHalf
+			local output = {
+				Life = maxLife or life,
+				LifeRecoverable = life,
+				Ward = ward,
+				EnergyShieldRecoveryCap = 0,
+				sharedMindOverMatter = 0,
+				preventedLifeLoss = prevent,
+				preventedLifeLossBelowHalf = effectiveBelowHalf,
+				preventedLifeLossTotal = prevent + effectiveBelowHalf,
+			}
+			for damageType in pairs(damage) do
+				output[damageType .. "EnergyShieldBypass"] = 0
+				output[damageType .. "MindOverMatter"] = 0
+			end
+			return build.calcsTab.calcs.reducePoolsByDamage(nil, damage, { output = output, modDB = modDB })
+		end
+
+		it("exhausts fractional Life exactly at the lethal damage threshold", function()
+			local life = 639.75302400000044
+			local pools = hit(life, 0, { Physical = life / 0.8 }, 20)
+			assert.are.equal(0, pools.Life)
+			assert.are.near(0, pools.OverkillDamage, 1e-9)
+			assert.are.near(life / 4, pools.LifeLossLostOverTime, 1e-9)
+		end)
+
+		it("counts lethal overkill without deferring it as Life loss", function()
+			local life = 639.75302400000044
+			local pools = hit(life, 0, { Physical = life / 0.8 + 100 }, 20)
+			assert.are.equal(0, pools.Life)
+			assert.are.near(100, pools.OverkillDamage, 1e-9)
+			assert.are.near(life / 4, pools.LifeLossLostOverTime, 1e-9)
+			local physical = pools.resourcesLostToTypeDamage.Physical
+			assert.are.near(life, physical.life, 1e-9)
+			assert.are.near(life / 4, physical.lifeLossPrevented, 1e-9)
+			assert.are.near(100, physical.overkill, 1e-9)
+		end)
+
+		it("caps below-half prevention at the Life available to lose", function()
+			local pools = hit(40, 0, { Physical = 100 }, 0, 50, 100)
+			assert.are.equal(0, pools.Life)
+			assert.are.near(20, pools.OverkillDamage, 1e-9)
+			assert.are.equal(0, pools.LifeLossLostOverTime)
+			assert.are.near(40, pools.LifeBelowHalfLossLostOverTime, 1e-9)
+		end)
+
+		it("combines general and below-half prevention on a lethal hit", function()
+			local pools = hit(40, 0, { Physical = 120 }, 20, 50, 100)
+			assert.are.equal(0, pools.Life)
+			assert.are.near(20, pools.OverkillDamage, 1e-9)
+			assert.are.near(20, pools.LifeLossLostOverTime, 1e-9)
+			assert.are.near(40, pools.LifeBelowHalfLossLostOverTime, 1e-9)
+		end)
+
+		it("lands on half Life exactly and applies below-half prevention to excess damage", function()
+			local life, maxLife = 6.8, 7
+			local damageToHalf = (life - maxLife / 2) / 0.8
+			local atHalf = hit(life, 0, { Physical = damageToHalf }, 20, 50, maxLife)
+			assert.are.equal(3.5, atHalf.Life)
+			assert.are.near(0.825, atHalf.LifeLossLostOverTime, 1e-9)
+			assert.are.equal(0, atHalf.LifeBelowHalfLossLostOverTime)
+
+			local pastHalf = hit(life, 0, { Physical = damageToHalf + 2 }, 20, 50, maxLife)
+			assert.are.near(2.7, pastHalf.Life, 1e-9)
+			assert.are.equal(0, pastHalf.OverkillDamage)
+			assert.are.near(1.225, pastHalf.LifeLossLostOverTime, 1e-9)
+			assert.are.near(0.8, pastHalf.LifeBelowHalfLossLostOverTime, 1e-9)
+			assert.are.near(4.1, pastHalf.resourcesLostToTypeDamage.Physical.life, 1e-9)
+		end)
+
+		it("spends fractional Life without Ward", function()
+			local pools = hit(0.5, 0, { Physical = 2 }, 20)
+			assert.are.equal(0, pools.Life)
+			assert.are.near(1.375, pools.OverkillDamage, 1e-9)
+			assert.are.near(0.125, pools.LifeLossLostOverTime, 1e-9)
+			local physical = pools.resourcesLostToTypeDamage.Physical
+			assert.are.near(0.5, physical.life, 1e-9)
+			assert.are.near(0.125, physical.lifeLossPrevented, 1e-9)
+		end)
+
+		it("does not increase fractional Life or overspend Ward on a Ward-only hit", function()
+			local pools = hit(0.5, 32, { Physical = 2 }, 20)
+			assert.are.equal(0.5, pools.Life)
+			assert.are.equal(30, pools.Ward)
+			assert.are.equal(0, pools.LifeLossLostOverTime)
+			assert.are.equal(0, pools.OverkillDamage)
+			assert.are.equal(0, pools.resourcesLostToTypeDamage.Physical.life or 0)
+			assert.are.equal(2, pools.resourcesLostToTypeDamage.Physical.runicWard)
+		end)
+
+		it("spends Ward and the final Life on a large single-type hit", function()
+			local pools = hit(1, 32, { Physical = 100 }, 20)
+			assert.are.equal(0, pools.Life)
+			assert.are.equal(0, pools.Ward)
+			assert.are.near(0.25, pools.LifeLossLostOverTime, 1e-9)
+			assert.are.near(66.75, pools.OverkillDamage, 1e-9)
+			local physical = pools.resourcesLostToTypeDamage.Physical
+			assert.are.equal(1, physical.life)
+			assert.are.equal(32, physical.runicWard)
+			assert.are.near(0.25, physical.lifeLossPrevented, 1e-9)
+			assert.are.near(66.75, physical.overkill, 1e-9)
+		end)
+
+		it("attributes Ward, the final Life and overkill to each type in a mixed hit", function()
+			-- Chaos, Fire and Cold leave 0.5 Ward for Lightning, which then exhausts Life.
+			local pools = hit(1, 32, { Physical = 10, Lightning = 2, Cold = 11.5, Fire = 10, Chaos = 10 }, 20)
+			assert.are.equal(0, pools.Life)
+			assert.are.equal(0, pools.Ward)
+			assert.are.near(0.25, pools.LifeLossLostOverTime, 1e-9)
+			assert.are.near(10.25, pools.OverkillDamage, 1e-9)
+			local losses = pools.resourcesLostToTypeDamage
+			for damageType, wardSpent in pairs({ Chaos = 10, Fire = 10, Cold = 11.5 }) do
+				assert.are.equal(wardSpent, losses[damageType].runicWard)
+				assert.are.equal(0, losses[damageType].life or 0)
+				assert.is_nil(losses[damageType].lifeLossPrevented)
+				assert.is_nil(losses[damageType].overkill)
+			end
+			assert.are.near(0.5, losses.Lightning.runicWard, 1e-9)
+			assert.are.equal(1, losses.Lightning.life)
+			assert.are.near(0.25, losses.Lightning.lifeLossPrevented, 1e-9)
+			assert.are.near(0.25, losses.Lightning.overkill, 1e-9)
+			assert.is_nil(losses.Physical.runicWard)
+			assert.are.equal(0, losses.Physical.life or 0)
+			assert.is_nil(losses.Physical.lifeLossPrevented)
+			assert.are.equal(10, losses.Physical.overkill)
+		end)
+	end)
+
+	it("exhausts the Chaos hit pool with Ward, life loss prevention and partial ES bypass", function()
+		build.characterLevel = 1
+		build.characterLevelAutoMode = false
+		build.configTab.input.customMods = [[
+			+32 to maximum Runic Ward
+			+1500 to maximum Energy Shield
+			+1000 to maximum Mana
+			20% of Damage is taken from Mana before Life
+			50% of Damage taken bypasses Energy Shield
+			20% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead
+		]]
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+
+		local calcs = build.calcsTab.calcs
+		local player = build.calcsTab.calcsEnv.player
+		assert.are.equal(65, player.output.LifeRecoverable)
+		local hitPool = player.output.ChaosTotalHitPool
+		assert.are.near(235.125, hitPool, 1e-9)
+
+		local pools = calcs.reducePoolsByDamage(nil, { Chaos = hitPool }, player)
+		assert.are.equal(0, pools.Life)
+		assert.are.equal(0, pools.Ward)
+		assert.are.near(0, pools.OverkillDamage, 1e-9)
+		assert.are.equal(0, pools.hitPoolRemaining)
+
+		local sublethalDamage = hitPool - 1
+		local surviving = calcs.reducePoolsByDamage(nil, { Chaos = sublethalDamage }, player)
+		assert.is_true(surviving.Life > 0)
+		assert.are.equal(0, surviving.OverkillDamage)
+		local losses = surviving.resourcesLostToTypeDamage.Chaos
+		-- Chaos consumes two Energy Shield per point of damage absorbed.
+		local absorbedDamage = losses.energyShield / 2 + losses.mana + losses.runicWard + losses.life + losses.lifeLossPrevented
+		assert.are.near(sublethalDamage, absorbedDamage, 1e-9)
+	end)
+
 	it("limits EHP speedup when hit damage is delayed", function()
 		local function assertClose(actual, expected)
 			assert.is_true(math.abs(actual - expected) < 0.01)
@@ -810,6 +980,77 @@ describe("TestDefence", function()
 		assertClose(block.TotalEHP, 19536.01953602)
 		assertClose(block.EffectiveBlockChance, 10)
 		assert.is_true(block.TotalEHP > base.TotalEHP)
+	end)
+
+	it("matches hit-by-hit Warbringer EHP and hits as Life increases (#2656)", function()
+		-- Reproduce the calculated hit and pool inputs from the reported build.
+		local damageTaken = { Physical = 12.1, Fire = 3.146, Cold = 3.146, Lightning = 3.388, Chaos = 1.7472 }
+		local resistances = { Fire = 74, Cold = 74, Lightning = 72, Chaos = 74 }
+		local configTab = build.configTab
+		configTab.input.enemyIsBoss = "None"
+		configTab.input.enemyDamageType = "Untyped"
+		configTab.input.enemyCritChance = 0
+		configTab.input.DisableEHPGainOnBlock = true
+		for damageType in pairs(damageTaken) do
+			configTab.input["enemy" .. damageType .. "Damage"] = damageType == "Chaos" and 48 or 121
+			configTab.input["enemy" .. damageType .. "Pen"] = 0
+		end
+		configTab:BuildModList()
+		local mods = configTab.modList
+		mods:NewMod("Mana", "OVERRIDE", 1047, "Test")
+		mods:NewMod("Ward", "BASE", 32, "Test")
+		mods:NewMod("DamageTakenFromManaBeforeLife", "BASE", 15, "Test")
+		mods:NewMod("LifeLossPrevented", "BASE", 20, "Test")
+		mods:NewMod("AvoidAllDamageFromHitsChance", "BASE", 2, "Test")
+		for damageType, resistance in pairs(resistances) do
+			mods:NewMod(damageType .. "Resist", "OVERRIDE", resistance, "Test")
+		end
+		for damageType in pairs(damageTaken) do
+			mods:NewMod("ArmourDoesNotApplyTo" .. damageType .. "DamageTaken", "FLAG", true, "Test")
+			mods:NewMod(damageType .. "DamageTakenWhenHit", "MORE", damageType == "Chaos" and -86 or -90, "Test")
+		end
+
+		local calcs = build.calcsTab.calcs
+		local previousHits, previousEHP = 0, 0
+		for _, life in ipairs({ 2629, 2641, 2653, 2689, 2749, 2869, 3109, 3349 }) do
+			mods:ReplaceMod("Life", "OVERRIDE", life, "Test")
+			local player = calcs.buildOutput(build, "MAIN").player
+			local batched = player.output
+			local context = string.format("at %d Life", life)
+
+			assert.are.equal(life, batched.LifeRecoverable)
+			assert.are.equal(32, batched.Ward)
+			assert.are.equal(1047, batched.ManaUnreserved)
+			assert.are.equal(15, batched.sharedMindOverMatter)
+			assert.are.equal(0, batched.EnergyShieldRecoveryCap)
+			assert.are.equal(20, batched.preventedLifeLossTotal)
+			assert.are.equal(532, batched.totalEnemyDamageIn)
+			assert.are.near(2, batched.ConfiguredNotHitChance, 1e-9)
+			assert.are.near(100, batched.ConfiguredDamageChance, 1e-9)
+			local hit, hitDamage = {}, 0
+			for damageType, taken in pairs(damageTaken) do
+				hit[damageType] = batched[damageType .. "TakenHit"]
+				assert.are.near(taken, hit[damageType], 1e-9)
+				hitDamage = hitDamage + hit[damageType]
+			end
+
+			local pools, hitCount = nil, 0
+			repeat
+				pools = calcs.reducePoolsByDamage(pools, hit, player)
+				hitCount = hitCount + 1
+			until pools.Life == 0 or hitCount == 512
+			assert.are.equal(0, pools.Life, "Hit-by-hit simulation did not exhaust Life " .. context)
+
+			local damagingHits = hitCount - pools.OverkillDamage / hitDamage
+			local totalHits = damagingHits / 0.98
+			local ehp = totalHits * 532
+			assert.are.near(damagingHits, batched.NumberOfDamagingHits, 1e-7, "Damaging hits " .. context)
+			assert.are.near(totalHits, batched.TotalNumberOfHits, 1e-7, "Hits " .. context)
+			assert.are.near(ehp, batched.TotalEHP, 1e-4, "EHP " .. context)
+			assert.is_true(batched.TotalNumberOfHits < math.huge and batched.TotalNumberOfHits > previousHits, "Hits " .. context)
+			assert.is_true(batched.TotalEHP < math.huge and batched.TotalEHP > previousEHP, "EHP " .. context)
+			previousHits, previousEHP = batched.TotalNumberOfHits, batched.TotalEHP
+		end
 	end)
 
 	describe("damage taken from spectres' life before you", function()
