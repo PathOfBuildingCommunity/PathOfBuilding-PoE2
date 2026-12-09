@@ -496,6 +496,10 @@ local configSettings = {
 	{ var = "meatShieldEnemyNearYou", type = "check", label = "Is the enemy near you?", ifSkill = "Meat Shield", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:MeatShieldEnemyNearYou", "FLAG", true, "Config")
 	end },
+	{ label = "Mirror of Refraction:", ifSkill = "Mirror of Refraction" },
+	{ var = "mirrorOfRefractionCopiesHit", type = "countAllowZero", label = "# of copied Projectiles hitting per Mirror:", ifSkill = "Mirror of Refraction", defaultState = 1, tooltip = "Your Spell Projectiles shatter each Mirror of Refraction as it appears, and each shattered Mirror\ncopies the Projectile in a nova. This is how many of those copies hit the enemy.\nMirrors appear once per Mirror of Refraction cooldown, so this adds\n(copies hitting / Mirror cooldown) hits per second to Spell Projectile skills.\nSet to 0 to ignore Mirrors.", apply = function(val, modList, enemyModList)
+		modList:NewMod("MirrorOfRefractionCopiesHit", "BASE", m_max(val, 0), "Config")
+	end },
 	{ label = "Momentum:", ifSkill = "Momentum" },
 	{ var = "momentumDamage", type = "check", label = "Moved 2m during Skill use?", ifSkill = "Momentum", ifFlag = "CanPerformSkillWhileMoving", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Moved2m", "FLAG", true, "Config")

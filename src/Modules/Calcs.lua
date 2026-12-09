@@ -391,6 +391,16 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 						dotScale = (dotCanStack or (playerOut.TotalDot and playerOut.TotalDot == 0)) and (dotCanStack and mirageCount or 1) or nil,
 					})
 				end
+				local mirrorDPS = usedEnv.player.output.MirrorOfRefractionDPS
+				if mirrorDPS and mirrorDPS > 0 then
+					t_insert(pass.actors, {
+						out = { TotalDPS = mirrorDPS },
+						name = skillName .. " (Mirror of Refraction)",
+						count = activeSkillCount,
+						trigger = activeSkill.infoTrigger,
+						sourceName = skillName .. " (Mirror of Refraction)",
+					})
+				end
 
 				local minionContributed = minionOut and minionOut.TotalDPS and minionOut.TotalDPS > 0
 				t_insert(pass.actors, {
