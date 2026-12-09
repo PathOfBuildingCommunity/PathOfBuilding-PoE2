@@ -1370,11 +1370,7 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		item.title = sanitiseText(itemData.name)
 		item.baseName = sanitiseText(itemData.typeLine):gsub("Synthesised ","")
 		item.name = item.title .. ", " .. item.baseName
-		if item.baseName == "Two-Toned Boots" then
-			-- Hack for Two-Toned Boots
-			item.baseName = "Two-Toned Boots (Armour/Energy Shield)"
-		end
-		item.base = self.build.data.itemBases[item.baseName]
+		item.base = self.build.data.getItemBase(item.baseName)
 		if item.base then
 			item.type = item.base.type
 		else
@@ -1395,27 +1391,17 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			itemData.implicitMods = { }
 			itemData.explicitMods = { }
 		end
-		for baseName, baseData in pairs(self.build.data.itemBases) do
+		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
 			local s, e = item.name:find(baseName, 1, true)
 			if s then
 				item.baseName = baseName
 				item.namePrefix = item.name:sub(1, s - 1)
 				item.nameSuffix = item.name:sub(e + 1)
-				item.type = baseData.type
+				item.type = baseList[1].type
 				break
 			end
 		end
-		if not item.baseName then
-			local s, e = item.name:find("Two-Toned Boots", 1, true)
-			if s then
-				-- Hack for Two-Toned Boots
-				item.baseName = "Two-Toned Boots (Armour/Energy Shield)"
-				item.namePrefix = item.name:sub(1, s - 1)
-				item.nameSuffix = item.name:sub(e + 1)
-				item.type = "Boots"
-			end
-		end
-		item.base = self.build.data.itemBases[item.baseName]
+		item.base = self.build.data.getItemBase(item.baseName)
 	end
 	if not item.base or not item.rarity then
 		return
@@ -1438,18 +1424,6 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				item.jewelRadiusLabel = property.values[1][1]
 			elseif propertyName == "Limited to" then
 				item.limit = tonumber(property.values[1][1])
-			elseif propertyName == "Evasion Rating" then
-				if item.baseName == "Two-Toned Boots (Armour/Energy Shield)" then
-					-- Another hack for Two-Toned Boots
-					item.baseName = "Two-Toned Boots (Armour/Evasion)"
-					item.base = self.build.data.itemBases[item.baseName]
-				end
-			elseif propertyName == "Energy Shield" then
-				if item.baseName == "Two-Toned Boots (Armour/Evasion)" then
-					-- Yet another hack for Two-Toned Boots
-					item.baseName = "Two-Toned Boots (Evasion/Energy Shield)"
-					item.base = self.build.data.itemBases[item.baseName]
-				end
 			end
 			if propertyName == "Energy Shield" or propertyName == "Runic Ward" or propertyName == "Armour" or propertyName == "Evasion Rating" then
 				item.armourData = item.armourData or { }
@@ -1588,6 +1562,8 @@ function ImportTabClass:ImportItem(itemData, slotName)
 	end
 
 	-- Add and equip the new item
+	-- Leave same-named bases to be resolved from the imported implicits instead of saving the default
+	item.base = nil
 	item:BuildAndParseRaw()
 	--ConPrintf("%s", item.raw)
 	if item.base then

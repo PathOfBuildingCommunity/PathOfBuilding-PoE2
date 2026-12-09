@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Rusted Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr1"] = {
+	name = "Rusted Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -13,7 +14,8 @@ itemBases["Rusted Greathelm"] = {
 	armour = { Armour = 29, },
 	req = { },
 }
-itemBases["Soldier Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr2"] = {
+	name = "Soldier Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -23,7 +25,8 @@ itemBases["Soldier Greathelm"] = {
 	armour = { Armour = 80, },
 	req = { level = 12, str = 19, },
 }
-itemBases["Wrapped Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr3"] = {
+	name = "Wrapped Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -33,7 +36,8 @@ itemBases["Wrapped Greathelm"] = {
 	armour = { Armour = 99, },
 	req = { level = 16, str = 25, },
 }
-itemBases["Spired Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4"] = {
+	name = "Spired Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -43,7 +47,8 @@ itemBases["Spired Greathelm"] = {
 	armour = { Armour = 149, },
 	req = { level = 27, str = 40, },
 }
-itemBases["Elite Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5"] = {
+	name = "Elite Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -53,7 +58,8 @@ itemBases["Elite Greathelm"] = {
 	armour = { Armour = 177, },
 	req = { level = 33, str = 48, },
 }
-itemBases["Warrior Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr6"] = {
+	name = "Warrior Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -63,7 +69,8 @@ itemBases["Warrior Greathelm"] = {
 	armour = { Armour = 191, },
 	req = { level = 36, str = 52, },
 }
-itemBases["Commander Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr7"] = {
+	name = "Commander Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -73,7 +80,8 @@ itemBases["Commander Greathelm"] = {
 	armour = { Armour = 233, },
 	req = { level = 45, str = 64, },
 }
-itemBases["Fierce Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr8"] = {
+	name = "Fierce Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -83,7 +91,8 @@ itemBases["Fierce Greathelm"] = {
 	armour = { Armour = 260, },
 	req = { level = 51, str = 73, },
 }
-itemBases["Sentinel Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr9"] = {
+	name = "Sentinel Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -93,7 +102,8 @@ itemBases["Sentinel Greathelm"] = {
 	armour = { Armour = 265, },
 	req = { level = 52, str = 74, },
 }
-itemBases["Goliath Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr10"] = {
+	name = "Goliath Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -103,7 +113,8 @@ itemBases["Goliath Greathelm"] = {
 	armour = { Armour = 288, },
 	req = { level = 57, str = 81, },
 }
-itemBases["Guardian Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr11"] = {
+	name = "Guardian Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -113,7 +124,8 @@ itemBases["Guardian Greathelm"] = {
 	armour = { Armour = 325, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Corroded Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr1Cruel"] = {
+	name = "Corroded Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -123,7 +135,8 @@ itemBases["Corroded Greathelm"] = {
 	armour = { Armour = 233, },
 	req = { level = 45, str = 64, },
 }
-itemBases["Mercenary Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr2Cruel"] = {
+	name = "Mercenary Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -133,7 +146,8 @@ itemBases["Mercenary Greathelm"] = {
 	armour = { Armour = 246, },
 	req = { level = 48, str = 69, },
 }
-itemBases["Homeguard Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr3Cruel"] = {
+	name = "Homeguard Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -143,7 +157,8 @@ itemBases["Homeguard Greathelm"] = {
 	armour = { Armour = 260, },
 	req = { level = 51, str = 73, },
 }
-itemBases["Elegant Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4Cruel"] = {
+	name = "Elegant Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -153,7 +168,8 @@ itemBases["Elegant Greathelm"] = {
 	armour = { Armour = 274, },
 	req = { level = 54, str = 77, },
 }
-itemBases["Noble Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5Cruel"] = {
+	name = "Noble Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -163,7 +179,8 @@ itemBases["Noble Greathelm"] = {
 	armour = { Armour = 297, },
 	req = { level = 59, str = 83, },
 }
-itemBases["Warmonger Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr2Endgame"] = {
+	name = "Warmonger Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -173,7 +190,8 @@ itemBases["Warmonger Greathelm"] = {
 	armour = { Armour = 325, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Masked Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4Endgame"] = {
+	name = "Masked Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -183,7 +201,8 @@ itemBases["Masked Greathelm"] = {
 	armour = { Armour = 341, },
 	req = { level = 70, str = 99, },
 }
-itemBases["Paragon Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5Endgame"] = {
+	name = "Paragon Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -193,7 +212,8 @@ itemBases["Paragon Greathelm"] = {
 	armour = { Armour = 357, },
 	req = { level = 75, str = 107, },
 }
-itemBases["Imperial Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr7Endgame"] = {
+	name = "Imperial Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -203,7 +223,8 @@ itemBases["Imperial Greathelm"] = {
 	armour = { Armour = 374, },
 	req = { level = 80, str = 115, },
 }
-itemBases["Runeforged Rusted Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr1Verisium"] = {
+	name = "Runeforged Rusted Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -213,7 +234,8 @@ itemBases["Runeforged Rusted Greathelm"] = {
 	armour = { Armour = 29, Ward = 19, },
 	req = { },
 }
-itemBases["Runeforged Soldier Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr2Verisium"] = {
+	name = "Runeforged Soldier Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -223,7 +245,8 @@ itemBases["Runeforged Soldier Greathelm"] = {
 	armour = { Armour = 80, Ward = 29, },
 	req = { level = 12, str = 19, },
 }
-itemBases["Runeforged Wrapped Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr3Verisium"] = {
+	name = "Runeforged Wrapped Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -233,7 +256,8 @@ itemBases["Runeforged Wrapped Greathelm"] = {
 	armour = { Armour = 99, Ward = 35, },
 	req = { level = 16, str = 25, },
 }
-itemBases["Runeforged Spired Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4Verisium"] = {
+	name = "Runeforged Spired Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -243,7 +267,8 @@ itemBases["Runeforged Spired Greathelm"] = {
 	armour = { Armour = 149, Ward = 49, },
 	req = { level = 27, str = 40, },
 }
-itemBases["Runeforged Elite Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5Verisium"] = {
+	name = "Runeforged Elite Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -253,7 +278,8 @@ itemBases["Runeforged Elite Greathelm"] = {
 	armour = { Armour = 177, Ward = 49, },
 	req = { level = 33, str = 48, },
 }
-itemBases["Runeforged Warrior Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr6Verisium"] = {
+	name = "Runeforged Warrior Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -263,7 +289,8 @@ itemBases["Runeforged Warrior Greathelm"] = {
 	armour = { Armour = 191, Ward = 50, },
 	req = { level = 36, str = 52, },
 }
-itemBases["Runeforged Commander Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr7Verisium"] = {
+	name = "Runeforged Commander Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -273,7 +300,8 @@ itemBases["Runeforged Commander Greathelm"] = {
 	armour = { Armour = 233, Ward = 56, },
 	req = { level = 45, str = 64, },
 }
-itemBases["Runeforged Fierce Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr8Verisium"] = {
+	name = "Runeforged Fierce Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -283,7 +311,8 @@ itemBases["Runeforged Fierce Greathelm"] = {
 	armour = { Armour = 260, Ward = 57, },
 	req = { level = 51, str = 73, },
 }
-itemBases["Runeforged Sentinel Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr9Verisium"] = {
+	name = "Runeforged Sentinel Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -293,7 +322,8 @@ itemBases["Runeforged Sentinel Greathelm"] = {
 	armour = { Ward = 233, },
 	req = { level = 52, str = 74, },
 }
-itemBases["Runeforged Goliath Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr10Verisium"] = {
+	name = "Runeforged Goliath Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -303,7 +333,8 @@ itemBases["Runeforged Goliath Greathelm"] = {
 	armour = { Ward = 252, },
 	req = { level = 57, str = 81, },
 }
-itemBases["Runeforged Guardian Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr11Verisium"] = {
+	name = "Runeforged Guardian Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -313,7 +344,8 @@ itemBases["Runeforged Guardian Greathelm"] = {
 	armour = { Ward = 282, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runeforged Elegant Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4CruelVerisium"] = {
+	name = "Runeforged Elegant Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -323,7 +355,8 @@ itemBases["Runeforged Elegant Greathelm"] = {
 	armour = { Armour = 252, Ward = 60, },
 	req = { level = 54, str = 77, },
 }
-itemBases["Runeforged Noble Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5CruelVerisium"] = {
+	name = "Runeforged Noble Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -333,7 +366,8 @@ itemBases["Runeforged Noble Greathelm"] = {
 	armour = { Armour = 238, Ward = 104, },
 	req = { level = 59, str = 83, },
 }
-itemBases["Runeforged Warmonger Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr2EndgameVerisium"] = {
+	name = "Runeforged Warmonger Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -343,7 +377,8 @@ itemBases["Runeforged Warmonger Greathelm"] = {
 	armour = { Armour = 305, Ward = 56, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runeforged Masked Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4EndgameVerisium"] = {
+	name = "Runeforged Masked Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -353,7 +388,8 @@ itemBases["Runeforged Masked Greathelm"] = {
 	armour = { Armour = 279, Ward = 85, },
 	req = { level = 70, str = 99, },
 }
-itemBases["Runeforged Paragon Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5EndgameVerisium"] = {
+	name = "Runeforged Paragon Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -363,7 +399,8 @@ itemBases["Runeforged Paragon Greathelm"] = {
 	armour = { Armour = 351, Ward = 42, },
 	req = { level = 75, str = 107, },
 }
-itemBases["Runeforged Imperial Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr7EndgameVerisium"] = {
+	name = "Runeforged Imperial Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -373,7 +410,8 @@ itemBases["Runeforged Imperial Greathelm"] = {
 	armour = { Armour = 169, Ward = 240, },
 	req = { level = 80, str = 115, },
 }
-itemBases["Runemastered Rusted Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr1VerisiumUnique1"] = {
+	name = "Runemastered Rusted Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -384,7 +422,8 @@ itemBases["Runemastered Rusted Greathelm"] = {
 	armour = { Armour = 360, Ward = 36, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Soldier Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr2VerisiumUnique1"] = {
+	name = "Runemastered Soldier Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -395,7 +434,8 @@ itemBases["Runemastered Soldier Greathelm"] = {
 	armour = { Armour = 140, Ward = 54, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Wrapped Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr3VerisiumUnique1"] = {
+	name = "Runemastered Wrapped Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -406,7 +446,8 @@ itemBases["Runemastered Wrapped Greathelm"] = {
 	armour = { Armour = 170, Ward = 27, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Spired Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4VerisiumUnique1"] = {
+	name = "Runemastered Spired Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -417,7 +458,8 @@ itemBases["Runemastered Spired Greathelm"] = {
 	armour = { Armour = 115, Ward = 85, },
 	req = { level = 40, str = 58, },
 }
-itemBases["Runemastered Elite Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr5VerisiumUnique1"] = {
+	name = "Runemastered Elite Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -428,7 +470,8 @@ itemBases["Runemastered Elite Greathelm"] = {
 	armour = { Armour = 209, Ward = 61, },
 	req = { level = 55, str = 78, },
 }
-itemBases["Runemastered Warrior Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr6VerisiumUnique1"] = {
+	name = "Runemastered Warrior Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -439,7 +482,8 @@ itemBases["Runemastered Warrior Greathelm"] = {
 	armour = { Armour = 111, Ward = 147, },
 	req = { level = 55, str = 78, },
 }
-itemBases["Runemastered Fierce Greathelm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr8VerisiumUnique1"] = {
+	name = "Runemastered Fierce Greathelm",
 	type = "Helmet",
 	subType = "Armour",
 	quality = 20,
@@ -451,7 +495,8 @@ itemBases["Runemastered Fierce Greathelm"] = {
 	req = { level = 55, str = 78, },
 }
 
-itemBases["Shabby Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex1"] = {
+	name = "Shabby Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -461,7 +506,8 @@ itemBases["Shabby Hood"] = {
 	armour = { Evasion = 19, },
 	req = { },
 }
-itemBases["Felt Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex2"] = {
+	name = "Felt Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -471,7 +517,8 @@ itemBases["Felt Cap"] = {
 	armour = { Evasion = 58, },
 	req = { level = 10, dex = 17, },
 }
-itemBases["Lace Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex3"] = {
+	name = "Lace Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -481,7 +528,8 @@ itemBases["Lace Hood"] = {
 	armour = { Evasion = 84, },
 	req = { level = 16, dex = 25, },
 }
-itemBases["Swathed Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4"] = {
+	name = "Swathed Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -491,7 +539,8 @@ itemBases["Swathed Cap"] = {
 	armour = { Evasion = 127, },
 	req = { level = 26, dex = 38, },
 }
-itemBases["Hunter Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5"] = {
+	name = "Hunter Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -501,7 +550,8 @@ itemBases["Hunter Hood"] = {
 	armour = { Evasion = 158, },
 	req = { level = 33, dex = 48, },
 }
-itemBases["Viper Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex6"] = {
+	name = "Viper Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -511,7 +561,8 @@ itemBases["Viper Cap"] = {
 	armour = { Evasion = 179, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Corsair Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex7"] = {
+	name = "Corsair Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -521,7 +572,8 @@ itemBases["Corsair Cap"] = {
 	armour = { Evasion = 210, },
 	req = { level = 45, dex = 64, },
 }
-itemBases["Leatherbound Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex8"] = {
+	name = "Leatherbound Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -531,7 +583,8 @@ itemBases["Leatherbound Hood"] = {
 	armour = { Evasion = 231, },
 	req = { level = 50, dex = 71, },
 }
-itemBases["Velvet Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex9"] = {
+	name = "Velvet Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -541,7 +594,8 @@ itemBases["Velvet Cap"] = {
 	armour = { Evasion = 240, },
 	req = { level = 52, dex = 74, },
 }
-itemBases["Covert Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10"] = {
+	name = "Covert Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -551,7 +605,8 @@ itemBases["Covert Hood"] = {
 	armour = { Evasion = 257, },
 	req = { level = 56, dex = 79, },
 }
-itemBases["Armoured Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex11"] = {
+	name = "Armoured Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -561,7 +616,8 @@ itemBases["Armoured Cap"] = {
 	armour = { Evasion = 296, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Rotted Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex1Cruel"] = {
+	name = "Rotted Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -571,7 +627,8 @@ itemBases["Rotted Hood"] = {
 	armour = { Evasion = 210, },
 	req = { level = 45, dex = 64, },
 }
-itemBases["Wool Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex2Cruel"] = {
+	name = "Wool Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -581,7 +638,8 @@ itemBases["Wool Cap"] = {
 	armour = { Evasion = 222, },
 	req = { level = 48, dex = 69, },
 }
-itemBases["Narrow Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex3Cruel"] = {
+	name = "Narrow Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -591,7 +649,8 @@ itemBases["Narrow Hood"] = {
 	armour = { Evasion = 235, },
 	req = { level = 51, dex = 73, },
 }
-itemBases["Wrapped Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4Cruel"] = {
+	name = "Wrapped Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -601,7 +660,8 @@ itemBases["Wrapped Cap"] = {
 	armour = { Evasion = 248, },
 	req = { level = 54, dex = 77, },
 }
-itemBases["Deerstalker Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5Cruel"] = {
+	name = "Deerstalker Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -611,7 +671,8 @@ itemBases["Deerstalker Hood"] = {
 	armour = { Evasion = 270, },
 	req = { level = 59, dex = 83, },
 }
-itemBases["Woven Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex2Endgame"] = {
+	name = "Woven Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -621,7 +682,8 @@ itemBases["Woven Cap"] = {
 	armour = { Evasion = 296, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Desert Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4Endgame"] = {
+	name = "Desert Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -631,7 +693,8 @@ itemBases["Desert Cap"] = {
 	armour = { Evasion = 311, },
 	req = { level = 70, dex = 99, },
 }
-itemBases["Trapper Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5Endgame"] = {
+	name = "Trapper Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -641,7 +704,8 @@ itemBases["Trapper Hood"] = {
 	armour = { Evasion = 326, },
 	req = { level = 75, dex = 107, },
 }
-itemBases["Freebooter Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex7Endgame"] = {
+	name = "Freebooter Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -651,7 +715,8 @@ itemBases["Freebooter Cap"] = {
 	armour = { Evasion = 340, },
 	req = { level = 80, dex = 115, },
 }
-itemBases["Runeforged Shabby Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex1Verisium"] = {
+	name = "Runeforged Shabby Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -661,7 +726,8 @@ itemBases["Runeforged Shabby Hood"] = {
 	armour = { Evasion = 19, Ward = 19, },
 	req = { },
 }
-itemBases["Runeforged Felt Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex2Verisium"] = {
+	name = "Runeforged Felt Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -671,7 +737,8 @@ itemBases["Runeforged Felt Cap"] = {
 	armour = { Evasion = 58, Ward = 27, },
 	req = { level = 10, dex = 17, },
 }
-itemBases["Runeforged Lace Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex3Verisium"] = {
+	name = "Runeforged Lace Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -681,7 +748,8 @@ itemBases["Runeforged Lace Hood"] = {
 	armour = { Evasion = 84, Ward = 35, },
 	req = { level = 16, dex = 25, },
 }
-itemBases["Runeforged Swathed Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4Verisium"] = {
+	name = "Runeforged Swathed Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -691,7 +759,8 @@ itemBases["Runeforged Swathed Cap"] = {
 	armour = { Evasion = 127, Ward = 48, },
 	req = { level = 26, dex = 38, },
 }
-itemBases["Runeforged Hunter Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5Verisium"] = {
+	name = "Runeforged Hunter Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -701,7 +770,8 @@ itemBases["Runeforged Hunter Hood"] = {
 	armour = { Evasion = 158, Ward = 49, },
 	req = { level = 33, dex = 48, },
 }
-itemBases["Runeforged Viper Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex6Verisium"] = {
+	name = "Runeforged Viper Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -711,7 +781,8 @@ itemBases["Runeforged Viper Cap"] = {
 	armour = { Evasion = 179, Ward = 52, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runeforged Corsair Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex7Verisium"] = {
+	name = "Runeforged Corsair Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -721,7 +792,8 @@ itemBases["Runeforged Corsair Cap"] = {
 	armour = { Evasion = 210, Ward = 56, },
 	req = { level = 45, dex = 64, },
 }
-itemBases["Runeforged Leatherbound Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex8Verisium"] = {
+	name = "Runeforged Leatherbound Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -731,7 +803,8 @@ itemBases["Runeforged Leatherbound Hood"] = {
 	armour = { Evasion = 231, Ward = 56, },
 	req = { level = 50, dex = 71, },
 }
-itemBases["Runeforged Velvet Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex9Verisium"] = {
+	name = "Runeforged Velvet Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -741,7 +814,8 @@ itemBases["Runeforged Velvet Cap"] = {
 	armour = { Ward = 233, },
 	req = { level = 52, dex = 74, },
 }
-itemBases["Runeforged Covert Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10Verisium"] = {
+	name = "Runeforged Covert Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -751,7 +825,8 @@ itemBases["Runeforged Covert Hood"] = {
 	armour = { Ward = 248, },
 	req = { level = 56, dex = 79, },
 }
-itemBases["Runeforged Armoured Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex11Verisium"] = {
+	name = "Runeforged Armoured Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -761,7 +836,8 @@ itemBases["Runeforged Armoured Cap"] = {
 	armour = { Ward = 282, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runeforged Wrapped Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4CruelVerisium"] = {
+	name = "Runeforged Wrapped Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -771,7 +847,8 @@ itemBases["Runeforged Wrapped Cap"] = {
 	armour = { Evasion = 219, Ward = 72, },
 	req = { level = 54, dex = 77, },
 }
-itemBases["Runeforged Deerstalker Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5CruelVerisium"] = {
+	name = "Runeforged Deerstalker Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -781,7 +858,8 @@ itemBases["Runeforged Deerstalker Hood"] = {
 	armour = { Evasion = 227, Ward = 91, },
 	req = { level = 59, dex = 83, },
 }
-itemBases["Runeforged Woven Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex2EndgameVerisium"] = {
+	name = "Runeforged Woven Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -791,7 +869,8 @@ itemBases["Runeforged Woven Cap"] = {
 	armour = { Evasion = 290, Ward = 42, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runeforged Desert Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4EndgameVerisium"] = {
+	name = "Runeforged Desert Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -801,7 +880,8 @@ itemBases["Runeforged Desert Cap"] = {
 	armour = { Evasion = 243, Ward = 99, },
 	req = { level = 70, dex = 99, },
 }
-itemBases["Runeforged Trapper Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5EndgameVerisium"] = {
+	name = "Runeforged Trapper Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -811,7 +891,8 @@ itemBases["Runeforged Trapper Hood"] = {
 	armour = { Evasion = 320, Ward = 42, },
 	req = { level = 75, dex = 107, },
 }
-itemBases["Runeforged Freebooter Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex7EndgameVerisium"] = {
+	name = "Runeforged Freebooter Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -821,7 +902,8 @@ itemBases["Runeforged Freebooter Cap"] = {
 	armour = { Evasion = 154, Ward = 240, },
 	req = { level = 80, dex = 115, },
 }
-itemBases["Runeforged Lace Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex3VerisiumUnique1"] = {
+	name = "Runeforged Lace Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -833,7 +915,8 @@ itemBases["Runeforged Lace Hood"] = {
 	armour = { Evasion = 90, Ward = 72, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Shabby Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex1VerisiumUnique1"] = {
+	name = "Runemastered Shabby Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -844,7 +927,8 @@ itemBases["Runemastered Shabby Hood"] = {
 	armour = { Ward = 201, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Felt Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex2VerisiumUnique1"] = {
+	name = "Runemastered Felt Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -855,7 +939,8 @@ itemBases["Runemastered Felt Cap"] = {
 	armour = { Evasion = 134, Ward = 54, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Hunter Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex5VerisiumUnique1"] = {
+	name = "Runemastered Hunter Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -866,7 +951,8 @@ itemBases["Runemastered Hunter Hood"] = {
 	armour = { Evasion = 73, Ward = 75, },
 	req = { level = 40, dex = 58, },
 }
-itemBases["Runemastered Viper Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex6VerisiumUnique1"] = {
+	name = "Runemastered Viper Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -877,7 +963,8 @@ itemBases["Runemastered Viper Cap"] = {
 	armour = { Evasion = 139, Ward = 110, },
 	req = { level = 55, dex = 78, },
 }
-itemBases["Runemastered Corsair Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex7VerisiumUnique1"] = {
+	name = "Runemastered Corsair Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -888,7 +975,8 @@ itemBases["Runemastered Corsair Cap"] = {
 	armour = { Evasion = 202, Ward = 37, },
 	req = { level = 55, dex = 78, },
 }
-itemBases["Runemastered Leatherbound Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex8VerisiumUnique1"] = {
+	name = "Runemastered Leatherbound Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -899,7 +987,8 @@ itemBases["Runemastered Leatherbound Hood"] = {
 	armour = { Evasion = 266, Ward = 28, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runemastered Velvet Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex9VerisiumUnique1"] = {
+	name = "Runemastered Velvet Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -910,7 +999,8 @@ itemBases["Runemastered Velvet Cap"] = {
 	armour = { Evasion = 222, Ward = 70, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runemastered Covert Hood"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10VerisiumUnique1"] = {
+	name = "Runemastered Covert Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -921,7 +1011,8 @@ itemBases["Runemastered Covert Hood"] = {
 	armour = { Evasion = 129, Ward = 124, },
 	req = { level = 56, dex = 79, },
 }
-itemBases["Runemastered Armoured Cap"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex11VerisiumUnique1"] = {
+	name = "Runemastered Armoured Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -933,7 +1024,8 @@ itemBases["Runemastered Armoured Cap"] = {
 	req = { level = 65, dex = 91, },
 }
 
-itemBases["Twig Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt1"] = {
+	name = "Twig Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -943,7 +1035,8 @@ itemBases["Twig Circlet"] = {
 	armour = { EnergyShield = 19, },
 	req = { },
 }
-itemBases["Wicker Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt2"] = {
+	name = "Wicker Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -953,7 +1046,8 @@ itemBases["Wicker Tiara"] = {
 	armour = { EnergyShield = 29, },
 	req = { level = 10, int = 17, },
 }
-itemBases["Beaded Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt3"] = {
+	name = "Beaded Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -963,7 +1057,8 @@ itemBases["Beaded Circlet"] = {
 	armour = { EnergyShield = 35, },
 	req = { level = 16, int = 25, },
 }
-itemBases["Chain Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4"] = {
+	name = "Chain Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -973,7 +1068,8 @@ itemBases["Chain Tiara"] = {
 	armour = { EnergyShield = 47, },
 	req = { level = 26, int = 38, },
 }
-itemBases["Feathered Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5"] = {
+	name = "Feathered Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -983,7 +1079,8 @@ itemBases["Feathered Tiara"] = {
 	armour = { EnergyShield = 54, },
 	req = { level = 33, int = 48, },
 }
-itemBases["Gold Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt6"] = {
+	name = "Gold Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -993,7 +1090,8 @@ itemBases["Gold Circlet"] = {
 	armour = { EnergyShield = 62, },
 	req = { level = 40, int = 58, },
 }
-itemBases["Vermeil Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt7"] = {
+	name = "Vermeil Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1003,7 +1101,8 @@ itemBases["Vermeil Circlet"] = {
 	armour = { EnergyShield = 68, },
 	req = { level = 45, int = 64, },
 }
-itemBases["Jade Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt8"] = {
+	name = "Jade Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1013,7 +1112,8 @@ itemBases["Jade Tiara"] = {
 	armour = { EnergyShield = 73, },
 	req = { level = 50, int = 71, },
 }
-itemBases["Noble Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt9"] = {
+	name = "Noble Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1023,7 +1123,8 @@ itemBases["Noble Circlet"] = {
 	armour = { EnergyShield = 76, },
 	req = { level = 52, int = 74, },
 }
-itemBases["Twilight Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10"] = {
+	name = "Twilight Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1033,7 +1134,8 @@ itemBases["Twilight Tiara"] = {
 	armour = { EnergyShield = 82, },
 	req = { level = 58, int = 82, },
 }
-itemBases["Magus Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11"] = {
+	name = "Magus Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1043,7 +1145,8 @@ itemBases["Magus Tiara"] = {
 	armour = { EnergyShield = 90, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Druidic Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt1Cruel"] = {
+	name = "Druidic Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1053,7 +1156,8 @@ itemBases["Druidic Circlet"] = {
 	armour = { EnergyShield = 68, },
 	req = { level = 45, int = 64, },
 }
-itemBases["Avian Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt2Cruel"] = {
+	name = "Avian Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1063,7 +1167,8 @@ itemBases["Avian Tiara"] = {
 	armour = { EnergyShield = 71, },
 	req = { level = 48, int = 69, },
 }
-itemBases["Desert Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt3Cruel"] = {
+	name = "Desert Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1073,7 +1178,8 @@ itemBases["Desert Circlet"] = {
 	armour = { EnergyShield = 75, },
 	req = { level = 51, int = 73, },
 }
-itemBases["Sandsworn Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4Cruel"] = {
+	name = "Sandsworn Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1083,7 +1189,8 @@ itemBases["Sandsworn Tiara"] = {
 	armour = { EnergyShield = 78, },
 	req = { level = 54, int = 77, },
 }
-itemBases["Jungle Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5Cruel"] = {
+	name = "Jungle Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1093,7 +1200,8 @@ itemBases["Jungle Tiara"] = {
 	armour = { EnergyShield = 84, },
 	req = { level = 59, int = 83, },
 }
-itemBases["Skycrown Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt2Endgame"] = {
+	name = "Skycrown Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1103,7 +1211,8 @@ itemBases["Skycrown Tiara"] = {
 	armour = { EnergyShield = 90, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Sorcerous Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4Endgame"] = {
+	name = "Sorcerous Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1113,7 +1222,8 @@ itemBases["Sorcerous Tiara"] = {
 	armour = { EnergyShield = 97, },
 	req = { level = 70, int = 99, },
 }
-itemBases["Kamasan Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5Endgame"] = {
+	name = "Kamasan Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1123,7 +1233,8 @@ itemBases["Kamasan Tiara"] = {
 	armour = { EnergyShield = 103, },
 	req = { level = 75, int = 107, },
 }
-itemBases["Ancestral Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt8Endgame"] = {
+	name = "Ancestral Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1133,7 +1244,8 @@ itemBases["Ancestral Tiara"] = {
 	armour = { EnergyShield = 109, },
 	req = { level = 80, int = 115, },
 }
-itemBases["Runeforged Twig Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt1Verisium"] = {
+	name = "Runeforged Twig Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1143,7 +1255,8 @@ itemBases["Runeforged Twig Circlet"] = {
 	armour = { EnergyShield = 19, Ward = 19, },
 	req = { },
 }
-itemBases["Runeforged Wicker Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt2Verisium"] = {
+	name = "Runeforged Wicker Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1153,7 +1266,8 @@ itemBases["Runeforged Wicker Tiara"] = {
 	armour = { EnergyShield = 29, Ward = 27, },
 	req = { level = 10, int = 17, },
 }
-itemBases["Runeforged Beaded Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt3Verisium"] = {
+	name = "Runeforged Beaded Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1163,7 +1277,8 @@ itemBases["Runeforged Beaded Circlet"] = {
 	armour = { EnergyShield = 35, Ward = 35, },
 	req = { level = 16, int = 25, },
 }
-itemBases["Runeforged Chain Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4Verisium"] = {
+	name = "Runeforged Chain Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1173,7 +1288,8 @@ itemBases["Runeforged Chain Tiara"] = {
 	armour = { EnergyShield = 47, Ward = 48, },
 	req = { level = 26, int = 38, },
 }
-itemBases["Runeforged Feathered Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5Verisium"] = {
+	name = "Runeforged Feathered Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1183,7 +1299,8 @@ itemBases["Runeforged Feathered Tiara"] = {
 	armour = { EnergyShield = 54, Ward = 49, },
 	req = { level = 33, int = 48, },
 }
-itemBases["Runeforged Gold Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt6Verisium"] = {
+	name = "Runeforged Gold Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1193,7 +1310,8 @@ itemBases["Runeforged Gold Circlet"] = {
 	armour = { EnergyShield = 62, Ward = 55, },
 	req = { level = 40, int = 58, },
 }
-itemBases["Runeforged Vermeil Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt7Verisium"] = {
+	name = "Runeforged Vermeil Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1203,7 +1321,8 @@ itemBases["Runeforged Vermeil Circlet"] = {
 	armour = { EnergyShield = 68, Ward = 56, },
 	req = { level = 45, int = 64, },
 }
-itemBases["Runeforged Jade Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt8Verisium"] = {
+	name = "Runeforged Jade Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1213,7 +1332,8 @@ itemBases["Runeforged Jade Tiara"] = {
 	armour = { EnergyShield = 73, Ward = 56, },
 	req = { level = 50, int = 71, },
 }
-itemBases["Runeforged Noble Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt9Verisium"] = {
+	name = "Runeforged Noble Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1223,7 +1343,8 @@ itemBases["Runeforged Noble Circlet"] = {
 	armour = { Ward = 233, },
 	req = { level = 52, int = 74, },
 }
-itemBases["Runeforged Twilight Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10Verisium"] = {
+	name = "Runeforged Twilight Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1233,7 +1354,8 @@ itemBases["Runeforged Twilight Tiara"] = {
 	armour = { Ward = 256, },
 	req = { level = 58, int = 82, },
 }
-itemBases["Runeforged Magus Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11Verisium"] = {
+	name = "Runeforged Magus Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1243,7 +1365,8 @@ itemBases["Runeforged Magus Tiara"] = {
 	armour = { Ward = 282, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Runeforged Sandsworn Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4CruelVerisium"] = {
+	name = "Runeforged Sandsworn Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1253,7 +1376,8 @@ itemBases["Runeforged Sandsworn Tiara"] = {
 	armour = { EnergyShield = 75, Ward = 48, },
 	req = { level = 54, int = 77, },
 }
-itemBases["Runeforged Jungle Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5CruelVerisium"] = {
+	name = "Runeforged Jungle Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1263,7 +1387,8 @@ itemBases["Runeforged Jungle Tiara"] = {
 	armour = { EnergyShield = 67, Ward = 104, },
 	req = { level = 59, int = 83, },
 }
-itemBases["Runeforged Skycrown Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt2EndgameVerisium"] = {
+	name = "Runeforged Skycrown Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1273,7 +1398,8 @@ itemBases["Runeforged Skycrown Tiara"] = {
 	armour = { EnergyShield = 85, Ward = 56, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Runeforged Sorcerous Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4EndgameVerisium"] = {
+	name = "Runeforged Sorcerous Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1283,7 +1409,8 @@ itemBases["Runeforged Sorcerous Tiara"] = {
 	armour = { EnergyShield = 70, Ward = 113, },
 	req = { level = 70, int = 99, },
 }
-itemBases["Runeforged Kamasan Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5EndgameVerisium"] = {
+	name = "Runeforged Kamasan Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1293,7 +1420,8 @@ itemBases["Runeforged Kamasan Tiara"] = {
 	armour = { EnergyShield = 97, Ward = 42, },
 	req = { level = 75, int = 107, },
 }
-itemBases["Runeforged Ancestral Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt8EndgameVerisium"] = {
+	name = "Runeforged Ancestral Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1303,7 +1431,8 @@ itemBases["Runeforged Ancestral Tiara"] = {
 	armour = { EnergyShield = 47, Ward = 240, },
 	req = { level = 80, int = 115, },
 }
-itemBases["Runemastered Twig Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt1VerisiumUnique1"] = {
+	name = "Runemastered Twig Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1314,7 +1443,8 @@ itemBases["Runemastered Twig Circlet"] = {
 	armour = { EnergyShield = 48, Ward = 36, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Wicker Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt2VerisiumUnique1"] = {
+	name = "Runemastered Wicker Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1325,7 +1455,8 @@ itemBases["Runemastered Wicker Tiara"] = {
 	armour = { EnergyShield = 45, Ward = 45, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Beaded Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt3VerisiumUnique1"] = {
+	name = "Runemastered Beaded Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1336,7 +1467,8 @@ itemBases["Runemastered Beaded Circlet"] = {
 	armour = { EnergyShield = 24, Ward = 72, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Chain Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4VerisiumUnique1"] = {
+	name = "Runemastered Chain Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1347,7 +1479,8 @@ itemBases["Runemastered Chain Tiara"] = {
 	armour = { EnergyShield = 62, },
 	req = { level = 40, int = 58, },
 }
-itemBases["Runemastered Feathered Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt5VerisiumUnique1"] = {
+	name = "Runemastered Feathered Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1358,7 +1491,8 @@ itemBases["Runemastered Feathered Tiara"] = {
 	armour = { EnergyShield = 32, Ward = 98, },
 	req = { level = 55, int = 78, },
 }
-itemBases["Runemastered Gold Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt6VerisiumUnique1"] = {
+	name = "Runemastered Gold Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1369,7 +1503,8 @@ itemBases["Runemastered Gold Circlet"] = {
 	armour = { EnergyShield = 16, Ward = 196, },
 	req = { level = 55, int = 78, },
 }
-itemBases["Runemastered Vermeil Circlet"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt7VerisiumUnique1"] = {
+	name = "Runemastered Vermeil Circlet",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1380,7 +1515,8 @@ itemBases["Runemastered Vermeil Circlet"] = {
 	armour = { EnergyShield = 67, Ward = 37, },
 	req = { level = 55, int = 78, },
 }
-itemBases["Runemastered Jade Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt8VerisiumUnique1"] = {
+	name = "Runemastered Jade Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1391,7 +1527,8 @@ itemBases["Runemastered Jade Tiara"] = {
 	armour = { EnergyShield = 45, Ward = 141, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Runemastered Twilight Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10VerisiumUnique1"] = {
+	name = "Runemastered Twilight Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1402,7 +1539,8 @@ itemBases["Runemastered Twilight Tiara"] = {
 	armour = { EnergyShield = 72, Ward = 56, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Runemastered Magus Tiara"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11VerisiumUnique1"] = {
+	name = "Runemastered Magus Tiara",
 	type = "Helmet",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1414,7 +1552,8 @@ itemBases["Runemastered Magus Tiara"] = {
 	req = { level = 65, int = 91, },
 }
 
-itemBases["Brimmed Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex1"] = {
+	name = "Brimmed Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1424,7 +1563,8 @@ itemBases["Brimmed Helm"] = {
 	armour = { Armour = 26, Evasion = 20, },
 	req = { level = 5, str = 7, dex = 7, },
 }
-itemBases["Guarded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex2"] = {
+	name = "Guarded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1434,7 +1574,8 @@ itemBases["Guarded Helm"] = {
 	armour = { Armour = 42, Evasion = 34, },
 	req = { level = 11, str = 11, dex = 11, },
 }
-itemBases["Visored Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex3"] = {
+	name = "Visored Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1444,7 +1585,8 @@ itemBases["Visored Helm"] = {
 	armour = { Armour = 54, Evasion = 46, },
 	req = { level = 16, str = 15, dex = 15, },
 }
-itemBases["Cowled Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4"] = {
+	name = "Cowled Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1454,7 +1596,8 @@ itemBases["Cowled Helm"] = {
 	armour = { Armour = 80, Evasion = 70, },
 	req = { level = 26, str = 22, dex = 22, },
 }
-itemBases["Shielded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5"] = {
+	name = "Shielded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1464,7 +1607,8 @@ itemBases["Shielded Helm"] = {
 	armour = { Armour = 97, Evasion = 87, },
 	req = { level = 33, str = 27, dex = 27, },
 }
-itemBases["Closed Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex6"] = {
+	name = "Closed Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1474,7 +1618,8 @@ itemBases["Closed Helm"] = {
 	armour = { Armour = 128, Evasion = 115, },
 	req = { level = 45, str = 36, dex = 36, },
 }
-itemBases["Decorated Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex7"] = {
+	name = "Decorated Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1484,7 +1629,8 @@ itemBases["Decorated Helm"] = {
 	armour = { Armour = 146, Evasion = 132, },
 	req = { level = 52, str = 41, dex = 41, },
 }
-itemBases["Gallant Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex8"] = {
+	name = "Gallant Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1494,7 +1640,8 @@ itemBases["Gallant Helm"] = {
 	armour = { Armour = 179, Evasion = 163, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Domed Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex1Cruel"] = {
+	name = "Domed Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1504,7 +1651,8 @@ itemBases["Domed Helm"] = {
 	armour = { Armour = 128, Evasion = 115, },
 	req = { level = 45, str = 36, dex = 36, },
 }
-itemBases["Engraved Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex2Cruel"] = {
+	name = "Engraved Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1514,7 +1662,8 @@ itemBases["Engraved Helm"] = {
 	armour = { Armour = 136, Evasion = 122, },
 	req = { level = 48, str = 38, dex = 38, },
 }
-itemBases["Soldier Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex3Cruel"] = {
+	name = "Soldier Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1524,7 +1673,8 @@ itemBases["Soldier Helm"] = {
 	armour = { Armour = 143, Evasion = 129, },
 	req = { level = 51, str = 40, dex = 40, },
 }
-itemBases["Cabalist Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4Cruel"] = {
+	name = "Cabalist Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1534,7 +1684,8 @@ itemBases["Cabalist Helm"] = {
 	armour = { Armour = 151, Evasion = 137, },
 	req = { level = 54, str = 42, dex = 42, },
 }
-itemBases["Cassis Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5Cruel"] = {
+	name = "Cassis Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1544,7 +1695,8 @@ itemBases["Cassis Helm"] = {
 	armour = { Armour = 163, Evasion = 149, },
 	req = { level = 59, str = 46, dex = 46, },
 }
-itemBases["Warded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex2Endgame"] = {
+	name = "Warded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1554,7 +1706,8 @@ itemBases["Warded Helm"] = {
 	armour = { Armour = 179, Evasion = 163, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Cryptic Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4Endgame"] = {
+	name = "Cryptic Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1564,7 +1717,8 @@ itemBases["Cryptic Helm"] = {
 	armour = { Armour = 188, Evasion = 171, },
 	req = { level = 70, str = 54, dex = 54, },
 }
-itemBases["Champion Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5Endgame"] = {
+	name = "Champion Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1574,7 +1728,8 @@ itemBases["Champion Helm"] = {
 	armour = { Armour = 197, Evasion = 179, },
 	req = { level = 75, str = 59, dex = 59, },
 }
-itemBases["Gladiatorial Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex6Endgame"] = {
+	name = "Gladiatorial Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1584,7 +1739,8 @@ itemBases["Gladiatorial Helm"] = {
 	armour = { Armour = 206, Evasion = 187, },
 	req = { level = 80, str = 63, dex = 63, },
 }
-itemBases["Runeforged Brimmed Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex1Verisium"] = {
+	name = "Runeforged Brimmed Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1594,7 +1750,8 @@ itemBases["Runeforged Brimmed Helm"] = {
 	armour = { Armour = 26, Evasion = 20, Ward = 26, },
 	req = { level = 5, str = 7, dex = 7, },
 }
-itemBases["Runeforged Guarded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex2Verisium"] = {
+	name = "Runeforged Guarded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1604,7 +1761,8 @@ itemBases["Runeforged Guarded Helm"] = {
 	armour = { Armour = 42, Evasion = 34, Ward = 32, },
 	req = { level = 11, str = 11, dex = 11, },
 }
-itemBases["Runeforged Visored Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex3Verisium"] = {
+	name = "Runeforged Visored Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1614,7 +1772,8 @@ itemBases["Runeforged Visored Helm"] = {
 	armour = { Armour = 54, Evasion = 46, Ward = 35, },
 	req = { level = 16, str = 15, dex = 15, },
 }
-itemBases["Runeforged Cowled Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4Verisium"] = {
+	name = "Runeforged Cowled Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1624,7 +1783,8 @@ itemBases["Runeforged Cowled Helm"] = {
 	armour = { Armour = 80, Evasion = 70, Ward = 41, },
 	req = { level = 26, str = 22, dex = 22, },
 }
-itemBases["Runeforged Shielded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5Verisium"] = {
+	name = "Runeforged Shielded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1634,7 +1794,8 @@ itemBases["Runeforged Shielded Helm"] = {
 	armour = { Armour = 97, Evasion = 87, Ward = 44, },
 	req = { level = 33, str = 27, dex = 27, },
 }
-itemBases["Runeforged Closed Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex6Verisium"] = {
+	name = "Runeforged Closed Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1644,7 +1805,8 @@ itemBases["Runeforged Closed Helm"] = {
 	armour = { Armour = 128, Evasion = 115, Ward = 52, },
 	req = { level = 45, str = 36, dex = 36, },
 }
-itemBases["Runeforged Decorated Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex7Verisium"] = {
+	name = "Runeforged Decorated Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1654,7 +1816,8 @@ itemBases["Runeforged Decorated Helm"] = {
 	armour = { Ward = 233, },
 	req = { level = 52, str = 41, dex = 41, },
 }
-itemBases["Runeforged Gallant Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex8Verisium"] = {
+	name = "Runeforged Gallant Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1664,7 +1827,8 @@ itemBases["Runeforged Gallant Helm"] = {
 	armour = { Ward = 282, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Runeforged Cabalist Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4CruelVerisium"] = {
+	name = "Runeforged Cabalist Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1674,7 +1838,8 @@ itemBases["Runeforged Cabalist Helm"] = {
 	armour = { Armour = 121, Evasion = 109, Ward = 96, },
 	req = { level = 54, str = 42, dex = 42, },
 }
-itemBases["Runeforged Gladiatorial Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5CruelVerisium"] = {
+	name = "Runeforged Gladiatorial Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1684,7 +1849,8 @@ itemBases["Runeforged Gladiatorial Helm"] = {
 	armour = { Armour = 150, Evasion = 137, Ward = 65, },
 	req = { level = 59, str = 46, dex = 46, },
 }
-itemBases["Runeforged Warded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex2EndgameVerisium"] = {
+	name = "Runeforged Warded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1694,7 +1860,8 @@ itemBases["Runeforged Warded Helm"] = {
 	armour = { Armour = 172, Evasion = 156, Ward = 48, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Runeforged Cryptic Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4EndgameVerisium"] = {
+	name = "Runeforged Cryptic Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1704,7 +1871,8 @@ itemBases["Runeforged Cryptic Helm"] = {
 	armour = { Armour = 154, Evasion = 140, Ward = 85, },
 	req = { level = 70, str = 54, dex = 54, },
 }
-itemBases["Runeforged Champion Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5EndgameVerisium"] = {
+	name = "Runeforged Champion Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1714,7 +1882,8 @@ itemBases["Runeforged Champion Helm"] = {
 	armour = { Armour = 186, Evasion = 169, Ward = 56, },
 	req = { level = 75, str = 59, dex = 59, },
 }
-itemBases["Runeforged Gladiatorial Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex6EndgameVerisium"] = {
+	name = "Runeforged Gladiatorial Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1724,7 +1893,8 @@ itemBases["Runeforged Gladiatorial Helm"] = {
 	armour = { Armour = 86, Evasion = 78, Ward = 254, },
 	req = { level = 80, str = 63, dex = 63, },
 }
-itemBases["Runemastered Brimmed Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex1VerisiumUnique1"] = {
+	name = "Runemastered Brimmed Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1735,7 +1905,8 @@ itemBases["Runemastered Brimmed Helm"] = {
 	armour = { Armour = 44, Evasion = 39, Ward = 109, },
 	req = { level = 38, str = 31, dex = 31, },
 }
-itemBases["Runemastered Guarded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex2VerisiumUnique1"] = {
+	name = "Runemastered Guarded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1746,7 +1917,8 @@ itemBases["Runemastered Guarded Helm"] = {
 	armour = { Armour = 275, Evasion = 247, Ward = 36, },
 	req = { level = 38, str = 31, dex = 31, },
 }
-itemBases["Runemastered Visored Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex3VerisiumUnique1"] = {
+	name = "Runemastered Visored Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1757,7 +1929,8 @@ itemBases["Runemastered Visored Helm"] = {
 	armour = { Armour = 77, Evasion = 69, Ward = 54, },
 	req = { level = 38, str = 31, dex = 31, },
 }
-itemBases["Runemastered Cowled Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4VerisiumUnique1"] = {
+	name = "Runemastered Cowled Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1768,7 +1941,8 @@ itemBases["Runemastered Cowled Helm"] = {
 	armour = { Armour = 104, Evasion = 93, Ward = 19, },
 	req = { level = 40, str = 32, dex = 32, },
 }
-itemBases["Runemastered Shielded Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex5VerisiumUnique1"] = {
+	name = "Runemastered Shielded Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1779,7 +1953,8 @@ itemBases["Runemastered Shielded Helm"] = {
 	armour = { Armour = 107, Evasion = 97, Ward = 122, },
 	req = { level = 55, str = 43, dex = 43, },
 }
-itemBases["Runemastered Decorated Helm"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex7VerisiumUnique1"] = {
+	name = "Runemastered Decorated Helm",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1790,7 +1965,8 @@ itemBases["Runemastered Decorated Helm"] = {
 	armour = { Armour = 161, Evasion = 146, Ward = 70, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Ancient Visor"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDexUnique1"] = {
+	name = "Ancient Visor",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1801,7 +1977,8 @@ itemBases["Ancient Visor"] = {
 	armour = { Armour = 179, Evasion = 163, },
 	req = { level = 65, str = 59, dex = 59, },
 }
-itemBases["Runemastered Ancient Visor"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDexVerisiumUnique1"] = {
+	name = "Runemastered Ancient Visor",
 	type = "Helmet",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1813,7 +1990,8 @@ itemBases["Runemastered Ancient Visor"] = {
 	req = { level = 65, str = 59, dex = 59, },
 }
 
-itemBases["Iron Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt1"] = {
+	name = "Iron Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1823,7 +2001,8 @@ itemBases["Iron Crown"] = {
 	armour = { Armour = 26, EnergyShield = 13, },
 	req = { level = 5, str = 7, int = 7, },
 }
-itemBases["Horned Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt2"] = {
+	name = "Horned Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1833,7 +2012,8 @@ itemBases["Horned Crown"] = {
 	armour = { Armour = 39, EnergyShield = 16, },
 	req = { level = 10, str = 10, int = 10, },
 }
-itemBases["Cultist Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt3"] = {
+	name = "Cultist Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1843,7 +2023,8 @@ itemBases["Cultist Crown"] = {
 	armour = { Armour = 54, EnergyShield = 19, },
 	req = { level = 16, str = 15, int = 15, },
 }
-itemBases["Martyr Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4"] = {
+	name = "Martyr Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1853,7 +2034,8 @@ itemBases["Martyr Crown"] = {
 	armour = { Armour = 85, EnergyShield = 27, },
 	req = { level = 28, str = 23, int = 23, },
 }
-itemBases["Heavy Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5"] = {
+	name = "Heavy Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1863,7 +2045,8 @@ itemBases["Heavy Crown"] = {
 	armour = { Armour = 97, EnergyShield = 30, },
 	req = { level = 33, str = 27, int = 27, },
 }
-itemBases["Spiritbone Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6"] = {
+	name = "Spiritbone Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1873,7 +2056,8 @@ itemBases["Spiritbone Crown"] = {
 	armour = { Armour = 128, EnergyShield = 37, },
 	req = { level = 45, str = 36, int = 36, },
 }
-itemBases["Lavish Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt7"] = {
+	name = "Lavish Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1883,7 +2067,8 @@ itemBases["Lavish Crown"] = {
 	armour = { Armour = 146, EnergyShield = 42, },
 	req = { level = 52, str = 41, int = 41, },
 }
-itemBases["Archon Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt8"] = {
+	name = "Archon Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1893,7 +2078,8 @@ itemBases["Archon Crown"] = {
 	armour = { Armour = 179, EnergyShield = 50, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Mailed Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt1Cruel"] = {
+	name = "Mailed Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1903,7 +2089,8 @@ itemBases["Mailed Crown"] = {
 	armour = { Armour = 128, EnergyShield = 37, },
 	req = { level = 45, str = 36, int = 36, },
 }
-itemBases["Forest Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt2Cruel"] = {
+	name = "Forest Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1913,7 +2100,8 @@ itemBases["Forest Crown"] = {
 	armour = { Armour = 136, EnergyShield = 39, },
 	req = { level = 48, str = 38, int = 38, },
 }
-itemBases["Zealot Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt3Cruel"] = {
+	name = "Zealot Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1923,7 +2111,8 @@ itemBases["Zealot Crown"] = {
 	armour = { Armour = 143, EnergyShield = 41, },
 	req = { level = 51, str = 40, int = 40, },
 }
-itemBases["Hallowed Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4Cruel"] = {
+	name = "Hallowed Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1933,7 +2122,8 @@ itemBases["Hallowed Crown"] = {
 	armour = { Armour = 151, EnergyShield = 43, },
 	req = { level = 54, str = 42, int = 42, },
 }
-itemBases["Inquisitor Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5Cruel"] = {
+	name = "Inquisitor Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1943,7 +2133,8 @@ itemBases["Inquisitor Crown"] = {
 	armour = { Armour = 163, EnergyShield = 46, },
 	req = { level = 59, str = 46, int = 46, },
 }
-itemBases["Druidic Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt2Endgame"] = {
+	name = "Druidic Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1953,7 +2144,8 @@ itemBases["Druidic Crown"] = {
 	armour = { Armour = 179, EnergyShield = 50, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Saintly Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4Endgame"] = {
+	name = "Saintly Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1963,7 +2155,8 @@ itemBases["Saintly Crown"] = {
 	armour = { Armour = 188, EnergyShield = 52, },
 	req = { level = 70, str = 54, int = 54, },
 }
-itemBases["Divine Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5Endgame"] = {
+	name = "Divine Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1973,7 +2166,8 @@ itemBases["Divine Crown"] = {
 	armour = { Armour = 197, EnergyShield = 55, },
 	req = { level = 75, str = 59, int = 59, },
 }
-itemBases["Cryptic Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6Endgame"] = {
+	name = "Cryptic Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1983,7 +2177,8 @@ itemBases["Cryptic Crown"] = {
 	armour = { Armour = 206, EnergyShield = 57, },
 	req = { level = 80, str = 63, int = 63, },
 }
-itemBases["Runeforged Iron Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt1Verisium"] = {
+	name = "Runeforged Iron Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1993,7 +2188,8 @@ itemBases["Runeforged Iron Crown"] = {
 	armour = { Armour = 26, EnergyShield = 13, Ward = 26, },
 	req = { level = 5, str = 7, int = 7, },
 }
-itemBases["Runeforged Horned Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt2Verisium"] = {
+	name = "Runeforged Horned Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2003,7 +2199,8 @@ itemBases["Runeforged Horned Crown"] = {
 	armour = { Armour = 39, EnergyShield = 16, Ward = 30, },
 	req = { level = 10, str = 10, int = 10, },
 }
-itemBases["Runeforged Cultist Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt3Verisium"] = {
+	name = "Runeforged Cultist Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2013,7 +2210,8 @@ itemBases["Runeforged Cultist Crown"] = {
 	armour = { Armour = 54, EnergyShield = 19, Ward = 35, },
 	req = { level = 16, str = 15, int = 15, },
 }
-itemBases["Runeforged Martyr Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4Verisium"] = {
+	name = "Runeforged Martyr Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2023,7 +2221,8 @@ itemBases["Runeforged Martyr Crown"] = {
 	armour = { Armour = 85, EnergyShield = 27, Ward = 43, },
 	req = { level = 28, str = 23, int = 23, },
 }
-itemBases["Runeforged Heavy Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5Verisium"] = {
+	name = "Runeforged Heavy Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2033,7 +2232,8 @@ itemBases["Runeforged Heavy Crown"] = {
 	armour = { Armour = 97, EnergyShield = 30, Ward = 44, },
 	req = { level = 33, str = 27, int = 27, },
 }
-itemBases["Runeforged Spiritbone Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6Verisium"] = {
+	name = "Runeforged Spiritbone Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2043,7 +2243,8 @@ itemBases["Runeforged Spiritbone Crown"] = {
 	armour = { Armour = 128, EnergyShield = 37, Ward = 52, },
 	req = { level = 45, str = 36, int = 36, },
 }
-itemBases["Runeforged Lavish Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt7Verisium"] = {
+	name = "Runeforged Lavish Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2053,7 +2254,8 @@ itemBases["Runeforged Lavish Crown"] = {
 	armour = { Ward = 233, },
 	req = { level = 52, str = 41, int = 41, },
 }
-itemBases["Runeforged Archon Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt8Verisium"] = {
+	name = "Runeforged Archon Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2063,7 +2265,8 @@ itemBases["Runeforged Archon Crown"] = {
 	armour = { Ward = 282, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Runeforged Hallowed Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4CruelVerisium"] = {
+	name = "Runeforged Hallowed Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2073,7 +2276,8 @@ itemBases["Runeforged Hallowed Crown"] = {
 	armour = { Armour = 127, EnergyShield = 36, Ward = 84, },
 	req = { level = 54, str = 42, int = 42, },
 }
-itemBases["Runeforged Inquisitor Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5CruelVerisium"] = {
+	name = "Runeforged Inquisitor Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2083,7 +2287,8 @@ itemBases["Runeforged Inquisitor Crown"] = {
 	armour = { Armour = 157, EnergyShield = 44, Ward = 52, },
 	req = { level = 59, str = 46, int = 46, },
 }
-itemBases["Runeforged Druidic Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt2EndgameVerisium"] = {
+	name = "Runeforged Druidic Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2093,7 +2298,8 @@ itemBases["Runeforged Druidic Crown"] = {
 	armour = { Armour = 168, EnergyShield = 47, Ward = 56, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Runeforged Saintly Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4EndgameVerisium"] = {
+	name = "Runeforged Saintly Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2103,7 +2309,8 @@ itemBases["Runeforged Saintly Crown"] = {
 	armour = { Armour = 139, EnergyShield = 39, Ward = 113, },
 	req = { level = 70, str = 54, int = 54, },
 }
-itemBases["Runeforged Divine Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5EndgameVerisium"] = {
+	name = "Runeforged Divine Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2113,7 +2320,8 @@ itemBases["Runeforged Divine Crown"] = {
 	armour = { Armour = 186, EnergyShield = 52, Ward = 56, },
 	req = { level = 75, str = 59, int = 59, },
 }
-itemBases["Runeforged Cryptic Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6EndgameVerisium"] = {
+	name = "Runeforged Cryptic Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2123,7 +2331,8 @@ itemBases["Runeforged Cryptic Crown"] = {
 	armour = { Armour = 86, EnergyShield = 24, Ward = 254, },
 	req = { level = 80, str = 63, int = 63, },
 }
-itemBases["Runemastered Iron Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt1VerisiumUnique1"] = {
+	name = "Runemastered Iron Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2134,7 +2343,8 @@ itemBases["Runemastered Iron Crown"] = {
 	armour = { Armour = 72, EnergyShield = 21, Ward = 72, },
 	req = { level = 38, str = 31, int = 31, },
 }
-itemBases["Runemastered Horned Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt2VerisiumUnique1"] = {
+	name = "Runemastered Horned Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2145,7 +2355,8 @@ itemBases["Runemastered Horned Crown"] = {
 	armour = { Armour = 83, EnergyShield = 25, Ward = 54, },
 	req = { level = 38, str = 31, int = 31, },
 }
-itemBases["Runemastered Cultist Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt3VerisiumUnique1"] = {
+	name = "Runemastered Cultist Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2156,7 +2367,8 @@ itemBases["Runemastered Cultist Crown"] = {
 	armour = { Armour = 165, EnergyShield = 50, Ward = 49, },
 	req = { level = 38, str = 31, int = 31, },
 }
-itemBases["Runemastered Martyr Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4VerisiumUnique1"] = {
+	name = "Runemastered Martyr Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2167,7 +2379,8 @@ itemBases["Runemastered Martyr Crown"] = {
 	armour = { Armour = 66, EnergyShield = 20, Ward = 81, },
 	req = { level = 40, str = 32, int = 32, },
 }
-itemBases["Runemastered Heavy Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt5VerisiumUnique1"] = {
+	name = "Runemastered Heavy Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2178,7 +2391,8 @@ itemBases["Runemastered Heavy Crown"] = {
 	armour = { Armour = 77, EnergyShield = 22, Ward = 122, },
 	req = { level = 55, str = 43, int = 43, },
 }
-itemBases["Runemastered Spiritbone Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6VerisiumUnique1"] = {
+	name = "Runemastered Spiritbone Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2190,7 +2404,8 @@ itemBases["Runemastered Spiritbone Crown"] = {
 	armour = { Armour = 116, EnergyShield = 32, Ward = 113, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Runemastered Spiritbone Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6VerisiumUnique2"] = {
+	name = "Runemastered Spiritbone Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2202,7 +2417,8 @@ itemBases["Runemastered Spiritbone Crown"] = {
 	armour = { Armour = 116, EnergyShield = 32, Ward = 113, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Runemastered Spiritbone Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt6VerisiumUnique3"] = {
+	name = "Runemastered Spiritbone Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2214,7 +2430,8 @@ itemBases["Runemastered Spiritbone Crown"] = {
 	armour = { Armour = 116, EnergyShield = 32, Ward = 113, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Tenebrous Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrIntUnique1"] = {
+	name = "Tenebrous Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2225,7 +2442,8 @@ itemBases["Tenebrous Crown"] = {
 	armour = { Armour = 179, EnergyShield = 50, },
 	req = { level = 65, str = 59, int = 59, },
 }
-itemBases["Runemastered Tenebrous Crown"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrIntVerisiumUnique1"] = {
+	name = "Runemastered Tenebrous Crown",
 	type = "Helmet",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2237,7 +2455,8 @@ itemBases["Runemastered Tenebrous Crown"] = {
 	req = { level = 65, str = 59, int = 59, },
 }
 
-itemBases["Hewn Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt1"] = {
+	name = "Hewn Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2247,7 +2466,8 @@ itemBases["Hewn Mask"] = {
 	armour = { Evasion = 20, EnergyShield = 13, },
 	req = { level = 5, dex = 7, int = 7, },
 }
-itemBases["Face Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt2"] = {
+	name = "Face Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2257,7 +2477,8 @@ itemBases["Face Mask"] = {
 	armour = { Evasion = 32, EnergyShield = 16, },
 	req = { level = 10, dex = 10, int = 10, },
 }
-itemBases["Hooded Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt3"] = {
+	name = "Hooded Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2267,7 +2488,8 @@ itemBases["Hooded Mask"] = {
 	armour = { Evasion = 46, EnergyShield = 19, },
 	req = { level = 16, dex = 15, int = 15, },
 }
-itemBases["Veiled Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4"] = {
+	name = "Veiled Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2277,7 +2499,8 @@ itemBases["Veiled Mask"] = {
 	armour = { Evasion = 75, EnergyShield = 27, },
 	req = { level = 28, dex = 23, int = 23, },
 }
-itemBases["Tribal Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5"] = {
+	name = "Tribal Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2287,7 +2510,8 @@ itemBases["Tribal Mask"] = {
 	armour = { Evasion = 87, EnergyShield = 30, },
 	req = { level = 33, dex = 27, int = 27, },
 }
-itemBases["Solid Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt6"] = {
+	name = "Solid Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2297,7 +2521,8 @@ itemBases["Solid Mask"] = {
 	armour = { Evasion = 115, EnergyShield = 37, },
 	req = { level = 45, dex = 36, int = 36, },
 }
-itemBases["Shaded Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt7"] = {
+	name = "Shaded Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2307,7 +2532,8 @@ itemBases["Shaded Mask"] = {
 	armour = { Evasion = 132, EnergyShield = 42, },
 	req = { level = 52, dex = 41, int = 41, },
 }
-itemBases["Death Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8"] = {
+	name = "Death Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2317,7 +2543,8 @@ itemBases["Death Mask"] = {
 	armour = { Evasion = 163, EnergyShield = 50, },
 	req = { level = 65, dex = 50, int = 50, },
 }
-itemBases["Oak Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt1Cruel"] = {
+	name = "Oak Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2327,7 +2554,8 @@ itemBases["Oak Mask"] = {
 	armour = { Evasion = 115, EnergyShield = 37, },
 	req = { level = 45, dex = 36, int = 36, },
 }
-itemBases["Bandit Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt2Cruel"] = {
+	name = "Bandit Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2337,7 +2565,8 @@ itemBases["Bandit Mask"] = {
 	armour = { Evasion = 122, EnergyShield = 39, },
 	req = { level = 48, dex = 38, int = 38, },
 }
-itemBases["Skulking Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt3Cruel"] = {
+	name = "Skulking Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2347,7 +2576,8 @@ itemBases["Skulking Mask"] = {
 	armour = { Evasion = 129, EnergyShield = 41, },
 	req = { level = 51, dex = 40, int = 40, },
 }
-itemBases["Pariah Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4Cruel"] = {
+	name = "Pariah Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2357,7 +2587,8 @@ itemBases["Pariah Mask"] = {
 	armour = { Evasion = 137, EnergyShield = 43, },
 	req = { level = 54, dex = 42, int = 42, },
 }
-itemBases["Avian Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5Cruel"] = {
+	name = "Avian Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2367,7 +2598,8 @@ itemBases["Avian Mask"] = {
 	armour = { Evasion = 149, EnergyShield = 46, },
 	req = { level = 59, dex = 46, int = 46, },
 }
-itemBases["Brigand Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt2Endgame"] = {
+	name = "Brigand Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2377,7 +2609,8 @@ itemBases["Brigand Mask"] = {
 	armour = { Evasion = 163, EnergyShield = 50, },
 	req = { level = 65, dex = 50, int = 50, },
 }
-itemBases["Faridun Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4Endgame"] = {
+	name = "Faridun Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2387,7 +2620,8 @@ itemBases["Faridun Mask"] = {
 	armour = { Evasion = 171, EnergyShield = 52, },
 	req = { level = 70, dex = 54, int = 54, },
 }
-itemBases["Soaring Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5Endgame"] = {
+	name = "Soaring Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2397,7 +2631,8 @@ itemBases["Soaring Mask"] = {
 	armour = { Evasion = 179, EnergyShield = 55, },
 	req = { level = 75, dex = 59, int = 59, },
 }
-itemBases["Grinning Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt6Endgame"] = {
+	name = "Grinning Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2407,7 +2642,8 @@ itemBases["Grinning Mask"] = {
 	armour = { Evasion = 187, EnergyShield = 57, },
 	req = { level = 80, dex = 63, int = 63, },
 }
-itemBases["Runeforged Hewn Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt1Verisium"] = {
+	name = "Runeforged Hewn Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2417,7 +2653,8 @@ itemBases["Runeforged Hewn Mask"] = {
 	armour = { Evasion = 20, EnergyShield = 13, Ward = 26, },
 	req = { level = 5, dex = 7, int = 7, },
 }
-itemBases["Runeforged Face Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt2Verisium"] = {
+	name = "Runeforged Face Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2427,7 +2664,8 @@ itemBases["Runeforged Face Mask"] = {
 	armour = { Evasion = 32, EnergyShield = 16, Ward = 30, },
 	req = { level = 10, dex = 10, int = 10, },
 }
-itemBases["Runeforged Hooded Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt3Verisium"] = {
+	name = "Runeforged Hooded Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2437,7 +2675,8 @@ itemBases["Runeforged Hooded Mask"] = {
 	armour = { Evasion = 46, EnergyShield = 19, Ward = 35, },
 	req = { level = 16, dex = 15, int = 15, },
 }
-itemBases["Runeforged Veiled Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4Verisium"] = {
+	name = "Runeforged Veiled Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2447,7 +2686,8 @@ itemBases["Runeforged Veiled Mask"] = {
 	armour = { Evasion = 75, EnergyShield = 27, Ward = 43, },
 	req = { level = 28, dex = 23, int = 23, },
 }
-itemBases["Runeforged Tribal Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5Verisium"] = {
+	name = "Runeforged Tribal Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2457,7 +2697,8 @@ itemBases["Runeforged Tribal Mask"] = {
 	armour = { Evasion = 87, EnergyShield = 30, Ward = 44, },
 	req = { level = 33, dex = 27, int = 27, },
 }
-itemBases["Runeforged Solid Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt6Verisium"] = {
+	name = "Runeforged Solid Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2467,7 +2708,8 @@ itemBases["Runeforged Solid Mask"] = {
 	armour = { Evasion = 115, EnergyShield = 37, Ward = 52, },
 	req = { level = 45, dex = 36, int = 36, },
 }
-itemBases["Runeforged Shaded Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt7Verisium"] = {
+	name = "Runeforged Shaded Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2477,7 +2719,8 @@ itemBases["Runeforged Shaded Mask"] = {
 	armour = { Ward = 233, },
 	req = { level = 52, dex = 41, int = 41, },
 }
-itemBases["Runeforged Death Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8Verisium"] = {
+	name = "Runeforged Death Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2487,7 +2730,8 @@ itemBases["Runeforged Death Mask"] = {
 	armour = { Ward = 282, },
 	req = { level = 65, dex = 50, int = 50, },
 }
-itemBases["Runeforged Pariah Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4CruelVerisium"] = {
+	name = "Runeforged Pariah Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2497,7 +2741,8 @@ itemBases["Runeforged Pariah Mask"] = {
 	armour = { Evasion = 126, EnergyShield = 39, Ward = 60, },
 	req = { level = 54, dex = 42, int = 42, },
 }
-itemBases["Runeforged Avian Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5CruelVerisium"] = {
+	name = "Runeforged Avian Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2507,7 +2752,8 @@ itemBases["Runeforged Avian Mask"] = {
 	armour = { Evasion = 125, EnergyShield = 39, Ward = 91, },
 	req = { level = 59, dex = 46, int = 46, },
 }
-itemBases["Runeforged Brigand Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt2EndgameVerisium"] = {
+	name = "Runeforged Brigand Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2517,7 +2763,8 @@ itemBases["Runeforged Brigand Mask"] = {
 	armour = { Evasion = 160, EnergyShield = 49, Ward = 42, },
 	req = { level = 65, dex = 50, int = 50, },
 }
-itemBases["Runeforged Faridun Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4EndgameVerisium"] = {
+	name = "Runeforged Faridun Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2527,7 +2774,8 @@ itemBases["Runeforged Faridun Mask"] = {
 	armour = { Evasion = 133, EnergyShield = 41, Ward = 99, },
 	req = { level = 70, dex = 54, int = 54, },
 }
-itemBases["Runeforged Soaring Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5EndgameVerisium"] = {
+	name = "Runeforged Soaring Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2537,7 +2785,8 @@ itemBases["Runeforged Soaring Mask"] = {
 	armour = { Evasion = 169, EnergyShield = 52, Ward = 56, },
 	req = { level = 75, dex = 59, int = 59, },
 }
-itemBases["Runeforged Grinning Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt6EndgameVerisium"] = {
+	name = "Runeforged Grinning Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2547,7 +2796,8 @@ itemBases["Runeforged Grinning Mask"] = {
 	armour = { Evasion = 78, EnergyShield = 24, Ward = 254, },
 	req = { level = 80, dex = 63, int = 63, },
 }
-itemBases["Runemastered Hewn Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Hewn Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2558,7 +2808,8 @@ itemBases["Runemastered Hewn Mask"] = {
 	armour = { Evasion = 30, EnergyShield = 10, Ward = 54, },
 	req = { level = 38, dex = 31, int = 31, },
 }
-itemBases["Runemastered Face Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt2VerisiumUnique1"] = {
+	name = "Runemastered Face Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2569,7 +2820,8 @@ itemBases["Runemastered Face Mask"] = {
 	armour = { Evasion = 118, EnergyShield = 40, Ward = 18, },
 	req = { level = 38, dex = 31, int = 31, },
 }
-itemBases["Runemastered Hooded Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt3VerisiumUnique1"] = {
+	name = "Runemastered Hooded Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2580,7 +2832,8 @@ itemBases["Runemastered Hooded Mask"] = {
 	armour = { Evasion = 69, EnergyShield = 23, Ward = 54, },
 	req = { level = 38, dex = 31, int = 31, },
 }
-itemBases["Runemastered Veiled Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4VerisiumUnique1"] = {
+	name = "Runemastered Veiled Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2591,7 +2844,8 @@ itemBases["Runemastered Veiled Mask"] = {
 	armour = { Evasion = 78, EnergyShield = 26, Ward = 57, },
 	req = { level = 40, dex = 32, int = 32, },
 }
-itemBases["Runemastered Tribal Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt5VerisiumUnique1"] = {
+	name = "Runemastered Tribal Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2602,7 +2856,8 @@ itemBases["Runemastered Tribal Mask"] = {
 	armour = { Evasion = 105, EnergyShield = 33, Ward = 47, },
 	req = { level = 52, dex = 41, int = 41, },
 }
-itemBases["Runemastered Solid Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt6VerisiumUnique1"] = {
+	name = "Runemastered Solid Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2613,7 +2868,8 @@ itemBases["Runemastered Solid Mask"] = {
 	armour = { Evasion = 125, EnergyShield = 39, Ward = 37, },
 	req = { level = 55, dex = 43, int = 43, },
 }
-itemBases["Runemastered Death Mask"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8VerisiumUnique1"] = {
+	name = "Runemastered Death Mask",
 	type = "Helmet",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2625,7 +2881,8 @@ itemBases["Runemastered Death Mask"] = {
 	req = { level = 65, dex = 50, int = 50, },
 }
 
-itemBases["Grand Visage"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDexInt1"] = {
+	name = "Grand Visage",
 	type = "Helmet",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -2635,7 +2892,8 @@ itemBases["Grand Visage"] = {
 	armour = { Armour = 119, Evasion = 109, EnergyShield = 33, },
 	req = { level = 65, str = 36, dex = 36, int = 36, },
 }
-itemBases["Runeforged Grand Visage"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDexInt1Verisium"] = {
+	name = "Runeforged Grand Visage",
 	type = "Helmet",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -2645,7 +2903,8 @@ itemBases["Runeforged Grand Visage"] = {
 	armour = { Armour = 113, Evasion = 103, EnergyShield = 31, Ward = 56, },
 	req = { level = 65, str = 36, dex = 36, int = 36, },
 }
-itemBases["Runemastered Grand Visage"] = {
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Grand Visage",
 	type = "Helmet",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -2657,7 +2916,8 @@ itemBases["Runemastered Grand Visage"] = {
 	req = { level = 65, str = 36, dex = 36, int = 36, },
 }
 
-itemBases["Golden Wreath"] = {
+itemBases["Metadata/Items/Armours/Helmets/HelmetWreath1"] = {
+	name = "Golden Wreath",
 	type = "Helmet",
 	quality = 20,
 	socketLimit = 3,
@@ -2667,7 +2927,8 @@ itemBases["Golden Wreath"] = {
 	armour = { },
 	req = { level = 12, },
 }
-itemBases["Golden Visage"] = {
+itemBases["Metadata/Items/Armours/Helmets/HelmetDemigods1"] = {
+	name = "Golden Visage",
 	type = "Helmet",
 	quality = 20,
 	socketLimit = 3,

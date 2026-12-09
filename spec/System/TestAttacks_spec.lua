@@ -534,6 +534,46 @@ describe("TestAttacks", function()
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end)
 
+	it("scales Drillneck per-pierce damage and crit chance with times pierced", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Shortbow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Unique
+			Drillneck
+			Penetrating Quiver
+			Implicits: 0
+			100% chance to Pierce an Enemy
+			Projectiles Pierce an additional Target
+			Projectiles deal 50% increased Damage with Hits for each time they have Pierced
+			Projectiles have 50% increased Critical Hit chance for each time they have Pierced
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 1/0  1")
+		build.mainSocketGroup = 1
+
+		local function incAtPierceCount(count)
+			build.configTab.input.skillPierceCount = count
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals(count, build.calcsTab.mainOutput.PiercedCount)
+			return mainSkill.skillModList:Sum("INC", mainSkill.skillCfg, "Damage"), mainSkill.skillModList:Sum("INC", mainSkill.skillCfg, "CritChance")
+		end
+
+		local baseDamage, baseCrit = incAtPierceCount(0)
+		local damage1, crit1 = incAtPierceCount(1)
+		local damage2, crit2 = incAtPierceCount(2)
+
+		-- Each pierce adds the full 50% to both stats
+		assert.are.equals(baseDamage + 50, damage1)
+		assert.are.equals(baseDamage + 100, damage2)
+		assert.are.equals(baseCrit + 50, crit1)
+		assert.are.equals(baseCrit + 100, crit2)
+	end)
+
 	--[[
 		NOTE: the following section contains tests for "combined hits", which PoE2 doesn't have as of 2026-06-02,
 		which means the tests were written for a temporary test skill that will not be committed.

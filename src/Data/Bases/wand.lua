@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Withered Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand1"] = {
+	name = "Withered Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -11,7 +12,8 @@ itemBases["Withered Wand"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Bone Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand2"] = {
+	name = "Bone Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -20,7 +22,8 @@ itemBases["Bone Wand"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Attuned Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand3"] = {
+	name = "Attuned Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -29,7 +32,8 @@ itemBases["Attuned Wand"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Siphoning Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand4"] = {
+	name = "Siphoning Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -38,7 +42,8 @@ itemBases["Siphoning Wand"] = {
 	implicitModTypes = { },
 	req = { level = 11, int = 23, },
 }
-itemBases["Volatile Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand5"] = {
+	name = "Volatile Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -47,7 +52,8 @@ itemBases["Volatile Wand"] = {
 	implicitModTypes = { },
 	req = { level = 16, int = 31, },
 }
-itemBases["Galvanic Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand6"] = {
+	name = "Galvanic Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -56,7 +62,8 @@ itemBases["Galvanic Wand"] = {
 	implicitModTypes = { },
 	req = { level = 25, int = 46, },
 }
-itemBases["Acrid Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand7"] = {
+	name = "Acrid Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -65,7 +72,8 @@ itemBases["Acrid Wand"] = {
 	implicitModTypes = { },
 	req = { level = 33, int = 60, },
 }
-itemBases["Offering Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand8"] = {
+	name = "Offering Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -74,7 +82,8 @@ itemBases["Offering Wand"] = {
 	implicitModTypes = { },
 	req = { level = 38, int = 68, },
 }
-itemBases["Frigid Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9"] = {
+	name = "Frigid Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -83,7 +92,8 @@ itemBases["Frigid Wand"] = {
 	implicitModTypes = { },
 	req = { level = 45, int = 80, },
 }
-itemBases["Torture Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand10"] = {
+	name = "Torture Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -92,7 +102,8 @@ itemBases["Torture Wand"] = {
 	implicitModTypes = { },
 	req = { level = 49, int = 87, },
 }
-itemBases["Critical Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand11"] = {
+	name = "Critical Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -101,7 +112,8 @@ itemBases["Critical Wand"] = {
 	implicitModTypes = { },
 	req = { level = 52, int = 92, },
 }
-itemBases["Primordial Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand12"] = {
+	name = "Primordial Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -110,7 +122,8 @@ itemBases["Primordial Wand"] = {
 	implicitModTypes = { },
 	req = { level = 56, int = 99, },
 }
-itemBases["Dueling Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand13"] = {
+	name = "Dueling Wand",
 	type = "Wand",
 	quality = 20,
 	socketLimit = 3,
@@ -119,7 +132,8 @@ itemBases["Dueling Wand"] = {
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
 }
-itemBases["Twisted Wand"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandUnique1"] = {
+	name = "Twisted Wand",
 	type = "Wand",
 	quality = 20,
 	hidden = true,
@@ -129,7 +143,8 @@ itemBases["Twisted Wand"] = {
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
 }
-itemBases["Runic Fork"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandUnique2"] = {
+	name = "Runic Fork",
 	type = "Wand",
 	quality = 20,
 	hidden = true,
@@ -138,7 +153,8 @@ itemBases["Runic Fork"] = {
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
 }
-itemBases["Runemastered Runic Fork"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandUnique2VerisiumUnique1"] = {
+	name = "Runemastered Runic Fork",
 	type = "Wand",
 	quality = 20,
 	hidden = true,
@@ -148,7 +164,8 @@ itemBases["Runemastered Runic Fork"] = {
 	implicitModTypes = { { "caster" }, },
 	req = { level = 65, int = 114, },
 }
-itemBases["Runemastered Runic Fork"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandUnique2VerisiumUnique2"] = {
+	name = "Runemastered Runic Fork",
 	type = "Wand",
 	quality = 20,
 	hidden = true,
@@ -158,7 +175,8 @@ itemBases["Runemastered Runic Fork"] = {
 	implicitModTypes = { { "resource", "mana" }, },
 	req = { level = 65, int = 114, },
 }
-itemBases["Runemastered Runic Fork"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandUnique2VerisiumUnique3"] = {
+	name = "Runemastered Runic Fork",
 	type = "Wand",
 	quality = 20,
 	hidden = true,

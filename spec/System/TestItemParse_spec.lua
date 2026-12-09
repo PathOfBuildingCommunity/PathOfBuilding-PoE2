@@ -27,6 +27,21 @@ describe("TestItemParse", function()
 		assert.are.equals(5, item.grantedSkills[1].level)
 	end)
 
+	it("parses per-pierce projectile mods worded with 'they have Pierced'", function()
+		local lines = {
+			{ "Projectiles deal 50% increased Damage with Hits for each time they have Pierced", "Damage" },
+			{ "Projectiles have 50% increased Critical Hit chance for each time they have Pierced", "CritChance" },
+		}
+		for _, entry in ipairs(lines) do
+			local mods, extra = modLib.parseMod(entry[1])
+			assert.is_nil(extra)
+			assert.are.equals(1, #mods)
+			assert.are.equals(entry[2], mods[1].name)
+			assert.are.equals(50, mods[1].value)
+			assert.are.same({ type = "PerStat", stat = "PiercedCount" }, mods[1][1])
+		end
+	end)
+
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
 	--	assert.are.equals(25, item.armourData.Armour)
@@ -235,7 +250,7 @@ describe("TestItemParse", function()
 		assert.are.equals(0, #item.grantedSkills)
 		assert.are.equals("Adds 39 to 62 Fire Damage", item.explicitModLines[1].line)
 
-		assert.are.equals("Grants Skill: Level (1-20) Volatile Dead", data.itemBases["Volatile Wand"].implicit)
+		assert.are.equals("Grants Skill: Level (1-20) Volatile Dead", data.getItemBase("Volatile Wand").implicit)
 
 		item = new("Item"):Item([[
 			Item Class: Wands
@@ -264,7 +279,7 @@ describe("TestItemParse", function()
 	end)
 
 	it("Crafted base granted skill ranges stay implicit", function()
-		local base = data.itemBases["Volatile Wand"]
+		local base = data.getItemBase("Volatile Wand")
 		local item = new("Item"):Item()
 		item.name = "Volatile Wand"
 		item.base = base
@@ -488,6 +503,95 @@ describe("TestItemParse", function()
 		item:UpdateRunes()
 		item:BuildAndParseRaw()
 		assert.are.equals(55, item.requirements.level)
+		assert.is_true(item.runicItem)
+		assert.is_true(new("Item"):Item("Rarity: Rare\nTest\nRunefather's Grasping Mail").runicItem)
+	end)
+
+	it("resolves same-named bases from implicits and requirements", function()
+		local ring = new("Item"):Item([[
+			Item Class: Rings
+			Rarity: Rare
+			Doom Loop
+			Two-Stone Ring
+			--------
+			Item Level: 60
+			--------
+			+14% to Cold and Lightning Resistances (implicit)
+			--------
+			+10 to maximum Life
+			--------
+			Sanctified
+		]])
+		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
+		assert.is_false(ring.corruptible)
+
+		local sceptre = new("Item"):Item([[
+			Item Class: Sceptres
+			Rarity: Normal
+			Shrine Sceptre
+			--------
+			Requires: Level 26, 17 Str, 38 Int
+			--------
+			Item Level: 60
+			--------
+			Grants Skill: Level 10 Purity of Ice
+		]])
+		assert.are.equals("Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6b", sceptre.base.id)
+		-- Older builds saved these bases with a suffix
+		local oldSceptre = new("Item"):Item([[
+			Rarity: Rare
+			Foo Bar
+			Shrine Sceptre (Purity of Cold)
+			Implicits: 1
+			Grants Skill: Level 10 Purity of Ice
+		]])
+		assert.are.equals(sceptre.base, oldSceptre.base)
+
+		-- A level raised by mods leaves only the attributes to tell these apart
+		for _, id in ipairs({ "FourBodyDexInt1Cruel", "FourBodyDexInt8" }) do
+			local base = data.itemBases["Metadata/Items/Armours/BodyArmours/" .. id]
+			local garb = new("Item"):Item(([[
+				Item Class: Body Armours
+				Rarity: Rare
+				Grim Shell
+				Ascetic Garb
+				--------
+				Requires: Level 60 (unmet), %d (unmet) Dex, %d (augmented) Int
+				--------
+				Item Level: 60
+				--------
+				+80 to maximum Life
+			]]):format(base.req.dex, base.req.int))
+			assert.are.equals(base, garb.base)
+			garb:BuildAndParseRaw()
+			assert.matches("Base Type Id: " .. base.id, garb.raw, 1, true)
+			assert.are.equals(base, new("Item"):Item(garb.raw).base)
+		end
+
+		-- These differ only in weapon stats, which include local mods when pasted
+		for _, base in ipairs(data.itemBasesByName["Runeforged Kalguuran Forgehammer"]) do
+			local hammer = new("Item")
+			hammer:ParseRaw("Rarity: Rare\nGrim Smasher\nRuneforged Kalguuran Forgehammer\n" .. table.concat(base.implicitLines, "\n") .. "\n15% increased Attack Speed\n80% increased Physical Damage", nil, nil, base.id)
+			local weaponData = hammer.weaponData[1]
+			local pasted = new("Item"):Item(([[
+				Item Class: One Hand Maces
+				Rarity: Rare
+				Grim Smasher
+				Runeforged Kalguuran Forgehammer
+				--------
+				Physical Damage: %d-%d (augmented)
+				Critical Hit Chance: %.2f%%
+				Attacks per Second: %.2f (augmented)
+				--------
+				Item Level: 80
+				--------
+				%s
+				--------
+				15%% increased Attack Speed
+				80%% increased Physical Damage
+			]]):format(weaponData.PhysicalMin, weaponData.PhysicalMax, weaponData.CritChance, weaponData.AttackRate, #base.implicitLines > 0 and table.concat(base.implicitLines, " (implicit)\n") .. " (implicit)" or ""))
+			assert.are.equals(base, pasted.base)
+		end
 	end)
 
 	it("inherits implicits from variant base types", function()
@@ -1580,7 +1684,7 @@ describe("TestAdvancedItemParse #item", function()
 		end)
 
 		it("does not scale unscalable base implicits", function()
-			local base = data.itemBases["Fists of Stone"]
+			local base = data.getItemBase("Fists of Stone")
 			local item = new("Item"):Item("Rarity: Rare\nTest Subject\nFists of Stone\nCrafted: true\nImplicits: 2\n" .. base.implicit .. "\n100% increased Implicit Modifier magnitudes")
 			for _, modLine in ipairs(item.implicitModLines) do
 				assert.is_true(modLine.unscalable)

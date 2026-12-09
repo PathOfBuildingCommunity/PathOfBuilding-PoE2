@@ -3,35 +3,40 @@
 			return function(itemBases)
 
 
-itemBases["Clay Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap1"] = {
+	name = "Clay Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Clamping Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap2"] = {
+	name = "Clamping Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Shrapnel Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3"] = {
+	name = "Shrapnel Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Urn Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap4"] = {
+	name = "Urn Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Incense Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5"] = {
+	name = "Incense Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
@@ -39,56 +44,64 @@ itemBases["Incense Trap"] = {
 	implicitModTypes = { {  }, },
 	req = { },
 }
-itemBases["Bladed Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap6"] = {
+	name = "Bladed Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Dart Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap7"] = {
+	name = "Dart Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Spike Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap8"] = {
+	name = "Spike Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Coiled Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9"] = {
+	name = "Coiled Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Lead Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10"] = {
+	name = "Lead Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Medallion Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap11"] = {
+	name = "Medallion Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Intricate Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12"] = {
+	name = "Intricate Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Refined Trap"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13"] = {
+	name = "Refined Trap",
 	type = "TrapTool",
 	quality = 20,
 	tags = { default = true, trap = true, twohand = true, },

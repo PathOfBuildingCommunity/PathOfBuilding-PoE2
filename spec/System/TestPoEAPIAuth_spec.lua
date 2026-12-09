@@ -77,6 +77,28 @@ describe("PoEAPI auth", function()
 		assert.is_nil(api.authToken)
 	end)
 
+	it("reports a failed token refresh to rate-limited requests instead of crashing #auth", function()
+		launch.DownloadPage = function(_, url, callback)
+			assert.are.equals("https://www.pathofexile.com/oauth/token", url)
+			callback(nil, "Response code: 400")
+		end
+
+		-- An expired access token whose refresh token is rejected
+		local api = new("PoEAPI"):PoEAPI("expired-token", "revoked-refresh-token", os.time() - 60)
+		local callbackArgs
+		api:DownloadCharacterList("poe2", function(body, errMsg)
+			callbackArgs = { body = body, errMsg = errMsg }
+		end)
+
+		assert.is_not_nil(callbackArgs)
+		assert.is_nil(callbackArgs.body)
+		assert.are.equals(api.ERROR_NO_AUTH, callbackArgs.errMsg)
+		assert.is_nil(api.authToken)
+		-- After signing in again, the next request must not be blocked by the failed one
+		local now = os.time()
+		assert.are.equals(now, api.rateLimiter:NextRequestTime("character-list-request-limit-poe2", now))
+	end)
+
 	it("configures the callback server clipboard fallback for 60 seconds", function()
 		local server = assert(io.open("LaunchServer.lua", "r"))
 		local source = server:read("*a")

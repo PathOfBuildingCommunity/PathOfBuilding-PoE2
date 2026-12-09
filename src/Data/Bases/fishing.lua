@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Fishing Rod"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapon/FishingRods/FishingRod1"] = {
+	name = "Fishing Rod",
 	type = "Fishing Rod",
 	quality = 20,
 	socketLimit = 4,

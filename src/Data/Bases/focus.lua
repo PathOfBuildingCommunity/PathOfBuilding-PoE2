@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Twig Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus1"] = {
+	name = "Twig Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -12,7 +13,8 @@ itemBases["Twig Focus"] = {
 	armour = { EnergyShield = 12, },
 	req = { },
 }
-itemBases["Woven Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus2"] = {
+	name = "Woven Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -21,7 +23,8 @@ itemBases["Woven Focus"] = {
 	armour = { EnergyShield = 15, },
 	req = { level = 6, int = 11, },
 }
-itemBases["Antler Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus3"] = {
+	name = "Antler Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -30,7 +33,8 @@ itemBases["Antler Focus"] = {
 	armour = { EnergyShield = 18, },
 	req = { level = 10, int = 17, },
 }
-itemBases["Engraved Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus4"] = {
+	name = "Engraved Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -39,7 +43,8 @@ itemBases["Engraved Focus"] = {
 	armour = { EnergyShield = 22, },
 	req = { level = 16, int = 25, },
 }
-itemBases["Tonal Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus5"] = {
+	name = "Tonal Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -48,7 +53,8 @@ itemBases["Tonal Focus"] = {
 	armour = { EnergyShield = 26, },
 	req = { level = 22, int = 33, },
 }
-itemBases["Crystal Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6"] = {
+	name = "Crystal Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -57,7 +63,8 @@ itemBases["Crystal Focus"] = {
 	armour = { EnergyShield = 29, },
 	req = { level = 26, int = 38, },
 }
-itemBases["Voodoo Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus7"] = {
+	name = "Voodoo Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -66,7 +73,8 @@ itemBases["Voodoo Focus"] = {
 	armour = { EnergyShield = 34, },
 	req = { level = 33, int = 48, },
 }
-itemBases["Plumed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8"] = {
+	name = "Plumed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -75,7 +83,8 @@ itemBases["Plumed Focus"] = {
 	armour = { EnergyShield = 36, },
 	req = { level = 36, int = 52, },
 }
-itemBases["Runed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus9"] = {
+	name = "Runed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -84,7 +93,8 @@ itemBases["Runed Focus"] = {
 	armour = { EnergyShield = 42, },
 	req = { level = 45, int = 64, },
 }
-itemBases["Whorl Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus10"] = {
+	name = "Whorl Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -93,7 +103,8 @@ itemBases["Whorl Focus"] = {
 	armour = { EnergyShield = 47, },
 	req = { level = 51, int = 73, },
 }
-itemBases["Elegant Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus11"] = {
+	name = "Elegant Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -102,7 +113,8 @@ itemBases["Elegant Focus"] = {
 	armour = { EnergyShield = 47, },
 	req = { level = 52, int = 74, },
 }
-itemBases["Attuned Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus12"] = {
+	name = "Attuned Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -111,7 +123,8 @@ itemBases["Attuned Focus"] = {
 	armour = { EnergyShield = 51, },
 	req = { level = 57, int = 81, },
 }
-itemBases["Magus Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus13"] = {
+	name = "Magus Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -120,7 +133,8 @@ itemBases["Magus Focus"] = {
 	armour = { EnergyShield = 56, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Wreath Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus2Cruel"] = {
+	name = "Wreath Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -129,7 +143,8 @@ itemBases["Wreath Focus"] = {
 	armour = { EnergyShield = 42, },
 	req = { level = 45, int = 64, },
 }
-itemBases["Staghorn Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus3Cruel"] = {
+	name = "Staghorn Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -138,7 +153,8 @@ itemBases["Staghorn Focus"] = {
 	armour = { EnergyShield = 45, },
 	req = { level = 48, int = 69, },
 }
-itemBases["Jingling Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus5Cruel"] = {
+	name = "Jingling Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -147,7 +163,8 @@ itemBases["Jingling Focus"] = {
 	armour = { EnergyShield = 47, },
 	req = { level = 51, int = 73, },
 }
-itemBases["Arrayed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6Cruel"] = {
+	name = "Arrayed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -156,7 +173,8 @@ itemBases["Arrayed Focus"] = {
 	armour = { EnergyShield = 49, },
 	req = { level = 54, int = 77, },
 }
-itemBases["Cultist Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus7Cruel"] = {
+	name = "Cultist Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -165,7 +183,8 @@ itemBases["Cultist Focus"] = {
 	armour = { EnergyShield = 52, },
 	req = { level = 59, int = 83, },
 }
-itemBases["Hallowed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8Cruel"] = {
+	name = "Hallowed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -174,7 +193,8 @@ itemBases["Hallowed Focus"] = {
 	armour = { EnergyShield = 57, },
 	req = { level = 61, int = 86, },
 }
-itemBases["Druidic Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus3Endgame"] = {
+	name = "Druidic Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -183,7 +203,8 @@ itemBases["Druidic Focus"] = {
 	armour = { EnergyShield = 62, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Leyline Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6Endgame"] = {
+	name = "Leyline Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -192,7 +213,8 @@ itemBases["Leyline Focus"] = {
 	armour = { EnergyShield = 71, },
 	req = { level = 70, int = 99, },
 }
-itemBases["Sacred Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8Endgame"] = {
+	name = "Sacred Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -201,7 +223,8 @@ itemBases["Sacred Focus"] = {
 	armour = { EnergyShield = 81, },
 	req = { level = 75, int = 107, },
 }
-itemBases["Tasalian Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus10Endgame"] = {
+	name = "Tasalian Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -210,7 +233,8 @@ itemBases["Tasalian Focus"] = {
 	armour = { EnergyShield = 91, },
 	req = { level = 80, int = 115, },
 }
-itemBases["Runeforged Twig Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus1Verisium"] = {
+	name = "Runeforged Twig Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -219,7 +243,8 @@ itemBases["Runeforged Twig Focus"] = {
 	armour = { EnergyShield = 12, Ward = 12, },
 	req = { },
 }
-itemBases["Runeforged Woven Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus2Verisium"] = {
+	name = "Runeforged Woven Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -228,7 +253,8 @@ itemBases["Runeforged Woven Focus"] = {
 	armour = { EnergyShield = 15, Ward = 15, },
 	req = { level = 6, int = 11, },
 }
-itemBases["Runeforged Antler Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus3Verisium"] = {
+	name = "Runeforged Antler Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -237,7 +263,8 @@ itemBases["Runeforged Antler Focus"] = {
 	armour = { EnergyShield = 18, Ward = 17, },
 	req = { level = 10, int = 17, },
 }
-itemBases["Runeforged Engraved Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus4Verisium"] = {
+	name = "Runeforged Engraved Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -246,7 +273,8 @@ itemBases["Runeforged Engraved Focus"] = {
 	armour = { EnergyShield = 22, Ward = 22, },
 	req = { level = 16, int = 25, },
 }
-itemBases["Runeforged Tonal Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus5Verisium"] = {
+	name = "Runeforged Tonal Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -255,7 +283,8 @@ itemBases["Runeforged Tonal Focus"] = {
 	armour = { EnergyShield = 26, Ward = 24, },
 	req = { level = 22, int = 33, },
 }
-itemBases["Runeforged Crystal Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6Verisium"] = {
+	name = "Runeforged Crystal Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -264,7 +293,8 @@ itemBases["Runeforged Crystal Focus"] = {
 	armour = { EnergyShield = 29, Ward = 25, },
 	req = { level = 26, int = 38, },
 }
-itemBases["Runeforged Voodoo Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus7Verisium"] = {
+	name = "Runeforged Voodoo Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -273,7 +303,8 @@ itemBases["Runeforged Voodoo Focus"] = {
 	armour = { EnergyShield = 34, Ward = 28, },
 	req = { level = 33, int = 48, },
 }
-itemBases["Runeforged Plumed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8Verisium"] = {
+	name = "Runeforged Plumed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -282,7 +313,8 @@ itemBases["Runeforged Plumed Focus"] = {
 	armour = { EnergyShield = 36, Ward = 30, },
 	req = { level = 36, int = 52, },
 }
-itemBases["Runeforged Runed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus9Verisium"] = {
+	name = "Runeforged Runed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -291,7 +323,8 @@ itemBases["Runeforged Runed Focus"] = {
 	armour = { EnergyShield = 42, Ward = 32, },
 	req = { level = 45, int = 64, },
 }
-itemBases["Runeforged Whorl Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus10Verisium"] = {
+	name = "Runeforged Whorl Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -300,7 +333,8 @@ itemBases["Runeforged Whorl Focus"] = {
 	armour = { EnergyShield = 47, Ward = 34, },
 	req = { level = 51, int = 73, },
 }
-itemBases["Runeforged Elegant Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus11Verisium"] = {
+	name = "Runeforged Elegant Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -309,7 +343,8 @@ itemBases["Runeforged Elegant Focus"] = {
 	armour = { Ward = 146, },
 	req = { level = 52, int = 74, },
 }
-itemBases["Runeforged Attuned Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus12Verisium"] = {
+	name = "Runeforged Attuned Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -318,7 +353,8 @@ itemBases["Runeforged Attuned Focus"] = {
 	armour = { Ward = 157, },
 	req = { level = 57, int = 81, },
 }
-itemBases["Runeforged Magus Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus13Verisium"] = {
+	name = "Runeforged Magus Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -327,7 +363,8 @@ itemBases["Runeforged Magus Focus"] = {
 	armour = { Ward = 176, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Runeforged Arrayed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6CruelVerisium"] = {
+	name = "Runeforged Arrayed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -336,7 +373,8 @@ itemBases["Runeforged Arrayed Focus"] = {
 	armour = { EnergyShield = 43, Ward = 45, },
 	req = { level = 54, int = 77, },
 }
-itemBases["Runeforged Cultist Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus7CruelVerisium"] = {
+	name = "Runeforged Cultist Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -345,7 +383,8 @@ itemBases["Runeforged Cultist Focus"] = {
 	armour = { EnergyShield = 50, Ward = 32, },
 	req = { level = 59, int = 83, },
 }
-itemBases["Runeforged Hallowed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8CruelVerisium"] = {
+	name = "Runeforged Hallowed Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -354,7 +393,8 @@ itemBases["Runeforged Hallowed Focus"] = {
 	armour = { EnergyShield = 43, Ward = 58, },
 	req = { level = 61, int = 86, },
 }
-itemBases["Runeforged Druidic Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus3EndgameVerisium"] = {
+	name = "Runeforged Druidic Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -363,7 +403,8 @@ itemBases["Runeforged Druidic Focus"] = {
 	armour = { EnergyShield = 55, Ward = 62, },
 	req = { level = 65, int = 91, },
 }
-itemBases["Runeforged Leyline Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6EndgameVerisium"] = {
+	name = "Runeforged Leyline Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -372,7 +413,8 @@ itemBases["Runeforged Leyline Focus"] = {
 	armour = { EnergyShield = 47, Ward = 114, },
 	req = { level = 70, int = 99, },
 }
-itemBases["Runeforged Sacred Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8EndgameVerisium"] = {
+	name = "Runeforged Sacred Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -381,7 +423,8 @@ itemBases["Runeforged Sacred Focus"] = {
 	armour = { EnergyShield = 68, Ward = 53, },
 	req = { level = 75, int = 107, },
 }
-itemBases["Runeforged Tasalian Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus10EndgameVerisium"] = {
+	name = "Runeforged Tasalian Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
@@ -390,7 +433,8 @@ itemBases["Runeforged Tasalian Focus"] = {
 	armour = { EnergyShield = 36, Ward = 181, },
 	req = { level = 80, int = 115, },
 }
-itemBases["Runemastered Twig Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus1VerisiumUnique1"] = {
+	name = "Runemastered Twig Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -400,7 +444,8 @@ itemBases["Runemastered Twig Focus"] = {
 	armour = { EnergyShield = 38, Ward = 23, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Woven Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus2VerisiumUnique1"] = {
+	name = "Runemastered Woven Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -410,7 +455,8 @@ itemBases["Runemastered Woven Focus"] = {
 	armour = { EnergyShield = 23, Ward = 45, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Antler Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus3VerisiumUnique1"] = {
+	name = "Runemastered Antler Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -420,7 +466,8 @@ itemBases["Runemastered Antler Focus"] = {
 	armour = { EnergyShield = 23, Ward = 34, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Engraved Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus4VerisiumUnique1"] = {
+	name = "Runemastered Engraved Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -430,7 +477,8 @@ itemBases["Runemastered Engraved Focus"] = {
 	armour = { EnergyShield = 38, Ward = 45, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Tonal Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus5VerisiumUnique1"] = {
+	name = "Runemastered Tonal Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -440,7 +488,8 @@ itemBases["Runemastered Tonal Focus"] = {
 	armour = { EnergyShield = 19, Ward = 57, },
 	req = { level = 38, int = 54, },
 }
-itemBases["Runemastered Crystal Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus6VerisiumUnique1"] = {
+	name = "Runemastered Crystal Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -450,7 +499,8 @@ itemBases["Runemastered Crystal Focus"] = {
 	armour = { EnergyShield = 23, Ward = 47, },
 	req = { level = 40, int = 58, },
 }
-itemBases["Runemastered Voodoo Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus7VerisiumUnique1"] = {
+	name = "Runemastered Voodoo Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
@@ -460,7 +510,8 @@ itemBases["Runemastered Voodoo Focus"] = {
 	armour = { EnergyShield = 40, Ward = 31, },
 	req = { level = 55, int = 78, },
 }
-itemBases["Runemastered Plumed Focus"] = {
+itemBases["Metadata/Items/Armours/Focii/FourFocus8VerisiumUnique1"] = {
+	name = "Runemastered Plumed Focus",
 	type = "Focus",
 	quality = 20,
 	hidden = true,
