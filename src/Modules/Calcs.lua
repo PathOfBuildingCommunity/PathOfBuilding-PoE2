@@ -324,15 +324,19 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
 			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered)
+			local activeSkillCount, enabled
+			if activeSkill.usesSharedCooldown then
+				activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
+			end
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
-				if ref and cacheStore.snapshots[uuid] and modListsEqual(ref, activeSkill.baseSkillModList) then
-					cachedPasses = cacheStore.snapshots[uuid]
+				local snapshot = cacheStore.snapshots[uuid]
+				if ref and snapshot and enabled ~= false and snapshot[1].remoteSkillCount == activeSkillCount and modListsEqual(ref, activeSkill.baseSkillModList) then
+					cachedPasses = snapshot
 				end
 			end
-			local activeSkillCount, enabled
-			if not cachedPasses then
+			if not cachedPasses and not activeSkillCount then
 				activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
 			end
 			if cachedPasses then
@@ -357,7 +361,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				-- the snapshot lets later calls reuse the results when this skill's inputs are unchanged
 				local skillName = calcs.getActiveSkillDisplayName(activeSkill)
 				local dotCanStack = activeSkill.activeEffect.statSet.skillFlags.DotCanStack
-				local pass = { actors = { } }
+				local pass = { actors = { }, remoteSkillCount = activeSkill.usesSharedCooldown and activeSkillCount or nil }
 				local minionOut
 				if activeSkill.minion or usedEnv.minion then
 					minionOut = captureFields(usedEnv.minion.output)

@@ -154,6 +154,29 @@ describe("TestFullDPSCache", function()
 		end
 	end)
 
+	it("recalculates a shared cooldown after changing the number of mirages", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBombard Crossbow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Mirage Archer 20/0 1\nExplosive Grenade 20/0 1")
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		local store = { }
+		local before = runFullDPS({ store = store, capture = true })
+		assert.is_true(before.combinedDPS > 0)
+
+		group.gemList[2].count = 3
+		local counts = { }
+		local cachedResult = runFullDPS({ store = store }, counts)
+		local freshResult = runFullDPS(nil)
+		assert.are.equals(1, counts["Explosive Grenade"])
+		assertClose(freshResult.combinedDPS, cachedResult.combinedDPS, "cached shared cooldown")
+		local beforeGrenade, afterGrenade = before.skills[1], cachedResult.skills[1]
+		assert.are.equals("Explosive Grenade", beforeGrenade.name)
+		assert.are.equals(beforeGrenade.name, afterGrenade.name)
+		assertClose(beforeGrenade.dps * beforeGrenade.count, afterGrenade.dps * afterGrenade.count, "total cooldown-limited hit DPS")
+	end)
+
 	it("a stale cache is not reused after the build changes when recaptured", function()
 		local sparkGroup, fireballGroup = buildTwoGroups()
 		local gemData = findGem("Controlled Destruction")

@@ -1733,6 +1733,11 @@ function calcs.offence(env, actor, activeSkill)
 			}
 		end
 	end
+	local remoteSkillCount
+	if activeSkill.usesSharedCooldown and activeSkill.socketGroup and activeSkill.socketGroup.includeInFullDPS then
+		remoteSkillCount = calcs.getActiveSkillCount(activeSkill)
+	end
+	local trapThrowRate
 	if (skillFlags.trap or skillFlags.mine) and not (skillData.trapCooldown or skillData.cooldown) then
 		skillFlags.notAverage = true
 		skillFlags.showAverage = false
@@ -1796,6 +1801,12 @@ function calcs.offence(env, actor, activeSkill)
 				}
 			end
 		end
+		if activeSkill.usesSharedCooldown then
+			trapThrowRate = m_min(output.TrapThrowingSpeed, output.TrapCooldown and 1 / output.TrapCooldown or m_huge)
+			-- All counted traps come from the player's throws.
+			-- Divide the placement rate by Count because Full DPS adds those traps together.
+			skillData.timeOverride = m_max(remoteSkillCount or 1, 1) / (trapThrowRate * output.TrapThrowCount)
+		end
 		local incArea, moreArea = calcLib.mods(skillModList, skillCfg, "TrapTriggerAreaOfEffect")
 		local areaMod = calcAreaMod(incArea, moreArea)
 		output.TrapTriggerRadius = calcRadius(data.misc.TrapTriggerRadiusBase, areaMod)
@@ -1804,9 +1815,17 @@ function calcs.offence(env, actor, activeSkill)
 			local incAreaBreakpoint, moreAreaBreakpoint, redAreaBreakpoint, lessAreaBreakpoint = calcRadiusBreakpoints(data.misc.TrapTriggerRadiusBase, incArea, moreArea)
 			breakdown.TrapTriggerRadius = breakdown.area(data.misc.TrapTriggerRadiusBase, areaMod, output.TrapTriggerRadius, incAreaBreakpoint, moreAreaBreakpoint, redAreaBreakpoint, lessAreaBreakpoint)
 		end
-	elseif skillData.cooldown or skillModList:Sum("BASE", skillCfg, "CooldownRecovery") > 0 then
+	end
+	-- If trapCooldown is set, it applies to the throw and cooldown applies
+	-- to the skill the trap triggers. If only cooldown is set, it applies to the throw.
+	local cooldownCfg = not skillFlags.trap and skillCfg
+	if skillFlags.trap and activeSkill.usesSharedCooldown and skillData.trapCooldown then
+		cooldownCfg = copyTable(skillCfg, true)
+		cooldownCfg.keywordFlags = band(skillCfg.keywordFlags, bnot(KeywordFlag.Trap))
+	end
+	if cooldownCfg and (skillData.cooldown or skillModList:Sum("BASE", cooldownCfg, "CooldownRecovery") > 0) then
 		local cooldownMode = env.configInput.cooldownMode or "BASE"
-		local cooldown, rounded, addedCooldown, noCooldownChance = calcSkillCooldown(skillModList, skillCfg, skillData)
+		local cooldown, rounded, addedCooldown, noCooldownChance = calcSkillCooldown(skillModList, cooldownCfg, skillData)
 		local effectiveCooldownMultiplier = 1 - noCooldownChance
 		local effectiveCooldown = cooldown * effectiveCooldownMultiplier
 
@@ -1816,7 +1835,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown then
 			breakdown.Cooldown = {
 				s_format("%.2fs ^8(base)", skillData.cooldown or 0 + addedCooldown),
-				s_format("/ %.2f ^8(increased/reduced cooldown recovery)", 1 + skillModList:Sum("INC", skillCfg, "CooldownRecovery") / 100),
+				s_format("/ %.2f ^8(increased/reduced cooldown recovery)", 1 + skillModList:Sum("INC", cooldownCfg, "CooldownRecovery") / 100),
 			}
 
 			if cooldownMode == "AVERAGE" and noCooldownChance > 0 then
@@ -1915,6 +1934,7 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 	end
+	local totemSkillCount
 	if skillFlags.totem then
 		if skillFlags.ballista then
 			baseSpeed = 1 / skillModList:Sum("BASE", skillCfg, "BallistaPlacementTime")
@@ -1936,6 +1956,10 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		output.ActiveTotemLimit = skillModList:Override(skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") or skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit")
 		output.TotemsSummoned = env.modDB:Override(nil, "TotemsSummoned") or output.ActiveTotemLimit
+		if activeSkill.skillTypes[SkillType.UsedByTotem] then
+			-- The Full DPS count assigns totems to this skill. TotemsSummoned can include other skills' totems.
+			totemSkillCount = remoteSkillCount or output.TotemsSummoned
+		end
 		if breakdown then
 			breakdown.ActiveTotemLimit = {
 				"Totems Summoned: "..output.TotemsSummoned..(env.configInput.TotemsSummoned and " ^8(overridden from the Configuration tab)" or " ^8(can be overridden in the Configuration tab)"),
@@ -2689,6 +2713,11 @@ function calcs.offence(env, actor, activeSkill)
 	local storedMainHandAccuracy = nil
 	local storedMainHandAccuracyVsEnemy = nil
 	local storedSustainedTraumaBreakdown = { }
+	local cooldownUsers = m_max(totemSkillCount or remoteSkillCount or 1, 1)
+	local cooldownRate
+	if output.Cooldown and output.Cooldown > 0 and not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
+		cooldownRate = output.Repeats / output.Cooldown / cooldownUsers
+	end
 	-- Calculate how often you hit (speed, accuracy, block, etc)
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
@@ -2845,7 +2874,7 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList.conditions[condName] = ( output.Accuracy and output.Accuracy or 0 ) > env.player.output.Life
 
 		-- Calculate attack/cast speed
-		if activeSkill.activeEffect.grantedEffect.castTime == 0 and not skillData.castTimeOverride and not skillData.triggered then
+		if activeSkill.activeEffect.grantedEffect.castTime == 0 and not skillData.castTimeOverride and not skillData.triggered and not trapThrowRate then
 			output.Time = 0
 			output.Speed = 0
 		elseif skillData.timeOverride then
@@ -3004,8 +3033,8 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
-				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
-					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
+				if cooldownRate then
+					output.Speed = m_min(output.Speed, cooldownRate)
 				end
 			end
 			if output.Cooldown and skillFlags.selfCast or skillData.maxHitRatePerEnemy or skillData.hitTimeOverride then
@@ -3109,13 +3138,16 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.Speed, s_format("= %.2f ^8(eff. attack rate)", output.Speed))
 				end
 				-- Cooldown:
-				if output.Cooldown and (1 / output.Cooldown) < output.CastRate and not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
+				if cooldownRate and cooldownRate < output.CastRate then
 					t_insert(breakdown.Speed, s_format("\n"))
 					t_insert(breakdown.Speed, s_format("1 / %.2f ^8(skill cooldown)", output.Cooldown))
 					if output.Repeats > 1 then
 						t_insert(breakdown.Speed, s_format("x %d ^8(repeat count)", output.Repeats))
 					end
-					t_insert(breakdown.Speed, s_format("= %.2f ^8(casts per second)", output.Repeats / output.Cooldown))
+					if cooldownUsers > 1 then
+						t_insert(breakdown.Speed, s_format("/ %g ^8(users sharing cooldown)", cooldownUsers))
+					end
+					t_insert(breakdown.Speed, s_format("= %.2f ^8(uses per second)", cooldownRate))
 					t_insert(breakdown.Speed, s_format("\n"))
 					t_insert(breakdown.Speed, s_format("= %.2f ^8(lower of cast rates)", output.Speed))
 				end
@@ -3129,6 +3161,13 @@ function calcs.offence(env, actor, activeSkill)
 				})
 			end
 
+		end
+		if activeSkill.usesSharedCooldown and cooldownRate and output.Speed > cooldownRate then
+			output.Speed = cooldownRate
+			output.Time = 1 / cooldownRate
+			if breakdown then
+				breakdown.Speed = { s_format("= %.2f ^8(shared cooldown limit per user)", cooldownRate) }
+			end
 		end
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath or skillData.maxHitRatePerEnemy then
 			--checks if skill has a max hit rate per enemy and adjust hitTimeOverride
@@ -3248,7 +3287,9 @@ function calcs.offence(env, actor, activeSkill)
 			output.HitTime = skillData.hitTimeOverride
 			output.HitSpeed = 1 / output.HitTime
 		elseif skillData.timeOverride and not skillData.triggeredOnDeath then
-			output.Time = skillData.timeOverride
+			if not (activeSkill.usesSharedCooldown and cooldownRate) then
+				output.Time = skillData.timeOverride
+			end
 		elseif skillData.hitTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
 			output.HitTime = output.Time * skillData.hitTimeMultiplier
 			if skillFlags.channelRelease and skillData.minChannelTime then
@@ -6134,7 +6175,7 @@ function calcs.offence(env, actor, activeSkill)
 		if band(dotCfg.keywordFlags, KeywordFlag.Mine) ~= 0 then
 			speed = output.MineLayingSpeed
 		elseif band(dotCfg.keywordFlags, KeywordFlag.Trap) ~= 0 then
-			speed = output.TrapThrowingSpeed
+			speed = trapThrowRate and output.Speed or output.TrapThrowingSpeed
 		end
 		output.TotalDot = m_min(output.TotalDotInstance * speed * output.Duration * output.DpsMultiplier * quantityMultiplier, data.misc.DotDpsCap)
 		output.TotalDotCalcSection = output.TotalDot
@@ -6196,9 +6237,12 @@ function calcs.offence(env, actor, activeSkill)
 			local timeType
 			if skillFlags.trap or skillFlags.mine then
 				local preSpeed = output.TrapThrowingSpeed or output.MineLayingSpeed
-				local cooldown = output.TrapCooldown or output.Cooldown
-				useSpeed = (cooldown and cooldown > 0 and 1 / cooldown or preSpeed)
+				local cooldown = output.TrapCooldown or (skillFlags.mine and output.Cooldown)
+				useSpeed = trapThrowRate or (cooldown and cooldown > 0 and 1 / cooldown or preSpeed)
 				timeType = skillFlags.trap and "trap throwing" or "mine laying"
+			elseif totemSkillCount then
+				useSpeed = output.Speed * totemSkillCount / repeats
+				timeType = "total totem skill use"
 			elseif skillFlags.totem then
 				useSpeed = (output.Cooldown and output.Cooldown > 0 and (output.TotemPlacementSpeed > 0 and output.TotemPlacementSpeed or 1 / output.Cooldown) or output.TotemPlacementSpeed) / repeats
 				timeType = "totem placement"

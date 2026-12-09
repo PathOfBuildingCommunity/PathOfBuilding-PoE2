@@ -92,6 +92,149 @@ describe("TestSkills", function()
 		assert.are.near(output.WardRegen - output.WardDegen, output.WardRegenRecovery, 0.01)
 	end)
 
+	it("uses the socketed attack rate for Ancestral Warrior Totem mana per second", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nMarauding Mace")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Ancestral Warrior Totem 20/0 1\nBoneshatter 20/0 1")
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		assert.is_not_nil(selectActiveSkillById(group, "BoneshatterPlayer"))
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.ManaCost > 0)
+		assert.is_near(output.ManaCost * output.Speed * output.TotemsSummoned / output.Repeats, output.ManaPerSecondCost, 0.0001)
+	end)
+
+	it("counts spell totem skill costs for every summoned totem", function()
+		build.skillsTab:PasteSocketGroup("Spell Totem 20/0 1\nFireball 20/0 1")
+		runCallback("OnFrame")
+		assert.is_not_nil(selectActiveSkillById(build.skillsTab.socketGroupList[1], "FireballPlayer"))
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.ManaCost > 0)
+		assert.is_near(output.ManaCost * output.Speed * output.TotemsSummoned / output.Repeats, output.ManaPerSecondCost, 0.0001)
+	end)
+
+	it("shares a grenade cooldown across mortar totems", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBombard Crossbow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Mortar Cannon 20/0 1\nExplosive Grenade 20/0 1")
+		build.skillsTab:PasteSocketGroup("Shockwave Totem 20/0 1")
+		build.configTab.input.TotemsSummoned = 2
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local mortarGroup = build.skillsTab.socketGroupList[1]
+		assert.is_not_nil(selectActiveSkillById(mortarGroup, "ExplosiveGrenadePlayer"))
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(2, output.TotemsSummoned)
+		assert.is_true(output.Cooldown > 0)
+		assert.is_near(output.Repeats / output.Cooldown / 2, output.Speed, 0.0001)
+		assert.is_near(output.ManaCost * output.Speed * output.TotemsSummoned / output.Repeats, output.ManaPerSecondCost, 0.0001)
+		local totalGrenadeDPS = output.TotalDPS * 2
+
+		mortarGroup.includeInFullDPS = true
+		build.skillsTab.socketGroupList[2].includeInFullDPS = true
+		recalculate()
+		output = build.calcsTab.mainOutput
+		assert.are.equals(2, output.TotemsSummoned)
+		assert.is_near(output.Repeats / output.Cooldown, output.Speed, 0.0001)
+		assert.is_near(output.ManaCost * output.Speed / output.Repeats, output.ManaPerSecondCost, 0.0001)
+		local grenadeDPS
+		for _, skillDPS in ipairs(output.SkillDPS) do
+			if skillDPS.name == "Explosive Grenade" then
+				grenadeDPS = skillDPS.dps * skillDPS.count
+				break
+			end
+		end
+		assert.is_near(totalGrenadeDPS, grenadeDPS, 0.0001)
+	end)
+
+	it("shares one grenade cooldown among mirages while a separate grenade gem keeps its own cooldown", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBombard Crossbow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Mirage Archer 20/0 1\nExplosive Grenade 20/0 1")
+		build.skillsTab:PasteSocketGroup("Explosive Grenade 20/0 1")
+		runCallback("OnFrame")
+		local mirageGroup, playerGroup = unpack(build.skillsTab.socketGroupList)
+		assert.is_not_nil(selectActiveSkillById(playerGroup, "ExplosiveGrenadePlayer"))
+		local selfUse = build.calcsTab.mainOutput
+		assert.is_near(selfUse.Repeats / selfUse.Cooldown, selfUse.Speed, 0.0001)
+
+		mirageGroup.includeInFullDPS = true
+		mirageGroup.gemList[2].count = 3
+		assert.is_not_nil(selectActiveSkillById(mirageGroup, "ExplosiveGrenadePlayer"))
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(selfUse.Cooldown, output.Cooldown)
+		assert.is_near(output.Repeats / output.Cooldown / 3, output.Speed, 0.0001)
+		assert.is_nil(output.TotemsSummoned)
+
+		-- Both entries survive Full DPS, with each gem retaining its own use rate.
+		playerGroup.includeInFullDPS = true
+		recalculate()
+		local entries = { }
+		for _, entry in ipairs(build.calcsTab.mainOutput.SkillDPS) do
+			if entry.name == "Explosive Grenade" then
+				entries[entry.count] = entry.dps * entry.count
+			end
+		end
+		assert.is_near(selfUse.TotalDPS, entries[1], 0.0001)
+		assert.is_near(output.TotalDPS * 3, entries[3], 0.0001)
+	end)
+
+	it("uses the socketed Cross Slash cooldown for Feral Invocation's visages", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nChangeling Talisman")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Feral Invocation 20/0 1\nCross Slash 20/0 1")
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		assert.is_not_nil(selectActiveSkillById(group, "MetaFeralInvocationPlayer"))
+		local invocationCooldown = build.calcsTab.mainOutput.Cooldown
+
+		group.includeInFullDPS = true
+		group.gemList[2].count = 2
+		assert.is_not_nil(selectActiveSkillById(group, "WolfCrossSlashPlayer"))
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.Cooldown > invocationCooldown)
+		assert.is_near(output.Repeats / output.Cooldown / 2, output.Speed, 0.0001)
+	end)
+
+	it("uses trap throw cooldown for cost and payload cooldown for damage", function()
+		-- The pre-1.0 export has no player trap. Give Arc the tags and data of a combined
+		-- throw and payload to exercise both cooldown fields.
+		local arc = data.skills.ArcPlayer
+		local statSet = arc.statSets[1]
+		local skillTypes, baseFlags, baseMods = arc.skillTypes, statSet.baseFlags, statSet.baseMods
+		finally(function()
+			arc.skillTypes, statSet.baseFlags, statSet.baseMods = skillTypes, baseFlags, baseMods
+		end)
+		arc.skillTypes = copyTable(skillTypes)
+		arc.skillTypes[SkillType.Trapped] = true
+		statSet.baseFlags = copyTable(baseFlags)
+		statSet.baseFlags.trap = true
+		statSet.baseMods = copyTable(baseMods or { }, true)
+		statSet.baseMods[#statSet.baseMods + 1] = modLib.createMod("SkillData", "LIST", { key = "trapCooldown", value = 2 }, "Test trap throw")
+		statSet.baseMods[#statSet.baseMods + 1] = modLib.createMod("SkillData", "LIST", { key = "cooldown", value = 6 }, "Test trap payload")
+		statSet.baseMods[#statSet.baseMods + 1] = modLib.createMod("CooldownRecovery", "INC", 100, "Test throw recovery", 0, KeywordFlag.Trap)
+
+		build.skillsTab:PasteSocketGroup("Arc 20/0 1")
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		group.gemList[1].count = 2
+		assert.is_not_nil(selectActiveSkillById(group, "ArcPlayer"))
+		local output = build.calcsTab.mainOutput
+		local tickRate = data.misc.ServerTickRate
+		assert.is_near(math.ceil(tickRate) / tickRate, output.TrapCooldown, 0.0001)
+		assert.is_near(math.ceil(6 * tickRate) / tickRate, output.Cooldown, 0.0001)
+		assert.is_near(output.Repeats / output.Cooldown / 2, output.Speed, 0.0001)
+		assert.is_near(output.ManaCost / output.TrapCooldown, output.ManaPerSecondCost, 0.0001)
+
+		table.remove(statSet.baseMods, #statSet.baseMods - 2)
+		recalculate()
+		output = build.calcsTab.mainOutput
+		assert.is_nil(output.Cooldown)
+		assert.is_near(math.ceil(3 * tickRate) / tickRate, output.TrapCooldown, 0.0001)
+		assert.is_near(1 / output.TrapCooldown / 2, output.Speed, 0.0001)
+	end)
+
 	it("calculates Scouring Flame runic ward cost and efficiency", function()
 		build.skillsTab:PasteSocketGroup("Ball Lightning 1/0  1\nScouring Flame 1/0  1")
 		runCallback("OnFrame")
