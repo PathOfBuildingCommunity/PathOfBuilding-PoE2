@@ -210,6 +210,19 @@ function main:Init()
 				end
 			end
 		end
+		-- Rune lines are parsed as-is when the items tab is loaded
+		for _, runeMods in pairs(data.itemMods.Runes) do
+			for _, runeMod in pairs(runeMods) do
+				for _, line in ipairs(runeMod) do
+					modLib.parseMod(line)
+				end
+				if runeMod.bonded then
+					for _, line in ipairs(runeMod.bonded) do
+						modLib.parseMod(line)
+					end
+				end
+			end
+		end
 		self:SaveModCache()
 		self.defaultItemAffixQuality = saved
 	end
