@@ -558,6 +558,11 @@ function CalcsTabClass:PowerBuilder()
 		local miscCalcFunc = calcFunc
 		local fastCalcOptions = { fullDPSOnly = true }
 		calcFunc = function(override) return miscCalcFunc(override, true, fastCalcOptions) end
+	else
+		-- Only the stats that read EHP pay for its estimations
+		local miscCalcFunc = calcFunc
+		local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
+		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
 	end
 	local cache = { }
 	local distanceMap = { }
