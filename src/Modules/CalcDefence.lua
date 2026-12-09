@@ -1629,6 +1629,8 @@ function calcs.defence(env, actor)
 	output.AttackDodgeChanceOverCap = m_max(0, totalAttackDodgeChance - attackDodgeChanceMax)
 	output.SpellDodgeChanceOverCap = m_max(0, totalSpellDodgeChance - spellDodgeChanceMax)
 
+	output.enemySkillTime = (env.configInput.enemySpeed or env.configPlaceholder.enemySpeed or 700) / (1 + enemyDB:Sum("INC", nil, "Speed") / 100) / 1000 / calcs.actionSpeedMod(actor.enemy)
+
 	if breakdown then
 		breakdown.AttackDodgeChance = {
 			"Base: "..totalAttackDodgeChance.."%",
@@ -3424,9 +3426,6 @@ function calcs.buildDefenceEstimations(env, actor)
 
 		-- survival time
 		do
-			output.enemySkillTime = (env.configInput.enemySpeed or env.configPlaceholder.enemySpeed or 700) / (1 + enemyDB:Sum("INC", nil, "Speed") / 100)
-			local enemyActionSpeed = calcs.actionSpeedMod(actor.enemy)
-			output.enemySkillTime = output.enemySkillTime / 1000 / enemyActionSpeed
 			output["EHPSurvivalTime"] = output["TotalNumberOfHits"] * output.enemySkillTime
 			if breakdown then
 				breakdown["EHPSurvivalTime"] = {
