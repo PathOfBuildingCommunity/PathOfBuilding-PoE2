@@ -2965,10 +2965,6 @@ return function(mod, flag, skill)
 	mod("BlinkDistance", "BASE", nil),
 	div = 10,
 },
-["cast_on_dodge_dodge_roll_distance_granted_+"] = {
-	mod("DodgeRollDistanceBonus", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
-	div = 10,
-},
 ["shield_charge_extra_distance"] = {
 	mod("ShieldChargeTravelDistanceInc", "BASE", nil),
 },

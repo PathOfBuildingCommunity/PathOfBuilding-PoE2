@@ -772,7 +772,7 @@ return {
 	{ label = "Chance to Retain Charge", haveOutput = "ChargeRetentionChance", { format = "{output:ChargeRetentionChance}%", { modName = "ChargeRetentionChance", cfg = "skill" }, }, },
 	{ label = "Chance to Retain Infusion", haveOutput = "InfusionRetentionChance", { format = "{output:InfusionRetentionChance}%", { modName = "InfusionRetentionChance", cfg = "skill" }, }, },
 	{ label = "Blink Distance", haveOutput = "BlinkDistance", { format = "{1:output:BlinkDistance}m", { modName = "BlinkDistance", cfg = "skill" }, }, },
-	{ label = "Added Dodge Roll Distance", haveOutput = "DodgeRollDistanceBonus", { format = "{1:output:DodgeRollDistanceBonus}m", { modName = "DodgeRollDistanceBonus" }, }, },
+	{ label = "Added Dodge Roll Distance", haveOutput = "DodgeRollDistanceBonus", { format = "{1:output:DodgeRollDistanceBonus}m", { modName = "DodgeRollDistance", modType = "BASE", modSource = "Skill" }, }, },
 	{ label = "Increased Travel Distance", haveOutput = "ShieldChargeTravelDistanceInc", { format = "{0:output:ShieldChargeTravelDistanceInc}%", { modName = "ShieldChargeTravelDistanceInc", cfg = "skill" }, }, },
 	{ label = "Toxic Bloom Linger", haveOutput = "ToxicBloomLingerDuration", { format = "{3:output:ToxicBloomLingerDuration}s", { modName = "ToxicBloomLingerDuration", cfg = "skill" }, }, },
 	{ label = "Maximum Fuel", haveOutput = "IncinerateMaximumFuel", { format = "{3:output:IncinerateMaximumFuel}s", { modName = "IncinerateMaximumFuel", cfg = "skill" }, }, },
