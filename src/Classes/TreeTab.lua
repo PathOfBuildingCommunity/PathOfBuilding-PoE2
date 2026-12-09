@@ -235,6 +235,7 @@ function TreeTabClass:TreeTab(build)
 			end
 		end
 	end)
+	self.controls.nodePowerMaxDepthSelect:SelByValue(5)
 	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
 
 	-- Control for setting max node depth by custom value
