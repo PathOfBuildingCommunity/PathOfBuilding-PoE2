@@ -93,39 +93,52 @@ describe("TestAutoAttribute", function()
 		end
 	end)
 
-	it("prioritizes the attribute with the largest requirement deficit when useAttrReq is enabled", function()
-		-- Verify the maxDeficit bug fix: Dexterity has a larger deficit than Strength, so Dex must be chosen first
+	it("satisfies largest requirement deficit first, respects manual max over req, then uses configured weights", function()
 		local configs = AutoAttribute.CreateDefaultConfigs()
 		configs[1].enabled = true
 		configs[1].useAttrReq = true
+		configs[1].str.weight = 2
+		configs[1].dex.weight = 1
+		configs[1].int.weight = 0
 		build.spec.autoAttributeConfigs = configs
 
-		local env = build.calcsTab.mainEnv
 		local strNow = build.calcsTab.mainOutput.Str
 		local dexNow = build.calcsTab.mainOutput.Dex
 		local intNow = build.calcsTab.mainOutput.Int
 
-		-- Give Str a small deficit (+5), Dex a large deficit (+40), Int no deficit
-		local weights = {
-			str = strNow + 5,
-			dex = dexNow + 40,
-			int = intNow,
+		-- Mock env with requirements: Str +5, Dex +40, Int +0 -> Dex has largest deficit
+		local mockEnv = {
+			player = {
+				modDB = build.calcsTab.mainEnv.player.modDB,
+				output = { ReqStr = strNow + 5, ReqDex = dexNow + 40, ReqInt = intNow },
+			},
+			itemModDB = build.calcsTab.mainEnv.itemModDB,
+			build = build,
 		}
-		local chosen = AutoAttribute.GetAutoAttribute(configs[1], env, nil, nil, weights)
-		assert.are.equals("dex", chosen)
+		assert.are.equals("dex", AutoAttribute.GetAutoAttribute(configs[1], mockEnv))
 
-		-- Now give Int the largest deficit (+50) vs Str (+10) and Dex (+20)
-		weights = {
-			str = strNow + 10,
-			dex = dexNow + 20,
-			int = intNow + 50,
+		-- Int has largest deficit (+50) even though Int weight is 0 -> Int must still be chosen first
+		mockEnv.player.output = { ReqStr = strNow + 10, ReqDex = dexNow + 20, ReqInt = intNow + 50 }
+		assert.are.equals("int", AutoAttribute.GetAutoAttribute(configs[1], mockEnv))
+
+		-- Manual Max Value supersedes requirements: cap Int at current total -> next largest deficit (Dex) is chosen
+		configs[1].int.max = intNow
+		configs[1].int.useMaxVal = true
+		assert.are.equals("dex", AutoAttribute.GetAutoAttribute(configs[1], mockEnv))
+		configs[1].int.useMaxVal = false
+
+		-- Once all requirements are met, falls through to configured weights (2/1/0 -> Str)
+		mockEnv.player.output = { ReqStr = strNow, ReqDex = dexNow, ReqInt = intNow }
+		local equalCache = {
+			str = { total = strNow + 20, base = strNow + 20, mult = 1 },
+			dex = { total = dexNow + 20, base = dexNow + 20, mult = 1 },
+			int = { total = intNow + 20, base = intNow + 20, mult = 1 },
 		}
-		chosen = AutoAttribute.GetAutoAttribute(configs[1], env, nil, nil, weights)
-		assert.are.equals("int", chosen)
+		assert.are.equals("str", AutoAttribute.GetAutoAttribute(configs[1], mockEnv, equalCache))
 	end)
 
-	it("ignores item attribute bonuses when ignoreItemMods is enabled", function()
-		-- Equip a ring granting a large amount of Strength
+	it("supports ignoring equipment mods and jewel mods independently", function()
+		-- Equip a ring granting +100 Strength
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			Rarity: Rare
 			Test Strength Ring
@@ -135,18 +148,33 @@ describe("TestAutoAttribute", function()
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
 
-		local configs = AutoAttribute.CreateDefaultConfigs()
-		configs[1].enabled = true
-		configs[1].str.weight = 1
-		configs[1].dex.weight = 1
-		configs[1].int.weight = 1
-
-		-- With ignoreItemMods = false, Str is far ahead because of the ring so Str should not be chosen
-		configs[1].ignoreItemMods = false
+		-- Inject a synthetic jewel item + mod into env to test independent equipment vs jewel filtering
 		local env = build.calcsTab.mainEnv
-		local cacheWithItems = AutoAttribute.InitAutoAttributePlayerCache(env, false)
-		local cacheWithoutItems = AutoAttribute.InitAutoAttributePlayerCache(env, true)
-		assert.is_true(cacheWithItems.str.total >= cacheWithoutItems.str.total + 100)
+		local jewelId = 999999
+		build.itemsTab.items[jewelId] = { id = jewelId, type = "Jewel", name = "Test Dex Jewel" }
+		local jewelMod = modLib.createMod("Dex", "BASE", 50, "Item:" .. jewelId .. ":Test Dex Jewel")
+		env.itemModDB:AddMod(jewelMod)
+		env.player.modDB:AddMod(jewelMod)
+
+		local baseCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = false, ignoreJewelMods = false })
+		local ignoreEquipCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = true, ignoreJewelMods = false })
+		local ignoreJewelCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = false, ignoreJewelMods = true })
+		local ignoreBothCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = true, ignoreJewelMods = true })
+
+		-- Ignoring equipment removes the +100 Str ring but keeps the +50 Dex jewel
+		assert.is_true(baseCache.str.total >= ignoreEquipCache.str.total + 100)
+		assert.are.equals(baseCache.dex.total, ignoreEquipCache.dex.total)
+
+		-- Ignoring jewels removes the +50 Dex jewel but keeps the +100 Str ring
+		assert.are.equals(baseCache.str.total, ignoreJewelCache.str.total)
+		assert.is_true(baseCache.dex.total >= ignoreJewelCache.dex.total + 50)
+
+		-- Ignoring both removes both
+		assert.is_true(baseCache.str.total >= ignoreBothCache.str.total + 100)
+		assert.is_true(baseCache.dex.total >= ignoreBothCache.dex.total + 50)
+
+		-- Clean up synthetic jewel
+		build.itemsTab.items[jewelId] = nil
 	end)
 
 	it("does not overwrite already-allocated attribute nodes when promoting a weapon-set branch", function()
@@ -382,7 +410,8 @@ describe("TestAutoAttribute", function()
 		configs[1].str.max = 120
 		configs[1].str.useMaxVal = true
 		configs[2].enabled = false
-		configs[2].ignoreItemMods = true
+		configs[2].ignoreEquipmentMods = true
+		configs[2].ignoreJewelMods = false
 		configs[2].useForBothSets = false
 		build.spec.autoAttributeConfigs = configs
 
@@ -398,6 +427,19 @@ describe("TestAutoAttribute", function()
 		local loaded, errMsg = AutoAttribute.LoadFromXML(xmlNode, "test.xml")
 		assert.is_nil(errMsg)
 		assert.are.same(configs, loaded)
+
+		-- Legacy ignoreItemMods="true" maps to both ignoreEquipmentMods and ignoreJewelMods
+		local legacyXml = {
+			elem = "AutoAttributeConfigs",
+			{
+				elem = "WeaponSet1",
+				attrib = { enabled = "true", ignoreItemMods = "true", useAttrReq = "false", useForBothSets = "false" },
+			},
+		}
+		local legacyLoaded, legacyErr = AutoAttribute.LoadFromXML(legacyXml, "legacy.xml")
+		assert.is_nil(legacyErr)
+		assert.is_true(legacyLoaded[1].ignoreEquipmentMods)
+		assert.is_true(legacyLoaded[1].ignoreJewelMods)
 
 		-- TreeTab:CopyTree preserves configs
 		local copiedSpec = build.treeTab:CopyTree(build.treeTab.activeSpec, "Copied Tree")

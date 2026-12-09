@@ -28,8 +28,9 @@ local WEAPON_SET_LABEL = { [1] = "I", [2] = "II" }
 function M.CreateDefaultConfigs()
 	local defaultSet = {
 		enabled = false,
-		ignoreItemMods = false, -- Whether to calculate player totals without the effects from items
-		useAttrReq = false, -- Whether weights are auto-populated based on current attribute requirements
+		ignoreEquipmentMods = false, -- Whether to calculate player totals without attribute effects from equipment/runes
+		ignoreJewelMods = false, -- Whether to calculate player totals without attribute effects from socketed jewels
+		useAttrReq = false, -- Whether to satisfy current attribute requirements first before applying configured weights
 		useForBothSets = false, -- Whether config from this weapon set is used for both
 		dex = { weight = nil, max = nil, useMaxVal = false }, -- "weight" and "max" determined by user
 		int = { weight = nil, max = nil, useMaxVal = false },
@@ -80,7 +81,14 @@ function M.LoadFromXML(node, dbFileName)
 			if weaponSetIdx and autoAttributeConfigs[weaponSetIdx] then
 				if weaponSetNode.attrib then
 					autoAttributeConfigs[weaponSetIdx].enabled = weaponSetNode.attrib.enabled == "true"
-					autoAttributeConfigs[weaponSetIdx].ignoreItemMods = weaponSetNode.attrib.ignoreItemMods == "true"
+					if weaponSetNode.attrib.ignoreEquipmentMods ~= nil or weaponSetNode.attrib.ignoreJewelMods ~= nil then
+						autoAttributeConfigs[weaponSetIdx].ignoreEquipmentMods = weaponSetNode.attrib.ignoreEquipmentMods == "true"
+						autoAttributeConfigs[weaponSetIdx].ignoreJewelMods = weaponSetNode.attrib.ignoreJewelMods == "true"
+					elseif weaponSetNode.attrib.ignoreItemMods == "true" then
+						-- Backwards compatibility with older builds that used the combined ignoreItemMods flag
+						autoAttributeConfigs[weaponSetIdx].ignoreEquipmentMods = true
+						autoAttributeConfigs[weaponSetIdx].ignoreJewelMods = true
+					end
 					autoAttributeConfigs[weaponSetIdx].useAttrReq = weaponSetNode.attrib.useAttrReq == "true"
 					autoAttributeConfigs[weaponSetIdx].useForBothSets = weaponSetNode.attrib.useForBothSets == "true"
 					for _, attrEntry in ipairs(weaponSetNode) do
@@ -121,7 +129,8 @@ function M.SaveToXML(configs)
 			elem = "WeaponSet" .. weaponSet,
 			attrib = {
 				enabled = tostring(configSet.enabled),
-				ignoreItemMods = tostring(configSet.ignoreItemMods),
+				ignoreEquipmentMods = tostring(configSet.ignoreEquipmentMods),
+				ignoreJewelMods = tostring(configSet.ignoreJewelMods),
 				useAttrReq = tostring(configSet.useAttrReq),
 				useForBothSets = tostring(configSet.useForBothSets),
 			}
@@ -224,19 +233,26 @@ function M.GetWeaponSetEnv(build, targetSet, envCache)
 	return mainEnv
 end
 
--- Return effective attribute weights for `autoAttributeSet` given a weapon-set calculation environment
+-- Return current attribute requirements from a weapon-set calculation environment
+---@param env table | nil
+---@return table reqs `{ str = number, dex = number, int = number }`
+function M.GetAttributeRequirements(env)
+	local output = env and env.player and env.player.output
+	local reqs = { }
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		reqs[attr] = (output and output[ATTRIBUTE_INFO[attr].reqKey]) or 0
+	end
+	return reqs
+end
+
+-- Return effective attribute weights for `autoAttributeSet`
 ---@param autoAttributeSet table
 ---@param env table | nil
 ---@return table weights `{ str = number, dex = number, int = number }`
 function M.GetEffectiveWeights(autoAttributeSet, env)
-	local output = env and env.player and env.player.output
 	local weights = { }
 	for _, attr in ipairs(ATTRIBUTE_LIST) do
-		if autoAttributeSet.useAttrReq then
-			weights[attr] = output and (output[ATTRIBUTE_INFO[attr].reqKey] or 0) or (autoAttributeSet[attr].weight or 0)
-		else
-			weights[attr] = autoAttributeSet[attr].weight or 0
-		end
+		weights[attr] = autoAttributeSet[attr].weight or 0
 	end
 	return weights
 end
@@ -292,14 +308,59 @@ function M.PrecalcPathAttrResults(build, env, path)
 	return cachedPathAttrResults
 end
 
+-- Build a filtered view of `itemModDB` containing only attribute mods from ignored categories (equipment and/or jewels)
+---@param env table
+---@param ignoreEquipmentMods boolean
+---@param ignoreJewelMods boolean
+---@return table | nil ignoredModDB
+local function getIgnoredItemModDB(env, ignoreEquipmentMods, ignoreJewelMods)
+	local itemModDB = env.itemModDB
+	if not itemModDB or (not ignoreEquipmentMods and not ignoreJewelMods) then
+		return nil
+	end
+	if ignoreEquipmentMods and ignoreJewelMods then
+		return itemModDB
+	end
+
+	local items = env.build and env.build.itemsTab and env.build.itemsTab.items
+	local filteredModDB = new("ModDB"):ModDB()
+	filteredModDB.conditions = itemModDB.conditions
+	filteredModDB.multipliers = itemModDB.multipliers
+
+	for _, attr in ipairs(ATTRIBUTE_LIST) do
+		local attrUpper = ATTRIBUTE_INFO[attr].stat
+		local modList = itemModDB.mods[attrUpper]
+		if modList then
+			for _, mod in ipairs(modList) do
+				local itemId = mod.source and tonumber(mod.source:match("^Item:(%d+):"))
+				local item = itemId and items and items[itemId]
+				local isJewel = item and item.type == "Jewel"
+				if (isJewel and ignoreJewelMods) or (not isJewel and ignoreEquipmentMods) then
+					filteredModDB:AddMod(mod)
+				end
+			end
+		end
+	end
+
+	return filteredModDB
+end
+
 -- Calculates initial total effects of player attribute mods, which is cached to avoid parsing mods on each pass
 ---@param env table calculation environment containing `player.modDB` and `itemModDB`
----@param ignoreItemMods boolean whether item mods affecting attributes should be ignored
+---@param ignoreConfig table | boolean | nil autoAttributeSet config (`ignoreEquipmentMods`/`ignoreJewelMods`), or legacy boolean to ignore all item mods
 ---@param attrOffset table | nil optional table `{str/dex/int = { base = number, inc = number, more = number } }`. Used to manually offset certain stats, e.g. when re-allocating entire tree. Ignored if `nil`
 ---@return table playerAttr table with subtable for each attribute: `{str/dex/int = {base = number, inc = number, more = number, itemBase = number, itemInc = number, itemMore = number, mult = number, total = number} }`
-function M.InitAutoAttributePlayerCache(env, ignoreItemMods, attrOffset)
+function M.InitAutoAttributePlayerCache(env, ignoreConfig, attrOffset)
 	local playerModDB = env.player.modDB
-	local itemModDB = env.itemModDB
+	local ignoreEquipmentMods, ignoreJewelMods
+	if type(ignoreConfig) == "table" then
+		ignoreEquipmentMods = ignoreConfig.ignoreEquipmentMods and true or false
+		ignoreJewelMods = ignoreConfig.ignoreJewelMods and true or false
+	else
+		ignoreEquipmentMods = ignoreConfig and true or false
+		ignoreJewelMods = ignoreConfig and true or false
+	end
+	local ignoredModDB = getIgnoredItemModDB(env, ignoreEquipmentMods, ignoreJewelMods)
 
 	-- Initialize player attribute values
 	local playerAttr = { }
@@ -312,12 +373,12 @@ function M.InitAutoAttributePlayerCache(env, ignoreItemMods, attrOffset)
 		playerAttr[attr].inc = playerModDB:Sum("INC", nil, attrUpper)
 		playerAttr[attr].more = playerModDB:More(nil, attrUpper)
 
-		-- Remove item effects if configured
+		-- Remove item/jewel effects if configured
 		-- NOTE: I believe this currently wouldn't work with "override" mods or "Omniscience", but I don't think those exist in PoE2 atm
-		if ignoreItemMods and itemModDB then
-			playerAttr[attr].itemBase = itemModDB:Sum("BASE", nil, attrUpper)
-			playerAttr[attr].itemInc = itemModDB:Sum("INC", nil, attrUpper)
-			playerAttr[attr].itemMore = itemModDB:More(nil, attrUpper)
+		if ignoredModDB then
+			playerAttr[attr].itemBase = ignoredModDB:Sum("BASE", nil, attrUpper)
+			playerAttr[attr].itemInc = ignoredModDB:Sum("INC", nil, attrUpper)
+			playerAttr[attr].itemMore = ignoredModDB:More(nil, attrUpper)
 			playerAttr[attr].base = playerAttr[attr].base - playerAttr[attr].itemBase
 			playerAttr[attr].inc = playerAttr[attr].inc - playerAttr[attr].itemInc
 			playerAttr[attr].more = playerAttr[attr].itemMore ~= 0 and (playerAttr[attr].more / playerAttr[attr].itemMore) or 0
@@ -353,7 +414,7 @@ function M.GetAutoAttribute(autoAttributeSet, env, cachedPlayerAttr, cachedPathA
 	if cachedPlayerAttr ~= nil then
 		playerAttr = cachedPlayerAttr
 	else
-		playerAttr = M.InitAutoAttributePlayerCache(env, autoAttributeSet.ignoreItemMods, cachedPathAttrResults)
+		playerAttr = M.InitAutoAttributePlayerCache(env, autoAttributeSet, cachedPathAttrResults)
 	end
 
 	local weights = effectiveWeights or M.GetEffectiveWeights(autoAttributeSet, env)
@@ -381,12 +442,13 @@ function M.GetAutoAttribute(autoAttributeSet, env, cachedPlayerAttr, cachedPathA
 
 	local neededAttr = nil
 
-	-- First: check if there is an absolute deficit in requirements that supersedes relative differences
+	-- First: check if there is an absolute deficit in attribute requirements (manual Max Value still takes priority)
 	if autoAttributeSet.useAttrReq then
+		local reqs = M.GetAttributeRequirements(env)
 		local maxDeficit = 0 -- based on absolute value
 		for _, attr in ipairs(ATTRIBUTE_LIST) do
 			if playerAttr[attr].eligible then
-				local currentDeficit = (weights[attr] or 0) - playerAttr[attr].effTotal
+				local currentDeficit = (reqs[attr] or 0) - playerAttr[attr].effTotal
 				if currentDeficit > maxDeficit then
 					maxDeficit = currentDeficit
 					neededAttr = attr
@@ -579,7 +641,7 @@ function M.AutoReallocAllAttributeNodes(spec, targetWeaponSet, includeShared, en
 	local attrNodes, attrModOffsets = M.GetReallocatableNodes(spec, targetWeaponSet, includeShared)
 
 	-- Initialise "corrected" playerAttrCache, i.e. player stats, but with attributes from base attribute passives subtracted
-	local playerAttrCache = M.InitAutoAttributePlayerCache(env, autoAttributeSet.ignoreItemMods, attrModOffsets)
+	local playerAttrCache = M.InitAutoAttributePlayerCache(env, autoAttributeSet, attrModOffsets)
 
 	-- Pass 1: Determine target attribute counts across all eligible nodes
 	local targetCounts = { str = 0, dex = 0, int = 0 }
@@ -845,20 +907,17 @@ function M.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
 
 	if autoAttributeSet and autoAttributeSet.enabled then
 		local hintTxt = colorCodes.TIP .. "Automatic Attribute Allocation is " .. colorCodes.POSITIVE .. "enabled^7"
-		local mainEnv = build.calcsTab and build.calcsTab.mainEnv
-		local configTxt
-		if autoAttributeSet.useAttrReq and (not mainEnv or mainEnv.weaponSet ~= targetSet) then
-			configTxt = "^7Weights: ^8Using Set " .. (WEAPON_SET_LABEL[targetSet] or tostring(targetSet)) .. " Attribute Requirements^7"
-		else
-			local weights = M.GetEffectiveWeights(autoAttributeSet, mainEnv)
-			configTxt = "^7Weights: "
-			configTxt = configTxt .. colorCodes.STRENGTH .. "Str: ^7" .. (weights.str or 0) .. (autoAttributeSet.str.useMaxVal and (" ^8[max: " .. (autoAttributeSet.str.max or "0") .. "]") or "") .. " ^7| "
-			configTxt = configTxt .. colorCodes.DEXTERITY .. "Dex: ^7" .. (weights.dex or 0) .. (autoAttributeSet.dex.useMaxVal and (" ^8[max: " .. (autoAttributeSet.dex.max or "0") .. "]") or "") .. " ^7| "
-			configTxt = configTxt .. colorCodes.INTELLIGENCE .. "Int: ^7" .. (weights.int or 0) .. (autoAttributeSet.int.useMaxVal and (" ^8[max: " .. (autoAttributeSet.int.max or "0") .. "]") or "") .. "^7"
-		end
+		local weights = M.GetEffectiveWeights(autoAttributeSet)
+		local configTxt = "^7Weights: "
+		configTxt = configTxt .. colorCodes.STRENGTH .. "Str: ^7" .. (weights.str or 0) .. (autoAttributeSet.str.useMaxVal and (" ^8[max: " .. (autoAttributeSet.str.max or "0") .. "]") or "") .. " ^7| "
+		configTxt = configTxt .. colorCodes.DEXTERITY .. "Dex: ^7" .. (weights.dex or 0) .. (autoAttributeSet.dex.useMaxVal and (" ^8[max: " .. (autoAttributeSet.dex.max or "0") .. "]") or "") .. " ^7| "
+		configTxt = configTxt .. colorCodes.INTELLIGENCE .. "Int: ^7" .. (weights.int or 0) .. (autoAttributeSet.int.useMaxVal and (" ^8[max: " .. (autoAttributeSet.int.max or "0") .. "]") or "") .. "^7"
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, hintTxt)
 		tooltip:AddLine(14, configTxt)
+		if autoAttributeSet.useAttrReq then
+			tooltip:AddLine(14, "^8Prioritising Weapon Set " .. (WEAPON_SET_LABEL[targetSet] or tostring(targetSet)) .. " Attribute Requirements^7")
+		end
 		tooltip:AddSeparator(14)
 	end
 end
@@ -881,6 +940,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	local controls = { }
 	local configs = copyTable(spec.autoAttributeConfigs or M.CreateDefaultConfigs()) -- will initialize if not yet set
 	local backupConfigs = { } -- stores backups to restore values after set gets "overridden" via `useForBothSets`
+	local currentReqs = { str = 0, dex = 0, int = 0 }
 
 	-- Check if one set takes priority for both
 	---@return 1 | 2 | nil
@@ -894,19 +954,28 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 		return nil
 	end
 
+	-- Highlight Max Value fields in red when an active Max limit is below the current attribute requirement
+	local function updateMaxValHighlights()
+		local currentSet = configs[cfgSet()]
+		for _, attr in ipairs(ATTRIBUTE_LIST) do
+			local maxCtrl = controls[attr .. "MaxVal"]
+			if maxCtrl then
+				local attrCfg = currentSet[attr]
+				local isConflict = currentSet.enabled and currentSet.useAttrReq and attrCfg.useMaxVal and attrCfg.max ~= nil and attrCfg.max < (currentReqs[attr] or 0)
+				maxCtrl.textCol = isConflict and colorCodes.NEGATIVE or "^7"
+				maxCtrl.inactiveCol = isConflict and colorCodes.NEGATIVE or "^8"
+			end
+		end
+	end
+
 	-- used to disable/enable config fields when main option is set
 	local function toggleOptions(state)
 		local isOverriden = getOverrideSet() and getOverrideSet() ~= cfgSet()
-		local currentSet = configs[cfgSet()]
 
 		-- loop over all controls and switch all except always active ones like "save" and "cancel" or special conditions
 		for key, control in pairs(controls) do
 			if not (key:find("enabled") or key:find("apply") or key:find("cancel") or key:find("weaponSwap") or key:find("reallocateAll")) then
-				if key:find("Weight") and currentSet.useAttrReq then
-					control.enabled = false
-				else
-					control.enabled = state
-				end
+				control.enabled = state
 			elseif key:find("enabled") then
 				-- always disable overall `enabled` checkbox if set is overridden, otherwise always enable
 				if isOverriden then
@@ -923,6 +992,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 				end
 			end
 		end
+		updateMaxValHighlights()
 	end
 
 	local function updateControlValues()
@@ -948,23 +1018,18 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 
 		local currentSet = configs[nominalSetIdx]
 		local env = currentSet.useAttrReq and M.GetWeaponSetEnv(build, nominalSetIdx, envCache) or nil
-		local output = env and env.player and env.player.output
+		currentReqs = M.GetAttributeRequirements(env)
 
 		-- Update general toggle controls
 		controls.enabledCheck.state = currentSet.enabled
 		controls.useAttrReqCheck.state = currentSet.useAttrReq
-		controls.ignoreItemModsCheck.state = currentSet.ignoreItemMods
+		controls.ignoreEquipmentModsCheck.state = currentSet.ignoreEquipmentMods
+		controls.ignoreJewelModsCheck.state = currentSet.ignoreJewelMods
 		controls.useForBothSetsCheck.state = currentSet.useForBothSets
 
 		-- Update dynamically generated attribute rows
 		for _, attr in ipairs(ATTRIBUTE_LIST) do
-			local displayWeight
-			if currentSet.useAttrReq then
-				displayWeight = tostring(output and output[ATTRIBUTE_INFO[attr].reqKey] or 0)
-			else
-				displayWeight = tostring(currentSet[attr].weight or "")
-			end
-			controls[attr .. "Weight"]:SetText(displayWeight, false)
+			controls[attr .. "Weight"]:SetText(tostring(currentSet[attr].weight or ""), false)
 			controls[attr .. "MaxVal"]:SetText(tostring(currentSet[attr].max or ""), false)
 			controls[attr .. "UseMaxVal"].state = currentSet[attr].useMaxVal
 		end
@@ -1081,12 +1146,24 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 		local attrInfo = ATTRIBUTE_INFO[attr]
 		controls[attr .. "Label"] = new("LabelControl"):LabelControl({ "TOPLEFT", i == 1 and controls.attributeLabel or controls[ATTRIBUTE_LIST[i - 1] .. "Label"], "BOTTOMLEFT" }, { 0, settingsSection.marginY / 2, settingsColumns[1].width, settingsColumns[1].height - 2 }, colorCodes[attrInfo.colorKey] .. attrInfo.name .. ":^7")
 		controls[attr .. "Weight"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Label"], "LEFT" }, { settingsSection.marginX + controls.attributeLabel.width(), 0, settingsColumns[2].width, settingsColumns[2].height }, configs[cfgSet()][attr].weight, nil, "%D", nil, function(value)
-			if not configs[cfgSet()].useAttrReq then
-				configs[cfgSet()][attr].weight = tonumber(value)
-			end
+			configs[cfgSet()][attr].weight = tonumber(value)
 		end, nil, nil, true)
 		controls[attr .. "Weight"]:AddToTabGroup(attrEditTabGroup)
-		controls[attr .. "MaxVal"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Weight"], "LEFT" }, { settingsSection.marginX + controls.weightLabel.width(), 0, settingsColumns[3].width, settingsColumns[3].height }, configs[cfgSet()][attr].max, nil, "%D", nil, function(value) configs[cfgSet()][attr].max = tonumber(value) end, nil, nil, true)
+		controls[attr .. "MaxVal"] = new("EditControl"):EditControl({ "LEFT", controls[attr .. "Weight"], "LEFT" }, { settingsSection.marginX + controls.weightLabel.width(), 0, settingsColumns[3].width, settingsColumns[3].height }, configs[cfgSet()][attr].max, nil, "%D", nil, function(value)
+			configs[cfgSet()][attr].max = tonumber(value)
+			updateMaxValHighlights()
+		end, nil, nil, true)
+		controls[attr .. "MaxVal"].tooltipFunc = function(tooltip)
+			tooltip:Clear()
+			local currentSet = configs[cfgSet()]
+			local attrCfg = currentSet[attr]
+			local reqVal = currentReqs[attr] or 0
+			if currentSet.enabled and currentSet.useAttrReq and attrCfg.useMaxVal and attrCfg.max ~= nil and attrCfg.max < reqVal then
+				local setLabel = WEAPON_SET_LABEL[cfgSet()] or tostring(cfgSet())
+				tooltip:AddLine(16, colorCodes.NEGATIVE .. string.format("Max Value (%d) is below the current %s requirement (%d) for Weapon Set %s.", attrCfg.max, attrInfo.name, reqVal, setLabel))
+				tooltip:AddLine(16, "^7Manual Max Value takes priority and will stop allocating " .. attrInfo.name .. " before the requirement is met.")
+			end
+		end
 		controls[attr .. "MaxVal"]:AddToTabGroup(attrEditTabGroup)
 		controls[attr .. "UseMaxVal"] = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls[attr .. "MaxVal"], "LEFT" }, { settingsSection.marginX + controls.maxValLabel.width(), 0, settingsColumns[4].height }, "", function(state)
 			if state then -- If box is switched to 'checked', only allow change if less than two boxes are checked
@@ -1099,26 +1176,41 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			else
 				configs[cfgSet()][attr].useMaxVal = state
 			end
-		end, "Enabling a \"Max Value\" will ignore the weight and stop allocating this attribute once the threshold is exceeded\n^8(no more than two attributes can be limited this way)^7", configs[cfgSet()][attr].useMaxVal)
+			updateMaxValHighlights()
+		end, "Enabling a \"Max Value\" will ignore the weight and stop allocating this attribute once the threshold is exceeded\n^7Takes priority over \"Meet Requirements First\" (highlighted in red if below current requirement)\n^8(no more than two attributes can be limited this way)^7", configs[cfgSet()][attr].useMaxVal)
 	end
 
 	-- Extra Options Section
 	local extraOptionsXOffset = controls[settingsColumns[1].id .. "Label"].width() + controls[settingsColumns[2].id .. "Label"].width() + (2 * settingsSection.marginX) -- sum of dynamic widths and margins
 
-	-- Use Attribute Requirements option
-	controls.useAttrReqLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.intLabel, "BOTTOMLEFT" }, { 0, settingsSection.marginY, settingsColumns[1].width, settingsColumns[1].height }, "^7Use Attribute Requirements")
+	-- Meet Attribute Requirements First option
+	controls.useAttrReqLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.intLabel, "BOTTOMLEFT" }, { 0, settingsSection.marginY, settingsColumns[1].width, settingsColumns[1].height }, "^7Meet Requirements First")
 	controls.useAttrReqCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.useAttrReqLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(state)
 		configs[cfgSet()].useAttrReq = state
 		updateControlValues()
 	end,
-	"^7Enabling this option will automatically set the weights to current attribute requirements\n^8(You can still manually set \"Max Value\")^7", configs[cfgSet()].useAttrReq
+	"^7Enabling this option will prioritise satisfying current attribute requirements (Str/Dex/Int) before distributing remaining nodes using your configured Weights\n^8(Manual \"Max Value\" limits still take priority over requirements)^7", configs[cfgSet()].useAttrReq
 	)
-	-- Ignore Item Mods option
-	controls.ignoreItemModsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.useAttrReqLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Ignore Item Mods")
-	controls.ignoreItemModsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.ignoreItemModsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(value) configs[cfgSet()].ignoreItemMods = value end, "^7Enabling this option will ignore attributes gained from items, jewels, and character runes when calculating total player attributes\n^8(This includes both flat and percentage modifiers)^7", configs[cfgSet()].ignoreItemMods)
+	controls.attrReqHint = new("LabelControl"):LabelControl({ "LEFT", controls.useAttrReqCheck, "RIGHT" }, { 8, 0, 0, 16 }, function()
+		return "^8(Req: " .. colorCodes.STRENGTH .. (currentReqs.str or 0) .. "^8 / " .. colorCodes.DEXTERITY .. (currentReqs.dex or 0) .. "^8 / " .. colorCodes.INTELLIGENCE .. (currentReqs.int or 0) .. "^8)"
+	end)
+	controls.attrReqHint.shown = function()
+		return configs[cfgSet()].useAttrReq
+	end
+
+	-- Ignore Mods options (Equipment / Jewels)
+	controls.ignoreModsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.useAttrReqLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Ignore Mods")
+	controls.ignoreEquipmentModsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.ignoreModsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "", function(value)
+		configs[cfgSet()].ignoreEquipmentMods = value
+	end, "^7Enabling this option will ignore attribute modifiers gained from equipped gear, flasks/charms, and runes when calculating total player attributes\n^8(This includes both flat and percentage modifiers)^7", configs[cfgSet()].ignoreEquipmentMods)
+	controls.ignoreEquipmentModsLabel = new("LabelControl"):LabelControl({ "LEFT", controls.ignoreEquipmentModsCheck, "RIGHT" }, { 5, 0, 0, 16 }, "^7Equipment")
+	controls.ignoreJewelModsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.ignoreEquipmentModsLabel, "RIGHT" }, { 14, 0, 18 }, "", function(value)
+		configs[cfgSet()].ignoreJewelMods = value
+	end, "^7Enabling this option will ignore attribute modifiers gained from socketed jewels when calculating total player attributes\n^8(This includes both flat and percentage modifiers)^7", configs[cfgSet()].ignoreJewelMods)
+	controls.ignoreJewelModsLabel = new("LabelControl"):LabelControl({ "LEFT", controls.ignoreJewelModsCheck, "RIGHT" }, { 5, 0, 0, 16 }, "^7Jewels")
 
 	-- Use for both weapon sets option
-	controls.useForBothSetsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.ignoreItemModsLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Use for both Weapon Sets")
+	controls.useForBothSetsLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.ignoreModsLabel, "BOTTOMLEFT" }, { 0, 10, settingsColumns[1].width, settingsColumns[1].height }, "^7Use for both Weapon Sets")
 	controls.useForBothSetsCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.useForBothSetsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
 		function(value)
 			local activeSet = cfgSet()
