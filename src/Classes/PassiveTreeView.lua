@@ -594,7 +594,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
-	main:DrawBackground(viewPort)
+	-- Draw on the caller's sublayer so embedded views (e.g. breakdown node preview) aren't covered
+	main:DrawBackground(viewPort, true)
 
 	-- draw allocMode text
 	self:DrawAllocMode(spec.allocMode, viewPort)

@@ -1505,12 +1505,16 @@ function main:OpenAboutPopup(helpSectionIndex)
 	self:OpenPopup(popupWidth, 628, "About", controls)
 end
 
-function main:DrawBackground(viewPort)
-	SetDrawLayer(nil, -100)
+function main:DrawBackground(viewPort, keepLayer)
+	if not keepLayer then
+		SetDrawLayer(nil, -100)
+	end
 	SetDrawColor(8 / 255, 12 / 255, 17 / 255)
 	DrawImage(nil, viewPort.x, viewPort.y, viewPort.width, viewPort.height)
 	SetDrawColor(1, 1, 1, 1)
-	SetDrawLayer(nil, 0)
+	if not keepLayer then
+		SetDrawLayer(nil, 0)
+	end
 end
 
 function main:DrawArrow(x, y, width, height, dir)
