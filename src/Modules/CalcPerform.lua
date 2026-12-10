@@ -2039,6 +2039,7 @@ function calcs.perform(env, skipEHP)
 	local debuffs = { }
 	env.debuffs = debuffs
 	local curses = { }
+	local marks = { }
 	local minionCurses = {
 		limit = 1,
 	}
@@ -2487,16 +2488,29 @@ function calcs.perform(env, skipEHP)
 					end
 					mergeBuff(srcList, debuffs, buff.name)
 				end
+			elseif buff.type == "Mark" then
+				if env.mode_effective then
+					local mark = {
+						name = buff.name,
+						priority = determineCursePriority(buff.name, activeSkill),
+						isMark = true,
+						modList = new("ModList"):ModList(),
+					}
+					local mult = calcLib.mod(skillModList, skillCfg, "MarkEffect") * calcLib.mod(skillModList, skillCfg, "Magnitude")
+					mark.modList:ScaleAddList(buff.modList, mult, true)
+					if partyTabEnableExportBuffs then
+						buffExports["Curse"][buff.name] = { isMark = true, effectMult = mult, modList = buff.modList }
+					end
+					t_insert(marks, mark)
+				end
 			elseif buff.type == "Curse" or buff.type == "CurseBuff" then
-				local mark = activeSkill.skillTypes[SkillType.Mark]
 				modDB.conditions["SelfCast"..buff.name:gsub(" ","")] = not (activeSkill.skillTypes[SkillType.Triggered] or activeSkill.skillTypes[SkillType.Aura])
-				if env.mode_effective and (not enemyDB:Flag(nil, "Hexproof") or modDB:Flag(nil, "CursesIgnoreHexproof") or activeSkill.skillData.ignoreCurseLimit or activeSkill.skillData.ignoreHexproof) or mark then
+				if env.mode_effective and (not enemyDB:Flag(nil, "Hexproof") or modDB:Flag(nil, "CursesIgnoreHexproof") or activeSkill.skillData.ignoreCurseLimit or activeSkill.skillData.ignoreHexproof) then
 					local curse = {
 						name = buff.name,
 						fromPlayer = true,
 						priority = determineCursePriority(buff.name, activeSkill),
-						isMark = mark,
-						ignoreCurseLimit = (modDB:Flag(activeSkill.skillCfg, "CursesIgnoreCurseLimit") or activeSkill.skillData.ignoreCurseLimit or activeSkill.skillModList:Flag(nil, "CursesIgnoreCurseLimit")) and not mark or false,
+						ignoreCurseLimit = modDB:Flag(activeSkill.skillCfg, "CursesIgnoreCurseLimit") or activeSkill.skillData.ignoreCurseLimit or activeSkill.skillModList:Flag(nil, "CursesIgnoreCurseLimit") or false,
 						socketedCursesHexLimit = modDB:Flag(activeSkill.skillCfg, "SocketedCursesAdditionalLimit")
 					}
 					local inc = skillModList:Sum("INC", skillCfg, "CurseEffect") + enemyDB:Sum("INC", nil, "CurseEffectOnSelf")
@@ -2504,11 +2518,9 @@ function calcs.perform(env, skipEHP)
 						inc = inc + skillModList:Sum("INC", skillCfg, "AuraEffect")
 					end
 					local more = skillModList:More(skillCfg, "CurseEffect") * calcLib.mod(skillModList, skillCfg, "Magnitude")
-					local moreMark = more
+					local moreSource = more
 					-- This is non-ideal, but the only More for enemy is the boss effect
-					if not curse.isMark then
-						more = more * enemyDB:More(nil, "CurseEffectOnSelf")
-					end
+					more = more * enemyDB:More(nil, "CurseEffectOnSelf")
 					local mult = 0
 					if not (modDB:Flag(nil, "SelfAurasOnlyAffectYou") and activeSkill.skillTypes[SkillType.Aura]) then --If your aura only effect you blasphemy does nothing
 						mult = (1 + inc / 100) * more
@@ -2517,7 +2529,7 @@ function calcs.perform(env, skipEHP)
 						curse.modList = new("ModList"):ModList()
 						curse.modList:ScaleAddList(buff.modList, mult, true)
 						if partyTabEnableExportBuffs then
-							buffExports["Curse"][buff.name] = { isMark = curse.isMark, effectMult = curse.isMark and mult or (1 + inc / 100) * moreMark, modList = buff.modList }
+							buffExports["Curse"][buff.name] = { effectMult = (1 + inc / 100) * moreSource, modList = buff.modList }
 						end
 					else
 						-- Curse applies a buff; scale by curse effect, then buff effect
@@ -2756,8 +2768,19 @@ function calcs.perform(env, skipEHP)
 								end
 							end
 						end
+					elseif buff.type == "Mark" then
+						if env.mode_effective and activeMinionSkill.skillData.enable then
+							local mark = {
+								name = buff.name,
+								priority = determineCursePriority(buff.name, activeMinionSkill),
+								isMark = true,
+								modList = new("ModList"):ModList(),
+							}
+							mark.modList:ScaleAddList(buff.modList, calcLib.mod(skillModList, skillCfg, "MarkEffect") * calcLib.mod(skillModList, skillCfg, "Magnitude"))
+							t_insert(marks, mark)
+						end
 					elseif buff.type == "Curse" then
-						if env.mode_effective and activeMinionSkill.skillData.enable and (not enemyDB:Flag(nil, "Hexproof") or activeMinionSkill.skillTypes[SkillType.Mark]) then
+						if env.mode_effective and activeMinionSkill.skillData.enable and not enemyDB:Flag(nil, "Hexproof") then
 							local curse = {
 								name = buff.name,
 								priority = determineCursePriority(buff.name, activeMinionSkill),
@@ -3013,21 +3036,22 @@ function calcs.perform(env, skipEHP)
 		local mult = curse.effectMult / 100
 		if curse.isMark then
 			newCurse.isMark = true
+			newCurse.modList:ScaleAddList(curse.modList, mult, true)
+			t_insert(marks, newCurse)
 		else
-			mult = mult * enemyDB:More(nil, "CurseEffectOnSelf")
+			newCurse.modList:ScaleAddList(curse.modList, mult * enemyDB:More(nil, "CurseEffectOnSelf"), true)
+			t_insert(allyCurses, newCurse)
 		end
-		newCurse.modList:ScaleAddList(curse.modList, mult, true)
-		t_insert(allyCurses, newCurse)
 	end
 
-	-- Set curse limit
+	-- Set curse and mark limits
 	output.EnemyCurseLimit = modDB:Flag(nil, "CurseLimitIsMaximumPowerCharges") and output.PowerChargesMax or modDB:Sum("BASE", nil, "EnemyCurseLimit")
 	output.EnemyMarkLimit = modDB:Sum("BASE", nil, "EnemyMarkLimit")
-	curses.limit = output.EnemyCurseLimit + output.EnemyMarkLimit
+	curses.limit = output.EnemyCurseLimit
 	buffExports["CurseLimit"] = curses.limit
-	-- Temp different mark and curse slots to handle limits and priorities of both
+	-- Curses and marks have separate limits. Each fills its own slots by priority
 	local debuffSlots = { curseSlots = { }, markSlots = { } }
-	for _, source in ipairs({curses, minionCurses, allyCurses}) do
+	for _, source in ipairs({curses, minionCurses, allyCurses, marks}) do
 		for _, curse in ipairs(source) do
 			-- Calculate curses that ignore hex limit after
 			if not curse.ignoreCurseLimit and not curse.socketedCursesHexLimit then
@@ -3068,9 +3092,10 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
-	-- Merge curse and mark slots as we now process curse ignoring hex limit
-	curseSlots = tableConcat(debuffSlots.curseSlots, debuffSlots.markSlots)
+	-- Curses ignoring the hex limit are added after the limited ones
+	local curseSlots = debuffSlots.curseSlots
 	env.curseSlots = curseSlots
+	env.markSlots = debuffSlots.markSlots
 
 	for _, source in ipairs({curses, minionCurses}) do
 		for _, curse in ipairs(source) do
@@ -3156,18 +3181,13 @@ function calcs.perform(env, skipEHP)
 	for _, modList in pairs(debuffs) do
 		enemyDB:AddList(modList)
 	end
-	local cursesInCurseSlots = {}
-	for _, slot in ipairs(curseSlots) do
-		if not slot.isMark then
-			table.insert(cursesInCurseSlots, slot)
-		end
+	modDB.multipliers["CurseOnEnemy"] = #curseSlots
+	for _, slot in ipairs(env.markSlots) do
+		enemyDB.conditions["Marked"] = true
+		enemyDB:AddList(slot.modList)
 	end
-	modDB.multipliers["CurseOnEnemy"] = #cursesInCurseSlots
 	for _, slot in ipairs(curseSlots) do
 		enemyDB.conditions["Cursed"] = true
-		if slot.isMark then
-			enemyDB.conditions["Marked"] = true
-		end
 		if slot.modList then
 			enemyDB:AddList(slot.modList)
 		end
@@ -3535,7 +3555,7 @@ function calcs.perform(env, skipEHP)
                     if not v.party and v.value ~= 0 and v.source ~= "EnemyConfig" and v.source ~= "Base" and not v.source:find("Delirious") and not v.source:find("^Party") then
 						local skipValue = false
 						for _, tag in ipairs(v) do
-							if tag.effectType == "Curse" or tag.effectType == "AuraDebuff" then
+							if tag.effectType == "Curse" or tag.effectType == "Mark" or tag.effectType == "AuraDebuff" then
 								skipValue = true
 								break
 							end

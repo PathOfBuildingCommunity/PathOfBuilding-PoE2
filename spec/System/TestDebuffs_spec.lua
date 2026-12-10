@@ -175,4 +175,26 @@ Grants Skill: Level 15 Malice
 		assert.are.equal(98, critChance(false, 10))
 		assert.are.equal(100, critChance(true, 10))
 	end)
+	it("avoids scaling marks with curse effect", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.skillsTab:PasteSocketGroup("Freezing Mark 20/0  1")
+		runCallback("OnFrame")
+		local function freezeBuildup()
+			return build.calcsTab.mainEnv.enemyDB:More(nil, "FreezeBuildup")
+		end
+		local enemyConditions = build.calcsTab.mainEnv.enemyDB.conditions
+		assert.True(enemyConditions["Marked"])
+		assert.is_nil(enemyConditions["Cursed"])
+		local base = freezeBuildup()
+
+		build.configTab.input.customMods = "100% increased Effect of your Curses"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equal(base, freezeBuildup())
+
+		build.configTab.input.customMods = "100% increased Effect of your Mark Skills"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.True(freezeBuildup() > base)
+	end)
 end)

@@ -554,7 +554,7 @@ skills["BloodhoundsMarkPlayer"] = {
 			statDescriptionScope = "bloodhounds_mark",
 			statMap = {
 				["hunters_mark_%_of_max_threshold_to_trigger_explosion_on_death"] = {
-					mod("ExplosionThreshold", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("ExplosionThreshold", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Mark" }),
 				},
 			},
 			baseFlags = {
@@ -7580,10 +7580,10 @@ skills["SnipersMarkPlayer"] = {
 			statDescriptionScope = "snipers_mark",
 			statMap = {
 				["enemy_additional_critical_strike_multiplier_against_self"] = {
-					mod("SelfCritMultiplier", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("SelfCritMultiplier", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Mark" }),
 				},
 				["gem_quality_marked_enemy_damage_dealt_+%_final"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Mark" }),
 				},
 			},
 			baseFlags = {
@@ -10456,7 +10456,7 @@ skills["VoltaicMarkPlayer"] = {
 			statDescriptionScope = "voltaic_mark",
 			statMap = {
 				["thaumaturgist_mark_hit_damage_electrocute_multiplier_+%"] = {
-					mod("ElectrocuteBuildup", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("ElectrocuteBuildup", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Mark" }),
 				},
 				["thaumaturgist_mark_damage_buff_damage_%_to_gain_as_lightning"] = {
 					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),

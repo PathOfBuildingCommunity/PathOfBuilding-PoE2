@@ -15503,10 +15503,10 @@ skills["WolfPounceMarkPlayer"] = {
 			statDescriptionScope = "wolf_cross_slash_mark",
 			statMap = {
 				["skill_wolf_mark_damage_taken_+%_per_nearby_enemy"] = {
-					mod("DamageTaken", "INC", nil, 0, 0, { type = "Multiplier", var = "MinionPresenceCount", actor = "player", limitVar = "PredatorsMarkLimit", limitTotal = true }, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("DamageTaken", "INC", nil, 0, 0, { type = "Multiplier", var = "MinionPresenceCount", actor = "player", limitVar = "PredatorsMarkLimit", limitTotal = true }, { type = "GlobalEffect", effectType = "Mark" }),
 				},
 				["skill_wolf_mark_damage_taken_+%_cap"] = {
-					mod("Multiplier:PredatorsMarkLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("Multiplier:PredatorsMarkLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Mark" }),
 				},
 			},
 			baseFlags = {
