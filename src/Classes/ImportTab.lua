@@ -1047,6 +1047,9 @@ local function snapshotSocketGroupReimportState(socketGroup, isMainGroup)
 		enabled = socketGroup.enabled,
 		includeInFullDPS = socketGroup.includeInFullDPS,
 		groupCount = socketGroup.groupCount,
+		set1 = socketGroup.set1,
+		set2 = socketGroup.set2,
+		set3 = socketGroup.set3,
 		label = socketGroup.label,
 		mainActiveSkill = socketGroup.mainActiveSkill,
 		mainActiveSkillCalcs = socketGroup.mainActiveSkillCalcs,
@@ -1082,6 +1085,9 @@ local function applySocketGroupReimportState(socketGroup, state)
 	socketGroup.enabled = state.enabled
 	socketGroup.includeInFullDPS = state.includeInFullDPS
 	socketGroup.groupCount = state.groupCount
+	socketGroup.set1 = state.set1
+	socketGroup.set2 = state.set2
+	socketGroup.set3 = state.set3
 	socketGroup.label = state.label
 	socketGroup.mainActiveSkill = state.mainActiveSkill
 	socketGroup.mainActiveSkillCalcs = state.mainActiveSkillCalcs
