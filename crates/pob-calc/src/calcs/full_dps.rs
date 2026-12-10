@@ -150,12 +150,13 @@ pub fn calc_full_dps(build: &Rc<CalcBuild>, mode: Mode, over: &Override, spec_en
         if let Some(next) = next {
             let next_group = next.socket_group.clone().expect("filtered on socket group");
             let paired_pass = !Rc::ptr_eq(&skill_env, &full_env) && full_env.weapon_set_envs.borrow().is_some();
-            let next_over = if paired_pass || next_group.borrow().using_skill_set != Some(full_env.weapon_set.get()) {
-                group_override(build, over, &next_group)
-            } else {
-                over.clone()
-            };
+            let fresh = paired_pass || next_group.borrow().using_skill_set != Some(full_env.weapon_set.get());
+            let next_over = if fresh { group_override(build, over, &next_group) } else { over.clone() };
+            // The Lua rebuilds a fresh environment across a weapon set transition, and otherwise
+            // reinitialises the same one, which keeps its trigger source cache.
+            let trigger_source_cache = if fresh { None } else { full_env.trigger_source_cache.borrow().clone() };
             full_env = Rc::new(init_env(build, mode, next_over, None).env);
+            *full_env.trigger_source_cache.borrow_mut() = trigger_source_cache;
         }
     }
     add_ailment_rows(&mut full, &sources);
