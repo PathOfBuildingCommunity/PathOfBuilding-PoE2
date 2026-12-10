@@ -172,6 +172,7 @@ local modNameList = {
 	["tribute"] = "Tribute",
 	-- Life/Mana/Spirit/Runic Ward/Darkness
 	["maximum darkness"] = "Darkness",
+	["maximum nightguard"] = "Nightguard",
 	["spirit"] = "Spirit",
 	["maximum spirit"] = "Spirit",
 	["life"] = "Life",
@@ -3414,6 +3415,7 @@ local specialModList = {
 	["%+(%d+) to limit for elemental skills"] = function(num) return {
 		mod("AdditionalCooldownUses", "BASE", num, { type = "SkillType", skillTypeList = { SkillType.Cold, SkillType.Fire, SkillType.Lightning }})
 	} end,
+	["base maximum nightguard is (%d+)"] = function(num) return { mod("Nightguard", "BASE", num) } end,
 	-- Monk - Chayula
 	["base maximum darkness is (%d+)"] = function(num) return { flag("PlayerHasDarkness"), mod("Darkness", "BASE", num) } end,
 	["removes all spirit"] = { mod("Spirit", "OVERRIDE", 0) },

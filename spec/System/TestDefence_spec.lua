@@ -30,6 +30,54 @@ describe("TestDefence", function()
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
 
+	it("parses Embrace the Night as a keystone", function()
+		local mods, extra = modLib.parseMod("Embrace the Night")
+		assert.is_nil(extra)
+		assert.are.equals("Keystone", mods[1].name)
+		assert.are.equals("LIST", mods[1].type)
+		assert.are.equals("Embrace the Night", mods[1].value)
+	end)
+
+	it("applies Embrace the Night from a simulated tree entry only once", function()
+		build.characterLevel = 80
+		build.characterLevelAutoMode = false
+		build.controls.characterLevel:SetText(80)
+		local tree = build.spec.tree
+		local previous = tree.keystoneMap["Embrace the Night"]
+		local node = { id = 0, dn = "Embrace the Night", type = "Keystone", sd = {
+			"You have no Spirit",
+			"Base Maximum Nightguard is 100",
+			"+10 to Maximum Nightguard per Level",
+		} }
+		tree:ProcessStats(node)
+		tree.keystoneMap["Embrace the Night"] = node
+		build.configTab.input.customMods = "+100 to maximum Spirit\nEmbrace the Night\nEmbrace the Night"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local spirit = build.calcsTab.mainOutput.Spirit
+		local nightguard = build.calcsTab.mainOutput.Nightguard
+		tree.keystoneMap["Embrace the Night"] = previous
+		assert.are.equals(0, spirit)
+		assert.are.equals(900, nightguard)
+	end)
+
+	it("calculates Embrace the Night capacity and removes Spirit", function()
+		build.characterLevel = 80
+		build.characterLevelAutoMode = false
+		build.controls.characterLevel:SetText(80)
+		build.configTab.input.customMods = "+100 to maximum Spirit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.is_true(build.calcsTab.mainOutput.Spirit > 0)
+		assert.are.equals(0, build.calcsTab.mainOutput.Nightguard)
+
+		build.configTab.input.customMods = "+100 to maximum Spirit\nYou have no Spirit\nBase Maximum Nightguard is 100\n+10 to Maximum Nightguard per Level"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(0, build.calcsTab.mainOutput.Spirit)
+		assert.are.equals(900, build.calcsTab.mainOutput.Nightguard)
+	end)
+
 	it("converts total energy shield modifiers to mana", function()
 		build.configTab.input.customMods = "Convert 100% of maximum Energy Shield to maximum Mana\n100% increased maximum Mana"
 		build.configTab:BuildModList()
