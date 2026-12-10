@@ -3024,24 +3024,25 @@ function calcs.perform(env, skipEHP)
 	local allyPartyCurses = env.partyMembers["Curse"]
 	if allyPartyCurses["Curse"] then
 		allyCurses.limit = allyPartyCurses.limit
-	else
-		allyPartyCurses = { Curse = {} }
 	end
-	for curseName, curse in pairs(allyPartyCurses["Curse"]) do
+	for curseName, curse in pairs(allyPartyCurses["Curse"] or {}) do
 		local newCurse = {
 			name = curseName,
 			priority = 0,
 			modList = new("ModList"):ModList()
 		}
-		local mult = curse.effectMult / 100
-		if curse.isMark then
-			newCurse.isMark = true
-			newCurse.modList:ScaleAddList(curse.modList, mult, true)
-			t_insert(marks, newCurse)
-		else
-			newCurse.modList:ScaleAddList(curse.modList, mult * enemyDB:More(nil, "CurseEffectOnSelf"), true)
-			t_insert(allyCurses, newCurse)
-		end
+		newCurse.modList:ScaleAddList(curse.modList, curse.effectMult / 100 * enemyDB:More(nil, "CurseEffectOnSelf"), true)
+		t_insert(allyCurses, newCurse)
+	end
+	for markName, mark in pairs(allyPartyCurses["Mark"] or {}) do
+		local newMark = {
+			name = markName,
+			priority = 0,
+			isMark = true,
+			modList = new("ModList"):ModList()
+		}
+		newMark.modList:ScaleAddList(mark.modList, mark.effectMult / 100, true)
+		t_insert(marks, newMark)
 	end
 
 	-- Set curse and mark limits
