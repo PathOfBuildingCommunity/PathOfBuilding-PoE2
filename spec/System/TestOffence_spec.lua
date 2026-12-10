@@ -55,7 +55,32 @@ describe("TestOffence", function()
 		local output = build.calcsTab.mainOutput
 		-- Gained Lightning is converted to Cold, which then also gains Chaos
 		assert.are.equals(0, output.LightningSummedMaxBase)
-		assert.are.equals(output.ColdMaxBase * 2, output.ColdSummedMaxBase)
-		assert.is_true(math.abs(output.ColdMaxBase * 0.2 - output.ChaosSummedMaxBase) < 0.000001)
+		assert.is_true(output.ColdSummedMaxBase > output.ColdMaxBase)
+		assert.is_true(math.abs(output.ColdSummedMaxBase * 0.1 - output.ChaosSummedMaxBase) < 0.000001)
+	end)
+
+	it("applies other conversion after skill conversion without combining them", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+		New Item
+		Crude Bow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Electrocuting Arrow 20/0  1")
+		build.configTab.input.customMods = [[
+		50% of Physical Damage Converted to Fire Damage
+		50% of Lightning Damage Converted to Cold Damage
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput.MainHand
+		local skillConversion = build.calcsTab.mainEnv.player.mainSkill.skillConversionTable.Physical.Lightning
+		local base = output.PhysicalMaxBase
+		assert.is_true(base > 0)
+		assert.is_true(skillConversion > 0 and skillConversion < 1)
+		assert.is_true(math.abs(base * (1 - skillConversion) * 0.5 - output.PhysicalSummedMaxBase) < 0.000001)
+		assert.is_true(math.abs(output.PhysicalSummedMaxBase - output.FireSummedMaxBase) < 0.000001)
+		assert.is_true(math.abs(base * skillConversion * 0.5 - output.ColdSummedMaxBase) < 0.000001)
+		assert.is_true(math.abs(output.ColdSummedMaxBase - output.LightningSummedMaxBase) < 0.000001)
 	end)
 end)

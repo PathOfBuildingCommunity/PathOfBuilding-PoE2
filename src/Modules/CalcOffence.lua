@@ -162,12 +162,10 @@ local function calcConvertedDamage(activeSkill, stages)
 end
 
 -- Calculate min/max damage for the given damage type
-local function calcDamage(activeSkill, output, cfg, breakdown, damageType, typeFlags, convDst)
+local function calcDamage(activeSkill, output, cfg, breakdown, damageType, typeFlags)
 	local skillModList = activeSkill.skillModList
 
 	typeFlags = bor(typeFlags, dmgTypeFlags.flags[damageType])
-
-	local conversionTable = activeSkill.conversionTable
 
 	local addMin, addMax = 0, 0
 	local summedMin = output[damageType.."SummedMinBase"]
@@ -180,7 +178,6 @@ local function calcDamage(activeSkill, output, cfg, breakdown, damageType, typeF
 				source = damageType,
 				convSrc = (addMin ~= 0 or addMax ~= 0) and (addMin .. " to " .. addMax),
 				total = addMin .. " to " .. addMax,
-				convDst = convDst and s_format("%d%% to %s", conversionTable[damageType][convDst] * 100, convDst),
 			})
 		end
 		return addMin, addMax
@@ -201,7 +198,6 @@ local function calcDamage(activeSkill, output, cfg, breakdown, damageType, typeF
 			more = (more ~= 1 and "x "..more),
 			convSrc = (addMin ~= 0 or addMax ~= 0) and (addMin .. " to " .. addMax),
 			total = (round(summedMin * inc * more) + addMin) .. " to " .. (round(summedMax * inc * more) + addMax),
-			convDst = convDst and conversionTable[damageType][convDst] > 0 and s_format("%d%% to %s", conversionTable[damageType][convDst] * 100, convDst),
 		})
 	end
 
