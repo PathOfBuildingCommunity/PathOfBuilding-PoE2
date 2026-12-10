@@ -40,9 +40,9 @@ describe("Build display stats", function()
 			ManaUnreservedPercent = "ManaReserved",
 			SpiritUnreserved = "SpiritReserved",
 			SpiritUnreservedPercent = "SpiritReserved",
-			LifeLeechGainRate = "LifeLeech",
-			ManaLeechGainRate = "ManaLeech",
-			EnergyShieldLeechGainRate = "EnergyShieldLeech",
+			LifeLeechGainRate = "LifeLeechGain",
+			ManaLeechGainRate = "ManaLeechGain",
+			EnergyShieldLeechGainRate = "EnergyShieldLeechGain",
 		}
 		for _, statData in ipairs(build.displayStats) do
 			if expectedBreakdowns[statData.stat] then

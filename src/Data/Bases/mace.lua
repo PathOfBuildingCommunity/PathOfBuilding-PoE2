@@ -915,7 +915,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUni
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
-	tags = { default = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	tags = { default = true, mace = true, no_chaos_spell_mods = true, no_fire_spell_mods = true, no_lightning_spell_mods = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(200-300)% increased Freeze Buildup",
 	implicitModTypes = { { "elemental", "cold", "ailment" }, },
 	weapon = { PhysicalMin = 74, PhysicalMax = 154, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
