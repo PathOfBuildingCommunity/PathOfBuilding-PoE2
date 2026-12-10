@@ -6135,6 +6135,9 @@ local specialModList = {
 	["skills from corrupted gems have (%d+)%% of mana costs converted to life costs"] = function(num) return {
 		mod("HybridManaAndLifeCost_Life", "BASE", num, { type = "Condition", var = "GemCorrupted" }),
 	} end,
+	["skills from corrupted gems have (%d+)%% increased cost efficiency during any flask effect"] = function(num) return {
+		mod("CostEfficiency", "INC", num, { type = "Condition", var = "GemCorrupted" }, { type = "Condition", var = "UsingFlask" }),
+	} end,
 	["non%-channelling spells cost an additional (%d+)%% of your maximum life"] = function(num) return {
 		mod("LifeCostBase", "BASE", 1, nil, 0, KeywordFlag.Spell, { type = "PercentStat", percent = num, stat = "Life", floor = true }, { type = "SkillType", skillType = SkillType.Channel, neg = true })
 	} end,
