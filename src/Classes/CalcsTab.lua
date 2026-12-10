@@ -629,12 +629,14 @@ function CalcsTabClass:PowerBuilder()
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 					if node.path and not node.ascendancyName then
 						newPowerMax.singleStat = m_max(newPowerMax.singleStat, node.power.singleStat)
-						node.power.pathPower = node.power.singleStat
-						local pathNodes = { }
-						for _, node in pairs(node.path) do
-							pathNodes[node] = true
-						end
-						if distance > 1 then
+						if distance <= 1 then
+							node.power.pathPower = node.power.singleStat
+						elseif node.power.singleStat > 0 and self.build.treeTab:IsPowerReportNode(node) then
+							-- The unallocated report only includes nodes with a positive standalone score.
+							local pathNodes = { }
+							for _, pathNode in pairs(node.path) do
+								pathNodes[pathNode] = true
+							end
 							node.power.pathPower = self:CalculatePowerStat(self.powerStat, calcFunc({ addNodes = pathNodes }, useFullDPS), calcBase)
 						end
 					end
@@ -655,13 +657,13 @@ function CalcsTabClass:PowerBuilder()
 				local output = cache[node.modKey.."_remove"]
 				if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
-					if node.depends and not node.ascendancyName then
+					if node.depends and self.build.treeTab:IsPowerReportNode(node) then
 						node.power.pathPower = node.power.singleStat
-						local pathNodes = { }
-						for _, node in pairs(node.depends) do
-							pathNodes[node] = true
-						end
 						if #node.depends > 1 then
+							local pathNodes = { }
+							for _, pathNode in pairs(node.depends) do
+								pathNodes[pathNode] = true
+							end
 							node.power.pathPower = self:CalculatePowerStat(self.powerStat, calcFunc({ removeNodes = pathNodes }, useFullDPS), calcBase)
 						end
 					end
