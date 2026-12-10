@@ -504,6 +504,12 @@ Ruby]])
 				assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
 			end)
 
+			it("Loads the legacy useSecondWeaponSet flag", function()
+				local xml = build:SaveDB("test"):gsub(' weaponSet="%d"', ' useSecondWeaponSet="true"')
+				loadBuildFromXML(xml)
+				assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
+			end)
+
 			it("Preserves active slot flags when switching between item sets", function()
 				itemSetService:NewItemSet("First Set")
 				itemSetService:NewItemSet("Second Set")

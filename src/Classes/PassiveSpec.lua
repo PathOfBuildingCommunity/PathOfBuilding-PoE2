@@ -306,7 +306,7 @@ function PassiveSpecClass:Save(xml)
 		[1] = self:EncodeURL("https://www.pathofexile.com/passive-skill-tree/")
 	})
 
-	if #weaponSets > 0 then
+	if next(weaponSets) then
 		local weaponSetNumbers = { }
 		for weaponSet in pairs(weaponSets) do
 			t_insert(weaponSetNumbers, weaponSet)

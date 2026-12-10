@@ -1762,6 +1762,29 @@ describe("TestSkills", function()
 		assert.are.equals("Set 3", build.skillsTab:GetSocketGroupWeaponSetLabel(group))
 		build.itemsTab:AddItemTooltip(new("Tooltip"):Tooltip(), quarterstaff, build.itemsTab.slots["Weapon 1 Set 3"])
 
+		-- Full DPS with set 1 active pulls in skills from both other sets
+		local club = new("Item"):Item("New Item\nWooden Club")
+		build.itemsTab:AddItem(club, true)
+		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(club.id)
+		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1")
+		local boneshatter = findGemGroup("Boneshatter")
+		recalculate()
+		build.skillsTab:ReconcileSocketGroupWeaponSets(build.calcsTab.mainEnv, boneshatter)
+		assert.are.equals("Set 2", build.skillsTab:GetSocketGroupWeaponSetLabel(boneshatter))
+		group.includeInFullDPS, boneshatter.includeInFullDPS = true, true
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, findGemGroup("Bow Shot"))
+		recalculate()
+		local env = build.calcsTab.mainEnv
+		assert.are.equals(1, env.weaponSet)
+		assert.is_not_nil(env.weaponSetEnvs[2])
+		assert.is_not_nil(env.weaponSetEnvs[3])
+		local fullDPSSkills = { }
+		for _, skill in ipairs(build.calcsTab.mainOutput.SkillDPS) do
+			fullDPSSkills[skill.name] = true
+		end
+		assert.is_true(fullDPSSkills["Boneshatter"])
+		assert.is_true(fullDPSSkills["Falling Thunder"])
+
 		-- Loading with set 1 active must not widen groups restricted to set 3
 		local fireball = findGemGroup("Fireball")
 		fireball.set1, fireball.set2 = false, false
