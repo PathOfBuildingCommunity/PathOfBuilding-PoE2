@@ -122,11 +122,15 @@ pub(crate) fn do_actor_attribs_conditions(env: &Env, actor: &ActorRef) {
 
     calculate_attributes(&mod_db, &output, breakdown.as_ref());
     {
-        let mut out = output.borrow_mut();
-        let total = out.num("Str") + out.num("Dex") + out.num("Int");
-        out.set("TotalAttr", total);
-        out.set("Devotion", mod_db.sum(ModType::Base, None, &["Devotion"]));
-        out.set("Tribute", mod_db.sum(ModType::Base, None, &["Tribute"]));
+        let total = {
+            let out = output.borrow();
+            out.num("Str") + out.num("Dex") + out.num("Int")
+        };
+        output.borrow_mut().set("TotalAttr", total);
+        let devotion = mod_db.sum(ModType::Base, None, &["Devotion"]);
+        output.borrow_mut().set("Devotion", devotion);
+        let tribute = mod_db.sum(ModType::Base, None, &["Tribute"]);
+        output.borrow_mut().set("Tribute", tribute);
     }
     add_attribute_bonuses(&mod_db, &output);
 

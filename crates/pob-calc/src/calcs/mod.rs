@@ -92,19 +92,20 @@ fn build_main_outputs(env: &Rc<Env>) {
             add_cost_warnings(env, &skill, &cached);
         }
     }
+    // Mods with stat tags read the output while they are summed, so each value is summed
+    // before the output is borrowed to store it.
     let output = env.player.output();
-    let mut out = output.borrow_mut();
+    let set = |key: &str, value: f64| output.borrow_mut().set(key, value);
     let db = &env.mod_db;
-    out.set("ExtraPoints", db.sum(ModType::Base, None, &["ExtraPoints"]));
-    out.set("WeaponSetPassivePoints", db.sum(ModType::Base, None, &["WeaponSetPassivePoints"]));
-    out.set("PassivePointsToWeaponSetPoints", db.sum(ModType::Base, None, &["PassivePointsToWeaponSetPoints"]));
+    set("ExtraPoints", db.sum(ModType::Base, None, &["ExtraPoints"]));
+    set("WeaponSetPassivePoints", db.sum(ModType::Base, None, &["WeaponSetPassivePoints"]));
+    set("PassivePointsToWeaponSetPoints", db.sum(ModType::Base, None, &["PassivePointsToWeaponSetPoints"]));
     let spec_cfg = ModCfg::source("Tree");
-    out.set("Spec:LifeInc", db.sum(ModType::Inc, None, &["Life"]));
-    out.set("Spec:ManaInc", db.sum(ModType::Inc, Some(&spec_cfg), &["Mana"]));
-    out.set("Spec:ArmourInc", db.sum(ModType::Inc, Some(&spec_cfg), &["Armour", "ArmourAndEvasion"]));
-    out.set("Spec:EvasionInc", db.sum(ModType::Inc, Some(&spec_cfg), &["Evasion", "ArmourAndEvasion"]));
-    out.set("Spec:EnergyShieldInc", db.sum(ModType::Inc, Some(&spec_cfg), &["EnergyShield"]));
-    drop(out);
+    set("Spec:LifeInc", db.sum(ModType::Inc, None, &["Life"]));
+    set("Spec:ManaInc", db.sum(ModType::Inc, Some(&spec_cfg), &["Mana"]));
+    set("Spec:ArmourInc", db.sum(ModType::Inc, Some(&spec_cfg), &["Armour", "ArmourAndEvasion"]));
+    set("Spec:EvasionInc", db.sum(ModType::Inc, Some(&spec_cfg), &["Evasion", "ArmourAndEvasion"]));
+    set("Spec:EnergyShieldInc", db.sum(ModType::Inc, Some(&spec_cfg), &["EnergyShield"]));
     *env.used.borrow_mut() = Some(collect_used_tables(env));
 }
 
@@ -120,9 +121,10 @@ fn add_cost_warnings(env: &Env, skill: &SkillRef, cached: &CachedSkillData) {
             .filter_map(|cost| cached_out.get(cost).map(|v| (cost, v)))
             .collect()
     };
+    let es_protects_mana = env.mod_db.flag(None, &["EnergyShieldProtectsMana"]);
+    let eternal_life = env.mod_db.flag(None, &["EternalLife"]);
     let output = env.player.output();
     let mut out = output.borrow_mut();
-    let es_protects_mana = env.mod_db.flag(None, &["EnergyShieldProtectsMana"]);
     out.set_flag("EnergyShieldProtectsMana", es_protects_mana);
     let skill_name = skill.active_effect.granted_effect.name.clone();
     let is_main = env.player.main_skill().is_some_and(|m| m.active_effect.granted_effect.name == skill_name);
@@ -145,7 +147,7 @@ fn add_cost_warnings(env: &Env, skill: &SkillRef, cached: &CachedSkillData) {
             continue;
         }
         // `Flag(...) and ...` is nil without the flag and false when a later test fails.
-        let eternal = env.mod_db.flag(None, &["EternalLife"])
+        let eternal = eternal_life
             .then(|| Value::Bool(cost == "LifeCost" && cached_cost > 0.0 && out.num("EnergyShieldRecoveryCap") > 0.0));
         out.set("EternalLifeWarning", eternal.unwrap_or(Value::Nil));
     }

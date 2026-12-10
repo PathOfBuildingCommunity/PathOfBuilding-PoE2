@@ -359,22 +359,24 @@ fn apply_rage(db: &StoreRef, output: &crate::model::OutputRef) {
     let rage_config = db.sum(ModType::Base, None, &["Multiplier:RageStack"]);
     let stacks = rage_config.min(max_stacks).max(if min_stacks > 0.0 { min_stacks } else { 0.0 });
     let rage_effect = db.override_num(None, &["RageEffect"]).unwrap_or_else(|| (stacks * mod_mult(db, None, &["RageEffect"])).floor());
-    let mut out = output.borrow_mut();
-    out.set("RageEffect", rage_effect);
+    // Mods with stat tags read the output while they are evaluated, so each write borrows
+    // it only for that write.
+    output.borrow_mut().set("RageEffect", rage_effect);
     db.add_mod(src_mod("Multiplier:RageEffect", ModType::Base, rage_effect, "Base"));
-    out.set("Rage", stacks);
-    out.set("MaximumRage", max_stacks);
+    output.borrow_mut().set("Rage", stacks);
+    output.borrow_mut().set("MaximumRage", max_stacks);
     db.add_mod(src_mod("Multiplier:Rage", ModType::Base, stacks, "Base"));
     let flags = if db.flag(None, &["Condition:RageSpellDamage"]) { ModFlag::Spell } else { ModFlag::Attack };
     db.add_mod(src_mod("Damage", ModType::More, rage_effect, "Rage").with_flags(flags));
     if stacks == max_stacks {
         db.add_mod(src_mod("Condition:HaveMaximumRage", ModType::Flag, true, ""));
     }
-    out.set("InherentRageLossDelay", 2.0 + db.sum(ModType::Base, None, &["InherentRageLossDelay"]));
+    let loss_delay = 2.0 + db.sum(ModType::Base, None, &["InherentRageLossDelay"]);
+    output.borrow_mut().set("InherentRageLossDelay", loss_delay);
     let loss = if db.flag(None, &["InherentRageLossIsPrevented"]) {
         0.0
     } else {
         10.0 * (1.0 + db.sum(ModType::Inc, None, &["InherentRageLoss"]) / 100.0)
     };
-    out.set("InherentRageLoss", loss);
+    output.borrow_mut().set("InherentRageLoss", loss);
 }
