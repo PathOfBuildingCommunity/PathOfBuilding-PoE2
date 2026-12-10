@@ -54,18 +54,18 @@ pub(super) struct Workers {
 }
 
 impl Workers {
-    /// Starts workers for `task_count` calculations, or `None` when too few to be worth it.
-    pub(super) fn start(build: &BuildState, stat: Option<&PowerStat>, task_count: usize) -> Option<Self> {
+    /// Starts workers on the build `xml` for `task_count` calculations, or `None` when too few
+    /// to be worth it. Dropping the result stops them.
+    pub(super) fn start(xml: &str, stat: Option<&PowerStat>, task_count: usize) -> Option<Self> {
         let count = worker_count(task_count);
         if count == 0 {
             return None;
         }
-        let xml = build.current_xml().ok()?;
         let (tasks, task_rx) = mpsc::channel::<(usize, Task)>();
         let (output_tx, outputs) = mpsc::channel();
         let task_rx = Arc::new(Mutex::new(task_rx));
         for _ in 0..count {
-            let (xml, stat, task_rx, output_tx) = (xml.clone(), stat.cloned(), task_rx.clone(), output_tx.clone());
+            let (xml, stat, task_rx, output_tx) = (xml.to_string(), stat.cloned(), task_rx.clone(), output_tx.clone());
             thread::Builder::new()
                 .name("node power".into())
                 .spawn(move || run_worker(&xml, stat.as_ref(), &task_rx, &output_tx))
@@ -101,7 +101,11 @@ fn worker_count(task_count: usize) -> usize {
 }
 
 fn run_worker(xml: &str, stat: Option<&PowerStat>, tasks: &Mutex<Receiver<(usize, Task)>>, outputs: &Sender<(usize, TaskOutput)>) {
-    let state = BuildDocument::load(xml).ok().and_then(|doc| BuildState::from_doc(doc, None, String::new(), String::new()).ok());
+    let mut state = BuildDocument::load(xml).ok().and_then(|doc| BuildState::from_doc(doc, None, String::new(), String::new()).ok());
+    // Only the calculator below is used; the main pass environment would hold its memory.
+    if let Some(state) = &mut state {
+        state.env = None;
+    }
     let calc = state.as_ref().and_then(|state| {
         let misc = guarded(|| MiscCalculator::new(&state.calc)).ok()?;
         let base = snapshot(&misc.base_output.borrow());

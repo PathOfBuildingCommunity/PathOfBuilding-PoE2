@@ -90,6 +90,8 @@ pub struct PowerJob {
     path_queue: Vec<(NodeId, Task)>,
     path_cursor: usize,
     workers: Option<Workers>,
+    /// The build the workers load, kept to start them again for the path pass.
+    worker_xml: Option<String>,
     /// The cache key of each node pass task sent to the workers, by task index.
     worker_keys: Vec<String>,
     /// Worker outputs not yet taken by the in-order pass, by cache key.
@@ -163,6 +165,7 @@ impl PowerJob {
             path_queue: Vec::new(),
             path_cursor: 0,
             workers: None,
+            worker_xml: None,
             worker_keys: Vec::new(),
             ready: HashMap::new(),
             path_ready: None,
@@ -191,12 +194,14 @@ impl PowerJob {
                 }
             }
         }
-        let Some(workers) = Workers::start(build, self.request.stat.as_ref(), tasks.len()) else { return };
+        let Ok(xml) = build.current_xml() else { return };
+        let Some(workers) = Workers::start(&xml, self.request.stat.as_ref(), tasks.len()) else { return };
         for (index, (key, task)) in tasks.into_iter().enumerate() {
             workers.submit(index, task);
             self.worker_keys.push(key);
         }
         self.workers = Some(workers);
+        self.worker_xml = Some(xml);
     }
 
     /// Share of the work done, 0 to 100.
@@ -244,6 +249,7 @@ impl PowerJob {
         }
         self.results.max = self.max.clone();
         self.done = true;
+        self.workers = None;
         true
     }
 
@@ -311,15 +317,21 @@ impl PowerJob {
                 return false;
             }
         }
+        self.workers = None;
         true
     }
 
-    /// Sends the whole queue to the workers the first time the path pass runs.
+    /// Starts workers for the whole queue the first time the path pass runs.
     fn submit_paths(&mut self) {
-        let Some(workers) = self.workers.as_ref().filter(|_| self.path_ready.is_none()) else { return };
+        if self.path_ready.is_some() {
+            return;
+        }
+        let Some(xml) = &self.worker_xml else { return };
+        let Some(workers) = Workers::start(xml, self.request.stat.as_ref(), self.path_queue.len()) else { return };
         for (index, (_, task)) in self.path_queue.iter().enumerate() {
             workers.submit(self.worker_keys.len() + index, task.clone());
         }
+        self.workers = Some(workers);
         self.path_ready = Some(vec![None; self.path_queue.len()]);
     }
 
