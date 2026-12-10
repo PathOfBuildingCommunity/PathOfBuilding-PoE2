@@ -557,7 +557,7 @@ describe("TestAutoAttribute", function()
 
 		-- If Set 3 had useForAllSets enabled but build drops back to 2 weapon sets:
 		-- 1) Hidden Set 3 must not override Set 1/2 (no lockout)
-		-- 2) SaveToXML with build prunes Set 3 on build save
+		-- 2) SaveToXML with maxWeaponSets prunes Set 3 on build save
 		configs[3].useForAllSets = true
 		local mockBuild2Sets = {
 			itemsTab = {
@@ -568,7 +568,7 @@ describe("TestAutoAttribute", function()
 		}
 		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild2Sets, 1, configs))
 		assert.are.equals(2, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild2Sets, 2, configs))
-		local prunedXml = AutoAttribute.SaveToXML(configs, mockBuild2Sets)
+		local prunedXml = AutoAttribute.SaveToXML(configs, AutoAttribute.GetWeaponSetCount(mockBuild2Sets))
 		assert.are.equals(2, #prunedXml)
 		assert.are.equals("WeaponSet2", prunedXml[2].elem)
 		configs[3].useForAllSets = false

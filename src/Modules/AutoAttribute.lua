@@ -24,6 +24,30 @@ local ATTRIBUTE_NAME_TO_KEY = {
 }
 local WEAPON_SET_LABEL = { [1] = "I", [2] = "II", [3] = "III" }
 
+-- Return the display label for a weapon set index ("I", "II", "III", or numeric fallback)
+---@param setIdx number | nil
+---@return string
+local function getWeaponSetLabel(setIdx)
+	return WEAPON_SET_LABEL[setIdx] or tostring(setIdx or "")
+end
+
+-- Return the first weapon set index (within `1..maxSets`) with `useForAllSets` enabled, or `nil`
+---@param configs table | nil
+---@param maxSets number
+---@return number | nil
+local function findOverrideSet(configs, maxSets)
+	if not configs then
+		return nil
+	end
+	local limit = m_min(#configs, maxSets)
+	for idx = 1, limit do
+		if configs[idx] and configs[idx].useForAllSets then
+			return idx
+		end
+	end
+	return nil
+end
+
 -- Create a default config table for a single weapon set
 ---@return table defaultSet
 local function createDefaultSetConfig()
@@ -104,7 +128,7 @@ function M.LoadFromXML(node)
 	end
 	-- loop over "WeaponSet1", "WeaponSet2", "WeaponSet3", ...
 	for _, weaponSetNode in ipairs(node) do
-		if type(weaponSetNode) == "table" and weaponSetNode.elem and weaponSetNode.elem:match("^WeaponSet%d+$") then
+		if type(weaponSetNode) == "table" and type(weaponSetNode.elem) == "string" then
 			local weaponSetIdx = tonumber(weaponSetNode.elem:match("^WeaponSet(%d+)$"))
 			if weaponSetIdx and weaponSetIdx >= 1 then
 				for i = #autoAttributeConfigs + 1, weaponSetIdx do
@@ -141,16 +165,16 @@ end
 
 -- Convert `autoAttributeConfigs` into `<AutoAttributeConfigs>` XML element for saving
 ---@param configs table | nil
----@param build table | nil optional build; when provided, prunes weapon sets above `M.GetWeaponSetCount(build)` on save
+---@param maxWeaponSets number | nil optional upper bound on weapon sets to save (prunes inactive sets above this count)
 ---@return table | nil xmlElem
-function M.SaveToXML(configs, build)
+function M.SaveToXML(configs, maxWeaponSets)
 	if not (configs and configs[1]) then
 		return nil
 	end
 	local autoAttributeConfigs = {
 		elem = "AutoAttributeConfigs"
 	}
-	local setLimit = build and m_min(#configs, M.GetWeaponSetCount(build)) or #configs
+	local setLimit = (type(maxWeaponSets) == "number" and maxWeaponSets >= 1) and m_min(#configs, maxWeaponSets) or #configs
 	-- Loop through active configured weapon sets
 	for weaponSet = 1, setLimit do
 		local configSet = configs[weaponSet]
@@ -228,25 +252,14 @@ end
 ---@return number @returns index of the autoAttributeConfigs set that should be used
 function M.ActiveAutoAttributeSetIdx(build, allocMode, autoAttributeConfigs)
 	local targetWeaponSet = M.ResolveTargetWeaponSet(build, allocMode)
-
-	-- check for overrides (only across currently available weapon sets)
-	local overrideIdx
-	if autoAttributeConfigs then
-		local maxSets = m_min(#autoAttributeConfigs, M.GetWeaponSetCount(build))
-		for idx = 1, maxSets do
-			if autoAttributeConfigs[idx] and autoAttributeConfigs[idx].useForAllSets then
-				overrideIdx = idx
-				break
-			end
-		end
-	end
+	local overrideIdx = findOverrideSet(autoAttributeConfigs, M.GetWeaponSetCount(build))
 
 	return overrideIdx or targetWeaponSet
 end
 
 -- Return true if automatic attribute allocation is currently enabled for the given allocMode
 ---@param build table
----@param allocMode 0 | 1 | 2 | nil
+---@param allocMode number | nil
 ---@return boolean
 function M.IsEnabledForAllocMode(build, allocMode)
 	local configs = build and build.spec and build.spec.autoAttributeConfigs
@@ -260,7 +273,7 @@ end
 
 -- Return a calc env for `targetSet`, reusing `mainEnv` when matching or calculate new one if not
 ---@param build table
----@param targetSet 1 | 2
+---@param targetSet number
 ---@param envCache table | nil optional cache keyed by weapon set index
 ---@return table | nil env
 function M.GetWeaponSetEnv(build, targetSet, envCache)
@@ -539,7 +552,14 @@ end
 function M.CreatePathAllocator(spec, path)
 	local build = spec.build
 	local configs = spec.autoAttributeConfigs
-	if not (configs and path and M.IsEnabledForAllocMode(build, spec.allocMode)) then
+	if not (configs and path) then
+		return nil
+	end
+
+	local targetSet = M.ResolveTargetWeaponSet(build, spec.allocMode)
+	local autoAttrIdx = findOverrideSet(configs, M.GetWeaponSetCount(build)) or targetSet
+	local autoAttributeSet = configs[autoAttrIdx]
+	if not (autoAttributeSet and autoAttributeSet.enabled) then
 		return nil
 	end
 
@@ -555,13 +575,6 @@ function M.CreatePathAllocator(spec, path)
 		end
 	end
 	if not hasUnallocatedAttr then
-		return nil
-	end
-
-	local targetSet = M.ResolveTargetWeaponSet(build, spec.allocMode)
-	local autoAttrIdx = M.ActiveAutoAttributeSetIdx(build, spec.allocMode, configs)
-	local autoAttributeSet = configs[autoAttrIdx]
-	if not (autoAttributeSet and autoAttributeSet.enabled) then
 		return nil
 	end
 
@@ -590,7 +603,7 @@ end
 
 -- Collect allocated basic Str/Dex/Int attribute nodes eligible for reallocation, sorted deterministically by node ID
 ---@param spec table PassiveSpec instance
----@param targetWeaponSet 1 | 2
+---@param targetWeaponSet number
 ---@param includeShared boolean whether generic (`allocMode == 0`) attribute nodes should also be included
 ---@return table attrNodes sorted array of nodes
 ---@return table attrModOffsets `{ str = { base = ... }, dex = { base = ... }, int = { base = ... } }`
@@ -633,7 +646,7 @@ end
 
 -- Check whether any allocated basic attribute nodes belong specifically to `targetWeaponSet`
 ---@param spec table PassiveSpec instance
----@param targetWeaponSet 1 | 2
+---@param targetWeaponSet number
 ---@return boolean
 function M.HasWeaponSetAttributeNodes(spec, targetWeaponSet)
 	for _, node in pairs(spec.allocNodes) do
@@ -662,7 +675,7 @@ end
 
 -- Reallocates all basic attribute nodes, based on desired user weights
 ---@param spec table PassiveSpec instance
----@param targetWeaponSet 1 | 2 weapon set to reallocate for
+---@param targetWeaponSet number weapon set to reallocate for
 ---@param includeShared boolean | nil whether generic (`allocMode == 0`) attribute nodes should also be re-allocated (defaults to `true`)
 ---@param envCache table | nil optional env cache
 ---@return table | nil summary reallocation summary table (or `nil` if disabled/unavailable)
@@ -844,7 +857,7 @@ function M.ShowReallocateSummaryPopup(treeTab, summary)
 	local windowWidth = 350
 	local y = 24
 
-	local weaponSetRoman = WEAPON_SET_LABEL[summary.targetWeaponSet] or tostring(summary.targetWeaponSet)
+	local weaponSetRoman = getWeaponSetLabel(summary.targetWeaponSet)
 	local nodeWord = summary.totalChanged == 1 and "node" or "nodes"
 	addLabel(
 		colX.attr, y, 16,
@@ -974,7 +987,7 @@ function M.AddAutoAttributeConfigHintToTooltip(tooltip, node, build)
 		tooltip:AddLine(14, hintTxt)
 		tooltip:AddLine(14, configTxt)
 		if autoAttributeSet.useAttrReq then
-			local setLabel = WEAPON_SET_LABEL[targetSet] or tostring(targetSet)
+			local setLabel = getWeaponSetLabel(targetSet)
 			tooltip:AddLine(14, "^8Prioritising Weapon Set " .. setLabel .. " Attribute Requirements^7")
 		end
 		tooltip:AddSeparator(14)
@@ -988,9 +1001,9 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	local build = treeTab.build
 	local spec = build.spec
 	local setCount = M.GetWeaponSetCount(build)
-	local defaultSet = M.GetActiveWeaponSet(build)
-	local selectedSet = (type(initialSet) == "number" and initialSet >= 1 and initialSet <= setCount) and initialSet or defaultSet
-	if selectedSet > setCount then
+	local selectedSet = (type(initialSet) == "number" and initialSet >= 1 and initialSet <= setCount)
+		and initialSet or M.GetActiveWeaponSet(build)
+	if selectedSet < 1 or selectedSet > setCount then
 		selectedSet = 1
 	end
 	local envCache = { }
@@ -1002,7 +1015,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	end
 
 	local controls = { }
-	local configs = copyTable(spec.autoAttributeConfigs or M.CreateDefaultConfigs(setCount)) -- will initialize if not yet set
+	local configs = spec.autoAttributeConfigs and copyTable(spec.autoAttributeConfigs) or M.CreateDefaultConfigs(setCount) -- will initialize if not yet set
 	for i = 1, setCount do
 		if not configs[i] then
 			configs[i] = createDefaultSetConfig()
@@ -1014,13 +1027,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	-- Check if one set takes priority for all weapon sets (only across currently available sets)
 	---@return number | nil
 	local function getOverrideSet()
-		for idx = 1, setCount do
-			if configs[idx] and configs[idx].useForAllSets then
-				return idx
-			end
-		end
-
-		return nil
+		return findOverrideSet(configs, setCount)
 	end
 
 	-- Highlight Max Value fields in red when an active Max limit is below the current attribute requirement
@@ -1040,7 +1047,8 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 
 	-- used to disable/enable config fields when main option is set
 	local function toggleOptions(state)
-		local isOverriden = getOverrideSet() and getOverrideSet() ~= cfgSet()
+		local overrideSet = getOverrideSet()
+		local isOverriden = overrideSet and overrideSet ~= cfgSet()
 
 		-- loop over all controls and switch all except always active ones like "save" and "cancel" or special conditions
 		for key, control in pairs(controls) do
@@ -1056,7 +1064,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			elseif key:find("reallocateAll") then
 				-- reallocation still possible from overriden set based on values from other set
 				if isOverriden then
-					control.enabled = configs[getOverrideSet()].enabled
+					control.enabled = configs[overrideSet].enabled
 				else
 					control.enabled = state
 				end
@@ -1188,7 +1196,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			and { firstSwapOffsetX, 4, swapBtnWidth, 18 }
 			or { swapBtnGap, 0, swapBtnWidth, 18 }
 		local btn = new("ButtonControl"):ButtonControl(
-			btnAnchor, btnPos, WEAPON_SET_LABEL[setIdx] or tostring(setIdx),
+			btnAnchor, btnPos, getWeaponSetLabel(setIdx),
 			function()
 				selectedSet = setIdx
 				updateControlValues()
@@ -1201,8 +1209,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 
 	controls.weaponSetHint = new("LabelControl"):LabelControl({ "TOP", controls.weaponSwapLabel, "BOTTOM" }, { 0, 30, 80, 16 },
 		function()
-			local overrideIdx = getOverrideSet()
-			return colorCodes.TIP .. "Using Set " .. (WEAPON_SET_LABEL[overrideIdx] or tostring(overrideIdx or ""))
+			return colorCodes.TIP .. "Using Set " .. getWeaponSetLabel(getOverrideSet())
 		end
 	)
 	controls.weaponSetHint.shown = function()
@@ -1261,7 +1268,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			local reqVal = currentReqs[attr] or 0
 			if currentSet.enabled and currentSet.useAttrReq and attrCfg.useMaxVal
 				and attrCfg.max ~= nil and attrCfg.max < reqVal then
-				local setLabel = WEAPON_SET_LABEL[cfgSet()] or tostring(cfgSet())
+				local setLabel = getWeaponSetLabel(cfgSet())
 				tooltip:AddLine(16, colorCodes.NEGATIVE .. string.format(
 					"Max Value (%d) is below the current %s requirement (%d) for Weapon Set %s.",
 					attrCfg.max, attrInfo.name, reqVal, setLabel
@@ -1425,7 +1432,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 				M.ShowReallocateSummaryPopup(treeTab, summary)
 			end
 			-- Open confirmation popup first
-			local targetSetLabel = WEAPON_SET_LABEL[targetSet] or tostring(targetSet)
+			local targetSetLabel = getWeaponSetLabel(targetSet)
 			if M.HasWeaponSetAttributeNodes(spec, targetSet) then
 				main:OpenConfirmPopup(
 					"Confirm Re-Allocation",
