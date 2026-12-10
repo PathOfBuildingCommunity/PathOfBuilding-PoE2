@@ -69,6 +69,8 @@ pub struct BuildScreen {
     message: Option<String>,
     spectre_library: Option<spectre_library::SpectreLibrary>,
     seen_revision: u64,
+    /// The comparison calculator is built on the frame after the one showing a recalculation.
+    compare_pending: bool,
     /// The open "Save Changes" prompt.
     exit_prompt: Option<ExitMode>,
     /// `actionOnSave`: where to go once the save (possibly through Save As) succeeds.
@@ -108,6 +110,7 @@ impl BuildScreen {
             message: None,
             spectre_library: None,
             seen_revision: 0,
+            compare_pending: false,
             exit_prompt: None,
             action_on_save: None,
             finished: None,
@@ -154,8 +157,11 @@ impl BuildScreen {
 
     /// Draws the screen; `footer` fills the bottom of the side bar (the app's main box).
     pub fn ui(&mut self, ui: &mut Ui, settings: &Settings, build_path: &Path, footer: &mut dyn FnMut(&mut Ui)) -> Option<BuildAction> {
+        let prepare_compare = std::mem::take(&mut self.compare_pending);
         if self.seen_revision != self.state.revision {
             self.refresh();
+            self.compare_pending = true;
+            ui.ctx().request_repaint();
         }
         let mut action = self.shortcuts(ui);
         egui::Panel::top("build_top_bar").exact_size(32.0).show(ui, |ui| {
@@ -209,6 +215,9 @@ impl BuildScreen {
         self.calcs_tab.overlays_ui(ui.ctx(), settings, &mut self.state);
         self.sidebar_breakdown.show(ui.ctx(), settings, &self.state);
         self.popups(ui.ctx(), build_path);
+        if prepare_compare {
+            self.state.prepare_compare();
+        }
         action.or(self.finished.take())
     }
 

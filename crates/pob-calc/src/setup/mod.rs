@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
 use pob_core::{Mod, ModType, Value};
-use pob_tree::spec::{GrantedPassive, GrantedSlotOverride, JewelData, JewelItem};
+use pob_tree::spec::{GrantedPassive, GrantedSlotOverride, JewelData, JewelItem, PassiveSpec};
 use pob_tree::{NodeId, NodeType, SpecNode};
 
 pub use groups::removed_group_key;
@@ -30,14 +30,36 @@ use items::ItemPass;
 
 /// `calcs.initEnv(build, mode, override, specEnv)`.
 ///
-/// `specEnv` contributes only its cached base databases: the environment is always
-/// rebuilt from scratch, which gives the same result as the Lua accelerated paths.
+/// `specEnv` contributes only its cached base databases: the environment is always built
+/// from scratch. `reinit_env` is the path that reuses one.
 pub fn init_env(build: &Rc<CalcBuild>, mode: Mode, over: Override, spec_env: Option<&SpecEnv>) -> InitEnv {
     let env = new_env(build, mode, over);
     let (cached_player_db, cached_enemy_db, cached_minion_db) = init_base_mod_dbs(&env, spec_env);
-    match populate(&env) {
+    let over = env.over.borrow().clone();
+    match populate(&env, &over, false) {
         Some(restart) => init_env(build, mode, restart, spec_env),
         None => InitEnv { env, cached_player_db, cached_enemy_db, cached_minion_db },
+    }
+}
+
+/// `calcs.initEnv(build, mode, override, specEnv)` with `specEnv.env` and every `accelerate`
+/// flag, as `calcs.calcFullDPS` calls it between skills: `env` is repopulated in place and
+/// keeps its node allocation, items, requirements, skills and weapon set environments.
+pub fn reinit_env(env: &Env, over: &Override, spec_env: &SpecEnv) {
+    wipe_env(env);
+    init_base_mod_dbs(env, Some(spec_env));
+    if let Some(restart) = populate(env, over, true) {
+        reinit_env(env, &restart, spec_env);
+    }
+}
+
+/// `wipeEnv(env, accelerate)` with `accelerate.everything`: only the databases are emptied.
+fn wipe_env(env: &Env) {
+    let minion_db = env.minion().map(|m| m.mod_db());
+    for db in [Some(&env.mod_db), Some(&env.enemy_db), minion_db.as_ref()].into_iter().flatten() {
+        db.clear();
+        db.conditions.borrow_mut().clear();
+        db.multipliers.borrow_mut().clear();
     }
 }
 
@@ -136,7 +158,11 @@ fn init_base_mod_dbs(env: &Env, spec_env: Option<&SpecEnv>) -> CachedDbs {
         env.mod_db.set_parent(Some(cached.clone()));
         let enemy = spec_env.and_then(|s| s.cached_enemy_db.clone());
         env.enemy_db.set_parent(enemy.clone());
-        return (Some(cached), enemy, spec_env.and_then(|s| s.cached_minion_db.clone()));
+        let minion = spec_env.and_then(|s| s.cached_minion_db.clone());
+        if let (Some(db), Some(actor)) = (&minion, env.minion()) {
+            actor.mod_db().set_parent(Some(db.clone()));
+        }
+        return (Some(cached), enemy, minion);
     }
     let class = env.spec.borrow().tree.classes.get(&env.class_id).map(|c| (c.base_str, c.base_dex, c.base_int)).unwrap_or_default();
     mod_db::add_player_base_mods(env, &env.mod_db, class);
@@ -167,15 +193,16 @@ pub fn merge_db(target: &StoreRef, source: &StoreRef) {
     target.multipliers.borrow_mut().extend(source.multipliers.borrow().iter().map(|(k, v)| (k.clone(), *v)));
 }
 
-/// Everything after the base databases. Returns the override to restart with when
-/// `initEnv` would call itself again.
-fn populate(env: &Env) -> Option<Override> {
-    let over = env.over.borrow().clone();
+/// Everything after the base databases. A `reused` environment keeps its node allocation,
+/// items and skills. Returns the override to restart with when `initEnv` would call itself
+/// again.
+fn populate(env: &Env, over: &Override, reused: bool) -> Option<Override> {
     for flag in &over.conditions {
         env.mod_db.set_condition(flag.clone(), true);
     }
-    select_main_socket_group(env, &over);
-    let counts = set_alloc_nodes(env, &over);
+    select_main_socket_group(env, over);
+    // An override's added and removed nodes only adjust the counts when the allocation is rebuilt.
+    let counts = if reused { AllocCounts::of_spec(&env.spec.borrow()) } else { set_alloc_nodes(env, over) };
 
     let nodes_mods_list = build_mod_list_for_node_list(env, &env.alloc_nodes.borrow().clone(), true, true);
     env.use_alt_gem_quality_stats.set(nodes_mods_list.flag(None, &["GemlingQuality"]));
@@ -193,13 +220,17 @@ fn populate(env: &Env) -> Option<Override> {
         *env.build.items_tab.last_weapon_flag_state.borrow_mut() = Some(weapon_flags);
     }
 
-    add_item_granted_passives(env, &over, &nodes_mods_list);
-    let pass = ItemPass { nodes_mods_list: &nodes_mods_list, can_use_bonded, weapon_flags };
-    let augment_counts = items::merge_items(env, &pass);
-    items::warn_augment_limits(env, &augment_counts);
+    if !reused {
+        add_item_granted_passives(env, over, &nodes_mods_list);
+        let pass = ItemPass { nodes_mods_list: &nodes_mods_list, can_use_bonded, weapon_flags };
+        let augment_counts = items::merge_items(env, &pass);
+        items::warn_augment_limits(env, &augment_counts);
+    }
     merge_db(&env.mod_db, &env.item_mod_db);
-    add_mod_granted_passives(env, &over);
-    add_granted_ascendancy_nodes(env, &over);
+    if !reused {
+        add_mod_granted_passives(env, over);
+    }
+    add_granted_ascendancy_nodes(env, over);
     let tree_mods = build_mod_list_for_node_list(env, &env.alloc_nodes.borrow().clone(), true, false);
     env.mod_db.add_list(&tree_mods.mods());
 
@@ -221,7 +252,10 @@ fn populate(env: &Env) -> Option<Override> {
     collect_granted_skills(env);
 
     let mut motes = MoteCount::default();
-    if let Some(restart) = setup_skills(env, &over, &mut motes) {
+    if reused {
+        motes = env.virtuous_mote_skill_count.get();
+        skills::refresh_skill_data(env);
+    } else if let Some(restart) = setup_skills(env, over, &mut motes) {
         return Some(restart);
     }
     env.virtuous_mote_skill_count.set(motes);
@@ -264,6 +298,16 @@ struct AllocCounts {
 }
 
 impl AllocCounts {
+    fn of_spec(spec: &PassiveSpec) -> Self {
+        Self {
+            notable: i64::from(spec.allocated_notable_count),
+            smith_body_armour: i64::from(spec.allocated_smith_body_armour_node_count),
+            mastery: i64::from(spec.allocated_mastery_count),
+            mastery_type: i64::from(spec.allocated_mastery_type_count),
+            mastery_types: spec.allocated_mastery_types.iter().map(|(k, v)| (k.clone(), i64::from(*v))).collect(),
+        }
+    }
+
     fn add_multipliers(&self, db: &StoreRef) {
         let life_mastery = self.mastery_types.get("Life Mastery").copied().unwrap_or(0);
         for (name, count) in [
@@ -283,13 +327,7 @@ impl AllocCounts {
 /// `env.allocNodes` from the spec and the override's added/removed nodes.
 fn set_alloc_nodes(env: &Env, over: &Override) -> AllocCounts {
     let spec = env.spec.borrow();
-    let mut counts = AllocCounts {
-        notable: i64::from(spec.allocated_notable_count),
-        smith_body_armour: i64::from(spec.allocated_smith_body_armour_node_count),
-        mastery: i64::from(spec.allocated_mastery_count),
-        mastery_type: i64::from(spec.allocated_mastery_type_count),
-        mastery_types: spec.allocated_mastery_types.iter().map(|(k, v)| (k.clone(), i64::from(*v))).collect(),
-    };
+    let mut counts = AllocCounts::of_spec(&spec);
     let mut nodes: BTreeMap<NodeId, Rc<SpecNode>> = BTreeMap::new();
     let changing = !over.add_nodes.is_empty() || !over.remove_nodes.is_empty();
     for node in &over.add_nodes {

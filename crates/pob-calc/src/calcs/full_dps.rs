@@ -6,9 +6,9 @@ use std::rc::Rc;
 use super::group_override;
 use crate::active_skill::get_active_skill_display_name;
 use crate::defence::get_active_skill_count;
-use crate::model::{ActorRef, CalcBuild, Env, Mode, Override, SkillRef, SpecEnv};
+use crate::model::{ActorRef, CalcBuild, Env, InitEnv, Mode, Override, SkillRef, SpecEnv};
 use crate::perform::perform;
-use crate::setup::init_env;
+use crate::setup::{init_env, reinit_env};
 
 /// A row of `fullDPS.skills`.
 #[derive(Clone, Debug, Default)]
@@ -84,11 +84,14 @@ struct PassActor {
     dot_scale: f64,
 }
 
-/// `calcs.calcFullDPS(build, mode, override, specEnv)`. Every skill is evaluated in a
-/// freshly built environment; the Lua per-skill result cache and accelerated rebuilds
-/// only avoid work and do not change the result.
+/// `calcs.calcFullDPS(build, mode, override, specEnv)`. The Lua per-skill result cache only
+/// avoids work and does not change the result, so it is not ported.
 pub fn calc_full_dps(build: &Rc<CalcBuild>, mode: Mode, over: &Override, spec_env: Option<&SpecEnv>) -> FullDps {
-    let mut full_env = Rc::new(init_env(build, mode, over.clone(), spec_env).env);
+    let init = init_env(build, mode, over.clone(), spec_env);
+    let mut cached = cached_dbs(&init);
+    let mut full_env = Rc::new(init.env);
+    // The Lua initEnv stores the tabulated extra jewel functions on the caller's override.
+    let over = &Override { extra_jewel_funcs: full_env.over.borrow().extra_jewel_funcs.clone(), ..over.clone() };
     if mode == Mode::Calculator {
         let cache = spec_env.and_then(|s| s.trigger_source_cache.clone()).unwrap_or_default();
         *full_env.trigger_source_cache.borrow_mut() = Some(cache);
@@ -151,16 +154,27 @@ pub fn calc_full_dps(build: &Rc<CalcBuild>, mode: Mode, over: &Override, spec_en
             let next_group = next.socket_group.clone().expect("filtered on socket group");
             let paired_pass = !Rc::ptr_eq(&skill_env, &full_env) && full_env.weapon_set_envs.borrow().is_some();
             let fresh = paired_pass || next_group.borrow().using_skill_set != Some(full_env.weapon_set.get());
-            let next_over = if fresh { group_override(build, over, &next_group) } else { over.clone() };
-            // The Lua rebuilds a fresh environment across a weapon set transition, and otherwise
-            // reinitialises the same one, which keeps its trigger source cache.
-            let trigger_source_cache = if fresh { None } else { full_env.trigger_source_cache.borrow().clone() };
-            full_env = Rc::new(init_env(build, mode, next_over, None).env);
-            *full_env.trigger_source_cache.borrow_mut() = trigger_source_cache;
+            if fresh {
+                let init = init_env(build, mode, group_override(build, over, &next_group), None);
+                cached = cached_dbs(&init);
+                full_env = Rc::new(init.env);
+            } else {
+                reinit_env(&full_env, over, &cached);
+            }
         }
     }
     add_ailment_rows(&mut full, &sources);
     full
+}
+
+/// The base databases an `initEnv` returned, for reinitialising its environment.
+fn cached_dbs(init: &InitEnv) -> SpecEnv {
+    SpecEnv {
+        cached_player_db: init.cached_player_db.clone(),
+        cached_enemy_db: init.cached_enemy_db.clone(),
+        cached_minion_db: init.cached_minion_db.clone(),
+        ..Default::default()
+    }
 }
 
 /// `findActiveSkillInEnv(env, sourceSkill)`.

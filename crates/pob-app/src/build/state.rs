@@ -390,6 +390,12 @@ impl BuildState {
         Some(snapshot(&misc.base_output.borrow()))
     }
 
+    /// Builds the calculator the comparisons use, so the first tooltip after a change does
+    /// not wait for it.
+    pub fn prepare_compare(&self) {
+        self.misc_calculator();
+    }
+
     fn misc_calculator(&self) -> Option<std::cell::Ref<'_, MiscCalculator>> {
         if self.misc.borrow().is_none() {
             let calc = self.calc.clone();

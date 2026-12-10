@@ -358,3 +358,40 @@ pub fn build_skill_mod_lists(env: &Env) {
         build_active_skill_mod_list(env, skill);
     }
 }
+
+/// `skillData` keys an accelerated pass carries over: the values `buildActiveSkillModList`
+/// derived with expressions the `SkillData` mods cannot reproduce.
+const KEPT_SKILL_DATA: [&str; 9] = [
+    "manaReservationPercent",
+    "cooldown",
+    "storedUses",
+    "CritChance",
+    "attackTime",
+    "attackSpeedMultiplier",
+    "soulPreventionDuration",
+    "totemLevel",
+    "damageEffectiveness",
+];
+
+/// The accelerated `initEnv` keeps the skills and rebuilds each one's `skillData` from the
+/// `SkillData` mods, so values from the previous pass do not accumulate.
+pub(super) fn refresh_skill_data(env: &Env) {
+    for skill in env.player.active_skills() {
+        let previous = std::mem::take(&mut *skill.skill_data.borrow_mut());
+        let cfg = skill.skill_cfg.borrow().clone();
+        let skill_mod_list = skill.skill_mod_list.borrow().clone();
+        let lists = [Some(skill.actor().mod_db()), skill_mod_list];
+        for list in lists.iter().flatten() {
+            let values = list.list(Some(&cfg), &["SkillData"]);
+            let mut data = skill.skill_data.borrow_mut();
+            for value in values {
+                let Some(key) = value.get("key").as_str() else { continue };
+                data.set(key, value.get("value").clone());
+            }
+        }
+        let mut data = skill.skill_data.borrow_mut();
+        for key in KEPT_SKILL_DATA {
+            data.set(key, previous.get(key).cloned().unwrap_or(Value::Nil));
+        }
+    }
+}
