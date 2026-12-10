@@ -24,11 +24,6 @@ local band = AND64 -- bit.band
 local bnot = NOT64 -- bit.bnot
 local s_format = string.format
 
-local tempTable1 = { }
-local tempTable2 = { }
-local tempTable3 = { }
-local tempTable4 = { }
-
 local isElemental = { Fire = true, Cold = true, Lightning = true }
 
 -- List of all damage types, ordered according to the conversion sequence
@@ -73,7 +68,7 @@ local globalBreakdown = nil
 
 local function processDamageConversion(skillModList, skillCfg, fromType, skill)
 	local total = 0
-	local totalConv = wipeTable(tempTable1)
+	local totalConv = { }
 
 	-- Calculate conversion for this damage type
 	for _, toType in ipairs(dmgTypeList) do
@@ -90,20 +85,20 @@ local function processDamageConversion(skillModList, skillCfg, fromType, skill)
 				fromType ~= "Chaos" and "NonChaosDamageConvertTo"..toType or nil), 0)
 		end
 
-		totalConv[toType] = conv / 100
+		totalConv[toType] = conv
 		total = total + conv
 	end
 
-	-- Scale if over 100%
-	if total > 100 then
-		local factor = 100 / total
-		for type, val in pairs(totalConv) do
-			totalConv[type] = val * factor
-		end
-		total = 100
+	-- Scale if over 100%. The game stores each scaled conversion as a whole percent
+	local factor = total > 100 and 100 / total or 1
+	total = 0
+	for _, toType in ipairs(dmgTypeList) do
+		local conv = round(totalConv[toType] * factor)
+		totalConv[toType] = conv / 100
+		total = total + conv
 	end
-
-	return totalConv, total
+	totalConv.mult = 1 - m_min(total / 100, 1)
+	return totalConv
 end
 
 local selfHitHandlers = {
@@ -153,39 +148,40 @@ local selfHitHandlers = {
 	end,
 }
 
-local function calcConvertedDamage(activeSkill, output, cfg, damageType)
-	local skillModList = activeSkill.skillModList
-	-- Calculate conversions
-	local convertedMin, convertedMax = 0, 0
-	local conversionTable = activeSkill.conversionTable
-	for _, otherType in ipairs(dmgTypeList) do
-		local convMult = conversionTable[otherType][damageType]
-		if convMult > 0 then
-			-- Damage is being converted/gained from the other damage type
-			local min, max = output[otherType.."MinBase"], output[otherType.."MaxBase"]
-			convertedMin = convertedMin + (min or 0) * convMult
-			convertedMax = convertedMax + (max or 0) * convMult
-		end
+local baseDamage = { min = { }, max = { } }
+local convertedSkillDamage = { min = { }, max = { } }
+local skillDamage = { min = { }, max = { } }
+
+local function calcDamageFrom(src, rates, damageType)
+	local min, max = 0, 0
+	for _, fromType in ipairs(dmgTypeList) do
+		local rate = rates[fromType][damageType] or 0
+		min = min + src.min[fromType] * rate
+		max = max + src.max[fromType] * rate
 	end
-	return convertedMin, convertedMax
+	return min, max
 end
 
-local function calcGainedDamage(activeSkill, output, cfg, damageType)
-	local gainTable = activeSkill.gainTable
-
-	local gainedMin, gainedMax = 0, 0
-	for _, otherType in ipairs(dmgTypeList) do
-		local baseMin = output[otherType.."MinBase"] * activeSkill.conversionTable[otherType].mult
-		local baseMax = output[otherType.."MaxBase"] * activeSkill.conversionTable[otherType].mult
-		local gainMult = gainTable[otherType][damageType]
-		if gainMult and gainMult > 0 then
-			-- Damage is being converted/gained from the other damage type
-			local convertedMin, convertedMax = calcConvertedDamage(activeSkill, output, cfg, otherType)
-			gainedMin = gainedMin + (baseMin + convertedMin) * gainMult
-			gainedMax = gainedMax + (baseMax + convertedMax) * gainMult
+local function calcConvertedDamage(src, conversionTable, damageType, breakdown, label)
+	local mult = conversionTable[damageType].mult
+	local baseMin, baseMax = src.min[damageType], src.max[damageType]
+	local convertedMin, convertedMax = calcDamageFrom(src, conversionTable, damageType)
+	if breakdown then
+		if mult ~= 1 and (baseMin ~= 0 or baseMax ~= 0) then
+			t_insert(breakdown[damageType], s_format("x %g ^8(%g%% converted to other damage types%s)", mult, (1-mult)*100, label))
+		end
+		if convertedMin ~= 0 or convertedMax ~= 0 then
+			t_insert(breakdown[damageType], s_format("+ %d to %d ^8(damage converted from other damage types%s)", round(convertedMin), round(convertedMax), label))
 		end
 	end
+	return baseMin * mult + convertedMin, baseMax * mult + convertedMax
+end
 
+local function calcGainedDamage(src, gainTable, damageType, breakdown, label)
+	local gainedMin, gainedMax = calcDamageFrom(src, gainTable, damageType)
+	if breakdown and (gainedMin ~= 0 or gainedMax ~= 0) then
+		t_insert(breakdown[damageType], s_format("+ %d to %d ^8(damage gained from other damage types%s)", round(gainedMin), round(gainedMax), label))
+	end
 	return gainedMin, gainedMax
 end
 
@@ -2651,86 +2647,11 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- Calculate damage conversion percentages
+	activeSkill.skillConversionTable = wipeTable(activeSkill.skillConversionTable)
 	activeSkill.conversionTable = wipeTable(activeSkill.conversionTable)
-	activeSkill.gainTable = wipeTable(activeSkill.gainTable)
-
-	-- Initialize conversion tables
-	for _, type in ipairs(dmgTypeList) do
-		activeSkill.conversionTable[type] = {}
-		activeSkill.gainTable[type] = {}
-		for _, otherType in ipairs(dmgTypeList) do
-			activeSkill.conversionTable[type][otherType] = 0
-		end
-	end
-
-	-- First step: Process skill conversion
 	for _, damageType in ipairs(dmgTypeList) do
-		local skillConv, skillTotal = processDamageConversion(skillModList, skillCfg, damageType, true)
-		for toType, amount in pairs(skillConv) do
-			activeSkill.conversionTable[damageType][toType] = amount
-		end
-		activeSkill.conversionTable[damageType].mult = 1 - m_min(skillTotal / 100, 1)
-	end
-
-	-- Second step: Process global conversion and gains
-	for _, damageType in ipairs(dmgTypeList) do
-		local tempConversions = {}
-
-		-- Handle global conversion of unconverted damage first
-		if activeSkill.conversionTable[damageType].mult > 0 then
-			local globalConv, globalTotal = processDamageConversion(skillModList, skillCfg, damageType)
-			if globalTotal > 0 then
-				local unconvertedMult = activeSkill.conversionTable[damageType].mult
-				tempConversions[damageType] = {
-					mult = unconvertedMult * (1 - globalTotal / 100),
-					conv = {}
-				}
-				for globalToType, globalAmount in pairs(globalConv) do
-					tempConversions[damageType].conv[globalToType] = unconvertedMult * globalAmount
-				end
-			end
-		end
-
-		-- Process global conversion on skill-converted damage
-		for toType, amount in pairs(activeSkill.conversionTable[damageType]) do
-			if amount > 0 and toType ~= "mult" then
-				local globalConv, globalTotal = processDamageConversion(skillModList, skillCfg, toType)
-				if globalTotal > 0 then
-					tempConversions[toType] = {
-						base = amount * (1 - globalTotal / 100),
-						conv = {}
-					}
-					for globalToType, globalAmount in pairs(globalConv) do
-						tempConversions[toType].conv[globalToType] = amount * globalAmount
-					end
-				end
-			end
-		end
-
-		-- Apply all conversions simultaneously
-		for fromType, data in pairs(tempConversions) do
-			if fromType == damageType then
-				activeSkill.conversionTable[damageType].mult = data.mult
-			else
-				activeSkill.conversionTable[damageType][fromType] = data.base
-			end
-			for toType, amount in pairs(data.conv) do
-				activeSkill.conversionTable[damageType][toType] =
-					(activeSkill.conversionTable[damageType][toType] or 0) + amount
-			end
-		end
-
-		-- The game stores each final conversion destination as a whole percent.
-		local convertedTotal = 0
-		for toType, amount in pairs(activeSkill.conversionTable[damageType]) do
-			if toType ~= "mult" then
-				local conversion = round(amount * 100)
-				activeSkill.conversionTable[damageType][toType] = conversion / 100
-				convertedTotal = convertedTotal + conversion
-			end
-		end
-		activeSkill.conversionTable[damageType].mult = 1 - m_min(convertedTotal / 100, 1)
-
+		activeSkill.skillConversionTable[damageType] = processDamageConversion(skillModList, skillCfg, damageType, true)
+		activeSkill.conversionTable[damageType] = processDamageConversion(skillModList, skillCfg, damageType, false)
 	end
 
 	-- Configure damage passes
@@ -4376,8 +4297,14 @@ function calcs.offence(env, actor, activeSkill)
 		--Calculate reservation DPS
 		globalOutput.ReservationDpsMultiplier = 100 / (100 - enemyDB:Sum("BASE", nil, "LifeReservationPercent"))
 
+		activeSkill.skillGainTable = wipeTable(activeSkill.skillGainTable)
+		activeSkill.gainTable = wipeTable(activeSkill.gainTable)
+		local damageGainIsOnlyCold = skillModList:Flag(skillCfg, "DamageGainIsOnlyCold")
 		for _, damageType in ipairs(dmgTypeList) do
-			activeSkill.gainTable[damageType] = {}
+			local skillGainTable = { }
+			local gainTable = { }
+			activeSkill.skillGainTable[damageType] = skillGainTable
+			activeSkill.gainTable[damageType] = gainTable
 			for _, toType in ipairs(dmgTypeList) do
 				local globalGain = m_max(skillModList:Sum("BASE", skillCfg,
 					"DamageAs"..toType,
@@ -4393,11 +4320,9 @@ function calcs.offence(env, actor, activeSkill)
 					"Skill"..damageType.."DamageGainAs"..toType,
 					isElemental[damageType] and "SkillElementalDamageGainAs"..toType or nil,
 					damageType ~= "Chaos" and "SkillNonChaosDamageGainAs"..toType or nil), 0)
-				if skillModList:Flag(skillCfg, "DamageGainIsOnlyCold") and toType ~= "Cold" then
-					activeSkill.gainTable[damageType]["Cold"] = (activeSkill.gainTable[damageType]["Cold"] or 0) + (globalGain + skillGain) / 100
-				else
-					activeSkill.gainTable[damageType][toType] = (activeSkill.gainTable[damageType][toType] or 0) + (globalGain + skillGain) / 100
-				end
+				local gainType = damageGainIsOnlyCold and "Cold" or toType
+				skillGainTable[gainType] = (skillGainTable[gainType] or 0) + skillGain / 100
+				gainTable[gainType] = (gainTable[gainType] or 0) + globalGain / 100
 			end
 		end
 
@@ -4413,10 +4338,11 @@ function calcs.offence(env, actor, activeSkill)
 			local baseMax = ((source[damageTypeMax] or 0) + (source[damageType.."BonusMax"] or 0) + (addedMax * addedMult)) * baseMultiplier
 			output[damageTypeMin.."Base"] = baseMin
 			output[damageTypeMax.."Base"] = baseMax
+			baseDamage.min[damageType] = baseMin
+			baseDamage.max[damageType] = baseMax
 			if breakdown then
-				breakdown[damageType] = { damageTypes = { } }
+				breakdown[damageType] = { "Base damage:", damageTypes = { } }
 				if baseMin ~= 0 or baseMax ~= 0 then
-					t_insert(breakdown[damageType], "Base damage:")
 					local plus = ""
 					if (source[damageTypeMin] or 0) ~= 0 or (source[damageTypeMax] or 0) ~= 0 then
 						t_insert(breakdown[damageType], s_format("%d to %d ^8(damage from %s)", source[damageTypeMin], source[damageTypeMax], source.type and "weapon" or "skill"))
@@ -4434,32 +4360,26 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 
+		-- Skill gain uses the result of the skill's conversion.
 		for _, damageType in ipairs(dmgTypeList) do
-			local damageTypeMin = damageType.."Min"
-			local damageTypeMax = damageType.."Max"
-			local convMult = activeSkill.conversionTable[damageType].mult
-			local convertedMin, convertedMax = calcConvertedDamage(activeSkill, output, cfg, damageType)
-			local gainedMin, gainedMax = calcGainedDamage(activeSkill, output, cfg, damageType)
-			local baseMin = output[damageTypeMin.."Base"]
-			local baseMax = output[damageTypeMax.."Base"]
-			local summedMin = baseMin * convMult + convertedMin + gainedMin
-			local summedMax = baseMax * convMult + convertedMax + gainedMax
+			convertedSkillDamage.min[damageType], convertedSkillDamage.max[damageType] =
+				calcConvertedDamage(baseDamage, activeSkill.skillConversionTable, damageType, breakdown, " by the skill")
+		end
+		for _, damageType in ipairs(dmgTypeList) do
+			local gainedMin, gainedMax = calcGainedDamage(convertedSkillDamage, activeSkill.skillGainTable, damageType, breakdown, " by the skill")
+			skillDamage.min[damageType] = convertedSkillDamage.min[damageType] + gainedMin
+			skillDamage.max[damageType] = convertedSkillDamage.max[damageType] + gainedMax
+		end
+
+		-- Global conversion and gain apply simultaneously to the same skill damage.
+		for _, damageType in ipairs(dmgTypeList) do
+			local convertedMin, convertedMax = calcConvertedDamage(skillDamage, activeSkill.conversionTable, damageType, breakdown, "")
+			local gainedMin, gainedMax = calcGainedDamage(skillDamage, activeSkill.gainTable, damageType, breakdown, "")
+			local summedMin = convertedMin + gainedMin
+			local summedMax = convertedMax + gainedMax
 			output[damageType.."SummedMinBase"] = summedMin
 			output[damageType.."SummedMaxBase"] = summedMax
 			if breakdown then
-				if (baseMin ~= 0 or baseMax ~= 0) then
-					if convMult ~= 1 then
-						t_insert(breakdown[damageType], s_format("x %g ^8(%g%% converted to other damage types)", convMult, (1-convMult)*100))
-					end
-				else  -- this means base damage header wasn't applied in the previous section
-					t_insert(breakdown[damageType], "Base damage:")
-				end
-				if convertedMin ~= 0 or convertedMax ~= 0 then
-					t_insert(breakdown[damageType], s_format("+ %d to %d ^8(damage converted from other damage types)", round(convertedMin), round(convertedMax)))
-				end
-				if gainedMin ~= 0 or gainedMax ~= 0 then
-					t_insert(breakdown[damageType], s_format("+ %d to %d ^8(damage gained from other damage types)", round(gainedMin), round(gainedMax)))
-				end
 				t_insert(breakdown[damageType], s_format("= %.1f to %.1f", summedMin, summedMax))
 			end
 
