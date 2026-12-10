@@ -45,6 +45,10 @@ local dmgTypeFlags = {
 	}
 }
 
+-- List of base resources
+-- NOTE: Maybe worth adding Ward to this in the future?
+local baseResourceList = { "Life", "Mana", "EnergyShield" }
+
 -- List of all ailments
 local ailmentTypeList = data.ailmentTypeList
 -- List of elemental ailments
@@ -424,11 +428,12 @@ function calcSkillCooldown(skillModList, skillCfg, skillData)
 	local rounded = false
 	if (skillData.storedUses and skillData.storedUses > 1) or (skillData.VaalStoredUses and skillData.VaalStoredUses > 1) or skillModList:Sum("BASE", skillCfg, "AdditionalCooldownUses") > 0 then
 		-- if the skill does not have an innate cooldown, we need to pass the added otherwise things go boom
-		return cooldown, rounded, skillData.cooldown and nil or addedCooldown, noCooldownChance
+		return cooldown, rounded, skillData.cooldown and nil or addedCooldown, noCooldownChance, cooldown
 	else
+		local unroundedCooldown = cooldown
 		cooldown = m_ceil(cooldown * data.misc.ServerTickRate) / data.misc.ServerTickRate
 		rounded = true
-		return cooldown, rounded, addedCooldown, noCooldownChance
+		return cooldown, rounded, addedCooldown, noCooldownChance, unroundedCooldown
 	end
 end
 
@@ -474,11 +479,97 @@ local function calcHitResist(resist, minPen, pen, cannotElePenIgnore, ignoreNonN
 	return cannotElePenIgnore and resist or calcPenResist(resist, minPen, pen)
 end
 
--- Determine base leech value according to resource (using function to avoid repetition)
----@param resource string "Life" | "Mana" | "EnergyShield"
----@param dmgType string "Physical" | "Cold" | "Fire" | "Lightning" | "Chaos"
----@return number
-local function getBaseLeech(resource, dmgType, skillModList, cfg, enemyDB)
+-- Generic multi-instance effective roll helpers (reusable for leech, ailments, etc.)
+
+--- Calculates the expected effective roll range for effects with limited active instances
+--- when `numInstances` could exceed `instanceCap` and [rollMin, rollMax] are uniformly distributed. E.g. leech, ailments, etc.
+---@param rollMin number
+---@param rollMax number
+---@param numInstances number
+---@param instanceCap number|nil defaults to 1
+---@return number effectiveRoll expected effective roll value
+---@return number rollFactor expected roll position in [0, 1]
+local function getEffectiveRoll(rollMin, rollMax, numInstances, instanceCap)
+	instanceCap = instanceCap or 1
+	if (rollMax or 0) <= 0 or (numInstances or 0) <= 0 or instanceCap <= 0 then
+		return 0, 0
+	end
+	if numInstances <= instanceCap then
+		return (rollMin + rollMax) / 2, 0.5
+	end
+	local rollFactor = (numInstances - (instanceCap - 1) / 2) / (numInstances + 1)
+	return rollMin + rollFactor * (rollMax - rollMin), rollFactor
+end
+
+--- Calculates expected average value of active instances (up to `instanceCap`) across `totalInstances` hits,
+--- accounting for uniform damage variance and crit dominance.
+---@param hitMin number minimum non-crit instance value
+---@param hitMax number maximum non-crit instance value
+---@param critMin number minimum crit instance value
+---@param critMax number maximum crit instance value
+---@param critChance number crit probability in [0, 1]
+---@param totalInstances number expected number of simultaneously active instances
+---@param instanceCap number|nil max simultaneously active instances (defaults to 1)
+---@param wantBreakdown boolean|nil when true, also returns intermediate roll breakdown data
+---@return number effectiveAmount expected average value per active instance
+---@return number activeInstances total expected overlapping instances before capping
+---@return number critActiveChance share/probability (0 to 1) of active instance(s) coming from crits
+---@return table|nil rollData intermediate crit/non-crit roll values and factors when `wantBreakdown` is true
+local function calcEffectiveInstanceRoll(hitMin, hitMax, critMin, critMax, critChance, totalInstances, instanceCap, wantBreakdown)
+	instanceCap = instanceCap or 1
+	if totalInstances <= 0 or instanceCap <= 0 then
+		return 0, 0, 0
+	end
+
+	local critInstances = critMax > 0 and (totalInstances * critChance) or 0
+	local nonCritInstances = hitMax > 0 and (totalInstances * (1 - critChance)) or 0
+	local activeInstances = critInstances + nonCritInstances
+	if activeInstances <= 0 then
+		return 0, 0, 0
+	end
+
+	local critActiveChance, critEffective, critRollFactor, nonCritRollInstances, nonCritEffective, nonCritRollFactor
+	if instanceCap == 1 then
+		critActiveChance = 1 - (1 - critInstances / activeInstances) ^ m_max(activeInstances, 1)
+		critEffective, critRollFactor = getEffectiveRoll(critMin, critMax, critInstances, 1)
+		nonCritRollInstances = hitMax > 0 and activeInstances or 0
+		nonCritEffective, nonCritRollFactor = getEffectiveRoll(hitMin, hitMax, nonCritRollInstances, 1)
+	else
+		-- NOTE: Multi-instance cap (> 1) is not currently relevant for leech,
+		-- but is kept generic here so it can be reused for multi-stack mechanics (e.g. ailments like Poison).
+		local filledSlots = m_min(activeInstances, instanceCap)
+		local critSlots = m_min(critInstances, filledSlots)
+		local nonCritSlots = filledSlots - critSlots
+		critActiveChance = critSlots / filledSlots
+		critEffective, critRollFactor = getEffectiveRoll(critMin, critMax, critInstances, critSlots)
+		nonCritRollInstances = nonCritInstances
+		nonCritEffective, nonCritRollFactor = getEffectiveRoll(hitMin, hitMax, nonCritInstances, nonCritSlots)
+	end
+	local effectiveAmount = critActiveChance * critEffective + (1 - critActiveChance) * nonCritEffective
+
+	if wantBreakdown then
+		return effectiveAmount, activeInstances, critActiveChance, {
+			critEffective = critEffective,
+			nonCritEffective = nonCritEffective,
+			critRollFactor = critRollFactor,
+			nonCritRollFactor = nonCritRollFactor,
+			critInstances = critInstances,
+			nonCritRollInstances = nonCritRollInstances,
+		}
+	end
+	return effectiveAmount, activeInstances, critActiveChance
+end
+
+-- Leech helpers
+
+-- Determine base "% of `dmgType` leeched as `resource`" value
+---@param resource "Life" | "Mana" | "EnergyShield"
+---@param dmgType "Physical" | "Cold" | "Fire" | "Lightning" | "Chaos"
+---@param skillModList ModList
+---@param cfg table
+---@param enemyDB ModDB
+---@return number @percent value of leech for given `resource` and `dmgType`
+local function getDmgTypeLeechPercent(resource, dmgType, skillModList, cfg, enemyDB)
 	local leech = 0
 	if (not skillModList:Flag(cfg, "Condition:No" .. resource .. "LeechFrom" .. dmgType .. "Damage")) and not (isElemental[dmgType] and skillModList:Flag(cfg, "No" .. resource .. "LeechFromElementalDamage")) then
 		-- Check if converted physical leech (most PoE2 leech is physical only by default)
@@ -518,8 +609,60 @@ local function getBaseLeech(resource, dmgType, skillModList, cfg, enemyDB)
 			end
 		end
 	end
-	return leech and leech or 0
+	return leech or 0
 end
+
+--- Calculates leech amount for highest active instance per a hand/skill,
+--- accounts for damage variance and crit share.
+---@param handOutput table output table (globalOutput, output.MainHand, or output.OffHand)
+---@param res "Life" | "Mana" | "EnergyShield"
+---@param wantBreakdown boolean|nil when true, also returns intermediate roll breakdown data
+---@return number effectiveAmount effective over-time leech amount per active instance
+---@return number activeInstances expected number of simultaneously active leech instances
+---@return number critActiveChance probability (0 to 1) that the active instance came from a crit
+---@return table|nil rollData intermediate crit/non-crit roll values and factors when `wantBreakdown` is true
+local function calcHandEffectiveLeech(handOutput, res, wantBreakdown)
+	if not handOutput then
+		return 0, 0, 0
+	end
+	local duration = handOutput[res .. "LeechDuration"] or 0
+	local totalInstances = handOutput[res .. "LeechInstances"] or 0
+	if duration <= 0 or totalInstances <= 0 then
+		return 0, 0, 0
+	end
+	return calcEffectiveInstanceRoll(
+		handOutput[res .. "LeechAmountHitMin"] or 0,
+		handOutput[res .. "LeechAmountHitMax"] or 0,
+		handOutput[res .. "LeechAmountCritMin"] or 0,
+		handOutput[res .. "LeechAmountCritMax"] or 0,
+		(handOutput.CritChance or 0) / 100,
+		totalInstances,
+		1,
+		wantBreakdown
+	)
+end
+
+--- Estimates expected highest leech roll across both hands for simultaneous dual-wield hits
+--- by pooling both hands' rolls into their averaged range.
+---@param mhOutput table output.MainHand table
+---@param ohOutput table output.OffHand table
+---@param res "Life" | "Mana" | "EnergyShield"
+---@param mhInstances number active instances from Main Hand
+---@param ohInstances number active instances from Off Hand
+---@return number
+local function calcPooledDualWieldLeech(mhOutput, ohOutput, res, mhInstances, ohInstances)
+	local pooledInstances = m_max(mhInstances, 1) + m_max(ohInstances, 1)
+	local pooledAmount = calcEffectiveInstanceRoll(
+		((mhOutput[res .. "LeechAmountHitMin"] or 0) + (ohOutput[res .. "LeechAmountHitMin"] or 0)) / 2,
+		((mhOutput[res .. "LeechAmountHitMax"] or 0) + (ohOutput[res .. "LeechAmountHitMax"] or 0)) / 2,
+		((mhOutput[res .. "LeechAmountCritMin"] or 0) + (ohOutput[res .. "LeechAmountCritMin"] or 0)) / 2,
+		((mhOutput[res .. "LeechAmountCritMax"] or 0) + (ohOutput[res .. "LeechAmountCritMax"] or 0)) / 2,
+		((mhOutput.CritChance or 0) + (ohOutput.CritChance or 0)) / 200,
+		pooledInstances
+	)
+	return pooledAmount
+end
+
 -- Performs all offensive calculations
 ---@param env Env
 ---@param actor Actor
@@ -1806,21 +1949,21 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	elseif skillData.cooldown or skillModList:Sum("BASE", skillCfg, "CooldownRecovery") > 0 then
 		local cooldownMode = env.configInput.cooldownMode or "BASE"
-		local cooldown, rounded, addedCooldown, noCooldownChance = calcSkillCooldown(skillModList, skillCfg, skillData)
+		local cooldown, rounded, _, noCooldownChance = calcSkillCooldown(skillModList, skillCfg, skillData)
 		local effectiveCooldownMultiplier = 1 - noCooldownChance
 		local effectiveCooldown = cooldown * effectiveCooldownMultiplier
 
+		local averageCooldown = cooldownMode == "AVERAGE" and noCooldownChance > 0
 		output.Cooldown = cooldown
-		output.EffectiveCooldown = cooldown
+		output.EffectiveCooldown = averageCooldown and effectiveCooldown or cooldown
 
 		if breakdown then
 			breakdown.Cooldown = {
-				s_format("%.2fs ^8(base)", skillData.cooldown or 0 + addedCooldown),
+				s_format("%.2fs ^8(base)", (skillData.cooldown or 0) + skillModList:Sum("BASE", skillCfg, "CooldownRecovery")),
 				s_format("/ %.2f ^8(increased/reduced cooldown recovery)", 1 + skillModList:Sum("INC", skillCfg, "CooldownRecovery") / 100),
 			}
 
-			if cooldownMode == "AVERAGE" and noCooldownChance > 0 then
-				output.EffectiveCooldown = effectiveCooldown
+			if averageCooldown then
 				breakdown.EffectiveCooldown = {
 					s_format("Effective Cooldown:"),
 					unpack(breakdown.Cooldown),
@@ -1934,7 +2077,7 @@ function calcs.offence(env, actor, activeSkill)
 				total = s_format("= %.2f ^8per second", output.TotemPlacementSpeed),
 			})
 		end
-		output.ActiveTotemLimit = skillModList:Override(skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") or skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit")
+		output.ActiveTotemLimit = skillModList:Override(skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") or (skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") * calcLib.mod(skillModList, skillCfg, "ActiveTotemLimit"))
 		output.TotemsSummoned = env.modDB:Override(nil, "TotemsSummoned") or output.ActiveTotemLimit
 		if breakdown then
 			breakdown.ActiveTotemLimit = {
@@ -2761,7 +2904,8 @@ function calcs.offence(env, actor, activeSkill)
 				}
 			end
 		end
-		if not isAttack then
+		-- Fake hits cannot miss because they're not actually hits
+		if not isAttack or skillFlags.fakeHit then
 			output.AccuracyHitChance = 100
 		else
 			local enemyEvasion = m_max(round(calcLib.val(enemyDB, "Evasion")), 0)
@@ -2801,9 +2945,9 @@ function calcs.offence(env, actor, activeSkill)
 					entry.capped = ((entry.distance == enemyDistance) and output.AccuracyHitChance) or (cannotBeEvaded and 100) or m_max(calcs.hitChance(enemyEvasion, entry.adjustedAccuracy) * hitChanceMod)
 					entry.uncapped = exceedsHitChance and m_max(calcs.hitChance(enemyEvasion, entry.adjustedAccuracy, true) * hitChanceMod, entry.capped) -- compare to capped to account for cannotBeEvaded
 					entry.excess = exceedsHitChance and entry.uncapped > 100 and entry.uncapped - entry.capped
-					entry.distBuffer = buffers.dist[string.len(entry.distance)] -- buffer defines the number of spaces needed to align the output numbers
-					entry.cappedBuffer = buffers.chance[string.len(entry.capped)]
-					entry.excessText = entry.excess and " ^8(+" .. buffers.chance[string.len(entry.excess)+1] .. entry.excess .. "%)" or ""
+					entry.distBuffer = buffers.dist[string.len(entry.distance)] or "" -- buffer defines the number of spaces needed to align the output numbers
+					entry.cappedBuffer = buffers.chance[string.len(entry.capped)] or ""
+					entry.excessText = entry.excess and " ^8(+" .. (buffers.chance[string.len(entry.excess)+1] or "") .. entry.excess .. "%)" or ""
 					entry.config = (entry.distance == enemyDistance) and " ^8(current config)" or ""
 					t_insert(breakdown.AccuracyHitChance, entry.distBuffer .. entry.distance .. "m: " .. entry.cappedBuffer .. entry.capped .. "%" .. entry.excessText .. entry.config)
 				end
@@ -2817,7 +2961,7 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		--enemy block chance
 		output.enemyBlockChance = m_max(m_min((enemyDB:Sum("BASE", cfg, "BlockChance") or 0), 100) - skillModList:Sum("BASE", cfg, "reduceEnemyBlock"), 0)
-		if enemyDB:Flag(nil, "CannotBlockAttacks") and isAttack then
+		if enemyDB:Flag(nil, "CannotBlockAttacks") and isAttack or skillFlags.fakeHit then
 			output.enemyBlockChance = 0
 		end
 
@@ -3179,6 +3323,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("Speed", "HARMONICMEAN")
 		combineStat("HitSpeed", "OR")
 		combineStat("HitTime", "OR")
+		combineStat("TriggerTime", "OR")
 		if output.Speed == 0 then
 			output.Time = 0
 		else
@@ -3337,14 +3482,6 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
-	-- Calculate leech
-	local function getLeechInstances(amount, total, hitRate)
-		if total == 0 then
-			return 0, 0
-		end
-		local duration = amount / total / data.misc.LeechRateBase
-		return duration, duration * hitRate
-	end
 	-- dynamic way of calculating the Ancestral Boost from a single source without duplicating the code
 	-- uptimeOverride: Ancestral Empowerment
 	-- combinedCalcs: ignore INC AoE as we will run that in calcCombinedAncestralBoost
@@ -4068,6 +4205,18 @@ function calcs.offence(env, actor, activeSkill)
 		output.ScaledDamageEffect = output.ScaledDamageEffect * (1 + output.DoubleDamageEffect + output.TripleDamageEffect)
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS")
+		-- Triggered skills that keep hitting for their duration overlap instead of replacing each other
+		if skillData.triggerOverlapsDuration and skillData.triggerRate and globalOutput.Duration then
+			globalOutput.TriggerOverlaps = skillData.triggerRate * globalOutput.Duration
+			output.DpsMultiplier = output.DpsMultiplier * globalOutput.TriggerOverlaps
+			if globalBreakdown then
+				globalBreakdown.TriggerOverlaps = {
+					s_format("%.2f ^8(trigger rate)", skillData.triggerRate),
+					s_format("x %.2fs ^8(duration)", globalOutput.Duration),
+					s_format("= %.2f ^8(average active at once)", globalOutput.TriggerOverlaps),
+				}
+			end
+		end
 
 		local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
 
@@ -4079,7 +4228,10 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		local regularCull = skillModList:Override(cfg, "CullPercent") or (skillModList:Flag(cfg, "CanCull") and data.gameConstants["CullingStrike"..enemyRarity.."Threshold"] or 0)
 		local incCullPercent = 1 + skillModList:Sum("INC", cfg, "CullPercent") / 100
-		local maxCullPercent = m_max(criticalCull, regularCull) * incCullPercent
+		local maxCullPercent = 0
+		if not skillFlags.fakeHit then
+			maxCullPercent = m_max(criticalCull, regularCull) * incCullPercent
+		end
 		globalOutput.CullPercent = maxCullPercent
 		globalOutput.CullMultiplier = 100 / (100 - globalOutput.CullPercent)
 
@@ -4197,23 +4349,11 @@ function calcs.offence(env, actor, activeSkill)
 		-- Calculate hit damage for each damage type
 		local totalHitMin, totalHitMax, totalHitAvg = 0, 0, 0
 		local totalCritMin, totalCritMax, totalCritAvg = 0, 0, 0
-		local ghostReaver = skillModList:Flag(nil, "GhostReaver")
-		output.LifeLeech = 0
-		output.LifeLeechInstant = 0
-		output.EnergyShieldLeech = 0
-		output.EnergyShieldLeechInstant = 0
-		output.ManaLeech = 0
-		output.ManaLeechInstant = 0
 
 		for pass = 1, 2 do
 			-- Pass 1 is critical strike damage, pass 2 is non-critical strike
 			cfg.skillCond["CriticalStrike"] = (pass == 1)
-			local lifeLeechTotal = 0
-			local energyShieldLeechTotal = 0
-			local manaLeechTotal = 0
-			local noLifeLeech = skillModList:Flag(cfg, "CannotLeechLife") or enemyDB:Flag(nil, "CannotLeechLifeFromSelf") or skillModList:Flag(cfg, "CannotGainLife")
-			local noEnergyShieldLeech = skillModList:Flag(cfg, "CannotLeechEnergyShield") or enemyDB:Flag(nil, "CannotLeechEnergyShieldFromSelf") or skillModList:Flag(cfg, "CannotGainEnergyShield")
-			local noManaLeech = skillModList:Flag(cfg, "CannotLeechMana") or enemyDB:Flag(nil, "CannotLeechManaFromSelf") or skillModList:Flag(cfg, "CannotGainMana")
+
 			for _, damageType in ipairs(dmgTypeList) do
 				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg, damageTypeLuckyChance, damageTypeHitAvgLucky, damageTypeHitAvgNotLucky = 0, 0, 0, 0, 0
 				if skillFlags.hit and canDeal[damageType] then
@@ -4394,9 +4534,7 @@ function calcs.offence(env, actor, activeSkill)
 						damageTypeHitMin = damageTypeHitMin * effMult
 						damageTypeHitMax = damageTypeHitMax * effMult
 						damageTypeHitAvg = damageTypeHitAvg * effMult
-						if env.mode == "CALCS" then
-							output[damageType.."EffMult"] = effMult
-						end
+						output[damageType.."EffMult"] = effMult
 						local breakdownResist = invertChance > 0 and resist or normalHitResist
 						if pass == 2 and breakdown and (effMult ~= 1 or sourceRes ~= damageType or invertChance > 0) and cannotElePenIgnore then
 							t_insert(breakdown[damageType], s_format("x %.3f ^8(effective DPS modifier)", effMult))
@@ -4409,34 +4547,6 @@ function calcs.offence(env, actor, activeSkill)
 					if pass == 2 and breakdown then
 						t_insert(breakdown[damageType], s_format("= %d to %d", damageTypeHitMin, damageTypeHitMax))
 					end
-
-					-- Beginning of Leech Calculation for this DamageType
-					local lifeLeech = 0
-					local energyShieldLeech = 0
-					local manaLeech = 0
-
-					if skillFlags.mine or skillFlags.trap or skillFlags.totem then
-						lifeLeech = skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
-					else
-						lifeLeech = getBaseLeech("Life", damageType, skillModList, cfg, enemyDB)
-						energyShieldLeech = getBaseLeech("EnergyShield", damageType, skillModList, cfg, enemyDB)
-						manaLeech = getBaseLeech("Mana", damageType, skillModList, cfg, enemyDB)
-					end
-
-					if ghostReaver and not noLifeLeech then
-						energyShieldLeech = energyShieldLeech + lifeLeech
-						lifeLeech = 0
-					end
-
-					if lifeLeech > 0 and not noLifeLeech then
-						lifeLeechTotal = lifeLeechTotal + damageTypeHitAvg * lifeLeech / 100
-					end
-					if manaLeech > 0 and not noManaLeech then
-						manaLeechTotal = manaLeechTotal + damageTypeHitAvg * manaLeech / 100
-					end
-					if energyShieldLeech > 0 and not noEnergyShieldLeech  then
-						energyShieldLeechTotal = energyShieldLeechTotal + damageTypeHitAvg * energyShieldLeech / 100
-					end
 				else
 					if breakdown then
 						breakdown[damageType] = {
@@ -4445,38 +4555,23 @@ function calcs.offence(env, actor, activeSkill)
 					end
 				end
 				if pass == 1 then
+					output[damageType.."CritMin"] = damageTypeHitMin
+					output[damageType.."CritMax"] = damageTypeHitMax
 					output[damageType.."CritAverage"] = damageTypeHitAvg
 					totalCritAvg = totalCritAvg + damageTypeHitAvg
 					totalCritMin = totalCritMin + damageTypeHitMin
 					totalCritMax = totalCritMax + damageTypeHitMax
 				else
-					if env.mode == "CALCS" then
-						output[damageType.."Min"] = damageTypeHitMin
-						output[damageType.."Max"] = damageTypeHitMax
-					end
+					output[damageType.."Min"] = damageTypeHitMin
+					output[damageType.."Max"] = damageTypeHitMax
 					output[damageType.."HitAverage"] = damageTypeHitAvg
 					totalHitAvg = totalHitAvg + damageTypeHitAvg
 					totalHitMin = totalHitMin + damageTypeHitMin
 					totalHitMax = totalHitMax + damageTypeHitMax
 				end
 			end
-			if skillData.lifeLeechPerUse then
-				lifeLeechTotal = lifeLeechTotal + skillData.lifeLeechPerUse
-			end
-			if skillData.manaLeechPerUse then
-				manaLeechTotal = manaLeechTotal + skillData.manaLeechPerUse
-			end
-
-			-- leech caps per instance
-			lifeLeechTotal = m_min(lifeLeechTotal, globalOutput.MaxLifeLeechInstance)
-			energyShieldLeechTotal = m_min(energyShieldLeechTotal, globalOutput.MaxEnergyShieldLeechInstance)
-			manaLeechTotal = m_min(manaLeechTotal, globalOutput.MaxManaLeechInstance)
-
-			local portion = (pass == 1) and (output.CritChance / 100) or (1 - output.CritChance / 100)
-			output.LifeLeech = output.LifeLeech + lifeLeechTotal * portion
-			output.EnergyShieldLeech = output.EnergyShieldLeech + energyShieldLeechTotal * portion
-			output.ManaLeech = output.ManaLeech + manaLeechTotal * portion
 		end
+
 		output.TotalMin = totalHitMin
 		output.TotalMax = totalHitMax
 
@@ -4506,37 +4601,158 @@ function calcs.offence(env, actor, activeSkill)
 			skillModList:NewMod("Condition:"..highestType.."IsHighestDamageType", "FLAG", true, "Config")
 		end
 
+		-- Leech (per-hand): Calculate % leeched, capped leechable damage, duration, instances, and Stage 1 base leech
+		local ghostReaver = skillModList:Flag(nil, "GhostReaver")
+		local leechPassData = breakdown and { Hit = { }, Crit = { } } or nil
 
+		-- Separate crit/non-crit pass from hit damage: leech needs final totalCritAvg/totalHitAvg for the LeechDmgCap
+		-- share calculation, while still evaluating crit-conditional leech mods and separate crit/non-crit roll ranges.
+		for leechPass = 1, 2 do
+			-- Pass 1 is critical strike, pass 2 is non-critical strike (leaves cfg.skillCond["CriticalStrike"] = false)
+			local isCrit = (leechPass == 1)
+			cfg.skillCond["CriticalStrike"] = isCrit
+			local noLifeLeech = skillModList:Flag(cfg, "CannotLeechLife") or enemyDB:Flag(nil, "CannotLeechLifeFromSelf") or skillModList:Flag(cfg, "CannotGainLife")
+			local noEnergyShieldLeech = skillModList:Flag(cfg, "CannotLeechEnergyShield") or enemyDB:Flag(nil, "CannotLeechEnergyShieldFromSelf") or skillModList:Flag(cfg, "CannotGainEnergyShield")
+			local noManaLeech = skillModList:Flag(cfg, "CannotLeechMana") or enemyDB:Flag(nil, "CannotLeechManaFromSelf") or skillModList:Flag(cfg, "CannotGainMana")
 
-		--Instant Leech
-		output.LifeLeechInstantProportion = m_max(m_min(skillModList:Sum("BASE", cfg, "InstantLifeLeech") or 0, 100), 0) / 100
-		if output.LifeLeechInstantProportion > 0 then
-			output.LifeLeechInstant = output.LifeLeech * output.LifeLeechInstantProportion
-			output.LifeLeech = output.LifeLeech * (1 - output.LifeLeechInstantProportion)
+			-- NOTE: Need additional tag here because non-crit values for dmg are just `dmgType .. "Min"` but average values are `dmgType .. "HitAverage"`
+			local minMaxTag = isCrit and "Crit" or ""
+			local passTag = isCrit and "Crit" or "Hit"
+			local allDmgActualAvg = isCrit and totalCritAvg or totalHitAvg
+
+			for _, res in ipairs(baseResourceList) do
+				output[res .. "LeechAmount" .. passTag .. "Avg"] = 0
+				output[res .. "LeechAmount" .. passTag .. "Min"] = 0
+				output[res .. "LeechAmount" .. passTag .. "Max"] = 0
+			end
+
+			-- NOTE: Leech amount is dependent upon the portion of the leeched dmgType compared to overall damage.
+			-- That obviously heavily depends on not just the roll of the damage type itself, but also the others.
+			-- For simplicity's sake, I am assuming all other damage types roll their average, rather than e.g.
+			-- calculating the chance that one type rolls "max" and all others "min" and everything in between, as the chances for that are not evenly distributed
+			for _, dmgType in ipairs(dmgTypeList) do
+				if skillFlags.hit and canDeal[dmgType] then
+					output["LifeLeechFrom" .. dmgType] = 0
+					output["ManaLeechFrom" .. dmgType] = 0
+					output["EnergyShieldLeechFrom" .. dmgType] = 0
+
+					if skillFlags.totem then
+						output["LifeLeechFrom" .. dmgType] = noLifeLeech and 0 or skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
+					else
+						output["LifeLeechFrom" .. dmgType] = noLifeLeech and 0 or getDmgTypeLeechPercent("Life", dmgType, skillModList, cfg, enemyDB)
+						output["ManaLeechFrom" .. dmgType] = noManaLeech and 0 or getDmgTypeLeechPercent("Mana", dmgType, skillModList, cfg, enemyDB)
+						output["EnergyShieldLeechFrom" .. dmgType] = noEnergyShieldLeech and 0 or getDmgTypeLeechPercent("EnergyShield", dmgType, skillModList, cfg, enemyDB)
+					end
+
+					if ghostReaver and not noLifeLeech then
+						output["EnergyShieldLeechFrom" .. dmgType] = output["EnergyShieldLeechFrom" .. dmgType] + output["LifeLeechFrom" .. dmgType]
+						output["LifeLeechFrom" .. dmgType] = 0
+					end
+
+					local dmgTypeAvg = output[dmgType .. passTag .. "Average"] or 0
+					local dmgTypeMin = output[dmgType .. minMaxTag .. "Min"] or 0
+					local dmgTypeMax = output[dmgType .. minMaxTag .. "Max"] or 0
+
+					-- Skip if there's no damage
+					if dmgTypeMax > 0 then
+						-- Subtract / Add this damage type's variable range only (assume other elements stay same)
+						local allDmgAssumedMin = allDmgActualAvg - (dmgTypeAvg - dmgTypeMin)
+						local allDmgAssumedMax = allDmgActualAvg + (dmgTypeMax - dmgTypeAvg)
+
+						-- Calculate ratio of total damage
+						local dmgTypeRatioAvg = dmgTypeAvg / allDmgActualAvg
+						local dmgTypeRatioMin = (allDmgAssumedMin > 0) and (dmgTypeMin / allDmgAssumedMin) or 0 -- protect against div by 0
+						local dmgTypeRatioMax = dmgTypeMax / allDmgAssumedMax
+
+						-- Apply ratio to capped damage (leech damage cap exists as of patch 0.5)
+						local leechableAvg = m_min(data.misc.LeechDmgCap, allDmgActualAvg) * dmgTypeRatioAvg
+						local leechableMin = m_min(data.misc.LeechDmgCap, allDmgAssumedMin) * dmgTypeRatioMin
+						local leechableMax = m_min(data.misc.LeechDmgCap, allDmgAssumedMax) * dmgTypeRatioMax
+
+						if leechPassData then
+							leechPassData[passTag][dmgType] = {
+								leechableMin = leechableMin,
+								leechableMax = leechableMax,
+								shareMin = dmgTypeRatioMin,
+								shareMax = dmgTypeRatioMax,
+								leechPct = {
+									Life = output["LifeLeechFrom" .. dmgType] or 0,
+									Mana = output["ManaLeechFrom" .. dmgType] or 0,
+									EnergyShield = output["EnergyShieldLeechFrom" .. dmgType] or 0,
+								},
+							}
+						end
+
+						-- add resource-specific output values for each pass
+						for _, res in ipairs(baseResourceList) do
+							local leechPercent = (output[res .. "LeechFrom" .. dmgType] or 0) / 100
+							if leechPercent > 0 then
+								output[res .. "LeechAmount" .. passTag .. "Avg"] = output[res .. "LeechAmount" .. passTag .. "Avg"] + leechableAvg * leechPercent
+								output[res .. "LeechAmount" .. passTag .. "Min"] = output[res .. "LeechAmount" .. passTag .. "Min"] + leechableMin * leechPercent
+								output[res .. "LeechAmount" .. passTag .. "Max"] = output[res .. "LeechAmount" .. passTag .. "Max"] + leechableMax * leechPercent
+							end
+						end
+					end
+				end
+			end
 		end
-		output.ManaLeechInstantProportion = m_max(m_min(skillModList:Sum("BASE", cfg, "InstantManaLeech") or 0, 100), 0) / 100
-		if output.ManaLeechInstantProportion > 0 then
-			output.ManaLeechInstant = output.ManaLeech * output.ManaLeechInstantProportion
-			output.ManaLeech = output.ManaLeech * (1 - output.ManaLeechInstantProportion)
+
+		local critChance = (output.CritChance or 0) / 100
+		-- For dual-wielding attacks where weapons hit separately (doubleHits or alternating), globalOutput.Speed is total hits/s across both weapons, so each hand contributes half
+		local handHitRate = (skillFlags.bothWeaponAttack and not skillData.combinesHitsWhenDualWielding) and (hitRate / 2) or hitRate
+
+		-- Leech instant proportion, duration, and num instances per resource
+		for _, res in ipairs(baseResourceList) do
+			-- REVIEW: Crit-dependent instant leech mods are not handled currently, but also don't really exist in-game anymore atm
+			output[res .. "LeechInstantProportion"] = m_max(m_min(skillModList:Sum("BASE", cfg, "Instant" .. res .. "Leech") or 0, 100), 0) / 100
+
+			-- faster/slower leech clamped to max 99% slower, to avoid div by 0
+			local leechRateMod = m_max(calcLib.mod(skillModList, cfg, res .. "LeechRate"), 0.01)
+			output[res .. "LeechDuration"] = data.misc.LeechBaseDuration * (1 / leechRateMod)
+			output[res .. "LeechInstances"] = output[res .. "LeechDuration"] * handHitRate -- # of simultaneously active leech instances for this hand
+			output[res .. "LeechAmountAvg"] = critChance * (output[res .. "LeechAmountCritAvg"] or 0) + (1 - critChance) * (output[res .. "LeechAmountHitAvg"] or 0)
 		end
-		output.EnergyShieldLeechInstantProportion = m_max(m_min(skillModList:Sum("BASE", cfg, "InstantEnergyShieldLeech") or 0, 100), 0) / 100
+
+		-- Special case handling for "x leech recovers y"
 		if skillModList:Flag(cfg, "ManaLeechRecoversEnergyShield") then
-			output.EnergyShieldLeechInstantProportion = output.EnergyShieldLeechInstantProportion + output.ManaLeechInstantProportion
-		end
-		if output.EnergyShieldLeechInstantProportion > 0 then
-			output.EnergyShieldLeechInstant = output.EnergyShieldLeech * output.EnergyShieldLeechInstantProportion
-			output.EnergyShieldLeech = output.EnergyShieldLeech * (1 - output.EnergyShieldLeechInstantProportion)
+			output.EnergyShieldLeechInstantProportion = m_min(output.EnergyShieldLeechInstantProportion + output.ManaLeechInstantProportion, 1)
 		end
 
-		output.LifeLeechDuration, output.LifeLeechInstances = getLeechInstances(output.LifeLeech, globalOutput.Life, hitRate)
-		output.LifeLeechInstantRate = output.LifeLeechInstant * hitRate
-		output.EnergyShieldLeechDuration, output.EnergyShieldLeechInstances = getLeechInstances(output.EnergyShieldLeech, globalOutput.EnergyShield, hitRate)
-		output.EnergyShieldLeechInstantRate = output.EnergyShieldLeechInstant * hitRate
-		output.ManaLeechDuration, output.ManaLeechInstances = getLeechInstances(output.ManaLeech, globalOutput.Mana, hitRate)
-		output.ManaLeechInstantRate = output.ManaLeechInstant * hitRate
+		-- Base leech range & breakdown per resource (Stage 1 output & breakdown)
+		for _, res in ipairs(baseResourceList) do
+			if (output[res .. "LeechInstantProportion"] or 0) >= 1 then
+				output[res .. "LeechDuration"] = 0
+				output[res .. "LeechInstances"] = 0
+			end
+			local handEffective, activeInst, critActive, rollData = calcHandEffectiveLeech(output, res, breakdown ~= nil)
+			output[res .. "LeechActiveInstances"] = activeInst
+			output[res .. "LeechCritActiveChance"] = critActive
+			output[res .. "LeechBaseEffective"] = (output[res .. "LeechInstantProportion"] or 0) >= 1 and (output[res .. "LeechAmountAvg"] or 0) or handEffective
+			local hitMinAmt = output[res .. "LeechAmountHitMin"] or 0
+			local hitMaxAmt = output[res .. "LeechAmountHitMax"] or 0
+			local critMinAmt = output[res .. "LeechAmountCritMin"] or 0
+			local critMaxAmt = output[res .. "LeechAmountCritMax"] or 0
+			local baseMin, baseMax
+			if critChance >= 1 or (hitMaxAmt <= 0 and critMaxAmt > 0) then
+				baseMin, baseMax = critMinAmt, critMaxAmt
+			elseif critChance <= 0 then
+				baseMin, baseMax = hitMinAmt, hitMaxAmt
+			else
+				baseMin = m_min(hitMinAmt, critMinAmt)
+				baseMax = m_max(hitMaxAmt, critMaxAmt)
+			end
+			output[res .. "LeechBaseMin"] = baseMin
+			output[res .. "LeechBaseMax"] = baseMax
+
+			if breakdown and baseMax > 0 then
+				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate, leechPassData, totalCritMax, rollData)
+			end
+		end
+
+		-- Leech (per-hand) end
 
 		-- Calculate gain on hit
-		if skillFlags.mine or skillFlags.trap or skillFlags.totem then
+		if skillFlags.mine or skillFlags.trap or skillFlags.totem or skillFlags.fakeHit then
 			output.LifeOnHit = 0
 			output.EnergyShieldOnHit = 0
 			output.ManaOnHit = 0
@@ -4550,7 +4766,7 @@ function calcs.offence(env, actor, activeSkill)
 		output.ManaOnHitRate = output.ManaOnHit * hitRate
 
 		-- Calculate gain on kill
-		if skillFlags.mine or skillFlags.trap or skillFlags.totem then
+		if skillFlags.totem then
 			output.LifeOnKill = 0
 			output.EnergyShieldOnKill = 0
 			output.ManaOnKill = 0
@@ -4567,6 +4783,10 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Calculate average damage and final DPS
 		output.AverageHit = totalHitAvg * (1 - output.CritChance / 100) + totalCritAvg * output.CritChance / 100
+		-- Fake hit damage is only used for Ailments
+		if skillFlags.fakeHit then
+			output.AverageHit = 0
+		end
 		if skillFlags.monsterExplode then
 			output.AverageHitToMonsterLifePercentage = output.AverageHit / monsterLife * 100
 			if skillData.hitChanceIsExplodeChance then
@@ -4580,7 +4800,7 @@ function calcs.offence(env, actor, activeSkill)
 		globalOutput.ShowBurst = globalOutput.AverageBurstHits > 1
 		output.TotalDPS = output.AverageDamage * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier * quantityMultiplier
 		if breakdown then
-			if output.CritEffect ~= 1 then
+			if output.CritEffect ~= 1 and not skillFlags.fakeHit then
 				breakdown.AverageHit = { }
 				if skillModList:Flag(skillCfg, "LuckyHits") then
 					t_insert(breakdown.AverageHit, s_format("(1/3) x %d + (2/3) x %d = %.1f ^8(average from non-crits)", totalHitMin, totalHitMax, totalHitAvg))
@@ -4735,21 +4955,6 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("DpsMultiplier", "DPS")
 		combineStat("TotalDPS", "DPS")
 		combineStat("PvpTotalDPS", "DPS")
-		combineStat("LifeLeechDuration", "DPS")
-		combineStat("LifeLeechInstances", "DPS")
-		combineStat("LifeLeechInstant", "DPS")
-		combineStat("LifeLeechInstantRate", "DPS")
-		combineStat("LifeLeechInstantProportion", "DPS")
-		combineStat("EnergyShieldLeechDuration", "DPS")
-		combineStat("EnergyShieldLeechInstances", "DPS")
-		combineStat("EnergyShieldLeechInstant", "DPS")
-		combineStat("EnergyShieldLeechInstantRate", "DPS")
-		combineStat("EnergyShieldLeechInstantProportion", "DPS")
-		combineStat("ManaLeechDuration", "DPS")
-		combineStat("ManaLeechInstances", "DPS")
-		combineStat("ManaLeechInstant", "DPS")
-		combineStat("ManaLeechInstantRate", "DPS")
-		combineStat("ManaLeechInstantProportion", "DPS")
 		combineStat("LifeOnHit", "DPS")
 		combineStat("LifeOnHitRate", "DPS")
 		combineStat("LifeOnKill", "DPS")
@@ -4909,60 +5114,183 @@ function calcs.offence(env, actor, activeSkill)
 		skillData.summonSpeed = output.SummonedMinionsPerCast * (output.HitSpeed or output.Speed) * output.DpsMultiplier
 	end
 
-	-- Calculate leech rates
-	output.LifeLeechInstanceRate = output.Life * data.misc.LeechRateBase * calcLib.mod(skillModList, skillCfg, "LifeLeechRate")
-	output.LifeLeechRate = output.LifeLeechInstances * output.LifeLeechInstanceRate
-	output.LifeLeechPerHit = output.LifeLeechInstanceRate
-	output.EnergyShieldLeechInstanceRate = output.EnergyShield * data.misc.LeechRateBase * calcLib.mod(skillModList, skillCfg, "EnergyShieldLeechRate")
-	output.EnergyShieldLeechRate = output.EnergyShieldLeechInstances * output.EnergyShieldLeechInstanceRate
-	output.EnergyShieldLeechPerHit = output.EnergyShieldLeechInstanceRate
-	output.ManaLeechInstanceRate = output.Mana * data.misc.LeechRateBase * calcLib.mod(skillModList, skillCfg, "ManaLeechRate")
-	output.ManaLeechRate = output.ManaLeechInstances * output.ManaLeechInstanceRate
-	output.ManaLeechPerHit = output.ManaLeechInstanceRate
+	-- Leech (combined): Combine per-hand leech stats, apply global modifiers, and fill breakdowns
+	-- Handles dual-wield combination, "LeechAmount" mods, enemy "LeechResistance", recovery rate, and On-Hit totals
+	local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * (output.DpsMultiplier or 1)
+	
+	local enemyLeechResistance = data.monsterLeechResistanceTable[env.enemyLevel] / 100
+	local enemyLeechResMod = m_max((100 - enemyLeechResistance) / 100, 0)
+
+	local leechBreakdownData = breakdown and { } or nil
+	for _, res in ipairs(baseResourceList) do
+		local amountMod = m_max(calcLib.mod(skillModList, skillCfg, res .. "LeechAmount"), 0)
+		local recoveryRateMod = output[res .. "RecoveryRateMod"] or 1
+
+		-- Combine attack-specific
+		local effectiveRaw, activeInstances = 0, 0
+		local mhAmount, ohAmount = 0, 0
+		local mhInstances, ohInstances = 0, 0
+		local combinedHitCapped = false
+		local alternatingNonOverlap = false
+
+		if isAttack then
+			combineStat(res .. "LeechInstantProportion", "AVERAGE")
+			combineStat(res .. "LeechAmountAvg", "DPS")
+			combineStat(res .. "LeechDuration", "OR")
+			if skillFlags.bothWeaponAttack and (output[res .. "LeechInstantProportion"] or 0) < 1 and (output[res .. "LeechDuration"] or 0) <= 0 then
+				output[res .. "LeechDuration"] = m_max(output.MainHand[res .. "LeechDuration"] or 0, output.OffHand[res .. "LeechDuration"] or 0)
+			end
+
+			mhAmount, mhInstances = calcHandEffectiveLeech(output.MainHand, res)
+			ohAmount, ohInstances = calcHandEffectiveLeech(output.OffHand, res)
+
+			if skillFlags.bothWeaponAttack then
+				if skillData.combinesHitsWhenDualWielding then
+					-- Both weapons combine into a single hit capped at LeechDmgCap
+					local mhHit = output.MainHand.AverageHit or 0
+					local ohHit = output.OffHand.AverageHit or 0
+					local combinedHit = mhHit + ohHit
+					local cap = data.misc.LeechDmgCap
+					if combinedHit > cap and mhHit > 0 and ohHit > 0 then
+						local mhCapScale = mhHit / m_min(cap, mhHit)
+						local ohCapScale = ohHit / m_min(cap, ohHit)
+						local combinedScale = cap / combinedHit
+						effectiveRaw = (mhAmount * mhCapScale + ohAmount * ohCapScale) * combinedScale
+						local mhAvg = output.MainHand[res .. "LeechAmountAvg"] or 0
+						local ohAvg = output.OffHand[res .. "LeechAmountAvg"] or 0
+						output[res .. "LeechAmountAvg"] = (mhAvg * mhCapScale + ohAvg * ohCapScale) * combinedScale
+						combinedHitCapped = true
+					else
+						effectiveRaw = mhAmount + ohAmount
+					end
+					activeInstances = m_max(mhInstances, ohInstances)
+				elseif skillData.doubleHitsWhenDualWielding then
+					-- Both weapons hit separately on the same attack: strongest instance applies, with pooled roll boost when both hands overlap
+					local pooledAmount = (mhAmount > 0 and ohAmount > 0) and calcPooledDualWieldLeech(output.MainHand, output.OffHand, res, mhInstances, ohInstances) or 0
+					effectiveRaw = m_max(mhAmount, ohAmount, pooledAmount)
+					activeInstances = m_max(mhInstances, ohInstances)
+				else
+					-- Alternating weapons
+					activeInstances = mhInstances + ohInstances
+					if activeInstances > 0 and activeInstances < 1 then
+						-- Non-overlapping alternating hits: each hand runs separately during its share of uptime
+						effectiveRaw = (mhAmount * mhInstances + ohAmount * ohInstances) / activeInstances
+						alternatingNonOverlap = true
+					else
+						-- Overlapping alternating hits: strongest active instance applies
+						effectiveRaw = m_max(mhAmount, ohAmount)
+					end
+				end
+			else
+				-- Single weapon
+				-- REVIEW: I believe 1.0 introduces dual wield modes where the mainhand hits twice instead, which is not yet covered here
+				if mhAmount >= ohAmount then
+					effectiveRaw, activeInstances = mhAmount, mhInstances
+				else
+					effectiveRaw, activeInstances = ohAmount, ohInstances
+				end
+			end
+		else
+			-- Non-attacks
+			effectiveRaw, activeInstances = calcHandEffectiveLeech(output, res)
+		end
+
+		local duration = output[res .. "LeechDuration"] or 0
+		local instantProp = output[res .. "LeechInstantProportion"] or 0
+		output[res .. "LeechInstances"] = activeInstances
+
+		-- Hit-based leech (affected by 40k dmg cap & enemy leech resistance)
+		local hitAvgScaled = (output[res .. "LeechAmountAvg"] or 0) * amountMod * enemyLeechResMod
+		local hitInstantPerHit = hitAvgScaled * instantProp
+		local hitInstantRate = hitInstantPerHit * hitRate
+		local hitOverTimeScaled = effectiveRaw * amountMod * enemyLeechResMod
+		local hitOverTimeAmount = hitOverTimeScaled * (1 - instantProp)
+		local hitOverTimeRate = duration > 0 and (hitOverTimeAmount / duration) * recoveryRateMod * m_min(activeInstances, 1) or 0
+
+		output[res .. "LeechAmountInstant"] = hitInstantPerHit
+		output[res .. "LeechRateInstant"] = hitInstantRate
+		output[res .. "LeechRateOverTime"] = hitOverTimeRate
+		output[res .. "LeechAmountTotal"] = hitOverTimeAmount + hitInstantPerHit
+		output[res .. "LeechRateTotal"] = hitInstantRate + hitOverTimeRate
+		output[res .. "LeechAmountPerHit"] = hitInstantPerHit + hitAvgScaled * (1 - instantProp) * recoveryRateMod
+
+		if leechBreakdownData then
+			leechBreakdownData[res] = {
+				amountMod = amountMod,
+				hitRawAmount = effectiveRaw,
+				avgBasePerHit = output[res .. "LeechAmountAvg"] or 0,
+				hitOverTimeScaled = hitOverTimeScaled,
+				hitOverTimeAmount = hitOverTimeAmount,
+				hitInstantPerHit = hitInstantPerHit,
+				overTimeInstances = activeInstances,
+				isDualWield = isAttack and skillFlags.bothWeaponAttack,
+				combinesHits = skillData.combinesHitsWhenDualWielding,
+				doubleHits = skillData.doubleHitsWhenDualWielding,
+				combinedHitCapped = combinedHitCapped,
+				alternatingNonOverlap = alternatingNonOverlap,
+				mhAmount = mhAmount,
+				ohAmount = ohAmount,
+				mhInstances = mhInstances,
+				ohInstances = ohInstances,
+			}
+		end
+	end
+
+	-- Disable non-instant life leech if necessary
+	if skillModList:Flag(nil, "UnaffectedByNonInstantLifeLeech") then
+		output.LifeLeechRateOverTime = 0
+		output.LifeLeechInstances = 0
+		output.LifeLeechAmountTotal = output.LifeLeechAmountInstant
+		output.LifeLeechRateTotal = output.LifeLeechRateInstant
+		output.LifeLeechAmountPerHit = output.LifeLeechAmountInstant
+	end
+
 	-- On full life, Immortal Ambition treats life leech as energy shield leech
 	if skillModList:Flag(nil, "ImmortalAmbition") then
-		output.EnergyShieldLeechRate = output.EnergyShieldLeechRate + output.LifeLeechRate
-		output.EnergyShieldLeechPerHit = output.EnergyShieldLeechPerHit  + output.LifeLeechPerHit
-		-- Clears output.LifeLeechRate to disable leechLife flag
-		output.LifeLeechRate = 0
-		output.LifeLeechPerHit = 0
+		output.EnergyShieldLeechRateTotal = output.EnergyShieldLeechRateTotal + output.LifeLeechRateTotal
+		output.EnergyShieldLeechAmountTotal = output.EnergyShieldLeechAmountTotal + output.LifeLeechAmountTotal
+		output.EnergyShieldLeechAmountPerHit = output.EnergyShieldLeechAmountPerHit + output.LifeLeechAmountPerHit
+		output.LifeLeechRateTotal = 0
+		output.LifeLeechAmountTotal = 0
+		output.LifeLeechAmountPerHit = 0
 	end
-	-- Disable non-instant life leech
-	if skillModList:Flag(nil, "UnaffectedByNonInstantLifeLeech") then
-		output.LifeLeechRate = 0
-		output.LifeLeechPerHit = 0
-		output.LifeLeechInstances = 0
-	end
-	output.LifeLeechRate = output.LifeLeechInstantRate + m_min(output.LifeLeechRate, output.MaxLifeLeechRate) * output.LifeRecoveryRateMod
-	output.LifeLeechPerHit = output.LifeLeechInstant + m_min(output.LifeLeechPerHit, output.MaxLifeLeechRate) * output.LifeLeechDuration * output.LifeRecoveryRateMod
-	output.EnergyShieldLeechRate = output.EnergyShieldLeechInstantRate + m_min(output.EnergyShieldLeechRate, output.MaxEnergyShieldLeechRate) * output.EnergyShieldRecoveryRateMod
-	output.EnergyShieldLeechPerHit = output.EnergyShieldLeechInstant + m_min(output.EnergyShieldLeechPerHit, output.MaxEnergyShieldLeechRate) * output.EnergyShieldLeechDuration * output.EnergyShieldRecoveryRateMod
-	output.ManaLeechRate = output.ManaLeechInstantRate + m_min(output.ManaLeechRate, output.MaxManaLeechRate) * output.ManaRecoveryRateMod
-	output.ManaLeechPerHit = output.ManaLeechInstant + m_min(output.ManaLeechPerHit, output.MaxManaLeechRate) * output.ManaLeechDuration * output.ManaRecoveryRateMod
-	skillFlags.leechLife = output.LifeLeechRate > 0
-	skillFlags.leechES = output.EnergyShieldLeechRate > 0
-	skillFlags.leechMana = output.ManaLeechRate > 0
+
+	skillFlags.leechLife = output.LifeLeechRateTotal > 0 or output.LifeLeechAmountPerHit > 0
+	skillFlags.leechES = output.EnergyShieldLeechRateTotal > 0 or output.EnergyShieldLeechAmountPerHit > 0
+	skillFlags.leechMana = output.ManaLeechRateTotal > 0 or output.ManaLeechAmountPerHit > 0
+
 	if skillData.showAverage then
-		output.LifeLeechGainPerHit = output.LifeLeechPerHit + output.LifeOnHit
-		output.EnergyShieldLeechGainPerHit = output.EnergyShieldLeechPerHit + output.EnergyShieldOnHit
-		output.ManaLeechGainPerHit = output.ManaLeechPerHit + output.ManaOnHit
+		output.LifeLeechGainPerHit = output.LifeLeechAmountPerHit + output.LifeOnHit
+		output.EnergyShieldLeechGainPerHit = output.EnergyShieldLeechAmountPerHit + output.EnergyShieldOnHit
+		output.ManaLeechGainPerHit = output.ManaLeechAmountPerHit + output.ManaOnHit
 	else
-		output.LifeLeechGainRate = output.LifeLeechRate + output.LifeOnHitRate
-		output.EnergyShieldLeechGainRate = output.EnergyShieldLeechRate + output.EnergyShieldOnHitRate
-		output.ManaLeechGainRate = output.ManaLeechRate + output.ManaOnHitRate
+		output.LifeLeechGainRate = output.LifeLeechRateTotal + output.LifeOnHitRate
+		output.EnergyShieldLeechGainRate = output.EnergyShieldLeechRateTotal + output.EnergyShieldOnHitRate
+		output.ManaLeechGainRate = output.ManaLeechRateTotal + output.ManaOnHitRate
 	end
 	if breakdown then
-		local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
-		if skillFlags.leechLife then
-			breakdown.LifeLeech = breakdown.leech(output.LifeLeechInstant, output.LifeLeechInstantRate, output.LifeLeechInstances, output.Life, "LifeLeechRate", output.MaxLifeLeechRate, output.LifeLeechDuration, output.LifeLeechInstantProportion, hitRate)
-		end
-		if skillFlags.leechES then
-			breakdown.EnergyShieldLeech = breakdown.leech(output.EnergyShieldLeechInstant, output.EnergyShieldLeechInstantRate, output.EnergyShieldLeechInstances, output.EnergyShield, "EnergyShieldLeechRate", output.MaxEnergyShieldLeechRate, output.EnergyShieldLeechDuration, output.EnergyShieldLeechInstantProportion, hitRate)
-		end
-		if skillFlags.leechMana then
-			breakdown.ManaLeech = breakdown.leech(output.ManaLeechInstant, output.ManaLeechInstantRate, output.ManaLeechInstances, output.Mana, "ManaLeechRate", output.MaxManaLeechRate, output.ManaLeechDuration, output.ManaLeechInstantProportion, hitRate)
+		local leechFlagMap = { Life = skillFlags.leechLife, EnergyShield = skillFlags.leechES, Mana = skillFlags.leechMana }
+		for _, res in ipairs(baseResourceList) do
+			if leechFlagMap[res] then
+				local leechData = leechBreakdownData[res]
+				local rawSpeedMod = calcLib.mod(skillModList, skillCfg, res .. "LeechRate")
+				breakdown[res .. "LeechDuration"] = breakdown.leechDuration(res, rawSpeedMod)
+				breakdown[res .. "LeechAmount"] = breakdown.leechAmount(res, leechData, enemyLeechResistance, env.enemyLevel)
+				breakdown[res .. "Leech"] = breakdown.leechRate(res, hitRate, leechData)
+			end
+			if (output[res .. "OnHitRate"] or 0) > 0 then
+				breakdown[res .. "OnHitRate"] = {
+					s_format("%.1f ^8(gain per hit)", output[res .. "OnHit"] or 0),
+					s_format("x %.2f ^8(hits per second)", hitRate),
+					s_format("= %.1f ^8per second", output[res .. "OnHitRate"]),
+				}
+			end
+			if leechFlagMap[res] or (output[res .. "OnHitRate"] or 0) > 0 or (output[res .. "OnHit"] or 0) > 0 then
+				breakdown[res .. "LeechGain"] = breakdown.leechGain(res, hitRate, breakdown[res .. "Leech"])
+			end
 		end
 	end
+	-- Leech (combined) end
 
 	local ailmentData = data.nonDamagingAilment
 	for _, ailment in ipairs(ailmentTypeList) do
@@ -5041,15 +5369,16 @@ function calcs.offence(env, actor, activeSkill)
 		---Calculates damage to be used in damaging ailment calculations
 		---@param ailment string
 		---@param defaultDamageTypes table
+		---@param afterMitigation boolean? Apply the enemy's resistances and damage taken modifiers
 		---@return number, number, number, number min / max hit, min / max crit damage
-		local function calcMinMaxUnmitigatedAilmentSourceDamage(ailment, defaultDamageTypes)
+		local function calcMinMaxUnmitigatedAilmentSourceDamage(ailment, defaultDamageTypes, afterMitigation)
 			local canCrit = not skillModList:Flag(cfg, "AilmentsAreNeverFromCrit")
 			local hitMin, hitMax = 0, 0
 			local critMin, critMax = 0, 0
 			for _, damageType in ipairs(dmgTypeList) do
 				if canDoAilment(ailment, damageType, defaultDamageTypes) then
 					local override = skillModList:Override(cfg, ailment .. damageType .. "HitDamage")
-					local more = skillModList:More(cfg, damageType .. ailment .. "Buildup")
+					local more = skillModList:More(cfg, damageType .. ailment .. "Buildup") * (afterMitigation and output[damageType .. "EffMult"] or 1)
 					local ailmentHitMin = override or output[damageType.."StoredHitMin"] or 0
 					local ailmentHitMax = override or output[damageType.."StoredHitMax"] or 0
 					hitMin = hitMin + ailmentHitMin * more
@@ -5266,7 +5595,7 @@ function calcs.offence(env, actor, activeSkill)
 					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] * (globalOutput.HitSpeed or globalOutput.Speed)
 				end
 
-				local activeTotems = env.modDB:Override(nil, "TotemsSummoned") or skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit")
+				local activeTotems = env.modDB:Override(nil, "TotemsSummoned") or (skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") * calcLib.mod(skillModList, skillCfg, "ActiveTotemLimit"))
 				if skillFlags.totem then
 					ailmentStacks = ailmentStacks * activeTotems
 				end
@@ -5357,6 +5686,8 @@ function calcs.offence(env, actor, activeSkill)
 			local ailmentCritChance = 100 * (1 - m_pow(1 - output.CritChance / 100, m_max(globalOutput[ailment .. "StackPotential"], 1)))
 			globalOutput[ailment .. "MagnitudeEffect"] = calcLib.mod(skillModList, dotCfg, "AilmentMagnitude")
 			local ailmentPercentBase = data.misc[ailment .. "PercentBase"] * globalOutput[ailment .. "MagnitudeEffect"]
+			-- A single application, unlike baseVal which favours the strongest of overlapping ailments
+			local applicationVal = calcAilmentDamage(ailment, output.CritChance, (hitMin + hitMax) / 2, (critMin + critMax) / 2, true) * ailmentPercentBase
 			local baseMinVal = calcAilmentDamage(ailment, ailmentCritChance, hitMin, 0, true) * ailmentPercentBase
 			local baseMaxVal = calcAilmentDamage(ailment, 100, hitMax, critMax, true) * ailmentPercentBase
 			local baseVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg, critAvg) * ailmentPercentBase
@@ -5401,6 +5732,7 @@ function calcs.offence(env, actor, activeSkill)
 				end
 
 				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
+				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
 				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult
 				local ailmentDPSCapped = m_min(ailmentDPSUncapped, data.misc.DotDpsCap)
@@ -5586,7 +5918,7 @@ function calcs.offence(env, actor, activeSkill)
 			local critPoiseBuildup = critAvg * poiseBuildup
 			local totalAvgPoiseBuildup = poiseAvg * poiseBuildup
 
-			if skillFlags.hit and not skillModList:Flag(cfg, "Cannot"..ailment) then
+			if skillFlags.hit and not skillFlags.fakeHit and not skillModList:Flag(cfg, "Cannot"..ailment) then
 				globalOutput[ailment .. "BuildupAvg"] = totalAvgPoiseBuildup
 			else
 				globalOutput[ailment .. "BuildupAvg"] = 0
@@ -5617,7 +5949,8 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Calculate scaling threshold ailment chance
 		for _, ailment in ipairs({"Ignite", "Shock"}) do
-			local hitMin, hitMax, critMin, critMax = calcMinMaxUnmitigatedAilmentSourceDamage(ailment, data.defaultAilmentDamageTypes[ailment]["ScalesFrom"])
+			-- Flammability uses damage before mitigation, but shock chance uses damage after it
+			local hitMin, hitMax, critMin, critMax = calcMinMaxUnmitigatedAilmentSourceDamage(ailment, data.defaultAilmentDamageTypes[ailment]["ScalesFrom"], ailment == "Shock")
 			-- TODO: average for now, can do more complicated calculation later
 			local hitAvg = hitMin + (hitMax - hitMin) / 2
 			local critAvg = critMin + (critMax - critMin) / 2
@@ -5628,8 +5961,17 @@ function calcs.offence(env, actor, activeSkill)
 			hitElementalAilmentChance = (hitElementalAilmentChance + base) * (1 + inc / 100) * more
 			local critElementalAilmentChance = critAvg / enemyThreshold * data.gameConstants[ailment .. "ChanceMultiplier"]
 			critElementalAilmentChance = (critElementalAilmentChance + base) * (1 + inc / 100) * more
+			if ailment == "Ignite" then
+				-- Each hit inflicts Flammability of this magnitude, and the chance to Ignite is the total Flammability
+				-- on the target, including stacks from other hits in the last 8 seconds
+				local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
+				local averageFlammability = hitElementalAilmentChance * (1 - output.CritChance / 100) + critElementalAilmentChance * output.CritChance / 100
+				local otherFlammability = averageFlammability * m_max(hitRate * data.gameConstants.BaseFlammabilityDuration - 1, 0)
+				hitElementalAilmentChance = hitElementalAilmentChance + otherFlammability
+				critElementalAilmentChance = critElementalAilmentChance + otherFlammability
+			end
 
-			if skillFlags.hit and not skillModList:Flag(cfg, "Cannot"..ailment) then
+			if skillFlags.hit and not (skillFlags.fakeHit and ailment == "Shock") and not skillModList:Flag(cfg, "Cannot"..ailment) then
 				output[ailment.."ChanceOnHit"] = m_min(100, hitElementalAilmentChance)
 				output[ailment.."ChanceOnCrit"] = m_min(100, critElementalAilmentChance)
 			else
@@ -5705,6 +6047,7 @@ function calcs.offence(env, actor, activeSkill)
 				})
 			end
 		end
+		output.FreezeDurationMod = 1 + skillModList:Sum("INC", cfg, "EnemyFreezeDuration", "EnemyAilmentDuration", "EnemyElementalAilmentDuration") / 100 + enemyDB:Sum("INC", nil, "SelfFreezeDuration", "SelfElementalAilmentDuration", "SelfAilmentDuration", "HoarfrostFreezeDuration") / 100
 		if (output.FreezeChanceOnHit + output.FreezeChanceOnCrit) > 0 then
 			if globalBreakdown then
 				globalBreakdown.FreezeDurationMod = {
@@ -5714,7 +6057,6 @@ function calcs.offence(env, actor, activeSkill)
 			local baseVal = calcAilmentDamage("Freeze", output.CritChance, calcAverageUnmitigatedSourceDamage("Freeze", data.defaultAilmentDamageTypes["Freeze"]["ScalesFrom"])) * skillModList:More(cfg, "FreezeAsThoughDealing")
 			if baseVal > 0 then
 				skillFlags.freeze = true
-				output.FreezeDurationMod = 1 + skillModList:Sum("INC", cfg, "EnemyFreezeDuration", "EnemyAilmentDuration", "EnemyElementalAilmentDuration") / 100 + enemyDB:Sum("INC", nil, "SelfFreezeDuration", "SelfElementalAilmentDuration", "SelfAilmentDuration", "HoarfrostFreezeDuration") / 100
 				if breakdown then
 					t_insert(breakdown.FreezeDPS, s_format("For freeze to apply for the minimum of 0.3 seconds, target must have no more than %.0f Ailment Threshold.", baseVal * 20 * output.FreezeDurationMod))
 				end
@@ -6415,48 +6757,11 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	local bestCull = 1
-	if activeSkill.mirage and activeSkill.mirage.output and activeSkill.mirage.output.TotalDPS then
-		local mirageCount = activeSkill.mirage.count or 1
-		output.MirageDPS = activeSkill.mirage.output.TotalDPS * mirageCount
-		output.CombinedDPS = output.CombinedDPS + activeSkill.mirage.output.TotalDPS * mirageCount
-		output.MirageBurningGroundDPS = activeSkill.mirage.output.BurningGroundDPS
-		output.MirageCausticGroundDPS = activeSkill.mirage.output.CausticGroundDPS
-
-		if activeSkill.mirage.output.IgniteDPS and activeSkill.mirage.output.IgniteDPS > (output.IgniteDPS or 0) then
-			output.MirageDPS = output.MirageDPS + activeSkill.mirage.output.IgniteDPS
-			output.IgniteDPS = 0
-		end
-		if activeSkill.mirage.output.BleedDPS and activeSkill.mirage.output.BleedDPS > (output.BleedDPS or 0) then
-			output.MirageDPS = output.MirageDPS + activeSkill.mirage.output.BleedDPS
-			output.BleedDPS = 0
-		end
-
-		if activeSkill.mirage.output.PoisonDPS then
-			output.MirageDPS = output.MirageDPS + activeSkill.mirage.output.PoisonDPS * mirageCount
-			output.CombinedDPS = output.CombinedDPS + activeSkill.mirage.output.PoisonDPS * mirageCount
-		end
-		if activeSkill.mirage.output.ImpaleDPS then
-			output.MirageDPS = output.MirageDPS + activeSkill.mirage.output.ImpaleDPS * mirageCount
-			output.CombinedDPS = output.CombinedDPS + activeSkill.mirage.output.ImpaleDPS * mirageCount
-		end
-		if activeSkill.mirage.output.DecayDPS then
-			output.MirageDPS = output.MirageDPS + activeSkill.mirage.output.DecayDPS
-			output.CombinedDPS = output.CombinedDPS + activeSkill.mirage.output.DecayDPS
-		end
-		if activeSkill.mirage.output.TotalDot and (skillFlags.DotCanStack or not output.TotalDot or output.TotalDot == 0) then
-			output.MirageDPS = output.MirageDPS + activeSkill.mirage.output.TotalDot * (skillFlags.DotCanStack and mirageCount or 1)
-			output.CombinedDPS = output.CombinedDPS + activeSkill.mirage.output.TotalDot * (skillFlags.DotCanStack and mirageCount or 1)
-		end
-		if activeSkill.mirage.output.CullMultiplier > 1 then
-			bestCull = activeSkill.mirage.output.CullMultiplier
-		end
-	end
-
 	local TotalDotDPS = (output.TotalDot or 0)
 		+ (output.TotalPoisonDPS or output.PoisonDPS or 0)
-		+ (m_max(output.CausticGroundDPS or 0, output.MirageCausticGroundDPS or 0 ))
+		+ (output.CausticGroundDPS or 0)
 		+ (output.TotalIgniteDPS or output.IgniteDPS or 0)
-		+ (m_max(output.BurningGroundDPS or 0, output.MirageBurningGroundDPS or 0))
+		+ (output.BurningGroundDPS or 0)
 		+ (output.TotalBleedDPS or output.BleedDPS or 0)
 		+ (output.CorruptingBloodDPS or 0)
 		+ (output.DecayDPS or 0)

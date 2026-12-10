@@ -493,7 +493,7 @@ statMap = {
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 
@@ -1091,7 +1091,6 @@ statMap = {
 		mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "PerStat", stat = "TotemsSummoned" }),
 	},
 },
-#baseMod mod("ActiveTotemLimit", "OVERRIDE", 2) -- Should fix to take from active part of gem
 #mods
 #skillEnd
 

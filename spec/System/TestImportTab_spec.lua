@@ -3,6 +3,21 @@ describe("ImportTab", function()
 		newBuild()
 	end)
 
+	it("downloads a pob.codes build link with a query and fragment", function()
+		local controls = build.importTab.controls
+		controls.importCodeIn:SetText("https://pob.codes/b/Build-ID_01?compareShare=example#skills", true)
+		assert.is_not_nil(build.importTab.importCodeSite)
+
+		local downloadedURL
+		local originalDownloadPage = launch.DownloadPage
+		launch.DownloadPage = function(_, url)
+			downloadedURL = url
+		end
+		controls.importCodeGo.onClick()
+		launch.DownloadPage = originalDownloadPage
+		assert.are.equal("https://api.pob.codes/Build-ID_01/raw", downloadedURL)
+	end)
+
 	it("builds character lists for private Ruthless league names without a Ruthless tree", function()
 		local importTab = build.importTab
 		importTab.lastCharList = {
