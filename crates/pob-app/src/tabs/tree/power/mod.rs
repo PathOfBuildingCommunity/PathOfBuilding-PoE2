@@ -11,6 +11,7 @@ mod spec_tests;
 pub(crate) mod test_build;
 #[cfg(test)]
 mod tests;
+mod workers;
 
 pub use builder::{PowerMax, PowerResults, add_nodes};
 pub use panel::{PowerPanel, REPORT_HEIGHT};

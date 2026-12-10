@@ -72,16 +72,20 @@ impl DocLink {
     /// Writes the live groups into the document's active skill set and its main socket
     /// group, then re-pairs them.
     pub fn write_to_doc(&mut self, calc: &CalcBuild, doc: &mut BuildDocument) {
-        {
-            let tab = calc.skills_tab.borrow();
-            let groups = tab.socket_group_list.iter().map(|g| self.doc_group(g)).collect();
-            let removed = tab.removed_socket_group_list.iter().map(|(k, g)| (removed_key(k), self.doc_group(g))).collect();
-            let set = doc.skills.active_mut();
-            set.socket_groups = groups;
-            set.removed_socket_groups = removed;
-        }
-        doc.build.main_socket_group = calc.main_socket_group.get() as f64;
+        self.write_groups(calc, doc);
         self.relink(calc, doc);
+    }
+
+    /// Writes the live groups and main socket group without re-pairing, for a copy of the
+    /// linked document.
+    pub fn write_groups(&self, calc: &CalcBuild, doc: &mut BuildDocument) {
+        let tab = calc.skills_tab.borrow();
+        let groups = tab.socket_group_list.iter().map(|g| self.doc_group(g)).collect();
+        let removed = tab.removed_socket_group_list.iter().map(|(k, g)| (removed_key(k), self.doc_group(g))).collect();
+        let set = doc.skills.active_mut();
+        set.socket_groups = groups;
+        set.removed_socket_groups = removed;
+        doc.build.main_socket_group = calc.main_socket_group.get() as f64;
     }
 
     pub fn note(&self, gem: &GemRef) -> Option<&str> {

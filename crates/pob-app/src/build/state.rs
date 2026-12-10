@@ -324,6 +324,15 @@ impl BuildState {
         pob_engine::write_spec_to_doc(&self.calc.spec.borrow(), &mut self.doc);
     }
 
+    /// The build XML with the live tree and skills, written to a copy of the document so this
+    /// state's document and saved flag are untouched.
+    pub fn current_xml(&self) -> Result<String> {
+        let mut doc = BuildDocument::load(&self.doc.save())?;
+        self.skills_link.write_groups(&self.calc, &mut doc);
+        pob_engine::write_spec_to_doc(&self.calc.spec.borrow(), &mut doc);
+        Ok(doc.save())
+    }
+
     /// The main socket group (1-based) the side bar shows.
     pub fn main_socket_group(&self) -> usize {
         self.calc.main_socket_group.get()
@@ -370,19 +379,23 @@ impl BuildState {
 
     /// `calcFunc(override, useFullDPS)`.
     pub fn compare_with(&self, over: &Override, use_full_dps: Option<bool>) -> Option<Table> {
-        let mut misc = self.misc.borrow_mut();
-        if misc.is_none() {
-            let calc = self.calc.clone();
-            *misc = guarded(|| MiscCalculator::new(&calc)).ok();
-        }
-        let misc = misc.as_ref()?;
+        let misc = self.misc_calculator()?;
         let output = guarded(|| misc.calc(over, use_full_dps)).ok()?;
         Some(snapshot(&output.borrow()))
     }
 
-    /// The output the comparisons are made against.
+    /// `calcBase`: the output the comparisons are made against, from the calculator's base pass.
     pub fn compare_base(&self) -> Option<Table> {
-        self.compare(&Override::default())
+        let misc = self.misc_calculator()?;
+        Some(snapshot(&misc.base_output.borrow()))
+    }
+
+    fn misc_calculator(&self) -> Option<std::cell::Ref<'_, MiscCalculator>> {
+        if self.misc.borrow().is_none() {
+            let calc = self.calc.clone();
+            self.misc.replace(guarded(|| MiscCalculator::new(&calc)).ok());
+        }
+        std::cell::Ref::filter_map(self.misc.borrow(), Option::as_ref).ok()
     }
 }
 

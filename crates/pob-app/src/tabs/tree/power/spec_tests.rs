@@ -111,7 +111,7 @@ fn calculates_multi_node_paths_for_report_rows_and_keeps_standalone_heat_map_sco
     while !job.step(&spec, Duration::from_secs(3600)) {}
     assert_eq!(path_calls.get(), 0);
     assert!(job.results.nodes[&visible].path_power_pending);
-    while !job.step_paths(Duration::from_secs(3600)) {}
+    while !job.step_paths(&spec, Duration::from_secs(3600)) {}
 
     let power = |id: NodeId| job.results.nodes[&id].clone();
     assert_eq!(path_calls.get(), 2);

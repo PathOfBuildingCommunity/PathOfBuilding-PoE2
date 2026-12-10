@@ -87,7 +87,7 @@ impl PowerPanel {
         let stat = self.stat();
         let Some(job) = self.job.as_mut() else { return };
         let finished = if job.done {
-            self.show_report && job.paths_pending() && job.step_paths(FRAME_BUDGET)
+            self.show_report && job.paths_pending() && job.step_paths(&build.spec(), FRAME_BUDGET)
         } else {
             job.step(&build.spec(), FRAME_BUDGET)
         };

@@ -86,7 +86,7 @@ fn node_power_matches_lua() {
             let report = build_report(&build.spec(), &granted, &job.results, stat, &NumberFormat::default());
             compare_report(label, &report, &lua["pendingReport"]);
         }
-        while !job.step_paths(Duration::from_secs(3600)) {}
+        while !job.step_paths(&build.spec(), Duration::from_secs(3600)) {}
         compare_nodes(label, &build, &job.results, &lua["nodes"]);
         compare_max(label, &job.results, &lua["max"]);
         for (id, want) in lua["clusters"].as_object().into_iter().flatten() {
