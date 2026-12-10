@@ -253,10 +253,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
-	-- Ctrl-click to zoom
+	-- Ctrl + Shift + LMB/RMB allocates directly into weapon set 1 (L) or 2 (R), Ctrl + LMB/RMB zooms
+	local clickAllocMode
 	if treeClick and IsKeyDown("CTRL") then
-		self:Zoom(treeClick == "RIGHT" and -2 or 2, viewPort)
-		treeClick = nil
+		if IsKeyDown("SHIFT") then
+			clickAllocMode = treeClick == "RIGHT" and 2 or 1
+			treeClick = "LEFT"
+		else
+			self:Zoom(treeClick == "RIGHT" and -2 or 2, viewPort)
+			treeClick = nil
+		end
 	end
 
 	-- Clamp zoom offset
@@ -278,7 +284,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			(y - offsetY) / scale
 	end
 
-	if IsKeyDown("SHIFT") then
+	if IsKeyDown("SHIFT") and not IsKeyDown("CTRL") then
 		-- Enable path tracing mode
 		self.traceMode = true
 		self.tracePath = self.tracePath or { }
@@ -427,6 +433,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		return shouldBlock
 	end
 
+	-- Ascendancy nodes are always global, and their class switch popup can return early before the mode is restored
+	local prevAllocMode = spec.allocMode
+	if clickAllocMode and hoverNode and not hoverNode.ascendancyName then
+		spec.allocMode = clickAllocMode
+	end
 	if treeClick == "LEFT" then
 		if hoverNode then
 			-- User left-clicked on a node
@@ -541,7 +552,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if hoverNode.path and not shouldBlockGlobalNodeAllocation(hoverNode) then
 					-- Handle allocation of unallocated nodes
 					if hoverNode.isAttribute and not hotkeyPressed then
-						build.treeTab:ModifyAttributePopup(hoverNode)
+						build.treeTab:ModifyAttributePopup(hoverNode, spec.allocMode)
 					else
 						-- the odd conditional here is so the popup only calls AllocNode inside and to avoid duplicating some code
 						-- same flow for hotkey attribute and non attribute nodes
@@ -598,6 +609,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
+	spec.allocMode = prevAllocMode
 
 	-- Draw on the caller's sublayer so embedded views (e.g. breakdown node preview) aren't covered
 	main:DrawBackground(viewPort, true)
