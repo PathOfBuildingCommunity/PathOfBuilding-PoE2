@@ -6,6 +6,7 @@
 local t_insert = table.insert
 local t_sort = table.sort
 local m_max = math.max
+local m_min = math.min
 local m_floor = math.floor
 
 local M = { }
@@ -21,22 +22,46 @@ local ATTRIBUTE_NAME_TO_KEY = {
 	Dexterity = "dex",
 	Intelligence = "int",
 }
-local WEAPON_SET_LABEL = { [1] = "I", [2] = "II" }
+local WEAPON_SET_LABEL = { [1] = "I", [2] = "II", [3] = "III" }
 
--- Create the default autoAttributeConfigs in case the popup is opened for the first time
----@return table defaultConfigs @returns table with indices 1, 2 `[1] = defaultSet, [2] = defaultSet`
-function M.CreateDefaultConfigs()
-	local defaultSet = {
+-- Create a default config table for a single weapon set
+---@return table defaultSet
+local function createDefaultSetConfig()
+	return {
 		enabled = false,
 		ignoreEquipmentMods = false, -- Whether to calculate player totals without attribute effects from equipment/runes
 		ignoreJewelMods = false, -- Whether to calculate player totals without attribute effects from socketed jewels
 		useAttrReq = false, -- Whether to satisfy current attribute requirements first before applying configured weights
-		useForBothSets = false, -- Whether config from this weapon set is used for both
+		useForAllSets = false, -- Whether config from this weapon set is used for all weapon sets
 		dex = { weight = nil, max = nil, useMaxVal = false }, -- "weight" and "max" determined by user
 		int = { weight = nil, max = nil, useMaxVal = false },
 		str = { weight = nil, max = nil, useMaxVal = false },
 	}
-	return { [1] = defaultSet, [2] = copyTable(defaultSet) }
+end
+
+-- Return the number of weapon sets available for `build` (supports 2+ weapon sets)
+---@param build table | nil
+---@return number setCount
+function M.GetWeaponSetCount(build)
+	if build and build.itemsTab and build.itemsTab.GetWeaponSetCount then
+		local count = build.itemsTab:GetWeaponSetCount()
+		if type(count) == "number" and count >= 1 then
+			return count
+		end
+	end
+	return 2
+end
+
+-- Create the default autoAttributeConfigs in case the popup is opened for the first time
+---@param setCount number | nil number of weapon sets to initialize (defaults to 2)
+---@return table defaultConfigs @returns table indexed `1..setCount`
+function M.CreateDefaultConfigs(setCount)
+	local count = (type(setCount) == "number" and setCount >= 2) and setCount or 2
+	local configs = { }
+	for i = 1, count do
+		configs[i] = createDefaultSetConfig()
+	end
+	return configs
 end
 
 -- Copy autoAttributeConfigs from one PassiveSpec to another (if present)
@@ -77,11 +102,14 @@ function M.LoadFromXML(node)
 	if type(node) ~= "table" then
 		return autoAttributeConfigs
 	end
-	-- loop over "WeaponSet1" and "WeaponSet2"
+	-- loop over "WeaponSet1", "WeaponSet2", "WeaponSet3", ...
 	for _, weaponSetNode in ipairs(node) do
-		if type(weaponSetNode) == "table" and weaponSetNode.elem and weaponSetNode.elem:match("^WeaponSet%d$") then
-			local weaponSetIdx = tonumber(weaponSetNode.elem:match("^WeaponSet(%d)"))
-			if weaponSetIdx and autoAttributeConfigs[weaponSetIdx] then
+		if type(weaponSetNode) == "table" and weaponSetNode.elem and weaponSetNode.elem:match("^WeaponSet%d+$") then
+			local weaponSetIdx = tonumber(weaponSetNode.elem:match("^WeaponSet(%d+)$"))
+			if weaponSetIdx and weaponSetIdx >= 1 then
+				for i = #autoAttributeConfigs + 1, weaponSetIdx do
+					autoAttributeConfigs[i] = createDefaultSetConfig()
+				end
 				if type(weaponSetNode.attrib) == "table" then
 					autoAttributeConfigs[weaponSetIdx].enabled = weaponSetNode.attrib.enabled == "true"
 					if weaponSetNode.attrib.ignoreEquipmentMods ~= nil or weaponSetNode.attrib.ignoreJewelMods ~= nil then
@@ -93,7 +121,8 @@ function M.LoadFromXML(node)
 						autoAttributeConfigs[weaponSetIdx].ignoreJewelMods = true
 					end
 					autoAttributeConfigs[weaponSetIdx].useAttrReq = weaponSetNode.attrib.useAttrReq == "true"
-					autoAttributeConfigs[weaponSetIdx].useForBothSets = weaponSetNode.attrib.useForBothSets == "true"
+					autoAttributeConfigs[weaponSetIdx].useForAllSets = weaponSetNode.attrib.useForAllSets == "true"
+						or weaponSetNode.attrib.useForBothSets == "true"
 				end
 				for _, attrEntry in ipairs(weaponSetNode) do
 					if type(attrEntry) == "table" and attrEntry.elem and type(attrEntry.attrib) == "table" and ATTRIBUTE_INFO[attrEntry.elem] then
@@ -112,68 +141,81 @@ end
 
 -- Convert `autoAttributeConfigs` into `<AutoAttributeConfigs>` XML element for saving
 ---@param configs table | nil
+---@param build table | nil optional build; when provided, prunes weapon sets above `M.GetWeaponSetCount(build)` on save
 ---@return table | nil xmlElem
-function M.SaveToXML(configs)
-	if not (configs and configs[1] and configs[2]) then
+function M.SaveToXML(configs, build)
+	if not (configs and configs[1]) then
 		return nil
 	end
 	local autoAttributeConfigs = {
 		elem = "AutoAttributeConfigs"
 	}
-	-- Loop through weapon sets 1 and 2
-	for weaponSet = 1, 2 do
+	local setLimit = build and m_min(#configs, M.GetWeaponSetCount(build)) or #configs
+	-- Loop through active configured weapon sets
+	for weaponSet = 1, setLimit do
 		local configSet = configs[weaponSet]
-		local weaponSetEntry = {
-			elem = "WeaponSet" .. weaponSet,
-			attrib = {
-				enabled = tostring(configSet.enabled),
-				ignoreEquipmentMods = tostring(configSet.ignoreEquipmentMods),
-				ignoreJewelMods = tostring(configSet.ignoreJewelMods),
-				useAttrReq = tostring(configSet.useAttrReq),
-				useForBothSets = tostring(configSet.useForBothSets),
+		if configSet then
+			local weaponSetEntry = {
+				elem = "WeaponSet" .. weaponSet,
+				attrib = {
+					enabled = tostring(configSet.enabled),
+					ignoreEquipmentMods = tostring(configSet.ignoreEquipmentMods),
+					ignoreJewelMods = tostring(configSet.ignoreJewelMods),
+					useAttrReq = tostring(configSet.useAttrReq),
+					useForAllSets = tostring(configSet.useForAllSets),
+				}
 			}
-		}
-		-- Save attribute entries for this weapon set
-		for _, attr in ipairs(ATTRIBUTE_LIST) do
-			local attrAttrib = {
-				useMaxVal = tostring(configSet[attr].useMaxVal),
-			}
-			if configSet[attr].weight ~= nil then
-				attrAttrib.weight = tostring(configSet[attr].weight)
+			-- Save attribute entries for this weapon set
+			for _, attr in ipairs(ATTRIBUTE_LIST) do
+				local attrAttrib = {
+					useMaxVal = tostring(configSet[attr].useMaxVal),
+				}
+				if configSet[attr].weight ~= nil then
+					attrAttrib.weight = tostring(configSet[attr].weight)
+				end
+				if configSet[attr].max ~= nil then
+					attrAttrib.max = tostring(configSet[attr].max)
+				end
+				local attrEntry = {
+					elem = tostring(attr),
+					attrib = attrAttrib,
+				}
+				t_insert(weaponSetEntry, attrEntry)
 			end
-			if configSet[attr].max ~= nil then
-				attrAttrib.max = tostring(configSet[attr].max)
-			end
-			local attrEntry = {
-				elem = tostring(attr),
-				attrib = attrAttrib,
-			}
-			t_insert(weaponSetEntry, attrEntry)
+			t_insert(autoAttributeConfigs, weaponSetEntry)
 		end
-		t_insert(autoAttributeConfigs, weaponSetEntry)
 	end
 	return autoAttributeConfigs
 end
 
 -- Return the currently active weapon set
 ---@param build table
----@return 1 | 2
+---@return number weaponSet
 function M.GetActiveWeaponSet(build)
 	local mainEnv = build and build.calcsTab and build.calcsTab.mainEnv
 	if mainEnv and mainEnv.weaponSet then
 		return mainEnv.weaponSet
 	end
-	return build and build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1
+	local activeItemSet = build and build.itemsTab and build.itemsTab.activeItemSet
+	if activeItemSet then
+		if activeItemSet.weaponSet then
+			return activeItemSet.weaponSet
+		end
+		if activeItemSet.useSecondWeaponSet then
+			return 2
+		end
+	end
+	return 1
 end
 
 -- Return which weapon set a given allocation mode targets
 ---@param build table
----@param allocMode 0 | 1 | 2 | nil
----@return 1 | 2
+---@param allocMode number | nil
+---@return number weaponSet
 function M.ResolveTargetWeaponSet(build, allocMode)
 	allocMode = allocMode or 0 -- nil check
 	-- use allocMode directly when allocating weapon-set passives, otherwise fall back to active weapon set
-	if allocMode == 1 or allocMode == 2 then
+	if allocMode >= 1 then
 		return allocMode
 	end
 	return M.GetActiveWeaponSet(build)
@@ -181,18 +223,22 @@ end
 
 -- Return index of autoAttributeConfigs set that is supposed to be used for next allocation.
 ---@param build table
----@param allocMode 0 | 1 | 2 | nil number that specifies if allocating generic passives (`0`), or weapon set `1` / `2` specific passives
+---@param allocMode number | nil number that specifies if allocating generic passives (`0`), or weapon set specific passives (`1..N`)
 ---@param autoAttributeConfigs table | nil the autoAttributeConfigs you want to access
----@return 1 | 2 @returns index of the autoAttributeConfigs set that should be used
+---@return number @returns index of the autoAttributeConfigs set that should be used
 function M.ActiveAutoAttributeSetIdx(build, allocMode, autoAttributeConfigs)
 	local targetWeaponSet = M.ResolveTargetWeaponSet(build, allocMode)
 
-	-- check for overrides
+	-- check for overrides (only across currently available weapon sets)
 	local overrideIdx
-	if autoAttributeConfigs and autoAttributeConfigs[1] and autoAttributeConfigs[1].useForBothSets then
-		overrideIdx = 1
-	elseif autoAttributeConfigs and autoAttributeConfigs[2] and autoAttributeConfigs[2].useForBothSets then
-		overrideIdx = 2
+	if autoAttributeConfigs then
+		local maxSets = m_min(#autoAttributeConfigs, M.GetWeaponSetCount(build))
+		for idx = 1, maxSets do
+			if autoAttributeConfigs[idx] and autoAttributeConfigs[idx].useForAllSets then
+				overrideIdx = idx
+				break
+			end
+		end
 	end
 
 	return overrideIdx or targetWeaponSet
@@ -937,31 +983,41 @@ end
 
 -- Popup for configuration of automatic attribute allocation
 ---@param treeTab table TreeTab instance
----@param initialSet 1 | 2 | nil optional weapon set tab to open on (defaults to active weapon set)
+---@param initialSet number | nil optional weapon set tab to open on (defaults to active weapon set)
 function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 	local build = treeTab.build
 	local spec = build.spec
-	local selectedSet = (initialSet == 1 or initialSet == 2) and initialSet or M.GetActiveWeaponSet(build)
+	local setCount = M.GetWeaponSetCount(build)
+	local defaultSet = M.GetActiveWeaponSet(build)
+	local selectedSet = (type(initialSet) == "number" and initialSet >= 1 and initialSet <= setCount) and initialSet or defaultSet
+	if selectedSet > setCount then
+		selectedSet = 1
+	end
 	local envCache = { }
 
 	-- returns currently active set of the attribute config
-	---@return 1 | 2
+	---@return number
 	local function cfgSet()
 		return selectedSet
 	end
 
 	local controls = { }
-	local configs = copyTable(spec.autoAttributeConfigs or M.CreateDefaultConfigs()) -- will initialize if not yet set
-	local backupConfigs = { } -- stores backups to restore values after set gets "overridden" via `useForBothSets`
+	local configs = copyTable(spec.autoAttributeConfigs or M.CreateDefaultConfigs(setCount)) -- will initialize if not yet set
+	for i = 1, setCount do
+		if not configs[i] then
+			configs[i] = createDefaultSetConfig()
+		end
+	end
+	local backupConfigs = { } -- stores backups to restore values after set gets "overridden" via `useForAllSets`
 	local currentReqs = { str = 0, dex = 0, int = 0 }
 
-	-- Check if one set takes priority for both
-	---@return 1 | 2 | nil
+	-- Check if one set takes priority for all weapon sets (only across currently available sets)
+	---@return number | nil
 	local function getOverrideSet()
-		if configs[1].useForBothSets then
-			return 1
-		elseif configs[2].useForBothSets then
-			return 2
+		for idx = 1, setCount do
+			if configs[idx] and configs[idx].useForAllSets then
+				return idx
+			end
 		end
 
 		return nil
@@ -1019,9 +1075,9 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 			if not backupConfigs[nominalSetIdx] then
 				backupConfigs[nominalSetIdx] = configs[nominalSetIdx]
 			end
-			-- populate UI with copied stats from effective set, except `useForBothSets`
+			-- populate UI with copied stats from effective set, except `useForAllSets`
 			configs[nominalSetIdx] = copyTable(configs[effectiveSetIdx])
-			configs[nominalSetIdx].useForBothSets = false -- set to false, as this is just the "clone"
+			configs[nominalSetIdx].useForAllSets = false -- set to false, as this is just the "clone"
 		else
 			-- if no longer overriden, retrieve and delete stored backup
 			if backupConfigs[nominalSetIdx] then
@@ -1039,7 +1095,7 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 		controls.useAttrReqCheck.state = currentSet.useAttrReq
 		controls.ignoreEquipmentModsCheck.state = currentSet.ignoreEquipmentMods
 		controls.ignoreJewelModsCheck.state = currentSet.ignoreJewelMods
-		controls.useForBothSetsCheck.state = currentSet.useForBothSets
+		controls.useForAllSetsCheck.state = currentSet.useForAllSets
 
 		-- Update dynamically generated attribute rows
 		for _, attr in ipairs(ATTRIBUTE_LIST) do
@@ -1118,29 +1174,35 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 		configs[cfgSet()].enabled
 	)
 
-	-- Weapon Set swap controls
-	controls.weaponSwapLabel = new("LabelControl"):LabelControl(nil, { 170, 14, 80, 16 }, "^7Weapon Set")
-	controls.weaponSwapButton1 = new("ButtonControl"):ButtonControl({ "RIGHT", controls.enabledCheck, "LEFT" }, { 160, 0, 18, 18 }, "I",
-		function()
-			selectedSet = 1
-			updateControlValues()
-		end
-	)
-	controls.weaponSwapButton1.overSizeText = 3
-	controls.weaponSwapButton1.locked = function() return cfgSet() == 1 end
-
-	controls.weaponSwapButton2 = new("ButtonControl"):ButtonControl({ "LEFT", controls.weaponSwapButton1, "RIGHT" }, { 2, 0, 18, 18 }, "II",
-		function()
-			selectedSet = 2
-			updateControlValues()
-		end
-	)
-	controls.weaponSwapButton2.overSizeText = 3
-	controls.weaponSwapButton2.locked = function() return cfgSet() == 2 end
+	-- Weapon Set swap controls (dynamically supports 2+ weapon sets)
+	controls.weaponSwapLabel = new("LabelControl"):LabelControl(nil, { 165, 14, 80, 16 }, "^7Weapon Set")
+	local swapBtnWidth = 22
+	local swapBtnGap = 2
+	local totalSwapWidth = (setCount * swapBtnWidth) + ((setCount - 1) * swapBtnGap)
+	local firstSwapOffsetX = -m_floor((totalSwapWidth - swapBtnWidth) / 2)
+	for setIdx = 1, setCount do
+		local btnAnchor = setIdx == 1
+			and { "TOP", controls.weaponSwapLabel, "BOTTOM" }
+			or { "LEFT", controls["weaponSwapButton" .. (setIdx - 1)], "RIGHT" }
+		local btnPos = setIdx == 1
+			and { firstSwapOffsetX, 4, swapBtnWidth, 18 }
+			or { swapBtnGap, 0, swapBtnWidth, 18 }
+		local btn = new("ButtonControl"):ButtonControl(
+			btnAnchor, btnPos, WEAPON_SET_LABEL[setIdx] or tostring(setIdx),
+			function()
+				selectedSet = setIdx
+				updateControlValues()
+			end
+		)
+		btn.overSizeText = 2
+		btn.locked = function() return cfgSet() == setIdx end
+		controls["weaponSwapButton" .. setIdx] = btn
+	end
 
 	controls.weaponSetHint = new("LabelControl"):LabelControl({ "TOP", controls.weaponSwapLabel, "BOTTOM" }, { 0, 30, 80, 16 },
 		function()
-			return colorCodes.TIP .. "Using Set " .. (WEAPON_SET_LABEL[getOverrideSet()] or "")
+			local overrideIdx = getOverrideSet()
+			return colorCodes.TIP .. "Using Set " .. (WEAPON_SET_LABEL[overrideIdx] or tostring(overrideIdx or ""))
 		end
 	)
 	controls.weaponSetHint.shown = function()
@@ -1302,32 +1364,37 @@ function M.ConfigureAutoAttributePopup(treeTab, initialSet)
 		{ "LEFT", controls.ignoreJewelModsCheck, "RIGHT" }, { 5, 0, 0, 14 }, "^7Jewels"
 	)
 
-	-- Use for both weapon sets option
-	controls.useForBothSetsLabel = new("LabelControl"):LabelControl(
+	-- Use for all weapon sets option
+	controls.useForAllSetsLabel = new("LabelControl"):LabelControl(
 		{ "TOPLEFT", controls.ignoreModsLabel, "BOTTOMLEFT" },
 		{ 0, 10, settingsColumns[1].width, settingsColumns[1].height },
-		"^7Use for both Weapon Sets"
+		"^7Use for all Weapon Sets"
 	)
-	controls.useForBothSetsCheck = new("CheckBoxControl"):CheckBoxControl(
-		{ "LEFT", controls.useForBothSetsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
+	controls.useForAllSetsCheck = new("CheckBoxControl"):CheckBoxControl(
+		{ "LEFT", controls.useForAllSetsLabel, "LEFT" }, { extraOptionsXOffset, 0, 18 }, "",
 		function(value)
 			local activeSet = cfgSet()
-			configs[activeSet].useForBothSets = value
-			-- make sure setting isn't true for both
+			configs[activeSet].useForAllSets = value
+			-- make sure setting isn't true for multiple sets
 			if value then
-				configs[activeSet == 1 and 2 or 1].useForBothSets = false
+				for idx, configSet in ipairs(configs) do
+					if idx ~= activeSet then
+						configSet.useForAllSets = false
+					end
+				end
 			end
 		end,
 		"^7Uses the settings from this set regardless of active weapon set.\n"
 			.. "^8(Attribute requirements will still be based on each respective weapon set)^7",
-		configs[cfgSet()].useForBothSets
+		configs[cfgSet()].useForAllSets
 	)
 
 	-- function to make sure changes are saved
 	local function applyChanges()
 		-- restore backups if any exist
-		if backupConfigs[1] then configs[1] = backupConfigs[1] end
-		if backupConfigs[2] then configs[2] = backupConfigs[2] end
+		for idx, backup in pairs(backupConfigs) do
+			configs[idx] = backup
+		end
 
 		spec.autoAttributeConfigs = copyTable(configs)
 

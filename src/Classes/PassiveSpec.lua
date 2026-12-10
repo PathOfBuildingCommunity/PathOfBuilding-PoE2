@@ -385,7 +385,7 @@ function PassiveSpecClass:Save(xml)
 	end
 	if hasNotes then t_insert(xml, notesElem) end
 
-	local autoAttributeConfigsXml = AutoAttribute.SaveToXML(self.autoAttributeConfigs)
+	local autoAttributeConfigsXml = AutoAttribute.SaveToXML(self.autoAttributeConfigs, self.build)
 	if autoAttributeConfigsXml then
 		t_insert(xml, autoAttributeConfigsXml)
 		self.autoAttributeConfigsSaved = copyTable(self.autoAttributeConfigs)

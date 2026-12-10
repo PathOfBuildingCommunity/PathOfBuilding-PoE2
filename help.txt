@@ -246,9 +246,10 @@ Ignore Item Mods:
     sources will then not be taken into account during allocation.
     Note: This does not affect modifiers to attribute requirements found on gear.
 
-Use for both Weapon Sets:
-    If you want the settings from one weapon set to be used for both, you can tick the "Use for both Weapon
-    Sets" checkbox. This will use the settings from the current set regardless of active weapon set.
+Use for all Weapon Sets:
+    If you want the settings from one weapon set to be used for all weapon sets, you can tick the
+    "Use for all Weapon Sets" checkbox. This will use the settings from the current set regardless of
+    active weapon set.
     Note: Attribute requirements will still be based on each respective weapon set.
 
 Re-Allocate All:

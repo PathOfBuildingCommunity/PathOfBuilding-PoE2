@@ -371,11 +371,11 @@ describe("TestAutoAttribute", function()
 		assert.are.same(configs, spec.autoAttributeConfigs)
 	end)
 
-	it("applies useForBothSets override when allocating and reallocating for the other weapon set", function()
+	it("applies useForAllSets override when allocating and reallocating for the other weapon set", function()
 		local spec = build.spec
 		local configs = AutoAttribute.CreateDefaultConfigs()
 		configs[1].enabled = true
-		configs[1].useForBothSets = true
+		configs[1].useForAllSets = true
 		configs[1].str.weight = 0
 		configs[1].dex.weight = 100
 		configs[1].int.weight = 0
@@ -520,6 +520,74 @@ describe("TestAutoAttribute", function()
 		assert.are.equals(1, AutoAttribute.ResolveTargetWeaponSet(build, 1))
 	end)
 
+	it("supports 3+ weapon sets for configs, XML round-trip, active set resolution, and node filtering", function()
+		local configs = AutoAttribute.CreateDefaultConfigs(3)
+		configs[3].enabled = true
+		configs[3].str.weight = 1
+		configs[3].dex.weight = 2
+		configs[3].int.weight = 3
+
+		-- XML round-trip preserves WeaponSet3
+		local xmlNode = AutoAttribute.SaveToXML(configs)
+		assert.is_not_nil(xmlNode)
+		assert.are.equals(3, #xmlNode)
+		assert.are.equals("WeaponSet3", xmlNode[3].elem)
+		local loaded = AutoAttribute.LoadFromXML(xmlNode)
+		assert.are.same(configs, loaded)
+
+		-- Active weapon set resolution with PR #2684 APIs (GetWeaponSetCount + activeItemSet.weaponSet)
+		local mockBuild = {
+			itemsTab = {
+				GetWeaponSetCount = function() return 3 end,
+				activeItemSet = { weaponSet = 3 },
+			},
+			spec = { autoAttributeConfigs = configs },
+		}
+		assert.are.equals(3, AutoAttribute.GetWeaponSetCount(mockBuild))
+		assert.are.equals(3, AutoAttribute.GetActiveWeaponSet(mockBuild))
+		assert.are.equals(3, AutoAttribute.ResolveTargetWeaponSet(mockBuild, 0))
+		assert.are.equals(3, AutoAttribute.ResolveTargetWeaponSet(mockBuild, 3))
+		assert.are.equals(3, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild, 3, configs))
+		assert.is_true(AutoAttribute.IsEnabledForAllocMode(mockBuild, 3))
+
+		-- Override from Set 1 applies to Set 3 as well
+		configs[1].useForAllSets = true
+		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild, 3, configs))
+		configs[1].useForAllSets = false
+
+		-- If Set 3 had useForAllSets enabled but build drops back to 2 weapon sets:
+		-- 1) Hidden Set 3 must not override Set 1/2 (no lockout)
+		-- 2) SaveToXML with build prunes Set 3 on build save
+		configs[3].useForAllSets = true
+		local mockBuild2Sets = {
+			itemsTab = {
+				GetWeaponSetCount = function() return 2 end,
+				activeItemSet = { weaponSet = 1 },
+			},
+			spec = { autoAttributeConfigs = configs },
+		}
+		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild2Sets, 1, configs))
+		assert.are.equals(2, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild2Sets, 2, configs))
+		local prunedXml = AutoAttribute.SaveToXML(configs, mockBuild2Sets)
+		assert.are.equals(2, #prunedXml)
+		assert.are.equals("WeaponSet2", prunedXml[2].elem)
+		configs[3].useForAllSets = false
+
+		-- Node filtering recognizes allocMode == 3 nodes
+		local fakeSpec = {
+			allocNodes = {
+				[101] = { id = 101, isAttribute = true, allocMode = 0, dn = "Strength" },
+				[102] = { id = 102, isAttribute = true, allocMode = 3, dn = "Intelligence" },
+			},
+		}
+		assert.is_true(AutoAttribute.HasWeaponSetAttributeNodes(fakeSpec, 3))
+		local set3Only = AutoAttribute.GetEligibleAttributeNodes(fakeSpec, 3, false)
+		assert.are.equals(1, #set3Only)
+		assert.are.equals(102, set3Only[1].id)
+		local sharedAndSet3 = AutoAttribute.GetEligibleAttributeNodes(fakeSpec, 3, true)
+		assert.are.equals(2, #sharedAndSet3)
+	end)
+
 	it("omits XML when unconfigured, round-trips deterministically when configured, and preserves configs on CopyTree", function()
 		-- Unconfigured spec emits no AutoAttributeConfigs XML
 		assert.is_nil(AutoAttribute.SaveToXML(build.spec.autoAttributeConfigs))
@@ -536,7 +604,7 @@ describe("TestAutoAttribute", function()
 		configs[2].enabled = false
 		configs[2].ignoreEquipmentMods = true
 		configs[2].ignoreJewelMods = false
-		configs[2].useForBothSets = false
+		configs[2].useForAllSets = false
 		build.spec.autoAttributeConfigs = configs
 
 		local xmlNode = AutoAttribute.SaveToXML(configs)
@@ -559,7 +627,7 @@ describe("TestAutoAttribute", function()
 			elem = "AutoAttributeConfigs",
 			{
 				elem = "WeaponSet1",
-				attrib = { enabled = "true", ignoreItemMods = "true", useAttrReq = "false", useForBothSets = "false" },
+				attrib = { enabled = "true", ignoreItemMods = "true", useAttrReq = "false", useForAllSets = "false" },
 			},
 		}
 		local legacyLoaded = AutoAttribute.LoadFromXML(legacyXml)
