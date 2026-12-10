@@ -1305,6 +1305,25 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals(19, item.catalystQuality)
 	end)
 
+	it("applies base and catalyst quality to Grasping Mail ring mods", function()
+		local item = new("Item"):Item(raw([[
+			Quality: +20%
+			Quality (Fire Modifiers): +20% (augmented)
+			Implicits: 2
+			Can roll Ring Modifiers
+			Catalysts can be applied to this item
+			--------
+			{ Prefix Modifier "Incinerating" (Tier: 1) — Damage, Elemental, Fire }
+			30(27-30)% increased Fire Damage
+		]], "Grasping Mail"))
+		assert.truthy(item.canHaveCatalyst)
+		assert.are.equals(20, item.quality)
+		assert.are.equals(5, item.catalyst)
+		assert.are.equals(36, item.baseModList:Sum("INC", nil, "FireDamage"))
+		assert.is_true(item.armourData.Armour > item.base.armour.Armour)
+		assert.is_true(item:GetModSpawnWeight(data.itemMods.Item.SpellDamageRing8) > 0)
+	end)
+
 	it("doesn't scale unscalable", function()
 		local item = new("Item"):Item(raw([[
 			Quality (Life and Mana Modifiers): +20% (augmented)

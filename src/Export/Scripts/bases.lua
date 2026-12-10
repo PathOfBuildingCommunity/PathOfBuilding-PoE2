@@ -133,6 +133,12 @@ directiveTable.base = function(state, args, out)
 	for _, tag in ipairs(baseItemType.Tags) do
 		combinedTags[tag.Id] = true
 	end
+	-- Some mods seem to add tags to the item, e.g. Grasping Mail's "Can roll Ring Modifiers"
+	for _, mod in ipairs(baseItemType.ImplicitMods) do
+		for _, tag in ipairs(mod.Tags) do
+			combinedTags[tag.Id] = true
+		end
+	end
 	-- Genesis Tree tags are granted at runtime and omitted from BaseItemTypes,
 	-- so the genesis_tree_* mods (belt/ring caster and minion affixes) match nothing.
 	-- Re-add them; each mod's own belt/ring exclusion routes it to the correct slot.
