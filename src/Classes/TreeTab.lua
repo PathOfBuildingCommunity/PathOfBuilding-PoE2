@@ -235,6 +235,7 @@ function TreeTabClass:TreeTab(build)
 			end
 		end
 	end)
+	self.controls.nodePowerMaxDepthSelect:SelByValue(5)
 	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
 
 	-- Control for setting max node depth by custom value
@@ -285,17 +286,18 @@ function TreeTabClass:TreeTab(build)
 	-- Progress callback from the CalcsTab power builder coroutine
 	self.powerBuilderToastActive = false
 	self.lastProgressToastUpdate = 0
-	self.build.powerBuilderProgressCallback = function(percent)
+	self.build.powerBuilderProgressCallback = function(percent, pathPower)
 		local now = GetTime()
 		if now - self.lastProgressToastUpdate < 100 then
 			return
 		end
 
-		local message = percent and string.format("Building Power Report... (%d%%)", percent) or "Building Power Report..."
+		local message = pathPower and "Building Report Paths" or "Building Power Report"
+		message = percent and string.format("%s... (%d%%)", message, percent) or message .. "..."
 
 		self.controls.powerReportList.label = message
 		self.lastProgressToastUpdate = now
-		local toastIndex = findToastIndex("^Building Power Report")
+		local toastIndex = findToastIndex("^Building .*Report")
 		if toastIndex then
 			main.toastMessages[toastIndex] = message
 		else
@@ -308,7 +310,7 @@ function TreeTabClass:TreeTab(build)
 		local powerStat = self.build.calcsTab.powerStat or data.powerStatList[1]
 		local report = self:BuildPowerReportList(powerStat)
 		self.controls.powerReportList:SetReport(powerStat, report)
-		local toastIndex = findToastIndex("^Building Power Report")
+		local toastIndex = findToastIndex("^Building .*Report")
 		if self.powerBuilderToastActive and toastIndex then
 			-- Remove the toast from the queue instead of triggering hide animation
 			-- This prevents issues when the toast is not currently displayed (queued behind another toast)
@@ -442,6 +444,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		self.jumpToNode = false
 	end
 	self.viewer.compareSpec = self.isComparing and self.specList[self.activeCompareSpec] or nil
+	self.build.calcsTab.pathPowerWanted = self.controls.powerReportList.shown
 	self.viewer:Draw(self.build, treeViewPort, inputEvents)
 
 	local newSpecList = self:GetSpecList()
@@ -976,12 +979,11 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 				pathDist = node.power.distance or #(node.path or {}) == 0 and 1 or #node.path
 			end
 			local nodePower = (node.power.singleStat or 0) * ((displayStat.pc or displayStat.mod) and 100 or 1)
-			local pathPower = (node.power.pathPower or 0) / pathDist * ((displayStat.pc or displayStat.mod) and 100 or 1)
+			local pathPower = not node.power.pathPowerPending and (node.power.pathPower or 0) / pathDist * ((displayStat.pc or displayStat.mod) and 100 or 1) or 0
 			local nodePowerStr = s_format("%"..displayStat.fmt, nodePower)
-			local pathPowerStr = s_format("%"..displayStat.fmt, pathPower)
+			local pathPowerStr = node.power.pathPowerPending and "..." or formatNumSep(s_format("%"..displayStat.fmt, pathPower))
 
 			nodePowerStr = formatNumSep(nodePowerStr)
-			pathPowerStr = formatNumSep(pathPowerStr)
 
 			if (nodePower > 0 and not displayStat.lowerIsBetter) or (nodePower < 0 and displayStat.lowerIsBetter) then
 				nodePowerStr = colorCodes.POSITIVE .. nodePowerStr

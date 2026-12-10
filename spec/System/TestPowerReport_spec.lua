@@ -72,12 +72,19 @@ describe("PowerBuilder", function()
 				return { TotalDPS = dps }
 			end, { TotalDPS = 100 } },
 		}, common.classes.CalcsTab)
-		local builder = coroutine.create(calcsTab.PowerBuilder)
-		repeat
-			assert(coroutine.resume(builder, calcsTab))
-		until coroutine.status(builder) == "dead"
+		local function runBuilder(func)
+			local builder = coroutine.create(func)
+			repeat
+				assert(coroutine.resume(builder, calcsTab))
+			until coroutine.status(builder) == "dead"
+		end
+		runBuilder(calcsTab.PowerBuilder)
+		assert.are.equal(0, pathCalls)
+		assert.is_true(visible.power.pathPowerPending)
+		runBuilder(calcsTab.PathPowerBuilder)
 
 		assert.are.equal(2, pathCalls)
+		assert.is_nil(visible.power.pathPowerPending)
 		assert.are.equal(0, hidden.power.singleStat)
 		assert.are.equal(10, mastery.power.singleStat)
 		assert.are.equal(10, adjacent.power.pathPower)

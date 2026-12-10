@@ -9,6 +9,9 @@ local t_insert = table.insert
 local m_max = math.max
 local m_floor = math.floor
 
+-- Milliseconds of power calculations per frame before yielding back to the UI
+local powerBuilderFrameBudget = 16
+
 local buffModeDropList = {
 	{ label = "Unbuffed", buffMode = "UNBUFFED" },
 	{ label = "Buffed", buffMode = "BUFFED" },
@@ -194,6 +197,7 @@ Effective DPS: Curses and enemy properties (such as resistances and status condi
 
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { 0, 0, 18, 0 }, 50, "VERTICAL", true)
 	self.powerBuilderInitialized = nil
+	self.nodePowerMaxDepth = 5
 	return self
 end
 
@@ -531,7 +535,10 @@ function CalcsTabClass:BuildPower()
 	if self.powerBuildFlag then
 		self.powerBuildFlag = false
 		self.powerMax = nil
+		self.pathPowerQueue = nil
 		self.powerBuilder = coroutine.create(self.PowerBuilder)
+	elseif not self.powerBuilder and self.pathPowerQueue and self.pathPowerWanted then
+		self.powerBuilder = coroutine.create(self.PathPowerBuilder)
 	end
 	if self.powerBuilder then
 		local res, errMsg = coroutine.resume(self.powerBuilder, self)
@@ -552,7 +559,20 @@ function CalcsTabClass:PowerBuilder()
 	-- local timer_start = GetTime()
 	local useFullDPS = self.powerStat and self.powerStat.stat == "FullDPS"
 	local calcFunc, calcBase = self:GetMiscCalculator()
+	if useFullDPS and calcBase.FullDPS then
+		-- Only the Full DPS roll-up is read, so the main skill pass can be skipped
+		local miscCalcFunc = calcFunc
+		local fastCalcOptions = { fullDPSOnly = true }
+		calcFunc = function(override) return miscCalcFunc(override, true, fastCalcOptions) end
+	else
+		-- Only the stats that read EHP pay for its estimations
+		local miscCalcFunc = calcFunc
+		local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
+		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
+	end
 	local cache = { }
+	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder
+	local pathQueue = { }
 	local distanceMap = { }
 	local distanceList = { }
 	local newPowerMax = {
@@ -637,7 +657,8 @@ function CalcsTabClass:PowerBuilder()
 							for _, pathNode in pairs(node.path) do
 								pathNodes[pathNode] = true
 							end
-							node.power.pathPower = self:CalculatePowerStat(self.powerStat, calcFunc({ addNodes = pathNodes }, useFullDPS), calcBase)
+							node.power.pathPowerPending = true
+							t_insert(pathQueue, { node = node, override = { addNodes = pathNodes } })
 						end
 					end
 				elseif not self.powerStat or not self.powerStat.ignoreForNodes then
@@ -664,13 +685,14 @@ function CalcsTabClass:PowerBuilder()
 							for _, pathNode in pairs(node.depends) do
 								pathNodes[pathNode] = true
 							end
-							node.power.pathPower = self:CalculatePowerStat(self.powerStat, calcFunc({ removeNodes = pathNodes }, useFullDPS), calcBase)
+							node.power.pathPowerPending = true
+							t_insert(pathQueue, { node = node, override = { removeNodes = pathNodes } })
 						end
 					end
 				end
 			end
 			nodeIndex = nodeIndex + 1
-			if coroutine.running() and GetTime() - start > 100 then
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 				if self.build.powerBuilderProgressCallback then
 					self.build.powerBuilderProgressCallback(m_floor(nodeIndex/total*100))
 				end
@@ -696,7 +718,7 @@ function CalcsTabClass:PowerBuilder()
 				node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 			end
 			nodeIndex = nodeIndex + 1
-			if coroutine.running() and GetTime() - start > 100 then
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 				if self.build.powerBuilderProgressCallback then
 					self.build.powerBuilderProgressCallback(m_floor(nodeIndex/total*100))
 				end
@@ -707,7 +729,29 @@ function CalcsTabClass:PowerBuilder()
 	end
 	self.powerMax = newPowerMax
 	self.powerBuilderInitialized = true
+	if pathQueue[1] then
+		self.pathPowerQueue = { list = pathQueue, calcFunc = calcFunc, calcBase = calcBase, useFullDPS = useFullDPS }
+	end
 	-- ConPrintf("Power Build time: %d ms", GetTime() - timer_start)
+end
+
+-- Calculate the power of allocating (or removing) the whole path to each node queued by PowerBuilder
+function CalcsTabClass:PathPowerBuilder()
+	local queue = self.pathPowerQueue
+	local start = GetTime()
+	for index, entry in ipairs(queue.list) do
+		local power = entry.node.power
+		power.pathPower = self:CalculatePowerStat(self.powerStat, queue.calcFunc(entry.override, queue.useFullDPS), queue.calcBase)
+		power.pathPowerPending = nil
+		if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
+			if self.build.powerBuilderProgressCallback then
+				self.build.powerBuilderProgressCallback(m_floor(index / #queue.list * 100), true)
+			end
+			coroutine.yield()
+			start = GetTime()
+		end
+	end
+	self.pathPowerQueue = nil
 end
 
 function CalcsTabClass:CalculatePowerStat(selection, original, modified)

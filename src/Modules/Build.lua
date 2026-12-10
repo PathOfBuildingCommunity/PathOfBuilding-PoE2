@@ -19,7 +19,7 @@ end
 
 ---@class Build: ControlHost
 ---@field spec PassiveSpec added by TreeTab
----@field powerBuilderProgressCallback fun(progress: number)?
+---@field powerBuilderProgressCallback fun(progress: number, pathPower: boolean?)?
 ---@field powerBuilderCallback fun()?
 local buildMode = new("ControlHost"):ControlHost()
 

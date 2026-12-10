@@ -1088,8 +1088,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 	local mainSocketGroup = build.skillsTab.socketGroupList[env.mainSocketGroup]
 	env.weaponSet = override.weaponSet or build.skillsTab:GetSocketGroupWeaponSet(mainSocketGroup)
 	env.outputRevision = build.outputRevision
-	env.weaponSetEnvs = nil
-	env.weaponSetValidationSkillList = nil
+	if not accelerate.skills then
+		-- Accelerated passes keep the composed skill list, which references the paired environment
+		env.weaponSetEnvs = nil
+		env.weaponSetValidationSkillList = nil
+	end
 
 	if not accelerate.nodeAlloc then
 		-- Build list of passive nodes
@@ -2562,7 +2565,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		for _, activeSkill in pairs(env.player.activeSkillList) do
 			local skillData = copyTable(activeSkill.skillData, true)
 			activeSkill.skillData = { }
-			for _, value in ipairs(env.modDB:List(activeSkill.skillCfg, "SkillData")) do
+			for _, value in ipairs(activeSkill.actor.modDB:List(activeSkill.skillCfg, "SkillData")) do
 				activeSkill.skillData[value.key] = value.value
 			end
 			for _, value in ipairs(activeSkill.skillModList:List(activeSkill.skillCfg, "SkillData")) do

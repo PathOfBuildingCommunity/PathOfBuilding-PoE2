@@ -5117,7 +5117,7 @@ function calcs.offence(env, actor, activeSkill)
 	-- Leech (combined): Combine per-hand leech stats, apply global modifiers, and fill breakdowns
 	-- Handles dual-wield combination, "LeechAmount" mods, enemy "LeechResistance", recovery rate, and On-Hit totals
 	local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * (output.DpsMultiplier or 1)
-	
+
 	local enemyLeechResistance = data.monsterLeechResistanceTable[env.enemyLevel] / 100
 	local enemyLeechResMod = m_max((100 - enemyLeechResistance) / 100, 0)
 
