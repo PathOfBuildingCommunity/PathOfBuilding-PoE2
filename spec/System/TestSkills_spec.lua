@@ -664,6 +664,8 @@ describe("TestSkills", function()
 
 		assert.are.equals(despair + 1, corruptedDespair)
 		assert.are.equals(doomBlast, corruptedDoomBlast)
+		assert.are.equals(despair, doomBlast)
+		assert.are.equals(corruptedDespair - 1, corruptedDoomBlast)
 	end)
 
 	it("Fractional skill count scales Full DPS", function()
