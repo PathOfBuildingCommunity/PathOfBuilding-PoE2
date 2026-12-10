@@ -57,6 +57,84 @@ describe("TestSkills", function()
 		end
 	end
 
+	it("parses Trarthan Ingenuity as a keystone", function()
+		local mods, extra = modLib.parseMod("Trarthan Ingenuity")
+		assert.is_nil(extra)
+		assert.are.equal("Keystone", mods[1].name)
+		assert.are.equal("LIST", mods[1].type)
+		assert.are.equal("Trarthan Ingenuity", mods[1].value)
+	end)
+
+	it("lets Trarthan Ingenuity grenades use a main-hand martial weapon", function()
+		local keystone = {
+			id = 65536,
+			dn = "Trarthan Ingenuity",
+			type = "Keystone",
+			allocMode = 0,
+			sd = {
+				"You can use Grenade Skills with any Main Hand Martial Weapon",
+				"Grenade Skills require consuming 10 Mana Flask charges",
+			},
+		}
+		local spec = build.spec
+		local tree = spec.tree
+		tree:ProcessStats(keystone)
+		spec.tree = setmetatable({ keystoneMap = setmetatable({ [keystone.dn] = keystone }, { __index = tree.keystoneMap }) }, { __index = tree })
+		finally(function()
+			spec.allocNodes[keystone.id] = nil
+			spec.tree = tree
+		end)
+		local function addItem(baseName)
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. baseName)
+			local item = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem(true)
+			return item.id
+		end
+		local mace = addItem("Wooden Club")
+		local crossbow = addItem("Makeshift Crossbow")
+		local wand = addItem("Withered Wand")
+		local mainHand = build.itemsTab.slots["Weapon 1"]
+		local offHand = build.itemsTab.slots["Weapon 2"]
+		build.skillsTab:PasteSocketGroup("Explosive Grenade 1/0  1")
+		mainHand:SetSelItemId(crossbow)
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		mainHand:SetSelItemId(mace)
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+
+		spec.allocNodes[keystone.id] = keystone
+		offHand:SetSelItemId(mace)
+		recalculate()
+		local skill = build.calcsTab.mainEnv.player.mainSkill
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+		assert.is_true(skill.activeEffect.statSet.skillFlags.weapon1Attack)
+		assert.is_nil(skill.activeEffect.statSet.skillFlags.weapon2Attack)
+		assert.is_true(bit.band(skill.weapon1Flags, ModFlag.Mace) ~= 0)
+
+		mainHand:SetSelItemId(0)
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+
+		offHand:SetSelItemId(0)
+		mainHand:SetSelItemId(wand)
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+		assert.are.equal("Main Hand weapon is not usable with this skill", build.calcsTab.mainEnv.player.mainSkill.disableReason)
+
+		mainHand:SetSelItemId(crossbow)
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		spec.allocNodes[keystone.id] = nil
+		build.configTab.input.customMods = keystone.dn
+		build.configTab:BuildModList()
+		mainHand:SetSelItemId(mace)
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+	end)
+
 	it("evaluates GemTag mod tags against active skill gem tags", function()
 		local modDB = build.calcsTab.mainEnv.modDB
 

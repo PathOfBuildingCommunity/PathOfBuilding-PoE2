@@ -511,6 +511,16 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	activeSkill.skillModList = skillModList
 	activeSkill.baseSkillModList = skillModList
 
+	local useMainHandMartialWeapon
+	if skillTypes[SkillType.Grenade] and skillTypes[SkillType.Attack] and not activeSkill.summonSkill then
+		useMainHandMartialWeapon = skillModList:Flag(nil, "GrenadesUseMainHandMartialWeapon")
+		-- Read the granted keystone here because skill eligibility is resolved before CalcPerform merges its modifiers.
+		local keystone = env.spec.tree.keystoneMap["Trarthan Ingenuity"]
+		if not useMainHandMartialWeapon and keystone and isValueInArray(skillModList:List(nil, "Keystone"), keystone.dn) then
+			useMainHandMartialWeapon = keystone.modList:Flag(nil, "GrenadesUseMainHandMartialWeapon")
+		end
+	end
+
 	-- Handle Spectral Shield Throw
 	if skillFlags.shieldAttack then
 		-- Special handling for Spectral Shield Throw
@@ -518,7 +528,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeSkill.weapon2Flags = 0
 	else
 		-- Set weapon flags
-		local weaponTypes = { activeGrantedEffect.weaponTypes }
+		local weaponTypes = { not useMainHandMartialWeapon and activeGrantedEffect.weaponTypes or nil }
 		for _, skillEffect in pairs(activeSkill.effectList) do
 			if skillEffect.grantedEffect.support and skillEffect.grantedEffect.weaponTypes then
 				t_insert(weaponTypes, skillEffect.grantedEffect.weaponTypes)
@@ -529,7 +539,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			-- Minion skills seem to ignore weapon types
 			weapon1Flags, weapon1Info = ModFlag[env.data.weaponTypeInfo["None"].flag], env.data.weaponTypeInfo["None"]
 		end
-		if weapon1Flags then
+		local mainHand = useMainHandMartialWeapon and activeSkill.actor.itemList["Weapon 1"]
+		local missingMartialWeapon = useMainHandMartialWeapon and not (mainHand and mainHand.base.weapon)
+		if weapon1Flags and not missingMartialWeapon then
 			if skillFlags.attack or skillFlags.dotFromAttack then
 				-- Concoction skills ignore weapon flags
 				activeSkill.weapon1Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon1Flags
@@ -540,12 +552,12 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					skillFlags.melee = nil
 				end
 			end
-		elseif (skillTypes[SkillType.DualWieldOnly] or skillTypes[SkillType.MainHandOnly] or skillFlags.forceMainHand or weapon1Info) and not activeSkill.summonSkill then
+		elseif (missingMartialWeapon or skillTypes[SkillType.DualWieldOnly] or skillTypes[SkillType.MainHandOnly] or skillFlags.forceMainHand or weapon1Info) and not activeSkill.summonSkill then
 			-- Skill requires a compatible main hand weapon
 			skillFlags.disable = true
 			activeSkill.disableReason = "Main Hand weapon is not usable with this skill"
 		end
-		if not skillTypes[SkillType.MainHandOnly] and not skillFlags.forceMainHand then
+		if not useMainHandMartialWeapon and not skillTypes[SkillType.MainHandOnly] and not skillFlags.forceMainHand then
 			local weapon2Flags, weapon2Info = getWeaponFlags(env, activeSkill.actor.weaponData2, weaponTypes, gemTags)
 			if weapon2Flags then
 				if skillTypes[SkillType.DualWieldRequiresDifferentTypes] and (activeSkill.actor.weaponData1.type == activeSkill.actor.weaponData2.type) then
