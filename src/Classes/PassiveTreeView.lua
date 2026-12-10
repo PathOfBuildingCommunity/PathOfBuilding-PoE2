@@ -196,7 +196,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if event.key == "WHEELDOWN" then
 					spec.allocMode = math.max(0, spec.allocMode - 1)
 				elseif event.key == "WHEELUP" then
-					spec.allocMode = math.min(2, spec.allocMode + 1)
+					spec.allocMode = math.min(build.itemsTab:GetWeaponSetCount(), spec.allocMode + 1)
 				end
 			elseif event.key == "p" then
 				self.showHeatMap = not self.showHeatMap
@@ -729,8 +729,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local inactiveGray = "^xBFBFBF"
 	local brightRed = colorCodes.HIGHLIGHT
 	local brightGreen = "^x00FF00"
-	local alloc1Red = colorCodes.NEGATIVE
-	local alloc2Green = colorCodes.POSITIVE
 	local white = "^xFFFFFF"
 	local function renderConnector(connector)
 		local node1, node2 = spec.nodes[connector.nodeId1], spec.nodes[connector.nodeId2]
@@ -751,18 +749,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			connector.colour = brightRed
 		end
 		if baseState == "Intermediate" and spec.allocMode > 0 and not connector.ascendancyName then
-			if spec.allocMode == 1 then
-				connector.colour = alloc1Red
-			elseif spec.allocMode == 2 then
-				connector.colour = alloc2Green
-			end
+			connector.colour = colorCodes["WEAPONSET" .. spec.allocMode]
 		end
 		if baseState == "Active" and state == "Active" and not connector.ascendancyName then
 			local allocMode = (node1 and node1.allocMode and node1.allocMode ~= 0 and node1.allocMode) or (node2 and node2.allocMode and node2.allocMode ~= 0 and node2.allocMode) or 0
-			if allocMode == 1 then
-				connector.colour = alloc1Red
-			elseif allocMode == 2 then
-				connector.colour = alloc2Green
+			if allocMode > 0 then
+				connector.colour = colorCodes["WEAPONSET" .. allocMode]
 			end
 		end
 
@@ -1110,7 +1102,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 		if overlay then
 			if allocModeColor then
-				SetDrawColor(allocMode == 1 and alloc1Red or alloc2Green)
+				SetDrawColor(colorCodes["WEAPONSET" .. allocMode])
 			end
 			-- Draw overlay
 			if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
@@ -1854,7 +1846,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		local localIncEffect = 0
 		local hasWSCondition = false
 		local newSd = copyTable(mNode.sd)
-		local weaponSet = build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or (build.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1)
+		local weaponSet = build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or build.itemsTab.activeItemSet.weaponSet
 		for _, mod in ipairs(mNode.finalModList) do
 			-- if the jewelMod has a WS Condition, only add the incEffect given it matches the activeWeaponSet
 			-- otherwise the mod came from a jewel that is allocMode 0, so it always applies
@@ -2188,14 +2180,10 @@ function PassiveTreeViewClass:AddGlobalNodeWarningsToTooltip(tooltip, node, buil
 end
 
 function PassiveTreeViewClass:DrawAllocMode(allocMode, viewPort)
-	local rgbColor
 	if allocMode == 0 then
 		return
-	elseif allocMode == 1 then
-		rgbColor = hexToRGB(colorCodes["NEGATIVE"]:sub(3))
-	elseif allocMode == 2 then
-		rgbColor = hexToRGB(colorCodes["POSITIVE"]:sub(3))
 	end
+	local rgbColor = hexToRGB(colorCodes["WEAPONSET" .. allocMode]:sub(3))
 
 	SetDrawLayer(nil, 80)
 	SetDrawColor(rgbColor[1], rgbColor[2], rgbColor[3], 0.4)

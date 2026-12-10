@@ -1076,7 +1076,7 @@ end
 
 -- Count the number of allocated nodes and allocated ascendancy nodes
 function PassiveSpecClass:CountAllocNodes()
-	local used, ascUsed, secondaryAscUsed, sockets, weaponSet1Used, weaponSet2Used = 0, 0, 0, 0, 0, 0
+	local used, ascUsed, secondaryAscUsed, sockets, weaponSet1Used, weaponSet2Used, weaponSet3Used = 0, 0, 0, 0, 0, 0, 0
 	for _, node in pairs(self.allocNodes) do
 		if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" and node.isFreeAllocate == nil then
 			if node.ascendancyName then
@@ -1099,9 +1099,11 @@ function PassiveSpecClass:CountAllocNodes()
 			weaponSet1Used = weaponSet1Used + 1
 		elseif node.allocMode == 2 then
 			weaponSet2Used = weaponSet2Used + 1
+		elseif node.allocMode == 3 then
+			weaponSet3Used = weaponSet3Used + 1
 		end
 	end
-	return used, ascUsed, secondaryAscUsed, sockets, weaponSet1Used, weaponSet2Used
+	return used, ascUsed, secondaryAscUsed, sockets, weaponSet1Used, weaponSet2Used, weaponSet3Used
 end
 
 -- Attempt to find a class start node starting from the given node

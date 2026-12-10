@@ -155,26 +155,33 @@ function SkillsTabClass:SkillsTab(build)
 		self.build.buildFlag = true
 	end)
 	local function updateWeaponSet(set, state)
-		if not state and not self.displayGroup[set == 1 and "set2" or "set1"] then
-			self.controls[set == 1 and "set1Enabled" or "set2Enabled"].state = true
-			return
+		if not state then
+			local otherSetEnabled = false
+			for otherSet = 1, self.build.itemsTab:GetWeaponSetCount() do
+				otherSetEnabled = otherSetEnabled or otherSet ~= set and self.displayGroup["set" .. otherSet] ~= false
+			end
+			if not otherSetEnabled then
+				self.controls["set" .. set .. "Enabled"].state = true
+				return
+			end
 		end
-		self.displayGroup[set == 1 and "set1" or "set2"] = state
+		self.displayGroup["set" .. set] = state
 		self:AddUndoState()
 		self.build.buildFlag = true
 	end
-	self.controls.set1Enabled = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.anchorGroupDetail, "TOPLEFT" }, { 42, 30, 20 }, "Set 1:", function(state)
-		updateWeaponSet(1, state)
-	end)
-	self.controls.set2Enabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.set1Enabled, "RIGHT" }, { 50, 0, 20 }, "Set 2:", function(state)
-		updateWeaponSet(2, state)
-	end)
-	for set, control in ipairs({ self.controls.set1Enabled, self.controls.set2Enabled }) do
+	local prevSetControl = self.anchorGroupDetail
+	for set = 1, 3 do
+		local anchor = set == 1 and { "TOPLEFT", prevSetControl, "TOPLEFT" } or { "LEFT", prevSetControl, "RIGHT" }
+		local control = new("CheckBoxControl"):CheckBoxControl(anchor, set == 1 and { 42, 30, 20 } or { 50, 0, 20 }, "Set " .. set .. ":", function(state)
+			updateWeaponSet(set, state)
+		end)
+		self.controls["set" .. set .. "Enabled"] = control
+		prevSetControl = control
 		control.label = function()
 			local valid = true
 			if self.displayGroup then
 				if self:IsSocketGroupWeaponSetLocked(self.displayGroup) then
-					valid = self.displayGroup[set == 1 and "set1" or "set2"]
+					valid = self.displayGroup["set" .. set]
 				elseif not self.displayGroup.forcedBoth then
 					valid = self:IsSocketGroupWeaponSetValid(self.displayGroup, set)
 				end
@@ -187,7 +194,7 @@ function SkillsTabClass:SkillsTab(build)
 		control.tooltipFunc = function(tooltip)
 			if self.displayGroup and self.displayGroup.forcedBoth then
 				tooltip:Clear()
-				tooltip:AddLine(16, "This skill reserves Spirit in all weapon sets and must be enabled in both sets.")
+				tooltip:AddLine(16, "This skill reserves Spirit in all weapon sets and must be enabled in all sets.")
 			elseif self.displayGroup and self:IsSocketGroupWeaponSetLocked(self.displayGroup) then
 				tooltip:Clear()
 				tooltip:AddLine(16, self.displayGroup.source == "Default Attack"
@@ -199,7 +206,13 @@ function SkillsTabClass:SkillsTab(build)
 			end
 		end
 	end
-	self.controls.groupEnabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.set2Enabled, "RIGHT" }, { 70, 0, 20 }, "Enabled:", function(state)
+	self.controls.set3Enabled.shown = function()
+		return self.build.itemsTab:GetWeaponSetCount() == 3
+	end
+	local function groupEnabledX()
+		return self.controls.set3Enabled:IsShown() and 140 or 70
+	end
+	self.controls.groupEnabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.set2Enabled, "RIGHT" }, { groupEnabledX, 0, 20 }, "Enabled:", function(state)
 		self.displayGroup.enabled = state
 		self:AddUndoState()
 		self.build.buildFlag = true
@@ -301,6 +314,12 @@ function SkillsTabClass:LoadSkill(node, skillSetId)
 	socketGroup.slot = node.attrib.slot
 	socketGroup.set1 = node.attrib.set1 and node.attrib.set1 == "true"
 	socketGroup.set2 = node.attrib.set2 and node.attrib.set2 == "true"
+	if node.attrib.set3 then
+		socketGroup.set3 = node.attrib.set3 == "true"
+	elseif socketGroup.set1 == false or socketGroup.set2 == false then
+		-- Saved before set 3 existed: enable set 3 if both previous sets were enabled
+		socketGroup.set3 = false
+	end
 	socketGroup.mainActiveSkill = tonumber(node.attrib.mainActiveSkill) or 1
 	socketGroup.mainActiveSkillCalcs = tonumber(node.attrib.mainActiveSkillCalcs) or 1
 	socketGroup.gemList = { }
@@ -487,6 +506,7 @@ function SkillsTabClass:Save(xml)
 				source = socketGroup.source,
 				set1 = tostring(socketGroup.set1 ~= false),
 				set2 = tostring(socketGroup.set2 ~= false),
+				set3 = tostring(socketGroup.set3 ~= false),
 				mainActiveSkill = tostring(socketGroup.mainActiveSkill),
 				mainActiveSkillCalcs = tostring(socketGroup.mainActiveSkillCalcs),
 				removed = entry.removed and "true" or nil,
@@ -569,7 +589,7 @@ function SkillsTabClass:Draw(viewPort, inputEvents)
 	local validity = self.weaponSetValidityCache and self.weaponSetValidityCache[self.displayGroup]
 	local needsReconcile = self.weaponSetValidityRevision ~= self.build.outputRevision
 		or self.displayGroup and not self:IsSocketGroupWeaponSetLocked(self.displayGroup) and not self.displayGroup.forcedBoth
-		and (not validity or validity[1] == nil or validity[2] == nil)
+		and not self:HasWeaponSetValidity(validity)
 	if needsReconcile and self.displayGroup and self.build.calcsTab and self.build.calcsTab.mainEnv
 		and self:ReconcileSocketGroupWeaponSets(self.build.calcsTab.mainEnv, self.displayGroup) then
 		self.build.buildFlag = true
@@ -683,10 +703,11 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 		if slot then
 			newGroup.slot = slot
 		end
-		local weaponSet = skillText:match("Weapon Set: Set ([12])")
-		if weaponSet then
-			newGroup.set1 = weaponSet == "1"
-			newGroup.set2 = weaponSet == "2"
+		local weaponSets = skillText:match("Weapon Set: Sets? ([%d, ]+)")
+		if weaponSets then
+			for set = 1, 3 do
+				newGroup["set" .. set] = weaponSets:match(tostring(set)) ~= nil
+			end
 		end
 		for line in skillText:gmatch("([^\r\n]+)") do
 			local currentLine = line -- reassignment to local var to avoid modifying iter var
@@ -1377,16 +1398,21 @@ function SkillsTabClass:ProcessSocketGroup(socketGroup)
 		end
 	end
 	local sourceSlot = (socketGroup.sourceItem or socketGroup.source == "Default Attack") and socketGroup.slot and self.build.itemsTab.slots[socketGroup.slot]
-	if sourceSlot and sourceSlot.weaponSet then
-		socketGroup.set1 = sourceSlot.weaponSet ~= 2
-		socketGroup.set2 = sourceSlot.weaponSet ~= 1
-	else
-		socketGroup.set1 = socketGroup.forcedBoth or socketGroup.set1 ~= false
-		socketGroup.set2 = socketGroup.forcedBoth or socketGroup.set2 ~= false
+	local anyEnabled = false
+	for set = 1, 3 do
+		local key = "set" .. set
+		if sourceSlot and sourceSlot.weaponSet then
+			socketGroup[key] = sourceSlot.weaponSet == set
+			anyEnabled = true
+		else
+			socketGroup[key] = socketGroup.forcedBoth or socketGroup[key] ~= false
+			anyEnabled = anyEnabled or socketGroup[key]
+		end
 	end
-	if not socketGroup.set1 and not socketGroup.set2 then
-		socketGroup.set1 = true
-		socketGroup.set2 = true
+	if not anyEnabled then
+		for set = 1, 3 do
+			socketGroup["set" .. set] = true
+		end
 	end
 end
 
@@ -1395,22 +1421,60 @@ function SkillsTabClass:IsSocketGroupWeaponSetLocked(socketGroup)
 	return sourceSlot and sourceSlot.weaponSet ~= nil
 end
 
+-- The active weapon set if the group can be used in it, otherwise the first set it can be used in
 function SkillsTabClass:GetSocketGroupWeaponSet(socketGroup)
-	if not socketGroup or socketGroup.set1 ~= false and socketGroup.set2 ~= false then
-		return self.build.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1
-	elseif socketGroup.set2 then
-		return 2
+	local activeSet = self.build.itemsTab.activeItemSet.weaponSet
+	if not socketGroup or socketGroup["set" .. activeSet] ~= false then
+		return activeSet
 	end
-	return 1
+	for set = 1, 3 do
+		if socketGroup["set" .. set] ~= false then
+			return set
+		end
+	end
+	return activeSet
+end
+
+function SkillsTabClass:IsSocketGroupInAllWeaponSets(socketGroup)
+	for set = 1, self.build.itemsTab:GetWeaponSetCount() do
+		if socketGroup["set" .. set] == false then
+			return false
+		end
+	end
+	return true
 end
 
 function SkillsTabClass:GetSocketGroupWeaponSetLabel(socketGroup)
-	if not socketGroup or socketGroup.set1 ~= false and socketGroup.set2 ~= false then
-		return "Both"
-	elseif socketGroup.set2 then
-		return "Set 2"
+	local count = self.build.itemsTab:GetWeaponSetCount()
+	if not socketGroup or self:IsSocketGroupInAllWeaponSets(socketGroup) then
+		return count == 3 and "All" or "Both"
 	end
-	return "Set 1"
+	local sets = {}
+	-- Fall back to unavailable sets so a group locked to one is still labelled
+	for _, limit in ipairs({ count, 3 }) do
+		for set = 1, limit do
+			if socketGroup["set" .. set] ~= false then
+				t_insert(sets, set)
+			end
+		end
+		if #sets > 0 then
+			break
+		end
+	end
+	return (#sets == 1 and "Set " or "Sets ") .. table.concat(sets, ", ")
+end
+
+-- True once validity is known for every available weapon set
+function SkillsTabClass:HasWeaponSetValidity(validity)
+	if not validity then
+		return false
+	end
+	for set = 1, self.build.itemsTab:GetWeaponSetCount() do
+		if validity[set] == nil then
+			return false
+		end
+	end
+	return true
 end
 
 local function cacheWeaponSetContext(skillsTab, context)
@@ -1455,40 +1519,46 @@ function SkillsTabClass:CacheSocketGroupWeaponSetValidity(env)
 	end
 end
 
-function SkillsTabClass:ApplySocketGroupWeaponSetValidity(socketGroup, set1Valid, set2Valid)
-	local set1, set2
-	if set1Valid ~= set2Valid then
-		set1, set2 = set1Valid, set2Valid
-	elseif not set1Valid or not socketGroup.set1 and not socketGroup.set2 then
-		set1, set2 = true, true
-	else
-		return false
+-- Disables the sets the group cannot be used in. Valid sets keep their state, unless that would leave none enabled.
+function SkillsTabClass:ApplySocketGroupWeaponSetValidity(socketGroup, validity)
+	local count = self.build.itemsTab:GetWeaponSetCount()
+	local anyValid, anyValidEnabled = false, false
+	for set = 1, count do
+		anyValid = anyValid or validity[set]
+		anyValidEnabled = anyValidEnabled or validity[set] and socketGroup["set" .. set]
 	end
-	local changed = socketGroup.set1 ~= set1 or socketGroup.set2 ~= set2
-	socketGroup.set1, socketGroup.set2 = set1, set2
+	local changed = false
+	for set = 1, count do
+		local key = "set" .. set
+		local state = not anyValid or validity[set] and (socketGroup[key] or not anyValidEnabled)
+		changed = changed or socketGroup[key] ~= state
+		socketGroup[key] = state
+	end
 	return changed
 end
 
 function SkillsTabClass:ReconcileSocketGroupWeaponSets(env, validateSocketGroup)
 	self:CacheSocketGroupWeaponSetValidity(env)
+	local count = self.build.itemsTab:GetWeaponSetCount()
 	local changed = false
 	for _, socketGroup in ipairs(self.socketGroupList) do
 		if socketGroup.enabled and not self:IsSocketGroupWeaponSetLocked(socketGroup) then
 			if socketGroup.forcedBoth then
-				changed = not socketGroup.set1 or not socketGroup.set2 or changed
-				socketGroup.set1, socketGroup.set2 = true, true
+				for set = 1, count do
+					changed = not socketGroup["set" .. set] or changed
+					socketGroup["set" .. set] = true
+				end
 			else
 				local validity = self.weaponSetValidityCache and self.weaponSetValidityCache[socketGroup]
-				if validateSocketGroup == true or socketGroup == validateSocketGroup then
-					self:IsSocketGroupWeaponSetValid(socketGroup, 1)
-					self:IsSocketGroupWeaponSetValid(socketGroup, 2)
-					validity = self.weaponSetValidityCache[socketGroup]
-				elseif validity and validity[env.weaponSet] == false then
-					self:IsSocketGroupWeaponSetValid(socketGroup, env.weaponSet == 1 and 2 or 1)
+				if validateSocketGroup == true or socketGroup == validateSocketGroup
+					or validity and validity[env.weaponSet] == false then
+					for set = 1, count do
+						self:IsSocketGroupWeaponSetValid(socketGroup, set)
+					end
 					validity = self.weaponSetValidityCache[socketGroup]
 				end
-				if validity and validity[1] ~= nil and validity[2] ~= nil then
-					changed = self:ApplySocketGroupWeaponSetValidity(socketGroup, validity[1], validity[2]) or changed
+				if self:HasWeaponSetValidity(validity) then
+					changed = self:ApplySocketGroupWeaponSetValidity(socketGroup, validity) or changed
 				end
 			end
 		end
@@ -1496,8 +1566,9 @@ function SkillsTabClass:ReconcileSocketGroupWeaponSets(env, validateSocketGroup)
 	if changed then
 		self:AddUndoState()
 		if self.displayGroup then
-			self.controls.set1Enabled.state = self.displayGroup.set1
-			self.controls.set2Enabled.state = self.displayGroup.set2
+			for set = 1, 3 do
+				self.controls["set" .. set .. "Enabled"].state = self.displayGroup["set" .. set]
+			end
 		end
 	end
 	return changed
@@ -1542,8 +1613,9 @@ function SkillsTabClass:SetDisplayGroup(socketGroup)
 
 		-- Update the main controls
 		self.controls.groupLabel:SetText(socketGroup.label)
-		self.controls.set1Enabled.state = socketGroup.set1
-		self.controls.set2Enabled.state = socketGroup.set2
+		for set = 1, 3 do
+			self.controls["set" .. set .. "Enabled"].state = socketGroup["set" .. set]
+		end
 		self.controls.groupEnabled.state = socketGroup.enabled
 		self.controls.includeInFullDPS.state = socketGroup.includeInFullDPS and socketGroup.enabled
 		self.controls.groupCount:SetText(socketGroup.groupCount or 1)

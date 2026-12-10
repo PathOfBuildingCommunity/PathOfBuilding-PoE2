@@ -251,7 +251,7 @@ function ItemDBClass:ListBuilder()
 		local useFullDPS = self.sortDetail.stat == "FullDPS"
 		local start = GetTime()
 		local calcFunc, calcBase = self.itemsTab.build.calcsTab:GetMiscCalculator(self.build)
-		local weaponSet = self.itemsTab.build.calcsTab.mainEnv and self.itemsTab.build.calcsTab.mainEnv.weaponSet or (self.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1)
+		local weaponSet = self.itemsTab.build.calcsTab.mainEnv and self.itemsTab.build.calcsTab.mainEnv.weaponSet or self.itemsTab.activeItemSet.weaponSet
 		for itemIndex, item in ipairs(list) do
 			item.measuredPower = nil
 			for slotName, slot in pairs(self.itemsTab.slots) do
@@ -354,9 +354,9 @@ function ItemDBClass:OnSelClick(index, item, doubleClick)
 		-- Equip item if able
 		local slotName = newItem:GetPrimarySlot()
 		if slotName and self.itemsTab.slots[slotName] then
-			if self.itemsTab.slots[slotName].weaponSet == 1 and self.itemsTab.activeItemSet.useSecondWeaponSet then
-				-- Redirect to second weapon set
-				slotName = slotName .. " Swap"
+			if self.itemsTab.slots[slotName].weaponSet then
+				-- Redirect to weapon set
+				slotName = weaponSetSlotName(slotName, self.itemsTab.activeItemSet.weaponSet)
 			end
 			if IsKeyDown("SHIFT") then
 				-- Redirect to second slot if possible
