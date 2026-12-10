@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Golden Blade"] = {
+itemBases["Metadata/items/Weapons/OneHandWeapons/OneHandSwords/OneHandSwordDemigods1"] = {
+	name = "Golden Blade",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -12,16 +13,8 @@ itemBases["Golden Blade"] = {
 	weapon = { PhysicalMin = 3, PhysicalMax = 28, CritChanceBase = 5, AttackRateBase = 1.1, Range = 13, },
 	req = { },
 }
-itemBases["Energy Blade One Handed"] = {
-	type = "One Hand Sword",
-	quality = 20,
-	socketLimit = 3,
-	tags = { default = true, not_for_sale = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 0, PhysicalMax = 0, CritChanceBase = 7, AttackRateBase = 1.7, Range = 13, },
-	req = { },
-}
-itemBases["Shortsword"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1"] = {
+	name = "Shortsword",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -30,7 +23,8 @@ itemBases["Shortsword"] = {
 	weapon = { PhysicalMin = 6, PhysicalMax = 9, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
 	req = { },
 }
-itemBases["Broadsword"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword2"] = {
+	name = "Broadsword",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -39,7 +33,8 @@ itemBases["Broadsword"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 13, CritChanceBase = 5, AttackRateBase = 1.6, Range = 13, },
 	req = { level = 6, str = 9, dex = 9, },
 }
-itemBases["Vampiric Blade"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword3"] = {
+	name = "Vampiric Blade",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -48,7 +43,8 @@ itemBases["Vampiric Blade"] = {
 	weapon = { PhysicalMin = 11, PhysicalMax = 20, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 11, str = 14, dex = 14, },
 }
-itemBases["Scimitar"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword4"] = {
+	name = "Scimitar",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -57,7 +53,8 @@ itemBases["Scimitar"] = {
 	weapon = { PhysicalMin = 14, PhysicalMax = 23, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
 	req = { level = 16, str = 19, dex = 19, },
 }
-itemBases["Charred Shortsword"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword5"] = {
+	name = "Charred Shortsword",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -66,7 +63,8 @@ itemBases["Charred Shortsword"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 34, CritChanceBase = 5, AttackRateBase = 1.6, Range = 13, },
 	req = { level = 21, str = 23, dex = 23, },
 }
-itemBases["Sickle Sword"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword6"] = {
+	name = "Sickle Sword",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -75,7 +73,8 @@ itemBases["Sickle Sword"] = {
 	weapon = { PhysicalMin = 18, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 28, str = 29, dex = 29, },
 }
-itemBases["Falchion"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword7"] = {
+	name = "Falchion",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -84,7 +83,8 @@ itemBases["Falchion"] = {
 	weapon = { PhysicalMin = 27, PhysicalMax = 37, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 33, str = 34, dex = 34, },
 }
-itemBases["Treasured Blade"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword8"] = {
+	name = "Treasured Blade",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -93,7 +93,8 @@ itemBases["Treasured Blade"] = {
 	weapon = { PhysicalMin = 27, PhysicalMax = 45, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
 	req = { level = 40, str = 40, dex = 40, },
 }
-itemBases["Cutlass"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword9"] = {
+	name = "Cutlass",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -102,7 +103,8 @@ itemBases["Cutlass"] = {
 	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 45, str = 45, dex = 45, },
 }
-itemBases["Runic Shortsword"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword10"] = {
+	name = "Runic Shortsword",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -111,7 +113,8 @@ itemBases["Runic Shortsword"] = {
 	weapon = { PhysicalMin = 26, PhysicalMax = 55, CritChanceBase = 5, AttackRateBase = 1.65, Range = 13, },
 	req = { level = 50, str = 49, dex = 49, },
 }
-itemBases["Messer"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword11"] = {
+	name = "Messer",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -120,7 +123,8 @@ itemBases["Messer"] = {
 	weapon = { PhysicalMin = 30, PhysicalMax = 56, CritChanceBase = 5, AttackRateBase = 1.6, Range = 13, },
 	req = { level = 52, str = 51, dex = 51, },
 }
-itemBases["Commander Sword"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword12"] = {
+	name = "Commander Sword",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -129,7 +133,8 @@ itemBases["Commander Sword"] = {
 	weapon = { PhysicalMin = 36, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 54, str = 53, dex = 53, },
 }
-itemBases["Dark Blade"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword13"] = {
+	name = "Dark Blade",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -138,7 +143,8 @@ itemBases["Dark Blade"] = {
 	weapon = { PhysicalMin = 43, PhysicalMax = 65, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
 	req = { level = 65, str = 63, dex = 63, },
 }
-itemBases["Golden Blade"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordDemigod"] = {
+	name = "Golden Blade",
 	type = "One Hand Sword",
 	quality = 20,
 	socketLimit = 3,
@@ -148,7 +154,8 @@ itemBases["Golden Blade"] = {
 	req = { },
 }
 
-itemBases["Energy Blade One Handed"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/StormBladeOneHand"] = {
+	name = "Energy Blade One Handed",
 	type = "One Hand Sword",
 	quality = 20,
 	hidden = true,
@@ -159,25 +166,8 @@ itemBases["Energy Blade One Handed"] = {
 	req = { },
 }
 
-itemBases["Keyblade"] = {
-	type = "Two Hand Sword",
-	quality = 20,
-	socketLimit = 4,
-	tags = { default = true, not_for_sale = true, sword = true, two_hand_weapon = true, twohand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 1, PhysicalMax = 1, CritChanceBase = 5, AttackRateBase = 1.2, Range = 16, },
-	req = { },
-}
-itemBases["Energy Blade Two Handed"] = {
-	type = "Two Hand Sword",
-	quality = 20,
-	socketLimit = 4,
-	tags = { default = true, not_for_sale = true, sword = true, two_hand_weapon = true, twohand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 0, PhysicalMax = 0, CritChanceBase = 7, AttackRateBase = 1.6, Range = 16, },
-	req = { },
-}
-itemBases["Corroded Longsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword1"] = {
+	name = "Corroded Longsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -186,7 +176,8 @@ itemBases["Corroded Longsword"] = {
 	weapon = { PhysicalMin = 9, PhysicalMax = 16, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
 	req = { },
 }
-itemBases["Iron Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword2"] = {
+	name = "Iron Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -195,7 +186,8 @@ itemBases["Iron Greatsword"] = {
 	weapon = { PhysicalMin = 13, PhysicalMax = 23, CritChanceBase = 5, AttackRateBase = 1.35, Range = 16, },
 	req = { level = 6, str = 9, dex = 9, },
 }
-itemBases["Blessed Claymore"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword3"] = {
+	name = "Blessed Claymore",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -204,7 +196,8 @@ itemBases["Blessed Claymore"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 32, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
 	req = { level = 11, str = 14, dex = 14, },
 }
-itemBases["Broad Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword4"] = {
+	name = "Broad Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -213,7 +206,8 @@ itemBases["Broad Greatsword"] = {
 	weapon = { PhysicalMin = 25, PhysicalMax = 42, CritChanceBase = 5, AttackRateBase = 1.25, Range = 16, },
 	req = { level = 16, str = 19, dex = 19, },
 }
-itemBases["Rippled Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword5"] = {
+	name = "Rippled Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -222,7 +216,8 @@ itemBases["Rippled Greatsword"] = {
 	weapon = { PhysicalMin = 28, PhysicalMax = 52, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
 	req = { level = 22, str = 24, dex = 24, },
 }
-itemBases["Arced Longsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword6"] = {
+	name = "Arced Longsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -231,7 +226,8 @@ itemBases["Arced Longsword"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 58, CritChanceBase = 5, AttackRateBase = 1.35, Range = 16, },
 	req = { level = 28, str = 29, dex = 29, },
 }
-itemBases["Stone Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword7"] = {
+	name = "Stone Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -240,7 +236,8 @@ itemBases["Stone Greatsword"] = {
 	weapon = { PhysicalMin = 40, PhysicalMax = 67, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
 	req = { level = 33, str = 34, dex = 34, },
 }
-itemBases["Obsidian Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword8"] = {
+	name = "Obsidian Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -249,7 +246,8 @@ itemBases["Obsidian Greatsword"] = {
 	weapon = { PhysicalMin = 49, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.25, Range = 16, },
 	req = { level = 36, str = 37, dex = 37, },
 }
-itemBases["Keen Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword9"] = {
+	name = "Keen Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -258,7 +256,8 @@ itemBases["Keen Greatsword"] = {
 	weapon = { PhysicalMin = 45, PhysicalMax = 94, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
 	req = { level = 45, str = 45, dex = 45, },
 }
-itemBases["Ancient Greatblade"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword10"] = {
+	name = "Ancient Greatblade",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -267,7 +266,8 @@ itemBases["Ancient Greatblade"] = {
 	weapon = { PhysicalMin = 55, PhysicalMax = 103, CritChanceBase = 5, AttackRateBase = 1.25, Range = 16, },
 	req = { level = 49, str = 49, dex = 49, },
 }
-itemBases["Flanged Greatblade"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword11"] = {
+	name = "Flanged Greatblade",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -276,7 +276,8 @@ itemBases["Flanged Greatblade"] = {
 	weapon = { PhysicalMin = 51, PhysicalMax = 106, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
 	req = { level = 52, str = 51, dex = 51, },
 }
-itemBases["Regalia Longsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword12"] = {
+	name = "Regalia Longsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -285,7 +286,8 @@ itemBases["Regalia Longsword"] = {
 	weapon = { PhysicalMin = 61, PhysicalMax = 92, CritChanceBase = 5, AttackRateBase = 1.35, Range = 16, },
 	req = { level = 54, str = 53, dex = 53, },
 }
-itemBases["Ultra Greatsword"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword13"] = {
+	name = "Ultra Greatsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
@@ -295,7 +297,8 @@ itemBases["Ultra Greatsword"] = {
 	req = { level = 65, str = 63, dex = 63, },
 }
 
-itemBases["Energy Blade Two Handed"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/StormBladeTwoHand"] = {
+	name = "Energy Blade Two Handed",
 	type = "Two Hand Sword",
 	quality = 20,
 	hidden = true,
@@ -305,7 +308,8 @@ itemBases["Energy Blade Two Handed"] = {
 	weapon = { PhysicalMin = 0, PhysicalMax = 0, CritChanceBase = 7, AttackRateBase = 1.6, Range = 16, },
 	req = { },
 }
-itemBases["Keyblade"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/TwoHandSwordDev"] = {
+	name = "Keyblade",
 	type = "Two Hand Sword",
 	quality = 20,
 	hidden = true,

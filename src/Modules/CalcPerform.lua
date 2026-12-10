@@ -415,7 +415,7 @@ local function doActorAttribsConditions(env, actor)
 			modDB:NewMod("StunThreshold", "INC", 50, "Wyvern Form")
 			modDB:NewMod("AilmentThreshold", "INC", 50, "Wyvern Form")
 		end
-		if skillFlags.hit and not skillFlags.trap and not skillFlags.mine and not skillFlags.totem then
+		if skillFlags.hit and not skillFlags.fakeHit and not skillFlags.trap and not skillFlags.mine and not skillFlags.totem then
 			condList["HitRecently"] = true
 			if skillFlags.spell then
 				condList["HitSpellRecently"] = true
@@ -714,7 +714,7 @@ local function doActorMisc(env, actor)
 		if modDB:Max(nil, "WitherEffectStack") then
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
-			enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
 			local effect = 10 * (1 + modDB:Sum("INC", nil, "IncisionEffect") / 100)
@@ -722,10 +722,10 @@ local function doActorMisc(env, actor)
 		end
 		if modDB:Flag(nil, "Condition:CanBeWithered") then
 			local effect = 5 * (100 + modDB:Sum("INC", nil, "WitherEffectOnSelf")) / 100 * modDB:More(nil, "WitherEffectOnSelf")
-			modDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			modDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
 		if enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
-			local effect = 20 * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
+			local effect = 25 * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
 			if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then
 				enemyDB:NewMod("DamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
 			else
@@ -753,7 +753,8 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Evasion", "MORE", m_floor(baseBlind * effect), "Blind")
 			end
 		end
-		if modDB:Flag(nil, "Chill") then
+		-- The enemy's Chill is applied with the other non-damaging ailments
+		if modDB:Flag(nil, "Chill") and actor ~= env.enemy then
 			local ailmentData = data.nonDamagingAilment
 			local chillValue = modDB:Override(nil, "ChillVal") or ailmentData.Chill.default
 
@@ -762,7 +763,11 @@ local function doActorMisc(env, actor)
 
 			local effect = m_min(m_max(m_floor(chillValue *  totalChillSelfEffect), 0), modDB:Override(nil, "ChillMax") or ailmentData.Chill.max)
 
-			modDB:NewMod("ActionSpeed", "INC", effect * (modDB:Flag(nil, "SelfChillEffectIsReversed") and 1 or -1), "Chill")
+			if modDB:Flag(nil, "SelfChillEffectIsReversed") then
+				modDB:NewMod("ActionSpeed", "INC", effect, "Chill")
+			else
+				modDB:NewMod("ActionSpeed", "INC", -effect * calcLib.mod(modDB, nil, "SlowEffectOnSelf"), "Chill")
+			end
 		end
 		if modDB:Flag(nil, "Freeze") then
 			local effect = m_max(m_floor(70 * calcLib.mod(modDB, nil, "SelfChillEffect")), 0)
@@ -1297,7 +1302,7 @@ function calcs.perform(env, skipEHP)
 		end
 		if skillFlags.totem then
 			local override = env.player.mainSkill.skillModList:Override(env.player.mainSkill.skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit" )
-			local limit = override or env.player.mainSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit" )
+			local limit = override or (env.player.mainSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit" ) * calcLib.mod(env.player.mainSkill.skillModList, env.player.mainSkill.skillCfg, "ActiveTotemLimit"))
 			output.ActiveTotemLimit = m_max(limit, output.ActiveTotemLimit or 0)
 			output.TotemsSummoned = modDB:Override(nil, "TotemsSummoned") or output.ActiveTotemLimit
 			enemyDB.multipliers["TotemsSummoned"] = m_max(output.TotemsSummoned or 0, enemyDB.multipliers["TotemsSummoned"] or 0)
@@ -1416,12 +1421,6 @@ function calcs.perform(env, skipEHP)
 		end
 		if activeSkill.skillData.triggeredOnDeath and not skillFlags.minion then
 			activeSkill.skillData.triggered = true
-			for _, value in ipairs(activeSkill.skillModList:Tabulate("INC", env.player.mainSkill.skillCfg, "TriggeredDamage")) do
-				activeSkill.skillModList:NewMod("Damage", "INC", value.mod.value, value.mod.source, value.mod.flags, value.mod.keywordFlags, unpack(value.mod))
-			end
-			for _, value in ipairs(activeSkill.skillModList:Tabulate("MORE", env.player.mainSkill.skillCfg, "TriggeredDamage")) do
-				activeSkill.skillModList:NewMod("Damage", "MORE", value.mod.value, value.mod.source, value.mod.flags, value.mod.keywordFlags, unpack(value.mod))
-			end
 			-- Set trigger time to 1 min in ms ( == 6000 ). Technically any large value would do.
 			activeSkill.skillData.triggerTime = 60 * 1000
 		end
@@ -3277,14 +3276,16 @@ function calcs.perform(env, skipEHP)
 			condition = "Chilled",
 			mods = function(num)
 				local mods = {  }
+				-- Reduced Slowing Potency, such as on Unique enemies, lessens the slow but not the Chill magnitude
+				local slow = num * calcLib.mod(enemyDB, nil, "SlowEffectOnSelf")
 
 				if modDB:Flag(nil, "ChillCanStack") then
 					output["CurrentChill"] = num * m_min(enemyDB:Sum("BASE", nil, "Multiplier:ChillStacks"), modDB:Override(nil, "ChillStacksMax") or modDB:Sum("BASE", nil, "ChillStacksMax"))
 					if breakdown then
-						t_insert(mods, modLib.createMod("ActionSpeed", "INC", -num, "Chill Stacks", { type = "Condition", var = "Chilled" }, { type = "Multiplier", var = "ShockStacks", limit = modDB:Override(nil, "ShockStacksMax") or modDB:Sum("BASE", nil, "ShockStacksMax")}))
+						t_insert(mods, modLib.createMod("ActionSpeed", "INC", -slow, "Chill Stacks", { type = "Condition", var = "Chilled" }, { type = "Multiplier", var = "ShockStacks", limit = modDB:Override(nil, "ShockStacksMax") or modDB:Sum("BASE", nil, "ShockStacksMax")}))
 					end
 				else
-					t_insert(mods, modLib.createMod("ActionSpeed", "INC", -num, "Chill", { type = "Condition", var = "Chilled" }))
+					t_insert(mods, modLib.createMod("ActionSpeed", "INC", -slow, "Chill", { type = "Condition", var = "Chilled" }))
 				end
 
 				if output.HasBonechill and (hasGuaranteedBonechill or enemyDB:Sum("BASE", nil, "ChillVal") > 0) then
@@ -3420,7 +3421,8 @@ function calcs.perform(env, skipEHP)
 	end
 
 	-- Total life of spectres, for "% of Damage from Hits is taken from your Spectres' Life before you"
-	if modDB:HasMod("BASE", nil, "TakenFromSpectresBeforeYou") and not modDB:Override(nil, "TotalSpectreLife") then
+	-- The ally life pools only feed the EHP estimations, so they are skipped along with them
+	if not skipEHP and modDB:HasMod("BASE", nil, "TakenFromSpectresBeforeYou") and not modDB:Override(nil, "TotalSpectreLife") then
 		local totalSpectreLife, spectreLifeList = calcMinionLifePool(env, buffs, function(activeSkill, skillFlags)
 			return skillFlags.spectre and not activeSkill.skillTypes[SkillType.MinionsAreUndamagable]
 		end)
@@ -3429,7 +3431,7 @@ function calcs.perform(env, skipEHP)
 	end
 
 	-- Total life of damageable companions, for "% of Damage from Hits is taken from your Companion's Life before you"
-	if modDB:HasMod("BASE", nil, "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected") and not modDB:Override(nil, "TotalCompanionLife") then
+	if not skipEHP and modDB:HasMod("BASE", nil, "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected") and not modDB:Override(nil, "TotalCompanionLife") then
 		local totalCompanionLife, companionLifeList = calcMinionLifePool(env, buffs, function(activeSkill)
 			return activeSkill.skillTypes[SkillType.Companion] and not activeSkill.skillTypes[SkillType.MinionsAreUndamagable]
 		end)
@@ -3511,11 +3513,8 @@ function calcs.perform(env, skipEHP)
 		calcs.buildDefenceEstimations(env, env.player)
 	end
 
-	-- TURNING OFF CALC TRIGGERS AND MIRAGES FOR TIME BEING
-	--calcs.triggers(env, env.player)
-	--if not calcs.mirages(env) then
-		calcs.offence(env, env.player, env.player.mainSkill)
-	--end
+	calcs.triggers(env, env.player)
+	calcs.offence(env, env.player, env.player.mainSkill)
 
 	if env.minion then
 		calcs.defence(env, env.minion)
@@ -3632,8 +3631,6 @@ function calcs.perform(env, skipEHP)
 						buffExports.PlayerMods["BlockChanceMax="..tostring(output["BlockChanceMax"])] = true
 					elseif mod.name == "BlockAttackChanceIsEqualToParent" then
 						buffExports.PlayerMods["BlockChance="..tostring(output["BlockChance"])] = true
-					elseif mod.name == "MaximumLifeLeechIsEqualToPartyMember" then
-						buffExports.PlayerMods["MaxLifeLeechRatePercent="..tostring(output["MaxLifeLeechRatePercent"])] = true
 					elseif mod.name == "TakenFromParentESBeforeYou" then
 						buffExports.PlayerMods["EnergyShieldRecoveryCap="..tostring(output["EnergyShieldRecoveryCap"])] = true
 					elseif mod.name == "MainHandCritIsEqualToParent" then

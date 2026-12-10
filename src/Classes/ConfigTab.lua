@@ -389,6 +389,24 @@ function ConfigTabClass:ConfigTab(build)
 				t_insert(tooltipFuncs, varData.tooltip)
 			end
 
+			local conditionSources
+			if varData.type == "check" and varData.apply then
+				local optionMods = { player = new("ModList"):ModList(), enemy = new("ModList"):ModList() }
+				varData.apply(true, optionMods.player, optionMods.enemy, self.build)
+				local sourcesRevision, sources
+				conditionSources = function()
+					if sourcesRevision ~= self.build.outputRevision then
+						sourcesRevision = self.build.outputRevision
+						sources = self:GetConditionSources(optionMods)
+					end
+					return sources
+				end
+				t_insert(tooltipFuncs, function()
+					local sources = conditionSources()
+					return sources and colorCodes.TIP .. "Already active from: " .. sources
+				end)
+			end
+
 			if varData.ifNode then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifNode, function(ifOption)
 					if self.build.spec.allocNodes[ifOption] then
@@ -838,6 +856,14 @@ function ConfigTabClass:ConfigTab(build)
 				end
 			end
 
+			if conditionSources then
+				local unmarkedLabel = control.label
+				control.label = function()
+					local label = type(unmarkedLabel) == "function" and unmarkedLabel() or unmarkedLabel
+					return conditionSources() and colorCodes.TIP .. label:gsub("%^7", colorCodes.TIP) or label
+				end
+			end
+
 			local ownSection = lastSection
 			local eligibleShown = control.shown
 			control.shown = function()
@@ -1164,6 +1190,36 @@ function ConfigTabClass:UpdateLevel()
 	else
 		self.enemyLevel = m_min(data.misc.MaxEnemyLevel, self.build.characterLevel)
 	end
+end
+
+function ConfigTabClass:GetConditionSources(optionMods)
+	local env = self.build.calcsTab.mainEnv
+	local names, seen = { }, { }
+	for actor, mods in pairs(optionMods) do
+		for _, optionMod in ipairs(mods) do
+			if optionMod.type == "FLAG" and optionMod.name:match("^Condition:") then
+				local granted = false
+				for _, row in ipairs(env[actor].modDB:Tabulate("FLAG", nil, optionMod.name)) do
+					local source = row.mod.source
+					if row.value and source ~= optionMod.source and source ~= "Base" then
+						granted = true
+						local sourceType, sourceId = source:match("^(%a+):?(%d*)")
+						local node = sourceType == "Tree" and self.build.spec.nodes[tonumber(sourceId)]
+						local item = sourceType == "Item" and self.build.itemsTab.items[tonumber(sourceId)]
+						local name = node and node.dn or item and item.name or sourceType == "Custom" and "Custom modifiers" or source
+						if not seen[name] then
+							seen[name] = true
+							t_insert(names, name)
+						end
+					end
+				end
+				if not granted then
+					return
+				end
+			end
+		end
+	end
+	return names[1] and table.concat(names, ", ")
 end
 
 function ConfigTabClass:BuildModList()

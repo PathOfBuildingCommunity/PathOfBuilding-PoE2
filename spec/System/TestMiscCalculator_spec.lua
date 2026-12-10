@@ -24,6 +24,7 @@ describe("MiscCalculator", function()
 		local function equipInSlot(item, slotName)
 			build.itemsTab:AddItem(item, true)
 			build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+			build.buildFlag = true
 			runCallback("OnFrame")
 		end
 		local focus = [[Rarity: RARE
@@ -123,6 +124,47 @@ Dueling Wand]])
 			allocateKeystone("You can equip a non-Unique Sceptre while wielding a Talisman")
 			local output = calcFunc({ repSlotName = "Weapon 1", repItem = talisman })
 			assert.True(output.EnergyShield == 0)
+		end)
+		it("applies Arcane Archery to wand bonuses and revalidates the off hand", function()
+			local archery = "You can equip a Wand while wielding a Bow\n50% reduced bonuses gained from Equipped Wand"
+			local bonusWand = new("Item"):Item([[Rarity: Rare
+Test Wand
+Dueling Wand
+Implicits: 0
++41 to maximum Life
++41 to maximum Life]])
+			allocateKeystone(archery)
+			equipInSlot(bow, "Weapon 1")
+			assert.is_true(build.itemsTab:IsItemValidForSlot(bonusWand, "Weapon 2"))
+			local lifeBefore = build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "Life")
+			equipInSlot(bonusWand, "Weapon 2")
+			assert.are.equals(lifeBefore + 41, build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "Life"))
+			assert.is_false(build.itemsTab:IsItemValidForSlot(sceptre, "Weapon 2"))
+			allocateKeystone("")
+			assert.are.equals(0, build.itemsTab.slots["Weapon 2"].selItemId)
+			assert.is_falsy(build.itemsTab:IsItemValidForSlot(bonusWand, "Weapon 2"))
+		end)
+		it("retains a wand when comparing a bow with Arcane Archery", function()
+			local bonusWand = new("Item"):Item([[Rarity: Rare
+Test Wand
+Dueling Wand
+Implicits: 0
++100 to maximum Energy Shield]])
+			allocateKeystone("You can equip a Wand while wielding a Bow\n50% reduced bonuses gained from Equipped Wand")
+			equipInSlot(bonusWand, "Weapon 2")
+			local output = calcFunc({ repSlotName = "Weapon 1", repItem = bow })
+			assert.are.equals(50, output.EnergyShield)
+		end)
+		it("does not count an incompatible wand in a saved set or bow comparison", function()
+			local bonusWand = new("Item"):Item([[Rarity: Rare
+Test Wand
+Dueling Wand
+Implicits: 0
++100 to maximum Energy Shield]])
+			equipInSlot(bonusWand, "Weapon 2")
+			assert.are.equals(0, calcFunc({ repSlotName = "Weapon 1", repItem = bow }).EnergyShield)
+			equipInSlot(bow, "Weapon 1")
+			assert.are.equals(0, build.calcsTab.mainOutput.EnergyShield)
 		end)
 		it("keeps off-hand when using one-handed weapon", function()
 			pasteAndEquipItem(focus)

@@ -41,6 +41,29 @@ describe("TestItemParse", function()
 			assert.are.same({ type = "PerStat", stat = "PiercedCount" }, mods[1][1])
 		end
 	end)
+	it("grants the skill gem over supports and unique triggered skills of the same name", function()
+		local function grantedSkillIds(item)
+			local ids = { }
+			for _, skill in ipairs(item.grantedSkills) do
+				table.insert(ids, skill.skillId)
+			end
+			return ids
+		end
+		local function unique(list, name)
+			for _, rawUnique in ipairs(data.uniques[list]) do
+				if rawUnique:match("^" .. name) then
+					return new("Item"):Item(rawUnique)
+				end
+			end
+		end
+		assert.are.same({ "UnleashPlayer" }, grantedSkillIds(new("Item"):Item(raw("Implicits: 1\nGrants Skill: Level 20 Unleash", "Roaring Staff"))))
+		assert.are.same({ "LightningBoltPlayer" }, grantedSkillIds(new("Item"):Item(raw("Implicits: 1\nGrants Skill: Level 20 Lightning Bolt", "Voltaic Staff"))))
+		-- The "Trigger <skill> Skill" line marks the item's own triggered version
+		assert.are.same({ "UniqueBreachLightningBoltPlayer" }, grantedSkillIds(unique("amulet", "Choir of the Storm")))
+		assert.are.same({ "FireboltPlayer", "UniqueDuskVigilTriggeredBlazingClusterPlayer" }, grantedSkillIds(unique("staff", "Dusk Vigil")))
+		assert.are.same({ "LightningBoltPlayer", "UniqueEarthboundTriggeredSparkPlayer" }, grantedSkillIds(unique("staff", "Earthbound")))
+		assert.are.same({ "CorpsewadeCorpseCloudPlayer" }, grantedSkillIds(unique("boots", "Corpsewade")))
+	end)
 
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
@@ -217,6 +240,25 @@ describe("TestItemParse", function()
 		assert.are.equals("+12 to Dexterity", item.explicitModLines[1].line)
 	end)
 
+	it("keeps the first unsupported mod of a unique without an Implicits line (issue #2156)", function()
+		-- Same format as the unique database entries, which are re-parsed without a rarity line when added to a build
+		local item = new("Item"):Item([[
+			Opportunity
+			Ultimate Life Flask
+			League: Runes of Aldur
+			Effect is not removed when Unreserved Life is Filled
+			Cannot be Used manually
+			Used when you release a skill with Perfect Timing
+			Skills have (80-120)% longer Perfect Timing window during effect
+			(100-150)% increased Amount Recovered
+			(25-50)% reduced Recovery rate
+			(50-75)% reduced Charges per use
+			]])
+		assert.are.equals(0, #item.implicitModLines)
+		assert.are.equals(7, #item.explicitModLines)
+		assert.are.equals("Effect is not removed when Unreserved Life is Filled", item.explicitModLines[1].line)
+	end)
+
 	it("Pasted separated base granted skills stay implicit", function()
 		local item = new("Item"):Item([[
 			Item Class: Spears
@@ -250,7 +292,7 @@ describe("TestItemParse", function()
 		assert.are.equals(0, #item.grantedSkills)
 		assert.are.equals("Adds 39 to 62 Fire Damage", item.explicitModLines[1].line)
 
-		assert.are.equals("Grants Skill: Level (1-20) Volatile Dead", data.itemBases["Volatile Wand"].implicit)
+		assert.are.equals("Grants Skill: Level (1-20) Volatile Dead", data.getItemBase("Volatile Wand").implicit)
 
 		item = new("Item"):Item([[
 			Item Class: Wands
@@ -279,7 +321,7 @@ describe("TestItemParse", function()
 	end)
 
 	it("Crafted base granted skill ranges stay implicit", function()
-		local base = data.itemBases["Volatile Wand"]
+		local base = data.getItemBase("Volatile Wand")
 		local item = new("Item"):Item()
 		item.name = "Volatile Wand"
 		item.base = base
@@ -426,6 +468,133 @@ describe("TestItemParse", function()
 		assert.are.equals(50, item.requirements.level)
 	end)
 
+	it("applies named rune affix capacity on the first parse", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			Crafted: true
+			Sockets: S
+			Rune: Serle's Triumph
+			Suffix: None
+			Suffix: None
+			Suffix: None
+			Suffix: {range:1}Dexterity4
+			Implicits: 0
+			{suffix}+20 to Dexterity
+		]])
+		assert.are.equals(7, item.affixLimit)
+		assert.are.equals(4, item.suffixes.limit)
+		assert.are.equals("Dexterity4", item.suffixes[4].modId)
+		item:BuildAndParseRaw()
+		assert.are.equals(7, item.affixLimit)
+		assert.are.equals(4, item.suffixes.limit)
+		assert.are.equals("Dexterity4", item.suffixes[4].modId)
+	end)
+
+	it("removes overflowing serialized craft selections and clears the last fracture", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			Crafted: true
+			Sockets: S
+			Rune: Serle's Triumph
+			Suffix: None
+			Suffix: None
+			Suffix: None
+			Suffix: {fractured}{range:1}Dexterity4
+			Implicits: 0
+			{fractured}{suffix}+20 to Dexterity
+			{custom}{desecrated}{range:0.5}+(10-20) to maximum Life
+		]])
+		assert.is_true(item.fractured)
+		item.runeModLines[1].disabled = true
+		item:BuildAndParseRaw()
+		assert.are.equals(6, item.affixLimit)
+		assert.is_nil(item.suffixes[4])
+		assert.is_nil(item.fractured)
+		assert.are.equals(1, #item.explicitModLines)
+		assert.is_true(item.explicitModLines[1].desecrated)
+		assert.are.equals(0.5, item.explicitModLines[1].range)
+		assert.is_true(item.runeModLines[1].disabled)
+		item.runeModLines[1].disabled = nil
+		item:BuildAndParseRaw()
+		assert.are.equals(7, item.affixLimit)
+		assert.are.equals("None", item.suffixes[4].modId)
+	end)
+
+	it("keeps overflowing modifiers from an advanced copy through serialization", function()
+		local item = new("Item"):Item([[
+			Item Class: Crossbows
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			--------
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+		]])
+		assert.is_true(item.crafted)
+		assert.are.equals(3, #item.suffixes)
+		assert.are.equals(80, item.baseModList:Sum("BASE", nil, "Dex"))
+		item:BuildAndParseRaw()
+		assert.are.equals(4, #item.explicitModLines)
+		assert.are.equals(80, item.baseModList:Sum("BASE", nil, "Dex"))
+	end)
+
+	it("keeps explicit modifiers on a non-crafted import", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			Implicits: 0
+			+20 to Dexterity
+			+20 to Strength
+			+20 to Intelligence
+			+20% to Fire Resistance
+		]])
+		assert.is_not_true(item.crafted)
+		assert.are.equals(4, #item.explicitModLines)
+		item:BuildAndParseRaw()
+		assert.is_not_true(item.crafted)
+		assert.are.equals(4, #item.explicitModLines)
+		assert.are.equals(20, item.baseModList:Sum("BASE", nil, "Dex"))
+	end)
+
+	it("keeps a disabled crafted capacity modifier through recrafting", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Sapphire
+			Crafted: true
+			Prefix: None
+			Prefix: None
+			Prefix: {range:1}JewelChaosDamage
+			Suffix: CraftedJewelAdditionalPrefixAllowed
+			Implicits: 0
+			{suffix}+1 Prefix Modifier allowed
+			{prefix}13% increased Chaos Damage
+		]])
+		assert.are.equals(3, item.prefixes.limit)
+		item.explicitModLines[1].disabled = true
+		item:BuildAndParseRaw()
+		assert.is_nil(item.prefixes[3])
+		assert.are.equals(4, item.affixLimit)
+		assert.are.equals(1, #item.explicitModLines)
+		assert.are.equals("+1 Prefix Modifier allowed", item.explicitModLines[1].line)
+		assert.is_true(item.explicitModLines[1].disabled)
+		item.explicitModLines[1].disabled = nil
+		item:BuildAndParseRaw()
+		assert.are.equals(5, item.affixLimit)
+		assert.are.equals("None", item.prefixes[3].modId)
+	end)
+
 	it("Unique mod level requirements", function()
 		local foundAnvil
 		for _, rawUnique in ipairs(data.uniques.amulet) do
@@ -503,6 +672,95 @@ describe("TestItemParse", function()
 		item:UpdateRunes()
 		item:BuildAndParseRaw()
 		assert.are.equals(55, item.requirements.level)
+		assert.is_true(item.runicItem)
+		assert.is_true(new("Item"):Item("Rarity: Rare\nTest\nRunefather's Grasping Mail").runicItem)
+	end)
+
+	it("resolves same-named bases from implicits and requirements", function()
+		local ring = new("Item"):Item([[
+			Item Class: Rings
+			Rarity: Rare
+			Doom Loop
+			Two-Stone Ring
+			--------
+			Item Level: 60
+			--------
+			+14% to Cold and Lightning Resistances (implicit)
+			--------
+			+10 to maximum Life
+			--------
+			Sanctified
+		]])
+		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
+		assert.is_false(ring.corruptible)
+
+		local sceptre = new("Item"):Item([[
+			Item Class: Sceptres
+			Rarity: Normal
+			Shrine Sceptre
+			--------
+			Requires: Level 26, 17 Str, 38 Int
+			--------
+			Item Level: 60
+			--------
+			Grants Skill: Level 10 Purity of Ice
+		]])
+		assert.are.equals("Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6b", sceptre.base.id)
+		-- Older builds saved these bases with a suffix
+		local oldSceptre = new("Item"):Item([[
+			Rarity: Rare
+			Foo Bar
+			Shrine Sceptre (Purity of Cold)
+			Implicits: 1
+			Grants Skill: Level 10 Purity of Ice
+		]])
+		assert.are.equals(sceptre.base, oldSceptre.base)
+
+		-- A level raised by mods leaves only the attributes to tell these apart
+		for _, id in ipairs({ "FourBodyDexInt1Cruel", "FourBodyDexInt8" }) do
+			local base = data.itemBases["Metadata/Items/Armours/BodyArmours/" .. id]
+			local garb = new("Item"):Item(([[
+				Item Class: Body Armours
+				Rarity: Rare
+				Grim Shell
+				Ascetic Garb
+				--------
+				Requires: Level 60 (unmet), %d (unmet) Dex, %d (augmented) Int
+				--------
+				Item Level: 60
+				--------
+				+80 to maximum Life
+			]]):format(base.req.dex, base.req.int))
+			assert.are.equals(base, garb.base)
+			garb:BuildAndParseRaw()
+			assert.matches("Base Type Id: " .. base.id, garb.raw, 1, true)
+			assert.are.equals(base, new("Item"):Item(garb.raw).base)
+		end
+
+		-- These differ only in weapon stats, which include local mods when pasted
+		for _, base in ipairs(data.itemBasesByName["Runeforged Kalguuran Forgehammer"]) do
+			local hammer = new("Item")
+			hammer:ParseRaw("Rarity: Rare\nGrim Smasher\nRuneforged Kalguuran Forgehammer\n" .. table.concat(base.implicitLines, "\n") .. "\n15% increased Attack Speed\n80% increased Physical Damage", nil, nil, base.id)
+			local weaponData = hammer.weaponData[1]
+			local pasted = new("Item"):Item(([[
+				Item Class: One Hand Maces
+				Rarity: Rare
+				Grim Smasher
+				Runeforged Kalguuran Forgehammer
+				--------
+				Physical Damage: %d-%d (augmented)
+				Critical Hit Chance: %.2f%%
+				Attacks per Second: %.2f (augmented)
+				--------
+				Item Level: 80
+				--------
+				%s
+				--------
+				15%% increased Attack Speed
+				80%% increased Physical Damage
+			]]):format(weaponData.PhysicalMin, weaponData.PhysicalMax, weaponData.CritChance, weaponData.AttackRate, #base.implicitLines > 0 and table.concat(base.implicitLines, " (implicit)\n") .. " (implicit)" or ""))
+			assert.are.equals(base, pasted.base)
+		end
 	end)
 
 	it("inherits implicits from variant base types", function()
@@ -1197,6 +1455,25 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals(19, item.catalystQuality)
 	end)
 
+	it("applies base and catalyst quality to Grasping Mail ring mods", function()
+		local item = new("Item"):Item(raw([[
+			Quality: +20%
+			Quality (Fire Modifiers): +20% (augmented)
+			Implicits: 2
+			Can roll Ring Modifiers
+			Catalysts can be applied to this item
+			--------
+			{ Prefix Modifier "Incinerating" (Tier: 1) — Damage, Elemental, Fire }
+			30(27-30)% increased Fire Damage
+		]], "Grasping Mail"))
+		assert.truthy(item.canHaveCatalyst)
+		assert.are.equals(20, item.quality)
+		assert.are.equals(5, item.catalyst)
+		assert.are.equals(36, item.baseModList:Sum("INC", nil, "FireDamage"))
+		assert.is_true(item.armourData.Armour > item.base.armour.Armour)
+		assert.is_true(item:GetModSpawnWeight(data.itemMods.Item.SpellDamageRing8) > 0)
+	end)
+
 	it("doesn't scale unscalable", function()
 		local item = new("Item"):Item(raw([[
 			Quality (Life and Mana Modifiers): +20% (augmented)
@@ -1595,7 +1872,7 @@ describe("TestAdvancedItemParse #item", function()
 		end)
 
 		it("does not scale unscalable base implicits", function()
-			local base = data.itemBases["Fists of Stone"]
+			local base = data.getItemBase("Fists of Stone")
 			local item = new("Item"):Item("Rarity: Rare\nTest Subject\nFists of Stone\nCrafted: true\nImplicits: 2\n" .. base.implicit .. "\n100% increased Implicit Modifier magnitudes")
 			for _, modLine in ipairs(item.implicitModLines) do
 				assert.is_true(modLine.unscalable)

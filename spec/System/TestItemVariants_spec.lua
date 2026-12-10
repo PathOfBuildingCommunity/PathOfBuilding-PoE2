@@ -635,6 +635,28 @@ describe("Versioned item variants", function()
 			assert.equals("Runemastered Ironclad Vestments", item.baseName)
 		end)
 
+		it("offers each same-named craft base and resolves the selected one", function()
+			-- Serle's Grit, Duality and Twisted Empyrean have crafts that share implicits and only differ in weapon stats
+			for _, key in ipairs({ "Headhunter, Heavy Belt", "Serle's Grit, Kalguuran Forgehammer", "Duality, Warding Quarterstaff", "Twisted Empyrean, Aberrant Sledge" }) do
+				local item = dbItem(key)
+				local expectedIds = { }
+				local seen = { [item.base.id] = true }
+				for _, craft in ipairs(data.runeforgingCrafts[item.baseName]) do
+					if data.itemBases[craft.baseTypeId] and not seen[craft.baseTypeId] then
+						seen[craft.baseTypeId] = true
+						table.insert(expectedIds, craft.baseTypeId)
+					end
+				end
+				assert.equals(#expectedIds + 1, #item.baseList)
+				for index, expectedId in ipairs(expectedIds) do
+					item.selectedBase = index + 1
+					item:BuildAndParseRaw()
+					assert.equals(expectedId, item.base.id)
+					assert.equals(expectedId, new("Item"):Item(item.raw).base.id)
+				end
+			end
+		end)
+
 		it("leaves bases without runeforging crafts alone", function()
 			assert.is_nil(data.runeforgingCrafts["Gold Ring"])
 			local item = dbItem("Andvarius, Gold Ring")

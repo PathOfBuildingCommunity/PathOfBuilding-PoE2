@@ -2358,10 +2358,20 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 			label = "Ice Fragments",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_support_frozen_spite_ice_fragment",
+			statMap = {
+				["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
+					skill("corpseExplosionLifeMultiplier", nil),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				hit = true,
 				area = true,
 				projectile = true,
+			},
+			baseMods = {
+				skill("explodeCorpse", true),
+				skill("corpseExplosionDamageType", "Cold"),
 			},
 			constantStats = {
 				{ "triggered_by_frozen_spite_support_%", 100 },
@@ -2661,8 +2671,7 @@ skills["SupportInnervatePlayer"] = {
 					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Innervate" }),
 				},
 				["support_innervate_buff_base_duration_ms"] = {
-					mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff" }),
-					div = 1000,
+					-- Display Only
 				},
 			},
 			baseFlags = {

@@ -85,13 +85,19 @@ local function writeLines(out, lines)
 	end
 end
 
-local itemBases = { }
+local itemBasesById = { }
 for _, name in ipairs(itemTypes) do
 	local baseFileName = "../Data/Bases/"..name..".lua"
 	local baseFile = io.open(baseFileName, "r")
 	if baseFile then
 		baseFile:close()
-		LoadModule(baseFileName)(itemBases)
+		LoadModule(baseFileName)(itemBasesById)
+	end
+end
+local itemBases = { }
+for _, base in pairs(itemBasesById) do
+	if not itemBases[base.name] or itemBases[base.name].hidden then
+		itemBases[base.name] = base
 	end
 end
 
@@ -100,7 +106,7 @@ local modVeiled = LoadModule("../Data/ModVeiled.lua")
 
 for _, name in ipairs(itemTypes) do
 	local out = io.open("../Data/Uniques/"..name..".lua", "w")
-	local useCatalystTags = name == "amulet" or name == "ring"
+	local useCatalystTags = name == "amulet" or name == "ring" or name == "jewel"
 	local lines = { }
 	local implicitLines = { }
 	local grantedSkillLines = { }

@@ -185,6 +185,13 @@ skills["MinionInstability"] = {
 #mods
 #skillEnd
 
+#addSkillTypes Melee MeleeSingleTarget Area
+#skill GAManifestWeaponTalismanRake Talisman Rake
+#set GAManifestWeaponTalismanRake
+#flags attack melee area
+#mods
+#skillEnd
+
 #skill RavenousSwarmAttack Attack
 #set RavenousSwarmAttack
 #flags attack melee area

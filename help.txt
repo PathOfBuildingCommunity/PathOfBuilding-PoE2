@@ -73,6 +73,8 @@ Ctrl	Hide tooltips while held
 P	Toggle node power
 PgUp/PgDn/MWheel	Zoom in / out (hold with shift to increase the amount of zoom x 3)
 Ctrl + LMB	Zoom in on mouse cursor position
+Ctrl + Shift + LMB/RMB	Allocate node to weapon set 1 / 2
+Alt + MWheel	Change weapon set allocation mode
 Hold Shift	Enable "path trace mode"
 	(highlighted nodes will stay highlighted, and will be allocated when a node is clicked on the tree)
 Up/Down arrow	Select previous/next tree respectively

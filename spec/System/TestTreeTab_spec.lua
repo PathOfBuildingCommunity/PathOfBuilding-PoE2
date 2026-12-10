@@ -18,6 +18,54 @@ describe("TreeTab", function()
 		viewer:Draw(build, viewport, {})
 	end)
 
+	it("Compare overlay highlights a node allocated in a different weapon set (issue #2189)", function()
+		local spec = build.spec
+		local node
+		for _, other in ipairs(spec.nodes[spec.curClass.startNodeId].linked) do
+			if other.type == "Normal" and not other.ascendancyName then
+				node = other
+				break
+			end
+		end
+		assert.is_not_nil(node)
+		spec.allocMode = 1
+		spec:AllocNode(node)
+		spec.allocMode = 0
+		assert.is_true(node.alloc)
+		assert.are.equals(1, node.allocMode)
+
+		-- The compared tree has the same node, but allocated outside of weapon sets
+		local compareSpec = build.treeTab:CopyTree(1, "Compare")
+		local compareNode = compareSpec.nodes[node.id]
+		assert.is_true(compareNode.alloc)
+		compareNode.allocMode = 0
+
+		local viewer = build.treeTab.viewer
+		viewer.compareSpec = compareSpec
+		assert.are.same({ 0, 0, 1 }, { viewer:GetCompareNodeColor(node, compareNode, spec, build) })
+
+		-- The same weapon set in both trees is not a difference
+		compareNode.allocMode = 1
+		assert.are.same({ 1, 1, 1 }, { viewer:GetCompareNodeColor(node, compareNode, spec, build) })
+		compareNode.allocMode = 0
+
+		-- The overlay uses that colour when it draws the node
+		local origGetCompareNodeColor = viewer.GetCompareNodeColor
+		local drawnColor
+		viewer.GetCompareNodeColor = function(self, drawnNode, ...)
+			local r, g, b = origGetCompareNodeColor(self, drawnNode, ...)
+			if drawnNode == node then
+				drawnColor = { r, g, b }
+			end
+			return r, g, b
+		end
+		local ok, err = pcall(viewer.Draw, viewer, build, { x = 0, y = 0, width = 1920, height = 1080 }, {})
+		viewer.GetCompareNodeColor = nil
+		viewer.compareSpec = nil
+		assert.is_true(ok, err)
+		assert.are.same({ 0, 0, 1 }, drawnColor)
+	end)
+
 	describe("CopyTree", function()
 		it("Copies a tree spec with a new name", function()
 			local newTitle = "Copied Tree"
