@@ -429,6 +429,7 @@ local modNameList = {
 	["effect of curses on them"] = "CurseEffectOnSelf",
 	["effect of exposure on you"] = "ExposureEffectOnSelf",
 	["effect of withered on you"] = "WitherEffectOnSelf",
+	["slowing potency of debuffs on you"] = "SlowEffectOnSelf",
 	["magnitude of abyssal wasting you inflict"] = "AbyssalWastingEffect",
 	["life recovery rate"] = "LifeRecoveryRate",
 	["mana recovery rate"] = "ManaRecoveryRate",
