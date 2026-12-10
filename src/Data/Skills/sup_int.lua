@@ -1024,7 +1024,19 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
+			statMap = {
+				["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"] = {
+					skill("corpseExplosionLifeMultiplier", nil),
+					div = 100,
+				},
+			},
 			baseFlags = {
+				hit = true,
+				area = true,
+			},
+			baseMods = {
+				skill("explodeCorpse", true),
+				skill("corpseExplosionDamageType", "Physical"),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -5692,8 +5704,7 @@ skills["SupportIceBitePlayer"] = {
 					mod("DamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Ice Bite" }),
 				},
 				["support_ice_bite_base_buff_duration"] = {
-					mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff" }),
-					div = 1000,
+					-- Display Only
 				},
 			},
 			baseFlags = {
@@ -5733,8 +5744,7 @@ skills["SupportIceBitePlayerTwo"] = {
 					mod("DamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Ice Bite" }),
 				},
 				["support_ice_bite_base_buff_duration"] = {
-					mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff" }),
-					div = 1000,
+					-- Display Only
 				},
 			},
 			baseFlags = {

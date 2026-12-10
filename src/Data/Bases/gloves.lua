@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Stocky Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr1"] = {
+	name = "Stocky Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -13,7 +14,8 @@ itemBases["Stocky Mitts"] = {
 	armour = { Armour = 15, },
 	req = { },
 }
-itemBases["Riveted Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2"] = {
+	name = "Riveted Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -23,7 +25,8 @@ itemBases["Riveted Mitts"] = {
 	armour = { Armour = 38, },
 	req = { level = 11, str = 16, },
 }
-itemBases["Tempered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr3"] = {
+	name = "Tempered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -33,7 +36,8 @@ itemBases["Tempered Mitts"] = {
 	armour = { Armour = 49, },
 	req = { level = 16, str = 22, },
 }
-itemBases["Bolstered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4"] = {
+	name = "Bolstered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -43,7 +47,8 @@ itemBases["Bolstered Mitts"] = {
 	armour = { Armour = 75, },
 	req = { level = 27, str = 35, },
 }
-itemBases["Moulded Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5"] = {
+	name = "Moulded Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -53,7 +58,8 @@ itemBases["Moulded Mitts"] = {
 	armour = { Armour = 89, },
 	req = { level = 33, str = 42, },
 }
-itemBases["Detailed Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr6"] = {
+	name = "Detailed Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -63,7 +69,8 @@ itemBases["Detailed Mitts"] = {
 	armour = { Armour = 116, },
 	req = { level = 45, str = 56, },
 }
-itemBases["Titan Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr7"] = {
+	name = "Titan Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -73,7 +80,8 @@ itemBases["Titan Mitts"] = {
 	armour = { Armour = 132, },
 	req = { level = 52, str = 64, },
 }
-itemBases["Grand Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr8"] = {
+	name = "Grand Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -83,7 +91,8 @@ itemBases["Grand Mitts"] = {
 	armour = { Armour = 162, },
 	req = { level = 65, str = 80, },
 }
-itemBases["Plated Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2Cruel"] = {
+	name = "Plated Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -93,7 +102,8 @@ itemBases["Plated Mitts"] = {
 	armour = { Armour = 116, },
 	req = { level = 45, str = 56, },
 }
-itemBases["Elegant Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr3Cruel"] = {
+	name = "Elegant Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -103,7 +113,8 @@ itemBases["Elegant Mitts"] = {
 	armour = { Armour = 130, },
 	req = { level = 51, str = 64, },
 }
-itemBases["Ancient Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4Cruel"] = {
+	name = "Ancient Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -113,7 +124,8 @@ itemBases["Ancient Mitts"] = {
 	armour = { Armour = 137, },
 	req = { level = 54, str = 67, },
 }
-itemBases["Feathered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5Cruel"] = {
+	name = "Feathered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -123,7 +135,8 @@ itemBases["Feathered Mitts"] = {
 	armour = { Armour = 149, },
 	req = { level = 59, str = 73, },
 }
-itemBases["Knightly Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2Endgame"] = {
+	name = "Knightly Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -133,7 +146,8 @@ itemBases["Knightly Mitts"] = {
 	armour = { Armour = 162, },
 	req = { level = 65, str = 80, },
 }
-itemBases["Ornate Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4Endgame"] = {
+	name = "Ornate Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -143,7 +157,8 @@ itemBases["Ornate Mitts"] = {
 	armour = { Armour = 171, },
 	req = { level = 70, str = 87, },
 }
-itemBases["Vaal Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5Endgame"] = {
+	name = "Vaal Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -153,7 +168,8 @@ itemBases["Vaal Mitts"] = {
 	armour = { Armour = 179, },
 	req = { level = 75, str = 94, },
 }
-itemBases["Massive Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr6Endgame"] = {
+	name = "Massive Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -163,7 +179,8 @@ itemBases["Massive Mitts"] = {
 	armour = { Armour = 187, },
 	req = { level = 80, str = 101, },
 }
-itemBases["Runeforged Stocky Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr1Verisium"] = {
+	name = "Runeforged Stocky Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -173,7 +190,8 @@ itemBases["Runeforged Stocky Mitts"] = {
 	armour = { Armour = 15, Ward = 10, },
 	req = { },
 }
-itemBases["Runeforged Riveted Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2Verisium"] = {
+	name = "Runeforged Riveted Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -183,7 +201,8 @@ itemBases["Runeforged Riveted Mitts"] = {
 	armour = { Armour = 38, Ward = 16, },
 	req = { level = 11, str = 16, },
 }
-itemBases["Runeforged Tempered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr3Verisium"] = {
+	name = "Runeforged Tempered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -193,7 +212,8 @@ itemBases["Runeforged Tempered Mitts"] = {
 	armour = { Armour = 49, Ward = 17, },
 	req = { level = 16, str = 22, },
 }
-itemBases["Runeforged Bolstered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4Verisium"] = {
+	name = "Runeforged Bolstered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -203,7 +223,8 @@ itemBases["Runeforged Bolstered Mitts"] = {
 	armour = { Armour = 75, Ward = 21, },
 	req = { level = 27, str = 35, },
 }
-itemBases["Runeforged Moulded Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5Verisium"] = {
+	name = "Runeforged Moulded Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -213,7 +234,8 @@ itemBases["Runeforged Moulded Mitts"] = {
 	armour = { Armour = 89, Ward = 22, },
 	req = { level = 33, str = 42, },
 }
-itemBases["Runeforged Detailed Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr6Verisium"] = {
+	name = "Runeforged Detailed Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -223,7 +245,8 @@ itemBases["Runeforged Detailed Mitts"] = {
 	armour = { Armour = 116, Ward = 26, },
 	req = { level = 45, str = 56, },
 }
-itemBases["Runeforged Titan Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr7Verisium"] = {
+	name = "Runeforged Titan Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -233,7 +256,8 @@ itemBases["Runeforged Titan Mitts"] = {
 	armour = { Ward = 117, },
 	req = { level = 52, str = 64, },
 }
-itemBases["Runeforged Grand Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr8Verisium"] = {
+	name = "Runeforged Grand Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -243,7 +267,8 @@ itemBases["Runeforged Grand Mitts"] = {
 	armour = { Ward = 141, },
 	req = { level = 65, str = 80, },
 }
-itemBases["Runeforged Ancient Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4CruelVerisium"] = {
+	name = "Runeforged Ancient Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -253,7 +278,8 @@ itemBases["Runeforged Ancient Mitts"] = {
 	armour = { Armour = 110, Ward = 48, },
 	req = { level = 54, str = 67, },
 }
-itemBases["Runeforged Feathered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5CruelVerisium"] = {
+	name = "Runeforged Feathered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -263,7 +289,8 @@ itemBases["Runeforged Feathered Mitts"] = {
 	armour = { Armour = 137, Ward = 32, },
 	req = { level = 59, str = 73, },
 }
-itemBases["Runeforged Knightly Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2EndgameVerisium"] = {
+	name = "Runeforged Knightly Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -273,7 +300,8 @@ itemBases["Runeforged Knightly Mitts"] = {
 	armour = { Armour = 153, Ward = 28, },
 	req = { level = 65, str = 80, },
 }
-itemBases["Runeforged Ornate Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4EndgameVerisium"] = {
+	name = "Runeforged Ornate Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -283,7 +311,8 @@ itemBases["Runeforged Ornate Mitts"] = {
 	armour = { Armour = 120, Ward = 63, },
 	req = { level = 70, str = 87, },
 }
-itemBases["Runeforged Vaal Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5EndgameVerisium"] = {
+	name = "Runeforged Vaal Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -293,7 +322,8 @@ itemBases["Runeforged Vaal Mitts"] = {
 	armour = { Armour = 169, Ward = 28, },
 	req = { level = 75, str = 94, },
 }
-itemBases["Runeforged Massive Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr6EndgameVerisium"] = {
+	name = "Runeforged Massive Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -303,7 +333,8 @@ itemBases["Runeforged Massive Mitts"] = {
 	armour = { Armour = 78, Ward = 127, },
 	req = { level = 80, str = 101, },
 }
-itemBases["Runemastered Stocky Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr1VerisiumUnique1"] = {
+	name = "Runemastered Stocky Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -314,7 +345,8 @@ itemBases["Runemastered Stocky Mitts"] = {
 	armour = { Armour = 50, Ward = 45, },
 	req = { level = 38, str = 48, },
 }
-itemBases["Runemastered Riveted Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2VerisiumUnique1"] = {
+	name = "Runemastered Riveted Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -325,7 +357,8 @@ itemBases["Runemastered Riveted Mitts"] = {
 	armour = { Armour = 80, Ward = 23, },
 	req = { level = 38, str = 48, },
 }
-itemBases["Runemastered Tempered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr3VerisiumUnique1"] = {
+	name = "Runemastered Tempered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -336,7 +369,8 @@ itemBases["Runemastered Tempered Mitts"] = {
 	armour = { Armour = 95, Ward = 23, },
 	req = { level = 38, str = 48, },
 }
-itemBases["Runemastered Bolstered Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4VerisiumUnique1"] = {
+	name = "Runemastered Bolstered Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -347,7 +381,8 @@ itemBases["Runemastered Bolstered Mitts"] = {
 	armour = { Armour = 80, Ward = 27, },
 	req = { level = 38, str = 48, },
 }
-itemBases["Runemastered Moulded Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr5VerisiumUnique1"] = {
+	name = "Runemastered Moulded Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -358,7 +393,8 @@ itemBases["Runemastered Moulded Mitts"] = {
 	armour = { Armour = 70, Ward = 61, },
 	req = { level = 55, str = 68, },
 }
-itemBases["Runemastered Titan Mitts"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr7VerisiumUnique1"] = {
+	name = "Runemastered Titan Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
@@ -370,7 +406,8 @@ itemBases["Runemastered Titan Mitts"] = {
 	req = { level = 65, str = 80, },
 }
 
-itemBases["Suede Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex1"] = {
+	name = "Suede Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -380,7 +417,8 @@ itemBases["Suede Bracers"] = {
 	armour = { Evasion = 10, },
 	req = { },
 }
-itemBases["Firm Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2"] = {
+	name = "Firm Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -390,7 +428,8 @@ itemBases["Firm Bracers"] = {
 	armour = { Evasion = 31, },
 	req = { level = 11, dex = 16, },
 }
-itemBases["Bound Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex3"] = {
+	name = "Bound Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -400,7 +439,8 @@ itemBases["Bound Bracers"] = {
 	armour = { Evasion = 42, },
 	req = { level = 16, dex = 22, },
 }
-itemBases["Sectioned Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4"] = {
+	name = "Sectioned Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -410,7 +450,8 @@ itemBases["Sectioned Bracers"] = {
 	armour = { Evasion = 68, },
 	req = { level = 28, dex = 36, },
 }
-itemBases["Spined Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5"] = {
+	name = "Spined Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -420,7 +461,8 @@ itemBases["Spined Bracers"] = {
 	armour = { Evasion = 79, },
 	req = { level = 33, dex = 42, },
 }
-itemBases["Fine Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex6"] = {
+	name = "Fine Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -430,7 +472,8 @@ itemBases["Fine Bracers"] = {
 	armour = { Evasion = 105, },
 	req = { level = 45, dex = 56, },
 }
-itemBases["Hardened Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex7"] = {
+	name = "Hardened Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -440,7 +483,8 @@ itemBases["Hardened Bracers"] = {
 	armour = { Evasion = 120, },
 	req = { level = 52, dex = 64, },
 }
-itemBases["Engraved Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex8"] = {
+	name = "Engraved Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -450,7 +494,8 @@ itemBases["Engraved Bracers"] = {
 	armour = { Evasion = 148, },
 	req = { level = 65, dex = 80, },
 }
-itemBases["Hunting Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2Cruel"] = {
+	name = "Hunting Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -460,7 +505,8 @@ itemBases["Hunting Bracers"] = {
 	armour = { Evasion = 105, },
 	req = { level = 45, dex = 56, },
 }
-itemBases["Swift Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex3Cruel"] = {
+	name = "Swift Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -470,7 +516,8 @@ itemBases["Swift Bracers"] = {
 	armour = { Evasion = 118, },
 	req = { level = 51, dex = 64, },
 }
-itemBases["Refined Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4Cruel"] = {
+	name = "Refined Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -480,7 +527,8 @@ itemBases["Refined Bracers"] = {
 	armour = { Evasion = 124, },
 	req = { level = 54, dex = 67, },
 }
-itemBases["Spiked Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5Cruel"] = {
+	name = "Spiked Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -490,7 +538,8 @@ itemBases["Spiked Bracers"] = {
 	armour = { Evasion = 135, },
 	req = { level = 59, dex = 73, },
 }
-itemBases["Stalking Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2Endgame"] = {
+	name = "Stalking Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -500,7 +549,8 @@ itemBases["Stalking Bracers"] = {
 	armour = { Evasion = 148, },
 	req = { level = 65, dex = 80, },
 }
-itemBases["Grand Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4Endgame"] = {
+	name = "Grand Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -510,7 +560,8 @@ itemBases["Grand Bracers"] = {
 	armour = { Evasion = 155, },
 	req = { level = 70, dex = 87, },
 }
-itemBases["Barbed Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5Endgame"] = {
+	name = "Barbed Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -520,7 +571,8 @@ itemBases["Barbed Bracers"] = {
 	armour = { Evasion = 163, },
 	req = { level = 75, dex = 94, },
 }
-itemBases["Polished Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex6Endgame"] = {
+	name = "Polished Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -530,7 +582,8 @@ itemBases["Polished Bracers"] = {
 	armour = { Evasion = 170, },
 	req = { level = 80, dex = 101, },
 }
-itemBases["Runeforged Suede Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex1Verisium"] = {
+	name = "Runeforged Suede Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -540,7 +593,8 @@ itemBases["Runeforged Suede Bracers"] = {
 	armour = { Evasion = 10, Ward = 10, },
 	req = { },
 }
-itemBases["Runeforged Firm Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2Verisium"] = {
+	name = "Runeforged Firm Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -550,7 +604,8 @@ itemBases["Runeforged Firm Bracers"] = {
 	armour = { Evasion = 31, Ward = 16, },
 	req = { level = 11, dex = 16, },
 }
-itemBases["Runeforged Bound Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex3Verisium"] = {
+	name = "Runeforged Bound Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -560,7 +615,8 @@ itemBases["Runeforged Bound Bracers"] = {
 	armour = { Evasion = 42, Ward = 17, },
 	req = { level = 16, dex = 22, },
 }
-itemBases["Runeforged Sectioned Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4Verisium"] = {
+	name = "Runeforged Sectioned Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -570,7 +626,8 @@ itemBases["Runeforged Sectioned Bracers"] = {
 	armour = { Evasion = 68, Ward = 22, },
 	req = { level = 28, dex = 36, },
 }
-itemBases["Runeforged Spined Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5Verisium"] = {
+	name = "Runeforged Spined Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -580,7 +637,8 @@ itemBases["Runeforged Spined Bracers"] = {
 	armour = { Evasion = 79, Ward = 22, },
 	req = { level = 33, dex = 42, },
 }
-itemBases["Runeforged Fine Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex6Verisium"] = {
+	name = "Runeforged Fine Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -590,7 +648,8 @@ itemBases["Runeforged Fine Bracers"] = {
 	armour = { Evasion = 105, Ward = 26, },
 	req = { level = 45, dex = 56, },
 }
-itemBases["Runeforged Hardened Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex7Verisium"] = {
+	name = "Runeforged Hardened Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -600,7 +659,8 @@ itemBases["Runeforged Hardened Bracers"] = {
 	armour = { Ward = 117, },
 	req = { level = 52, dex = 64, },
 }
-itemBases["Runeforged Engraved Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex8Verisium"] = {
+	name = "Runeforged Engraved Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -610,7 +670,8 @@ itemBases["Runeforged Engraved Bracers"] = {
 	armour = { Evasion = 133, Ward = 35, },
 	req = { level = 65, dex = 80, },
 }
-itemBases["Runeforged Refined Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4CruelVerisium"] = {
+	name = "Runeforged Refined Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -620,7 +681,8 @@ itemBases["Runeforged Refined Bracers"] = {
 	armour = { Evasion = 119, Ward = 24, },
 	req = { level = 54, dex = 67, },
 }
-itemBases["Runeforged Spiked Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5CruelVerisium"] = {
+	name = "Runeforged Spiked Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -630,7 +692,8 @@ itemBases["Runeforged Spiked Bracers"] = {
 	armour = { Evasion = 113, Ward = 45, },
 	req = { level = 59, dex = 73, },
 }
-itemBases["Runeforged Stalking Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2EndgameVerisium"] = {
+	name = "Runeforged Stalking Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -640,7 +703,8 @@ itemBases["Runeforged Stalking Bracers"] = {
 	armour = { Evasion = 139, Ward = 28, },
 	req = { level = 65, dex = 80, },
 }
-itemBases["Runeforged Grand Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4EndgameVerisium"] = {
+	name = "Runeforged Grand Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -650,7 +714,8 @@ itemBases["Runeforged Grand Bracers"] = {
 	armour = { Evasion = 109, Ward = 63, },
 	req = { level = 70, dex = 87, },
 }
-itemBases["Runeforged Barbed Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5EndgameVerisium"] = {
+	name = "Runeforged Barbed Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -660,7 +725,8 @@ itemBases["Runeforged Barbed Bracers"] = {
 	armour = { Evasion = 148, Ward = 35, },
 	req = { level = 75, dex = 94, },
 }
-itemBases["Runeforged Polished Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex6EndgameVerisium"] = {
+	name = "Runeforged Polished Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -670,7 +736,8 @@ itemBases["Runeforged Polished Bracers"] = {
 	armour = { Evasion = 77, Ward = 120, },
 	req = { level = 80, dex = 101, },
 }
-itemBases["Runemastered Suede Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex1VerisiumUnique1"] = {
+	name = "Runemastered Suede Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -681,7 +748,8 @@ itemBases["Runemastered Suede Bracers"] = {
 	armour = { Evasion = 63, Ward = 20, },
 	req = { level = 38, dex = 48, },
 }
-itemBases["Runemastered Firm Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2VerisiumUnique1"] = {
+	name = "Runemastered Firm Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -692,7 +760,8 @@ itemBases["Runemastered Firm Bracers"] = {
 	armour = { Evasion = 63, Ward = 27, },
 	req = { level = 38, dex = 48, },
 }
-itemBases["Runemastered Sectioned Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4VerisiumUnique1"] = {
+	name = "Runemastered Sectioned Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -703,7 +772,8 @@ itemBases["Runemastered Sectioned Bracers"] = {
 	armour = { Evasion = 76, Ward = 18, },
 	req = { level = 38, dex = 48, },
 }
-itemBases["Runemastered Spined Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex5VerisiumUnique1"] = {
+	name = "Runemastered Spined Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -714,7 +784,8 @@ itemBases["Runemastered Spined Bracers"] = {
 	armour = { Evasion = 72, Ward = 18, },
 	req = { level = 38, dex = 48, },
 }
-itemBases["Runemastered Fine Bracers"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex6VerisiumUnique1"] = {
+	name = "Runemastered Fine Bracers",
 	type = "Gloves",
 	subType = "Evasion",
 	quality = 20,
@@ -726,7 +797,8 @@ itemBases["Runemastered Fine Bracers"] = {
 	req = { level = 45, dex = 56, },
 }
 
-itemBases["Torn Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt1"] = {
+	name = "Torn Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -736,7 +808,8 @@ itemBases["Torn Gloves"] = {
 	armour = { EnergyShield = 9, },
 	req = { },
 }
-itemBases["Sombre Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2"] = {
+	name = "Sombre Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -746,7 +819,8 @@ itemBases["Sombre Gloves"] = {
 	armour = { EnergyShield = 15, },
 	req = { level = 12, int = 17, },
 }
-itemBases["Stitched Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt3"] = {
+	name = "Stitched Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -756,7 +830,8 @@ itemBases["Stitched Gloves"] = {
 	armour = { EnergyShield = 18, },
 	req = { level = 16, int = 22, },
 }
-itemBases["Jewelled Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4"] = {
+	name = "Jewelled Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -766,7 +841,8 @@ itemBases["Jewelled Gloves"] = {
 	armour = { EnergyShield = 23, },
 	req = { level = 26, int = 34, },
 }
-itemBases["Intricate Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5"] = {
+	name = "Intricate Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -776,7 +852,8 @@ itemBases["Intricate Gloves"] = {
 	armour = { EnergyShield = 27, },
 	req = { level = 33, int = 42, },
 }
-itemBases["Pauascale Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt6"] = {
+	name = "Pauascale Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -786,7 +863,8 @@ itemBases["Pauascale Gloves"] = {
 	armour = { EnergyShield = 34, },
 	req = { level = 45, int = 56, },
 }
-itemBases["Embroidered Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt7"] = {
+	name = "Embroidered Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -796,7 +874,8 @@ itemBases["Embroidered Gloves"] = {
 	armour = { EnergyShield = 38, },
 	req = { level = 52, int = 64, },
 }
-itemBases["Adorned Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt8"] = {
+	name = "Adorned Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -806,7 +885,8 @@ itemBases["Adorned Gloves"] = {
 	armour = { EnergyShield = 45, },
 	req = { level = 65, int = 80, },
 }
-itemBases["Ominous Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2Cruel"] = {
+	name = "Ominous Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -816,7 +896,8 @@ itemBases["Ominous Gloves"] = {
 	armour = { EnergyShield = 34, },
 	req = { level = 45, int = 56, },
 }
-itemBases["Embellished Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt3Cruel"] = {
+	name = "Embellished Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -826,7 +907,8 @@ itemBases["Embellished Gloves"] = {
 	armour = { EnergyShield = 37, },
 	req = { level = 51, int = 64, },
 }
-itemBases["Baroque Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4Cruel"] = {
+	name = "Baroque Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -836,7 +918,8 @@ itemBases["Baroque Gloves"] = {
 	armour = { EnergyShield = 39, },
 	req = { level = 54, int = 67, },
 }
-itemBases["Gold Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5Cruel"] = {
+	name = "Gold Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -846,7 +929,8 @@ itemBases["Gold Gloves"] = {
 	armour = { EnergyShield = 42, },
 	req = { level = 59, int = 73, },
 }
-itemBases["Grim Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2Endgame"] = {
+	name = "Grim Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -856,7 +940,8 @@ itemBases["Grim Gloves"] = {
 	armour = { EnergyShield = 45, },
 	req = { level = 65, int = 80, },
 }
-itemBases["Opulent Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4Endgame"] = {
+	name = "Opulent Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -866,7 +951,8 @@ itemBases["Opulent Gloves"] = {
 	armour = { EnergyShield = 48, },
 	req = { level = 70, int = 87, },
 }
-itemBases["Vaal Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5Endgame"] = {
+	name = "Vaal Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -876,7 +962,8 @@ itemBases["Vaal Gloves"] = {
 	armour = { EnergyShield = 51, },
 	req = { level = 75, int = 94, },
 }
-itemBases["Sirenscale Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt6Endgame"] = {
+	name = "Sirenscale Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -886,7 +973,8 @@ itemBases["Sirenscale Gloves"] = {
 	armour = { EnergyShield = 54, },
 	req = { level = 80, int = 101, },
 }
-itemBases["Runeforged Torn Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt1Verisium"] = {
+	name = "Runeforged Torn Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -896,7 +984,8 @@ itemBases["Runeforged Torn Gloves"] = {
 	armour = { EnergyShield = 9, Ward = 10, },
 	req = { },
 }
-itemBases["Runeforged Sombre Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2Verisium"] = {
+	name = "Runeforged Sombre Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -906,7 +995,8 @@ itemBases["Runeforged Sombre Gloves"] = {
 	armour = { EnergyShield = 15, Ward = 17, },
 	req = { level = 12, int = 17, },
 }
-itemBases["Runeforged Stitched Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt3Verisium"] = {
+	name = "Runeforged Stitched Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -916,7 +1006,8 @@ itemBases["Runeforged Stitched Gloves"] = {
 	armour = { EnergyShield = 18, Ward = 17, },
 	req = { level = 16, int = 22, },
 }
-itemBases["Runeforged Jewelled Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4Verisium"] = {
+	name = "Runeforged Jewelled Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -926,7 +1017,8 @@ itemBases["Runeforged Jewelled Gloves"] = {
 	armour = { EnergyShield = 23, Ward = 20, },
 	req = { level = 26, int = 34, },
 }
-itemBases["Runeforged Intricate Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5Verisium"] = {
+	name = "Runeforged Intricate Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -936,7 +1028,8 @@ itemBases["Runeforged Intricate Gloves"] = {
 	armour = { EnergyShield = 27, Ward = 22, },
 	req = { level = 33, int = 42, },
 }
-itemBases["Runeforged Pauascale Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt6Verisium"] = {
+	name = "Runeforged Pauascale Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -946,7 +1039,8 @@ itemBases["Runeforged Pauascale Gloves"] = {
 	armour = { EnergyShield = 34, Ward = 26, },
 	req = { level = 45, int = 56, },
 }
-itemBases["Runeforged Embroidered Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt7Verisium"] = {
+	name = "Runeforged Embroidered Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -956,7 +1050,8 @@ itemBases["Runeforged Embroidered Gloves"] = {
 	armour = { Ward = 117, },
 	req = { level = 52, int = 64, },
 }
-itemBases["Runeforged Adorned Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt8Verisium"] = {
+	name = "Runeforged Adorned Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -966,7 +1061,8 @@ itemBases["Runeforged Adorned Gloves"] = {
 	armour = { Ward = 141, },
 	req = { level = 65, int = 80, },
 }
-itemBases["Runeforged Baroque Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4CruelVerisium"] = {
+	name = "Runeforged Baroque Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -976,7 +1072,8 @@ itemBases["Runeforged Baroque Gloves"] = {
 	armour = { EnergyShield = 34, Ward = 36, },
 	req = { level = 54, int = 67, },
 }
-itemBases["Runeforged Gold Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5CruelVerisium"] = {
+	name = "Runeforged Gold Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -986,7 +1083,8 @@ itemBases["Runeforged Gold Gloves"] = {
 	armour = { EnergyShield = 33, Ward = 52, },
 	req = { level = 59, int = 73, },
 }
-itemBases["Runeforged Grim Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2EndgameVerisium"] = {
+	name = "Runeforged Grim Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -996,7 +1094,8 @@ itemBases["Runeforged Grim Gloves"] = {
 	armour = { EnergyShield = 42, Ward = 28, },
 	req = { level = 65, int = 80, },
 }
-itemBases["Runeforged Opulent Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4EndgameVerisium"] = {
+	name = "Runeforged Opulent Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1006,7 +1105,8 @@ itemBases["Runeforged Opulent Gloves"] = {
 	armour = { EnergyShield = 33, Ward = 63, },
 	req = { level = 70, int = 87, },
 }
-itemBases["Runeforged Vaal Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5EndgameVerisium"] = {
+	name = "Runeforged Vaal Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1016,7 +1116,8 @@ itemBases["Runeforged Vaal Gloves"] = {
 	armour = { EnergyShield = 49, Ward = 21, },
 	req = { level = 75, int = 94, },
 }
-itemBases["Runeforged Sirenscale Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt6EndgameVerisium"] = {
+	name = "Runeforged Sirenscale Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1026,7 +1127,8 @@ itemBases["Runeforged Sirenscale Gloves"] = {
 	armour = { EnergyShield = 21, Ward = 128, },
 	req = { level = 80, int = 101, },
 }
-itemBases["Runemastered Torn Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt1VerisiumUnique1"] = {
+	name = "Runemastered Torn Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1037,7 +1139,8 @@ itemBases["Runemastered Torn Gloves"] = {
 	armour = { EnergyShield = 18, Ward = 36, },
 	req = { level = 38, int = 48, },
 }
-itemBases["Runemastered Sombre Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2VerisiumUnique1"] = {
+	name = "Runemastered Sombre Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1048,7 +1151,8 @@ itemBases["Runemastered Sombre Gloves"] = {
 	armour = { EnergyShield = 24, Ward = 18, },
 	req = { level = 39, int = 49, },
 }
-itemBases["Runemastered Stitched Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt3VerisiumUnique1"] = {
+	name = "Runemastered Stitched Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1059,7 +1163,8 @@ itemBases["Runemastered Stitched Gloves"] = {
 	armour = { EnergyShield = 30, Ward = 23, },
 	req = { level = 38, int = 48, },
 }
-itemBases["Runemastered Jewelled Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4VerisiumUnique1"] = {
+	name = "Runemastered Jewelled Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1070,7 +1175,8 @@ itemBases["Runemastered Jewelled Gloves"] = {
 	armour = { EnergyShield = 21, Ward = 27, },
 	req = { level = 38, int = 48, },
 }
-itemBases["Runemastered Intricate Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt5VerisiumUnique1"] = {
+	name = "Runemastered Intricate Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1081,7 +1187,8 @@ itemBases["Runemastered Intricate Gloves"] = {
 	armour = { EnergyShield = 47, Ward = 24, },
 	req = { level = 55, int = 68, },
 }
-itemBases["Runemastered Pauascale Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt6VerisiumUnique1"] = {
+	name = "Runemastered Pauascale Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1092,7 +1199,8 @@ itemBases["Runemastered Pauascale Gloves"] = {
 	armour = { EnergyShield = 30, Ward = 31, },
 	req = { level = 55, int = 68, },
 }
-itemBases["Runemastered Embroidered Gloves"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt7VerisiumUnique1"] = {
+	name = "Runemastered Embroidered Gloves",
 	type = "Gloves",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1104,7 +1212,8 @@ itemBases["Runemastered Embroidered Gloves"] = {
 	req = { level = 52, int = 64, },
 }
 
-itemBases["Ringmail Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1"] = {
+	name = "Ringmail Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1114,7 +1223,8 @@ itemBases["Ringmail Gauntlets"] = {
 	armour = { Armour = 14, Evasion = 11, },
 	req = { level = 6, str = 6, dex = 6, },
 }
-itemBases["Layered Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex2"] = {
+	name = "Layered Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1124,7 +1234,8 @@ itemBases["Layered Gauntlets"] = {
 	armour = { Armour = 27, Evasion = 23, },
 	req = { level = 16, str = 13, dex = 13, },
 }
-itemBases["Doubled Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3"] = {
+	name = "Doubled Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1134,7 +1245,8 @@ itemBases["Doubled Gauntlets"] = {
 	armour = { Armour = 49, Evasion = 43, },
 	req = { level = 33, str = 24, dex = 24, },
 }
-itemBases["Plate Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex4"] = {
+	name = "Plate Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1144,7 +1256,8 @@ itemBases["Plate Gauntlets"] = {
 	armour = { Armour = 64, Evasion = 58, },
 	req = { level = 45, str = 32, dex = 32, },
 }
-itemBases["Burnished Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex5"] = {
+	name = "Burnished Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1154,7 +1267,8 @@ itemBases["Burnished Gauntlets"] = {
 	armour = { Armour = 73, Evasion = 66, },
 	req = { level = 52, str = 36, dex = 36, },
 }
-itemBases["Ornate Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex6"] = {
+	name = "Ornate Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1164,7 +1278,8 @@ itemBases["Ornate Gauntlets"] = {
 	armour = { Armour = 89, Evasion = 81, },
 	req = { level = 65, str = 44, dex = 44, },
 }
-itemBases["Ironmail Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1Cruel"] = {
+	name = "Ironmail Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1174,7 +1289,8 @@ itemBases["Ironmail Gauntlets"] = {
 	armour = { Armour = 64, Evasion = 58, },
 	req = { level = 45, str = 32, dex = 32, },
 }
-itemBases["Captain Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex2Cruel"] = {
+	name = "Captain Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1184,7 +1300,8 @@ itemBases["Captain Gauntlets"] = {
 	armour = { Armour = 72, Evasion = 65, },
 	req = { level = 51, str = 35, dex = 35, },
 }
-itemBases["Zealot Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3Cruel"] = {
+	name = "Zealot Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1194,7 +1311,8 @@ itemBases["Zealot Gauntlets"] = {
 	armour = { Armour = 82, Evasion = 74, },
 	req = { level = 59, str = 41, dex = 41, },
 }
-itemBases["Steelmail Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1Endgame"] = {
+	name = "Steelmail Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1204,7 +1322,8 @@ itemBases["Steelmail Gauntlets"] = {
 	armour = { Armour = 89, Evasion = 81, },
 	req = { level = 65, str = 44, dex = 44, },
 }
-itemBases["Commander Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex2Endgame"] = {
+	name = "Commander Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1214,7 +1333,8 @@ itemBases["Commander Gauntlets"] = {
 	armour = { Armour = 94, Evasion = 85, },
 	req = { level = 70, str = 48, dex = 48, },
 }
-itemBases["Cultist Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3Endgame"] = {
+	name = "Cultist Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1224,7 +1344,8 @@ itemBases["Cultist Gauntlets"] = {
 	armour = { Armour = 98, Evasion = 90, },
 	req = { level = 75, str = 52, dex = 52, },
 }
-itemBases["Blacksteel Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex4Endgame"] = {
+	name = "Blacksteel Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1234,7 +1355,8 @@ itemBases["Blacksteel Gauntlets"] = {
 	armour = { Armour = 103, Evasion = 94, },
 	req = { level = 80, str = 55, dex = 55, },
 }
-itemBases["Runeforged Ringmail Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1Verisium"] = {
+	name = "Runeforged Ringmail Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1244,7 +1366,8 @@ itemBases["Runeforged Ringmail Gauntlets"] = {
 	armour = { Armour = 14, Evasion = 11, Ward = 12, },
 	req = { level = 6, str = 6, dex = 6, },
 }
-itemBases["Runeforged Layered Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex2Verisium"] = {
+	name = "Runeforged Layered Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1254,7 +1377,8 @@ itemBases["Runeforged Layered Gauntlets"] = {
 	armour = { Armour = 27, Evasion = 23, Ward = 17, },
 	req = { level = 16, str = 13, dex = 13, },
 }
-itemBases["Runeforged Doubled Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3Verisium"] = {
+	name = "Runeforged Doubled Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1264,7 +1388,8 @@ itemBases["Runeforged Doubled Gauntlets"] = {
 	armour = { Armour = 49, Evasion = 43, Ward = 24, },
 	req = { level = 33, str = 24, dex = 24, },
 }
-itemBases["Runeforged Plate Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex4Verisium"] = {
+	name = "Runeforged Plate Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1274,7 +1399,8 @@ itemBases["Runeforged Plate Gauntlets"] = {
 	armour = { Armour = 64, Evasion = 58, Ward = 27, },
 	req = { level = 45, str = 32, dex = 32, },
 }
-itemBases["Runeforged Burnished Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex5Verisium"] = {
+	name = "Runeforged Burnished Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1284,7 +1410,8 @@ itemBases["Runeforged Burnished Gauntlets"] = {
 	armour = { Ward = 117, },
 	req = { level = 52, str = 36, dex = 36, },
 }
-itemBases["Runeforged Ornate Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex6Verisium"] = {
+	name = "Runeforged Ornate Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1294,7 +1421,8 @@ itemBases["Runeforged Ornate Gauntlets"] = {
 	armour = { Ward = 141, },
 	req = { level = 65, str = 44, dex = 44, },
 }
-itemBases["Runeforged Zealot Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3CruelVerisium"] = {
+	name = "Runeforged Zealot Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1304,7 +1432,8 @@ itemBases["Runeforged Zealot Gauntlets"] = {
 	armour = { Armour = 78, Evasion = 71, Ward = 26, },
 	req = { level = 59, str = 41, dex = 41, },
 }
-itemBases["Runeforged Steelmail Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1EndgameVerisium"] = {
+	name = "Runeforged Steelmail Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1314,7 +1443,8 @@ itemBases["Runeforged Steelmail Gauntlets"] = {
 	armour = { Armour = 84, Evasion = 76, Ward = 28, },
 	req = { level = 65, str = 44, dex = 44, },
 }
-itemBases["Runeforged Commander Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex2EndgameVerisium"] = {
+	name = "Runeforged Commander Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1324,7 +1454,8 @@ itemBases["Runeforged Commander Gauntlets"] = {
 	armour = { Armour = 66, Evasion = 60, Ward = 63, },
 	req = { level = 70, str = 48, dex = 48, },
 }
-itemBases["Runeforged Cultist Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3EndgameVerisium"] = {
+	name = "Runeforged Cultist Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1334,7 +1465,8 @@ itemBases["Runeforged Cultist Gauntlets"] = {
 	armour = { Armour = 89, Evasion = 81, Ward = 35, },
 	req = { level = 75, str = 52, dex = 52, },
 }
-itemBases["Runeforged Blacksteel Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex4EndgameVerisium"] = {
+	name = "Runeforged Blacksteel Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1344,7 +1476,8 @@ itemBases["Runeforged Blacksteel Gauntlets"] = {
 	armour = { Armour = 36, Evasion = 33, Ward = 141, },
 	req = { level = 80, str = 55, dex = 55, },
 }
-itemBases["Runemastered Ringmail Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1VerisiumUnique1"] = {
+	name = "Runemastered Ringmail Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1355,7 +1488,8 @@ itemBases["Runemastered Ringmail Gauntlets"] = {
 	armour = { Armour = 44, Evasion = 39, Ward = 18, },
 	req = { level = 38, str = 27, dex = 27, },
 }
-itemBases["Runemastered Layered Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex2VerisiumUnique1"] = {
+	name = "Runemastered Layered Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1366,7 +1500,8 @@ itemBases["Runemastered Layered Gauntlets"] = {
 	armour = { Armour = 52, Evasion = 47, Ward = 14, },
 	req = { level = 38, str = 27, dex = 27, },
 }
-itemBases["Runemastered Doubled Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3VerisiumUnique1"] = {
+	name = "Runemastered Doubled Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1377,7 +1512,8 @@ itemBases["Runemastered Doubled Gauntlets"] = {
 	armour = { Armour = 61, Evasion = 56, Ward = 24, },
 	req = { level = 55, str = 38, dex = 38, },
 }
-itemBases["Runemastered Plate Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex4VerisiumUnique1"] = {
+	name = "Runemastered Plate Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1388,7 +1524,8 @@ itemBases["Runemastered Plate Gauntlets"] = {
 	armour = { Armour = 69, Evasion = 63, Ward = 12, },
 	req = { level = 55, str = 38, dex = 38, },
 }
-itemBases["Runemastered Burnished Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex5VerisiumUnique1"] = {
+	name = "Runemastered Burnished Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1399,7 +1536,8 @@ itemBases["Runemastered Burnished Gauntlets"] = {
 	armour = { Armour = 36, Evasion = 33, Ward = 58, },
 	req = { level = 52, str = 36, dex = 36, },
 }
-itemBases["Ancient Gauntlets"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDexUnique1"] = {
+	name = "Ancient Gauntlets",
 	type = "Gloves",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1411,7 +1549,8 @@ itemBases["Ancient Gauntlets"] = {
 	req = { level = 70, str = 52, dex = 52, },
 }
 
-itemBases["Rope Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1"] = {
+	name = "Rope Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1421,7 +1560,8 @@ itemBases["Rope Cuffs"] = {
 	armour = { Armour = 13, EnergyShield = 6, },
 	req = { level = 5, str = 6, int = 6, },
 }
-itemBases["Aged Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt2"] = {
+	name = "Aged Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1431,7 +1571,8 @@ itemBases["Aged Cuffs"] = {
 	armour = { Armour = 27, EnergyShield = 10, },
 	req = { level = 16, str = 13, int = 13, },
 }
-itemBases["Goldcast Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3"] = {
+	name = "Goldcast Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1441,7 +1582,8 @@ itemBases["Goldcast Cuffs"] = {
 	armour = { Armour = 49, EnergyShield = 15, },
 	req = { level = 33, str = 24, int = 24, },
 }
-itemBases["Kalguuran Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt4"] = {
+	name = "Kalguuran Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1451,7 +1593,8 @@ itemBases["Kalguuran Cuffs"] = {
 	armour = { Armour = 64, EnergyShield = 19, },
 	req = { level = 45, str = 32, int = 32, },
 }
-itemBases["Righteous Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt5"] = {
+	name = "Righteous Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1461,7 +1604,8 @@ itemBases["Righteous Cuffs"] = {
 	armour = { Armour = 73, EnergyShield = 21, },
 	req = { level = 52, str = 36, int = 36, },
 }
-itemBases["Signet Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt6"] = {
+	name = "Signet Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1471,7 +1615,8 @@ itemBases["Signet Cuffs"] = {
 	armour = { Armour = 89, EnergyShield = 25, },
 	req = { level = 65, str = 44, int = 44, },
 }
-itemBases["Braided Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1Cruel"] = {
+	name = "Braided Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1481,7 +1626,8 @@ itemBases["Braided Cuffs"] = {
 	armour = { Armour = 64, EnergyShield = 19, },
 	req = { level = 45, str = 32, int = 32, },
 }
-itemBases["Heirloom Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt2Cruel"] = {
+	name = "Heirloom Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1491,7 +1637,8 @@ itemBases["Heirloom Cuffs"] = {
 	armour = { Armour = 72, EnergyShield = 21, },
 	req = { level = 51, str = 35, int = 35, },
 }
-itemBases["Ornate Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3Cruel"] = {
+	name = "Ornate Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1501,7 +1648,8 @@ itemBases["Ornate Cuffs"] = {
 	armour = { Armour = 82, EnergyShield = 23, },
 	req = { level = 59, str = 41, int = 41, },
 }
-itemBases["Bound Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1Endgame"] = {
+	name = "Bound Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1511,7 +1659,8 @@ itemBases["Bound Cuffs"] = {
 	armour = { Armour = 89, EnergyShield = 25, },
 	req = { level = 65, str = 44, int = 44, },
 }
-itemBases["Ancient Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt2Endgame"] = {
+	name = "Ancient Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1521,7 +1670,8 @@ itemBases["Ancient Cuffs"] = {
 	armour = { Armour = 89, EnergyShield = 25, },
 	req = { level = 70, str = 48, int = 48, },
 }
-itemBases["Gleaming Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3Endgame"] = {
+	name = "Gleaming Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1531,7 +1681,8 @@ itemBases["Gleaming Cuffs"] = {
 	armour = { Armour = 94, EnergyShield = 26, },
 	req = { level = 75, str = 52, int = 52, },
 }
-itemBases["Adherent Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt4Endgame"] = {
+	name = "Adherent Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1541,7 +1692,8 @@ itemBases["Adherent Cuffs"] = {
 	armour = { Armour = 98, EnergyShield = 27, },
 	req = { level = 80, str = 55, int = 55, },
 }
-itemBases["Runeforged Rope Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1Verisium"] = {
+	name = "Runeforged Rope Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1551,7 +1703,8 @@ itemBases["Runeforged Rope Cuffs"] = {
 	armour = { Armour = 13, EnergyShield = 6, Ward = 11, },
 	req = { level = 5, str = 6, int = 6, },
 }
-itemBases["Runeforged Aged Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt2Verisium"] = {
+	name = "Runeforged Aged Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1561,7 +1714,8 @@ itemBases["Runeforged Aged Cuffs"] = {
 	armour = { Armour = 27, EnergyShield = 10, Ward = 17, },
 	req = { level = 16, str = 13, int = 13, },
 }
-itemBases["Runeforged Goldcast Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3Verisium"] = {
+	name = "Runeforged Goldcast Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1571,7 +1725,8 @@ itemBases["Runeforged Goldcast Cuffs"] = {
 	armour = { Armour = 49, EnergyShield = 15, Ward = 24, },
 	req = { level = 33, str = 24, int = 24, },
 }
-itemBases["Runeforged Kalguuran Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt4Verisium"] = {
+	name = "Runeforged Kalguuran Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1581,7 +1736,8 @@ itemBases["Runeforged Kalguuran Cuffs"] = {
 	armour = { Armour = 64, EnergyShield = 19, Ward = 27, },
 	req = { level = 45, str = 32, int = 32, },
 }
-itemBases["Runeforged Righteous Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt5Verisium"] = {
+	name = "Runeforged Righteous Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1591,7 +1747,8 @@ itemBases["Runeforged Righteous Cuffs"] = {
 	armour = { Ward = 117, },
 	req = { level = 52, str = 36, int = 36, },
 }
-itemBases["Runeforged Signet Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt6Verisium"] = {
+	name = "Runeforged Signet Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1601,7 +1758,8 @@ itemBases["Runeforged Signet Cuffs"] = {
 	armour = { Ward = 141, },
 	req = { level = 65, str = 44, int = 44, },
 }
-itemBases["Runeforged Ornate Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3CruelVerisium"] = {
+	name = "Runeforged Ornate Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1611,7 +1769,8 @@ itemBases["Runeforged Ornate Cuffs"] = {
 	armour = { Armour = 69, EnergyShield = 19, Ward = 45, },
 	req = { level = 59, str = 41, int = 41, },
 }
-itemBases["Runeforged Bound Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1EndgameVerisium"] = {
+	name = "Runeforged Bound Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1621,7 +1780,8 @@ itemBases["Runeforged Bound Cuffs"] = {
 	armour = { Armour = 84, EnergyShield = 23, Ward = 28, },
 	req = { level = 65, str = 44, int = 44, },
 }
-itemBases["Runeforged Ancient Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt2EndgameVerisium"] = {
+	name = "Runeforged Ancient Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1631,7 +1791,8 @@ itemBases["Runeforged Ancient Cuffs"] = {
 	armour = { Armour = 66, EnergyShield = 18, Ward = 63, },
 	req = { level = 70, str = 48, int = 48, },
 }
-itemBases["Runeforged Gleaming Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3EndgameVerisium"] = {
+	name = "Runeforged Gleaming Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1641,7 +1802,8 @@ itemBases["Runeforged Gleaming Cuffs"] = {
 	armour = { Armour = 93, EnergyShield = 26, Ward = 28, },
 	req = { level = 75, str = 52, int = 52, },
 }
-itemBases["Runeforged Adherent Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt4EndgameVerisium"] = {
+	name = "Runeforged Adherent Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1651,7 +1813,8 @@ itemBases["Runeforged Adherent Cuffs"] = {
 	armour = { Armour = 39, EnergyShield = 11, Ward = 134, },
 	req = { level = 80, str = 55, int = 55, },
 }
-itemBases["Runemastered Rope Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1VerisiumUnique1"] = {
+	name = "Runemastered Rope Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1662,7 +1825,8 @@ itemBases["Runemastered Rope Cuffs"] = {
 	armour = { Armour = 33, EnergyShield = 10, Ward = 36, },
 	req = { level = 38, str = 27, int = 27, },
 }
-itemBases["Runemastered Aged Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt2VerisiumUnique1"] = {
+	name = "Runemastered Aged Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1673,7 +1837,8 @@ itemBases["Runemastered Aged Cuffs"] = {
 	armour = { Armour = 44, EnergyShield = 13, Ward = 18, },
 	req = { level = 38, str = 27, int = 27, },
 }
-itemBases["Runemastered Goldcast Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3VerisiumUnique1"] = {
+	name = "Runemastered Goldcast Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1684,7 +1849,8 @@ itemBases["Runemastered Goldcast Cuffs"] = {
 	armour = { Armour = 77, EnergyShield = 22, Ward = 37, },
 	req = { level = 55, str = 38, int = 38, },
 }
-itemBases["Runemastered Verisium Cuffs"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt4VerisiumUnique1"] = {
+	name = "Runemastered Verisium Cuffs",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1695,7 +1861,8 @@ itemBases["Runemastered Verisium Cuffs"] = {
 	armour = { Armour = 73, EnergyShield = 21, Ward = 12, },
 	req = { level = 55, str = 38, int = 38, },
 }
-itemBases["Tethering Bands"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrIntUnique1"] = {
+	name = "Tethering Bands",
 	type = "Gloves",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1707,7 +1874,8 @@ itemBases["Tethering Bands"] = {
 	req = { level = 65, str = 55, int = 55, },
 }
 
-itemBases["Gauze Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1"] = {
+	name = "Gauze Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1717,7 +1885,8 @@ itemBases["Gauze Wraps"] = {
 	armour = { Evasion = 9, EnergyShield = 6, },
 	req = { dex = 6, int = 6, },
 }
-itemBases["Linen Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt2"] = {
+	name = "Linen Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1727,7 +1896,8 @@ itemBases["Linen Wraps"] = {
 	armour = { Evasion = 23, EnergyShield = 10, },
 	req = { level = 16, dex = 13, int = 13, },
 }
-itemBases["Spiral Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3"] = {
+	name = "Spiral Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1737,7 +1907,8 @@ itemBases["Spiral Wraps"] = {
 	armour = { Evasion = 43, EnergyShield = 15, },
 	req = { level = 33, dex = 24, int = 24, },
 }
-itemBases["Buckled Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt4"] = {
+	name = "Buckled Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1747,7 +1918,8 @@ itemBases["Buckled Wraps"] = {
 	armour = { Evasion = 58, EnergyShield = 19, },
 	req = { level = 45, dex = 32, int = 32, },
 }
-itemBases["Furtive Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt5"] = {
+	name = "Furtive Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1757,7 +1929,8 @@ itemBases["Furtive Wraps"] = {
 	armour = { Evasion = 66, EnergyShield = 21, },
 	req = { level = 52, dex = 36, int = 36, },
 }
-itemBases["Utility Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6"] = {
+	name = "Utility Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1767,7 +1940,8 @@ itemBases["Utility Wraps"] = {
 	armour = { Evasion = 81, EnergyShield = 25, },
 	req = { level = 65, dex = 44, int = 44, },
 }
-itemBases["Bandage Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1Cruel"] = {
+	name = "Bandage Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1777,7 +1951,8 @@ itemBases["Bandage Wraps"] = {
 	armour = { Evasion = 58, EnergyShield = 19, },
 	req = { level = 45, dex = 32, int = 32, },
 }
-itemBases["Cambric Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt2Cruel"] = {
+	name = "Cambric Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1787,7 +1962,8 @@ itemBases["Cambric Wraps"] = {
 	armour = { Evasion = 65, EnergyShield = 21, },
 	req = { level = 51, dex = 35, int = 35, },
 }
-itemBases["Adorned Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3Cruel"] = {
+	name = "Adorned Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1797,7 +1973,8 @@ itemBases["Adorned Wraps"] = {
 	armour = { Evasion = 74, EnergyShield = 23, },
 	req = { level = 59, dex = 41, int = 41, },
 }
-itemBases["War Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1Endgame"] = {
+	name = "War Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1807,7 +1984,8 @@ itemBases["War Wraps"] = {
 	armour = { Evasion = 94, EnergyShield = 29, },
 	req = { level = 65, dex = 44, int = 44, },
 }
-itemBases["Elegant Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt2Endgame"] = {
+	name = "Elegant Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1817,7 +1995,8 @@ itemBases["Elegant Wraps"] = {
 	armour = { Evasion = 85, EnergyShield = 26, },
 	req = { level = 70, dex = 48, int = 48, },
 }
-itemBases["Vaal Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3Endgame"] = {
+	name = "Vaal Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1827,7 +2006,8 @@ itemBases["Vaal Wraps"] = {
 	armour = { Evasion = 90, EnergyShield = 27, },
 	req = { level = 75, dex = 52, int = 52, },
 }
-itemBases["Secured Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt4Endgame"] = {
+	name = "Secured Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1837,7 +2017,8 @@ itemBases["Secured Wraps"] = {
 	armour = { Evasion = 94, EnergyShield = 29, },
 	req = { level = 80, dex = 55, int = 55, },
 }
-itemBases["Runeforged Gauze Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1Verisium"] = {
+	name = "Runeforged Gauze Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1847,7 +2028,8 @@ itemBases["Runeforged Gauze Wraps"] = {
 	armour = { Evasion = 9, EnergyShield = 6, Ward = 11, },
 	req = { dex = 6, int = 6, },
 }
-itemBases["Runeforged Linen Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt2Verisium"] = {
+	name = "Runeforged Linen Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1857,7 +2039,8 @@ itemBases["Runeforged Linen Wraps"] = {
 	armour = { Evasion = 23, EnergyShield = 10, Ward = 17, },
 	req = { level = 16, dex = 13, int = 13, },
 }
-itemBases["Runeforged Spiral Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3Verisium"] = {
+	name = "Runeforged Spiral Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1867,7 +2050,8 @@ itemBases["Runeforged Spiral Wraps"] = {
 	armour = { Evasion = 43, EnergyShield = 15, Ward = 24, },
 	req = { level = 33, dex = 24, int = 24, },
 }
-itemBases["Runeforged Buckled Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt4Verisium"] = {
+	name = "Runeforged Buckled Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1877,7 +2061,8 @@ itemBases["Runeforged Buckled Wraps"] = {
 	armour = { Evasion = 58, EnergyShield = 19, Ward = 27, },
 	req = { level = 45, dex = 32, int = 32, },
 }
-itemBases["Runeforged Furtive Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt5Verisium"] = {
+	name = "Runeforged Furtive Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1887,7 +2072,8 @@ itemBases["Runeforged Furtive Wraps"] = {
 	armour = { Ward = 117, },
 	req = { level = 52, dex = 36, int = 36, },
 }
-itemBases["Runeforged Utility Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6Verisium"] = {
+	name = "Runeforged Utility Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1897,7 +2083,8 @@ itemBases["Runeforged Utility Wraps"] = {
 	armour = { Ward = 141, },
 	req = { level = 65, dex = 44, int = 44, },
 }
-itemBases["Runeforged Adorned Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3CruelVerisium"] = {
+	name = "Runeforged Adorned Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1907,7 +2094,8 @@ itemBases["Runeforged Adorned Wraps"] = {
 	armour = { Evasion = 65, EnergyShield = 20, Ward = 39, },
 	req = { level = 59, dex = 41, int = 41, },
 }
-itemBases["Runeforged War Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1EndgameVerisium"] = {
+	name = "Runeforged War Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1917,7 +2105,8 @@ itemBases["Runeforged War Wraps"] = {
 	armour = { Evasion = 76, EnergyShield = 23, Ward = 28, },
 	req = { level = 65, dex = 44, int = 44, },
 }
-itemBases["Runeforged Elegant Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt2EndgameVerisium"] = {
+	name = "Runeforged Elegant Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1927,7 +2116,8 @@ itemBases["Runeforged Elegant Wraps"] = {
 	armour = { Evasion = 60, EnergyShield = 18, Ward = 63, },
 	req = { level = 70, dex = 48, int = 48, },
 }
-itemBases["Runeforged Vaal Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3EndgameVerisium"] = {
+	name = "Runeforged Vaal Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1937,7 +2127,8 @@ itemBases["Runeforged Vaal Wraps"] = {
 	armour = { Evasion = 85, EnergyShield = 26, Ward = 28, },
 	req = { level = 75, dex = 52, int = 52, },
 }
-itemBases["Runeforged Secured Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt4EndgameVerisium"] = {
+	name = "Runeforged Secured Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1947,7 +2138,8 @@ itemBases["Runeforged Secured Wraps"] = {
 	armour = { Evasion = 34, EnergyShield = 10, Ward = 138, },
 	req = { level = 80, dex = 55, int = 55, },
 }
-itemBases["Runemastered Gauze Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Gauze Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1958,7 +2150,8 @@ itemBases["Runemastered Gauze Wraps"] = {
 	armour = { Ward = 90, },
 	req = { level = 38, dex = 27, int = 27, },
 }
-itemBases["Runemastered Linen Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt2VerisiumUnique1"] = {
+	name = "Runemastered Linen Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1969,7 +2162,8 @@ itemBases["Runemastered Linen Wraps"] = {
 	armour = { Evasion = 37, EnergyShield = 12, Ward = 23, },
 	req = { level = 38, dex = 27, int = 27, },
 }
-itemBases["Runemastered Spiral Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique1"] = {
+	name = "Runemastered Spiral Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1980,7 +2174,8 @@ itemBases["Runemastered Spiral Wraps"] = {
 	armour = { Evasion = 38, EnergyShield = 12, Ward = 67, },
 	req = { level = 55, dex = 38, int = 38, },
 }
-itemBases["Runemastered Furtive Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt5VerisiumUnique1"] = {
+	name = "Runemastered Furtive Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -1991,7 +2186,8 @@ itemBases["Runemastered Furtive Wraps"] = {
 	armour = { Evasion = 56, EnergyShield = 17, Ward = 24, },
 	req = { level = 55, dex = 38, int = 38, },
 }
-itemBases["Runemastered Utility Wraps"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6VerisiumUnique1"] = {
+	name = "Runemastered Utility Wraps",
 	type = "Gloves",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -2003,7 +2199,8 @@ itemBases["Runemastered Utility Wraps"] = {
 	req = { level = 65, dex = 44, int = 44, },
 }
 
-itemBases["Grand Manchettes"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDexInt1"] = {
+	name = "Grand Manchettes",
 	type = "Gloves",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -2013,7 +2210,8 @@ itemBases["Grand Manchettes"] = {
 	armour = { Armour = 60, Evasion = 54, EnergyShield = 17, },
 	req = { level = 65, str = 32, dex = 32, int = 32, },
 }
-itemBases["Runeforged Grand Manchettes"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDexInt1Verisium"] = {
+	name = "Runeforged Grand Manchettes",
 	type = "Gloves",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -2023,7 +2221,8 @@ itemBases["Runeforged Grand Manchettes"] = {
 	armour = { Armour = 15, Evasion = 14, EnergyShield = 4, Ward = 123, },
 	req = { level = 65, str = 32, dex = 32, int = 32, },
 }
-itemBases["Runemastered Grand Manchettes"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Grand Manchettes",
 	type = "Gloves",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -2036,7 +2235,8 @@ itemBases["Runemastered Grand Manchettes"] = {
 }
 
 
-itemBases["Fists of Stone"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancy"] = {
+	name = "Fists of Stone",
 	type = "Gloves",
 	quality = 20,
 	hidden = true,
@@ -2047,7 +2247,8 @@ itemBases["Fists of Stone"] = {
 	armour = { },
 	req = { },
 }
-itemBases["Runeforged Fists of Stone"] = {
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancyVerisium"] = {
+	name = "Runeforged Fists of Stone",
 	type = "Gloves",
 	quality = 20,
 	hidden = true,

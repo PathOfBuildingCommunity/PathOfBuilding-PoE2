@@ -1242,7 +1242,7 @@ function SkillsTabClass:FindSkillGem(nameSpec)
 	for i, pattern in ipairs(patternList) do
 		local foundGemData
 		for gemId, gemData in pairs(self.build.data.gems) do
-			if (" "..gemData.name):match(pattern) then
+			if not gemData.uniqueTriggered and (" "..gemData.name):match(pattern) then
 				if foundGemData then
 					return "Ambiguous gem name '" .. nameSpec .. "': matches '" .. foundGemData.name .. "', '" .. gemData.name .. "'"
 				end
@@ -1560,6 +1560,10 @@ function SkillsTabClass:SetDisplayGroup(socketGroup)
 			self.gemSlots[index].count:SetText(gemInstance.count or 1)
 			self.gemSlots[index].corruptLevel.selIndex = self:GetCorruptIndex(gemInstance)
 		end
+	else
+		-- UpdateGemSlots returns early without a group, so refresh the counts here
+		-- to drop the ones left over from the previously open build
+		self:UpdateGlobalGemCountAssignments()
 	end
 end
 
@@ -1597,7 +1601,7 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 		tooltip:AddLine(16, "^7Active Skill #"..index..":")
 		for _, skillEffect in ipairs(activeSkill.effectList) do
 			tooltip:AddLine(20, string.format("%s%s ^7%d%s/%d%s%s",
-				data.skillColorMap[skillEffect.grantedEffect.color or skillEffect.gemData and skillEffect.gemData.grantedEffect.color],
+				data.skillColorMap[skillEffect.grantedEffect.color or skillEffect.gemData and skillEffect.gemData.grantedEffect.color] or colorCodes.NORMAL,
 				skillEffect.srcInstance.nameSpec or skillEffect.grantedEffect.name,
 				skillEffect.srcInstance and skillEffect.srcInstance.level or skillEffect.level,
 				(skillEffect.srcInstance and skillEffect.level > skillEffect.srcInstance.level) and colorCodes.MAGIC.."+"..(skillEffect.level - skillEffect.srcInstance.level).."^7" or "",

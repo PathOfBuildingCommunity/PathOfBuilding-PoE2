@@ -916,6 +916,54 @@ describe("TetsItemMods", function()
 		assert.True(baseBleedPlusAvatar > 0) -- fire can bleed, deal no physical = can bleed
 	end)
 
+	for _, case in ipairs({ { level = 8, limit = 1 }, { level = 14, limit = 2 } }) do
+		it("uses the level " .. case.level .. " Spell Totem limit for its supported spell", function()
+			build.skillsTab:PasteSocketGroup("Spell Totem " .. case.level .. "/0 1\nGrim Pillars 20/0 1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+			group.mainActiveSkill = 2
+			group.mainActiveSkillCalcs = 2
+			runCallback("OnFrame")
+			assert.are.equals(case.limit, build.calcsTab.mainOutput.ActiveTotemLimit)
+
+			local node = build.spec.nodes[45202]
+			build.spec:AllocNode(node)
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.is_true(node.alloc)
+			assert.are.equals(case.limit * 2, build.calcsTab.mainOutput.ActiveTotemLimit)
+			build.configTab.input.customMods = "+1 to maximum number of Summoned Totems"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			assert.are.equals((case.limit + 1) * 2, build.calcsTab.mainOutput.ActiveTotemLimit)
+		end)
+	end
+
+	it("doubles the allocated Ancestral Bond totem limit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nPlated Mace")
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nRattling Sceptre")
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+		build.skillsTab:PasteSocketGroup("Shockwave Totem 20/0 2")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.ActiveTotemLimit)
+
+		local node = build.spec.nodes[45202]
+		build.spec:AllocNode(node)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(node.alloc)
+		assert.are.equals(2, build.calcsTab.mainOutput.ActiveTotemLimit)
+		assert.are.equals(150, build.calcsTab.mainOutput.SpiritReserved)
+
+		build.configTab.input.customMods = "+1 to maximum number of Summoned Totems"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(4, build.calcsTab.mainOutput.ActiveTotemLimit)
+	end)
+
 	it("ancestral bond", function()
 		build.itemsTab:CreateDisplayItemFromRaw([[
 		Rarity: UNIQUE
@@ -1026,11 +1074,11 @@ describe("TetsItemMods", function()
 			build.configTab.input.multiplierWitheredStackCount = 10
 
 			local env = setMods(wither)
-			assert.are.equals(0, env.enemyDB:Sum("INC", nil, "ChaosDamageTaken"))
+			assert.are.equals(0, env.enemyDB:Sum("INC", nil, "DamageTakenOverTime"))
 
 			env = setMods(implicit .. wither)
 			assert.is_true(env.player.mainSkill.skillModList:Flag(nil, "Condition:CanWither") == true)
-			assert.are.equals(50, env.enemyDB:Sum("INC", nil, "ChaosDamageTaken"))
+			assert.are.equals(50, env.enemyDB:Sum("INC", nil, "DamageTakenOverTime"))
 		end)
 
 		it("prevents the wasted enemy from inflicting elemental ailments", function()

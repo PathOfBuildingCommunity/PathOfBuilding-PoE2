@@ -60,7 +60,7 @@ statMap = {
 #flags spell area projectile
 #mods
 #set BallLightningIgnitedGround
-#flags spell area projectile duration
+#flags spell area projectile duration fakeHit
 #mods
 #skillEnd
 
@@ -372,6 +372,25 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
+#skill CorpsewadeCorpseCloudPlayer
+#set CorpsewadeCorpseCloudPlayer
+#flags area duration
+#baseMod mod("PoisonChance", "BASE", 100)
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Chaos")
+statMap = {
+	["corpse_explosion_monster_life_permillage_chaos"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 1000,
+	},
+},
+#mods
+#set CorpsewadeCorpseCloudExplosionPlayer
+#flags spell area
+#mods
+#skillEnd
+
 #skill DespairPlayer
 #set DespairPlayer
 #flags spell curse area duration
@@ -440,6 +459,19 @@ statMap = {
 
 #skill EmberFusilladePlayer
 #set EmberFusilladePlayer
+#flags spell duration projectile
+#mods
+#set EmberFusilladeExplosionPlayer
+#flags spell area projectile
+#mods
+#set EmberFusilladeBeamPlayer
+#flags spell projectile
+#mods
+#skillEnd
+
+#from item
+#skill UniqueDuskVigilTriggeredBlazingClusterPlayer
+#set UniqueDuskVigilTriggeredBlazingClusterPlayer
 #flags spell duration projectile
 #mods
 #set EmberFusilladeExplosionPlayer
@@ -591,7 +623,7 @@ statMap = {
 
 #skill FlameWallPlayer
 #set FlameWallPlayer
-#flags spell area
+#flags spell area fakeHit
 #mods
 #set FlameWallProjectileBuffPlayer
 #flags
@@ -960,7 +992,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
 end,
 #set IncineratePlayer
-#flags spell area duration channelRelease
+#flags spell area duration channelRelease fakeHit
 statMap = {
 	["incinerate_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
@@ -975,7 +1007,7 @@ statMap = {
 },
 #mods
 #set IncinerateGroundPlayer
-#flags spell area duration
+#flags spell area duration fakeHit
 #mods
 #skillEnd
 
@@ -1346,7 +1378,7 @@ statMap = {
 },
 #mods
 #set SolarOrbAuraPlayer
-#flags spell area
+#flags spell area fakeHit
 #mods
 #skillEnd
 
@@ -1378,6 +1410,16 @@ statMap = {
 #flags spell projectile duration
 #mods
 #set SparkColdInfusedPlayer
+#flags spell projectile duration
+#mods
+#skillEnd
+
+#from item
+#skill UniqueEarthboundTriggeredSparkPlayer
+#set UniqueEarthboundTriggeredSparkPlayer
+#flags spell projectile duration
+#mods
+#set UniqueEarthboundTriggeredSparkColdInfusedPlayer
 #flags spell projectile duration
 #mods
 #skillEnd
@@ -1535,7 +1577,7 @@ statMap = {
 #flags spell area duration
 #mods
 #set VolatileDeadIgniteAuraPlayer
-#flags spell area duration
+#flags spell area duration fakeHit
 #mods
 #skillEnd
 

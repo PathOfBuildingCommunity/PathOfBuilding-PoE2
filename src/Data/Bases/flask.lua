@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Thawing Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm1"] = {
+	name = "Thawing Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -11,7 +12,8 @@ itemBases["Thawing Charm"] = {
 	charm = { duration = 3, chargesUsed = 40, chargesMax = 40, buff = { "Immune to Freeze" }, },
 	req = { level = 12, },
 }
-itemBases["Staunching Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm2"] = {
+	name = "Staunching Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -20,7 +22,8 @@ itemBases["Staunching Charm"] = {
 	charm = { duration = 3, chargesUsed = 30, chargesMax = 40, buff = { "You are Immune to Bleeding" }, },
 	req = { level = 18, },
 }
-itemBases["Antidote Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm3"] = {
+	name = "Antidote Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -29,7 +32,8 @@ itemBases["Antidote Charm"] = {
 	charm = { duration = 3, chargesUsed = 20, chargesMax = 40, buff = { "Immune to Poison" }, },
 	req = { level = 24, },
 }
-itemBases["Dousing Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm4"] = {
+	name = "Dousing Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -38,7 +42,8 @@ itemBases["Dousing Charm"] = {
 	charm = { duration = 3, chargesUsed = 30, chargesMax = 40, buff = { "Immune to Ignite" }, },
 	req = { level = 32, },
 }
-itemBases["Grounding Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm5"] = {
+	name = "Grounding Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -47,7 +52,8 @@ itemBases["Grounding Charm"] = {
 	charm = { duration = 3, chargesUsed = 30, chargesMax = 40, buff = { "Immune to Shock" }, },
 	req = { level = 32, },
 }
-itemBases["Stone Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm6"] = {
+	name = "Stone Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -56,7 +62,8 @@ itemBases["Stone Charm"] = {
 	charm = { duration = 3, chargesUsed = 20, chargesMax = 40, buff = { "Cannot be Stunned" }, },
 	req = { level = 8, },
 }
-itemBases["Silver Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm7"] = {
+	name = "Silver Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -65,7 +72,8 @@ itemBases["Silver Charm"] = {
 	charm = { duration = 3, chargesUsed = 20, chargesMax = 40, buff = { "Your speed is unaffected by Slows" }, },
 	req = { level = 10, },
 }
-itemBases["Ruby Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm8"] = {
+	name = "Ruby Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -74,7 +82,8 @@ itemBases["Ruby Charm"] = {
 	charm = { duration = 4, chargesUsed = 20, chargesMax = 40, buff = { "+25% to Fire Resistance" }, },
 	req = { level = 5, },
 }
-itemBases["Sapphire Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm9"] = {
+	name = "Sapphire Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -83,7 +92,8 @@ itemBases["Sapphire Charm"] = {
 	charm = { duration = 4, chargesUsed = 20, chargesMax = 40, buff = { "+25% to Cold Resistance" }, },
 	req = { level = 5, },
 }
-itemBases["Topaz Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm10"] = {
+	name = "Topaz Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -92,7 +102,8 @@ itemBases["Topaz Charm"] = {
 	charm = { duration = 4, chargesUsed = 20, chargesMax = 40, buff = { "+25% to Lightning Resistance" }, },
 	req = { level = 5, },
 }
-itemBases["Amethyst Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm11"] = {
+	name = "Amethyst Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -101,7 +112,8 @@ itemBases["Amethyst Charm"] = {
 	charm = { duration = 4, chargesUsed = 30, chargesMax = 40, buff = { "+18% to Chaos Resistance" }, },
 	req = { level = 40, },
 }
-itemBases["Golden Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm12"] = {
+	name = "Golden Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -110,7 +122,8 @@ itemBases["Golden Charm"] = {
 	charm = { duration = 1, chargesUsed = 80, chargesMax = 80, buff = { "15% increased Rarity of Items found" }, },
 	req = { level = 50, },
 }
-itemBases["Cleansing Charm"] = {
+itemBases["Metadata/Items/Flasks/FourCharm13"] = {
+	name = "Cleansing Charm",
 	type = "Charm",
 	quality = 20,
 	tags = { default = true, flask = true, utility_flask = true, },
@@ -120,7 +133,8 @@ itemBases["Cleansing Charm"] = {
 	req = { level = 40, },
 }
 
-itemBases["Lesser Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife1"] = {
+	name = "Lesser Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -129,7 +143,8 @@ itemBases["Lesser Life Flask"] = {
 	flask = { life = 50, duration = 3, chargesUsed = 10, chargesMax = 60, },
 	req = { },
 }
-itemBases["Medium Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife2"] = {
+	name = "Medium Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -138,7 +153,8 @@ itemBases["Medium Life Flask"] = {
 	flask = { life = 90, duration = 5, chargesUsed = 10, chargesMax = 65, },
 	req = { level = 4, },
 }
-itemBases["Greater Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife3"] = {
+	name = "Greater Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -147,7 +163,8 @@ itemBases["Greater Life Flask"] = {
 	flask = { life = 150, duration = 4, chargesUsed = 10, chargesMax = 70, },
 	req = { level = 10, },
 }
-itemBases["Grand Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife4"] = {
+	name = "Grand Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -156,7 +173,8 @@ itemBases["Grand Life Flask"] = {
 	flask = { life = 260, duration = 5, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 16, },
 }
-itemBases["Giant Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife5"] = {
+	name = "Giant Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -165,7 +183,8 @@ itemBases["Giant Life Flask"] = {
 	flask = { life = 340, duration = 4, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 23, },
 }
-itemBases["Colossal Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife6"] = {
+	name = "Colossal Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -174,7 +193,8 @@ itemBases["Colossal Life Flask"] = {
 	flask = { life = 450, duration = 4, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 30, },
 }
-itemBases["Gargantuan Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife7"] = {
+	name = "Gargantuan Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -183,7 +203,8 @@ itemBases["Gargantuan Life Flask"] = {
 	flask = { life = 710, duration = 5, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 40, },
 }
-itemBases["Transcendent Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife8"] = {
+	name = "Transcendent Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -192,7 +213,8 @@ itemBases["Transcendent Life Flask"] = {
 	flask = { life = 840, duration = 4, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 50, },
 }
-itemBases["Ultimate Life Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskLife9"] = {
+	name = "Ultimate Life Flask",
 	type = "Flask",
 	subType = "Life",
 	quality = 20,
@@ -202,7 +224,8 @@ itemBases["Ultimate Life Flask"] = {
 	req = { level = 60, },
 }
 
-itemBases["Lesser Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana1"] = {
+	name = "Lesser Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -211,7 +234,8 @@ itemBases["Lesser Mana Flask"] = {
 	flask = { mana = 50, duration = 2, chargesUsed = 10, chargesMax = 60, },
 	req = { },
 }
-itemBases["Medium Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana2"] = {
+	name = "Medium Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -220,7 +244,8 @@ itemBases["Medium Mana Flask"] = {
 	flask = { mana = 70, duration = 3, chargesUsed = 10, chargesMax = 65, },
 	req = { level = 4, },
 }
-itemBases["Greater Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana3"] = {
+	name = "Greater Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -229,7 +254,8 @@ itemBases["Greater Mana Flask"] = {
 	flask = { mana = 90, duration = 2.5, chargesUsed = 10, chargesMax = 70, },
 	req = { level = 10, },
 }
-itemBases["Grand Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana4"] = {
+	name = "Grand Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -238,7 +264,8 @@ itemBases["Grand Mana Flask"] = {
 	flask = { mana = 110, duration = 2.5, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 16, },
 }
-itemBases["Giant Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana5"] = {
+	name = "Giant Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -247,7 +274,8 @@ itemBases["Giant Mana Flask"] = {
 	flask = { mana = 165, duration = 3.5, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 23, },
 }
-itemBases["Colossal Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana6"] = {
+	name = "Colossal Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -256,7 +284,8 @@ itemBases["Colossal Mana Flask"] = {
 	flask = { mana = 165, duration = 2.5, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 30, },
 }
-itemBases["Gargantuan Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana7"] = {
+	name = "Gargantuan Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -265,7 +294,8 @@ itemBases["Gargantuan Mana Flask"] = {
 	flask = { mana = 185, duration = 2, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 40, },
 }
-itemBases["Transcendent Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana8"] = {
+	name = "Transcendent Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,
@@ -274,7 +304,8 @@ itemBases["Transcendent Mana Flask"] = {
 	flask = { mana = 285, duration = 3.5, chargesUsed = 10, chargesMax = 75, },
 	req = { level = 50, },
 }
-itemBases["Ultimate Mana Flask"] = {
+itemBases["Metadata/Items/Flasks/FourFlaskMana9"] = {
+	name = "Ultimate Mana Flask",
 	type = "Flask",
 	subType = "Mana",
 	quality = 20,

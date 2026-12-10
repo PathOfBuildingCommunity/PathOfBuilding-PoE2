@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Ashen Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff1"] = {
+	name = "Ashen Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -11,7 +12,8 @@ itemBases["Ashen Staff"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Gelid Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff2"] = {
+	name = "Gelid Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -20,7 +22,8 @@ itemBases["Gelid Staff"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Voltaic Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff3"] = {
+	name = "Voltaic Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -29,7 +32,8 @@ itemBases["Voltaic Staff"] = {
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Spriggan Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4"] = {
+	name = "Spriggan Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -38,7 +42,8 @@ itemBases["Spriggan Staff"] = {
 	implicitModTypes = { },
 	req = { level = 11, int = 23, },
 }
-itemBases["Pyrophyte Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff5"] = {
+	name = "Pyrophyte Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -47,7 +52,8 @@ itemBases["Pyrophyte Staff"] = {
 	implicitModTypes = { },
 	req = { level = 16, int = 31, },
 }
-itemBases["Chiming Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff6"] = {
+	name = "Chiming Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -56,7 +62,8 @@ itemBases["Chiming Staff"] = {
 	implicitModTypes = { },
 	req = { level = 25, int = 46, },
 }
-itemBases["Rending Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff7"] = {
+	name = "Rending Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -65,7 +72,8 @@ itemBases["Rending Staff"] = {
 	implicitModTypes = { },
 	req = { level = 33, int = 60, },
 }
-itemBases["Reaping Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff8"] = {
+	name = "Reaping Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -74,7 +82,8 @@ itemBases["Reaping Staff"] = {
 	implicitModTypes = { },
 	req = { level = 38, int = 68, },
 }
-itemBases["Icicle Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff9"] = {
+	name = "Icicle Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -83,7 +92,8 @@ itemBases["Icicle Staff"] = {
 	implicitModTypes = { },
 	req = { level = 45, int = 80, },
 }
-itemBases["Roaring Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff10"] = {
+	name = "Roaring Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -92,7 +102,8 @@ itemBases["Roaring Staff"] = {
 	implicitModTypes = { },
 	req = { level = 49, int = 87, },
 }
-itemBases["Paralysing Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff11"] = {
+	name = "Paralysing Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -101,7 +112,8 @@ itemBases["Paralysing Staff"] = {
 	implicitModTypes = { },
 	req = { level = 52, int = 92, },
 }
-itemBases["Sanctified Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff12"] = {
+	name = "Sanctified Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -110,7 +122,8 @@ itemBases["Sanctified Staff"] = {
 	implicitModTypes = { },
 	req = { level = 56, int = 99, },
 }
-itemBases["Dark Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff13"] = {
+	name = "Dark Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -119,7 +132,8 @@ itemBases["Dark Staff"] = {
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
 }
-itemBases["Ravenous Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff14"] = {
+	name = "Ravenous Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
@@ -128,7 +142,8 @@ itemBases["Ravenous Staff"] = {
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
 }
-itemBases["Permafrost Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique1"] = {
+	name = "Permafrost Staff",
 	type = "Staff",
 	quality = 20,
 	hidden = true,
@@ -138,7 +153,8 @@ itemBases["Permafrost Staff"] = {
 	implicitModTypes = { },
 	req = { level = 75, int = 114, },
 }
-itemBases["Reflecting Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique3"] = {
+	name = "Reflecting Staff",
 	type = "Staff",
 	quality = 20,
 	hidden = true,
@@ -148,7 +164,8 @@ itemBases["Reflecting Staff"] = {
 	implicitModTypes = { },
 	req = { level = 70, int = 114, },
 }
-itemBases["Perching Staff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique4"] = {
+	name = "Perching Staff",
 	type = "Staff",
 	quality = 20,
 	hidden = true,
@@ -159,7 +176,8 @@ itemBases["Perching Staff"] = {
 	req = { level = 65, int = 114, },
 }
 
-itemBases["Wrapped Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff1"] = {
+	name = "Wrapped Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -169,7 +187,8 @@ itemBases["Wrapped Quarterstaff"] = {
 	weapon = { PhysicalMin = 7, PhysicalMax = 12, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { },
 }
-itemBases["Long Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2"] = {
+	name = "Long Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -180,7 +199,8 @@ itemBases["Long Quarterstaff"] = {
 	weapon = { PhysicalMin = 9, PhysicalMax = 18, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { dex = 9, },
 }
-itemBases["Gothic Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3"] = {
+	name = "Gothic Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -190,7 +210,8 @@ itemBases["Gothic Quarterstaff"] = {
 	weapon = { PhysicalMin = 16, PhysicalMax = 26, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 11, dex = 18, int = 9, },
 }
-itemBases["Crackling Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4"] = {
+	name = "Crackling Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -200,7 +221,8 @@ itemBases["Crackling Quarterstaff"] = {
 	weapon = { PhysicalMin = 5, PhysicalMax = 22, LightningMin = 1, LightningMax = 35, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 16, dex = 25, int = 12, },
 }
-itemBases["Crescent Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5"] = {
+	name = "Crescent Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -210,7 +232,8 @@ itemBases["Crescent Quarterstaff"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 39, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 20, dex = 30, int = 14, },
 }
-itemBases["Steelpoint Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff6"] = {
+	name = "Steelpoint Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -220,7 +243,8 @@ itemBases["Steelpoint Quarterstaff"] = {
 	weapon = { PhysicalMin = 28, PhysicalMax = 51, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 28, dex = 41, int = 18, },
 }
-itemBases["Slicing Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7"] = {
+	name = "Slicing Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -230,7 +254,8 @@ itemBases["Slicing Quarterstaff"] = {
 	weapon = { PhysicalMin = 29, PhysicalMax = 60, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 33, dex = 47, int = 20, },
 }
-itemBases["Barrier Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8"] = {
+	name = "Barrier Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -241,7 +266,8 @@ itemBases["Barrier Quarterstaff"] = {
 	weapon = { PhysicalMin = 35, PhysicalMax = 58, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 37, dex = 52, int = 22, },
 }
-itemBases["Hefty Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff9"] = {
+	name = "Hefty Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -252,7 +278,8 @@ itemBases["Hefty Quarterstaff"] = {
 	weapon = { PhysicalMin = 39, PhysicalMax = 81, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 45, dex = 63, int = 26, },
 }
-itemBases["Smooth Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff10"] = {
+	name = "Smooth Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -262,7 +289,8 @@ itemBases["Smooth Quarterstaff"] = {
 	weapon = { PhysicalMin = 59, PhysicalMax = 79, CritChanceBase = 0, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 49, dex = 68, int = 28, },
 }
-itemBases["Anima Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff11"] = {
+	name = "Anima Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -272,7 +300,8 @@ itemBases["Anima Quarterstaff"] = {
 	weapon = { PhysicalMin = 47, PhysicalMax = 79, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 52, dex = 72, int = 29, },
 }
-itemBases["Graceful Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff12"] = {
+	name = "Graceful Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -282,7 +311,8 @@ itemBases["Graceful Quarterstaff"] = {
 	weapon = { PhysicalMin = 47, PhysicalMax = 87, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 56, dex = 77, int = 31, },
 }
-itemBases["Wyrm Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff13"] = {
+	name = "Wyrm Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -292,7 +322,8 @@ itemBases["Wyrm Quarterstaff"] = {
 	weapon = { PhysicalMin = 57, PhysicalMax = 94, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 65, dex = 89, int = 36, },
 }
-itemBases["Reaching Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2Cruel"] = {
+	name = "Reaching Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -303,7 +334,8 @@ itemBases["Reaching Quarterstaff"] = {
 	weapon = { PhysicalMin = 35, PhysicalMax = 72, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 45, dex = 63, int = 26, },
 }
-itemBases["Barbarous Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3Cruel"] = {
+	name = "Barbarous Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -313,7 +345,8 @@ itemBases["Barbarous Quarterstaff"] = {
 	weapon = { PhysicalMin = 42, PhysicalMax = 71, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 48, dex = 67, int = 27, },
 }
-itemBases["Arcing Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4Cruel"] = {
+	name = "Arcing Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -323,7 +356,8 @@ itemBases["Arcing Quarterstaff"] = {
 	weapon = { PhysicalMin = 14, PhysicalMax = 55, LightningMin = 1, LightningMax = 75, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 51, dex = 71, int = 29, },
 }
-itemBases["Waxing Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5Cruel"] = {
+	name = "Waxing Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -333,7 +367,8 @@ itemBases["Waxing Quarterstaff"] = {
 	weapon = { PhysicalMin = 39, PhysicalMax = 82, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 54, dex = 75, int = 30, },
 }
-itemBases["Bladed Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7Cruel"] = {
+	name = "Bladed Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -343,7 +378,8 @@ itemBases["Bladed Quarterstaff"] = {
 	weapon = { PhysicalMin = 45, PhysicalMax = 94, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 59, dex = 81, int = 33, },
 }
-itemBases["Guardian Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8Cruel"] = {
+	name = "Guardian Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -354,7 +390,91 @@ itemBases["Guardian Quarterstaff"] = {
 	weapon = { PhysicalMin = 52, PhysicalMax = 86, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 62, dex = 85, int = 34, },
 }
-itemBases["Sinister Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium1"] = {
+	name = "Runeforged Wrapped Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	socketLimit = 4,
+	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "50% increased Magnitude of Bleeding you inflict",
+	implicitModTypes = { { "bleed", "physical_damage", "damage", "physical", "attack", "ailment" }, },
+	weapon = { PhysicalMin = 93, PhysicalMax = 155, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	req = { level = 38, dex = 54, int = 23, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium2a"] = {
+	name = "Runeforged Long Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	socketLimit = 4,
+	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "16% increased Melee Strike Range with this weapon",
+	implicitModTypes = { { "attack" }, },
+	weapon = { PhysicalMin = 21, PhysicalMax = 43, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	req = { level = 38, dex = 54, int = 23, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium2b"] = {
+	name = "Runemastered Long Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "16% increased Melee Strike Range with this weapon",
+	implicitModTypes = { { "attack" }, },
+	weapon = { ColdMin = 43, ColdMax = 89, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	req = { level = 55, dex = 76, int = 31, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium3a"] = {
+	name = "Runeforged Gothic Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	socketLimit = 4,
+	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicitModTypes = { },
+	weapon = { FireMin = 80, FireMax = 134, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	req = { level = 38, dex = 54, int = 23, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium3b"] = {
+	name = "Runemastered Gothic Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "Ignites you inflict deal Damage (30-40)% faster",
+	implicitModTypes = { { "elemental_damage", "damage", "elemental", "fire", "ailment" }, },
+	weapon = { FireMin = 118, FireMax = 196, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	req = { level = 55, dex = 76, int = 31, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium5"] = {
+	name = "Runeforged Crescent Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	socketLimit = 4,
+	tags = { default = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicitModTypes = { },
+	weapon = { ColdMin = 39, ColdMax = 81, LightningMin = 39, LightningMax = 81, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
+	req = { level = 40, dex = 56, int = 23, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium6"] = {
+	name = "Runeforged Steelpoint Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	socketLimit = 4,
+	tags = { default = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicitModTypes = { },
+	weapon = { PhysicalMin = 90, PhysicalMax = 167, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	req = { level = 40, dex = 56, int = 23, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3Endgame"] = {
+	name = "Sinister Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -364,7 +484,8 @@ itemBases["Sinister Quarterstaff"] = {
 	weapon = { PhysicalMin = 55, PhysicalMax = 91, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 67, dex = 104, int = 41, },
 }
-itemBases["Lunar Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5Endgame"] = {
+	name = "Lunar Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -374,7 +495,8 @@ itemBases["Lunar Quarterstaff"] = {
 	weapon = { PhysicalMin = 50, PhysicalMax = 103, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 72, dex = 115, int = 46, },
 }
-itemBases["Striking Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2Endgame"] = {
+	name = "Striking Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -385,7 +507,8 @@ itemBases["Striking Quarterstaff"] = {
 	weapon = { PhysicalMin = 53, PhysicalMax = 111, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 77, dex = 127, int = 50, },
 }
-itemBases["Bolting Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4Endgame"] = {
+	name = "Bolting Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -395,7 +518,8 @@ itemBases["Bolting Quarterstaff"] = {
 	weapon = { PhysicalMin = 24, PhysicalMax = 97, LightningMin = 1, LightningMax = 100, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 78, dex = 127, int = 50, },
 }
-itemBases["Aegis Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8Endgame"] = {
+	name = "Aegis Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -406,7 +530,8 @@ itemBases["Aegis Quarterstaff"] = {
 	weapon = { PhysicalMin = 58, PhysicalMax = 97, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 79, dex = 127, int = 50, },
 }
-itemBases["Razor Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7Endgame"] = {
+	name = "Razor Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -416,7 +541,8 @@ itemBases["Razor Quarterstaff"] = {
 	weapon = { PhysicalMin = 65, PhysicalMax = 108, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 77, dex = 127, int = 50, },
 }
-itemBases["Skullcrusher Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff9Endgame"] = {
+	name = "Skullcrusher Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -427,7 +553,8 @@ itemBases["Skullcrusher Quarterstaff"] = {
 	weapon = { PhysicalMin = 59, PhysicalMax = 122, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 75, dex = 127, int = 50, },
 }
-itemBases["Dreaming Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff10Endgame"] = {
+	name = "Dreaming Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -437,7 +564,8 @@ itemBases["Dreaming Quarterstaff"] = {
 	weapon = { PhysicalMin = 99, PhysicalMax = 133, CritChanceBase = 0, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 78, dex = 127, int = 50, },
 }
-itemBases["Warding Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1"] = {
+	name = "Warding Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -449,7 +577,8 @@ itemBases["Warding Quarterstaff"] = {
 	weapon = { PhysicalMin = 51, PhysicalMax = 85, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
-itemBases["Runemastered Warding Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1VerisiumUnique1"] = {
+	name = "Runemastered Warding Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -461,7 +590,8 @@ itemBases["Runemastered Warding Quarterstaff"] = {
 	weapon = { PhysicalMin = 51, PhysicalMax = 85, CritChanceBase = 10, AttackRateBase = 1.6, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
-itemBases["Runemastered Warding Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1VerisiumUnique2"] = {
+	name = "Runemastered Warding Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
@@ -473,7 +603,8 @@ itemBases["Runemastered Warding Quarterstaff"] = {
 	weapon = { PhysicalMin = 51, PhysicalMax = 85, CritChanceBase = 15, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
-itemBases["Runemastered Warding Quarterstaff"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1VerisiumUnique3"] = {
+	name = "Runemastered Warding Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,

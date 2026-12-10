@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Ethereal Blade"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/EtherealBlade1"] = {
+	name = "Ethereal Blade",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -11,7 +12,8 @@ itemBases["Ethereal Blade"] = {
 	weapon = { PhysicalMin = 5, PhysicalMax = 10, CritChanceBase = 6, AttackRateBase = 1.5, Range = 10, },
 	req = { },
 }
-itemBases["Glass Shank"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger1"] = {
+	name = "Glass Shank",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -20,7 +22,8 @@ itemBases["Glass Shank"] = {
 	weapon = { PhysicalMin = 3, PhysicalMax = 10, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { },
 }
-itemBases["Crone Knife"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger2"] = {
+	name = "Crone Knife",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -30,7 +33,8 @@ itemBases["Crone Knife"] = {
 	weapon = { PhysicalMin = 4, PhysicalMax = 15, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 6, dex = 9, int = 9, },
 }
-itemBases["Simple Dagger"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger3"] = {
+	name = "Simple Dagger",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -39,7 +43,8 @@ itemBases["Simple Dagger"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 19, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 12, dex = 15, int = 15, },
 }
-itemBases["Skinning Knife"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger4"] = {
+	name = "Skinning Knife",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -48,7 +53,8 @@ itemBases["Skinning Knife"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 22, CritChanceBase = 13.5, AttackRateBase = 1.65, Range = 10, },
 	req = { level = 16, dex = 19, int = 19, },
 }
-itemBases["Moon Dagger"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger5"] = {
+	name = "Moon Dagger",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -57,7 +63,8 @@ itemBases["Moon Dagger"] = {
 	weapon = { ColdMin = 11, ColdMax = 26, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 20, dex = 22, int = 22, },
 }
-itemBases["Engraved Knife"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger6"] = {
+	name = "Engraved Knife",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -66,7 +73,8 @@ itemBases["Engraved Knife"] = {
 	weapon = { PhysicalMin = 11, PhysicalMax = 34, CritChanceBase = 13.5, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 27, dex = 29, int = 29, },
 }
-itemBases["Obsidian Dagger"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger7"] = {
+	name = "Obsidian Dagger",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -75,7 +83,8 @@ itemBases["Obsidian Dagger"] = {
 	weapon = { PhysicalMin = 13, PhysicalMax = 39, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 33, dex = 34, int = 34, },
 }
-itemBases["Bloodletting Dagger"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger8"] = {
+	name = "Bloodletting Dagger",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -85,7 +94,8 @@ itemBases["Bloodletting Dagger"] = {
 	weapon = { PhysicalMin = 18, PhysicalMax = 42, CritChanceBase = 15, AttackRateBase = 1.5, Range = 10, },
 	req = { level = 39, dex = 39, int = 39, },
 }
-itemBases["Mail Breaker"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger9"] = {
+	name = "Mail Breaker",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -95,7 +105,8 @@ itemBases["Mail Breaker"] = {
 	weapon = { PhysicalMin = 19, PhysicalMax = 44, CritChanceBase = 15, AttackRateBase = 1.5, Range = 10, },
 	req = { level = 45, dex = 45, int = 45, },
 }
-itemBases["Kris Knife"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger10"] = {
+	name = "Kris Knife",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -104,7 +115,8 @@ itemBases["Kris Knife"] = {
 	weapon = { PhysicalMin = 16, PhysicalMax = 48, CritChanceBase = 15, AttackRateBase = 1.65, Range = 10, },
 	req = { level = 49, dex = 49, int = 49, },
 }
-itemBases["Parrying Dagger"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger11"] = {
+	name = "Parrying Dagger",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -113,7 +125,8 @@ itemBases["Parrying Dagger"] = {
 	weapon = { PhysicalMin = 16, PhysicalMax = 55, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 52, dex = 51, int = 51, },
 }
-itemBases["Arcane Dirk"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger12"] = {
+	name = "Arcane Dirk",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,
@@ -122,7 +135,8 @@ itemBases["Arcane Dirk"] = {
 	weapon = { PhysicalMin = 22, PhysicalMax = 52, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
 	req = { level = 56, dex = 55, int = 55, },
 }
-itemBases["Cinquedea"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger13"] = {
+	name = "Cinquedea",
 	type = "Dagger",
 	quality = 20,
 	socketLimit = 3,

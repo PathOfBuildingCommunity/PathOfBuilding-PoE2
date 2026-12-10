@@ -3,6 +3,21 @@ describe("ImportTab", function()
 		newBuild()
 	end)
 
+	it("downloads a pob.codes build link with a query and fragment", function()
+		local controls = build.importTab.controls
+		controls.importCodeIn:SetText("https://pob.codes/b/Build-ID_01?compareShare=example#skills", true)
+		assert.is_not_nil(build.importTab.importCodeSite)
+
+		local downloadedURL
+		local originalDownloadPage = launch.DownloadPage
+		launch.DownloadPage = function(_, url)
+			downloadedURL = url
+		end
+		controls.importCodeGo.onClick()
+		launch.DownloadPage = originalDownloadPage
+		assert.are.equal("https://api.pob.codes/Build-ID_01/raw", downloadedURL)
+	end)
+
 	it("builds character lists for private Ruthless league names without a Ruthless tree", function()
 		local importTab = build.importTab
 		importTab.lastCharList = {
@@ -95,7 +110,7 @@ describe("ImportTab", function()
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
 	end)
 
-	it("imports the Runic Ward item property", function()
+	it("imports the Runic Ward item property and same-named bases", function()
 		build.importTab:ImportItem({
 			id = "runic-ward-test",
 			frameType = 0,
@@ -108,6 +123,18 @@ describe("ImportTab", function()
 
 		local item = build.itemsTab.items[build.itemsTab.slots["Helmet"].selItemId]
 		assert.is_truthy(item.raw:match("Runic Ward: 180"))
+
+		build.importTab:ImportItem({
+			id = "two-stone-ring-test",
+			frameType = 2,
+			name = "Doom Loop",
+			typeLine = "Two-Stone Ring",
+			inventoryId = "Ring",
+			ilvl = 60,
+			implicitMods = { "+14% to Cold and Lightning Resistances" },
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
 	end)
 end)
 

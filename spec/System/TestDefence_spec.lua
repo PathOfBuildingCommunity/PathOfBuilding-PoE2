@@ -946,4 +946,25 @@ describe("TestDefence", function()
 			assert.are.equals(baseMaxHit, build.calcsTab.calcsOutput.PhysicalMaximumHitTaken)
 		end)
 	end)
+
+	it("counts equipped items with a resistance modifier", function()
+		local function equip(slotName, raw)
+			build.itemsTab:CreateDisplayItemFromRaw(raw)
+			local item = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem()
+			build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+		end
+		equip("Ring 1", "Rarity: Rare\nLightning Ring\nTopaz Ring\nImplicits: 0\n+30% to Lightning Resistance")
+		equip("Amulet", "Rarity: Rare\nAll Res Amulet\nJade Amulet\nImplicits: 0\n+10% to all Elemental Resistances")
+		equip("Body Armour", "Rarity: Rare\nChaos Body\nRusted Cuirass\nImplicits: 0\n+13% to Chaos Resistance")
+		runCallback("OnFrame")
+		local baseFire = build.calcsTab.mainOutput.FireResist
+		local baseCold = build.calcsTab.mainOutput.ColdResist
+
+		equip("Ring 2", "Rarity: Rare\nFire Cold Ring\nGold Ring\nImplicits: 0\n+7% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier")
+		runCallback("OnFrame")
+		-- The lightning ring and the all-res amulet count; the chaos body armour and the ring itself do not
+		assert.are.equals(baseFire + 14, build.calcsTab.mainOutput.FireResist)
+		assert.are.equals(baseCold + 14, build.calcsTab.mainOutput.ColdResist)
+	end)
 end)
