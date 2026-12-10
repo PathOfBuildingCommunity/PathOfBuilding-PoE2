@@ -55,7 +55,7 @@ describe("PowerBuilder", function()
 		local pathCalls = 0
 		local calcsTab = setmetatable({
 			powerStat = { stat = "TotalDPS" },
-			mainEnv = { grantedPassives = { } },
+			mainEnv = { grantedPassives = { }, radiusJewelList = { } },
 			build = {
 				treeTab = build.treeTab,
 				spec = { nodes = { hidden, visible, mastery, allocated, adjacent }, tree = { clusterNodeMap = { } } },
