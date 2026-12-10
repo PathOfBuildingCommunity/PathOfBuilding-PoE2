@@ -16,6 +16,7 @@ local b_rshift = bit.rshift
 --This variable is used to display the Unseen Path nodes in green when unallocated and hovered over
 --When true the checkUnlockConstraint function will return true for the check
 local unseenPathHover = false
+local clickAllocModes = { LEFT = 1, RIGHT = 2, MIDDLE = 3 }
 
 local gemTooltip = LoadModule("Classes/GemTooltip")
 local JEWEL_RADIUS_TINT_NEUTRAL = { 1, 1, 1, 0.7 }
@@ -224,6 +225,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			elseif mOver then
 				if event.key == "RIGHTBUTTON" then
 					treeClick = "RIGHT"
+				elseif event.key == "MIDDLEBUTTON" and IsKeyDown("CTRL") and IsKeyDown("SHIFT") and build.itemsTab:GetWeaponSetCount() == 3 then
+					treeClick = "MIDDLE"
 				elseif event.key == "WHEELUP" and not IsKeyDown("ALT") then
 					self:Zoom(IsKeyDown("SHIFT") and 3 or 1, viewPort)
 				elseif event.key == "WHEELDOWN" and not IsKeyDown("ALT") then
@@ -253,11 +256,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
-	-- Ctrl + Shift + LMB/RMB allocates directly into weapon set 1 (L) or 2 (R), Ctrl + LMB/RMB zooms
+	-- Ctrl + Shift + LMB/RMB/MMB allocates directly into weapon set 1/2/3, Ctrl + LMB/RMB zooms
 	local clickAllocMode
 	if treeClick and IsKeyDown("CTRL") then
 		if IsKeyDown("SHIFT") then
-			clickAllocMode = treeClick == "RIGHT" and 2 or 1
+			clickAllocMode = clickAllocModes[treeClick]
 			treeClick = "LEFT"
 		else
 			self:Zoom(treeClick == "RIGHT" and -2 or 2, viewPort)
