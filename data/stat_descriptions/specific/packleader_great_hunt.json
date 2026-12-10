@@ -1,0 +1,1 @@
+{"active_skill_secondary_area_of_effect_radius":1,"parent":"skill_stat_descriptions","skill_specific_stat_description_mode":2,"[]":[{"stats":["active_skill_secondary_area_of_effect_radius"]},{"stats":["skill_specific_stat_description_mode"],"[]":[[{"limit":[["#","#"]],"text":"Summons {0} Spirit Wolves\n Wolves dash at enemies over 8 seconds"}]]}]}

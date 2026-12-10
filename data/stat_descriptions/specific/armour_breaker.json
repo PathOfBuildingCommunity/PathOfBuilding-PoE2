@@ -1,0 +1,1 @@
+{"active_skill_attack_speed_+%_final_while_dual_wielding":1,"parent":"skill_stat_descriptions","[]":[{"stats":["active_skill_attack_speed_+%_final_while_dual_wielding"],"[]":[[{"limit":[[1,"#"]],"text":"{0}% more attack speed while Dual Wielding"},{"limit":[["#",-1]],"text":"{0}% less attack speed while Dual Wielding","[]":[{"k":"negate","v":1}]}]]}]}

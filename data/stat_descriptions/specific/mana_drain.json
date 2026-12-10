@@ -1,0 +1,1 @@
+{"mana_drain_base_mana_leech_amount":1,"mana_drain_total_mana_leech_amount":2,"parent":"skill_stat_descriptions","[]":[{"stats":["mana_drain_base_mana_leech_amount"],"[]":[[{"limit":[["#","#"]],"text":"Leeches {0} Mana"}]]},{"stats":["mana_drain_total_mana_leech_amount"],"[]":[[{"limit":[["#","#"]],"text":"Mana Leeched per cast@{0}"}]]}]}

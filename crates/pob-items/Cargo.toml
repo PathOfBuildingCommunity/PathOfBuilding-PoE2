@@ -1,0 +1,17 @@
+[package]
+name = "pob-items"
+description = "Items (Classes/Item.lua) and item helpers (Modules/ItemTools.lua): parsing, raw text, local mods"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+pob-calc = { path = "../pob-calc" }
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+
+[dev-dependencies]
+pob-modparser = { path = "../pob-modparser" }
+pob-oracle = { path = "../pob-oracle" }
+serde_json.workspace = true

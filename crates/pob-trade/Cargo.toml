@@ -1,0 +1,24 @@
+[package]
+name = "pob-trade"
+description = "The trade query system (Classes/TradeQuery*.lua, TradeHelpers.lua): weighted searches, the rate limiter, trade API requests and results"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+base64 = "0.22"
+flate2 = "1"
+pob-calc = { path = "../pob-calc" }
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-engine = { path = "../pob-engine" }
+pob-items = { path = "../pob-items" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+pob-tree = { path = "../pob-tree" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

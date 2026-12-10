@@ -1,0 +1,1 @@
+{"parent":"skill_stat_descriptions","spell_maximum_base_cold_damage":1,"spell_minimum_base_cold_damage":1,"[]":[{"stats":["spell_minimum_base_cold_damage","spell_maximum_base_cold_damage"],"[]":[[{"limit":[["#","#"],["#","#"]],"text":"Chills enemies in your Presence as though dealing {0} to {1} Cold damage"}]]}]}

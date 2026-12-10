@@ -1,0 +1,1 @@
+{"arcane_archery_gain_X_centienergy_per_10_mana_cost_of_ranged_attack":1,"parent":"skill_stat_descriptions","[]":[{"stats":["arcane_archery_gain_X_centienergy_per_10_mana_cost_of_ranged_attack"],"[]":[[{"limit":[[1,"#"]],"text":"DNT-UNUSED Gains {0} Energy per ten Mana spent on ranged Attacks","[]":[{"k":"divide_by_one_hundred_2dp_if_required","v":1}]}]]}]}

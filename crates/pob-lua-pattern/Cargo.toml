@@ -1,0 +1,11 @@
+[package]
+name = "pob-lua-pattern"
+description = "Byte-exact port of Lua 5.1 string pattern matching (find, match, gmatch, gsub)"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

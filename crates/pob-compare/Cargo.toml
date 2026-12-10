@@ -1,0 +1,16 @@
+[package]
+name = "pob-compare"
+description = "Compares build XML files three ways: the Lua mainOutput, `pob-cli calc` and the stats saved in the file"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[[bin]]
+name = "pob-compare"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+pob-oracle = { path = "../pob-oracle" }
+serde_json.workspace = true

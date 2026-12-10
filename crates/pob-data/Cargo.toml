@@ -1,0 +1,16 @@
+[package]
+name = "pob-data"
+description = "Game data: typed views of data/*.json plus the post-processing from Modules/Data.lua"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+pob-core = { path = "../pob-core" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

@@ -1,0 +1,14 @@
+[package]
+name = "pob-core"
+description = "Shared primitives: modifiers, tags, flags, skill types and Lua-compatible formatting"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

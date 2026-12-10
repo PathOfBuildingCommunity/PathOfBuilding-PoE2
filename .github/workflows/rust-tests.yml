@@ -1,0 +1,71 @@
+name: Rust Tests
+on:
+  push:
+    branches: [ dev ]
+  pull_request:
+    branches: [ dev ]
+  workflow_dispatch:
+
+concurrency:
+  group: rust-tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The parity tests run the Lua in src/ through pob-oracle, which links runtime/lua51.dll, so
+  # the suite runs on Windows. Shards are packages grouped to take about the same time.
+  test:
+    name: test (${{ matrix.name }})
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: items
+            packages: -p pob-items
+          - name: app
+            packages: -p pob-app
+          - name: engine and tree
+            packages: -p pob-engine -p pob-tree
+          - name: others
+            packages: >-
+              -p pob-build -p pob-calc -p pob-cli -p pob-compare -p pob-core -p pob-data
+              -p pob-export -p pob-lua-pattern -p pob-modparser -p pob-oracle -p pob-trade
+              -p pob-update -p xtask
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+
+      # Each test harness runs from its own folder, away from the lua51.dll copies the
+      # pob-oracle build script makes (crates/pob-oracle/build.rs).
+      - name: Put lua51.dll on PATH
+        shell: pwsh
+        run: Join-Path $env:GITHUB_WORKSPACE runtime >> $env:GITHUB_PATH
+
+      - name: Build
+        run: cargo test --release --no-run ${{ matrix.packages }}
+
+      - name: Test
+        run: cargo test --release --no-fail-fast ${{ matrix.packages }}
+
+  # A shard list that misses a package would silently stop testing it.
+  shards-cover-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every workspace package is in a shard
+        shell: pwsh
+        run: |
+          $members = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages.name
+          $sharded = [regex]::Matches((Get-Content .github/workflows/rust-tests.yml -Raw), '-p ([\w-]+)') | ForEach-Object { $_.Groups[1].Value }
+          $missing = $members | Where-Object { $_ -notin $sharded }
+          if ($missing) { throw "Packages in no test shard: $($missing -join ', ')" }

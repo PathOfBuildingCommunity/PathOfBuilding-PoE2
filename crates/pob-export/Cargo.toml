@@ -1,0 +1,35 @@
+[package]
+name = "pob-export"
+description = "Game data exporter (src/Export): extracts game files, reads .datc64 tables and regenerates src/Data"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "pob-export"
+path = "src/main.rs"
+
+[features]
+default = ["gui"]
+# `gui`: the `browse` subcommand (the dat browser and spec editor window).
+gui = ["dep:eframe"]
+# `lua-ref`: run the original Lua exporter through PoB's LuaJIT, for parity checks only.
+lua-ref = ["dep:pob-oracle"]
+
+[dependencies]
+anyhow.workspace = true
+bcdec_rs = "0.2"
+clap = { version = "4", features = ["derive", "env"] }
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu"], optional = true }
+image = { version = "0.25", default-features = false, features = ["png"] }
+oozextract = "0.5"
+pob-core = { path = "../pob-core" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+pob-oracle = { path = "../pob-oracle", optional = true }
+regex = "1"
+ruzstd = "0.8"
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

@@ -1,0 +1,14 @@
+[package]
+name = "pob-oracle"
+description = "Runs the original Lua Path of Building headlessly as a reference oracle for parity tests"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+mlua = { version = "0.10", features = ["luajit", "serialize", "send"] }
+serde_json.workspace = true
+
+[build-dependencies]
+cc = "1"

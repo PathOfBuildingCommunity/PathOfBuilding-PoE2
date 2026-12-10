@@ -1,0 +1,1 @@
+{"frost_wall_maximum_life":1,"frozen_locus_crystal_display_stat":1,"parent":"skill_stat_descriptions","[]":[{"stats":["frost_wall_maximum_life","frozen_locus_crystal_display_stat"],"[]":[[{"limit":[[1,"#"],[0,0]],"text":"Ice Crystals have {0} maximum Life"},{"limit":[[1,"#"],["#","#"]],"text":"Ice Crystal has {0} maximum Life"}]]}]}

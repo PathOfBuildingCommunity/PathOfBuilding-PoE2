@@ -1,0 +1,37 @@
+//! `spec/System/TestLeech_spec.lua` run against the Rust calculations (see `spec_harness`).
+
+mod spec_harness;
+
+spec_harness::spec_cases! { "TestLeech_spec.lua";
+    basic_functionality_calculates_leech_for_life_mana_and_energy_shield_on_attacks: "TestLeech basic functionality calculates leech for Life, Mana, and Energy Shield on attacks",
+    basic_functionality_calculates_global_leech_on_spells: "TestLeech basic functionality calculates global leech on spells",
+    basic_functionality_treats_leeches_x_of_physical_damage_on_a_weapon_as_local_to_that_weapon: "TestLeech basic functionality treats 'Leeches X% of Physical Damage' on a weapon as local to that weapon",
+    basic_functionality_applies_global_leech_x_of_physical_damage_to_both_weapons_and_spells: "TestLeech basic functionality applies global 'Leech X% of Physical Damage' to both weapons and spells",
+    basic_functionality_does_not_apply_poe1_max_pool_leech_rate_caps: "TestLeech basic functionality does not apply PoE1 max-pool leech rate caps",
+    basic_functionality_scales_leech_down_with_enemy_level_leech_resistance_without_affecting_gain_on_hit: "TestLeech basic functionality scales leech down with enemy level leech resistance without affecting Gain on Hit",
+    modifiers_and_damage_cap_scales_leech_amount_and_rate_with_increased_more_amount_of_resource_leeched: "TestLeech modifiers and damage cap scales leech amount and rate with increased/more amount of resource leeched",
+    modifiers_and_damage_cap_modifies_leech_duration_and_rate_with_faster_slower_more_quickly_less_quickly_mods_and_clamps_at_99_slower: "TestLeech modifiers and damage cap modifies leech duration and rate with faster/slower/more quickly/less quickly mods and clamps at 99% slower",
+    modifiers_and_damage_cap_scales_over_time_leech_rate_with_recovery_rate_without_changing_leech_amount_or_instant_rate: "TestLeech modifiers and damage cap scales over-time leech rate with Recovery Rate without changing leech amount or instant rate",
+    modifiers_and_damage_cap_caps_hit_damage_for_leech_at_40_000_while_still_scaling_with_leech_and_leech_amount: "TestLeech modifiers and damage cap caps hit damage for leech at 40,000 while still scaling with leech % and leech amount",
+    modifiers_and_damage_cap_reduces_leech_when_adding_non_leechable_damage_above_the_40_000_damage_cap: "TestLeech modifiers and damage cap reduces leech when adding non-leechable damage above the 40,000 damage cap",
+    modifiers_and_damage_cap_calculates_leech_from_post_mitigation_hit_damage: "TestLeech modifiers and damage cap calculates leech from post-mitigation hit damage",
+    instant_leech_splits_partial_instant_leech_using_average_hit_for_instant_and_active_instance_for_over_time: "TestLeech instant leech splits partial instant leech using average hit for instant and active instance for over-time",
+    instant_leech_clamps_100_and_100_instant_leech_and_zeroes_over_time_rate: "TestLeech instant leech clamps 100% and >100% instant leech and zeroes over-time rate",
+    instant_leech_disables_non_instant_life_leech_while_preserving_instant_life_leech_under_unaffectedbynoninstantlifeleech: "TestLeech instant leech disables non-instant life leech while preserving instant life leech under UnaffectedByNonInstantLifeLeech",
+    single_active_instance_mechanics_scales_over_time_rate_down_by_uptime_when_active_instances_1: "TestLeech single-active-instance mechanics scales over-time rate down by uptime when active instances < 1",
+    single_active_instance_mechanics_increases_effective_base_leech_toward_max_roll_as_active_instances_increase: "TestLeech single-active-instance mechanics increases effective base leech toward max roll as active instances increase",
+    single_active_instance_mechanics_prioritizes_crit_instances_across_multiple_active_hits_via_1_1_crit_n: "TestLeech single-active-instance mechanics prioritizes crit instances across multiple active hits via 1 - (1 - crit)^N",
+    single_active_instance_mechanics_does_not_gain_extra_leech_from_crits_when_non_crit_damage_already_hits_the_40_000_cap: "TestLeech single-active-instance mechanics does not gain extra leech from crits when non-crit damage already hits the 40,000 cap",
+    dual_wielding_modes_picks_strongest_active_hand_for_overlapping_alternating_weapons_with_different_attack_speeds: "TestLeech dual-wielding modes picks strongest active hand for overlapping alternating weapons with different attack speeds",
+    dual_wielding_modes_uses_instance_weighted_average_for_non_overlapping_alternating_weapons: "TestLeech dual-wielding modes uses instance-weighted average for non-overlapping alternating weapons",
+    dual_wielding_modes_handles_single_hand_and_cross_hand_expected_max_roll_for_doublehitswhendualwielding: "TestLeech dual-wielding modes handles single-hand and cross-hand expected max roll for doubleHitsWhenDualWielding",
+    dual_wielding_modes_sums_mh_and_oh_leech_below_40k_cap_and_enforces_a_single_40k_cap_above_it_for_combineshitswhendualwielding: "TestLeech dual-wielding modes sums MH and OH leech below 40k cap and enforces a single 40k cap above it for combinesHitsWhenDualWielding",
+    keystones_conversions_and_edge_cases_supports_leech_damage_type_conversion_as_well_as_instead_of_physical: "TestLeech keystones, conversions, and edge cases supports leech damage-type conversion (as well as / instead of physical)",
+    keystones_conversions_and_edge_cases_redirects_hit_based_life_leech_to_energy_shield_with_ghost_reaver: "TestLeech keystones, conversions, and edge cases redirects hit-based Life leech to Energy Shield with Ghost Reaver",
+    keystones_conversions_and_edge_cases_redirects_life_leech_to_energy_shield_with_immortal_ambition_and_respects_unaffectedbynoninstantlifeleech: "TestLeech keystones, conversions, and edge cases redirects Life leech to Energy Shield with Immortal Ambition and respects UnaffectedByNonInstantLifeLeech",
+    keystones_conversions_and_edge_cases_adds_mana_instant_leech_proportion_to_energy_shield_under_manaleechrecoversenergyshield: "TestLeech keystones, conversions, and edge cases adds Mana instant leech proportion to Energy Shield under ManaLeechRecoversEnergyShield",
+    keystones_conversions_and_edge_cases_blocks_leech_under_cannotleech_cannotgain_and_enemy_cannotleechfromself_flags: "TestLeech keystones, conversions, and edge cases blocks leech under CannotLeech, CannotGain, and enemy CannotLeechFromSelf flags",
+    keystones_conversions_and_edge_cases_restricts_totem_leech_to_damagelifeleechtoplayer_and_disables_totem_gain_on_hit: "TestLeech keystones, conversions, and edge cases restricts totem leech to DamageLifeLeechToPlayer and disables totem Gain on Hit",
+    keystones_conversions_and_edge_cases_populates_combined_sidebar_leechgain_outputs_for_both_rate_and_showaverage_modes: "TestLeech keystones, conversions, and edge cases populates combined sidebar LeechGain outputs for both rate and showAverage modes",
+    keystones_conversions_and_edge_cases_generates_calcs_leech_breakdowns_without_errors_for_single_dual_wield_and_instant_setups: "TestLeech keystones, conversions, and edge cases generates CALCS leech breakdowns without errors for single, dual-wield, and instant setups",
+}

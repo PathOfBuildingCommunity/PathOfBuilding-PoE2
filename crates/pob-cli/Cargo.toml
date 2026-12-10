@@ -1,0 +1,22 @@
+[package]
+name = "pob-cli"
+description = "Command-line calculator: loads a build from XML or a build code and prints its main output"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "pob-cli"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+pob-build = { path = "../pob-build" }
+pob-calc = { path = "../pob-calc" }
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-engine = { path = "../pob-engine" }
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

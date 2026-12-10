@@ -1,0 +1,21 @@
+[package]
+name = "pob-engine"
+description = "Assembles a calculation build from a build document"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+pob-build = { path = "../pob-build" }
+pob-calc = { path = "../pob-calc" }
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-items = { path = "../pob-items" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+pob-modparser = { path = "../pob-modparser" }
+pob-tree = { path = "../pob-tree" }
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

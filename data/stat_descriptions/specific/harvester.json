@@ -1,0 +1,1 @@
+{"harvester_minion_resummon_speed_+%_final":1,"parent":"skill_stat_descriptions","[]":[{"stats":["harvester_minion_resummon_speed_+%_final"],"[]":[[{"limit":[["#",-1]],"text":"Skills can use your undead Reviving Minions in\nplace of Corpses\nMinions Revive {0}% more slowly","[]":[{"k":"negate","v":1}]},{"limit":[[1,"#"]],"text":"Minions Revive {0:+d}% more quickly"}]]}]}

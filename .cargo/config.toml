@@ -1,0 +1,8 @@
+# pob-oracle links PoB's own patched LuaJIT (runtime/lua51.dll); its build script
+# generates the import library and adds the link search path.
+[env]
+LUA_LIB_NAME = "lua51"
+
+[alias]
+# `cargo xtask dist`: assemble the standalone release folder (crates/xtask).
+xtask = "run --quiet --package xtask --"

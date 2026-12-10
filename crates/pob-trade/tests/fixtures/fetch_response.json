@@ -1,0 +1,58 @@
+{
+  "result": [
+    {
+      "id": "8f3c1b2a",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-11-30T12:00:00Z",
+        "whisper": "@Seller Hi, I would like to buy your Behemoth Hold, Gold Ring listed for 5 exalted in Standard",
+        "account": { "name": "Seller#1234", "online": { "league": "Standard" } },
+        "price": { "type": "~price", "amount": 5, "currency": "exalted" }
+      },
+      "item": {
+        "verified": true,
+        "name": "Behemoth Hold",
+        "typeLine": "Gold Ring",
+        "baseType": "Gold Ring",
+        "rarity": "Rare",
+        "ilvl": 79,
+        "identified": true,
+        "requirements": [ { "name": "Level", "values": [ [ "40", 0 ] ], "displayMode": 0 } ],
+        "implicitMods": [ { "description": "[ItemRarity|+12% to Rarity of Items found]" } ],
+        "explicitMods": [
+          { "description": "+45 to maximum Life" },
+          { "description": "+30% to [Resistances|Fire Resistance]", "flags": { "fractured": true } },
+          "+20 to [Strength|Strength]"
+        ],
+        "pseudoMods": [ "Sum: 172.3" ]
+      }
+    },
+    {
+      "id": "77aa00ff",
+      "listing": {
+        "whisper": "@Other Hi, I would like to buy your Sapphire",
+        "account": { "name": "Other#0001" },
+        "price": { "type": "~b/o", "amount": 2, "currency": "divine" }
+      },
+      "item": {
+        "name": "",
+        "typeLine": "Glimmering Breastplate of the Whale",
+        "rarity": "Magic",
+        "ilvl": 82,
+        "properties": [
+          { "name": "Quality", "values": [ [ "+20%", 1 ] ] },
+          { "name": "[Armour|Armour]", "values": [ [ "512", 1 ] ] },
+          { "name": "Energy Shield", "values": [ [ "88", 1 ] ] },
+          { "name": "Spirit", "values": [ [ "30", 0 ] ] }
+        ],
+        "sockets": [ { "group": 0, "type": "rune" }, { "group": 1, "type": "rune" } ],
+        "enchantMods": [ { "description": "Allocates Abasement" } ],
+        "runeMods": [ { "description": "+10% to Cold Resistance" } ],
+        "explicitMods": [ { "description": "+60 to maximum Life" } ],
+        "corrupted": true,
+        "mirrored": true,
+        "pseudoMods": [ { "description": "Sum: 95" } ]
+      }
+    }
+  ]
+}

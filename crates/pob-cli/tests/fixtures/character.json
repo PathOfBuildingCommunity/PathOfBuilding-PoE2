@@ -1,0 +1,175 @@
+{
+ "name": "Headless Import Test",
+ "class": "Witch2",
+ "league": "Standard",
+ "level": 90,
+ "equipment": [
+  {
+   "id": "helmet",
+   "frameType": 0,
+   "name": "",
+   "typeLine": "Wrapped Cap",
+   "inventoryId": "Helm",
+   "ilvl": 10,
+   "properties": []
+  },
+  {
+   "id": "main-hand",
+   "frameType": 0,
+   "name": "",
+   "typeLine": "Wooden Club",
+   "inventoryId": "Weapon",
+   "ilvl": 10,
+   "properties": []
+  },
+  {
+   "id": "off-hand",
+   "frameType": 0,
+   "name": "",
+   "typeLine": "Wooden Club",
+   "inventoryId": "Offhand",
+   "ilvl": 10,
+   "properties": []
+  },
+  {
+   "id": "doom-loop",
+   "frameType": 2,
+   "name": "Doom Loop",
+   "typeLine": "Two-Stone Ring",
+   "inventoryId": "Ring",
+   "ilvl": 60,
+   "implicitMods": [
+    "+14% to Cold and Lightning Resistances"
+   ],
+   "explicitMods": [
+    "+40 to maximum Life"
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "support": false,
+   "typeLine": "Mace Strike",
+   "properties": [
+    {
+     "name": "Level",
+     "values": [
+      [
+       "5",
+       0
+      ]
+     ]
+    },
+    {
+     "name": "Quality",
+     "values": [
+      [
+       "+0%",
+       0
+      ]
+     ]
+    }
+   ],
+   "socketedItems": [
+    {
+     "support": true,
+     "typeLine": "Minion Pact I",
+     "properties": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "1",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Quality",
+       "values": [
+        [
+         "+0%",
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "support": false,
+   "typeLine": "Dark Effigy",
+   "properties": [
+    {
+     "name": "Level",
+     "values": [
+      [
+       "3",
+       0
+      ]
+     ]
+    },
+    {
+     "name": "Quality",
+     "values": [
+      [
+       "+0%",
+       0
+      ]
+     ]
+    }
+   ],
+   "socketedItems": [
+    {
+     "support": true,
+     "typeLine": "Controlled Destruction",
+     "properties": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "1",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Quality",
+       "values": [
+        [
+         "+0%",
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "jewels": [
+  {
+   "id": "split-personality-test",
+   "frameType": 3,
+   "name": "Split Personality",
+   "typeLine": "Ruby",
+   "inventoryId": "PassiveJewels",
+   "x": 4,
+   "ilvl": 84,
+   "properties": [],
+   "explicitMods": [
+    "Can Allocate Passive Skills from the Templar's starting point"
+   ]
+  }
+ ],
+ "passives": {
+  "hashes": [],
+  "specialisations": {},
+  "skill_overrides": {},
+  "jewel_data": {},
+  "quest_stats": [
+   "+10% to [Resistances|Fire Resistance]"
+  ]
+ }
+}

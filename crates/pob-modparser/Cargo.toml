@@ -1,0 +1,15 @@
+[package]
+name = "pob-modparser"
+description = "Mod line parser (Modules/ModParser.lua): turns item, tree and skill text into modifiers"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }
+serde_json.workspace = true

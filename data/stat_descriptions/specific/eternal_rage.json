@@ -1,0 +1,1 @@
+{"ceaseless_rage_base_rage_regeneration_per_minute":1,"parent":"skill_stat_descriptions","[]":[{"stats":["ceaseless_rage_base_rage_regeneration_per_minute"],"[]":[[{"limit":[["#","#"]],"text":"Regenerate {0} Rage per second","[]":[{"k":"per_minute_to_per_second_2dp_if_required","v":1}]}]]}]}

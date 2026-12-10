@@ -1,0 +1,11 @@
+[package]
+name = "xtask"
+description = "Repository tasks: `cargo xtask dist` assembles the standalone release folder and its update assets"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+pob-update = { path = "../pob-update" }

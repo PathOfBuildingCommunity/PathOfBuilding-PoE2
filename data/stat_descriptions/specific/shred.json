@@ -1,0 +1,1 @@
+{"frozen_claws_hits_trigger_ballistic_ice_chunks_vs_frozen_enemies":2,"never_freeze":1,"parent":"skill_stat_descriptions","[]":[{"stats":["never_freeze"]},{"stats":["frozen_claws_hits_trigger_ballistic_ice_chunks_vs_frozen_enemies"],"[]":[[{"limit":[["#","#"]],"text":"Triggers Ice Fragments on Hit against\nFrozen enemies, no more than once per use"}]]}]}

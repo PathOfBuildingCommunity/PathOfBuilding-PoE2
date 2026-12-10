@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="1" targetVersion="0_1" className="Warrior" ascendClassName="None" mainSocketGroup="1"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="0_5" classId="1" ascendClassId="0" nodes="">
+			<URL>https://www.pathofexile.com/passive-skill-tree/AAAABgAAAAAA</URL>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill enabled="true" mainActiveSkill="1">
+				<Gem nameSpec="Acrimony" skillId="SupportAcrimonyPlayer" gemId="Metadata/Items/Gems/SkillGemAcrimonySupport" level="1" quality="0" enabled="true"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config/>
+</PathOfBuilding2>

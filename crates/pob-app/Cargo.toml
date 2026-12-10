@@ -1,0 +1,41 @@
+[package]
+name = "pob-app"
+description = "Desktop GUI (egui/eframe): build list, build screen, side bar and the passive tree"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "pob"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+bcdec_rs = "0.2"
+dirs = "6"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "clipboard"] }
+getrandom = "0.3"
+image = { version = "0.25", default-features = false, features = ["png", "tga"] }
+pob-build = { path = "../pob-build" }
+pob-calc = { path = "../pob-calc" }
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-engine = { path = "../pob-engine" }
+pob-items = { path = "../pob-items" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+pob-modparser = { path = "../pob-modparser" }
+pob-trade = { path = "../pob-trade" }
+pob-update = { path = "../pob-update" }
+pob-tree = { path = "../pob-tree" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+ruzstd = "0.8"
+serde.workspace = true
+serde_json.workspace = true
+sha1 = "0.10"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_CloudFilters"] }
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }

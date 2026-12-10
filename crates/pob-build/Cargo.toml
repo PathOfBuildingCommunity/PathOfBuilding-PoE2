@@ -1,0 +1,21 @@
+[package]
+name = "pob-build"
+description = "Build model: build file I/O, build codes, skill groups and configuration options"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+base64 = "0.22"
+flate2 = "1"
+pob-calc = { path = "../pob-calc" }
+pob-core = { path = "../pob-core" }
+pob-data = { path = "../pob-data" }
+pob-lua-pattern = { path = "../pob-lua-pattern" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+pob-oracle = { path = "../pob-oracle" }
+pob-modparser = { path = "../pob-modparser" }
