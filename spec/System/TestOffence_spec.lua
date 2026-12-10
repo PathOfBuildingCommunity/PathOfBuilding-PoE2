@@ -41,4 +41,21 @@ describe("TestOffence", function()
 		assert.are.equals(2, build.calcsTab.mainOutput.PhysicalMinBase)
 		assert.are.equals(0.5, build.calcsTab.mainOutput.ColdSummedMinBase)
 	end)
+
+	it("applies other conversion and gain to damage gained by the skill itself", function()
+		build.skillsTab:PasteSocketGroup("Eye of Winter 20/0  1")
+		build.configTab.input.eyeOfWinterLightning = true
+		build.configTab.input.customMods = [[
+		100% of Lightning Damage Converted to Cold Damage
+		Gain 10% of Cold Damage as Extra Chaos Damage
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		-- Gained Lightning is converted to Cold, which then also gains Chaos
+		assert.are.equals(0, output.LightningSummedMaxBase)
+		assert.are.equals(output.ColdMaxBase * 2, output.ColdSummedMaxBase)
+		assert.is_true(math.abs(output.ColdMaxBase * 0.2 - output.ChaosSummedMaxBase) < 0.000001)
+	end)
 end)

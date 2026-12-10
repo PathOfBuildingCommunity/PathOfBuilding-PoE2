@@ -171,7 +171,9 @@ return calcs
 ---@field minionBuffSkill? boolean
 ---@field totemBuffSkill? boolean
 ---@field debuffSkill? boolean
+---@field skillConversionTable? table
 ---@field conversionTable? table
+---@field skillGainTable? table
 ---@field gainTable? table
 ---@field decayCfg? ModCfg
 ---@field dotCfg? ModCfg
