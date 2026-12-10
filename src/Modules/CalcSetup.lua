@@ -49,16 +49,13 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("AbsorptionChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("AfflictionChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("BloodChargesMax", "BASE", 5, "Base")
-	modDB:NewMod("MaxLifeLeechRate", "BASE", 20, "Base")
-	modDB:NewMod("MaxManaLeechRate", "BASE", 20, "Base")
 	modDB:NewMod("ImpaleStacksMax", "BASE", 5, "Base")
 	modDB:NewMod("IgniteStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("BleedStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("PoisonStacksMax", "BASE", 1, "Base")
-	modDB:NewMod("MaxEnergyShieldLeechRate", "BASE", 10, "Base")
-	modDB:NewMod("MaxLifeLeechInstance", "BASE", 10, "Base")
-	modDB:NewMod("MaxManaLeechInstance", "BASE", 10, "Base")
-	modDB:NewMod("MaxEnergyShieldLeechInstance", "BASE", 10, "Base")
+	modDB:NewMod("DodgeRollDistance", "BASE", 4.6, "Base")
+	modDB:NewMod("DodgeRollTime", "BASE", 1, "Base")
+	modDB:NewMod("MonsterPower", "BASE", 20, "Base") -- Power of a Unique enemy
 	modDB:NewMod("TrapThrowingTime", "BASE", 0.6, "Base")
 	modDB:NewMod("MineLayingTime", "BASE", 0.3, "Base")
 	modDB:NewMod("WarcryCastTime", "BASE", 0.8, "Base")
@@ -718,6 +715,23 @@ local function getCharacterMeleeSkillClass(item)
 	return "Unarmed"
 end
 
+-- True if one of the item's active implicit or explicit modifiers grants the given resistance
+-- (for "per Equipped Item with a <Type> Resistance Modifier"); "all Elemental Resistances" counts for each element
+local function itemHasResistModifier(item, resist)
+	for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+		for _, modLine in ipairs(modLines or { }) do
+			if modLine.modList and item:CheckModLineVariant(modLine) then
+				for _, mod in ipairs(modLine.modList) do
+					if mod.type == "BASE" and (mod.name == resist .. "Resist" or (resist ~= "Chaos" and mod.name == "ElementalResist")) then
+						return true
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
 local thornsStats = { "PhysicalMin", "PhysicalMax", "FireMin", "FireMax", "ColdMin", "ColdMax", "LightningMin", "LightningMax", "ChaosMin", "ChaosMax" }
 local function modDBHasThornsDamage(modDB)
 	for _, stat in ipairs(thornsStats) do
@@ -864,6 +878,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		env.mode = mode
 		env.buildBreakdown = mode == "MAIN" or mode == "CALCS"
 		env.spec = override.spec or build.spec
+		env.override = override
 		env.classId = env.spec.curClassId
 
 		modDB = new("ModDB"):ModDB()
@@ -1165,6 +1180,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		giantsBlood = nodesModsList:Flag(nil, "GiantsBlood") or modDB:Flag(nil, "GiantsBlood") or false,
 		instrumentsOfPower = nodesModsList:Flag(nil, "InstrumentsOfPower") or modDB:Flag(nil, "InstrumentsOfPower") or false,
 		lordOfTheWilds = nodesModsList:Flag(nil, "LordOfTheWilds") or modDB:Flag(nil, "LordOfTheWilds") or false,
+		arcaneArchery = nodesModsList:Flag(nil, "ArcaneArchery") or modDB:Flag(nil, "ArcaneArchery") or false,
 	}
 	-- Only mutate equipped items in the real build pass; calculator overrides (e.g. node power) are transient.
 	if mode == "MAIN" then
@@ -1172,10 +1188,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local losingGiantsBlood = cache and cache.giantsBlood and not weaponFlagState.giantsBlood
 		local losingInstrumentsOfPower = cache and cache.instrumentsOfPower and not weaponFlagState.instrumentsOfPower
 		local losingLordOfTheWilds = cache and cache.lordOfTheWilds and not weaponFlagState.lordOfTheWilds
-		if losingGiantsBlood or losingInstrumentsOfPower or losingLordOfTheWilds then -- Only validate socket when losing Keystone / Ascendancy
+		local losingArcaneArchery = cache and cache.arcaneArchery and not weaponFlagState.arcaneArchery
+		if losingGiantsBlood or losingInstrumentsOfPower or losingLordOfTheWilds or losingArcaneArchery then -- Only validate socket when losing Keystone / Ascendancy
 			build.itemsTab:ValidateWeaponSlots(weaponFlagState)
 		end
-		build.itemsTab.lastWeaponFlagState = { giantsBlood = weaponFlagState.giantsBlood, instrumentsOfPower = weaponFlagState.instrumentsOfPower, lordOfTheWilds = weaponFlagState.lordOfTheWilds }
+		build.itemsTab.lastWeaponFlagState = { giantsBlood = weaponFlagState.giantsBlood, instrumentsOfPower = weaponFlagState.instrumentsOfPower, lordOfTheWilds = weaponFlagState.lordOfTheWilds, arcaneArchery = weaponFlagState.arcaneArchery }
 	end
 
 	-- Build and merge item modifiers, and create list of radius jewels
@@ -1225,14 +1242,28 @@ function calcs.initEnv(build, mode, override, specEnv)
 			else
 				item = build.itemsTab.items[slot.selItemId]
 			end
+			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
+			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
+				local mainSlotName = slotName:gsub("^Weapon 2", "Weapon 1")
+				local mainItem
+				if override.repSlotName == mainSlotName then
+					mainItem = override.repItem
+				else
+					mainItem = build.itemsTab.items[build.itemsTab.slots[mainSlotName].selItemId]
+				end
+				if mainItem and mainItem.type == "Bow" then
+					goto continue
+				end
+			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
 			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
 			if overrideTwoHand and override.repSlotName and override.repSlotName:match("^Weapon 1") and slotName:match("^Weapon 2") then
 				local allowLordOfTheWilds = lordOfTheWilds and override.repItem.base.type == "Talisman" and item and item.base.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
 				local allowGiantsBlood = giantsBlood and item and item.type ~= "Quiver" and (override.repItem.base.type == "Two Hand Sword" or override.repItem.base.type == "Two Hand Axe" or override.repItem.base.type == "Two Hand Mace")
+				local allowArcaneArchery = weaponFlagState.arcaneArchery and override.repItem.base.type == "Bow" and item and item.base.type == "Wand"
 				local allowQuiver = (override.repItem.base.type == "Bow" and item and item.base.type == "Quiver")
-				local allowOffHand = allowLordOfTheWilds or allowInstrumentsOfPower or allowGiantsBlood or allowQuiver
+				local allowOffHand = allowLordOfTheWilds or allowInstrumentsOfPower or allowGiantsBlood or allowQuiver or allowArcaneArchery
 				if not allowOffHand then
 					goto continue
 				end
@@ -1568,7 +1599,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						local name = info.oneHand and "Energy Blade One Handed" or "Energy Blade Two Handed"
 						local item = new("Item"):Item()
 						item.name = name
-						item.base = data.itemBases[name]
+						item.base = data.getItemBase(name)
 						item.baseName = name
 						item.classRequirementModLines = { }
 						item.buffModLines = { }
@@ -1629,6 +1660,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 							env.itemModDB:ScaleAddMod(mod, scale)
 						end
 					end
+				elseif item.type == "Wand" and (nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")) ~= 0 then
+					local effect = 1 + (nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")) / 100
+					local combinedList = new("ModList"):ModList()
+					for _, mod in ipairs(srcList) do
+						combinedList:MergeMod(mod)
+					end
+					env.itemModDB:ScaleAddList(combinedList, scale * effect)
 				elseif item.type == "Focus" and calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") ~=1 then
 					scale = calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") - 1
 					local combinedList = new("ModList"):ModList()
@@ -1719,6 +1757,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
+					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
+						if itemHasResistModifier(item, resist) then
+							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1
+						end
+					end
 				end
 			end
 		end

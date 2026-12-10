@@ -2,84 +2,96 @@
 -- Item data (c) Grinding Gear Games
 			return function (itemBases)
 
-itemBases["Crimson Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet1"] = {
+	name = "Crimson Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "(2-4) Life Regeneration per second",
 	implicitModTypes = { { "flat_life_regen", "resource", "life" }, },
 	req = { },
 }
-itemBases["Azure Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet2"] = {
+	name = "Azure Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "(20-30)% increased Mana Regeneration Rate",
 	implicitModTypes = { { "resource", "mana" }, },
 	req = { },
 }
-itemBases["Amber Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet3"] = {
+	name = "Amber Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(10-15) to Strength",
 	implicitModTypes = { { "attribute" }, },
 	req = { level = 8, },
 }
-itemBases["Jade Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet4"] = {
+	name = "Jade Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(10-15) to Dexterity",
 	implicitModTypes = { { "attribute" }, },
 	req = { level = 8, },
 }
-itemBases["Lapis Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet5"] = {
+	name = "Lapis Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(10-15) to Intelligence",
 	implicitModTypes = { { "attribute" }, },
 	req = { level = 8, },
 }
-itemBases["Lunar Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet6"] = {
+	name = "Lunar Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(20-30) to maximum Energy Shield",
 	implicitModTypes = { { "defences", "energy_shield" }, },
 	req = { level = 14, },
 }
-itemBases["Bloodstone Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet7"] = {
+	name = "Bloodstone Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(30-40) to maximum Life",
 	implicitModTypes = { { "resource", "life" }, },
 	req = { level = 18, },
 }
-itemBases["Stellar Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet8"] = {
+	name = "Stellar Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(5-7) to all Attributes",
 	implicitModTypes = { { "attribute" }, },
 	req = { level = 24, },
 }
-itemBases["Solar Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet9"] = {
+	name = "Solar Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(10-15) to Spirit",
 	implicitModTypes = { {  }, },
 	req = { level = 30, },
 }
-itemBases["Gold Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet10"] = {
+	name = "Gold Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "(12-20)% increased Rarity of Items found",
 	implicitModTypes = { { "drop" }, },
 	req = { level = 35, },
 }
-itemBases["Pearlescent Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmulet11"] = {
+	name = "Pearlescent Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+(7-10)% to all Elemental Resistances",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	req = { level = 30, },
 }
-itemBases["Veridical Chain"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletUnique1"] = {
+	name = "Veridical Chain",
 	type = "Amulet",
 	hidden = true,
 	tags = { amulet = true, default = true, },
@@ -87,7 +99,8 @@ itemBases["Veridical Chain"] = {
 	implicitModTypes = { { "runic_ward" }, },
 	req = { level = 18, },
 }
-itemBases["Runemastered Veridical Chain"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletUnique1VerisiumUnique1"] = {
+	name = "Runemastered Veridical Chain",
 	type = "Amulet",
 	hidden = true,
 	tags = { amulet = true, default = true, runeforged = true, },
@@ -95,7 +108,8 @@ itemBases["Runemastered Veridical Chain"] = {
 	implicitModTypes = { { "runic_ward" }, { "cold_resistance", "elemental_resistance", "elemental", "cold", "resistance" }, },
 	req = { level = 18, },
 }
-itemBases["Runemastered Veridical Chain"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletUnique1VerisiumUnique2"] = {
+	name = "Runemastered Veridical Chain",
 	type = "Amulet",
 	hidden = true,
 	tags = { amulet = true, default = true, runeforged = true, },
@@ -103,7 +117,8 @@ itemBases["Runemastered Veridical Chain"] = {
 	implicitModTypes = { { "runic_ward" }, { "elemental", "cold", "gem" }, },
 	req = { level = 18, },
 }
-itemBases["Runemastered Veridical Chain"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletUnique1VerisiumUnique3"] = {
+	name = "Runemastered Veridical Chain",
 	type = "Amulet",
 	hidden = true,
 	tags = { amulet = true, default = true, runeforged = true, },
@@ -111,7 +126,8 @@ itemBases["Runemastered Veridical Chain"] = {
 	implicitModTypes = { { "runic_ward" }, },
 	req = { },
 }
-itemBases["Lament Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletB1a"] = {
+	name = "Lament Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	grantedSkillsHaveNoReservation = true,
@@ -120,7 +136,8 @@ itemBases["Lament Amulet"] = {
 	implicitModTypes = { {  }, },
 	req = { level = 42, },
 }
-itemBases["Portent Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletB1b"] = {
+	name = "Portent Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	grantedSkillsHaveNoReservation = true,
@@ -129,7 +146,8 @@ itemBases["Portent Amulet"] = {
 	implicitModTypes = { {  }, },
 	req = { level = 42, },
 }
-itemBases["Absent Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletB1c"] = {
+	name = "Absent Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	grantedSkillsHaveNoReservation = true,
@@ -138,49 +156,56 @@ itemBases["Absent Amulet"] = {
 	implicitModTypes = { {  }, {  }, },
 	req = { level = 50, },
 }
-itemBases["Corona Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletB2"] = {
+	name = "Corona Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "This item gains bonuses from Socketed Items as though it was a Helmet",
 	implicitModTypes = { {  }, },
 	req = { level = 40, },
 }
-itemBases["Dusk Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletLake1"] = {
+	name = "Dusk Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+1 Prefix Modifier allowed\n-1 Suffix Modifier allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Gloam Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletLake2"] = {
+	name = "Gloam Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "-1 Prefix Modifier allowed\n+1 Suffix Modifier allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Penumbra Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletLake3"] = {
+	name = "Penumbra Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "+2 Prefix Modifiers allowed\n-2 Suffix Modifiers allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Tenebrous Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletLake4"] = {
+	name = "Tenebrous Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "-2 Prefix Modifiers allowed\n+2 Suffix Modifiers allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Twisted Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletDelirium1"] = {
+	name = "Twisted Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "-1 Prefix Modifier allowed",
 	implicitModTypes = { {  }, },
 	req = { },
 }
-itemBases["Distorted Amulet"] = {
+itemBases["Metadata/Items/Amulets/FourAmuletDelirium2"] = {
+	name = "Distorted Amulet",
 	type = "Amulet",
 	tags = { amulet = true, default = true, },
 	implicit = "-1 Suffix Modifier allowed",

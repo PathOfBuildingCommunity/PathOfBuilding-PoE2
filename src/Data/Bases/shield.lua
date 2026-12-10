@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Splintered Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr1"] = {
+	name = "Splintered Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -14,7 +15,8 @@ itemBases["Splintered Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 18, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Painted Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr2"] = {
+	name = "Painted Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -25,7 +27,8 @@ itemBases["Painted Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 33, MovementPenalty = 0.03, },
 	req = { level = 6, str = 11, },
 }
-itemBases["Braced Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr3"] = {
+	name = "Braced Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -36,7 +39,8 @@ itemBases["Braced Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 50, MovementPenalty = 0.03, },
 	req = { level = 12, str = 19, },
 }
-itemBases["Barricade Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr4"] = {
+	name = "Barricade Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -47,7 +51,8 @@ itemBases["Barricade Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 62, MovementPenalty = 0.03, },
 	req = { level = 16, str = 25, },
 }
-itemBases["Effigial Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr5"] = {
+	name = "Effigial Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -58,7 +63,8 @@ itemBases["Effigial Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 76, MovementPenalty = 0.03, },
 	req = { level = 21, str = 32, },
 }
-itemBases["Rampart Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6"] = {
+	name = "Rampart Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -69,7 +75,8 @@ itemBases["Rampart Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 96, MovementPenalty = 0.03, },
 	req = { level = 28, str = 42, },
 }
-itemBases["Heraldric Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr7"] = {
+	name = "Heraldric Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -80,7 +87,8 @@ itemBases["Heraldric Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 111, MovementPenalty = 0.03, },
 	req = { level = 33, str = 48, },
 }
-itemBases["Stone Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8"] = {
+	name = "Stone Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -91,7 +99,8 @@ itemBases["Stone Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 119, MovementPenalty = 0.03, },
 	req = { level = 36, str = 52, },
 }
-itemBases["Crucible Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr9"] = {
+	name = "Crucible Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -102,7 +111,8 @@ itemBases["Crucible Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 145, MovementPenalty = 0.03, },
 	req = { level = 45, str = 64, },
 }
-itemBases["Ancestor Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr10"] = {
+	name = "Ancestor Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -113,7 +123,8 @@ itemBases["Ancestor Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 160, MovementPenalty = 0.03, },
 	req = { level = 50, str = 71, },
 }
-itemBases["Phalanx Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr11"] = {
+	name = "Phalanx Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -124,7 +135,8 @@ itemBases["Phalanx Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 166, MovementPenalty = 0.03, },
 	req = { level = 52, str = 74, },
 }
-itemBases["Defiant Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr12"] = {
+	name = "Defiant Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -135,7 +147,8 @@ itemBases["Defiant Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 183, MovementPenalty = 0.03, },
 	req = { level = 58, str = 82, },
 }
-itemBases["Blacksteel Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr13"] = {
+	name = "Blacksteel Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -146,7 +159,8 @@ itemBases["Blacksteel Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 203, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Aged Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr2Cruel"] = {
+	name = "Aged Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -157,7 +171,8 @@ itemBases["Aged Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 145, MovementPenalty = 0.03, },
 	req = { level = 45, str = 64, },
 }
-itemBases["Metalworked Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr3Cruel"] = {
+	name = "Metalworked Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -168,7 +183,8 @@ itemBases["Metalworked Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 154, MovementPenalty = 0.03, },
 	req = { level = 48, str = 69, },
 }
-itemBases["Cultist Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr5Cruel"] = {
+	name = "Cultist Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -179,7 +195,8 @@ itemBases["Cultist Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 163, MovementPenalty = 0.03, },
 	req = { level = 51, str = 73, },
 }
-itemBases["Bulwark Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6Cruel"] = {
+	name = "Bulwark Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -190,7 +207,8 @@ itemBases["Bulwark Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 171, MovementPenalty = 0.03, },
 	req = { level = 54, str = 77, },
 }
-itemBases["Noble Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr7Cruel"] = {
+	name = "Noble Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -201,7 +219,8 @@ itemBases["Noble Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 186, MovementPenalty = 0.03, },
 	req = { level = 59, str = 83, },
 }
-itemBases["Goldworked Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8Cruel"] = {
+	name = "Goldworked Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -212,7 +231,8 @@ itemBases["Goldworked Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 192, MovementPenalty = 0.03, },
 	req = { level = 61, str = 86, },
 }
-itemBases["Royal Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr3Endgame"] = {
+	name = "Royal Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -223,7 +243,8 @@ itemBases["Royal Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 203, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Fortress Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6Endgame"] = {
+	name = "Fortress Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -234,7 +255,8 @@ itemBases["Fortress Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 223, MovementPenalty = 0.03, },
 	req = { level = 70, str = 99, },
 }
-itemBases["Vaal Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8Endgame"] = {
+	name = "Vaal Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -245,7 +267,8 @@ itemBases["Vaal Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 244, MovementPenalty = 0.03, },
 	req = { level = 75, str = 107, },
 }
-itemBases["Tawhoan Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr10Endgame"] = {
+	name = "Tawhoan Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -256,7 +279,8 @@ itemBases["Tawhoan Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 264, MovementPenalty = 0.03, },
 	req = { level = 80, str = 115, },
 }
-itemBases["Runeforged Splintered Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr1Verisium"] = {
+	name = "Runeforged Splintered Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -267,7 +291,8 @@ itemBases["Runeforged Splintered Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 18, Ward = 12, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Runeforged Painted Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr2Verisium"] = {
+	name = "Runeforged Painted Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -278,7 +303,8 @@ itemBases["Runeforged Painted Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 33, Ward = 15, MovementPenalty = 0.03, },
 	req = { level = 6, str = 11, },
 }
-itemBases["Runeforged Braced Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr3Verisium"] = {
+	name = "Runeforged Braced Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -289,7 +315,8 @@ itemBases["Runeforged Braced Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 50, Ward = 18, MovementPenalty = 0.03, },
 	req = { level = 12, str = 19, },
 }
-itemBases["Runeforged Barricade Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr4Verisium"] = {
+	name = "Runeforged Barricade Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -300,7 +327,8 @@ itemBases["Runeforged Barricade Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 62, Ward = 22, MovementPenalty = 0.03, },
 	req = { level = 16, str = 25, },
 }
-itemBases["Runeforged Effigial Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr5Verisium"] = {
+	name = "Runeforged Effigial Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -311,7 +339,8 @@ itemBases["Runeforged Effigial Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 76, Ward = 25, MovementPenalty = 0.03, },
 	req = { level = 21, str = 32, },
 }
-itemBases["Runeforged Rampart Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6Verisium"] = {
+	name = "Runeforged Rampart Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -322,7 +351,8 @@ itemBases["Runeforged Rampart Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 96, Ward = 27, MovementPenalty = 0.03, },
 	req = { level = 28, str = 42, },
 }
-itemBases["Runeforged Heraldric Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr7Verisium"] = {
+	name = "Runeforged Heraldric Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -333,7 +363,8 @@ itemBases["Runeforged Heraldric Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 111, Ward = 30, MovementPenalty = 0.03, },
 	req = { level = 33, str = 48, },
 }
-itemBases["Runeforged Stone Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8Verisium"] = {
+	name = "Runeforged Stone Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -344,7 +375,8 @@ itemBases["Runeforged Stone Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 119, Ward = 33, MovementPenalty = 0.03, },
 	req = { level = 36, str = 52, },
 }
-itemBases["Runeforged Crucible Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr9Verisium"] = {
+	name = "Runeforged Crucible Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -355,7 +387,8 @@ itemBases["Runeforged Crucible Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 145, Ward = 36, MovementPenalty = 0.03, },
 	req = { level = 45, str = 64, },
 }
-itemBases["Runeforged Ancestor Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr10Verisium"] = {
+	name = "Runeforged Ancestor Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -366,7 +399,8 @@ itemBases["Runeforged Ancestor Tower Shield"] = {
 	armour = { BlockChance = 26, Ward = 148, MovementPenalty = 0.03, },
 	req = { level = 50, str = 71, },
 }
-itemBases["Runeforged Phalanx Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr11Verisium"] = {
+	name = "Runeforged Phalanx Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -377,7 +411,8 @@ itemBases["Runeforged Phalanx Tower Shield"] = {
 	armour = { BlockChance = 26, Ward = 146, MovementPenalty = 0.03, },
 	req = { level = 52, str = 74, },
 }
-itemBases["Runeforged Defiant Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr12Verisium"] = {
+	name = "Runeforged Defiant Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -388,7 +423,8 @@ itemBases["Runeforged Defiant Tower Shield"] = {
 	armour = { BlockChance = 26, Ward = 160, MovementPenalty = 0.03, },
 	req = { level = 58, str = 82, },
 }
-itemBases["Runeforged Blacksteel Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr13Verisium"] = {
+	name = "Runeforged Blacksteel Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -399,7 +435,8 @@ itemBases["Runeforged Blacksteel Tower Shield"] = {
 	armour = { BlockChance = 26, Ward = 176, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runeforged Bulwark Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6CruelVerisium"] = {
+	name = "Runeforged Bulwark Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -410,7 +447,8 @@ itemBases["Runeforged Bulwark Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 144, Ward = 53, MovementPenalty = 0.03, },
 	req = { level = 54, str = 77, },
 }
-itemBases["Runeforged Noble Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr7CruelVerisium"] = {
+	name = "Runeforged Noble Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -421,7 +459,8 @@ itemBases["Runeforged Noble Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 171, Ward = 41, MovementPenalty = 0.03, },
 	req = { level = 59, str = 83, },
 }
-itemBases["Runeforged Goldworked Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8CruelVerisium"] = {
+	name = "Runeforged Goldworked Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -432,7 +471,8 @@ itemBases["Runeforged Goldworked Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 153, Ward = 58, MovementPenalty = 0.03, },
 	req = { level = 61, str = 86, },
 }
-itemBases["Runeforged Royal Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr3EndgameVerisium"] = {
+	name = "Runeforged Royal Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -443,7 +483,8 @@ itemBases["Runeforged Royal Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 193, Ward = 44, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runeforged Fortress Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6EndgameVerisium"] = {
+	name = "Runeforged Fortress Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -454,7 +495,8 @@ itemBases["Runeforged Fortress Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 156, Ward = 106, MovementPenalty = 0.03, },
 	req = { level = 70, str = 99, },
 }
-itemBases["Runeforged Vaal Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8EndgameVerisium"] = {
+	name = "Runeforged Vaal Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -465,7 +507,8 @@ itemBases["Runeforged Vaal Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 221, Ward = 35, MovementPenalty = 0.03, },
 	req = { level = 75, str = 107, },
 }
-itemBases["Runeforged Tawhoan Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr10EndgameVerisium"] = {
+	name = "Runeforged Tawhoan Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -476,7 +519,8 @@ itemBases["Runeforged Tawhoan Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 112, Ward = 176, MovementPenalty = 0.03, },
 	req = { level = 80, str = 115, },
 }
-itemBases["Runemastered Splintered Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr1VerisiumUnique1"] = {
+	name = "Runemastered Splintered Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -488,7 +532,8 @@ itemBases["Runemastered Splintered Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 100, Ward = 23, MovementPenalty = 0.03, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Painted Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr2VerisiumUnique1"] = {
+	name = "Runemastered Painted Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -500,7 +545,8 @@ itemBases["Runemastered Painted Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 63, Ward = 57, MovementPenalty = 0.03, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Braced Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr3VerisiumUnique1"] = {
+	name = "Runemastered Braced Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -512,7 +558,8 @@ itemBases["Runemastered Braced Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 88, Ward = 34, MovementPenalty = 0.03, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Barricade Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr4VerisiumUnique1"] = {
+	name = "Runemastered Barricade Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -524,7 +571,8 @@ itemBases["Runemastered Barricade Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 94, Ward = 28, MovementPenalty = 0.03, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Effigial Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr5VerisiumUnique1"] = {
+	name = "Runemastered Effigial Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -536,7 +584,8 @@ itemBases["Runemastered Effigial Tower Shield"] = {
 	armour = { BlockChance = 26, Ward = 113, MovementPenalty = 0.03, },
 	req = { level = 38, str = 54, },
 }
-itemBases["Runemastered Rampart Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr6VerisiumUnique1"] = {
+	name = "Runemastered Rampart Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -548,7 +597,8 @@ itemBases["Runemastered Rampart Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 98, Ward = 29, MovementPenalty = 0.03, },
 	req = { level = 40, str = 58, },
 }
-itemBases["Runemastered Heraldric Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr7VerisiumUnique1"] = {
+	name = "Runemastered Heraldric Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -560,7 +610,8 @@ itemBases["Runemastered Heraldric Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 96, Ward = 42, MovementPenalty = 0.03, },
 	req = { level = 50, str = 71, },
 }
-itemBases["Runemastered Crucible Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique1"] = {
+	name = "Runemastered Crucible Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -572,7 +623,8 @@ itemBases["Runemastered Crucible Tower Shield"] = {
 	armour = { BlockChance = 26, Ward = 250, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runemastered Crucible Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique2"] = {
+	name = "Runemastered Crucible Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -584,7 +636,8 @@ itemBases["Runemastered Crucible Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 100, Ward = 100, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runemastered Crucible Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique3"] = {
+	name = "Runemastered Crucible Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -596,7 +649,8 @@ itemBases["Runemastered Crucible Tower Shield"] = {
 	armour = { BlockChance = 26, Evasion = 148, Ward = 35, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runemastered Crucible Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique4"] = {
+	name = "Runemastered Crucible Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -608,7 +662,8 @@ itemBases["Runemastered Crucible Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 162, Ward = 35, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runemastered Blacksteel Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr13VerisiumUnique1"] = {
+	name = "Runemastered Blacksteel Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -620,7 +675,8 @@ itemBases["Runemastered Blacksteel Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 102, Ward = 88, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
-itemBases["Runemastered Vaal Tower Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStr8EndgameVerisiumUnique1"] = {
+	name = "Runemastered Vaal Tower Shield",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -632,7 +688,8 @@ itemBases["Runemastered Vaal Tower Shield"] = {
 	armour = { BlockChance = 26, Armour = 203, Ward = 70, MovementPenalty = 0.03, },
 	req = { level = 75, str = 107, },
 }
-itemBases["Glacial Fortress"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrUnique1"] = {
+	name = "Glacial Fortress",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -644,7 +701,8 @@ itemBases["Glacial Fortress"] = {
 	armour = { BlockChance = 26, Armour = 223, MovementPenalty = 0.03, },
 	req = { level = 70, str = 99, },
 }
-itemBases["Runemastered Glacial Fortress"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrUnique1VerisiumUnique1"] = {
+	name = "Runemastered Glacial Fortress",
 	type = "Shield",
 	subType = "Armour",
 	quality = 20,
@@ -657,7 +715,8 @@ itemBases["Runemastered Glacial Fortress"] = {
 	req = { level = 70, str = 99, },
 }
 
-itemBases["Leather Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex1"] = {
+	name = "Leather Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -668,7 +727,8 @@ itemBases["Leather Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 10, },
 	req = { },
 }
-itemBases["Wooden Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex2"] = {
+	name = "Wooden Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -679,7 +739,8 @@ itemBases["Wooden Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 18, },
 	req = { level = 5, dex = 10, },
 }
-itemBases["Plated Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex3"] = {
+	name = "Plated Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -690,7 +751,8 @@ itemBases["Plated Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 31, },
 	req = { level = 11, dex = 18, },
 }
-itemBases["Iron Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex4"] = {
+	name = "Iron Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -701,7 +763,8 @@ itemBases["Iron Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 42, },
 	req = { level = 16, dex = 25, },
 }
-itemBases["Ridged Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex5"] = {
+	name = "Ridged Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -712,7 +775,8 @@ itemBases["Ridged Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 55, },
 	req = { level = 22, dex = 33, },
 }
-itemBases["Spiked Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6"] = {
+	name = "Spiked Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -723,7 +787,8 @@ itemBases["Spiked Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 64, },
 	req = { level = 26, dex = 38, },
 }
-itemBases["Ringed Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex7"] = {
+	name = "Ringed Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -734,7 +799,8 @@ itemBases["Ringed Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 79, },
 	req = { level = 33, dex = 48, },
 }
-itemBases["Edged Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex8"] = {
+	name = "Edged Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -745,7 +811,8 @@ itemBases["Edged Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 92, },
 	req = { level = 39, dex = 56, },
 }
-itemBases["Laminate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex9"] = {
+	name = "Laminate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -756,7 +823,8 @@ itemBases["Laminate Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 105, },
 	req = { level = 45, dex = 64, },
 }
-itemBases["Pearl Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex10"] = {
+	name = "Pearl Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -767,7 +835,8 @@ itemBases["Pearl Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 116, },
 	req = { level = 50, dex = 71, },
 }
-itemBases["Ornate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex11"] = {
+	name = "Ornate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -778,7 +847,8 @@ itemBases["Ornate Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 120, },
 	req = { level = 52, dex = 74, },
 }
-itemBases["Array Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex12"] = {
+	name = "Array Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -789,7 +859,8 @@ itemBases["Array Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 126, },
 	req = { level = 55, dex = 78, },
 }
-itemBases["Aegis Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex13"] = {
+	name = "Aegis Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -800,7 +871,8 @@ itemBases["Aegis Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 148, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Oak Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex2Cruel"] = {
+	name = "Oak Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -811,7 +883,8 @@ itemBases["Oak Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 105, },
 	req = { level = 45, dex = 64, },
 }
-itemBases["Painted Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex3Cruel"] = {
+	name = "Painted Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -822,7 +895,8 @@ itemBases["Painted Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 111, },
 	req = { level = 48, dex = 69, },
 }
-itemBases["Coiled Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex5Cruel"] = {
+	name = "Coiled Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -833,7 +907,8 @@ itemBases["Coiled Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 118, },
 	req = { level = 51, dex = 73, },
 }
-itemBases["Spikeward Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6Cruel"] = {
+	name = "Spikeward Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -844,7 +919,8 @@ itemBases["Spikeward Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 124, },
 	req = { level = 54, dex = 77, },
 }
-itemBases["Jingling Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex7Cruel"] = {
+	name = "Jingling Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -855,7 +931,8 @@ itemBases["Jingling Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 135, },
 	req = { level = 59, dex = 83, },
 }
-itemBases["Bladeguard Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex8Cruel"] = {
+	name = "Bladeguard Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -866,7 +943,8 @@ itemBases["Bladeguard Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 139, },
 	req = { level = 61, dex = 86, },
 }
-itemBases["Ornate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex3Endgame"] = {
+	name = "Ornate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -877,7 +955,8 @@ itemBases["Ornate Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 148, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Gutspike Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6Endgame"] = {
+	name = "Gutspike Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -888,7 +967,8 @@ itemBases["Gutspike Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 163, },
 	req = { level = 70, dex = 99, },
 }
-itemBases["Ancient Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex8Endgame"] = {
+	name = "Ancient Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -899,7 +979,8 @@ itemBases["Ancient Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 178, },
 	req = { level = 75, dex = 107, },
 }
-itemBases["Desert Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex9Endgame"] = {
+	name = "Desert Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -910,7 +991,8 @@ itemBases["Desert Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 192, },
 	req = { level = 80, dex = 115, },
 }
-itemBases["Runeforged Leather Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex1Verisium"] = {
+	name = "Runeforged Leather Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -921,7 +1003,8 @@ itemBases["Runeforged Leather Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 10, Ward = 10, },
 	req = { },
 }
-itemBases["Runeforged Wooden Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex2Verisium"] = {
+	name = "Runeforged Wooden Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -932,7 +1015,8 @@ itemBases["Runeforged Wooden Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 18, Ward = 11, },
 	req = { level = 5, dex = 10, },
 }
-itemBases["Runeforged Plated Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex3Verisium"] = {
+	name = "Runeforged Plated Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -943,7 +1027,8 @@ itemBases["Runeforged Plated Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 31, Ward = 14, },
 	req = { level = 11, dex = 18, },
 }
-itemBases["Runeforged Iron Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex4Verisium"] = {
+	name = "Runeforged Iron Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -954,7 +1039,8 @@ itemBases["Runeforged Iron Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 42, Ward = 17, },
 	req = { level = 16, dex = 25, },
 }
-itemBases["Runeforged Ridged Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex5Verisium"] = {
+	name = "Runeforged Ridged Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -965,7 +1051,8 @@ itemBases["Runeforged Ridged Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 55, Ward = 21, },
 	req = { level = 22, dex = 33, },
 }
-itemBases["Runeforged Spiked Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6Verisium"] = {
+	name = "Runeforged Spiked Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -976,7 +1063,8 @@ itemBases["Runeforged Spiked Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 64, Ward = 20, },
 	req = { level = 26, dex = 38, },
 }
-itemBases["Runeforged Ringed Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex7Verisium"] = {
+	name = "Runeforged Ringed Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -987,7 +1075,8 @@ itemBases["Runeforged Ringed Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 79, Ward = 24, },
 	req = { level = 33, dex = 48, },
 }
-itemBases["Runeforged Edged Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex8Verisium"] = {
+	name = "Runeforged Edged Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -998,7 +1087,8 @@ itemBases["Runeforged Edged Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 92, Ward = 28, },
 	req = { level = 39, dex = 56, },
 }
-itemBases["Runeforged Laminate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex9Verisium"] = {
+	name = "Runeforged Laminate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1009,7 +1099,8 @@ itemBases["Runeforged Laminate Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 105, Ward = 29, },
 	req = { level = 45, dex = 64, },
 }
-itemBases["Runeforged Pearl Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex10Verisium"] = {
+	name = "Runeforged Pearl Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1020,7 +1111,8 @@ itemBases["Runeforged Pearl Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 116, Ward = 29, },
 	req = { level = 50, dex = 71, },
 }
-itemBases["Runeforged Ornate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex11Verisium"] = {
+	name = "Runeforged Ornate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1031,7 +1123,8 @@ itemBases["Runeforged Ornate Buckler"] = {
 	armour = { BlockChance = 20, Ward = 117, },
 	req = { level = 52, dex = 74, },
 }
-itemBases["Runeforged Array Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex12Verisium"] = {
+	name = "Runeforged Array Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1042,7 +1135,8 @@ itemBases["Runeforged Array Buckler"] = {
 	armour = { BlockChance = 20, Ward = 122, },
 	req = { level = 55, dex = 78, },
 }
-itemBases["Runeforged Aegis Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex13Verisium"] = {
+	name = "Runeforged Aegis Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1053,7 +1147,8 @@ itemBases["Runeforged Aegis Buckler"] = {
 	armour = { BlockChance = 20, Ward = 141, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runeforged Spikeward Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6CruelVerisium"] = {
+	name = "Runeforged Spikeward Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1064,7 +1159,8 @@ itemBases["Runeforged Spikeward Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 104, Ward = 42, },
 	req = { level = 54, dex = 77, },
 }
-itemBases["Runeforged Jingling Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex7CruelVerisium"] = {
+	name = "Runeforged Jingling Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1075,7 +1171,8 @@ itemBases["Runeforged Jingling Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 124, Ward = 32, },
 	req = { level = 59, dex = 83, },
 }
-itemBases["Runeforged Bladeguard Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex8CruelVerisium"] = {
+	name = "Runeforged Bladeguard Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1086,7 +1183,8 @@ itemBases["Runeforged Bladeguard Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 111, Ward = 47, },
 	req = { level = 61, dex = 86, },
 }
-itemBases["Runeforged Ornate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex3EndgameVerisium"] = {
+	name = "Runeforged Ornate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1097,7 +1195,8 @@ itemBases["Runeforged Ornate Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 141, Ward = 35, },
 	req = { level = 65, dex = 91, },
 }
-itemBases["Runeforged Gutspike Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6EndgameVerisium"] = {
+	name = "Runeforged Gutspike Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1108,7 +1207,8 @@ itemBases["Runeforged Gutspike Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 114, Ward = 85, },
 	req = { level = 70, dex = 99, },
 }
-itemBases["Runeforged Ancient Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex8EndgameVerisium"] = {
+	name = "Runeforged Ancient Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1119,7 +1219,8 @@ itemBases["Runeforged Ancient Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 155, Ward = 35, },
 	req = { level = 75, dex = 107, },
 }
-itemBases["Runeforged Desert Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex9EndgameVerisium"] = {
+	name = "Runeforged Desert Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1130,7 +1231,8 @@ itemBases["Runeforged Desert Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 87, Ward = 134, },
 	req = { level = 80, dex = 115, },
 }
-itemBases["Runemastered Leather Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex1VerisiumUnique1"] = {
+	name = "Runemastered Leather Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1142,7 +1244,8 @@ itemBases["Runemastered Leather Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 108, Ward = 36, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Wooden Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex2VerisiumUnique1"] = {
+	name = "Runemastered Wooden Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1154,7 +1257,8 @@ itemBases["Runemastered Wooden Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 90, Ward = 18, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Plated Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex3VerisiumUnique1"] = {
+	name = "Runemastered Plated Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1166,7 +1270,8 @@ itemBases["Runemastered Plated Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 67, Ward = 23, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Iron Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex4VerisiumUnique1"] = {
+	name = "Runemastered Iron Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1178,7 +1283,8 @@ itemBases["Runemastered Iron Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 45, Ward = 45, },
 	req = { level = 38, dex = 54, },
 }
-itemBases["Runemastered Ridged Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex5VerisiumUnique1"] = {
+	name = "Runemastered Ridged Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1190,7 +1296,8 @@ itemBases["Runemastered Ridged Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 66, Ward = 28, },
 	req = { level = 40, dex = 58, },
 }
-itemBases["Runemastered Spiked Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex6VerisiumUnique1"] = {
+	name = "Runemastered Spiked Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1202,7 +1309,8 @@ itemBases["Runemastered Spiked Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 61, Ward = 33, },
 	req = { level = 40, dex = 58, },
 }
-itemBases["Runemastered Ornate Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex11VerisiumUnique1"] = {
+	name = "Runemastered Ornate Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1214,7 +1322,8 @@ itemBases["Runemastered Ornate Buckler"] = {
 	armour = { BlockChance = 20, Evasion = 114, Ward = 12, },
 	req = { level = 55, dex = 78, },
 }
-itemBases["Runemastered Array Buckler"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex12VerisiumUnique1"] = {
+	name = "Runemastered Array Buckler",
 	type = "Shield",
 	subType = "Evasion",
 	quality = 20,
@@ -1227,7 +1336,8 @@ itemBases["Runemastered Array Buckler"] = {
 	req = { level = 60, dex = 85, },
 }
 
-itemBases["Hardwood Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex1"] = {
+	name = "Hardwood Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1238,7 +1348,8 @@ itemBases["Hardwood Targe"] = {
 	armour = { BlockChance = 25, Armour = 10, Evasion = 7, MovementPenalty = 0.015, },
 	req = { },
 }
-itemBases["Pelage Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex2"] = {
+	name = "Pelage Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1249,7 +1360,8 @@ itemBases["Pelage Targe"] = {
 	armour = { BlockChance = 25, Armour = 21, Evasion = 17, MovementPenalty = 0.015, },
 	req = { level = 8, str = 9, dex = 9, },
 }
-itemBases["Studded Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex3"] = {
+	name = "Studded Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1260,7 +1372,8 @@ itemBases["Studded Targe"] = {
 	armour = { BlockChance = 25, Armour = 34, Evasion = 29, MovementPenalty = 0.015, },
 	req = { level = 16, str = 15, dex = 15, },
 }
-itemBases["Crescent Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4"] = {
+	name = "Crescent Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1271,7 +1384,8 @@ itemBases["Crescent Targe"] = {
 	armour = { BlockChance = 25, Armour = 50, Evasion = 44, MovementPenalty = 0.015, },
 	req = { level = 26, str = 22, dex = 22, },
 }
-itemBases["Chiseled Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex5"] = {
+	name = "Chiseled Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1282,7 +1396,8 @@ itemBases["Chiseled Targe"] = {
 	armour = { BlockChance = 25, Armour = 61, Evasion = 54, MovementPenalty = 0.015, },
 	req = { level = 33, str = 27, dex = 27, },
 }
-itemBases["Feathered Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6"] = {
+	name = "Feathered Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1293,7 +1408,8 @@ itemBases["Feathered Targe"] = {
 	armour = { BlockChance = 25, Armour = 67, Evasion = 60, MovementPenalty = 0.015, },
 	req = { level = 37, str = 30, dex = 30, },
 }
-itemBases["Stratified Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex7"] = {
+	name = "Stratified Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1304,7 +1420,8 @@ itemBases["Stratified Targe"] = {
 	armour = { BlockChance = 25, Armour = 82, Evasion = 74, MovementPenalty = 0.015, },
 	req = { level = 46, str = 37, dex = 37, },
 }
-itemBases["Carved Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex8"] = {
+	name = "Carved Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1315,7 +1432,8 @@ itemBases["Carved Targe"] = {
 	armour = { BlockChance = 25, Armour = 89, Evasion = 81, MovementPenalty = 0.015, },
 	req = { level = 51, str = 40, dex = 40, },
 }
-itemBases["Mosaic Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex9"] = {
+	name = "Mosaic Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1326,7 +1444,8 @@ itemBases["Mosaic Targe"] = {
 	armour = { BlockChance = 25, Armour = 91, Evasion = 82, MovementPenalty = 0.015, },
 	req = { level = 52, str = 41, dex = 41, },
 }
-itemBases["Aureate Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex10"] = {
+	name = "Aureate Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1337,7 +1456,8 @@ itemBases["Aureate Targe"] = {
 	armour = { BlockChance = 25, Armour = 99, Evasion = 90, MovementPenalty = 0.015, },
 	req = { level = 57, str = 45, dex = 45, },
 }
-itemBases["Grand Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex11"] = {
+	name = "Grand Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1348,7 +1468,8 @@ itemBases["Grand Targe"] = {
 	armour = { BlockChance = 25, Armour = 112, Evasion = 102, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Ironwood Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex1Cruel"] = {
+	name = "Ironwood Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1359,7 +1480,8 @@ itemBases["Ironwood Targe"] = {
 	armour = { BlockChance = 25, Armour = 80, Evasion = 72, MovementPenalty = 0.015, },
 	req = { level = 45, str = 36, dex = 36, },
 }
-itemBases["Fur-lined Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex2Cruel"] = {
+	name = "Fur-lined Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1370,7 +1492,8 @@ itemBases["Fur-lined Targe"] = {
 	armour = { BlockChance = 25, Armour = 85, Evasion = 76, MovementPenalty = 0.015, },
 	req = { level = 48, str = 38, dex = 38, },
 }
-itemBases["Mercenary Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex3Cruel"] = {
+	name = "Mercenary Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1381,7 +1504,8 @@ itemBases["Mercenary Targe"] = {
 	armour = { BlockChance = 25, Armour = 89, Evasion = 81, MovementPenalty = 0.015, },
 	req = { level = 51, str = 40, dex = 40, },
 }
-itemBases["Polished Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4Cruel"] = {
+	name = "Polished Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1392,7 +1516,8 @@ itemBases["Polished Targe"] = {
 	armour = { BlockChance = 25, Armour = 94, Evasion = 85, MovementPenalty = 0.015, },
 	req = { level = 54, str = 42, dex = 42, },
 }
-itemBases["Stone Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex5Cruel"] = {
+	name = "Stone Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1403,7 +1528,8 @@ itemBases["Stone Targe"] = {
 	armour = { BlockChance = 25, Armour = 102, Evasion = 93, MovementPenalty = 0.015, },
 	req = { level = 59, str = 46, dex = 46, },
 }
-itemBases["Avian Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6Cruel"] = {
+	name = "Avian Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1414,7 +1540,8 @@ itemBases["Avian Targe"] = {
 	armour = { BlockChance = 25, Armour = 107, Evasion = 97, MovementPenalty = 0.015, },
 	req = { level = 62, str = 48, dex = 48, },
 }
-itemBases["Mammoth Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex2Endgame"] = {
+	name = "Mammoth Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1425,7 +1552,8 @@ itemBases["Mammoth Targe"] = {
 	armour = { BlockChance = 25, Armour = 112, Evasion = 102, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Baroque Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4Endgame"] = {
+	name = "Baroque Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1436,7 +1564,8 @@ itemBases["Baroque Targe"] = {
 	armour = { BlockChance = 25, Armour = 123, Evasion = 112, MovementPenalty = 0.015, },
 	req = { level = 70, str = 54, dex = 54, },
 }
-itemBases["Soaring Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6Endgame"] = {
+	name = "Soaring Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1447,7 +1576,8 @@ itemBases["Soaring Targe"] = {
 	armour = { BlockChance = 25, Armour = 134, Evasion = 122, MovementPenalty = 0.015, },
 	req = { level = 75, str = 59, dex = 59, },
 }
-itemBases["Golden Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex10Endgame"] = {
+	name = "Golden Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1458,7 +1588,8 @@ itemBases["Golden Targe"] = {
 	armour = { BlockChance = 25, Armour = 145, Evasion = 132, MovementPenalty = 0.015, },
 	req = { level = 80, str = 63, dex = 63, },
 }
-itemBases["Runeforged Hardwood Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex1Verisium"] = {
+	name = "Runeforged Hardwood Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1469,7 +1600,8 @@ itemBases["Runeforged Hardwood Targe"] = {
 	armour = { BlockChance = 25, Armour = 10, Evasion = 7, Ward = 12, MovementPenalty = 0.015, },
 	req = { },
 }
-itemBases["Runeforged Pelage Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex2Verisium"] = {
+	name = "Runeforged Pelage Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1480,7 +1612,8 @@ itemBases["Runeforged Pelage Targe"] = {
 	armour = { BlockChance = 25, Armour = 21, Evasion = 17, Ward = 17, MovementPenalty = 0.015, },
 	req = { level = 8, str = 9, dex = 9, },
 }
-itemBases["Runeforged Studded Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex3Verisium"] = {
+	name = "Runeforged Studded Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1491,7 +1624,8 @@ itemBases["Runeforged Studded Targe"] = {
 	armour = { BlockChance = 25, Armour = 34, Evasion = 29, Ward = 22, MovementPenalty = 0.015, },
 	req = { level = 16, str = 15, dex = 15, },
 }
-itemBases["Runeforged Crescent Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4Verisium"] = {
+	name = "Runeforged Crescent Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1502,7 +1636,8 @@ itemBases["Runeforged Crescent Targe"] = {
 	armour = { BlockChance = 25, Armour = 50, Evasion = 44, Ward = 30, MovementPenalty = 0.015, },
 	req = { level = 26, str = 22, dex = 22, },
 }
-itemBases["Runeforged Chiseled Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex5Verisium"] = {
+	name = "Runeforged Chiseled Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1513,7 +1648,8 @@ itemBases["Runeforged Chiseled Targe"] = {
 	armour = { BlockChance = 25, Armour = 61, Evasion = 54, Ward = 33, MovementPenalty = 0.015, },
 	req = { level = 33, str = 27, dex = 27, },
 }
-itemBases["Runeforged Feathered Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6Verisium"] = {
+	name = "Runeforged Feathered Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1524,7 +1660,8 @@ itemBases["Runeforged Feathered Targe"] = {
 	armour = { BlockChance = 25, Armour = 67, Evasion = 60, Ward = 34, MovementPenalty = 0.015, },
 	req = { level = 37, str = 30, dex = 30, },
 }
-itemBases["Runeforged Stratified Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex7Verisium"] = {
+	name = "Runeforged Stratified Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1535,7 +1672,8 @@ itemBases["Runeforged Stratified Targe"] = {
 	armour = { BlockChance = 25, Armour = 82, Evasion = 74, Ward = 38, MovementPenalty = 0.015, },
 	req = { level = 46, str = 37, dex = 37, },
 }
-itemBases["Runeforged Carved Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex8Verisium"] = {
+	name = "Runeforged Carved Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1546,7 +1684,8 @@ itemBases["Runeforged Carved Targe"] = {
 	armour = { BlockChance = 25, Armour = 89, Evasion = 81, Ward = 40, MovementPenalty = 0.015, },
 	req = { level = 51, str = 40, dex = 40, },
 }
-itemBases["Runeforged Mosaic Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex9Verisium"] = {
+	name = "Runeforged Mosaic Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1557,7 +1696,8 @@ itemBases["Runeforged Mosaic Targe"] = {
 	armour = { BlockChance = 25, Ward = 146, MovementPenalty = 0.015, },
 	req = { level = 52, str = 41, dex = 41, },
 }
-itemBases["Runeforged Aureate Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex10Verisium"] = {
+	name = "Runeforged Aureate Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1568,7 +1708,8 @@ itemBases["Runeforged Aureate Targe"] = {
 	armour = { BlockChance = 25, Ward = 157, MovementPenalty = 0.015, },
 	req = { level = 57, str = 45, dex = 45, },
 }
-itemBases["Runeforged Grand Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex11Verisium"] = {
+	name = "Runeforged Grand Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1579,7 +1720,8 @@ itemBases["Runeforged Grand Targe"] = {
 	armour = { BlockChance = 25, Ward = 176, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Runeforged Polished Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4CruelVerisium"] = {
+	name = "Runeforged Polished Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1590,7 +1732,8 @@ itemBases["Runeforged Polished Targe"] = {
 	armour = { BlockChance = 25, Armour = 79, Evasion = 72, Ward = 53, MovementPenalty = 0.015, },
 	req = { level = 54, str = 42, dex = 42, },
 }
-itemBases["Runeforged Stone Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex5CruelVerisium"] = {
+	name = "Runeforged Stone Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1601,7 +1744,8 @@ itemBases["Runeforged Stone Targe"] = {
 	armour = { BlockChance = 25, Armour = 94, Evasion = 85, Ward = 41, MovementPenalty = 0.015, },
 	req = { level = 59, str = 46, dex = 46, },
 }
-itemBases["Runeforged Avian Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6CruelVerisium"] = {
+	name = "Runeforged Avian Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1612,7 +1756,8 @@ itemBases["Runeforged Avian Targe"] = {
 	armour = { BlockChance = 25, Armour = 86, Evasion = 78, Ward = 59, MovementPenalty = 0.015, },
 	req = { level = 62, str = 48, dex = 48, },
 }
-itemBases["Runeforged Mammoth Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex2EndgameVerisium"] = {
+	name = "Runeforged Mammoth Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1623,7 +1768,8 @@ itemBases["Runeforged Mammoth Targe"] = {
 	armour = { BlockChance = 25, Armour = 106, Evasion = 97, Ward = 44, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, dex = 50, },
 }
-itemBases["Runeforged Baroque Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4EndgameVerisium"] = {
+	name = "Runeforged Baroque Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1634,7 +1780,8 @@ itemBases["Runeforged Baroque Targe"] = {
 	armour = { BlockChance = 25, Armour = 86, Evasion = 78, Ward = 106, MovementPenalty = 0.015, },
 	req = { level = 70, str = 54, dex = 54, },
 }
-itemBases["Runeforged Soaring Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6EndgameVerisium"] = {
+	name = "Runeforged Soaring Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1645,7 +1792,8 @@ itemBases["Runeforged Soaring Targe"] = {
 	armour = { BlockChance = 25, Armour = 113, Evasion = 103, Ward = 53, MovementPenalty = 0.015, },
 	req = { level = 75, str = 59, dex = 59, },
 }
-itemBases["Runeforged Golden Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex10EndgameVerisium"] = {
+	name = "Runeforged Golden Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1656,7 +1804,8 @@ itemBases["Runeforged Golden Targe"] = {
 	armour = { BlockChance = 25, Armour = 57, Evasion = 52, Ward = 185, MovementPenalty = 0.015, },
 	req = { level = 80, str = 63, dex = 63, },
 }
-itemBases["Runemastered Hardwood Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex1VerisiumUnique1"] = {
+	name = "Runemastered Hardwood Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1668,7 +1817,8 @@ itemBases["Runemastered Hardwood Targe"] = {
 	armour = { BlockChance = 25, Armour = 55, Evasion = 49, Ward = 23, MovementPenalty = 0.015, },
 	req = { level = 38, str = 31, dex = 31, },
 }
-itemBases["Runemastered Crescent Targe"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex4VerisiumUnique1"] = {
+	name = "Runemastered Crescent Targe",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1680,7 +1830,8 @@ itemBases["Runemastered Crescent Targe"] = {
 	armour = { BlockChance = 25, Armour = 52, Evasion = 46, Ward = 28, MovementPenalty = 0.015, },
 	req = { level = 38, str = 31, dex = 31, },
 }
-itemBases["Venerable Defender"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDexUnique1"] = {
+	name = "Venerable Defender",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1692,7 +1843,8 @@ itemBases["Venerable Defender"] = {
 	armour = { BlockChance = 28, Armour = 107, Evasion = 97, MovementPenalty = 0.015, },
 	req = { level = 62, str = 64, dex = 64, },
 }
-itemBases["Runemastered Venerable Defender"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique1"] = {
+	name = "Runemastered Venerable Defender",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1704,7 +1856,8 @@ itemBases["Runemastered Venerable Defender"] = {
 	armour = { BlockChance = 26, Armour = 203, Ward = 53, MovementPenalty = 0.03, },
 	req = { level = 65, str = 107, },
 }
-itemBases["Runemastered Venerable Defender"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique2"] = {
+	name = "Runemastered Venerable Defender",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1716,7 +1869,8 @@ itemBases["Runemastered Venerable Defender"] = {
 	armour = { BlockChance = 25, EnergyShield = 135, Ward = 53, },
 	req = { level = 65, int = 107, },
 }
-itemBases["Runemastered Venerable Defender"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique3"] = {
+	name = "Runemastered Venerable Defender",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1728,7 +1882,8 @@ itemBases["Runemastered Venerable Defender"] = {
 	armour = { BlockChance = 20, Evasion = 148, Ward = 42, },
 	req = { level = 65, dex = 107, },
 }
-itemBases["Runemastered Venerable Defender"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique4"] = {
+	name = "Runemastered Venerable Defender",
 	type = "Shield",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1741,7 +1896,8 @@ itemBases["Runemastered Venerable Defender"] = {
 	req = { level = 65, str = 67, dex = 67, },
 }
 
-itemBases["Blazon Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt1"] = {
+	name = "Blazon Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1752,7 +1908,8 @@ itemBases["Blazon Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 10, EnergyShield = 6, MovementPenalty = 0.015, },
 	req = { },
 }
-itemBases["Sigil Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2"] = {
+	name = "Sigil Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1763,7 +1920,8 @@ itemBases["Sigil Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 20, EnergyShield = 9, MovementPenalty = 0.015, },
 	req = { level = 7, str = 8, int = 8, },
 }
-itemBases["Emblem Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt3"] = {
+	name = "Emblem Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1774,7 +1932,8 @@ itemBases["Emblem Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 34, EnergyShield = 12, MovementPenalty = 0.015, },
 	req = { level = 16, str = 15, int = 15, },
 }
-itemBases["Jingling Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4"] = {
+	name = "Jingling Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1785,7 +1944,8 @@ itemBases["Jingling Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 53, EnergyShield = 17, MovementPenalty = 0.015, },
 	req = { level = 28, str = 23, int = 23, },
 }
-itemBases["Sectarian Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt5"] = {
+	name = "Sectarian Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1796,7 +1956,8 @@ itemBases["Sectarian Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 61, EnergyShield = 19, MovementPenalty = 0.015, },
 	req = { level = 33, str = 27, int = 27, },
 }
-itemBases["Omen Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6"] = {
+	name = "Omen Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1807,7 +1968,8 @@ itemBases["Omen Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 66, EnergyShield = 20, MovementPenalty = 0.015, },
 	req = { level = 36, str = 30, int = 30, },
 }
-itemBases["Wayward Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt7"] = {
+	name = "Wayward Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1818,7 +1980,8 @@ itemBases["Wayward Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 80, EnergyShield = 23, MovementPenalty = 0.015, },
 	req = { level = 45, str = 36, int = 36, },
 }
-itemBases["Seer Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt8"] = {
+	name = "Seer Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1829,7 +1992,8 @@ itemBases["Seer Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 88, EnergyShield = 25, MovementPenalty = 0.015, },
 	req = { level = 50, str = 39, int = 39, },
 }
-itemBases["Stoic Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt9"] = {
+	name = "Stoic Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1840,7 +2004,8 @@ itemBases["Stoic Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 91, EnergyShield = 26, MovementPenalty = 0.015, },
 	req = { level = 52, str = 41, int = 41, },
 }
-itemBases["Empyreal Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt10"] = {
+	name = "Empyreal Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1851,7 +2016,8 @@ itemBases["Empyreal Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 99, EnergyShield = 28, MovementPenalty = 0.015, },
 	req = { level = 57, str = 45, int = 45, },
 }
-itemBases["Deified Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt11"] = {
+	name = "Deified Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1862,7 +2028,8 @@ itemBases["Deified Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 112, EnergyShield = 31, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Painted Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt1Cruel"] = {
+	name = "Painted Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1873,7 +2040,8 @@ itemBases["Painted Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 80, EnergyShield = 23, MovementPenalty = 0.015, },
 	req = { level = 45, str = 36, int = 36, },
 }
-itemBases["Engraved Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2Cruel"] = {
+	name = "Engraved Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1884,7 +2052,8 @@ itemBases["Engraved Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 85, EnergyShield = 24, MovementPenalty = 0.015, },
 	req = { level = 48, str = 38, int = 38, },
 }
-itemBases["Descry Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt3Cruel"] = {
+	name = "Descry Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1895,7 +2064,8 @@ itemBases["Descry Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 89, EnergyShield = 26, MovementPenalty = 0.015, },
 	req = { level = 51, str = 40, int = 40, },
 }
-itemBases["Dekharan Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4Cruel"] = {
+	name = "Dekharan Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1906,7 +2076,8 @@ itemBases["Dekharan Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 94, EnergyShield = 27, MovementPenalty = 0.015, },
 	req = { level = 54, str = 42, int = 42, },
 }
-itemBases["Quartered Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt5Cruel"] = {
+	name = "Quartered Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1917,7 +2088,8 @@ itemBases["Quartered Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 102, EnergyShield = 29, MovementPenalty = 0.015, },
 	req = { level = 59, str = 46, int = 46, },
 }
-itemBases["Glowering Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6Cruel"] = {
+	name = "Glowering Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1928,7 +2100,8 @@ itemBases["Glowering Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 107, EnergyShield = 30, MovementPenalty = 0.015, },
 	req = { level = 62, str = 48, int = 48, },
 }
-itemBases["Intricate Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2Endgame"] = {
+	name = "Intricate Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1939,7 +2112,8 @@ itemBases["Intricate Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 112, EnergyShield = 31, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Sekheman Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4Endgame"] = {
+	name = "Sekheman Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1950,7 +2124,8 @@ itemBases["Sekheman Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 123, EnergyShield = 34, MovementPenalty = 0.015, },
 	req = { level = 70, str = 54, int = 54, },
 }
-itemBases["Vaal Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6Endgame"] = {
+	name = "Vaal Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1961,7 +2136,8 @@ itemBases["Vaal Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 134, EnergyShield = 37, MovementPenalty = 0.015, },
 	req = { level = 75, str = 59, int = 59, },
 }
-itemBases["Blacksteel Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt7Endgame"] = {
+	name = "Blacksteel Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1972,7 +2148,8 @@ itemBases["Blacksteel Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 145, EnergyShield = 40, MovementPenalty = 0.015, },
 	req = { level = 80, str = 63, int = 63, },
 }
-itemBases["Runeforged Blazon Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt1Verisium"] = {
+	name = "Runeforged Blazon Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1983,7 +2160,8 @@ itemBases["Runeforged Blazon Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 10, EnergyShield = 6, Ward = 12, MovementPenalty = 0.015, },
 	req = { },
 }
-itemBases["Runeforged Sigil Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2Verisium"] = {
+	name = "Runeforged Sigil Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -1994,7 +2172,8 @@ itemBases["Runeforged Sigil Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 20, EnergyShield = 9, Ward = 16, MovementPenalty = 0.015, },
 	req = { level = 7, str = 8, int = 8, },
 }
-itemBases["Runeforged Emblem Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt3Verisium"] = {
+	name = "Runeforged Emblem Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2005,7 +2184,8 @@ itemBases["Runeforged Emblem Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 34, EnergyShield = 12, Ward = 22, MovementPenalty = 0.015, },
 	req = { level = 16, str = 15, int = 15, },
 }
-itemBases["Runeforged Jingling Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4Verisium"] = {
+	name = "Runeforged Jingling Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2016,7 +2196,8 @@ itemBases["Runeforged Jingling Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 53, EnergyShield = 17, Ward = 31, MovementPenalty = 0.015, },
 	req = { level = 28, str = 23, int = 23, },
 }
-itemBases["Runeforged Sectarian Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt5Verisium"] = {
+	name = "Runeforged Sectarian Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2027,7 +2208,8 @@ itemBases["Runeforged Sectarian Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 61, EnergyShield = 19, Ward = 33, MovementPenalty = 0.015, },
 	req = { level = 33, str = 27, int = 27, },
 }
-itemBases["Runeforged Omen Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6Verisium"] = {
+	name = "Runeforged Omen Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2038,7 +2220,8 @@ itemBases["Runeforged Omen Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 66, EnergyShield = 20, Ward = 34, MovementPenalty = 0.015, },
 	req = { level = 36, str = 30, int = 30, },
 }
-itemBases["Runeforged Wayward Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt7Verisium"] = {
+	name = "Runeforged Wayward Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2049,7 +2232,8 @@ itemBases["Runeforged Wayward Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 80, EnergyShield = 23, Ward = 38, MovementPenalty = 0.015, },
 	req = { level = 45, str = 36, int = 36, },
 }
-itemBases["Runeforged Seer Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt8Verisium"] = {
+	name = "Runeforged Seer Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2060,7 +2244,8 @@ itemBases["Runeforged Seer Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 88, EnergyShield = 25, Ward = 40, MovementPenalty = 0.015, },
 	req = { level = 50, str = 39, int = 39, },
 }
-itemBases["Runeforged Stoic Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt9Verisium"] = {
+	name = "Runeforged Stoic Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2071,7 +2256,8 @@ itemBases["Runeforged Stoic Crest Shield"] = {
 	armour = { BlockChance = 25, Ward = 146, MovementPenalty = 0.015, },
 	req = { level = 52, str = 41, int = 41, },
 }
-itemBases["Runeforged Empyreal Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt10Verisium"] = {
+	name = "Runeforged Empyreal Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2082,7 +2268,8 @@ itemBases["Runeforged Empyreal Crest Shield"] = {
 	armour = { BlockChance = 25, Ward = 157, MovementPenalty = 0.015, },
 	req = { level = 57, str = 45, int = 45, },
 }
-itemBases["Runeforged Deified Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt11Verisium"] = {
+	name = "Runeforged Deified Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2093,7 +2280,8 @@ itemBases["Runeforged Deified Crest Shield"] = {
 	armour = { BlockChance = 25, Ward = 176, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Runeforged Dekharan Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4CruelVerisium"] = {
+	name = "Runeforged Dekharan Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2104,7 +2292,8 @@ itemBases["Runeforged Dekharan Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 79, EnergyShield = 22, Ward = 53, MovementPenalty = 0.015, },
 	req = { level = 54, str = 42, int = 42, },
 }
-itemBases["Runeforged Quartered Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt5CruelVerisium"] = {
+	name = "Runeforged Quartered Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2115,7 +2304,8 @@ itemBases["Runeforged Quartered Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 94, EnergyShield = 26, Ward = 41, MovementPenalty = 0.015, },
 	req = { level = 59, str = 46, int = 46, },
 }
-itemBases["Runeforged Glowering Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6CruelVerisium"] = {
+	name = "Runeforged Glowering Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2126,7 +2316,8 @@ itemBases["Runeforged Glowering Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 86, EnergyShield = 24, Ward = 59, MovementPenalty = 0.015, },
 	req = { level = 62, str = 48, int = 48, },
 }
-itemBases["Runeforged Intricate Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisium"] = {
+	name = "Runeforged Intricate Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2137,7 +2328,8 @@ itemBases["Runeforged Intricate Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 106, EnergyShield = 29, Ward = 44, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, int = 50, },
 }
-itemBases["Runeforged Sekheman Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4EndgameVerisium"] = {
+	name = "Runeforged Sekheman Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2148,7 +2340,8 @@ itemBases["Runeforged Sekheman Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 86, EnergyShield = 24, Ward = 106, MovementPenalty = 0.015, },
 	req = { level = 70, str = 54, int = 54, },
 }
-itemBases["Runeforged Vaal Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6EndgameVerisium"] = {
+	name = "Runeforged Vaal Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2159,7 +2352,8 @@ itemBases["Runeforged Vaal Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 126, EnergyShield = 35, Ward = 26, MovementPenalty = 0.015, },
 	req = { level = 75, str = 59, int = 59, },
 }
-itemBases["Runeforged Blacksteel Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt7EndgameVerisium"] = {
+	name = "Runeforged Blacksteel Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2170,7 +2364,8 @@ itemBases["Runeforged Blacksteel Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 52, EnergyShield = 15, Ward = 194, MovementPenalty = 0.015, },
 	req = { level = 80, str = 63, int = 63, },
 }
-itemBases["Runemastered Blazon Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt1VerisiumUnique1"] = {
+	name = "Runemastered Blazon Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2182,7 +2377,8 @@ itemBases["Runemastered Blazon Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 43, EnergyShield = 13, Ward = 47, MovementPenalty = 0.015, },
 	req = { level = 40, str = 32, int = 32, },
 }
-itemBases["Runemastered Sigil Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2VerisiumUnique1"] = {
+	name = "Runemastered Sigil Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2194,7 +2390,8 @@ itemBases["Runemastered Sigil Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 65, EnergyShield = 19, Ward = 12, MovementPenalty = 0.015, },
 	req = { level = 40, str = 32, int = 32, },
 }
-itemBases["Runemastered Emblem Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt3VerisiumUnique1"] = {
+	name = "Runemastered Emblem Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2206,7 +2403,8 @@ itemBases["Runemastered Emblem Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 48, EnergyShield = 14, Ward = 34, MovementPenalty = 0.015, },
 	req = { level = 38, str = 31, int = 31, },
 }
-itemBases["Runemastered Jingling Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt4VerisiumUnique1"] = {
+	name = "Runemastered Jingling Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2218,7 +2416,8 @@ itemBases["Runemastered Jingling Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 41, EnergyShield = 12, Ward = 45, MovementPenalty = 0.015, },
 	req = { level = 38, str = 31, int = 31, },
 }
-itemBases["Runemastered Omen Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt6VerisiumUnique1"] = {
+	name = "Runemastered Omen Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2230,7 +2429,8 @@ itemBases["Runemastered Omen Crest Shield"] = {
 	armour = { BlockChance = 25, Armour = 42, EnergyShield = 12, Ward = 82, MovementPenalty = 0.015, },
 	req = { level = 48, str = 38, int = 38, },
 }
-itemBases["Runemastered Intricate Crest Shield"] = {
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisiumUnique1"] = {
+	name = "Runemastered Intricate Crest Shield",
 	type = "Shield",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2243,7 +2443,8 @@ itemBases["Runemastered Intricate Crest Shield"] = {
 	req = { level = 65, str = 50, int = 50, },
 }
 
-itemBases["Golden Flame"] = {
+itemBases["Metadata/Items/Armours/Shields/ShieldDemigods"] = {
+	name = "Golden Flame",
 	type = "Shield",
 	quality = 20,
 	socketLimit = 3,

@@ -848,7 +848,7 @@ function TreeTabClass:OpenExportPopup()
 	popup = main:OpenPopup(380, 100, "Export Tree", controls, "done", "edit")
 end
 
-function TreeTabClass:ModifyAttributePopup(hoverNode)
+function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 	local controls = { }
 	local spec = self.build.spec
 	local attributes = { "Strength", "Dexterity", "Intelligence" }
@@ -857,7 +857,10 @@ function TreeTabClass:ModifyAttributePopup(hoverNode)
 	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
 		spec:SwitchAttributeNode(hoverNode.id, controls.attrSelect.selIndex)
 		spec.attributeIndex = controls.attrSelect.selIndex
+		local prevAllocMode = spec.allocMode
+		spec.allocMode = allocMode or prevAllocMode
 		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath)
+		spec.allocMode = prevAllocMode
 		spec:AddUndoState()
 		self.build.buildFlag = true
 		main:ClosePopup()
@@ -929,6 +932,10 @@ function TreeTabClass:SetPowerCalc(powerStat)
 	self.controls.powerReportList:SetReport(powerStat, nil)
 end
 
+function TreeTabClass:IsPowerReportNode(node)
+	return not node.ascendancyName and (node.type == "Normal" or node.type == "Keystone" or node.type == "Notable")
+end
+
 function TreeTabClass:BuildPowerReportList(currentStat)
 	local report = {}
 
@@ -961,7 +968,7 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 	-- search all nodes, ignoring ascendancies, sockets, etc.
 	for nodeId, node in pairs(self.build.spec.nodes) do
 		local isAlloc = node.alloc or self.build.calcsTab.mainEnv.grantedPassives[nodeId]
-		if (node.type == "Normal" or node.type == "Keystone" or node.type == "Notable") and not node.ascendancyName then
+		if self:IsPowerReportNode(node) then
 			local pathDist
 			if isAlloc then
 				pathDist = #(node.depends or { }) == 0 and 1 or #node.depends
