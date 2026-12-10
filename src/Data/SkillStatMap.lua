@@ -3121,6 +3121,9 @@ return function(mod, flag, skill)
 ["remnants_affect_allies_in_presence_instead"] = {
 	flag("RemnantsAffectAllies"),
 },
+["sanguine_revelry_rage_gain_per_pickup"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", remnant = true }),
+},
 ["remnant_effect_+%"] = {
 	mod("RemnantEffect", "INC", nil),
 },

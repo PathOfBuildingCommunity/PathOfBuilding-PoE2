@@ -104,6 +104,7 @@ return function(mod, flag)
 #emit
 
 #monster Metadata/Monsters/Daemon/TangmazuRavensDaemon/TangmazuRavensDaemon MistRaven
+#mod flag("CanReceiveRemnantBuffs")
 #emit
 
 #monster Metadata/Monsters/UniqueItemMonsters/AzmerianSwarmMinion/AzmerianSwarmMinion AzmerianSwarm
