@@ -2734,7 +2734,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			stunThresholdSource = stunThresholdSource.." and "..ESMult.."% of Energy Shield"
 		end
 		local StunThresholdInc = 1 + modDB:Sum("INC", nil, "StunThreshold") / 100
-		local StunThresholdMore = modDB:More("INC", nil, "StunThreshold")
+		local StunThresholdMore = modDB:More(nil, "StunThreshold")
 		local StunThresholdModBase = modDB:Sum("BASE", nil, "StunThreshold")
 		output.StunThreshold = (stunThresholdBase + StunThresholdModBase) * StunThresholdInc * StunThresholdMore
 
