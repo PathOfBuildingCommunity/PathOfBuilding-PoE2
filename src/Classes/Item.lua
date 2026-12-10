@@ -2939,10 +2939,14 @@ function ItemClass:BuildModList()
 		end
 	end
 	self.grantedSkills = { }
+	local skillVariants = { }
+	for _, variant in ipairs(baseList:List(nil, "ExtraSkillVariant")) do
+		skillVariants[variant.skillId] = variant.variantId
+	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
 			t_insert(self.grantedSkills, {
-				skillId = skill.skillId,
+				skillId = skillVariants[skill.skillId] or skill.skillId,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,

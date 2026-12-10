@@ -1019,14 +1019,18 @@ local function setupGem(gem, gemId)
 	data.gemsByGameId[gem.gameId] = data.gemsByGameId[gem.gameId] or {}
 	data.gemsByGameId[gem.gameId][gem.variantId] = gem
 	data.gemNameForModSource[gem.grantedEffect.modSource] = gem.name
+	-- Unique items' own triggered versions of skill gems share the gem's name
+	gem.uniqueTriggered = gem.grantedEffect.fromItem and gem.grantedEffect.skillTypes[SkillType.InbuiltTrigger] or nil
 	local baseName = gem.name
 	if gem.grantedEffect.support and gem.grantedEffectId ~= "SupportBarrage" then
 		baseName = baseName .. " Support"
 	end
-	data.gemForBaseName[baseName:lower()] = gemId
-	-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
-	if gem.baseTypeName and gem.baseTypeName ~= baseName then
-		data.gemForBaseName[gem.baseTypeName:lower()] = gemId
+	if not gem.uniqueTriggered then
+		data.gemForBaseName[baseName:lower()] = gemId
+		-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
+		if gem.baseTypeName and gem.baseTypeName ~= baseName then
+			data.gemForBaseName[gem.baseTypeName:lower()] = gemId
+		end
 	end
 	gem.additionalGrantedEffects = {}
 	gem.grantedEffectList = {

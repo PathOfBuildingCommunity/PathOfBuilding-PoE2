@@ -41,6 +41,29 @@ describe("TestItemParse", function()
 			assert.are.same({ type = "PerStat", stat = "PiercedCount" }, mods[1][1])
 		end
 	end)
+	it("grants the skill gem over supports and unique triggered skills of the same name", function()
+		local function grantedSkillIds(item)
+			local ids = { }
+			for _, skill in ipairs(item.grantedSkills) do
+				table.insert(ids, skill.skillId)
+			end
+			return ids
+		end
+		local function unique(list, name)
+			for _, rawUnique in ipairs(data.uniques[list]) do
+				if rawUnique:match("^" .. name) then
+					return new("Item"):Item(rawUnique)
+				end
+			end
+		end
+		assert.are.same({ "UnleashPlayer" }, grantedSkillIds(new("Item"):Item(raw("Implicits: 1\nGrants Skill: Level 20 Unleash", "Roaring Staff"))))
+		assert.are.same({ "LightningBoltPlayer" }, grantedSkillIds(new("Item"):Item(raw("Implicits: 1\nGrants Skill: Level 20 Lightning Bolt", "Voltaic Staff"))))
+		-- The "Trigger <skill> Skill" line marks the item's own triggered version
+		assert.are.same({ "UniqueBreachLightningBoltPlayer" }, grantedSkillIds(unique("amulet", "Choir of the Storm")))
+		assert.are.same({ "FireboltPlayer", "UniqueDuskVigilTriggeredBlazingClusterPlayer" }, grantedSkillIds(unique("staff", "Dusk Vigil")))
+		assert.are.same({ "LightningBoltPlayer", "UniqueEarthboundTriggeredSparkPlayer" }, grantedSkillIds(unique("staff", "Earthbound")))
+		assert.are.same({ "CorpsewadeCorpseCloudPlayer" }, grantedSkillIds(unique("boots", "Corpsewade")))
+	end)
 
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
