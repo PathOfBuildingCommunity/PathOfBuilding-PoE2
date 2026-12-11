@@ -52,6 +52,8 @@ local weaponClassMap = {
 
 local gems = { }
 local trueGemNames = { }
+local exportedSkills = { }
+local currentTemplate
 
 local directiveTable = { }
 
@@ -130,12 +132,12 @@ directiveTable.skill = function(state, args, out)
 		displayName = args
 	end
 	state.infoGrantedId = grantedId
-	out:write('skills["', grantedId, '"] = {\n')
 	local granted = dat("GrantedEffects"):GetRow("Id", grantedId)
 	if not granted then
-		ConPrintf('Unknown GE: "'..grantedId..'"')
-		return
+		error(("Skills/%s.txt: #skill %s is not in GrantedEffects. It was probably renamed or removed in the game data"):format(currentTemplate, grantedId), 0)
 	end
+	exportedSkills[grantedId] = true
+	out:write('skills["', grantedId, '"] = {\n')
 	local gemEffect = dat("GemEffects"):GetRow("GrantedEffect", granted)
 	local secondaryEffect
 	if not gemEffect then
@@ -487,8 +489,8 @@ end
 directiveTable.set = function(state, args, out)
 	local statSetId = args
 	local originalGrantedEffectStatSet = dat("GrantedEffectStatSets"):GetRow("Id", statSetId)
-	if dat("GrantedEffectStatSetsPerLevel"):GetRowList("GrantedEffectStatSets", originalGrantedEffectStatSet) == nil or originalGrantedEffectStatSet == nil then
-		ConPrintf(args.." is not a valid Granted Effect")
+	if not originalGrantedEffectStatSet then
+		error(("Skills/%s.txt: #set %s in skill %s is not in GrantedEffectStatSets. It was probably renamed or removed in the game data"):format(currentTemplate, statSetId, state.infoGrantedId), 0)
 	end
 	local grantedEffectStatSet = copyTableSafe(originalGrantedEffectStatSet, false, true)
 	local statsPerLevel = copyTableSafe(dat("GrantedEffectStatSetsPerLevel"):GetRowList("GrantedEffectStatSets", originalGrantedEffectStatSet), false, true)
@@ -909,6 +911,7 @@ directiveTable.mods = function(state, args, out)
 end
 
 for _, name in pairs({"act_str","act_dex","act_int","other","minion","spectre","sup_str","sup_dex","sup_int"}) do
+	currentTemplate = name
 	processTemplateFile(name, "Skills/", "../Data/Skills/", directiveTable)
 end
 
@@ -935,6 +938,9 @@ for skillGem in dat("SkillGems"):Rows() do
 			if gemEffect.AdditionalGrantedEffects then
 				for count, additionalGrantedEffect in ipairs(gemEffect.AdditionalGrantedEffects) do
 					out:write('\t\tadditionalGrantedEffectId' .. tostring(count) .. ' = "', additionalGrantedEffect.Id, '",\n')
+					if not exportedSkills[additionalGrantedEffect.Id] then
+						ConPrintf("Gem %s grants %s, which has no #skill in the skill templates", gemEffect.Id, additionalGrantedEffect.Id)
+					end
 				end
 			end
 			if gemEffect.GrantedEffectDisplayOrder then

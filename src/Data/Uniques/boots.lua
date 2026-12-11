@@ -38,7 +38,7 @@ The Infinite Pursuit
 Bronze Greaves
 Variant: Pre 0.1.1
 Variant: Current
-10% increased Movement Speed
+15% increased Movement Speed
 (100-150)% increased Armour
 +(80-100) to maximum Life
 (80-100)% increased Chance to be afflicted by Ailments when Hit
@@ -61,7 +61,7 @@ Trimmed Greaves
 Variant: Pre 0.1.1
 Variant: Current
 {variant:1}10% increased Movement Speed
-{variant:2}15% increased Movement Speed
+{variant:2}20% increased Movement Speed
 (50-100)% increased Armour
 50% increased Attribute Requirements
 Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed
@@ -98,13 +98,13 @@ Variant: Current
 Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again
 ]],[[
 Thunderstep
-Steeltoe Boots
+Studded Boots
 Source: No longer obtainable
 Variant: Pre 0.1.1
 Variant: Current
 {variant:1}(10-15)% increased Movement Speed
-{variant:2}(10-20)% increased Movement Speed
-(40-60)% increased Evasion Rating
+{variant:2}(15-25)% increased Movement Speed
+(80-100)% increased Evasion Rating
 +(3-5)% to Maximum Lightning Resistance
 {variant:1}+(25-35)% to Lightning Resistance
 {variant:2}+(30-50)% to Lightning Resistance
@@ -147,7 +147,7 @@ Feathered Sandals
 Variant: Pre 0.1.1
 Variant: Current
 {variant:1}(10-15)% increased Movement Speed
-{variant:2}(10-20)% increased Movement Speed
+{variant:2}(15-20)% increased Movement Speed
 (50-100)% increased Energy Shield
 +(10-20) to Intelligence
 {variant:2}Curse Skills have (10-20)% increased Cast Speed
@@ -235,7 +235,7 @@ Drop Shocked Ground while moving, lasting 8 seconds
 Beetlebite
 Velour Shoes
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
-(20-30)% increased Movement Speed
+(15-20)% increased Movement Speed
 (60-120)% increased Evasion and Energy Shield
 Aggravate Bleeding on Enemies when they Enter your Presence
 100% increased Thorns damage
@@ -271,13 +271,13 @@ Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
-(15-30)% increased Movement Speed
+30% increased Movement Speed
 {variant:1}(60-80)% increased Armour, Evasion and Energy Shield
 {variant:2}(100-150)% increased Armour, Evasion and Energy Shield
 {variant:3}(200-250)% increased Armour, Evasion and Energy Shield
 Dodge Roll avoids all Hits
 {variant:3}Gain Overencumbrance for 4 seconds when you Dodge Roll
-{variant:3}Your speed is Unaffected by Slows while Sprinting
+{variant:3}Your speed is unaffected by Slows while Sprinting
 {variant:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
 ]],
 }

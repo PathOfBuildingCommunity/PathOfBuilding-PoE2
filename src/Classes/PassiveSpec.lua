@@ -221,7 +221,22 @@ function PassiveSpecClass:Load(xml, dbFileName)
 				masteryEffects[tonumber(mastery)] = tonumber(effect)
 			end
 		end
-		self:ImportFromNodeList(nil, classId, ascendClassId, tonumber(xml.attrib.secondaryAscendClassId or 0), hashList, weaponSets, { }, masteryEffects)
+		local variantOverrides = { }
+		for _, node in ipairs(xml) do
+			if type(node) == "table" and node.elem == "Overrides" then
+				for _, child in ipairs(node) do
+					if child.elem == "VariantOverride" then
+						local nodeId = tonumber(child.attrib.nodeId)
+						if self:SwitchVariantNode(nodeId, tonumber(child.attrib.effectId)) then
+							variantOverrides[nodeId] = self.hashOverrides[nodeId]
+						else
+							ConPrintf("[PassiveSpecClass:Load] Invalid variant override for node " .. tostring(child.attrib.nodeId))
+						end
+					end
+				end
+			end
+		end
+		self:ImportFromNodeList(nil, classId, ascendClassId, tonumber(xml.attrib.secondaryAscendClassId or 0), hashList, weaponSets, variantOverrides, masteryEffects)
 		for _, node in pairs(xml) do
 			if type(node) == "table" then
 				if node.elem == "Overrides" then
@@ -251,8 +266,7 @@ function PassiveSpecClass:Load(xml, dbFileName)
 									self:SwitchAttributeNode(otherId, attributeIndex )
 								end
 							end
-
-						else
+						elseif child.elem ~= "VariantOverride" then
 							ConPrintf("[PassiveSpecClass:Load] Unexpected element found in Overrides: " .. child.elem)
 						end
 					end
@@ -378,6 +392,10 @@ function PassiveSpecClass:Save(xml)
 					-- other attribute types not currently supported
 					t_insert(others, { elem = "other", attrib = {id=tostring(nodeId), dn=tostring(node.dn)} })
 				end
+			elseif node.isMultipleChoiceVariant and node.variantEffectId then
+				t_insert(overrides, { elem = "VariantOverride", attrib = {
+					nodeId = tostring(nodeId), effectId = tostring(node.variantEffectId)
+				} })
 			end
 		end
 		local attributeOverride = { elem = "AttributeOverride", attrib = { strNodes = table.concat(strList, ","), dexNodes = table.concat(dexList, ","), intNodes = table.concat(intList, ",") } }
@@ -432,9 +450,18 @@ function PassiveSpecClass:ImportFromNodeList(className, classId, ascendClassId, 
 		end
 	end
 	for id, override in pairs(hashOverrides) do
+		if override.variantEffectId then
+			if self:SwitchVariantNode(id, override.variantEffectId) then
+				override = self.hashOverrides[id]
+			else
+				ConPrintf("[PassiveSpecClass:ImportFromNodeList] Invalid variant override for node " .. tostring(id))
+				self.hashOverrides[id] = nil
+				override = nil
+			end
+		end
 		local node = self.nodes[id]
 		
-		if node then
+		if node and override then
 			self:ReplaceNode(node, override)
 		end
 	end
@@ -460,8 +487,30 @@ function PassiveSpecClass:ImportFromNodeList(className, classId, ascendClassId, 
 		end
 	end
 
+	self:RestoreVariantsFromAllocations()
 	-- Rebuild all the node paths and dependencies
 	self:BuildAllDependsAndPaths()
+end
+
+-- Older builds and passive links may carry only the allocated node IDs.
+function PassiveSpecClass:RestoreVariantsFromAllocations()
+	local inferredEffects = { }
+	for _, node in pairs(self.allocNodes) do
+		local requirement = node.variantRequirement
+		if requirement and requirement.effectId and self.allocNodes[requirement.nodeId] and not self.hashOverrides[requirement.nodeId] then
+			local previousEffect = inferredEffects[requirement.nodeId]
+			if previousEffect == nil or previousEffect == requirement.effectId then
+				inferredEffects[requirement.nodeId] = requirement.effectId
+			else
+				inferredEffects[requirement.nodeId] = false
+			end
+		end
+	end
+	for nodeId, effectId in pairs(inferredEffects) do
+		if effectId then
+			self:SwitchVariantNode(nodeId, effectId)
+		end
+	end
 end
 
 function PassiveSpecClass:AllocateDecodedNodes(nodes, isCluster, endian)
@@ -609,6 +658,7 @@ function PassiveSpecClass:DecodePoePlannerURL(url, return_tree_version_only)
 	local masteryEffects = b:sub(idx  + 2, masteryEnd - 1)
 	-- print("idx + 2 , masteryEnd, masteryCount, len(masteryEffects)", idx + 2, masteryEnd, masteryCount, #masteryEffects)
 	self:AllocateMasteryEffects(masteryEffects, "little")
+	self:RestoreVariantsFromAllocations()
 end
 
 -- Decode the given GGG passive tree URL
@@ -655,6 +705,7 @@ function PassiveSpecClass:DecodeURL(url)
 	local masteryEnd = masteryStart + (b:byte(masteryStart) * 4)
 	local masteryEffects = b:sub(masteryStart + 1, masteryEnd)
 	self:AllocateMasteryEffects(masteryEffects, "big")
+	self:RestoreVariantsFromAllocations()
 end
 
 -- Encodes the current spec into a URL, using the official skill tree's format
@@ -911,9 +962,20 @@ function PassiveSpecClass:ResetNodes()
 		if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
 			node.alloc = false
 			self.allocNodes[id] = nil
+			if node.isMultipleChoiceVariant then
+				self.hashOverrides[id] = nil
+				self:ReplaceNode(node, self.tree.nodes[id])
+			end
 		end
 	end
 	wipeTable(self.masterySelections)
+end
+
+function PassiveSpecClass:IsNodeVariantVisible(node)
+	local requirement = node.variantRequirement
+	local parent = self.allocNodes[requirement.nodeId]
+	local override = parent and self.hashOverrides[parent.id]
+	return requirement.effectId == (override and override.variantEffectId or nil)
 end
 
 -- Allocate the given node, if possible, and all nodes along the path to the node
@@ -939,6 +1001,9 @@ local function pathHasUnallocGlobalNode(path)
 	return false
 end
 function PassiveSpecClass:GetAllocationPath(target, allocMode, allocatedOnly, skipRoot)
+	if target.variantRequirement and (not target.variantRequirement.effectId or not self:IsNodeVariantVisible(target)) then
+		return
+	end
 	-- Build a shortest path using only roots and allocated nodes that are valid for the requested alloc mode.
 	local visited = { }
 	local prev = { }
@@ -982,6 +1047,9 @@ function PassiveSpecClass:GetAllocationPath(target, allocMode, allocatedOnly, sk
 						break
 					end
 				end
+			end
+			if other.variantRequirement and (not other.variantRequirement.effectId or not self:IsNodeVariantVisible(other)) then
+				canPath = false
 			end
 			local otherMode = other.allocMode or 0
 			local canVisit = allocatedOnly and other.alloc and self:CanPathThroughAllocMode(allocMode, other) and (otherMode > 0 or other.type ~= "ClassStart" and other.type ~= "AscendClassStart") or not allocatedOnly and (not other.alloc or self:CanPathThroughAllocMode(allocMode, other)) and not (allocMode > 0 and isUnallocGlobalNode(other))
@@ -1038,6 +1106,9 @@ function PassiveSpecClass:AllocNode(node, altPath)
 
 	-- Allocate all nodes along the path
 	if #node.intuitiveLeapLikesAffecting > 0 then
+		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
+			self:SwitchVariantNode(node.id, node.options[1].effectId)
+		end
 		node.alloc = true
 		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or self.allocMode
 		self.allocNodes[node.id] = node
@@ -1048,6 +1119,8 @@ function PassiveSpecClass:AllocNode(node, altPath)
 			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
 			if pathNode.isAttribute then 
 				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
+			elseif pathNode.isMultipleChoiceVariant and not self.hashOverrides[pathNode.id] then
+				self:SwitchVariantNode(pathNode.id, pathNode.options[1].effectId)
 			end
 			self.allocNodes[pathNode.id] = pathNode
 		end
@@ -1078,6 +1151,10 @@ function PassiveSpecClass:DeallocSingleNode(node)
 	node.alloc = false
 	node.allocMode = 0
 	self.allocNodes[node.id] = nil
+	if node.isMultipleChoiceVariant then
+		self.hashOverrides[node.id] = nil
+		self:ReplaceNode(node, self.tree.nodes[node.id])
+	end
 	if node.type == "Mastery" then
 		self:AddMasteryEffectOptionsToNode(node)
 		self.masterySelections[node.id] = nil
@@ -1089,7 +1166,7 @@ function PassiveSpecClass:DeallocNode(node)
 	self.build.treeTab.viewer.searchStrCached = ""
 	for _, depNode in ipairs(node.depends) do
 		-- reset any switched attribute nodes
-		if depNode.isAttribute then
+		if depNode.isAttribute or depNode.isMultipleChoiceVariant then
 			self.hashOverrides[depNode.id] = nil
 		end
 		self:DeallocSingleNode(depNode)
@@ -1488,7 +1565,8 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 			end
 
 			if (distViaNode < otherDist or preferNormalRoot)
-				and node.type ~= "Mastery" and other.type ~= "ClassStart" and other.type ~= "AscendClassStart" and (not other.alloc or self:CanPathThroughAllocMode(node.allocMode or 0, other)) and (node.ascendancyName == other.ascendancyName or (nodeDist == 0 and not other.ascendancyName)) and canPath then
+				and node.type ~= "Mastery" and other.type ~= "ClassStart" and other.type ~= "AscendClassStart" and (not other.alloc or self:CanPathThroughAllocMode(node.allocMode or 0, other)) and (node.ascendancyName == other.ascendancyName or (nodeDist == 0 and not other.ascendancyName)) and canPath
+				and (not other.variantRequirement or other.variantRequirement.effectId and self:IsNodeVariantVisible(other)) then
 				-- if this node is free, push it to the front so that it can shorten paths
 				if weight == 0 then
 					qStart = qStart - 1
@@ -1527,6 +1605,11 @@ end
 
 -- Rebuilds dependencies and paths for all nodes
 function PassiveSpecClass:BuildAllDependsAndPaths()
+	for _, node in pairs(self.allocNodes) do
+		if node.variantRequirement and (not node.variantRequirement.effectId or not self:IsNodeVariantVisible(node)) then
+			self:DeallocSingleNode(node)
+		end
+	end
 	-- This table will keep track of which nodes have been visited during each path-finding attempt
 	local visited = { }
 	local attributes = { "Dexterity", "Intelligence", "Strength", "Attribute" }
@@ -1539,6 +1622,15 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		if self.allocNodes[socketNodeId] then
 			local item = self:GetJewel(itemId)
 			local className = item and item.jewelData.alternateClassStart
+			local startNodeId = self.tree.classStartNodeNameMap[className]
+			local startNode = startNodeId and self.nodes[startNodeId]
+			if startNode then
+				alternateClassStartNodes[startNode.id] = startNode
+			end
+		end
+	end
+	for _, node in pairs(self.allocNodes) do
+		for _, className in ipairs(node.modList:List(nil, "AlternateClassStart")) do
 			local startNodeId = self.tree.classStartNodeNameMap[className]
 			local startNode = startNodeId and self.nodes[startNodeId]
 			if startNode then
@@ -1660,7 +1752,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		if self.hashOverrides[node.id] then
 			-- before building path we need to check for hashOverrides still valid
 			local overrideNode = self.hashOverrides[node.id]
-			if self:IsUnlockedAttributeForNodeId(node.id, overrideNode.dn) then
+			if not node.isAttribute or self:IsUnlockedAttributeForNodeId(node.id, overrideNode.dn) then
 				-- valid override
 				self:ReplaceNode(node, self.hashOverrides[node.id])
 			else
@@ -2938,4 +3030,25 @@ function PassiveSpecClass:GetNextAttributeIndexForNodeId(nodeId, currentAttribut
 		end
 	end
 	return 1
+end
+
+function PassiveSpecClass:SwitchVariantNode(nodeId, effectId)
+	local treeNode = self.tree.nodes[nodeId]
+	if not treeNode or not treeNode.isMultipleChoiceVariant then
+		return false
+	end
+	for _, option in ipairs(treeNode.options) do
+		if option.effectId == effectId then
+			local newNode = copyTableSafe(treeNode, true, true)
+			self:ReplaceNode(newNode, option)
+			newNode.variantEffectId = effectId
+			self.hashOverrides[nodeId] = newNode
+			self.build.treeTab.viewer.searchStrCached = ""
+			if self.nodes[nodeId] then
+				self:ReplaceNode(self.nodes[nodeId], newNode)
+			end
+			return true
+		end
+	end
+	return false
 end

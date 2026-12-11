@@ -75,8 +75,48 @@ return {
 			[1]="support_explosive_growth_explosion_delay_X_ms"
 		}
 	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="DNT-UNUSED Explosion deals {0}% more Damage with Hits for each Poison on the Enemy, up to {1}%"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="DNT-UNUSED Explosion deals {0}% less Damage with Hits for each Poison on the Enemy, up to {1}%"
+			}
+		},
+		stats={
+			[1]="support_attack_accelerated_growth_hit_damage_+%_final_per_poison_stack",
+			[2]="support_attack_accelerated_growth_hit_damage_max_poison_stacks"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	parent="skill_stat_descriptions",
+	["support_attack_accelerated_growth_hit_damage_+%_final_per_poison_stack"]=4,
+	["support_attack_accelerated_growth_hit_damage_max_poison_stacks"]=4,
 	["support_explosive_growth_explosion_delay_X_ms"]=3
 }

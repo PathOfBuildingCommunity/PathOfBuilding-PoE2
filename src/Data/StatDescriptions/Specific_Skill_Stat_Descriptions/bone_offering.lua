@@ -9,6 +9,46 @@ return {
 	},
 	[2]={
 		[1]={
+		},
+		stats={
+			[1]="active_skill_area_of_effect_radius"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=10,
+						[2]=10
+					}
+				},
+				text="Explosion radius is {0} metre"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Explosion radius is {0} metres"
+			}
+		},
+		stats={
+			[1]="active_skill_base_area_of_effect_radius"
+		}
+	},
+	[4]={
+		[1]={
 			[1]={
 				[1]={
 					k="milliseconds_to_seconds_2dp_if_required",
@@ -40,7 +80,7 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[3]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -69,7 +109,7 @@ return {
 			[1]="bone_offering_damage_taken_+%_final"
 		}
 	},
-	[4]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -85,17 +125,67 @@ return {
 			[1]="bone_offering_hit_threshold_%_of_maximum_life"
 		}
 	},
-	[5]={
+	[7]={
 		[1]={
 		},
 		stats={
 			[1]="minion_duration"
 		}
 	},
+	[8]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Damage reduction lingers for {0:+d} seconds after Shield is lost"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Damage reduction lingers for {0} second after Shield is lost"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Damage reduction lingers for {0} seconds after Shield is lost"
+			}
+		},
+		stats={
+			[1]="bone_offering_after_shield_loss_buff_duration_ms"
+		}
+	},
+	["active_skill_area_of_effect_radius"]=2,
+	["active_skill_base_area_of_effect_radius"]=3,
 	["base_secondary_skill_effect_duration"]=1,
-	["base_skill_effect_duration"]=2,
-	["bone_offering_damage_taken_+%_final"]=3,
-	["bone_offering_hit_threshold_%_of_maximum_life"]=4,
-	["minion_duration"]=5,
+	["base_skill_effect_duration"]=4,
+	["bone_offering_after_shield_loss_buff_duration_ms"]=8,
+	["bone_offering_damage_taken_+%_final"]=5,
+	["bone_offering_hit_threshold_%_of_maximum_life"]=6,
+	["minion_duration"]=7,
 	parent="skill_stat_descriptions"
 }

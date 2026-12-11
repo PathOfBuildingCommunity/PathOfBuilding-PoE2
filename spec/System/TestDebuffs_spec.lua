@@ -122,6 +122,79 @@ describe("TestAilments", function()
 		assert.are.equal(baseChaosHit, outputAtStacks(2, 10).AverageHit)
 	end)
 
+	it("adds chaos hit damage taken to the player's Withered with Withering Disintegration", function()
+		build.skillsTab:PasteSocketGroup("Essence Drain 15/0  1")
+		build.skillsTab:PasteSocketGroup("Fireball 15/0  1")
+		build.skillsTab:PasteSocketGroup("Withering Presence 15/0  1")
+		build.skillsTab:PasteSocketGroup("Flame Wall 15/0  1")
+		build.configTab.input.customMods = [[
+			100% chance to Poison on Hit
+		]]
+
+		local function outputAtStacks(group, stacks)
+			build.mainSocketGroup = group
+			build.configTab.input.multiplierWitheredStackCount = stacks
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local essenceDrain = outputAtStacks(1, 0)
+		local baseChaosHit = essenceDrain.AverageHit
+		local baseFireHit = outputAtStacks(2, 0).AverageHit
+		assert.is_true(baseChaosHit > 0 and essenceDrain.PoisonDPS > 0)
+		assert.is_true(baseFireHit > 0)
+		assert.is_true(outputAtStacks(4, 0).TotalDot > 0)
+
+		build.configTab.input.customMods = build.configTab.input.customMods .. [[
+			Withered you inflict also increases Chaos Hit Damage Taken
+			You deal no Damage over Time
+		]]
+		local zeroStacks = outputAtStacks(1, 0)
+		assert.near(baseChaosHit, zeroStacks.AverageHit, 0.0001)
+		assert.are.equal(0, zeroStacks.TotalDotDPS)
+		assert.near(baseChaosHit * 1.05, outputAtStacks(1, 1).AverageHit, 0.0001)
+		assert.near(baseChaosHit * 1.5, outputAtStacks(1, 10).AverageHit, 0.0001)
+		assert.near(baseChaosHit * 1.5, outputAtStacks(1, 15).AverageHit, 0.0001)
+		assert.near(baseFireHit, outputAtStacks(2, 10).AverageHit, 0.0001)
+		assert.are.equal(0, outputAtStacks(4, 10).TotalDot)
+
+		build.configTab.input.customMods = build.configTab.input.customMods .. "\n20% increased Withered Magnitude"
+		assert.near(baseChaosHit * 1.6, outputAtStacks(1, 10).AverageHit, 0.0001)
+
+		build.configTab.input.witheredStacksFromYou = 4
+		assert.near(baseChaosHit * 1.24, outputAtStacks(1, 10).AverageHit, 0.0001)
+		assert.near(baseChaosHit * 1.06, outputAtStacks(1, 1).AverageHit, 0.0001)
+		build.configTab.input.witheredStacksFromYou = 0
+		assert.near(baseChaosHit, outputAtStacks(1, 10).AverageHit, 0.0001)
+	end)
+
+	it("keeps minion-only Withered and minion damage over time when the player takes Withering Disintegration", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Sniper 15/0  1\nWithering Touch 1/0  1")
+		build.configTab.input.multiplierWitheredStackCount = 10
+		build.configTab.input.customMods = [[
+			Minions gain 100% of Physical Damage as Extra Chaos Damage
+			Minions poison Enemies on Hit
+		]]
+
+		local function minionOutput()
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.Minion
+		end
+
+		local baseline = minionOutput()
+		assert.is_true(baseline.TotalDPS > 0 and baseline.TotalDotDPS > 0)
+		assert.is_true(build.calcsTab.mainEnv.enemy.modDB:Sum("INC", nil, "DamageTakenOverTime") > 0)
+		build.configTab.input.customMods = build.configTab.input.customMods .. [[
+			Withered you inflict also increases Chaos Hit Damage Taken
+			You deal no Damage over Time
+		]]
+		local withKeystone = minionOutput()
+		assert.near(baseline.TotalDPS, withKeystone.TotalDPS, 0.0001)
+		assert.near(baseline.TotalDotDPS, withKeystone.TotalDotDPS, 0.0001)
+	end)
+
 	it("increases the Withered player's damage taken over time without scaling hits", function()
 		build.configTab.input.enemyChaosDamage = 100
 

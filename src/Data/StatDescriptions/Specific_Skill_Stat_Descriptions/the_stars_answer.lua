@@ -160,7 +160,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Starfall cannot cannot target the same enemy with large stars more than once every {0} seconds"
+				text="Starfall cannot target the same enemy with large stars more than once every {0} seconds"
 			}
 		},
 		stats={
