@@ -15,6 +15,9 @@ Limited to: 1
 Controlled Metamorphosis
 Diamond
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
+Version: Pre 0.4.0
+Version: Current
+Selected Variant: 4
 Variant: Very Small Ring
 Variant: Small Ring
 Variant: Medium-Small Ring
@@ -33,9 +36,9 @@ Radius: Variable
 {variant:6}Only affects Passives in Large Ring
 {variant:7}Only affects Passives in Very Large Ring
 {variant:8}Only affects Passives in Massive Ring
-JewelUniqueAllocateDisconnectedPassives
+AllocateDisconnectedPassivesDonutUnique__1
 UniqueAllResistances12
-UniqueChaosResist18
+{version:1}UniqueChaosResist18
 ]],[[
 Grand Spectrum
 Ruby
@@ -47,8 +50,7 @@ Grand Spectrum
 Emerald
 Limited to: 3
 UniqueMaximumSpiritPerStackableJewel1
-]],
-[[
+]],[[
 Grand Spectrum
 Sapphire
 Variant: Pre 0.4.0
@@ -56,6 +58,36 @@ Variant: Current
 Limited to: 3
 {variant:1}UniqueAllResistancePerStackableJewel1[4,4]
 {variant:2}UniqueAllResistancePerStackableJewel1
+]],[[
+Split Personality
+Ruby
+Variant: Mercenary
+Variant: Ranger
+Variant: Shadow
+Variant: Sorceress
+Variant: Templar
+Variant: Warrior
+League: Runes of Aldur
+Limited to: 1
+{variant:1}UniqueJewelSplitPersonalityClassStart4
+{variant:2}UniqueJewelSplitPersonalityClassStart2
+{variant:3}UniqueJewelSplitPersonalityClassStart6
+{variant:4}UniqueJewelSplitPersonalityClassStart3
+{variant:5}UniqueJewelSplitPersonalityClassStart5
+{variant:6}UniqueJewelSplitPersonalityClassStart1
+Corrupted
+]],[[
+Voices
+Sapphire
+Variant: 2 Sinister Sockets
+Variant: 3 Sinister Sockets
+Variant: 4 Sinister Sockets
+League: Runes of Aldur
+Limited to: 1
+{variant:1}UniqueJewelGrantsVoicesJewelSockets1
+{variant:2}UniqueJewelGrantsVoicesJewelSockets2
+{variant:3}UniqueJewelGrantsVoicesJewelSockets3
+Corrupted
 ]],
 -- Jewel: Timeless
 [[

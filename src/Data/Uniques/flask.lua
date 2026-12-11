@@ -16,15 +16,36 @@ No Inherent loss of Rage during effect
 Olroth's Resolve
 Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Current
-Instant Recovery
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Current
+{version:1,2}Instant Recovery
 (100-150)% increased Charges per use
-{variant:1}Excess Life Recovery added as Guard for 10 seconds
-{variant:2}Excess Life Recovery added as Guard for 20 seconds
+{version:3}Regenerate (2.5-5)% of maximum Runic Ward per second during Effect
+{version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
+{version:1}Excess Life Recovery added as Guard for 10 seconds
+{version:2}Excess Life Recovery added as Guard for 20 seconds
+]],[[
+Opportunity
+Ultimate Life Flask
+League: Runes of Aldur
+Effect is not removed when Unreserved Life is Filled
+Cannot be Used manually
+Used when you release a skill with Perfect Timing
+Skills have (80-120)% longer Perfect Timing window during effect
+(100-150)% increased Amount Recovered
+(25-50)% reduced Recovery rate
+(50-75)% reduced Charges per use
 ]],
 -- Flask: Mana
 [[
+Lavianga's Spirits
+Gargantuan Mana Flask
+League: Fate of the Vaal
+Requires Level 49
+This Flask cannot be Used but applies its Effect constantly
+(70-80)% reduced Amount Recovered
+]],[[
 Melting Maelstrom
 Ultimate Mana Flask
 Source: Drops from unique{Kosis, The Revelation}
@@ -37,6 +58,15 @@ Effect is not removed when Unreserved Mana is Filled
 {variant:3}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
 {variant:1}Recover all Mana when Used
 Deals 25% of current Mana as Chaos Damage to you when Effect ends
+]],[[
+Uhtred's Chalice
+Transcendent Mana Flask
+League: Runes of Aldur
+(200-300)% increased Amount Recovered
+70% reduced Recovery rate
+(50-60)% reduced Charges
+Lose 5% Life per second while you have no Runic Ward during Effect
+Mana Recovery from Flasks can Overflow maximum Mana during Effect
 ]],
 -- Charm
 [[
@@ -122,7 +152,6 @@ Variant: Wolf
 Variant: Stag
 Variant: Cat
 Implicits: 1
-15% increased Rarity of Items found
 Used when you kill a Rare or Unique enemy
 {variant:4}Possessed by Spirit Of The Bear for (10-20) seconds on use
 {variant:5}Possessed by Spirit Of The Boar for (10-20) seconds on use

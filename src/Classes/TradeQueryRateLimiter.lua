@@ -6,7 +6,10 @@
 --
 
 ---@class TradeQueryRateLimiter
-local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter", function(self)
+---@class TradeQueryRateLimiter
+local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter")
+
+function TradeQueryRateLimiterClass:TradeQueryRateLimiter()
 	-- policies_sample = {
 	-- --	label: policy
 	-- 	["trade-search-request-limit"] = {
@@ -46,7 +49,7 @@ local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter", function(se
 	}
 	self.delayCache = {}
 	self.requestId = 0
-	-- we are tracking ongoing requests to update the rate limits state when 
+	-- we are tracking ongoing requests to update the rate limits state when
 	-- the last request is finished since this is a reliable sync point. (no pending modifications on state)
 	-- Otherwise we are managing our local state and updating only if the response
 	-- state shows more requests than expected (external requests)
@@ -56,7 +59,8 @@ local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter", function(se
 		["character-list-request-limit-poe2"] = {},
 		["character-request-limit-poe2"] = {}
 	}
-end)
+	return self
+end
 
 function TradeQueryRateLimiterClass:GetPolicyName(key)
 	return self.policyNames[key]
@@ -71,10 +75,10 @@ function TradeQueryRateLimiterClass:ParseHeader(headerString)
 	return headers
 end
 
-function TradeQueryRateLimiterClass:ParsePolicy(headerString) 
+function TradeQueryRateLimiterClass:ParsePolicy(headerString, policy)
 	local policies = {}
 	local headers = self:ParseHeader(headerString)
-	local policyName = headers["x-rate-limit-policy"]
+	local policyName = headers["x-rate-limit-policy"] or policy
 	policies[policyName] = {}
 	local retryAfter = headers["retry-after"]
 	if retryAfter then
@@ -109,8 +113,11 @@ function TradeQueryRateLimiterClass:ParsePolicy(headerString)
 	return policies
 end
 
-function TradeQueryRateLimiterClass:UpdateFromHeader(headerString)
-	local newPolicies = self:ParsePolicy(headerString)
+function TradeQueryRateLimiterClass:UpdateFromHeader(headerString, policy)
+	local newPolicies = self:ParsePolicy(headerString, policy)
+	if not newPolicies then
+		return
+	end
 	for policyKey, policyValue in pairs(newPolicies) do
 		if self.requestHistory[policyKey] == nil then
 			self.requestHistory[policyKey] = { timestamps = {} }
@@ -150,9 +157,11 @@ function TradeQueryRateLimiterClass:NextRequestTime(policy, time)
 	local now = time or os.time()
 	local nextTime = now
 	if self.policies[policy] == nil then
-		if self.requestHistory[policy] and #self.requestHistory[policy].timestamps > 0 then
-			-- a request has been made and we are waiting for the response to parse limits, block requests using a long cooldown (PoE2 release date)
+		local pending = self.pendingRequests[policy]
+		if pending and #pending > 0 then
+			-- a request is in flight and we are waiting for its response to parse limits, block requests using a long cooldown (PoE2 release date)
 			-- practically blocking indefinitely until rate limits are initialized
+			-- a request that finished without updating the limits (e.g. no response) doesn't block
 			return 1956528000
 		else
 			-- first request, don't block to acquire rate limits from first response
@@ -181,7 +190,7 @@ function TradeQueryRateLimiterClass:NextRequestTime(policy, time)
 						break
 					end
 				end
-				if oldestRequestIdx == 0 then 
+				if oldestRequestIdx == 0 then
 					-- state reached limit but we don't have any recent timestamps (external factors)
 					nextTime = math.max(nextTime, self.lastUpdate[policy] + rule.limits[window].timeout + 1)
 				else
@@ -220,7 +229,7 @@ function TradeQueryRateLimiterClass:InsertRequest(policy, timestamp, time)
 	local requestId = self.requestId
 	self.requestId = self.requestId + 1
 	table.insert(self.pendingRequests[policy], requestId)
-	return requestId 
+	return requestId
 end
 
 function TradeQueryRateLimiterClass:FinishRequest(policy, requestId)

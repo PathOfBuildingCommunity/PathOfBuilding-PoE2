@@ -5,55 +5,70 @@
 --
 
 local dkjson = require "dkjson"
+local utils = LoadModule("Modules/Utils")
+local tradeHelpers = require("Classes.TradeHelpers")
 
 ---@class TradeQueryRequests
-local TradeQueryRequestsClass = newClass("TradeQueryRequests", function(self, rateLimiter)
+---@class TradeQueryRequests
+local TradeQueryRequestsClass = newClass("TradeQueryRequests")
+
+function TradeQueryRequestsClass:TradeQueryRequests(rateLimiter)
 	self.maxFetchPerSearch = 10
 	self.tradeQuery = tradeQuery
-	self.rateLimiter = rateLimiter or new("TradeQueryRateLimiter")
+	self.rateLimiter = rateLimiter or new("TradeQueryRateLimiter"):TradeQueryRateLimiter()
 	self.requestQueue = {
 		["search"] = {},
 		["fetch"] = {},
 	}
 	self.hostName = "https://www.pathofexile.com/"
-end)
+	return self
+end
 
 ---Main routine for processing request queue
-function TradeQueryRequestsClass:ProcessQueue()
+--- @param onRateLimit fun(integer)?
+function TradeQueryRequestsClass:ProcessQueue(onRateLimit)
 	for key, queue in pairs(self.requestQueue) do
 		if #queue > 0 then
 			local policy = self.rateLimiter:GetPolicyName(key)
 			local now = os.time()
 			local timeNext = self.rateLimiter:NextRequestTime(policy, now)
+			local timeLeft = timeNext - now
+			-- relay wait info to caller when actually waiting, and not just
+			-- getting a magic poe2 release date number
+			if onRateLimit and timeLeft > 1 and timeNext ~= 1956528000 then
+				onRateLimit(timeLeft)
+			end
 			if not (queue[1].retryTime and now < queue[1].retryTime) then
 				if now >= timeNext then
 					local request = table.remove(queue, 1)
 					local requestId = self.rateLimiter:InsertRequest(policy)
 					local onComplete = function(response, errMsg)
 						self.rateLimiter:FinishRequest(policy, requestId)
-						self.rateLimiter:UpdateFromHeader(response.header)
+						self.rateLimiter:UpdateFromHeader(response.header, policy)
 						if response.header:match("HTTP/[%d%.]+ (%d+)") == "429" then
+							local retryAfter = response.header:match("Retry%-After:%s+(%d+)")
+							retryAfter = retryAfter and tonumber(retryAfter) or 0
 							request.attempts = (request.attempts or 0) + 1
-							local backoff = m_min(2 ^ request.attempts, 60)
+							
+							local backoff = math.max(math.min(2 ^ request.attempts, 60), retryAfter)
 							request.retryTime = os.time() + backoff
 							table.insert(queue, 1, request)
+							-- optional callback with the backoff time when rate
+							-- limited to inform user
+							if onRateLimit then
+								onRateLimit(backoff)
+							end
 							return
 						end
-						-- if limit rules don't return account then the POESESSID is invalid.
-						if response.header:match("[xX]%-[rR]ate%-[lL]imit%-[rR]ules: (.-)\n"):match("Account") == nil and main.POESESSID ~= "" then
-							main.POESESSID = ""
-							if errMsg then
-								errMsg = errMsg .. "\nPOESESSID is invalid. Please Re-Log and reset"
-							else
-								errMsg = "POESESSID is invalid. Please Re-Log and reset"
-							end
+						if errMsg == "Response code: 401" and response.body:find("invalid_token") then
+							errMsg = errMsg .. "\nAuthorization is invalid. Please Re-Log and reset"
+							main.api:ResetDetails()
 						end
 						request.callback(response.body, errMsg, unpack(request.callbackParams or {}))
 					end
-					-- self:SendRequest(request.url , onComplete, {body = request.body, poesessid = main.POESESSID})
 					local header = "Content-Type: application/json"
-					if main.POESESSID ~= "" then
-						header = header .. "\nCookie: POESESSID=" .. main.POESESSID
+					if main.api.authToken then
+						header = header .."\nAuthorization: Bearer "..main.api.authToken
 					end
 					launch:DownloadPage(request.url, onComplete, {
 						header = header,
@@ -90,7 +105,7 @@ end
 ---the search to fetch more items when the search cap (10k items) is reached
 ---@param league string
 ---@param query string
----@param callback fun(items:table, errMsg:string)
+---@param callback fun(items: table, errMsg: string, query: string)
 ---@param params table @ params = { callbackQueryId = fun(queryId:string) }
 function TradeQueryRequestsClass:SearchWithQueryWeightAdjusted(realm, league, query, callback, params)
 	params = params or {}
@@ -101,13 +116,17 @@ function TradeQueryRequestsClass:SearchWithQueryWeightAdjusted(realm, league, qu
 	-- Each repeat is a leap of 10k items, normally we shouldn't need more than 1-2 steps anyways
 	local maxRecursion = 5
 	local currentRecursion = 0
+	-- the query is adjusted as the search repeats, so return the final query
+	local function resultCallback(items, errMsg)
+		return callback(items, errMsg, query)
+	end
 	local function performSearchCallback(response, errMsg)
 		currentRecursion = currentRecursion + 1
 		if params.callbackQueryId and response and response.id then
 			params.callbackQueryId(response.id)
 		end
 		if errMsg and ((errMsg == "No Matching Results Found" and currentRecursion >= maxRecursion) or errMsg ~= "No Matching Results Found") then
-			return callback(nil, errMsg)
+			return resultCallback(nil, errMsg)
 		end
 		if (response.total > self.maxFetchPerSearch and response.total < 10000) or currentRecursion >= maxRecursion then
 			-- Search not clipped or max recursion reached, fetch results and finalize
@@ -115,7 +134,7 @@ function TradeQueryRequestsClass:SearchWithQueryWeightAdjusted(realm, league, qu
 				-- Not enough items in the last search, fill results from previous search
 				self:FetchResults(response.result, response.id, function(items, errMsg)
 					if errMsg then
-						return callback(nil, errMsg)
+						return resultCallback(nil, errMsg)
 					end
 					local fetchedItemIds = {}
 					local idSet = {}
@@ -148,23 +167,26 @@ function TradeQueryRequestsClass:SearchWithQueryWeightAdjusted(realm, league, qu
 						end
 						self:FetchResults(unfetchedItemIds, previousSearchId, function(newItems, errMsg)
 							if errMsg then
-								return callback(nil, errMsg)
+								return resultCallback(nil, errMsg)
 							end
 							items = tableConcat(items, newItems)
-							callback(items, errMsg)
+							resultCallback(items, errMsg)
 						end)
 					else
-						callback(items, errMsg)
+						resultCallback(items, errMsg)
 					end
 				end)
 			else
 				-- Search not clipped and result count satisfy maxFetchPerSearch, proceed normally
-				self:FetchResults(response.result, response.id,  callback)
+				self:FetchResults(response.result, response.id, resultCallback)
 			end
 		else
 			if response.total < self.maxFetchPerSearch then -- Less than maximum items retrieved lower weight to try and get more.
 				local queryJson = dkjson.decode(query)
-				queryJson.query.stats[1].value.min = queryJson.query.stats[1].value.min / 2
+				if not queryJson.query.stats[1].value then
+					queryJson.query.stats[1].value = { min = 0 }
+				end
+				queryJson.query.stats[1].value.min = (queryJson.query.stats[1].value.min or 0) / 2
 				query = dkjson.encode(queryJson)
 				self:PerformSearch(realm, league, query, performSearchCallback)
 			else -- Search clipped, fetch highest weight item, update query weight and repeat search
@@ -173,12 +195,15 @@ function TradeQueryRequestsClass:SearchWithQueryWeightAdjusted(realm, league, qu
 				local firstResultBatch = {unpack(response.result, 1, math.min(#response.result, 10))}
 				self:FetchResults(firstResultBatch, response.id, function(items, errMsg)
 					if errMsg then
-						return callback(nil, errMsg)
+						return resultCallback(nil, errMsg)
 					end
 					previousSearchItems = items
 					local highestWeight = items[1].weight
 					local queryJson = dkjson.decode(query)
-					queryJson.query.stats[1].value.min = (tonumber(highestWeight) + queryJson.query.stats[1].value.min) / 2
+					if not queryJson.query.stats[1].value then
+						queryJson.query.stats[1].value = { min = 0 }
+					end
+					queryJson.query.stats[1].value.min = (tonumber(highestWeight) + (queryJson.query.stats[1].value.min or 0)) / 2
 					query = dkjson.encode(queryJson)
 					self:PerformSearch(realm, league, query, performSearchCallback)
 				end)
@@ -189,7 +214,7 @@ function TradeQueryRequestsClass:SearchWithQueryWeightAdjusted(realm, league, qu
 end
 
 ---Perform search and run callback function on returned item hashes.
----Item info has to be fetched separately 
+---Item info has to be fetched separately
 ---@param league string
 ---@param query string
 ---@param callback fun(response:table, errMsg:string)
@@ -198,7 +223,7 @@ function TradeQueryRequestsClass:PerformSearch(realm, league, query, callback)
 		url = self:buildUrl(self.hostName .. "api/trade2/search", realm, league),
 		body = query,
 		callback = function(response, errMsg)
-			if errMsg and not errMsg:find("Response code: 400") and not errMsg:find("POESESSID") then
+			if errMsg and not errMsg:find("Response code: 400") then
 				return callback(nil, errMsg)
 			end
 			local response = dkjson.decode(response)
@@ -210,22 +235,17 @@ function TradeQueryRequestsClass:PerformSearch(realm, league, query, callback)
 				if response.error then
 					if not (response.error.code and response.error.message) then
 						errMsg = "Encountered unknown error, check console for details."
-						ConPrintf("Unknown error: %s", stringify(response.error))
+						ConPrintf("Unknown error: %s", utils.stringify(response.error))
 						callback(response, errMsg)
 					end
 					if response.error.message:find("Logging in will increase this limit") then
-						if main.POESESSID ~= "" then
-							errMsg = "POESESSID is invalid. Please Re-Log and reset"
-							main.POESESSID = ""
-						else
-							errMsg = "Session is invalid. Please add your POESESSID"
-						end
+						errMsg = "Authorization is invalid. Please Re-Log and reset"
 					else
 						-- Report unhandled error
 						errMsg = "[ " .. response.error.code .. ": " .. response.error.message .. " ]"
 					end
 				else
-					ConPrintf("Found 0 results for " .. self.hostName .. "api/trade2/search/" .. league .. "/" .. response.id)
+					ConPrintf("Found 0 results for %sapi/trade2/search/%s/%s", self.hostName, league, response.id)
 					errMsg = "No Matching Results Found"
 				end
 				return callback(response, errMsg)
@@ -305,7 +325,7 @@ function TradeQueryRequestsClass:FetchResultBlock(url, callback)
 						elseif name == "Energy Shield" then
 							es = property.values[1][1]
 						elseif name == "Quality" then
-							quality = property.values[1][1]:sub(2, -2) -- remove + and % on quality value	
+							quality = property.values[1][1]:sub(2, -2) -- remove + and % on quality value
 						elseif name == "Spirit" then
 							spirit = property.values[1][1]
 						elseif name == "Charm Slots" then
@@ -324,7 +344,7 @@ function TradeQueryRequestsClass:FetchResultBlock(url, callback)
 				t_insert(rawLines, "Rarity: " .. item.rarity)
 				-- item.name is empty when magic and full magic name is in typeLine but typeLine == baseType when rare.
 				if item.name ~= "" then
-					t_insert(rawLines, item.name) 
+					t_insert(rawLines, item.name)
 				end
 				t_insert(rawLines, item.typeLine)
 
@@ -387,28 +407,32 @@ function TradeQueryRequestsClass:FetchResultBlock(url, callback)
 				item.enchantMods = item.enchantMods or { }
 				item.fracturedMods = item.fracturedMods or { }
 				item.desecratedMods = item.desecratedMods or { }
+				item.craftedMods = item.craftedMods or { }
 				item.runeMods = item.runeMods or { }
 				item.implicitMods = item.implicitMods or { }
 				item.explicitMods = item.explicitMods or { }
 
+				local function processLine(modLine)
+					local s = ""
+					for flagName, flag in pairs(modLine.flags or {}) do
+						if flag then
+							s = s .. string.format("{%s}", flagName)
+						end
+					end
+					return s .. escapeGGGString(modLine.description)
+				end
 				t_insert(rawLines, "Implicits: " .. (#item.enchantMods + #item.runeMods + #item.implicitMods))
-				for _, modLine in ipairs(item.enchantMods) do
-					t_insert(rawLines, "{enchant}"	.. escapeGGGString(modLine))
+				for _, modLine in ipairs(item.enchantMods or {}) do
+					t_insert(rawLines, "{enchant}" .. processLine(modLine))
 				end
-				for _, modLine in ipairs(item.runeMods) do
-					t_insert(rawLines, "{enchant}{rune}"	.. escapeGGGString(modLine))
+				for _, modLine in ipairs(item.runeMods or {}) do
+					t_insert(rawLines, "{enchant}{rune}" .. processLine(modLine))
 				end
-				for _, modLine in ipairs(item.implicitMods) do
-					t_insert(rawLines, escapeGGGString(modLine))
+				for _, modLine in ipairs(item.implicitMods or {}) do
+					t_insert(rawLines, processLine(modLine))
 				end
-				for _, modLine in ipairs(item.fracturedMods) do
-					t_insert(rawLines, "{fractured}"	.. escapeGGGString(modLine))
-				end
-				for _, modLine in ipairs(item.explicitMods) do
-					t_insert(rawLines, escapeGGGString(modLine))
-				end
-				for _, modLine in ipairs(item.desecratedMods) do
-					t_insert(rawLines, "{desecrated}"	.. escapeGGGString(modLine))
+				for _, modLine in ipairs(item.explicitMods or {}) do
+					t_insert(rawLines, processLine(modLine))
 				end
 				if item.mirrored then
 					t_insert(rawLines, "Mirrored")
@@ -422,12 +446,16 @@ function TradeQueryRequestsClass:FetchResultBlock(url, callback)
 					t_insert(rawLines, "Sanctified")
 				end
 
+				local pseudoMod = trade_entry.item.pseudoMods and trade_entry.item.pseudoMods[1]
+				local pseudoModLine = pseudoMod and (pseudoMod.description or pseudoMod)
 				table.insert(items, {
 					amount = trade_entry.listing.price.amount,
 					currency = trade_entry.listing.price.currency,
+					priceType = trade_entry.listing.price.type,
 					item_string = table.concat(rawLines, "\n"),
 					whisper = trade_entry.listing.whisper,
-					weight = trade_entry.item.pseudoMods and trade_entry.item.pseudoMods[1]:match("Sum: (.+)") or "0",
+					trader = trade_entry.listing.account.name,
+					weight = trade_entry.item.pseudoMods and pseudoModLine:match("Sum: (.+)") or "0",
 					id = trade_entry.id
 				})
 			end
@@ -436,15 +464,18 @@ function TradeQueryRequestsClass:FetchResultBlock(url, callback)
 	})
 end
 
----@param callback fun(items:table, errMsg:string)
+---@param callback fun(items:table, errMsg:string, query: string?)
 function TradeQueryRequestsClass:SearchWithURL(url, callback)
 	local subpath = url:match(self.hostName .. "trade2/search/(.+)$")
+	if not subpath then
+		return callback(nil, "Invalid URL")
+	end
 	local paths = {}
 	for path in subpath:gmatch("[^/]+") do
 		table.insert(paths, path)
 	end
 	if #paths < 2 or #paths > 3 then
-		return callback(nil, "Invalid URL")
+		return callback(nil, "Invalid URL", nil)
 	end
 	local realm, league, queryId
 	if #paths == 3 then
@@ -452,54 +483,44 @@ function TradeQueryRequestsClass:SearchWithURL(url, callback)
 	end
 	league = paths[#paths-1]
 	queryId = paths[#paths]
-	self:FetchSearchQuery(realm, league, queryId, function(query, errMsg)
-		if errMsg then
-			return callback(nil, errMsg)
+	local json = tradeHelpers.B64GzipDecode(queryId)
+	if not json then
+		return callback(nil, "URL is malformed")
+	end
+	local queryIdDecoded = dkjson.decode(json)
+	if type(queryIdDecoded) ~= "table" or type(queryIdDecoded.stats) ~= "table" or type(queryIdDecoded.stats[1]) ~= "table" then
+		return callback(nil, "URL is malformed")
+	end
+	local weightGroupIndex
+	for i, group in ipairs(queryIdDecoded.stats) do
+		if type(group) ~= "table" or type(group.type) ~= "string" then
+			return callback(nil, "URL is malformed")
 		end
-
-		-- update sorting on provided url to sort by weights.
-		local json_data = dkjson.decode(query)
-		if not json_data or json_data.error then
-			errMsg = json_data and json_data.error or "Failed to parse search query JSON"
+		if group.type == "weight" and not weightGroupIndex then
+			weightGroupIndex = i
 		end
-		if json_data.query.stats and json_data.query.stats[1] and json_data.query.stats[1].type == "weight" then
-			json_data.sort = {}
-			json_data.sort["statgroup.0"] = "desc"
-		else
-			json_data.sort = { price = "asc"}
-		end
-		query = dkjson.encode(json_data)
-
-		self:SearchWithQuery(realm, league, query, callback)
+	end
+	local newQuery = {
+		query = queryIdDecoded,
+		sort = { price = "asc" },
+	}
+	if weightGroupIndex then
+		-- Purchase links expect the weighted group first.
+		queryIdDecoded.stats[1], queryIdDecoded.stats[weightGroupIndex] = queryIdDecoded.stats[weightGroupIndex], queryIdDecoded.stats[1]
+		newQuery.sort = { ["statgroup.0"] = "desc" }
+	end
+	-- Pasted searches contain user constraints; only generated searches may adjust weights.
+	local query = dkjson.encode(newQuery)
+	self:SearchWithQuery(realm, league, query, function(items, errMsg)
+		callback(items, errMsg, query)
 	end)
-end
-
----Fetch query data needed to perform the search
----@param queryId string
----@param league string
----@param callback fun(query:string, errMsg:string)
-function TradeQueryRequestsClass:FetchSearchQuery(realm, league, queryId, callback)
-	local url = self:buildUrl(self.hostName .. "api/trade2/search", realm, league, queryId)
-	table.insert(self.requestQueue["search"], {
-		url = url,
-		callback = function(response, errMsg)
-			if errMsg then
-				return callback(nil, errMsg)
-			end
-			local json_data = dkjson.decode(response)
-			if not json_data or json_data.error then
-				errMsg = json_data and json_data.error or "Failed to get search query"
-			end
-			callback(response, errMsg)
-		end
-	})
 end
 
 --- Fetches the list of all available leagues using trade2 league API
 ---@param realm string
 ---@param callback fun(query:table, errMsg:string)
 function TradeQueryRequestsClass:FetchLeagues(realm, callback)
-	local header = "Cookie: POESESSID=" .. main.POESESSID
+	local header = "Authorization: Bearer ".. (main.api.authToken or "")
 	launch:DownloadPage(
 			self.hostName .. "api/trade2/data/leagues",
 			function(response, errMsg)
@@ -531,7 +552,7 @@ function TradeQueryRequestsClass:buildUrl(root, realm, league, queryId)
 	local result = root
 	if realm and realm ~='pc' then
 		result = result .. "/" .. realm
-	end	
+	end
 	local encodedLeague = league:gsub("[^%w%-%.%_%~]", function(c)
 		return string.format("%%%02X", string.byte(c))
 	end):gsub(" ", "+")
@@ -539,5 +560,5 @@ function TradeQueryRequestsClass:buildUrl(root, realm, league, queryId)
 	if queryId then
 		result = result .. "/" .. queryId
 	end
-	return result	
+	return result
 end

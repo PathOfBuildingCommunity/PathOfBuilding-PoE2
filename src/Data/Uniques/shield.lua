@@ -56,6 +56,18 @@ Accuracy Rating is Doubled
 {variant:1}Blocking Damage Poisons the Enemy as though dealing 100 Base Chaos Damage
 {variant:2,3}Blocking Damage Poisons the Enemy as though dealing 200 Base Chaos Damage
 ]],[[
+Nightfall
+Fortress Tower Shield
+League: Runes of Aldur
+Implicits: 1
+Grants Skill: Raise Shield
++150 Strength Requirement
+(10-20)% increased Block chance
+(350-450)% increased Armour
++(30-40)% to Cold Resistance
+(10-20)% of Fire damage taken as Cold damage
+(10-20)% of Lightning damage taken as Cold damage
+]],[[
 Redblade Banner
 Heraldric Tower Shield
 Variant: Pre 0.3.0
@@ -86,18 +98,21 @@ Svalinn
 Crucible Tower Shield
 Variant: Pre 0.3.0
 Variant: Pre 0.4.0
+Variant: Pre 0.5.0
 Variant: Current
 Source: Drops from unique{Olroth, Origin of the Fall}
+Requires Level 60
 Implicits: 2
 Grants Skill: Raise Shield
-Grants Skill: Cast on Block
+Grants Skill: Level (1-20) Cast on Block
+{variant:4}+(50-100) to maximum Runic Ward
 {variant:1}(100-150)% increased Armour
 {variant:2}(150-200)% increased Armour
-{variant:3}(200-300)% increased Armour
+{variant:3,4}(200-300)% increased Armour
 {variant:1}-(20-10)% to maximum Block chance
 Chance to Block Damage is Lucky
 {variant:2}You take (15-20)% of damage from Blocked Hits
-{variant:3}You take (0-20)% of damage from Blocked Hits
+{variant:3,4}You take (0-20)% of damage from Blocked Hits
 ]],[[
 The Wailing Wall
 Effigial Tower Shield
@@ -122,12 +137,15 @@ for 4 seconds, every 0.25 seconds while raised
 ]],[[
 Wulfsbane
 Painted Tower Shield
+Version: Pre 0.3.0
+Version: Current
 Implicits: 1
 Grants Skill: Raise Shield
 +(40-60) to maximum Life
 +(10-15) to Strength
 +(60-80) to Stun Threshold
-Permanently Intimidate enemies on Block
+{version:2}Intimidate Enemies on Block for 8 seconds
+{version:1}Permanently Intimidate enemies on Block
 ]],
 -- Shield: Evasion
 [[
@@ -208,7 +226,7 @@ Spiked Buckler
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Parry
-(50-80)% increased Evasion Rating
+(60-100)% increased Evasion Rating
 +(10-15)% to all Elemental Resistances
 Parrying applies 10 Stacks of Critical Weakness
 100% increased Parry Damage
@@ -234,6 +252,24 @@ Variant: Level: 2 Cold, 3 Fire, 1 Lightning
 Implicits: 1
 Grants Skill: Parry
 (100-300)% increased Evasion Rating
+{variant:7}+1 to Level of all Fire Skills
+{variant:8}+1 to Level of all Fire Skills
+{variant:9}+2 to Level of all Fire Skills
+{variant:10}+2 to Level of all Fire Skills
+{variant:11}+3 to Level of all Fire Skills
+{variant:12}+3 to Level of all Fire Skills
+{variant:7}+2 to Level of all Cold Skills
+{variant:8}+3 to Level of all Cold Skills
+{variant:9}+1 to Level of all Cold Skills
+{variant:10}+3 to Level of all Cold Skills
+{variant:11}+1 to Level of all Cold Skills
+{variant:12}+2 to Level of all Cold Skills
+{variant:7}+3 to Level of all Lightning Skills
+{variant:8}+2 to Level of all Lightning Skills
+{variant:9}+3 to Level of all Lightning Skills
+{variant:10}+1 to Level of all Lightning Skills
+{variant:11}+2 to Level of all Lightning Skills
+{variant:12}+1 to Level of all Lightning Skills
 {variant:1}+1% to Maximum Fire Resistance
 {variant:2}+1% to Maximum Fire Resistance
 {variant:3}+2% to Maximum Fire Resistance
@@ -252,24 +288,6 @@ Grants Skill: Parry
 {variant:4}+1% to Maximum Lightning Resistance
 {variant:5}+2% to Maximum Lightning Resistance
 {variant:6}+1% to Maximum Lightning Resistance
-{variant:7}+2 to Level of all Cold Skills
-{variant:8}+3 to Level of all Cold Skills
-{variant:9}+1 to Level of all Cold Skills
-{variant:10}+3 to Level of all Cold Skills
-{variant:11}+1 to Level of all Cold Skills
-{variant:12}+2 to Level of all Cold Skills
-{variant:7}+1 to Level of all Fire Skills
-{variant:8}+1 to Level of all Fire Skills
-{variant:9}+2 to Level of all Fire Skills
-{variant:10}+2 to Level of all Fire Skills
-{variant:11}+3 to Level of all Fire Skills
-{variant:12}+3 to Level of all Fire Skills
-{variant:7}+3 to Level of all Lightning Skills
-{variant:8}+2 to Level of all Lightning Skills
-{variant:9}+3 to Level of all Lightning Skills
-{variant:10}+1 to Level of all Lightning Skills
-{variant:11}+2 to Level of all Lightning Skills
-{variant:12}+1 to Level of all Lightning Skills
 ]],
 -- Shield: Energy Shield
 
@@ -289,6 +307,17 @@ Lose 1% of maximum Life on Kill
 Lose 1% of maximum Mana on Kill
 (30-50)% increased Skill Effect Duration
 ]],[[
+Eyes of the Runefather
+Venerable Defender
+League: Runes of Aldur
+Implicits: 1
+Grants Skill: Raise Shield
+(300-400)% increased Armour and Evasion
++(40-50)% to Cold Resistance
+Off-hand Hits inflict Runefather's Challenge
+Inflicts Runefather's Challenge on enemies 6 metres in front of you when raised, no more than once every 2 seconds
+Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill
+]],[[
 Feathered Fortress
 Crescent Targe
 Variant: Pre 0.1.1
@@ -307,6 +336,7 @@ No Movement Speed Penalty while Shield is Raised
 ]],[[
 Merit of Service
 Pelage Targe
+Source: No longer obtainable
 Variant: Pre 0.3.0
 Variant: Current
 Implicits: 1
@@ -327,7 +357,7 @@ Variant: Current
 Implicits: 1
 Grants Skill: Raise Shield
 {variant:1,2}(30-40)% increased Block chance
-{variant:3}(10-15)% increased Block chance
+{variant:3}(15-20)% increased Block chance
 (30-50)% increased Armour and Energy Shield
 {variant:1}+(15-30) to maximum Mana
 {variant:2,3}+(50-70) to maximum Mana
@@ -348,12 +378,13 @@ Variant: Pre 0.2.0
 Variant: Pre 0.4.0
 Variant: Current
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
+Requires Level 48
 Implicits: 1
 Grants Skill: Raise Shield
-(333-666)% increased Armour and Energy Shield
 {variant:1}(333-666)% increased effect of Socketed Soul Cores
 {variant:2}100% increased effect of Socketed Soul Cores
 {variant:3}(66-333)% increased effect of Socketed Soul Cores
+(333-666)% increased Armour and Energy Shield
 {variant:2,3}Everlasting Sacrifice
 ]],[[
 Oaksworn
@@ -372,7 +403,6 @@ Grants Skill: Raise Shield
 ]],[[
 Prism Guardian
 Sectarian Crest Shield
-Requires Level 65
 League: Dawn of the Hunt
 Variant: Pre 0.2.1
 Variant: Pre 0.4.0
@@ -399,7 +429,6 @@ Regenerate 3% of maximum Life per second while on Low Life
 ]],[[
 Saffell's Frame
 Emblem Crest Shield
-Requires Level 16
 Implicits: 1
 Grants Skill: Raise Shield
 +(15-25)% to Fire Resistance

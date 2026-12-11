@@ -31,7 +31,10 @@ end
 
 -- Path can be in any format recognized by the extractor at oozPath, ie,
 -- a .ggpk file or a Steam Path of Exile directory
-local GGPKClass = newClass("GGPKData", function(self, path, datPath, reExport)
+---@class GGPKData
+local GGPKClass = newClass("GGPKData")
+
+function GGPKClass:GGPKData(path, datPath, reExport)
 	if datPath then
 		self.oozPath = datPath:match("\\$") and datPath or (datPath .. "\\")
 	else
@@ -44,9 +47,10 @@ local GGPKClass = newClass("GGPKData", function(self, path, datPath, reExport)
 	self.dat = { }
 	self.txt = { }
 	self.ot = { }
-	
+
 	self:AddDat64Files()
-end)
+	return self
+end
 
 function GGPKClass:CleanDir(reExport)
 	if reExport then
@@ -262,7 +266,6 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/InfluenceTags.dat",
 		"Data/Balance/AttributeRequirements.dat",
 		"Data/Balance/GrantedEffectLabels.dat",
-		"Data/Balance/ItemInherentSkills.dat",
 		"Data/Balance/KeywordPopups.dat",
 		"Data/Balance/SoulCores.dat",
 		"Data/Balance/SoulCoreStats.dat",
@@ -366,6 +369,12 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/SupportGemFamily.dat",
 		"Data/Balance/TormentSpirits.dat",
 		"Data/Balance/CharacterShapeshiftBasicSkills.dat",
+		"Data/Balance/UniqueOrigins.dat",
+		"Data/Balance/Origin.dat",
+		"Data/Balance/LiquidEmotionOutcomes.dat",
+		"Data/Balance/BuildPlannerInventories.dat",
+		"Data/Balance/Inventories.dat",
+		"Data/Balance/Expedition2VerisiumCrafts.dat",
 	}
 	local csdFiles = {
 		"^Data/StatDescriptions/specific_skill_stat_descriptions/\\w+.csd$",
@@ -424,6 +433,6 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Armours/BodyArmours/AbstractBodyArmour.it",
 		"Metadata/Items/Amulets/AbstractAmulet.it",
 	}
-	
+
 	return datFiles, csdFiles, otFiles, itFiles
 end

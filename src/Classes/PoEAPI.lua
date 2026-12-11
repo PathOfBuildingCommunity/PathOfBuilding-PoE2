@@ -6,27 +6,33 @@ local scopesOAuth = {
 	"account:profile",
 	"account:leagues",
 	"account:characters",
+	"account:trade"
 }
 
 local filename = "poe_api_response.json"
 
-local PoEAPIClass = newClass("PoEAPI", function(self, authToken, refreshToken, tokenExpiry)
+---@class PoEAPI
+local PoEAPIClass = newClass("PoEAPI")
+
+function PoEAPIClass:PoEAPI(authToken, refreshToken, tokenExpiry)
 	self.retries = 0
 	self.authToken = authToken
 	self.refreshToken = refreshToken
 	self.tokenExpiry = tokenExpiry or 0
 	self.baseUrl = "https://api.pathofexile.com"
-	self.rateLimiter = new("TradeQueryRateLimiter")
+	self.rateLimiter = new("TradeQueryRateLimiter"):TradeQueryRateLimiter()
 
 	self.ERROR_NO_AUTH = "No auth token"
-end)
+	return self
+end
 
--- func callback(valid, updateSettings)
+
+--- @param callback fun(valid: bool, updateSettings: bool)
 function PoEAPIClass:ValidateAuth(callback)
-	ConPrintf("Validating auth token")
 	-- make a call for profile if not error we are good
 	-- if error 401 then try to recreate the token with 
 	if self.authToken and self.refreshToken and self.tokenExpiry then
+		ConPrintf("Validating auth token")
 		if self.tokenExpiry < os.time() then
 			ConPrintf("Auth token expired")
 			-- here recreate the token with the refresh_token
@@ -53,10 +59,29 @@ function PoEAPIClass:ValidateAuth(callback)
 	end
 end
 
+
+--- @param secret string
 local function base64_encode(secret)
 	return base64.encode(secret):gsub("+","-"):gsub("/","_"):gsub("=$", "")
 end
 
+--- resets current authorization details
+function PoEAPIClass:ResetDetails()
+	self.authToken = nil
+	self.refreshToken = nil
+	self.tokenExpiry = nil
+	self:UpdateMain()
+end
+
+--- updates main so that API details are saved across restarts
+function PoEAPIClass:UpdateMain()
+	main.lastToken = self.authToken
+	main.lastRefreshToken = self.refreshToken
+	main.tokenExpiry = self.tokenExpiry
+	main:SaveSettings()
+end
+
+--- @param callback fun(response: table?, errCode: string?, updateSettings: boolean)
 function PoEAPIClass:FetchAuthToken(callback)
 	math.randomseed(os.time())
 	local secret = math.random(2^32-1)
@@ -76,31 +101,32 @@ function PoEAPIClass:FetchAuthToken(callback)
 	)
 
 	local server = io.open("LaunchServer.lua", "r")
-	local id = LaunchSubScript(server:read("*a"), "", "ConPrintf,OpenURL", authUrl)
+	local id = LaunchSubScript(server:read("*a"), "", "ConPrintf,OpenURL,Copy", authUrl)
 	if id then
 		launch.subScripts[id] = {
 			type = "DOWNLOAD",
 			callback = function(code, errMsg, state, port)
 				if not code then
 					ConPrintf("Failed to get code from server: %s", errMsg)
-					self.authToken = nil
-					self.refreshToken = nil
-					self.tokenExpiry = nil
-					callback(nil, self.ERROR_NO_AUTH, true)
+					self:ResetDetails()
+					callback(nil, errMsg or self.ERROR_NO_AUTH, true)
 					return
 				end
 
 				if initialState ~= state then
+					ConPrintf("OAuth state mismatch during authentication")
+					self.authToken = nil
+					self.refreshToken = nil
+					self.tokenExpiry = nil
+					callback(nil, "OAuth state mismatch", true)
 					return
 				end
 				local formText = "client_id=pob&grant_type=authorization_code&code=" .. code .. "&redirect_uri=http://localhost:" .. port .. "&scope=" .. table.concat(scopesOAuth, " ") .. "&code_verifier=" .. code_verifier
 				launch:DownloadPage("https://www.pathofexile.com/oauth/token", function (response, errMsg)
 					if errMsg then
 						ConPrintf("Failed to get token from server: " .. errMsg)
-						self.authToken = nil
-						self.refreshToken = nil
-						self.tokenExpiry = nil
-						callback()
+						self:ResetDetails()
+						callback(nil, errMsg, true)
 						return
 					end
 					local responseLua = dkjson.decode(response.body)
@@ -116,14 +142,13 @@ function PoEAPIClass:FetchAuthToken(callback)
 	end
 end
 
--- func callback(response, errorMsg, updateSettings)
+--- @param endpoint string
+--- @param callback fun(response: table, errorMsg: string, updateSettings: bool)
 function PoEAPIClass:DownloadWithRefresh(endpoint, callback)
 	self:ValidateAuth(function(valid, updateSettings)
 		if not valid then
 			-- Clean info about token and refresh token
-			self.authToken = nil
-			self.refreshToken = nil
-			self.tokenExpiry = nil
+			self:ResetDetails()
 			callback(nil, self.ERROR_NO_AUTH, true)
 			return
 		end
@@ -153,6 +178,10 @@ function PoEAPIClass:DownloadWithRefresh(endpoint, callback)
 	end)
 end
 
+--- @alias DownloadCallback fun(timeOrBody: table|integer, err: string?)
+--- @param policy string
+--- @param url string
+--- @param callback DownloadCallback
 function PoEAPIClass:DownloadWithRateLimit(policy, url, callback)
 	local now = os.time()
 	local timeNext = self.rateLimiter:NextRequestTime(policy, now)
@@ -160,7 +189,12 @@ function PoEAPIClass:DownloadWithRateLimit(policy, url, callback)
 		local requestId = self.rateLimiter:InsertRequest(policy)
 		local onComplete = function(response, errMsg)
 			self.rateLimiter:FinishRequest(policy, requestId)
-			self.rateLimiter:UpdateFromHeader(response.header)
+			if not response then
+				-- No response to read rate limits from, e.g. the auth token could not be refreshed
+				callback(nil, errMsg)
+				return
+			end
+			self.rateLimiter:UpdateFromHeader(response.header, policy)
 			if response.header:match("HTTP/[%d%.]+ (%d+)") == "429" then
 				timeNext = self.rateLimiter:NextRequestTime(policy, now)
 				callback(timeNext, "Response code: 429")
@@ -176,7 +210,7 @@ end
 
 ---Fetches character list from PoE's OAuth api
 ---@param realm string Realm to fetch the list from (always poe2)
----@param callback function callback(response, errorMsg, updateSettings)
+---@param callback DownloadCallback
 function PoEAPIClass:DownloadCharacterList(realm, callback)
 	self:DownloadWithRateLimit("character-list-request-limit-poe2", "/character" .. (realm == "pc" and "" or "/" .. realm), callback)
 end
@@ -185,7 +219,7 @@ end
 ---Fetches character from PoE's OAuth api
 ---@param realm string Realm to fetch the character from (always poe2)
 ---@param name string Character name to fetch
----@param callback function callback(response, errorMsg, updateSettings)
+---@param callback DownloadCallback
 function PoEAPIClass:DownloadCharacter(realm, name, callback)
 	self:DownloadWithRateLimit("character-request-limit-poe2", "/character" .. (realm == "pc" and "" or "/" .. realm) .. "/" .. name, callback)
 end

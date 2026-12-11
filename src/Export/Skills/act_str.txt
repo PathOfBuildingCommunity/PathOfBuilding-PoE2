@@ -3,8 +3,8 @@
 -- Active Strength skill gems
 -- Skill data (c) Grinding Gear Games
 --
-local skills, mod, flag, skill = ...
-
+return function(skills, mod, flag, skill)
+---@cast mod SkillModFunction
 #skill AncestralCryPlayer
 #set AncestralCryPlayer
 #flags warcry area duration
@@ -26,6 +26,7 @@ local skills, mod, flag, skill = ...
 #skill AncestralWarriorTotemPlayer
 #set AncestralWarriorTotemPlayer
 #flags totem attack
+#baseMod mod("GloryGeneration", "INC", 40, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
 
@@ -54,6 +55,10 @@ addFlags = {
 #skill ArtilleryBallistaPlayer
 #set ArtilleryBallistaPlayer
 #flags totem duration
+#baseMod mod("Speed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
+#baseMod mod("WarcrySpeed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
+#baseMod mod("TotemPlacementSpeed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
+#baseMod mod("ReloadingSpeed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
 
@@ -72,11 +77,13 @@ statMap = {
 	},
 	["skill_attrition_culling_strike_at_x_or_more_stacks"] = {
 		mod("Multiplier:AttritionCullSeconds", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff"}),
+		mod("CanCull", "FLAG", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff"}, { type = "MultiplierThreshold", var = "EnemyPresenceSeconds", actor = "enemy", thresholdVar = "AttritionCullSeconds", thresholdActor = "player"}, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 	["skill_attrition_hit_damage_+%_final_vs_rare_or_unique_enemy_per_second_ever_in_presence_up_to_max"] = {
-		{mod("Damage", "MORE", nil, 0, KeywordFlag.Hit, { type = "GlobalEffect", effectType = "Buff"}, { type = "Multiplier", var = "EnemyPresenceSeconds", actor = "enemy", limitVar = "AttritionMaxDamage", div = 2, limitTotal = true }, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" })},
-		{mod("CullPercent", "MAX", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff"}, { type = "MultiplierThreshold", var = "EnemyPresenceSeconds", actor = "enemy", thresholdVar = "AttritionCullSeconds"}, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
-		value = 10,}
+		mod("Damage", "MORE", nil, 0, KeywordFlag.Hit, { type = "GlobalEffect", effectType = "Buff"}, { type = "Multiplier", var = "EnemyPresenceSeconds", actor = "enemy", limitVar = "AttritionMaxDamage", div = 2, limitTotal = true }, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
+	},
+	["presence_area_+%"] = {
+		mod("PresenceArea", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
 	},
 },
 #mods
@@ -101,8 +108,11 @@ statMap = {
 		div = 100,
 	},
 	["skill_base_rage_effect_+%_to_apply"] = {
-		mod( "RageEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" } ),
-	}
+		mod("RageEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" } ),
+	},
+	["berserk_maximum_rage_granted_+"] = {
+		mod("MaximumRage", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" } ),
+	},
 },
 #mods
 #skillEnd
@@ -123,7 +133,7 @@ statMap = {
 
 #skill BoneshatterPlayer
 #set BoneshatterPlayer
-#flags attack melee
+#flags attack melee area
 #mods
 #set BoneshatterShockwavePlayer
 #flags attack melee area
@@ -288,6 +298,9 @@ statMap = {
 	["skill_jagged_ground_base_duration_ms"] = {
 		skill("duration", nil),
 		div = 1000,
+	},
+	["gem_quality_earthquake_damaging_ailment_effect_+%_final"] = {
+		mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
 	},
 },
 #mods
@@ -457,6 +470,9 @@ statMap = {
 	["herald_of_ash_overkill_threshold_%"] = {
 		mod("HeraldOfAshBuff", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ash" }),
 	},
+	["herald_of_ash_fire_damage_+%"] = {
+		mod("FireDamage", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ash" }),
+	},
 },
 #mods
 #set HeraldOfAshOnKillPlayer
@@ -471,16 +487,24 @@ statMap = {
 	["display_herald_of_blood_behaviour"] = {
 		flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" } ),
 	},
+	["herald_of_blood_global_physical_damage_granted_+%"] = {
+		mod("PhysicalDamage", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+	},
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 
 #skill InfernalCryPlayer
 #set InfernalCryPlayer
 #flags warcry area duration
+statMap = {
+	["infernal_cry_exerted_attack_all_damage_%_to_gain_as_fire_%"] = {
+		mod("InfernalExtraFireDamageMultiplier", "BASE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -756,7 +780,7 @@ statMap = {
 
 #skill WolfLunarBlessingBeamAttackPlayer
 #set WolfLunarBlessingBeamAttackPlayer
-#flags attack melee area
+#flags attack area
 #mods
 #skillEnd
 
@@ -765,6 +789,9 @@ statMap = {
 #flags
 statMap = {
 	["skill_igneous_shield_grants_block_chance_+%"] = {
+		mod("BlockChance", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Magma Barrier" }),
+	},
+	["magma_barrier_maximum_block_chance_granted_%"] = {
 		mod("BlockChance", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Magma Barrier" }),
 	},
 },
@@ -799,6 +826,7 @@ statMap = {
 #skill MetaMortarCannonPlayer
 #set MetaMortarCannonPlayer
 #flags totem attack
+#baseMod mod("DamageGainAsFire", "BASE", 25, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
 
@@ -838,14 +866,6 @@ statMap = {
 #mods
 #set OilGrenadeOilGroundPlayer
 #flags attack area projectile duration
-statMap = {
-	["skill_base_oil_exposure_-_to_total_elemental_resistance"] = {
-		mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
-		mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
-		mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
-	mult = -1,
-},
-},
 #mods
 #skillEnd
 
@@ -874,20 +894,28 @@ end,
 #mods
 #skillEnd
 
-#skill SupportCrossSlashPlayer
-#set SupportCrossSlashPlayer
+#skill SupportWolfPouncePlayer
+#set SupportWolfPouncePlayer
 #mods
 #skillEnd
 
 #skill WolfPounceMarkPlayer
 #set WolfPounceMarkPlayer
 #flags duration
+statMap = {
+	["skill_wolf_mark_damage_taken_+%_per_nearby_enemy"] = {
+		mod("DamageTaken", "INC", nil, 0, 0, { type = "Multiplier", var = "MinionPresenceCount", actor = "player", limitVar = "PredatorsMarkLimit", limitTotal = true }, { type = "GlobalEffect", effectType = "Curse" }),
+	},
+	["skill_wolf_mark_damage_taken_+%_cap"] = {
+		mod("Multiplier:PredatorsMarkLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+	},
+},
 #mods
 #skillEnd
 
 #minionList WolfMinion
-#skill WolfCrossSlashWolfPlayer
-#set WolfCrossSlashWolfPlayer
+#skill WolfPounceSummonWolfPlayer
+#set WolfPounceSummonWolfPlayer
 #flags minion
 #mods
 #skillEnd
@@ -922,12 +950,41 @@ end,
 #mods
 #skillEnd
 
+#skill SavageFuryPlayer
+#set SavageFuryPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SavageFuryActivePlayer
+#set SavageFuryActivePlayer
+#flags duration
+statMap = {
+	["wild_beast_life_lost_%_per_minute_nonlethal"] = {
+		mod("LifeDegen", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Savage Fury" }, { type = "SkillType", skillTypeList = { SkillType.UsableWhileShapeshifted, SkillType.UsableWhileShapeshifted } }),
+		div = 60,
+	},
+	["wild_beast_damage_+%_final"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Savage Fury" }, { type = "SkillType", skillTypeList = { SkillType.UsableWhileShapeshifted, SkillType.UsableWhileShapeshifted } }),
+		flag("Onslaught", { type = "GlobalEffect", effectType = "Buff", effectName = "Savage Fury" }, { type = "SkillType", skillTypeList = { SkillType.UsableWhileShapeshifted, SkillType.UsableWhileShapeshifted } })
+	},
+},
+#mods
+#skillEnd
+
 #skill ScavengedPlatingPlayer
+grantsThornsDamage = true,
 #set ScavengedPlatingPlayer
 #flags duration
 statMap = {
 	["scavenged_plating_armour_+%_final_per_stack"] = {
 		mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Scavenged Plating" }, { type = "Multiplier", var = "ScavengedPlatingStacks", limitVar = "ScavengedPlatingStacksLimit" }),
+	},
+	["scavenged_plating_thorns_minimum_physical_damage"] = {
+		mod("PhysicalMin", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Scavenged Plating" }, { type = "Multiplier", var = "ScavengedPlatingStacks", limitVar = "ScavengedPlatingStacksLimit" }),
+	},
+	["scavenged_plating_thorns_maximum_physical_damage"] = {
+		mod("PhysicalMax", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Scavenged Plating" }, { type = "Multiplier", var = "ScavengedPlatingStacks", limitVar = "ScavengedPlatingStacksLimit" }),
 	},
 	["scavenged_plating_maximum_stacks_display"] = {
 		mod("Multiplier:ScavengedPlatingStacksLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Scavenged Plating"}),
@@ -985,6 +1042,7 @@ statMap = {
 #skill ShockwaveTotemPlayer
 #set ShockwaveTotemPlayer
 #flags totem
+#baseMod mod("AreaOfEffect", "INC", 30, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
 
@@ -1000,6 +1058,7 @@ statMap = {
 #skill SiegeBallistaPlayer
 #set SiegeBallistaPlayer
 #flags totem
+#baseMod mod("Damage", "MORE", 25, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"}, { type = "ActorCondition", actor = "enemy", var = "Immobilised" })
 #mods
 #skillEnd
 
@@ -1015,6 +1074,7 @@ statMap = {
 #skill SummonMetaTotemSpellTotemPlayer
 #set SummonMetaTotemSpellTotemPlayer
 #flags
+#baseMod mod("CritChance", "INC", 50, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
 
@@ -1023,7 +1083,14 @@ addFlags = {
 	totem = true,
 },
 #set SupportMetaTotemSpellTotemPlayer
-#baseMod mod("ActiveTotemLimit", "OVERRIDE", 2) -- Should fix to take from active part of gem
+statMap = {
+	["support_spell_totem_cast_speed_+%_final"] = {
+		mod("Speed", "MORE", nil, ModFlag.Cast),
+	},
+	["totems_spells_cast_speed_+%_per_active_totem"] = {
+		mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "PerStat", stat = "TotemsSummoned" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1118,6 +1185,12 @@ statMap = {
 		skill("maxHitRatePerEnemy", nil),
 		div = 1000,
 	},
+	["thunderstorm_wet_debuff_shock_chance_on_+%_final"] = {
+		mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Thunderstorm"}),
+	},
+	["thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final"] = {
+		mod("EnemyFreezeBuildup", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Thunderstorm"}),
+	},
 },
 #mods
 #skillEnd
@@ -1125,6 +1198,11 @@ statMap = {
 #skill TimeOfNeedPlayer
 #set TimeOfNeedPlayer
 #flags duration
+statMap = {
+	["time_of_need_global_life_regeneration_rate_granted_+%"] = {
+		mod("LifeRegen", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1221,3 +1299,4 @@ statMap = {
 #flags minion
 #mods
 #skillEnd
+end

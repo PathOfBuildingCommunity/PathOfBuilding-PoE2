@@ -7,6 +7,9 @@ local s_format = string.format
 
 local directiveTable = { }
 local bases = { All = { } }
+-- Each base Id is written once. Explicit #base directives take precedence over #baseMatch
+local emittedIds = {}
+local explicitIds = {}
 
 directiveTable.type = function(state, args, out)
 	state.type = args
@@ -94,7 +97,14 @@ directiveTable.base = function(state, args, out)
 	if displayName:find("DNT") then
 		return
 	end
-	out:write('itemBases["', displayName, '"] = {\n')
+	if emittedIds[baseTypeId] then
+		printf("Duplicate base Id %s", baseTypeId)
+		return
+	end
+	emittedIds[baseTypeId] = true
+	local hidden = (state.forceHide and not baseTypeId:match("Talisman") and not state.forceShow) or baseTypeId:find("Unique", 1, true) or displayName:find("Runemastered", 1, true)
+	out:write('itemBases["', baseTypeId, '"] = {\n')
+	out:write('\tname = "', displayName, '",\n')
 	out:write('\ttype = "', state.type, '",\n')
 	if state.subType and #state.subType > 0 then
 		out:write('\tsubType = "', state.subType, '",\n')
@@ -109,7 +119,7 @@ directiveTable.base = function(state, args, out)
 	if itemSpirit then
 		out:write('\tspirit = ', itemSpirit.Value, ',\n')
 	end
-	if state.forceHide and not baseTypeId:match("Talisman") and not state.forceShow then
+	if hidden then
 		out:write('\thidden = true,\n')
 	end
 	if state.socketLimit then
@@ -123,6 +133,19 @@ directiveTable.base = function(state, args, out)
 	for _, tag in ipairs(baseItemType.Tags) do
 		combinedTags[tag.Id] = true
 	end
+	-- Some mods seem to add tags to the item, e.g. Grasping Mail's "Can roll Ring Modifiers"
+	for _, mod in ipairs(baseItemType.ImplicitMods) do
+		for _, tag in ipairs(mod.Tags) do
+			combinedTags[tag.Id] = true
+		end
+	end
+	-- Genesis Tree tags are granted at runtime and omitted from BaseItemTypes,
+	-- so the genesis_tree_* mods (belt/ring caster and minion affixes) match nothing.
+	-- Re-add them; each mod's own belt/ring exclusion routes it to the correct slot.
+	if combinedTags.belt or combinedTags.ring then
+		combinedTags.genesis_tree_minion = true
+		combinedTags.genesis_tree_caster = true
+	end
 	local combinedTagList = { }
 	for tag in pairsSortByKey(combinedTags) do
 		table.insert(combinedTagList, tag)
@@ -134,30 +157,61 @@ directiveTable.base = function(state, args, out)
 	out:write('},\n')
 	local implicitLines = { }
 	local implicitModTypes = { }
+	local variantList = { }
+	local implicitMods = { }
+	local hasCharmSlots
 	for _, mod in ipairs(baseItemType.ImplicitMods) do
+		table.insert(implicitMods, mod)
+		if mod.Type and mod.Type.Id == "CharmSlots" then
+			hasCharmSlots = true
+		end
+	end
+	if state.type == "Belt" and not hasCharmSlots then
+		table.insert(implicitMods, dat("Mods"):GetRow("Id", "BeltImplicitCharmSlots3"))
+	end
+	table.sort(implicitMods, function(a, b)
+		local _, aOrder = describeMod(a)
+		local _, bOrder = describeMod(b)
+		return (aOrder[1] or 0) < (bOrder[1] or 0)
+	end)
+	for _, mod in ipairs(implicitMods) do
 		local modDesc = describeMod(mod)
 		for _, line in ipairs(modDesc) do
-			table.insert(implicitLines, line)
+			table.insert(implicitLines, (mod.IsUnscalable and "{unscalable}" or "")..line)
 			table.insert(implicitModTypes, modDesc.modTags)
 		end
 		if mod.Id == "SpearImplicitDisplaySpearThrow1" then
 			table.insert(implicitLines, "Grants Skill: Spear Throw")
 		end
 	end
-	if state.type == "Belt" then
-		table.insert(implicitLines, "Has (1-3) Charm Slots")
+	local inherentSkillType = dat("ItemInherentSkills"):GetRow("BaseItemType", baseItemType)
+	if inherentSkillType then
+		if inherentSkillType.NoReservation then
+			out:write('\tgrantedSkillsHaveNoReservation = true,\n')
+		end
+		local hasVariants = #inherentSkillType.Skill > 1
+		for index, skill in ipairs(inherentSkillType.Skill) do
+			local skillGem = dat("SkillGems"):GetRow("BaseItemType", skill.BaseItemType)
+			local skillName = skillGem.GemEffects[1].GrantedEffect.ActiveSkill.DisplayName
+			local naturalMaxLevel = skillGem.IsSupport and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", skillGem.GemLevelProgression)
+			naturalMaxLevel = naturalMaxLevel > 0 and naturalMaxLevel or 1
+			local implicitLine = "Grants Skill: " .. (naturalMaxLevel == 1 and "" or "Level (1-" .. naturalMaxLevel .. ") ") .. skillName
+			if hasVariants then
+				table.insert(variantList, skillName)
+				implicitLine = "{variant:" .. index .. "}" .. implicitLine
+			end
+			table.insert(implicitLines, implicitLine)
+		end
+	end
+	if #variantList > 0 then
+		out:write('\tvariantList = { ')
+		for _, variant in ipairs(variantList) do
+			out:write('"', variant:gsub('"', '\\"'), '", ')
+		end
+		out:write('},\n')
 	end
 	if #implicitLines > 0 then
 		out:write('\timplicit = "', table.concat(implicitLines, "\\n"), '",\n')
-	end
-	local inherentSkillType = dat("ItemInherentSkills"):GetRow("BaseItemType", baseItemType)
-	if inherentSkillType then
-		local skillGem = dat("SkillGems"):GetRow("BaseItemType", inherentSkillType.Skill[1].BaseItemType)
-		local gemEffect = dat("GemEffects"):GetRow("GrantedEffect", skillGem.GemEffects[1].GrantedEffect)
-		if #inherentSkillType.Skill > 1 then
-			print("Unhandled Instance - Inherent Skill number more than 1")
-		end
-		out:write('\timplicit = "Grants Skill: Level (1-20) ', gemEffect.GrantedEffect.ActiveSkill.DisplayName, '",\n')
 	end
 	out:write('\timplicitModTypes = { ')
 	for i=1,#implicitModTypes do
@@ -275,6 +329,10 @@ directiveTable.base = function(state, args, out)
 			out:write('EnergyShield = ', armourType.EnergyShield, ', ')
 			itemValueSum = itemValueSum + armourType.EnergyShield
 		end
+		if armourType.Ward > 0 then
+			out:write('Ward = ', armourType.Ward, ', ')
+			itemValueSum = itemValueSum + armourType.Ward
+		end
 		if armourType.MovementPenalty ~= 0 then
 			out:write('MovementPenalty = ', -armourType.MovementPenalty / 10000, ', ')
 		end
@@ -315,12 +373,13 @@ directiveTable.base = function(state, args, out)
 	end
 	out:write('\treq = { ')
 	local reqLevel = 1
-	if weaponType or armourType then
+	local compAtt = dat("AttributeRequirements"):GetRow("BaseType", baseItemType)
+	if weaponType or armourType or inherentSkillType or compAtt then
 		if baseItemType.DropLevel > 4 then
 			reqLevel = baseItemType.DropLevel
 		end
 	end
-	if state.type == "Flask" or state.type == "SoulCore" or state.type == "Rune" or state.type == "Charm" then
+	if state.type == "Flask" or state.type == "Charm" then
 		if baseItemType.DropLevel > 2 then
 			reqLevel = baseItemType.DropLevel
 		end
@@ -331,7 +390,6 @@ directiveTable.base = function(state, args, out)
 	if reqLevel > 1 then
 		out:write('level = ', reqLevel, ', ')
 	end
-	local compAtt = dat("AttributeRequirements"):GetRow("BaseType", baseItemType)
 	if compAtt then
 		if compAtt.ReqStr > 0 then
 			out:write('str = ', compAtt.ReqStr, ', ')
@@ -344,8 +402,8 @@ directiveTable.base = function(state, args, out)
 		end
 	end
 	out:write('},\n}\n')
-	
-	if not (state.forceHide and not baseTypeId:match("Talisman") and not state.forceShow) then
+
+	if not hidden then
 		bases[state.type] = bases[state.type] or {}
 		local subtype = state.subType and #state.subType and state.subType or ""
 		if not bases[state.type][subtype] or itemValueSum > bases[state.type][subtype][2] then
@@ -369,7 +427,9 @@ directiveTable.baseMatch = function(state, argstr, out)
 		value = args[2]
 	end
 	for i, baseItemType in ipairs(dat("BaseItemTypes"):GetRowList(key, value, true)) do
-		directiveTable.base(state, baseItemType.Id, out)
+		if not explicitIds[baseItemType.Id] then
+			directiveTable.base(state, baseItemType.Id, out)
+		end
 	end
 end
 
@@ -419,7 +479,7 @@ directiveTable.setBase = function(state, args, out)
 	local groupName = baseClass
 	if itemName then
 		out:write(s_format(itemName, baseClass):gsub("One Hand", "1H"):gsub("Two Hand", "2H"),'\n')
-		groupName = s_format(itemName, (baseClass:match("One Hand") or baseClass:match("Claw") or baseClass:match("Dagger") or baseClass:match("Sceptre") or baseClass:match("Wand")) and "One Hand" or (baseClass:match("Two Hand") or baseClass:match("Staff")) and "Two Hand" or "")
+		groupName = s_format(itemName, (baseClass:match("One Hand") or baseClass:match("Claw") or baseClass:match("Dagger") or baseClass:match("Sceptre") or baseClass:match("Wand")) and "One Hand" or (baseClass:match("Two Hand") or baseClass:match("Staff") or baseClass:match("Talisman")) and "Two Hand" or "")
 	else
 		if baseSubType then
 			groupName = baseSubType..' '..baseClass
@@ -475,6 +535,12 @@ local itemTypes = {
 	"incursionlimb",
 }
 for _, name in pairs(itemTypes) do
+	for line in io.lines("Bases/" .. name .. ".txt") do
+		local baseTypeId = line:match("^#base ([%w/_]+)")
+		if baseTypeId then
+			explicitIds[baseTypeId] = true
+		end
+	end
 	processTemplateFile(name, "Bases/", "../Data/Bases/", directiveTable)
 end
 

@@ -3,9 +3,8 @@
 -- Active Dexterity skill gems
 -- Skill data (c) Grinding Gear Games
 --
-local skills, mod, flag, skill = ...
-
-
+return function(skills, mod, flag, skill)
+---@cast mod SkillModFunction
 #skill AlchemistsBoonPlayer
 #set AlchemistsBoonPlayer
 #flags area aura
@@ -13,6 +12,12 @@ statMap = {
 	["skill_alchemists_boon_generate_x_charges_for_any_flask_per_minute"] = {
 		mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Alchemists Boon" }),
 		div = 60,
+	},
+	["alchemists_boon_attack_speed_granted_+%_during_life_flask"] = {
+		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Alchemists Boon" }, { type = "Condition", var = "UsingLifeFlask" }),
+	},
+	["alchemists_boon_cast_speed_granted_+%_during_mana_flask"] = {
+		mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Alchemists Boon" }, { type = "Condition", var = "UsingManaFlask" }),
 	},
 	--["recovery_from_flasks_applies_to_allies_in_presence_%"] = {
 	-- how to apply this in calc perform?
@@ -38,7 +43,7 @@ statMap = {
 		flag("SequentialProjectiles", { type = "GlobalEffect", effectType = "Buff", effectName = "Barrage" }),
 	},
 	["empower_barrage_number_of_barrage_repeats_per_frenzy_charge"] = {
-		mod("BarrageRepeats", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Barrage" }, { type = "Multiplier", var = "RemovableFrenzyCharge"}),
+		mod("BarrageRepeats", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Barrage" }, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 	["empower_barrage_cooldown_%of_attack_time"] = {
 		-- how to set attack time for this cooldown?
@@ -66,6 +71,11 @@ statMap = {
 #skill BloodhoundsMarkPlayer
 #set BloodhoundsMarkPlayer
 #flags
+statMap = {
+	["hunters_mark_%_of_max_threshold_to_trigger_explosion_on_death"] = {
+		mod("ExplosionThreshold", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -90,8 +100,7 @@ statMap = {
 #minionList
 #skill SummonBeastPlayer
 #set SummonBeastPlayer
-#flags spell minion summonBeast duration permanentMinion
-#baseMod mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", 25) }), --Server side damage mod added in 0.3
+#flags spell minion summonBeast duration
 #mods
 #skillEnd
 
@@ -140,6 +149,12 @@ statMap = {
 #set ElectrocutingArrowPlayer
 #flags attack projectile duration
 statMap = {
+	["electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target"] = {
+		mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+	["electrocuting_arrow_damage_taken_+%"] = {
+		mod("DamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+	},
 	["quality_display_base_skill_effect_duration_is_gem"] = {
 		-- Display only
 	},
@@ -245,6 +260,9 @@ statMap = {
 	["herald_of_thunder_storm_max_hits"] = {
 		mod("HeraldOfThunderHits", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Thunder" }),
 	},
+	["herald_of_thunder_lightning_damage_+%"] = {
+		mod("LightningDamage", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Thunder" }),
+	},
 },
 #mods
 #set HeraldOfThunderOnKillPlayer
@@ -292,11 +310,8 @@ statMap = {
 #set LightningSpearPlayer
 #flags attack projectile
 statMap = {
-	["lightning_spear_damage_+%_final_when_charged"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1 }),
-	},
 	["lightning_spear_additional_number_to_split_when_charged"] = {
-		mod("SplitCount", "BASE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1 }),
+		mod("SplitCount", "BASE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 	["lightning_burst_display"] = {
 		-- Display Only
@@ -356,6 +371,9 @@ statMap = {
 	["plague_bearer_maximum_stored_poison_damage"] = {
 		mod("PlagueBearerMaxDamage", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
 	},
+	["poison_effect_+%_vs_non_poisoned_enemies"] = {
+		mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Poison, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }, { type = "MultiplierThreshold", actor = "enemy", var = "PoisonStacks", threshold = 1, upper = true }),
+	},
 },
 #mods
 #skillEnd
@@ -369,9 +387,14 @@ statMap = {
 #skill PoisonBurstArrowPlayer
 #set PoisonBurstArrowPlayer
 #flags attack projectile
+statMap = {
+	["armour_break_for_%_of_poison_damage_over_poison_duration"] = {
+		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+	},
+},
 #mods
 #set PoisonBurstArrowCloudPlayer
-#flags attack projectile area
+#flags attack projectile area duration
 #mods
 #skillEnd
 
@@ -392,7 +415,7 @@ statMap = {
 #flags attack projectile area
 statMap = {
 	["rain_of_arrows_projectile_count_multiplier_per_frenzy_charge"] = {
-		mod("ProjectileNumber", "MORE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge" }),
+		mod("ProjectileCount", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 	["rain_of_arrows_delay_per_arrow"] = {
 		skill("hitTimeOverride", nil),
@@ -483,6 +506,9 @@ statMap = {
 	["enemy_additional_critical_strike_multiplier_against_self"] = {
 		mod("SelfCritMultiplier", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
 	},
+	["gem_quality_marked_enemy_damage_dealt_+%_final"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+	},
 },
 #baseMod skill("debuff", true)
 #mods
@@ -531,13 +557,13 @@ statMap = {
 #flags attack projectile
 statMap = {
 	["spiral_volley_damage_+%_final_when_frenzy_charges_consumed"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1 }),
+		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 	["spiral_volley_damage_+%_final_per_frenzy_charge_consumed"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge" }),
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 	["spiral_volley_X_chains_per_frenzy_charge_consumed"] = {
-		mod("ChainCountMax", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge" }),
+		mod("ChainCountMax", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 },
 #mods
@@ -759,3 +785,4 @@ statMap = {
 #flags attack area melee
 #mods
 #skillEnd
+end

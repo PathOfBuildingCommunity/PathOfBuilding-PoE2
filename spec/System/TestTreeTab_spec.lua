@@ -1,0 +1,242 @@
+describe("TreeTab", function()
+	before_each(function()
+		newBuild()
+	end)
+
+	it("Draws after switching between tree versions with different connector assets", function()
+		local viewer = build.treeTab.viewer
+		local viewport = { x = 0, y = 0, width = 1920, height = 1080 }
+		viewer.zoom = 0.5
+		viewer:Draw(build, viewport, {})
+
+		local oldSpec = new("PassiveSpec"):PassiveSpec(build, "0_1")
+		table.insert(build.treeTab.specList, oldSpec)
+		build.treeTab:SetActiveSpec(#build.treeTab.specList)
+		viewer:Draw(build, viewport, {})
+
+		build.treeTab:SetActiveSpec(1)
+		viewer:Draw(build, viewport, {})
+	end)
+
+	it("Compare overlay highlights a node allocated in a different weapon set (issue #2189)", function()
+		local spec = build.spec
+		local node
+		for _, other in ipairs(spec.nodes[spec.curClass.startNodeId].linked) do
+			if other.type == "Normal" and not other.ascendancyName then
+				node = other
+				break
+			end
+		end
+		assert.is_not_nil(node)
+		spec.allocMode = 1
+		spec:AllocNode(node)
+		spec.allocMode = 0
+		assert.is_true(node.alloc)
+		assert.are.equals(1, node.allocMode)
+
+		-- The compared tree has the same node, but allocated outside of weapon sets
+		local compareSpec = build.treeTab:CopyTree(1, "Compare")
+		local compareNode = compareSpec.nodes[node.id]
+		assert.is_true(compareNode.alloc)
+		compareNode.allocMode = 0
+
+		local viewer = build.treeTab.viewer
+		viewer.compareSpec = compareSpec
+		assert.are.same({ 0, 0, 1 }, { viewer:GetCompareNodeColor(node, compareNode, spec, build) })
+
+		-- The same weapon set in both trees is not a difference
+		compareNode.allocMode = 1
+		assert.are.same({ 1, 1, 1 }, { viewer:GetCompareNodeColor(node, compareNode, spec, build) })
+		compareNode.allocMode = 0
+
+		-- The overlay uses that colour when it draws the node
+		local origGetCompareNodeColor = viewer.GetCompareNodeColor
+		local drawnColor
+		viewer.GetCompareNodeColor = function(self, drawnNode, ...)
+			local r, g, b = origGetCompareNodeColor(self, drawnNode, ...)
+			if drawnNode == node then
+				drawnColor = { r, g, b }
+			end
+			return r, g, b
+		end
+		local ok, err = pcall(viewer.Draw, viewer, build, { x = 0, y = 0, width = 1920, height = 1080 }, {})
+		viewer.GetCompareNodeColor = nil
+		viewer.compareSpec = nil
+		assert.is_true(ok, err)
+		assert.are.same({ 0, 0, 1 }, drawnColor)
+	end)
+
+	describe("CopyTree", function()
+		it("Copies a tree spec with a new name", function()
+			local newTitle = "Copied Tree"
+			local newSpec = build.treeTab:CopyTree(1, newTitle)
+
+			assert.is_not.same(build.treeTab.specList[1], newSpec)
+			assert.are.equals(newTitle, newSpec.title)
+		end)
+
+		it("Copies tree version from source spec", function()
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			assert.are.equals(build.treeTab.specList[1].treeVersion, newSpec.treeVersion)
+		end)
+
+		it("Copies jewels from source spec", function()
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			assert.are.same(build.treeTab.specList[1].jewels, newSpec.jewels)
+		end)
+
+		it("Deep copies jewel allocations", function()
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			-- Modify source jewels
+			build.treeTab.specList[1].jewels["test_node"] = "test_item"
+
+			-- Copy should have been independent
+			assert.is_nil(newSpec.jewels["test_node"])
+		end)
+
+		it("Returns new spec with next ID", function()
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			assert.are.equals(2, newSpec.id)
+		end)
+
+		it("Adds copied spec to specList", function()
+			build.treeTab:CopyTree(1, "Copy Test")
+
+			assert.are.equals(2, #build.treeTab.specList)
+			assert.is_not_nil(build.treeTab.specList[2])
+		end)
+
+		it("Copies the default spec with a suffix", function()
+			local newSpec = build.treeTab:CopyTree(1)
+
+			assert.are.equals("Default (Copy)", newSpec.title)
+		end)
+
+		it("Appends suffix to source title when no name provided", function()
+			build.treeTab.specList[1].title = "My Tree"
+			local newSpec = build.treeTab:CopyTree(1)
+
+			assert.are.equals("My Tree (Copy)", newSpec.title)
+		end)
+
+		it("Copies allocNodes, weaponSets, and class info via undo state", function()
+			-- Get an existing allocated node (class start node is always allocated)
+			local classStartNodeId = build.treeTab.specList[1].curClass.startNodeId
+			local classStartNode = build.treeTab.specList[1].allocNodes[classStartNodeId]
+
+			-- Set allocMode on the node
+			classStartNode.allocMode = 1
+
+			-- Set class/ascendancy
+			build.treeTab.specList[1].curClassId = 1
+			build.treeTab.specList[1].curAscendClassId = 1
+
+			-- Add a hash override
+			build.treeTab.specList[1].hashOverrides = { [100] = { isAttribute = true, dn = "Strength" } }
+
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			-- weaponSets should be copied via allocMode on nodes
+			assert.are.equals(1, newSpec.allocNodes[classStartNodeId].allocMode)
+
+			-- class info should be copied
+			assert.are.equals(build.treeTab.specList[1].curClassId, newSpec.curClassId)
+			assert.are.equals(build.treeTab.specList[1].curAscendClassId, newSpec.curAscendClassId)
+
+			-- hashOverrides should be deep copied
+			assert.is_not_nil(newSpec.hashOverrides)
+			assert.is_not_nil(newSpec.hashOverrides[100])
+			assert.are.equals("Strength", newSpec.hashOverrides[100].dn)
+		end)
+
+		it("Copies node notes", function()
+			local sourceSpec = build.treeTab.specList[1]
+			local nodeId = sourceSpec.curClass.startNodeId
+			sourceSpec.nodeNotes[nodeId] = "Keep this note"
+
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			assert.are.equals("Keep this note", newSpec.nodeNotes[nodeId])
+			sourceSpec.nodeNotes[nodeId] = "Changed"
+			assert.are.equals("Keep this note", newSpec.nodeNotes[nodeId])
+		end)
+
+		it("Handles copying when source has no jewels", function()
+			build.treeTab.specList[1].jewels = {}
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+
+			assert.are.same({}, newSpec.jewels)
+		end)
+
+		it("Handles copying when source has no allocNodes", function()
+			local oldAlloc = build.treeTab.specList[1].allocNodes
+			build.treeTab.specList[1].allocNodes = nil
+			-- CreateUndoState needs allocNodes to exist, so we set it to empty table
+			-- but the original spec may have had no allocations
+			build.treeTab.specList[1].allocNodes = {}
+			local newSpec = build.treeTab:CopyTree(1, "Copy Test")
+			build.treeTab.specList[1].allocNodes = oldAlloc
+
+			assert.is_not_nil(newSpec)
+		end)
+	end)
+
+	describe("CopyTree integration", function()
+		it("Copies multiple times with unique IDs", function()
+			local copy1 = build.treeTab:CopyTree(1, "Copy 1")
+			local copy2 = build.treeTab:CopyTree(1, "Copy 2")
+
+			assert.are.equals(2, copy1.id)
+			assert.are.equals(3, copy2.id)
+		end)
+
+		it("Copies from copied spec", function()
+			local copy1 = build.treeTab:CopyTree(1, "Copy 1")
+			local copy2 = build.treeTab:CopyTree(2, "Copy 2")
+
+			assert.are.equals(copy1.treeVersion, copy2.treeVersion)
+			assert.are.equals("Copy 2", copy2.title)
+		end)
+	end)
+
+	describe("SpecStateManagement", function()
+		it("Preserves tree allocations across spec switches", function()
+			build.treeTab:CopyTree(1, "Copy 1")
+
+			-- Allocate a node in original
+			build.treeTab.specList[1].allocNodes = { [1] = true }
+
+			build.treeTab:SetActiveSpec(1)
+			assert.is_not_nil(build.treeTab.specList[1].allocNodes[1])
+
+			build.treeTab:SetActiveSpec(2)
+			build.treeTab.specList[2].allocNodes = { [2] = true }
+
+			build.treeTab:SetActiveSpec(1)
+			assert.is_not_nil(build.treeTab.specList[1].allocNodes[1])
+			assert.is_nil(build.treeTab.specList[1].allocNodes[2])
+		end)
+	end)
+
+	describe("Power stat calculation", function()
+		it("uses minion output for non-FullDPS stats when minion output is available", function()
+			local selection = { stat = "AverageDamage" }
+			local outputWithNode = { AverageDamage = 10, Minion = { AverageDamage = 250 } }
+			local baseOutput = { AverageDamage = 10, Minion = { AverageDamage = 100 } }
+
+			assert.are.equals(150, build.calcsTab:CalculatePowerStat(selection, outputWithNode, baseOutput))
+		end)
+
+		it("uses player output for FullDPS even when minion output is available", function()
+			local selection = { stat = "FullDPS" }
+			local outputWithNode = { FullDPS = 250, Minion = { FullDPS = 1000 } }
+			local baseOutput = { FullDPS = 100, Minion = { FullDPS = 1000 } }
+
+			assert.are.equals(150, build.calcsTab:CalculatePowerStat(selection, outputWithNode, baseOutput))
+		end)
+	end)
+end)
