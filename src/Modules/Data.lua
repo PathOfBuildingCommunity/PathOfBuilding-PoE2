@@ -404,6 +404,7 @@ data.keystones = {
 	"Resonance",
 	"Ritual Cadence",
 	"Scarred Faith",
+	"Trarthan Ingenuity",
 	"Trusted Kinship",
 	"Unwavering Stance",
 	"Vaal Pact",

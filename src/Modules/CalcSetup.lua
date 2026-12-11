@@ -2514,6 +2514,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 			t_insert(env.player.activeSkillList, env.player.mainSkill)
 		end
 
+		-- Weapon eligibility is checked before CalcPerform merges keystone modifiers.
+		local grenadeWeaponFlag = "GrenadesUseMainHandMartialWeapon"
+		local trarthanIngenuity = env.spec.tree.keystoneMap["Trarthan Ingenuity"]
+		env.player.grenadesUseMainHandMartialWeapon = modDB:Flag(nil, grenadeWeaponFlag)
+			or (trarthanIngenuity and isValueInArray(modDB:List(nil, "Keystone"), trarthanIngenuity.dn)
+				and trarthanIngenuity.modList:Flag(nil, grenadeWeaponFlag))
+
 		-- some active skills, like those granted by support gems depend on the stats of other gems,
 		-- which means we have to do them last.
 		local deferredActiveSkills = {}
