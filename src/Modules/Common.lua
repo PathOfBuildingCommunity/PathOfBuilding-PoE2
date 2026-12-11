@@ -937,6 +937,32 @@ function cacheSkillUUID(skill, env)
 	return strName.."_"..strSlotName.."_"..tostring(slotIndx).."_"..tostring(groupIdx).."_WS"..tostring(weaponSet or 0)
 end
 
+local function impaleGemId(gem)
+	return gem and (gem.gemId or gem.skillId or gem.nameSpec) or ""
+end
+
+function getImpaleSourceId(skill, env, selected)
+	local group = skill.socketGroup
+	local gemId = impaleGemId(skill.activeEffect.srcInstance)
+	local prefix = cacheSkillUUID(skill, env) .. "|" .. (skill.activeEffect.grantedEffect.id or "") .. "|"
+	local suffix = "|" .. gemId
+	local id = prefix .. (group and group.label or "") .. suffix
+	if not selected or selected == id or selected:sub(1, #prefix) ~= prefix or selected:sub(-#suffix) ~= suffix then
+		return id
+	end
+	-- Only the label changed. Keep the saved ID unless another copy could have swapped places.
+	for _, other in ipairs(env.build.skillsTab.socketGroupList) do
+		if other ~= group then
+			for _, gem in ipairs(other.gemList) do
+				if impaleGemId(gem) == gemId then
+					return id
+				end
+			end
+		end
+	end
+	return selected
+end
+
 -- Global Cache related
 ---@class CachedSkillData
 ---@field Name string

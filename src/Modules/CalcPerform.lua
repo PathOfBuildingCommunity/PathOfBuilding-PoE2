@@ -38,6 +38,36 @@ local function getCachedOutputValue(env, activeSkill, ...)
 	return unpack(tempValues)
 end
 
+local function getImpaleStoredDamage(env)
+	local selected = env.configInput.impaleSource
+	if env.impaleSourceOnly or not selected or selected == "" then
+		return
+	end
+	local effect = env.player.mainSkill.activeEffect
+	local flags = (env.mode == "CALCS" and effect.statSetCalcs or effect.statSet).skillFlags
+	if not flags.attack or flags.disable or flags.fakeHit then
+		return
+	end
+	for _, skill in ipairs(env.player.activeSkillList) do
+		if getImpaleSourceId(skill, env, selected) == selected then
+			-- A source and its triggers must not populate the normal skill cache.
+			local savedCache = GlobalCache.cachedData[env.mode]
+			GlobalCache.cachedData[env.mode] = {}
+			local ok, sourceEnv = pcall(calcs.buildActiveSkill, env, env.mode, skill, nil, nil, true)
+			GlobalCache.cachedData[env.mode] = savedCache
+			if not ok then
+				error(sourceEnv, 0)
+			end
+			local output = sourceEnv and sourceEnv.player.output
+			if output and (output.ImpaleSourceWeight or 0) > 0 then
+				local weight = output.ImpaleSourceWeight
+				return output.ImpaleSourceDamage / weight, output.ImpaleSourcePhysical / weight, skill.activeEffect.grantedEffect.name
+			end
+			return
+		end
+	end
+end
+
 -- Merge an instance of a buff, taking the highest value of each modifier
 local function mergeBuff(src, destTable, destKey)
 	if not destTable[destKey] then
@@ -3741,6 +3771,7 @@ function calcs.perform(env, skipEHP)
 	end
 
 	calcs.triggers(env, env.player)
+	env.impaleStoredDamage, env.impaleSourceHit, env.impaleSourceName = getImpaleStoredDamage(env)
 	calcs.offence(env, env.player, env.player.mainSkill)
 
 	if env.minion then

@@ -2398,6 +2398,23 @@ return function(mod, flag, skill)
 ["impale_debuff_effect_+%"] = {
 	mod("ImpaleEffect", "INC", nil)
 },
+["inflict_impale_X_times_on_hit"] = {
+	-- This counts applications per hit. Each such hit is guaranteed to Impale.
+	mod("ImpaleChance", "BASE", nil),
+	value = 100,
+},
+["impale_magnitude_+%"] = {
+	mod("ImpaleEffect", "INC", nil)
+},
+["active_skill_impale_magnitude_+%_final"] = {
+	mod("ImpaleEffect", "MORE", nil)
+},
+["cannot_extract_impale"] = {
+	flag("CannotExtractImpale")
+},
+["cannot_consume_impale"] = {
+	flag("CannotExtractImpale")
+},
 ["spell_impale_on_crit_%_chance"] = {
 	mod("ImpaleChance", "BASE", nil, ModFlag.Spell, 0, { type = "Condition", var = "CriticalStrike" })
 },
