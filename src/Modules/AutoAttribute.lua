@@ -221,13 +221,8 @@ function M.GetActiveWeaponSet(build)
 		return mainEnv.weaponSet
 	end
 	local activeItemSet = build and build.itemsTab and build.itemsTab.activeItemSet
-	if activeItemSet then
-		if activeItemSet.weaponSet then
-			return activeItemSet.weaponSet
-		end
-		if activeItemSet.useSecondWeaponSet then
-			return 2
-		end
+	if activeItemSet and activeItemSet.weaponSet then
+		return activeItemSet.weaponSet
 	end
 	return 1
 end

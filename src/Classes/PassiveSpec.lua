@@ -428,8 +428,8 @@ function PassiveSpecClass:Save(xml)
 	end
 	if hasNotes then t_insert(xml, notesElem) end
 
-	-- REVIEW: PR #2684 implements its own `GetWeaponSetCount()` so once that is merged, the line below can be changed to use `self.build.itemsTab:GetWeaponSetCount()` instead
-	local autoAttributeConfigsXml = AutoAttribute.SaveToXML(self.autoAttributeConfigs, AutoAttribute.GetWeaponSetCount(self.build))
+	local maxWeaponSets = self.build and self.build.itemsTab and self.build.itemsTab:GetWeaponSetCount()
+	local autoAttributeConfigsXml = AutoAttribute.SaveToXML(self.autoAttributeConfigs, maxWeaponSets)
 	if autoAttributeConfigsXml then
 		t_insert(xml, autoAttributeConfigsXml)
 		self.autoAttributeConfigsSaved = copyTable(self.autoAttributeConfigs)

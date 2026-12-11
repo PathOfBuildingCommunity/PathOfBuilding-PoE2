@@ -469,14 +469,14 @@ describe("TestAutoAttribute", function()
 		assert.are.equals(45, scaledOffsets.str.base)
 	end)
 
-	it("resolves off-set weapon set env via CALCULATOR pass without mutating useSecondWeaponSet", function()
+	it("resolves off-set weapon set env via CALCULATOR pass without mutating activeItemSet.weaponSet", function()
 		-- Lock main socket group to Weapon Set 1 only
 		build.skillsTab:PasteSocketGroup("Fireball 1/0  1\n")
 		local group = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
 		group.set1 = true
 		group.set2 = false
 		build.mainSocketGroup = #build.skillsTab.socketGroupList
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		runCallback("OnFrame")
 
 		assert.are.equals(1, build.calcsTab.mainEnv.weaponSet)
@@ -485,14 +485,14 @@ describe("TestAutoAttribute", function()
 		local set2Env = AutoAttribute.GetWeaponSetEnv(build, 2, envCache)
 		assert.is_not_nil(set2Env)
 		assert.are.equals(2, set2Env.weaponSet)
-		-- Must not mutate activeItemSet.useSecondWeaponSet or mainEnv.weaponSet
-		assert.is_false(build.itemsTab.activeItemSet.useSecondWeaponSet)
+		-- Must not mutate activeItemSet.weaponSet or mainEnv.weaponSet
+		assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
 		assert.are.equals(1, build.calcsTab.mainEnv.weaponSet)
 		-- Second call hits cache
 		assert.are.equals(set2Env, AutoAttribute.GetWeaponSetEnv(build, 2, envCache))
 	end)
 
-	it("follows mainEnv.weaponSet when useSecondWeaponSet disagrees with the Main Skill's locked weapon set", function()
+	it("follows mainEnv.weaponSet when activeItemSet.weaponSet disagrees with the Main Skill's locked weapon set", function()
 		build.skillsTab:PasteSocketGroup("Fireball 1/0  1\n")
 		local group = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
 		build.mainSocketGroup = #build.skillsTab.socketGroupList
@@ -500,7 +500,7 @@ describe("TestAutoAttribute", function()
 		-- Main Skill locked to Set 1 while ItemsTab toggle is on Set 2
 		group.set1 = true
 		group.set2 = false
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		build.buildFlag = true
 		runCallback("OnFrame")
 
@@ -511,7 +511,7 @@ describe("TestAutoAttribute", function()
 		-- Main Skill locked to Set 2 while ItemsTab toggle is on Set 1
 		group.set1 = false
 		group.set2 = true
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.buildFlag = true
 		runCallback("OnFrame")
 
