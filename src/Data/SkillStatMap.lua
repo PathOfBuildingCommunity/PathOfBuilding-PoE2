@@ -322,6 +322,10 @@ return function(mod, flag, skill)
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
 },
+["triggered_on_critical_strike_%"] = {
+	skill("triggerOnCrit", true),
+	skill("chanceToTriggerOnCrit", nil),
+},
 ["triggered_by_mana_flare_support_%"] = {
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
@@ -331,6 +335,21 @@ return function(mod, flag, skill)
 },
 ["triggered_by_support_fan_the_flames_%"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+},
+["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+},
+["triggered_by_frozen_spite_support_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+},
+["triggered_by_support_electrocute_lineage_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+},
+["triggered_by_bone_shrapnel_support_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+},
+["triggered_on_killing_shocked_enemy_%_with_enemy_location_as_origin"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
 },
 ["cast_spell_on_linked_melee_kill"] = {
 	skill("triggeredByMeleeKill", true, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }, { type = "Condition", var = "KilledRecently" }),
@@ -603,12 +622,6 @@ return function(mod, flag, skill)
 ["base_energy_shield_leech_from_spell_damage_permyriad"] = {
 	mod("DamageEnergyShieldLeech", "BASE", nil, ModFlag.Spell),
 	div = 100,
-},
-["maximum_life_leech_amount_per_leech_+%"] = {
-	mod("MaxLifeLeechRate", "INC", nil)
-},
-["maximum_energy_shield_leech_amount_per_leech_+%"] = {
-	mod("MaxEnergyShieldLeechRate", "INC", nil)
 },
 ["mana_gain_per_target"] = {
 	mod("ManaOnHit", "BASE", nil)
@@ -3220,6 +3233,12 @@ return function(mod, flag, skill)
 	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Minion" }),
 },
 -- Remnant stats
+["remnants_affect_allies_in_presence_instead"] = {
+	flag("RemnantsAffectAllies"),
+},
+["sanguine_revelry_rage_gain_per_pickup"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", remnant = true }),
+},
 ["remnant_effect_+%"] = {
 	mod("RemnantEffect", "INC", nil),
 },

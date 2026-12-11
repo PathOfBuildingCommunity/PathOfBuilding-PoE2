@@ -20,7 +20,7 @@ return {
 	["Weapon 2 Swap"] = { id = "Offhand2", slot_x = 0 },
 	["Trinket"] = { id = "Trinket1", slot_x = 0 },
 	["Ring 3"] = { id = "Ring3", slot_x = 0 },
-	["Weapon3"] = { id = "Weapon3", slot_x = 0 },
-	["Offhand3"] = { id = "Offhand3", slot_x = 0 },
+	["Weapon 1 Set 3"] = { id = "Weapon3", slot_x = 0 },
+	["Weapon 2 Set 3"] = { id = "Offhand3", slot_x = 0 },
 	["Body Armour"] = { id = "BodyArmour1", slot_x = 0 },
 }

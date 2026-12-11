@@ -809,7 +809,7 @@ describe("TetsItemMods", function()
 			build = {
 				itemsTab = {
 					activeItemSet = {
-						useSecondWeaponSet = false,
+						weaponSet = 1,
 					},
 				},
 				spec = {

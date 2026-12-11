@@ -635,6 +635,16 @@ function populateStatSetDropDown(dropDown, activeEffect, suffix)
 	dropDown.shown = true
 end
 
+local weaponSetSlotSuffix = { "", " Swap", " Set 3" }
+-- "Weapon 1 Swap Jewel Socket 1" -> "Weapon 1 Jewel Socket 1"
+function baseWeaponSlotName(slotName)
+	return (slotName:gsub(" Swap", ""):gsub(" Set 3", ""))
+end
+-- ("Weapon 1 Jewel Socket 1", 3) -> "Weapon 1 Set 3 Jewel Socket 1"
+function weaponSetSlotName(slotName, weaponSet)
+	return (baseWeaponSlotName(slotName):gsub("^Weapon %d", "%0" .. weaponSetSlotSuffix[weaponSet]))
+end
+
 -- Pretty-prints a table
 function prettyPrintTable(tbl, pre, outFile)
 	pre = pre or ""

@@ -1008,6 +1008,58 @@ describe("TestTriggers", function()
 		end)
 	end)
 
+	describe("Unique item triggers", function()
+		local function equipUnique(list, name)
+			for _, rawUnique in ipairs(data.uniques[list]) do
+				if rawUnique:match("^" .. name) then
+					build.itemsTab:CreateDisplayItemFromRaw(rawUnique)
+					build.itemsTab:AddDisplayItem()
+					runCallback("OnFrame")
+					return
+				end
+			end
+		end
+
+		it("Choir of the Storm triggers Lightning Bolt on Critical Hits up to its cooldown", function()
+			equipUnique("amulet", "Choir of the Storm")
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Lightning Bolt"), 1)
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("UniqueBreachLightningBoltPlayer", mainSkill.activeEffect.grantedEffect.id)
+			assert.is_truthy(mainSkill.skillData.triggerOnCrit)
+			assert.are.equals("Lightning Bolt's Trigger: Spark", mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			-- Skills that store several uses are not rounded to server ticks
+			assertNear(1 / 0.5, output.TriggerRateCap)
+			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.CritChance / 100), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Dusk Vigil triggers Ember Fusillade on every Spell cast", function()
+			equipUnique("staff", "Dusk Vigil")
+			selectSkill(groupIndex("Ember Fusillade"), 1)
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("UniqueDuskVigilTriggeredBlazingClusterPlayer", mainSkill.activeEffect.grantedEffect.id)
+			assert.are.equals("Ember Fusillade's Trigger: Firebolt", mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Earthbound triggers Spark on killing a Shocked enemy, assuming every Hit kills", function()
+			equipUnique("staff", "Earthbound")
+			selectSkill(groupIndex("Spark"), 1)
+			assert.are.equals("Spark's Trigger: Lightning Bolt", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("conditionEnemyShocked", true)
+			local output = build.calcsTab.mainOutput
+			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+	end)
+
 	describe("Support gem triggers", function()
 		-- The supported skill's group, with the support's triggered skill as the second skill
 		local function setupSupport(skill, support, weapon)
@@ -1081,13 +1133,43 @@ describe("TestTriggers", function()
 			end)
 		end
 
-		for _, case in ipairs({ { "Brambleslam", "Rolling Slam" }, { "Crater", "Leap Slam" } }) do
+		for _, case in ipairs({
+			{ "Fiery Death", "Fireball", nil, "conditionEnemyIgnited", 0.6 },
+			{ "Frozen Spite", "Ice Strike", "Wrapped Quarterstaff", "conditionEnemyFrozen", 1 },
+			{ "Bone Shrapnel", "Spark", nil, "conditionEnemyPinned", 1 },
+			{ "Eonyr's Thunder", "Spark", nil, "conditionEnemyElectrocuted", 1 },
+		}) do
+			it(case[1] .. " triggers on kills, assuming every Hit kills an enemy with the right condition", function()
+				setupSupport(case[2], case[1], case[3])
+				assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+				setConfig(case[4], true)
+				local output = build.calcsTab.mainOutput
+				local cached = triggerSourceData()
+				local hitChance = cached.ActiveSkill.skillTypes[SkillType.Attack] and cached.HitChance / 100 or 1
+				assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * hitChance * case[5]), output.SkillTriggerRate)
+				assert.is_true(output.TotalDPS > 0)
+			end)
+		end
+
+		-- Curses and Warcries don't Hit
+		for _, case in ipairs({
+			{ "Brambleslam", "Rolling Slam" }, { "Crater", "Leap Slam" }, { "Decaying Hex", "Despair" },
+			{ "Corrupting Cry I", "Seismic Cry" }, { "Corrupting Cry II", "Seismic Cry" }, { "Paquate's Pact", "Seismic Cry" },
+		}) do
 			it(case[1] .. " triggers once per use of the supported skill", function()
 				setupSupport(case[2], case[1], "Wooden Club")
 				local output = build.calcsTab.mainOutput
 				assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
 			end)
 		end
+
+		it("Impending Doom triggers Doom Blast on each supported Curse cast, assuming the Cursed enemy is killed", function()
+			setupSupport("Despair", "Impending Doom")
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
 	end)
 
 	describe("Fake hits", function()

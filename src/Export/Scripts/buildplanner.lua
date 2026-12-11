@@ -14,8 +14,8 @@ local slotNames = {
 	"Weapon 2 Swap",
 	"Trinket", -- Trinket not in PoE2
 	"Ring 3",
-	"Weapon3", -- Legacy
-	"Offhand3", -- Legacy
+	"Weapon 1 Set 3",
+	"Weapon 2 Set 3",
 	"Body Armour",
 }
 

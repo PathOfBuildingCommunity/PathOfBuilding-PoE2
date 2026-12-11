@@ -30,7 +30,7 @@ statMap = {
 #flags
 statMap = {
 	["archmage_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
-		mod("ManaCostNoMult", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }),
+		mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }),
 		div = 100,
 	},
 	["archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells_per_100_max_mana"] = {
@@ -372,6 +372,25 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
+#skill CorpsewadeCorpseCloudPlayer
+#set CorpsewadeCorpseCloudPlayer
+#flags area duration
+#baseMod mod("PoisonChance", "BASE", 100)
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Chaos")
+statMap = {
+	["corpse_explosion_monster_life_permillage_chaos"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 1000,
+	},
+},
+#mods
+#set CorpsewadeCorpseCloudExplosionPlayer
+#flags spell area
+#mods
+#skillEnd
+
 #skill DespairPlayer
 #set DespairPlayer
 #flags spell curse area duration
@@ -440,6 +459,19 @@ statMap = {
 
 #skill EmberFusilladePlayer
 #set EmberFusilladePlayer
+#flags spell duration projectile
+#mods
+#set EmberFusilladeExplosionPlayer
+#flags spell area projectile
+#mods
+#set EmberFusilladeBeamPlayer
+#flags spell projectile
+#mods
+#skillEnd
+
+#from item
+#skill UniqueDuskVigilTriggeredBlazingClusterPlayer
+#set UniqueDuskVigilTriggeredBlazingClusterPlayer
 #flags spell duration projectile
 #mods
 #set EmberFusilladeExplosionPlayer
@@ -1379,6 +1411,16 @@ statMap = {
 #flags spell projectile duration
 #mods
 #set SparkColdInfusedPlayer
+#flags spell projectile duration
+#mods
+#skillEnd
+
+#from item
+#skill UniqueEarthboundTriggeredSparkPlayer
+#set UniqueEarthboundTriggeredSparkPlayer
+#flags spell projectile duration
+#mods
+#set UniqueEarthboundTriggeredSparkColdInfusedPlayer
 #flags spell projectile duration
 #mods
 #skillEnd

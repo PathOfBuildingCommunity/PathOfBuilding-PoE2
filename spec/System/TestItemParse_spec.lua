@@ -41,6 +41,29 @@ describe("TestItemParse", function()
 			assert.are.same({ type = "PerStat", stat = "PiercedCount" }, mods[1][1])
 		end
 	end)
+	it("grants the skill gem over supports and unique triggered skills of the same name", function()
+		local function grantedSkillIds(item)
+			local ids = { }
+			for _, skill in ipairs(item.grantedSkills) do
+				table.insert(ids, skill.skillId)
+			end
+			return ids
+		end
+		local function unique(list, name)
+			for _, rawUnique in ipairs(data.uniques[list]) do
+				if rawUnique:match("^" .. name) then
+					return new("Item"):Item(rawUnique)
+				end
+			end
+		end
+		assert.are.same({ "UnleashPlayer" }, grantedSkillIds(new("Item"):Item(raw("Implicits: 1\nGrants Skill: Level 20 Unleash", "Roaring Staff"))))
+		assert.are.same({ "LightningBoltPlayer" }, grantedSkillIds(new("Item"):Item(raw("Implicits: 1\nGrants Skill: Level 20 Lightning Bolt", "Voltaic Staff"))))
+		-- The "Trigger <skill> Skill" line marks the item's own triggered version
+		assert.are.same({ "UniqueBreachLightningBoltPlayer" }, grantedSkillIds(unique("amulet", "Choir of the Storm")))
+		assert.are.same({ "FireboltPlayer", "UniqueDuskVigilTriggeredBlazingClusterPlayer" }, grantedSkillIds(unique("staff", "Dusk Vigil")))
+		assert.are.same({ "LightningBoltPlayer", "UniqueEarthboundTriggeredSparkPlayer" }, grantedSkillIds(unique("staff", "Earthbound")))
+		assert.are.same({ "CorpsewadeCorpseCloudPlayer" }, grantedSkillIds(unique("boots", "Corpsewade")))
+	end)
 
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
@@ -443,6 +466,133 @@ describe("TestItemParse", function()
 			{enchant}{rune}Gain 12% of Damage as Extra Lightning Damage
 		]])
 		assert.are.equals(50, item.requirements.level)
+	end)
+
+	it("applies named rune affix capacity on the first parse", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			Crafted: true
+			Sockets: S
+			Rune: Serle's Triumph
+			Suffix: None
+			Suffix: None
+			Suffix: None
+			Suffix: {range:1}Dexterity4
+			Implicits: 0
+			{suffix}+20 to Dexterity
+		]])
+		assert.are.equals(7, item.affixLimit)
+		assert.are.equals(4, item.suffixes.limit)
+		assert.are.equals("Dexterity4", item.suffixes[4].modId)
+		item:BuildAndParseRaw()
+		assert.are.equals(7, item.affixLimit)
+		assert.are.equals(4, item.suffixes.limit)
+		assert.are.equals("Dexterity4", item.suffixes[4].modId)
+	end)
+
+	it("removes overflowing serialized craft selections and clears the last fracture", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			Crafted: true
+			Sockets: S
+			Rune: Serle's Triumph
+			Suffix: None
+			Suffix: None
+			Suffix: None
+			Suffix: {fractured}{range:1}Dexterity4
+			Implicits: 0
+			{fractured}{suffix}+20 to Dexterity
+			{custom}{desecrated}{range:0.5}+(10-20) to maximum Life
+		]])
+		assert.is_true(item.fractured)
+		item.runeModLines[1].disabled = true
+		item:BuildAndParseRaw()
+		assert.are.equals(6, item.affixLimit)
+		assert.is_nil(item.suffixes[4])
+		assert.is_nil(item.fractured)
+		assert.are.equals(1, #item.explicitModLines)
+		assert.is_true(item.explicitModLines[1].desecrated)
+		assert.are.equals(0.5, item.explicitModLines[1].range)
+		assert.is_true(item.runeModLines[1].disabled)
+		item.runeModLines[1].disabled = nil
+		item:BuildAndParseRaw()
+		assert.are.equals(7, item.affixLimit)
+		assert.are.equals("None", item.suffixes[4].modId)
+	end)
+
+	it("keeps overflowing modifiers from an advanced copy through serialization", function()
+		local item = new("Item"):Item([[
+			Item Class: Crossbows
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			--------
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+			{ Suffix Modifier "of the Falcon" (Tier: 4) — Attribute }
+			+20(17-20) to Dexterity
+		]])
+		assert.is_true(item.crafted)
+		assert.are.equals(3, #item.suffixes)
+		assert.are.equals(80, item.baseModList:Sum("BASE", nil, "Dex"))
+		item:BuildAndParseRaw()
+		assert.are.equals(4, #item.explicitModLines)
+		assert.are.equals(80, item.baseModList:Sum("BASE", nil, "Dex"))
+	end)
+
+	it("keeps explicit modifiers on a non-crafted import", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Trarthan Cannon
+			Implicits: 0
+			+20 to Dexterity
+			+20 to Strength
+			+20 to Intelligence
+			+20% to Fire Resistance
+		]])
+		assert.is_not_true(item.crafted)
+		assert.are.equals(4, #item.explicitModLines)
+		item:BuildAndParseRaw()
+		assert.is_not_true(item.crafted)
+		assert.are.equals(4, #item.explicitModLines)
+		assert.are.equals(20, item.baseModList:Sum("BASE", nil, "Dex"))
+	end)
+
+	it("keeps a disabled crafted capacity modifier through recrafting", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Test Subject
+			Sapphire
+			Crafted: true
+			Prefix: None
+			Prefix: None
+			Prefix: {range:1}JewelChaosDamage
+			Suffix: CraftedJewelAdditionalPrefixAllowed
+			Implicits: 0
+			{suffix}+1 Prefix Modifier allowed
+			{prefix}13% increased Chaos Damage
+		]])
+		assert.are.equals(3, item.prefixes.limit)
+		item.explicitModLines[1].disabled = true
+		item:BuildAndParseRaw()
+		assert.is_nil(item.prefixes[3])
+		assert.are.equals(4, item.affixLimit)
+		assert.are.equals(1, #item.explicitModLines)
+		assert.are.equals("+1 Prefix Modifier allowed", item.explicitModLines[1].line)
+		assert.is_true(item.explicitModLines[1].disabled)
+		item.explicitModLines[1].disabled = nil
+		item:BuildAndParseRaw()
+		assert.are.equals(5, item.affixLimit)
+		assert.are.equals("None", item.prefixes[3].modId)
 	end)
 
 	it("Unique mod level requirements", function()
@@ -1303,6 +1453,25 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals(0.75, item.explicitModLines[1].range)
 		assert.are.equals(12, item.catalyst)
 		assert.are.equals(19, item.catalystQuality)
+	end)
+
+	it("applies base and catalyst quality to Grasping Mail ring mods", function()
+		local item = new("Item"):Item(raw([[
+			Quality: +20%
+			Quality (Fire Modifiers): +20% (augmented)
+			Implicits: 2
+			Can roll Ring Modifiers
+			Catalysts can be applied to this item
+			--------
+			{ Prefix Modifier "Incinerating" (Tier: 1) — Damage, Elemental, Fire }
+			30(27-30)% increased Fire Damage
+		]], "Grasping Mail"))
+		assert.truthy(item.canHaveCatalyst)
+		assert.are.equals(20, item.quality)
+		assert.are.equals(5, item.catalyst)
+		assert.are.equals(36, item.baseModList:Sum("INC", nil, "FireDamage"))
+		assert.is_true(item.armourData.Armour > item.base.armour.Armour)
+		assert.is_true(item:GetModSpawnWeight(data.itemMods.Item.SpellDamageRing8) > 0)
 	end)
 
 	it("doesn't scale unscalable", function()
