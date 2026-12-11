@@ -1031,7 +1031,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			if minion.uses then
 				if minion.uses["Weapon 1"] then
 					if minion.itemSet then
-						local item = env.build.itemsTab.items[minion.itemSet[minion.itemSet.useSecondWeaponSet and "Weapon 1 Swap" or "Weapon 1"].selItemId]
+						local item = env.build.itemsTab.items[minion.itemSet[weaponSetSlotName("Weapon 1", minion.itemSet.weaponSet)].selItemId]
 						if item and item.weaponData then
 							minion.weaponData1 = item.weaponData[1]
 						end
@@ -1041,7 +1041,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				end
 				if minion.uses["Weapon 2"] then
 					if minion.itemSet then
-						local item = env.build.itemsTab.items[minion.itemSet[minion.itemSet.useSecondWeaponSet and "Weapon 2 Swap" or "Weapon 2"].selItemId]
+						local item = env.build.itemsTab.items[minion.itemSet[weaponSetSlotName("Weapon 2", minion.itemSet.weaponSet)].selItemId]
 						if item and item.weaponData then
 							minion.weaponData2 = item.weaponData[2]
 						end

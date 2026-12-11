@@ -408,7 +408,7 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		build.skillsTab.socketGroupList[2].set2 = false
 		build.mainSocketGroup = 1
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 
 		runCallback("OnFrame")
 
@@ -1539,7 +1539,7 @@ describe("TestSkills", function()
 		local curseGroup = build.skillsTab.socketGroupList[2]
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(curseGroup)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 		local baseDamage = build.calcsTab.mainOutput.AverageDamage
@@ -1581,7 +1581,7 @@ describe("TestSkills", function()
 		local bannerGroup = build.skillsTab.socketGroupList[2]
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(bannerGroup)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 
@@ -1589,7 +1589,7 @@ describe("TestSkills", function()
 		assert.are.equals(1, bannerGroup.usingSkillSet)
 		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
 
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
 		assert.True(build.calcsTab.mainOutput.SpiritReserved > 0)
 	end)
@@ -1628,7 +1628,7 @@ describe("TestSkills", function()
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(fireballGroup)
 		fireballGroup.includeInFullDPS = true
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 
@@ -1675,7 +1675,7 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		local group = build.skillsTab.socketGroupList[1]
 		assignWeaponSet(group, 1)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		runCallback("OnFrame")
 		local set1Strength = build.calcsTab.mainOutput.Str
 
@@ -1689,7 +1689,7 @@ describe("TestSkills", function()
 
 		assert.are.equals(2, build.calcsTab.mainEnv.weaponSet)
 		assert.are.equals(set1Strength + 8, build.calcsTab.mainOutput.Str)
-		assert.is_false(build.itemsTab.activeItemSet.useSecondWeaponSet)
+		assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
 		assert.are.equals("^7Main Skill: Set 2", build.controls.mainSkillLabel:GetProperty("label"))
 		assert.are.equals("Socket Group: Set 2", build.calcsTab.socketGroupRow.label)
 		assert.is_true(build.compareTab:ImportBuild(build:SaveDB("test"), "Set 2 comparison"))
@@ -1698,10 +1698,10 @@ describe("TestSkills", function()
 		assert.are.equals("Socket Group: Set 2", comparison.calcsTab.socketGroupRow.label)
 
 		assignWeaponSet(group)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		recalculate()
 		assert.are.equals(set1Strength, build.calcsTab.mainOutput.Str)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
 		assert.are.equals(set1Strength + 8, build.calcsTab.mainOutput.Str)
 		assert.is_true(group.set1)
@@ -1769,7 +1769,7 @@ describe("TestSkills", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball\n+2 to Level of all Spell Skills")
 		build.itemsTab:AddItem(item, true)
 		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(item.id)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		recalculate()
 
 		local grantedGroup = build.skillsTab.socketGroupList[1]
@@ -1809,7 +1809,7 @@ describe("TestSkills", function()
 		})
 		build.skillsTab:ProcessSocketGroup(defaultAttack)
 
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
 		assert.are.equals(defaultAttack, findGrantedGroup("slot", "Weapon 1"))
 		assert.are.equals(mainGroup, build.skillsTab.socketGroupList[build.mainSocketGroup])
@@ -1819,12 +1819,93 @@ describe("TestSkills", function()
 		recalculate()
 		assert.is_nil(findGrantedGroup("slot", "Weapon 1"))
 
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
 		recalculate()
 		local restoredAttack = findGrantedGroup("slot", "Weapon 1")
 		assert.are.equals("Bow Shot", restoredAttack.gemList[1].nameSpec)
 		assert.are.equals("Minion Pact I", restoredAttack.gemList[2].nameSpec)
+	end)
+
+	it("supports a third weapon set from Gain an additional Weapon Set", function()
+		local bow = new("Item"):Item("New Item\nCrude Bow")
+		local quarterstaff = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 15 Malice")
+		build.itemsTab:AddItem(bow, true)
+		build.itemsTab:AddItem(quarterstaff, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
+		build.itemsTab.slots["Weapon 1 Set 3"]:SetSelItemId(quarterstaff.id)
+		build.skillsTab:PasteSocketGroup("Falling Thunder 20/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		local function findGemGroup(name)
+			for _, socketGroup in ipairs(build.skillsTab.socketGroupList) do
+				if socketGroup.gemList[1] and socketGroup.gemList[1].nameSpec == name then
+					return socketGroup
+				end
+			end
+		end
+		recalculate()
+		assert.are.equals(2, build.itemsTab:GetWeaponSetCount())
+		assert.is_nil(findGrantedGroup("slot", "Weapon 1 Set 3"))
+		assert.is_nil(findGemGroup("Malice"))
+
+		build.configTab.input.customMods = "Gain an additional Weapon Set"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(3, build.itemsTab:GetWeaponSetCount())
+		assert.is_not_nil(findGemGroup("Quarterstaff Strike"))
+		assert.are.equals("Set 3", build.skillsTab:GetSocketGroupWeaponSetLabel(findGemGroup("Malice")))
+
+		-- Only set 3 has a quarterstaff
+		build.skillsTab:ReconcileSocketGroupWeaponSets(build.calcsTab.mainEnv, group)
+		assert.is_false(group.set1)
+		assert.is_false(group.set2)
+		assert.is_true(group.set3)
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, group)
+		recalculate()
+		assert.are.equals(3, build.calcsTab.mainEnv.weaponSet)
+		assert.are.equals("Set 3", build.skillsTab:GetSocketGroupWeaponSetLabel(group))
+		build.itemsTab:AddItemTooltip(new("Tooltip"):Tooltip(), quarterstaff, build.itemsTab.slots["Weapon 1 Set 3"])
+
+		-- Full DPS with set 1 active pulls in skills from both other sets
+		local club = new("Item"):Item("New Item\nWooden Club")
+		build.itemsTab:AddItem(club, true)
+		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(club.id)
+		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1")
+		local boneshatter = findGemGroup("Boneshatter")
+		recalculate()
+		build.skillsTab:ReconcileSocketGroupWeaponSets(build.calcsTab.mainEnv, boneshatter)
+		assert.are.equals("Set 2", build.skillsTab:GetSocketGroupWeaponSetLabel(boneshatter))
+		group.includeInFullDPS, boneshatter.includeInFullDPS = true, true
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, findGemGroup("Bow Shot"))
+		recalculate()
+		local env = build.calcsTab.mainEnv
+		assert.are.equals(1, env.weaponSet)
+		assert.is_not_nil(env.weaponSetEnvs[2])
+		assert.is_not_nil(env.weaponSetEnvs[3])
+		local fullDPSSkills = { }
+		for _, skill in ipairs(build.calcsTab.mainOutput.SkillDPS) do
+			fullDPSSkills[skill.name] = true
+		end
+		assert.is_true(fullDPSSkills["Boneshatter"])
+		assert.is_true(fullDPSSkills["Falling Thunder"])
+
+		-- Loading with set 1 active must not widen groups restricted to set 3
+		local fireball = findGemGroup("Fireball")
+		fireball.set1, fireball.set2 = false, false
+		build.itemsTab.activeItemSet.weaponSet = 1
+		loadBuildFromXML(build:SaveDB("test"))
+		fireball = findGemGroup("Fireball")
+		assert.is_false(fireball.set1)
+		assert.is_true(fireball.set3)
+
+		build.itemsTab.activeItemSet.weaponSet = 3
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.are.equals(3, build.itemsTab.activeItemSet.weaponSet)
+		assert.are.equals(quarterstaff.id, build.itemsTab.activeItemSet["Weapon 1 Set 3"].selItemId)
+
+		build.skillsTab:SetDisplayGroup(nil)
+		assert.is_false(build.skillsTab.controls.groupCountLabel:IsShown())
 	end)
 
 	it("merges default attacks into the user group without losing settings or other active gems", function()

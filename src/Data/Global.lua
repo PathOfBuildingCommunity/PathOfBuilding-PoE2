@@ -73,6 +73,10 @@ colorCodes = {
 	MEMORY = "^xBFE2FA",
 	SPIRIT = "^xF5D076",
 }
+colorCodes.WEAPONSET1 = colorCodes.NEGATIVE
+colorCodes.WEAPONSET2 = colorCodes.POSITIVE
+-- Light blue
+colorCodes.WEAPONSET3 = "^x40A0FF"
 colorCodes.STRENGTH = colorCodes.MARAUDER
 colorCodes.DEXTERITY = colorCodes.RANGER
 colorCodes.INTELLIGENCE = colorCodes.WITCH

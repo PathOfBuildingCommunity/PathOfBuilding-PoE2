@@ -613,7 +613,7 @@ local function determineCursePriority(curseName, activeSkill)
 	end
 	local basePriority = data.cursePriority[curseName] or 0
 	local socketPriority = socket * data.cursePriority["SocketPriorityBase"]
-	local slotPriority = data.cursePriority[slot:gsub(" (Swap)", "")] or 0
+	local slotPriority = data.cursePriority[baseWeaponSlotName(slot)] or 0
 	local sourcePriority = 0
 	if activeSkill and activeSkill.skillTypes and activeSkill.skillTypes[SkillType.Aura] then
 		sourcePriority = data.cursePriority["CurseFromAura"]
@@ -1196,8 +1196,8 @@ local function initMinionModDB(env, activeSkill)
 			if minion.uses[slotName] then
 				local item
 				if minion.itemSet then
-					if slot.weaponSet == 1 and minion.itemSet.useSecondWeaponSet then
-						slotName = slotName .. " Swap"
+					if slot.weaponSet then
+						slotName = weaponSetSlotName(slotName, minion.itemSet.weaponSet)
 					end
 					item = env.build.itemsTab.items[minion.itemSet[slotName].selItemId]
 				else
