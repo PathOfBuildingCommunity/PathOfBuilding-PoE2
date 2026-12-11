@@ -3689,10 +3689,26 @@ function CompareTabClass:ShouldShowRing3(compareEntry)
 	return primaryHas or compareHas
 end
 
+function CompareTabClass:ShouldShowProsperosCoins(compareEntry)
+	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab.mainEnv
+	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.mainEnv
+	local primaryHas = primaryEnv and primaryEnv.modDB:Flag(nil, "EnableProsperosCoins")
+	local compareHas = compareEnv and compareEnv.modDB:Flag(nil, "EnableProsperosCoins")
+	return primaryHas or compareHas
+end
+
 function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local baseSlots = { "Weapon 1", "Weapon 2", "Weapon 1 Swap", "Weapon 2 Swap", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
+	local itemIdx = 12
 	if self:ShouldShowRing3(compareEntry) then
-		t_insert(baseSlots, 12, "Ring 3")
+		t_insert(baseSlots, itemIdx, "Ring 3")
+		itemIdx = itemIdx + 1
+	end
+	if self:ShouldShowProsperosCoins(compareEntry) then
+		t_insert(baseSlots, itemIdx, "Prospero's Coin 1")
+		itemIdx = itemIdx + 1
+		t_insert(baseSlots, itemIdx, "Prospero's Coin 2")
+		itemIdx = itemIdx + 1
 	end
 	for _, build in ipairs({ self.primaryBuild, compareEntry }) do
 		if build.itemsTab and build.itemsTab:GetWeaponSetCount() == 3 then

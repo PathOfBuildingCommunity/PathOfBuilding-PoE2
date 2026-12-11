@@ -508,6 +508,7 @@ local itemTypes = {
 	"axe",
 	"bow",
 	"claw",
+	"coin",
 	"crossbow",
 	"dagger",
 	"fishing",

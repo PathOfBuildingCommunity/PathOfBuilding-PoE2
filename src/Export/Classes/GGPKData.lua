@@ -434,6 +434,8 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Armours/Boots/AbstractBoots.it",
 		"Metadata/Items/Armours/BodyArmours/AbstractBodyArmour.it",
 		"Metadata/Items/Amulets/AbstractAmulet.it",
+		"metadata/items/assassincoins/coin.it",
+		"metadata/items/weapons/twohandweapons/twohandtraps/abstracttraptool.it",
 	}
 
 	return datFiles, csdFiles, otFiles, itFiles

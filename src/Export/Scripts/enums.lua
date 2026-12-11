@@ -88,7 +88,14 @@ local modDomains  = {
 	"Maven Memory Lines",
 	"33",
 	"Breach Tower",
-	"Ultimatum"
+	"Ultimatum",
+	"34",
+	"35",
+	"36",
+	"37",
+	"38",
+	"39",
+	"AssassinCoin"
 }
 writeEnum("modDomains.datc64", modDomains)
 
