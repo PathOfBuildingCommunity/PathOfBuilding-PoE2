@@ -8,7 +8,7 @@ VERSION[0.25.0][2026/12/11]
 * Update Inevitable Crits for 1.0 (vaisest)
 * Add support for many 1.0 mods and conditions (soukipedia)
 * Update Fully Broken armour to 25% (Blitz54)
-* Add support new Keystone Arcane Archery (AdamZ-8113)
+* Add support new Keystone "Arcane Archery" (AdamZ-8113)
 * Add partial support for new Keystone "Trarthan Ingenuity" (AdamZ-8113)
 
 --- New to Path of Building ---
@@ -58,7 +58,7 @@ VERSION[0.25.0][2026/12/11]
 
 --- Fixed Bugs ---
 * Fix gem group count warning persisting on builds with no skills (serg9375)
-* Fix minimap drawing background on wrong layer (vaisest)
+* Fix white box appearing when hovering jewels instead of the tree (vaisest)
 * Fix accuracy breakdown crash for distances and hit chances with unexpected length (Celteron)
 * Fix Inspiring Ally permanently tagging the player's skill as CreatesCompanion (rockifanze)
 * Calculate EHP for the Max Hit power stats (juddisjudd)
