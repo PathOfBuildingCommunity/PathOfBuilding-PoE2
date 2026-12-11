@@ -959,18 +959,11 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build.treeTab.controls.versionSelect.selIndex = #self.build.treeTab.treeVersions
 	-- attributes nodes
 	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
-		local changeAttributeId = 0
-		if nodeInfo.name == "Intelligence" then
-			changeAttributeId = 3
-		elseif nodeInfo.name == "Dexterity" then
-			changeAttributeId = 2
-		elseif nodeInfo.name == "Strength" then
-			changeAttributeId = 1
-		end
-
-		if changeAttributeId > 0 then
-			local id = tonumber(skillId)
-			self.build.spec:SwitchAttributeNode(id, changeAttributeId)
+		local id = tonumber(skillId)
+		local changeAttributeIndex = self.build.spec:GetAttributeIndexForNodeId(id, nodeInfo.name)
+		
+		if changeAttributeIndex > 0 then
+			self.build.spec:SwitchAttributeNode(id, changeAttributeIndex)
 			local node = self.build.spec.nodes[id]
 
 			if node then
@@ -1047,6 +1040,9 @@ local function snapshotSocketGroupReimportState(socketGroup, isMainGroup)
 		enabled = socketGroup.enabled,
 		includeInFullDPS = socketGroup.includeInFullDPS,
 		groupCount = socketGroup.groupCount,
+		set1 = socketGroup.set1,
+		set2 = socketGroup.set2,
+		set3 = socketGroup.set3,
 		label = socketGroup.label,
 		mainActiveSkill = socketGroup.mainActiveSkill,
 		mainActiveSkillCalcs = socketGroup.mainActiveSkillCalcs,
@@ -1082,6 +1078,9 @@ local function applySocketGroupReimportState(socketGroup, state)
 	socketGroup.enabled = state.enabled
 	socketGroup.includeInFullDPS = state.includeInFullDPS
 	socketGroup.groupCount = state.groupCount
+	socketGroup.set1 = state.set1
+	socketGroup.set2 = state.set2
+	socketGroup.set3 = state.set3
 	socketGroup.label = state.label
 	socketGroup.mainActiveSkill = state.mainActiveSkill
 	socketGroup.mainActiveSkillCalcs = state.mainActiveSkillCalcs
@@ -1331,7 +1330,8 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 end
 
 local rarityMap = { [0] = "NORMAL", "MAGIC", "RARE", "UNIQUE", [9] = "RELIC", [10] = "RELIC", [11] = "NORMAL", [12] = "MAGIC", [13] = "RARE", [14] = "UNIQUE" }
-local slotMap = { ["Weapon"] = "Weapon 1", ["Offhand"] = "Weapon 2", ["Weapon2"] = "Weapon 1 Swap", ["Offhand2"] = "Weapon 2 Swap", ["Helm"] = "Helmet", ["BodyArmour"] = "Body Armour", ["Gloves"] = "Gloves", ["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Ring2"] = "Ring 2", ["Ring3"] = "Ring 3", ["Belt"] = "Belt", ["IncursionArmLeft"] = "Arm 2", ["IncursionArmRight"] = "Arm 1", ["IncursionLegLeft"] = "Leg 2", ["IncursionLegRight"] = "Leg 1" }
+local slotMap = { ["Weapon"] = "Weapon 1", ["Offhand"] = "Weapon 2", ["Weapon2"] = "Weapon 1 Swap", ["Offhand2"] = "Weapon 2 Swap", ["Weapon3"] = "Weapon 1 Set 3", ["Offhand3"] = "Weapon 2 Set 3", ["Helm"] = "Helmet", ["BodyArmour"] = "Body Armour", ["Gloves"] = "Gloves", ["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Ring2"] = "Ring 2", ["Ring3"] = "Ring 3", ["Belt"] = "Belt", ["IncursionArmLeft"] = "Arm 2", ["IncursionArmRight"] = "Arm 1", ["IncursionLegLeft"] = "Leg 2", ["IncursionLegRight"] = "Leg 1" }
+local weaponSwapInventories = { ["Weapon2"] = true, ["Offhand2"] = true, ["Weapon3"] = true, ["Offhand3"] = true }
 
 function ImportTabClass:ImportItem(itemData, slotName)
 	if not slotName then
@@ -1353,7 +1353,7 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			else
 				slotName = "Flask "..(itemData.x + 1)
 			end
-		elseif not (self.controls.charImportItemsIgnoreWeaponSwap.state and (itemData.inventoryId == "Weapon2" or itemData.inventoryId == "Offhand2")) then
+		elseif not (self.controls.charImportItemsIgnoreWeaponSwap.state and weaponSwapInventories[itemData.inventoryId]) then
 			slotName = slotMap[itemData.inventoryId]
 		end
 	end

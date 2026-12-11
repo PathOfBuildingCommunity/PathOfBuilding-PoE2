@@ -55,7 +55,7 @@ describe("PowerBuilder", function()
 		local pathCalls = 0
 		local calcsTab = setmetatable({
 			powerStat = { stat = "TotalDPS" },
-			mainEnv = { grantedPassives = { } },
+			mainEnv = { grantedPassives = { }, radiusJewelList = { } },
 			build = {
 				treeTab = build.treeTab,
 				spec = { nodes = { hidden, visible, mastery, allocated, adjacent }, tree = { clusterNodeMap = { } } },
@@ -91,5 +91,17 @@ describe("PowerBuilder", function()
 		assert.are.equal(30, visible.power.pathPower)
 		assert.are.equal(0, allocated.power.singleStat)
 		assert.are.equal(-10, allocated.power.pathPower)
+	end)
+
+	it("marks power stats that only the EHP pass sets as requiresEHP", function()
+		newBuild()
+		local calcFunc = build.calcsTab:GetMiscCalculator()
+		local withEHP = calcFunc({ }, false, nil, false)
+		local withoutEHP = calcFunc({ }, false, nil, true)
+		for _, powerStat in ipairs(data.powerStatList) do
+			if powerStat.stat and withEHP[powerStat.stat] ~= nil and withoutEHP[powerStat.stat] == nil then
+				assert.is_true(powerStat.requiresEHP, powerStat.stat .. " is only set by the EHP pass")
+			end
+		end
 	end)
 end)

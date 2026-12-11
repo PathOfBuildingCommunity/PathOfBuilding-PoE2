@@ -1,5 +1,5 @@
 local basePath = GetWorkDir() .. "/../TreeData/"
-local version = "0_5"
+local version = "1_0"
 local path = basePath .. version .. "/"
 local fileTree = path .. "tree.lua"
 
@@ -124,10 +124,10 @@ local function baseTree(idPassiveTree)
 end
 
 -- load and decode the data.json file
-local file, err = io.open(fileGGGCloneFolder .. "\\data.json", "r")
+local file, err = io.open(fileGGGCloneFolder .. "/data.json", "r")
 
 if file == nil then
-	printf("Error opening file " .. fileGGGCloneFolder .. "\\data.json")
+	printf("Error opening file " .. fileGGGCloneFolder .. "/data.json")
 	printf(err)
 	return
 end
@@ -264,10 +264,12 @@ for id, node in pairsSortByKey(data.nodes) do
 		["isAscendancyStart"] = node.isAscendancyStart,
 		["isMultipleChoice"] = node.isMultipleChoice,
 		["isMultipleChoiceOption"] = node.isMultipleChoiceOption,
+		["isMultipleChoiceVariant"] = node.isMultipleChoiceVariant,
 		["isFreeAllocate"] = node.isFree,
 		["ascendancyName"] = node.ascendancyId and ascendancySearchNameById[node.ascendancyId] or nil,
 		["connections"] = { }
 	}
+	nodeData["stringId"] = nodeData.name
 
 	-- Fix background for ascendancyStart
 	if node.ascendancyId then
@@ -295,6 +297,7 @@ for id, node in pairsSortByKey(data.nodes) do
 
 		-- enable support for voices_jewel_slot[n] in GrantedPassiveSkills
 		nodeData["aliasPassiveSocket"] = node.isJewelSocket and node.isBlighted and node.id or nil
+		nodeData["sinister"] = node.isJewelSocket and node.isBlighted and true or nil
 		nodeData["noRadius"] = node.isJewelSocket and node.isBlighted and true or nil
 
 		if node.isBlighted then
@@ -334,6 +337,7 @@ for id, node in pairsSortByKey(data.nodes) do
 				printf("Override node ".. overrideId .. " not found")
 				return
 			end
+
 			local optionData = {
 				["id"] = overrideId,
 				["name"] = overrideNode.name,
@@ -348,6 +352,27 @@ for id, node in pairsSortByKey(data.nodes) do
 		end
 	end
 
+	if node.isMultipleChoiceVariant then
+		nodeData.options = { }
+		for _, variant in ipairs(node.variantEffects) do
+			local override = data.skillOverrides[tostring(variant.effect)]
+			if not override then
+				printf("Variant override " .. variant.effect .. " not found for node " .. nodeId)
+				return
+			end
+			local option = {
+				effectId = variant.effect,
+				name = escapeGGGString(override.name),
+				icon = override.icon,
+				stats = { },
+			}
+			for _, stat in ipairs(override.stats) do
+				table.insert(option.stats, sanitiseText(escapeGGGString(stat)))
+			end
+			table.insert(nodeData.options, option)
+		end
+	end
+
 	-- build classes start
 	if node.classStartIndex  and #node.classStartIndex > 0 then
 		nodeData.classesStart = { }
@@ -359,32 +384,22 @@ for id, node in pairsSortByKey(data.nodes) do
 	end
 
 	-- build connections
-	local lengthIn, lengthOut, lengthEdge = #node["in"], #node["out"], #node.edges
-	local nodeInCount = lengthEdge - (lengthIn + lengthOut) + lengthIn
-	for index, nodeIdOut in ipairs(node.out) do
-		local edgeIndex = node.edges[nodeInCount + index] + 1
-		local orbitDataSearch = data.edges[edgeIndex]
-		if orbitDataSearch == nil then
-			printf("Edge index " ..  index .. " for " .. nodeIdOut .. " from " .. nodeId .. " not found")
-			goto nextOrbit
-		end
-
-		local fromId = tonumber(orbitDataSearch.from == "root" and 0 or orbitDataSearch.from)
-		if fromId ~= nodeId or orbitDataSearch.to ~= tonumber(nodeIdOut) then
-			printf("Incorrect edge for " .. nodeId .. " " .. nodeIdOut )
-			printf(fromId.. " => " .. orbitDataSearch.to .. " = " .. edgeIndex .. " " .. index .. " " .. nodeInCount)
-			return
-		end
-
+	-- Since 1.0 the export no longer has a global edges list: arc data lives in node.connections
+	-- (only for curved edges); any other out edge is a plain connection.
+	local arcByTarget = { }
+	for _, conn in ipairs(node.connections or { }) do
+		arcByTarget[tostring(conn.to)] = conn
+	end
+	for _, nodeIdOut in ipairs(node.out) do
 		-- skip nodes that are not active
-		if data.nodes[nodeIdOut] and data.nodes[nodeIdOut].id == null then
+		if data.nodes[nodeIdOut] and data.nodes[nodeIdOut].id == nil then
 			printf("Ignoring Out NodeId " .. nodeIdOut)
 			goto nextOrbit
 		end
 
-		-- TODO: minimal check
 		local nodeOrbit = 0
-		if orbitDataSearch.orbit ~= nil then
+		local orbitDataSearch = arcByTarget[tostring(nodeIdOut)]
+		if orbitDataSearch ~= nil and orbitDataSearch.orbit ~= nil then
 			if orbitDataSearch.orbit == 0 and not orbitDataSearch.orbitX and not orbitDataSearch.orbitY then
 				nodeOrbit = 0x7FFFFFFF
 			else
@@ -392,21 +407,36 @@ for id, node in pairsSortByKey(data.nodes) do
 			end
 		end
 
-		local connectionData = {
+		table.insert(nodeData.connections, {
 			id = tonumber(nodeIdOut),
 			orbit = nodeOrbit
-		}
-		table.insert(nodeData.connections, connectionData)
+		})
 		:: nextOrbit ::
 	end
 
 	-- build unlock constraint
 	if node.unlockConstraint ~= nil then
+		-- Since 1.0 constraints may reference nodes missing from the export: keep only existing ones
+		local constraintNodes = { }
+		for _, constraintId in ipairs(node.unlockConstraint.nodes) do
+			local target = data.nodes[tostring(constraintId)]
+			if target and target.id ~= nil then
+				table.insert(constraintNodes, constraintId)
+			else
+				printf("Dropping missing unlockConstraint node " .. constraintId .. " for " .. nodeId)
+			end
+		end
+		if #constraintNodes > 0 then
+			nodeData["unlockConstraint"] = {
+				["ascendancy"] = ascendancySearchNameById[node.unlockConstraint.ascendancy],
+				["nodes"] = constraintNodes,
+			}
+		end
+	end
+
+	-- Oracle style art only for ascendancy-bound (Oracle) constraints
+	if nodeData["unlockConstraint"] and node.unlockConstraint.ascendancy then
 		nodeData["connectionArt"] = "CharacterPlanned"
-		nodeData["unlockConstraint"] = {
-			["ascendancy"] = ascendancySearchNameById[node.unlockConstraint.ascendancy],
-			["nodes"] = node.unlockConstraint.nodes,
-		}
 
 		if not node.isMastery then
 			nodeData["nodeOverlay"] = {
@@ -563,7 +593,9 @@ for i, classId in ipairs(classesNodeIds) do
 
 			local groupAscendancy = tree.groups[ascendancyNode.group]
 
-			local innerRadius= dat("ascendancy"):GetRow("Id", ascendancy.internalId).distanceTree
+			-- Ascendancy.dat distanceTree; 1332 for every ascendancy up to 0.5. Fall back to it when GGPK data is not loaded.
+			local ascendancyRow = dat and dat("ascendancy"):GetRow("Id", ascendancy.internalId)
+			local innerRadius = ascendancyRow and ascendancyRow.distanceTree or 1332
 
 			local newInnerX = cX + math.cos(angleToCenter) * innerRadius
 			local newInnerY = cY + math.sin(angleToCenter) * innerRadius
@@ -635,7 +667,7 @@ tree.spriteCoords = { }
 
 -- Build frame coords info
 for _, strFile in ipairs(fileAssets) do
-	local fileName = assetsFolder .. "\\" .. strFile
+	local fileName = assetsFolder .. "/" .. strFile
 	local file, err = io.open(fileName, "r")
 	if file == nil then
 		printf("Error opening file " .. fileName)
@@ -653,7 +685,7 @@ for _, strFile in ipairs(fileAssets) do
 
 	-- this file contains frame & meta
 	local fileNameMeta =  dataFrame.meta.image
-	local copied, copyErr = copyFile(assetsFolder .. "\\" .. fileNameMeta, path .. fileNameMeta)
+	local copied, copyErr = copyFile(assetsFolder .. "/" .. fileNameMeta, path .. fileNameMeta)
 	if not copied then
 		printf("Error copying asset " .. fileNameMeta)
 		printf(copyErr)

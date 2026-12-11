@@ -298,9 +298,9 @@ function ItemListClass:OnSelClick(index, itemId, doubleClick)
 	if IsKeyDown("CTRL") then
 		local slotName = item:GetPrimarySlot()
 		if slotName and self.itemsTab.slots[slotName] then
-			if self.itemsTab.slots[slotName].weaponSet == 1 and self.itemsTab.activeItemSet.useSecondWeaponSet then
-				-- Redirect to second weapon set
-				slotName = slotName .. " Swap"
+			if self.itemsTab.slots[slotName].weaponSet then
+				-- Redirect to weapon set
+				slotName = weaponSetSlotName(slotName, self.itemsTab.activeItemSet.weaponSet)
 			end
 			if IsKeyDown("SHIFT") then
 				-- Redirect to second slot if possible

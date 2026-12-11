@@ -860,15 +860,67 @@ function TreeTabClass:OpenExportPopup()
 	popup = main:OpenPopup(380, 100, "Export Tree", controls, "done", "edit")
 end
 
+function TreeTabClass:ModifyVariantPopup(node)
+	local controls = { }
+	local spec = self.build.spec
+	local options = { }
+	local nameCounts = { }
+	for _, option in ipairs(node.options) do
+		nameCounts[option.name] = (nameCounts[option.name] or 0) + 1
+	end
+	for _, option in ipairs(node.options) do
+		local label = option.name
+		if nameCounts[label] > 1 then
+			label = label .. ": " .. table.concat(option.stats, "; ")
+		end
+		t_insert(options, label)
+	end
+	controls.variantSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 130, 30, 290, 18 }, options, nil)
+	controls.variantSelect.tooltipFunc = function(tooltip, mode, index)
+		tooltip:Clear()
+		if mode ~= "OUT" and node.options[index] then
+			for _, line in ipairs(node.options[index].sd) do
+				tooltip:AddLine(16, "^7" .. line)
+			end
+		end
+	end
+	local selected = spec.hashOverrides[node.id]
+	if selected then
+		for i, option in ipairs(node.options) do
+			if option.effectId == selected.variantEffectId then
+				controls.variantSelect:SetSel(i)
+				break
+			end
+		end
+	end
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
+		if spec:SwitchVariantNode(node.id, node.options[controls.variantSelect.selIndex].effectId) then
+			if node.alloc then
+				spec:BuildAllDependsAndPaths()
+			else
+				spec:AllocNode(node, self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and self.viewer.tracePath)
+			end
+			spec:AddUndoState()
+			self.build.buildFlag = true
+		end
+		main:ClosePopup()
+	end)
+	controls.close = new("ButtonControl"):ButtonControl(nil, { 50, 65, 80, 20 }, "Cancel", function()
+		main:ClosePopup()
+	end)
+	main:OpenPopup(550, 100, "Choose " .. node.name, controls, "save")
+end
+
 function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 	local controls = { }
 	local spec = self.build.spec
-	local attributes = { "Strength", "Dexterity", "Intelligence" }
+	local attributes = spec:GetUnlockedAttributeListForNodeId(hoverNode.id)
 	
 	controls.attrSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 225, 30, 100, 18 }, attributes, nil)
 	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
-		spec:SwitchAttributeNode(hoverNode.id, controls.attrSelect.selIndex)
-		spec.attributeIndex = controls.attrSelect.selIndex
+		local attributeIndex = spec:GetAttributeIndexForNodeId(hoverNode.id, controls.attrSelect:GetSelValue())
+		spec:SwitchAttributeNode(hoverNode.id, attributeIndex)
+		spec.attributeIndex = attributeIndex
 		local prevAllocMode = spec.allocMode
 		spec.allocMode = allocMode or prevAllocMode
 		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath, true)

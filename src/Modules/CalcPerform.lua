@@ -63,6 +63,73 @@ local function mergeBuff(src, destTable, destKey)
 	end
 end
 
+local function canReceiveRemnantBuffs(minion)
+	return minion and not minion.hostile
+		and (not minion.modDB:Flag(nil, "HiddenMonster") or minion.modDB:Flag(nil, "CanReceiveRemnantBuffs"))
+end
+
+local function isRemnantBuff(modList)
+	for _, mod in ipairs(modList) do
+		for _, tag in ipairs(mod) do
+			if tag.remnant then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function calcs.purpleFlameChaosGainPerFlame(skillModList, skillCfg, baseChaosGain, remnantEffectMod, affectsAllies)
+	local flameMultiplier = not affectsAllies and skillModList:Flag(skillCfg, "BreachFlameEffectDoubled") and 2 or 1
+	return m_floor(baseChaosGain * remnantEffectMod * flameMultiplier), flameMultiplier
+end
+
+local function buildPurpleFlameBuff(env, activeSkill, skillModList)
+	local activeEffect = activeSkill.activeEffect
+	local statSet = env.mode == "CALCS" and activeEffect.statSetCalcs or activeEffect.statSet
+	if statSet.skillFlags.disable then
+		return
+	end
+	local skillCfg = activeSkill.skillCfg
+	local baseChaosGain = skillModList:Sum("BASE", skillCfg, "BreachFlameChaosGain")
+	if baseChaosGain <= 0 or skillModList:Flag(skillCfg, "BreachFlameOnlyRed", "BreachFlameOnlyBlue") then
+		return
+	end
+	local stacks = skillModList:Sum("BASE", skillCfg, "Multiplier:PurpleFlamesCount")
+	if stacks <= 0 then
+		return
+	end
+	local affectsAllies = skillModList:Flag(skillCfg, "RemnantsAffectAllies")
+	local effect = calcLib.mod(skillModList, skillCfg, "RemnantEffect")
+	local chaosGain = calcs.purpleFlameChaosGainPerFlame(skillModList, skillCfg, baseChaosGain, effect, affectsAllies) * stacks
+	if chaosGain > 0 then
+		local skill = activeEffect.grantedEffect
+		-- Resolve stacks and effect on the source skill before sharing the buff.
+		return {
+			type = "Buff",
+			name = skill.name,
+			remnantsAffectAllies = affectsAllies,
+			modList = {
+				modLib.createMod("DamageGainAsChaos", "BASE", chaosGain, skill.modSource,
+					{ type = "GlobalEffect", effectType = "Buff", effectName = skill.name, remnant = true, unscalable = true }),
+			},
+		}
+	end
+end
+
+-- Keep calculated buffs out of the skill's persistent list, which is reused across passes.
+function calcs.getSkillBuffs(env, activeSkill, skillModList)
+	local buffs = activeSkill.buffList
+	if env.mode_buffs and skillModList and activeSkill.skillTypes[SkillType.GeneratesRemnants] then
+		local purpleFlameBuff = buildPurpleFlameBuff(env, activeSkill, skillModList)
+		if purpleFlameBuff then
+			buffs = copyTable(buffs, true)
+			t_insert(buffs, purpleFlameBuff)
+		end
+	end
+	return buffs
+end
+
 -- Mageblood Legacies
 local legacies = {
 	LegacyOfAmethyst = {
@@ -546,7 +613,7 @@ local function determineCursePriority(curseName, activeSkill)
 	end
 	local basePriority = data.cursePriority[curseName] or 0
 	local socketPriority = socket * data.cursePriority["SocketPriorityBase"]
-	local slotPriority = data.cursePriority[slot:gsub(" (Swap)", "")] or 0
+	local slotPriority = data.cursePriority[baseWeaponSlotName(slot)] or 0
 	local sourcePriority = 0
 	if activeSkill and activeSkill.skillTypes and activeSkill.skillTypes[SkillType.Aura] then
 		sourcePriority = data.cursePriority["CurseFromAura"]
@@ -1129,8 +1196,8 @@ local function initMinionModDB(env, activeSkill)
 			if minion.uses[slotName] then
 				local item
 				if minion.itemSet then
-					if slot.weaponSet == 1 and minion.itemSet.useSecondWeaponSet then
-						slotName = slotName .. " Swap"
+					if slot.weaponSet then
+						slotName = weaponSetSlotName(slotName, minion.itemSet.weaponSet)
 					end
 					item = env.build.itemsTab.items[minion.itemSet[slotName].selItemId]
 				else
@@ -1282,7 +1349,6 @@ function calcs.perform(env, skipEHP)
 
 	local minionTypeCount, ammoTypeCount, grenadeTypeCount = 0, 0, 0
 	local minionCount, minionType, ammoType, grenadeType = { }, { }, { }, { }
-	local maxPurpleFlameChaosGain = 0
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		local skillFlags
 		if env.mode == "CALCS" then
@@ -1424,27 +1490,12 @@ function calcs.perform(env, skipEHP)
 			-- Set trigger time to 1 min in ms ( == 6000 ). Technically any large value would do.
 			activeSkill.skillData.triggerTime = 60 * 1000
 		end
-		-- Into the Breach: only purple flames get calculated
-		if activeSkill.activeEffect.grantedEffect.name == "Into the Breach" and not modDB:Flag(nil, "BreachFlameOnlyRed") and not modDB:Flag(nil, "BreachFlameOnlyBlue") then
-			local baseChaosGain = activeSkill.skillModList:Sum("BASE", nil, "BreachFlameChaosGain")
-			if baseChaosGain > 0 then
-				local remnantEffectMod = calcLib.mod(activeSkill.skillModList, nil, "RemnantEffect")
-				local doubled = modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
-				local chaosGainPerFlame = m_floor(baseChaosGain * remnantEffectMod * doubled)
-				maxPurpleFlameChaosGain = m_max(maxPurpleFlameChaosGain, chaosGainPerFlame)
-			end
-		end
 		-- The Saviour
 		if activeSkill.activeEffect.grantedEffect.name == "Reflection" or activeSkill.skillData.triggeredBySaviour then
 			activeSkill.infoMessage = "Triggered by a Crit from The Saviour"
 			activeSkill.infoTrigger = "Saviour"
 		end
 	end
-	local purpleFlameCount = modDB:Sum("BASE", nil, "Multiplier:PurpleFlamesCount")
-	if purpleFlameCount > 0 and maxPurpleFlameChaosGain > 0 then
-		modDB:NewMod("DamageGainAsChaos", "BASE", maxPurpleFlameChaosGain * purpleFlameCount, "Into the Breach", { type = "GlobalEffect", effectType = "Buff", effectName = "Into the Breach" })
-	end
-
 	-- Stat sorting category calcs
 	output.EffectiveLootRarityMod = calcLib.mod(modDB, nil, "LootRarity")
 	output.Spirit = m_floor(calcLib.val(modDB, nil, "Spirit"))
@@ -2134,6 +2185,7 @@ function calcs.perform(env, skipEHP)
 
 	local appliedCombustion = false
 	local warcryList = { }
+	local minionCanReceiveRemnantBuffs = canReceiveRemnantBuffs(env.minion)
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		local skillFlags
 		if env.mode == "CALCS" then
@@ -2143,7 +2195,7 @@ function calcs.perform(env, skipEHP)
 		end
 		local skillModList = activeSkill.skillModList
 		local skillCfg = activeSkill.skillCfg
-		for _, buff in ipairs(activeSkill.buffList) do
+		for _, buff in ipairs(calcs.getSkillBuffs(env, activeSkill, skillModList)) do
 			if buff.cond and not skillModList:GetCondition(buff.cond, skillCfg) then
 				-- Nothing!
 			elseif buff.enemyCond and not enemyDB:GetCondition(buff.enemyCond) then
@@ -2152,7 +2204,7 @@ function calcs.perform(env, skipEHP)
 				if env.mode_buffs and (not skillFlags.totem or buff.allowTotemBuff) then
 					local skillCfg = buff.activeSkillBuff and skillCfg
 					local modStore = buff.activeSkillBuff and skillModList or modDB
-				 	if not buff.applyNotPlayer then
+					if not buff.applyNotPlayer and not buff.remnantsAffectAllies then
 						activeSkill.buffSkill = true
 						modDB.conditions["AffectedBy"..buff.name:gsub(" ","")] = true
 						local srcList = new("ModList"):ModList()
@@ -2164,7 +2216,10 @@ function calcs.perform(env, skipEHP)
 							buffs[buff.name].notBuff = true
 						end
 					end
-					if env.minion and not env.minion.hostile and (buff.applyMinions or buff.applyAllies or skillModList:Flag(nil, "BuffAppliesToAllies") and not env.minion.modDB:Flag(nil, "HiddenMonster")) then
+					if env.minion and not env.minion.hostile and (
+						buff.applyMinions or buff.applyAllies or (buff.remnantsAffectAllies and minionCanReceiveRemnantBuffs)
+						or (skillModList:Flag(nil, "BuffAppliesToAllies") and not env.minion.modDB:Flag(nil, "HiddenMonster"))
+					) then
 						activeSkill.minionBuffSkill = true
 						env.minion.modDB.conditions["AffectedBy"..buff.name:gsub(" ","")] = true
 						local srcList = new("ModList"):ModList()
@@ -2173,11 +2228,21 @@ function calcs.perform(env, skipEHP)
 						srcList:ScaleAddList(buff.modList, (1 + inc / 100) * more)
 						mergeBuff(srcList, minionBuffs, buff.name)
 					end
-					if partyTabEnableExportBuffs and (buff.applyAllies or skillModList:Flag(nil, "BuffAppliesToAllies") or skillModList:Flag(nil, "BuffAppliesToPartyMembers")) then
+					if partyTabEnableExportBuffs and (buff.remnantsAffectAllies or buff.applyAllies or skillModList:Flag(nil, "BuffAppliesToAllies") or skillModList:Flag(nil, "BuffAppliesToPartyMembers")) then
+						buffExports["Aura"]["otherEffects"] = buffExports["Aura"]["otherEffects"] or { }
+						local otherEffects = buffExports["Aura"]["otherEffects"]
 						local inc = modStore:Sum("INC", skillCfg, "BuffEffect") + skillModList:Sum("INC", skillCfg, buff.name:gsub(" ", "").."Effect")
 						local more = modStore:More(skillCfg, "BuffEffect") * calcLib.mod(modStore, skillCfg, "Magnitude")
-						buffExports["Aura"]["otherEffects"] = buffExports["Aura"]["otherEffects"] or { }
-						buffExports["Aura"]["otherEffects"][buff.name] =  { effectMult = (1 + inc / 100) * more, modList = buff.modList }
+						local effectMult = (1 + inc / 100) * more
+						if buff.remnantsAffectAllies then
+							local srcList = new("ModList"):ModList()
+							srcList:ScaleAddList(buff.modList, effectMult)
+							-- Merge at full export strength so duplicates use their strongest modifier.
+							otherEffects[buff.name] = otherEffects[buff.name] or { effectMult = 1 }
+							mergeBuff(srcList, otherEffects[buff.name], "modList")
+						else
+							otherEffects[buff.name] = { effectMult = effectMult, modList = buff.modList }
+						end
 					end
 				end
 			elseif buff.type == "Guard" then
@@ -2822,13 +2887,15 @@ function calcs.perform(env, skipEHP)
 	end
 	if allyBuffs["otherEffects"] then
 		for buffName, buff in pairs(allyBuffs["otherEffects"]) do
+			local remnantBuff = isRemnantBuff(buff.modList)
 			modDB.conditions["AffectedBy"..buffName:gsub(" ","")] = true
 			local inc = modDB:Sum("INC", nil, "BuffEffectOnSelf", "AuraEffectOnSelf")
 			local more = modDB:More(nil, "BuffEffectOnSelf", "AuraEffectOnSelf")
 			local srcList = new("ModList"):ModList()
 			srcList:ScaleAddList(buff.modList, (buff.effectMult + inc) / 100 * more)
 			mergeBuff(srcList, buffs, buffName)
-			if env.minion and not env.minion.modDB:Flag(nil, "HiddenMonster") then
+			if (remnantBuff and minionCanReceiveRemnantBuffs)
+				or (not remnantBuff and env.minion and not env.minion.modDB:Flag(nil, "HiddenMonster")) then
 				env.minion.modDB.conditions["AffectedBy"..buffName:gsub(" ","")] = true
 				local inc = env.minion.modDB:Sum("INC", nil, "BuffEffectOnSelf", "AuraEffectOnSelf")
 				local more = env.minion.modDB:More(nil, "BuffEffectOnSelf", "AuraEffectOnSelf")

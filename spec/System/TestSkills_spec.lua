@@ -57,6 +57,93 @@ describe("TestSkills", function()
 		end
 	end
 
+	it("parses Trarthan Ingenuity as a keystone", function()
+		local mods, extra = modLib.parseMod("Trarthan Ingenuity")
+		assert.is_nil(extra)
+		assert.are.equal("Keystone", mods[1].name)
+		assert.are.equal("LIST", mods[1].type)
+		assert.are.equal("Trarthan Ingenuity", mods[1].value)
+	end)
+
+	it("lets Trarthan Ingenuity grenades use a main-hand martial weapon", function()
+		local keystone = {
+			id = 65536,
+			dn = "Trarthan Ingenuity",
+			type = "Keystone",
+			allocMode = 0,
+			sd = {
+				"You can use Grenade Skills with any Main Hand Martial Weapon\nGrenade Skills require consuming 10 Mana Flask charges",
+			},
+		}
+		local spec = build.spec
+		local tree = spec.tree
+		tree:ProcessStats(keystone)
+		spec.tree = setmetatable({ keystoneMap = setmetatable({ [keystone.dn] = keystone }, { __index = tree.keystoneMap }) }, { __index = tree })
+		finally(function()
+			spec.allocNodes[keystone.id] = nil
+			spec.tree = tree
+		end)
+		local function addItem(baseName)
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. baseName)
+			local item = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem(true)
+			return item.id
+		end
+		local mace = addItem("Wooden Club")
+		local crossbow = addItem("Makeshift Crossbow")
+		local wand = addItem("Withered Wand")
+		local mainHand = build.itemsTab.slots["Weapon 1"]
+		local offHand = build.itemsTab.slots["Weapon 2"]
+		build.skillsTab:PasteSocketGroup("Explosive Grenade 1/0  1")
+		mainHand:SetSelItemId(crossbow)
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		mainHand:SetSelItemId(mace)
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+
+		spec.allocNodes[keystone.id] = keystone
+		offHand:SetSelItemId(mace)
+		recalculate()
+		local skill = build.calcsTab.mainEnv.player.mainSkill
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+		assert.is_true(skill.activeEffect.statSet.skillFlags.weapon1Attack)
+		assert.is_nil(skill.activeEffect.statSet.skillFlags.weapon2Attack)
+		assert.is_true(bit.band(skill.weapon1Flags, ModFlag.Mace) ~= 0)
+
+		mainHand:SetSelItemId(0)
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+
+		offHand:SetSelItemId(0)
+		mainHand:SetSelItemId(wand)
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+		assert.are.equal("Main Hand weapon is not usable with this skill", build.calcsTab.mainEnv.player.mainSkill.disableReason)
+
+		mainHand:SetSelItemId(crossbow)
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		spec.allocNodes[keystone.id] = nil
+		build.configTab.input.customMods = keystone.dn
+		build.configTab:BuildModList()
+		mainHand:SetSelItemId(mace)
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		build.configTab.input.customMods = keystone.sd[1]
+		build.configTab:BuildModList()
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		build.configTab.input.customMods = ""
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
+	end)
+
 	it("evaluates GemTag mod tags against active skill gem tags", function()
 		local modDB = build.calcsTab.mainEnv.modDB
 
@@ -321,7 +408,7 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		build.skillsTab.socketGroupList[2].set2 = false
 		build.mainSocketGroup = 1
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 
 		runCallback("OnFrame")
 
@@ -850,6 +937,24 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.True(baseLeapSlamHit < build.calcsTab.mainOutput.AverageDamage)
+	end)
+
+	it("Inspiring Ally does not tag the player's skill as creating a companion", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Fanatic Greathammer
+			Quality: 0
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")
+		build.configTab.input.customMods = "Increases and Reductions to Companion Damage also apply to you"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("Leap Slam", mainSkill.activeEffect.grantedEffect.name)
+		-- Passes that reuse the skill (accelerated misc calculator, full DPS) would otherwise see Condition:HaveCompanion
+		assert.is_nil(mainSkill.skillTypes[SkillType.CreatesCompanion])
 	end)
 
 	it("Test stacking persistent buff supports of same category", function()
@@ -1388,11 +1493,9 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		local spec = build.spec
 		local brewConcoctionNode = spec.nodes[57141]
-		local shatteringConcoctionNode = spec.nodes[18940]
+		assert.is_true(spec:SwitchVariantNode(brewConcoctionNode.id, 18940))
 		brewConcoctionNode.alloc = true
-		shatteringConcoctionNode.alloc = true
 		spec.allocNodes[brewConcoctionNode.id] = brewConcoctionNode
-		spec.allocNodes[shatteringConcoctionNode.id] = shatteringConcoctionNode
 		build.buildFlag = true
 		runCallback("OnFrame")
 		build.calcsTab.input.skill_number = 1
@@ -1400,6 +1503,9 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.are.equals("Fireball", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
+		local grantedGroup = findGrantedGroup("sourceNode", brewConcoctionNode)
+		assert.is_not_nil(grantedGroup)
+		assert.are.equals("ShatteringConcoctionPlayer", grantedGroup.gemList[1].skillId)
 		assert.True(build.calcsTab.mainEnv.player.modDB:GetCondition("CanApplyFireExposure"))
 		assert.True(build.configTab.varControls.conditionEnemyFireExposure:shown())
 	end)
@@ -1434,7 +1540,7 @@ describe("TestSkills", function()
 		local curseGroup = build.skillsTab.socketGroupList[2]
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(curseGroup)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 		local baseDamage = build.calcsTab.mainOutput.AverageDamage
@@ -1476,7 +1582,7 @@ describe("TestSkills", function()
 		local bannerGroup = build.skillsTab.socketGroupList[2]
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(bannerGroup)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 
@@ -1484,7 +1590,7 @@ describe("TestSkills", function()
 		assert.are.equals(1, bannerGroup.usingSkillSet)
 		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
 
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
 		assert.True(build.calcsTab.mainOutput.SpiritReserved > 0)
 	end)
@@ -1523,7 +1629,7 @@ describe("TestSkills", function()
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(fireballGroup)
 		fireballGroup.includeInFullDPS = true
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 
@@ -1570,7 +1676,7 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		local group = build.skillsTab.socketGroupList[1]
 		assignWeaponSet(group, 1)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		runCallback("OnFrame")
 		local set1Strength = build.calcsTab.mainOutput.Str
 
@@ -1584,7 +1690,7 @@ describe("TestSkills", function()
 
 		assert.are.equals(2, build.calcsTab.mainEnv.weaponSet)
 		assert.are.equals(set1Strength + 8, build.calcsTab.mainOutput.Str)
-		assert.is_false(build.itemsTab.activeItemSet.useSecondWeaponSet)
+		assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
 		assert.are.equals("^7Main Skill: Set 2", build.controls.mainSkillLabel:GetProperty("label"))
 		assert.are.equals("Socket Group: Set 2", build.calcsTab.socketGroupRow.label)
 		assert.is_true(build.compareTab:ImportBuild(build:SaveDB("test"), "Set 2 comparison"))
@@ -1593,10 +1699,10 @@ describe("TestSkills", function()
 		assert.are.equals("Socket Group: Set 2", comparison.calcsTab.socketGroupRow.label)
 
 		assignWeaponSet(group)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		recalculate()
 		assert.are.equals(set1Strength, build.calcsTab.mainOutput.Str)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
 		assert.are.equals(set1Strength + 8, build.calcsTab.mainOutput.Str)
 		assert.is_true(group.set1)
@@ -1664,7 +1770,7 @@ describe("TestSkills", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball\n+2 to Level of all Spell Skills")
 		build.itemsTab:AddItem(item, true)
 		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(item.id)
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		recalculate()
 
 		local grantedGroup = build.skillsTab.socketGroupList[1]
@@ -1704,7 +1810,7 @@ describe("TestSkills", function()
 		})
 		build.skillsTab:ProcessSocketGroup(defaultAttack)
 
-		build.itemsTab.activeItemSet.useSecondWeaponSet = true
+		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
 		assert.are.equals(defaultAttack, findGrantedGroup("slot", "Weapon 1"))
 		assert.are.equals(mainGroup, build.skillsTab.socketGroupList[build.mainSocketGroup])
@@ -1714,12 +1820,93 @@ describe("TestSkills", function()
 		recalculate()
 		assert.is_nil(findGrantedGroup("slot", "Weapon 1"))
 
-		build.itemsTab.activeItemSet.useSecondWeaponSet = false
+		build.itemsTab.activeItemSet.weaponSet = 1
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
 		recalculate()
 		local restoredAttack = findGrantedGroup("slot", "Weapon 1")
 		assert.are.equals("Bow Shot", restoredAttack.gemList[1].nameSpec)
 		assert.are.equals("Minion Pact I", restoredAttack.gemList[2].nameSpec)
+	end)
+
+	it("supports a third weapon set from Gain an additional Weapon Set", function()
+		local bow = new("Item"):Item("New Item\nCrude Bow")
+		local quarterstaff = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 15 Malice")
+		build.itemsTab:AddItem(bow, true)
+		build.itemsTab:AddItem(quarterstaff, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
+		build.itemsTab.slots["Weapon 1 Set 3"]:SetSelItemId(quarterstaff.id)
+		build.skillsTab:PasteSocketGroup("Falling Thunder 20/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		local function findGemGroup(name)
+			for _, socketGroup in ipairs(build.skillsTab.socketGroupList) do
+				if socketGroup.gemList[1] and socketGroup.gemList[1].nameSpec == name then
+					return socketGroup
+				end
+			end
+		end
+		recalculate()
+		assert.are.equals(2, build.itemsTab:GetWeaponSetCount())
+		assert.is_nil(findGrantedGroup("slot", "Weapon 1 Set 3"))
+		assert.is_nil(findGemGroup("Malice"))
+
+		build.configTab.input.customMods = "Gain an additional Weapon Set"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(3, build.itemsTab:GetWeaponSetCount())
+		assert.is_not_nil(findGemGroup("Quarterstaff Strike"))
+		assert.are.equals("Set 3", build.skillsTab:GetSocketGroupWeaponSetLabel(findGemGroup("Malice")))
+
+		-- Only set 3 has a quarterstaff
+		build.skillsTab:ReconcileSocketGroupWeaponSets(build.calcsTab.mainEnv, group)
+		assert.is_false(group.set1)
+		assert.is_false(group.set2)
+		assert.is_true(group.set3)
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, group)
+		recalculate()
+		assert.are.equals(3, build.calcsTab.mainEnv.weaponSet)
+		assert.are.equals("Set 3", build.skillsTab:GetSocketGroupWeaponSetLabel(group))
+		build.itemsTab:AddItemTooltip(new("Tooltip"):Tooltip(), quarterstaff, build.itemsTab.slots["Weapon 1 Set 3"])
+
+		-- Full DPS with set 1 active pulls in skills from both other sets
+		local club = new("Item"):Item("New Item\nWooden Club")
+		build.itemsTab:AddItem(club, true)
+		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(club.id)
+		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1")
+		local boneshatter = findGemGroup("Boneshatter")
+		recalculate()
+		build.skillsTab:ReconcileSocketGroupWeaponSets(build.calcsTab.mainEnv, boneshatter)
+		assert.are.equals("Set 2", build.skillsTab:GetSocketGroupWeaponSetLabel(boneshatter))
+		group.includeInFullDPS, boneshatter.includeInFullDPS = true, true
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, findGemGroup("Bow Shot"))
+		recalculate()
+		local env = build.calcsTab.mainEnv
+		assert.are.equals(1, env.weaponSet)
+		assert.is_not_nil(env.weaponSetEnvs[2])
+		assert.is_not_nil(env.weaponSetEnvs[3])
+		local fullDPSSkills = { }
+		for _, skill in ipairs(build.calcsTab.mainOutput.SkillDPS) do
+			fullDPSSkills[skill.name] = true
+		end
+		assert.is_true(fullDPSSkills["Boneshatter"])
+		assert.is_true(fullDPSSkills["Falling Thunder"])
+
+		-- Loading with set 1 active must not widen groups restricted to set 3
+		local fireball = findGemGroup("Fireball")
+		fireball.set1, fireball.set2 = false, false
+		build.itemsTab.activeItemSet.weaponSet = 1
+		loadBuildFromXML(build:SaveDB("test"))
+		fireball = findGemGroup("Fireball")
+		assert.is_false(fireball.set1)
+		assert.is_true(fireball.set3)
+
+		build.itemsTab.activeItemSet.weaponSet = 3
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.are.equals(3, build.itemsTab.activeItemSet.weaponSet)
+		assert.are.equals(quarterstaff.id, build.itemsTab.activeItemSet["Weapon 1 Set 3"].selItemId)
+
+		build.skillsTab:SetDisplayGroup(nil)
+		assert.is_false(build.skillsTab.controls.groupCountLabel:IsShown())
 	end)
 
 	it("merges default attacks into the user group without losing settings or other active gems", function()

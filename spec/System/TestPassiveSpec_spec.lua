@@ -656,13 +656,22 @@ Item Level: 80
 		assert.are.equals(1, spec.nodes[35660].allocMode)
 	end)
 
+	it("saves and loads weapon set 3 passives", function()
+		allocNode(build.spec, 35660, 3)
+		allocNode(build.spec, 18548, 3)
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.are.equals(3, build.spec.nodes[35660].allocMode)
+		assert.are.equals(3, build.spec.nodes[18548].allocMode)
+	end)
+
 	it("weapon-set allocation paths around jewel sockets", function()
 		local spec = build.spec
-		allocNode(spec, 56651, 0)
-		local socket = spec.nodes[60735]
-		assert.truthy(isValueInArray(spec.nodes[26432].path, socket))
+		allocNode(spec, 3775, 0)
+		local socket = spec.nodes[23788]
+		assert.are.equals("Jewel Socket", socket.dn)
+		assert.truthy(isValueInArray(spec.nodes[11153].path, socket))
 
-		allocNode(spec, 26432, 1)
+		allocNode(spec, 11153, 1)
 
 		assert.are_not.equals(true, socket.alloc)
 	end)
@@ -711,5 +720,58 @@ Item Level: 80
 		assert.are.equals(before, fields(modList))
 		assert.are.equals("Intelligence", spec.hashOverrides[attributeId].dn)
 		assert.are.same({ "+5 to Intelligence" }, spec.hashOverrides[attributeId].sd)
+	end)
+
+	it("saves and restores multiple-choice variant overrides without changing the shared tree", function()
+		local spec = build.spec
+		local nodeId, node = findNodeByName(spec, "Path Seeker")
+		assert.is_not_nil(nodeId)
+		local original = spec.tree.nodes[nodeId]
+		spec:SelectClass(spec.tree.classNameMap.Ranger)
+		spec:SelectAscendClass(spec.tree.ascendNameMap.Pathfinder.ascendClassId)
+		assert.is_true(spec:SwitchVariantNode(nodeId, 57253))
+		spec:AllocNode(node)
+		assert.is_true(node.alloc)
+		assert.are.equals("Path of the Warrior", spec.hashOverrides[nodeId].dn)
+		assert.are.same({ "Can Allocate Passive Skills from the Warrior's starting point", "Grants 4 Passive Skill Points" }, spec.hashOverrides[nodeId].sd)
+		assert.is_false(spec:SwitchVariantNode(nodeId, 1))
+		assert.are.equals(57253, spec.hashOverrides[nodeId].variantEffectId)
+		assert.are.equals("Path Seeker", original.dn)
+
+		local warriorStart = spec.nodes[spec.tree.classStartNodeNameMap.Warrior]
+		local warriorNode
+		for _, candidate in ipairs(warriorStart.linked) do
+			if candidate.type == "Normal" and candidate.path then
+				warriorNode = candidate
+				break
+			end
+		end
+		assert.is_not_nil(warriorNode)
+		spec:AllocNode(warriorNode)
+		assert.is_true(warriorNode.alloc)
+
+		local xml = { }
+		spec:Save(xml)
+		local restored = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		restored:Load(xml, "variant-test.xml")
+		assert.is_true(restored.nodes[nodeId].alloc)
+		assert.is_true(restored.nodes[warriorNode.id].alloc)
+		assert.are.equals(57253, restored.hashOverrides[nodeId].variantEffectId)
+		assert.are.equals("Path of the Warrior", restored.hashOverrides[nodeId].dn)
+
+		local state = spec:CreateUndoState()
+		assert.is_true(spec:SwitchVariantNode(nodeId, 12795))
+		spec:BuildAllDependsAndPaths()
+		assert.are.equals("Path of the Sorceress", node.dn)
+		assert.is_false(warriorNode.alloc)
+		spec:RestoreUndoState(state)
+		assert.are.equals("Path of the Warrior", spec.nodes[nodeId].dn)
+		assert.is_true(spec.nodes[warriorNode.id].alloc)
+		local older = new("PassiveSpec"):PassiveSpec(build, "0_5")
+		older:ImportFromNodeList(nil, older.curClassId, 0, 0, { }, { }, copyTable(spec.hashOverrides, true), { })
+		assert.is_nil(older.hashOverrides[nodeId])
+		assert.are.equals("Path Seeker", older.nodes[nodeId].dn)
+		spec:DeallocNode(spec.nodes[nodeId])
+		assert.is_nil(spec.hashOverrides[nodeId])
 	end)
 end)

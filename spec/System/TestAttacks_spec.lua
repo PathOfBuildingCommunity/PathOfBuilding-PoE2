@@ -1,3 +1,16 @@
+-- Expected Critical Damage Bonus multiplier from Inevitable Critical Hits, where each failed roll stacks the penalty
+local function inevitableCritBonusMultiplier(critChance, failChance)
+	local multiplier = 0
+	local bonus = 1
+	local rerolls = 0
+	while bonus > 0 do
+		multiplier = multiplier + bonus * failChance ^ rerolls * critChance
+		rerolls = rerolls + 1
+		bonus = 1 + data.inevitableCritDamageBonusPerReroll / 100 * rerolls
+	end
+	return multiplier
+end
+
 describe("TestAttacks", function()
 	before_each(function()
 		newBuild()
@@ -387,13 +400,7 @@ describe("TestAttacks", function()
 		runCallback("OnFrame")
 
 		critChance = 0.1
-		local nonCritChance = 1 - critChance
-
-		local critBonusMultiplier =
-			1 * critChance
-			+ .7 * nonCritChance * critChance
-			+ .4 * nonCritChance * nonCritChance * critChance
-			+ .1 * nonCritChance * nonCritChance * nonCritChance * critChance
+		local critBonusMultiplier = inevitableCritBonusMultiplier(critChance, 1 - critChance)
 
 		-- When adding them as MORE mods, they get auto rounded after *100, so we need to do the same
 		critBonusMultiplier = math.floor(critBonusMultiplier * 100 + 0.5)/100
@@ -456,12 +463,7 @@ describe("TestAttacks", function()
 
 		local critChance = 0.1
 		local failedStageChance = (1 - critChance) ^ 2
-		local critBonusMultiplier = 2 * critChance * (
-			1
-			+ .7 * failedStageChance
-			+ .4 * failedStageChance ^ 2
-			+ .1 * failedStageChance ^ 3
-		)
+		local critBonusMultiplier = 2 * inevitableCritBonusMultiplier(critChance, failedStageChance)
 		critBonusMultiplier = math.floor(critBonusMultiplier * 100 + 0.5) / 100
 
 		assert.are.equals(100, build.calcsTab.mainOutput.MainHand.CritChance)
