@@ -75,21 +75,21 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr7"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, str_armour = true, },
+	tags = { armour = true, default = true, gloves = true, oriath_basetype = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 132, },
-	req = { level = 52, str = 64, },
+	armour = { Armour = 137, },
+	req = { level = 54, str = 67, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr8"] = {
-	name = "Grand Mitts",
+	name = "Destroyer Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, str_armour = true, },
+	tags = { armour = true, default = true, gloves = true, str_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 162, },
-	req = { level = 65, str = 80, },
+	armour = { Armour = 153, },
+	req = { level = 61, str = 76, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr2Cruel"] = {
 	name = "Plated Mitts",
@@ -253,19 +253,19 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 117, },
-	req = { level = 52, str = 64, },
+	armour = { Armour = 137, Ward = 31, },
+	req = { level = 54, str = 67, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr8Verisium"] = {
-	name = "Runeforged Grand Mitts",
+	name = "Runeforged Destroyer Mitts",
 	type = "Gloves",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 141, },
-	req = { level = 65, str = 80, },
+	armour = { Armour = 141, Ward = 48, },
+	req = { level = 61, str = 76, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr4CruelVerisium"] = {
 	name = "Runeforged Ancient Mitts",
@@ -478,10 +478,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex7"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_armour = true, gloves = true, },
+	tags = { armour = true, default = true, dex_armour = true, gloves = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 120, },
-	req = { level = 52, dex = 64, },
+	armour = { Evasion = 124, },
+	req = { level = 54, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex8"] = {
 	name = "Engraved Bracers",
@@ -489,10 +489,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex8"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_armour = true, gloves = true, },
+	tags = { armour = true, default = true, dex_armour = true, gloves = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 148, },
-	req = { level = 65, dex = 80, },
+	armour = { Evasion = 139, },
+	req = { level = 61, dex = 76, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex2Cruel"] = {
 	name = "Hunting Bracers",
@@ -656,8 +656,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, gloves = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 117, },
-	req = { level = 52, dex = 64, },
+	armour = { Evasion = 124, Ward = 31, },
+	req = { level = 54, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex8Verisium"] = {
 	name = "Runeforged Engraved Bracers",
@@ -667,8 +667,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, gloves = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 133, Ward = 35, },
-	req = { level = 65, dex = 80, },
+	armour = { Evasion = 128, Ward = 48, },
+	req = { level = 61, dex = 76, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDex4CruelVerisium"] = {
 	name = "Runeforged Refined Bracers",
@@ -869,10 +869,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt7"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, int_armour = true, },
+	tags = { armour = true, default = true, gloves = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 38, },
-	req = { level = 52, int = 64, },
+	armour = { EnergyShield = 39, },
+	req = { level = 54, int = 67, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt8"] = {
 	name = "Adorned Gloves",
@@ -880,10 +880,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt8"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, int_armour = true, },
+	tags = { armour = true, default = true, gloves = true, int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 45, },
-	req = { level = 65, int = 80, },
+	armour = { EnergyShield = 43, },
+	req = { level = 61, int = 76, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt2Cruel"] = {
 	name = "Ominous Gloves",
@@ -1047,8 +1047,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 117, },
-	req = { level = 52, int = 64, },
+	armour = { EnergyShield = 39, Ward = 31, },
+	req = { level = 54, int = 67, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt8Verisium"] = {
 	name = "Runeforged Adorned Gloves",
@@ -1058,8 +1058,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 141, },
-	req = { level = 65, int = 80, },
+	armour = { EnergyShield = 39, Ward = 48, },
+	req = { level = 61, int = 76, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesInt4CruelVerisium"] = {
 	name = "Runeforged Baroque Gloves",
@@ -1262,10 +1262,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex5"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, str_dex_armour = true, },
+	tags = { armour = true, default = true, gloves = true, oriath_basetype = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 73, Evasion = 66, },
-	req = { level = 52, str = 36, dex = 36, },
+	armour = { Armour = 75, Evasion = 68, },
+	req = { level = 54, str = 37, dex = 37, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex6"] = {
 	name = "Ornate Gauntlets",
@@ -1273,10 +1273,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex6"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, str_dex_armour = true, },
+	tags = { armour = true, default = true, gloves = true, str_dex_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 89, Evasion = 81, },
-	req = { level = 65, str = 44, dex = 44, },
+	armour = { Armour = 84, Evasion = 77, },
+	req = { level = 61, str = 42, dex = 42, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex1Cruel"] = {
 	name = "Ironmail Gauntlets",
@@ -1407,8 +1407,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex5Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 117, },
-	req = { level = 52, str = 36, dex = 36, },
+	armour = { Armour = 75, Evasion = 68, Ward = 31, },
+	req = { level = 54, str = 37, dex = 37, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex6Verisium"] = {
 	name = "Runeforged Ornate Gauntlets",
@@ -1418,8 +1418,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex6Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 141, },
-	req = { level = 65, str = 44, dex = 44, },
+	armour = { Armour = 78, Evasion = 70, Ward = 48, },
+	req = { level = 61, str = 42, dex = 42, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDex3CruelVerisium"] = {
 	name = "Runeforged Zealot Gauntlets",
@@ -1599,10 +1599,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt5"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, str_int_armour = true, },
+	tags = { armour = true, default = true, gloves = true, oriath_basetype = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 73, EnergyShield = 21, },
-	req = { level = 52, str = 36, int = 36, },
+	armour = { Armour = 75, EnergyShield = 21, },
+	req = { level = 54, str = 37, int = 37, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt6"] = {
 	name = "Signet Cuffs",
@@ -1610,10 +1610,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt6"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, gloves = true, str_int_armour = true, },
+	tags = { armour = true, default = true, gloves = true, str_int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 89, EnergyShield = 25, },
-	req = { level = 65, str = 44, int = 44, },
+	armour = { Armour = 84, EnergyShield = 24, },
+	req = { level = 61, str = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt1Cruel"] = {
 	name = "Braided Cuffs",
@@ -1744,8 +1744,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt5Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 117, },
-	req = { level = 52, str = 36, int = 36, },
+	armour = { Armour = 75, EnergyShield = 21, Ward = 31, },
+	req = { level = 54, str = 37, int = 37, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt6Verisium"] = {
 	name = "Runeforged Signet Cuffs",
@@ -1755,8 +1755,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt6Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 141, },
-	req = { level = 65, str = 44, int = 44, },
+	armour = { Armour = 78, EnergyShield = 22, Ward = 48, },
+	req = { level = 61, str = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrInt3CruelVerisium"] = {
 	name = "Runeforged Ornate Cuffs",
@@ -1924,10 +1924,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt5"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, },
+	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 66, EnergyShield = 21, },
-	req = { level = 52, dex = 36, int = 36, },
+	armour = { Evasion = 68, EnergyShield = 21, },
+	req = { level = 54, dex = 37, int = 37, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6"] = {
 	name = "Utility Wraps",
@@ -1935,10 +1935,10 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, },
+	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 81, EnergyShield = 25, },
-	req = { level = 65, dex = 44, int = 44, },
+	armour = { Evasion = 77, EnergyShield = 24, },
+	req = { level = 61, dex = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt1Cruel"] = {
 	name = "Bandage Wraps",
@@ -2069,8 +2069,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt5Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 117, },
-	req = { level = 52, dex = 36, int = 36, },
+	armour = { Evasion = 68, EnergyShield = 21, Ward = 31, },
+	req = { level = 54, dex = 37, int = 37, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6Verisium"] = {
 	name = "Runeforged Utility Wraps",
@@ -2080,8 +2080,8 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 141, },
-	req = { level = 65, dex = 44, int = 44, },
+	armour = { Evasion = 70, EnergyShield = 22, Ward = 48, },
+	req = { level = 61, dex = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3CruelVerisium"] = {
 	name = "Runeforged Adorned Wraps",
@@ -2169,10 +2169,22 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique1"] = {
 	quality = 20,
 	hidden = true,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, vaal_basetype = true, },
+	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, runeforged = true, vaal_basetype = true, },
 	implicitModTypes = { },
 	armour = { Evasion = 38, EnergyShield = 12, Ward = 67, },
 	req = { level = 55, dex = 38, int = 38, },
+}
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt4VerisiumUnique1"] = {
+	name = "Runemastered Buckled Wraps",
+	type = "Gloves",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	hidden = true,
+	socketLimit = 3,
+	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, karui_basetype = true, runeforged = true, },
+	implicitModTypes = { },
+	armour = { Evasion = 61, EnergyShield = 19, Ward = 70, },
+	req = { level = 65, dex = 44, int = 44, },
 }
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt5VerisiumUnique1"] = {
 	name = "Runemastered Furtive Wraps",
@@ -2230,11 +2242,31 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDexInt1VerisiumUnique1"] =
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_dex_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 30, Evasion = 27, EnergyShield = 8, Ward = 70, },
+	armour = { Armour = 30, Evasion = 27, EnergyShield = 8, Ward = 113, },
 	req = { level = 65, str = 32, dex = 32, int = 32, },
 }
 
-
+itemBases["Metadata/Items/Armours/Gloves/GlovesDemigods1"] = {
+	name = "Golden Bracers",
+	type = "Gloves",
+	quality = 20,
+	socketLimit = 3,
+	tags = { armour = true, default = true, demigods = true, gloves = true, not_for_sale = true, },
+	implicit = "+(20-30) to maximum Life",
+	implicitModTypes = { { "resource", "life" }, },
+	armour = { },
+	req = { level = 12, },
+}
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDemigod"] = {
+	name = "Golden Bracers",
+	type = "Gloves",
+	quality = 20,
+	socketLimit = 3,
+	tags = { armour = true, default = true, gloves = true, },
+	implicitModTypes = { },
+	armour = { },
+	req = { },
+}
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancy"] = {
 	name = "Fists of Stone",
 	type = "Gloves",
@@ -2242,7 +2274,7 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancy"] = {
 	hidden = true,
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, },
-	implicit = "{unscalable}Has +3 to Evasion Rating per player level\n{unscalable}Has +1 to maximum Energy Shield per player level",
+	implicit = "{unscalable}Has +3 to Evasion Rating per 2 player levels\n{unscalable}Has +1 to maximum Energy Shield per 2 player levels",
 	implicitModTypes = { {  }, {  }, },
 	armour = { },
 	req = { },
@@ -2254,7 +2286,7 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancyVerisium"] = 
 	hidden = true,
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, runeforged = true, },
-	implicit = "{unscalable}Has +2 to Evasion Rating per player level\n{unscalable}Has +1 to maximum Energy Shield per player level\n{unscalable}Has +1 to maximum Runic Ward per player level",
+	implicit = "{unscalable}Has +2 to Evasion Rating per 2 player levels\n{unscalable}Has +1 to maximum Energy Shield per 2 player levels\n{unscalable}Has +1 to maximum Runic Ward per 2 player levels",
 	implicitModTypes = { {  }, {  }, {  }, },
 	armour = { },
 	req = { },

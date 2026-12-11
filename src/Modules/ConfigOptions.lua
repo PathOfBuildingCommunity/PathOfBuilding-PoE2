@@ -1663,6 +1663,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierHazardsTriggeredRecently", type = "count", label = "# of Hazards triggered recently:", ifMult = "HazardsTriggeredRecently", ifFlag = "CanCreateHazards", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:HazardsTriggeredRecently", "BASE", m_max(val,0), "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierHazardsTriggeredPast8s", type = "count", label = "# of Hazards triggered in past 8s:", ifMult = "HazardsTriggeredPast8s", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:HazardsTriggeredPast8s", "BASE", m_max(val, 0), "Config", { type = "Condition", var = "Combat" })
+	end },
 	-- Section: Effective DPS options
 	{ section = "For Effective DPS", col = 1 },
 	{ var = "enemyDistance", type = "count", label = "Distance to enemy:", tooltip = "10 units equals 1 metre\nPlayer and Minion Attacks incur an Accuracy penalty based on distance from the origin of the damage to the target,\nwith no penalty for targets within 2 metres and up to 90% less Accuracy for targets further than 12 metres away-", defaultPlaceholderState = 20, apply = function(val, modList, enemyModList)

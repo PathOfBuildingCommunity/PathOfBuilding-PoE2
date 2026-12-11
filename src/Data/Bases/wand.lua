@@ -88,7 +88,17 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { cold_implicit_skill = true, default = true, no_chaos_spell_mods = true, no_fire_spell_mods = true, no_lightning_spell_mods = true, no_physical_spell_mods = true, onehand = true, wand = true, },
-	implicit = "Grants Skill: Level (1-20) Chaos Bolt",
+	implicit = "Grants Skill: Level (1-20) Shard of Winter",
+	implicitModTypes = { },
+	req = { level = 45, int = 80, },
+}
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b"] = {
+	name = "Searing Wand",
+	type = "Wand",
+	quality = 20,
+	socketLimit = 3,
+	tags = { default = true, fire_implicit_skill = true, no_chaos_spell_mods = true, no_cold_spell_mods = true, no_lightning_spell_mods = true, no_physical_spell_mods = true, onehand = true, wand = true, },
+	implicit = "Grants Skill: Level (1-20) Burning Effigy",
 	implicitModTypes = { },
 	req = { level = 45, int = 80, },
 }
@@ -110,7 +120,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand11"] = {
 	tags = { default = true, onehand = true, wand = true, },
 	implicit = "Grants Skill: Level (1-20) Chaos Bolt",
 	implicitModTypes = { },
-	req = { level = 52, int = 92, },
+	req = { level = 54, int = 96, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand12"] = {
 	name = "Primordial Wand",
@@ -120,7 +130,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand12"] = {
 	tags = { chaos_implicit_skill = true, default = true, no_cold_spell_mods = true, no_fire_spell_mods = true, no_lightning_spell_mods = true, no_physical_spell_mods = true, onehand = true, wand = true, },
 	implicit = "Grants Skill: Level (1-20) Wither",
 	implicitModTypes = { },
-	req = { level = 56, int = 99, },
+	req = { level = 57, int = 101, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand13"] = {
 	name = "Dueling Wand",
@@ -130,7 +140,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand13"] = {
 	tags = { default = true, onehand = true, wand = true, },
 	implicit = "Grants Skill: Level (1-20) Spellslinger",
 	implicitModTypes = { },
-	req = { level = 65, int = 114, },
+	req = { level = 61, int = 108, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandUnique1"] = {
 	name = "Twisted Wand",

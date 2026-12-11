@@ -96,7 +96,7 @@ UniqueDexterity20
 UniqueRandomMovementVelocityOnHit1
 ]],[[
 Thunderstep
-Steeltoe Boots
+Studded Boots
 Source: No longer obtainable
 Variant: Pre 0.1.1
 Variant: Current

@@ -33,12 +33,12 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff3"] = {
 	req = { },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4"] = {
-	name = "Spriggan Staff",
+	name = "Druidic Staff",
 	type = "Staff",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, staff = true, twohand = true, },
-	implicit = "Grants Skill: Level (1-20) Firebolt",
+	tags = { default = true, no_chaos_spell_mods = true, no_cold_spell_mods = true, no_fire_spell_mods = true, no_lightning_spell_mods = true, physical_implicit_skill = true, staff = true, twohand = true, },
+	implicit = "Grants Skill: Level (1-20) Crushing Earth",
 	implicitModTypes = { },
 	req = { level = 11, int = 23, },
 }
@@ -110,7 +110,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff11"] = {
 	tags = { default = true, lightning_implicit_skill = true, no_chaos_spell_mods = true, no_cold_spell_mods = true, no_fire_spell_mods = true, no_physical_spell_mods = true, staff = true, twohand = true, },
 	implicit = "Grants Skill: Level (1-20) Enervating Nova",
 	implicitModTypes = { },
-	req = { level = 52, int = 92, },
+	req = { level = 54, int = 96, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff12"] = {
 	name = "Sanctified Staff",
@@ -120,7 +120,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff12"] = {
 	tags = { default = true, staff = true, twohand = true, },
 	implicit = "Grants Skill: Level (1-20) Consecrate",
 	implicitModTypes = { },
-	req = { level = 56, int = 99, },
+	req = { level = 58, int = 102, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff13"] = {
 	name = "Dark Staff",
@@ -130,7 +130,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff13"] = {
 	tags = { default = true, staff = true, twohand = true, },
 	implicit = "Grants Skill: Level (1-20) Dark Pact",
 	implicitModTypes = { },
-	req = { level = 65, int = 114, },
+	req = { level = 61, int = 108, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff14"] = {
 	name = "Ravenous Staff",
@@ -171,7 +171,18 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique4"] = {
 	hidden = true,
 	socketLimit = 4,
 	tags = { default = true, staff = true, twohand = true, },
-	implicit = "Grants Skill: Level (1-20) Spiraling Conspiracy",
+	implicit = "Grants Skill: Level (1-20) Spiralling Conspiracy",
+	implicitModTypes = { },
+	req = { level = 65, int = 114, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique5"] = {
+	name = "Rotwood Oar",
+	type = "Staff",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { default = true, staff = true, twohand = true, },
+	implicit = "Grants Skill: Level (1-20) Abyssal Pact",
 	implicitModTypes = { },
 	req = { level = 65, int = 114, },
 }
@@ -196,7 +207,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2"] = {
 	tags = { default = true, ezomyte_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "16% increased Melee Strike Range with this weapon",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 9, PhysicalMax = 18, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 8, PhysicalMax = 17, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { dex = 9, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3"] = {
@@ -207,7 +218,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3"] = {
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 16, PhysicalMax = 26, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 16, PhysicalMax = 26, CritChanceBase = 13, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 11, dex = 18, int = 9, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4"] = {
@@ -218,7 +229,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4"] = {
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 5, PhysicalMax = 22, LightningMin = 1, LightningMax = 35, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 6, PhysicalMax = 23, LightningMin = 1, LightningMax = 35, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 16, dex = 25, int = 12, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5"] = {
@@ -228,8 +239,9 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 19, PhysicalMax = 39, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
+	implicit = "Freeze you inflict can be Consumed +1 times before being removed",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 18, PhysicalMax = 38, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 20, dex = 30, int = 14, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff6"] = {
@@ -240,7 +252,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff6"] = {
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 28, PhysicalMax = 51, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 27, PhysicalMax = 49, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 28, dex = 41, int = 18, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7"] = {
@@ -250,8 +262,9 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 29, PhysicalMax = 60, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	implicit = "Fissures Branch an additional time",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 28, PhysicalMax = 58, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 33, dex = 47, int = 20, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8"] = {
@@ -263,7 +276,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8"] = {
 	tags = { default = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, warstaff = true, weapon = true, },
 	implicit = "+(12-18)% to Block chance",
 	implicitModTypes = { { "block" }, },
-	weapon = { PhysicalMin = 35, PhysicalMax = 58, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 62, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 37, dex = 52, int = 22, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff9"] = {
@@ -275,7 +288,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff9"] = {
 	tags = { default = true, karui_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "(20-50)% chance to Daze on Hit",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 39, PhysicalMax = 81, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 78, CritChanceBase = 10, AttackRateBase = 1.25, Range = 14, },
 	req = { level = 45, dex = 63, int = 26, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff10"] = {
@@ -285,8 +298,9 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff10"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, karui_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 59, PhysicalMax = 79, CritChanceBase = 0, AttackRateBase = 1.5, Range = 14, },
+	implicit = "50% increased Broken Stance Magnitude",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 57, PhysicalMax = 78, CritChanceBase = 0, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 49, dex = 68, int = 28, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff11"] = {
@@ -295,10 +309,11 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff11"] = {
 	subType = "Warstaff",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 47, PhysicalMax = 79, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
-	req = { level = 52, dex = 72, int = 29, },
+	tags = { default = true, oriath_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "(10-12)% increased Spirit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 79, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
+	req = { level = 54, dex = 75, int = 30, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff12"] = {
 	name = "Graceful Quarterstaff",
@@ -306,21 +321,23 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff12"] = {
 	subType = "Warstaff",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 47, PhysicalMax = 87, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
-	req = { level = 56, dex = 77, int = 31, },
+	tags = { default = true, oriath_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "Gain 1 Tailwind after expending a total of 10 Combo",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 42, PhysicalMax = 78, CritChanceBase = 12, AttackRateBase = 1.35, Range = 14, },
+	req = { level = 58, dex = 80, int = 32, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff13"] = {
-	name = "Wyrm Quarterstaff",
+	name = "Aeonic Quarterstaff",
 	type = "Staff",
 	subType = "Warstaff",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 57, PhysicalMax = 94, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
-	req = { level = 65, dex = 89, int = 36, },
+	tags = { default = true, thebeast_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "You can apply an additional Curse",
+	implicitModTypes = { { "caster", "curse" }, },
+	weapon = { PhysicalMin = 49, PhysicalMax = 82, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
+	req = { level = 61, dex = 84, int = 34, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2Cruel"] = {
 	name = "Reaching Quarterstaff",
@@ -331,7 +348,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2Cruel"]
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "16% increased Melee Strike Range with this weapon",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 35, PhysicalMax = 72, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 34, PhysicalMax = 70, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 45, dex = 63, int = 26, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3Cruel"] = {
@@ -342,7 +359,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3Cruel"]
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 42, PhysicalMax = 71, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 42, PhysicalMax = 70, CritChanceBase = 13, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 48, dex = 67, int = 27, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4Cruel"] = {
@@ -353,7 +370,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4Cruel"]
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 14, PhysicalMax = 55, LightningMin = 1, LightningMax = 75, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 13, PhysicalMax = 53, LightningMin = 1, LightningMax = 75, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 51, dex = 71, int = 29, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5Cruel"] = {
@@ -364,7 +381,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5Cruel"]
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 39, PhysicalMax = 82, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
+	weapon = { PhysicalMin = 39, PhysicalMax = 80, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 54, dex = 75, int = 30, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7Cruel"] = {
@@ -375,7 +392,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7Cruel"]
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 45, PhysicalMax = 94, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 44, PhysicalMax = 91, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 59, dex = 81, int = 33, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8Cruel"] = {
@@ -387,7 +404,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8Cruel"]
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "+(12-18)% to Block chance",
 	implicitModTypes = { { "block" }, },
-	weapon = { PhysicalMin = 52, PhysicalMax = 86, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 55, PhysicalMax = 92, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 62, dex = 85, int = 34, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium1"] = {
@@ -399,7 +416,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "50% increased Magnitude of Bleeding you inflict",
 	implicitModTypes = { { "bleed", "physical_damage", "damage", "physical", "attack", "ailment" }, },
-	weapon = { PhysicalMin = 93, PhysicalMax = 155, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 85, PhysicalMax = 141, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 38, dex = 54, int = 23, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium2a"] = {
@@ -411,7 +428,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "16% increased Melee Strike Range with this weapon",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 21, PhysicalMax = 43, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 20, PhysicalMax = 42, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 38, dex = 54, int = 23, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium2b"] = {
@@ -424,7 +441,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "16% increased Melee Strike Range with this weapon",
 	implicitModTypes = { { "attack" }, },
-	weapon = { ColdMin = 43, ColdMax = 89, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { ColdMin = 37, ColdMax = 76, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 55, dex = 76, int = 31, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium3a"] = {
@@ -435,7 +452,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { FireMin = 80, FireMax = 134, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	weapon = { FireMin = 72, FireMax = 120, CritChanceBase = 13, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 38, dex = 54, int = 23, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium3b"] = {
@@ -448,7 +465,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "Ignites you inflict deal Damage (30-40)% faster",
 	implicitModTypes = { { "elemental_damage", "damage", "elemental", "fire", "ailment" }, },
-	weapon = { FireMin = 118, FireMax = 196, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	weapon = { FireMin = 98, FireMax = 163, CritChanceBase = 13, AttackRateBase = 1.5, Range = 14, },
 	req = { level = 55, dex = 76, int = 31, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium5"] = {
@@ -459,7 +476,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { ColdMin = 39, ColdMax = 81, LightningMin = 39, LightningMax = 81, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
+	weapon = { ColdMin = 38, ColdMax = 79, LightningMin = 38, LightningMax = 79, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 40, dex = 56, int = 23, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium6"] = {
@@ -470,7 +487,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffVerisium
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 90, PhysicalMax = 167, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 87, PhysicalMax = 161, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 40, dex = 56, int = 23, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3Endgame"] = {
@@ -481,7 +498,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff3Endgame
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 55, PhysicalMax = 91, CritChanceBase = 12, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 54, PhysicalMax = 90, CritChanceBase = 13, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 67, dex = 104, int = 41, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5Endgame"] = {
@@ -491,8 +508,9 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff5Endgame
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 50, PhysicalMax = 103, CritChanceBase = 10, AttackRateBase = 1.5, Range = 14, },
+	implicit = "Freeze you inflict can be Consumed +1 times before being removed",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 44, PhysicalMax = 91, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 72, dex = 115, int = 46, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2Endgame"] = {
@@ -504,7 +522,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2Endgame
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "16% increased Melee Strike Range with this weapon",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 53, PhysicalMax = 111, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 51, PhysicalMax = 107, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 77, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4Endgame"] = {
@@ -515,7 +533,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff4Endgame
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 24, PhysicalMax = 97, LightningMin = 1, LightningMax = 100, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 23, PhysicalMax = 93, LightningMin = 1, LightningMax = 100, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 78, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8Endgame"] = {
@@ -527,7 +545,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff8Endgame
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "+(12-18)% to Block chance",
 	implicitModTypes = { { "block" }, },
-	weapon = { PhysicalMin = 58, PhysicalMax = 97, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 63, PhysicalMax = 104, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
 	req = { level = 79, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7Endgame"] = {
@@ -537,8 +555,9 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff7Endgame
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 65, PhysicalMax = 108, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	implicit = "Fissures Branch an additional time",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 62, PhysicalMax = 104, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 77, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff9Endgame"] = {
@@ -550,7 +569,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff9Endgame
 	tags = { default = true, karui_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "(20-50)% chance to Daze on Hit",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 59, PhysicalMax = 122, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
+	weapon = { PhysicalMin = 57, PhysicalMax = 118, CritChanceBase = 10, AttackRateBase = 1.25, Range = 14, },
 	req = { level = 75, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff10Endgame"] = {
@@ -560,9 +579,22 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff10Endgam
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, karui_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 99, PhysicalMax = 133, CritChanceBase = 0, AttackRateBase = 1.5, Range = 14, },
+	implicit = "50% increased Broken Stance Magnitude",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 97, PhysicalMax = 131, CritChanceBase = 0, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 78, dex = 127, int = 50, },
+}
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff11Endgame"] = {
+	name = "Pious Quarterstaff",
+	type = "Staff",
+	subType = "Warstaff",
+	quality = 20,
+	socketLimit = 4,
+	tags = { default = true, oriath_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
+	implicit = "(10-12)% increased Spirit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 59, PhysicalMax = 98, CritChanceBase = 10, AttackRateBase = 1.3, Range = 14, },
+	req = { level = 76, dex = 112, int = 68, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1"] = {
 	name = "Warding Quarterstaff",
@@ -574,7 +606,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1"
 	tags = { default = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "+(30-50) to maximum Runic Ward",
 	implicitModTypes = { { "runic_ward" }, },
-	weapon = { PhysicalMin = 51, PhysicalMax = 85, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 78, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1VerisiumUnique1"] = {
@@ -587,7 +619,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1V
 	tags = { default = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "+(30-50) to maximum Runic Ward",
 	implicitModTypes = { { "runic_ward" }, },
-	weapon = { PhysicalMin = 51, PhysicalMax = 85, CritChanceBase = 10, AttackRateBase = 1.6, Range = 14, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 78, CritChanceBase = 10, AttackRateBase = 1.6, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1VerisiumUnique2"] = {
@@ -600,7 +632,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1V
 	tags = { default = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "+(30-50) to maximum Runic Ward",
 	implicitModTypes = { { "runic_ward" }, },
-	weapon = { PhysicalMin = 51, PhysicalMax = 85, CritChanceBase = 15, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 78, CritChanceBase = 15, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1VerisiumUnique3"] = {
@@ -613,7 +645,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffUnique1V
 	tags = { default = true, runeforged = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicit = "+(30-50) to maximum Runic Ward",
 	implicitModTypes = { { "runic_ward" }, },
-	weapon = { PhysicalMin = 85, PhysicalMax = 141, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 78, PhysicalMax = 129, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 65, dex = 127, int = 50, },
 }
 			end

@@ -60,17 +60,106 @@ return {
 	[6]={
 		[1]={
 			[1]={
+				[1]={
+					k="per_minute_to_per_second_1dp",
+					v=1
+				},
 				limit={
 					[1]={
 						[1]="#",
 						[2]="#"
 					}
 				},
-				text="Pustules store expected damage of Poisons inflicted on them"
+				text="Overgrown Pustules count as taking {0} additional Poison damage per second"
 			}
 		},
 		stats={
-			[1]="skill_specific_stat_description_mode"
+			[1]="pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"
+		}
+	},
+	[7]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Pustules Detonate 1% faster per {0} damage taken from Poison"
+			}
+		},
+		stats={
+			[1]="toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"
+		}
+	},
+	[8]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=10,
+						[2]=10
+					}
+				},
+				text="Poison damage taken adds up to {0} metre to explosion radius"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Poison damage taken adds up to {0} metres to explosion radius"
+			}
+		},
+		stats={
+			[1]="toxic_pustule_max_additional_burst_base_radius_+"
+		}
+	},
+	[9]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Poison damage taken grants up to {0}% more damage"
+			}
+		},
+		stats={
+			[1]="toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
+		}
+	},
+	[10]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Pustules have maximum bonus to damage and radius after taking {0} total damage from Poison"
+			}
+		},
+		stats={
+			[1]="toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"
 		}
 	},
 	["active_skill_area_of_effect_radius"]=4,
@@ -78,6 +167,10 @@ return {
 	["active_skill_base_secondary_area_of_effect_radius"]=1,
 	["base_skill_detonation_time"]=2,
 	parent="skill_stat_descriptions",
+	["pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"]=6,
 	["skill_detonation_time"]=3,
-	["skill_specific_stat_description_mode"]=6
+	["toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"]=7,
+	["toxic_pustule_max_additional_burst_base_radius_+"]=8,
+	["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"]=9,
+	["toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"]=10
 }
