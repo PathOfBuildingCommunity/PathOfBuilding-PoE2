@@ -94,6 +94,31 @@ describe("TestItemParse", function()
 		assert.are.equal("Phoenix Paw, Furtive Wraps", item.name)
 	end)
 
+	it("Bases renamed in 1.0", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Phoenix Shell
+			Armoured Vest
+		]])
+		assert.are.equal("Adorned Coat", item.baseName)
+		item = new("Item"):Item([[
+			Rarity: Normal
+			Superior Mail Coat
+		]])
+		assert.are.equal("Belted Coat", item.baseName)
+		item = new("Item"):Item([[
+			Rarity: Magic
+			Sturdy Torment Jacket of the Fox
+		]])
+		assert.are.equal("Reckoner Jacket", item.baseName)
+		-- Current base names that contain an old name are kept
+		item = new("Item"):Item([[
+			Rarity: Magic
+			Sturdy Runemastered Torment Jacket of the Fox
+		]])
+		assert.are.equal("Runemastered Torment Jacket", item.baseName)
+	end)
+
 	it("Unique ID", function()
 		local item = new("Item"):Item(raw("Unique ID: 40f9711d5bd7ad2bcbddaf71c705607aef0eecd3dcadaafec6c0192f79b82863"))
 		assert.are.equals("40f9711d5bd7ad2bcbddaf71c705607aef0eecd3dcadaafec6c0192f79b82863", item.uniqueID)

@@ -42,4 +42,5 @@ return function(itemBases)
 #subType
 #baseMatch Metadata/Items/Armours/Helmets/HelmetWreath1
 #baseMatch Metadata/Items/Armours/Helmets/HelmetDemigods1
+#base Metadata/Items/Armours/Helmets/FourHelmetDemigod
 end

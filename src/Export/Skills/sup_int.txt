@@ -671,10 +671,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill TriggeredSparkEmpowerPlayer
-#hideFromSideBar
-#set TriggeredSparkEmpowerPlayer
-#flags
+#skill SupportEmpoweredSparksPlayerTwo
+#set SupportEmpoweredSparksPlayerTwo
 #mods
 #skillEnd
 
@@ -682,16 +680,10 @@ statMap = {
 #set TriggeredEmpoweredSparkPlayer
 #flags hit projectile duration
 #mods
-#set TriggeredEmpoweredSparkColdInfusedPlayer
-#flags hit projectile duration
-#mods
 #skillEnd
 
 #skill TriggeredEmpoweredSparkPlayerTwo
 #set TriggeredEmpoweredSparkPlayerTwo
-#flags hit projectile duration
-#mods
-#set TriggeredEmpoweredSparkColdInfusedPlayerTwo
 #flags hit projectile duration
 #mods
 #skillEnd
@@ -1108,8 +1100,23 @@ statMap = {
 #skillEnd
 
 #minionList LivingLightning
-#skill TriggeredLivingLightningPlayer
-#set TriggeredLivingLightningPlayer
+#skill TriggeredLivingLightningAttackPlayer
+#set TriggeredLivingLightningAttackPlayer
+#flags minion
+statMap = {
+	["living_lightning_maximum_number_of_attacks"] = {
+	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
+	},
+	["living_lightning_beam_attack_time_ms"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
+	},
+},
+#mods
+#skillEnd
+
+#minionList LivingLightning
+#skill TriggeredLivingLightningSpellPlayer
+#set TriggeredLivingLightningSpellPlayer
 #flags minion
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
@@ -1128,18 +1135,25 @@ statMap = {
 #skillEnd
 
 #minionList LivingLightning
-#skill TriggeredLivingLightningPlayerTwo
-#set TriggeredLivingLightningPlayerTwo
+#skill TriggeredLivingLightningAttackPlayerTwo
+#set TriggeredLivingLightningAttackPlayerTwo
 #flags minion
 statMap = {
-	["minion_1%_damage_+%_per_X_player_strength"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent", div = 5 }) }),
-		div = 5,
+	["living_lightning_maximum_number_of_attacks"] = {
+	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 	},
-	["active_skill_minion_1%_attack_speed_+%_per_X_player_dexterity"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Dex", actor = "parent", div = 10 }) }),
-		div = 10,
+	["living_lightning_beam_attack_time_ms"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 	},
+},
+#mods
+#skillEnd
+
+#minionList LivingLightning
+#skill TriggeredLivingLightningSpellPlayerTwo
+#set TriggeredLivingLightningSpellPlayerTwo
+#flags minion
+statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 	},

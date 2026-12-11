@@ -868,16 +868,13 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportPoisonSpores
-#set SupportPoisonSpores
+#skill SupportPoisonSporesPlayer
+#set SupportPoisonSporesPlayer
 #mods
 #skillEnd
 
-#skill TriggeredPoisonSporesPustule
-#set TriggeredPoisonSporesPustule
-#flags
-#mods
-#set TriggeredPoisonSporesExplosion
+#skill TriggeredPoisonSporesPustulePlayer
+#set TriggeredPoisonSporesPustulePlayer
 #flags attack area
 #mods
 #skillEnd

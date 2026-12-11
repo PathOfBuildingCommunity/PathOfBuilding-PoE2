@@ -3,5 +3,5 @@ return function(itemBases)
 
 #type TrapTool
 
-#baseMatch BaseType Metadata/Items/TrapTools/AbstractTrapTool
+#baseMatch BaseType Metadata/Items/Weapons/TwoHandWeapons/TwoHandTraps/AbstractTrapTool
 end

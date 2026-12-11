@@ -1189,6 +1189,10 @@ function data.getItemBase(name)
 	return list and list[1]
 end
 
+-- Map from old base names from before 1.0 to new base names
+---@type table<string, string>
+data.renamedBases = LoadModule("Data/RenamedBases_1_0")
+
 -- Returns a suffix that tells apart bases sharing a name: an implicit or level no other base has, or the base index
 function data.getItemBaseDistinction(base, others)
 	for index, line in ipairs(base.implicitLines) do
@@ -1259,6 +1263,10 @@ for type, list in pairs(data.itemBaseLists) do
 	end)
 end
 table.sort(data.itemBaseTypeList)
+-- Old names resolve to the renamed base, but stay out of the base lists
+for oldName, newName in pairs(data.renamedBases) do
+	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
+end
 
 -- Rare templates
 data.rares = LoadModule("Data/Rares")

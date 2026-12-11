@@ -631,7 +631,10 @@ statMap = {
 #set ToxicDomainPlayer
 #flags
 #mods
-#set ToxicDomainPustuleExplosion
+#skillEnd
+
+#skill ToxicDomainPustulePlayer
+#set ToxicDomainPustulePlayer
 #flags attack area duration
 #mods
 #skillEnd
