@@ -268,6 +268,7 @@ for id, node in pairsSortByKey(data.nodes) do
 		["ascendancyName"] = node.ascendancyId and ascendancySearchNameById[node.ascendancyId] or nil,
 		["connections"] = { }
 	}
+	nodeData["stringId"] = nodeData.name
 
 	-- Fix background for ascendancyStart
 	if node.ascendancyId then
