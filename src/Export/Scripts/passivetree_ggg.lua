@@ -296,6 +296,7 @@ for id, node in pairsSortByKey(data.nodes) do
 
 		-- enable support for voices_jewel_slot[n] in GrantedPassiveSkills
 		nodeData["aliasPassiveSocket"] = node.isJewelSocket and node.isBlighted and node.id or nil
+		nodeData["sinister"] = node.isJewelSocket and node.isBlighted and true or nil
 		nodeData["noRadius"] = node.isJewelSocket and node.isBlighted and true or nil
 
 		if node.isBlighted then
