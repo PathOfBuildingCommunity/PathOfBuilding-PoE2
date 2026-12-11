@@ -511,15 +511,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	activeSkill.skillModList = skillModList
 	activeSkill.baseSkillModList = skillModList
 
-	local useMainHandMartialWeapon
-	if skillTypes[SkillType.Grenade] and skillTypes[SkillType.Attack] and not activeSkill.summonSkill then
-		useMainHandMartialWeapon = skillModList:Flag(nil, "GrenadesUseMainHandMartialWeapon")
-		-- Read the granted keystone here because skill eligibility is resolved before CalcPerform merges its modifiers.
-		local keystone = env.spec.tree.keystoneMap["Trarthan Ingenuity"]
-		if not useMainHandMartialWeapon and keystone and isValueInArray(skillModList:List(nil, "Keystone"), keystone.dn) then
-			useMainHandMartialWeapon = keystone.modList:Flag(nil, "GrenadesUseMainHandMartialWeapon")
-		end
-	end
+	local useMainHandMartialWeapon = activeSkill.actor.grenadesUseMainHandMartialWeapon
+		and skillTypes[SkillType.Grenade] and skillTypes[SkillType.Attack] and not activeSkill.summonSkill
 
 	-- Handle Spectral Shield Throw
 	if skillFlags.shieldAttack then

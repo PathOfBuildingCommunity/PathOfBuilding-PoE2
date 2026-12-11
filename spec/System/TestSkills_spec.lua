@@ -72,8 +72,7 @@ describe("TestSkills", function()
 			type = "Keystone",
 			allocMode = 0,
 			sd = {
-				"You can use Grenade Skills with any Main Hand Martial Weapon",
-				"Grenade Skills require consuming 10 Mana Flask charges",
+				"You can use Grenade Skills with any Main Hand Martial Weapon\nGrenade Skills require consuming 10 Mana Flask charges",
 			},
 		}
 		local spec = build.spec
@@ -133,6 +132,16 @@ describe("TestSkills", function()
 		mainHand:SetSelItemId(mace)
 		recalculate()
 		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		build.configTab.input.customMods = keystone.sd[1]
+		build.configTab:BuildModList()
+		recalculate()
+		assert.is_true(build.calcsTab.mainOutput.CombinedDPS > 0)
+
+		build.configTab.input.customMods = ""
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equal(0, build.calcsTab.mainOutput.CombinedDPS)
 	end)
 
 	it("evaluates GemTag mod tags against active skill gem tags", function()
