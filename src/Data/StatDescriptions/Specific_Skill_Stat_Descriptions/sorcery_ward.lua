@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Damage from Hits is taken from the Barrier before your Life, Mana or Energy Shield\nBarrier can take Elemental Damage equal to {0}% of your Armour and Evasion Rating, up to a maximum of 32,000"
+				text="Elemental Damage from Hits is taken from the Barrier before your Life, Mana or Energy Shield\nBarrier can take Elemental Damage equal to {0}% of your Armour and Evasion Rating, up to a maximum of 5000"
 			}
 		},
 		stats={

@@ -21,9 +21,9 @@ Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
 Requires Level 56
 Implicits: 1
 Grants Skill: Level (1-20) Sigil of Power
+Skills Gain 1% of Damage as Chaos Damage per 3 Life Cost
 (20-30)% increased Cast Speed
 Skill Mana Costs Converted to Life Costs
-Skills gain 1% of Damage as Chaos Damage per 3 Life Cost
 ]],[[
 Dusk Vigil
 Ashen Staff
@@ -57,7 +57,7 @@ The Raven's Flock
 Perching Staff
 League: Runes of Aldur
 Implicits: 1
-Grants Skill: Level (1-20) Spiraling Conspiracy
+Grants Skill: Level (1-20) Spiralling Conspiracy
 (8-16)% increased Cast Speed
 +(20-30) to Intelligence
 Minions deal (80-120)% increased Damage
@@ -74,7 +74,8 @@ Grants Skill: Level (1-20) Solar Orb
 (10-20)% increased Cast Speed
 100% increased Flammability Magnitude
 100% increased Ignite Magnitude
-{variant:2}Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+{variant:2}Ignites you inflict spread to other Enemies that
+{variant:2}stay within 1.5 metres for 0.5 seconds
 ]],[[
 Sire of Shards
 Chiming Staff
@@ -94,8 +95,8 @@ Variant: Pre 0.4.0
 Variant: Current
 Implicits: 1
 Grants Skill: Level (1-20) Freezing Shards
+{variant:1}UniqueColdDamageOnWeapon1
 {variant:2}(80-120)% increased Spell Damage
-{variant:1}(80-120)% increased Cold Damage
 (10-20)% increased Cast Speed
 {variant:1}100% increased Freeze Buildup
 {variant:2}30% increased Freeze Buildup
@@ -129,13 +130,15 @@ Variant: Current
 {variant:1}Adds (3-5) to (9-11) Physical Damage
 {variant:2}Adds (8-12) to (16-18) Physical Damage
 +(10-15) to Strength
-Causes Bleeding on Hit
+Inflicts Bleeding on Hit
 (4-5) to (8-10) Physical Thorns damage
 ]],[[
 Collapsing Horizon
-Wyrm Quarterstaff
+Aeonic Quarterstaff
 Source: Drops from unique{Kosis, The Revelation}
-+(5-10)% to Critical Hit Chance
+Implicits: 1
+You can apply an additional Curse
++(3-6)% to Critical Hit Chance
 +(2-4) to Level of all Elemental Skills
 100% increased Elemental Damage
 Trigger skills refund half of Energy spent
@@ -155,6 +158,8 @@ Matsya
 Crescent Quarterstaff
 Variant: Pre 0.1.1
 Variant: Current
+Implicits: 1
+Freeze you inflict can be Consumed +1 times before being removed
 {variant:2}Adds (6-9) to (10-15) Cold Damage
 {variant:2}Adds 1 to (19-29) Lightning Damage
 +(3-5)% to Critical Hit Chance
@@ -194,7 +199,7 @@ Variant: Current
 {variant:1}Adds (8-12) to (16-20) Fire Damage
 {variant:2}Adds (25-32) to (40-50) Fire Damage
 {variant:2}+(30-50) to Accuracy Rating
-+20% to Fire Resistance
++(20-30)% to Fire Resistance
 100% increased Flammability Magnitude
 30% increased Light Radius
 ]],[[
@@ -238,9 +243,9 @@ Grants Skill: Level (1-20) Feast of Flesh
 {variant:7}{desecrated}(100-160)% increased Elemental Damage
 {variant:11}{desecrated}Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage
 {variant:9}{desecrated}Enemies you Curse have -(8-5)% to Chaos Resistance
-{variant:10}{desecrated}(20-30)% chance to inflict Bleeding on Hit
 {variant:8}{desecrated}(6-10)% increased Spirit Reservation Efficiency
 {variant:12}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
 {variant:12}{desecrated}You have Unholy Might
+{variant:10}{desecrated}(40-50)% increased Pin Buildup
 ]],
 }
