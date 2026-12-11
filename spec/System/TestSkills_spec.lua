@@ -1491,22 +1491,25 @@ describe("TestSkills", function()
 
 	it("Test granted skills with exposure stats make exposure configurable", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
-		local spec = build.spec
-		local brewConcoctionNode = spec.nodes[57141]
-		local shatteringConcoctionNode = spec.nodes[18940]
-		brewConcoctionNode.alloc = true
-		shatteringConcoctionNode.alloc = true
-		spec.allocNodes[brewConcoctionNode.id] = brewConcoctionNode
-		spec.allocNodes[shatteringConcoctionNode.id] = shatteringConcoctionNode
-		build.buildFlag = true
 		runCallback("OnFrame")
-		build.calcsTab.input.skill_number = 1
-		build.buildFlag = true
+		assert.is_false(build.configTab.varControls.conditionEnemyFireExposure:shown())
+
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Ruby Ring
+			Implicits: 0
+			Grants Skill: Shattering Concoction
+		]])
+		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
 
 		assert.are.equals("Fireball", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
 		assert.True(build.calcsTab.mainEnv.player.modDB:GetCondition("CanApplyFireExposure"))
 		assert.True(build.configTab.varControls.conditionEnemyFireExposure:shown())
+
+		build.itemsTab.slots["Ring 1"]:SetSelItemId(0)
+		recalculate()
+		assert.is_false(build.configTab.varControls.conditionEnemyFireExposure:shown())
 	end)
 
 	it("uses an auxiliary curse's assigned weapon-set passives for a different-set main skill", function()
