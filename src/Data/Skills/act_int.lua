@@ -9213,8 +9213,13 @@ skills["FlickerStrikePlayer"] = {
 		[40] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 14.48, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
 			preDamageFunc = function(activeSkill, output, breakdown)
-				local strikesPerCharge = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
-				activeSkill.skillData.averageBurstHits = 1 + strikesPerCharge
+				local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
+				activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
+				-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
+				if additionalStrikes > 0 then
+					local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
+					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
+				end
 			end,
 	statSets = {
 		[1] = {
@@ -9237,9 +9242,6 @@ skills["FlickerStrikePlayer"] = {
 				attack = true,
 				melee = true,
 				area = true,
-			},
-			baseMods = {
-				mod("Speed", "MORE", 285, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "flicker_strike_additional_flickers_from_power_charges", 2 },
