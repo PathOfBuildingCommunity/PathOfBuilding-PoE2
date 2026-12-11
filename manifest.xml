@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <PoBVersion>
-	<Version number="0.24.0" />
+	<Version number="0.25.0" />
 	<Source part="default" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="runtime" platform="win32" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/runtime/" />
 	<Source part="program" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/src/" />
 	<Source part="tree" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/src/" />
-	<File name="changelog.txt" part="default" sha1="b4e602f3c1ef0bec3fbc066f367de283d2a83384" />
-	<File name="help.txt" part="default" sha1="eb788d20352333fad99bcf6092306f0c3bca3122" />
+	<File name="changelog.txt" part="default" sha1="b8718e4f163c0d0e9ab2764478969cd52a3e995e" />
+	<File name="help.txt" part="default" sha1="5d25d243bee80902be94305994b32e3c5d507c67" />
 	<File name="LICENSE.md" part="default" sha1="e81bd01e60cdf8646f3308ec71fa0e8e638d544e" />
 	<File name="Assets/ascendancypassiveheaderleft.png" part="program" sha1="c1c73a71cc742de4f2964da78e9ed8841ab7039d" />
 	<File name="Assets/ascendancypassiveheadermiddle.png" part="program" sha1="7fdf2e33023dd056dc97aea1ff40326798b18acf" />
@@ -112,16 +112,16 @@
 	<File name="Classes/ButtonControl.lua" part="program" sha1="dd46384fc87d495e7ef5a11803cfc70360ac8bf1" />
 	<File name="Classes/CalcBreakdownControl.lua" part="program" sha1="6f44686e64e8bbb8948ef32d41cebaae52269624" />
 	<File name="Classes/CalcSectionControl.lua" part="program" sha1="bf4779a4fa11ddc64a191961c31d5a3ba1f3ef1a" />
-	<File name="Classes/CalcsTab.lua" part="program" sha1="ef98f4f446a8137184beecf8f9f341a753e2a7bb" />
+	<File name="Classes/CalcsTab.lua" part="program" sha1="29dc550485774114274d175cf86bb55a34bc8fdb" />
 	<File name="Classes/CheckBoxControl.lua" part="program" sha1="58eada9f320a72c5d87086e0f5ed21d09bd51447" />
 	<File name="Classes/CompareBuySimilar.lua" part="program" sha1="c06bbc41e83246cbb541aeed600182a03de9ca2e" />
 	<File name="Classes/CompareCalcsHelpers.lua" part="program" sha1="37b409accd5d24593d1281598a12574ab89736b9" />
 	<File name="Classes/CompareEntry.lua" part="program" sha1="cb1de913026d9eed3673ee3bf49d011cda248d3d" />
 	<File name="Classes/ComparePowerReportListControl.lua" part="program" sha1="b4b27ac5121963fa060f0865dddf774a04d9fd84" />
-	<File name="Classes/CompareTab.lua" part="program" sha1="14e7df85982bd1e86fff6a9e3674f543ab3597a1" />
+	<File name="Classes/CompareTab.lua" part="program" sha1="327bc6fd0f7128c304eb8aecd428f862acfed342" />
 	<File name="Classes/ConfigSetListControl.lua" part="program" sha1="591359b9a32985a032086c6102d604eee26b18b1" />
 	<File name="Classes/ConfigSetService.lua" part="program" sha1="12ab969665216b9947fe13a01bbbf299bd5e0dc7" />
-	<File name="Classes/ConfigTab.lua" part="program" sha1="a6b1bb31f0384013ebad69423f42ca0ea88b4875" />
+	<File name="Classes/ConfigTab.lua" part="program" sha1="43e4debd76eda2fd41bc80659ac6e91ce6d02878" />
 	<File name="Classes/Control.lua" part="program" sha1="61c95da27e281670c71d05e40999a42a9daec097" />
 	<File name="Classes/ControlHost.lua" part="program" sha1="6e63b5e92b7adf73af69bb5fefb64c980ce0fde0" />
 	<File name="Classes/DraggerControl.lua" part="program" sha1="99b86b751df018a33714b000c9eed240a7101b8e" />
@@ -130,16 +130,16 @@
 	<File name="Classes/ExtBuildListControl.lua" part="program" sha1="a7390ef30fdd574c1772d7b1d26e371bf18ecf67" />
 	<File name="Classes/ExtBuildListProvider.lua" part="program" sha1="ea608a2cb225e20677084ae0b27f3688ee31dd08" />
 	<File name="Classes/FolderListControl.lua" part="program" sha1="3ecda11e69a764123c8a7cd3800f5ec28f2e56eb" />
-	<File name="Classes/GemSelectControl.lua" part="program" sha1="b85a5c38256691996233ee96350043420c4e1fc8" />
+	<File name="Classes/GemSelectControl.lua" part="program" sha1="7b28ac067ebc58e3aa624d6cd8589a54a5153080" />
 	<File name="Classes/GemTooltip.lua" part="program" sha1="248cccc6410f8a14cd67a0094951144380c42ba0" />
-	<File name="Classes/ImportTab.lua" part="program" sha1="cb0eee23897987d991d917750d8fc4aa940e09b0" />
-	<File name="Classes/Item.lua" part="program" sha1="973042271434951dd2778bb80945957deb304cc0" />
-	<File name="Classes/ItemDBControl.lua" part="program" sha1="27844c13759fcd996dfe0befde9c67558bea99c6" />
-	<File name="Classes/ItemListControl.lua" part="program" sha1="fcfe3bc7e04fcfd3685ee02046128d06f5d3caa1" />
+	<File name="Classes/ImportTab.lua" part="program" sha1="75a23fc74e990930ad6de6df3a6a0038efc0cb0b" />
+	<File name="Classes/Item.lua" part="program" sha1="a4252b64a1804936a122fd5b981989eb9bfe74b0" />
+	<File name="Classes/ItemDBControl.lua" part="program" sha1="8a4c7f853c8d49244b8849c26e3c12a9180cd89c" />
+	<File name="Classes/ItemListControl.lua" part="program" sha1="55cbc5bc559397b3515f407c9b60fe7161ee97da" />
 	<File name="Classes/ItemSetListControl.lua" part="program" sha1="babafa3312d77609a652a8e1f4b589354abd98b6" />
 	<File name="Classes/ItemSetService.lua" part="program" sha1="321e5891e249fc5e8456ce6882bf83b03f96c383" />
-	<File name="Classes/ItemSlotControl.lua" part="program" sha1="833f538cd28ea658d742cd4faab11698b324338e" />
-	<File name="Classes/ItemsTab.lua" part="program" sha1="2710a3cc4ab2d2ea51907989c165a35cda53dbf6" />
+	<File name="Classes/ItemSlotControl.lua" part="program" sha1="ac38658d941a594ccb934b7a59e4ed9c45270562" />
+	<File name="Classes/ItemsTab.lua" part="program" sha1="f7adb071714c0e0e0e4d71ac4cdb5b7cd57855ac" />
 	<File name="Classes/LabelControl.lua" part="program" sha1="bfc6b5b9e7b0f39102301a0512e010f6150203f2" />
 	<File name="Classes/ListControl.lua" part="program" sha1="430035e1669d710898d6ce625e08db50e2dc2bff" />
 	<File name="Classes/MinionListControl.lua" part="program" sha1="c13eea6287991813bbf013693ee3ac70ff05cbb7" />
@@ -151,10 +151,10 @@
 	<File name="Classes/NotesTab.lua" part="program" sha1="548de76c10ccc4265a84307b3217bd28c6e62f6d" />
 	<File name="Classes/PartyTab.lua" part="program" sha1="61c5e946a712295f4b62d88089c2e5d6968920b5" />
 	<File name="Classes/PassiveMasteryControl.lua" part="program" sha1="8e8a7bc2363ad0eff28987508766109300246565" />
-	<File name="Classes/PassiveSpec.lua" part="program" sha1="e2545f2852e141e58218b0dbc81838eab80430d6" />
+	<File name="Classes/PassiveSpec.lua" part="program" sha1="a34537f5cbb8e6584b4d18373f8ff23546fe21c3" />
 	<File name="Classes/PassiveSpecListControl.lua" part="program" sha1="968c0eb2151a61fd7554411a84cf567da59236e9" />
-	<File name="Classes/PassiveTree.lua" part="program" sha1="14d60927d92b814e552e1e50b70c83af2b2d0b13" />
-	<File name="Classes/PassiveTreeView.lua" part="program" sha1="cd62e9e64a3968794d02ca65b703108cfd27a403" />
+	<File name="Classes/PassiveTree.lua" part="program" sha1="529b278fc8811f6f349da30e052719c2cf732539" />
+	<File name="Classes/PassiveTreeView.lua" part="program" sha1="e946c5b943ed3cf96ea7de06c2c98d9248de3ac5" />
 	<File name="Classes/PathControl.lua" part="program" sha1="5d21bbfdb4fbb7d1e2c6bf7a8acce30134c5c1e9" />
 	<File name="Classes/PoBArchivesProvider.lua" part="program" sha1="6770d78b6cdb0c46d328211b1ec1d3b767c5b6d7" />
 	<File name="Classes/PoEAPI.lua" part="program" sha1="d2c63d289d83300b67767ce34688616b2cf30821" />
@@ -167,10 +167,10 @@
 	<File name="Classes/SectionControl.lua" part="program" sha1="d48684731365872c65481c7dc0e972a05a58c383" />
 	<File name="Classes/SharedItemListControl.lua" part="program" sha1="a3bc4e160f46da1b1002bcb8f1e30e8a09c5407b" />
 	<File name="Classes/SharedItemSetListControl.lua" part="program" sha1="0731d8542bfee0e225a1dcc9503506dae60ffe7d" />
-	<File name="Classes/SkillListControl.lua" part="program" sha1="ae14b233fc803607b8bf36bccd802d924ea2ae69" />
+	<File name="Classes/SkillListControl.lua" part="program" sha1="12ef4ffc7ca90514720589a3191d1865983bc20f" />
 	<File name="Classes/SkillSetListControl.lua" part="program" sha1="d7dccc4198e29aa0702028c0a702c71c98057bb3" />
 	<File name="Classes/SkillsSetService.lua" part="program" sha1="37b97fcafb16a9da0f9ceb7406fce35e752a0bfe" />
-	<File name="Classes/SkillsTab.lua" part="program" sha1="3d7d7aad83b5b1da8d28356e957d7d7a130de007" />
+	<File name="Classes/SkillsTab.lua" part="program" sha1="7a82a70551470a017fcf25b9ed021382b44f6dc8" />
 	<File name="Classes/SliderControl.lua" part="program" sha1="f0da4053b101d3a716e29940352f9d95071262c2" />
 	<File name="Classes/TextListControl.lua" part="program" sha1="2d188c36320104e5d50665d342c502506fc6b320" />
 	<File name="Classes/TimelessJewelListControl.lua" part="program" sha1="1e3315d93e809ac32c1b3264cb465e7f841cc175" />
@@ -178,42 +178,42 @@
 	<File name="Classes/Tooltip.lua" part="program" sha1="dab40eb44398e20bcdd7f7b187e9647eeffce00c" />
 	<File name="Classes/TooltipHost.lua" part="program" sha1="0f5706e242368618e2c4d17de63e41653a1d0d5f" />
 	<File name="Classes/TradeHelpers.lua" part="program" sha1="38c9d29ed50293120474525719bb8ca2b001893c" />
-	<File name="Classes/TradeQuery.lua" part="program" sha1="7b4e5394653c01dfa2ab810d3871953f39bbc24e" />
+	<File name="Classes/TradeQuery.lua" part="program" sha1="4298f03d5c1dc8aac2e10358d1da97124ecfc0e3" />
 	<File name="Classes/TradeQueryGenerator.lua" part="program" sha1="7772afe6f6d5f51ae932f91b050c5fc625ffe315" />
 	<File name="Classes/TradeQueryRateLimiter.lua" part="program" sha1="6fd082323d2c52cf6aaa45aa2f38ffd98b8ff4b1" />
 	<File name="Classes/TradeQueryRequests.lua" part="program" sha1="f038df4098371d4b10ee743c9fec3f195a0642a2" />
 	<File name="Classes/TradeStatWeightMultiplierListControl.lua" part="program" sha1="b83a9eb1dad0e363acb3ce0cd28bb5e43fe08ced" />
-	<File name="Classes/TreeTab.lua" part="program" sha1="8106309ea06a4594b52d259e3ce1330701cb6ee0" />
+	<File name="Classes/TreeTab.lua" part="program" sha1="c0f614986b36a9e35baa621c3ad9e3728952d7c4" />
 	<File name="Classes/UndoHandler.lua" part="program" sha1="c7ac89ba36ba15b91e0924217c43271d34a96ac7" />
 	<File name="Data/Assets.lua" part="program" sha1="d9181fdc68c8d140dd8297404cd721015be39201" />
-	<File name="Data/Bases/amulet.lua" part="program" sha1="b9d76c46b8ba38857d6fc2bbd4b5e71eab7f5919" />
-	<File name="Data/Bases/axe.lua" part="program" sha1="d8003245e3cb1303c92f1b3ceda57894efad3f45" />
-	<File name="Data/Bases/belt.lua" part="program" sha1="eb37559c01776ec6a2fee7f42a3567b5c018f7a5" />
-	<File name="Data/Bases/body.lua" part="program" sha1="8a14df30ceaa86bb92112fc038a1f17811ca7f5a" />
-	<File name="Data/Bases/boots.lua" part="program" sha1="5bc6ad67d7220953a9aefdcb8d5bf1d8192710e7" />
-	<File name="Data/Bases/bow.lua" part="program" sha1="53efabdef10e0124c56a2121576bea0dd0e5f36d" />
-	<File name="Data/Bases/claw.lua" part="program" sha1="e87c97278227b3757b08b5b06dfa8c8c4d9cc92f" />
-	<File name="Data/Bases/crossbow.lua" part="program" sha1="16626969b11bb983eab57cc7d6779a1e27b3176e" />
-	<File name="Data/Bases/dagger.lua" part="program" sha1="be653388e1dda4d2b62ce1a0a12257752150e5e5" />
-	<File name="Data/Bases/fishing.lua" part="program" sha1="ca79a26a92729d03e183bb418b2db48ff8cef494" />
-	<File name="Data/Bases/flail.lua" part="program" sha1="f5e3ce94ad6c2fd7ee0c3286bc0d8f1972097a1f" />
-	<File name="Data/Bases/flask.lua" part="program" sha1="b3b594c04eba7893dc982bd2567d6df0326d0879" />
-	<File name="Data/Bases/focus.lua" part="program" sha1="dcd1422942782e53c145874e8ccef4f5b146de68" />
-	<File name="Data/Bases/gloves.lua" part="program" sha1="3232415c42d2d8cce133ba679c0a7f1de3baf006" />
-	<File name="Data/Bases/helmet.lua" part="program" sha1="fae2b61d82b5c681a4e8657a09a7d3a3a7d05755" />
-	<File name="Data/Bases/incursionlimb.lua" part="program" sha1="fe7c3064dabd2874c72615d82e216f85ddb7b216" />
-	<File name="Data/Bases/jewel.lua" part="program" sha1="ff0a6d2d424cf1dba105d0cd94c4eb92a67f37c7" />
-	<File name="Data/Bases/mace.lua" part="program" sha1="e3347927188ba3ad5242f6616bbc966b03e98c2d" />
-	<File name="Data/Bases/quiver.lua" part="program" sha1="f3efb6068da3feba06387cae8207b899ce8dd9d2" />
-	<File name="Data/Bases/ring.lua" part="program" sha1="cda2c46619515cba9eeaa06a54157774d15a537f" />
-	<File name="Data/Bases/sceptre.lua" part="program" sha1="086347766307ab1bf3f234ee8ef97d6d4d867750" />
-	<File name="Data/Bases/shield.lua" part="program" sha1="f17e47f2b674ed0821b6d440b6a6232dd437e0f3" />
-	<File name="Data/Bases/spear.lua" part="program" sha1="133cc1efb84c1d8f99e757a7fdef4e28686bf9ee" />
-	<File name="Data/Bases/staff.lua" part="program" sha1="91dcbfd5839e9e1476faafde218608a02e80178a" />
-	<File name="Data/Bases/sword.lua" part="program" sha1="d62c7e7e3f4a54187e95733178c9e6e2ee447526" />
-	<File name="Data/Bases/talisman.lua" part="program" sha1="93112fede6533fd79144472ae9faf6ef1639efe2" />
-	<File name="Data/Bases/traptool.lua" part="program" sha1="cc8d3f1fa097c0b75e0d7661e2142de5a43abf9c" />
-	<File name="Data/Bases/wand.lua" part="program" sha1="9c192eb080e380458b8fe3586e98787fcc0f92eb" />
+	<File name="Data/Bases/amulet.lua" part="program" sha1="adc0a5cf12acf03206c328b89d881914409eca6d" />
+	<File name="Data/Bases/axe.lua" part="program" sha1="aa84f127c50de9a84024b598f9222bcbbaf0aa91" />
+	<File name="Data/Bases/belt.lua" part="program" sha1="0201f9b650cfcc1ecc0d59715726bb27a465fb1d" />
+	<File name="Data/Bases/body.lua" part="program" sha1="b12fc2f7b01b28c5101ac8dce46380763e348ddf" />
+	<File name="Data/Bases/boots.lua" part="program" sha1="0710eadbbb81dbfa904486da2bf1f9a0b36c8c19" />
+	<File name="Data/Bases/bow.lua" part="program" sha1="1dc219e4b931956f5552b3cd6778b117e40bf3d8" />
+	<File name="Data/Bases/claw.lua" part="program" sha1="cb41f65fa81c60063c46410835bc112904d8300c" />
+	<File name="Data/Bases/crossbow.lua" part="program" sha1="fe79c954c221927015af31c88f2519667c174585" />
+	<File name="Data/Bases/dagger.lua" part="program" sha1="fb383c090ea266895dd81f75d41b613810a5dd36" />
+	<File name="Data/Bases/fishing.lua" part="program" sha1="a1dc059ed7199a8b799c24bdae4cd99b4de08e33" />
+	<File name="Data/Bases/flail.lua" part="program" sha1="a5ea16998f6f5073064b4a0ac4a44ea570a79e0a" />
+	<File name="Data/Bases/flask.lua" part="program" sha1="8b761be6adf81a34bcf61fafe4024b1ebd74b3ea" />
+	<File name="Data/Bases/focus.lua" part="program" sha1="5d9bd7d6494e925f7945249d2235480de363540c" />
+	<File name="Data/Bases/gloves.lua" part="program" sha1="e70512e970d647848b9740242cb05af0e7d7ada4" />
+	<File name="Data/Bases/helmet.lua" part="program" sha1="96c225e7faf178a93b3760883930dd3a453f58d7" />
+	<File name="Data/Bases/incursionlimb.lua" part="program" sha1="36b2fd65ec2614813d9ba78dc4b8fbe182af3e02" />
+	<File name="Data/Bases/jewel.lua" part="program" sha1="d6b8fe0420746f02b01b757cc50f6d9071576019" />
+	<File name="Data/Bases/mace.lua" part="program" sha1="0a64a992eb73896f65154128e6c796f91e057690" />
+	<File name="Data/Bases/quiver.lua" part="program" sha1="0a32367cb8b3b5d71957a8ccf03457bd66009f84" />
+	<File name="Data/Bases/ring.lua" part="program" sha1="6ae23fb9f2c82b2879c7efd5a65f4477c0bd78ff" />
+	<File name="Data/Bases/sceptre.lua" part="program" sha1="4d75f699a4f3ee7f987a5cb868223ab712caecd8" />
+	<File name="Data/Bases/shield.lua" part="program" sha1="b653f2ef4bc4599c6795ded2553a25b34a20efaa" />
+	<File name="Data/Bases/spear.lua" part="program" sha1="030f722a7b23b2a99b2d82d5bd18682d85e7afea" />
+	<File name="Data/Bases/staff.lua" part="program" sha1="3fe666b079ceda5f39b4551d74a4a3b9eb82b574" />
+	<File name="Data/Bases/sword.lua" part="program" sha1="6ab9a34254c4bf8157fe0d5d1c030b9726342b61" />
+	<File name="Data/Bases/talisman.lua" part="program" sha1="237989d91e5aac61551f24df72301bd1a7e1b363" />
+	<File name="Data/Bases/traptool.lua" part="program" sha1="b43dd4337b3097a0eb67f2a9532588630b33a232" />
+	<File name="Data/Bases/wand.lua" part="program" sha1="992f2775e2d75e586d376a1f52167cbae2f245f7" />
 	<File name="Data/Bosses.lua" part="program" sha1="bb02db1c34732d973989266f9d1f11f0f0891383" />
 	<File name="Data/BossSkills.lua" part="program" sha1="22eb4a66bb0d25c043a592854ed8bdd3b3eaa7fe" />
 	<File name="Data/CharacterMeleeSkills.lua" part="program" sha1="6ce7390c9ba588ac76d88c71028395a6e78ef4b9" />
@@ -222,13 +222,13 @@
 	<File name="Data/CurrencyNames.lua" part="program" sha1="00bf53b852c32405a7a481a85fadbd1818138a34" />
 	<File name="Data/Essence.lua" part="program" sha1="a53e772d1e5e6ab0ada7ac5d49ea4eb7cd89436d" />
 	<File name="Data/FlavourText.lua" part="program" sha1="013e4bedfe0753651977538da435ceb6e8be7b2b" />
-	<File name="Data/Gems.lua" part="program" sha1="dd904bd097f1e5a9777126f486cb21169ad24be8" />
-	<File name="Data/Global.lua" part="program" sha1="e532b4de3a61c3475493b6f2ad6906a09fec011f" />
-	<File name="Data/InventorySlots.lua" part="program" sha1="4b8afc1a869eb12d722bad8566dfc6be6a845def" />
+	<File name="Data/Gems.lua" part="program" sha1="57b3a48347a2cca2684c4649a4f4be80baf5aa3b" />
+	<File name="Data/Global.lua" part="program" sha1="27fb2bccc144521ba8621e1d7fc74b00bac908d8" />
+	<File name="Data/InventorySlots.lua" part="program" sha1="7b837723c9d257fffbc648e2e7f12b89282f74dc" />
 	<File name="Data/LiquidEmotions.lua" part="program" sha1="dbed16fd26df054cb41e54785ca4f6584d6e0494" />
-	<File name="Data/Minions.lua" part="program" sha1="ccbcd9188fd1cd4ce8cd056bfbbcd4ae43df6aa5" />
-	<File name="Data/Misc.lua" part="program" sha1="5603f3a4a0ae96227cbe37443a09729bb5a231c2" />
-	<File name="Data/ModCache.lua" part="program" sha1="a8f90a91d89b27889397e796b62fcbb1e3b1df11" />
+	<File name="Data/Minions.lua" part="program" sha1="2bdefebf598c3f2a062c9f33ed01e881f3439266" />
+	<File name="Data/Misc.lua" part="program" sha1="ff8eeaaa541b6d6ced6cc9708a89a0e431743dfa" />
+	<File name="Data/ModCache.lua" part="program" sha1="7932296470915023ee6c8b3d11f2364b30e5151a" />
 	<File name="Data/ModCharm.lua" part="program" sha1="a1de69f2b9dfaf12a4fac042b69ca271f095d9bc" />
 	<File name="Data/ModCorrupted.lua" part="program" sha1="a314d8dda148986c2799df41acdb53d910256148" />
 	<File name="Data/ModFlask.lua" part="program" sha1="3f3637e8ce683814e18f61a7f60ce34a5676f8f0" />
@@ -245,22 +245,22 @@
 	<File name="Data/QuestRewards.lua" part="program" sha1="cbf17400da177d6a7d2c0cc63a796a256b4e0308" />
 	<File name="Data/Rares.lua" part="program" sha1="0828ab87b6eb19b9a3375818b84fe06927dff27b" />
 	<File name="Data/Skills/act_dex.lua" part="program" sha1="51994dafaaa0571122f1f5c423cea0e3bff74f26" />
-	<File name="Data/Skills/act_int.lua" part="program" sha1="37ef2e2012522c12622fe561ce797175b5776632" />
-	<File name="Data/Skills/act_str.lua" part="program" sha1="a044010eed0099ee10f79307dfb3baf8de3123bb" />
+	<File name="Data/Skills/act_int.lua" part="program" sha1="75f94ed1f6e1dbe76ed3e84c65f3f5a8ceeac6e6" />
+	<File name="Data/Skills/act_str.lua" part="program" sha1="ce91023d4396a6a55771cfcddb0106673c723b9f" />
 	<File name="Data/Skills/gem-backgrounds_700_372_BC7.dds.zst" part="program" sha1="476fa88b7e02b8e5b8ed7c91bb5e1e368988e310" />
 	<File name="Data/Skills/gem-backgrounds_708_380_BC7.dds.zst" part="program" sha1="67643e11311e282fc429e48284806ab5217e38d1" />
 	<File name="Data/Skills/gem-icons_64_64_BC1.dds.zst" part="program" sha1="0029b1988db2280ae3b9415ee115796eb8a8c372" />
 	<File name="Data/Skills/gem-icons_108_108_RGBA.dds.zst" part="program" sha1="4a95af64272354710b65eaf90916c837152ceb04" />
 	<File name="Data/Skills/gem-icons_200_200_BC1.dds.zst" part="program" sha1="010d9c569b6fb6fdf408c5a6e0a6093a99a420b4" />
 	<File name="Data/Skills/gem-icons_332_332_BC1.dds.zst" part="program" sha1="6b7927f363e066b20110c546ccf86cfb2590aae2" />
-	<File name="Data/Skills/minion.lua" part="program" sha1="466c4c29965fd29d63929f3877ae7258153c8a4c" />
-	<File name="Data/Skills/other.lua" part="program" sha1="c4047fb628431e200773b03343b5c9188005d8f0" />
+	<File name="Data/Skills/minion.lua" part="program" sha1="850b49888186f188f76a19dad01be6dffad9f8c4" />
+	<File name="Data/Skills/other.lua" part="program" sha1="805e9d1832d08c36c1b4e52b311fcce8a6e9675d" />
 	<File name="Data/Skills/SkillAssets.lua" part="program" sha1="3856911732e6f5603ba63ac18fbc496414940c86" />
 	<File name="Data/Skills/spectre.lua" part="program" sha1="ed8ff514a2e4d15c53ec11915f0f6b7d1b437f41" />
-	<File name="Data/Skills/sup_dex.lua" part="program" sha1="c0d7523cc1482d711f74d1cb20221339a50f8d34" />
-	<File name="Data/Skills/sup_int.lua" part="program" sha1="e6d72d6fa3f6cda4648ff9b6d126016fa2a71b5c" />
+	<File name="Data/Skills/sup_dex.lua" part="program" sha1="2c4585ee089654fd5db6bac03c486e48d404b47b" />
+	<File name="Data/Skills/sup_int.lua" part="program" sha1="2e53e2c37348c9e7fdef0e449636fd97c81a0608" />
 	<File name="Data/Skills/sup_str.lua" part="program" sha1="76ff686723bc17936b92558654476dfc699937fe" />
-	<File name="Data/SkillStatMap.lua" part="program" sha1="3ffb52d5f373624ab190ee9b41205ee55f15fb58" />
+	<File name="Data/SkillStatMap.lua" part="program" sha1="e020f84d1488362ff35d35492ef242f0f46c9ad6" />
 	<File name="Data/Spectres.lua" part="program" sha1="59e206bbbc5bf550cb5c2c4cb5ec882c7a98e8db" />
 	<File name="Data/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="32e4b3988f7bfe3262e1bfaeafe5e9cb70c6e887" />
 	<File name="Data/StatDescriptions/advanced_mod_stat_descriptions.lua" part="program" sha1="47f6c418347443ff339ca09e8a1b2fc1eb20e30e" />
@@ -1046,7 +1046,7 @@
 	<File name="Data/Uniques/gloves.lua" part="program" sha1="accb8a289aecd17d69099845166849877348a201" />
 	<File name="Data/Uniques/helmet.lua" part="program" sha1="930fd2ed8611c608c717bb956524026f504c9f52" />
 	<File name="Data/Uniques/incursionlimb.lua" part="program" sha1="462349cfbe0f75729a09070a8ff7d729b3eae437" />
-	<File name="Data/Uniques/jewel.lua" part="program" sha1="6166cc7aaa5d8c8c9bbdd8d0cba59e92bb572bc6" />
+	<File name="Data/Uniques/jewel.lua" part="program" sha1="ae588e6e660e4ff5d54e91a06febb52f3ac2b6cf" />
 	<File name="Data/Uniques/mace.lua" part="program" sha1="585458e2df595b3a734cc3168b176f27ea21e607" />
 	<File name="Data/Uniques/quiver.lua" part="program" sha1="2cac3e7e4837987441dac8bed95483d54aaa2f80" />
 	<File name="Data/Uniques/ring.lua" part="program" sha1="63eb163a178871dc8c3aa54407a08fed499f3bc0" />
@@ -1065,37 +1065,36 @@
 	<File name="Data/Uniques/wand.lua" part="program" sha1="4c0a7b1e29ff8f704f238d59624f880d8f5591e7" />
 	<File name="Data/VerisiumCrafts.lua" part="program" sha1="f6e3ca02038fed78b00a383888f99c10f0fdd7a1" />
 	<File name="Data/WorldAreas.lua" part="program" sha1="1910820d50ec3e630f20845206fca2a8fc10da0a" />
-	<File name="GameVersions.lua" part="program" sha1="50de0725c3137a0618111276ac3d9d1bb9d47964" />
+	<File name="GameVersions.lua" part="program" sha1="6f118426c5bd99f76b79ea8a7ac46d4a5f786fcc" />
 	<File name="Launch.lua" part="program" sha1="4699d67b5a84ebd9d6526afb35d046a68b69de66" />
 	<File name="LaunchServer.lua" part="program" sha1="bd098fdbdef8765435c35c3aceff2fcf12bd6051" />
-	<File name="Modules/Build.lua" part="program" sha1="4f3a5055f80efe69444309cad52260c3e8943cd5" />
-	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="2699e39ba0f14bcc438370fcca38593924d27c77" />
+	<File name="Modules/Build.lua" part="program" sha1="60dad1f58564027ea648f77415116fa327f6ef47" />
+	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="7c886e75f276b5b3270d05879cf907e758cf0c6b" />
 	<File name="Modules/BuildExportPoE2.lua" part="program" sha1="8c159ce5bc35b45910ad156995519c6f54e57ec2" />
 	<File name="Modules/BuildList.lua" part="program" sha1="e6f368d53248431724420bd86d7b9eede4773c79" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="cd13794813cbcda8f4d16c6826307a115dab39ab" />
-	<File name="Modules/BuildSiteTools.lua" part="program" sha1="0b1dd6ba6f087d2a91a90cd7e4361b54079d0d45" />
-	<File name="Modules/CalcActiveSkill.lua" part="program" sha1="c6f56b55c00c4e5d56a90bc322d3b6e5a7b42843" />
-	<File name="Modules/CalcBase.lua" part="program" sha1="787daff54580a6e6f59f1d111e67ebb65b5e7bc4" />
-	<File name="Modules/CalcBreakdown.lua" part="program" sha1="86ba44f52da5c878222740fd1ca69cdbc2922ff6" />
-	<File name="Modules/CalcDefence.lua" part="program" sha1="832598c942d4bb1c75a875cb033dfd3039a7f828" />
+	<File name="Modules/BuildSiteTools.lua" part="program" sha1="a63462275c168bfb17c1a937a08ab5c26fd15f05" />
+	<File name="Modules/CalcActiveSkill.lua" part="program" sha1="e549202e5dd33b44fc3f0ea7ad34d1926847f4d4" />
+	<File name="Modules/CalcBase.lua" part="program" sha1="489a0b1837df4132e77edb74a661f79811a7e662" />
+	<File name="Modules/CalcBreakdown.lua" part="program" sha1="52098402d23d6b180796a7c30bac01e244e470ea" />
+	<File name="Modules/CalcDefence.lua" part="program" sha1="6240076238746e22f0e8454f3c13de488b268361" />
 	<File name="Modules/CalcFormat.lua" part="program" sha1="eacfddab6dc96067db1822b48d906d20d25708dc" />
-	<File name="Modules/CalcMirages.lua" part="program" sha1="082bd756288bdcde8ca9d8a1a76aa7735e72118b" />
-	<File name="Modules/CalcOffence.lua" part="program" sha1="eebddf72065f2024fea0ad00bcb1417e8fb19ead" />
-	<File name="Modules/CalcPerform.lua" part="program" sha1="9e5a3aaf3f1caaf555a2c0788aba0c838244ee15" />
-	<File name="Modules/Calcs.lua" part="program" sha1="67eaa8a9bfe9398d9f22d4c56d65c936dc04cf7a" />
-	<File name="Modules/CalcSections.lua" part="program" sha1="9bbe378c3fc00083c72df36f3a5ac13574b19860" />
-	<File name="Modules/CalcSetup.lua" part="program" sha1="d6642d76d5f1c2fd6d0e5466e56264dc793f308e" />
+	<File name="Modules/CalcOffence.lua" part="program" sha1="f6dccad244bb1bfa640bf97314b063929a886dc0" />
+	<File name="Modules/CalcPerform.lua" part="program" sha1="075141c045285d33f87786b9210146ffc39ecb2d" />
+	<File name="Modules/Calcs.lua" part="program" sha1="fcb809453300c072033790eb8959d12077844669" />
+	<File name="Modules/CalcSections.lua" part="program" sha1="a46eed2fb919115c700fe805a1c76b4a8e3b7068" />
+	<File name="Modules/CalcSetup.lua" part="program" sha1="3ac96a03f2a9e59e3c1c36d6c5dab189df2694df" />
 	<File name="Modules/CalcTools.lua" part="program" sha1="1a2452220c960e2bf3dc3182ea8c778829366eb3" />
-	<File name="Modules/CalcTriggers.lua" part="program" sha1="0ddb2a597f40c037a7281b5dd6cc72d5cc452414" />
-	<File name="Modules/Common.lua" part="program" sha1="d6950ed61a480f60c7a133eca522b01084217c79" />
+	<File name="Modules/CalcTriggers.lua" part="program" sha1="97988612b1c9541ac676b7e3d6a3c9c0d8b8217d" />
+	<File name="Modules/Common.lua" part="program" sha1="b89520ed5b278d1eecf41b13217c49f319178741" />
 	<File name="Modules/ConfigModBrowser.lua" part="program" sha1="852773a215fb080e55914630ae1a6716e45383df" />
-	<File name="Modules/ConfigOptions.lua" part="program" sha1="7d428861899faba0d5c06f080b17e8d4f258a8cc" />
-	<File name="Modules/Data.lua" part="program" sha1="a528c63a45d44e86206a283a34c645296a863552" />
+	<File name="Modules/ConfigOptions.lua" part="program" sha1="89940f0426688f739a797abbe8672472fef6324c" />
+	<File name="Modules/Data.lua" part="program" sha1="ee30ee24e1fcc3a6a697e02191ab58f488e64ad6" />
 	<File name="Modules/DataLegionLookUpTableHelper.lua" part="program" sha1="170699925a438275137ba621206800e29f453eb3" />
 	<File name="Modules/ItemSlotHelper.lua" part="program" sha1="72d614f0cdaf15826d86d1096e8121f182142074" />
-	<File name="Modules/ItemTools.lua" part="program" sha1="eb496ec4a02c690be567688b66950a7225884d39" />
-	<File name="Modules/Main.lua" part="program" sha1="cf33d210f7989fad1b95ad033d081db4f6cb4d28" />
-	<File name="Modules/ModParser.lua" part="program" sha1="c5f95460d550e5fca8b83151df12506bd89f5dae" />
+	<File name="Modules/ItemTools.lua" part="program" sha1="63b5348441a449aff71f209189cfa8ba0ec5b820" />
+	<File name="Modules/Main.lua" part="program" sha1="9058fc0dae8accccb44a25efcd9a3e3b9d66edb2" />
+	<File name="Modules/ModParser.lua" part="program" sha1="5bc3992f451ac3d2310da8cd518eb579986a1f0d" />
 	<File name="Modules/ModTools.lua" part="program" sha1="792ec7e1870495f9c13e157a974fa750a20569b0" />
 	<File name="Modules/StatDescriber.lua" part="program" sha1="c68300bef8be5114e57edf7c3933c4f37b2d1319" />
 	<File name="Modules/Utils.lua" part="program" sha1="faa38c133d65764ca355bf9783b93898dda94c38" />
@@ -1580,8 +1579,8 @@
 	<File name="TreeData/0_4/skills_128_128_BC1.dds.zst" part="tree" sha1="fcdd887f67c126f165a9177782d7d06e94782246" />
 	<File name="TreeData/0_4/skills_172_172_BC1.dds.zst" part="tree" sha1="5251feaaaae895998f21b69e16c4772037485763" />
 	<File name="TreeData/0_4/skills_176_176_BC1.dds.zst" part="tree" sha1="e95984aec764b7c4b1e35b78e92da9d195be6dc0" />
-	<File name="TreeData/0_4/tree.json" part="tree" sha1="189ef009756857cadbe54872a76947605948d3c4" />
-	<File name="TreeData/0_4/tree.lua" part="tree" sha1="548a5ac1f2f7b42c63f9571beee9611fc15e3bd5" />
+	<File name="TreeData/0_4/tree.json" part="tree" sha1="165553a55de807008ec9c71436404e00903d9049" />
+	<File name="TreeData/0_4/tree.lua" part="tree" sha1="36efdc7cdd00cdd987ce1f75c4aae93d5edf1394" />
 	<File name="TreeData/0_5/ascendancy-background_1500_1500_BC7.dds.zst" part="tree" sha1="00caa34b4116cc50d714c35dd7f80d48229a6d8d" />
 	<File name="TreeData/0_5/ascendancy-background_4008_4008_BC7.dds.zst" part="tree" sha1="1a6b74bcfa7b2bb52060d3e11a16ab070f3b37c9" />
 	<File name="TreeData/0_5/Character_orbit_intermediate0.png" part="tree" sha1="f812439032c06d134dc566fe0adba194b1a774af" />
@@ -1701,8 +1700,114 @@
 	<File name="TreeData/0_5/skills_128_128_BC1.dds.zst" part="tree" sha1="824c2c7ef2ce0f0988ea7de777868538ccfc7d41" />
 	<File name="TreeData/0_5/skills_172_172_BC1.dds.zst" part="tree" sha1="a81d70fbfb95c39f11aa6cf67def47b51589491d" />
 	<File name="TreeData/0_5/skills_176_176_BC1.dds.zst" part="tree" sha1="e95984aec764b7c4b1e35b78e92da9d195be6dc0" />
-	<File name="TreeData/0_5/tree.json" part="tree" sha1="c91cf298a3de71f8325e661ce73d21fd80b47ba3" />
-	<File name="TreeData/0_5/tree.lua" part="tree" sha1="4fa2a0827b143a89b929fca30976c2ef41e8a136" />
+	<File name="TreeData/0_5/tree.json" part="tree" sha1="a644038417cbe9464a1200a709d900a77b0713da" />
+	<File name="TreeData/0_5/tree.lua" part="tree" sha1="338500a8fcb7477bd8ffab05aca25954f1d80c9f" />
+	<File name="TreeData/1_0/background-druid.webp" part="tree" sha1="22ba2d3d0ab91599d24648b2d14d90026a475acb" />
+	<File name="TreeData/1_0/background-duelist.webp" part="tree" sha1="526ca9718f44c6a8e2b5bb4e7c8136febd8cea89" />
+	<File name="TreeData/1_0/background-huntress.webp" part="tree" sha1="473c9a04c01b78cc86be94ef5edfbbfb6e510c78" />
+	<File name="TreeData/1_0/background-mercenary.webp" part="tree" sha1="81fb6c545c3b4d40ea4bdba4763b07ff0638b2f1" />
+	<File name="TreeData/1_0/background-monk.webp" part="tree" sha1="95f48ccd8c70ee37433f2502f8d22c261d2b911b" />
+	<File name="TreeData/1_0/background-ranger.webp" part="tree" sha1="e3bacad1285debfb381c9b32a093380fb7021d99" />
+	<File name="TreeData/1_0/background-shadow.webp" part="tree" sha1="d9de06d712d22c18da76c1ad3e5dc25c29ea4371" />
+	<File name="TreeData/1_0/background-sorceress.webp" part="tree" sha1="33f99f396b86341357971af5c32cbb67f1d7a87d" />
+	<File name="TreeData/1_0/background-warrior.webp" part="tree" sha1="f13dadc69ab8a65762f320bd50a458b5a4b91683" />
+	<File name="TreeData/1_0/background-witch.webp" part="tree" sha1="42c5686bb3432835b7754d6eeb2b2c24918d59cc" />
+	<File name="TreeData/1_0/background.webp" part="tree" sha1="ae146acd9d076252de4145f02f1a655b9e21c874" />
+	<File name="TreeData/1_0/Character_orbit_intermediate0.png" part="tree" sha1="f812439032c06d134dc566fe0adba194b1a774af" />
+	<File name="TreeData/1_0/Character_orbit_intermediate1.png" part="tree" sha1="124aace2550a71ebcc7f0940fe9ff6b03e708d9b" />
+	<File name="TreeData/1_0/Character_orbit_intermediate2.png" part="tree" sha1="4cf4cc1ff75495a5a6b765e97b5af29da8092d2a" />
+	<File name="TreeData/1_0/Character_orbit_intermediate3.png" part="tree" sha1="4090a549ad3731b3404511579a3de9268fcac1bb" />
+	<File name="TreeData/1_0/Character_orbit_intermediate4.png" part="tree" sha1="987f45b010f4814e631477363b30eee5978576bc" />
+	<File name="TreeData/1_0/Character_orbit_intermediate5.png" part="tree" sha1="efbdc2541780e1719fe79dcdae30cd56825c6084" />
+	<File name="TreeData/1_0/Character_orbit_intermediate6.png" part="tree" sha1="71e443af781c9ae0a83f4a35da55edc2f6101e16" />
+	<File name="TreeData/1_0/Character_orbit_intermediate7.png" part="tree" sha1="75bc9d9a2cd31830fd36f2978b9036fd0af91047" />
+	<File name="TreeData/1_0/Character_orbit_intermediate8.png" part="tree" sha1="8e87e9421105ee0f1221381986a662056b1e4281" />
+	<File name="TreeData/1_0/Character_orbit_intermediate9.png" part="tree" sha1="cde7444d003f9b6ca5fb0da9bacb17391a02f4a4" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive0.png" part="tree" sha1="339e054e84b282ca825188191a61fad9e5c31949" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive1.png" part="tree" sha1="d346f32dda7db0d2473628abbfe663cdc35fadb5" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive2.png" part="tree" sha1="86bb910c34382172010b935161c57d02fa9edff8" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive3.png" part="tree" sha1="05148b5c6d0359b2fcbf04ee2a8ddddfb0aaa5ed" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive4.png" part="tree" sha1="6ab87305784414b7d9e35ddc6c6bc1ca9c062df5" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive5.png" part="tree" sha1="239e20bc042b057a746fced242e23da1d60806e2" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive6.png" part="tree" sha1="c7754c6c2341d3042e4cbeb5f68ac2b06aeb437e" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive7.png" part="tree" sha1="04ed9eb4cfa2ab97f65850631f4ef48727735d80" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive8.png" part="tree" sha1="2999b9e51f5cdd2f86627e072a6788555ebe1bee" />
+	<File name="TreeData/1_0/Character_orbit_intermediateactive9.png" part="tree" sha1="dc456e32dc9fe6b11e498ba02a6dfa83dbf3a957" />
+	<File name="TreeData/1_0/Character_orbit_normal0.png" part="tree" sha1="b5ea5a264d2f856870adf7bf6cbe2fc46bf791ff" />
+	<File name="TreeData/1_0/Character_orbit_normal1.png" part="tree" sha1="7b5d903b70c3fdb277e80163f2aa27e81a951453" />
+	<File name="TreeData/1_0/Character_orbit_normal2.png" part="tree" sha1="424bc5fcea43f741a843cd57f775ec9521d2935f" />
+	<File name="TreeData/1_0/Character_orbit_normal3.png" part="tree" sha1="9e9b0c37e8fb3c786cf24887a2be3d826512f3a8" />
+	<File name="TreeData/1_0/Character_orbit_normal4.png" part="tree" sha1="5c6752188d68b7aa4f92329decdfb9628598ada0" />
+	<File name="TreeData/1_0/Character_orbit_normal5.png" part="tree" sha1="e82abb3188c8b6e323f0b65853ab9c888ee82c0e" />
+	<File name="TreeData/1_0/Character_orbit_normal6.png" part="tree" sha1="5286bb2cf1b55907d04fdbd51392204e08772eaf" />
+	<File name="TreeData/1_0/Character_orbit_normal7.png" part="tree" sha1="42026b9e2492f37b1b6418d76b41557be38d87ca" />
+	<File name="TreeData/1_0/Character_orbit_normal8.png" part="tree" sha1="114f7122524470b99b1071ca6b641de72af0ece2" />
+	<File name="TreeData/1_0/Character_orbit_normal9.png" part="tree" sha1="1ed9395d5052e7076fe981c26459fac332eef543" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate0.png" part="tree" sha1="722509334c4b00463e3d282309b02f8dc4014cd3" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate1.png" part="tree" sha1="a1a7a016978a270d3dc46ea60c79052f58fabf16" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate2.png" part="tree" sha1="862022c63339a074ce17199ce29b92c70f015935" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate3.png" part="tree" sha1="ba17d7b1ef416d88cc03a81580eef22eb16b8e8d" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate4.png" part="tree" sha1="5483d93849a9468e2fc5b1fde01f6e89bcc8bd31" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate5.png" part="tree" sha1="84f7a5813807186a74605b6f95726d54432560ab" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate6.png" part="tree" sha1="eb7a25b3b9fe41c818092d553f80f29c56e2c9ef" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate7.png" part="tree" sha1="3cd53dbed83f47ede832f30913db8ed6fd58747a" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate8.png" part="tree" sha1="300fdaaa3c5e8766c05de54f908f542605ef8d44" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediate9.png" part="tree" sha1="cf97d0d269df4f0a105c2f6ad281f88d1a6c2f03" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive0.png" part="tree" sha1="31924bc6b74dc05badf55195ca8365b331f65ab4" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive1.png" part="tree" sha1="725020a61a62d3f1ee7fafffb024289c97ddb169" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive2.png" part="tree" sha1="512d9e3c33839b5a3ac801a0873e0347993ebcd4" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive3.png" part="tree" sha1="3ace9f0a3b0c57f8b0922b2029150f440356264e" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive4.png" part="tree" sha1="6c7aff7c3d432660134d7a1840e0760ceadc4c55" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive5.png" part="tree" sha1="4a25630c2a9d6a3834fdd2a31bc8924f6b821d50" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive6.png" part="tree" sha1="6e82f34633a17d864b0e40a8d3ea21932eed7109" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive7.png" part="tree" sha1="356c1859007309a0b9677860b2e5e3422e4bd75e" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive8.png" part="tree" sha1="c5a361708ad43d5ae841ea0ec407192ef6ef05a5" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_intermediateactive9.png" part="tree" sha1="3e9eb3c9a3d1b7341b18ec8bd1f4a16147260cf2" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal0.png" part="tree" sha1="2f4458b8ebabf2888137680dd668ec9ee1565b02" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal1.png" part="tree" sha1="89415bb03bffc99b1a1f39996e4569d46a3680ed" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal2.png" part="tree" sha1="57a6cbf91b61307911c8a1faa20ecf5d2772ade4" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal3.png" part="tree" sha1="b2608d0b3bd27cba89841ff16e47cd0e29a9643c" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal4.png" part="tree" sha1="836c6c9d724f41310ce35a1585fb61429faed8cf" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal5.png" part="tree" sha1="3881ecf39f0c882cca1dd7990ab950601dee17d5" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal6.png" part="tree" sha1="dcc6544fac553d38653b79d02c88d5f1e6854c98" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal7.png" part="tree" sha1="ce2ca0ca984640367f483cab04938ecaabe66e2e" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal8.png" part="tree" sha1="676fb9092f13558b6fe279221315a0ef6aec6451" />
+	<File name="TreeData/1_0/CharacterAscendancy_orbit_normal9.png" part="tree" sha1="d6c97b37aa30a73feed0aa85329d7d9947936709" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate0.png" part="tree" sha1="245a6280e490b0e440d11369b75f24b1df7cd1c3" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate1.png" part="tree" sha1="3d0cf0992dbbc5463b83ab9c3bd7239cdb515a9e" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate2.png" part="tree" sha1="5c4f6630a93aa2da1c6c75c0631272f3f63a95b0" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate3.png" part="tree" sha1="48e3eefc572e69888ba8d86fed2c092fca6583d6" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate4.png" part="tree" sha1="3537af37c165df291e082b9f20b117eb0ee1a823" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate5.png" part="tree" sha1="88709d6f15491ff32d234a6366b0adc18fcecd42" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate6.png" part="tree" sha1="50ec8c432666c994435dc6325382633751667abe" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate7.png" part="tree" sha1="317a4b60025bf6030059514316819e9d32ce06bf" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate8.png" part="tree" sha1="b0776c14c6896ebbdb14201467d72331d2b7dfad" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediate9.png" part="tree" sha1="ec828dd156a7535d36021909e6ddb90bcb18ebd9" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive0.png" part="tree" sha1="1fcf9d10ebdaa9fd02f9338343c29071ee094dd1" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive1.png" part="tree" sha1="2ce22a89b824e888010ac5fd986390bc957fd680" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive2.png" part="tree" sha1="d60fa2541746abe557601bc060c0817dfdfe16e0" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive3.png" part="tree" sha1="30f0257a7eb9ebd17cb9941d7286391ef525f68d" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive4.png" part="tree" sha1="9d6a1e4dd586db60aa12c123975ca5888ee40dc1" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive5.png" part="tree" sha1="74b54c937caa61a3584a6430eb3ee00e666ce260" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive6.png" part="tree" sha1="099a62c12fc42566e9a8bbe74cf1beb197f8b226" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive7.png" part="tree" sha1="797ac850c42dc817a9579cd772270046959eaf74" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive8.png" part="tree" sha1="c277a19b0bdd252a94159dae83e65931a2dce898" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_intermediateactive9.png" part="tree" sha1="23f5a83e2ff750e873478ee6f54d3c73215755ce" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal0.png" part="tree" sha1="41a65bdddd54475de6ec68832e8d0eaed180371d" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal1.png" part="tree" sha1="2d06a322761861ea55a2370c9bcb5c4f49565b06" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal2.png" part="tree" sha1="e39350a02f6f570c85971a3b9c04aecb5c4cc17f" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal3.png" part="tree" sha1="b5b8bfba2faffeb5d721d3aeb5f384811b8f4e9f" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal4.png" part="tree" sha1="e0e61834785e7a91b48570efbbd6979c66ae65a4" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal5.png" part="tree" sha1="9e7c0cb8cf4655c49dfcc69360df9d4007ebbf0e" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal6.png" part="tree" sha1="738420a0b371d9251c072931cad1af5ae5201e3a" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal7.png" part="tree" sha1="106bb14e1861ad97ba9061c9c46ea8d53a72e43d" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal8.png" part="tree" sha1="907e7535af10826dc7c217cad36c82dad9be11a7" />
+	<File name="TreeData/1_0/CharacterPlanned_orbit_normal9.png" part="tree" sha1="6dde7888efb23faf82d13545122edfd3d28c6c79" />
+	<File name="TreeData/1_0/frame.webp" part="tree" sha1="46693279cea3e80b33802ef42f5d2f8b498cff52" />
+	<File name="TreeData/1_0/group-background.webp" part="tree" sha1="4cb2c8b8c3de64ba999dbf8f4c1ba2fae35c7a50" />
+	<File name="TreeData/1_0/mastery-effect-active.webp" part="tree" sha1="9a4620af494b14c6fbc240e186f693458a8fde97" />
+	<File name="TreeData/1_0/skills.webp" part="tree" sha1="de2c386b9200c6122f55b4aba97160fa47b04916" />
+	<File name="TreeData/1_0/tree.lua" part="tree" sha1="2d4557b547e460e0b6377b35219313114098f98c" />
 	<File name="TreeData/legion/skills-additional-3.jpg" part="tree" sha1="b98c0a2b9ac6dd585450789e2b53437e246592bf" />
 	<File name="TreeData/legion/skills-additional-disabled-3.jpg" part="tree" sha1="988e3d5a1b489fb8ae4eb3647f32fec689c6eddb" />
 	<File name="TreeData/legion/tree-legion.lua" part="tree" sha1="3b57c9eae4553c66407b8ce4981aca5c06c7ad92" />
