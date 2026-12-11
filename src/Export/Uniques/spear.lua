@@ -89,11 +89,13 @@ UniqueLifeLeechChaosDamage1
 Tangletongue
 Forked Spear
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 League: Dawn of the Hunt
 UniqueLocalAddedPhysicalDamage21
 {variant:1}UniqueLocalCriticalStrikeChance8[1000,2000]
-{variant:2}UniqueLocalCriticalStrikeChance8
+{variant:2}UniqueLocalCriticalStrikeChance8[500,800]
+{variant:3}UniqueLocalCriticalStrikeChance8
 UniqueIntelligence38
 UniqueRollCriticalChanceTwice1
 UniqueLifeCost2
