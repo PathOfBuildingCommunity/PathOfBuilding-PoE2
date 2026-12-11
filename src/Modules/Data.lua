@@ -286,6 +286,7 @@ data.misc = { -- magic numbers
 	MineAuraRadiusBase = 35,
 	SurroundedRadiusBase = 30,
 	MinionRevivalTimeBase = data.characterConstants["global_resummon_time_ms"] / 1000,
+	CompanionRevivalTimeBase = data.characterConstants["global_companion_resummon_time_ms"] / 1000,
 	BrandAttachmentRangeBase = 30,
 	ProjectileDistanceCap = 150,
 	MinStunChanceNeeded = 20,
