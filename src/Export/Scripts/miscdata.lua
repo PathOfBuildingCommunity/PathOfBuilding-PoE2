@@ -172,6 +172,15 @@ for row in dat("GoldRespecPrices"):Rows() do
 end
 out:write('}\n')
 
+out:write('-- From PassiveSkills.dat\n')
+for row in dat("PassiveSkills"):Rows() do
+	for k, stat in ipairs(row.Stats) do
+		if stat.Id == "oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll" then
+			out:write('data.inevitableCritDamageBonusPerReroll = ' .. row["Stat" .. k] .. '\n')
+		end
+	end
+end
+
 out:write('return data\n')
 out:close()
 

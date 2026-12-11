@@ -1188,6 +1188,7 @@ minions["MistRaven"] = {
 		mod("KnockbackImmune", "FLAG", 1, 0, 0), -- cannot_be_knocked_back [cannot_be_knocked_back = 1]
 		-- is_daemon [is_daemon = 1]
 		-- set_skill_can_be_active_blocked_from_all_directions [set_skill_can_be_active_blocked_from_all_directions = 1]
+		flag("CanReceiveRemnantBuffs"),
 	},
 }
 

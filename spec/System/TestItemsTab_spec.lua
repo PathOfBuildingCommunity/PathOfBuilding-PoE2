@@ -49,6 +49,235 @@ describe("TestItemsTab", function()
 		comparison:revert()
 	end)
 
+	describe("Crafted affix limits", function()
+		local cannon = [[Rarity: RARE
+Test Cannon
+Trarthan Cannon
+Crafted: true
+Sockets: S S
+]]
+		local serle = "Serle's Triumph"
+		local dexId, dexLine = "Dexterity4", "+20 to Dexterity"
+		local tab, controls
+
+		before_each(function()
+			tab = build.itemsTab
+			controls = tab.controls
+		end)
+
+		local function preview(extra)
+			tab:CreateDisplayItemFromRaw(cannon .. (extra or ""), true)
+			return tab.displayItem
+		end
+
+		local function selectRune(name)
+			local control = controls.displayItemRune2
+			for index, rune in ipairs(control.list) do
+				if rune.name == name then
+					control:SetSel(index)
+					return
+				end
+			end
+			error("Rune not offered: " .. name)
+		end
+
+		local function affixIndex(control, modId)
+			for index, entry in ipairs(control.list) do
+				if type(entry) == "table" and entry.modList and isValueInArray(entry.modList, modId) then
+					return index
+				end
+			end
+		end
+
+		local function selectAffix(control, modId)
+			local index = affixIndex(control, modId)
+			assert.is_not_nil(index)
+			control:SetSel(index)
+		end
+
+		local function explicitLine(item, text)
+			for _, modLine in ipairs(item.explicitModLines) do
+				if modLine.line == text then
+					return modLine
+				end
+			end
+		end
+
+		local function dexterityFrom(item)
+			local calculate = build.calcsTab:GetMiscCalculator()
+			local slot = item:GetPrimarySlot()
+			item:BuildModList()
+			return calculate({ repSlotName = slot, repItem = item }).Dex - calculate({ repSlotName = slot }).Dex
+		end
+
+		local function cannonWithFourthSuffix()
+			local item = preview()
+			selectRune(serle)
+			assert.are.equal(7, item.affixLimit)
+			assert.are.equal(4, item.suffixes.limit)
+			selectAffix(controls.displayItemAffix7, dexId)
+			assert.are.equal(dexId, item.suffixes[4].modId)
+			assert.is_not_nil(explicitLine(item, dexLine))
+			return item
+		end
+
+		local cases = {
+			{
+				name = "removing the rune",
+				shrink = function() selectRune("None") end,
+			},
+			{
+				name = "replacing the rune",
+				shrink = function() selectRune("Perfect Iron Rune") end,
+			},
+			{
+				name = "disabling the rune modifier",
+				shrink = function(item) tab:ToggleDisplayItemModLine(item.runeModLines[1]) end,
+				restore = function(item) tab:ToggleDisplayItemModLine(item.runeModLines[1]) end,
+			},
+			{
+				name = "reducing the socket count",
+				shrink = function() controls.displayItemSocketRuneEdit:SetText(1, true) end,
+				restore = function()
+					controls.displayItemSocketRuneEdit:SetText(2, true)
+					selectRune(serle)
+				end,
+			},
+		}
+		for _, case in ipairs(cases) do
+			it("trims the fourth suffix after " .. case.name, function()
+				local item = cannonWithFourthSuffix()
+				assert.are.equal(20, dexterityFrom(item))
+				for index = 4, 6 do
+					assert.is_nil(affixIndex(controls["displayItemAffix" .. index], dexId))
+				end
+
+				case.shrink(item)
+				assert.are.equal(6, item.affixLimit)
+				assert.is_nil(item.suffixes[4])
+				assert.is_false(controls.displayItemAffix7:IsShown())
+				assert.is_nil(explicitLine(item, dexLine))
+				assert.are.equal(0, dexterityFrom(item))
+				for index = 4, 6 do
+					assert.is_not_nil(affixIndex(controls["displayItemAffix" .. index], dexId))
+				end
+
+				selectAffix(controls.displayItemAffix4, dexId)
+				if case.restore then
+					case.restore(item)
+				else
+					selectRune(serle)
+				end
+				assert.are.equal(7, item.affixLimit)
+				assert.are.equal(dexId, item.suffixes[1].modId)
+				assert.are.equal("None", item.suffixes[4].modId)
+				assert.are.equal("None", controls.displayItemAffix7:GetSelValue())
+				item:Craft()
+				assert.are.equal(20, dexterityFrom(item))
+			end)
+		end
+
+		it("round-trips the fourth suffix in build XML only while it fits", function()
+			local function reload(item)
+				tab:AddDisplayItem(true)
+				local xml = assert(build:SaveDB("Crafted affix limits"))
+				loadBuildFromXML(xml)
+				tab = build.itemsTab
+				controls = tab.controls
+				local saved = assert(tab.items[item.id])
+				tab:SetDisplayItem(saved)
+				return saved, xml
+			end
+
+			local item = cannonWithFourthSuffix()
+			local roll = item.suffixes[4].range
+			item = reload(item)
+			assert.are.equal(7, item.affixLimit)
+			assert.are.equal(dexId, item.suffixes[4].modId)
+			assert.are.equal(roll, item.suffixes[4].range)
+			assert.is_not_nil(explicitLine(item, dexLine))
+
+			selectRune("None")
+			local saved, xml = reload(item)
+			assert.is_nil(xml:find(dexId, 1, true))
+			assert.is_nil(xml:find(dexLine, 1, true))
+			assert.are.equal(6, saved.affixLimit)
+			assert.is_nil(saved.suffixes[4])
+			assert.is_nil(explicitLine(saved, dexLine))
+			assert.are.equal(0, dexterityFrom(saved))
+			selectRune(serle)
+			assert.are.equal("None", controls.displayItemAffix7:GetSelValue())
+			assert.are.equal(0, dexterityFrom(saved))
+		end)
+
+		it("trims the fourth prefix when its capacity modifier is disabled", function()
+			local item = preview("Implicits: 1\n+1 Prefix Modifier allowed")
+			assert.are.equal(7, item.affixLimit)
+			assert.are.equal(4, item.prefixes.limit)
+			selectAffix(controls.displayItemAffix4, "LocalIncreasedPhysicalDamagePercent4")
+			local affix = item.prefixes[4]
+			local text = itemLib.applyRange(item.affixes[affix.modId][1], affix.range)
+			assert.is_not_nil(explicitLine(item, text))
+
+			tab:ToggleDisplayItemModLine(item.implicitModLines[1])
+			assert.are.equal(6, item.affixLimit)
+			assert.is_nil(item.prefixes[4])
+			assert.is_nil(explicitLine(item, text))
+			assert.are.equal("suffixes", controls.displayItemAffix4.outputTable)
+			tab:ToggleDisplayItemModLine(item.implicitModLines[1])
+			assert.are.equal("prefixes", controls.displayItemAffix4.outputTable)
+			assert.are.equal("None", controls.displayItemAffix4:GetSelValue())
+		end)
+
+		it("preserves custom and surviving fractured mods while trimming a fractured fourth suffix", function()
+			local item = preview([[Rune: None
+Rune: Serle's Triumph
+Suffix: {fractured}{range:1}Strength4
+Suffix: None
+Suffix: None
+Suffix: {fractured}{range:1}Dexterity4
+Implicits: 0
+{custom}+31 to maximum Life
+{custom}{desecrated}+19 to Intelligence]])
+			item:Craft()
+			assert.is_true(explicitLine(item, dexLine).fractured)
+
+			selectRune("None")
+			assert.is_nil(item.suffixes[4])
+			assert.is_nil(explicitLine(item, dexLine))
+			assert.are.equal("Strength4", item.suffixes[1].modId)
+			assert.is_true(item.suffixes[1].fractured)
+			assert.is_true(explicitLine(item, "+20 to Strength").fractured)
+			assert.is_true(explicitLine(item, "+31 to maximum Life").custom)
+			local desecrated = explicitLine(item, "+19 to Intelligence")
+			assert.is_true(desecrated.custom)
+			assert.is_true(desecrated.desecrated)
+		end)
+
+		for _, extraSuffixes in ipairs({ 1, 3 }) do
+			local total = 9 + extraSuffixes
+			it("exposes all " .. total .. " crafted affix rows", function()
+				local item = preview("Implicits: 2\n+3 Prefix Modifiers allowed\n+" .. extraSuffixes .. " Suffix Modifiers allowed")
+				assert.are.equal(total, item.affixLimit)
+				local last = controls["displayItemAffix" .. total]
+				assert.is_truthy(last:IsShown())
+				assert.are.equal("suffixes", last.outputTable)
+				assert.are.equal(3 + extraSuffixes, last.outputIndex)
+				selectAffix(last, dexId)
+				assert.is_truthy(controls["displayItemAffixLabel" .. total]:IsShown())
+				assert.is_truthy(controls["displayItemAffixRange" .. total]:IsShown())
+				assert.is_not_nil(explicitLine(item, dexLine))
+			end)
+		end
+	end)
+
+	it("clears the rune tooltip when there is no dropdown value", function()
+		local tooltip = new("Tooltip"):Tooltip()
+		tooltip:AddLine(16, "Previous rune")
+		build.itemsTab.controls.displayItemRune1.tooltipFunc(tooltip, "BODY", 1, nil)
+		assert.are.equal(0, #tooltip.lines)
+	end)
+
 	it("compares weapons in the skill's assigned set, with Both following the Items tab", function()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		local group = build.skillsTab.displayGroup

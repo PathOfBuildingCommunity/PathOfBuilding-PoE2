@@ -967,4 +967,63 @@ describe("TestDefence", function()
 		assert.are.equals(baseFire + 14, build.calcsTab.mainOutput.FireResist)
 		assert.are.equals(baseCold + 14, build.calcsTab.mainOutput.ColdResist)
 	end)
+
+	describe("energy shield added to defensive thresholds", function()
+		it("parses adding a percentage of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
+			local cases = {
+				{ "Add 8% of maximum Energy Shield to your Stun Threshold", "StunThreshold", 8 },
+				{ "Add 12% of maximum Energy Shield to your Ailment Threshold", "AilmentThreshold", 12 },
+				{ "Add 50% of maximum Energy Shield to your Freeze Threshold", "FreezeThreshold", 50 },
+			}
+			for _, case in ipairs(cases) do
+				local mods, extra = modLib.parseMod(case[1])
+				assert.is_nil(extra)
+				assert.are.equals(1, #mods)
+				assert.are.equals(case[2], mods[1].name)
+				assert.are.equals("BASE", mods[1].type)
+				assert.are.equals(1, mods[1].value)
+				assert.are.same({ type = "PercentStat", stat = "EnergyShield", percent = case[3] }, mods[1][1])
+			end
+		end)
+
+		it("adds percentages of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
+			build.configTab.input.customMods = "+1000 to maximum Energy Shield"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local baseOutput = build.calcsTab.calcsOutput
+			local baseStun = baseOutput.StunThreshold
+			local baseAilment = baseOutput.AilmentThreshold
+			assert.are.equals(1000, baseOutput.EnergyShield)
+			assert.are.equals(0, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "FreezeThreshold"))
+
+			build.configTab.input.customMods = "\z
+				+1000 to maximum Energy Shield\n\z
+				Add 8% of maximum Energy Shield to your Stun Threshold\n\z
+				Add 12% of maximum Energy Shield to your Stun Threshold\n\z
+				Add 8% of maximum Energy Shield to your Ailment Threshold\n\z
+				Add 12% of maximum Energy Shield to your Ailment Threshold\n\z
+				Add 15% of maximum Energy Shield to your Freeze Threshold\n\z
+				Add 50% of maximum Energy Shield to your Freeze Threshold\n\z
+			"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local output = build.calcsTab.calcsOutput
+			assert.are.equals(baseStun + 200, output.StunThreshold)
+			assert.are.equals(baseAilment + 200, output.AilmentThreshold)
+			assert.are.equals(650, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "FreezeThreshold"))
+
+			build.configTab.input.customMods = build.configTab.input.customMods .. "\z
+				100% increased Stun Threshold\n\z
+				100% increased Ailment Threshold\n\z
+			"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			output = build.calcsTab.calcsOutput
+			assert.are.equals((baseStun + 200) * 2, output.StunThreshold)
+			assert.are.equals((baseAilment + 200) * 2, output.AilmentThreshold)
+		end)
+	end)
 end)

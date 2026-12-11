@@ -620,6 +620,9 @@ holding Shift will put it in the second.]])
 		self.displayItem:UpdateRunes()
 		self.displayItem:BuildAndParseRaw()
 		self:UpdateRuneControls()
+		if self.displayItem.crafted then
+			self:UpdateAffixControls()
+		end
 		self:UpdateDisplayItemTooltip()
 	end)
 	self.controls.displayItemSocketRuneEdit.shown = self.controls.displayItemSocketRune
@@ -803,7 +806,7 @@ holding Shift will put it in the second.]])
 		end
 		drop.tooltipFunc = function(tooltip, mode, index, value)
 			tooltip:Clear()
-			if value.lines and value.lines[1] ~= "None" then
+			if value and value.lines and value.lines[1] ~= "None" then
 				tooltip:AddLine(16, "^7" .. value.name)
 
 				if value.limit then
@@ -869,7 +872,7 @@ holding Shift will put it in the second.]])
 	self.controls.craftingSorting.shown = craftingSortingShown
 
 	-- Section: Affix Selection
-	local maxModCount = 9
+	local maxModCount = 12
 	self.controls.displayItemSectionAffix = new("Control"):Control({ "TOPLEFT", self.controls.displayItemSectionCraftingSort, "BOTTOMLEFT" }, { 0, 0, 0, function()
 		if not self.displayItem or not self.displayItem.crafted then
 			return 0

@@ -504,6 +504,14 @@ statMap = {
 #skill TriggeredSupportFrozenSpiteIceFragmentPlayer
 #set TriggeredSupportFrozenSpiteIceFragmentPlayer
 #flags hit area projectile
+statMap = {
+	["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 100,
+	},
+},
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Cold")
 #mods
 #skillEnd
 

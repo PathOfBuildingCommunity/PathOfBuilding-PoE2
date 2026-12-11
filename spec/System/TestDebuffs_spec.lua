@@ -7,6 +7,36 @@ describe("TestAilments", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("applies Chill to the enemy once, and Slowing Potency reduces the slow", function()
+		local function enemyActionSpeed()
+			return build.calcsTab.calcs.actionSpeedMod(build.calcsTab.mainEnv.player.enemy)
+		end
+		build.configTab.input.conditionEnemyChilled = true
+		build.configTab.input.enemyIsBoss = "None"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local chill = build.calcsTab.mainOutput.CurrentChill
+		assert.is_true(chill > 0)
+		assert.are.near(1 - chill / 100, enemyActionSpeed(), 0.001)
+
+		-- Unique enemies have 50% less Slowing Potency, which halves the slow but not the Chill magnitude
+		build.configTab.input.enemyIsBoss = "Pinnacle"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(chill, build.calcsTab.mainOutput.CurrentChill)
+		assert.are.near(1 - chill / 200, enemyActionSpeed(), 0.001)
+
+		build.configTab.input.conditionChilled = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local playerChilled = build.calcsTab.mainOutput.ActionSpeedMod
+		assert.is_true(playerChilled < 1)
+		build.configTab.input.customMods = "50% reduced Slowing Potency of Debuffs on You"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.near(1 - (1 - playerChilled) / 2, build.calcsTab.mainOutput.ActionSpeedMod, 0.001)
+	end)
+
 	it("correctly applies effects dependent on 'Condition:Slowed'", function()
 		build.skillsTab:PasteSocketGroup("Chaos Bolt 1/0  1\n")
 		runCallback("OnFrame")

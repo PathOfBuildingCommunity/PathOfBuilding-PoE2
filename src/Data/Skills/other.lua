@@ -15496,11 +15496,6 @@ skills["SanguineRevelryPlayer"] = {
 			incrementalEffectiveness = 0.050000000745058,
 			damageIncrementalEffectiveness = 0.0089999996125698,
 			statDescriptionScope = "sanguine_revelry",
-			statMap = {
-				["sanguine_revelry_rage_gain_per_pickup"] = {
-					flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Sanguine Revelry" }),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
