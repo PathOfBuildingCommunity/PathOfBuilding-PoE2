@@ -216,7 +216,8 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 		node.o = node.orbit
 		node.oidx = node.orbitIndex
 		node.dn = node.name
-		node.sd = node.stats or {}
+		node.stats = node.stats or {}
+		node.sd = node.stats
 
 		node.__index = node
 		node.linkedId = { }

@@ -32073,6 +32073,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			sinister=true,
 			skill=3367,
 			stringId="Sinister Jewel Socket"
 		},
@@ -46216,6 +46217,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			sinister=true,
 			skill=11184,
 			stats={
 				[1]="Sinister Jewel Socket"
@@ -69352,6 +69354,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			sinister=true,
 			skill=23960,
 			stringId="Sinister Jewel Socket"
 		},
@@ -73216,6 +73219,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			sinister=true,
 			skill=26178,
 			stringId="Sinister Jewel Socket"
 		},
@@ -98197,6 +98201,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			sinister=true,
 			skill=39087,
 			stringId="Sinister Jewel Socket"
 		},
@@ -140582,6 +140587,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			sinister=true,
 			skill=62152,
 			stringId="Sinister Jewel Socket"
 		},
