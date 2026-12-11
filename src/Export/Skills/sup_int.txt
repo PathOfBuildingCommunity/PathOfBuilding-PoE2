@@ -687,6 +687,15 @@ statMap = {
 #mods
 #skillEnd
 
+#skill TriggeredEmpoweredSparkPlayerTwo
+#set TriggeredEmpoweredSparkPlayerTwo
+#flags hit projectile duration
+#mods
+#set TriggeredEmpoweredSparkColdInfusedPlayerTwo
+#flags hit projectile duration
+#mods
+#skillEnd
+
 #skill SupportEncroachingGroundPlayer
 #set SupportEncroachingGroundPlayer
 #mods
