@@ -2,6 +2,14 @@
 
 return {
 -- Weapon: One Handed Sword
+[[
+Redbeak
+Shortsword
+UniqueLocalAddedPhysicalDamage1
+UniqueLocalIncreasedAttackSpeed1
+UniqueLifeGainedFromEnemyDeath1
+UniqueAttackDamageOnLowLife1
+]],
 
 -- Weapon: Thrusting Sword
 

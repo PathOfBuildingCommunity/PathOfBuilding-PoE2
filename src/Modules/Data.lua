@@ -1278,6 +1278,9 @@ for oldName, newName in pairs(data.renamedBases) do
 	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
 end
 
+-- Accept the previous base name in saved builds and pasted items.
+data.itemBasesByName["Blessed Claymore"] = data.itemBasesByName["Vampiric Longsword"]
+
 -- Rare templates
 data.rares = LoadModule("Data/Rares")
 

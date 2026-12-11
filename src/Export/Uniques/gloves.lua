@@ -5,20 +5,20 @@ return {
 [[
 Atziri's Acuity
 Moulded Mitts
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
-{variant:3}UniqueAtziriHeraldSkill1
-{variant:1,2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent11[80,100]
-{variant:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent11
-{variant:3}UniqueIncreasedLife58
-{variant:1}UniqueCriticalStrikeChance2[20,30]
-{variant:2}UniqueCriticalStrikeChance2
-{variant:1,2}UniqueIntelligence9
-{variant:1,2}UniqueCriticalStrikesLeechIsInstant1
-{variant:3}UniqueLifeLeech2
-{variant:3}PercentOfPhysicalHitDamageAsAdditionalBloodLoss
-{variant:3}UniqueVaalPact1
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Current
+{version:3}UniqueAtziriHeraldSkill1
+{version:1,2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent11[80,100]
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent11
+{version:3}UniqueIncreasedLife58
+{version:1}UniqueCriticalStrikeChance2[20,30]
+{version:2}UniqueCriticalStrikeChance2
+{version:1,2}UniqueIntelligence9
+{version:1,2}UniqueCriticalStrikesLeechIsInstant1
+{version:3}UniqueLifeLeech2
+{version:3}PercentOfPhysicalHitDamageAsAdditionalBloodLoss
+{version:3}UniqueVaalPact1
 ]],[[
 Dreadfist
 Bolstered Mitts
@@ -26,7 +26,6 @@ League: Dawn of the Hunt
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent6
 UniqueCriticalMultiplier2
 UniqueImpaleOnCriticalHit1
-UniqueCriticalsCannotConsumeImpale1
 UniqueAttackerTakesDamage8
 ]],[[
 Facebreaker
@@ -62,25 +61,30 @@ UniqueShareChargesWithAllies1
 ]],[[
 Empire's Grasp
 Titan Mitts
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent30
 UniqueStrength41
 UniqueLifeGainedFromEnemyDeath11
-UniqueIncreasedPhysicalDamagePercent1
+{version:1}UniqueIncreasedPhysicalDamagePercent1
 UniqueEnemyKnockbackDirectionReversed1
+{version:2}Sundered Armour on Knocking back enemies with Fully Broken Armour
 ]],[[
 Treefingers
 Riveted Mitts
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent5
-{variant:1}UniqueAddedPhysicalDamage4[3,5][6,8]
-{variant:2,3}UniqueAddedPhysicalDamage4
-{variant:2,3}UniqueIncreasedAttackSpeed7
-{variant:3}UniqueStrength47
-{variant:2,3}UniqueStunDamageIncrease2
+{version:1}UniqueAddedPhysicalDamage4[3,5][6,8]
+{version:2,3,4}UniqueAddedPhysicalDamage4
+{version:2,3,4}UniqueIncreasedAttackSpeed7
+{version:3,4}UniqueStrength47
+{version:2,3,4}UniqueStunDamageIncrease2
 UniqueGiantsBlood1
+{version:4}Ignore Strength Requirements of main hand Weapon
 ]],
 -- Gloves: Evasion
 [[
@@ -107,11 +111,15 @@ UniqueCanBeInstilled
 ]],[[
 Idle Hands
 Sectioned Bracers
+Version: Pre 1.0.0
+Version: Current
+{version:2}UniqueGrantsIdleHands1
 UniqueLocalIncreasedEvasionRatingPercent7
 UniqueIncreasedAccuracy4
 UniqueIntelligence19
-UniqueIncreasedAttackSpeedFullMana1
 UniqueFullManaThreshold1
+{version:1}UniqueIncreasedAttackSpeedFullMana1
+{version:2}UniqueIncreasedSkillSpeedFullMana1
 ]],[[
 Maligaro's Virtuosity
 Fine Bracers
@@ -152,16 +160,20 @@ UniquePoisonStackCount1
 [[
 Candlemaker
 Sombre Gloves
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Candlemaker's Incinerate
 UniqueLocalIncreasedEnergyShieldPercent2
-{variant:2}UniqueFireDamagePercent2
-{variant:2}UniqueColdDamagePercent2
-{variant:1}UniqueFireResist2[15,30]
-{variant:2}UniqueFireResist2
-{variant:1}UniqueColdResist1[-30,-15]
-{variant:2}UniqueColdResist1
+{version:2}UniqueFireDamagePercent2[20,40]
+{version:2,3}UniqueColdDamagePercent2
+{version:1}UniqueFireResist2[15,30]
+{version:2,3}UniqueFireResist2
+{version:1}UniqueColdResist1[-30,-15]
+{version:2,3}UniqueColdResist1
 UniqueDoubleIgniteChance1
+{version:3}UniqueFireDamagePercent2
 ]],[[
 Demon Stitcher
 Intricate Gloves
@@ -172,12 +184,14 @@ UniqueSacrificeLifeToGainEnergyShield1
 ]],[[
 Doedre's Tenure
 Stitched Gloves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueLocalIncreasedEnergyShield10
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueLocalIncreasedEnergyShield10
 UniqueSpellDamage1
-UniqueIncreasedCastSpeed6
+{version:1,2}UniqueIncreasedCastSpeed6
 UniqueIntelligence18
+{version:3}Spells have +0.1 second to Total Cast Time
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -206,13 +220,18 @@ UniqueElementalPenetrationBelowZero1
 ]],[[
 Nightscale
 Pauascale Gloves
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
+Implicits: 1
+{version:2}Grants Skill: Siren's Scales
 UniqueLocalIncreasedEnergyShieldPercent20
-UniqueCriticalStrikeChance14
+{version:1}UniqueCriticalStrikeChance14[30,50]
 UniqueIntelligence10
 UniqueColdResist30
-UniqueManaRegenerationRateIfCritRecently1
-UniqueNoManaRegenIfNotCritRecently1
+{version:1}150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:2}UniqueCriticalStrikeChance14
+{version:2}100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
 ]],[[
 Painter's Servant
 Torn Gloves
@@ -230,12 +249,19 @@ UniqueElementalDamageConvertToLightning1
 ]],
 -- Gloves: Armour/Evasion
 [[
-Aerisvane's Wings
+Pledge of Absolution
 Burnished Gauntlets
-UniqueLocalIncreasedArmourAndEvasion15
-UniqueIncreasedAttackSpeed4
-UniqueIntelligence22
-UniqueDecimatingStrike1
+Version: Pre 1.0.0
+Version: Current
+{version:1}(50-70)% increased Armour and Evasion
+{version:1}(5-10)% increased Attack Speed
+{version:2}(80-120)% increased Armour and Evasion
+{version:2}(8-14)% increased Attack Speed
+Gain Deflection Rating equal to 100% of Missing Armour
+(80-100)% increased Armour Break Duration
+Break your Armour equal to 1% of Physical Damage you deal with Hits
+You have Divine Strikes while your Armour is Fully Broken
+Hits against you Break Armour equal to (40-60)% of Physical Damage
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -255,13 +281,18 @@ UniqueNonherentRageLoss1
 ]],[[
 Deathblow
 Doubled Gauntlets
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion7
-{variant:2}UniqueIncreasedAttackSpeed8
+{version:2,3}UniqueIncreasedAttackSpeed8
 UniqueLifeGainedFromEnemyDeath4
 UniqueManaGainedFromEnemyDeath5
 UniqueCullingStrike1
+{version:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
+{version:3}Maximum 100 Reaper's Touch
+{version:3}Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold
+{version:3}Lose all Reaper's Touch after 10 seconds without gaining any
 ]],[[
 Jarngreipr
 Ringmail Gauntlets
@@ -287,13 +318,19 @@ UniqueFireDamageConvertToLightning1
 [[
 Blueflame Bracers
 Goldcast Cuffs
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueLocalIncreasedEnergyShield11
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Frostflame
 UniqueIntelligence12
-UniqueFireResist7
-UniqueColdResist9
+{version:1,2}+(5-15)% to Fire Resistance
+{version:1,2}+(5-15)% to Cold Resistance
 UniqueFireDamageConvertToCold1
+{version:3}+(20-30)% to Fire Resistance
+{version:3}+(20-30)% to Cold Resistance
+(120-160)% increased Armour and Energy Shield
+Your Cold Damage also Contributes to Flammability and Ignite Magnitudes
 ]],[[
 Gravebind
 Rope Cuffs
@@ -349,14 +386,19 @@ UniqueIntelligence31
 UniqueLightningDamageToAttacksPerIntelligence1
 ]],[[
 Killjoy
-Linen Wraps
-Variant: Pre 0.1.1
-Variant: Current
-UniqueLocalIncreasedEvasionAndEnergyShield2
-UniqueIncreasedLife6
-{variant:2}UniqueCriticalMultiplier3
+{version:1,2}Linen Wraps
+{version:3}Buckled Wraps
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}(30-60)% increased Evasion and Energy Shield
+{version:3}(70-100)% increased Evasion and Energy Shield
+{version:1,2}+(30-50) to maximum Life
+{version:3}+(60-90) to maximum Life
+{version:2,3}UniqueCriticalMultiplier3
 UniqueLifeFlaskNoRecovery1
 UniqueDoubleOnKillEffects1
+{version:3}Gain (25-35) Life per enemy killed
 ]],[[
 Plaguefinger
 Gauze Wraps
@@ -385,16 +427,16 @@ BaseUnarmedCriticalStrikeChanceUnique__2
 Sine Aequo
 Grand Manchettes
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Current
 UniqueIncreasedSkillSpeed5
-{variant:1}UniqueLocalArmourAndEvasionAndEnergyShield3[40,60]
-{variant:2}UniqueLocalArmourAndEvasionAndEnergyShield3[100,150]
-{variant:3}UniqueLocalArmourAndEvasionAndEnergyShield3
+{version:1}UniqueLocalArmourAndEvasionAndEnergyShield3[40,60]
+{version:2}UniqueLocalArmourAndEvasionAndEnergyShield3[100,150]
+{version:3}UniqueLocalArmourAndEvasionAndEnergyShield3
 UniqueImmobiliseThreshold1
-{variant:1}UniqueImmobiliseDamageTaken1[25,25]
-{variant:2}UniqueImmobiliseDamageTaken1
-{variant:3}UniqueImmobiliseIncreasedDamageTaken1
+{version:1}UniqueImmobiliseDamageTaken1[25,25]
+{version:2}UniqueImmobiliseDamageTaken1
+{version:3}UniqueImmobiliseIncreasedDamageTaken1
 ]],
 }

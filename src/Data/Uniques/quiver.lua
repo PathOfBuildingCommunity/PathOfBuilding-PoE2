@@ -44,6 +44,8 @@ Requires Level 66
 Implicits: 1
 (7-10)% increased Attack Speed
 Each Arrow fired is a Crescendo, Splinter, Reversing, Diamond, Covetous, or Blunt Arrow
+Crescendo Arrows Chain 6 additional times
+Critical Hit Chance with Diamond Arrows is Lucky with 60% increased Critical Damage Bonus
 ]],[[
 Drillneck
 Penetrating Quiver

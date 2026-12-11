@@ -5,7 +5,12 @@ return {
 [[
 Brutus' Lead Sprinkler
 Morning Star
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
+Base Implicits: false
+Implicits: 1
+{version:2}(15-20)% chance to Sunder Fully Broken Armour on hit
 UniqueMoltenShowerSkill1
 UniqueLocalIncreasedPhysicalDamagePercent26
 UniqueLocalIncreasedAttackSpeed33
@@ -26,18 +31,19 @@ UniqueLocalDoubleStunDamage1
 ]],[[
 Frostbreath
 Slim Mace
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalAddedPhysicalDamage4[4,6][8,12]
-{variant:2}UniqueLocalAddedPhysicalDamage4
-{variant:1}UniqueLocalAddedColdDamage2[4,6][8,12]
-{variant:2}UniqueLocalAddedColdDamage2
-{variant:2}UniqueLocalCriticalStrikeChance5
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalAddedPhysicalDamage4[4,6][8,12]
+{version:2}UniqueLocalAddedPhysicalDamage4
+{version:1}UniqueLocalAddedColdDamage2[4,6][8,12]
+{version:2}UniqueLocalAddedColdDamage2
+{version:2}UniqueLocalCriticalStrikeChance5
 UniqueLocalAllDamageCanFreeze1
 UniqueLocalCullingStrikeFrozenEnemies1
 ]],[[
 Marohi Erqi
 Totemic Greatclub
+LevelReq: 60
 League: Rise of the Abyssal
 Base Implicits: false
 Implicits: 1
@@ -47,7 +53,7 @@ UniqueLocalIncreasedPhysicalDamagePercent16
 UniqueIncreasedAccuracy14
 UniqueIncreasedAttackSpeed14
 UniqueLocalStunDamageIncrease3
-LocalAlwaysHeavyStunOnFullLifeUnique__1
+Opening Blows Heavy Stun enemies
 ]],[[
 Mjölner
 Torment Club
@@ -65,20 +71,28 @@ UniqueLocalIncreasedAttackSpeed19
 ]],[[
 Nebuloch
 Brigand Mace
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
+Base Implicits: false
+Implicits: 1
+{version:2}Hits Break (15-25) Armour
 UniqueLocalAddedPhysicalDamage17
 UniqueLocalCriticalMultiplier2
 UniqueLocalChaosDamage1
-UniqueConsumeEnduranceChargeAlwaysCrit1
-UniqueChaosDamagePerEnduranceCharge1
+{version:1}Attacks consume an Endurance Charge to Critically Hit
+{version:1}Take 100 Chaos damage per second per Endurance Charge
+{version:2}UniqueChaosDamagePerEnduranceCharge1
+{version:2}Consumes an Endurance Charge to gain 150% of Damage as Extra Chaos Damage
+{version:2}(40-75)% increased Critical Hit Chance
 ]],[[
 Olrovasara
 Torment Club
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.2.0
-Variant: Current
-{variant:1}UniqueLocalAddedLightningDamage4[1,1][60,80]
-{variant:2}UniqueLocalAddedLightningDamage4
+Version: Pre 0.2.0
+Version: Current
+{version:1}UniqueLocalAddedLightningDamage4[1,1][60,80]
+{version:2}UniqueLocalAddedLightningDamage4
 UniqueLocalIncreasedAccuracy5
 UniqueLocalIncreasedAttackSpeed10
 UniqueMaximumLightningDamagePerPower1
@@ -95,55 +109,63 @@ UniqueEnemiesInPresenceGainPowerPerGruelingMadness1
 ]],[[
 Sculpted Suffering
 Warpick
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 2
-{variant:1}MaceImplicitCriticalMultiplier1[10,15]
-{variant:2}MaceImplicitCriticalMultiplier1
+{version:1}MaceImplicitCriticalMultiplier1[10,15]
+{version:2}MaceImplicitCriticalMultiplier1
 UniqueLocalAddedPhysicalDamage18
 UniqueLocalIncreasedAttackSpeed17
 UniqueLocalArmourBreakOnDamage1
 UniqueFullyArmourBrokenShatterOnKill1
 ]],[[
 Seeing Stars
-{variant:1,2}Plated Mace
-{variant:3}Marching Mace
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLocalAddedColdDamage7[9,12][18,22]
-{variant:2}UniqueLocalAddedColdDamage7[12,16][22,25]
-{variant:3}UniqueLocalAddedColdDamage7
-{variant:1}UniqueLocalAddedLightningDamage9[1,1][30,35]
-{variant:2}UniqueLocalAddedLightningDamage9[1,1][40,45]
-{variant:3}UniqueLocalAddedLightningDamage9
+{version:1,2}Plated Mace
+{version:3,4}Marching Mace
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 1
+{version:4}(20-25)% chance for Empowered Slams to cause an Aftershock
+{version:1}UniqueLocalAddedColdDamage7[9,12][18,22]
+{version:2}UniqueLocalAddedColdDamage7[12,16][22,25]
+{version:3,4}UniqueLocalAddedColdDamage7
+{version:1}UniqueLocalAddedLightningDamage9[1,1][30,35]
+{version:2}UniqueLocalAddedLightningDamage9[1,1][40,45]
+{version:3,4}UniqueLocalAddedLightningDamage9
 UniqueLocalIncreasedAttackSpeed6
 UniqueDoubleEnergyGain1
 ]],[[
 Trenchtimbre
 Spiked Club
-Variant: Pre 0.1.1
-Variant: Pre 0.2.0
-Variant: Current
-{variant:1}UniqueLocalAddedPhysicalDamage10[10,12][18,35]
-{variant:2,3}UniqueLocalAddedPhysicalDamage10
+Version: Pre 0.1.1
+Version: Pre 0.2.0
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 1
+{version:4}25% increased Melee Strike Range with this weapon
+{version:1}UniqueLocalAddedPhysicalDamage10[10,12][18,35]
+{version:2,3,4}UniqueLocalAddedPhysicalDamage10
 UniqueLocalIncreasedAttackSpeed11
-{variant:2}UniqueGlobalMinionSpellSkillGemLevel1[1,3]
-{variant:3}UniqueGlobalMinionSpellSkillGemLevel1
+{version:2}UniqueGlobalMinionSpellSkillGemLevel1[1,3]
+{version:3,4}UniqueGlobalMinionSpellSkillGemLevel1
 UniqueMinionAttackSpeedAffectsYou1
 ]],[[
 Wylund's Stake
 Smithing Hammer
 Source: No longer obtainable
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalAddedPhysicalDamage6[2,3][4,5]
-{variant:2}UniqueLocalAddedPhysicalDamage6
-{variant:1}UniqueLocalAddedFireDamage2[2,3][4,5]
-{variant:2}UniqueLocalAddedFireDamage2
-{variant:2}UniqueFireResist27
-{variant:2}UniqueStrength30
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalAddedPhysicalDamage6[2,3][4,5]
+{version:2}UniqueLocalAddedPhysicalDamage6
+{version:1}UniqueLocalAddedFireDamage2[2,3][4,5]
+{version:2}UniqueLocalAddedFireDamage2
+{version:2}UniqueFireResist27
+{version:2}UniqueStrength30
 UniqueLocalBreakArmourOnHit1
 UniqueLocalFireExposureOnArmourBreak1
 ]],
@@ -151,11 +173,11 @@ UniqueLocalFireExposureOnArmourBreak1
 [[
 Brain Rattler
 Studded Greatclub
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalAddedPhysicalDamage9[10,12][18,22]
-{variant:1}UniqueLocalAddedLightningDamage10[1,1][36,42]
-{variant:2}UniqueLocalAddedLightningDamage10
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalAddedPhysicalDamage9[10,12][18,22]
+{version:1}UniqueLocalAddedLightningDamage10[1,1][36,42]
+{version:2}UniqueLocalAddedLightningDamage10
 UniqueLocalIncreasedAttackSpeed7
 UniqueLocalAllDamageCanElectrocute1
 ]],[[
@@ -185,23 +207,23 @@ UniqueCannotUseWarcries1
 The Hammer of Faith
 Giant Maul
 League: Dawn of the Hunt
-Variant: Pre 0.2.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamagePercent9[200,250]
-{variant:2}UniqueLocalIncreasedPhysicalDamagePercent9[250,300]
-{variant:3}UniqueLocalIncreasedPhysicalDamagePercent9
+Version: Pre 0.2.1
+Version: Pre 0.4.0
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent9[200,250]
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent9[250,300]
+{version:3}UniqueLocalIncreasedPhysicalDamagePercent9
 UniqueLocalIncreasedAttackSpeed14
 UniqueAllResistances21
 UniqueManaRegeneration29
-{variant:1,2,3}UniqueShrineBuffAlternating1
+{version:1,2,3}UniqueShrineBuffAlternating1
 ]],[[
 Hoghunt
 Felled Greatclub
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamagePercent2
-{variant:2}UniqueLocalAddedPhysicalDamage11
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent2
+{version:2}UniqueLocalAddedPhysicalDamage11
 UniqueLocalCriticalStrikeChance1
 UniqueLocalIncreasedAttackSpeed4
 UniqueStrength19
@@ -209,10 +231,10 @@ UniqueLocalMaimOnCrit1
 ]],[[
 Hrimnor's Hymn
 Oak Greathammer
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamagePercent6[60,80]
-{variant:2}UniqueLocalIncreasedPhysicalDamagePercent6
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent6[60,80]
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent6
 UniqueStrength26
 UniqueLifeGainedFromEnemyDeath6
 UniqueAftershockChance1
@@ -238,12 +260,17 @@ UniqueAddedThornsPerRune
 ]],[[
 Tidebreaker
 Pointed Maul
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueLocalIncreasedPhysicalDamagePercent13
+Implicits: 1
+{version:2}Grants Skill: Anchor Drop
+{version:1}(120-150)% increased Physical Damage
 UniqueGlobalIncreaseMeleeSkillGemLevel1
 UniqueIntelligence39
 UniqueLocalStunDamageIncrease2
 UniqueLocalAllDamageCanChill1
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent13
 ]],[[
 Twisted Empyrean
 Aberrant Sledge
@@ -259,10 +286,10 @@ UniqueMaceSkillFireDamageConvertedToCold1
 ]],[[
 Trephina
 Forge Maul
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalAddedPhysicalDamage8[7,10][12,18]
-{variant:2}UniqueLocalAddedPhysicalDamage8
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalAddedPhysicalDamage8[7,10][12,18]
+{version:2}UniqueLocalAddedPhysicalDamage8
 UniqueLocalIncreasedAttackSpeed5
 UniqueLocalStunDamageIncrease1
 UniqueAlwaysCritHeavyStun1

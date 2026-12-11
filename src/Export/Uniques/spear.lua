@@ -7,6 +7,12 @@ Atziri's Contempt
 Pronged Spear
 Source: Drops from unique{Atziri's Vault} in normal{Vaal Temple}
 League: Fate of the Vaal
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+{version:1}Grants Skill: Spear Throw
+{version:2}Final Strikes can be performed twice in succession
 UniqueShatteringSpiteSkill1
 UniqueLocalIncreasedPhysicalDamagePercent20
 UniqueLocalAddedFireDamage8
@@ -37,9 +43,9 @@ The Ordained
 Grand Spear
 League: Runes of Aldur
 UniqueRighteousDescentSkill1
-UniqueLocalIncreasedPhysicalDamagePercent21
+UniqueLocalIncreasedPhysicalDamagePercent21[100,150]
 UniqueLocalAddedLightningDamage11
-UniqueLocalCriticalStrikeChance10
+UniqueLocalCriticalStrikeChance10[300,700]
 UniqueLifeLeechAlsoBasedOnLightningDamage1
 UniqueDivineFragments1
 ]],[[
@@ -55,13 +61,13 @@ UniqueLocalChanceToAggravateBleed1
 Splinter of Lorrata
 Hardwood Spear
 League: Dawn of the Hunt
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Current
 UniqueLocalAddedPhysicalDamage3
-{variant:2}DealNoElementalDamageUnique__3
+{version:2}DealNoElementalDamageUnique__3
 UniqueLocalWeaponRangeIncrease1
-UniqueLocalInfinitePoisonStackCount1
 UniqueLocalPoisonOnHit1
+UniqueLocalInfinitePoisonStackCount1
 ]],[[
 Skysliver
 Winged Spear
@@ -75,25 +81,35 @@ UniqueLocalAlwaysMinimumOrMaximum1
 Spire of Ire
 Helix Spear
 League: Dawn of the Hunt
-Variant: Pre 0.2.1
-Variant: Current
+Version: Pre 0.2.1
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+{version:1,2}Grants Skill: Spear Throw
+{version:3}Physical Damage with Hits is Lucky
 UniqueGrantsChaosInfusion1
 UniqueLocalIncreasedAttackSpeed21
-{variant:1}UniqueLifeLeechLocal3[6,10]
-{variant:2}UniqueLifeLeechLocal3
-{variant:1}UniqueLocalChaosDamage2[106,146][181,221]
-{variant:2}UniqueLocalChaosDamage2
+{version:1}UniqueLifeLeechLocal3[6,10]
+{version:2,3}UniqueLifeLeechLocal3
+{version:1}UniqueLocalChaosDamage2[106,146][181,221]
+{version:2,3}UniqueLocalChaosDamage2
 UniqueChaosInfusionFromCharge1
 UniqueLifeLeechChaosDamage1
 ]],[[
 Tangletongue
 Forked Spear
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+{version:1,2}Grants Skill: Spear Throw
+{version:3}Final Strikes can be performed twice in succession
 League: Dawn of the Hunt
 UniqueLocalAddedPhysicalDamage21
-{variant:1}UniqueLocalCriticalStrikeChance8[1000,2000]
-{variant:2}UniqueLocalCriticalStrikeChance8
+{version:1}UniqueLocalCriticalStrikeChance8[1000,2000]
+{version:2,3}UniqueLocalCriticalStrikeChance8[400,600]
 UniqueIntelligence38
 UniqueRollCriticalChanceTwice1
 UniqueLifeCost2
