@@ -1763,6 +1763,12 @@ Huge sets the radius to 11.
 	{ var = "multiplierPoisonOnEnemy", type = "count", label = "# of Poisons on enemy (if not average):", ifFlag = "PoisonCanStack", implyCond = "Poisoned", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:PoisonStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "decayInflictedPerSecond", type = "count", label = "Additional Decay inflicted per second:", ifFlag = "DecayInteraction", tooltip = "Decay inflicted on the enemy per second by sources Path of Building does not calculate,\nsuch as Herald of Chayula or allies.\nThis is added to the Decay inflicted by your skills when working out how long the enemy has Decay.", apply = function(val, modList, enemyModList)
+		modList:NewMod("DecayInflictedPerSecond", "BASE", val, "Config")
+	end },
+	{ var = "conditionEnemyAlwaysDecayed", type = "check", label = "Does the enemy always have Decay?", ifFlag = "DecayInteraction", tooltip = "Skills that remove Decay deal their extra damage all of the time, instead of only as long as\nthe Decay you inflict lasts.\nUse this for burst damage against an enemy that is already fully Decayed.", apply = function(val, modList, enemyModList)
+		modList:NewMod("EnemyAlwaysDecayed", "FLAG", true, "Config")
+	end },
 	{ var = "multiplierCurseExpiredOnEnemy", type = "count", label = "#% of Curse Expired on enemy:", ifEnemyMult = "CurseExpired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:CurseExpired", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },

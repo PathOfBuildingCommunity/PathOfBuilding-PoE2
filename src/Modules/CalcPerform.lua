@@ -209,6 +209,139 @@ local legacies = {
 	},
 }
 
+-- Decay is a non-damaging debuff inflicted by some Chaos skills. Other skills remove it from the target
+-- to deal extra damage for as long as there is Decay left to remove.
+local decayDataKeys = { decayPerSecond = true, decayRemovedPerSecond = true }
+
+local function statSetHasDecayStat(statSet)
+	local function isDecayStat(stat)
+		for _, modOrGroup in ipairs(statSet.statMap[stat] or { }) do
+			for _, mod in ipairs(modOrGroup.name and { modOrGroup } or modOrGroup) do
+				if mod.name == "SkillData" and decayDataKeys[mod.value.key] then
+					return true
+				end
+			end
+		end
+	end
+	for _, stat in ipairs(statSet.stats or { }) do
+		if isDecayStat(stat) then
+			return true
+		end
+	end
+	for _, stat in ipairs(statSet.constantStats or { }) do
+		if isDecayStat(stat[1]) then
+			return true
+		end
+	end
+end
+
+-- Returns the skill data of the stat set that inflicts or removes Decay, even if another stat set is selected
+local function getDecaySkillData(env, activeSkill)
+	local skillData = activeSkill.skillData
+	if skillData.decayPerSecond or skillData.decayRemovedPerSecond then
+		return skillData
+	end
+	local activeEffect = activeSkill.activeEffect
+	local grantedEffect = activeEffect.grantedEffect
+	if not grantedEffect or grantedEffect.support or not grantedEffect.statSets then
+		return
+	end
+	local cache = activeSkill.decaySkillDataCache
+	if cache and cache.level == activeEffect.level and cache.quality == activeEffect.quality then
+		return cache.skillData
+	end
+	cache = { level = activeEffect.level, quality = activeEffect.quality }
+	for _, statSet in ipairs(grantedEffect.statSets) do
+		if statSetHasDecayStat(statSet) then
+			local modList = new("ModList")
+			calcs.mergeSkillInstanceMods(env, modList, activeEffect, statSet)
+			cache.skillData = { }
+			for _, value in ipairs(modList:List(activeSkill.skillCfg, "SkillData")) do
+				cache.skillData[value.key] = value.value
+			end
+			break
+		end
+	end
+	activeSkill.decaySkillDataCache = cache
+	return cache.skillData
+end
+
+-- Totals the Decay inflicted and removed per second by the player's skills, and how much of the time the enemy has Decay left
+-- Decay from multiple uses of the same skill does not stack
+local function doDecay(env)
+	local modDB = env.modDB
+	local output = env.player.output
+	local breakdown = env.player.breakdown
+	local inflictedBySkill, removedBySkill, skillOrder = { }, { }, { }
+	for _, activeSkill in ipairs(env.player.activeSkillList) do
+		local skillData = getDecaySkillData(env, activeSkill)
+		if skillData then
+			local id = activeSkill.activeEffect.grantedEffect.id
+			local inflicted = (skillData.decayPerSecond or 0) * calcLib.mod(activeSkill.skillModList, activeSkill.skillCfg, "DecayInflicted")
+			local removed = skillData.decayRemovedPerSecond or 0
+			activeSkill.decayInflicted = inflicted
+			activeSkill.decayRemoved = removed
+			if not inflictedBySkill[id] then
+				t_insert(skillOrder, { id = id, name = activeSkill.activeEffect.grantedEffect.name })
+			end
+			inflictedBySkill[id] = m_max(inflictedBySkill[id] or 0, inflicted)
+			removedBySkill[id] = m_max(removedBySkill[id] or 0, removed)
+		end
+	end
+	local extraInflicted = modDB:Sum("BASE", nil, "DecayInflictedPerSecond")
+	local totalInflicted, totalRemoved = extraInflicted, 0
+	for _, skill in ipairs(skillOrder) do
+		totalInflicted = totalInflicted + inflictedBySkill[skill.id]
+		totalRemoved = totalRemoved + removedBySkill[skill.id]
+	end
+	if totalInflicted == 0 and totalRemoved == 0 and not modDB:Flag(nil, "EnemyAlwaysDecayed") then
+		return
+	end
+	output.DecayInflictedTotal = totalInflicted
+	output.DecayRemovedTotal = totalRemoved
+	local uptime
+	if modDB:Flag(nil, "EnemyAlwaysDecayed") then
+		uptime = 1
+	elseif totalRemoved > 0 then
+		uptime = m_min(totalInflicted / totalRemoved, 1)
+	else
+		uptime = totalInflicted > 0 and 1 or 0
+	end
+	output.DecayUptimeRatio = uptime * 100
+	if uptime > 0 then
+		env.enemyDB.conditions["Decayed"] = true
+	end
+	modDB:NewMod("DecayInteraction", "FLAG", true, "Decay")
+	if breakdown then
+		breakdown.DecayInflictedTotal = { }
+		for _, skill in ipairs(skillOrder) do
+			if inflictedBySkill[skill.id] > 0 then
+				t_insert(breakdown.DecayInflictedTotal, s_format("%.1f ^8(%s)", inflictedBySkill[skill.id], skill.name))
+			end
+		end
+		if extraInflicted > 0 then
+			t_insert(breakdown.DecayInflictedTotal, s_format("%.1f ^8(from other sources)", extraInflicted))
+		end
+		t_insert(breakdown.DecayInflictedTotal, s_format("= %.1f ^8per second", totalInflicted))
+		breakdown.DecayRemovedTotal = { }
+		for _, skill in ipairs(skillOrder) do
+			if removedBySkill[skill.id] > 0 then
+				t_insert(breakdown.DecayRemovedTotal, s_format("%.1f ^8(%s)", removedBySkill[skill.id], skill.name))
+			end
+		end
+		t_insert(breakdown.DecayRemovedTotal, s_format("= %.1f ^8per second", totalRemoved))
+		if modDB:Flag(nil, "EnemyAlwaysDecayed") then
+			breakdown.DecayUptimeRatio = { "100% ^8(enemy is always Decayed)" }
+		elseif totalRemoved > 0 then
+			breakdown.DecayUptimeRatio = {
+				s_format("%.1f ^8(Decay inflicted per second)", totalInflicted),
+				s_format("/ %.1f ^8(Decay removed per second)", totalRemoved),
+				s_format("= %d%% ^8(capped at 100%%)", output.DecayUptimeRatio),
+			}
+		end
+	end
+end
+
 -- Merge keystone modifiers
 ---@param env Env
 local function mergeKeystones(env)
@@ -3343,6 +3476,9 @@ function calcs.perform(env, skipEHP)
 		doActorCharges(env, env.minion)
 		doActorMisc(env, env.minion)
 	end
+
+	-- Total the Decay inflicted on and removed from the enemy
+	doDecay(env)
 
 	-- Calculate maximum and apply the strongest non-damaging ailments
 	local ailmentData = data.nonDamagingAilment
