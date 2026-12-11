@@ -72,12 +72,15 @@ Curses you inflict ignore Curse limit
 ]],[[
 Runeseeker's Call
 Runic Fork
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 Sockets: S S S S S
 Implicits: 1
 Grants Skill: Level (1-20) The Stars Answer
 Only Runes can be Socketed in this item
-100% increased effect of Socketed Runes
+{version:1}200% increased effect of Socketed Runes
+{version:2}100% increased effect of Socketed Runes
 ]],[[
 Sanguine Diviner
 Bone Wand

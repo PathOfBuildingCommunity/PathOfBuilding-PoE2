@@ -643,8 +643,11 @@ UniqueLifeLeechOvercapLife1
 ]],[[
 Decree of Loyalty
 Ancient Mail
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
-UniqueLocalIncreasedArmourAndEnergyShield29[100,200]
+{version:1}UniqueLocalIncreasedArmourAndEnergyShield29[200,300]
+{version:2}UniqueLocalIncreasedArmourAndEnergyShield29
 UniqueStrengthAndIntelligence3
 UniqueMaximumChaosResist1
 UniqueMaxLifeToConvertToArmourPerChaosResistance1

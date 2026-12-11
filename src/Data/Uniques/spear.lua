@@ -46,14 +46,18 @@ Adds (10-15) to (21-26) Physical Damage
 ]],[[
 The Ordained
 Grand Spear
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 Implicits: 3
 Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Righteous Descent
 25% increased Melee Strike Range with this weapon
-(100-150)% increased Physical Damage
+{version:1}(150-250)% increased Physical Damage
+{version:2}(100-150)% increased Physical Damage
 Adds 1 to (200-300) Lightning Damage
-+(3-7)% to Critical Hit Chance
+{version:1}+(5-8)% to Critical Hit Chance
+{version:2}+(3-7)% to Critical Hit Chance
 Life Leech recovers based on your Lightning damage as well as Physical damage
 Create a Fragment of Divinity in your Presence every 4 seconds
 ]],[[

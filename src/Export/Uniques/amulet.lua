@@ -160,12 +160,15 @@ Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Rege
 ]],[[
 Immaculate Adherence
 Solar Amulet
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 UniqueDamageRemovedFromManaBeforeLife3
 UniqueCannotHaveEnergyShield1
 UniqueEnergyShieldConvertedToDivinity1
 UniqueIncreasedMaximumDivinity1
-UniqueReducedMaximumDivinityPerCorruptedItem1[-50,-50]
+{version:1}UniqueReducedMaximumDivinityPerCorruptedItem1[-20,-20]
+{version:2}UniqueReducedMaximumDivinityPerCorruptedItem1
 UniqueSkillAndLifeCostsConvertedToDivinity1
 ]],[[
 Ligurium Talisman
@@ -174,7 +177,8 @@ Version: Pre 1.0.0
 Version: Current
 {version:2}UniqueGrantsSkillLiguriumSelfSacrifice1
 UniqueIncreasedEnergyShield3
-UniqueIncreasedSpirit6
+{version:1}UniqueIncreasedSpirit6[25,35]
+{version:2}UniqueIncreasedSpirit6
 UniqueIntelligence30
 UniqueEnergyShieldRegenerationFromLife1
 ]],[[
