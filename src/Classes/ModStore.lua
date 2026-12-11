@@ -483,6 +483,10 @@ local function isValidSocket(sockets, targetSocket)
 	return false
 end
 
+local function multiplierIsSuppressed(modStore, cfg, condition)
+	return modStore:GetCondition(condition, cfg) or cfg and cfg.skillCond and cfg.skillCond[condition]
+end
+
 ---@param mod Mod
 ---@param cfg? ModCfg
 ---@param globalLimits? table
@@ -521,7 +525,7 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 				for _, var in pairs(tag.varList) do
 					base = base + GetMultiplier(target, var, cfg)
 				end
-			else
+			elseif not tag.zeroIfCondition or not multiplierIsSuppressed(self, cfg, tag.zeroIfCondition) then
 				base = GetMultiplier(target, tag.var, cfg)
 			end
 			if tag.divVar then
@@ -595,7 +599,7 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 				for _, var in pairs(tag.varList) do
 					mult = mult + GetMultiplier(target, var, cfg)
 				end
-			else
+			elseif not tag.zeroIfCondition or not multiplierIsSuppressed(self, cfg, tag.zeroIfCondition) then
 				mult = GetMultiplier(target, tag.var, cfg)
 			end
 			local threshold = tag.threshold or GetMultiplier(tag.thresholdActor and thresholdTarget or target, tag.thresholdVar, cfg)

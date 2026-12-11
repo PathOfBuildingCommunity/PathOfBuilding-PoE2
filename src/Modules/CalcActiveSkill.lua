@@ -698,7 +698,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		skillGrantedEffect = activeGrantedEffect,
 		skillPart = activeSkill.skillPart,
 		skillTypes = activeSkill.skillTypes,
-		skillCond = { },
+		skillCond = { CannotConsumeCharges = skillTypes[SkillType.CannotConsumeCharges] },
 		skillDist = env.mode_effective and effectiveRange,
 		slotName = activeSkill.slotName,
 	}
@@ -1076,7 +1076,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				break
 			end
 		end
-		if effectTag and effectTag.modCond and not skillModList:GetCondition(effectTag.modCond, activeSkill.skillCfg) then
+		if effectTag and (
+			(effectTag.modCond and not skillModList:GetCondition(effectTag.modCond, activeSkill.skillCfg))
+			or (effectTag.requiresChargeConsumption and (activeSkill.skillCfg.skillCond.CannotConsumeCharges
+				or skillModList:GetCondition("CannotConsumeCharges", activeSkill.skillCfg)))
+		) then
 			t_remove(skillModList, i)
 		elseif effectType then
 			local buff

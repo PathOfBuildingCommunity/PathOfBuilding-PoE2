@@ -57,6 +57,103 @@ describe("TestSkills", function()
 		end
 	end
 
+	it("blocks charge consumption by Hollow Form's attack while keeping the player's Power Charges", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nLong Quarterstaff")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Hollow Form 20/0 1\nFalling Thunder 20/0 1")
+		build.skillsTab:PasteSocketGroup("Falling Thunder 20/0 1")
+		runCallback("OnFrame")
+		local hollowGroup, playerGroup = unpack(build.skillsTab.socketGroupList)
+		for _, gem in ipairs({ hollowGroup.gemList[2], playerGroup.gemList[1] }) do
+			gem.statSet = { FallingThunderPlayer = 2 }
+			gem.statSetCalcs = { FallingThunderPlayer = 2 }
+		end
+
+		assert.is_not_nil(selectActiveSkillById(hollowGroup, "FallingThunderPlayer"))
+		local unchargedProjectiles = build.calcsTab.mainOutput.ProjectileCount
+		build.configTab.input.usePowerCharges = true
+		build.configTab.input.overridePowerCharges = 1
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(1, build.calcsTab.mainOutput.RemovablePowerCharges)
+		assert.are.equals(unchargedProjectiles, build.calcsTab.mainOutput.ProjectileCount)
+
+		assert.is_not_nil(selectActiveSkillById(playerGroup, "FallingThunderPlayer"))
+		assert.is_true(build.calcsTab.mainOutput.ProjectileCount > unchargedProjectiles)
+	end)
+
+	it("keeps Bonestorm's explosion at its base radius when Inhibitor prevents charge consumption", function()
+		build.skillsTab:PasteSocketGroup("Bonestorm 20/0 1\nInhibitor 1/0 1")
+		build.skillsTab:PasteSocketGroup("Bonestorm 20/0 1")
+		runCallback("OnFrame")
+		local inhibitedGroup, uninhibitedGroup = unpack(build.skillsTab.socketGroupList)
+		for _, group in ipairs({ inhibitedGroup, uninhibitedGroup }) do
+			local gem = group.gemList[1]
+			gem.statSet = { BonestormPlayer = 2 }
+			gem.statSetCalcs = { BonestormPlayer = 2 }
+		end
+
+		build.configTab.input.usePowerCharges = true
+		build.configTab.input.overridePowerCharges = 3
+		build.configTab:BuildModList()
+
+		assert.is_not_nil(selectActiveSkillById(inhibitedGroup, "BonestormPlayer"))
+		assert.are.equals(3, build.calcsTab.mainOutput.RemovablePowerCharges)
+		assert.are.equals(0.5, build.calcsTab.mainOutput.AreaOfEffectRadiusMetres)
+
+		assert.is_not_nil(selectActiveSkillById(uninhibitedGroup, "BonestormPlayer"))
+		assert.are.equals(1.7, build.calcsTab.mainOutput.AreaOfEffectRadiusMetres)
+	end)
+
+	it("applies Barrage's Frenzy Charge repeats based on which skill Inhibitor supports", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nHunting Spear")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Lightning Spear 20/0 1\nInhibitor 1/0 1")
+		build.skillsTab:PasteSocketGroup("Barrage 20/0 1\nInhibitor 1/0 1")
+		runCallback("OnFrame")
+		local spearGroup, barrageGroup = unpack(build.skillsTab.socketGroupList)
+
+		build.configTab.input.useFrenzyCharges = true
+		build.configTab.input.overrideFrenzyCharges = 3
+		build.configTab:BuildModList()
+
+		local function checkRepeats(spearInhibited, barrageInhibited, expectedRepeats)
+			spearGroup.gemList[2].enabled = spearInhibited
+			barrageGroup.gemList[2].enabled = barrageInhibited
+			build.skillsTab:ProcessSocketGroup(spearGroup)
+			build.skillsTab:ProcessSocketGroup(barrageGroup)
+			assert.is_not_nil(selectActiveSkillById(spearGroup, "LightningSpearPlayer"))
+			local mainSkill = build.calcsTab.calcsEnv.player.mainSkill
+			assert.are.equals(3, build.calcsTab.mainOutput.RemovableFrenzyCharges)
+			assert.are.equals(expectedRepeats, mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "BarrageRepeats"))
+		end
+
+		checkRepeats(false, true, 2)
+		checkRepeats(true, false, 5)
+	end)
+
+	it("prevents an inhibited spell from spending a Power Charge for more damage", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0 1\nInhibitor 1/0 1")
+		build.skillsTab:PasteSocketGroup("Fireball 20/0 1")
+		runCallback("OnFrame")
+		local inhibitedGroup, uninhibitedGroup = unpack(build.skillsTab.socketGroupList)
+		build.configTab.input.usePowerCharges = true
+		build.configTab.input.overridePowerCharges = 1
+		build.configTab:BuildModList()
+
+		assert.is_not_nil(selectActiveSkillById(inhibitedGroup, "FireballPlayer"))
+		local inhibitedHit = build.calcsTab.mainOutput.AverageHit
+		assert.is_not_nil(selectActiveSkillById(uninhibitedGroup, "FireballPlayer"))
+		local uninhibitedHit = build.calcsTab.mainOutput.AverageHit
+
+		build.configTab.input.customMods = "Spells consume a Power Charge if able to deal 40% more Damage"
+		build.configTab:BuildModList()
+		assert.is_not_nil(selectActiveSkillById(inhibitedGroup, "FireballPlayer"))
+		assert.are.equals(inhibitedHit, build.calcsTab.mainOutput.AverageHit)
+		assert.is_not_nil(selectActiveSkillById(uninhibitedGroup, "FireballPlayer"))
+		assert.is_near(uninhibitedHit * 1.4, build.calcsTab.mainOutput.AverageHit, 0.0001)
+	end)
+
 	it("evaluates GemTag mod tags against active skill gem tags", function()
 		local modDB = build.calcsTab.mainEnv.modDB
 

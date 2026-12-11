@@ -10,6 +10,7 @@ local m_min = math.min
 local m_max = math.max
 local m_floor = math.floor
 local t_insert = table.insert
+local t_remove = table.remove
 local t_concat = table.concat
 
 local skillTypes = {
@@ -69,17 +70,39 @@ end
 local function makeSkillDataMod(dataKey, dataValue, ...)
 	return makeSkillMod("SkillData", "LIST", { key = dataKey, value = dataValue }, 0, 0, ...)
 end
+local removableChargeMultiplier = {
+	RemovablePowerCharge = true,
+	RemovableFrenzyCharge = true,
+	RemovableEnduranceCharge = true,
+	RemovableTotalCharges = true,
+}
 local function processMod(grantedEffect, mod, statName)
 	mod.source = grantedEffect.modSource
 	if type(mod.value) == "table" and mod.value.mod then
 		mod.value.mod.source = "Skill:"..grantedEffect.id
 	end
 
-	for _, tag in ipairs(mod) do
+	local globalEffect, chargeConditionIndex
+	for index, tag in ipairs(mod) do
 		if tag.type == "GlobalEffect" then
 			grantedEffect.hasGlobalEffect = true
-			break
+			globalEffect = tag
+		elseif tag.type == "Condition" and tag.var == "CannotConsumeCharges" and tag.neg then
+			chargeConditionIndex = index
 		end
+	end
+	for _, tag in ipairs(mod) do
+		if removableChargeMultiplier[tag.var] and (tag.type == "Multiplier" or tag.type == "MultiplierThreshold") then
+			if globalEffect then
+				globalEffect.requiresChargeConsumption = true
+			else
+				tag.zeroIfCondition = "CannotConsumeCharges"
+			end
+		end
+	end
+	-- Gate charge-spending buffs on the granting skill when the global effect is built.
+	if globalEffect and globalEffect.requiresChargeConsumption and chargeConditionIndex then
+		t_remove(mod, chargeConditionIndex)
 	end
 
 	local notMinionStat = false
