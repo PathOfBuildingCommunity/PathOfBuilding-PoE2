@@ -644,7 +644,19 @@ describe("TestItemParse", function()
 	it("keeps legacy base implicit variants as implicits", function()
 		for _, rawUnique in ipairs(data.uniques.belt) do
 			if rawUnique:match("Goregirdle") then
-				assert(rawUnique:find("Implicits: 3\n{variant:2}+(140-180) to Armour\n{variant:1}+(100-140) to Armour\nHas (1-3) Charm Slot", 1, true))
+				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.5.0", "Current" }, item.versionList)
+				for version, armour in ipairs({ "+(100-140) to Armour", "+(140-180) to Armour" }) do
+					item.selectedVersion = version
+					item:BuildAndParseRaw()
+					local active = { }
+					for _, line in ipairs(item.implicitModLines) do
+						if item:CheckModLineVariant(line) then
+							table.insert(active, line.line)
+						end
+					end
+					assert.same({ armour, "Has (1-3) Charm Slot" }, active)
+				end
 				return
 			end
 		end
@@ -763,12 +775,15 @@ describe("TestItemParse", function()
 		end
 	end)
 
-	it("inherits implicits from variant base types", function()
+	it("keeps fixed and scaling Raise Shield grants in the implicit section", function()
 		for _, rawUnique in ipairs(data.uniques.shield) do
 			if rawUnique:match("The Surrender") then
-				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
 				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.4.0", "Pre 1.0.0", "Current" }, item.versionList)
 				assert.are.equals(75, item.requirements.level)
+				assert.equals(2, #item.implicitModLines)
+				assert.equals("Grants Skill: Raise Shield", item.implicitModLines[1].line)
+				assert.equals("Grants Skill: Level (1-20) Raise Shield", item.implicitModLines[2].line)
 				return
 			end
 		end

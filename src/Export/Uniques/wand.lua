@@ -40,10 +40,14 @@ UniqueChanceToNotConsumeCorpse1
 ]],[[
 Lifesprig
 Attuned Wand
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedMana1
 UniqueGlobalSpellGemsLevel1
 UniqueIncreasedCastSpeed1
-UniqueLeechLifeOnSpellCast1
+{version:1}UniqueLeechLifeOnSpellCast1
+{version:2}UniqueLifeRegenOnSpellCast1
+{version:2}UniqueOvergrowPlantAfterSpendingMana1
 ]],[[
 Liminal Coil
 Twisted Wand
@@ -57,11 +61,14 @@ UniqueSpellDamageAsExtraPhysicalPerCurse1
 ]],[[
 Runeseeker's Call
 Runic Fork
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 Sockets: S S S S S
 UniqueTheStarsAnswerSkill1
 UniqueOnlySocketRunes1
-UniqueLocalIncreasedRuneEffect1
+{version:1}UniqueLocalIncreasedRuneEffect1[200,200]
+{version:2}UniqueLocalIncreasedRuneEffect1
 ]],[[
 Sanguine Diviner
 Bone Wand

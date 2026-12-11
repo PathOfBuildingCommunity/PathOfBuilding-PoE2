@@ -44,16 +44,16 @@ UniqueWindSkillsBoostedByIgnitedGround1
 ]],[[
 Blackflame
 Amethyst Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Current
 UniqueManaRegeneration2
-{variant:1}UniqueIgniteEffect1[50,50]
-{variant:2}UniqueIgniteEffect1
-{variant:1}UniqueIgniteDuration1[50,50]
-{variant:2}UniqueIgniteDuration1
+{version:1}UniqueIgniteEffect1[50,50]
+{version:2}UniqueIgniteEffect1
+{version:1}UniqueIgniteDuration1[50,50]
+{version:2}UniqueIgniteDuration1
 UniqueEnemiesIgniteChaosDamage1
-{variant:2}UniqueWitherNeverExpiresOnIgnitedEnemies1
-{variant:2}UniqueWitherInflictedAlsoIncreasesFireDamageTaken1
+{version:2}UniqueWitherNeverExpiresOnIgnitedEnemies1
+{version:2}Withered you inflict also increases Fire Hit Damage Taken
 ]],[[
 Blackheart
 Iron Ring
@@ -162,12 +162,14 @@ UniqueConsecratedGroundStationaryRing1
 ]],[[
 Glowswarm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedMana35
 UniqueFlaskManaRecoveryRate3
-UniqueManaFlaskChargeGeneration2
-{variant:2}UniqueGuardFromManaFlask1
+{version:1,2}UniqueManaFlaskChargeGeneration2[10,15]
+{version:3}UniqueManaFlaskChargeGeneration2[18,30]
+{version:2,3}UniqueGuardFromManaFlask1
 ]],[[
 Heartbound Loop
 Pearl Ring
@@ -179,13 +181,15 @@ UniqueMinionReviveSpeed2
 ]],[[
 Icefang Orbit
 Iron Ring
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 UniqueAddedPhysicalDamage8
 UniqueDexterity23
-UniqueBaseChanceToPoison3
 UniqueChilledWhilePoisoned1
 UniqueNonChilledEnemiesPoisonAndChill1
-UniquePoisonEffect1
+{version:1}UniquePoisonEffect1[15,25]
+{version:2}UniquePoisonEffect1[25,35]
 ]],[[
 Kalandra's Touch
 Ring
@@ -210,11 +214,13 @@ UniqueAllDefences1
 ]],[[
 Original Sin
 Amethyst Ring
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueChaosResist21
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueChaosResist21
 UniqueElementalDamageConvertToChaos1
-{variant:1}UniqueChaosResistanceIsZero1
+{version:1}UniqueChaosResistanceIsZero1
+{version:3}Chaos Resistance of Enemies in your Presence is 0
 ]],[[
 Perandus Seal
 Gold Ring
@@ -254,14 +260,16 @@ UniqueAllAttributes9
 ]],[[
 Seed of Cataclysm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
-UniqueSpellCriticalStrikeChance3
-{variant:1}UniqueSpellCriticalStrikeMultiplier1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueSpellCriticalStrikeChance3[30,50]
+{version:3}UniqueSpellCriticalStrikeChance3[25,40]
+{version:1}UniqueSpellCriticalStrikeMultiplier1
 UniqueChaosResist20
 UniqueManaCostReduction2
-{variant:2}UniqueSpellCriticalStrikeMultiplierPerSpellCritRecently1
-{variant:2}UniqueChanceForSpellCriticalHitsToBeLucky1
+{version:2,3}UniqueSpellCriticalStrikeMultiplierPerSpellCritRecently1
+{version:2,3}UniqueChanceForSpellCriticalHitsToBeLucky1
 ]],[[
 Snakepit
 Pearl Ring
@@ -275,10 +283,13 @@ UniqueSpellsCannotPierce1
 ]],[[
 The Taming
 Prismatic Ring
+LevelReq: 42
 League: Runes of Aldur
 UniqueAllResistances29
 UniqueDamagePerElementalAilment1
-UniqueWindSkillsBoostedByAllElementalGrounds1
+Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Ignited Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Shocked Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Chilled Ground
 ]],[[
 Thief's Torment
 Emerald Ring
@@ -301,13 +312,17 @@ UniqueHitDamageAgainstEnemiesInPresence1
 ]],[[
 Venopuncture
 Iron Ring
+LevelReq: 36
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 UniqueAddedPhysicalDamage7
 UniqueStrength20
 UniqueChilledWhileBleeding1
 UniqueNonChilledEnemiesBleedAndChill1
-UniqueGlobalChanceToBleed2
+{version:1}UniqueGlobalChanceToBleed2
 UniqueBleedEffect1
+{version:2}Bleeding Enemies you Kill with Hits Shatter
 ]],[[
 Ventor's Gamble
 Gold Ring

@@ -5,24 +5,30 @@ return {
 [[
 Double Vision
 Dyad Crossbow
+Version: Pre 1.0.0
+Version: Current
 League: Rise of the Abyssal
-Implicits: 2
+Implicits: 3
 Grants Skill: Level (1-20) Gemini Surge
-Loads an additional bolt
+{version:1}Loads an additional bolt
+{version:2}Rain Skills fire an additional Projectile
 Adds (14-21) to (25-37) Physical Damage
 +5% to Critical Hit Chance
-(15-25)% increased Reload Speed
-When you reload, triggers Gemini Surge to alternately
+(15-25)% increased Reload speed
+When you Reload, triggers Gemini Surge to alternately
 gain (2-6) Cold Surges or (2-6) Fire Surges
 ]],[[
 The Last Lament
 Desolate Crossbow
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-Implicits: 1
+Implicits: 2
 Grants Skill: Level (1-20) Compose Requiem
+{version:2}(15-25)% increased Cooldown Recovery Rate
 (250-300)% increased Physical Damage
 (10-20)% increased Attack Speed
-(40-60)% reduced Reload Speed
+(40-60)% reduced Reload speed
 Leeches (5-10)% of Physical Damage as Life
 (10-20)% chance to load a bolt into all Crossbow skills on Kill
 Sacrifice 300 Life to not consume the last bolt when firing
@@ -51,13 +57,18 @@ expend Ammunition if you've Reloaded Recently
 ]],[[
 Redemption
 Trarthan Cannon
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
-Implicits: 1
+Implicits: 2
 Cannot load or fire Ammunition
+{version:2}(25-35)% increased Cooldown Recovery Rate for Grenade Skills
 (300-400)% increased Physical Damage
 Hits with this Weapon have no Critical Damage Bonus
 (20-40)% reduced Cooldown Recovery Rate
-Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill
- Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
+{version:1}Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill
+{version:1} Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
+{version:2}Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill
+{version:2}Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
 ]],
 }

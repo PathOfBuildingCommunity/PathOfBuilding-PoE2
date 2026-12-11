@@ -64,28 +64,33 @@ UniquePhysicalDamageTakenPercentToReflect1
 ]],[[
 The Brass Dome
 Champion Cuirass
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[300,400]
-{variant:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[400,500]
-{variant:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[700,800]
-{variant:4}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3
-{variant:1}UniqueMaximumElementalResistance1[5,5]
-{variant:2,3,4}UniqueMaximumElementalResistance1
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[300,400]
+{version:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[400,500]
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[700,800]
+{version:4,5}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3
+{version:1}UniqueMaximumElementalResistance1[5,5]
+{version:2,3,4}UniqueMaximumElementalResistance1[-5,-1]
+{version:5}UniqueMaximumElementalResistance1[-10,-5]
 UniqueStunThreshold3
 UniqueTakeNoExtraDamageFromCriticalStrikes1
 ]],[[
 Edyrn's Tusks
 Iron Cuirass
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent19
-{variant:1}UniqueGlobalChanceToBleed1[10,10]
-{variant:2}UniqueGlobalChanceToBleed1
-UniqueSlowPotency1
+{version:1}UniqueGlobalChanceToBleed1[10,10]
+{version:2}UniqueGlobalChanceToBleed1
+{version:1,2}UniqueSlowPotency1
 UniqueAttackerTakesDamage3
+{version:3}Cannot be Heavy Stunned while Sprinting
+{version:3}Possessed by Spirit Of The Boar
 ]],[[
 Geofri's Sanctuary
 Revered Vestments
@@ -121,31 +126,39 @@ UniqueNoExtraBleedDamageWhileMoving1
 ]],[[
 Kaom's Heart
 Conqueror Plate
-Variant: Pre 0.2.1
-Variant: Current
-{variant:1}UniqueIncreasedLife2[1000,1000]
-{variant:2}UniqueIncreasedLife2
+Version: Pre 0.2.1
+Version: Current
+{version:1}UniqueIncreasedLife2[1000,1000]
+{version:2}UniqueIncreasedLife2
 UniqueRemoveSpirit1
 ]],[[
-Kingsguard
+The Biting Gale
 Full Plate
 UniqueIncreasedLife28
 UniqueIncreasedMana17
-UniqueAllResistances8
 UniqueEnduranceChargeDuration1
 UniqueLifeGainedOnEnduranceChargeConsumed1
+UniqueAllResistances8
+(70-100)% increased Armour
+Deflect all Hits you take while you have Endurance Charges
+-10% to amount of Damage Prevented by Deflection
+Lose 1 Endurance Charge when you take Damage from a Deflected Hit
 ]],[[
 Titanrot Cataphract
 Maraketh Cuirass
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12[200,300]
-{variant:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12
-{variant:1}UniquePercentageStrength2[10,20]
-{variant:2}UniquePercentageStrength2
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Stone Ward
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12[200,300]
+{version:2,3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12
+{version:1}UniquePercentageStrength2[10,20]
+{version:2,3}UniquePercentageStrength2
 UniquePercentageDexterity2
 UniquePercentageIntelligence2
 UniqueNoLifeRegeneration1
+{version:3}Cannot be Light Stunned
 ]],[[
 Wandering Reliquary
 Steel Plate
@@ -161,12 +174,15 @@ UniquePhysicalDamagePreventedRecoup1
 [[
 Ashrend
 Pathfinder Coat
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Oaksworn Flame
 UniqueIncreasedLife16
-{variant:2}UniqueStrength31
-{variant:1}UniqueFireResist8[20,30]
-{variant:2}UniqueFireResist8
+{version:2,3}UniqueStrength31
+{version:1}UniqueFireResist8[20,30]
+{version:2,3}UniqueFireResist8
 UniqueCannotBeIgnited1
 UniquePhysicalAttackDamageTaken1
 ]],[[
@@ -183,39 +199,64 @@ UniqueCanBeInstilled
 ]],[[
 Briskwrap
 Rhoahide Coat
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent22
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+{version:2,3,4}UniqueLocalIncreasedEvasionRatingPercent22
 UniqueFlaskLifeRecoveryRate2
 UniqueFlaskManaRecoveryRate1
 UniqueDexterity11
 UniqueColdResist10
-{variant:3}UniqueEvasionAppliesToDeflection1
+{version:3,4}UniqueEvasionAppliesToDeflection1
+{version:4}Every 3 seconds, Consume a Corpse in your Presence
+{version:4}Gain +(1-3) Life Flask Charges when you Consume a Corpse
+{version:4}Gain +(1-3) Mana Flask Charges when you Consume a Corpse
+{version:4}25% chance to gain a Frenzy Charge when you Consume a Corpse
 ]],[[
 Bristleboar
 Leather Vest
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedEvasionRatingPercent5[40,80]
-{variant:2}UniqueLocalIncreasedEvasionRatingPercent5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionRatingPercent5[40,80]
+{version:2,3}UniqueLocalIncreasedEvasionRatingPercent5
 UniqueIncreasedLife4
-{variant:2}UniqueLifeRegeneration15
-{variant:1}UniqueGainRageWhenHit1[3,3]
-{variant:2}UniqueGainRageWhenHit1
-UniqueGainRageWhenCrit1
+{version:1}UniqueGainRageWhenHit1[3,3]
+{version:2,3}UniqueGainRageWhenHit1
+{version:1,2}UniqueGainRageWhenCrit1[10,10]
+{version:3}UniqueGainRageWhenCrit1[30,30]
++(15-20) to Maximum Rage
+Rage also grants 1 Life Regenerated per second
 ]],[[
 Dustbloom
 Studded Vest
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent9
 UniqueColdResist11
-UniqueFragileRegrowth1
+{version:1}Maximum 10 Fragile Regrowth
+{version:1}0.5% of maximum Life Regenerated per second per Fragile Regrowth
+{version:1}10% increased Mana Regeneration Rate per Fragile Regrowth
+{version:1}Lose all Fragile Regrowth when Hit
+{version:1}Gain 1 Fragile Regrowth each second
+{version:2}Maximum 10 Fragile Regrowth
+{version:2}When Hit, lose all stacks of Fragile Regrowth to recover 10% of maximum Life and Mana per stack over 4 seconds
+{version:2}Grants the Fragile Regrowth Buff
+{version:2}UniqueRecoupSpeed1
+{version:2}(10-50)% increased Life and Mana Regeneration Rate
+{version:2}(10-50)% increased Flask Recovery Rate
+{version:2}(10-50)% increased Energy Shield Recharge Rate
 ]],[[
 Foxshade
 Quilted Vest
-UniqueLocalIncreasedEvasionRating2
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionRating2[50,70]
+{version:2}UniqueLocalIncreasedEvasionRating2[80,120]
 UniqueDexterity8
-UniqueMovementVelocityOnFullLife1
+{version:1}UniqueMovementVelocityOnFullLife1[10,10]
+{version:2}UniqueMovementVelocityOnFullLife1[20,20]
 UniqueGlobalEvasionOnFullLife1
 ]],[[
 Hyrri's Ire
@@ -237,16 +278,20 @@ UniqueCanEvadeAllDamageNotHitRecently1
 ]],[[
 Quatl's Molt
 Serpentscale Coat
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent23
-{variant:1}UniqueIncreasedLife1[30,50]
-{variant:2,3}UniqueIncreasedLife1
-UniqueChaosResist8
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:4}Grants Skill: Serpent Bearer
+{version:2,3,4}UniqueLocalIncreasedEvasionRatingPercent23
+{version:1}UniqueIncreasedLife1[30,50]
+{version:2,3,4}UniqueIncreasedLife1
+{version:1,2,3}UniqueChaosResist8[17,23]
 UniqueLifeRegeneration1
 UniqueCannotBePoisoned1
-{variant:3}UniqueEvasionAppliesToDeflection2
+{version:3,4}UniqueEvasionAppliesToDeflection2
+{version:4}UniqueChaosResist8
 ]],[[
 Queen of the Forest
 Smuggler Coat
@@ -311,14 +356,14 @@ UniqueDrainManaHealLife1
 Cloak of Defiance
 Havoc Raiment
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Current
 UniqueLocalIncreasedEnergyShieldPercent14
 UniqueIncreasedMana20
-{variant:1}UniqueManaRegeneration8[50,50]
-{variant:2}UniqueManaRegeneration8
-{variant:1}UniqueDamageRemovedFromManaBeforeLife1[30,30]
-{variant:2}UniqueDamageRemovedFromManaBeforeLife1
+{version:1}UniqueManaRegeneration8[50,50]
+{version:2}UniqueManaRegeneration8
+{version:1}UniqueDamageRemovedFromManaBeforeLife1[30,30]
+{version:2}UniqueDamageRemovedFromManaBeforeLife1
 ]],[[
 Cloak of Flame
 Silk Robe
@@ -386,12 +431,12 @@ UniqueRechargeNotInterruptedRecently1
 Silks of Veneration
 Enlightened Robe
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:2}UniqueLocalIncreasedEnergyShieldPercent27
+Version: Pre 0.4.0
+Version: Current
+{version:2}UniqueLocalIncreasedEnergyShieldPercent27
 UniqueIncreasedSpirit11
 UniqueIntelligence37
-{variant:1}UniqueAllResistances6
+{version:1}UniqueAllResistances6
 UniqueEnergyShieldRechargeRate7
 UniqueEnergyShieldAppliesElementalReduction1
 ]],[[
@@ -439,13 +484,15 @@ UniqueChanceToAvoidDeath1
 ]],[[
 Belly of the Beast
 Explorer Armour
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion16
 UniqueIncreasedLife31
 UniqueStunThreshold11
 UniqueInstantLifeFlaskRecovery1
-{variant:2}UniqueAttackerTakesDamage6
+{version:2,3}UniqueAttackerTakesDamage6
+{version:3}Life Recovery from Flasks can Overflow Maximum Life
 ]],[[
 Coat of Red
 Chain Mail
@@ -457,56 +504,70 @@ UniqueReceiveBleedingWhenHit1
 The Coming Calamity
 Heroic Armour
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Current
 UniqueGrantsHeraldOfAsh1
 UniqueGrantsHeraldOfIce1
 UniqueGrantsHeraldOfThunder1
 UniqueAllResistances20
 UniqueEnemiesInPresenceNoElementalResist1
-{variant:2}UniqueHeraldDamage1
+{version:2}UniqueHeraldDamage1
 ]],[[
 Doryani's Prototype
 Scale Mail
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion13
 UniqueIncreasedLife29
 UniqueArmourAppliesToLightningDamage1
 UniqueNearbyEnemyLightningResistanceEqual1
 UniqueLightningResistNoReduction1
+{version:2}-(40-20)% to Lightning Resistance
 ]],[[
 The Fallen Formation
 Lamellar Mail
-Source: No longer obtainable
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueLocalIncreasedArmourAndEvasion29
-UniqueStrength20
-UniqueDexterity37
+Base Implicits: false
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Enduring Legacy
+{version:1}UniqueLocalIncreasedArmourAndEvasion29[100,200]
+{version:2}UniqueLocalIncreasedArmourAndEvasion29
+{version:1}UniqueStrength20
+{version:1}UniqueDexterity37
+{version:2}+60 to Spirit
+{version:2}UniqueStrengthAndDexterity4
 UniqueLifeRegeneration19
-UniqueMaximumValour1
-UniqueValourAlwaysMaximum1
+{version:1}-20 to maximum Valour
+{version:1}Banners always have maximum Valour
+{version:2}UniqueFallenFormationArmourAndEvasionAura1
 ]],[[
 Irongrasp
-Vagabond Armour
-Variant: Pre 0.1.1
-Variant: Current
+{version:1,2}Vagabond Armour
+{version:3}Knight Armour
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion9
-{variant:2}UniqueStrength32
+{version:2}UniqueStrength32[20,30]
 UniqueStunThreshold9
 UniqueIronGrip1
 UniqueIronWill1
+{version:3}UniqueStrength32
 ]],[[
 Lightning Coil
 Ancestral Mail
 League: Rise of the Abyssal
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Current
 ValakosLuckUnique__1
 UniqueLocalIncreasedArmourAndEvasion14
 UniqueIncreasedLife30
 UniqueDexterity43
 UniqueLightningResist13
-{variant:1}UniquePhysicalDamageTakenAsLightningPercent1[20,40]
-{variant:2}UniquePhysicalDamageTakenAsLightningPercent1
+{version:1}UniquePhysicalDamageTakenAsLightningPercent1[20,40]
+{version:2}UniquePhysicalDamageTakenAsLightningPercent1
 ]],[[
 Pariah's Embrace
 Cloaked Mail
@@ -537,12 +598,14 @@ Variant: Current
 UniqueEnemiesInPresenceIntimidate1
 ]],[[
 Pragmatism
-Explorer Armour
+Maji Platemail
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
-UniqueLocalIncreasedArmourAndEvasion22
 UniqueAllResistances15
-UniqueChaosResist19
-UniqueCharmsNoCharges1
+UniqueLocalIncreasedArmourAndEvasion22
++17% to Chaos Resistance
++(1-3) Charm Slots
+Charms cannot be Used
+Grants Wildwood Empowerment Bonuses based on your Charms
 ]],[[
 The Sunken Vessel
 Knight Armour
@@ -580,8 +643,11 @@ UniqueLifeLeechOvercapLife1
 ]],[[
 Decree of Loyalty
 Ancient Mail
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
-UniqueLocalIncreasedArmourAndEnergyShield29
+{version:1}UniqueLocalIncreasedArmourAndEnergyShield29[200,300]
+{version:2}UniqueLocalIncreasedArmourAndEnergyShield29
 UniqueStrengthAndIntelligence3
 UniqueMaximumChaosResist1
 UniqueMaxLifeToConvertToArmourPerChaosResistance1
@@ -590,33 +656,45 @@ UniqueDamageOvertimeDoesNotBypassEnergyShield1
 ]],[[
 Enfolding Dawn
 Pilgrim Vestments
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEnergyShield6
 UniqueIncreasedSpirit1
-UniqueAllResistances5
+{version:1}UniqueAllResistances5[5,15]
+{version:2}UniqueAllResistances5[10,20]
 UniqueNoManaPerIntelligence1
 ]],[[
 Reverie
 Shaman Mantle
-Variant: Pre 0.1.1
-Variant: 0.5.0
-Variant: Current
-{variant:3}UniqueSigilOfLifeSkill1
+Version: Pre 0.1.1
+Version: 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:3,4}UniqueSigilOfLifeSkill1
 UniqueLocalIncreasedArmourAndEnergyShield7
 UniqueFireResist9
-{variant:1}UniqueChaosResist7[13,17]
-{variant:2,3}UniqueChaosResist7
-{variant:1}UniqueReducedFlaskChargesUsed1[25,50]
-{variant:2}UniqueReducedFlaskChargesUsed1
-{variant:1,2}UniqueFlaskChanceToNotConsume1
-{variant:3}UniqueLifeRegenerationFromLifeFlaskRecovery1
-{variant:3}UniqueLifeFlaskRecoveryAmount1
+{version:1}UniqueChaosResist7[13,17]
+{version:2,3,4}UniqueChaosResist7
+{version:1}UniqueReducedFlaskChargesUsed1[25,50]
+{version:2}UniqueReducedFlaskChargesUsed1
+{version:1,2}UniqueFlaskChanceToNotConsume1
+{version:3,4}UniqueLifeRegenerationFromLifeFlaskRecovery1
+{version:3}UniqueLifeFlaskRecoveryAmount1[-60,-40]
+{version:4}UniqueLifeFlaskRecoveryAmount1[-70,-60]
 ]],[[
 Icetomb
 Mail Vestments
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Arctic Tomb
 UniqueStrength10
 UniqueIntelligence9
-UniqueColdResist7
-UniqueFreezeDamageMaximumMana1
+{version:1}+(30-40)% to Cold Resistance
+{version:1}Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
+{version:2}+75% to Cold Resistance
+{version:2}(120-160)% increased Armour and Energy Shield
+{version:2}+(60-100) to maximum Mana
 ]],[[
 The Mutable Star
 Cleric Vestments
@@ -631,14 +709,14 @@ UniqueDefendWithArmourPerEnergyShield1
 Sacrosanctum
 Corvus Mantle
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Current
 UniqueLocalIncreasedArmourAndEnergyShield19
 UniqueStrength35
 UniqueIntelligence33
 UniqueChaosResist26
-{variant:1}UniqueDamageTakenGainedAsLife2[5,10]
-{variant:2}UniqueDamageTakenGainedAsLife2
+{version:1}UniqueDamageTakenGainedAsLife2[5,10]
+{version:2}UniqueDamageTakenGainedAsLife2
 UniqueLifeRecoupAppliesToEnergyShield1
 ]],[[
 Soul Mantle
@@ -688,10 +766,16 @@ UniqueGainManaAsExtraArmour1
 [[
 Apron of Emiran
 Hermit Garb
-UniqueLocalIncreasedEvasionAndEnergyShield6
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Guillotine
+{version:1}(30-50)% increased Evasion and Energy Shield
 UniqueDexterity12
 UniqueReducedBleedDuration1
 UniqueBleedsAlwaysAggravated1
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield6
+{version:2}+(50-60) to maximum Life
 ]],[[
 Cospri's Will
 Assassin Garb
@@ -705,44 +789,57 @@ UniqueWitherNeverExpires1
 ]],[[
 The Dancing Mirage
 Wayfarer Jacket
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedEvasionAndEnergyShield3[60,100]
-{variant:2}UniqueLocalIncreasedEvasionAndEnergyShield3
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:3}UniqueGrantsSkillDancingMirages1
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield3[60,100]
+{version:2,3}UniqueLocalIncreasedEvasionAndEnergyShield3
 UniqueLightningResist3
 UniqueReducedDamageIfNotHitRecently1
 UniqueIncreasedEvasionIfHitRecently1
 ]],[[
 Forgotten Warden
 Primal Markings
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 UniqueSpiritVesselSkill1
 UniqueDeflectionRatingPerMissingEnergyShield1
-UniqueLocalIncreasedEvasionAndEnergyShield20
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield20[200,300]
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield20[150,200]
 UniqueDexterity46
 UniqueCompanionLife1
 UniqueDamageFromDeflectedHitsTakenFromCompanion1
 ]],[[
 Gloomform
 Waxed Jacket
-Variant: Pre 0.1.1
-Variant: Current
-UniqueLocalIncreasedEvasionRatingPercent4
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Shadow Illusion
 UniqueDexterity7
-{variant:2}UniqueFireResist29
+{version:2,3}UniqueFireResist29
 UniqueLightRadius2
-UniqueSmokeCloudWhenStationary1
+{version:1,2}You have a Smoke Cloud around you while stationary
+(100-150)% increased Evasion and Energy Shield
+{version:3}Enemies in your Presence are Blinded
+{version:3}Double Evasion Rating while Sprinting
 ]],[[
 Redflare Conduit
 Anchorite Garb
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedMana16
-{variant:1}UniqueLightningResist12[20,30]
-{variant:2}UniqueLightningResist12
+{version:1}UniqueLightningResist12[20,30]
+{version:2,3}UniqueLightningResist12
 UniquePowerChargeOnHit1
 UniqueLosePowerChargesOnMaxCharges1
 UniqueShockOnMaxPowerCharges1
+{version:3}(80-100)% increased Evasion and Energy Shield
+{version:3}+3 to Maximum Power Charges
 ]],[[
 Sierran Inheritance
 Marabout Garb
@@ -758,14 +855,26 @@ UniqueColdResist27
 UniqueReverseChill1
 ]],[[
 Zerphi's Serape
-Scalper's Jacket
+{version:1}Scalper's Jacket
+{version:2}Reckoner Jacket
+Version: Pre 1.0.0
+Version: Current
+LevelReq: 65
 League: Dawn of the Hunt
-UniqueLocalIncreasedEvasionAndEnergyShield9
+Base Implicits: false
+Implicits: 1
+{version:2}Gain 1 Tailwind when you enter Stealth
+{version:1}(60-80)% increased Evasion and Energy Shield
 UniqueIncreasedMana21
 UniqueReducedLocalAttributeRequirements3
-UniqueLifeRegenerationRate2
+{version:1}UniqueLifeRegenerationRate2
 UniqueManaRegeneration31
 UniqueHasSoulEater1
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield9
+{version:2}(0-50)% less Life Regeneration Rate
+{version:2}Life Regeneration can Overflow Maximum Life
+{version:2}Lose 1% of Life per second while you have a Soul
+{version:2}(2-4)% increased Life Regeneration rate per Soul
 ]],
 -- Body: Armour/Evasion/Energy Shield
 [[

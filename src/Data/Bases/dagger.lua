@@ -19,7 +19,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger1"] = {
 	socketLimit = 3,
 	tags = { dagger = true, default = true, ezomyte_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 3, PhysicalMax = 10, CritChanceBase = 15, AttackRateBase = 1.55, Range = 10, },
+	weapon = { PhysicalMin = 4, PhysicalMax = 7, CritChanceBase = 15, AttackRateBase = 1.85, Range = 14, },
 	req = { },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger2"] = {

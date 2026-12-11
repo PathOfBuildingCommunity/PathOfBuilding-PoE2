@@ -13,22 +13,32 @@ UniquePercentageIntelligence1
 ]],[[
 Blood Price
 Fierce Greathelm
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
 UniqueEnemiesInPresenceReservesLife1
 UniqueLifeRegeneration18
 UniqueStunThreshold17
 UniquePresenceRadius3
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26[80,120]
+{version:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
+{version:2}+(180-220) to maximum Life
+{version:2}Attacks gain added Physical damage equal to (25-33)% of their Life Cost
+{version:2}Blood Magic
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
-Variant: Pre 0.1.1
-Variant: Current
-UniqueIncreasedAccuracy5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}+(100-150) to Accuracy Rating
 UniqueIncreasedLife27
-{variant:2}UniqueFireResist28
+{version:2,3}UniqueFireResist28
 UniqueLightRadius11
 UniqueLifeLeechToAllies1
+{version:3}(40-60)% increased Armour
+{version:3}Leech (5-15)% of Physical Attack Damage as Life against Ignited Enemies
+{version:3}Life Leech recovers based on Fire damage as well as Physical damage
 ]],[[
 Deidbell
 Elite Greathelm
@@ -42,14 +52,17 @@ UniqueWarcryAreaOfEffect1
 ]],[[
 Ezomyte Peak
 Soldier Greathelm
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7
-{variant:1}UniqueIncreasedLife11[30,50]
-{variant:2}UniqueIncreasedLife11
-{variant:2}UniqueLifeRegeneration13
-UniqueAreaOfEffect1
+{version:1}UniqueIncreasedLife11[30,50]
+{version:2,3}UniqueIncreasedLife11
+{version:2,3}UniqueLifeRegeneration13
+{version:1,2}UniqueAreaOfEffect1[10,20]
 UniqueUnwaveringStance1
+{version:3}UniqueAreaOfEffect1
++(100-160) to Stun Threshold
 ]],[[
 Horns of Bynden
 Rusted Greathelm
@@ -79,10 +92,16 @@ UniqueIncreasedStunThresholdPerRage1
 [[
 Alpha's Howl
 Armoured Cap
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Werewolf Pack
 UniqueLocalIncreasedEvasionRatingPercent18
-UniqueIncreasedSpirit4
+{version:1}UniqueIncreasedSpirit4[100,100]
 UniqueColdResist16
 UniqueDoublePresenceRadius1
+{version:2}UniqueIncreasedSpirit4[60,60]
+{version:2}Packleader
 ]],[[
 The Black Insignia
 Corsair Cap
@@ -91,7 +110,6 @@ UniqueLocalIncreasedEvasionRatingPercent24
 UniqueItemFoundRarityIncrease20
 UniqueLightningResist24
 UniqueTailwindOnCriticalStrike1
-UniqueLoseTailwindOnHit1
 ]],[[
 Constricting Command
 Viper Cap
@@ -144,20 +162,30 @@ UniqueManaRegeneration4
 ]],[[
 Myris Uxor
 Covert Hood
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent14
 UniqueIncreasedAccuracy6
 UniqueIncreasedMana18
-UniqueCullingStrikeThreshold1
+{version:1}100% increased Culling Strike Threshold
+{version:2}Grants the Executioner Buff
 ]],[[
 Radiant Grief
 Lace Hood
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Radiance
 UniqueLocalIncreasedEvasionRatingPercent1
-UniqueFireResist15
+{version:1,2}UniqueFireResist15[15,25]
 UniqueLightRadius10
-{variant:1}UniqueIgniteEnemiesInPresence1[100,100]
-{variant:2}UniqueIgniteEnemiesInPresence1
+{version:1}UniqueIgniteEnemiesInPresence1[100,100]
+{version:2}UniqueIgniteEnemiesInPresence1[200,200]
+{version:3}UniqueFireResist15
+{version:3}Increases and Reductions to Light Radius also apply to Ignite Magnitude
+{version:3}+(30-50) to maximum Life
+{version:3}Increases to Light Radius also apply to Area of Effect for Radiance
 ]],[[
 Starkonja's Head
 Leatherbound Hood
@@ -223,15 +251,15 @@ UniqueLightRadius1
 Indigon
 Magus Tiara
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedEnergyShieldPercent26[60,100]
-{variant:2}UniqueLocalIncreasedEnergyShieldPercent26
+Version: Pre 0.4.0
+Version: Current
+{version:1}UniqueLocalIncreasedEnergyShieldPercent26[60,100]
+{version:2}UniqueLocalIncreasedEnergyShieldPercent26
 UniqueIncreasedMana49
-{variant:1}UniqueSpellDamagePerManaSpent1[35,50]
-{variant:2}UniqueSpellDamagePerManaSpent1
-{variant:1}UniqueManaCostPerManaSpent1[35,50]
-{variant:2}UniqueManaCostPerManaSpent1
+{version:1}UniqueSpellDamagePerManaSpent1[35,50]
+{version:2}UniqueSpellDamagePerManaSpent1
+{version:1}UniqueManaCostPerManaSpent1[35,50]
+{version:2}UniqueManaCostPerManaSpent1
 UniqueCannotRecoverManaExceptRegen1
 ]],[[
 Mask of the Stitched Demon
@@ -436,17 +464,20 @@ UniqueEnemiesInPresenceLowLife1
 ]],[[
 Keeper of the Arc
 Spiritbone Crown
+LevelReq: 62
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
-{variant:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
-{variant:3}UniqueLocalIncreasedArmourAndEnergyShield17
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
+{version:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
+{version:3,4}UniqueLocalIncreasedArmourAndEnergyShield17
 UniqueLifeRegeneration10
 UniqueManaRegeneration26
-{variant:1}UniqueAlternatingDamageTaken1[-30,-30]
-{variant:2,3}UniqueAlternatingDamageTaken1
+{version:1}UniqueAlternatingDamageTaken1[-30,-30]
+{version:2,3}UniqueAlternatingDamageTaken1[-40,-40]
+{version:4}Grants Runic Influx
 ]],[[
 Vestige of Darkness
 Tenebrous Crown
@@ -523,10 +554,10 @@ UniqueBloodMagic1
 Mind of the Council
 Death Mask
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedEvasionAndEnergyShield16[60,90]
-{variant:2}UniqueLocalIncreasedEvasionAndEnergyShield16
+Version: Pre 0.4.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield16[60,90]
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield16
 UniqueIncreasedMana42
 UniqueLightningResist25
 UniqueAttackManaCost1
@@ -558,14 +589,14 @@ UniqueChaosResist15
 Solus Ipse
 Grand Visage
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Current
 UniqueIncreasedMana34
 UniqueLightRadius15
-{variant:1}UniqueLocalArmourAndEvasionAndEnergyShield2[100,150]
-{variant:2}UniqueLocalArmourAndEvasionAndEnergyShield2
+{version:1}UniqueLocalArmourAndEvasionAndEnergyShield2[100,150]
+{version:2}UniqueLocalArmourAndEvasionAndEnergyShield2
 UniqueGlobalItemAttributeRequirements2
-{variant:1}UniqueSupportGemLimit1[1,1]
-{variant:2}UniqueSupportGemLimit1
+{version:1}UniqueSupportGemLimit1[1,1]
+{version:2}UniqueSupportGemLimit1
 ]],
 }

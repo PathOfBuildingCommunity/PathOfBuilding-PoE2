@@ -23,13 +23,20 @@ UniqueInstantManaFlaskOnLowMana1
 ]],[[
 Byrnabas
 Wide Belt
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Variant: Lightning
+Variant: Cold
+Implicits: 1
+{version:3}Grants Skill: Storm Caster
 UniqueIncreasedMana9
-{variant:1}UniqueLightningResist7[20,30]
-{variant:2}UniqueLightningResist7
+{version:1}{variant:1}{group:1}UniqueLightningResist7[20,30]
+{version:2,3}{variant:1}{group:1}UniqueLightningResist7
+{version:3}{variant:2}{group:1}+(30-40)% to Cold Resistance
 UniqueLifeRegeneration2
 UniqueCannotBeShocked1
++1 to Limit of Storm Skills
 ]],[[
 Cat O' Nine Tails
 Utility Belt
@@ -42,13 +49,20 @@ UniqueGainPercentLifeAsThorns1
 ]],[[
 Coward's Legacy
 Mail Belt
+Version: Pre 1.0.0
+Version: Current
 UniqueStrength4
 UniqueDexterity3
 UniqueBeltFlaskRecoveryRate1
-UniqueLowLifeThreshold1
+{version:1}You are considered on Low Life while at 75% of maximum Life or below instead
+{version:2}You count as on Low Life
+{version:2}5% increased Movement Speed
+{version:2}You are Cursed with Despair
 ]],[[
 Darkness Enthroned
 Fine Belt
+Version: Pre 1.0.0
+Version: Current
 League: Rise of the Abyssal
 Variant: Helmet
 Variant: Body Armour
@@ -56,6 +70,11 @@ Variant: Gloves
 Variant: Boots
 Variant: Shield
 Sockets: S S
+Base Implicits: false
+Implicits: 3
+Has (1-2) Charm Slot
+{version:1}Flasks gain 0.17 charges per Second
+{version:2}Flasks gain (0.25-0.33) charges per Second
 {variant:1}LocalItemBenefitSocketableAsIfHelmetUnique__1
 {variant:2}LocalItemBenefitSocketableAsIfBodyArmourUnique__1
 {variant:3}LocalItemBenefitSocketableAsIfGlovesUnique__1
@@ -74,10 +93,10 @@ UniqueLifeFlasksOvercapLife1
 Goregirdle
 Plate Belt
 League: Dawn of the Hunt
-Variant: Pre 0.5.0
-Variant: Current
-{variant:2}BeltImplicitPhysicalDamageReductionRating1
-{variant:1}BeltImplicitPhysicalDamageReductionRating1[100,140]
+Version: Pre 0.5.0
+Version: Current
+{version:2}BeltImplicitPhysicalDamageReductionRating1
+{version:1}BeltImplicitPhysicalDamageReductionRating1[100,140]
 UniqueStrength33
 UniqueLifeRegeneration17
 UniqueDoubleArmourEffect1
@@ -85,48 +104,68 @@ UniqueMaximumPhysicalReductionOverride1
 ]],[[
 Headhunter
 Heavy Belt
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedLife3
-UniqueStrength7
-UniqueDexterity5
+{version:1}UniqueStrength7[20,40]
+{version:2}UniqueStrength7[10,20]
+{version:1}UniqueDexterity5[20,40]
+{version:2}UniqueDexterity5[10,20]
 UniqueGainRareMonsterModsOnKill1
 ]],[[
-Infernoclasp
+Molten Tenet
 Plate Belt
-Source: No longer obtainable
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
-{variant:3}BeltImplicitPhysicalDamageReductionRating1
-{variant:1,2}BeltImplicitPhysicalDamageReductionRating1[100,140]
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:3,4}BeltImplicitPhysicalDamageReductionRating1
+{version:1,2}BeltImplicitPhysicalDamageReductionRating1[100,140]
 UniqueIncreasedPhysicalDamageReductionRating1
 UniqueStrength2
 UniqueMaximumFireResist1
-{variant:1}UniqueFireResist3[25,35]
-{variant:2,3}UniqueFireResist3
+{version:1}UniqueFireResist3[25,35]
+{version:2,3}+(30-50)% to Fire Resistance
+{version:4}+(25-50)% to Fire Resistance
+{version:4}Gain 10% of Physical Damage as Extra Fire Damage
+{version:4}(25-50)% of Armour also applies to Fire Damage
+{version:4}Enemies in your Presence Gain 10% of their Physical Damage as Extra Fire Damage
+{version:4}10% of Fire Damage prevented Recouped as Life
 ]],[[
 Ingenuity
 Utility Belt
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
-Variant: Pre 0.2.0
-Variant: Pre 0.2.0F
-Variant: Current
-{variant:2}UniqueAdditionalCharm2
-{variant:2,3}UniqueIncreasedCharmChargesGained1
-{variant:2,3}UniqueReducedCharmChargesUsed2
-{variant:2,3}UniqueIncreasedLeftRingBonuses1
-{variant:2,3}UniqueIncreasedRightRingBonuses1
-{variant:1}UniqueIncreasedRingBonuses1
+Version: Pre 0.2.0
+Version: Pre 0.2.0F
+Version: Current
+{version:2}UniqueAdditionalCharm2
+{version:2,3}UniqueIncreasedCharmChargesGained1
+{version:2,3}UniqueReducedCharmChargesUsed2
+{version:2,3}UniqueIncreasedLeftRingBonuses1
+{version:2,3}UniqueIncreasedRightRingBonuses1
+{version:1}UniqueIncreasedRingBonuses1
 ]],[[
 Keelhaul
 Linen Belt
-Variant: Pre 0.1.1
-Variant: Current
-UniqueFlaskLifeRecoveryRate4
-UniqueFlaskManaRecoveryRate2
-{variant:1}UniqueLifeFlaskChargeGeneration1[0,15]
-{variant:2}UniqueLifeFlaskChargeGeneration1
-{variant:1}UniqueManaFlaskChargeGeneration1[0,15]
-{variant:2}UniqueManaFlaskChargeGeneration1
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 3
+{version:1,2}(20-30)% increased Mana Recovery from Flasks
+{version:3}(30-40)% increased Mana Recovery from Flasks
+Has (1-2) Charm Slot
+{version:1,2}UniqueFlaskLifeRecoveryRate4[-25,25]
+{version:1,2}UniqueFlaskManaRecoveryRate2[-25,25]
+{version:1}UniqueLifeFlaskChargeGeneration1[0,15]
+{version:1}UniqueManaFlaskChargeGeneration1[0,15]
+{version:2}UniqueLifeFlaskChargeGeneration1[15,15]
+{version:2}UniqueManaFlaskChargeGeneration1[15,15]
+{version:3}UniqueFlaskLifeRecoveryRate4[-50,-50]
+{version:3}UniqueFlaskManaRecoveryRate2[-50,-50]
+{version:3}UniqueLifeFlaskChargeGeneration1[60,120]
+{version:3}UniqueManaFlaskChargeGeneration1[60,120]
+{version:3}Trigger Geyser on a nearby enemy when using a Flask
 ]],[[
 Mageblood
 Utility Belt
@@ -171,26 +210,57 @@ UniqueIncreasedMagesLegacyEffectPerDuplicateMagesLegacy
 ]],[[
 Meginord's Girdle
 Rawhide Belt
+LevelReq: 40
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 3
+{version:1}(20-30)% increased Life Recovery from Flasks
+{version:2}(30-40)% increased Life Recovery from Flasks
+Has (1-2) Charm Slot
 UniqueStrength6
-UniqueColdResist12
+{version:1}UniqueColdResist12[10,15]
 UniqueReducedFlaskChargesUsed2
 UniqueIncreasedFlaskChargesGained1
+{version:2}UniqueColdResist12
+{version:2}Gain 10 Glory per second during Life Flask effects
+{version:2}Gain (5-30) Rage when a Life Flask ends if you have at least 200 Strength
 ]],[[
 Midnight Braid
-Rawhide Belt
+{version:1}Rawhide Belt
+{version:2}Linen Belt
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 3
+{version:1}(20-30)% increased Life Recovery from Flasks
+Has (1-2) Charm Slot
+{version:2}(30-40)% increased Mana Recovery from Flasks
 UniqueIncreasedMana19
-UniqueAllResistances9
+{version:1}UniqueAllResistances9[5,10]
 UniqueDamageTakenGoesToMana1
+{version:2}UniqueAllResistances9
+{version:2}Gain Arcane Surge on using a Mana Flask
 ]],[[
 Ryslatha's Coil
 Ornate Belt
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedLife19
 UniqueFlaskLifeRecoveryRate1
 UniquePhysicalMaximumDamageModifier1
-UniquePhysicalMinimumDamageModifier1
+{version:1}UniquePhysicalMinimumDamageModifier1[-40,-30]
+{version:2}UniquePhysicalMinimumDamageModifier1[-30,-30]
 ]],[[
 Shavronne's Satchel
 Fine Belt
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 3
+Has (1-2) Charm Slot
+{version:1}Flasks gain 0.17 charges per Second
+{version:2}Flasks gain (0.25-0.33) charges per Second
 UniqueFlaskLifeRecoveryRate3
 UniqueIntelligence20
 UniqueIncreasedFlaskChargesGained2
@@ -204,14 +274,25 @@ UniqueLoseEnergyShieldPerSecond1
 UniqueLifeLeechExcessToEnergyShield1
 ]],[[
 Umbilicus Immortalis
-Linen Belt
+{version:1}Linen Belt
+{version:2}Rawhide Belt
+Version: Pre 1.0.0
+Version: Current
 League: Rise of the Abyssal
-UniqueBeltFlaskDuration1
+Base Implicits: false
+Implicits: 3
+{version:1}(20-30)% increased Mana Recovery from Flasks
+Has (1-2) Charm Slot
+{version:2}(30-40)% increased Life Recovery from Flasks
+{version:1}(30-40)% reduced Flask Effect Duration
 UniqueIntelligence36
 UniqueMinionLife6
 UniqueLifeFlasksApplyToMinions1
-MinionsCannotDieWhileAffectedByYourLifeFlasks1
-UniqueIncreasedFlaskChargesGained4
+{version:1}Minions cannot Die while affected by a Life Flask
+{version:1}(20-30)% increased Flask Charges gained
+{version:2}Undead Minions cannot be killed
+{version:2}Undead Minions deal 5% less damage per 5% of maximum Life they have missing
+{version:2}Life Flasks gain 0.5 charges per Second
 ]],[[
 Waistgate
 Heavy Belt
@@ -224,17 +305,17 @@ UniqueLifeManaFlaskAnySlot1
 ]],[[
 Zerphi's Genesis
 Heavy Belt
-Variant: Pre 0.2.0f
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.2.0f
+Version: Pre 0.5.0
+Version: Current
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
-{variant:1}UniqueAdditionalCharm1
+{version:1}UniqueAdditionalCharm1
 UniqueStrength28
 UniqueCorruptedBloodImmunity1
 UniqueCharmChargesToLifeFlasks1
-{variant:1,2}UniqueReducedCharmChargesUsed1
-{variant:3}UniqueLifeFlaskChargesToCharms1
-{variant:3}UniqueCorruptedSkillCostEfficiencyDuringFlaskEffect1
-{variant:3}UniqueCorruptedCharmDuration1
+{version:1,2}UniqueReducedCharmChargesUsed1
+{version:3}UniqueLifeFlaskChargesToCharms1
+{version:3}UniqueCorruptedSkillCostEfficiencyDuringFlaskEffect1
+{version:3}UniqueCorruptedCharmDuration1
 ]],
 }

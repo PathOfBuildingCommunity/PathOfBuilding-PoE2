@@ -39,17 +39,20 @@ Critical Hits ignore Enemy Monster Elemental Resistances
 ]],[[
 Carnage Heart
 Amber Amulet
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}20% reduced maximum Life
 {tags:attribute}+(10-20) to all Attributes
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
-{variant:1}{tags:life}100% increased amount of Life Leeched
-{variant:2,3}{tags:life}(100-200)% increased amount of Life Leeched
-{variant:3}(25-50)% increased Damage while Leeching
+{version:1}{tags:life}100% increased amount of Life Leeched
+{version:2,3}{tags:life}(100-200)% increased amount of Life Leeched
+{version:3}(25-50)% increased Damage while Leeching
+{version:4}50% increased Damage while Leeching
+{version:4}Leeches 25% of Physical Attack Damage as Life
 ]],[[
 Choir of the Storm
 Jade Amulet
@@ -84,15 +87,19 @@ Implicits: 1
 ]],[[
 The Everlasting Gaze
 Azure Amulet
-Variant: Pre 0.2.0
-Variant: Current
-Implicits: 1
+Version: Pre 0.2.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 2
+{version:3}Grants Skill: Blessing of Lunaris
 {tags:mana}(20-30)% increased Mana Regeneration Rate
-{variant:1}{tags:mana}+50 to maximum Mana
-{variant:2}{tags:mana}+(40-60) to maximum Mana
+{version:1}{tags:mana}+50 to maximum Mana
+{version:2,3}{tags:mana}+(40-60) to maximum Mana
 {tags:mana}(40-60)% increased Mana Regeneration Rate
-{variant:1}{tags:defences}Gain (20-30)% of maximum Mana as Extra maximum Energy Shield
-{variant:2}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
+{version:1}{tags:defences}Gain (20-30)% of maximum Mana as Extra maximum Energy Shield
+{version:2,3}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
+{version:3}Regenerate (4-6) Life per second
+{version:3}Zealot's Oath
 ]],[[
 Eventide Petals
 Veridical Chain
@@ -143,14 +150,20 @@ Allies in your Presence have (30-50)% increased Critical Damage Bonus
 ]],[[
 Hinekora's Sight
 Stellar Amulet
+LevelReq: 44
+Version: Pre 1.0.0
+Version: Current
 League: Rise of the Abyssal
 Requires Level 44
 Implicits: 2
-Grants Skill: Level (1-20) Future-Past
+{version:1}Grants Skill: Level (1-20) Future-Past
 {tags:attribute}+(5-7) to all Attributes
-{tags:attack}+(300-600) to Accuracy Rating
-{tags:defences}+(300-600) to Evasion Rating
+{version:1}{tags:attack}+(300-600) to Accuracy Rating
+{version:2}{tags:attack}+(500-1000) to Accuracy Rating
+{version:1}{tags:defences}+(300-600) to Evasion Rating
+{version:2}{tags:defences}+(500-1000) to Evasion Rating
 Cannot be Blinded
+{version:2}Inevitable Attack Critical Hits
 ]],[[
 Idol of Uldurn
 Crimson Amulet
@@ -167,16 +180,21 @@ Skills have +1 to Limit
 ]],[[
 Igniferis
 Crimson Amulet
-Implicits: 1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 2
+{version:2}Grants Skill: Warmth
 {tags:life}(2-4) Life Regeneration per second
 {tags:fire}+(10-20)% to Fire Resistance
 {tags:mana}(20-30)% increased Mana Regeneration Rate
 25% increased Light Radius
 Life Recovery from Regeneration is not applied
-Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration
+Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration
 ]],[[
 Immaculate Adherence
 Solar Amulet
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 Implicits: 1
 +(10-15) to Spirit
@@ -184,75 +202,105 @@ Implicits: 1
 {tags:defences}Cannot have Energy Shield
 {tags:defences}Convert 100% of maximum Energy Shield to maximum Divinity
 (0-100)% increased maximum Divinity
-20% reduced maximum Divinity per Corrupted Item Equipped
+{version:1}20% reduced maximum Divinity per Corrupted Item Equipped
+{version:2}50% reduced maximum Divinity per Corrupted Item Equipped
 {tags:life,mana}Skills Cost Divinity instead of Mana or Life
 ]],[[
 Ligurium Talisman
 Lapis Amulet
+Version: Pre 1.0.0
+Version: Current
 Requires Level 35
-Implicits: 1
+Implicits: 2
+{version:2}Grants Skill: Level (1-20) Self Sacrifice
 {tags:attribute}+(10-15) to Intelligence
 {tags:defences}+(30-40) to maximum Energy Shield
-+(25-35) to Spirit
+{version:1}+(25-35) to Spirit
+{version:2}+(30-35) to Spirit
 {tags:attribute}+(20-30) to Intelligence
 Life Regeneration is applied to Energy Shield instead
 ]],[[
 The Pandemonius
 Lapis Amulet
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Requires Level 52
-Implicits: 1
+Implicits: 2
+{version:3}Grants Skill: Heart of Ice
 {tags:attribute}+(10-15) to Intelligence
-{variant:1}{tags:cold}+(20-30)% to Cold Resistance
-{variant:2}{tags:cold}+(50-100)% to Cold Resistance
+{version:1}{tags:cold}+(20-30)% to Cold Resistance
+{version:2,3}{tags:cold}+(50-100)% to Cold Resistance
 {tags:cold}Damage Penetrates 75% Cold Resistance
 Blind Chilled enemies on Hit
+{version:3}Hits against Frozen Enemies treat Monster Elemental Resistance values as inverted
 ]],[[
 Revered Resin
 Amber Amulet
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}+(40-60) to maximum Life
 {tags:life}(20-30)% increased Flask Life Recovery rate
-Life Flasks gain (0.17-0.25) charges per Second
+{version:1}Life Flasks gain (0.17-0.25) charges per Second
+{version:2}Life Flasks gain (0.3-0.5) charges per Second
 ]],[[
 Rondel of Fragility
 Lunar Amulet
-Implicits: 1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 2
+{version:2}Grants Skill: Empower Medallion
 {tags:defences}+(20-30) to maximum Energy Shield
-{tags:speed}(15-30)% increased Skill Speed
-(20-30)% increased Critical Hit Chance
-{tags:fire,cold,lightning}-30% to all Elemental Resistances
-(30-50)% increased Damage
+{version:1}{tags:speed}(15-30)% increased Skill Speed
+{version:1}(20-30)% increased Critical Hit Chance
+{version:1}{tags:fire,cold,lightning}-30% to all Elemental Resistances
+{version:1}(30-50)% increased Damage
+{version:2}{tags:speed}10% increased Skill Speed
+{version:2}(12-15)% increased Critical Hit Chance
+{version:2}{tags:fire,cold,lightning}-10% to all Elemental Resistances
+{version:2}(20-30)% increased Damage
 ]],[[
 Serpent's Egg
 Gold Amulet
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 (12-20)% increased Rarity of Items found
 {tags:attribute}+(10-20) to all Attributes
 {tags:chaos}+(17-23)% to Chaos Resistance
 {tags:mana}(20-30)% increased Mana Regeneration Rate
 Gain an additional Charge when you gain a Charge
+{version:2}Incubating a new Modifier on drop
 ]],[[
 Stone of Lazhwar
 Lapis Amulet
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 1
 {tags:attribute}+(10-15) to Intelligence
 {tags:mana}+(50-100) to maximum Mana
 {tags:caster,speed}(15-25)% increased Cast Speed
-+(15-25)% to Block Chance while holding a Focus
+{version:1}+(15-25)% to Block Chance while holding a Focus
+{version:2}(20-30)% increased Mana Cost Efficiency
+{version:2}+5% chance to Block per 10% of maximum Mana you have
+{version:2}Lose 5% of maximum Mana when you Block
 ]],[[
 Surefooted Sigil
 Jade Amulet
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:attribute}+(10-15) to Dexterity
 {tags:life}+(40-60) to maximum Life
-{tags:attribute}+(5-15) to Dexterity
+{version:1}{tags:attribute}+(5-15) to Dexterity
 +1 metre to Dodge Roll distance
 50% increased Evasion Rating if you've Dodge Rolled Recently
+{version:2}{tags:attribute}+(10-15) to Dexterity
+Skills which leap into the air grant Agility when you land
 ]],[[
 Strugglescream
 Stellar Amulet
@@ -280,19 +328,22 @@ You have no Critical Damage Bonus
 ]],[[
 Xoph's Blood
 Amber Amulet
-Variant: Pre 0.3.0
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Requires Level 52
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}(10-20)% increased maximum Life
-{variant:1,2}{tags:fire}+(30-40)% to Fire Resistance
-{variant:3}{tags:fire}+(50-100)% to Fire Resistance
-{variant:1}Enemies in your Presence have +1% to Fire Resistance
-{variant:2}Enemies in your Presence have -10% to Fire Resistance
-{variant:3}Enemies in your Presence have -25% to Fire Resistance
+{version:1,2}{tags:fire}+(30-40)% to Fire Resistance
+{version:3,4}{tags:fire}+(50-100)% to Fire Resistance
+{version:1}Enemies in your Presence have +1% to Fire Resistance
+{version:2}Enemies in your Presence have -10% to Fire Resistance
+{version:3,4}Enemies in your Presence have -25% to Fire Resistance
+{version:4}Avatar of Fire
+{version:4}(10-20)% of Non-Fire Damage is taken as Fire damage
 ]],[[
 Yoke of Suffering
 Bloodstone Amulet
