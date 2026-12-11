@@ -55,7 +55,7 @@ describe("PowerBuilder", function()
 		local pathCalls = 0
 		local calcsTab = setmetatable({
 			powerStat = { stat = "TotalDPS" },
-			mainEnv = { grantedPassives = { } },
+			mainEnv = { grantedPassives = { }, radiusJewelList = { } },
 			build = {
 				treeTab = build.treeTab,
 				spec = { nodes = { hidden, visible, mastery, allocated, adjacent }, tree = { clusterNodeMap = { } } },
@@ -72,17 +72,36 @@ describe("PowerBuilder", function()
 				return { TotalDPS = dps }
 			end, { TotalDPS = 100 } },
 		}, common.classes.CalcsTab)
-		local builder = coroutine.create(calcsTab.PowerBuilder)
-		repeat
-			assert(coroutine.resume(builder, calcsTab))
-		until coroutine.status(builder) == "dead"
+		local function runBuilder(func)
+			local builder = coroutine.create(func)
+			repeat
+				assert(coroutine.resume(builder, calcsTab))
+			until coroutine.status(builder) == "dead"
+		end
+		runBuilder(calcsTab.PowerBuilder)
+		assert.are.equal(0, pathCalls)
+		assert.is_true(visible.power.pathPowerPending)
+		runBuilder(calcsTab.PathPowerBuilder)
 
 		assert.are.equal(2, pathCalls)
+		assert.is_nil(visible.power.pathPowerPending)
 		assert.are.equal(0, hidden.power.singleStat)
 		assert.are.equal(10, mastery.power.singleStat)
 		assert.are.equal(10, adjacent.power.pathPower)
 		assert.are.equal(30, visible.power.pathPower)
 		assert.are.equal(0, allocated.power.singleStat)
 		assert.are.equal(-10, allocated.power.pathPower)
+	end)
+
+	it("marks power stats that only the EHP pass sets as requiresEHP", function()
+		newBuild()
+		local calcFunc = build.calcsTab:GetMiscCalculator()
+		local withEHP = calcFunc({ }, false, nil, false)
+		local withoutEHP = calcFunc({ }, false, nil, true)
+		for _, powerStat in ipairs(data.powerStatList) do
+			if powerStat.stat and withEHP[powerStat.stat] ~= nil and withoutEHP[powerStat.stat] == nil then
+				assert.is_true(powerStat.requiresEHP, powerStat.stat .. " is only set by the EHP pass")
+			end
+		end
 	end)
 end)

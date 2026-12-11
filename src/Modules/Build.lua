@@ -19,7 +19,7 @@ end
 
 ---@class Build: ControlHost
 ---@field spec PassiveSpec added by TreeTab
----@field powerBuilderProgressCallback fun(progress: number)?
+---@field powerBuilderProgressCallback fun(progress: number, pathPower: boolean?)?
 ---@field powerBuilderCallback fun()?
 local buildMode = new("ControlHost"):ControlHost()
 
@@ -2510,12 +2510,6 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 	end
 	if actor.output.EternalLifeWarning then
 		InsertIfNew(self.controls.warnings.lines, "You cannot pay Life costs of skills while You have Energy Shield and have Eternal Life allocated")
-	end
-	if actor.output.VixensTooMuchCastSpeedWarn then
-		InsertIfNew(self.controls.warnings.lines, "You may have too much cast speed or too little cooldown reduction to effectively use Vixen's Curse replacement")
-	end
-	if actor.output.VixenModeNoVixenGlovesWarn then
-		InsertIfNew(self.controls.warnings.lines, "Vixen's calculation mode for Doom Blast is selected but you do not have Vixen's Entrapment Embroidered Gloves equipped")
 	end
 end
 

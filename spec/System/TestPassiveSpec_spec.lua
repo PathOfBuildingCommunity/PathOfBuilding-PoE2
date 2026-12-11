@@ -666,11 +666,12 @@ Item Level: 80
 
 	it("weapon-set allocation paths around jewel sockets", function()
 		local spec = build.spec
-		allocNode(spec, 56651, 0)
-		local socket = spec.nodes[60735]
-		assert.truthy(isValueInArray(spec.nodes[26432].path, socket))
+		allocNode(spec, 3775, 0)
+		local socket = spec.nodes[23788]
+		assert.are.equals("Jewel Socket", socket.dn)
+		assert.truthy(isValueInArray(spec.nodes[11153].path, socket))
 
-		allocNode(spec, 26432, 1)
+		allocNode(spec, 11153, 1)
 
 		assert.are_not.equals(true, socket.alloc)
 	end)
