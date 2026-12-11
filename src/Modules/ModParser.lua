@@ -511,6 +511,8 @@ local modNameList = {
 	["maximum rage"] = "MaximumRage",
 	["minimum rage"] = "MinimumRage",
 	["rage effect"] = "RageEffect",
+	["effect of rage"] = "RageEffect",
+	["effects of rage"] = "RageEffect",
 	["maximum fortification"] = "MaximumFortification",
 	["fortification"] = "MinimumFortification",
 	["maximum valour"] = "MaximumValour",
@@ -3501,6 +3503,27 @@ local specialModList = {
 	["idols socketed in this item gain the benefits of their bonded modifiers"] = {
 		flag("SocketedIdolsUseBondedModifiers"),
 	},
+	-- Duelist -- Master at Arms
+	["choose a culture from which to learn and unlock passive benefits"] = { },
+	["select a skill learned from your time with a warband"] = { },
+	["enables a set of passives associated with the selected skill"] = { },
+	["select a warband to reveal new passive skills"] = { },
+	["select a clever trick learned in your youth"] = { },
+	["select 1 free weapon mastery for each weapon set"] = { },
+	["martial weapons have (%d+)%% reduced attribute requirements"] = function(num) return { mod("GlobalWeaponAttributeRequirements", "INC", -num) } end,
+	["martial weapons have (%d+)%% increased attribute requirements"] = function(num) return { mod("GlobalWeaponAttributeRequirements", "INC", num) } end,
+	["(%a+) damage from hits also contributes to flammability and ignite magnitudes"] = function(_, damage) return { flag(firstToUpper(damage) .. "CanIgnite") } end,
+	["lightning damage from hits does not contribute to shock chance"] = { flag("LightningCannotShock") },
+	["targets you electrocute are shocked"] = {
+		mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+		mod("EnemyModifier", "LIST", { mod = flag("Condition:Shocked", { type = "Condition", var = "Electrocuted" }) })
+	},
+	["projectiles have (%d+)%% additional chance to chain"] = function(num) return { mod("ChainChance", "BASE", num, nil, ModFlag.Projectile) } end,
+	["hits with empowered attacks impale"] = { mod("ImpaleChance", "BASE", 100, nil, ModFlag.Attack, { type = "Condition", var = "Empowered" }) },
+	["intimidate enemies in your presence on kill"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated") }, { type = "Condition", var = "KilledRecently" }) },
+	["prevent ([%d%.]+)%% of life loss from hits per rage, up to a maximum of (%d+)%%, then lose that much life over 4 seconds"] = function(num, _, limit) return {
+		mod("LifeLossPrevented", "BASE", num, { type = "Multiplier", var = "Rage", limit = tonumber(limit), limitTotal = true })
+	} end,
 	-- Item local modifiers
 	["has no sockets"] = { flag("NoSockets") },
 	["has ([%+%-]%d+) to evasion rating per player level"] = function(num) return { mod("EvasionPerLevel", "BASE", num) } end,
