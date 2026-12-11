@@ -17,17 +17,6 @@ return function(skills, mod, flag, skill)
 #set AcidicConcoctionPlayer
 #flags attack projectile area
 #mods
-#set AcidicConcoctionPoisonBurstPlayer
-#flags attack area
-statMap = {
-	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
-		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
-	},
-	["active_skill_base_secondary_area_of_effect_radius"] = {
-		skill("radius", nil),
-	},
-},
-#mods
 #skillEnd
 
 #from tree

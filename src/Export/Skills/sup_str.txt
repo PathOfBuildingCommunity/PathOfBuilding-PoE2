@@ -75,12 +75,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ArmourExplosionPlayer Armour Explosion
-#set ArmourExplosion
-#flags attack area
-#mods
-#skillEnd
-
 #skill SupportArmsLengthPlayer
 #set SupportArmsLengthPlayer
 statMap = {
