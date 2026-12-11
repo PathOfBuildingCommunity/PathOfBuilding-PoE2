@@ -6,13 +6,23 @@ return {
 The Adorned
 Diamond
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Limited to: 1
-{variant:1}(0-100)% increased Effect of Jewel Socket Passive Skills
-{variant:1}containing Corrupted Magic Jewels
-{variant:2}(0-150)% increased Effect of Jewel Socket Passive Skills
-{variant:2}containing Corrupted Magic Jewels
+Selected Variant Group: 1=1
+Variant: Uncultivated
+Variant: Cultivated (Rare Jewel Effect)
+{version:2}{variant:2}{group:1}(0-75)% increased Effect of Jewel Socket Passive Skills
+{version:2}{variant:2}{group:1}containing Corrupted Rare Jewels
+{version:3}{variant:2}{group:1}(3-29)% increased Effect of Jewel Socket Passive Skills
+{version:3}{variant:2}{group:1}containing Corrupted Rare Jewels
+{version:1}(0-100)% increased Effect of Jewel Socket Passive Skills
+{version:1}containing Corrupted Magic Jewels
+{version:2}{variant:1}{group:1}(0-150)% increased Effect of Jewel Socket Passive Skills
+{version:2}{variant:1}{group:1}containing Corrupted Magic Jewels
+{version:3}{variant:1}{group:1}(13-127)% increased Effect of Jewel Socket Passive Skills
+{version:3}{variant:1}{group:1}containing Corrupted Magic Jewels
 ]],[[
 Controlled Metamorphosis
 Diamond

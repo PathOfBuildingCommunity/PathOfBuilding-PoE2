@@ -671,7 +671,9 @@ describe("Versioned item variants", function()
 				{ "Voll's Protector, Plated Vestments", "Ironclad Vestments", "Plated Vestments" },
 			}) do
 				local item = dbItem(case[1])
-				item.variant = 1
+				local selection = item.versionList and "selectedVersion" or "variant"
+				local options = item.versionList or item.variantList
+				item[selection] = 1
 				item:BuildAndParseRaw()
 				assert.equals(case[2], item.baseName)
 				item.selectedBase = 3
@@ -680,7 +682,7 @@ describe("Versioned item variants", function()
 				item.selectedBase = 1
 				item:BuildAndParseRaw()
 				assert.equals(case[2], item.baseName)
-				item.variant = #item.variantList
+				item[selection] = #options
 				item:BuildAndParseRaw()
 				assert.equals(case[3], item.baseName)
 				item.selectedBase = 3
@@ -734,16 +736,23 @@ describe("Versioned item variants", function()
 
 		it("does not duplicate shared implicits or augment an item twice", function()
 			local item = dbItem("The Surrender, Vaal Tower Shield")
-			for _, baseId in ipairs({ 1, 2, 3 }) do
-				item.selectedBase = baseId
-				item:BuildAndParseRaw()
-				local count = 0
-				for _, modLine in ipairs(item.implicitModLines) do
-					if modLine.line == "Grants Skill: Raise Shield" and item:CheckModLineVariant(modLine) then
-						count += 1
+			for version, grant in ipairs({
+				"Grants Skill: Raise Shield",
+				"Grants Skill: Raise Shield",
+				"Grants Skill: Level (1-20) Raise Shield",
+			}) do
+				item.selectedVersion = version
+				for baseId = 1, #item.baseList do
+					item.selectedBase = baseId
+					item:BuildAndParseRaw()
+					local active = { }
+					for _, modLine in ipairs(item.implicitModLines) do
+						if modLine.line:match("^Grants Skill: .*Raise Shield$") and item:CheckModLineVariant(modLine) then
+							table.insert(active, modLine.line)
+						end
 					end
+					assert.same({ grant }, active)
 				end
-				assert.equals(1, count)
 			end
 			local raw = item.raw
 			itemLib.addRuneforgingBaseVariants(item)

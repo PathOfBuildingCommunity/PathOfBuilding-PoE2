@@ -5,9 +5,12 @@ return {
 [[
 Brutus' Lead Sprinkler
 Morning Star
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
-Implicits: 1
+Implicits: 2
 Grants Skill: Level (1-20) Molten Shower
+{version:2}(15-20)% chance to Sunder Fully Broken Armour on hit
 Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength
 (80-120)% increased Physical Damage
 (5-10)% increased Attack Speed
@@ -28,20 +31,20 @@ Causes Double Stun Buildup
 ]],[[
 Frostbreath
 Slim Mace
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}Adds (4-6) to (8-12) Physical Damage
-{variant:2}Adds (8-12) to (16-20) Physical Damage
-{variant:1}Adds (4-6) to (8-12) Cold Damage
-{variant:2}Adds (8-12) to (16-20) Cold Damage
-{variant:2}+5% to Critical Hit Chance
+Version: Pre 0.1.1
+Version: Current
+{version:1}Adds (4-6) to (8-12) Physical Damage
+{version:2}Adds (8-12) to (16-20) Physical Damage
+{version:1}Adds (4-6) to (8-12) Cold Damage
+{version:2}Adds (8-12) to (16-20) Cold Damage
+{version:2}+5% to Critical Hit Chance
 All Damage from Hits with this Weapon Contributes to Freeze Buildup
 Culling Strike against Frozen Enemies
 ]],[[
 Marohi Erqi
 Totemic Greatclub
+LevelReq: 60
 League: Rise of the Abyssal
-Requires Level 60
 Implicits: 1
 Crushes Enemies on Hit
 +150 Strength Requirement
@@ -49,7 +52,7 @@ Crushes Enemies on Hit
 -(300-200) to Accuracy Rating
 35% reduced Attack Speed
 Causes (40-60)% increased Stun Buildup
-Heavy Stuns Enemies that are on Full Life
+Opening Blows Heavy Stun enemies
 ]],[[
 Mjölner
 Torment Club
@@ -68,20 +71,27 @@ Grants Skill: Level (1-20) Thundergod's Wrath
 ]],[[
 Nebuloch
 Brigand Mace
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
+Implicits: 1
+{version:2}Hits Break (15-25) Armour
 Adds (39-48) to (69-79) Physical Damage
 +(20-30)% to Critical Damage Bonus
 Adds (25-36) to (44-55) Chaos damage
-Attacks consume an Endurance Charge to Critically Hit
-Take 100 Chaos damage per second per Endurance Charge
+{version:2}Take 100 Chaos damage per second per Endurance Charge
+{version:1}Attacks consume an Endurance Charge to Critically Hit
+{version:1}Take 100 Chaos damage per second per Endurance Charge
+{version:2}Consumes an Endurance Charge to gain 150% of Damage as Extra Chaos Damage
+{version:2}(40-75)% increased Critical Hit Chance
 ]],[[
 Olrovasara
 Torment Club
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.2.0
-Variant: Current
-{variant:1}Adds 1 to (60-80) Lightning Damage
-{variant:2}Adds 1 to (60-80) Lightning Damage
+Version: Pre 0.2.0
+Version: Current
+{version:1}Adds 1 to (60-80) Lightning Damage
+{version:2}Adds 1 to (60-80) Lightning Damage
 +(300-400) to Accuracy Rating
 (5-30)% increased Attack Speed
 On Hitting an enemy, gains maximum added Lightning damage equal to
@@ -100,67 +110,73 @@ Enemies in your Presence have additional Power equal to their Gruelling Madness
 ]],[[
 Sculpted Suffering
 Warpick
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 2
-{variant:2}+(5-10)% to Critical Damage Bonus
-{variant:1}+(10-15)% to Critical Damage Bonus
+{version:2}+(5-10)% to Critical Damage Bonus
+{version:1}+(10-15)% to Critical Damage Bonus
 Adds (21-26) to (25-31) Physical Damage
 (10-15)% increased Attack Speed
 Breaks Armour equal to 40% of damage from Hits with this weapon
 Fully Armour Broken enemies you kill with Hits Shatter
 ]],[[
 Seeing Stars
-{variant:1,2}Plated Mace
-{variant:3}Marching Mace
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}Adds (9-12) to (18-22) Cold Damage
-{variant:2}Adds (12-16) to (22-25) Cold Damage
-{variant:3}Adds (24-31) to (36-46) Cold Damage
-{variant:1}Adds 1 to (30-35) Lightning Damage
-{variant:2}Adds 1 to (40-45) Lightning Damage
-{variant:3}Adds (1-5) to (66-90) Lightning Damage
+{version:1,2}Plated Mace
+{version:3,4}Marching Mace
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:4}(20-25)% chance for Empowered Slams to cause an Aftershock
+{version:1}Adds (9-12) to (18-22) Cold Damage
+{version:2}Adds (12-16) to (22-25) Cold Damage
+{version:3,4}Adds (24-31) to (36-46) Cold Damage
+{version:1}Adds 1 to (30-35) Lightning Damage
+{version:2}Adds 1 to (40-45) Lightning Damage
+{version:3,4}Adds (1-5) to (66-90) Lightning Damage
 (10-20)% increased Attack Speed
 Energy Generation is doubled
 ]],[[
 Trenchtimbre
 Spiked Club
-Variant: Pre 0.1.1
-Variant: Pre 0.2.0
-Variant: Current
-{variant:1}Adds (10-12) to (18-35) Physical Damage
-{variant:2,3}Adds (13-15) to (22-25) Physical Damage
+Version: Pre 0.1.1
+Version: Pre 0.2.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:4}25% increased Melee Strike Range with this weapon
+{version:1}Adds (10-12) to (18-35) Physical Damage
+{version:2,3,4}Adds (13-15) to (22-25) Physical Damage
 (20-30)% increased Attack Speed
-{variant:2}+(1-3) to Level of all Minion Skills
-{variant:3}+(1-2) to Level of all Minion Skills
+{version:2}+(1-3) to Level of all Minion Skills
+{version:3,4}+(1-2) to Level of all Minion Skills
 Increases and Reductions to Minion Attack Speed also affect you
 ]],[[
 Wylund's Stake
 Smithing Hammer
 Source: No longer obtainable
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}Adds (2-3) to (4-5) Physical Damage
-{variant:2}Adds (4-6) to (8-10) Physical Damage
-{variant:1}Adds (2-3) to (4-5) Fire Damage
-{variant:2}Adds (4-6) to (8-10) Fire Damage
-{variant:2}+(10-20) to Strength
-{variant:2}+(20-30)% to Fire Resistance
-Hits Break (30-50) Armour
+Version: Pre 0.1.1
+Version: Current
+{version:1}Adds (2-3) to (4-5) Physical Damage
+{version:2}Adds (4-6) to (8-10) Physical Damage
+{version:1}Adds (2-3) to (4-5) Fire Damage
+{version:2}Adds (4-6) to (8-10) Fire Damage
+{version:2}+(10-20) to Strength
+{version:2}+(20-30)% to Fire Resistance
+Breaks (30-50) Armour on Hit
 Inflicts Elemental Exposure when this Weapon Fully Breaks Armour
 ]],
 -- Weapon: Two Handed Mace
 [[
 Brain Rattler
 Studded Greatclub
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}Adds (10-12) to (18-22) Physical Damage
-{variant:1}Adds 1 to (36-42) Lightning Damage
-{variant:2}Adds 1 to (110-115) Lightning Damage
+Version: Pre 0.1.1
+Version: Current
+{version:1}Adds (10-12) to (18-22) Physical Damage
+{version:1}Adds 1 to (36-42) Lightning Damage
+{version:2}Adds 1 to (110-115) Lightning Damage
 (10-15)% increased Attack Speed
 All damage with this Weapon causes Electrocution buildup
 ]],[[
@@ -192,23 +208,23 @@ Cannot use Warcries
 The Hammer of Faith
 Giant Maul
 League: Dawn of the Hunt
-Variant: Pre 0.2.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}(200-250)% increased Physical Damage
-{variant:2}(250-300)% increased Physical Damage
-{variant:3}(300-350)% increased Physical Damage
+Version: Pre 0.2.1
+Version: Pre 0.4.0
+Version: Current
+{version:1}(200-250)% increased Physical Damage
+{version:2}(250-300)% increased Physical Damage
+{version:3}(300-350)% increased Physical Damage
 10% reduced Attack Speed
 +10% to all Elemental Resistances
 50% increased Mana Regeneration Rate
-{variant:1,2,3}Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds
+{version:1,2,3}Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds
 ]],[[
 Hoghunt
 Felled Greatclub
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}(100-150)% increased Physical Damage
-{variant:2}Adds (16-20) to (23-27) Physical Damage
+Version: Pre 0.1.1
+Version: Current
+{version:1}(100-150)% increased Physical Damage
+{version:2}Adds (16-20) to (23-27) Physical Damage
 +15% to Critical Hit Chance
 10% reduced Attack Speed
 +10 to Strength
@@ -216,12 +232,12 @@ Maim on Critical Hit
 ]],[[
 Hrimnor's Hymn
 Oak Greathammer
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Current
 Implicits: 1
 Causes (20-40)% increased Stun Buildup
-{variant:1}(60-80)% increased Physical Damage
-{variant:2}(80-120)% increased Physical Damage
+{version:1}(60-80)% increased Physical Damage
+{version:2}(80-120)% increased Physical Damage
 +(10-15) to Strength
 Gain (10-20) Life per enemy killed
 Slam Skills you use yourself cause an additional Aftershock
@@ -251,8 +267,13 @@ Skills which Empower an Attack have (10-20)% chance to not count that Attack
 ]],[[
 Tidebreaker
 Pointed Maul
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-(120-150)% increased Physical Damage
+Implicits: 1
+{version:2}Grants Skill: Anchor Drop
+{version:1}(120-150)% increased Physical Damage
+{version:2}(140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills
 +(20-30) to Intelligence
 Causes (150-200)% increased Stun Buildup
@@ -273,12 +294,12 @@ Convert 100% of Fire Damage with Mace Skills to Cold Damage
 ]],[[
 Trephina
 Forge Maul
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Current
 Implicits: 1
 Crushes Enemies on Hit
-{variant:1}Adds (7-10) to (12-18) Physical Damage
-{variant:2}Adds (12-15) to (22-25) Physical Damage
+{version:1}Adds (7-10) to (12-18) Physical Damage
+{version:2}Adds (12-15) to (22-25) Physical Damage
 (10-15)% increased Attack Speed
 Causes (30-50)% increased Stun Buildup
 Always deals Critical Hits against Heavy Stunned Enemies

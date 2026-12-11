@@ -187,14 +187,15 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword2
 	req = { level = 6, str = 9, dex = 9, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword3"] = {
-	name = "Blessed Claymore",
+	name = "Vampiric Longsword",
 	type = "Two Hand Sword",
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, sword = true, two_hand_weapon = true, twohand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 19, PhysicalMax = 32, CritChanceBase = 5, AttackRateBase = 1.3, Range = 16, },
-	req = { level = 11, str = 14, dex = 14, },
+	implicit = "Leeches (8-12)% of Physical Damage as Life",
+	implicitModTypes = { { "resource", "life", "physical", "attack" }, },
+	weapon = { PhysicalMin = 15, PhysicalMax = 25, CritChanceBase = 5, AttackRateBase = 1.25, Range = 16, },
+	req = { level = 9, str = 14, dex = 11, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword4"] = {
 	name = "Broad Greatsword",

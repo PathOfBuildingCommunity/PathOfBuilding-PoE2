@@ -16,14 +16,20 @@ UniqueCannotBeLightStunnedByDeflectedHits1
 ]],[[
 Birth of Fury
 Stone Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueMovementVelocity20[15,15]
-{variant:2}UniqueMovementVelocity20
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Flamewalker
+{version:1}UniqueMovementVelocity20[15,15]
+{version:2,3}UniqueMovementVelocity20
 UniqueIncreasedLife34
-{variant:1}UniqueFireResist21[10,20]
-{variant:2}UniqueFireResist21
-UniqueBurningGroundWhileMovingMaximumLife1
+{version:1}UniqueFireResist21[10,20]
+{version:2,3}UniqueFireResist21
+{version:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+{version:3}+(40-60) to Armour
+{version:3}25% of Armour applies to Fire Damage
+{version:3}Flammability cannot be inflicted on you
 ]],[[
 Corpsewade
 Iron Greaves
@@ -34,35 +40,46 @@ UniqueTriggerDecomposeOnStep1
 ]],[[
 The Infinite Pursuit
 Bronze Greaves
-Variant: Pre 0.1.1
-Variant: Current
-UniqueMovementVelocity9
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Bonespear Field
+{version:1,2}10% increased Movement Speed
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent16
 UniqueIncreasedLife23
-UniqueAilmentChanceRecieved1
-{variant:1}UniqueMovementVelocityWithAilment1[20,20]
-{variant:2}UniqueMovementVelocityWithAilment1
+{version:1,2}UniqueAilmentChanceRecieved1
+{version:1}UniqueMovementVelocityWithAilment1[20,20]
+{version:2}UniqueMovementVelocityWithAilment1[25,25]
+{version:3}UniqueMovementVelocity9
+{version:3}(10-20)% increased Hazard Critical Hit Chance
+{version:3}50% increased Hazard Critical Hit Damage Bonus
 ]],[[
 Legionstride
 Rough Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent4
-{variant:2}UniqueLocalIncreasedPhysicalDamageReductionRating4
-{variant:1}UniqueStunThreshold5[30,50]
-{variant:2}UniqueStunThreshold5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent4
+{version:2,3}UniqueLocalIncreasedPhysicalDamageReductionRating4
+{version:1}UniqueStunThreshold5[30,50]
+{version:2,3}UniqueStunThreshold5
 UniqueRangedAttackDamageTaken1
 UniqueBlockPercent1
+{version:3}20% increased Movement Speed while Sprinting
+{version:3}100% increased Block chance while Sprinting
 ]],[[
 Trampletoe
 Trimmed Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueMovementVelocity5[10,10]
-{variant:2}UniqueMovementVelocity5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueMovementVelocity5[10,10]
+{version:2}UniqueMovementVelocity5[15,15]
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent10
 UniqueReducedLocalAttributeRequirements4
 UniqueOverkillDamagePhysical1
+{version:3}UniqueMovementVelocity5
 ]],
 -- Boots: Evasion
 [[
@@ -97,15 +114,21 @@ UniqueRandomMovementVelocityOnHit1
 ]],[[
 Thunderstep
 Steeltoe Boots
-Source: No longer obtainable
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueMovementVelocity2[10,15]
-{variant:2}UniqueMovementVelocity2
-UniqueLocalIncreasedEvasionRatingPercent3
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Thunderous Impact
+{version:1}UniqueMovementVelocity2[10,15]
+{version:2}UniqueMovementVelocity2[10,20]
+{version:1,2}UniqueLocalIncreasedEvasionRatingPercent3[40,60]
 UniqueMaximumLightningResist1
-{variant:1}UniqueLightningResist6[25,35]
-{variant:2}UniqueLightningResist6
+{version:1}UniqueLightningResist6[25,35]
+{version:2,3}UniqueLightningResist6
+{version:3}UniqueMovementVelocity2
+{version:3}UniqueLocalIncreasedEvasionRatingPercent3
+{version:3}+(10-15) to Dexterity
+{version:3}Skills which leap into the air Trigger Thunderous Impact when you land
 ]],
 -- Boots: Energy Shield
 [[
@@ -142,14 +165,17 @@ UniqueNoSlowPotency1
 ]],[[
 Windscream
 Feathered Sandals
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueMovementVelocity14[10,15]
-{variant:2}UniqueMovementVelocity14
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueMovementVelocity14[10,15]
+{version:2}UniqueMovementVelocity14[10,20]
 UniqueLocalIncreasedEnergyShieldPercent15
 UniqueIntelligence23
-{variant:2}UniqueCurseCastSpeed1
+{version:2,3}UniqueCurseCastSpeed1
 UniqueCurseNoActivationDelay1
+{version:3}UniqueMovementVelocity14
+Whispers of Doom
 ]],[[
 Wondertrap
 Silk Slippers
@@ -178,16 +204,24 @@ UniqueMaximumFrenzyCharges1
 ]],[[
 The Knight-errant
 Mail Sabatons
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueMovementVelocity1
 UniqueLocalIncreasedArmourAndEvasion3
-UniqueStunThreshold2
-{variant:2}UniqueAilmentThreshold1
-UniqueIronReflexes1
+{version:1,2}UniqueStunThreshold2
+{version:1,2}UniqueIronReflexes1
+{version:2}UniqueAilmentThreshold1
+{version:3}UniqueStunAndAilmentThreshold1
+{version:3}UniqueGainValourPerMetreTravelled1
+{version:3}UniqueAlternatingArmourAndEvasion1
 ]],[[
 Obern's Bastion
 Stacked Sabatons
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Bastion of Light
 UniqueLocalIncreasedArmourAndEvasion18
 UniqueLifeRegeneration8
 UniqueStunRecovery1
@@ -230,12 +264,18 @@ UniqueShockedGroundWhileMoving1
 -- Boots: Evasion/Energy Shield
 [[
 Beetlebite
-Velour Shoes
-Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
-UniqueMovementVelocity21
+Threaded Shoes
+Version: Pre 1.0.0
+Version: Current
+Source: Drops in Act 2
+Implicits: 1
+{version:2}Grants Skill: Beetle Swarm
+{version:1}(20-30)% increased Movement Speed
 UniqueLocalIncreasedEvasionAndEnergyShield13
 UniqueAggravateBleedOnPresence1
-UniqueThornsDamageIncrease1
+{version:2}UniqueMovementVelocity21
+50% chance to Knock Back Bleeding Enemies
+Adds (5-7) to (10-14) Physical Damage to Attacks
 ]],[[
 Ghostmarch
 Threaded Shoes
@@ -249,32 +289,38 @@ UniqueDodgeRollPhasing1
 ]],[[
 Powertread
 Hunting Shoes
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1,2}UniqueMovementVelocity17[10,15]
-{variant:3}UniqueMovementVelocity17
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:4}Grants Skill: Power Leylines
+{version:1,2}UniqueMovementVelocity17[10,15]
+{version:3,4}UniqueMovementVelocity17
 UniqueLocalIncreasedEvasionAndEnergyShield11
 UniqueIntelligence26
 UniqueMaximumPowerCharges1
-{variant:1}UniqueCriticalMultiplierPerPowerCharge1[8,8]
-{variant:2,3}UniqueCriticalMultiplierPerPowerCharge1
+{version:1}UniqueCriticalMultiplierPerPowerCharge1[8,8]
+{version:2,3}12% increased Critical Damage Bonus per Power Charge
+{version:4}20% chance for Remnants to be Power Charge Remnants instead
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[
 Ab Aeterno
 Grand Cuisses
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
-UniqueMovementVelocity22
-{variant:1}UniqueLocalArmourAndEvasionAndEnergyShield4[60,80]
-{variant:2}UniqueLocalArmourAndEvasionAndEnergyShield4[100,150]
-{variant:3}UniqueLocalArmourAndEvasionAndEnergyShield4
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2,3}UniqueMovementVelocity22[15,30]
+{version:4}UniqueMovementVelocity22[30,30]
+{version:1}UniqueLocalArmourAndEvasionAndEnergyShield4[60,80]
+{version:2}UniqueLocalArmourAndEvasionAndEnergyShield4[100,150]
+{version:3,4}UniqueLocalArmourAndEvasionAndEnergyShield4
 UniqueDodgeRollAvoidAllDamage1
-{variant:1,2}UniqueSpeedPerDodgeRoll20Seconds1
-{variant:3}UniqueOverencumbranceOnDodge1
-{variant:3}UniqueUnaffectedBySlowsWhileSprinting1
+{version:1,2}UniqueSpeedPerDodgeRoll20Seconds1
+{version:3,4}UniqueOverencumbranceOnDodge1
+{version:3,4}UniqueUnaffectedBySlowsWhileSprinting1
 ]],
 }

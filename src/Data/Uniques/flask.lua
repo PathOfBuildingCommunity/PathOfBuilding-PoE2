@@ -18,6 +18,7 @@ Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
 Version: Pre 0.4.0
 Version: Pre 0.5.0
+Version: Pre 1.0.0
 Version: Current
 {version:1,2}Instant Recovery
 (100-150)% increased Charges per use
@@ -25,6 +26,7 @@ Version: Current
 {version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
 {version:1}Excess Life Recovery added as Guard for 10 seconds
 {version:2}Excess Life Recovery added as Guard for 20 seconds
+{version:4}Lose 50% of current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -49,14 +51,14 @@ This Flask cannot be Used but applies its Effect constantly
 Melting Maelstrom
 Ultimate Mana Flask
 Source: Drops from unique{Kosis, The Revelation}
-Variant: Pre 0.2.0
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.2.0
+Version: Pre 0.4.0
+Version: Current
 Effect is not removed when Unreserved Mana is Filled
 (200-250)% increased Duration
-{variant:1,2}Every 3 seconds during Effect, deal 50% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
-{variant:3}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
-{variant:1}Recover all Mana when Used
+{version:1,2}Every 3 seconds during Effect, deal 50% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
+{version:3}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
+{version:1}Recover all Mana when Used
 Deals 25% of current Mana as Chaos Damage to you when Effect ends
 ]],[[
 Uhtred's Chalice
@@ -72,10 +74,13 @@ Mana Recovery from Flasks can Overflow maximum Mana during Effect
 [[
 Arakaali's Gift
 Antidote Charm
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Poisoned
-Recover Life equal to (15-20)% of Mana Flask's Recovery Amount when used
+{version:1}Recover Life equal to (15-20)% of Mana Flask's Recovery Amount when used
+{version:2}Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used
 Recover Mana equal to (15-20)% of Life Flask's Recovery Amount when used
 ]],[[
 Beira's Anguish

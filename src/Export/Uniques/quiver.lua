@@ -35,6 +35,8 @@ Cadiro's Gambit
 Primed Quiver
 League: Dawn of the Hunt
 UniquePerandusArrows1
+Crescendo Arrows Chain 6 additional times
+Critical Hit Chance with Diamond Arrows is Lucky with 60% increased Critical Damage Bonus
 ]],[[
 Drillneck
 Penetrating Quiver

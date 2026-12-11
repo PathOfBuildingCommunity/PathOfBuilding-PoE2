@@ -2068,10 +2068,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex9"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 222, Evasion = 201, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, dex = 46, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_dex_armour = true, },
+	implicit = "(15-20)% increased Cooldown Recovery Rate",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 230, Evasion = 208, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, dex = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10"] = {
 	name = "Gladiator Armour",
@@ -2375,9 +2376,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex9Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, dex = 46, },
+	implicit = "(15-20)% increased Cooldown Recovery Rate",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 230, Evasion = 208, Ward = 95, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, dex = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10Verisium"] = {
 	name = "Runeforged Gladiator Armour",
@@ -2663,6 +2665,18 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11VerisiumUnique1"] 
 	req = { level = 65, str = 67, dex = 67, },
 }
 
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexUnique1"] = {
+	name = "Maji Platemail",
+	type = "Body Armour",
+	subType = "Armour/Evasion",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
+	implicitModTypes = { },
+	armour = { Armour = 303, Evasion = 276, MovementPenalty = 0.04, },
+	req = { level = 65, str = 67, dex = 67, },
+}
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1"] = {
 	name = "Pilgrim Vestments",
 	type = "Body Armour",
@@ -3454,15 +3468,16 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10"] = {
 	req = { level = 56, dex = 50, int = 50, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11"] = {
-	name = "Torment Jacket",
+	name = "Reckoner Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 67, int = 67, },
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, thebeast_basetype = true, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 234, EnergyShield = 72, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 62, int = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt12"] = {
 	name = "Devout Garb",
@@ -3712,15 +3727,16 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10Verisium"] = {
 	req = { level = 56, dex = 50, int = 50, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11Verisium"] = {
-	name = "Runeforged Torment Jacket",
+	name = "Runeforged Reckoner Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 67, int = 67, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 199, EnergyShield = 61, Ward = 163, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 62, int = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt12Verisium"] = {
 	name = "Runeforged Devout Garb",

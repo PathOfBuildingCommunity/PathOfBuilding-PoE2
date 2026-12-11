@@ -33,12 +33,15 @@ Adds (5-7) to (10-12) Physical Damage
 Fairgraves' Curse
 Artillery Bow
 League: Rise of the Abyssal
-Implicits: 2
+Version: Pre 1.0.0
+Version: Current
+Implicits: 3
 Grants Skill: Level (1-20) Phantasmal Arrow
-50% reduced Projectile Range
+{version:1}50% reduced Projectile Range
+{version:2}Bow Rain Skills fire 50% increased number of Projectiles
 Adds (76-98) to (126-193) Fire Damage
-(30-50)% increased Flammability Magnitude
-(10-20)% increased Ignite Magnitude
+(200-300)% increased Flammability Magnitude
+(75-100)% increased Ignite Magnitude
 30% reduced Life Recovery rate
 -30 Physical Damage taken from Hits
 Attack Hits inflict Spectral Fire for 8 seconds
@@ -69,16 +72,19 @@ Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnit
 Lioneye's Glare
 Heavy Bow
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Mark Skills have +1 to Limit
 (150-240)% increased Physical Damage
 +(300-500) to Accuracy Rating
 10% increased Attack Speed
 +(20-30) to Dexterity
 +2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently
 -1 metre to Dodge Roll distance if you've Dodge Rolled Recently
-{variant:1}Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence
-{variant:2}Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence
+{version:1}Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence
+{version:2,3}Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence
 ]],[[
 Quill Rain
 Shortbow

@@ -49,18 +49,18 @@ Implicits: 1
 ]],[[
 Blackflame
 Amethyst Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Current
 Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
 {tags:mana}(15-30)% increased Mana Regeneration Rate
 {tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
-{variant:1}{tags:fire}50% increased Ignite Magnitude
-{variant:2}{tags:fire}(80-100)% increased Ignite Magnitude
-{variant:1}{tags:fire}50% increased Ignite Duration on Enemies
-{variant:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
-{variant:2}{tags:fire,chaos}Withered you inflict also increases Fire Damage taken
-{variant:2}{tags:fire}Withered does not expire on Enemies Ignited by you
+{version:1}{tags:fire}50% increased Ignite Magnitude
+{version:2}{tags:fire}(80-100)% increased Ignite Magnitude
+{version:1}{tags:fire}50% increased Ignite Duration on Enemies
+{version:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
+{version:2}{tags:fire}Withered does not expire on Enemies Ignited by you
+{version:2}Withered you inflict also increases Fire Hit Damage Taken
 ]],[[
 Blackheart
 Iron Ring
@@ -194,14 +194,16 @@ You have Consecrated Ground around you while stationary
 ]],[[
 Glowswarm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:mana}+(20-30) to maximum Mana
 {tags:mana}+(40-60) to maximum Mana
 {tags:mana}(20-30)% increased Flask Mana Recovery rate
-Mana Flasks gain (0.17-0.25) charges per Second
-{variant:2}Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
+{version:1,2}Mana Flasks gain (0.17-0.25) charges per Second
+{version:3}Mana Flasks gain (0.3-0.5) charges per Second
+{version:2,3}Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
 ]],[[
 Heartbound Loop
 Pearl Ring
@@ -215,16 +217,18 @@ Implicits: 1
 ]],[[
 Icefang Orbit
 Iron Ring
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Dexterity
-(10-20)% chance to Poison on Hit
 {tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
-(15-25)% increased Magnitude of Poison you inflict
+{version:1}(15-25)% increased Magnitude of Poison you inflict
+{version:2}(25-35)% increased Magnitude of Poison you inflict
 ]],[[
 Kalandra's Touch
 Ring
@@ -253,13 +257,15 @@ Implicits: 1
 ]],[[
 Original Sin
 Amethyst Ring
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
-{variant:2}{tags:chaos}+(17-23)% to Chaos Resistance
-100% of Elemental Damage Converted to Chaos Damage
-{variant:1}{tags:chaos}Chaos Resistance is zero
+{tags:chaos}100% of Elemental Damage Converted to Chaos Damage
+{version:2,3}{tags:chaos}+(17-23)% to Chaos Resistance
+{version:1}{tags:chaos}Chaos Resistance is zero
+{version:3}Chaos Resistance of Enemies in your Presence is 0
 ]],[[
 Perandus Seal
 Gold Ring
@@ -307,16 +313,18 @@ You can only Socket Ruby Jewels in this item
 ]],[[
 Seed of Cataclysm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:mana}+(20-30) to maximum Mana
-{tags:caster}(30-50)% increased Critical Hit Chance for Spells
-{variant:1}{tags:caster}(30-50)% increased Critical Spell Damage Bonus
-{variant:2}{tags:caster}5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently
+{version:1,2}{tags:caster}(30-50)% increased Critical Hit Chance for Spells
+{version:3}{tags:caster}(25-40)% increased Critical Hit Chance for Spells
+{version:1}{tags:caster}(30-50)% increased Critical Spell Damage Bonus
+{version:2,3}{tags:caster}5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently
 {tags:chaos}+(13-17)% to Chaos Resistance
 {tags:mana}10% increased Mana Cost of Skills
-{variant:2}{tags:caster}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+{version:2,3}{tags:caster}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
 ]],[[
 Snakepit
 Pearl Ring
@@ -332,15 +340,15 @@ Projectiles from Spells cannot Pierce
 ]],[[
 The Taming
 Prismatic Ring
+LevelReq: 42
 League: Runes of Aldur
-Requires Level 42
 Implicits: 1
 {tags:fire,cold,lightning}+(7-10)% to all Elemental Resistances
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
 {tags:fire,cold,lightning}(10-20)% increased Damage for each type of Elemental Ailment on Enemy
-Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces
-Wind Skills which can be boosted by Elemental Ground Surfaces count
-as being boosted by Ignited, Shocked, and Chilled Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Ignited Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Shocked Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Chilled Ground
 ]],[[
 Thief's Torment
 Emerald Ring
@@ -367,16 +375,20 @@ Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence
 ]],[[
 Venopuncture
 Iron Ring
+LevelReq: 36
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Strength
+{version:1}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}(15-25)% increased Magnitude of Bleeding you inflict
 {tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
-(10-20)% chance to inflict Bleeding on Hit
-{tags:physical,attack}(15-25)% increased Magnitude of Bleeding you inflict
+{version:2}Bleeding Enemies you Kill with Hits Shatter
 ]],[[
 Ventor's Gamble
 Gold Ring

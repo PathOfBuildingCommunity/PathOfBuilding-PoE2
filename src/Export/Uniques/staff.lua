@@ -72,15 +72,15 @@ UniqueSpellAdditionalProjectilesInCircle1
 ]],[[
 Taryn's Shiver
 Gelid Staff
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueColdDamageOnWeapon1
-{variant:2}UniqueSpellDamageOnWeapon10
+Version: Pre 0.4.0
+Version: Current
+{version:1}(80-120)% increased Cold Damage
+{version:2}UniqueSpellDamageOnWeapon10
 UniqueIncreasedCastSpeed5
-{variant:1}UniqueFreezeDamageIncrease1[100,100]
-{variant:2}UniqueFreezeDamageIncrease1
-{variant:1}UniqueFrozenMonstersTakeIncreasedDamage1[50,50]
-{variant:2}UniqueFrozenMonstersTakeIncreasedDamage1
+{version:1}UniqueFreezeDamageIncrease1[100,100]
+{version:2}UniqueFreezeDamageIncrease1
+{version:1}UniqueFrozenMonstersTakeIncreasedDamage1[50,50]
+{version:2}UniqueFrozenMonstersTakeIncreasedDamage1
 ]],[[
 The Whispering Ice
 Permafrost Staff
@@ -129,10 +129,14 @@ UniqueGainXGuardPerComboLostUsingSkills1
 ]],[[
 Matsya
 Crescent Quarterstaff
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueLocalAddedColdDamage5
-{variant:2}UniqueLocalAddedLightningDamage5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 1
+{version:3}Freeze you inflict can be Consumed +1 times before being removed
+{version:2,3}UniqueLocalAddedColdDamage5
+{version:2,3}UniqueLocalAddedLightningDamage5
 UniqueLocalCriticalStrikeChance2
 UniqueLocalIncreasedAttackSpeed9
 UniqueManaRegeneration17
@@ -140,37 +144,40 @@ UniqueHalvedSpiritReservation1
 ]],[[
 Nazir's Judgement
 Steelpoint Quarterstaff
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamagePercent4
-{variant:2,3}UniqueLocalAddedPhysicalDamage13
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent4
+{version:2,3}UniqueLocalAddedPhysicalDamage13
 UniqueLocalIncreasedAccuracy4
 UniqueStunDuration1
 UniqueLocalDazeBuildup1
-{variant:3}UniqueMeleeDamageAgainstStunnedEnemies1
+{version:3}UniqueMeleeDamageAgainstStunnedEnemies1
 ]],[[
 Pillar of the Caged God
-Variant: Pre 0.2.0
-Variant: Current
+Version: Pre 0.2.0
+Version: Current
 Long Quarterstaff
-{variant:1}UniqueAttackAreaOfEffectPerIntelligence1[2,2]
-{variant:2}UniqueAttackAreaOfEffectPerIntelligence1
-{variant:1}UniqueAttackSpeedPerDexterity1[2,2]
-{variant:2}UniqueAttackSpeedPerDexterity1
+{version:1}UniqueAttackAreaOfEffectPerIntelligence1[2,2]
+{version:2}UniqueAttackAreaOfEffectPerIntelligence1
+{version:1}UniqueAttackSpeedPerDexterity1[2,2]
+{version:2}UniqueAttackSpeedPerDexterity1
 UniqueWeaponDamagePerStrength1
 ]],[[
 The Sentry
 Gothic Quarterstaff
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueLocalNoWeaponPhysicalDamage3
-{variant:1}UniqueLocalAddedFireDamage3[8,12][16,20]
-{variant:2}UniqueLocalAddedFireDamage3
-{variant:2}UniqueLocalIncreasedAccuracy6
-UniqueFireResist13
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueLocalNoWeaponPhysicalDamage3
+{version:1}UniqueLocalAddedFireDamage3[8,12][16,20]
+{version:2,3}UniqueLocalAddedFireDamage3
+{version:2}UniqueLocalIncreasedAccuracy6
+{version:1,2}UniqueFireResist13[20,20]
 UniqueIgniteChanceIncrease2
 UniqueLightRadius8
+{version:3}UniqueFireResist13
+{version:3}Your Ignites deal Damage 10% faster per Ignite you have inflicted Recently, up to 200%
 ]],[[
 The Unborn Lich
 Ravenous Staff
@@ -192,7 +199,7 @@ Variant: His Winnowing Flame
 Variant: Elemental Damage and Ailment Duration
 Variant: Spirit and Spirit Reservation Efficiency
 Variant: Chaos Damage and Curse
-Variant: Spell Physical Damage and Bleed Chance
+Variant: Spell Physical Damage and Pin Buildup
 Variant: Chaos Damage and Explode
 Variant: Unholy Might
 UniqueDesecratedModEffect1

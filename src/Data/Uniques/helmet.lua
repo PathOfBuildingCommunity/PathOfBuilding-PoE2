@@ -13,22 +13,33 @@ Wrapped Greathelm
 ]],[[
 Blood Price
 Fierce Greathelm
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-(80-120)% increased Armour
+{version:1}(80-120)% increased Armour
+{version:2}(80-100)% increased Armour
 (10-15) Life Regeneration per second
 +(100-150) to Stun Threshold
 (30-60)% increased Presence Area of Effect
 Enemies in your Presence have at least 10% of Life Reserved
+{version:2}+(180-220) to maximum Life
+{version:2}Attacks gain added Physical damage equal to (25-33)% of their Life Cost
+{version:2}Blood Magic
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
-Variant: Pre 0.1.1
-Variant: Current
-+(100-150) to Accuracy Rating
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}+(100-150) to Accuracy Rating
 +(60-80) to maximum Life
-{variant:2}+(20-25)% to Fire Resistance
+{version:2,3}+(20-25)% to Fire Resistance
 25% increased Light Radius
-Leeching Life from your Hits causes Allies in your Presence to also Leech the same amount of Life
+Leeching Life from your Hits causes Allies in your Presence to
+also Leech the same amount of Life
+{version:3}(40-60)% increased Armour
+{version:3}Leech (5-15)% of Physical Attack Damage as Life against Ignited Enemies
+{version:3}Life Leech recovers based on Fire damage as well as Physical damage
 ]],[[
 Deidbell
 Elite Greathelm
@@ -42,14 +53,17 @@ Warcry Skills have (20-30)% increased Area of Effect
 ]],[[
 Ezomyte Peak
 Soldier Greathelm
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 (50-100)% increased Armour
-{variant:1}+(30-50) to maximum Life
-{variant:2}+(50-80) to maximum Life
-{variant:2}(3-6) Life Regeneration per second
-(10-20)% increased Area of Effect
+{version:1}+(30-50) to maximum Life
+{version:2,3}+(50-80) to maximum Life
+{version:2,3}(3-6) Life Regeneration per second
+{version:1,2}(10-20)% increased Area of Effect
+{version:3}(15-25)% increased Area of Effect
 Unwavering Stance
++(100-160) to Stun Threshold
 ]],[[
 Horns of Bynden
 Rusted Greathelm
@@ -79,10 +93,16 @@ Every Rage also grants 1% increased Stun Threshold
 [[
 Alpha's Howl
 Armoured Cap
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Werewolf Pack
 (80-100)% increased Evasion Rating
-+100 to Spirit
+{version:1}+100 to Spirit
+{version:2}+60 to Spirit
 +(50-75)% to Cold Resistance
 Presence Radius is doubled
+{version:2}Packleader
 ]],[[
 The Black Insignia
 Corsair Cap
@@ -91,7 +111,6 @@ League: Dawn of the Hunt
 (10-20)% increased Rarity of Items found
 +(15-25)% to Lightning Resistance
 Gain Tailwind on Critical Hit, no more than once per second
-Lose all Tailwind when Hit
 ]],[[
 Constricting Command
 Viper Cap
@@ -144,20 +163,30 @@ Variant: Current
 ]],[[
 Myris Uxor
 Covert Hood
+Version: Pre 1.0.0
+Version: Current
 (40-60)% increased Evasion Rating
 +(100-150) to Accuracy Rating
 +(40-60) to maximum Mana
-100% increased Culling Strike Threshold
+{version:1}100% increased Culling Strike Threshold
+{version:2}Grants the Executioner Buff
 ]],[[
 Radiant Grief
 Lace Hood
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Radiance
 (80-100)% increased Evasion Rating
-+(15-25)% to Fire Resistance
+{version:1,2}+(15-25)% to Fire Resistance
+{version:3}+(25-35)% to Fire Resistance
 30% increased Light Radius
-{variant:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
-{variant:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage
+{version:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
+{version:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage
+{version:3}Increases and Reductions to Light Radius also apply to Ignite Magnitude
+{version:3}+(30-50) to maximum Life
+{version:3}Increases to Light Radius also apply to Area of Effect for Radiance
 ]],[[
 Starkonja's Head
 Leatherbound Hood
@@ -223,15 +252,15 @@ Variant: Current
 Indigon
 Magus Tiara
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}(60-100)% increased Energy Shield
-{variant:2}(100-140)% increased Energy Shield
+Version: Pre 0.4.0
+Version: Current
+{version:1}(60-100)% increased Energy Shield
+{version:2}(100-140)% increased Energy Shield
 +(80-120) to maximum Mana
-{variant:1}(35-50)% increased Cost of Skills for each 200 total Mana Spent Recently
-{variant:2}(5-10)% increased Cost of Skills for each 200 total Mana Spent Recently
-{variant:1}(35-50)% increased Spell damage for each 200 total Mana you have Spent Recently
-{variant:2}(10-15)% increased Spell damage for each 200 total Mana you have Spent Recently
+{version:1}(35-50)% increased Cost of Skills for each 200 total Mana Spent Recently
+{version:2}(5-10)% increased Cost of Skills for each 200 total Mana Spent Recently
+{version:1}(35-50)% increased Spell damage for each 200 total Mana you have Spent Recently
+{version:2}(10-15)% increased Spell damage for each 200 total Mana you have Spent Recently
 Mana Recovery other than Regeneration cannot Recover Mana
 ]],[[
 Mask of the Stitched Demon
@@ -437,22 +466,25 @@ Enemies in your Presence count as being on Low Life
 ]],[[
 Keeper of the Arc
 Spiritbone Crown
+LevelReq: 62
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Requires Level 62
-{variant:1}(100-150)% increased Armour and Energy Shield
-{variant:2}(150-250)% increased Armour and Energy Shield
-{variant:3}(240-340)% increased Armour and Energy Shield
+{version:1}(100-150)% increased Armour and Energy Shield
+{version:2}(150-250)% increased Armour and Energy Shield
+{version:3,4}(240-340)% increased Armour and Energy Shield
 (15-25) Life Regeneration per second
 (15-25)% increased Mana Regeneration Rate
-{variant:1}Alternating every 5 seconds:
-{variant:1}Take 30% less Damage from Hits
-{variant:1}Take 30% less Damage over time
-{variant:2,3}Alternating every 5 seconds:
-{variant:2,3}Take 40% less Damage from Hits
-{variant:2,3}Take 40% less Damage over time
+{version:1}Alternating every 5 seconds:
+{version:1}Take 30% less Damage from Hits
+{version:1}Take 30% less Damage over time
+{version:2,3}Alternating every 5 seconds:
+{version:2,3}Take 40% less Damage from Hits
+{version:2,3}Take 40% less Damage over time
+{version:4}Grants Runic Influx
 ]],[[
 Vestige of Darkness
 Tenebrous Crown
@@ -531,10 +563,10 @@ Blood Magic
 Mind of the Council
 Death Mask
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}(60-90)% increased Evasion and Energy Shield
-{variant:2}(150-200)% increased Evasion and Energy Shield
+Version: Pre 0.4.0
+Version: Current
+{version:1}(60-90)% increased Evasion and Energy Shield
+{version:2}(150-200)% increased Evasion and Energy Shield
 +(60-90) to maximum Mana
 +(20-30)% to Lightning Resistance
 Attacks cost an additional 6% of your maximum Mana
@@ -566,14 +598,14 @@ Has no Attribute Requirements
 Solus Ipse
 Grand Visage
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}(100-150)% increased Armour, Evasion and Energy Shield
-{variant:2}(150-200)% increased Armour, Evasion and Energy Shield
+Version: Pre 0.4.0
+Version: Current
+{version:1}(100-150)% increased Armour, Evasion and Energy Shield
+{version:2}(150-200)% increased Armour, Evasion and Energy Shield
 +(60-100) to maximum Mana
 25% increased Light Radius
 Equipment and Skill Gems have 25% increased Attribute Requirements
-{variant:1}You can Socket an additional copy of each Lineage Support Gem, in different Skills
-{variant:2}You can Socket 2 additional copies of each Lineage Support Gem, in different Skills
+{version:1}You can Socket an additional copy of each Lineage Support Gem, in different Skills
+{version:2}You can Socket 2 additional copies of each Lineage Support Gem, in different Skills
 ]],
 }

@@ -31,6 +31,12 @@ UniqueManaRegeneration5
 Fairgraves' Curse
 Artillery Bow
 League: Rise of the Abyssal
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+{version:1}50% reduced Projectile Range
+{version:2}Bow Rain Skills fire 50% increased number of Projectiles
 GhostfuseArrowUnique_1
 UniqueLocalAddedFireDamage5
 UniqueIgniteChanceIncrease4
@@ -62,15 +68,19 @@ UniqueElementalDamageFromHitsContributesToCoreEleAilments1
 Lioneye's Glare
 Heavy Bow
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 1
+{version:3}Mark Skills have +1 to Limit
 UniqueLocalIncreasedPhysicalDamagePercent14
 UniqueLocalIncreasedAccuracy8
 UniqueLocalIncreasedAttackSpeed22
 UniqueDexterity42
 UniqueLioneyeDodgeRoll1
-{variant:1}UniqueRepeatNoEnemyInPresence[1,1]
-{variant:2}UniqueRepeatNoEnemyInPresence
+{version:1}UniqueRepeatNoEnemyInPresence[1,1]
+{version:2,3}UniqueRepeatNoEnemyInPresence
 ]],[[
 Quill Rain
 Shortbow
