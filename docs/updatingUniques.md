@@ -27,6 +27,11 @@ There are several special syntax keywords PoB uses to describe how these modifie
 
 A modifier line can have numbers in brackets appended to the end to change the value of one or more stats for legacy purposes.  One pair of brackets is used per stat, so if multiple stats in a modifier can roll independently, there will be that many pairs of brackets.  This will most often be for ranges of added damage, where the lower range will be one stat value and the upper range will be the other.  A bracket pair is always a range, so if the stat has just a single value the range will have an equal minimum and maximum.
 
+Some stats are considered in milliseconds or "permyriad".  Often the stat will hint at what scaling it uses in the ID, but it's much easier to just run the export after tweaking the numbers to make sure they line up.  This just means when putting the numbers in brackets you'll have to use "10000" instead of "10".  These are most often found in timing or leech related mods.
+
+### On patch day
+
+The mods in `src/Export/Uniques` are pretty accurate, but since the exact modIDs for a unique aren't stored in the game data, we have to guess or get the mods from a third party.  When the game updates, the easiest way to spot incorrect modIDs is to run the uModsToText script and go through the git diff to ensure only the unique mods from the patch notes are the ones that change.  If others unexpectedly change that's a sign it has the wrong mod.  Mods for uniques are always one-of-a-kind, even if they both give +30 strength, for example.  If a mod updates from 30 to 40 unexpectedly, you'd go find a 30 value in `src/Data/ModItemExclusive.lua` that isn't being used by any other unique, and replace it.
 
 ### Examples
 
