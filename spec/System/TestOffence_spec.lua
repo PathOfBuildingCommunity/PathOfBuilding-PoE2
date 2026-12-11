@@ -41,4 +41,62 @@ describe("TestOffence", function()
 		assert.are.equals(2, build.calcsTab.mainOutput.PhysicalMinBase)
 		assert.are.equals(0.5, build.calcsTab.mainOutput.ColdSummedMinBase)
 	end)
+
+	it("applies increased Arrow Speed to bow damage with Feathered Fletching (issue #2520)", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+		New Item
+		Heavy Bow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Bow Shot 20/0  1")
+		build.configTab.input.customMods = [[
+		Increases and Reductions to Projectile Speed also apply to Damage with Bows
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local function incDamage()
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			local cfg = { flags = bit.bor(mainSkill.skillCfg.flags, ModFlag.Hit), keywordFlags = mainSkill.skillCfg.keywordFlags }
+			return mainSkill.skillModList:Sum("INC", cfg, "Damage")
+		end
+		local baseInc = incDamage()
+
+		build.configTab.input.customMods = [[
+		Increases and Reductions to Projectile Speed also apply to Damage with Bows
+		50% increased Arrow Speed
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local skillCfg = build.calcsTab.mainEnv.player.mainSkill.skillCfg
+		assert.are_not.equals(0, bit.band(skillCfg.flags, ModFlag.Bow))
+		assert.are_not.equals(0, bit.band(skillCfg.keywordFlags, KeywordFlag.Arrow))
+		assert.are.equals(baseInc + 50, incDamage())
+	end)
+
+	it("applies increased Arrow Speed to projectile damage with Projectile Acceleration III", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+		New Item
+		Heavy Bow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Bow Shot 20/0  1\nProjectile Acceleration III 1/0  1")
+		runCallback("OnFrame")
+		local function incDamage()
+			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+			return mainSkill.skillModList:Sum("INC", mainSkill.skillCfg, "Damage")
+		end
+		local baseInc = incDamage()
+
+		build.configTab.input.customMods = [[
+		50% increased Arrow Speed
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local skillCfg = build.calcsTab.mainEnv.player.mainSkill.skillCfg
+		assert.are_not.equals(0, bit.band(skillCfg.flags, ModFlag.Bow))
+		assert.are_not.equals(0, bit.band(skillCfg.keywordFlags, KeywordFlag.Arrow))
+		assert.are.equals(baseInc + 50, incDamage())
+	end)
 end)

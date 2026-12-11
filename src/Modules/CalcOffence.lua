@@ -1098,7 +1098,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if skillModList:Flag(nil, "ProjectileSpeedAppliesToBowDamage") then
 		-- Bow mastery projectile speed to damage with bows conversion
-		for i, value in ipairs(skillModList:Tabulate("INC", { flags = ModFlag.Bow }, "ProjectileSpeed")) do
+		for i, value in ipairs(skillModList:Tabulate("INC", { flags = ModFlag.Bow, keywordFlags = KeywordFlag.Arrow }, "ProjectileSpeed")) do
 			local mod = value.mod
 			skillModList:NewMod("Damage", mod.type, mod.value, mod.source, bor(ModFlag.Bow, ModFlag.Hit), mod.keywordFlags, unpack(mod))
 		end
@@ -1142,9 +1142,9 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if skillModList:Flag(nil, "ProjectileSpeedAppliesToProjectileDamage") then
 		-- Projectile speed to projectile damage conversion
-		for i, value in ipairs(skillModList:Tabulate("INC", { }, "ProjectileSpeed")) do
+		for i, value in ipairs(skillModList:Tabulate("INC", skillCfg, "ProjectileSpeed")) do
 			local mod = value.mod
-			skillModList:NewMod("Damage", mod.type, mod.value, mod.source, ModFlag.Projectile, mod.keywordFlags, unpack(mod))
+			skillModList:NewMod("Damage", mod.type, mod.value, mod.source, bor(mod.flags, ModFlag.Projectile), mod.keywordFlags, unpack(mod))
 		end
 	end
 	if skillModList:Flag(nil, "ClawDamageAppliesToUnarmed") then
@@ -1252,7 +1252,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if skillData.arrowSpeedAppliesToAreaOfEffect then
 		-- Arrow Speed conversion for Galvanic Arrow
-		for i, value in ipairs(skillModList:Tabulate("INC", { flags = ModFlag.Bow }, "ProjectileSpeed")) do
+		for i, value in ipairs(skillModList:Tabulate("INC", { flags = ModFlag.Bow, keywordFlags = KeywordFlag.Arrow }, "ProjectileSpeed")) do
 			local mod = value.mod
 			skillModList:NewMod("AreaOfEffect", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
 		end
