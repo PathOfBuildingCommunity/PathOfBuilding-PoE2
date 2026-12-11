@@ -1643,7 +1643,7 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	else
 		tooltip.tooltipHeader = tooltipMap[node.type] or "UNKNOWN"
 	end
-	if node.unlockConstraint then
+	if node.unlockConstraint and node.unlockConstraint.ascendancy then
 		tooltip.tooltipHeader = "ORACLE_" .. tooltip.tooltipHeader
 	end
 	local nodeName = node.dn
