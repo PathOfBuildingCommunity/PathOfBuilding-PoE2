@@ -1028,6 +1028,9 @@ function calcs.offence(env, actor, activeSkill)
 	if skillModList:Flag(nil, "CompanionDamageAppliesToPlayer") then
 		-- Companion Damage conversion from Inspiring Ally
 		local tempCfg = copyTable(skillCfg, true)
+		-- The shallow copy shares skillTypes with the skill itself; give the temporary cfg its own table,
+		-- otherwise the skill stays tagged as CreatesCompanion for every later pass that reuses it
+		tempCfg.skillTypes = copyTable(skillCfg.skillTypes, true)
 		tempCfg.skillTypes[SkillType.CreatesCompanion] = true -- Add companion skill tag to cfg so it doesn't fail
 		for _, value in ipairs(skillModList:Tabulate("LIST", tempCfg, "MinionModifier")) do
 			local mod = value.value and value.value.mod

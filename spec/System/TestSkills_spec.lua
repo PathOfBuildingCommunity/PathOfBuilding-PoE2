@@ -852,6 +852,24 @@ describe("TestSkills", function()
 		assert.True(baseLeapSlamHit < build.calcsTab.mainOutput.AverageDamage)
 	end)
 
+	it("Inspiring Ally does not tag the player's skill as creating a companion", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Fanatic Greathammer
+			Quality: 0
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")
+		build.configTab.input.customMods = "Increases and Reductions to Companion Damage also apply to you"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("Leap Slam", mainSkill.activeEffect.grantedEffect.name)
+		-- Passes that reuse the skill (accelerated misc calculator, full DPS) would otherwise see Condition:HaveCompanion
+		assert.is_nil(mainSkill.skillTypes[SkillType.CreatesCompanion])
+	end)
+
 	it("Test stacking persistent buff supports of same category", function()
 		build.skillsTab:PasteSocketGroup("Arctic Armour 20/0  1\nClarity I 1/0  1")
 		build.skillsTab:PasteSocketGroup("Time of Need 20/0  1\nClarity II 1/0  1")
