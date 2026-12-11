@@ -1628,4 +1628,275 @@ statMap = {
 #set SupportZenithPlayerTwo
 #mods
 #skillEnd
+
+#skill SupportAdditionalRemnantPlayer
+#set SupportAdditionalRemnantPlayer
+#mods
+#skillEnd
+
+#skill SupportAdditionalRemnantTwoPlayer
+#set SupportAdditionalRemnantTwoPlayer
+#mods
+#skillEnd
+
+#skill TriggeredExplosiveGrowthAttackPlayer
+#set TriggeredExplosiveGrowthAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportAtmosphericManaPlayer
+#set SupportAtmosphericManaPlayer
+#mods
+#skillEnd
+
+#skill SupportBeguilingShadesPlayer
+#set SupportBeguilingShadesPlayer
+#mods
+#skillEnd
+
+#skill SupportCalculatedTrapsPlayer
+#set SupportCalculatedTrapsPlayer
+#mods
+#skillEnd
+
+#skill TriggeredCatalysingDischargeAttackPlayer
+#set TriggeredCatalysingDischargeAttackPlayer
+#flags
+#mods
+#set TriggeredCatalysingDischargeFireAttackPlayer
+#flags
+#mods
+#set TriggeredCatalysingDischargeLightningAttackPlayer
+#flags
+#mods
+#set TriggeredCatalysingDischargeColdAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportColdInhibitionPlayer
+#set SupportColdInhibitionPlayer
+#mods
+#skillEnd
+
+#skill TriggeredDeadlyCurrentAttackPlayer
+#set TriggeredDeadlyCurrentAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportBoneSpirePlayer
+#set SupportBoneSpirePlayer
+#mods
+#skillEnd
+
+#skill TriggeredBoneSpirePlayer
+#set TriggeredBoneSpirePlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportDecayPlayer
+#set SupportDecayPlayer
+#mods
+#skillEnd
+
+#skill TriggeredShockingRiftAttackPlayer
+#set TriggeredShockingRiftAttackPlayer
+#flags
+#mods
+#set TriggeredShockingRiftFinalPulseAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportElementalPenetrationPlayer
+#set SupportElementalPenetrationPlayer
+#mods
+#skillEnd
+
+#skill SupportCrazedMinionsTwoPlayer
+#set SupportCrazedMinionsTwoPlayer
+#mods
+#skillEnd
+
+#skill SupportGroundingRodPlayer
+#set SupportGroundingRodPlayer
+#mods
+#skillEnd
+
+#skill TriggeredLightningBurstPlayer
+#set TriggeredLightningBurstPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportGrowingStormsPlayer
+#set SupportGrowingStormsPlayer
+#mods
+#skillEnd
+
+#skill SupportImpendingDoomTwoPlayer
+#set SupportImpendingDoomTwoPlayer
+#mods
+#skillEnd
+
+#skill DoomBlastPlayerTwo
+#set DoomBlastPlayerTwo
+#flags
+#mods
+#skillEnd
+
+#skill SupportInfusionInhibitionPlayer
+#set SupportInfusionInhibitionPlayer
+#mods
+#skillEnd
+
+#skill SupportLunarBombardmentPlayer
+#set SupportLunarBombardmentPlayer
+#mods
+#skillEnd
+
+#skill TriggeredLunarBombardmentPlayer
+#set TriggeredLunarBombardmentPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportLundarasGalePlayer
+#set SupportLundarasGalePlayer
+#mods
+#skillEnd
+
+#skill TriggeredLundarasGalePlayer
+#set TriggeredLundarasGalePlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredExplosiveGrowthAttackPlayerTwo
+#set TriggeredExplosiveGrowthAttackPlayerTwo
+#flags
+#mods
+#skillEnd
+
+#skill SupportManaFlareTwoPlayer
+#set SupportManaFlareTwoPlayer
+#mods
+#skillEnd
+
+#skill TriggeredManaFlareTwoPlayer
+#set TriggeredManaFlareTwoPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredManaFlareTwoAttackPlayer
+#set TriggeredManaFlareTwoAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredManaFlareAttackPlayer
+#set TriggeredManaFlareAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportPinnedPlayer
+#set SupportPinnedPlayer
+#mods
+#skillEnd
+
+#skill SupportProlongedElectrocutionPlayer
+#set SupportProlongedElectrocutionPlayer
+#mods
+#skillEnd
+
+#skill SupportPuppetMasterPlayer
+#set SupportPuppetMasterPlayer
+#mods
+#skillEnd
+
+#skill SupportPuppetMasterTwoPlayer
+#set SupportPuppetMasterTwoPlayer
+#mods
+#skillEnd
+
+#skill SupportReprievePlayer
+#set SupportReprievePlayer
+#mods
+#skillEnd
+
+#skill TriggeredReprievePlayer
+#set TriggeredReprievePlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportResilientShadesPlayer
+#set SupportResilientShadesPlayer
+#mods
+#skillEnd
+
+#skill SupportResilientShadesPlayerTwo
+#set SupportResilientShadesPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportSevirasMalicePlayer
+#set SupportSevirasMalicePlayer
+#mods
+#skillEnd
+
+#skill SupportSkitterbotsPlayer
+#set SupportSkitterbotsPlayer
+#mods
+#skillEnd
+
+#skill SupportSplinteringIcePlayer
+#set SupportSplinteringIcePlayer
+#mods
+#skillEnd
+
+#skill TriggeredSupportSplinteringIceIceFragmentSpellPlayer
+#set TriggeredSupportSplinteringIceIceFragmentSpellPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredSupportSplinteringIceIceFragmentAttackPlayer
+#set TriggeredSupportSplinteringIceIceFragmentAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredStaticShocksAttackPlayer
+#set TriggeredStaticShocksAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportVolatileShadesPlayer
+#set SupportVolatileShadesPlayer
+#mods
+#skillEnd
+
+#skill TriggeredVolatileShadesExplosionPlayer
+#set TriggeredVolatileShadesExplosionPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportWastingHexPlayer
+#set SupportWastingHexPlayer
+#mods
+#skillEnd
+
+#skill TriggeredWastingHexPlayer
+#set TriggeredWastingHexPlayer
+#flags
+#mods
+#skillEnd
 end

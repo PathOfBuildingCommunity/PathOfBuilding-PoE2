@@ -971,6 +971,12 @@ for _, type in pairs(skillTypes) do
 	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
 for skillId, grantedEffect in pairs(data.skills) do
+	-- Supports granting both an Attack and a Spell version of a skill, e.g. "Mana Flare (<<support_context_spell>>)"
+	local name, context = grantedEffect.name:match("^(.-)%s*%(<<support_context_(%a+)>>%)$")
+	if name then
+		grantedEffect.name = name
+		grantedEffect.supportContext = context
+	end
 	grantedEffect.name = sanitiseText(grantedEffect.name)
 	grantedEffect.id = skillId
 	grantedEffect.modSource = "Skill:"..skillId
@@ -1102,8 +1108,7 @@ local toAddGems = { }
 for gemId, gem in pairs(data.gems) do
     gem.name = sanitiseText(gem.name)
     setupGem(gem, gemId)
-    local loc, _ = gemId:find('Vaal')
-	if loc then
+	if gem.vaalGem then
 		data.gemGrantedEffectIdForVaalGemId[gem.secondaryGrantedEffectId] = gemId
 		for otherGemId, otherGem in pairs(data.gems) do
 			if otherGem.grantedEffectId == gem.secondaryGrantedEffectId then

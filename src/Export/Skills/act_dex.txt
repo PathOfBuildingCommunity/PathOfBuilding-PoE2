@@ -788,4 +788,34 @@ statMap = {
 #flags attack area melee
 #mods
 #skillEnd
+
+#skill BonespearFieldPlayer
+#set BonespearFieldPlayer
+#flags
+#mods
+#set BonespearFieldHazardPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SerpentBearerPlayer
+#set SerpentBearerPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SerpentBearerNovaPlayer
+#set SerpentBearerNovaPlayer
+#flags
+#mods
+#skillEnd
+
+#skill BlazingVortexPlayer
+#set BlazingVortexPlayer
+#flags
+#mods
+#set BlazingVortexNovaPlayer
+#flags
+#mods
+#skillEnd
 end

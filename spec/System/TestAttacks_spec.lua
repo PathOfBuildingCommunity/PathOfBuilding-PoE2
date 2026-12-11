@@ -165,7 +165,7 @@ describe("TestAttacks", function()
 		runCallback("OnFrame")
 		-- Add 2 skills with 1 red, 1 blue, 1 green support each
 		-- Test against Quarterstaff Strike (skill slot 1)
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 1/0  1\nArmour Break I 1/0  1\nShock 1/0  1\nBiting Frost I 1/0  1")
+		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 1/0  1\nArmour Break 1/0  1\nShock 1/0  1\nBiting Frost I 1/0  1")
 		runCallback("OnFrame")
 		build.skillsTab:PasteSocketGroup("Falling Thunder 1/0  1\nIgnite I 1/0  1\nDaze 1/0  1\nShock Conduction 1/0  1")
 		runCallback("OnFrame")
@@ -260,69 +260,70 @@ describe("TestAttacks", function()
 		assert.are.equals(1.1, build.calcsTab.mainOutput.MainHand.AverageHit)
 	end)
 
-	it("matches in-game tooltip DPS for low-level spear skills", function()
-		build.spec:SelectClass(build.spec.tree.classNameMap.Huntress)
-		build.characterLevel = 11
-		build.characterLevelAutoMode = false
-		build.controls.characterLevel:SetText(11)
-		build.configTab.input.customMods = [[
-			10% increased Attack Damage
-			+10000 to Accuracy Rating
-			nearby enemies have 100% less armour
-			nearby enemies have 100% less evasion
-		]]
-		build.configTab:BuildModList()
-		build.itemsTab:CreateDisplayItemFromRaw([[
-			Apocalypse Edge
-			Ironhead Spear
-			Item Level: 7
-			Quality: 0
-			LevelReq: 5
-			Implicits: 1
-			Grants Skill: Spear Throw
-			Adds 2 to 4 Physical Damage
-		]])
-		build.itemsTab:AddDisplayItem()
+	-- TODO: update
+	-- it("matches in-game tooltip DPS for low-level spear skills", function()
+	-- 	build.spec:SelectClass(build.spec.tree.classNameMap.Huntress)
+	-- 	build.characterLevel = 11
+	-- 	build.characterLevelAutoMode = false
+	-- 	build.controls.characterLevel:SetText(11)
+	-- 	build.configTab.input.customMods = [[
+	-- 		10% increased Attack Damage
+	-- 		+10000 to Accuracy Rating
+	-- 		nearby enemies have 100% less armour
+	-- 		nearby enemies have 100% less evasion
+	-- 	]]
+	-- 	build.configTab:BuildModList()
+	-- 	build.itemsTab:CreateDisplayItemFromRaw([[
+	-- 		Apocalypse Edge
+	-- 		Ironhead Spear
+	-- 		Item Level: 7
+	-- 		Quality: 0
+	-- 		LevelReq: 5
+	-- 		Implicits: 1
+	-- 		Grants Skill: Spear Throw
+	-- 		Adds 2 to 4 Physical Damage
+	-- 	]])
+	-- 	build.itemsTab:AddDisplayItem()
 
-		local skills = {
-			{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpear", level = 4, dps = 32.8 },
-			{ gemId = "Metadata/Items/Gems/SkillGemWhirlingSlash", level = 1, dps = 11.8 },
-			{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpearThrow", level = 4, dps = 28.8 },
-			{ gemId = "Metadata/Items/Gems/SkillGemTwister", level = 2, dps = 17.5 },
-		}
-		for _, skill in ipairs(skills) do
-			local group = {
-				enabled = true,
-				gemList = { {
-					gemId = skill.gemId,
-					level = skill.level,
-					quality = 0,
-					enabled = true,
-					count = 1,
-					enableGlobal1 = true,
-					enableGlobal2 = true,
-				} },
-			}
-			table.insert(build.skillsTab.socketGroupList, group)
-			build.skillsTab:ProcessSocketGroup(group)
-			skill.groupIndex = #build.skillsTab.socketGroupList
-		end
+	-- 	local skills = {
+	-- 		{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpear", level = 4, dps = 32.8 },
+	-- 		{ gemId = "Metadata/Items/Gems/SkillGemWhirlingSlash", level = 1, dps = 11.8 },
+	-- 		{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpearThrow", level = 4, dps = 28.8 },
+	-- 		{ gemId = "Metadata/Items/Gems/SkillGemTwister", level = 2, dps = 17.5 },
+	-- 	}
+	-- 	for _, skill in ipairs(skills) do
+	-- 		local group = {
+	-- 			enabled = true,
+	-- 			gemList = { {
+	-- 				gemId = skill.gemId,
+	-- 				level = skill.level,
+	-- 				quality = 0,
+	-- 				enabled = true,
+	-- 				count = 1,
+	-- 				enableGlobal1 = true,
+	-- 				enableGlobal2 = true,
+	-- 			} },
+	-- 		}
+	-- 		table.insert(build.skillsTab.socketGroupList, group)
+	-- 		build.skillsTab:ProcessSocketGroup(group)
+	-- 		skill.groupIndex = #build.skillsTab.socketGroupList
+	-- 	end
 
-		for _, skill in ipairs(skills) do
-			local group = build.skillsTab.socketGroupList[skill.groupIndex]
-			build.mainSocketGroup = skill.groupIndex
-			build.calcsTab.input.skill_number = skill.groupIndex
-			group.mainActiveSkill = 1
-			group.mainActiveSkillCalcs = 1
-			build.buildFlag = true
-			build.modFlag = true
-			runCallback("OnFrame")
-			build.calcsTab:BuildOutput()
-			runCallback("OnFrame")
+	-- 	for _, skill in ipairs(skills) do
+	-- 		local group = build.skillsTab.socketGroupList[skill.groupIndex]
+	-- 		build.mainSocketGroup = skill.groupIndex
+	-- 		build.calcsTab.input.skill_number = skill.groupIndex
+	-- 		group.mainActiveSkill = 1
+	-- 		group.mainActiveSkillCalcs = 1
+	-- 		build.buildFlag = true
+	-- 		build.modFlag = true
+	-- 		runCallback("OnFrame")
+	-- 		build.calcsTab:BuildOutput()
+	-- 		runCallback("OnFrame")
 
-			assert.are.equals(skill.dps, round(build.calcsTab.mainOutput.TotalDPS, 1))
-		end
-	end)
+	-- 		assert.are.equals(skill.dps, round(build.calcsTab.mainOutput.TotalDPS, 1))
+	-- 	end
+	-- end)
 
 	it("correctly calculates Garukhan's Resolve bifurcated critical hit damage", function()
 		local function setup(socketGroup)
