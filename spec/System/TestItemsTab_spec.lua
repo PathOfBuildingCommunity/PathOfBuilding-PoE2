@@ -16,6 +16,24 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("applies a sixth active charm and caps charm capacity at six", function()
+		local itemsTab = build.itemsTab
+		local baseFireResist = build.calcsTab.mainOutput.FireResist
+		local belt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 7 Charm Slots")
+		itemsTab:AddItem(belt)
+		local charmBases = { "Thawing Charm", "Staunching Charm", "Antidote Charm", "Dousing Charm", "Grounding Charm", "Ruby Charm" }
+		for index, baseName in ipairs(charmBases) do
+			local item = new("Item"):Item("Rarity: Normal\n" .. baseName)
+			itemsTab:AddItem(item)
+			itemsTab.slots["Charm " .. index].controls.activate.changeFunc(true)
+		end
+		runCallback("OnFrame")
+
+		assert.are.equal(6, build.calcsTab.calcsOutput.CharmLimit)
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }
