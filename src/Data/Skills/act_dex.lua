@@ -10102,6 +10102,10 @@ skills["TwisterPlayer"] = {
 				["twister_damage_+%_final_per_whirling_slash_stage"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WhirlwindStages" }),
 				},
+				["twister_hit_interval_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
 			},
 			baseFlags = {
 				attack = true,
@@ -10117,7 +10121,7 @@ skills["TwisterPlayer"] = {
 				{ "twister_base_movement_speed", 30 },
 				{ "twister_damage_+%_final_per_whirling_slash_stage", 80 },
 				{ "active_skill_base_area_of_effect_radius", 5 },
-				{ "twister_hit_interval_ms", 660 },
+				{ "twister_hit_interval_ms", 1000 },
 				{ "attacks_chance_to_blind_on_hit_%", 100 },
 				{ "twister_gain_%_elemental_damage_of_corresponding_type", 50 },
 				{ "minimum_per_projectile_spread_angle_degrees", 15 },
