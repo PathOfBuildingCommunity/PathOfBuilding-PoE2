@@ -1396,7 +1396,11 @@ function PassiveTreeViewClass:DrawAsset(data, x, y, scale, isHalf)
 		DrawImage(data.handle, x - width, y, width * 2, height * 2, 0, 1, 1, 0)
 	else
 		if data[2] then
-			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5])
+			if data[5] then
+				DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5])
+			else
+				DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4])
+			end
 		else
 			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1])
 		end
@@ -1436,7 +1440,7 @@ function PassiveTreeViewClass:DrawImageRotated(handle, x, y, width, height, angl
 		-- stack idx only
 		DrawImageQuad(handle, x1, y1, x2, y2, x3, y3, x4, y4, data[1])
 	elseif lengthData == 4 or lengthData == 5 then
-		DrawImageQuad(handle, x1, y1, x2, y2, x3, y3, x4, y4,
+		local quadArgs = {
 			-- top-left
 			data[1], data[2],
 			-- top-right
@@ -1445,9 +1449,13 @@ function PassiveTreeViewClass:DrawImageRotated(handle, x, y, width, height, angl
 			data[3], data[4],
 			-- bottom-left
 			data[1], data[4],
-			-- stack idx
-			data[5]
-		)
+		}
+		if data[5] then
+			DrawImageQuad(handle, x1, y1, x2, y2, x3, y3, x4, y4,
+				data[1], data[2], data[3], data[2], data[3], data[4], data[1], data[4], data[5])
+		else
+			DrawImageQuad(handle, x1, y1, x2, y2, x3, y3, x4, y4, unpack(quadArgs))
+		end
 	else
 		error("Invalid DrawImageRotated data length")
 	end
@@ -1488,7 +1496,7 @@ function PassiveTreeViewClass:DrawQuadAndRotate(data, xTree, yTree, angleRad, tr
 	elseif lengthData == 1 then
 		DrawImageQuad(data.handle, x1, y1, x2, y2, x3, y3, x4, y4, data[1])
 	elseif lengthData == 4 or lengthData == 5 then
-		DrawImageQuad(data.handle, x1, y1, x2, y2, x3, y3, x4, y4,
+		local quadArgs = {
 			-- top-left
 			data[1], data[2],
 			-- top-right
@@ -1497,9 +1505,13 @@ function PassiveTreeViewClass:DrawQuadAndRotate(data, xTree, yTree, angleRad, tr
 			data[3], data[4],
 			-- bottom-left
 			data[1], data[4],
-			-- stack idx
-			data[5]
-		)
+		}
+		if data[5] then
+			DrawImageQuad(data.handle, x1, y1, x2, y2, x3, y3, x4, y4,
+				data[1], data[2], data[3], data[2], data[3], data[4], data[1], data[4], data[5])
+		else
+			DrawImageQuad(data.handle, x1, y1, x2, y2, x3, y3, x4, y4, unpack(quadArgs))
+		end
 	else
 		error("Invalid DrawQuadAndRotate data length")
 	end
