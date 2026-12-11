@@ -1802,6 +1802,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if activeSkill.skillTypes[SkillType.GeneratesRemnants] then
 		local remnantEffectMod = calcLib.mod(skillModList, skillCfg, "RemnantEffect")
+		output.RemnantsAffectAllies = skillModList:Flag(skillCfg, "RemnantsAffectAllies") or nil
 		output.RemnantEffectMod = remnantEffectMod
 		if breakdown then
 			breakdown.RemnantEffectMod = breakdown.mod(skillModList, skillCfg, "RemnantEffect")
@@ -1829,15 +1830,18 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		local baseChaosGainPerFlame = skillModList:Sum("BASE", skillCfg, "BreachFlameChaosGain")
-		local doubled = modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
 		if baseChaosGainPerFlame > 0 then
-			output.ChaosGainPerFlame = m_floor(baseChaosGainPerFlame * remnantEffectMod * doubled)
+			local chaosGain, flameMultiplier = calcs.purpleFlameChaosGainPerFlame(skillModList, skillCfg, baseChaosGainPerFlame, remnantEffectMod, output.RemnantsAffectAllies)
+			output.ChaosGainPerFlame = chaosGain
 			if breakdown then
 				breakdown.ChaosGainPerFlame = {
 					s_format("%d%% ^8(base chaos gain per flame)", baseChaosGainPerFlame),
 					s_format("x %.2f ^8(remnant effect modifier)", remnantEffectMod),
-					s_format("= %d%% ^8(damage gained as chaos per flame)", output.ChaosGainPerFlame),
 				}
+				if flameMultiplier == 2 then
+					t_insert(breakdown.ChaosGainPerFlame, "x 2 ^8(doubled effect of Flames of Chayula on you)")
+				end
+				t_insert(breakdown.ChaosGainPerFlame, s_format("= %d%% ^8(damage gained as chaos per flame)", chaosGain))
 			end
 		end
 		local baseLifeLeech = skillModList:Sum("BASE", skillCfg, "BreachFlameLifeLeech")

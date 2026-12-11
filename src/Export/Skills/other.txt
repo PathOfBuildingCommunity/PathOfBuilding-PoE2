@@ -1070,11 +1070,6 @@ statMap = {
 #skill SanguineRevelryPlayer
 #set SanguineRevelryPlayer
 #flags
-statMap = {
-	["sanguine_revelry_rage_gain_per_pickup"] = {
-		flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Sanguine Revelry" }),
-	},
-},
 #mods
 #skillEnd
 
