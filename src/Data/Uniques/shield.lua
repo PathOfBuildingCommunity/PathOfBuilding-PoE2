@@ -90,7 +90,8 @@ Implicits: 2
 {version:2}Grants Skill: Level (1-20) Raise Shield
 {version:1}(10-15)% increased Block chance
 {version:2}(20-30)% increased Block chance
-(80-120)% increased Armour
+{version:1}(60-100)% increased Armour
+{version:2}(80-120)% increased Armour
 +(20-30) to Strength
 +(100-150) to Stun Threshold
 {version:2}Enemies in your Presence have double Power

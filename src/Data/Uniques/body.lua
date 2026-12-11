@@ -666,8 +666,11 @@ Life Leech can Overflow Maximum Life
 ]],[[
 Decree of Loyalty
 Ancient Mail
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
-(100-200)% increased Armour and Energy Shield
+{version:1}(200-300)% increased Armour and Energy Shield
+{version:2}(100-200)% increased Armour and Energy Shield
 +(15-25) to Strength and Intelligence
 +(1-5)% to Maximum Chaos Resistance
 Convert 1% of maximum Life to twice as much Armour per 1% Chaos Resistance above 0%

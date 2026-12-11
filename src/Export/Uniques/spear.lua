@@ -41,11 +41,15 @@ UniqueProjectileDamageIfMeleeHitRecently1
 ]],[[
 The Ordained
 Grand Spear
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 UniqueRighteousDescentSkill1
-UniqueLocalIncreasedPhysicalDamagePercent21[100,150]
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent21[150,250]
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent21
 UniqueLocalAddedLightningDamage11
-UniqueLocalCriticalStrikeChance10[300,700]
+{version:1}UniqueLocalCriticalStrikeChance10[500,800]
+{version:2}UniqueLocalCriticalStrikeChance10
 UniqueLifeLeechAlsoBasedOnLightningDamage1
 UniqueDivineFragments1
 ]],[[

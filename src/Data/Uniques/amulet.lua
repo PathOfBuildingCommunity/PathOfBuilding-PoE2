@@ -193,6 +193,8 @@ Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Rege
 ]],[[
 Immaculate Adherence
 Solar Amulet
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 Implicits: 1
 +(10-15) to Spirit
@@ -200,7 +202,8 @@ Implicits: 1
 {tags:defences}Cannot have Energy Shield
 {tags:defences}Convert 100% of maximum Energy Shield to maximum Divinity
 (0-100)% increased maximum Divinity
-50% reduced maximum Divinity per Corrupted Item Equipped
+{version:1}20% reduced maximum Divinity per Corrupted Item Equipped
+{version:2}50% reduced maximum Divinity per Corrupted Item Equipped
 {tags:life,mana}Skills Cost Divinity instead of Mana or Life
 ]],[[
 Ligurium Talisman
@@ -212,7 +215,8 @@ Implicits: 2
 {version:2}Grants Skill: Level (1-20) Self Sacrifice
 {tags:attribute}+(10-15) to Intelligence
 {tags:defences}+(30-40) to maximum Energy Shield
-+(30-35) to Spirit
+{version:1}+(25-35) to Spirit
+{version:2}+(30-35) to Spirit
 {tags:attribute}+(20-30) to Intelligence
 Life Regeneration is applied to Energy Shield instead
 ]],[[

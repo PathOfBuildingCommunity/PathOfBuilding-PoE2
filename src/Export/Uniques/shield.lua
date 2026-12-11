@@ -96,7 +96,8 @@ Implicits: 2
 {version:2}Grants Skill: Level (1-20) Raise Shield
 {version:1}UniqueLocalBlockChance14[10,15]
 {version:2}UniqueLocalBlockChance14
-UniqueLocalIncreasedPhysicalDamageReductionRatingPercent27
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent27[60,100]
+{version:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent27
 UniqueStrength34
 UniqueStunThreshold18
 {version:1}Enemies in your Presence count as having double Power
