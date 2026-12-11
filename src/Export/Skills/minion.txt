@@ -198,15 +198,30 @@ skills["MinionInstability"] = {
 #mods
 #skillEnd
 
-#skill LivingLightningZap Zap
-#set LivingLightningZap
+#skill LivingLightningZapAttack Living Bolt (Attack)
+#set LivingLightningZapAttack
 #flags attack melee chaining
-statMap = {
-	["living_lightning_damage_+%_final_per_additional_hit"] = {
-		mod("Damage", "MORE", nil),
-		div = 3/2, --Average over 3 hits
-	},
-},
+#baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
+#mods
+#skillEnd
+
+#skill LivingLightningZapSpell Living Bolt (Spell)
+#set LivingLightningZapSpell
+#flags spell chaining
+#baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
+#mods
+#skillEnd
+
+#skill LivingLightningZapAttackTwo Living Bolt (Attack)
+#set LivingLightningZapAttackTwo
+#flags attack melee chaining
+#baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
+#mods
+#skillEnd
+
+#skill LivingLightningZapSpellTwo Living Bolt (Spell)
+#set LivingLightningZapSpellTwo
+#flags spell chaining
 #baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
 #mods
 #skillEnd

@@ -78,43 +78,27 @@ return {
 	[4]={
 		[1]={
 			[1]={
-				[1]={
-					k="per_minute_to_per_second_2dp_if_required",
-					v=1
-				},
+				["gem_quality"]=true,
 				limit={
 					[1]={
 						[1]="#",
 						[2]="#"
-					},
-					[2]={
-						[1]=0,
-						[2]=0
 					}
 				},
-				text="An additional {0:+d}% of Overkill damage contributes to base Ignite damage"
+				text="Ignites as though dealing {0:+d}% of\nOverkill damage as unscalable Fire damage"
 			},
 			[2]={
-				[1]={
-					k="per_minute_to_per_second_2dp_if_required",
-					v=1
-				},
 				limit={
 					[1]={
 						[1]="!",
 						[2]=0
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
 					}
 				},
-				text="Base Ignite damage is {0}% of Overkill damage"
+				text="Ignites as though dealing {0}% of\nOverkill damage as unscalable Fire damage"
 			}
 		},
 		stats={
-			[1]="herald_of_ash_burning_%_overkill_damage_per_minute",
-			[2]="quality_display_herald_of_ash_burning_%_overkill_damage_per_minute_is_gem"
+			[1]="herald_of_ash_%_overkill_damage_as_fire_attack_damage"
 		}
 	},
 	[5]={
@@ -143,9 +127,8 @@ return {
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
-	["herald_of_ash_burning_%_overkill_damage_per_minute"]=4,
+	["herald_of_ash_%_overkill_damage_as_fire_attack_damage"]=4,
 	["herald_of_ash_overkill_threshold_%"]=5,
 	parent="skill_stat_descriptions",
-	["quality_display_herald_of_ash_burning_%_overkill_damage_per_minute_is_gem"]=4,
 	["skill_effect_duration"]=6
 }

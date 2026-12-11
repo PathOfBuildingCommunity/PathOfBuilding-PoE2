@@ -272,6 +272,10 @@ function calcs.getActiveSkillDisplayName(activeSkill)
 			return "Spectre: "..skillMinion.minionData.name
 		end
 	end
+	local context = activeSkill.activeEffect.grantedEffect.supportContext
+	if context then
+		return skillName .. " (" .. context:sub(1, 1):upper() .. context:sub(2) .. ")"
+	end
 	return skillName
 end
 

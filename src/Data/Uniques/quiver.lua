@@ -20,8 +20,8 @@ Visceral Quiver
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Implicits: 1
 (20-30)% increased Critical Hit Chance for Attacks
-(10-15)% reduced Attack Speed
 Attacks Gain (10-20)% of Physical Damage as extra Chaos Damage
+(10-15)% reduced Attack Speed
 Chaos Damage from Hits also Contributes to Freeze Buildup
 Chaos Damage from Hits also Contributes to Electrocute Buildup
 ]],[[
@@ -50,7 +50,7 @@ Penetrating Quiver
 Source: Drops from unique{Atziri's Vault} in normal{Vaal Temple}
 League: Fate of the Vaal
 Implicits: 1
-100% chance to Pierce an Enemy
++100% Surpassing chance to Pierce a target
 +(60-90) to maximum Life
 (8-12)% increased Attack Speed
 Gain Deflection Rating equal to (24-32)% of Evasion Rating
@@ -67,7 +67,7 @@ Implicits: 1
 Gain (2-3) Life per Enemy Hit with Attacks
 (5-10)% increased Attack Speed
 Gain 5 Life per Enemy Hit with Attacks
-(15-25)% chance to Pierce an Enemy
++(15-25)% Surpassing chance to Pierce a target
 {variant:1}Bow Attacks consume 10% of your maximum Life Flask Charges if possible to deal added Physical damage equal to 5% of Flask's Life Recovery amount
 {variant:2}Bow Attacks consume 10% of your maximum Life Flask Charges if possible to deal added Physical damage equal to (5-10)% of Flask's Life Recovery amount
 ]],[[
@@ -76,7 +76,7 @@ Toxic Quiver
 League: Dawn of the Hunt
 Implicits: 2
 Grants Skill: Level (1-20) Bursting Fen Toad
-(20-30)% chance to Poison on Hit with Attacks
+(15-25)% increased Magnitude of Poison you inflict
 Adds (6-10) to (13-17) Physical Damage to Attacks
 Gain (10-15) Mana per enemy killed
 (10-20)% increased Poison Duration

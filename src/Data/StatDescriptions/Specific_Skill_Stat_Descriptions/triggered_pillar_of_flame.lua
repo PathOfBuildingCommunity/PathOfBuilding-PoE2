@@ -67,7 +67,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Flame Pillars deal Damage equal to the highest expected remaining Damage of the Consumed Ignites"
+				text="Flame Pillars deal unscalable Fire damage equal to the highest expected remaining damage of the Consumed Ignites"
 			},
 			[2]={
 				limit={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Flame Pillars deal Damage equal to {0}% of the highest expected remaining Damage of the Consumed Ignites"
+				text="Flame Pillars deal unscalable Fire damage equal to {0}% of the highest expected remaining damage of the Consumed Ignites"
 			}
 		},
 		stats={

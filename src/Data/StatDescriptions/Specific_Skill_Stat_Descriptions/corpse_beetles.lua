@@ -19,10 +19,51 @@ return {
 			}
 		},
 		stats={
-			[1]="base_secondary_skill_effect_duration"
+			[1]="base_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
 	[2]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Summons {0} Beetle per Corpse consumed"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Summons {0} Beetles per Corpse consumed"
+			}
+		},
+		stats={
+			[1]="skill_specific_stat_description_mode"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Modifiers to Cooldown Recovery Rate also apply to\nCorpse Consumption frequency"
+			}
+		},
+		stats={
+			[1]="cooldown_recovery_modifiers_also_apply_to_repeat_interval"
+		}
+	},
+	[4]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -67,41 +108,17 @@ return {
 			[1]="maximum_corpse_beetles_allowed"
 		}
 	},
-	[3]={
+	[5]={
 		[1]={
 		},
 		stats={
-			[1]="secondary_skill_effect_duration"
+			[1]="virtual_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
-	[4]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Summons {0} Beetle per Corpse consumed"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Summons {0} Beetles per Corpse consumed"
-			}
-		},
-		stats={
-			[1]="skill_specific_stat_description_mode"
-		}
-	},
-	["base_secondary_skill_effect_duration"]=1,
-	["maximum_corpse_beetles_allowed"]=2,
+	["base_cooldown_modifiable_repeat_interval_ms"]=1,
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=3,
+	["maximum_corpse_beetles_allowed"]=4,
 	parent="skill_stat_descriptions",
-	["secondary_skill_effect_duration"]=3,
-	["skill_specific_stat_description_mode"]=4
+	["skill_specific_stat_description_mode"]=2,
+	["virtual_cooldown_modifiable_repeat_interval_ms"]=5
 }

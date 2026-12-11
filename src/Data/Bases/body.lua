@@ -119,10 +119,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr11"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 404, MovementPenalty = 0.05, },
-	req = { level = 52, str = 83, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_armour = true, },
+	implicit = "Cannot be Light Stunned",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 418, MovementPenalty = 0.05, },
+	req = { level = 54, str = 86, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr12"] = {
 	name = "Champion Cuirass",
@@ -130,8 +131,9 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr12"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicitModTypes = { },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_armour = true, },
+	implicit = "Grants (10-15)% of this item's Armour to Allies in your Presence",
+	implicitModTypes = { {  }, },
 	armour = { Armour = 446, MovementPenalty = 0.05, },
 	req = { level = 58, str = 92, },
 }
@@ -141,10 +143,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr13"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 496, MovementPenalty = 0.05, },
-	req = { level = 65, str = 121, },
+	tags = { armour = true, body_armour = true, default = true, str_armour = true, thebeast_basetype = true, },
+	implicit = "Skills generate (3-5) Glory when you Warcry",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 467, MovementPenalty = 0.05, },
+	req = { level = 61, str = 113, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr14"] = {
 	name = "Conqueror Plate",
@@ -153,10 +156,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr14"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicit = "(30-40)% increased Stun Threshold",
+	implicit = "Intimidate enemies when they Hit you",
 	implicitModTypes = { {  }, },
 	armour = { Armour = 496, MovementPenalty = 0.05, },
-	req = { level = 68, str = 121, },
+	req = { level = 67, str = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr15"] = {
 	name = "Abyssal Cuirass",
@@ -165,9 +168,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr15"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicit = "Regenerate (1.5-2.5)% of maximum Life per second",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Armour = 496, MovementPenalty = 0.05, },
+	implicitModTypes = { },
+	armour = { Armour = 570, MovementPenalty = 0.05, },
 	req = { level = 73, str = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr2Cruel"] = {
@@ -244,7 +246,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3Endgame"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 570, MovementPenalty = 0.05, },
+	armour = { Armour = 496, MovementPenalty = 0.05, },
 	req = { level = 65, str = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6Endgame"] = {
@@ -400,9 +402,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr11Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.05, },
-	req = { level = 52, str = 83, },
+	implicit = "Cannot be Light Stunned",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 418, Ward = 66, MovementPenalty = 0.05, },
+	req = { level = 54, str = 86, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr12Verisium"] = {
 	name = "Runeforged Champion Cuirass",
@@ -411,9 +414,9 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr12Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicit = "+(750-1000) to maximum Runic Ward",
-	implicitModTypes = { { "runic_ward" }, },
-	armour = { MovementPenalty = 0.05, },
+	implicit = "Grants (10-15)% of this item's Armour to Allies in your Presence",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 402, Ward = 117, MovementPenalty = 0.05, },
 	req = { level = 58, str = 92, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr13Verisium"] = {
@@ -423,9 +426,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr13Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.05, },
-	req = { level = 65, str = 121, },
+	implicit = "Skills generate (3-5) Glory when you Warcry",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 351, Ward = 203, MovementPenalty = 0.05, },
+	req = { level = 61, str = 113, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr14Verisium"] = {
 	name = "Runeforged Conqueror Plate",
@@ -434,10 +438,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr14Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicit = "(30-40)% increased Stun Threshold",
+	implicit = "Intimidate enemies when they Hit you",
 	implicitModTypes = { {  }, },
-	armour = { Armour = 595, MovementPenalty = 0.05, },
-	req = { level = 68, str = 121, },
+	armour = { Armour = 496, Ward = 129, MovementPenalty = 0.05, },
+	req = { level = 67, str = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr15Verisium"] = {
 	name = "Runeforged Abyssal Cuirass",
@@ -446,9 +450,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr15Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicit = "Regenerate (1.5-2.5)% of maximum Life per second",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Ward = 430, MovementPenalty = 0.05, },
+	implicitModTypes = { },
+	armour = { Armour = 248, Ward = 301, MovementPenalty = 0.05, },
 	req = { level = 73, str = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6CruelVerisium"] = {
@@ -744,10 +747,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex11"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 366, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 83, },
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, oriath_basetype = true, },
+	implicit = "(15-20)% increased Effect of your Mark Skills",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 379, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 86, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex12"] = {
 	name = "Hardleather Coat",
@@ -755,10 +759,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex12"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 392, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 89, },
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, oriath_basetype = true, },
+	implicit = "Gain Deflection Rating equal to (15-20)% of Evasion Rating",
+	implicitModTypes = { { "defences", "evasion" }, },
+	armour = { Evasion = 405, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 92, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13"] = {
 	name = "Exquisite Vest",
@@ -766,32 +771,33 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 451, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 121, },
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, thebeast_basetype = true, },
+	implicit = "Ignore all Movement Penalties from Armour",
+	implicitModTypes = { { "speed" }, },
+	armour = { Evasion = 425, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 113, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex14"] = {
-	name = "Mail Coat",
+	name = "Belted Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicit = "(20-30)% reduced Slowing Potency of Debuffs on You",
-	implicitModTypes = { {  }, },
+	implicit = "Charms applied to you have (15-25)% increased Effect",
+	implicitModTypes = { { "charm" }, },
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 121, },
+	req = { level = 67, dex = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex15"] = {
-	name = "Armoured Vest",
+	name = "Adorned Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicit = "(30-40)% increased Elemental Ailment Threshold",
-	implicitModTypes = { { "ailment" }, },
+	implicit = "You are Immune to Bleeding",
+	implicitModTypes = { {  }, },
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 121, },
 }
@@ -1025,9 +1031,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex11Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 83, },
+	implicit = "(15-20)% increased Effect of your Mark Skills",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 379, Ward = 81, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 86, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex12Verisium"] = {
 	name = "Runeforged Hardleather Coat",
@@ -1036,9 +1043,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex12Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 378, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 89, },
+	implicit = "Gain Deflection Rating equal to (15-20)% of Evasion Rating",
+	implicitModTypes = { { "defences", "evasion" }, },
+	armour = { Evasion = 365, Ward = 117, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 92, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13Verisium"] = {
 	name = "Runeforged Exquisite Vest",
@@ -1047,32 +1055,33 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 85, int = 85, },
+	implicit = "Ignore all Movement Penalties from Armour",
+	implicitModTypes = { { "speed" }, },
+	armour = { Evasion = 187, EnergyShield = 58, Ward = 142, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 80, int = 80, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex14Verisium"] = {
-	name = "Runeforged Mail Coat",
+	name = "Runeforged Belted Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicit = "(20-30)% reduced Slowing Potency of Debuffs on You",
-	implicitModTypes = { {  }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 121, },
+	implicit = "Charms applied to you have (15-25)% increased Effect",
+	implicitModTypes = { { "charm" }, },
+	armour = { Evasion = 316, Ward = 215, MovementPenalty = 0.03, },
+	req = { level = 67, dex = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex15Verisium"] = {
-	name = "Runeforged Armoured Vest",
+	name = "Runeforged Adorned Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicit = "(30-40)% increased Elemental Ailment Threshold",
-	implicitModTypes = { { "ailment" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
+	implicit = "You are Immune to Bleeding",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 203, Ward = 344, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6CruelVerisium"] = {
@@ -1288,7 +1297,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13VerisiumUnique1"] = {
 	req = { level = 70, dex = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex15VerisiumUnique1"] = {
-	name = "Runemastered Armoured Vest",
+	name = "Runemastered Adorned Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1417,18 +1426,18 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt11"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 115, MovementPenalty = 0.03, },
-	req = { level = 52, int = 83, },
+	armour = { EnergyShield = 119, MovementPenalty = 0.03, },
+	req = { level = 54, int = 86, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt12"] = {
-	name = "Plated Raiment",
+	name = "Scholar's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
 	armour = { EnergyShield = 126, MovementPenalty = 0.03, },
 	req = { level = 58, int = 92, },
@@ -1439,32 +1448,33 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
-	implicitModTypes = { },
-	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
-	req = { level = 65, int = 121, },
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, thebeast_basetype = true, },
+	implicit = "Offering Skills have (20-30)% increased Buff effect",
+	implicitModTypes = { {  }, },
+	armour = { EnergyShield = 131, MovementPenalty = 0.03, },
+	req = { level = 61, int = 113, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt14"] = {
-	name = "Enlightened Robe",
-	type = "Body Armour",
-	subType = "Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
-	implicit = "(40-50)% increased Mana Regeneration Rate",
-	implicitModTypes = { { "resource", "mana" }, },
-	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
-	req = { level = 68, int = 121, },
-}
-itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt15"] = {
 	name = "Arcane Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
-	implicit = "(20-25)% increased Energy Shield Recharge Rate",
-	implicitModTypes = { { "defences", "energy_shield" }, },
+	implicit = "+1 to maximum number of Elemental Infusions",
+	implicitModTypes = { { "elemental" }, },
+	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
+	req = { level = 67, int = 121, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt15"] = {
+	name = "Enlightened Robe",
+	type = "Body Armour",
+	subType = "Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
+	implicit = "(25-35)% increased effect of Arcane Surge on you",
+	implicitModTypes = { { "resource", "mana", "caster" }, },
 	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
 	req = { level = 73, int = 121, },
 }
@@ -1699,18 +1709,18 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt11Verisium"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.03, },
-	req = { level = 52, int = 83, },
+	armour = { EnergyShield = 119, Ward = 73, MovementPenalty = 0.03, },
+	req = { level = 54, int = 86, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt12Verisium"] = {
-	name = "Runeforged Plated Raiment",
+	name = "Runeforged Scholar's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 390, MovementPenalty = 0.03, },
+	armour = { EnergyShield = 113, Ward = 117, MovementPenalty = 0.03, },
 	req = { level = 58, int = 92, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13Verisium"] = {
@@ -1720,32 +1730,33 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, int = 121, },
+	implicit = "Offering Skills have (20-30)% increased Buff effect",
+	implicitModTypes = { {  }, },
+	armour = { EnergyShield = 88, Ward = 277, MovementPenalty = 0.03, },
+	req = { level = 61, int = 113, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt14Verisium"] = {
-	name = "Runeforged Enlightened Robe",
-	type = "Body Armour",
-	subType = "Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
-	implicit = "(40-50)% increased Mana Regeneration Rate",
-	implicitModTypes = { { "resource", "mana" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, int = 121, },
-}
-itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt15Verisium"] = {
 	name = "Runeforged Arcane Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
-	implicit = "(20-25)% increased Energy Shield Recharge Rate",
-	implicitModTypes = { { "defences", "energy_shield" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
+	implicit = "+1 to maximum number of Elemental Infusions",
+	implicitModTypes = { { "elemental" }, },
+	armour = { EnergyShield = 113, Ward = 181, MovementPenalty = 0.03, },
+	req = { level = 67, int = 121, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt15Verisium"] = {
+	name = "Runeforged Enlightened Robe",
+	type = "Body Armour",
+	subType = "Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
+	implicit = "(25-35)% increased effect of Arcane Surge on you",
+	implicitModTypes = { { "resource", "mana", "caster" }, },
+	armour = { EnergyShield = 62, Ward = 387, MovementPenalty = 0.03, },
 	req = { level = 73, int = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6CruelVerisium"] = {
@@ -1937,7 +1948,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt9VerisiumUnique1"] = {
 	req = { level = 55, int = 87, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt12VerisiumUnique1"] = {
-	name = "Runemastered Plated Raiment",
+	name = "Runemastered Scholar's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1961,7 +1972,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13VerisiumUnique1"] = {
 	req = { level = 70, int = 121, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt14VerisiumUnique1"] = {
-	name = "Runemastered Enlightened Robe",
+	name = "Runemastered Arcane Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -2068,10 +2079,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex9"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 222, Evasion = 201, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, dex = 46, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_dex_armour = true, },
+	implicit = "(15-20)% increased Cooldown Recovery Rate",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 230, Evasion = 208, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, dex = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10"] = {
 	name = "Gladiator Armour",
@@ -2079,8 +2091,9 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_dex_armour = true, },
+	implicit = "Generate 1 Glory when Hit by an Enemy",
+	implicitModTypes = { {  }, },
 	armour = { Armour = 245, Evasion = 223, MovementPenalty = 0.04, },
 	req = { level = 58, str = 51, dex = 51, },
 }
@@ -2090,11 +2103,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicit = "+(60-80) to maximum Life",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, dex = 67, },
+	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, thebeast_basetype = true, },
+	implicit = "Banner Skills have (12-20)% increased Aura Magnitudes",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 257, Evasion = 234, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, dex = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12a"] = {
 	name = "Tournament Mail",
@@ -2106,7 +2119,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12a"] = {
 	implicit = "+(20-25)% to Fire Resistance",
 	implicitModTypes = { { "elemental_resistance", "fire_resistance", "elemental", "fire", "resistance" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	req = { level = 67, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12b"] = {
 	name = "Tournament Mail",
@@ -2118,7 +2131,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12b"] = {
 	implicit = "+(20-25)% to Cold Resistance",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "elemental", "cold", "resistance" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	req = { level = 67, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12c"] = {
 	name = "Tournament Mail",
@@ -2130,16 +2143,17 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12c"] = {
 	implicit = "+(20-25)% to Lightning Resistance",
 	implicitModTypes = { { "elemental_resistance", "lightning_resistance", "elemental", "lightning", "resistance" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	req = { level = 67, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex13"] = {
-	name = "Slayer Armour",
+	name = "Overclad Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
+	implicit = "Gain (5-8)% of Evasion Rating as extra Armour",
+	implicitModTypes = { { "defences", "armour", "evasion" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, dex = 67, },
 }
@@ -2375,9 +2389,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex9Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, dex = 46, },
+	implicit = "(15-20)% increased Cooldown Recovery Rate",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 230, Evasion = 208, Ward = 95, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, dex = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10Verisium"] = {
 	name = "Runeforged Gladiator Armour",
@@ -2386,8 +2401,9 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 390, MovementPenalty = 0.04, },
+	implicit = "Generate 1 Glory when Hit by an Enemy",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 221, Evasion = 201, Ward = 129, MovementPenalty = 0.04, },
 	req = { level = 58, str = 51, dex = 51, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11Verisium"] = {
@@ -2397,10 +2413,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicit = "+(60-80) to maximum Life",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, dex = 67, },
+	implicit = "Banner Skills have (12-20)% increased Aura Magnitudes",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 193, Evasion = 175, Ward = 203, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, dex = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12aVerisium"] = {
 	name = "Runeforged Tournament Mail",
@@ -2411,8 +2427,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12aVerisium"] = {
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicit = "+(20-25)% to Fire Resistance",
 	implicitModTypes = { { "elemental_resistance", "fire_resistance", "elemental", "fire", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	armour = { Armour = 232, Evasion = 211, Ward = 129, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12bVerisium"] = {
 	name = "Runeforged Tournament Mail",
@@ -2423,8 +2439,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12bVerisium"] = {
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicit = "+(20-25)% to Cold Resistance",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "elemental", "cold", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	armour = { Armour = 232, Evasion = 211, Ward = 129, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12cVerisium"] = {
 	name = "Runeforged Tournament Mail",
@@ -2435,18 +2451,19 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12cVerisium"] = {
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicit = "+(20-25)% to Lightning Resistance",
 	implicitModTypes = { { "elemental_resistance", "lightning_resistance", "elemental", "lightning", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	armour = { Armour = 232, Evasion = 211, Ward = 129, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex13Verisium"] = {
-	name = "Runeforged Slayer Armour",
+	name = "Runeforged Overclad Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 218, Evasion = 199, Ward = 107, MovementPenalty = 0.04, },
+	implicit = "Gain (5-8)% of Evasion Rating as extra Armour",
+	implicitModTypes = { { "defences", "armour", "evasion" }, },
+	armour = { Armour = 136, Evasion = 124, Ward = 344, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, dex = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4CruelVerisium"] = {
@@ -2662,6 +2679,18 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11VerisiumUnique1"] 
 	armour = { Armour = 136, Evasion = 124, Ward = 215, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, dex = 67, },
 }
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexUnique1"] = {
+	name = "Maji Platemail",
+	type = "Body Armour",
+	subType = "Armour/Evasion",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
+	implicitModTypes = { },
+	armour = { Armour = 303, Evasion = 276, MovementPenalty = 0.04, },
+	req = { level = 65, str = 67, dex = 67, },
+}
 
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1"] = {
 	name = "Pilgrim Vestments",
@@ -2757,10 +2786,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt9"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 222, EnergyShield = 63, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, int = 46, },
+	armour = { Armour = 230, EnergyShield = 65, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt10"] = {
 	name = "Venerated Mantle",
@@ -2768,10 +2797,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt10"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 230, EnergyShield = 65, MovementPenalty = 0.04, },
-	req = { level = 54, str = 48, int = 48, },
+	armour = { Armour = 242, EnergyShield = 68, MovementPenalty = 0.04, },
+	req = { level = 57, str = 50, int = 50, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11"] = {
 	name = "Revered Vestments",
@@ -2779,11 +2808,11 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
-	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, int = 67, },
+	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, thebeast_basetype = true, },
+	implicit = "Immune to Curses",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 257, EnergyShield = 72, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, int = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12"] = {
 	name = "Corvus Mantle",
@@ -2792,10 +2821,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
-	implicit = "+(20-30) to Spirit",
-	implicitModTypes = { {  }, },
+	implicit = "Temporary Minion Skills have +(1-2) to Limit of Minions summoned",
+	implicitModTypes = { { "minion" }, },
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, int = 67, },
+	req = { level = 67, str = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt13"] = {
 	name = "Zenith Vestments",
@@ -2805,7 +2834,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt13"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
+	armour = { Armour = 313, EnergyShield = 87, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1Cruel"] = {
@@ -2882,7 +2911,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt2Endgame"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 313, EnergyShield = 87, MovementPenalty = 0.04, },
+	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4Endgame"] = {
@@ -3017,8 +3046,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt9Verisium"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, int = 46, },
+	armour = { Armour = 230, EnergyShield = 65, Ward = 95, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt10Verisium"] = {
 	name = "Runeforged Venerated Mantle",
@@ -3028,8 +3057,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt10Verisium"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 367, MovementPenalty = 0.04, },
-	req = { level = 54, str = 48, int = 48, },
+	armour = { Armour = 221, EnergyShield = 62, Ward = 125, MovementPenalty = 0.04, },
+	req = { level = 58, str = 51, int = 51, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11Verisium"] = {
 	name = "Runeforged Revered Vestments",
@@ -3038,10 +3067,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, int = 67, },
+	implicit = "Immune to Curses",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 193, EnergyShield = 54, Ward = 203, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, int = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12Verisium"] = {
 	name = "Runeforged Corvus Mantle",
@@ -3050,10 +3079,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+(20-30) to Spirit",
-	implicitModTypes = { {  }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, int = 67, },
+	implicit = "Temporary Minion Skills have +(1-2) to Limit of Minions summoned",
+	implicitModTypes = { { "minion" }, },
+	armour = { Armour = 223, EnergyShield = 62, Ward = 172, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt13Verisium"] = {
 	name = "Runeforged Zenith Vestments",
@@ -3063,7 +3092,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt13Verisium"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
+	armour = { Armour = 82, EnergyShield = 23, Ward = 408, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4CruelVerisium"] = {
@@ -3250,8 +3279,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11VerisiumUnique1"] 
 	hidden = true,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances\n(30-50)% increased effect of Arcane Surge on you",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, { "resource", "mana", "caster" }, },
+	implicit = "(30-50)% increased effect of Arcane Surge on you\nImmune to Curses",
+	implicitModTypes = { { "resource", "mana", "caster" }, {  }, },
 	armour = { Armour = 232, EnergyShield = 64, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
@@ -3263,8 +3292,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11VerisiumUnique2"] 
 	hidden = true,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances\n(10-15)% increased Energy Shield Recharge Rate",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, { "defences", "energy_shield" }, },
+	implicit = "(10-15)% increased Energy Shield Recharge Rate\nImmune to Curses",
+	implicitModTypes = { { "defences", "energy_shield" }, {  }, },
 	armour = { Armour = 199, EnergyShield = 88, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 70, str = 57, int = 85, },
 }
@@ -3276,8 +3305,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11VerisiumUnique3"] 
 	hidden = true,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
+	implicit = "Immune to Curses",
+	implicitModTypes = { {  }, },
 	armour = { Armour = 164, EnergyShield = 45, Ward = 301, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
@@ -3437,10 +3466,10 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt9"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 201, EnergyShield = 63, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 46, int = 46, },
+	armour = { Evasion = 208, EnergyShield = 65, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10"] = {
 	name = "Monastic Garb",
@@ -3448,33 +3477,34 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 216, EnergyShield = 67, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 50, int = 50, },
+	armour = { Evasion = 223, EnergyShield = 69, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 51, int = 51, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11"] = {
-	name = "Torment Jacket",
+	name = "Reckoner Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 67, int = 67, },
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, thebeast_basetype = true, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 234, EnergyShield = 72, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 62, int = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt12"] = {
-	name = "Devout Garb",
+	name = "Umbral Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicit = "+(7-13)% to Chaos Resistance",
-	implicitModTypes = { { "chaos_resistance", "chaos", "resistance" }, },
+	implicit = "Gain Accuracy Rating equal to your Intelligence",
+	implicitModTypes = { {  }, },
 	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 67, int = 67, },
+	req = { level = 67, dex = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13"] = {
 	name = "Assassin Garb",
@@ -3483,9 +3513,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicit = "5% increased Movement Speed",
-	implicitModTypes = { { "speed" }, },
-	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
+	implicitModTypes = { },
+	armour = { Evasion = 285, EnergyShield = 87, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt1Cruel"] = {
@@ -3562,7 +3591,7 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2Endgame"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 285, EnergyShield = 87, MovementPenalty = 0.03, },
+	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4Endgame"] = {
@@ -3697,8 +3726,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt9Verisium"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 46, int = 46, },
+	armour = { Evasion = 208, EnergyShield = 65, Ward = 92, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10Verisium"] = {
 	name = "Runeforged Monastic Garb",
@@ -3708,31 +3737,32 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10Verisium"] = {
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 378, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 50, int = 50, },
+	armour = { Evasion = 201, EnergyShield = 62, Ward = 156, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 51, int = 51, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11Verisium"] = {
-	name = "Runeforged Torment Jacket",
+	name = "Runeforged Reckoner Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 67, int = 67, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 199, EnergyShield = 61, Ward = 163, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 62, int = 62, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt12Verisium"] = {
-	name = "Runeforged Devout Garb",
+	name = "Runeforged Umbral Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
-	implicit = "+(7-13)% to Chaos Resistance",
-	implicitModTypes = { { "chaos_resistance", "chaos", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 67, int = 67, },
+	implicit = "Gain Accuracy Rating equal to your Intelligence",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 236, EnergyShield = 72, Ward = 64, MovementPenalty = 0.03, },
+	req = { level = 67, dex = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13Verisium"] = {
 	name = "Runeforged Assassin Garb",
@@ -3741,9 +3771,8 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13Verisium"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
-	implicit = "5% increased Movement Speed",
-	implicitModTypes = { { "speed" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
+	implicitModTypes = { },
+	armour = { Evasion = 124, EnergyShield = 38, Ward = 301, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4CruelVerisium"] = {
@@ -3897,6 +3926,19 @@ itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6VerisiumUnique1"] =
 	implicitModTypes = { },
 	armour = { Evasion = 170, EnergyShield = 53, Ward = 75, MovementPenalty = 0.03, },
 	req = { level = 55, dex = 49, int = 49, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1"] = {
+	name = "Runemastered Torment Jacket",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 223, EnergyShield = 68, Ward = 150, MovementPenalty = 0.03, },
+	req = { level = 65, dex = 67, int = 67, },
 }
 itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13VerisiumUnique1"] = {
 	name = "Runemastered Assassin Garb",
@@ -4224,5 +4266,15 @@ itemBases["Metadata/Items/Armours/BodyArmours/BodyDemigods1"] = {
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	armour = { Armour = 216, Evasion = 187, EnergyShield = 74, },
 	req = { level = 20, str = 7, dex = 7, int = 7, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDemigod"] = {
+	name = "Golden Plate",
+	type = "Body Armour",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, },
+	implicitModTypes = { },
+	armour = { MovementPenalty = 0.05, },
+	req = { },
 }
 			end
