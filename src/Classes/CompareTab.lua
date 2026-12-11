@@ -3694,6 +3694,13 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	if self:ShouldShowRing3(compareEntry) then
 		t_insert(baseSlots, 12, "Ring 3")
 	end
+	for _, build in ipairs({ self.primaryBuild, compareEntry }) do
+		if build.itemsTab and build.itemsTab:GetWeaponSetCount() == 3 then
+			t_insert(baseSlots, 5, "Weapon 1 Set 3")
+			t_insert(baseSlots, 6, "Weapon 2 Set 3")
+			break
+		end
+	end
 	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab.mainEnv
 	local primaryHasRing3 = primaryEnv and primaryEnv.modDB:Flag(nil, "AdditionalRingSlot")
 	local lineHeight = 20

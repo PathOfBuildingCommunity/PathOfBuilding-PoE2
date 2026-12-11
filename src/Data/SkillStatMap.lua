@@ -326,9 +326,9 @@ return function(mod, flag, skill)
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
 },
-["triggered_by_mana_flare_support_%"] = {
+["support_trigger_mana_flare_on_crit"] = {
 	skill("triggerOnCrit", true),
-	skill("chanceToTriggerOnCrit", nil),
+	skill("chanceToTriggerOnCrit", 100),
 },
 ["chance_to_trigger_volcanic_eruption"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
@@ -3233,6 +3233,12 @@ return function(mod, flag, skill)
 	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Minion" }),
 },
 -- Remnant stats
+["remnants_affect_allies_in_presence_instead"] = {
+	flag("RemnantsAffectAllies"),
+},
+["sanguine_revelry_rage_gain_per_pickup"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", remnant = true }),
+},
 ["remnant_effect_+%"] = {
 	mod("RemnantEffect", "INC", nil),
 },

@@ -3,18 +3,13 @@
 
 return {
 	[1]={
-		stats={
-			[1]="spells_impale_on_hit_%_chance"
-		}
-	},
-	[2]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[3]={
+	[2]={
 		[1]={
 			[1]={
 				[1]={
@@ -47,7 +42,7 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[4]={
+	[3]={
 		[1]={
 			[1]={
 				[1]={
@@ -80,9 +75,8 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=2,
-	["active_skill_base_area_of_effect_radius"]=3,
-	["base_skill_effect_duration"]=4,
-	parent="skill_stat_descriptions",
-	["spells_impale_on_hit_%_chance"]=1
+	["active_skill_area_of_effect_radius"]=1,
+	["active_skill_base_area_of_effect_radius"]=2,
+	["base_skill_effect_duration"]=3,
+	parent="skill_stat_descriptions"
 }

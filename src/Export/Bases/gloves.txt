@@ -40,9 +40,8 @@ return function(itemBases)
 #baseMatch Metadata/Items/Armours/Gloves/FourGlovesStrDexIntVerisiumUnique
 
 #subType
-#baseMatch BaseType Metadata/Items/Armours/Gloves/GlovesDemigods1
-
-#subType
+#base Metadata/Items/Armours/Gloves/GlovesDemigods1
+#base Metadata/Items/Armours/Gloves/FourGlovesDemigod
 #forceHide true
 #baseMatch Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancy
 #forceHide false

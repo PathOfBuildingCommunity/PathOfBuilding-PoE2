@@ -97,10 +97,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr9"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_armour = true, },
+	tags = { armour = true, default = true, helmet = true, oriath_basetype = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 265, },
-	req = { level = 52, str = 74, },
+	armour = { Armour = 274, },
+	req = { level = 54, str = 77, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr10"] = {
 	name = "Goliath Greathelm",
@@ -108,10 +108,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr10"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_armour = true, },
+	tags = { armour = true, default = true, helmet = true, oriath_basetype = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 288, },
-	req = { level = 57, str = 81, },
+	armour = { Armour = 293, },
+	req = { level = 58, str = 82, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr11"] = {
 	name = "Guardian Greathelm",
@@ -119,10 +119,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr11"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_armour = true, },
+	tags = { armour = true, default = true, helmet = true, str_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 325, },
-	req = { level = 65, str = 91, },
+	armour = { Armour = 306, },
+	req = { level = 61, str = 86, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr1Cruel"] = {
 	name = "Corroded Greathelm",
@@ -319,8 +319,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr9Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 233, },
-	req = { level = 52, str = 74, },
+	armour = { Armour = 274, Ward = 63, },
+	req = { level = 54, str = 77, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr10Verisium"] = {
 	name = "Runeforged Goliath Greathelm",
@@ -330,8 +330,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr10Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 252, },
-	req = { level = 57, str = 81, },
+	armour = { Armour = 263, Ward = 82, },
+	req = { level = 58, str = 82, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr11Verisium"] = {
 	name = "Runeforged Guardian Greathelm",
@@ -341,8 +341,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr11Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 282, },
-	req = { level = 65, str = 91, },
+	armour = { Armour = 245, Ward = 133, },
+	req = { level = 61, str = 86, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStr4CruelVerisium"] = {
 	name = "Runeforged Elegant Greathelm",
@@ -589,10 +589,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex9"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_armour = true, helmet = true, },
+	tags = { armour = true, default = true, dex_armour = true, helmet = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 240, },
-	req = { level = 52, dex = 74, },
+	armour = { Evasion = 248, },
+	req = { level = 54, dex = 77, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10"] = {
 	name = "Covert Hood",
@@ -600,21 +600,21 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_armour = true, helmet = true, },
+	tags = { armour = true, default = true, dex_armour = true, helmet = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 257, },
-	req = { level = 56, dex = 79, },
+	armour = { Evasion = 261, },
+	req = { level = 57, dex = 81, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex11"] = {
-	name = "Armoured Cap",
+	name = "Plumed Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_armour = true, helmet = true, },
+	tags = { armour = true, default = true, dex_armour = true, helmet = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 296, },
-	req = { level = 65, dex = 91, },
+	armour = { Evasion = 279, },
+	req = { level = 61, dex = 86, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex1Cruel"] = {
 	name = "Rotted Hood",
@@ -811,8 +811,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex9Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, helmet = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 233, },
-	req = { level = 52, dex = 74, },
+	armour = { Evasion = 248, Ward = 63, },
+	req = { level = 54, dex = 77, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10Verisium"] = {
 	name = "Runeforged Covert Hood",
@@ -822,19 +822,19 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, helmet = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 248, },
-	req = { level = 56, dex = 79, },
+	armour = { Evasion = 235, Ward = 81, },
+	req = { level = 57, dex = 81, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex11Verisium"] = {
-	name = "Runeforged Armoured Cap",
+	name = "Runeforged Plumed Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, helmet = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 282, },
-	req = { level = 65, dex = 91, },
+	armour = { Evasion = 223, Ward = 133, },
+	req = { level = 61, dex = 86, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex4CruelVerisium"] = {
 	name = "Runeforged Wrapped Cap",
@@ -903,15 +903,14 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex7EndgameVerisium"] = {
 	req = { level = 80, dex = 115, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex3VerisiumUnique1"] = {
-	name = "Runeforged Lace Hood",
+	name = "Runemastered Lace Hood",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
 	hidden = true,
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, helmet = true, maraketh_basetype = true, runeforged = true, },
-	implicit = "(30-50)% increased Ignite Magnitude",
-	implicitModTypes = { { "elemental_damage", "damage", "elemental", "fire", "ailment" }, },
+	implicitModTypes = { },
 	armour = { Evasion = 90, Ward = 72, },
 	req = { level = 38, dex = 54, },
 }
@@ -1012,7 +1011,7 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex10VerisiumUnique1"] = {
 	req = { level = 56, dex = 79, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDex11VerisiumUnique1"] = {
-	name = "Runemastered Armoured Cap",
+	name = "Runemastered Plumed Cap",
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
@@ -1118,10 +1117,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt9"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, int_armour = true, },
+	tags = { armour = true, default = true, helmet = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 76, },
-	req = { level = 52, int = 74, },
+	armour = { EnergyShield = 78, },
+	req = { level = 54, int = 77, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10"] = {
 	name = "Twilight Tiara",
@@ -1129,10 +1128,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, int_armour = true, },
+	tags = { armour = true, default = true, helmet = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 82, },
-	req = { level = 58, int = 82, },
+	armour = { EnergyShield = 84, },
+	req = { level = 59, int = 83, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11"] = {
 	name = "Magus Tiara",
@@ -1140,10 +1139,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, int_armour = true, },
+	tags = { armour = true, default = true, helmet = true, int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 90, },
-	req = { level = 65, int = 91, },
+	armour = { EnergyShield = 86, },
+	req = { level = 61, int = 86, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt1Cruel"] = {
 	name = "Druidic Circlet",
@@ -1340,8 +1339,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt9Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 233, },
-	req = { level = 52, int = 74, },
+	armour = { EnergyShield = 78, Ward = 63, },
+	req = { level = 54, int = 77, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10Verisium"] = {
 	name = "Runeforged Twilight Tiara",
@@ -1351,8 +1350,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt10Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 256, },
-	req = { level = 58, int = 82, },
+	armour = { EnergyShield = 75, Ward = 83, },
+	req = { level = 59, int = 83, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11Verisium"] = {
 	name = "Runeforged Magus Tiara",
@@ -1362,8 +1361,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt11Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 282, },
-	req = { level = 65, int = 91, },
+	armour = { EnergyShield = 69, Ward = 133, },
+	req = { level = 61, int = 86, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetInt4CruelVerisium"] = {
 	name = "Runeforged Sandsworn Tiara",
@@ -1624,10 +1623,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex7"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_dex_armour = true, },
+	tags = { armour = true, default = true, helmet = true, oriath_basetype = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 146, Evasion = 132, },
-	req = { level = 52, str = 41, dex = 41, },
+	armour = { Armour = 151, Evasion = 137, },
+	req = { level = 54, str = 42, dex = 42, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex8"] = {
 	name = "Gallant Helm",
@@ -1635,10 +1634,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex8"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_dex_armour = true, },
+	tags = { armour = true, default = true, helmet = true, str_dex_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 179, Evasion = 163, },
-	req = { level = 65, str = 50, dex = 50, },
+	armour = { Armour = 169, Evasion = 153, },
+	req = { level = 61, str = 48, dex = 48, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex1Cruel"] = {
 	name = "Domed Helm",
@@ -1813,8 +1812,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 233, },
-	req = { level = 52, str = 41, dex = 41, },
+	armour = { Armour = 151, Evasion = 137, Ward = 63, },
+	req = { level = 54, str = 42, dex = 42, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex8Verisium"] = {
 	name = "Runeforged Gallant Helm",
@@ -1824,8 +1823,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 282, },
-	req = { level = 65, str = 50, dex = 50, },
+	armour = { Armour = 152, Evasion = 138, Ward = 85, },
+	req = { level = 61, str = 48, dex = 48, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDex4CruelVerisium"] = {
 	name = "Runeforged Cabalist Helm",
@@ -2062,10 +2061,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt7"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_int_armour = true, },
+	tags = { armour = true, default = true, helmet = true, oriath_basetype = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 146, EnergyShield = 42, },
-	req = { level = 52, str = 41, int = 41, },
+	armour = { Armour = 151, EnergyShield = 43, },
+	req = { level = 54, str = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt8"] = {
 	name = "Archon Crown",
@@ -2073,10 +2072,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt8"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, helmet = true, str_int_armour = true, },
+	tags = { armour = true, default = true, helmet = true, str_int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 179, EnergyShield = 50, },
-	req = { level = 65, str = 50, int = 50, },
+	armour = { Armour = 169, EnergyShield = 47, },
+	req = { level = 61, str = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt1Cruel"] = {
 	name = "Mailed Crown",
@@ -2251,8 +2250,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 233, },
-	req = { level = 52, str = 41, int = 41, },
+	armour = { Armour = 151, EnergyShield = 43, Ward = 63, },
+	req = { level = 54, str = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt8Verisium"] = {
 	name = "Runeforged Archon Crown",
@@ -2262,8 +2261,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 282, },
-	req = { level = 65, str = 50, int = 50, },
+	armour = { Armour = 152, EnergyShield = 42, Ward = 85, },
+	req = { level = 61, str = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrInt4CruelVerisium"] = {
 	name = "Runeforged Hallowed Crown",
@@ -2527,10 +2526,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt7"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, },
+	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 132, EnergyShield = 42, },
-	req = { level = 52, dex = 41, int = 41, },
+	armour = { Evasion = 137, EnergyShield = 43, },
+	req = { level = 54, dex = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8"] = {
 	name = "Death Mask",
@@ -2538,10 +2537,10 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, },
+	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 163, EnergyShield = 50, },
-	req = { level = 65, dex = 50, int = 50, },
+	armour = { Evasion = 153, EnergyShield = 47, },
+	req = { level = 61, dex = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt1Cruel"] = {
 	name = "Oak Mask",
@@ -2716,8 +2715,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 233, },
-	req = { level = 52, dex = 41, int = 41, },
+	armour = { Evasion = 137, EnergyShield = 43, Ward = 63, },
+	req = { level = 54, dex = 42, int = 42, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8Verisium"] = {
 	name = "Runeforged Death Mask",
@@ -2727,8 +2726,8 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 282, },
-	req = { level = 65, dex = 50, int = 50, },
+	armour = { Evasion = 138, EnergyShield = 42, Ward = 85, },
+	req = { level = 61, dex = 48, int = 48, },
 }
 itemBases["Metadata/Items/Armours/Helmets/FourHelmetDexInt4CruelVerisium"] = {
 	name = "Runeforged Pariah Mask",
@@ -2912,7 +2911,7 @@ itemBases["Metadata/Items/Armours/Helmets/FourHelmetStrDexInt1VerisiumUnique1"] 
 	socketLimit = 3,
 	tags = { armour = true, default = true, helmet = true, runeforged = true, str_dex_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 77, Evasion = 71, EnergyShield = 22, Ward = 99, },
+	armour = { Armour = 95, Evasion = 87, EnergyShield = 26, Ward = 155, },
 	req = { level = 65, str = 36, dex = 36, int = 36, },
 }
 
@@ -2937,5 +2936,15 @@ itemBases["Metadata/Items/Armours/Helmets/HelmetDemigods1"] = {
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	armour = { },
 	req = { level = 12, },
+}
+itemBases["Metadata/Items/Armours/Helmets/FourHelmetDemigod"] = {
+	name = "Golden Visage",
+	type = "Helmet",
+	quality = 20,
+	socketLimit = 3,
+	tags = { armour = true, default = true, helmet = true, },
+	implicitModTypes = { },
+	armour = { },
+	req = { },
 }
 			end

@@ -107,7 +107,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre8"] = {
 	quality = 20,
 	spirit = 100,
 	socketLimit = 3,
-	tags = { default = true, onehand = true, sceptre = true, },
+	tags = { cold_implicit_skill = true, default = true, onehand = true, sceptre = true, },
 	implicit = "Grants Skill: Level (1-20) Heart of Ice",
 	implicitModTypes = { },
 	req = { level = 36, int = 65, },
@@ -143,16 +143,16 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre11"] = {
 	tags = { default = true, onehand = true, sceptre = true, },
 	implicit = "Grants Skill: Level (1-20) Skeletal Warrior Minion",
 	implicitModTypes = { },
-	req = { level = 52, int = 92, },
+	req = { level = 54, int = 96, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12"] = {
-	name = "Pious Sceptre",
+	name = "Chronal Sceptre",
 	type = "Sceptre",
 	quality = 20,
 	spirit = 100,
 	socketLimit = 3,
 	tags = { default = true, onehand = true, sceptre = true, },
-	implicit = "Grants Skill: Level (1-20) Skeletal Warrior Minion",
+	implicit = "Grants Skill: Level (1-20) Transience",
 	implicitModTypes = { },
 	req = { level = 58, int = 102, },
 }
@@ -165,6 +165,18 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre13"] = {
 	tags = { default = true, onehand = true, sceptre = true, },
 	implicit = "Grants Skill: Level (1-20) Skeletal Warrior Minion",
 	implicitModTypes = { },
-	req = { level = 65, int = 114, },
+	req = { level = 61, int = 108, },
+}
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptreUnique1"] = {
+	name = "Shrine Sceptre",
+	type = "Sceptre",
+	quality = 20,
+	spirit = 100,
+	hidden = true,
+	socketLimit = 3,
+	tags = { default = true, onehand = true, sceptre = true, },
+	implicit = "Grants Skill: Level (1-20) Impurity",
+	implicitModTypes = { },
+	req = { level = 26, str = 17, int = 38, },
 }
 			end

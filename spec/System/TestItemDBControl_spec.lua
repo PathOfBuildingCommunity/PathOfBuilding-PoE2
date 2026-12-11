@@ -28,7 +28,7 @@ describe("ItemDBControl", function()
 			[worseItem] = 120,
 		}
 		local itemsTab = {
-			activeItemSet = { useSecondWeaponSet = false },
+			activeItemSet = { weaponSet = 1 },
 			slots = { ["Body Armour"] = {} },
 			build = {
 				calcsTab = {

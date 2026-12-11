@@ -138,110 +138,32 @@ return {
 	},
 	[6]={
 		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Parried Debuff makes targets take {0}% more Attack Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Parried Debuff makes targets take {0}% less Attack Damage"
-			}
-		},
-		stats={
-			[1]="base_parry_buff_damage_taken_+%_final_to_apply"
-		}
-	},
-	[7]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				["gem_quality"]=true,
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Parried Debuff lasts for an additional {0:+d} seconds"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Parried Debuff duration is {0} second"
-			},
-			[3]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Parried Debuff duration is {0} seconds"
-			}
-		},
-		stats={
-			[1]="base_parry_duration_ms"
-		}
-	},
-	[8]={
-		[1]={
 		},
 		stats={
 			[1]="parry_buff_attack_damage_taken_+%_final_magnitude_to_apply"
 		}
 	},
-	[9]={
+	[7]={
 		[1]={
 		},
 		stats={
 			[1]="parry_buff_spell_damage_taken_+%_final_magnitude_to_apply"
 		}
 	},
-	[10]={
+	[8]={
 		[1]={
 		},
 		stats={
 			[1]="virtual_parry_duration_ms"
 		}
 	},
-	["base_parry_buff_damage_taken_+%_final_to_apply"]=6,
-	["base_parry_duration_ms"]=7,
 	["base_skill_effect_duration"]=2,
 	["display_statset_no_hit_damage"]=1,
 	parent="skill_stat_descriptions",
-	["parry_buff_attack_damage_taken_+%_final_magnitude_to_apply"]=8,
-	["parry_buff_spell_damage_taken_+%_final_magnitude_to_apply"]=9,
+	["parry_buff_attack_damage_taken_+%_final_magnitude_to_apply"]=6,
+	["parry_buff_spell_damage_taken_+%_final_magnitude_to_apply"]=7,
 	["runic_fortress_stun_threshold_+%_final"]=3,
 	["runic_fortress_stun_threshold_+%_final_per_10_ward_spent"]=4,
 	["secondary_skill_effect_duration"]=5,
-	["virtual_parry_duration_ms"]=10
+	["virtual_parry_duration_ms"]=8
 }

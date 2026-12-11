@@ -9,7 +9,7 @@ worldAreas["CharacterSelect"] = {
 	baseName = "Character Select",
 	tags = {  },
 	act = 1,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -21,7 +21,7 @@ worldAreas["PersonalHideout"] = {
 	baseName = "Your Hideout",
 	tags = {  },
 	act = 1,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -33,7 +33,7 @@ worldAreas["GuildHideout__"] = {
 	baseName = "Your Guild Hideout",
 	tags = {  },
 	act = 1,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -45,7 +45,7 @@ worldAreas["CurrentTown"] = {
 	baseName = "Current Town",
 	tags = {  },
 	act = 1,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -604,6 +604,18 @@ worldAreas["HideoutArenaSearingExarch"] = {
 	},
 }
 
+worldAreas["HideoutExilecon23"] = {
+	name = "ExileCon 2023 Hideout (Act 1)",
+	baseName = "ExileCon 2023 Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
 worldAreas["HideoutBeaconOfSalvation"] = {
 	name = "Beacon of Salvation Hideout (Act 1)",
 	baseName = "Beacon of Salvation Hideout",
@@ -1048,6 +1060,138 @@ worldAreas["HideoutShip"] = {
 	},
 }
 
+worldAreas["HideoutMaze"] = {
+	name = "Labyrinth Hideout (Act 1)",
+	baseName = "Labyrinth Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutEstate"] = {
+	name = "Estate Hideout (Act 1)",
+	baseName = "Estate Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutGardens"] = {
+	name = "Gardens Hideout (Act 1)",
+	baseName = "Gardens Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutRooftop"] = {
+	name = "Rooftop Hideout (Act 1)",
+	baseName = "Rooftop Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutJungle"] = {
+	name = "Jungle Hideout (Act 1)",
+	baseName = "Jungle Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutDivine"] = {
+	name = "Apex of Divinity Hideout (Act 1)",
+	baseName = "Apex of Divinity Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutOrianasDream"] = {
+	name = "Oriana's Dream Hideout (Act 1)",
+	baseName = "Oriana's Dream Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutExilecon2026"] = {
+	name = "Exilecon 2026 Hideout (Act 1)",
+	baseName = "Exilecon 2026 Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutMembrane"] = {
+	name = "Membrane Hideout (Act 1)",
+	baseName = "Membrane Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutSnake"] = {
+	name = "Colossal Viper's Den Hideout (Act 1)",
+	baseName = "Colossal Viper's Den Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["HideoutBird"] = {
+	name = "Colossal Bird's Nest Hideout (Act 1)",
+	baseName = "Colossal Bird's Nest Hideout",
+	tags = {  },
+	act = 1,
+	level = 65,
+	isMap = false,
+	isHideout = true,
+	monsterVarieties = {
+	},
+}
+
 worldAreas["MapHideoutFarmlands_Claimable"] = {
 	name = "Farmlands Hideout (Map)",
 	baseName = "Farmlands Hideout",
@@ -1148,12 +1292,61 @@ worldAreas["MapHideoutCanal_Claimable"] = {
 	},
 }
 
+worldAreas["MapHideoutEstate_Claimable"] = {
+	name = "Estate Hideout (Map)",
+	baseName = "Estate Hideout",
+	description = "A fragment of a glorious past.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["MapHideoutGardens_Claimable"] = {
+	name = "Gardens Hideout (Map)",
+	baseName = "Gardens Hideout",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["MapHideoutRooftop_Claimable"] = {
+	name = "Rooftop Hideout (Map)",
+	baseName = "Rooftop Hideout",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["MapHideoutJungle_Claimable"] = {
+	name = "Jungle Hideout (Map)",
+	baseName = "Jungle Hideout",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
 worldAreas["G_login"] = {
 	name = "Login Scene (Act 1)",
 	baseName = "Login Scene",
 	tags = {  },
 	act = 1,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1165,7 +1358,7 @@ worldAreas["G1_WorldMap"] = {
 	baseName = "Act 1",
 	tags = {  },
 	act = 1,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1177,7 +1370,7 @@ worldAreas["G2_WorldMap"] = {
 	baseName = "Act 2",
 	tags = {  },
 	act = 2,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1189,7 +1382,7 @@ worldAreas["G3_WorldMap"] = {
 	baseName = "Act 3",
 	tags = {  },
 	act = 3,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1201,7 +1394,19 @@ worldAreas["G4_WorldMap"] = {
 	baseName = "Act 4",
 	tags = {  },
 	act = 4,
-	level = 0,
+	level = 1,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["G5_WorldMap"] = {
+	name = "Act 5 (Act 5)",
+	baseName = "Act 5",
+	tags = {  },
+	act = 5,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1209,11 +1414,11 @@ worldAreas["G4_WorldMap"] = {
 }
 
 worldAreas["G6_WorldMap"] = {
-	name = "Interlude (Act 6)",
-	baseName = "Interlude",
+	name = "Act 6 (Act 6)",
+	baseName = "Act 6",
 	tags = {  },
 	act = 6,
-	level = 0,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1225,7 +1430,43 @@ worldAreas["TN_WorldMap"] = {
 	baseName = "Atlas",
 	tags = {  },
 	act = 10,
-	level = 0,
+	level = 1,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_TownMapEzomyte"] = {
+	name = "Ezomyte Town (Act 11)",
+	baseName = "Ezomyte Town",
+	tags = {  },
+	act = 11,
+	level = 1,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_TownMapMaraketh"] = {
+	name = "Maraketh Town (Act 12)",
+	baseName = "Maraketh Town",
+	tags = {  },
+	act = 12,
+	level = 1,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_TownMapKarui"] = {
+	name = "Karui Town (Act 13)",
+	baseName = "Karui Town",
+	tags = {  },
+	act = 13,
+	level = 1,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -1506,8 +1747,8 @@ worldAreas["G1_13_1"] = {
 		"Decrepit Mercenary",
 		"Iron Guard",
 		"Iron Thaumaturgist",
+		"Mangy Dog",
 		"Pack Werewolf",
-		"Rabid Dog",
 		"Risen Farmhand",
 		"Rotting Crow",
 		"Scarecrow Beast",
@@ -1767,19 +2008,19 @@ worldAreas["G2_4_3"] = {
 worldAreas["G2_5_1"] = {
 	name = "Mastodon Badlands (Act 2)",
 	baseName = "Mastodon Badlands",
-	description = "Territory of the Lost-Men",
+	description = "Territory of the Lost Men",
 	tags = {  },
 	act = 2,
 	level = 21,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Cinder Spider",
 		"Gilded Cobra",
-		"Lost-men Brute",
-		"Lost-men Necromancer",
-		"Lost-men Zealot",
+		"Lost Men Brute",
+		"Lost Men Necromancer",
+		"Lost Men Zealot",
 		"Ribrattle",
-		"Sabre Spider",
 		"Skullslinger",
 		"Spinesnatcher",
 	},
@@ -1798,10 +2039,10 @@ worldAreas["G2_5_2"] = {
 		"Drudge Osseodon",
 		"Gilded Cobra",
 		"Hyena Demon",
-		"Lost-men Brute",
-		"Lost-men Necromancer",
-		"Lost-men Subjugator",
-		"Lost-men Zealot",
+		"Lost Men Brute",
+		"Lost Men Necromancer",
+		"Lost Men Subjugator",
+		"Lost Men Zealot",
 		"Ribrattle",
 		"Skullslinger",
 		"Spinesnatcher",
@@ -1824,6 +2065,7 @@ worldAreas["G2_6"] = {
 	monsterVarieties = {
 		"Desiccated Lich",
 		"Dune Lurker",
+		"Mantis Rat",
 		"Quake Golem",
 		"Risen Arbalest",
 		"Risen Maraketh",
@@ -1864,6 +2106,8 @@ worldAreas["G2_8"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Black Strider",
+		"Cinder Spider",
 		"Maraketh Undead",
 		"Porcupine Goliath",
 		"Rasp Scavenger",
@@ -2871,7 +3115,7 @@ worldAreas["G4_3_2"] = {
 		"Spiked Ray",
 	},
 	bossVarieties = {
-		"Diamora, Song of Death",
+		"Diamora, the Song of Death",
 	},
 }
 
@@ -3164,557 +3408,433 @@ worldAreas["G4_14"] = {
 	},
 }
 
-worldAreas["P1_Town"] = {
-	name = "The Refuge (Act 6)",
-	baseName = "The Refuge",
-	description = "The Ezomytes rebuild in the memory of all they've lost",
+worldAreas["G5_town"] = {
+	name = "The Hideaway (Act 5)",
+	baseName = "The Hideaway",
+	description = "A bolthole hidden from the horrors of Oriath",
 	tags = {  },
-	act = 6,
-	level = 64,
+	act = 5,
+	level = 60,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
 	},
 }
 
-worldAreas["P1_1"] = {
-	name = "Scorched Farmlands (Act 6)",
-	baseName = "Scorched Farmlands",
-	description = "The fields burn as the night brings new terror",
-	tags = { "frost_shrine" },
-	act = 6,
+worldAreas["G5_1"] = {
+	name = "Oriath Harbour (Act 5)",
+	baseName = "Oriath Harbour",
+	description = "Oriath's fleet lies broken below the dreary waters",
+	tags = { "area_with_water" },
+	act = 5,
 	level = 54,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Azak Fleshstabber",
-		"Azak Mauler",
-		"Azak Shaman",
-		"Azak Spearthrower",
-		"Azak Stalker",
-		"Azak Throatcutter",
-		"Azak Torchbearer",
-		"Burning Dead",
-		"Rabid Dog",
-		"Ribrattle",
-		"Risen Farmhand",
-		"Rotting Crow",
-		"Scarecrow Beast",
-		"Skullslinger",
-		"Spinesnatcher",
-	},
-	bossVarieties = {
-		"Heldra of the Black Pyre",
-		"Isolde of the White Shroud",
-	},
-}
-
-worldAreas["P1_2"] = {
-	name = "Stones of Serle (Act 6)",
-	baseName = "Stones of Serle",
-	description = "Remnants of an ancient rite glow once more",
-	tags = {  },
-	act = 6,
-	level = 54,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Frost Wraith",
-		"Knight-Gaunt",
-		"Lightning Wraith",
-		"Pack Werewolf",
-		"Skeleton Spriggan",
-		"Voracious Werewolf",
-		"Werewolf Prowler",
-	},
-	bossVarieties = {
-		"Siora, Blade of the Mists",
-	},
-}
-
-worldAreas["P1_3"] = {
-	name = "The Blackwood (Act 6)",
-	baseName = "The Blackwood",
-	description = "The fey grew silent in shadow",
-	tags = {  },
-	act = 6,
-	level = 55,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Forgotten Stag",
-		"Nameless Burrower",
-		"Nameless Dweller",
-		"Nameless Horror",
-		"Nameless Hulk",
-		"Nameless Lurker",
-		"Nameless Vermin",
-		"Treant Foulspawn",
-		"Treant Fungalreaver",
-		"Treant Hookhorror",
-		"Treant Mystic",
-		"Treant Sage",
-		"Treant Spriggan",
-	},
-}
-
-worldAreas["P1_4"] = {
-	name = "Holten (Act 6)",
-	baseName = "Holten",
-	description = "In blood they pledged to the voice of darkness",
-	tags = {  },
-	act = 6,
-	level = 55,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Bearer of Penitence",
-		"Burdened Wretch",
-		"Death Knight",
-		"Eternal Knight",
-		"Filthy Crone",
-		"Gargoyle Demon",
-		"Ghoul Commander",
 		"Hungering Stalker",
-		"Knight-Gaunt",
-		"Prowling Skeleton",
-		"Risen Rattler",
-		"Skulking Ghoul",
-		"Wheelbound Hag",
+		"Rotting Cannoneer",
+		"Rotting Demolitionist",
+		"Twilight Order Officer",
+		"Twilight Order Soldier",
 	},
 	bossVarieties = {
-		"Sigbert of the Sullied Oath",
-		"Godwin of the Shattered Creed",
+		"Odyg, the Watch Sergeant",
 	},
 }
 
-worldAreas["P1_5"] = {
-	name = "Wolvenhold (Act 6)",
-	baseName = "Wolvenhold",
-	description = "Cages that once held the enemy now hold their own",
+worldAreas["G5_2"] = {
+	name = "Slums of Theopolis (Act 5)",
+	baseName = "Slums of Theopolis",
+	description = "The poor endured what those in power dared not name",
 	tags = {  },
-	act = 6,
-	level = 56,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Death Knight",
-		"Eaten Rat",
-		"Eternal Prisoner",
-		"Eternal Torturer",
-		"Prowling Skeleton",
-		"Rattling Gibbet",
-		"Risen Rattler",
-		"Spined Necromancer",
-	},
-	bossVarieties = {
-		"Oswin, the Dread Warden",
-	},
-}
-
-worldAreas["P1_6"] = {
-	name = "Holten Estate (Act 6)",
-	baseName = "Holten Estate",
-	description = "The fallen of Holten chose to dance with Darkness",
-	tags = {  },
-	act = 6,
-	level = 56,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Blood Carrier",
-		"Blood Collector",
-		"Blood Cretin",
-		"Courtesan",
-		"Iron Enforcer",
-		"Iron Guard",
-		"Iron Sharpshooter",
-		"Iron Spearman",
-		"Iron Thaumaturgist",
-		"Tendril Prowler",
-		"Tendril Sentinel",
-	},
-	bossVarieties = {
-		"Thane Wulfric",
-		"Lady Elswyth",
-	},
-}
-
-worldAreas["P2_Town"] = {
-	name = "The Khari Bazaar (Act 6)",
-	baseName = "The Khari Bazaar",
-	description = "Where trade bolstered the Maraketh",
-	tags = {  },
-	act = 6,
-	level = 64,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-	},
-}
-
-worldAreas["P2_1"] = {
-	name = "The Khari Crossing (Act 6)",
-	baseName = "The Khari Crossing",
-	description = "Water once flowed but now only desiccation remains",
-	tags = {  },
-	act = 6,
+	act = 5,
 	level = 54,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Crag Leaper",
-		"Desiccated Lich",
-		"Dune Lurker",
-		"Goliath",
-		"Living Sand",
+		"Mangy Dog",
+	},
+	bossVarieties = {
+		"Ursea, Matron of the Slumborn",
+	},
+}
+
+worldAreas["G5_3_1"] = {
+	name = "The Cisterns (Act 5)",
+	baseName = "The Cisterns",
+	description = "Insatiable eyes peer through effluent waste",
+	tags = { "area_with_water" },
+	act = 5,
+	level = 55,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
 		"Mantis Rat",
-		"Molten Imp",
-		"Porcupine Goliath",
-		"Rasp Scavenger",
-		"Regurgitating Vulture",
-		"Risen Arbalest",
-		"Risen Maraketh",
-		"Sabre Spider",
-		"Stoneback Rhoa",
-		"Tarnished Beetle",
-		"Tarnished Scarab",
-		"Vile Vulture",
-		"Walking Goliath",
-	},
-	bossVarieties = {
-		"Akthi, the Final Sting",
-		"Anundr, the Sandworm",
-	},
-}
-
-worldAreas["P2_2"] = {
-	name = "Pools of Khatal (Act 6)",
-	baseName = "Pools of Khatal",
-	description = "Steaming pools hide death and decay",
-	tags = {  },
-	act = 6,
-	level = 55,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Corrupted Corpse",
-		"Flesh Larva",
-		"Plague Harvester",
 		"Plague Nymph",
-		"Plague Swarm",
-		"Porcupine Goliath",
-		"Rhex",
-		"Rotting Hulk",
-		"Sandscoured Dead",
+	},
+	bossVarieties = {
+		"The Vermin Lord",
 	},
 }
 
-worldAreas["P2_3"] = {
-	name = "Sel Khari Sanctuary  (Act 6)",
-	baseName = "Sel Khari Sanctuary ",
-	description = "Home to the guardians of the First Barya",
-	tags = {  },
-	act = 6,
+worldAreas["G5_4"] = {
+	name = "Den of Pleasure (Act 5)",
+	baseName = "Den of Pleasure",
+	description = "Every illicit desire appraised and delivered",
+	tags = { "area_with_water" },
+	act = 5,
+	level = 59,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Armando, the Showman",
+	},
+}
+
+worldAreas["G5_5"] = {
+	name = "Plaza of Patrons (Act 5)",
+	baseName = "Plaza of Patrons",
+	description = "The bloodthirsty lined the purses of their champions",
+	tags = { "area_with_water" },
+	act = 5,
 	level = 55,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Bone Stalker",
-		"Desiccated Lich",
-		"Ribrattle",
-		"Risen Arbalest",
-		"Risen Maraketh",
-		"Serpent Clan",
-		"Serpent Shaman",
-		"Skeletal Cobra",
-		"Skullslinger",
-		"Spinesnatcher",
 	},
 	bossVarieties = {
-		"Elzarah, the Cobra Lord",
+		"The Profane Colossus",
 	},
 }
 
-worldAreas["P2_5"] = {
-	name = "The Galai Gates (Act 6)",
-	baseName = "The Galai Gates",
-	description = "Gateway of the Fifth River",
+worldAreas["G5_6"] = {
+	name = "The Grand Arena (Act 5)",
+	baseName = "The Grand Arena",
+	description = "Champions fought and died here for all to see",
 	tags = {  },
-	act = 6,
+	act = 5,
 	level = 56,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Adorned Beetle",
-		"Adorned Scarab",
+	},
+	bossVarieties = {
+		"Thrax, Cyclops of Trarthus",
+	},
+}
+
+worldAreas["G5_7"] = {
+	name = "Eternal Pantheon (Act 5)",
+	baseName = "Eternal Pantheon",
+	description = "The first seat of the God Emperor's dominion",
+	tags = {  },
+	act = 5,
+	level = 56,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
 		"Forgotten Crawler",
 		"Forgotten Satyr",
+		"Forgotten Stag",
 		"Forgotten Stalker",
-		"Forsaken Hulk",
-		"Forsaken Miner",
-		"Maraketh Undead",
-		"Molten Imp",
-		"Risen Tale-woman",
-		"Tarnished Beetle",
 	},
 	bossVarieties = {
-		"Vornas, the Fell Flame",
+		"Phanos, Last Disciple of Auria",
 	},
 }
 
-worldAreas["P2_6"] = {
-	name = "Qimah (Act 6)",
-	baseName = "Qimah",
-	description = "Once a mecca of the great Akharas",
+worldAreas["G5_8_1"] = {
+	name = "The Hallowed Tombs (Act 5)",
+	baseName = "The Hallowed Tombs",
+	description = "The Templars lived and died by His word",
 	tags = {  },
-	act = 6,
+	act = 5,
 	level = 56,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Bloodthief Wasp",
-		"Drudge Osseodon",
-		"Gilded Cobra",
-		"Hyena Demon",
-		"Lost-men Necromancer",
-		"Lost-men Subjugator",
-		"Lost-men Zealot",
-		"Mar Acolyte",
-		"Ribrattle",
-		"Risen Arbalest",
-		"Risen Maraketh",
-		"Skullslinger",
-		"Spinesnatcher",
-		"Sun Clan Scavenger",
-		"Winged Fiend",
-	},
-}
-
-worldAreas["P2_7"] = {
-	name = "Qimah Reservoir (Act 6)",
-	baseName = "Qimah Reservoir",
-	description = "The sacred water of Qimah once flowed in abundance",
-	tags = {  },
-	act = 6,
-	level = 56,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Faridun Bladedancer",
-		"Faridun Butcher",
-		"Faridun Fledgling",
-		"Faridun Heavy Infantry",
-		"Faridun Impaler",
-		"Faridun Infantry",
-		"Faridun Javelineer",
-		"Faridun Neophyte",
-		"Faridun Spearman",
-		"Faridun Spearwoman",
-		"Faridun Swordsman",
-		"Faridun Wind-slicer",
-		"Sand Spirit",
-		"Tombshrieker",
-		"Vesper Bat",
-		"Winged Horror",
 	},
 	bossVarieties = {
-		"Azmadi, the Faridun Prince",
+		"Caelus, Blighted Knight",
 	},
 }
 
-worldAreas["P3_Town"] = {
-	name = "The Glade (Act 6)",
-	baseName = "The Glade",
-	description = "Base camp af the foot of Mount Kriar",
+worldAreas["G5_8_2"] = {
+	name = "Blighted Crypt (Act 5)",
+	baseName = "Blighted Crypt",
+	description = "A plague grows and feeds on revered remains",
 	tags = {  },
-	act = 6,
-	level = 64,
+	act = 5,
+	level = 58,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-	},
-}
-
-worldAreas["P3_1"] = {
-	name = "Ashen Forest (Act 6)",
-	baseName = "Ashen Forest",
-	description = "The Azmeri hunt here when the season provides",
-	tags = {  },
-	act = 6,
-	level = 54,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Black Strider",
-		"Bramble Burrower",
-		"Bramble Rhoa",
-		"Fungal Artillery",
-		"Fungal Proliferator",
-		"Fungal Rattler",
-		"Fungal Wolf",
-		"Fungal Zombie",
-		"Gargantuan Wasp",
-		"Nymph Wasp",
-		"Sabre Spider",
-		"Swarming Wasp",
-		"Vault Lurker",
-	},
-}
-
-worldAreas["P3_2"] = {
-	name = "Kriar Village (Act 6)",
-	baseName = "Kriar Village",
-	description = "Madness spreads wherever humanity makes its home",
-	tags = {  },
-	act = 6,
-	level = 54,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-		"Bloom Serpent",
-		"Bramble Ape",
-		"Bramble Burrower",
-		"Bramble Hulk",
-		"Constricted Shambler",
-		"Constricted Spitter",
-		"Elephant Tortoise",
-		"Entrailhome Shambler",
-		"Entwined Hulk",
-		"Slitherspitter",
-		"Snakethroat Shambler",
 	},
 	bossVarieties = {
-		"Lythara, the Wayward Spear",
+		"Heart of the Blight",
 	},
 }
 
-worldAreas["P3_3"] = {
-	name = "Glacial Tarn (Act 6)",
-	baseName = "Glacial Tarn",
-	description = "In chilling beauty the glacial basin rests",
-	tags = {  },
-	act = 6,
-	level = 55,
+worldAreas["G5_9"] = {
+	name = "Gardens of Cecilia (Act 5)",
+	baseName = "Gardens of Cecilia",
+	description = "She dedicated her life to the beauty of Oriath",
+	tags = { "area_with_water" },
+	act = 5,
+	level = 57,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
 		"Bane Sapling",
-		"Bogfelled Commoner",
-		"Bogfelled Slave",
-		"Bulbous Maw",
-		"Dredge Fiend",
-		"Drowned Explorer",
-		"Filthy First-born",
-		"Ill-fated Explorer",
-		"Pale Abductor",
-		"Pale Brinesplitter",
-		"Pale Tidecrasher",
-		"Pale Waterwalker",
-		"Quill Crab",
-		"River Hag",
-	},
-	bossVarieties = {
-		"Rakkar, the Frozen Talon",
 	},
 }
 
-worldAreas["P3_4"] = {
-	name = "Howling Caves (Act 6)",
-	baseName = "Howling Caves",
-	description = "Howls of beasts tremble the very walls",
-	tags = {  },
-	act = 6,
-	level = 55,
+worldAreas["G5_10"] = {
+	name = "Fallen Estates (Act 5)",
+	baseName = "Fallen Estates",
+	description = "Where nobles fell to the hands of those they enslaved",
+	tags = { "area_with_water" },
+	act = 5,
+	level = 57,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Brine Maiden",
-		"Frost Wraith",
-		"Ghastly Siren",
-		"Hungry Wolf",
-		"Plague Nymph",
-		"Quadrilla",
-		"Scorpion Monkey",
-	},
-	bossVarieties = {
-		"The Abominable Yeti",
 	},
 }
 
-worldAreas["P3_5"] = {
-	name = "Kriar Peaks (Act 6)",
-	baseName = "Kriar Peaks",
-	description = "Kriar's snow tipped peaks tower above all",
+worldAreas["G5_11"] = {
+	name = "Estate of the High Templar (Act 5)",
+	baseName = "Estate of the High Templar",
+	description = "Dominus' cruelty was only matched by his brilliance",
 	tags = {  },
-	act = 6,
-	level = 56,
+	act = 5,
+	level = 58,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Cerberic Bat",
-		"Feral Primate",
-		"Prowling Shade",
-		"Stoneclad Gorilla",
-		"Undead Vaal Bladedancer",
-		"Undead Vaal Guard",
-		"Vaal Skeletal Archer",
-		"Vaal Skeletal Priest",
-		"Vaal Skeletal Squire",
-		"Vaal Skeletal Warrior",
+	},
+	bossVarieties = {
+		"Siro, the Tortured Beast",
 	},
 }
 
-worldAreas["P3_6"] = {
-	name = "Etched Ravine (Act 6)",
-	baseName = "Etched Ravine",
-	description = "The Architect of Expansion cut his way into the mountainside",
+worldAreas["G5_12"] = {
+	name = "The Undercroft (Act 5)",
+	baseName = "The Undercroft",
+	description = "The High Templar's secrets stretched like roots",
 	tags = {  },
-	act = 6,
-	level = 56,
+	act = 5,
+	level = 58,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Crawler Sentinel",
-		"Powered Zealot",
-		"Rusted Dyna Golem",
-		"Rusted Reconstructor",
-		"Surgical Experimentalist",
-		"Vaal Axeman",
-		"Vaal Formshifter",
-		"Vaal Goliath",
-	},
-	bossVarieties = {
-		"Stormgore, the Guardian",
+		"Black Strider",
+		"Cinder Spider",
+		"Mantis Rat",
+		"Tombshrieker",
+		"Winged Horror",
 	},
 }
 
-worldAreas["P3_7"] = {
-	name = "The Cuachic Vault (Act 6)",
-	baseName = "The Cuachic Vault",
-	description = "Doryani's final contingency against the end",
+worldAreas["G5_13"] = {
+	name = "Cradle of the Nine (Act 5)",
+	baseName = "Cradle of the Nine",
+	description = "The chosen were raised to usher in the new tomorrow",
 	tags = {  },
-	act = 6,
-	level = 56,
+	act = 5,
+	level = 59,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
-		"Blood Priest",
-		"Blood Priestess",
-		"Blood Zealot",
-		"Chaotic Zealot",
-		"Gelid Zealot",
-		"Loyal Jaguar",
-		"Vaal Axeman",
-		"Vaal Excoriator",
-		"Vaal Formshifter",
-		"Vaal Goliath",
-		"Vaal Guard",
-		"Vaal Overseer",
+		"Faithful Warrior",
+		"Righteous Axewielder",
+		"Twilight Order Oathsworn",
+		"Twilight Order Priest",
 	},
 	bossVarieties = {
-		"Zelina, Blood Priestess",
-		"Zolin, Blood Priest",
+		"Paulius, Protector of the Nine",
+	},
+}
+
+worldAreas["G5_14"] = {
+	name = "The Procession Hall (Act 5)",
+	baseName = "The Procession Hall",
+	description = "Run and witness the coming of the Saviour",
+	tags = {  },
+	act = 5,
+	level = 59,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faithful Warrior",
+		"Righteous Axewielder",
+		"Twilight Order Priest",
+	},
+	bossVarieties = {
+		"Nero, Pontifex of Utopia",
+	},
+}
+
+worldAreas["G5_15"] = {
+	name = "Noble Terraces (Act 5)",
+	baseName = "Noble Terraces",
+	description = "Opulent views overlook the coming tyranny of man",
+	tags = {  },
+	act = 5,
+	level = 60,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faithful Archer",
+		"Faithful Warrior",
+	},
+	bossVarieties = {
+		"Magnus, Gavel of the Saviour",
+	},
+}
+
+worldAreas["G5_16"] = {
+	name = "Square of the Saviour (Act 5)",
+	baseName = "Square of the Saviour",
+	description = "Utopia is within their grasp",
+	tags = { "area_with_water" },
+	act = 5,
+	level = 60,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faithful Archer",
+		"Faithful Warrior",
+		"Righteous Axewielder",
+		"Twilight Order Oathsworn",
+		"Twilight Order Officer",
+		"Twilight Order Soldier",
+	},
+	bossVarieties = {
+		"Lumerius, the Saviour",
+	},
+}
+
+worldAreas["G6_town"] = {
+	name = "All That Remains (Act 6)",
+	baseName = "All That Remains",
+	description = "Wraeclast is torn asunder once more",
+	tags = {  },
+	act = 6,
+	level = 64,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["G6_1"] = {
+	name = "Corrupted Expanse (Act 6)",
+	baseName = "Corrupted Expanse",
+	description = "Corruption consumes all",
+	tags = {  },
+	act = 6,
+	level = 61,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["G6_2"] = {
+	name = "Asala's Dream (Act 6)",
+	baseName = "Asala's Dream",
+	description = "A Trail of Worship leads only to despair",
+	tags = {  },
+	act = 6,
+	level = 61,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Asala, the Divine Sekhema",
+	},
+}
+
+worldAreas["G6_3"] = {
+	name = "Doryani's Dream (Act 6)",
+	baseName = "Doryani's Dream",
+	description = "A realm of pain, born of desperation",
+	tags = {  },
+	act = 6,
+	level = 61,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Doryani, the Prodigium",
+	},
+}
+
+worldAreas["G6_4"] = {
+	name = "Tavakai's Dream (Act 6)",
+	baseName = "Tavakai's Dream",
+	description = "His Way suffocates the once liberated",
+	tags = {  },
+	act = 6,
+	level = 61,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Ancestral Archer",
+		"Guardian Lizard",
+	},
+	bossVarieties = {
+		"Tavakai, the Ngakuramakoi",
+	},
+}
+
+worldAreas["G6_5"] = {
+	name = "Oriana's Dream (Act 6)",
+	baseName = "Oriana's Dream",
+	description = "Utopia lays buried at her feet",
+	tags = {  },
+	act = 6,
+	level = 63,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Oriana, the Fractured",
+	},
+}
+
+worldAreas["G6_6_1"] = {
+	name = "Domain of the Beast (Act 6)",
+	baseName = "Domain of the Beast",
+	description = "Behold the consequences of an idea",
+	tags = {  },
+	act = 6,
+	level = 64,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["G6_6_2"] = {
+	name = "Nexus of Nightmare (Act 6)",
+	baseName = "Nexus of Nightmare",
+	description = "All that was is forever changed",
+	tags = {  },
+	act = 6,
+	level = 64,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"The Beast",
 	},
 }
 
@@ -3856,6 +3976,22 @@ worldAreas["MapBloomingField"] = {
 	},
 }
 
+worldAreas["MapKingdomsEdge"] = {
+	name = "Kingdom's Edge (Map)",
+	baseName = "Kingdom's Edge",
+	description = "The slums are a scab the Kingdom dare not scratch.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Raynor, the Subjugator",
+	},
+}
+
 worldAreas["MapCrimsonShores"] = {
 	name = "Crimson Shores (Map)",
 	baseName = "Crimson Shores",
@@ -3940,7 +4076,7 @@ worldAreas["MapPenitentiary"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Gilded Cobra",
-		"Lost-men Zealot",
+		"Lost Men Zealot",
 	},
 	bossVarieties = {
 		"Incarnation of Death",
@@ -5019,6 +5155,25 @@ worldAreas["MapPit"] = {
 	},
 }
 
+worldAreas["MapAshlands"] = {
+	name = "Ashlands (Map)",
+	baseName = "Ashlands",
+	description = "No sane living thing walks the ashen wastes.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Sandflesh Mage",
+		"Sandflesh Skeleton",
+		"Sandflesh Warrior",
+	},
+	bossVarieties = {
+		"The Queen of Filth",
+	},
+}
+
 worldAreas["MapReservoir"] = {
 	name = "Reservoir (Map)",
 	baseName = "Reservoir",
@@ -5130,7 +5285,24 @@ worldAreas["MapChasm"] = {
 	monsterVarieties = {
 	},
 	bossVarieties = {
-		"Diamora, Song of Death",
+		"Diamora, the Song of Death",
+	},
+}
+
+worldAreas["MapGhetto"] = {
+	name = "Blooming Field (Map)",
+	baseName = "Blooming Field",
+	description = "Bright colours hide the rot beneath.",
+	tags = { "map", "has_grass_biome_monsters" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Bloom Serpent",
+	},
+	bossVarieties = {
+		"The Black Crow",
 	},
 }
 
@@ -5247,7 +5419,25 @@ worldAreas["MapSwarm"] = {
 	monsterVarieties = {
 	},
 	bossVarieties = {
-		"Volkhar, the Emberborn",
+		"Gorian, the Moving Earth",
+	},
+}
+
+worldAreas["MapDivineHeights"] = {
+	name = "Divine Heights (Map)",
+	baseName = "Divine Heights",
+	description = "From here, one cannot help but look down upon humanity.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Forgotten Satyr",
+		"Forgotten Stalker",
+	},
+	bossVarieties = {
+		"Mortin, the Sworn Guardian",
 	},
 }
 
@@ -5262,8 +5452,8 @@ worldAreas["MapWaywardIsle"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Gilded Cobra",
-		"Lost-men Necromancer",
-		"Lost-men Zealot",
+		"Lost Men Necromancer",
+		"Lost Men Zealot",
 		"Ribrattle",
 		"Skullslinger",
 		"Spinesnatcher",
@@ -5375,6 +5565,22 @@ worldAreas["MapFlotsam"] = {
 	},
 	bossVarieties = {
 		"Malgor, the Nautilord",
+	},
+}
+
+worldAreas["MapAmphitheatre"] = {
+	name = "Amphitheatre (Map)",
+	baseName = "Amphitheatre",
+	description = "The spectacles of man oft end in bloodshed.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Incarnation of Death",
 	},
 }
 
@@ -5597,6 +5803,7 @@ worldAreas["MapRiverhold"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Mangy Dog",
 		"Rabid Dog",
 	},
 	bossVarieties = {
@@ -5622,15 +5829,38 @@ worldAreas["MapRazedFields"] = {
 	},
 }
 
+worldAreas["MapDocks"] = {
+	name = "Docks (Map)",
+	baseName = "Docks",
+	description = "A harbour with no sails to catch its breeze.",
+	tags = { "map", "area_with_water", "has_grass_biome_monsters", "has_water_biome_monsters" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Ultor, Reckoning's Hammer",
+	},
+}
+
 worldAreas["MapMezzanine"] = {
-	name = "Mezzanine (Map)",
-	baseName = "Mezzanine",
+	name = "Decay (Map)",
+	baseName = "Decay",
+	description = "Spores dance through the air in search of new hosts.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Fungal Artillery",
+		"Fungal Proliferator",
+		"Fungal Zombie",
+	},
+	bossVarieties = {
+		"The Fungus Behemoth",
 	},
 }
 
@@ -5673,6 +5903,47 @@ worldAreas["MapSnowfall"] = {
 	},
 }
 
+worldAreas["MapSeptic"] = {
+	name = "Epitaph (Map)",
+	baseName = "Epitaph",
+	description = "We know the minds of generations past only by the works they left behind.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Dread Servant",
+		"Eternal Knight",
+		"Risen Rattler",
+	},
+	bossVarieties = {
+		"Saphira, The Dread Consort",
+	},
+}
+
+worldAreas["MapTrail"] = {
+	name = "Trail (Map)",
+	baseName = "Trail",
+	description = "The cult of Kamasa exploited Utzaal long before its fall.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Ancestral Archer",
+		"Ancestral Channeler",
+		"Ancestral Guardian",
+		"Ancestral Headtaker",
+		"Ancestral Hornbearer",
+		"Ancestral Warrior",
+	},
+	bossVarieties = {
+		"Yama The White",
+	},
+}
+
 worldAreas["MapExcavation"] = {
 	name = "Digsite (Map)",
 	baseName = "Digsite",
@@ -5691,6 +5962,344 @@ worldAreas["MapExcavation"] = {
 	},
 	bossVarieties = {
 		"Aurelian, the Grand Adjudicator",
+	},
+}
+
+worldAreas["MapBirdColony"] = {
+	name = "Colony (Map)",
+	baseName = "Colony",
+	description = "Feathers adorn cliffs covered in avian carnage.",
+	tags = { "map", "area_with_water" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Goliath Shrike",
+		"Manshrike",
+	},
+	bossVarieties = {
+		"Chetza, the Feathered Plague",
+	},
+}
+
+worldAreas["MapCrossing"] = {
+	name = "Crossing (Map)",
+	baseName = "Crossing",
+	description = "A river flows beneath the path where we meet.",
+	tags = { "map", "area_with_water" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Remius, Auria's Chosen Son",
+	},
+}
+
+worldAreas["MapUrbanPark"] = {
+	name = "Urban Park (Map)",
+	baseName = "Urban Park",
+	description = "Man-made nature built to amuse the city folk.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Twilight Order Oathsworn",
+	},
+	bossVarieties = {
+		"The Heinous Violation",
+	},
+}
+
+worldAreas["MapFetid"] = {
+	name = "Fetid (Map)",
+	baseName = "Fetid",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Valentino, the Bohemian",
+	},
+}
+
+worldAreas["MapMarooned"] = {
+	name = "Marooned (Map)",
+	baseName = "Marooned",
+	description = "The hungry isle waits for its next meal to wash ashore.",
+	tags = { "map", "area_with_water" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Drowned Explorer",
+		"Rotting Demolitionist",
+	},
+	bossVarieties = {
+		"Serath, the Scaled One",
+	},
+}
+
+worldAreas["MapChateau"] = {
+	name = "Chateau (Map)",
+	baseName = "Chateau",
+	description = "[DNT] Flavour Text",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["MapCatacombs"] = {
+	name = "Catacombs (Map)",
+	baseName = "Catacombs",
+	description = "The bones of the rich, unworthy of the ossuary.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Core of the Blight",
+	},
+}
+
+worldAreas["MapArchives"] = {
+	name = "Archives (Map)",
+	baseName = "Archives",
+	description = "Ornate halls where worship and knowledge intertwine.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Righteous Axewielder",
+		"Twilight Order Priest",
+	},
+	bossVarieties = {
+		"Acheron, Priest of the Damned",
+	},
+}
+
+worldAreas["MapDomes"] = {
+	name = "Domes (Map)",
+	baseName = "Domes",
+	description = "Night illumines the insidious routes carved by nobles.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Trividon, the One-Eyed",
+	},
+}
+
+worldAreas["MapCabaret"] = {
+	name = "Seepage (Map)",
+	baseName = "Seepage",
+	description = "The fetid home of foul generations.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Fungal Artillery",
+		"Fungal Proliferator",
+		"Fungal Rattler",
+	},
+	bossVarieties = {
+		"The Fungus Behemoth",
+	},
+}
+
+worldAreas["MapCloister"] = {
+	name = "Hidden Grotto (Map)",
+	baseName = "Hidden Grotto",
+	description = "Shafts of light raise life where they fall.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Quake Golem",
+		"Skitter Golem",
+	},
+	bossVarieties = {
+		"Zar Wali, the Bone Tyrant",
+	},
+}
+
+worldAreas["MapAsylum"] = {
+	name = "Asylum (Map)",
+	baseName = "Asylum",
+	description = "Ye who enter, hold tight your thoughts.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Margot, the Castrator",
+	},
+}
+
+worldAreas["MapCircuit"] = {
+	name = "Circuit (Map)",
+	baseName = "Circuit",
+	description = "An arena of yore, where gladiators became champions.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Netor, the Gem-Crusted",
+	},
+}
+
+worldAreas["MapSuburb"] = {
+	name = "Suburb (Map)",
+	baseName = "Suburb",
+	description = "[DNT] FIll me in!",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Netor, the Gem-Crusted",
+	},
+}
+
+worldAreas["MapDomicile"] = {
+	name = "Bastille (Map)",
+	baseName = "Bastille",
+	description = "The final court for aristocrats no longer deemed fit to rule.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Decrepit Mercenary",
+		"Iron Guard",
+	},
+	bossVarieties = {
+		"Veynar, the Frostbane",
+	},
+}
+
+worldAreas["MapMausoleum"] = {
+	name = "Steaming Springs (Map)",
+	baseName = "Steaming Springs",
+	description = "The tears of a ravaged earth.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Bramble Rhoa",
+	},
+	bossVarieties = {
+		"Manassa, the Serpent Queen",
+	},
+}
+
+worldAreas["MapWharf"] = {
+	name = "Port (Map)",
+	baseName = "Port",
+	description = "The sea returns everything eventually. Even the dead.",
+	tags = { "map", "area_with_water", "has_grass_biome_monsters", "has_water_biome_monsters" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Drowned Explorer",
+		"Rotting Cannoneer",
+	},
+	bossVarieties = {
+		"Malgor, the Nautilord",
+	},
+}
+
+worldAreas["MapOverlook"] = {
+	name = "Overlook (Map)",
+	baseName = "Overlook",
+	description = "A breathtaking view of what Wraeclast once was.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Ultor, Reckoning's Hammer",
+	},
+}
+
+worldAreas["MapPlaza"] = {
+	name = "Decay (Map)",
+	baseName = "Decay",
+	description = "Spores dance through the air in search of new hosts.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Fungal Artillery",
+		"Fungal Proliferator",
+		"Fungal Zombie",
+	},
+	bossVarieties = {
+		"The Fungus Behemoth",
+	},
+}
+
+worldAreas["MapAcademy"] = {
+	name = "Academy (Map)",
+	baseName = "Academy",
+	description = "Curated lives shaped within an extravagant cage.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Twilight Order Officer",
+		"Twilight Order Soldier",
+	},
+	bossVarieties = {
+		"Mortin, the Sworn Guardian",
 	},
 }
 
@@ -5920,6 +6529,32 @@ worldAreas["MapUniqueMerchant03_Raft"] = {
 worldAreas["MapUniqueMerchant04_PirateShip"] = {
 	name = "The Voyage (Map)",
 	baseName = "The Voyage",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["MapUniqueMerchant05"] = {
+	name = "Guidance on the Peaks (Map)",
+	baseName = "Guidance on the Peaks",
+	description = "A travelling merchant offers wares in perilous times.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["MapUniqueMerchant06"] = {
+	name = "Hushed Sanctuary (Map)",
+	baseName = "Hushed Sanctuary",
+	description = "A travelling merchant offers wares in perilous times.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
@@ -6910,9 +7545,9 @@ worldAreas["Abyss_Intro"] = {
 		"Lightless Moray",
 		"Lightless Serpent",
 		"Lightless Vengewing",
-		"Lost-men Brute",
-		"Lost-men Subjugator",
-		"Lost-men Zealot",
+		"Lost Men Brute",
+		"Lost Men Subjugator",
+		"Lost Men Zealot",
 		"Strider of the Pit",
 	},
 }
@@ -7064,63 +7699,6 @@ worldAreas["Abyss_Pinnacle"] = {
 	},
 }
 
-worldAreas["BossRush_Area1"] = {
-	name = "Boss Rush Area 1 (Map)",
-	baseName = "Boss Rush Area 1",
-	tags = { "map", "area_with_water" },
-	act = 10,
-	level = 35,
-	isMap = true,
-	isHideout = false,
-	monsterVarieties = {
-	},
-	bossVarieties = {
-		"Great White One",
-		"Blackjaw, the Remnant",
-		"The Blind Beast",
-		"Azarian, the Forsaken Son",
-		"Captain Hartlin",
-	},
-}
-
-worldAreas["BossRush_Area2"] = {
-	name = "Boss Rush Area 2 (Map)",
-	baseName = "Boss Rush Area 2",
-	tags = { "map", "area_with_water" },
-	act = 10,
-	level = 35,
-	isMap = true,
-	isHideout = false,
-	monsterVarieties = {
-	},
-	bossVarieties = {
-		"Mighty Silverfist",
-		"Krutog, Lord of Kin",
-		"Ignagduk, the Bog Witch",
-		"Diamora, Song of Death",
-		"Xyclucian, the Chimera",
-	},
-}
-
-worldAreas["BossRush_Area3"] = {
-	name = "Boss Rush Area 3 (Map)",
-	baseName = "Boss Rush Area 3",
-	tags = { "map", "area_with_water" },
-	act = 10,
-	level = 35,
-	isMap = true,
-	isHideout = false,
-	monsterVarieties = {
-	},
-	bossVarieties = {
-		"Yama The White",
-		"Tor Gul, the Defiler",
-		"The Prisoner",
-		"Viper Napuatzi",
-		"Xesht, We That Are One",
-	},
-}
-
 worldAreas["IncursionTemplePresent"] = {
 	name = "Lost Temple (Act 1)",
 	baseName = "Lost Temple",
@@ -7167,18 +7745,6 @@ worldAreas["IncursionHubEndgame"] = {
 	tags = {  },
 	act = 10,
 	level = 65,
-	isMap = false,
-	isHideout = false,
-	monsterVarieties = {
-	},
-}
-
-worldAreas["DruidTrailer"] = {
-	name = "Druid Trailer (Act 1)",
-	baseName = "Druid Trailer",
-	tags = {  },
-	act = 1,
-	level = 30,
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
@@ -7390,6 +7956,1102 @@ worldAreas["MapUniqueInitialTower"] = {
 	},
 	bossVarieties = {
 		"Karash, The Dune Dweller",
+	},
+}
+
+worldAreas["PlayerAtlasHideout"] = {
+	name = "Player Hideout",
+	baseName = "Player Hideout",
+	tags = {  },
+	act = 10,
+	level = 65,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["PlayerAtlasHideoutInert"] = {
+	name = "Player Hideout",
+	baseName = "Player Hideout",
+	tags = {  },
+	act = 10,
+	level = 65,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Endgame_Recruit"] = {
+	name = "Recruitment Outpost",
+	baseName = "Recruitment Outpost",
+	tags = {  },
+	act = 10,
+	level = 1,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Village_Defence"] = {
+	name = "Threatened Village (Act 1)",
+	baseName = "Threatened Village",
+	tags = {  },
+	act = 1,
+	level = 13,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Village_Defence2"] = {
+	name = " (Act 1)",
+	baseName = "",
+	tags = {  },
+	act = 1,
+	level = 15,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Village_Defence_Endgame"] = {
+	name = "Vulnerable Colony",
+	baseName = "Vulnerable Colony",
+	description = "Little remains of the people who once lived here.",
+	tags = {  },
+	act = 10,
+	level = 65,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Village_Offense"] = {
+	name = "Corrupted Hamlet (Act 1)",
+	baseName = "Corrupted Hamlet",
+	tags = {  },
+	act = 1,
+	level = 7,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Decrepit Mercenary",
+	},
+}
+
+worldAreas["Conquerors_Village_Offense_Endgame"] = {
+	name = "Defiled Village (Map)",
+	baseName = "Defiled Village",
+	description = "A village fallen to the fires of fervour.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Decrepit Mercenary",
+	},
+}
+
+worldAreas["Conquerors_Village_Offense_Endgame_Story"] = {
+	name = "Besieged Village (Map)",
+	baseName = "Besieged Village",
+	description = "Villagers' screams can barely be heard over the sound of innumerable beating wings...",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_NobleCemetery"] = {
+	name = "Crimson Cemetery (Act 1)",
+	baseName = "Crimson Cemetery",
+	tags = {  },
+	act = 1,
+	level = 8,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Gargoyle Demon",
+		"Skulking Ghoul",
+		"Spined Necromancer",
+	},
+	bossVarieties = {
+		"Stenor, the Dusk Bringer",
+		"Trivian, the Dawn Caller",
+	},
+}
+
+worldAreas["Conquerors_NobleCemetery_Endgame"] = {
+	name = "Noble Necropolis (Map)",
+	baseName = "Noble Necropolis",
+	description = "An ostentatious crypt built over humble graves.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Gargoyle Demon",
+		"Skulking Ghoul",
+		"Spined Necromancer",
+	},
+	bossVarieties = {
+		"Sigbert of the Sullied Oath",
+		"Godwin of the Shattered Creed",
+	},
+}
+
+worldAreas["Conquerors_Prison"] = {
+	name = "Ogham Prison (Act 1)",
+	baseName = "Ogham Prison",
+	tags = {  },
+	act = 1,
+	level = 15,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Eternal Guard",
+		"Eternal Torturer",
+		"Iron Thaumaturgist",
+		"Spined Necromancer",
+	},
+	bossVarieties = {
+		"Moricar, the Fell Warden",
+	},
+}
+
+worldAreas["Conquerors_Prison_Endgame"] = {
+	name = "Fortified Penitentiary (Map)",
+	baseName = "Fortified Penitentiary",
+	description = "Wind whips through the cells of this old prison.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Eternal Guard",
+		"Iron Thaumaturgist",
+		"Spined Necromancer",
+	},
+	bossVarieties = {
+		"Oswin, the Dread Warden",
+	},
+}
+
+worldAreas["Conquerors_ForestCamp"] = {
+	name = "Forest Outpost (Act 1)",
+	baseName = "Forest Outpost",
+	tags = {  },
+	act = 1,
+	level = 5,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_ForestCamp_Endgame"] = {
+	name = "Hostage Encampment (Map)",
+	baseName = "Hostage Encampment",
+	description = "A makeshift camp at the forest's edge.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Caravan"] = {
+	name = "Bandit Caravan (Act 2)",
+	baseName = "Bandit Caravan",
+	tags = {  },
+	act = 2,
+	level = 20,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Bladedancer",
+		"Faridun Fledgling",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Infantry",
+		"Faridun Javelineer",
+		"Faridun Neophyte",
+		"Faridun Spearman",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Faridun Wind-slicer",
+	},
+}
+
+worldAreas["Conquerors_Caravan_Endgame"] = {
+	name = "Outlaw Convoy (Map)",
+	baseName = "Outlaw Convoy",
+	description = "A waylay intended to take travellers unawares.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Bladedancer",
+		"Faridun Butcher",
+		"Faridun Fledgling",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Infantry",
+		"Faridun Javelineer",
+		"Faridun Neophyte",
+		"Faridun Spearman",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Faridun Wind-slicer",
+	},
+}
+
+worldAreas["Conquerors_WaterTemple"] = {
+	name = "Sacred Temple (Act 2)",
+	baseName = "Sacred Temple",
+	tags = {  },
+	act = 2,
+	level = 28,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_WaterTemple_Endgame"] = {
+	name = "Desert Forum",
+	baseName = "Desert Forum",
+	description = "All who live among the sands may walk here.",
+	tags = {  },
+	act = 10,
+	level = 65,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_FaridunQimah"] = {
+	name = "Arid Reservoir (Act 2)",
+	baseName = "Arid Reservoir",
+	tags = {  },
+	act = 2,
+	level = 32,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Bladedancer",
+		"Faridun Butcher",
+		"Faridun Fledgling",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Infantry",
+		"Faridun Javelineer",
+		"Faridun Neophyte",
+		"Faridun Spearman",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Faridun Wind-slicer",
+	},
+	bossVarieties = {
+		"Azmadi, the Faridun Prince",
+	},
+}
+
+worldAreas["Conquerors_FaridunQimah_Endgame"] = {
+	name = "Dried Cistern (Map)",
+	baseName = "Dried Cistern",
+	description = "The Vastiri was not always a desert. In this place, the waters once flowed...",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Bladedancer",
+		"Faridun Butcher",
+		"Faridun Fledgling",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Infantry",
+		"Faridun Javelineer",
+		"Faridun Neophyte",
+		"Faridun Spearman",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Faridun Wind-slicer",
+	},
+	bossVarieties = {
+		"Meslar, the Time Sworn",
+	},
+}
+
+worldAreas["Conquerors_SerpentClan"] = {
+	name = "Serpent Clan Stronghold (Act 2)",
+	baseName = "Serpent Clan Stronghold",
+	tags = {  },
+	act = 2,
+	level = 24,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Bone Stalker",
+		"Desiccated Lich",
+		"Ribrattle",
+		"Risen Arbalest",
+		"Risen Maraketh",
+		"Serpent Clan",
+		"Serpent Shaman",
+		"Skeletal Cobra",
+		"Skullslinger",
+		"Spinesnatcher",
+		"Tarnished Beetle",
+		"Tarnished Scarab",
+	},
+	bossVarieties = {
+		"Elzarah, the Cobra Lord",
+	},
+}
+
+worldAreas["Conquerors_SerpentClan_Endgame"] = {
+	name = "Serpent Territory (Map)",
+	baseName = "Serpent Territory",
+	description = "Prove your worth to the Serpent Clan.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Serpent Clan",
+	},
+	bossVarieties = {
+		"Ihemod, the Rattling King",
+	},
+}
+
+worldAreas["Conquerors_FaridunGates"] = {
+	name = "Fortified Gate (Act 2)",
+	baseName = "Fortified Gate",
+	tags = {  },
+	act = 2,
+	level = 23,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Bladedancer",
+		"Faridun Butcher",
+		"Faridun Fledgling",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Infantry",
+		"Faridun Javelineer",
+		"Faridun Neophyte",
+		"Faridun Plaguebringer",
+		"Faridun Spearman",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Faridun Wind-slicer",
+	},
+	bossVarieties = {
+		"Vornas, the Fell Flame",
+	},
+}
+
+worldAreas["Conquerors_FaridunGates_Endgame"] = {
+	name = "Impenetrable Fortress (Map)",
+	baseName = "Impenetrable Fortress",
+	description = "A fortified passage cut through ancient stone.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Bladedancer",
+		"Faridun Butcher",
+		"Faridun Fledgling",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Infantry",
+		"Faridun Javelineer",
+		"Faridun Neophyte",
+		"Faridun Spearman",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Faridun Wind-slicer",
+	},
+	bossVarieties = {
+		"Ryaldon, the Flaming Tyrant",
+	},
+}
+
+worldAreas["Conquerors_Carver"] = {
+	name = "Azak Village (Act 3)",
+	baseName = "Azak Village",
+	tags = {  },
+	act = 3,
+	level = 38,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Azak Shaman",
+		"Azak Spearthrower",
+		"Azak Throatcutter",
+	},
+	bossVarieties = {
+		"Ixlitzi, the Blood Drinker",
+		"Jikatzi, the Flesh Tearer",
+	},
+}
+
+worldAreas["Conquerors_Carver_Endgame"] = {
+	name = "Merciless Tribe (Map)",
+	baseName = "Merciless Tribe",
+	description = "Your flesh will be flayed for all to see.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Azak Shaman",
+		"Azak Spearthrower",
+		"Azak Throatcutter",
+	},
+	bossVarieties = {
+		"Amatili, the Blood Boiler",
+		"Apokito, the Skin Flayer",
+	},
+}
+
+worldAreas["Conquerors_Ziggurat"] = {
+	name = "Imperilled Encampment (Act 3)",
+	baseName = "Imperilled Encampment",
+	tags = {  },
+	act = 3,
+	level = 35,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Ziggurat_Endgame"] = {
+	name = "Barren Marsh",
+	baseName = "Barren Marsh",
+	description = "Where desert sands and humid jungle meet.",
+	tags = {  },
+	act = 10,
+	level = 65,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Picts_Ritual"] = {
+	name = "Menacing Ritual Site (Act 3)",
+	baseName = "Menacing Ritual Site",
+	tags = {  },
+	act = 3,
+	level = 40,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Quadrilla",
+		"Scorpion Monkey",
+		"Skeleton Spriggan",
+	},
+	bossVarieties = {
+		"Rakkar, the Frozen Talon",
+	},
+}
+
+worldAreas["Conquerors_Picts_Ritual_Endgame"] = {
+	name = "Ominous Altar (Map)",
+	baseName = "Ominous Altar",
+	description = "A summoning ritual hidden in the trees.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Quadrilla",
+		"Scorpion Monkey",
+		"Skeleton Spriggan",
+	},
+	bossVarieties = {
+		"Crizar, the Glacial Screech",
+	},
+}
+
+worldAreas["Conquerors_Picts_Village"] = {
+	name = "Foreboding Village (Act 3)",
+	baseName = "Foreboding Village",
+	tags = {  },
+	act = 3,
+	level = 44,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Constricted Spitter",
+		"Entwined Hulk",
+		"Quadrilla",
+		"Scorpion Monkey",
+	},
+	bossVarieties = {
+		"Lythara, the Wayward Spear",
+	},
+}
+
+worldAreas["Conquerors_Picts_Village2"] = {
+	name = "Foreboding Village (Act 3)",
+	baseName = "Foreboding Village",
+	tags = {  },
+	act = 3,
+	level = 44,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Constricted Spitter",
+		"Entwined Hulk",
+		"Quadrilla",
+		"Scorpion Monkey",
+	},
+	bossVarieties = {
+		"Lythara, the Wayward Spear",
+	},
+}
+
+worldAreas["Conquerors_Picts_Village_Endgame"] = {
+	name = "Commune of the Lost (Map)",
+	baseName = "Commune of the Lost",
+	description = "Travellers journey to all manner of woods.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Constricted Spitter",
+		"Entwined Hulk",
+		"Quadrilla",
+		"Scorpion Monkey",
+	},
+	bossVarieties = {
+		"Vasya, the Mistbound",
+	},
+}
+
+worldAreas["Conquerors_GoblinCamp"] = {
+	name = "Kinfolk Bestiary (Act 4)",
+	baseName = "Kinfolk Bestiary",
+	tags = {  },
+	act = 4,
+	level = 47,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Feral Kin",
+		"Shaman Kin",
+		"Skulltop Kin",
+		"Spearbearer Kin",
+		"Tallwalker Kin",
+		"Tuskbearer Kin",
+		"Vilespit Gull",
+		"Wardrum Kin",
+	},
+	bossVarieties = {
+		"Gilgakire, the Sand Stalker",
+	},
+}
+
+worldAreas["Conquerors_GoblinCamp_Endgame"] = {
+	name = "Raucous Menagerie (Map)",
+	baseName = "Raucous Menagerie",
+	description = "Kept beasts from all corners of Wraeclast.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Molten Imp",
+		"Rhex",
+	},
+	bossVarieties = {
+		"Karash, The Dune Dweller",
+	},
+}
+
+worldAreas["Conquerors_LostMen_Ritual"] = {
+	name = "Lost Men Ritual Site (Act 4)",
+	baseName = "Lost Men Ritual Site",
+	tags = {  },
+	act = 4,
+	level = 47,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Gilded Cobra",
+		"Lost Men Brute",
+		"Lost Men Necromancer",
+		"Lost Men Zealot",
+		"Ribrattle",
+		"Skullslinger",
+		"Spinesnatcher",
+		"Walking Goliath",
+	},
+	bossVarieties = {
+		"Tek Bor Gug, the Bonemancer",
+	},
+}
+
+worldAreas["Conquerors_LostMen_Ritual_Endgame"] = {
+	name = "Necromancer's Gathering (Map)",
+	baseName = "Necromancer's Gathering",
+	description = "Sands blackened with ash and bone.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Chaos Zealot",
+		"Skeletal Cobra",
+		"Walking Goliath",
+	},
+	bossVarieties = {
+		"Rek Tak Por, the Vile Tongued",
+	},
+}
+
+worldAreas["Conquerors_Karui_Offence"] = {
+	name = "Raider Village (Act 4)",
+	baseName = "Raider Village",
+	tags = {  },
+	act = 4,
+	level = 47,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Blood-fevered Axeman",
+		"Blood-fevered Brew-breather",
+		"Blood-fevered Hookman",
+		"Blood-fevered Maceman",
+		"Blood-fevered Plaguespreader",
+		"Blood-fevered Spearman",
+		"Blood-fevered Tuskbeast",
+		"Blood-fevered Warrior",
+		"Blood-fevered Wisewoman",
+	},
+}
+
+worldAreas["Conquerors_Karui_Offence_Endgame"] = {
+	name = "Frenzied Village (Map)",
+	baseName = "Frenzied Village",
+	description = "A tribe fallen to madness and Corruption.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Ancestral Channeler",
+		"Ancestral Guardian",
+		"Ancestral Headtaker",
+		"Ancestral Hornbearer",
+		"Ancestral Warrior",
+		"Guardian Lizard",
+	},
+}
+
+worldAreas["Conquerors_Karui_Defence"] = {
+	name = "Embattled Tribe (Act 4)",
+	baseName = "Embattled Tribe",
+	tags = {  },
+	act = 4,
+	level = 47,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Karui_Defence_Endgame"] = {
+	name = "Coastal Warcamp",
+	baseName = "Coastal Warcamp",
+	description = "The tides wage war with the sands.",
+	tags = {  },
+	act = 10,
+	level = 65,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_EstateSiege"] = {
+	name = "Garrisoned Estate (Act 5)",
+	baseName = "Garrisoned Estate",
+	tags = {  },
+	act = 5,
+	level = 58,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_EstateSiege_Endgame"] = {
+	name = "Guarded Manse (Map)",
+	baseName = "Guarded Manse",
+	description = "The sprawling carcass of a rotting estate.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Lighthouse"] = {
+	name = "Twilight Watchtower (Act 5)",
+	baseName = "Twilight Watchtower",
+	tags = {  },
+	act = 5,
+	level = 57,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Pruvius, the Unbroken",
+	},
+}
+
+worldAreas["Conquerors_Lighthouse2"] = {
+	name = "Twilight Watchtower (Act 5)",
+	baseName = "Twilight Watchtower",
+	tags = {  },
+	act = 5,
+	level = 60,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Pruvius, the Unbroken",
+	},
+}
+
+worldAreas["Conquerors_Lighthouse_Endgame"] = {
+	name = "Twilight Watchtower (Map)",
+	baseName = "Twilight Watchtower",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Pruvius, the Unbroken",
+	},
+}
+
+worldAreas["Conquerors_QuarryCamp"] = {
+	name = "Enslavement Quarry (Act 5)",
+	baseName = "Enslavement Quarry",
+	tags = {  },
+	act = 5,
+	level = 55,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Nymph Wasp",
+		"Twilight Order Officer",
+		"Twilight Order Soldier",
+		"Zealous Courser",
+		"Zealous Excavator",
+		"Zealous Guard",
+		"Zealous Pillarcrusher",
+		"Zealous Shockwarden",
+	},
+	bossVarieties = {
+		"Valen, the Dread Carnifex",
+	},
+}
+
+worldAreas["Conquerors_QuarryCamp_Endgame"] = {
+	name = "Treacherous Dig Site (Map)",
+	baseName = "Treacherous Dig Site",
+	description = "Those who stop digging are made into mortar.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Faithful Archer",
+		"Faithful Warrior",
+		"Righteous Axewielder",
+		"Twilight Order Officer",
+		"Twilight Order Soldier",
+	},
+	bossVarieties = {
+		"Bodom, the Scorned Axe",
+	},
+}
+
+worldAreas["Conquerors_Temples"] = {
+	name = "Heretical Temple (Act 5)",
+	baseName = "Heretical Temple",
+	tags = {  },
+	act = 5,
+	level = 60,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Kyros, the Ruptured",
+	},
+}
+
+worldAreas["Conquerors_Temples_Endgame"] = {
+	name = "Gemling Sanctum (Map)",
+	baseName = "Gemling Sanctum",
+	description = "The gemlings remain, their masters long dead.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Paron, the Suffering",
+	},
+}
+
+worldAreas["Conquerors_Docks"] = {
+	name = "Twilight Watchtower (Act 5)",
+	baseName = "Twilight Watchtower",
+	tags = {  },
+	act = 5,
+	level = 60,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faithful Archer",
+		"Twilight Order Officer",
+		"Twilight Order Soldier",
+	},
+	bossVarieties = {
+		"Pruvius, the Unbroken",
+	},
+}
+
+worldAreas["Conquerors_Docks_Endgame"] = {
+	name = "Neglected Lighthouse (Map)",
+	baseName = "Neglected Lighthouse",
+	description = "No ships risk docking at its darkened harbour.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Faithful Archer",
+		"Twilight Order Officer",
+		"Twilight Order Priest",
+		"Twilight Order Soldier",
+	},
+	bossVarieties = {
+		"Avalius, the Faithless",
+	},
+}
+
+worldAreas["Conquerors_Castle_Ezomyte"] = {
+	name = "Rathmire Castle",
+	baseName = "Rathmire Castle",
+	description = "A sturdy castle dug into the mountainside...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Iron Thaumaturgist",
+	},
+	bossVarieties = {
+		"Eldra, Warlord of Rathmire",
+	},
+}
+
+worldAreas["Conquerors_Castle_EzomytePvP"] = {
+	name = "Ezomyte Castle",
+	baseName = "Ezomyte Castle",
+	description = "A sturdy castle dug into the mountainside...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Castle_Maraketh"] = {
+	name = "Lazarin Castle",
+	baseName = "Lazarin Castle",
+	description = "A great fortress stretches across the desert...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Faridun Butcher",
+		"Faridun Heavy Infantry",
+		"Faridun Impaler",
+		"Faridun Javelineer",
+		"Faridun Plaguebringer",
+		"Faridun Spearwoman",
+		"Faridun Swordsman",
+		"Serpent Clan",
+	},
+	bossVarieties = {
+		"Rithva, Warlord of Lazarin",
+	},
+}
+
+worldAreas["Conquerors_Castle_MarakethPvP"] = {
+	name = "Maraketh Castle",
+	baseName = "Maraketh Castle",
+	description = "A great fortress stretches across the desert...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Castle_Karui"] = {
+	name = "Morukoa Castle",
+	baseName = "Morukoa Castle",
+	description = "A coastal garrison carved from timber and tide...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+		"Ancestral Archer",
+		"Ancestral Channeler",
+		"Ancestral Guardian",
+		"Ancestral Headtaker",
+		"Ancestral Hornbearer",
+		"Ancestral Warrior",
+		"Blackbark Demolisher",
+		"Guardian Lizard",
+		"Spearfisher",
+		"Tasalio Trawler",
+	},
+	bossVarieties = {
+		"Laukoto, Warlord of Morukoa",
+	},
+}
+
+worldAreas["Conquerors_Castle_KaruiPvP"] = {
+	name = "Karui Castle",
+	baseName = "Karui Castle",
+	description = "A coastal garrison carved from timber and tide...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Castle_Vampire"] = {
+	name = "Frozen Lake",
+	baseName = "Frozen Lake",
+	description = "Beneath the ice, the flowing scarlet churns in anticipation.",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+}
+
+worldAreas["Conquerors_Castle_Vampire_Arena"] = {
+	name = "The Sanguar Sanctuary",
+	baseName = "The Sanguar Sanctuary",
+	description = "Surrounded by the rising crimson lakes, his revival nears with every passing battle.",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"Sevira, Sovereign of Silas",
+	},
+}
+
+worldAreas["Conquerors_Castle_Unclaimed"] = {
+	name = "The Last Bastion",
+	baseName = "The Last Bastion",
+	description = "An ancient stronghold built by unknown hands...",
+	tags = {  },
+	act = 10,
+	level = 80,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
+	},
+	bossVarieties = {
+		"The Bloated Miller",
+	},
+}
+
+worldAreas["GallowsLoginFilming"] = {
+	name = "Login Scene (Act 1)",
+	baseName = "Login Scene",
+	tags = {  },
+	act = 1,
+	level = 1,
+	isMap = false,
+	isHideout = false,
+	monsterVarieties = {
 	},
 }
 

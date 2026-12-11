@@ -42,24 +42,7 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[3]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="This Attack is Triggered by Brutus' Lead Sprinkler"
-			}
-		},
-		stats={
-			[1]="skill_has_trigger_from_unique_item"
-		}
-	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
-	parent="skill_stat_descriptions",
-	["skill_has_trigger_from_unique_item"]=3
+	parent="skill_stat_descriptions"
 }

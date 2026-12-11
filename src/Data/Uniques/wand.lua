@@ -43,7 +43,7 @@ Grants Skill: Level (1-20) Volatile Dead
 (80-100)% increased Spell Damage
 (30-50)% increased Critical Hit Chance for Spells
 Gain (10-15) Mana per enemy killed
-25% chance to not destroy Corpses when Consuming Corpses
+25% chance to not destroy Corpses when Consuming them
 ]],[[
 Lifesprig
 Attuned Wand
@@ -59,12 +59,12 @@ Twisted Wand
 League: Runes of Aldur
 Implicits: 1
 Grants Skill: Level (1-20) Coiling Bolts
+Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target
+Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target
 (71-113)% increased Spell Damage
 (7-13)% increased Cast Speed
 Magnitudes of Curses you inflict are zero
 Curses you inflict ignore Curse limit
-Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target
-Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target
 ]],[[
 Runeseeker's Call
 Runic Fork
@@ -73,7 +73,7 @@ Sockets: S S S S S
 Implicits: 1
 Grants Skill: Level (1-20) The Stars Answer
 Only Runes can be Socketed in this item
-200% increased effect of Socketed Runes
+100% increased effect of Socketed Runes
 ]],[[
 Sanguine Diviner
 Bone Wand
@@ -81,7 +81,7 @@ Implicits: 1
 Grants Skill: Level (1-20) Bone Blast
 (80-100)% increased Spell Damage
 Gain (10-15) Life per enemy killed
-25% chance to inflict Bleeding on Hit
+25% chance to inflict Bleeding
 25% of Spell Mana Cost Converted to Life Cost
 ]],[[
 The Wicked Quill

@@ -11,6 +11,8 @@ local slot_map = {
 	["Weapon 2"] 		= { icon = NewImageHandle(), path = "Assets/icon_weapon_2.png" },
 	["Weapon 1 Swap"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_swap.png" },
 	["Weapon 2 Swap"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_2_swap.png" },
+	["Weapon 1 Set 3"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_swap.png" },
+	["Weapon 2 Set 3"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_2_swap.png" },
 	["Bow"] 			= { icon = NewImageHandle(), path = "Assets/icon_bow.png" },
 	["Quiver"] 			= { icon = NewImageHandle(), path = "Assets/icon_quiver.png" },
 	["Shield"] 			= { icon = NewImageHandle(), path = "Assets/icon_shield.png" },

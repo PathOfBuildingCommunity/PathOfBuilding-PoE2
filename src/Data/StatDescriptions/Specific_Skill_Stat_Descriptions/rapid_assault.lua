@@ -107,10 +107,18 @@ return {
 			[1]="skill_effect_duration"
 		}
 	},
+	[6]={
+		[1]={
+		},
+		stats={
+			[1]="virtual_rapid_assault_attached_spear_limit"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
 	["rapid_assault_%_chance_to_attach_additional_spear"]=4,
-	["skill_effect_duration"]=5
+	["skill_effect_duration"]=5,
+	["virtual_rapid_assault_attached_spear_limit"]=6
 }

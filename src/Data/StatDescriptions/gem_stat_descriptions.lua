@@ -7,54 +7,6 @@ return {
 			[1]={
 				limit={
 					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills can only have one active Totem"
-			}
-		},
-		stats={
-			[1]="number_of_totems_allowed_is_1"
-		}
-	},
-	[2]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills requires {0} Glory to use"
-			}
-		},
-		stats={
-			[1]="active_skill_requires_X_glory"
-		}
-	},
-	[3]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Storm Skills have +{0} to Limit"
-			}
-		},
-		stats={
-			[1]="support_storm_skill_limit_+"
-		}
-	},
-	[4]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
 						[1]=1,
 						[2]="#"
 					}
@@ -66,7 +18,7 @@ return {
 			[1]="supported_active_skill_gem_level_+_if_one_other_support"
 		}
 	},
-	[5]={
+	[2]={
 		[1]={
 			[1]={
 				limit={
@@ -82,7 +34,7 @@ return {
 			[1]="supported_active_skill_gem_level_+_if_two_other_supports"
 		}
 	},
-	[6]={
+	[3]={
 		[1]={
 			[1]={
 				limit={
@@ -98,7 +50,7 @@ return {
 			[1]="supported_active_skill_gem_level_+"
 		}
 	},
-	[7]={
+	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -114,7 +66,7 @@ return {
 			[1]="supported_active_skill_gem_level_+_if_no_other_supports"
 		}
 	},
-	[8]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -130,7 +82,7 @@ return {
 			[1]="supported_aura_skill_gem_level_+"
 		}
 	},
-	[9]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -146,7 +98,7 @@ return {
 			[1]="supported_chaos_skill_gem_level_+"
 		}
 	},
-	[10]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -162,7 +114,7 @@ return {
 			[1]="supported_cold_skill_gem_level_+"
 		}
 	},
-	[11]={
+	[8]={
 		[1]={
 			[1]={
 				limit={
@@ -178,7 +130,7 @@ return {
 			[1]="supported_curse_skill_gem_level_+"
 		}
 	},
-	[12]={
+	[9]={
 		[1]={
 			[1]={
 				limit={
@@ -194,7 +146,7 @@ return {
 			[1]="supported_elemental_skill_gem_level_+"
 		}
 	},
-	[13]={
+	[10]={
 		[1]={
 			[1]={
 				limit={
@@ -210,7 +162,7 @@ return {
 			[1]="supported_fire_skill_gem_level_+"
 		}
 	},
-	[14]={
+	[11]={
 		[1]={
 			[1]={
 				limit={
@@ -226,7 +178,7 @@ return {
 			[1]="supported_lightning_skill_gem_level_+"
 		}
 	},
-	[15]={
+	[12]={
 		[1]={
 			[1]={
 				limit={
@@ -242,7 +194,7 @@ return {
 			[1]="supported_minion_skill_gem_level_+"
 		}
 	},
-	[16]={
+	[13]={
 		[1]={
 			[1]={
 				limit={
@@ -258,7 +210,7 @@ return {
 			[1]="supported_physical_skill_gem_level_+"
 		}
 	},
-	[17]={
+	[14]={
 		[1]={
 			[1]={
 				limit={
@@ -272,6 +224,54 @@ return {
 		},
 		stats={
 			[1]="supported_strike_skill_gem_level_+"
+		}
+	},
+	[15]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills require {0} Glory to use"
+			}
+		},
+		stats={
+			[1]="active_skill_requires_X_glory"
+		}
+	},
+	[16]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported skills generate {0}% of Monster Power as Glory when you Hit with an Attack"
+			}
+		},
+		stats={
+			[1]="active_skill_generates_mp_%_glory_per_attack_hit"
+		}
+	},
+	[17]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills can only have one active Totem"
+			}
+		},
+		stats={
+			[1]="number_of_totems_allowed_is_1"
 		}
 	},
 	[18]={
@@ -310,21 +310,239 @@ return {
 					[1]={
 						[1]="#",
 						[2]="#"
-					},
-					[2]={
-						[1]=0,
-						[2]=0
 					}
 				},
-				text="Socketed Curse Skills apply in an Aura around you"
+				text="Supported Storm Skills have +{0} to Limit"
 			}
 		},
 		stats={
-			[1]="curse_apply_as_aura",
-			[2]="curse_supported_by_blasphemy"
+			[1]="support_storm_skill_limit_+"
 		}
 	},
 	[20]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills gain a Seal every {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills gain a Seal every {0} seconds"
+			}
+		},
+		stats={
+			[1]="base_skill_seal_gain_interval_ms"
+		}
+	},
+	[21]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills gain a Seal every time you Block"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills gain a Seal every {0} times you Block"
+			}
+		},
+		stats={
+			[1]="skill_gain_seal_every_x_hits_blocked"
+		}
+	},
+	[22]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Spells gain a Seal every {0}% of cast time"
+			}
+		},
+		stats={
+			[1]="support_%_of_total_cast_time_as_base_skill_seal_gain_interval"
+		}
+	},
+	[23]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% increased Seal gain frequency"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% reduced Seal gain frequency"
+			}
+		},
+		stats={
+			[1]="seal_gain_frequency_+%"
+		}
+	},
+	[24]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills have a maximum of {0} Seal"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have a maximum of {0} Seals"
+			}
+		},
+		stats={
+			[1]="base_maximum_seals_for_skill"
+		}
+	},
+	[25]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills fire {0} additional Projectile per Seal broken"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills fire {0} additional Projectiles per Seal broken"
+			}
+		},
+		stats={
+			[1]="skill_additional_projectiles_per_seal_broken"
+		}
+	},
+	[26]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills get {0}% increased area of effect per Seal broken"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills get {0}% reduced area of effect per Seal broken"
+			}
+		},
+		stats={
+			[1]="skill_area_of_effect_+%_per_broken_seal"
+		}
+	},
+	[27]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Spells Echo {0} time per Seal broken"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Supported Spells Echo {0} times per Seal broken"
+			}
+		},
+		stats={
+			[1]="skill_echoes_per_seal_broken"
+		}
+	},
+	[28]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Repeat {0} time per Seal broken"
+			}
+		},
+		stats={
+			[1]="skill_rapid_fire_repeats_per_broken_seal"
+		}
+	},
+	[29]={
 		[1]={
 			[1]={
 				limit={
@@ -353,7 +571,7 @@ return {
 			[1]="support_ancestor_slam_totem_damage_+%_final"
 		}
 	},
-	[21]={
+	[30]={
 		[1]={
 			[1]={
 				limit={
@@ -382,7 +600,7 @@ return {
 			[1]="support_echo_damage_+%_final"
 		}
 	},
-	[22]={
+	[31]={
 		[1]={
 			[1]={
 				limit={
@@ -411,7 +629,7 @@ return {
 			[1]="support_elemental_proliferation_damage_+%_final"
 		}
 	},
-	[23]={
+	[32]={
 		[1]={
 			[1]={
 				limit={
@@ -440,7 +658,7 @@ return {
 			[1]="support_damage_while_on_full_life_+%_final"
 		}
 	},
-	[24]={
+	[33]={
 		[1]={
 			[1]={
 				limit={
@@ -469,7 +687,7 @@ return {
 			[1]="support_attack_skills_elemental_damage_+%_final"
 		}
 	},
-	[25]={
+	[34]={
 		[1]={
 			[1]={
 				limit={
@@ -498,7 +716,7 @@ return {
 			[1]="support_weapon_elemental_damage_+%_final"
 		}
 	},
-	[26]={
+	[35]={
 		[1]={
 			[1]={
 				limit={
@@ -527,7 +745,7 @@ return {
 			[1]="support_area_concentrate_area_damage_+%_final"
 		}
 	},
-	[27]={
+	[36]={
 		[1]={
 			[1]={
 				limit={
@@ -556,7 +774,7 @@ return {
 			[1]="support_barrage_damage_+%_final"
 		}
 	},
-	[28]={
+	[37]={
 		[1]={
 			[1]={
 				limit={
@@ -585,7 +803,7 @@ return {
 			[1]="support_multiple_damage_+%_final"
 		}
 	},
-	[29]={
+	[38]={
 		[1]={
 			[1]={
 				limit={
@@ -614,7 +832,7 @@ return {
 			[1]="support_rain_projectile_damage_+%_final"
 		}
 	},
-	[30]={
+	[39]={
 		[1]={
 			[1]={
 				limit={
@@ -643,36 +861,48 @@ return {
 			[1]="support_lesser_multiple_projectile_damage_+%_final"
 		}
 	},
-	[31]={
+	[40]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills Trigger Haemocrystals when they Hit a Bleeding target"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills deal {0}% less Damage"
+				text="Supported Skills Trigger Haemocrystals when they Hit a Bleeding target"
 			}
 		},
 		stats={
-			[1]="support_gem_mine_damage_+%_final"
+			[1]="trigger_haemocrystals_on_hit_vs_bleeding_enemy"
 		}
 	},
-	[32]={
+	[41]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Haemocrystals fires {0:+d} Projectiles if Bleeding on target is Aggravated"
+			}
+		},
+		stats={
+			[1]="haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed"
+		}
+	},
+	[42]={
 		[1]={
 			[1]={
 				limit={
@@ -688,7 +918,7 @@ return {
 			[1]="support_static_charge_charge_gain_per_metre"
 		}
 	},
-	[33]={
+	[43]={
 		[1]={
 			[1]={
 				limit={
@@ -717,7 +947,7 @@ return {
 			[1]="support_totem_damage_+%_final"
 		}
 	},
-	[34]={
+	[44]={
 		[1]={
 			[1]={
 				limit={
@@ -746,7 +976,7 @@ return {
 			[1]="triggered_spell_spell_damage_+%"
 		}
 	},
-	[35]={
+	[45]={
 		[1]={
 			[1]={
 				limit={
@@ -775,7 +1005,7 @@ return {
 			[1]="support_cast_on_crit_spell_damage_+%_final"
 		}
 	},
-	[36]={
+	[46]={
 		[1]={
 			[1]={
 				limit={
@@ -804,7 +1034,7 @@ return {
 			[1]="support_cast_on_melee_kill_spell_damage_+%_final"
 		}
 	},
-	[37]={
+	[47]={
 		[1]={
 			[1]={
 				limit={
@@ -833,7 +1063,7 @@ return {
 			[1]="support_cast_while_channelling_triggered_skill_damage_+%_final"
 		}
 	},
-	[38]={
+	[48]={
 		[1]={
 			[1]={
 				limit={
@@ -862,7 +1092,7 @@ return {
 			[1]="support_trigger_link_damage_+%_final"
 		}
 	},
-	[39]={
+	[49]={
 		[1]={
 			[1]={
 				limit={
@@ -891,7 +1121,7 @@ return {
 			[1]="base_cost_+%"
 		}
 	},
-	[40]={
+	[50]={
 		[1]={
 			[1]={
 				limit={
@@ -920,7 +1150,7 @@ return {
 			[1]="base_life_cost_+%"
 		}
 	},
-	[41]={
+	[51]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -959,7 +1189,7 @@ return {
 			[1]="base_mana_cost_-%"
 		}
 	},
-	[42]={
+	[52]={
 		[1]={
 			[1]={
 				limit={
@@ -984,7 +1214,7 @@ return {
 			[1]="melee_attack_number_of_spirit_strikes"
 		}
 	},
-	[43]={
+	[53]={
 		[1]={
 			[1]={
 				limit={
@@ -1000,7 +1230,7 @@ return {
 			[1]="no_spirit_strikes"
 		}
 	},
-	[44]={
+	[54]={
 		[1]={
 			[1]={
 				limit={
@@ -1016,7 +1246,7 @@ return {
 			[1]="extra_target_targeting_distance_+%"
 		}
 	},
-	[45]={
+	[55]={
 		[1]={
 			[1]={
 				limit={
@@ -1045,7 +1275,7 @@ return {
 			[1]="base_skill_area_of_effect_+%"
 		}
 	},
-	[46]={
+	[56]={
 		[1]={
 			[1]={
 				limit={
@@ -1074,7 +1304,7 @@ return {
 			[1]="support_concentrated_effect_skill_area_of_effect_+%_final"
 		}
 	},
-	[47]={
+	[57]={
 		[1]={
 			[1]={
 				limit={
@@ -1103,7 +1333,7 @@ return {
 			[1]="area_of_effect_+%_while_dead"
 		}
 	},
-	[48]={
+	[58]={
 		[1]={
 			[1]={
 				limit={
@@ -1132,7 +1362,7 @@ return {
 			[1]="base_aura_area_of_effect_+%"
 		}
 	},
-	[49]={
+	[59]={
 		[1]={
 			[1]={
 				limit={
@@ -1161,7 +1391,7 @@ return {
 			[1]="aura_effect_+%"
 		}
 	},
-	[50]={
+	[60]={
 		[1]={
 			[1]={
 				limit={
@@ -1190,7 +1420,7 @@ return {
 			[1]="support_multiple_projectiles_critical_strike_chance_+%_final"
 		}
 	},
-	[51]={
+	[61]={
 		[1]={
 			[1]={
 				limit={
@@ -1206,7 +1436,7 @@ return {
 			[1]="base_skill_cost_life_instead_of_mana"
 		}
 	},
-	[52]={
+	[62]={
 		[1]={
 			[1]={
 				limit={
@@ -1222,7 +1452,7 @@ return {
 			[1]="base_skill_reserve_life_instead_of_mana"
 		}
 	},
-	[53]={
+	[63]={
 		[1]={
 			[1]={
 				limit={
@@ -1238,7 +1468,7 @@ return {
 			[1]="base_use_life_in_place_of_mana"
 		}
 	},
-	[54]={
+	[64]={
 		[1]={
 			[1]={
 				limit={
@@ -1254,7 +1484,23 @@ return {
 			[1]="projectiles_rain"
 		}
 	},
-	[55]={
+	[65]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain {0} Life Flask, Mana Flask and Charm Charges when you kill an enemy with Supported Skills"
+			}
+		},
+		stats={
+			[1]="gain_X_flask_and_charm_charges_on_kill"
+		}
+	},
+	[66]={
 		[1]={
 			[1]={
 				[1]={
@@ -1267,7 +1513,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignites inflicted by Supported Skills Spread to other\nenemies that stay within {0} metre for 1 second"
+				text="Ignites inflicted by Supported Skills Spread to other\nenemies that stay within {0} metre for 0.5 seconds"
 			},
 			[2]={
 				[1]={
@@ -1280,14 +1526,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites inflicted by Supported Skills Spread to other\nenemies that stay within {0} metres for 1 second"
+				text="Ignites inflicted by Supported Skills Spread to other\nenemies that stay within {0} metres for 0.5 seconds"
 			}
 		},
 		stats={
 			[1]="support_ignite_proliferation_radius"
 		}
 	},
-	[56]={
+	[67]={
 		[1]={
 			[1]={
 				limit={
@@ -1303,7 +1549,7 @@ return {
 			[1]="support_static_charge_maximum_charge"
 		}
 	},
-	[57]={
+	[68]={
 		[1]={
 			[1]={
 				limit={
@@ -1319,7 +1565,7 @@ return {
 			[1]="kill_enemy_on_hit_if_under_10%_life"
 		}
 	},
-	[58]={
+	[69]={
 		[1]={
 			[1]={
 				limit={
@@ -1335,114 +1581,7 @@ return {
 			[1]="keystone_point_blank"
 		}
 	},
-	[59]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Throws a Remote Mine which uses the Supported Skill when detonated"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					},
-					[2]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Throws {1} Remote Mines which use the Supported Skill when detonated"
-			}
-		},
-		stats={
-			[1]="is_remote_mine",
-			[2]="number_of_mines_to_place"
-		}
-	},
-	[60]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills throw up to 1 additional Trap"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills throw up to {0} additional Traps"
-			}
-		},
-		stats={
-			[1]="number_of_additional_traps_to_throw"
-		}
-	},
-	[61]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to throw up to 1 additional Trap or Mine"
-			}
-		},
-		stats={
-			[1]="support_additional_trap_mine_%_chance_for_1_additional_trap_mine"
-		}
-	},
-	[62]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to throw up to 2 additional Traps or Mines"
-			}
-		},
-		stats={
-			[1]="support_additional_trap_mine_%_chance_for_2_additional_trap_mine"
-		}
-	},
-	[63]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to throw up to 3 additional Traps or Mines"
-			}
-		},
-		stats={
-			[1]="support_additional_trap_mine_%_chance_for_3_additional_trap_mine"
-		}
-	},
-	[64]={
+	[70]={
 		[1]={
 			[1]={
 				limit={
@@ -1458,21 +1597,18 @@ return {
 			[1]="throw_traps_in_circle_radius"
 		}
 	},
-	[65]={
+	[71]={
 		[1]={
 			[1]={
 				[1]={
 					k="milliseconds_to_seconds",
 					v=1
 				},
+				["gem_quality"]=true,
 				limit={
 					[1]={
 						[1]=1000,
 						[2]=1000
-					},
-					[2]={
-						[1]=0,
-						[2]=0
 					}
 				},
 				text="{0:+d} second to Totem duration"
@@ -1482,14 +1618,11 @@ return {
 					k="milliseconds_to_seconds",
 					v=1
 				},
+				["gem_quality"]=true,
 				limit={
 					[1]={
 						[1]="#",
 						[2]="#"
-					},
-					[2]={
-						[1]=0,
-						[2]=0
 					}
 				},
 				text="{0:+d} seconds to Totem duration"
@@ -1503,10 +1636,6 @@ return {
 					[1]={
 						[1]=1000,
 						[2]=1000
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
 					}
 				},
 				text="Totem duration is {0} second"
@@ -1520,21 +1649,16 @@ return {
 					[1]={
 						[1]="#",
 						[2]="#"
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
 					}
 				},
 				text="Totem duration is {0} seconds"
 			}
 		},
 		stats={
-			[1]="base_totem_duration",
-			[2]="quality_display_base_totem_duration_is_gem"
+			[1]="base_totem_duration"
 		}
 	},
-	[66]={
+	[72]={
 		[1]={
 			[1]={
 				limit={
@@ -1559,7 +1683,7 @@ return {
 			[1]="projectile_base_number_of_targets_to_pierce"
 		}
 	},
-	[67]={
+	[73]={
 		[1]={
 			[1]={
 				[1]={
@@ -1576,10 +1700,26 @@ return {
 			}
 		},
 		stats={
-			[1]="base_trap_duration"
+			[1]="base_trap_duration_override"
 		}
 	},
-	[68]={
+	[74]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain {0} Life Flask, Mana Flask and Charm Charges 4 seconds after you kill an enemy with Supported Skills"
+			}
+		},
+		stats={
+			[1]="gain_X_flask_and_charm_charges_after_4_seconds_after_on_kill"
+		}
+	},
+	[75]={
 		[1]={
 			[1]={
 				[1]={
@@ -1592,34 +1732,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mine lasts {0} seconds"
+				text="Trap lasts {0:+d} seconds"
 			}
 		},
 		stats={
-			[1]="base_mine_duration"
+			[1]="base_trap_duration_+"
 		}
 	},
-	[69]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Mine lasts {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_remote_mine_2_base_mine_duration"
-		}
-	},
-	[70]={
+	[76]={
 		[1]={
 			[1]={
 				limit={
@@ -1628,14 +1748,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d} to maximum number of Summoned Ballista Totems"
+				text="Supported Skills have {0:+d} to Ballista Totem Limit"
 			}
 		},
 		stats={
-			[1]="attack_skills_additional_ballista_totems_allowed"
+			[1]="additional_ballista_totems_allowed"
 		}
 	},
-	[71]={
+	[77]={
 		[1]={
 			[1]={
 				limit={
@@ -1651,7 +1771,7 @@ return {
 			[1]="base_number_of_totems_allowed"
 		}
 	},
-	[72]={
+	[78]={
 		[1]={
 			[1]={
 				limit={
@@ -1667,57 +1787,7 @@ return {
 			[1]="summon_2_totems"
 		}
 	},
-	[73]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Can have up to {0} Trap placed at a time"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Can have up to {0} Traps placed at a time"
-			}
-		},
-		stats={
-			[1]="base_number_of_traps_allowed"
-		}
-	},
-	[74]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Can have up to {0} Remote Mine placed at a time"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Can have up to {0} Remote Mines placed at a time"
-			}
-		},
-		stats={
-			[1]="base_number_of_remote_mines_allowed"
-		}
-	},
-	[75]={
+	[79]={
 		[1]={
 			[1]={
 				limit={
@@ -1746,36 +1816,7 @@ return {
 			[1]="trap_duration_+%"
 		}
 	},
-	[76]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased duration"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced duration"
-			}
-		},
-		stats={
-			[1]="mine_duration_+%"
-		}
-	},
-	[77]={
+	[80]={
 		[1]={
 			[1]={
 				limit={
@@ -1800,7 +1841,7 @@ return {
 			[1]="global_chance_to_blind_on_hit_%"
 		}
 	},
-	[78]={
+	[81]={
 		[1]={
 			[1]={
 				limit={
@@ -1829,7 +1870,7 @@ return {
 			[1]="blind_duration_+%"
 		}
 	},
-	[79]={
+	[82]={
 		[1]={
 			[1]={
 				limit={
@@ -1858,7 +1899,7 @@ return {
 			[1]="critical_strike_chance_+%"
 		}
 	},
-	[80]={
+	[83]={
 		[1]={
 			[1]={
 				limit={
@@ -1887,7 +1928,7 @@ return {
 			[1]="support_controlled_destruction_critical_strike_chance_+%_final"
 		}
 	},
-	[81]={
+	[84]={
 		[1]={
 			[1]={
 				limit={
@@ -1916,7 +1957,7 @@ return {
 			[1]="base_critical_strike_multiplier_+"
 		}
 	},
-	[82]={
+	[85]={
 		[1]={
 			[1]={
 				limit={
@@ -1932,7 +1973,7 @@ return {
 			[1]="base_reduce_enemy_fire_resistance_%"
 		}
 	},
-	[83]={
+	[86]={
 		[1]={
 			[1]={
 				limit={
@@ -1948,7 +1989,7 @@ return {
 			[1]="base_reduce_enemy_cold_resistance_%"
 		}
 	},
-	[84]={
+	[87]={
 		[1]={
 			[1]={
 				limit={
@@ -1964,7 +2005,23 @@ return {
 			[1]="reduce_enemy_elemental_resistance_%"
 		}
 	},
-	[85]={
+	[88]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Penetrate {0}% of Enemy Elemental Resistances"
+			}
+		},
+		stats={
+			[1]="base_penetrate_elemental_resistances_%"
+		}
+	},
+	[89]={
 		[1]={
 			[1]={
 				limit={
@@ -1980,7 +2037,7 @@ return {
 			[1]="base_reduce_enemy_lightning_resistance_%"
 		}
 	},
-	[86]={
+	[90]={
 		[1]={
 			[1]={
 				limit={
@@ -1996,7 +2053,7 @@ return {
 			[1]="number_of_chains"
 		}
 	},
-	[87]={
+	[91]={
 		[1]={
 			[1]={
 				limit={
@@ -2012,7 +2069,7 @@ return {
 			[1]="support_dominus_grasp_chain_count_+%_final"
 		}
 	},
-	[88]={
+	[92]={
 		[1]={
 			[1]={
 				limit={
@@ -2028,7 +2085,7 @@ return {
 			[1]="projectile_number_to_split"
 		}
 	},
-	[89]={
+	[93]={
 		[1]={
 			[1]={
 				limit={
@@ -2044,7 +2101,7 @@ return {
 			[1]="projectiles_fork"
 		}
 	},
-	[90]={
+	[94]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -2089,7 +2146,7 @@ return {
 			[1]="number_of_additional_forks_base"
 		}
 	},
-	[91]={
+	[95]={
 		[1]={
 			[1]={
 				limit={
@@ -2136,7 +2193,36 @@ return {
 			[2]="projectile_return_%_chance"
 		}
 	},
-	[92]={
+	[96]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Hit damage after Chaining"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Hit damage after Chaining"
+			}
+		},
+		stats={
+			[1]="support_chain_hit_damage_+%_final_after_chaining"
+		}
+	},
+	[97]={
 		[1]={
 			[1]={
 				limit={
@@ -2165,7 +2251,7 @@ return {
 			[1]="support_chain_hit_damage_+%_final"
 		}
 	},
-	[93]={
+	[98]={
 		[1]={
 			[1]={
 				limit={
@@ -2194,7 +2280,7 @@ return {
 			[1]="support_spirit_strike_damage_+%_final"
 		}
 	},
-	[94]={
+	[99]={
 		[1]={
 			[1]={
 				limit={
@@ -2223,7 +2309,7 @@ return {
 			[1]="support_split_projectile_damage_+%_final"
 		}
 	},
-	[95]={
+	[100]={
 		[1]={
 			[1]={
 				limit={
@@ -2252,7 +2338,7 @@ return {
 			[1]="support_fork_projectile_damage_+%_final"
 		}
 	},
-	[96]={
+	[101]={
 		[1]={
 			[1]={
 				limit={
@@ -2287,10 +2373,10 @@ return {
 		},
 		stats={
 			[1]="support_debilitate_hit_damage_+%_final_per_poison_stack",
-			[2]="support_debilitate_hit_damage_max_poison_stacks"
+			[2]="support_debilitate_hit_damage_+%_final_max"
 		}
 	},
-	[97]={
+	[102]={
 		[1]={
 			[1]={
 				limit={
@@ -2319,7 +2405,7 @@ return {
 			[1]="support_debilitate_poison_effect_+%_final"
 		}
 	},
-	[98]={
+	[103]={
 		[1]={
 			[1]={
 				limit={
@@ -2348,7 +2434,7 @@ return {
 			[1]="support_fork_forked_projectile_damage_+%_final"
 		}
 	},
-	[99]={
+	[104]={
 		[1]={
 			[1]={
 				limit={
@@ -2377,7 +2463,7 @@ return {
 			[1]="support_poison_poison_effect_+%_final"
 		}
 	},
-	[100]={
+	[105]={
 		[1]={
 			[1]={
 				limit={
@@ -2406,7 +2492,7 @@ return {
 			[1]="support_return_projectile_damage_+%_final"
 		}
 	},
-	[101]={
+	[106]={
 		[1]={
 			[1]={
 				limit={
@@ -2435,7 +2521,7 @@ return {
 			[1]="support_void_manipulation_chaos_damage_+%_final"
 		}
 	},
-	[102]={
+	[107]={
 		[1]={
 			[1]={
 				limit={
@@ -2464,7 +2550,7 @@ return {
 			[1]="support_controlled_destruction_spell_damage_+%_final"
 		}
 	},
-	[103]={
+	[108]={
 		[1]={
 			[1]={
 				limit={
@@ -2493,7 +2579,7 @@ return {
 			[1]="support_efficacy_spell_damage_+%_final"
 		}
 	},
-	[104]={
+	[109]={
 		[1]={
 			[1]={
 				limit={
@@ -2522,7 +2608,36 @@ return {
 			[1]="support_rapid_decay_damage_over_time_+%_final"
 		}
 	},
-	[105]={
+	[110]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="{0}% more Magnitude of Damaging Ailments inflicted with Supported Skills"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="{0}% less Magnitude of Damaging Ailments inflicted with Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_swift_affliction_damaging_ailment_effect_+%_final"
+		}
+	},
+	[111]={
 		[1]={
 			[1]={
 				limit={
@@ -2551,7 +2666,7 @@ return {
 			[1]="support_efficacy_damage_over_time_+%_final"
 		}
 	},
-	[106]={
+	[112]={
 		[1]={
 			[1]={
 				limit={
@@ -2580,7 +2695,7 @@ return {
 			[1]="support_additional_totem_damage_+%_final"
 		}
 	},
-	[107]={
+	[113]={
 		[1]={
 			[1]={
 				limit={
@@ -2609,7 +2724,7 @@ return {
 			[1]="support_better_ailments_damaging_ailment_effect_+%_final"
 		}
 	},
-	[108]={
+	[114]={
 		[1]={
 			[1]={
 				limit={
@@ -2638,7 +2753,7 @@ return {
 			[1]="support_better_ailments_hit_damage_+%_final"
 		}
 	},
-	[109]={
+	[115]={
 		[1]={
 			[1]={
 				limit={
@@ -2667,7 +2782,7 @@ return {
 			[1]="support_brutality_physical_damage_+%_final"
 		}
 	},
-	[110]={
+	[116]={
 		[1]={
 			[1]={
 				limit={
@@ -2696,7 +2811,7 @@ return {
 			[1]="support_chance_to_ignite_fire_damage_+%_final"
 		}
 	},
-	[111]={
+	[117]={
 		[1]={
 			[1]={
 				limit={
@@ -2725,7 +2840,7 @@ return {
 			[1]="support_cruelty_hit_damage_+%_final"
 		}
 	},
-	[112]={
+	[118]={
 		[1]={
 			[1]={
 				limit={
@@ -2754,7 +2869,7 @@ return {
 			[1]="support_gem_elemental_damage_+%_final"
 		}
 	},
-	[113]={
+	[119]={
 		[1]={
 			[1]={
 				limit={
@@ -2783,7 +2898,7 @@ return {
 			[1]="support_ignite_prolif_ignite_effect_+%_final"
 		}
 	},
-	[114]={
+	[120]={
 		[1]={
 			[1]={
 				limit={
@@ -2812,7 +2927,36 @@ return {
 			[1]="support_maim_chance_physical_damage_+%_final"
 		}
 	},
-	[115]={
+	[121]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Damage"
+			}
+		},
+		stats={
+			[1]="support_meginord_damage_+%_final"
+		}
+	},
+	[122]={
 		[1]={
 			[1]={
 				limit={
@@ -2828,36 +2972,7 @@ return {
 			[1]="support_slashing_damage_+%_final_from_distance"
 		}
 	},
-	[116]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills deal {0}% more Trap and Mine Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills deal {0}% less Trap and Mine Damage"
-			}
-		},
-		stats={
-			[1]="support_trap_and_mine_damage_+%_final"
-		}
-	},
-	[117]={
+	[123]={
 		[1]={
 			[1]={
 				limit={
@@ -2886,7 +3001,7 @@ return {
 			[1]="base_life_gain_per_target"
 		}
 	},
-	[118]={
+	[124]={
 		[1]={
 			[1]={
 				limit={
@@ -2915,7 +3030,7 @@ return {
 			[1]="mana_gain_per_target"
 		}
 	},
-	[119]={
+	[125]={
 		[1]={
 			[1]={
 				limit={
@@ -2944,7 +3059,7 @@ return {
 			[1]="support_melee_splash_damage_+%_final"
 		}
 	},
-	[120]={
+	[126]={
 		[1]={
 			[1]={
 				limit={
@@ -2960,7 +3075,7 @@ return {
 			[1]="melee_splash"
 		}
 	},
-	[121]={
+	[127]={
 		[1]={
 			[1]={
 				limit={
@@ -3015,7 +3130,7 @@ return {
 			[2]="quality_display_melee_splash_is_gem"
 		}
 	},
-	[122]={
+	[128]={
 		[1]={
 			[1]={
 				limit={
@@ -3040,7 +3155,7 @@ return {
 			[1]="support_spell_echo_number_of_echo_cascades"
 		}
 	},
-	[123]={
+	[129]={
 		[1]={
 			[1]={
 				limit={
@@ -3069,7 +3184,7 @@ return {
 			[1]="support_multicast_cast_speed_+%_final"
 		}
 	},
-	[124]={
+	[130]={
 		[1]={
 			[1]={
 				limit={
@@ -3098,7 +3213,7 @@ return {
 			[1]="support_multiple_attacks_melee_attack_speed_+%_final"
 		}
 	},
-	[125]={
+	[131]={
 		[1]={
 			[1]={
 				limit={
@@ -3127,7 +3242,7 @@ return {
 			[1]="support_multiple_attack_damage_+%_final"
 		}
 	},
-	[126]={
+	[132]={
 		[1]={
 			[1]={
 				limit={
@@ -3156,7 +3271,7 @@ return {
 			[1]="support_trap_damage_+%_final"
 		}
 	},
-	[127]={
+	[133]={
 		[1]={
 			[1]={
 				limit={
@@ -3185,7 +3300,7 @@ return {
 			[1]="support_multithrow_damage_+%_final"
 		}
 	},
-	[128]={
+	[134]={
 		[1]={
 			[1]={
 				limit={
@@ -3214,7 +3329,7 @@ return {
 			[1]="cast_on_death_damage_+%_final_while_dead"
 		}
 	},
-	[129]={
+	[135]={
 		[1]={
 			[1]={
 				limit={
@@ -3243,7 +3358,7 @@ return {
 			[1]="cast_on_damage_taken_damage_+%_final"
 		}
 	},
-	[130]={
+	[136]={
 		[1]={
 			[1]={
 				limit={
@@ -3259,7 +3374,7 @@ return {
 			[1]="summon_fire_resistance_+"
 		}
 	},
-	[131]={
+	[137]={
 		[1]={
 			[1]={
 				limit={
@@ -3275,7 +3390,7 @@ return {
 			[1]="summon_cold_resistance_+"
 		}
 	},
-	[132]={
+	[138]={
 		[1]={
 			[1]={
 				limit={
@@ -3291,7 +3406,7 @@ return {
 			[1]="summon_lightning_resistance_+"
 		}
 	},
-	[133]={
+	[139]={
 		[1]={
 			[1]={
 				limit={
@@ -3316,7 +3431,7 @@ return {
 			[1]="apply_linked_curses_on_hit_%"
 		}
 	},
-	[134]={
+	[140]={
 		[1]={
 			[1]={
 				limit={
@@ -3332,7 +3447,7 @@ return {
 			[1]="cannot_cast_curses"
 		}
 	},
-	[135]={
+	[141]={
 		[1]={
 			[1]={
 				limit={
@@ -3357,7 +3472,7 @@ return {
 			[1]="cast_linked_spells_on_attack_crit_%"
 		}
 	},
-	[136]={
+	[142]={
 		[1]={
 			[1]={
 				limit={
@@ -3382,7 +3497,7 @@ return {
 			[1]="cast_linked_spells_on_melee_kill_%"
 		}
 	},
-	[137]={
+	[143]={
 		[1]={
 			[1]={
 				limit={
@@ -3391,14 +3506,63 @@ return {
 						[2]=99
 					}
 				},
-				text="Trigger Doom Blast when Curses from Supported Skills expire"
+				text="Trigger Doom Blast when Curses from Supported Skills are removed"
 			}
 		},
 		stats={
-			[1]="trigger_vicious_hex_explosion_when_curse_ends"
+			[1]="trigger_doom_blast_when_curse_is_removed"
 		}
 	},
-	[138]={
+	[144]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Trigger Doom Blast when targets Cursed by Supported Skills are killed"
+			}
+		},
+		stats={
+			[1]="trigger_doom_blast_when_target_is_killed"
+		}
+	},
+	[145]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Doom Blast Trigger has up to 1 second delay"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Doom Blast Trigger has up to {0} seconds delay"
+			}
+		},
+		stats={
+			[1]="vicious_hex_explosion_delay_ms_maximum"
+		}
+	},
+	[146]={
 		[1]={
 			[1]={
 				limit={
@@ -3414,7 +3578,7 @@ return {
 			[1]="support_tricksters_shard_trigger_fractured_self_on_cast"
 		}
 	},
-	[139]={
+	[147]={
 		[1]={
 			[1]={
 				limit={
@@ -3435,7 +3599,7 @@ return {
 			[2]="spell_only_castable_on_death"
 		}
 	},
-	[140]={
+	[148]={
 		[1]={
 			[1]={
 				limit={
@@ -3451,7 +3615,7 @@ return {
 			[1]="cast_on_death_%"
 		}
 	},
-	[141]={
+	[149]={
 		[1]={
 			[1]={
 				limit={
@@ -3467,7 +3631,7 @@ return {
 			[1]="cast_on_stunned_%"
 		}
 	},
-	[142]={
+	[150]={
 		[1]={
 			[1]={
 				limit={
@@ -3492,7 +3656,7 @@ return {
 			[1]="spellslinger_trigger_on_wand_attack_%"
 		}
 	},
-	[143]={
+	[151]={
 		[1]={
 			[1]={
 				limit={
@@ -3535,7 +3699,7 @@ return {
 			[3]="cast_on_damage_taken_threshold"
 		}
 	},
-	[144]={
+	[152]={
 		[1]={
 			[1]={
 				[1]={
@@ -3555,107 +3719,7 @@ return {
 			[1]="cast_while_channelling_time_ms"
 		}
 	},
-	[145]={
-		[1]={
-			[1]={
-				[1]={
-					k="per_minute_to_per_second",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Deals {0} Chaos damage per second"
-			}
-		},
-		stats={
-			[1]="base_chaos_damage_to_deal_per_minute"
-		}
-	},
-	[146]={
-		[1]={
-			[1]={
-				[1]={
-					k="per_minute_to_per_second",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Deals {0} Fire damage per second"
-			}
-		},
-		stats={
-			[1]="base_fire_damage_to_deal_per_minute"
-		}
-	},
-	[147]={
-		[1]={
-			[1]={
-				[1]={
-					k="per_minute_to_per_second",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Deals {0} Physical damage per second"
-			}
-		},
-		stats={
-			[1]="base_physical_damage_to_deal_per_minute"
-		}
-	},
-	[148]={
-		[1]={
-			[1]={
-				[1]={
-					k="per_minute_to_per_second",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Secondary Debuff Deals {0} Base Fire Damage per second"
-			}
-		},
-		stats={
-			[1]="secondary_base_fire_damage_to_deal_per_minute"
-		}
-	},
-	[149]={
-		[1]={
-			[1]={
-				[1]={
-					k="per_minute_to_per_second",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Deals {0} Cold damage per second"
-			}
-		},
-		stats={
-			[1]="base_cold_damage_to_deal_per_minute"
-		}
-	},
-	[150]={
+	[153]={
 		[1]={
 			[1]={
 				limit={
@@ -3684,7 +3748,7 @@ return {
 			[1]="curse_effect_+%"
 		}
 	},
-	[151]={
+	[154]={
 		[1]={
 			[1]={
 				limit={
@@ -3713,7 +3777,7 @@ return {
 			[1]="support_bane_curse_effect_+%_final"
 		}
 	},
-	[152]={
+	[155]={
 		[1]={
 			[1]={
 				limit={
@@ -3742,7 +3806,7 @@ return {
 			[1]="support_blasphemy_curse_effect_+%_final"
 		}
 	},
-	[153]={
+	[156]={
 		[1]={
 			[1]={
 				limit={
@@ -3771,7 +3835,7 @@ return {
 			[1]="support_hextouch_curse_effect_+%_final"
 		}
 	},
-	[154]={
+	[157]={
 		[1]={
 			[1]={
 				limit={
@@ -3800,7 +3864,7 @@ return {
 			[1]="support_spell_totem_cast_speed_+%_final"
 		}
 	},
-	[155]={
+	[158]={
 		[1]={
 			[1]={
 				limit={
@@ -3829,7 +3893,7 @@ return {
 			[1]="support_attack_totem_attack_speed_+%_final"
 		}
 	},
-	[156]={
+	[159]={
 		[1]={
 			[1]={
 				[1]={
@@ -3842,14 +3906,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Causes Bleeding on Hit for {0} seconds"
+				text="Inflicts Bleeding on Hit for {0} seconds"
 			}
 		},
 		stats={
 			[1]="bleed_on_hit_base_duration"
 		}
 	},
-	[157]={
+	[160]={
 		[1]={
 			[1]={
 				limit={
@@ -3865,7 +3929,7 @@ return {
 			[1]="aura_can_affect_self"
 		}
 	},
-	[158]={
+	[161]={
 		[1]={
 			[1]={
 				limit={
@@ -3894,7 +3958,7 @@ return {
 			[1]="support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies"
 		}
 	},
-	[159]={
+	[162]={
 		[1]={
 			[1]={
 				limit={
@@ -3923,7 +3987,7 @@ return {
 			[1]="support_slower_projectiles_projectile_speed_+%_final"
 		}
 	},
-	[160]={
+	[163]={
 		[1]={
 			[1]={
 				limit={
@@ -3952,7 +4016,7 @@ return {
 			[1]="support_reduced_duration_damage_+%_final"
 		}
 	},
-	[161]={
+	[164]={
 		[1]={
 			[1]={
 				limit={
@@ -3981,7 +4045,7 @@ return {
 			[1]="support_reduced_duration_skill_effect_duration_+%_final"
 		}
 	},
-	[162]={
+	[165]={
 		[1]={
 			[1]={
 				limit={
@@ -4036,7 +4100,7 @@ return {
 			[2]="quality_display_swiftbrand_is_gem"
 		}
 	},
-	[163]={
+	[166]={
 		[1]={
 			[1]={
 				limit={
@@ -4065,7 +4129,7 @@ return {
 			[1]="support_rapid_activation_brand_skill_only_secondary_duration_+%_final"
 		}
 	},
-	[164]={
+	[167]={
 		[1]={
 			[1]={
 				limit={
@@ -4090,7 +4154,7 @@ return {
 			[1]="gain_elusive_on_crit_%_chance"
 		}
 	},
-	[165]={
+	[168]={
 		[1]={
 			[1]={
 				limit={
@@ -4106,32 +4170,23 @@ return {
 			[1]="global_poison_on_hit"
 		}
 	},
-	[166]={
+	[169]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
-						[2]=99
-					}
-				},
-				text="Supported Skills have {0}% chance to Poison on Hit"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
 						[2]="#"
 					}
 				},
-				text="Supported Skills always Poison on Hit"
+				text="Supported Skills have {0}% chance to Poison on Hit"
 			}
 		},
 		stats={
 			[1]="base_chance_to_poison_on_hit_%"
 		}
 	},
-	[167]={
+	[170]={
 		[1]={
 			[1]={
 				limit={
@@ -4156,7 +4211,7 @@ return {
 			[1]="withered_on_hit_chance_%"
 		}
 	},
-	[168]={
+	[171]={
 		[1]={
 			[1]={
 				limit={
@@ -4172,27 +4227,7 @@ return {
 			[1]="cannot_inflict_elemental_ailments"
 		}
 	},
-	[169]={
-		[1]={
-			[1]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Enemies lose {0}% Cold Resistance while Frozen"
-			}
-		},
-		stats={
-			[1]="freeze_mine_cold_resistance_+_while_frozen"
-		}
-	},
-	[170]={
+	[172]={
 		[1]={
 			[1]={
 				limit={
@@ -4208,7 +4243,7 @@ return {
 			[1]="critical_strike_multiplier_+_while_affected_by_elusive"
 		}
 	},
-	[171]={
+	[173]={
 		[1]={
 			[1]={
 				[1]={
@@ -4238,6 +4273,23 @@ return {
 						[2]="#"
 					},
 					[2]={
+						[1]=8000,
+						[2]=8000
+					}
+				},
+				text="Gain Arcane Surge after Spending a total of {0}% of your Maximum Mana on Supported Skills"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
 						[1]="#",
 						[2]="#"
 					}
@@ -4250,7 +4302,7 @@ return {
 			[2]="support_arcane_surge_base_duration_ms"
 		}
 	},
-	[172]={
+	[174]={
 		[1]={
 			[1]={
 				limit={
@@ -4279,7 +4331,7 @@ return {
 			[1]="cruelty_duration_+%"
 		}
 	},
-	[173]={
+	[175]={
 		[1]={
 			[1]={
 				[1]={
@@ -4312,73 +4364,73 @@ return {
 			[1]="support_base_cruelty_duration_ms"
 		}
 	},
-	[174]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Withered lasts {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Withered lasts {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_withered_base_duration_ms"
-		}
-	},
-	[175]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Withered lasts {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Withered lasts {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_withered_base_duration_ms"
-		}
-	},
 	[176]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Withered lasts {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Withered lasts {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_withered_base_duration_ms"
+		}
+	},
+	[177]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Withered lasts {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Withered lasts {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_withered_base_duration_ms"
+		}
+	},
+	[178]={
 		[1]={
 			[1]={
 				limit={
@@ -4464,7 +4516,7 @@ return {
 			[2]="support_ruthless_big_hit_stun_damage_+%_final"
 		}
 	},
-	[177]={
+	[179]={
 		[1]={
 			[1]={
 				limit={
@@ -4480,7 +4532,7 @@ return {
 			[1]="curse_pacify_for_final_%_of_duration"
 		}
 	},
-	[178]={
+	[180]={
 		[1]={
 			[1]={
 				limit={
@@ -4505,7 +4557,7 @@ return {
 			[1]="pillar_of_flame_consume_ignite_to_create_X_pillars"
 		}
 	},
-	[179]={
+	[181]={
 		[1]={
 			[1]={
 				limit={
@@ -4534,7 +4586,7 @@ return {
 			[1]="support_totem_life_+%_final"
 		}
 	},
-	[180]={
+	[182]={
 		[1]={
 			[1]={
 				limit={
@@ -4559,7 +4611,7 @@ return {
 			[1]="chance_to_summon_support_ghost_on_killing_blow_%"
 		}
 	},
-	[181]={
+	[183]={
 		[1]={
 			[1]={
 				limit={
@@ -4588,7 +4640,7 @@ return {
 			[1]="chill_effect_+%"
 		}
 	},
-	[182]={
+	[184]={
 		[1]={
 			[1]={
 				limit={
@@ -4615,64 +4667,6 @@ return {
 		},
 		stats={
 			[1]="chill_duration_+%"
-		}
-	},
-	[183]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Mine Throwing Speed per Frenzy Charge"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Mine Throwing Speed per Frenzy Charge"
-			}
-		},
-		stats={
-			[1]="mine_throwing_speed_+%_per_frenzy_charge"
-		}
-	},
-	[184]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Critical Hit Chance per\nPower Charge when used by Mines"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Critical Hit Chance per\nPower Charge when used by Mines"
-			}
-		},
-		stats={
-			[1]="mine_critical_strike_chance_+%_per_power_charge"
 		}
 	},
 	[185]={
@@ -4933,6 +4927,39 @@ return {
 				},
 				limit={
 					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills are Ancestrally Boosted\nonce every {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills are Ancestrally Boosted\nonce every {0} seconds"
+			}
+		},
+		stats={
+			[1]="ancestral_call_spirit_strike_interval_ms"
+		}
+	},
+	[197]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
 						[1]="#",
 						[2]="#"
 					}
@@ -4944,7 +4971,174 @@ return {
 			[1]="ancestral_slam_interval_duration"
 		}
 	},
-	[197]={
+	[198]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Final Strike of Supported Skill is Ancestrally Boosted"
+			}
+		},
+		stats={
+			[1]="final_strike_is_ancestrally_boosted"
+		}
+	},
+	[199]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=1
+					}
+				},
+				text="Supported Fire Spells consume an Endurance Charge to become Ancestrally Boosted"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Fire Spells consume {0} Endurance Charges to become Ancestrally Boosted"
+			}
+		},
+		stats={
+			[1]="spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+		}
+	},
+	[200]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Strikes are Ancestrally Boosted"
+			}
+		},
+		stats={
+			[1]="strikes_are_ancestrally_boosted"
+		}
+	},
+	[201]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Fire Spells are Ancestrally Boosted, no more than once every {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+		}
+	},
+	[202]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills are Lunaris Boosted\nonce every {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills are Lunaris Boosted\nonce every {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms"
+		}
+	},
+	[203]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills are Vampirically Boosted\nonce every {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills are Vampirically Boosted\nonce every {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_vampiric_strikes_empower_after_x_ms"
+		}
+	},
+	[204]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills are Vampirically Boosted"
+			}
+		},
+		stats={
+			[1]="your_strikes_are_vampirically_boosted"
+		}
+	},
+	[205]={
 		[1]={
 			[1]={
 				limit={
@@ -4973,7 +5167,7 @@ return {
 			[1]="support_ancestral_slam_big_hit_hit_damage_+%_final"
 		}
 	},
-	[198]={
+	[206]={
 		[1]={
 			[1]={
 				limit={
@@ -5002,7 +5196,7 @@ return {
 			[1]="support_ancestral_slam_big_hit_area_+%"
 		}
 	},
-	[199]={
+	[207]={
 		[1]={
 			[1]={
 				limit={
@@ -5018,7 +5212,7 @@ return {
 			[1]="gain_resonance_of_majority_damage_on_hit_for_2_seconds"
 		}
 	},
-	[200]={
+	[208]={
 		[1]={
 			[1]={
 				limit={
@@ -5047,7 +5241,7 @@ return {
 			[1]="elemental_damage_+%_final_per_5_lowest_resonance"
 		}
 	},
-	[201]={
+	[209]={
 		[1]={
 			[1]={
 				limit={
@@ -5063,7 +5257,7 @@ return {
 			[1]="damage_penetrates_%_elemental_resistances_while_all_resonance_is_25"
 		}
 	},
-	[202]={
+	[210]={
 		[1]={
 			[1]={
 				limit={
@@ -5092,7 +5286,7 @@ return {
 			[1]="attack_and_cast_speed_+%_while_all_resonance_is_at_least_25"
 		}
 	},
-	[203]={
+	[211]={
 		[1]={
 			[1]={
 				limit={
@@ -5108,7 +5302,7 @@ return {
 			[1]="hits_grant_cruelty"
 		}
 	},
-	[204]={
+	[212]={
 		[1]={
 			[1]={
 				limit={
@@ -5133,7 +5327,7 @@ return {
 			[1]="number_of_branching_fissures"
 		}
 	},
-	[205]={
+	[213]={
 		[1]={
 			[1]={
 				limit={
@@ -5162,7 +5356,7 @@ return {
 			[1]="branching_fissure_damage_+%_final"
 		}
 	},
-	[206]={
+	[214]={
 		[1]={
 			[1]={
 				limit={
@@ -5191,7 +5385,7 @@ return {
 			[1]="branching_fissure_area_of_effect_+%_final"
 		}
 	},
-	[207]={
+	[215]={
 		[1]={
 			[1]={
 				limit={
@@ -5207,7 +5401,7 @@ return {
 			[1]="base_mana_cost_+"
 		}
 	},
-	[208]={
+	[216]={
 		[1]={
 			[1]={
 				limit={
@@ -5223,7 +5417,7 @@ return {
 			[1]="base_ward_cost_+_%_of_maximum_ward"
 		}
 	},
-	[209]={
+	[217]={
 		[1]={
 			[1]={
 				limit={
@@ -5239,7 +5433,7 @@ return {
 			[1]="global_cannot_crit"
 		}
 	},
-	[210]={
+	[218]={
 		[1]={
 			[1]={
 				limit={
@@ -5255,7 +5449,7 @@ return {
 			[1]="always_pierce"
 		}
 	},
-	[211]={
+	[219]={
 		[1]={
 			[1]={
 				limit={
@@ -5271,7 +5465,7 @@ return {
 			[1]="skill_maximum_number_of_combo_stacks"
 		}
 	},
-	[212]={
+	[220]={
 		[1]={
 			[1]={
 				limit={
@@ -5287,7 +5481,7 @@ return {
 			[1]="skill_uncapped_combo_counter"
 		}
 	},
-	[213]={
+	[221]={
 		[1]={
 			[1]={
 				limit={
@@ -5303,7 +5497,7 @@ return {
 			[1]="support_called_shots_enable_directional_buff"
 		}
 	},
-	[214]={
+	[222]={
 		[1]={
 			[1]={
 				limit={
@@ -5319,7 +5513,7 @@ return {
 			[1]="never_ignite"
 		}
 	},
-	[215]={
+	[223]={
 		[1]={
 			[1]={
 				limit={
@@ -5335,7 +5529,23 @@ return {
 			[1]="never_shock"
 		}
 	},
-	[216]={
+	[224]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Cannot Contribute to Electrocution Buildup"
+			}
+		},
+		stats={
+			[1]="cannot_electrocute"
+		}
+	},
+	[225]={
 		[1]={
 			[1]={
 				limit={
@@ -5351,7 +5561,7 @@ return {
 			[1]="totem_skill_cast_speed_+%"
 		}
 	},
-	[217]={
+	[226]={
 		[1]={
 			[1]={
 				limit={
@@ -5367,7 +5577,7 @@ return {
 			[1]="totem_skill_attack_speed_+%"
 		}
 	},
-	[218]={
+	[227]={
 		[1]={
 			[1]={
 				limit={
@@ -5396,7 +5606,7 @@ return {
 			[1]="mark_effect_+%"
 		}
 	},
-	[219]={
+	[228]={
 		[1]={
 			[1]={
 				limit={
@@ -5412,7 +5622,7 @@ return {
 			[1]="chaos_damage_can_shock"
 		}
 	},
-	[220]={
+	[229]={
 		[1]={
 			[1]={
 				[1]={
@@ -5425,7 +5635,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills grant Overflowing Chalice when used, for {0} second per 1 second of their cooldown"
+				text="Supported Skills grant Overflowing Chalice for {0} second per 1 second of their cooldown"
 			},
 			[2]={
 				[1]={
@@ -5438,30 +5648,43 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant Overflowing Chalice when used, for {0} seconds per 1 second of their cooldown"
+				text="Supported Skills grant Overflowing Chalice for {0} seconds per 1 second of their cooldown"
 			}
 		},
 		stats={
 			[1]="support_uhtreds_chalice_buff_on_skill_use_duration_ms_per_1000_ms_cooldown"
 		}
 	},
-	[221]={
+	[230]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
-						[1]="#",
+						[1]=1,
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage during\neffect of any Life Flask"
+				text="Supported Skills deal {0}% more damage if you've\nused a Life Flask in the past 8 seconds"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less damage if you've\nused a Life Flask in the past 8 seconds"
 			}
 		},
 		stats={
-			[1]="support_uhtreds_chalice_damage_+%_final_during_life_flask"
+			[1]="support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"
 		}
 	},
-	[222]={
+	[231]={
 		[1]={
 			[1]={
 				limit={
@@ -5477,7 +5700,7 @@ return {
 			[1]="base_mana_cost_efficiency_+%_during_mana_flask"
 		}
 	},
-	[223]={
+	[232]={
 		[1]={
 			[1]={
 				limit={
@@ -5486,14 +5709,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0}% of Maximum Life per 5 Rage when \nyou use Supported Skills"
+				text="Supported Skills gain Medved's Felling if able to pay the cost of {0}% of maximum Life per 5 Rage"
 			}
 		},
 		stats={
-			[1]="lose_x%_of_life_per_5_rage_on_supported_skill_use"
+			[1]="support_medveds_felling_lose_x%_of_life_per_5_rage_on_skill_use"
 		}
 	},
-	[224]={
+	[233]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -5528,7 +5751,45 @@ return {
 			[1]="chance_to_crush_on_hit_%"
 		}
 	},
-	[225]={
+	[234]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Gain {0} Guard on using Supported Skill, no more than once every second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain {0} Guard on using Supported Skill, no more than once every {1} seconds"
+			}
+		},
+		stats={
+			[1]="support_gain_X_guard_on_skill_use",
+			[2]="support_guard_on_skill_use_cooldown_ms"
+		}
+	},
+	[235]={
 		[1]={
 			[1]={
 				[1]={
@@ -5548,7 +5809,40 @@ return {
 			[1]="support_knights_ferocity_crush_on_hit_ms"
 		}
 	},
-	[226]={
+	[236]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Guard duration is {1} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Guard duration is {1} seconds"
+			}
+		},
+		stats={
+			[1]="support_guard_on_skill_use_duration_ms"
+		}
+	},
+	[237]={
 		[1]={
 			[1]={
 				limit={
@@ -5564,7 +5858,211 @@ return {
 			[1]="crushed_target_%_physical_damage_taken_as_armour_break"
 		}
 	},
-	[227]={
+	[238]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Attacks with Supported Skills create a Spectral Projectile"
+			}
+		},
+		stats={
+			[1]="skill_has_spectral_arrows"
+		}
+	},
+	[239]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Spectral Projectiles will fire if no Spectral Projectiles have been created in the last {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Spectral Projectiles will fire if no Spectral Projectiles have been created in the last {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_spectral_arrows_base_duration_ms"
+		}
+	},
+	[240]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="One Spectral Projectile fires every second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=400,
+						[2]="#"
+					}
+				},
+				text="One Spectral Projectile fires every {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_spectral_arrows_delay_between_projectiles_ms"
+		}
+	},
+	[241]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Gain Honed Edge for {0} second when a Supported Skill Dismembers a target"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain Honed Edge for {0} seconds when a Supported Skill Dismembers a target"
+			}
+		},
+		stats={
+			[1]="sharpened_blades_duration_ms"
+		}
+	},
+	[242]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Honed Edge grants {0}% of damage Gained as Physical damage"
+			}
+		},
+		stats={
+			[1]="sharpened_blades_gain_%_of_damage_as_physical_on_slicing"
+		}
+	},
+	[243]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Maximum {0} Honed Edge"
+			}
+		},
+		stats={
+			[1]="sharpened_blades_max_stacks"
+		}
+	},
+	[244]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Traps thrown by Supported Skills land in front of you and run at enemies, Triggering once in range"
+			}
+		},
+		stats={
+			[1]="traps_have_legs"
+		}
+	},
+	[245]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Consume a Frenzy Charge if able to cause Buried Blades they Trigger to create Chilled Ground"
+			}
+		},
+		stats={
+			[1]="support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"
+		}
+	},
+	[246]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Hits from Supported Skills inflict {0} Wind Blade"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hits from Supported Skills inflict {0} Wind Blades"
+			}
+		},
+		stats={
+			[1]="apply_x_wind_blade_stacks_on_hit"
+		}
+	},
+	[247]={
 		[1]={
 			[1]={
 				limit={
@@ -5580,7 +6078,7 @@ return {
 			[1]="accuracy_rating"
 		}
 	},
-	[228]={
+	[248]={
 		[1]={
 			[1]={
 				limit={
@@ -5609,7 +6107,7 @@ return {
 			[1]="accuracy_rating_+%"
 		}
 	},
-	[229]={
+	[249]={
 		[1]={
 			[1]={
 				limit={
@@ -5634,47 +6132,7 @@ return {
 			[1]="active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value"
 		}
 	},
-	[230]={
-		[1]={
-			[1]={
-				["gem_quality"]=true,
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Converts {0}% of Physical Damage to Lightning Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				["gem_quality"]=true,
-				limit={
-					[1]={
-						[1]="#",
-						[2]=1
-					}
-				},
-				text="Converts -{0}% of Physical Damage to Lightning Damage"
-			},
-			[3]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Converts {0}% of Physical Damage to Lightning Damage"
-			}
-		},
-		stats={
-			[1]="active_skill_base_physical_damage_%_to_convert_to_lightning"
-		}
-	},
-	[231]={
+	[250]={
 		[1]={
 			[1]={
 				limit={
@@ -5690,7 +6148,7 @@ return {
 			[1]="active_skill_base_physical_damage_%_to_gain_as_fire"
 		}
 	},
-	[232]={
+	[251]={
 		[1]={
 			[1]={
 				limit={
@@ -5706,7 +6164,7 @@ return {
 			[1]="active_skill_can_overload"
 		}
 	},
-	[233]={
+	[252]={
 		[1]={
 			[1]={
 				limit={
@@ -5715,35 +6173,25 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Ammunition Skills cannot reload"
+				text="Supported Crossbow Ammunition Skills cannot Reload"
 			}
 		},
 		stats={
 			[1]="active_skill_cannot_manually_reload"
 		}
 	},
-	[234]={
+	[253]={
 		[1]={
 			[1]={
-				["gem_quality"]=true,
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Deals {0}% more Fire Damage"
-			},
-			[2]={
 				limit={
 					[1]={
 						[1]=1,
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more Fire Damage"
+				text="Supported Skills have {0}% more Electrocution Duration"
 			},
-			[3]={
+			[2]={
 				[1]={
 					k="negate",
 					v=1
@@ -5754,14 +6202,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deals {0}% less Fire Damage"
+				text="Supported Skills have {0}% less Electrocution Duration"
 			}
 		},
 		stats={
-			[1]="active_skill_fire_damage_+%_final"
+			[1]="active_skill_electrocute_duration_+%_final"
 		}
 	},
-	[235]={
+	[254]={
 		[1]={
 			[1]={
 				limit={
@@ -5777,7 +6225,7 @@ return {
 			[1]="active_skill_generates_%_of_life_spent_as_glory"
 		}
 	},
-	[236]={
+	[255]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -5794,7 +6242,7 @@ return {
 			[1]="active_skill_minion_attack_speed_+%_final"
 		}
 	},
-	[237]={
+	[256]={
 		[1]={
 			[1]={
 				limit={
@@ -5810,46 +6258,7 @@ return {
 			[1]="active_skill_never_freeze_shock_ignite"
 		}
 	},
-	[238]={
-		[1]={
-			[1]={
-				["gem_quality"]=true,
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="{0}% more Projectile Speed"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="{0}% more Projectile Speed"
-			},
-			[3]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="{0}% less Projectile Speed"
-			}
-		},
-		stats={
-			[1]="active_skill_projectile_speed_+%_final"
-		}
-	},
-	[239]={
+	[257]={
 		[1]={
 			[1]={
 				limit={
@@ -5874,7 +6283,7 @@ return {
 			[1]="add_power_charge_on_critical_strike_%"
 		}
 	},
-	[240]={
+	[258]={
 		[1]={
 			[1]={
 				limit={
@@ -5890,7 +6299,7 @@ return {
 			[1]="add_power_charge_on_kill_%_chance"
 		}
 	},
-	[241]={
+	[259]={
 		[1]={
 			[1]={
 				limit={
@@ -5906,7 +6315,32 @@ return {
 			[1]="added_cold_damage_%_ward_cost"
 		}
 	},
-	[242]={
+	[260]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Non-Instant Skills have {0:+d} Cooldown Use"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Supported Non-Instant Skills have {0:+d} Cooldown Uses"
+			}
+		},
+		stats={
+			[1]="added_cooldown_count_if_not_instant"
+		}
+	},
+	[261]={
 		[1]={
 			[1]={
 				limit={
@@ -5935,7 +6369,7 @@ return {
 			[1]="added_damage_+%_final"
 		}
 	},
-	[243]={
+	[262]={
 		[1]={
 			[1]={
 				limit={
@@ -5951,7 +6385,53 @@ return {
 			[1]="added_physical_damage_%_ward_cost"
 		}
 	},
-	[244]={
+	[263]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="{0:+d} second to Supported Skills' base Combo loss timer"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=-1000,
+						[2]=-1000
+					}
+				},
+				text="{0:+d} second to Supported Skills' base Combo loss timer"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0:+d} seconds to Supported Skills' base Combo loss timer"
+			}
+		},
+		stats={
+			[1]="additional_base_combo_stacks_decay_delay_ms"
+		}
+	},
+	[264]={
 		[1]={
 			[1]={
 				[1]={
@@ -5971,7 +6451,7 @@ return {
 			[1]="additional_base_critical_strike_chance"
 		}
 	},
-	[245]={
+	[265]={
 		[1]={
 			[1]={
 				limit={
@@ -5987,7 +6467,7 @@ return {
 			[1]="additional_chance_to_freeze_chilled_enemies_%"
 		}
 	},
-	[246]={
+	[266]={
 		[1]={
 			[1]={
 				limit={
@@ -6012,7 +6492,7 @@ return {
 			[1]="additional_combo_gain_chance_%"
 		}
 	},
-	[247]={
+	[267]={
 		[1]={
 			[1]={
 				[1]={
@@ -6032,7 +6512,7 @@ return {
 			[1]="additional_critical_strike_chance_permyriad_while_dead"
 		}
 	},
-	[248]={
+	[268]={
 		[1]={
 			[1]={
 				[1]={
@@ -6052,7 +6532,7 @@ return {
 			[1]="additional_critical_strike_chance_permyriad_while_affected_by_elusive"
 		}
 	},
-	[249]={
+	[269]={
 		[1]={
 			[1]={
 				limit={
@@ -6099,7 +6579,7 @@ return {
 			[1]="additional_projectiles_per_intensity"
 		}
 	},
-	[250]={
+	[270]={
 		[1]={
 			[1]={
 				limit={
@@ -6128,7 +6608,7 @@ return {
 			[1]="aftershock_area_of_effect_+%_final_from_support_dual_cascade_aftershocks"
 		}
 	},
-	[251]={
+	[271]={
 		[1]={
 			[1]={
 				limit={
@@ -6157,7 +6637,7 @@ return {
 			[1]="aftershock_area_of_effect_+%_final"
 		}
 	},
-	[252]={
+	[272]={
 		[1]={
 			[1]={
 				limit={
@@ -6186,7 +6666,7 @@ return {
 			[1]="aftershock_damage_+%_final_from_support_dual_cascade_aftershocks"
 		}
 	},
-	[253]={
+	[273]={
 		[1]={
 			[1]={
 				limit={
@@ -6202,7 +6682,7 @@ return {
 			[1]="aftershocks_create_jagged_ground"
 		}
 	},
-	[254]={
+	[274]={
 		[1]={
 			[1]={
 				limit={
@@ -6227,7 +6707,7 @@ return {
 			[1]="aggravate_bleeding_on_pin_chance_%"
 		}
 	},
-	[255]={
+	[275]={
 		[1]={
 			[1]={
 				limit={
@@ -6256,7 +6736,7 @@ return {
 			[1]="support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"
 		}
 	},
-	[256]={
+	[276]={
 		[1]={
 			[1]={
 				limit={
@@ -6285,7 +6765,7 @@ return {
 			[1]="ailment_effect_+%_while_afflicted_by_relevant_ailment"
 		}
 	},
-	[257]={
+	[277]={
 		[1]={
 			[1]={
 				limit={
@@ -6314,7 +6794,7 @@ return {
 			[1]="ailment_threshold_+%_while_channelling"
 		}
 	},
-	[258]={
+	[278]={
 		[1]={
 			[1]={
 				limit={
@@ -6330,7 +6810,7 @@ return {
 			[1]="all_damage_gained_as_cold_instead"
 		}
 	},
-	[259]={
+	[279]={
 		[1]={
 			[1]={
 				[1]={
@@ -6363,7 +6843,32 @@ return {
 			[1]="all_exposure_on_hit_for_duration_ms"
 		}
 	},
-	[260]={
+	[280]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Totems created by Supported Skills create an Anger Font with a radius of {1} metres\nAllies in Anger Fonts Gain {0}% of Damage as extra Fire Damage with Attacks"
+			}
+		},
+		stats={
+			[1]="allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks",
+			[2]="font_of_anger_radius"
+		}
+	},
+	[281]={
 		[1]={
 			[1]={
 				[1]={
@@ -6388,7 +6893,7 @@ return {
 			[2]="font_of_blood_radius"
 		}
 	},
-	[261]={
+	[282]={
 		[1]={
 			[1]={
 				[1]={
@@ -6413,7 +6918,7 @@ return {
 			[2]="font_of_mana_radius"
 		}
 	},
-	[262]={
+	[283]={
 		[1]={
 			[1]={
 				limit={
@@ -6429,7 +6934,7 @@ return {
 			[1]="always_shock_wet_enemies"
 		}
 	},
-	[263]={
+	[284]={
 		[1]={
 			[1]={
 				limit={
@@ -6458,7 +6963,7 @@ return {
 			[1]="ancestor_totem_buff_effect_+%"
 		}
 	},
-	[264]={
+	[285]={
 		[1]={
 			[1]={
 				limit={
@@ -6487,7 +6992,75 @@ return {
 			[1]="ancestor_totem_grants_owner_area_of_effect_+%_with_melee_skills"
 		}
 	},
-	[265]={
+	[286]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Consuming Parried with a Supported Skill causes your next Strike or Slam to be Ancestrally Boosted, no more than once per second"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Consuming Parried with a Supported Skill causes your next {0} Strikes or Slams to be Ancestrally Boosted, no more than once per second"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Consuming Parried with a Supported Skill causes your next Strike or Slam to be Ancestrally Boosted, no more than once every {1} seconds"
+			},
+			[4]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Consuming Parried with a Supported Skill causes your next {0} Strikes or Slams to be Ancestrally Boosted, no more than once every {1} seconds"
+			}
+		},
+		stats={
+			[1]="ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried",
+			[2]="ancestral_advantage_cooldown_ms"
+		}
+	},
+	[287]={
 		[1]={
 			[1]={
 				limit={
@@ -6503,40 +7076,7 @@ return {
 			[1]="ancestral_aid_required_count_of_recent_blocks"
 		}
 	},
-	[266]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Supported Skills are Ancestrally Boosted\nonce every {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills are Ancestrally Boosted\nonce every {0} seconds"
-			}
-		},
-		stats={
-			[1]="ancestral_call_spirit_strike_interval_ms"
-		}
-	},
-	[267]={
+	[288]={
 		[1]={
 			[1]={
 				limit={
@@ -6565,7 +7105,7 @@ return {
 			[1]="ancestral_slam_stun_threshold_reduction_+%"
 		}
 	},
-	[268]={
+	[289]={
 		[1]={
 			[1]={
 				limit={
@@ -6581,7 +7121,7 @@ return {
 			[1]="apply_%_cold_exposure_for_4_seconds_on_chill"
 		}
 	},
-	[269]={
+	[290]={
 		[1]={
 			[1]={
 				limit={
@@ -6597,7 +7137,7 @@ return {
 			[1]="apply_%_cold_exposure_for_4_seconds_on_freeze"
 		}
 	},
-	[270]={
+	[291]={
 		[1]={
 			[1]={
 				limit={
@@ -6622,7 +7162,48 @@ return {
 			[1]="apply_X_incision_on_hit"
 		}
 	},
-	[271]={
+	[292]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skill inflicts Critical Weakness on Hit against Enemies on Full Life"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skill inflicts {0} Critical Weakness on Hit against Enemies on Full Life"
+			}
+		},
+		stats={
+			[1]="apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"
+		}
+	},
+	[293]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills apply Easy Target on Knockback\nEasy Target applied this way has a magnitude of {0}%"
+			}
+		},
+		stats={
+			[1]="apply_attack_projectile_weakness_%_on_knockback"
+		}
+	},
+	[294]={
 		[1]={
 			[1]={
 				limit={
@@ -6638,7 +7219,39 @@ return {
 			[1]="apply_attack_projectile_weakness_%_per_1m_knockback"
 		}
 	},
-	[272]={
+	[295]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills grant Blood-Soaked when their Hits kill Bleeding targets"
+			}
+		},
+		stats={
+			[1]="apply_coated_in_blood_on_killing_a_bleeding_enemy"
+		}
+	},
+	[296]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills grant Sand-Ingrained when their Hits kill Blinded targets"
+			}
+		},
+		stats={
+			[1]="apply_coated_in_sand_on_killing_a_blinded_enemy"
+		}
+	},
+	[297]={
 		[1]={
 			[1]={
 				[1]={
@@ -6671,7 +7284,7 @@ return {
 			[1]="apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry"
 		}
 	},
-	[273]={
+	[298]={
 		[1]={
 			[1]={
 				limit={
@@ -6700,7 +7313,7 @@ return {
 			[1]="area_damage_+%"
 		}
 	},
-	[274]={
+	[299]={
 		[1]={
 			[1]={
 				limit={
@@ -6729,7 +7342,7 @@ return {
 			[1]="area_of_effect_+%_per_combo_stack"
 		}
 	},
-	[275]={
+	[300]={
 		[1]={
 			[1]={
 				limit={
@@ -6758,7 +7371,7 @@ return {
 			[1]="area_of_effect_+%_per_totem_in_radius_from_support_greatwood"
 		}
 	},
-	[276]={
+	[301]={
 		[1]={
 			[1]={
 				limit={
@@ -6774,7 +7387,7 @@ return {
 			[1]="armour_break_for_%_of_poison_damage_over_poison_duration"
 		}
 	},
-	[277]={
+	[302]={
 		[1]={
 			[1]={
 				limit={
@@ -6790,7 +7403,7 @@ return {
 			[1]="armour_break_physical_damage_%_dealt_as_armour_break"
 		}
 	},
-	[278]={
+	[303]={
 		[1]={
 			[1]={
 				limit={
@@ -6806,7 +7419,7 @@ return {
 			[1]="armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies"
 		}
 	},
-	[279]={
+	[304]={
 		[1]={
 			[1]={
 				limit={
@@ -6822,7 +7435,7 @@ return {
 			[1]="armour_+%_while_performing_action_per_250_ms_attack_time"
 		}
 	},
-	[280]={
+	[305]={
 		[1]={
 			[1]={
 				limit={
@@ -6843,7 +7456,7 @@ return {
 			[2]="attack_maximum_added_physical_damage_as_%_of_strength"
 		}
 	},
-	[281]={
+	[306]={
 		[1]={
 			[1]={
 				limit={
@@ -6872,7 +7485,7 @@ return {
 			[1]="attack_and_cast_speed_+%"
 		}
 	},
-	[282]={
+	[307]={
 		[1]={
 			[1]={
 				limit={
@@ -6901,7 +7514,7 @@ return {
 			[1]="attack_and_cast_speed_+%_during_onslaught"
 		}
 	},
-	[283]={
+	[308]={
 		[1]={
 			[1]={
 				limit={
@@ -6930,7 +7543,7 @@ return {
 			[1]="attack_critical_strike_chance_+%"
 		}
 	},
-	[284]={
+	[309]={
 		[1]={
 			[1]={
 				limit={
@@ -6946,7 +7559,7 @@ return {
 			[1]="attack_damage_+1%_per_X_armour"
 		}
 	},
-	[285]={
+	[310]={
 		[1]={
 			[1]={
 				limit={
@@ -6962,7 +7575,7 @@ return {
 			[1]="attack_damage_is_lucky_if_surrounded"
 		}
 	},
-	[286]={
+	[311]={
 		[1]={
 			[1]={
 				limit={
@@ -6991,7 +7604,7 @@ return {
 			[1]="attack_damage_+%"
 		}
 	},
-	[287]={
+	[312]={
 		[1]={
 			[1]={
 				limit={
@@ -7020,7 +7633,7 @@ return {
 			[1]="attack_damage_+%_per_1000_accuracy_rating"
 		}
 	},
-	[288]={
+	[313]={
 		[1]={
 			[1]={
 				limit={
@@ -7041,7 +7654,7 @@ return {
 			[2]="attack_maximum_added_physical_damage_per_10_rage"
 		}
 	},
-	[289]={
+	[314]={
 		[1]={
 			[1]={
 				limit={
@@ -7062,7 +7675,7 @@ return {
 			[2]="attack_maximum_added_physical_damage_with_at_least_10_rage"
 		}
 	},
-	[290]={
+	[315]={
 		[1]={
 			[1]={
 				limit={
@@ -7083,7 +7696,7 @@ return {
 			[2]="attack_maximum_added_physical_damage_with_weapons"
 		}
 	},
-	[291]={
+	[316]={
 		[1]={
 			[1]={
 				limit={
@@ -7112,7 +7725,7 @@ return {
 			[1]="attack_speed_+%"
 		}
 	},
-	[292]={
+	[317]={
 		[1]={
 			[1]={
 				limit={
@@ -7141,7 +7754,7 @@ return {
 			[1]="attack_speed_+%_when_on_low_life"
 		}
 	},
-	[293]={
+	[318]={
 		[1]={
 			[1]={
 				limit={
@@ -7170,32 +7783,7 @@ return {
 			[1]="attack_speed_+%_with_atleast_20_rage"
 		}
 	},
-	[294]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=99
-					}
-				},
-				text="Supported Skills have {0}% chance to Impale Enemies on Hit"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]="#"
-					}
-				},
-				text="Supported Skills always Impale Enemies on Hit"
-			}
-		},
-		stats={
-			[1]="attacks_impale_on_hit_%_chance"
-		}
-	},
-	[295]={
+	[319]={
 		[1]={
 			[1]={
 				limit={
@@ -7211,7 +7799,7 @@ return {
 			[1]="attacks_roll_crits_twice"
 		}
 	},
-	[296]={
+	[320]={
 		[1]={
 			[1]={
 				limit={
@@ -7236,7 +7824,7 @@ return {
 			[1]="avoid_interruption_while_using_this_skill_%"
 		}
 	},
-	[297]={
+	[321]={
 		[1]={
 			[1]={
 				limit={
@@ -7265,7 +7853,7 @@ return {
 			[1]="barrage_support_projectile_spread_+%"
 		}
 	},
-	[298]={
+	[322]={
 		[1]={
 			[1]={
 				limit={
@@ -7274,7 +7862,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Duration of Ailments on Enemies"
+				text="Supported Skills have {0}% increased duration of Ailments on enemies"
 			},
 			[2]={
 				[1]={
@@ -7287,14 +7875,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Duration of Ailments on Enemies"
+				text="Supported Skills have {0}% reduced duration of Ailments on enemies"
 			}
 		},
 		stats={
 			[1]="base_all_ailment_duration_+%"
 		}
 	},
-	[299]={
+	[323]={
 		[1]={
 			[1]={
 				limit={
@@ -7310,7 +7898,7 @@ return {
 			[1]="base_bleed_chance_is_poison_chance_instead"
 		}
 	},
-	[300]={
+	[324]={
 		[1]={
 			[1]={
 				limit={
@@ -7339,7 +7927,23 @@ return {
 			[1]="base_bleed_duration_+%"
 		}
 	},
-	[301]={
+	[325]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills cannot apply Parried"
+			}
+		},
+		stats={
+			[1]="base_cannot_apply_parried"
+		}
+	},
+	[326]={
 		[1]={
 			[1]={
 				limit={
@@ -7368,7 +7972,7 @@ return {
 			[1]="base_cast_speed_+%"
 		}
 	},
-	[302]={
+	[327]={
 		[1]={
 			[1]={
 				limit={
@@ -7384,7 +7988,7 @@ return {
 			[1]="base_chance_to_destroy_corpse_on_kill_%_vs_ignited"
 		}
 	},
-	[303]={
+	[328]={
 		[1]={
 			[1]={
 				limit={
@@ -7431,7 +8035,7 @@ return {
 			[2]="always_freeze"
 		}
 	},
-	[304]={
+	[329]={
 		[1]={
 			[1]={
 				limit={
@@ -7447,32 +8051,23 @@ return {
 			[1]="base_chance_to_inflict_bleeding_%"
 		}
 	},
-	[305]={
+	[330]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
-						[1]=1,
-						[2]=99
-					}
-				},
-				text="Projectiles from Supported Skills have {0}% chance to Pierce an Enemy"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
+						[1]="#",
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Pierce an Enemy"
+				text="Projectiles from Supported Skills have {0:+d}% Surpassing chance to Pierce a target"
 			}
 		},
 		stats={
 			[1]="base_chance_to_pierce_%"
 		}
 	},
-	[306]={
+	[331]={
 		[1]={
 			[1]={
 				limit={
@@ -7497,7 +8092,7 @@ return {
 			[1]="base_chance_to_shock_%"
 		}
 	},
-	[307]={
+	[332]={
 		[1]={
 			[1]={
 				limit={
@@ -7513,40 +8108,7 @@ return {
 			[1]="base_chaos_damage_can_ignite"
 		}
 	},
-	[308]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Supported Skills lose Combo if they\ngenerate no Combo for {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills lose Combo if they\ngenerate no Combo for {0} seconds"
-			}
-		},
-		stats={
-			[1]="base_combo_stacks_decay_delay_ms"
-		}
-	},
-	[309]={
+	[333]={
 		[1]={
 			[1]={
 				limit={
@@ -7562,7 +8124,7 @@ return {
 			[1]="base_consume_enemy_freeze_on_hit"
 		}
 	},
-	[310]={
+	[334]={
 		[1]={
 			[1]={
 				limit={
@@ -7578,7 +8140,7 @@ return {
 			[1]="base_consume_enemy_shock_on_hit"
 		}
 	},
-	[311]={
+	[335]={
 		[1]={
 			[1]={
 				[1]={
@@ -7598,7 +8160,7 @@ return {
 			[1]="base_cooldown_modifier_ms"
 		}
 	},
-	[312]={
+	[336]={
 		[1]={
 			[1]={
 				limit={
@@ -7627,7 +8189,7 @@ return {
 			[1]="base_cooldown_speed_+%"
 		}
 	},
-	[313]={
+	[337]={
 		[1]={
 			[1]={
 				limit={
@@ -7656,7 +8218,7 @@ return {
 			[1]="base_cooldown_speed_+%_final"
 		}
 	},
-	[314]={
+	[338]={
 		[1]={
 			[1]={
 				limit={
@@ -7685,7 +8247,7 @@ return {
 			[1]="base_curse_delay_+%"
 		}
 	},
-	[315]={
+	[339]={
 		[1]={
 			[1]={
 				limit={
@@ -7714,7 +8276,7 @@ return {
 			[1]="base_curse_duration_+%"
 		}
 	},
-	[316]={
+	[340]={
 		[1]={
 			[1]={
 				limit={
@@ -7743,7 +8305,7 @@ return {
 			[1]="base_damage_+%_while_an_ailment_on_you"
 		}
 	},
-	[317]={
+	[341]={
 		[1]={
 			[1]={
 				limit={
@@ -7759,7 +8321,7 @@ return {
 			[1]="base_deal_no_chaos_damage"
 		}
 	},
-	[318]={
+	[342]={
 		[1]={
 			[1]={
 				limit={
@@ -7788,7 +8350,7 @@ return {
 			[1]="base_debuff_slow_magnitude_+%"
 		}
 	},
-	[319]={
+	[343]={
 		[1]={
 			[1]={
 				limit={
@@ -7804,7 +8366,7 @@ return {
 			[1]="base_es_cost_%"
 		}
 	},
-	[320]={
+	[344]={
 		[1]={
 			[1]={
 				limit={
@@ -7820,7 +8382,23 @@ return {
 			[1]="base_global_chance_to_knockback_%"
 		}
 	},
-	[321]={
+	[345]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills have a Grenade Limit of {0}"
+			}
+		},
+		stats={
+			[1]="base_grenade_limit"
+		}
+	},
+	[346]={
 		[1]={
 			[1]={
 				limit={
@@ -7845,7 +8423,7 @@ return {
 			[1]="base_inflict_cold_exposure_on_hit_%_chance"
 		}
 	},
-	[322]={
+	[347]={
 		[1]={
 			[1]={
 				limit={
@@ -7870,7 +8448,7 @@ return {
 			[1]="base_inflict_fire_exposure_on_hit_%_chance"
 		}
 	},
-	[323]={
+	[348]={
 		[1]={
 			[1]={
 				limit={
@@ -7895,7 +8473,7 @@ return {
 			[1]="base_inflict_lightning_exposure_on_hit_%_chance"
 		}
 	},
-	[324]={
+	[349]={
 		[1]={
 			[1]={
 				limit={
@@ -7924,7 +8502,7 @@ return {
 			[1]="base_killed_monster_dropped_item_quantity_+%"
 		}
 	},
-	[325]={
+	[350]={
 		[1]={
 			[1]={
 				limit={
@@ -7953,7 +8531,7 @@ return {
 			[1]="base_killed_monster_dropped_item_rarity_+%"
 		}
 	},
-	[326]={
+	[351]={
 		[1]={
 			[1]={
 				limit={
@@ -7969,7 +8547,7 @@ return {
 			[1]="base_life_cost_%"
 		}
 	},
-	[327]={
+	[352]={
 		[1]={
 			[1]={
 				[1]={
@@ -7989,7 +8567,7 @@ return {
 			[1]="base_life_leech_from_physical_attack_damage_permyriad"
 		}
 	},
-	[328]={
+	[353]={
 		[1]={
 			[1]={
 				limit={
@@ -8018,7 +8596,7 @@ return {
 			[1]="base_life_reservation_efficiency_+%"
 		}
 	},
-	[329]={
+	[354]={
 		[1]={
 			[1]={
 				limit={
@@ -8047,7 +8625,7 @@ return {
 			[1]="base_life_reservation_+%"
 		}
 	},
-	[330]={
+	[355]={
 		[1]={
 			[1]={
 				limit={
@@ -8063,7 +8641,7 @@ return {
 			[1]="base_lightning_damage_can_electrocute"
 		}
 	},
-	[331]={
+	[356]={
 		[1]={
 			[1]={
 				limit={
@@ -8079,7 +8657,7 @@ return {
 			[1]="base_limit_+"
 		}
 	},
-	[332]={
+	[357]={
 		[1]={
 			[1]={
 				limit={
@@ -8095,7 +8673,7 @@ return {
 			[1]="base_mana_cost_%"
 		}
 	},
-	[333]={
+	[358]={
 		[1]={
 			[1]={
 				limit={
@@ -8124,7 +8702,23 @@ return {
 			[1]="base_mana_cost_efficiency_+%"
 		}
 	},
-	[334]={
+	[359]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% increased Mana Cost Efficiency if\nyou've used a Mana Flask in the past 8 seconds"
+			}
+		},
+		stats={
+			[1]="base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"
+		}
+	},
+	[360]={
 		[1]={
 			[1]={
 				[1]={
@@ -8144,7 +8738,7 @@ return {
 			[1]="base_mana_leech_from_physical_attack_damage_permyriad"
 		}
 	},
-	[335]={
+	[361]={
 		[1]={
 			[1]={
 				limit={
@@ -8173,52 +8767,7 @@ return {
 			[1]="base_mana_reservation_+%"
 		}
 	},
-	[336]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills have a maximum of {0} Seal"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have a maximum of {0} Seals"
-			}
-		},
-		stats={
-			[1]="base_maximum_seals_for_skill"
-		}
-	},
-	[337]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have a Base Mine Detonation Time of {0} seconds"
-			}
-		},
-		stats={
-			[1]="base_mine_detonation_time_ms"
-		}
-	},
-	[338]={
+	[362]={
 		[1]={
 			[1]={
 				limit={
@@ -8243,7 +8792,32 @@ return {
 			[1]="base_number_of_additional_fissures"
 		}
 	},
-	[339]={
+	[363]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills throw an additional Trap"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Supported Skills throw {0} additional Traps"
+			}
+		},
+		stats={
+			[1]="base_number_of_additional_traps_to_attempt_to_throw"
+		}
+	},
+	[364]={
 		[1]={
 			[1]={
 				limit={
@@ -8268,7 +8842,7 @@ return {
 			[1]="base_number_of_runic_aftershocks_allowed"
 		}
 	},
-	[340]={
+	[365]={
 		[1]={
 			[1]={
 				limit={
@@ -8293,7 +8867,7 @@ return {
 			[1]="base_number_of_support_ghosts_allowed"
 		}
 	},
-	[341]={
+	[366]={
 		[1]={
 			[1]={
 				[1]={
@@ -8326,7 +8900,7 @@ return {
 			[1]="base_overkill_icy_vortex_duration_ms"
 		}
 	},
-	[342]={
+	[367]={
 		[1]={
 			[1]={
 				limit={
@@ -8342,7 +8916,7 @@ return {
 			[1]="base_poison_chance_is_bleed_chance_instead"
 		}
 	},
-	[343]={
+	[368]={
 		[1]={
 			[1]={
 				limit={
@@ -8371,7 +8945,7 @@ return {
 			[1]="base_poison_duration_+%"
 		}
 	},
-	[344]={
+	[369]={
 		[1]={
 			[1]={
 				limit={
@@ -8400,7 +8974,7 @@ return {
 			[1]="base_projectile_speed_+%"
 		}
 	},
-	[345]={
+	[370]={
 		[1]={
 			[1]={
 				[1]={
@@ -8433,7 +9007,7 @@ return {
 			[1]="base_remnant_duration_ms"
 		}
 	},
-	[346]={
+	[371]={
 		[1]={
 			[1]={
 				limit={
@@ -8462,7 +9036,7 @@ return {
 			[1]="base_reservation_efficiency_+%"
 		}
 	},
-	[347]={
+	[372]={
 		[1]={
 			[1]={
 				limit={
@@ -8491,7 +9065,7 @@ return {
 			[1]="base_reservation_+%"
 		}
 	},
-	[348]={
+	[373]={
 		[1]={
 			[1]={
 				limit={
@@ -8516,7 +9090,23 @@ return {
 			[1]="base_skill_cost_life_instead_of_mana_%"
 		}
 	},
-	[349]={
+	[374]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Gain {0}% of Mana Cost as Extra Energy Shield Cost"
+			}
+		},
+		stats={
+			[1]="base_skill_gain_es_cost_%_of_mana_cost"
+		}
+	},
+	[375]={
 		[1]={
 			[1]={
 				limit={
@@ -8532,40 +9122,7 @@ return {
 			[1]="base_skill_no_reservation"
 		}
 	},
-	[350]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Supported Skills gain a Seal every {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills gain a Seal every {0} seconds"
-			}
-		},
-		stats={
-			[1]="base_skill_seal_gain_interval_ms"
-		}
-	},
-	[351]={
+	[376]={
 		[1]={
 			[1]={
 				limit={
@@ -8581,7 +9138,7 @@ return {
 			[1]="base_skill_ward_cost_as_%_of_life_and_mana_cost"
 		}
 	},
-	[352]={
+	[377]={
 		[1]={
 			[1]={
 				limit={
@@ -8610,7 +9167,7 @@ return {
 			[1]="base_spell_cooldown_speed_+%"
 		}
 	},
-	[353]={
+	[378]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -8649,7 +9206,7 @@ return {
 			[1]="base_spirit_reservation_efficiency_+%"
 		}
 	},
-	[354]={
+	[379]={
 		[1]={
 			[1]={
 				limit={
@@ -8678,7 +9235,7 @@ return {
 			[1]="base_stun_duration_+%"
 		}
 	},
-	[355]={
+	[380]={
 		[1]={
 			[1]={
 				limit={
@@ -8707,7 +9264,7 @@ return {
 			[1]="base_stun_threshold_reduction_+%"
 		}
 	},
-	[356]={
+	[381]={
 		[1]={
 			[1]={
 				limit={
@@ -8723,7 +9280,7 @@ return {
 			[1]="base_ward_cost_%"
 		}
 	},
-	[357]={
+	[382]={
 		[1]={
 			[1]={
 				limit={
@@ -8739,7 +9296,7 @@ return {
 			[1]="base_ward_cost_+"
 		}
 	},
-	[358]={
+	[383]={
 		[1]={
 			[1]={
 				limit={
@@ -8755,7 +9312,7 @@ return {
 			[1]="bleed_chance_%_vs_full_life_enemy"
 		}
 	},
-	[359]={
+	[384]={
 		[1]={
 			[1]={
 				limit={
@@ -8784,7 +9341,7 @@ return {
 			[1]="bleed_chance_+%_vs_full_life_enemy"
 		}
 	},
-	[360]={
+	[385]={
 		[1]={
 			[1]={
 				limit={
@@ -8801,7 +9358,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Attacks cannot cause Bleeding"
+				text="Supported Skills cannot inflict Bleeding"
 			},
 			[2]={
 				limit={
@@ -8818,7 +9375,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Attacks cause Bleeding"
+				text="Supported Skills inflict Bleeding"
 			},
 			[3]={
 				limit={
@@ -8835,7 +9392,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Attacks cause Bleeding"
+				text="Supported Skills inflict Bleeding"
 			},
 			[4]={
 				limit={
@@ -8852,7 +9409,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Attacks have {0}% chance to cause Bleeding"
+				text="Supported Skills have {0}% chance to inflict Bleeding"
 			}
 		},
 		stats={
@@ -8861,7 +9418,7 @@ return {
 			[3]="cannot_cause_bleeding"
 		}
 	},
-	[361]={
+	[386]={
 		[1]={
 			[1]={
 				limit={
@@ -8890,7 +9447,7 @@ return {
 			[1]="bleeding_monsters_attack_speed_+%"
 		}
 	},
-	[362]={
+	[387]={
 		[1]={
 			[1]={
 				limit={
@@ -8919,7 +9476,7 @@ return {
 			[1]="bleeding_monsters_movement_velocity_+%"
 		}
 	},
-	[363]={
+	[388]={
 		[1]={
 			[1]={
 				limit={
@@ -8948,7 +9505,23 @@ return {
 			[1]="blind_effect_+%"
 		}
 	},
-	[364]={
+	[389]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Blind full life Enemies on Hit"
+			}
+		},
+		stats={
+			[1]="blind_on_hit_vs_enemies_on_full_life"
+		}
+	},
+	[390]={
 		[1]={
 			[1]={
 				limit={
@@ -8977,7 +9550,7 @@ return {
 			[1]="blood_magic_skill_life_cost_+%_final"
 		}
 	},
-	[365]={
+	[391]={
 		[1]={
 			[1]={
 				limit={
@@ -8993,7 +9566,7 @@ return {
 			[1]="blood_price_gain_%_maximum_life_as_added_physical_damage_with_weapons_while_on_low_life"
 		}
 	},
-	[366]={
+	[392]={
 		[1]={
 			[1]={
 				limit={
@@ -9018,7 +9591,7 @@ return {
 			[1]="break_armour_equal_to_%_of_dexterity_vs_parried_enemies"
 		}
 	},
-	[367]={
+	[393]={
 		[1]={
 			[1]={
 				limit={
@@ -9047,7 +9620,7 @@ return {
 			[1]="burn_damage_+%"
 		}
 	},
-	[368]={
+	[394]={
 		[1]={
 			[1]={
 				limit={
@@ -9063,7 +9636,7 @@ return {
 			[1]="can_only_damage_low_life_enemies"
 		}
 	},
-	[369]={
+	[395]={
 		[1]={
 			[1]={
 				limit={
@@ -9079,7 +9652,7 @@ return {
 			[1]="cannot_break_armour"
 		}
 	},
-	[370]={
+	[396]={
 		[1]={
 			[1]={
 				limit={
@@ -9095,23 +9668,39 @@ return {
 			[1]="cannot_cause_stun_but_allow_stun_buildup"
 		}
 	},
-	[371]={
+	[397]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
-						[1]="#",
+						[1]=1,
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot Extract Impale"
+				text="Supported Skills cannot consume Cold Infusions"
 			}
 		},
 		stats={
-			[1]="cannot_consume_impale"
+			[1]="cannot_consume_cold_infusions"
 		}
 	},
-	[372]={
+	[398]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills cannot consume Fire Infusions"
+			}
+		},
+		stats={
+			[1]="cannot_consume_fire_infusions"
+		}
+	},
+	[399]={
 		[1]={
 			[1]={
 				limit={
@@ -9127,7 +9716,23 @@ return {
 			[1]="cannot_consume_infusions"
 		}
 	},
-	[373]={
+	[400]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills cannot consume Lightning Infusions"
+			}
+		},
+		stats={
+			[1]="cannot_consume_lightning_infusions"
+		}
+	},
+	[401]={
 		[1]={
 			[1]={
 				limit={
@@ -9143,7 +9748,7 @@ return {
 			[1]="cannot_consume_power_frenzy_endurance_charges"
 		}
 	},
-	[374]={
+	[402]={
 		[1]={
 			[1]={
 				limit={
@@ -9159,7 +9764,28 @@ return {
 			[1]="cannot_daze"
 		}
 	},
-	[375]={
+	[403]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=0,
+						[2]=0
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills cannot Extract Impale"
+			}
+		},
+		stats={
+			[1]="cannot_impale",
+			[2]="cannot_extract_impale"
+		}
+	},
+	[404]={
 		[1]={
 			[1]={
 				limit={
@@ -9175,7 +9801,7 @@ return {
 			[1]="cannot_inflict_blind"
 		}
 	},
-	[376]={
+	[405]={
 		[1]={
 			[1]={
 				limit={
@@ -9191,7 +9817,7 @@ return {
 			[1]="cannot_inflict_maim"
 		}
 	},
-	[377]={
+	[406]={
 		[1]={
 			[1]={
 				limit={
@@ -9207,7 +9833,7 @@ return {
 			[1]="cannot_kill_enemies_with_hits"
 		}
 	},
-	[378]={
+	[407]={
 		[1]={
 			[1]={
 				limit={
@@ -9223,7 +9849,7 @@ return {
 			[1]="cannot_miss_against_full_life_enemies"
 		}
 	},
-	[379]={
+	[408]={
 		[1]={
 			[1]={
 				limit={
@@ -9239,7 +9865,7 @@ return {
 			[1]="cannot_pin"
 		}
 	},
-	[380]={
+	[409]={
 		[1]={
 			[1]={
 				limit={
@@ -9277,36 +9903,7 @@ return {
 			[2]="cascadeable_offering_support_offering_casted_spell_damage_+%_final"
 		}
 	},
-	[381]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Cast Speed for each different Spell you've Cast in the last eight seconds"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Cast Speed for each different Spell you've Cast in the last eight seconds"
-			}
-		},
-		stats={
-			[1]="cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"
-		}
-	},
-	[382]={
+	[410]={
 		[1]={
 			[1]={
 				limit={
@@ -9335,7 +9932,7 @@ return {
 			[1]="cast_speed_+%_per_num_unique_spells_cast_recently"
 		}
 	},
-	[383]={
+	[411]={
 		[1]={
 			[1]={
 				limit={
@@ -9351,7 +9948,7 @@ return {
 			[1]="cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value"
 		}
 	},
-	[384]={
+	[412]={
 		[1]={
 			[1]={
 				limit={
@@ -9380,7 +9977,7 @@ return {
 			[1]="cast_when_damage_taken_trigger_threshold_+%"
 		}
 	},
-	[385]={
+	[413]={
 		[1]={
 			[1]={
 				limit={
@@ -9409,23 +10006,32 @@ return {
 			[1]="chaining_range_+%"
 		}
 	},
-	[386]={
+	[414]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
+						[2]=99
+					}
+				},
+				text="{0}% chance to gain a Power Charge when expending Combo with Supported Skills per Combo expended"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing chance to gain a Power Charge when expending Combo with Supported Skills per Combo expended"
+				text="Gain a Power Charge when expending Combo with\nSupported Skills"
 			}
 		},
 		stats={
-			[1]="chance_%_to_gain_power_charges_per_combo_spent"
+			[1]="chance_%_to_gain_a_power_charge_per_combo_spent"
 		}
 	},
-	[387]={
+	[415]={
 		[1]={
 			[1]={
 				limit={
@@ -9441,7 +10047,7 @@ return {
 			[1]="chance_for_coin_shower_on_kill_%"
 		}
 	},
-	[388]={
+	[416]={
 		[1]={
 			[1]={
 				limit={
@@ -9457,7 +10063,7 @@ return {
 			[1]="chance_for_exerted_attacks_to_not_reduce_count_%"
 		}
 	},
-	[389]={
+	[417]={
 		[1]={
 			[1]={
 				limit={
@@ -9482,7 +10088,7 @@ return {
 			[1]="chance_for_extra_damage_roll_%"
 		}
 	},
-	[390]={
+	[418]={
 		[1]={
 			[1]={
 				limit={
@@ -9498,7 +10104,7 @@ return {
 			[1]="chance_%_to_create_additional_remnant"
 		}
 	},
-	[391]={
+	[419]={
 		[1]={
 			[1]={
 				limit={
@@ -9523,7 +10129,32 @@ return {
 			[1]="chance_%_to_double_effect_of_removing_charges"
 		}
 	},
-	[392]={
+	[420]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					}
+				},
+				text="{0}% chance to gain an Abyssal Monster Modifier for 20 seconds when Supported Skills Cull an Enemy\nMaximum 1 Abyssal Monster Modifiers gained this way"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					}
+				},
+				text="Gain an Abyssal Monster Modifier for 20 seconds when Supported Skills Cull an Enemy\nMaximum 1 Abyssal Monster Modifiers gained this way"
+			}
+		},
+		stats={
+			[1]="chance_%_to_gain_abyssal_modifier_for_20_sec_on_cull"
+		}
+	},
+	[421]={
 		[1]={
 			[1]={
 				limit={
@@ -9548,7 +10179,7 @@ return {
 			[1]="chance_%_to_gain_abyssal_modifier_on_minion_death"
 		}
 	},
-	[393]={
+	[422]={
 		[1]={
 			[1]={
 				limit={
@@ -9573,7 +10204,7 @@ return {
 			[1]="gain_archon_fire_when_you_ignite_enemy_chance_%"
 		}
 	},
-	[394]={
+	[423]={
 		[1]={
 			[1]={
 				limit={
@@ -9602,7 +10233,23 @@ return {
 			[1]="chance_to_aftershock_+%_per_250_ms_attack_time"
 		}
 	},
-	[395]={
+	[424]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Hits from Supported Skills have {0}% chance to inflict 1 Wind Blade"
+			}
+		},
+		stats={
+			[1]="chance_to_apply_wind_blade_on_hit_%"
+		}
+	},
+	[425]={
 		[1]={
 			[1]={
 				limit={
@@ -9618,7 +10265,7 @@ return {
 			[1]="chance_to_bleed_on_hit_%_vs_maimed"
 		}
 	},
-	[396]={
+	[426]={
 		[1]={
 			[1]={
 				limit={
@@ -9634,7 +10281,7 @@ return {
 			[1]="chance_to_chain_from_shocked_enemy_%"
 		}
 	},
-	[397]={
+	[427]={
 		[1]={
 			[1]={
 				limit={
@@ -9650,7 +10297,7 @@ return {
 			[1]="chance_to_double_stun_duration_%"
 		}
 	},
-	[398]={
+	[428]={
 		[1]={
 			[1]={
 				limit={
@@ -9666,7 +10313,7 @@ return {
 			[1]="chance_to_fork_extra_projectile_%"
 		}
 	},
-	[399]={
+	[429]={
 		[1]={
 			[1]={
 				limit={
@@ -9691,7 +10338,7 @@ return {
 			[1]="chance_to_fork_from_frozen_enemy_%"
 		}
 	},
-	[400]={
+	[430]={
 		[1]={
 			[1]={
 				limit={
@@ -9716,7 +10363,7 @@ return {
 			[1]="chance_to_fortify_on_melee_hit_+%"
 		}
 	},
-	[401]={
+	[431]={
 		[1]={
 			[1]={
 				limit={
@@ -9741,7 +10388,7 @@ return {
 			[1]="chance_to_gain_1_more_charge_%"
 		}
 	},
-	[402]={
+	[432]={
 		[1]={
 			[1]={
 				limit={
@@ -9766,7 +10413,7 @@ return {
 			[1]="chance_to_gain_1_more_random_charge_%"
 		}
 	},
-	[403]={
+	[433]={
 		[1]={
 			[1]={
 				limit={
@@ -9791,7 +10438,7 @@ return {
 			[1]="chance_to_gain_endurance_charge_on_armour_break_%"
 		}
 	},
-	[404]={
+	[434]={
 		[1]={
 			[1]={
 				limit={
@@ -9800,7 +10447,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain an Endurance Charge when Heavily Stunning a non-Unique Enemy with Supported Skills"
+				text="{0}% chance to gain an Endurance Charge when Heavy Stunning a non-Unique Enemy with Supported Skills"
 			},
 			[2]={
 				limit={
@@ -9809,14 +10456,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Endurance Charge when Heavily Stunning a non-Unique Enemy with Supported Skills"
+				text="Gain an Endurance Charge when Heavy Stunning a non-Unique Enemy with Supported Skills"
 			}
 		},
 		stats={
 			[1]="chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%"
 		}
 	},
-	[405]={
+	[435]={
 		[1]={
 			[1]={
 				limit={
@@ -9841,7 +10488,7 @@ return {
 			[1]="chance_to_gain_endurance_charge_on_perfect_timing_hit_%"
 		}
 	},
-	[406]={
+	[436]={
 		[1]={
 			[1]={
 				limit={
@@ -9866,7 +10513,7 @@ return {
 			[1]="chance_to_gain_frenzy_charge_on_killing_frozen_enemy_%"
 		}
 	},
-	[407]={
+	[437]={
 		[1]={
 			[1]={
 				limit={
@@ -9882,23 +10529,7 @@ return {
 			[1]="chance_to_ignore_hexproof_%"
 		}
 	},
-	[408]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to inflict an additional Impale on Enemies they Impale"
-			}
-		},
-		stats={
-			[1]="chance_to_inflict_additional_impale_%"
-		}
-	},
-	[409]={
+	[438]={
 		[1]={
 			[1]={
 				limit={
@@ -9923,7 +10554,7 @@ return {
 			[1]="chance_to_intimidate_on_hit_%"
 		}
 	},
-	[410]={
+	[439]={
 		[1]={
 			[1]={
 				limit={
@@ -9948,7 +10579,7 @@ return {
 			[1]="chance_to_load_a_bolt_on_killing_an_enemy_%"
 		}
 	},
-	[411]={
+	[440]={
 		[1]={
 			[1]={
 				limit={
@@ -9973,7 +10604,7 @@ return {
 			[1]="base_chance_to_not_consume_corpse_%"
 		}
 	},
-	[412]={
+	[441]={
 		[1]={
 			[1]={
 				limit={
@@ -9989,7 +10620,7 @@ return {
 			[1]="chance_to_not_consume_glory_%"
 		}
 	},
-	[413]={
+	[442]={
 		[1]={
 			[1]={
 				limit={
@@ -10014,23 +10645,7 @@ return {
 			[1]="chance_to_pierce_ignited_enemy_%"
 		}
 	},
-	[414]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to throw up to 1 additional Mine"
-			}
-		},
-		stats={
-			[1]="chance_to_place_an_additional_mine_%"
-		}
-	},
-	[415]={
+	[443]={
 		[1]={
 			[1]={
 				limit={
@@ -10055,7 +10670,7 @@ return {
 			[1]="chance_to_summon_support_ghost_on_hitting_rare_or_unique_%"
 		}
 	},
-	[416]={
+	[444]={
 		[1]={
 			[1]={
 				limit={
@@ -10080,23 +10695,7 @@ return {
 			[1]="chance_to_trigger_fiery_death_on_ignited_enemy_death_%"
 		}
 	},
-	[417]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Trigger Living Lightning on dealing Lightning Damage with Supported Skill"
-			}
-		},
-		stats={
-			[1]="supported_skill_triggers_living_lightning_on_dealing_lightning_damage"
-		}
-	},
-	[418]={
+	[445]={
 		[1]={
 			[1]={
 				limit={
@@ -10121,7 +10720,7 @@ return {
 			[1]="chance_to_unnerve_on_hit_%"
 		}
 	},
-	[419]={
+	[446]={
 		[1]={
 			[1]={
 				limit={
@@ -10150,7 +10749,7 @@ return {
 			[1]="channelled_skill_damage_+%"
 		}
 	},
-	[420]={
+	[447]={
 		[1]={
 			[1]={
 				limit={
@@ -10166,7 +10765,7 @@ return {
 			[1]="chaos_damage_%_dealt_as_armour_break"
 		}
 	},
-	[421]={
+	[448]={
 		[1]={
 			[1]={
 				limit={
@@ -10182,7 +10781,7 @@ return {
 			[1]="chaos_damage_can_freeze"
 		}
 	},
-	[422]={
+	[449]={
 		[1]={
 			[1]={
 				limit={
@@ -10211,7 +10810,7 @@ return {
 			[1]="chaos_damage_+%"
 		}
 	},
-	[423]={
+	[450]={
 		[1]={
 			[1]={
 				limit={
@@ -10227,7 +10826,7 @@ return {
 			[1]="charge_skip_consume_chance_%"
 		}
 	},
-	[424]={
+	[451]={
 		[1]={
 			[1]={
 				limit={
@@ -10256,7 +10855,7 @@ return {
 			[1]="chilled_ground_applies_%_freeze_multiplier_taken"
 		}
 	},
-	[425]={
+	[452]={
 		[1]={
 			[1]={
 				[1]={
@@ -10276,7 +10875,7 @@ return {
 			[1]="chilling_ice_create_chilled_ground_on_freeze_base_duration_ms"
 		}
 	},
-	[426]={
+	[453]={
 		[1]={
 			[1]={
 				limit={
@@ -10305,7 +10904,7 @@ return {
 			[1]="cold_ailment_effect_+%"
 		}
 	},
-	[427]={
+	[454]={
 		[1]={
 			[1]={
 				limit={
@@ -10321,7 +10920,7 @@ return {
 			[1]="cold_damage_can_impale"
 		}
 	},
-	[428]={
+	[455]={
 		[1]={
 			[1]={
 				limit={
@@ -10350,7 +10949,7 @@ return {
 			[1]="cold_damage_+%"
 		}
 	},
-	[429]={
+	[456]={
 		[1]={
 			[1]={
 				limit={
@@ -10379,7 +10978,7 @@ return {
 			[1]="combat_rush_effect_+%"
 		}
 	},
-	[430]={
+	[457]={
 		[1]={
 			[1]={
 				limit={
@@ -10408,7 +11007,7 @@ return {
 			[1]="combo_falloff_speed_+%"
 		}
 	},
-	[431]={
+	[458]={
 		[1]={
 			[1]={
 				limit={
@@ -10424,7 +11023,7 @@ return {
 			[1]="companions_are_gigantic"
 		}
 	},
-	[432]={
+	[459]={
 		[1]={
 			[1]={
 				limit={
@@ -10440,7 +11039,7 @@ return {
 			[1]="companion_evasion_rating_+_per_10_summoner_evasion_rating"
 		}
 	},
-	[433]={
+	[460]={
 		[1]={
 			[1]={
 				limit={
@@ -10456,23 +11055,7 @@ return {
 			[1]="companion_deflection_rating_+_per_10_summoner_deflection_rating"
 		}
 	},
-	[434]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="{0}% of Damage from Hits is taken from Supported Companion's Life before you"
-			}
-		},
-		stats={
-			[1]="companion_takes_%_damage_before_you_from_support"
-		}
-	},
-	[435]={
+	[461]={
 		[1]={
 			[1]={
 				[1]={
@@ -10548,7 +11131,23 @@ return {
 			[2]="conditional_skill_additional_usages_duration_ms"
 		}
 	},
-	[436]={
+	[462]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Consume all remaining consumptions of Freeze from enemies they Ignite"
+			}
+		},
+		stats={
+			[1]="consume_all_freeze_on_ignite"
+		}
+	},
+	[463]={
 		[1]={
 			[1]={
 				limit={
@@ -10564,32 +11163,7 @@ return {
 			[1]="consume_armour_break_to_trigger_battershout_explosion"
 		}
 	},
-	[437]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills Consume Bleeding on Enemies they Hit, creating {0} Haemocrystal"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Supported Skills Consume Bleeding on Enemies they Hit, creating {0} Haemocrystals"
-			}
-		},
-		stats={
-			[1]="consume_bleed_to_create_X_haemocrystals"
-		}
-	},
-	[438]={
+	[464]={
 		[1]={
 			[1]={
 				limit={
@@ -10605,7 +11179,7 @@ return {
 			[1]="consume_endurance_charges_on_use_to_recover_%_maximum_life_per_charge"
 		}
 	},
-	[439]={
+	[465]={
 		[1]={
 			[1]={
 				limit={
@@ -10621,7 +11195,7 @@ return {
 			[1]="consume_enemy_daze_to_always_hit"
 		}
 	},
-	[440]={
+	[466]={
 		[1]={
 			[1]={
 				limit={
@@ -10637,7 +11211,7 @@ return {
 			[1]="consume_enemy_freeze_to_guarantee_crit"
 		}
 	},
-	[441]={
+	[467]={
 		[1]={
 			[1]={
 				limit={
@@ -10653,7 +11227,39 @@ return {
 			[1]="consume_enemy_freeze_to_trigger_morrigan_ward"
 		}
 	},
-	[442]={
+	[468]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Consume Fully Broken Armour on Hit to Trigger Implosion"
+			}
+		},
+		stats={
+			[1]="consume_enemy_fully_broken_armour_to_trigger_armour_implosion"
+		}
+	},
+	[469]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Consume Freeze on enemies to inflict Corrupted Blood equal to {0}% of Damage dealt"
+			}
+		},
+		stats={
+			[1]="consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+		}
+	},
+	[470]={
 		[1]={
 			[1]={
 				limit={
@@ -10669,7 +11275,7 @@ return {
 			[1]="consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"
 		}
 	},
-	[443]={
+	[471]={
 		[1]={
 			[1]={
 				limit={
@@ -10685,7 +11291,7 @@ return {
 			[1]="consume_ignite_on_hit"
 		}
 	},
-	[444]={
+	[472]={
 		[1]={
 			[1]={
 				limit={
@@ -10710,7 +11316,7 @@ return {
 			[1]="consume_maim_on_hit_to_break_%_armour"
 		}
 	},
-	[445]={
+	[473]={
 		[1]={
 			[1]={
 				limit={
@@ -10735,7 +11341,83 @@ return {
 			[1]="consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
 		}
 	},
-	[446]={
+	[474]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="On Hitting an enemy where there is at least {1}\nShocked or Electrocuted enemy within {0} metre that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metre to Trigger the Matching Shocking Rift skill"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="On Hitting an enemy where there is at least {1}\nShocked or Electrocuted enemies within {0} metre that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metre to Trigger the Matching Shocking Rift skill"
+			},
+			[3]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="On Hitting an enemy where there is at least {1}\nShocked or Electrocuted enemy within {0} metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metres to Trigger the Matching Shocking Rift skill"
+			},
+			[4]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					},
+					[2]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="On Hitting an enemy where there are at least {1}\nShocked or Electrocuted enemies within {0} metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metres to Trigger the Matching Shocking Rift skill"
+			}
+		},
+		stats={
+			[1]="try_consuming_shock_or_electrocute_to_trigger_shocking_rift_in_radius_on_hit",
+			[2]="consume_shock_or_electrocute_of_X_enemies_to_trigger_shocking_rift"
+		}
+	},
+	[475]={
 		[1]={
 			[1]={
 				limit={
@@ -10753,14 +11435,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% decreased Cooldown Recovery Rate if used while a Unique Enemy is in your Presence"
+				text="{0}% reduced Cooldown Recovery Rate if used while a Unique Enemy is in your Presence"
 			}
 		},
 		stats={
 			[1]="cooldown_recovery_rate_+%_when_a_unique_enemy_in_your_presence"
 		}
 	},
-	[447]={
+	[476]={
 		[1]={
 			[1]={
 				limit={
@@ -10785,7 +11467,7 @@ return {
 			[1]="create_X_briar_thorns_on_slam"
 		}
 	},
-	[448]={
+	[477]={
 		[1]={
 			[1]={
 				[1]={
@@ -10836,7 +11518,7 @@ return {
 			[3]="rip_support_buff_base_duration"
 		}
 	},
-	[449]={
+	[478]={
 		[1]={
 			[1]={
 				limit={
@@ -10852,7 +11534,7 @@ return {
 			[1]="create_mini_bell_on_expending_combo_per_X_combo_expended"
 		}
 	},
-	[450]={
+	[479]={
 		[1]={
 			[1]={
 				limit={
@@ -10877,7 +11559,7 @@ return {
 			[1]="create_verisium_remmant_on_kill_enemy_%"
 		}
 	},
-	[451]={
+	[480]={
 		[1]={
 			[1]={
 				limit={
@@ -10906,7 +11588,7 @@ return {
 			[1]="critical_hit_damaging_ailment_effect_+%"
 		}
 	},
-	[452]={
+	[481]={
 		[1]={
 			[1]={
 				limit={
@@ -10922,7 +11604,7 @@ return {
 			[1]="critical_strike_chance_+%_per_5_rage"
 		}
 	},
-	[453]={
+	[482]={
 		[1]={
 			[1]={
 				limit={
@@ -10951,7 +11633,7 @@ return {
 			[1]="critical_strike_chance_+%_vs_blinded_enemies"
 		}
 	},
-	[454]={
+	[483]={
 		[1]={
 			[1]={
 				limit={
@@ -10980,7 +11662,7 @@ return {
 			[1]="critical_strike_chance_+%_vs_immobilised_enemies"
 		}
 	},
-	[455]={
+	[484]={
 		[1]={
 			[1]={
 				limit={
@@ -10996,7 +11678,7 @@ return {
 			[1]="crossbow_attack_%_chance_to_not_consume_ammo"
 		}
 	},
-	[456]={
+	[485]={
 		[1]={
 			[1]={
 				limit={
@@ -11021,7 +11703,7 @@ return {
 			[1]="crossbow_load_x_bolts_on_dodge"
 		}
 	},
-	[457]={
+	[486]={
 		[1]={
 			[1]={
 				limit={
@@ -11030,14 +11712,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills reload automatically when Heavy Stunning an enemy with them"
+				text="Supported Skills Reload automatically when Heavy Stunning an enemy with them"
 			}
 		},
 		stats={
 			[1]="crossbow_reload_on_heavy_stun"
 		}
 	},
-	[458]={
+	[487]={
 		[1]={
 			[1]={
 				limit={
@@ -11066,7 +11748,7 @@ return {
 			[1]="cruelty_effect_+%"
 		}
 	},
-	[459]={
+	[488]={
 		[1]={
 			[1]={
 				limit={
@@ -11091,7 +11773,7 @@ return {
 			[1]="crush_for_2_seconds_on_hit_%_chance"
 		}
 	},
-	[460]={
+	[489]={
 		[1]={
 			[1]={
 				limit={
@@ -11107,7 +11789,7 @@ return {
 			[1]="crushing_blow_vs_ignited_and_fully_armour_broken"
 		}
 	},
-	[461]={
+	[490]={
 		[1]={
 			[1]={
 				limit={
@@ -11123,7 +11805,23 @@ return {
 			[1]="cull_frozen_enemies_on_hit"
 		}
 	},
-	[462]={
+	[491]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills have Culling Strike against Rare or Unique Enemies"
+			}
+		},
+		stats={
+			[1]="culling_strike_vs_rare_or_unique_enemy"
+		}
+	},
+	[492]={
 		[1]={
 			[1]={
 				limit={
@@ -11139,7 +11837,7 @@ return {
 			[1]="curse_apply_as_curse_zone"
 		}
 	},
-	[463]={
+	[493]={
 		[1]={
 			[1]={
 				limit={
@@ -11168,7 +11866,7 @@ return {
 			[1]="curse_area_of_effect_+%"
 		}
 	},
-	[464]={
+	[494]={
 		[1]={
 			[1]={
 				limit={
@@ -11184,7 +11882,7 @@ return {
 			[1]="curse_ignores_curse_limit"
 		}
 	},
-	[465]={
+	[495]={
 		[1]={
 			[1]={
 				limit={
@@ -11200,7 +11898,23 @@ return {
 			[1]="curse_triggers_decaying_hex"
 		}
 	},
-	[466]={
+	[496]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills trigger Wasting Torment on each target Cursed"
+			}
+		},
+		stats={
+			[1]="curse_triggers_wasting_hex"
+		}
+	},
+	[497]={
 		[1]={
 			[1]={
 				limit={
@@ -11216,7 +11930,7 @@ return {
 			[1]="curse_zones_are_hazards"
 		}
 	},
-	[467]={
+	[498]={
 		[1]={
 			[1]={
 				limit={
@@ -11232,7 +11946,7 @@ return {
 			[1]="curses_reflected_to_self"
 		}
 	},
-	[468]={
+	[499]={
 		[1]={
 			[1]={
 				limit={
@@ -11261,7 +11975,7 @@ return {
 			[1]="damage_+%_final_per_totem_in_radius_from_support_greatwood"
 		}
 	},
-	[469]={
+	[500]={
 		[1]={
 			[1]={
 				limit={
@@ -11290,7 +12004,7 @@ return {
 			[1]="damage_over_time_+%"
 		}
 	},
-	[470]={
+	[501]={
 		[1]={
 			[1]={
 				limit={
@@ -11319,7 +12033,7 @@ return {
 			[1]="damage_+%"
 		}
 	},
-	[471]={
+	[502]={
 		[1]={
 			[1]={
 				limit={
@@ -11348,7 +12062,7 @@ return {
 			[1]="damage_+%_for_non_minions"
 		}
 	},
-	[472]={
+	[503]={
 		[1]={
 			[1]={
 				limit={
@@ -11377,7 +12091,7 @@ return {
 			[1]="damage_+%_if_lost_endurance_charge_in_past_8_seconds"
 		}
 	},
-	[473]={
+	[504]={
 		[1]={
 			[1]={
 				limit={
@@ -11406,7 +12120,7 @@ return {
 			[1]="damage_+%_per_200_mana_spent_recently"
 		}
 	},
-	[474]={
+	[505]={
 		[1]={
 			[1]={
 				limit={
@@ -11435,7 +12149,7 @@ return {
 			[1]="damage_+%_per_endurance_charge"
 		}
 	},
-	[475]={
+	[506]={
 		[1]={
 			[1]={
 				limit={
@@ -11464,7 +12178,7 @@ return {
 			[1]="damage_+%_per_frenzy_charge"
 		}
 	},
-	[476]={
+	[507]={
 		[1]={
 			[1]={
 				limit={
@@ -11493,7 +12207,7 @@ return {
 			[1]="damage_+%_per_power_charge"
 		}
 	},
-	[477]={
+	[508]={
 		[1]={
 			[1]={
 				limit={
@@ -11522,7 +12236,7 @@ return {
 			[1]="damage_+%_vs_enemies_on_full_life"
 		}
 	},
-	[478]={
+	[509]={
 		[1]={
 			[1]={
 				limit={
@@ -11551,7 +12265,7 @@ return {
 			[1]="damage_+%_vs_enemies_per_freeze_shock_ignite"
 		}
 	},
-	[479]={
+	[510]={
 		[1]={
 			[1]={
 				limit={
@@ -11580,7 +12294,7 @@ return {
 			[1]="damage_+%_vs_frozen_enemies"
 		}
 	},
-	[480]={
+	[511]={
 		[1]={
 			[1]={
 				limit={
@@ -11609,7 +12323,7 @@ return {
 			[1]="damage_+%_on_full_energy_shield"
 		}
 	},
-	[481]={
+	[512]={
 		[1]={
 			[1]={
 				limit={
@@ -11638,7 +12352,7 @@ return {
 			[1]="damage_+%_when_on_full_life"
 		}
 	},
-	[482]={
+	[513]={
 		[1]={
 			[1]={
 				limit={
@@ -11667,7 +12381,7 @@ return {
 			[1]="damage_+%_when_on_low_life"
 		}
 	},
-	[483]={
+	[514]={
 		[1]={
 			[1]={
 				limit={
@@ -11696,7 +12410,7 @@ return {
 			[1]="damage_+%_while_an_ailment_on_you"
 		}
 	},
-	[484]={
+	[515]={
 		[1]={
 			[1]={
 				limit={
@@ -11725,7 +12439,7 @@ return {
 			[1]="damage_+%_while_life_leeching"
 		}
 	},
-	[485]={
+	[516]={
 		[1]={
 			[1]={
 				limit={
@@ -11754,7 +12468,7 @@ return {
 			[1]="damage_+%_while_mana_leeching"
 		}
 	},
-	[486]={
+	[517]={
 		[1]={
 			[1]={
 				limit={
@@ -11770,7 +12484,7 @@ return {
 			[1]="damage_taken_%_recouped_as_life_while_performing_attack_per_250_ms_attack_time"
 		}
 	},
-	[487]={
+	[518]={
 		[1]={
 			[1]={
 				limit={
@@ -11786,7 +12500,7 @@ return {
 			[1]="damage_taken_%_recouped_as_mana_while_performing_spell_per_250_ms_cast_time"
 		}
 	},
-	[488]={
+	[519]={
 		[1]={
 			[1]={
 				limit={
@@ -11815,7 +12529,7 @@ return {
 			[1]="damage_vs_cursed_enemies_per_enemy_curse_+%"
 		}
 	},
-	[489]={
+	[520]={
 		[1]={
 			[1]={
 				limit={
@@ -11831,7 +12545,7 @@ return {
 			[1]="damage_vs_enemies_on_low_life_+%"
 		}
 	},
-	[490]={
+	[521]={
 		[1]={
 			[1]={
 				limit={
@@ -11847,7 +12561,7 @@ return {
 			[1]="damaging_ailments_deal_damage_+%_faster"
 		}
 	},
-	[491]={
+	[522]={
 		[1]={
 			[1]={
 				limit={
@@ -11863,7 +12577,7 @@ return {
 			[1]="dangerous_resolve_attack_damage_+1%_final_per_X_armour"
 		}
 	},
-	[492]={
+	[523]={
 		[1]={
 			[1]={
 				[1]={
@@ -11896,7 +12610,7 @@ return {
 			[1]="dangerous_resolve_explosion_cooldown_ms"
 		}
 	},
-	[493]={
+	[524]={
 		[1]={
 			[1]={
 				[1]={
@@ -11929,7 +12643,7 @@ return {
 			[1]="dangerous_resolve_stack_duration_ms"
 		}
 	},
-	[494]={
+	[525]={
 		[1]={
 			[1]={
 				limit={
@@ -11945,7 +12659,7 @@ return {
 			[1]="daze_on_hit_vs_enemies_at_full_life"
 		}
 	},
-	[495]={
+	[526]={
 		[1]={
 			[1]={
 				[1]={
@@ -11978,7 +12692,7 @@ return {
 			[1]="daze_self_on_critical_hit_for_X_ms"
 		}
 	},
-	[496]={
+	[527]={
 		[1]={
 			[1]={
 				limit={
@@ -11994,7 +12708,7 @@ return {
 			[1]="deal_chaos_damage_per_second_for_10_seconds_on_hit"
 		}
 	},
-	[497]={
+	[528]={
 		[1]={
 			[1]={
 				limit={
@@ -12010,7 +12724,7 @@ return {
 			[1]="deal_no_elemental_damage"
 		}
 	},
-	[498]={
+	[529]={
 		[1]={
 			[1]={
 				limit={
@@ -12035,7 +12749,7 @@ return {
 			[1]="deal_thorns_damage_on_hit_for_X_hits_after_thorns_trigger"
 		}
 	},
-	[499]={
+	[530]={
 		[1]={
 			[1]={
 				limit={
@@ -12060,7 +12774,7 @@ return {
 			[1]="deal_thorns_damage_twice_on_hit_for_X_hits_after_thorns_trigger"
 		}
 	},
-	[500]={
+	[531]={
 		[1]={
 			[1]={
 				limit={
@@ -12089,7 +12803,7 @@ return {
 			[1]="deathmark_minion_damage_+%_final"
 		}
 	},
-	[501]={
+	[532]={
 		[1]={
 			[1]={
 				limit={
@@ -12118,7 +12832,7 @@ return {
 			[1]="difficulty_of_meeting_conditional_requirement_+%"
 		}
 	},
-	[502]={
+	[533]={
 		[1]={
 			[1]={
 				[1]={
@@ -12138,7 +12852,7 @@ return {
 			[1]="display_base_intensity_loss"
 		}
 	},
-	[503]={
+	[534]={
 		[1]={
 			[1]={
 				limit={
@@ -12176,7 +12890,7 @@ return {
 			[1]="distance_scaled_accuracy_rating_penalty_+%"
 		}
 	},
-	[504]={
+	[535]={
 		[1]={
 			[1]={
 				[1]={
@@ -12218,7 +12932,7 @@ return {
 			[2]="max_toads_per_doedre_cursed_ground"
 		}
 	},
-	[505]={
+	[536]={
 		[1]={
 			[1]={
 				limit={
@@ -12234,7 +12948,7 @@ return {
 			[1]="dot_multiplier_+"
 		}
 	},
-	[506]={
+	[537]={
 		[1]={
 			[1]={
 				limit={
@@ -12250,7 +12964,7 @@ return {
 			[1]="double_ancestral_boost_effect"
 		}
 	},
-	[507]={
+	[538]={
 		[1]={
 			[1]={
 				limit={
@@ -12279,7 +12993,7 @@ return {
 			[1]="echoed_spell_area_of_effect_+%"
 		}
 	},
-	[508]={
+	[539]={
 		[1]={
 			[1]={
 				limit={
@@ -12295,7 +13009,7 @@ return {
 			[1]="elemental_damage_cannot_be_reflected"
 		}
 	},
-	[509]={
+	[540]={
 		[1]={
 			[1]={
 				limit={
@@ -12324,7 +13038,7 @@ return {
 			[1]="elemental_damage_+%"
 		}
 	},
-	[510]={
+	[541]={
 		[1]={
 			[1]={
 				limit={
@@ -12353,7 +13067,65 @@ return {
 			[1]="elusive_effect_+%"
 		}
 	},
-	[511]={
+	[542]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					}
+				},
+				text="Hits with Supported Skills have {0}% chance to treat Enemy Monster Elemental Resistance values as inverted if Empowered"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					}
+				},
+				text="Hits with Supported Skills treat Enemy Monster Elemental Resistance values as inverted if Empowered"
+			}
+		},
+		stats={
+			[1]="empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"
+		}
+	},
+	[543]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=10,
+						[2]=10
+					}
+				},
+				text="Projectiles fired by Supported Skills cannot collide with targets until they have travelled at least {0} metre"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Projectiles fired by Supported Skills cannot collide with targets until they have travelled at least {0} metres"
+			}
+		},
+		stats={
+			[1]="enemies_within_x_units_avoid_your_projectiles"
+		}
+	},
+	[544]={
 		[1]={
 			[1]={
 				limit={
@@ -12386,7 +13158,7 @@ return {
 			[1]="enemies_you_shock_movement_speed_+%"
 		}
 	},
-	[512]={
+	[545]={
 		[1]={
 			[1]={
 				limit={
@@ -12415,7 +13187,7 @@ return {
 			[1]="enemies_you_shock_take_%_increased_physical_damage"
 		}
 	},
-	[513]={
+	[546]={
 		[1]={
 			[1]={
 				limit={
@@ -12431,7 +13203,7 @@ return {
 			[1]="support_seraphs_heart_enemy_hits_%_chance_to_treat_all_resistances_as_90%"
 		}
 	},
-	[514]={
+	[547]={
 		[1]={
 			[1]={
 				limit={
@@ -12447,7 +13219,7 @@ return {
 			[1]="enemy_phys_reduction_%_penalty_vs_hit"
 		}
 	},
-	[515]={
+	[548]={
 		[1]={
 			[1]={
 				limit={
@@ -12476,7 +13248,40 @@ return {
 			[1]="energy_generated_+%"
 		}
 	},
-	[516]={
+	[549]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Guard duration is {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Guard duration is {0} seconds"
+			}
+		},
+		stats={
+			[1]="entering_readied_stance_guard_duration_X_ms"
+		}
+	},
+	[550]={
 		[1]={
 			[1]={
 				limit={
@@ -12492,7 +13297,7 @@ return {
 			[1]="evasion_+%_while_performing_action_per_250_ms_attack_time"
 		}
 	},
-	[517]={
+	[551]={
 		[1]={
 			[1]={
 				limit={
@@ -12508,7 +13313,7 @@ return {
 			[1]="explode_on_low_life_%_maximum_life_to_deal"
 		}
 	},
-	[518]={
+	[552]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -12547,7 +13352,32 @@ return {
 			[1]="exposure_effect_+%"
 		}
 	},
-	[519]={
+	[553]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills extract {0} additional Impale on Hit"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]=1
+					}
+				},
+				text="Supported Skills extract {0} additional Impales on Hit"
+			}
+		},
+		stats={
+			[1]="extract_up_to_X_additional_impale_stacks_on_hit"
+		}
+	},
+	[554]={
 		[1]={
 			[1]={
 				limit={
@@ -12563,7 +13393,7 @@ return {
 			[1]="faster_bleed_%"
 		}
 	},
-	[520]={
+	[555]={
 		[1]={
 			[1]={
 				limit={
@@ -12592,7 +13422,7 @@ return {
 			[1]="faster_burn_%"
 		}
 	},
-	[521]={
+	[556]={
 		[1]={
 			[1]={
 				limit={
@@ -12608,7 +13438,7 @@ return {
 			[1]="faster_poison_%"
 		}
 	},
-	[522]={
+	[557]={
 		[1]={
 			[1]={
 				limit={
@@ -12624,7 +13454,7 @@ return {
 			[1]="faster_poison_%_per_current_rage"
 		}
 	},
-	[523]={
+	[558]={
 		[1]={
 			[1]={
 				limit={
@@ -12653,7 +13483,7 @@ return {
 			[1]="feeding_frenzy_minion_damage_+%_final"
 		}
 	},
-	[524]={
+	[559]={
 		[1]={
 			[1]={
 				limit={
@@ -12682,7 +13512,23 @@ return {
 			[1]="feeding_frenzy_minion_damage_taken_+%_final"
 		}
 	},
-	[525]={
+	[560]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Final Strikes of Supported Skills Break {0} Armour on Hit"
+			}
+		},
+		stats={
+			[1]="final_strike_apply_X_armour_break_on_hit"
+		}
+	},
+	[561]={
 		[1]={
 			[1]={
 				limit={
@@ -12698,23 +13544,7 @@ return {
 			[1]="final_strike_attack_damage_%_dealt_as_armour_break"
 		}
 	},
-	[526]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Final Strike of Supported Skill is Ancestrally Boosted"
-			}
-		},
-		stats={
-			[1]="final_strike_is_ancestrally_boosted"
-		}
-	},
-	[527]={
+	[562]={
 		[1]={
 			[1]={
 				limit={
@@ -12743,7 +13573,7 @@ return {
 			[1]="fire_damage_+%"
 		}
 	},
-	[528]={
+	[563]={
 		[1]={
 			[1]={
 				limit={
@@ -12759,7 +13589,7 @@ return {
 			[1]="fire_dot_multiplier_+"
 		}
 	},
-	[529]={
+	[564]={
 		[1]={
 			[1]={
 				[1]={
@@ -12779,7 +13609,7 @@ return {
 			[1]="firestorm_drop_burning_ground_duration_ms"
 		}
 	},
-	[530]={
+	[565]={
 		[1]={
 			[1]={
 				limit={
@@ -12795,7 +13625,44 @@ return {
 			[1]="flame_pillar_support_maximum_pillars_per_skill_use"
 		}
 	},
-	[531]={
+	[566]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Projectiles from Supported Skills deal {0} to {1} added Fire Damage if they Pierce an Ignited enemy"
+			}
+		},
+		stats={
+			[1]="flamepierce_minimum_added_fire_damage_if_pierced_ignited_enemy",
+			[2]="flamepierce_maximum_added_fire_damage_if_pierced_ignited_enemy"
+		}
+	},
+	[567]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Projectiles from Supported Skills Pierce Ignited enemies an additional time"
+			}
+		},
+		stats={
+			[1]="flamepierce_pierce_one_ignited_enemy"
+		}
+	},
+	[568]={
 		[1]={
 			[1]={
 				limit={
@@ -12824,7 +13691,7 @@ return {
 			[1]="fortify_duration_+%"
 		}
 	},
-	[532]={
+	[569]={
 		[1]={
 			[1]={
 				limit={
@@ -12840,7 +13707,7 @@ return {
 			[1]="freeze_applies_%_physical_damage_taken_as_armour_break"
 		}
 	},
-	[533]={
+	[570]={
 		[1]={
 			[1]={
 				limit={
@@ -12856,7 +13723,7 @@ return {
 			[1]="freeze_applies_cold_resistance_+"
 		}
 	},
-	[534]={
+	[571]={
 		[1]={
 			[1]={
 				limit={
@@ -12885,7 +13752,7 @@ return {
 			[1]="freeze_duration_ms_+"
 		}
 	},
-	[535]={
+	[572]={
 		[1]={
 			[1]={
 				limit={
@@ -12914,7 +13781,44 @@ return {
 			[1]="freeze_duration_+%"
 		}
 	},
-	[536]={
+	[573]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Projectiles from Supported Skills Fork after hitting a Frozen enemy"
+			}
+		},
+		stats={
+			[1]="freezefork_fork_once_on_hitting_frozen_enemy"
+		}
+	},
+	[574]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Projectiles from Supported Skills deal {0} to {1} added Cold Damage after Forking"
+			}
+		},
+		stats={
+			[1]="freezefork_minimum_added_cold_damage_if_forked_from_frozen_enemy",
+			[2]="freezefork_maximum_added_cold_damage_if_forked_from_frozen_enemy"
+		}
+	},
+	[575]={
 		[1]={
 			[1]={
 				[1]={
@@ -12934,7 +13838,7 @@ return {
 			[1]="base_freezing_enemy_chills_enemies_in_radius"
 		}
 	},
-	[537]={
+	[576]={
 		[1]={
 			[1]={
 				limit={
@@ -12950,7 +13854,7 @@ return {
 			[1]="from_quality_brand_activation_rate_+%_final_if_75%_attached_duration_expired"
 		}
 	},
-	[538]={
+	[577]={
 		[1]={
 			[1]={
 				limit={
@@ -12979,7 +13883,7 @@ return {
 			[1]="frost_bomb_damage_+%_final_per_100ms_duration"
 		}
 	},
-	[539]={
+	[578]={
 		[1]={
 			[1]={
 				limit={
@@ -12995,7 +13899,7 @@ return {
 			[1]="fully_break_enemies_armour_on_heavy_stun"
 		}
 	},
-	[540]={
+	[579]={
 		[1]={
 			[1]={
 				[1]={
@@ -13015,7 +13919,23 @@ return {
 			[1]="fully_broken_armour_and_sundered_armour_duration_ms_+"
 		}
 	},
-	[541]={
+	[580]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Fully Broken Armour you inflict with Supported Skill also increases Cold Damage Taken from Hits"
+			}
+		},
+		stats={
+			[1]="fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_damage"
+		}
+	},
+	[581]={
 		[1]={
 			[1]={
 				[1]={
@@ -13035,7 +13955,7 @@ return {
 			[1]="fully_broken_armour_duration_ms_removed_on_hit"
 		}
 	},
-	[542]={
+	[582]={
 		[1]={
 			[1]={
 				limit={
@@ -13051,7 +13971,7 @@ return {
 			[1]="gain_%_of_base_wand_damage_as_added_spell_damage"
 		}
 	},
-	[543]={
+	[583]={
 		[1]={
 			[1]={
 				limit={
@@ -13067,13 +13987,25 @@ return {
 			[1]="gain_1_rage_on_use_%_chance"
 		}
 	},
-	[544]={
+	[584]={
 		[1]={
 			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=3
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
 				},
+				text="Supported Skills generate {0} Glory when you kill an enemy"
+			}
+		},
+		stats={
+			[1]="gain_X_glory_when_an_enemy_is_killed"
+		}
+	},
+	[585]={
+		[1]={
+			[1]={
 				limit={
 					[1]={
 						[1]=1,
@@ -13082,19 +14014,19 @@ return {
 					[2]={
 						[1]=1,
 						[2]="#"
-					},
-					[3]={
-						[1]=1000,
-						[2]=1000
 					}
 				},
-				text="Gain {1} Guard per ten Strength when you Stun an Enemy\nGain an additional {0} Guard per ten Strength if Heavily Stunning\nGuard duration is {2} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=3
-				},
+				text="When you enter Ready Stance with Supported Skills, gain Guard equal to {1}% of maximum Life plus {0}"
+			}
+		},
+		stats={
+			[1]="gain_X_guard_on_entering_readied_stance",
+			[2]="gain_%_of_maximum_life_as_guard_on_entering_readied_stance"
+		}
+	},
+	[586]={
+		[1]={
+			[1]={
 				limit={
 					[1]={
 						[1]=1,
@@ -13103,22 +14035,70 @@ return {
 					[2]={
 						[1]=1,
 						[2]="#"
+					}
+				},
+				text="Gain {1} Guard when you Stun an Enemy\nGain an additional {0} Guard if Heavy Stunning\n"
+			}
+		},
+		stats={
+			[1]="gain_X_guard_on_heavy_stun",
+			[2]="gain_X_guard_on_stun"
+		}
+	},
+	[587]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
 					},
-					[3]={
-						[1]="#",
+					[2]={
+						[1]=1,
 						[2]="#"
 					}
 				},
-				text="Gain {1} Guard per ten Strength when you Stun an Enemy\nGain an additional {0} Guard per ten Strength if Heavily Stunning\nGuard duration is {2} seconds"
+				text="Gain {1} Guard per ten Strength when you Stun an Enemy\nGain an additional {0} Guard per ten Strength if Heavy Stunning"
 			}
 		},
 		stats={
 			[1]="gain_X_guard_on_heavy_stun_per_10_strength",
-			[2]="gain_X_guard_on_stun_per_10_strength",
-			[3]="guard_on_stun_guard_duration_ms"
+			[2]="gain_X_guard_on_stun_per_10_strength"
 		}
 	},
-	[545]={
+	[588]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills grant {0} Life Flask Charges for each Corpse Consumed"
+			}
+		},
+		stats={
+			[1]="gain_X_life_flask_charges_on_using_corpse"
+		}
+	},
+	[589]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills grant {0} Mana Flask Charges for each Corpse Consumed"
+			}
+		},
+		stats={
+			[1]="gain_X_mana_flask_charges_on_using_corpse"
+		}
+	},
+	[590]={
 		[1]={
 			[1]={
 				limit={
@@ -13134,7 +14114,7 @@ return {
 			[1]="gain_X_perfection_on_successful_perfect_timing"
 		}
 	},
-	[546]={
+	[591]={
 		[1]={
 			[1]={
 				limit={
@@ -13143,14 +14123,14 @@ return {
 						[2]=1
 					}
 				},
-				text="Successfully executing Perfect Timing with Supported Skills grants a stack of Tasalio's Rhythm\nAll Tasalio's Rhythm is lost on failing to execute any Perfect Timing\n Supported Skills deal 10% more Damage for each stack of Tasalio's Rhythm\n Supported Skills have a 30% shorter Perfect Timing window for each stack of Tasalio's Rhythm\n Tasalio's Rhythm stacks up to 5 times"
+				text="Successfully executing Perfect Timing with Supported Skills grants a stack of Tasalio's Rhythm\nAll Tasalio's Rhythm is lost on failing to execute any Perfect Timing\n Supported Skills deal 15% more Damage for each stack of Tasalio's Rhythm\n Supported Skills have a 50% shorter Perfect Timing window for each stack of Tasalio's Rhythm\n Tasalio's Rhythm stacks up to 3 times"
 			}
 		},
 		stats={
 			[1]="gain_X_tasalios_perfection_on_perfect_timing"
 		}
 	},
-	[547]={
+	[592]={
 		[1]={
 			[1]={
 				limit={
@@ -13166,7 +14146,7 @@ return {
 			[1]="gain_X_volatility_on_empowered_skill_use"
 		}
 	},
-	[548]={
+	[593]={
 		[1]={
 			[1]={
 				limit={
@@ -13191,7 +14171,23 @@ return {
 			[1]="gain_X_wildshard_stacks_on_cast"
 		}
 	},
-	[549]={
+	[594]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain Corrupted Blood equal to {0}% of your maximum Life on Hit with Supported Skills"
+			}
+		},
+		stats={
+			[1]="gain_corrupted_blood_%_maximum_life_on_hit"
+		}
+	},
+	[595]={
 		[1]={
 			[1]={
 				[1]={
@@ -13224,7 +14220,7 @@ return {
 			[1]="gain_dangerous_resolve_stack_per_X_ms_channeling"
 		}
 	},
-	[550]={
+	[596]={
 		[1]={
 			[1]={
 				limit={
@@ -13271,7 +14267,7 @@ return {
 			[2]="gain_endurance_charge_on_melee_stun_%"
 		}
 	},
-	[551]={
+	[597]={
 		[1]={
 			[1]={
 				limit={
@@ -13287,7 +14283,7 @@ return {
 			[1]="gain_energy_shield_cost_equal_to_intelligence"
 		}
 	},
-	[552]={
+	[598]={
 		[1]={
 			[1]={
 				limit={
@@ -13303,7 +14299,7 @@ return {
 			[1]="gain_frenzy_charge_on_kill_vs_enemies_with_5+_poisons_%"
 		}
 	},
-	[553]={
+	[599]={
 		[1]={
 			[1]={
 				limit={
@@ -13319,7 +14315,7 @@ return {
 			[1]="gain_frenzy_charge_on_killing_blow_vs_enemies_with_5+_poisons_%"
 		}
 	},
-	[554]={
+	[600]={
 		[1]={
 			[1]={
 				limit={
@@ -13340,7 +14336,7 @@ return {
 			[2]="consume_%_of_maximum_mana_flask_charges_on_skill_use"
 		}
 	},
-	[555]={
+	[601]={
 		[1]={
 			[1]={
 				limit={
@@ -13356,7 +14352,7 @@ return {
 			[1]="gain_%_of_damage_as_physical_per_20_life_cost_up_to_40_%"
 		}
 	},
-	[556]={
+	[602]={
 		[1]={
 			[1]={
 				limit={
@@ -13372,7 +14368,7 @@ return {
 			[1]="gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds"
 		}
 	},
-	[557]={
+	[603]={
 		[1]={
 			[1]={
 				limit={
@@ -13388,7 +14384,7 @@ return {
 			[1]="gain_power_charge_on_kill_with_hit_%"
 		}
 	},
-	[558]={
+	[604]={
 		[1]={
 			[1]={
 				limit={
@@ -13413,7 +14409,7 @@ return {
 			[1]="gain_righteous_charge_on_mana_spent_%"
 		}
 	},
-	[559]={
+	[605]={
 		[1]={
 			[1]={
 				[1]={
@@ -13446,7 +14442,7 @@ return {
 			[1]="gain_unholy_might_for_X_ms_on_command"
 		}
 	},
-	[560]={
+	[606]={
 		[1]={
 			[1]={
 				[1]={
@@ -13466,23 +14462,7 @@ return {
 			[1]="gain_vaal_soul_on_hit_cooldown_ms"
 		}
 	},
-	[561]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills grant {0}% of Maximum Rage on Melee hit"
-			}
-		},
-		stats={
-			[1]="gain_x%_of_maximum_rage_on_melee_hit"
-		}
-	},
-	[562]={
+	[607]={
 		[1]={
 			[1]={
 				limit={
@@ -13491,7 +14471,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Gain {0} Endurance Charge on Heavily Stunning a Unique Enemy with Supported Skill"
+				text="Gain {0} Endurance Charge on Heavy Stunning a Unique Enemy with Supported Skill"
 			},
 			[2]={
 				limit={
@@ -13500,14 +14480,30 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Endurance Charges on Heavily Stunning a Unique Enemy with Supported Skill"
+				text="Gain {0} Endurance Charges on Heavy Stunning a Unique Enemy with Supported Skill"
 			}
 		},
 		stats={
 			[1]="gain_x_endurance_charges_on_heavy_stunning_unique_enemy"
 		}
 	},
-	[563]={
+	[608]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills grant {0} Rage on Hitting a Bleeding enemy"
+			}
+		},
+		stats={
+			[1]="gain_x_rage_on_hit_bleeding_enemy"
+		}
+	},
+	[609]={
 		[1]={
 			[1]={
 				limit={
@@ -13523,7 +14519,7 @@ return {
 			[1]="gain_x_rage_on_melee_hit"
 		}
 	},
-	[564]={
+	[610]={
 		[1]={
 			[1]={
 				limit={
@@ -13539,7 +14535,7 @@ return {
 			[1]="gem_display_quality_has_no_effect"
 		}
 	},
-	[565]={
+	[611]={
 		[1]={
 			[1]={
 				limit={
@@ -13555,7 +14551,7 @@ return {
 			[1]="global_hit_causes_monster_flee_%"
 		}
 	},
-	[566]={
+	[612]={
 		[1]={
 			[1]={
 				limit={
@@ -13571,7 +14567,7 @@ return {
 			[1]="global_knockback"
 		}
 	},
-	[567]={
+	[613]={
 		[1]={
 			[1]={
 				limit={
@@ -13592,7 +14588,7 @@ return {
 			[2]="global_maximum_added_chaos_damage"
 		}
 	},
-	[568]={
+	[614]={
 		[1]={
 			[1]={
 				limit={
@@ -13613,7 +14609,7 @@ return {
 			[2]="global_maximum_added_cold_damage"
 		}
 	},
-	[569]={
+	[615]={
 		[1]={
 			[1]={
 				limit={
@@ -13634,7 +14630,7 @@ return {
 			[2]="global_maximum_added_fire_damage"
 		}
 	},
-	[570]={
+	[616]={
 		[1]={
 			[1]={
 				limit={
@@ -13655,7 +14651,7 @@ return {
 			[2]="global_maximum_added_lightning_damage"
 		}
 	},
-	[571]={
+	[617]={
 		[1]={
 			[1]={
 				limit={
@@ -13676,7 +14672,7 @@ return {
 			[2]="global_maximum_added_physical_damage"
 		}
 	},
-	[572]={
+	[618]={
 		[1]={
 			[1]={
 				limit={
@@ -13705,7 +14701,7 @@ return {
 			[1]="greater_projectile_intensity_projectile_damage_+%_final_per_intensity"
 		}
 	},
-	[573]={
+	[619]={
 		[1]={
 			[1]={
 				limit={
@@ -13714,14 +14710,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grenades from Supported Skills cannot explode unless Detonated by a Detonator"
+				text="Grenades from Supported Skills can be Detonated by Detonator Skills, but cannot otherwise explode"
 			}
 		},
 		stats={
 			[1]="grenade_only_detonate_from_detonators"
 		}
 	},
-	[574]={
+	[620]={
 		[1]={
 			[1]={
 				limit={
@@ -13746,7 +14742,7 @@ return {
 			[1]="grenade_skill_%_chance_to_explode_twice"
 		}
 	},
-	[575]={
+	[621]={
 		[1]={
 			[1]={
 				limit={
@@ -13775,7 +14771,7 @@ return {
 			[1]="grenade_skill_cooldown_speed_+%"
 		}
 	},
-	[576]={
+	[622]={
 		[1]={
 			[1]={
 				limit={
@@ -13791,7 +14787,77 @@ return {
 			[1]="grenade_skill_does_not_bounce_off_ground"
 		}
 	},
-	[577]={
+	[623]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Grenades fired by Supported Skills deal {0}% more Damage for each Second they've been stationary, up to a maximum of {1}%"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Grenades fired by Supported Skills deal {0}% less Damage for each Second they've been stationary, up to a maximum of {1}%"
+			}
+		},
+		stats={
+			[1]="grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap",
+			[2]="grenade_hit_damage_+%_final_per_500_ms_stopped_cap"
+		}
+	},
+	[624]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="DNT-UNUSED grenades_can_be_detonated_by_detonators"
+			}
+		},
+		stats={
+			[1]="grenades_can_be_detonated_by_detonators"
+		}
+	},
+	[625]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Grenades from Supported Skills cannot explode unless Detonated by a Detonator"
+			}
+		},
+		stats={
+			[1]="grenades_have_infinite_fuse"
+		}
+	},
+	[626]={
 		[1]={
 			[1]={
 				limit={
@@ -13820,7 +14886,7 @@ return {
 			[1]="ground_effects_apply_cooldown_speed_+%_final"
 		}
 	},
-	[578]={
+	[627]={
 		[1]={
 			[1]={
 				limit={
@@ -13836,7 +14902,23 @@ return {
 			[1]="ground_effects_cannot_trigger"
 		}
 	},
-	[579]={
+	[628]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills apply Grounding Rod when Electrocuting an enemy"
+			}
+		},
+		stats={
+			[1]="grounding_rod_create_rod_on_electrocuting_enemy"
+		}
+	},
+	[629]={
 		[1]={
 			[1]={
 				limit={
@@ -13845,7 +14927,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger Static Shocks on Shocking an enemy"
+				text="Supported Skills have {0}% chance to Trigger the Matching Static Shocks skill on Shocking or Electrocuting an enemy"
 			},
 			[2]={
 				limit={
@@ -13854,64 +14936,63 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Static Shocks when Shocking an enemy"
+				text="Supported Skills Trigger the Matching Static Shocks skill when Shocking or Electrocuting an enemy"
 			}
 		},
 		stats={
 			[1]="grounding_shocks_chance_%_to_create_orb_on_shocking_enemy"
 		}
 	},
-	[580]={
+	[630]={
 		[1]={
 			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
 				limit={
 					[1]={
-						[1]=1,
-						[2]=1
+						[1]=1000,
+						[2]=1000
 					}
 				},
-				text="Supported Skills create {0} additional Haemocrystal when Consuming Aggravated Bleeding"
+				text="Guard duration is {0} second"
 			},
 			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
 				},
-				text="Supported Skills create {0} additional Haemocrystals when Consuming Aggravated Bleeding"
-			}
-		},
-		stats={
-			[1]="haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed"
-		}
-	},
-	[581]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="Hazards created by Supported Skills rearm after they are triggered"
-			},
-			[2]={
 				limit={
 					[1]={
 						[1]="#",
 						[2]="#"
 					}
 				},
-				text="Hazards created by Supported Skills have {0}% chance to rearm after they are triggered"
+				text="Guard duration is {0} seconds"
 			}
 		},
 		stats={
-			[1]="hazard_rearm_%_chance"
+			[1]="guard_on_stun_guard_duration_ms"
 		}
 	},
-	[582]={
+	[631]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hazards created by Supported Skills have {0}% Surpassing Chance to Rearm"
+			}
+		},
+		stats={
+			[1]="hazard_rearm_surpassing_%_chance"
+		}
+	},
+	[632]={
 		[1]={
 			[1]={
 				limit={
@@ -13927,7 +15008,7 @@ return {
 			[1]="hazards_trigger_at_end_of_duration_instead"
 		}
 	},
-	[583]={
+	[633]={
 		[1]={
 			[1]={
 				limit={
@@ -13956,7 +15037,7 @@ return {
 			[1]="herald_effect_on_self_+%"
 		}
 	},
-	[584]={
+	[634]={
 		[1]={
 			[1]={
 				limit={
@@ -13985,7 +15066,7 @@ return {
 			[1]="hex_transfer_on_death_range_+%"
 		}
 	},
-	[585]={
+	[635]={
 		[1]={
 			[1]={
 				limit={
@@ -14014,7 +15095,23 @@ return {
 			[1]="hit_damage_+%"
 		}
 	},
-	[586]={
+	[636]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hit Damage from Supported Skills does not\nremove Corrupted Blood"
+			}
+		},
+		stats={
+			[1]="hits_cannot_consume_corrupted_blood"
+		}
+	},
+	[637]={
 		[1]={
 			[1]={
 				limit={
@@ -14030,7 +15127,7 @@ return {
 			[1]="hits_ignore_enemy_fire_resistance"
 		}
 	},
-	[587]={
+	[638]={
 		[1]={
 			[1]={
 				limit={
@@ -14046,7 +15143,7 @@ return {
 			[1]="hits_ignore_enemy_monster_physical_damage_reduction_%_chance"
 		}
 	},
-	[588]={
+	[639]={
 		[1]={
 			[1]={
 				limit={
@@ -14062,23 +15159,32 @@ return {
 			[1]="ice_crystal_explosion_cold_damage_can_impale"
 		}
 	},
-	[589]={
+	[640]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
+						[2]=1
+					}
+				},
+				text="Ice Crystals created by Supported Skills Impale on Hit"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
 						[2]="#"
 					}
 				},
-				text="Ice Crystals created by Supported Skills have {0}% chance to Impale"
+				text="Ice Crystals created by Supported Skills Impale {0} times on Hit"
 			}
 		},
 		stats={
-			[1]="ice_crystal_explosion_impale_chance_%"
+			[1]="ice_crystal_explosion_impales_X_times_on_hit"
 		}
 	},
-	[590]={
+	[641]={
 		[1]={
 			[1]={
 				limit={
@@ -14107,7 +15213,7 @@ return {
 			[1]="ignite_duration_+%"
 		}
 	},
-	[591]={
+	[642]={
 		[1]={
 			[1]={
 				limit={
@@ -14136,7 +15242,7 @@ return {
 			[1]="ignite_effect_+%_final_against_frozen_enemies"
 		}
 	},
-	[592]={
+	[643]={
 		[1]={
 			[1]={
 				limit={
@@ -14152,7 +15258,7 @@ return {
 			[1]="ignites_apply_fire_resistance_+"
 		}
 	},
-	[593]={
+	[644]={
 		[1]={
 			[1]={
 				limit={
@@ -14181,32 +15287,7 @@ return {
 			[1]="impale_magnitude_+%"
 		}
 	},
-	[594]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=99
-					}
-				},
-				text="Supported Skills have {0}% chance to Impale Enemies on Hit"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]="#"
-					}
-				},
-				text="Supported Skills Impale Enemies on Hit"
-			}
-		},
-		stats={
-			[1]="impale_on_hit_%_chance"
-		}
-	},
-	[595]={
+	[645]={
 		[1]={
 			[1]={
 				limit={
@@ -14222,7 +15303,7 @@ return {
 			[1]="impale_support_physical_damage_+%_final"
 		}
 	},
-	[596]={
+	[646]={
 		[1]={
 			[1]={
 				limit={
@@ -14251,7 +15332,7 @@ return {
 			[1]="inc_aoe_plus_more_area_damage_+%_final"
 		}
 	},
-	[597]={
+	[647]={
 		[1]={
 			[1]={
 				[1]={
@@ -14284,7 +15365,7 @@ return {
 			[1]="inflict_exposure_for_x_ms_on_cold_crit"
 		}
 	},
-	[598]={
+	[648]={
 		[1]={
 			[1]={
 				[1]={
@@ -14317,7 +15398,7 @@ return {
 			[1]="inflict_exposure_for_x_ms_on_ignite"
 		}
 	},
-	[599]={
+	[649]={
 		[1]={
 			[1]={
 				[1]={
@@ -14350,7 +15431,32 @@ return {
 			[1]="inflict_exposure_for_x_ms_on_shock"
 		}
 	},
-	[600]={
+	[650]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills Impale on Hit"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Impale {0} times on Hit"
+			}
+		},
+		stats={
+			[1]="inflict_impale_X_times_on_hit"
+		}
+	},
+	[651]={
 		[1]={
 			[1]={
 				limit={
@@ -14379,7 +15485,7 @@ return {
 			[1]="inspiration_charge_duration_+%"
 		}
 	},
-	[601]={
+	[652]={
 		[1]={
 			[1]={
 				limit={
@@ -14404,7 +15510,7 @@ return {
 			[1]="instability_on_critical_%_chance"
 		}
 	},
-	[602]={
+	[653]={
 		[1]={
 			[1]={
 				limit={
@@ -14420,7 +15526,7 @@ return {
 			[1]="instilling_all_damage_%_to_gain_as_instilling_type"
 		}
 	},
-	[603]={
+	[654]={
 		[1]={
 			[1]={
 				limit={
@@ -14449,7 +15555,7 @@ return {
 			[1]="intensity_loss_frequency_while_moving_+%"
 		}
 	},
-	[604]={
+	[655]={
 		[1]={
 			[1]={
 				limit={
@@ -14458,14 +15564,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Heavily Stunning Enemies which are Ignited and Fully Armour Broken with Supported Skills will permanently Intimidate them"
+				text="Heavy Stunning Enemies which are Ignited and Fully Armour Broken with Supported Skills will permanently Intimidate them"
 			}
 		},
 		stats={
 			[1]="intimidate_on_heavy_stun_vs_ignited_and_fully_armour_broken"
 		}
 	},
-	[605]={
+	[656]={
 		[1]={
 			[1]={
 				limit={
@@ -14490,7 +15596,7 @@ return {
 			[1]="iron_grip_damage_modifier_effectiveness_%"
 		}
 	},
-	[606]={
+	[657]={
 		[1]={
 			[1]={
 				limit={
@@ -14515,7 +15621,7 @@ return {
 			[1]="iron_will_damage_modifier_effectiveness_%"
 		}
 	},
-	[607]={
+	[658]={
 		[1]={
 			[1]={
 				limit={
@@ -14531,7 +15637,36 @@ return {
 			[1]="number_of_warcries_exerting_this_action"
 		}
 	},
-	[608]={
+	[659]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Enemies in Jagged Ground created by Supported Skills take {0}% increased Damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Enemies in Jagged Ground created by Supported Skills take {0}% reduced Damage"
+			}
+		},
+		stats={
+			[1]="jagged_ground_enemy_damage_taken_+%"
+		}
+	},
+	[660]={
 		[1]={
 			[1]={
 				limit={
@@ -14540,14 +15675,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Melee Skills that don't raise a Shield deal {0}% more Damage if you've Blocked while using Supported Skills Recently"
+				text="Non-Blocking Melee Skills deal {0}% more Damage if you've Blocked a Hit with Supported Skills Recently"
 			}
 		},
 		stats={
 			[1]="knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"
 		}
 	},
-	[609]={
+	[661]={
 		[1]={
 			[1]={
 				limit={
@@ -14556,14 +15691,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to Knock Enemies Back with Hits at Close Range"
+				text="Supported Skills have {0}% chance to Knock Enemies Back with Hits on targets within 2 metres"
 			}
 		},
 		stats={
 			[1]="knockback_chance_%_at_close_range"
 		}
 	},
-	[610]={
+	[662]={
 		[1]={
 			[1]={
 				limit={
@@ -14592,7 +15727,7 @@ return {
 			[1]="knockback_distance_+%"
 		}
 	},
-	[611]={
+	[663]={
 		[1]={
 			[1]={
 				limit={
@@ -14608,7 +15743,7 @@ return {
 			[1]="life_leech_from_source_not_removed_at_full_life"
 		}
 	},
-	[612]={
+	[664]={
 		[1]={
 			[1]={
 				limit={
@@ -14637,7 +15772,7 @@ return {
 			[1]="lightning_ailment_effect_+%"
 		}
 	},
-	[613]={
+	[665]={
 		[1]={
 			[1]={
 				limit={
@@ -14666,7 +15801,7 @@ return {
 			[1]="lightning_damage_+%"
 		}
 	},
-	[614]={
+	[666]={
 		[1]={
 			[1]={
 				limit={
@@ -14682,7 +15817,7 @@ return {
 			[1]="lightning_damage_roll_always_min_or_max"
 		}
 	},
-	[615]={
+	[667]={
 		[1]={
 			[1]={
 				limit={
@@ -14711,7 +15846,7 @@ return {
 			[1]="local_gem_dex_requirement_+%"
 		}
 	},
-	[616]={
+	[668]={
 		[1]={
 			[1]={
 				limit={
@@ -14740,7 +15875,7 @@ return {
 			[1]="local_gem_int_requirement_+%"
 		}
 	},
-	[617]={
+	[669]={
 		[1]={
 			[1]={
 				limit={
@@ -14769,7 +15904,7 @@ return {
 			[1]="local_gem_str_requirement_+%"
 		}
 	},
-	[618]={
+	[670]={
 		[1]={
 			[1]={
 				limit={
@@ -14785,7 +15920,7 @@ return {
 			[1]="lose_%_of_life_es_and_mana_when_skill_is_used"
 		}
 	},
-	[619]={
+	[671]={
 		[1]={
 			[1]={
 				limit={
@@ -14810,23 +15945,7 @@ return {
 			[1]="lose_%_of_maximum_rage_on_dealing_critical_strike"
 		}
 	},
-	[620]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="You Recoup {0}% of Damage taken from Supported Minion's Life this way as Life"
-			}
-		},
-		stats={
-			[1]="loyalty_%_of_redirected_damage_recouped_as_life_for_owner"
-		}
-	},
-	[621]={
+	[672]={
 		[1]={
 			[1]={
 				limit={
@@ -14855,7 +15974,7 @@ return {
 			[1]="maim_effect_+%"
 		}
 	},
-	[622]={
+	[673]={
 		[1]={
 			[1]={
 				limit={
@@ -14880,7 +15999,7 @@ return {
 			[1]="maim_on_hit_%"
 		}
 	},
-	[623]={
+	[674]={
 		[1]={
 			[1]={
 				limit={
@@ -14896,7 +16015,7 @@ return {
 			[1]="mana_leech_from_elemental_instead"
 		}
 	},
-	[624]={
+	[675]={
 		[1]={
 			[1]={
 				limit={
@@ -14934,7 +16053,7 @@ return {
 			[2]="manaweave_added_lightning_damage_%_cost_if_payable"
 		}
 	},
-	[625]={
+	[676]={
 		[1]={
 			[1]={
 				limit={
@@ -14950,7 +16069,7 @@ return {
 			[1]="manaweave_added_cold_damage_%_cost_if_payable"
 		}
 	},
-	[626]={
+	[677]={
 		[1]={
 			[1]={
 				[1]={
@@ -14970,7 +16089,36 @@ return {
 			[1]="marked_enemies_leech_physical_attack_damage_taken_as_mana_to_you_permyriad"
 		}
 	},
-	[627]={
+	[678]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Targets Marked by Supported Skills take {0}% increased Armour Break"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Targets Marked by Supported Skills take {0}% reduced Armour Break"
+			}
+		},
+		stats={
+			[1]="marked_enemy_armour_break_taken_+%"
+		}
+	},
+	[679]={
 		[1]={
 			[1]={
 				[1]={
@@ -14990,7 +16138,7 @@ return {
 			[1]="marked_enemies_leech_physical_attack_damage_taken_as_life_to_you_permyriad"
 		}
 	},
-	[628]={
+	[680]={
 		[1]={
 			[1]={
 				limit={
@@ -15006,7 +16154,7 @@ return {
 			[1]="marked_target_%_physical_damage_taken_as_armour_break"
 		}
 	},
-	[629]={
+	[681]={
 		[1]={
 			[1]={
 				limit={
@@ -15022,7 +16170,7 @@ return {
 			[1]="marks_avoid_consumption_when_first_activated"
 		}
 	},
-	[630]={
+	[682]={
 		[1]={
 			[1]={
 				limit={
@@ -15051,7 +16199,7 @@ return {
 			[1]="support_melee_physical_damage_+%_final"
 		}
 	},
-	[631]={
+	[683]={
 		[1]={
 			[1]={
 				limit={
@@ -15076,7 +16224,7 @@ return {
 			[1]="maximum_curse_zones_allowed"
 		}
 	},
-	[632]={
+	[684]={
 		[1]={
 			[1]={
 				limit={
@@ -15092,7 +16240,7 @@ return {
 			[1]="maximum_dangerous_resolve_stacks"
 		}
 	},
-	[633]={
+	[685]={
 		[1]={
 			[1]={
 				limit={
@@ -15108,7 +16256,7 @@ return {
 			[1]="maximum_intensify_stacks"
 		}
 	},
-	[634]={
+	[686]={
 		[1]={
 			[1]={
 				limit={
@@ -15137,7 +16285,7 @@ return {
 			[1]="melee_damage_+%"
 		}
 	},
-	[635]={
+	[687]={
 		[1]={
 			[1]={
 				limit={
@@ -15166,7 +16314,7 @@ return {
 			[1]="melee_damage_vs_bleeding_enemies_+%"
 		}
 	},
-	[636]={
+	[688]={
 		[1]={
 			[1]={
 				limit={
@@ -15195,7 +16343,7 @@ return {
 			[1]="melee_physical_damage_+%"
 		}
 	},
-	[637]={
+	[689]={
 		[1]={
 			[1]={
 				[1]={
@@ -15215,123 +16363,7 @@ return {
 			[1]="melee_range_+"
 		}
 	},
-	[638]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Mine Detonation Area of Effect"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Mine Detonation Area of Effect"
-			}
-		},
-		stats={
-			[1]="mine_detonation_radius_+%"
-		}
-	},
-	[639]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Mines from Supported Skills have {0}% increased Detonation Speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Mines from Supported Skills have {0}% reduced Detonation Speed"
-			}
-		},
-		stats={
-			[1]="mine_detonation_speed_+%"
-		}
-	},
-	[640]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Mine Throwing Speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Mine Throwing Speed"
-			}
-		},
-		stats={
-			[1]="mine_laying_speed_+%"
-		}
-	},
-	[641]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Projectile Speed per Frenzy Charge when used by a Mine"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Projectile Speed per Frenzy Charge when used by a Mine"
-			}
-		},
-		stats={
-			[1]="mine_projectile_speed_+%_per_frenzy_charge"
-		}
-	},
-	[642]={
+	[690]={
 		[1]={
 			[1]={
 				limit={
@@ -15352,7 +16384,7 @@ return {
 			[2]="maximum_added_cold_damage_per_frenzy_charge"
 		}
 	},
-	[643]={
+	[691]={
 		[1]={
 			[1]={
 				limit={
@@ -15368,7 +16400,7 @@ return {
 			[1]="minimum_power_from_quality"
 		}
 	},
-	[644]={
+	[692]={
 		[1]={
 			[1]={
 				limit={
@@ -15397,7 +16429,7 @@ return {
 			[1]="minion_actor_scale_+%"
 		}
 	},
-	[645]={
+	[693]={
 		[1]={
 			[1]={
 				limit={
@@ -15413,7 +16445,7 @@ return {
 			[1]="minion_additional_physical_damage_reduction_%"
 		}
 	},
-	[646]={
+	[694]={
 		[1]={
 			[1]={
 				limit={
@@ -15442,7 +16474,7 @@ return {
 			[1]="minion_attack_speed_+%"
 		}
 	},
-	[647]={
+	[695]={
 		[1]={
 			[1]={
 				limit={
@@ -15458,7 +16490,7 @@ return {
 			[1]="minion_block_%"
 		}
 	},
-	[648]={
+	[696]={
 		[1]={
 			[1]={
 				limit={
@@ -15487,7 +16519,7 @@ return {
 			[1]="minion_burning_damage_+%"
 		}
 	},
-	[649]={
+	[697]={
 		[1]={
 			[1]={
 				limit={
@@ -15516,7 +16548,7 @@ return {
 			[1]="minion_cast_speed_+%"
 		}
 	},
-	[650]={
+	[698]={
 		[1]={
 			[1]={
 				[1]={
@@ -15536,7 +16568,7 @@ return {
 			[1]="minion_cathas_brilliance_blind_aura_radius"
 		}
 	},
-	[651]={
+	[699]={
 		[1]={
 			[1]={
 				limit={
@@ -15552,7 +16584,7 @@ return {
 			[1]="minion_chance_to_deal_double_damage_%"
 		}
 	},
-	[652]={
+	[700]={
 		[1]={
 			[1]={
 				limit={
@@ -15568,7 +16600,7 @@ return {
 			[1]="minion_chance_to_taunt_on_hit_%"
 		}
 	},
-	[653]={
+	[701]={
 		[1]={
 			[1]={
 				limit={
@@ -15597,7 +16629,7 @@ return {
 			[1]="minion_command_skill_cooldown_speed_+%"
 		}
 	},
-	[654]={
+	[702]={
 		[1]={
 			[1]={
 				limit={
@@ -15626,7 +16658,83 @@ return {
 			[1]="minion_cooldown_recovery_+%"
 		}
 	},
-	[655]={
+	[703]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Companions from Supported Skills have {0}% increased \nCritical Hit Chance for each time you've Critically Struck Recently with an Attack, up to {1}%"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Companions from Supported Skills have {0}% reduced \nCritical Hit Chance for each time you've Critically Struck \nRecently with an Attack, up to {1}%"
+			}
+		},
+		stats={
+			[1]="minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+			[2]="minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+		}
+	},
+	[704]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Companions from Supported Skills have {0}% increased \nCritical Bonus for each time you've Critically Struck \nRecently with an Attack, up to {1}%"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Companions from Supported Skills have {0}% reduced \nCritical Bonus for each time you've Critically Struck \nRecently with an Attack, up to {1}%"
+			}
+		},
+		stats={
+			[1]="minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+			[2]="minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+		}
+	},
+	[705]={
 		[1]={
 			[1]={
 				limit={
@@ -15655,7 +16763,7 @@ return {
 			[1]="minion_damage_+%"
 		}
 	},
-	[656]={
+	[706]={
 		[1]={
 			[1]={
 				limit={
@@ -15684,7 +16792,7 @@ return {
 			[1]="minion_damage_+%_on_full_life"
 		}
 	},
-	[657]={
+	[707]={
 		[1]={
 			[1]={
 				[1]={
@@ -15717,7 +16825,7 @@ return {
 			[1]="minion_gain_unholy_might_for_X_ms_on_command"
 		}
 	},
-	[658]={
+	[708]={
 		[1]={
 			[1]={
 				limit={
@@ -15746,7 +16854,7 @@ return {
 			[1]="minion_maximum_life_+%"
 		}
 	},
-	[659]={
+	[709]={
 		[1]={
 			[1]={
 				limit={
@@ -15762,7 +16870,7 @@ return {
 			[1]="minion_melee_splash"
 		}
 	},
-	[660]={
+	[710]={
 		[1]={
 			[1]={
 				limit={
@@ -15791,7 +16899,7 @@ return {
 			[1]="minion_movement_speed_+%"
 		}
 	},
-	[661]={
+	[711]={
 		[1]={
 			[1]={
 				[1]={
@@ -15816,7 +16924,7 @@ return {
 			[2]="minion_on_death_heal_radius"
 		}
 	},
-	[662]={
+	[712]={
 		[1]={
 			[1]={
 				limit={
@@ -15845,7 +16953,7 @@ return {
 			[1]="minion_projectile_speed_+%"
 		}
 	},
-	[663]={
+	[713]={
 		[1]={
 			[1]={
 				limit={
@@ -15861,7 +16969,7 @@ return {
 			[1]="minion_recover_%_maximum_life_on_hit"
 		}
 	},
-	[664]={
+	[714]={
 		[1]={
 			[1]={
 				limit={
@@ -15877,7 +16985,7 @@ return {
 			[1]="minions_are_gigantic"
 		}
 	},
-	[665]={
+	[715]={
 		[1]={
 			[1]={
 				limit={
@@ -15893,7 +17001,7 @@ return {
 			[1]="minions_cannot_be_damaged"
 		}
 	},
-	[666]={
+	[716]={
 		[1]={
 			[1]={
 				limit={
@@ -15909,7 +17017,7 @@ return {
 			[1]="minions_deal_no_damage"
 		}
 	},
-	[667]={
+	[717]={
 		[1]={
 			[1]={
 				limit={
@@ -15934,7 +17042,7 @@ return {
 			[1]="minions_inflict_exposure_on_hit_%_chance"
 		}
 	},
-	[668]={
+	[718]={
 		[1]={
 			[1]={
 				limit={
@@ -15950,7 +17058,7 @@ return {
 			[1]="mirage_archer_number_of_additional_projectiles"
 		}
 	},
-	[669]={
+	[719]={
 		[1]={
 			[1]={
 				limit={
@@ -15979,7 +17087,7 @@ return {
 			[1]="mixed_maladies_bleed_effect_+%_final_vs_poisoned"
 		}
 	},
-	[670]={
+	[720]={
 		[1]={
 			[1]={
 				limit={
@@ -16008,7 +17116,7 @@ return {
 			[1]="mixed_maladies_poison_effect_+%_final_vs_bleeding"
 		}
 	},
-	[671]={
+	[721]={
 		[1]={
 			[1]={
 				limit={
@@ -16024,7 +17132,7 @@ return {
 			[1]="modifiers_to_number_of_projectiles_instead_apply_to_terrain_only_chains"
 		}
 	},
-	[672]={
+	[722]={
 		[1]={
 			[1]={
 				limit={
@@ -16033,7 +17141,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Movement Speed Penalty while moving"
+				text="Supported Skills have {0}% increased Movement Speed Penalty while moving"
 			},
 			[2]={
 				[1]={
@@ -16046,14 +17154,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Movement Speed Penalty while moving"
+				text="Supported Skills have {0}% reduced Movement Speed Penalty while moving"
 			}
 		},
 		stats={
 			[1]="movement_speed_penalty_+%_while_performing_action"
 		}
 	},
-	[673]={
+	[723]={
 		[1]={
 			[1]={
 				limit={
@@ -16082,7 +17190,7 @@ return {
 			[1]="multiple_projectiles_projectile_spread_+%"
 		}
 	},
-	[674]={
+	[724]={
 		[1]={
 			[1]={
 				limit={
@@ -16098,7 +17206,7 @@ return {
 			[1]="never_freeze"
 		}
 	},
-	[675]={
+	[725]={
 		[1]={
 			[1]={
 				limit={
@@ -16114,7 +17222,7 @@ return {
 			[1]="nightblade_elusive_grants_critical_strike_multiplier_+_to_supported_skills"
 		}
 	},
-	[676]={
+	[726]={
 		[1]={
 			[1]={
 				limit={
@@ -16130,7 +17238,7 @@ return {
 			[1]="no_cost"
 		}
 	},
-	[677]={
+	[727]={
 		[1]={
 			[1]={
 				limit={
@@ -16159,7 +17267,7 @@ return {
 			[1]="non_curse_aura_effect_+%"
 		}
 	},
-	[678]={
+	[728]={
 		[1]={
 			[1]={
 				limit={
@@ -16188,7 +17296,7 @@ return {
 			[1]="non_damaging_ailment_effect_+%"
 		}
 	},
-	[679]={
+	[729]={
 		[1]={
 			[1]={
 				limit={
@@ -16204,7 +17312,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_chaos"
 		}
 	},
-	[680]={
+	[730]={
 		[1]={
 			[1]={
 				limit={
@@ -16220,7 +17328,23 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_chaos_with_attacks"
 		}
 	},
-	[681]={
+	[731]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Gain {0}% of Damage as Extra Cold Damage"
+			}
+		},
+		stats={
+			[1]="non_skill_base_all_damage_%_to_gain_as_cold"
+		}
+	},
+	[732]={
 		[1]={
 			[1]={
 				limit={
@@ -16236,7 +17360,23 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_cold_with_attacks"
 		}
 	},
-	[682]={
+	[733]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Gain {0}% of Damage as Extra Fire Damage"
+			}
+		},
+		stats={
+			[1]="non_skill_base_all_damage_%_to_gain_as_fire"
+		}
+	},
+	[734]={
 		[1]={
 			[1]={
 				limit={
@@ -16252,7 +17392,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"
 		}
 	},
-	[683]={
+	[735]={
 		[1]={
 			[1]={
 				limit={
@@ -16268,7 +17408,23 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_fire_with_attacks_vs_burning_enemies"
 		}
 	},
-	[684]={
+	[736]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Gain {0}% of Damage as Extra Lightning Damage"
+			}
+		},
+		stats={
+			[1]="non_skill_base_all_damage_%_to_gain_as_lightning"
+		}
+	},
+	[737]={
 		[1]={
 			[1]={
 				limit={
@@ -16284,7 +17440,23 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_lightning_with_attacks"
 		}
 	},
-	[685]={
+	[738]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Gain {0}% of Damage as Extra Physical Damage"
+			}
+		},
+		stats={
+			[1]="non_skill_base_all_damage_%_to_gain_as_physical"
+		}
+	},
+	[739]={
 		[1]={
 			[1]={
 				limit={
@@ -16300,7 +17472,7 @@ return {
 			[1]="non_skill_base_cold_damage_%_to_convert_to_fire"
 		}
 	},
-	[686]={
+	[740]={
 		[1]={
 			[1]={
 				limit={
@@ -16316,7 +17488,7 @@ return {
 			[1]="non_skill_base_cold_damage_%_to_gain_as_chaos"
 		}
 	},
-	[687]={
+	[741]={
 		[1]={
 			[1]={
 				limit={
@@ -16325,14 +17497,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% of Cold Damage as Extra Fire Damage"
+				text="Supported Skills Gain {0}% of Cold Damage as Extra Fire Damage"
 			}
 		},
 		stats={
 			[1]="non_skill_base_cold_damage_%_to_gain_as_fire"
 		}
 	},
-	[688]={
+	[742]={
 		[1]={
 			[1]={
 				limit={
@@ -16348,7 +17520,7 @@ return {
 			[1]="non_skill_base_fire_damage_%_to_gain_as_chaos"
 		}
 	},
-	[689]={
+	[743]={
 		[1]={
 			[1]={
 				limit={
@@ -16364,7 +17536,7 @@ return {
 			[1]="non_skill_base_lightning_damage_%_to_gain_as_chaos"
 		}
 	},
-	[690]={
+	[744]={
 		[1]={
 			[1]={
 				limit={
@@ -16380,7 +17552,7 @@ return {
 			[1]="non_skill_base_physical_damage_%_to_convert_to_chaos"
 		}
 	},
-	[691]={
+	[745]={
 		[1]={
 			[1]={
 				limit={
@@ -16396,7 +17568,7 @@ return {
 			[1]="non_skill_base_physical_damage_%_to_convert_to_cold"
 		}
 	},
-	[692]={
+	[746]={
 		[1]={
 			[1]={
 				limit={
@@ -16412,7 +17584,7 @@ return {
 			[1]="non_skill_base_physical_damage_%_to_convert_to_fire"
 		}
 	},
-	[693]={
+	[747]={
 		[1]={
 			[1]={
 				limit={
@@ -16428,7 +17600,7 @@ return {
 			[1]="non_skill_base_physical_damage_%_to_convert_to_lightning"
 		}
 	},
-	[694]={
+	[748]={
 		[1]={
 			[1]={
 				limit={
@@ -16444,7 +17616,7 @@ return {
 			[1]="non_skill_base_physical_damage_%_to_convert_to_random_element"
 		}
 	},
-	[695]={
+	[749]={
 		[1]={
 			[1]={
 				limit={
@@ -16460,7 +17632,7 @@ return {
 			[1]="non_skill_base_physical_damage_%_to_gain_as_chaos"
 		}
 	},
-	[696]={
+	[750]={
 		[1]={
 			[1]={
 				limit={
@@ -16469,14 +17641,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% of Physical Damage as Extra Fire Damage"
+				text="Supported Skills Gain {0}% of Physical Damage as Extra Fire Damage"
 			}
 		},
 		stats={
 			[1]="non_skill_base_physical_damage_%_to_gain_as_fire"
 		}
 	},
-	[697]={
+	[751]={
 		[1]={
 			[1]={
 				limit={
@@ -16485,14 +17657,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% of Physical Damage as Extra Lightning Damage"
+				text="Supported Skills Gain {0}% of Physical Damage as Extra Lightning Damage"
 			}
 		},
 		stats={
 			[1]="non_skill_base_physical_damage_%_to_gain_as_lightning"
 		}
 	},
-	[698]={
+	[752]={
 		[1]={
 			[1]={
 				limit={
@@ -16508,7 +17680,7 @@ return {
 			[1]="nova_skills_cast_at_target_location"
 		}
 	},
-	[699]={
+	[753]={
 		[1]={
 			[1]={
 				limit={
@@ -16533,32 +17705,7 @@ return {
 			[1]="number_of_additional_curses_allowed"
 		}
 	},
-	[700]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills throw up to 1 additional Mine"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Supported Skills throw up to {0} additional Mines"
-			}
-		},
-		stats={
-			[1]="number_of_additional_mines_to_place"
-		}
-	},
-	[701]={
+	[754]={
 		[1]={
 			[1]={
 				limit={
@@ -16574,7 +17721,7 @@ return {
 			[1]="number_of_additional_poison_stacks"
 		}
 	},
-	[702]={
+	[755]={
 		[1]={
 			[1]={
 				limit={
@@ -16608,32 +17755,7 @@ return {
 			[2]="number_of_additional_projectiles"
 		}
 	},
-	[703]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills can have up to {0} additional Remote Mine placed at a time"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills can have up to {0} additional Remote Mines placed at a time"
-			}
-		},
-		stats={
-			[1]="number_of_additional_remote_mines_allowed"
-		}
-	},
-	[704]={
+	[756]={
 		[1]={
 			[1]={
 				limit={
@@ -16658,7 +17780,7 @@ return {
 			[1]="number_of_additional_traps_allowed"
 		}
 	},
-	[705]={
+	[757]={
 		[1]={
 			[1]={
 				limit={
@@ -16683,7 +17805,7 @@ return {
 			[1]="number_of_dual_cascade_aftershocks"
 		}
 	},
-	[706]={
+	[758]={
 		[1]={
 			[1]={
 				limit={
@@ -16712,7 +17834,7 @@ return {
 			[1]="offering_spells_effect_+%"
 		}
 	},
-	[707]={
+	[759]={
 		[1]={
 			[1]={
 				limit={
@@ -16741,7 +17863,7 @@ return {
 			[1]="offering_spells_effect_+%_if_consumed_additional_skeleton"
 		}
 	},
-	[708]={
+	[760]={
 		[1]={
 			[1]={
 				limit={
@@ -16766,7 +17888,7 @@ return {
 			[1]="on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies"
 		}
 	},
-	[709]={
+	[761]={
 		[1]={
 			[1]={
 				[1]={
@@ -16786,7 +17908,7 @@ return {
 			[1]="onslaught_time_granted_on_killing_shocked_enemy_ms"
 		}
 	},
-	[710]={
+	[762]={
 		[1]={
 			[1]={
 				limit={
@@ -16802,7 +17924,7 @@ return {
 			[1]="overwhelm_%_physical_damage_reduction_while_max_fortification"
 		}
 	},
-	[711]={
+	[763]={
 		[1]={
 			[1]={
 				limit={
@@ -16827,7 +17949,7 @@ return {
 			[1]="palm_skill_number_of_spirit_strikes"
 		}
 	},
-	[712]={
+	[764]={
 		[1]={
 			[1]={
 				limit={
@@ -16856,107 +17978,7 @@ return {
 			[1]="parallel_projectile_firing_point_x_dist_+%"
 		}
 	},
-	[713]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="{0}% chance to gain a Frenzy Charge when a Mine from Supported\nSkills is Detonated targeting an Enemy"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="Gain a Frenzy Charge when a Mine from Supported Skills is Detonated targeting an Enemy"
-			}
-		},
-		stats={
-			[1]="%_chance_to_gain_frenzy_charge_on_mine_detonated_targeting_an_enemy"
-		}
-	},
-	[714]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to gain a Frenzy Charge when your Trap is triggered by an Enemy"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="Supported Skills gain a Frenzy Charge when your Trap is triggered by an Enemy"
-			}
-		},
-		stats={
-			[1]="%_chance_to_gain_frenzy_charge_on_trap_triggered_by_an_enemy"
-		}
-	},
-	[715]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="{0}% chance to gain a Power Charge when a Mine from Supported\nSkills is Detonated targeting an Enemy"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="Gain a Power Charge when a Mine from Supported Skills is Detonated targeting an Enemy"
-			}
-		},
-		stats={
-			[1]="%_chance_to_gain_power_charge_on_mine_detonated_targeting_an_enemy"
-		}
-	},
-	[716]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% chance to gain a Power Charge when your Trap is triggered by an Enemy"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="Supported Skills gain a Power Charge when your Trap is triggered by an Enemy"
-			}
-		},
-		stats={
-			[1]="%_chance_to_gain_power_charge_on_trap_triggered_by_an_enemy"
-		}
-	},
-	[717]={
+	[765]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -16995,7 +18017,7 @@ return {
 			[1]="perfect_timing_window_ms_+%"
 		}
 	},
-	[718]={
+	[766]={
 		[1]={
 			[1]={
 				limit={
@@ -17024,7 +18046,7 @@ return {
 			[1]="physical_damage_+%"
 		}
 	},
-	[719]={
+	[767]={
 		[1]={
 			[1]={
 				limit={
@@ -17049,7 +18071,7 @@ return {
 			[1]="pillar_of_flame_X_additional_pillars_on_consuming_aggravated_ignite"
 		}
 	},
-	[720]={
+	[768]={
 		[1]={
 			[1]={
 				limit={
@@ -17065,7 +18087,55 @@ return {
 			[1]="pin_almost_pinned_enemies"
 		}
 	},
-	[721]={
+	[769]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hits against Enemies Pinned by Supported Skills have {0}% increased Critical Hit Chance"
+			}
+		},
+		stats={
+			[1]="pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"
+		}
+	},
+	[770]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Enemies Pinned by Supported Skills take {0}% increased Physical damage while Pinned"
+			}
+		},
+		stats={
+			[1]="pinned_enemies_have_physical_damage_taken_+%"
+		}
+	},
+	[771]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Pinned inflicted by Supported Skills also causes Hits against enemies to Break {0} Armour"
+			}
+		},
+		stats={
+			[1]="pinned_enemies_take_X_armour_break_when_hit"
+		}
+	},
+	[772]={
 		[1]={
 			[1]={
 				limit={
@@ -17094,7 +18164,7 @@ return {
 			[1]="placing_traps_cooldown_recovery_+%"
 		}
 	},
-	[722]={
+	[773]={
 		[1]={
 			[1]={
 				limit={
@@ -17110,7 +18180,23 @@ return {
 			[1]="plant_skill_damage_+%_final_when_wet"
 		}
 	},
-	[723]={
+	[774]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skill Triggers Cloud of Vipers on creating a gas cloud"
+			}
+		},
+		stats={
+			[1]="poison_clouds_trigger_cloud_of_vipers"
+		}
+	},
+	[775]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -17149,7 +18235,7 @@ return {
 			[1]="poison_effect_+%_vs_non_poisoned_enemies"
 		}
 	},
-	[724]={
+	[776]={
 		[1]={
 			[1]={
 				limit={
@@ -17165,7 +18251,7 @@ return {
 			[1]="projectile_chance_to_chain_1_extra_time_from_terrain_%"
 		}
 	},
-	[725]={
+	[777]={
 		[1]={
 			[1]={
 				limit={
@@ -17190,7 +18276,7 @@ return {
 			[1]="projectile_chance_to_not_pierce_%"
 		}
 	},
-	[726]={
+	[778]={
 		[1]={
 			[1]={
 				limit={
@@ -17219,7 +18305,7 @@ return {
 			[1]="projectile_damage_+%"
 		}
 	},
-	[727]={
+	[779]={
 		[1]={
 			[1]={
 				limit={
@@ -17248,7 +18334,7 @@ return {
 			[1]="projectile_damage_+%_if_pierced_enemy"
 		}
 	},
-	[728]={
+	[780]={
 		[1]={
 			[1]={
 				limit={
@@ -17264,7 +18350,7 @@ return {
 			[1]="projectile_randomly_fork_chain_or_pierce"
 		}
 	},
-	[729]={
+	[781]={
 		[1]={
 			[1]={
 				limit={
@@ -17280,7 +18366,7 @@ return {
 			[1]="projectile_speed_additive_modifiers_also_apply_to_projectile_damage"
 		}
 	},
-	[730]={
+	[782]={
 		[1]={
 			[1]={
 				limit={
@@ -17309,7 +18395,7 @@ return {
 			[1]="projectile_damage_+%_vs_nearby_enemies"
 		}
 	},
-	[731]={
+	[783]={
 		[1]={
 			[1]={
 				limit={
@@ -17325,7 +18411,7 @@ return {
 			[1]="projectiles_nova"
 		}
 	},
-	[732]={
+	[784]={
 		[1]={
 			[1]={
 				limit={
@@ -17341,7 +18427,7 @@ return {
 			[1]="projectiles_pierce_all_targets_in_x_range"
 		}
 	},
-	[733]={
+	[785]={
 		[1]={
 			[1]={
 				limit={
@@ -17357,27 +18443,7 @@ return {
 			[1]="projectiles_spiral"
 		}
 	},
-	[734]={
-		[1]={
-			[1]={
-				[1]={
-					k="per_minute_to_per_second_1dp",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Overgrown Pustules grow as though dealt {0} Poison damage per second"
-			}
-		},
-		stats={
-			[1]="pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet"
-		}
-	},
-	[735]={
+	[786]={
 		[1]={
 			[1]={
 				limit={
@@ -17402,7 +18468,7 @@ return {
 			[1]="rage_skip_consume_chance_%"
 		}
 	},
-	[736]={
+	[787]={
 		[1]={
 			[1]={
 				limit={
@@ -17418,7 +18484,7 @@ return {
 			[1]="random_projectile_direction"
 		}
 	},
-	[737]={
+	[788]={
 		[1]={
 			[1]={
 				limit={
@@ -17427,14 +18493,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts a random Curse on you when you use Supported Skills, ignoring Curse limit"
+				text="A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit"
 			}
 		},
 		stats={
 			[1]="randomly_curse_self_on_skill_use"
 		}
 	},
-	[738]={
+	[789]={
 		[1]={
 			[1]={
 				limit={
@@ -17450,7 +18516,7 @@ return {
 			[1]="recoup_mana_%_on_minion_death"
 		}
 	},
-	[739]={
+	[790]={
 		[1]={
 			[1]={
 				limit={
@@ -17466,7 +18532,7 @@ return {
 			[1]="recoup_%_of_spell_cost_as_mana_on_cast"
 		}
 	},
-	[740]={
+	[791]={
 		[1]={
 			[1]={
 				[1]={
@@ -17486,7 +18552,7 @@ return {
 			[1]="recover_%_life_and_mana_per_minute_for_supported_offering_lifetime"
 		}
 	},
-	[741]={
+	[792]={
 		[1]={
 			[1]={
 				limit={
@@ -17502,7 +18568,7 @@ return {
 			[1]="recover_mana_%_on_minion_death"
 		}
 	},
-	[742]={
+	[793]={
 		[1]={
 			[1]={
 				[1]={
@@ -17522,7 +18588,7 @@ return {
 			[1]="recover_%_life_when_stunning_an_enemy_permyriad"
 		}
 	},
-	[743]={
+	[794]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -17548,7 +18614,7 @@ return {
 			[1]="recover_%_maximum_life_on_cull"
 		}
 	},
-	[744]={
+	[795]={
 		[1]={
 			[1]={
 				limit={
@@ -17564,7 +18630,7 @@ return {
 			[1]="recover_%_maximum_mana_on_cull"
 		}
 	},
-	[745]={
+	[796]={
 		[1]={
 			[1]={
 				[1]={
@@ -17584,7 +18650,7 @@ return {
 			[1]="recover_permyriad_life_on_skill_use"
 		}
 	},
-	[746]={
+	[797]={
 		[1]={
 			[1]={
 				limit={
@@ -17600,7 +18666,7 @@ return {
 			[1]="reduce_enemy_chaos_resistance_%"
 		}
 	},
-	[747]={
+	[798]={
 		[1]={
 			[1]={
 				limit={
@@ -17625,7 +18691,7 @@ return {
 			[1]="refresh_bleeding_duration_on_hit_%_chance"
 		}
 	},
-	[748]={
+	[799]={
 		[1]={
 			[1]={
 				limit={
@@ -17650,7 +18716,7 @@ return {
 			[1]="refresh_ignite_duration_on_critical_strike_chance_%"
 		}
 	},
-	[749]={
+	[800]={
 		[1]={
 			[1]={
 				limit={
@@ -17666,7 +18732,7 @@ return {
 			[1]="regenerate_%_life_over_1_second_on_skill_use"
 		}
 	},
-	[750]={
+	[801]={
 		[1]={
 			[1]={
 				limit={
@@ -17675,7 +18741,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Crossbow Reload Speed"
+				text="Supported Skills have {0}% increased Crossbow Reload speed"
 			},
 			[2]={
 				[1]={
@@ -17688,14 +18754,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Crossbow Reload Speed"
+				text="Supported Skills have {0}% reduced Crossbow Reload speed"
 			}
 		},
 		stats={
 			[1]="reload_speed_+%"
 		}
 	},
-	[751]={
+	[802]={
 		[1]={
 			[1]={
 				[1]={
@@ -17728,7 +18794,7 @@ return {
 			[1]="remnant_delay_X_ms"
 		}
 	},
-	[752]={
+	[803]={
 		[1]={
 			[1]={
 				limit={
@@ -17757,7 +18823,7 @@ return {
 			[1]="remnant_effect_+%"
 		}
 	},
-	[753]={
+	[804]={
 		[1]={
 			[1]={
 				limit={
@@ -17786,7 +18852,7 @@ return {
 			[1]="remnant_pickup_range_+%"
 		}
 	},
-	[754]={
+	[805]={
 		[1]={
 			[1]={
 				limit={
@@ -17802,7 +18868,7 @@ return {
 			[1]="remnants_affect_allies_in_presence_instead"
 		}
 	},
-	[755]={
+	[806]={
 		[1]={
 			[1]={
 				[1]={
@@ -17835,23 +18901,7 @@ return {
 			[1]="remnants_vanish_after_X_ms"
 		}
 	},
-	[756]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills gain a Base Reservation equal to Base Mana and Life Cost"
-			}
-		},
-		stats={
-			[1]="remote_mined_by_support"
-		}
-	},
-	[757]={
+	[807]={
 		[1]={
 			[1]={
 				limit={
@@ -17867,23 +18917,7 @@ return {
 			[1]="remove_ailment_when_applying_relevant_ailment"
 		}
 	},
-	[758]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills Consume Freeze from Enemies they Ignite"
-			}
-		},
-		stats={
-			[1]="remove_freeze_on_ignite"
-		}
-	},
-	[759]={
+	[808]={
 		[1]={
 			[1]={
 				limit={
@@ -17899,7 +18933,7 @@ return {
 			[1]="repeat_last_step_of_combo_attack"
 		}
 	},
-	[760]={
+	[809]={
 		[1]={
 			[1]={
 				limit={
@@ -17915,7 +18949,7 @@ return {
 			[1]="restore_%_life_on_skill_use_per_1000_ms_cooldown"
 		}
 	},
-	[761]={
+	[810]={
 		[1]={
 			[1]={
 				limit={
@@ -17931,7 +18965,7 @@ return {
 			[1]="return_%_of_maximum_mana_as_lightning_damage_to_attacker_while_channelling"
 		}
 	},
-	[762]={
+	[811]={
 		[1]={
 			[1]={
 				[1]={
@@ -17951,7 +18985,7 @@ return {
 			[1]="rip_support_life_remnant_creation_radius"
 		}
 	},
-	[763]={
+	[812]={
 		[1]={
 			[1]={
 				limit={
@@ -17967,7 +19001,7 @@ return {
 			[1]="runic_boosted_attack_damage_%_gained_as_physical"
 		}
 	},
-	[764]={
+	[813]={
 		[1]={
 			[1]={
 				limit={
@@ -17983,7 +19017,7 @@ return {
 			[1]="sacrifice_%_life_on_skill_use"
 		}
 	},
-	[765]={
+	[814]={
 		[1]={
 			[1]={
 				limit={
@@ -17999,7 +19033,52 @@ return {
 			[1]="sacrificial_lamb_minion_always_detonatable"
 		}
 	},
-	[766]={
+	[815]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Sand Disks created by Supported Skills Gain {0}% of damage as extra Lightning damage"
+			}
+		},
+		stats={
+			[1]="sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"
+		}
+	},
+	[816]={
+		[1]={
+			[1]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Sand Disks created by Supported Skills deal {0}%\nless Physical damage"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Sand Disks created by Supported Skills deal {0}%\nmore Physical damage"
+			}
+		},
+		stats={
+			[1]="sand_disk_physical_damage_+%_final_from_sandstorm_support"
+		}
+	},
+	[817]={
 		[1]={
 			[1]={
 				limit={
@@ -18008,7 +19087,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Seal gain frequency"
+				text="Shades from Supported Skills have {0}% more maximum Life"
 			},
 			[2]={
 				[1]={
@@ -18021,14 +19100,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Seal gain frequency"
+				text="Shades from Supported Skills have {0}% less maximum Life"
 			}
 		},
 		stats={
-			[1]="seal_gain_frequency_+%"
+			[1]="support_shade_maximum_life_+%_final"
 		}
 	},
-	[767]={
+	[818]={
 		[1]={
 			[1]={
 				limit={
@@ -18037,14 +19116,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock"
+				text="{0}% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock"
 			}
 		},
 		stats={
 			[1]="shapeshift_slam_skill_aftershock_chance_%"
 		}
 	},
-	[768]={
+	[819]={
 		[1]={
 			[1]={
 				limit={
@@ -18073,7 +19152,7 @@ return {
 			[1]="shock_chance_+%"
 		}
 	},
-	[769]={
+	[820]={
 		[1]={
 			[1]={
 				limit={
@@ -18102,7 +19181,7 @@ return {
 			[1]="shock_duration_+%"
 		}
 	},
-	[770]={
+	[821]={
 		[1]={
 			[1]={
 				limit={
@@ -18131,7 +19210,7 @@ return {
 			[1]="shock_effect_+%"
 		}
 	},
-	[771]={
+	[822]={
 		[1]={
 			[1]={
 				limit={
@@ -18147,7 +19226,7 @@ return {
 			[1]="shocks_reflected_to_self"
 		}
 	},
-	[772]={
+	[823]={
 		[1]={
 			[1]={
 				limit={
@@ -18176,7 +19255,7 @@ return {
 			[1]="sigil_repeat_frequency_+%"
 		}
 	},
-	[773]={
+	[824]={
 		[1]={
 			[1]={
 				limit={
@@ -18192,32 +19271,7 @@ return {
 			[1]="skill_is_blessing_skill"
 		}
 	},
-	[774]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills fire {0} additional Projectile per Seal broken"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills fire {0} additional Projectiles per Seal broken"
-			}
-		},
-		stats={
-			[1]="skill_additional_projectiles_per_seal_broken"
-		}
-	},
-	[775]={
+	[825]={
 		[1]={
 			[1]={
 				limit={
@@ -18226,7 +19280,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills get {0}% increased area of effect per Seal broken"
+				text="Supported Skills have {0}% increased Area of Effect when used while Readied"
 			},
 			[2]={
 				[1]={
@@ -18239,14 +19293,35 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills get {0} reduced area of effect per Seal broken"
+				text="Supported Skills have {0}% reduced Area of Effect when used while Readied"
 			}
 		},
 		stats={
-			[1]="skill_area_of_effect_+%_per_broken_seal"
+			[1]="skill_area_of_effect_+%_if_used_from_readied"
 		}
 	},
-	[776]={
+	[826]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Storm Skills gain {0}% increased area of effect per second, up to {1}%"
+			}
+		},
+		stats={
+			[1]="skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+			[2]="skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+		}
+	},
+	[827]={
 		[1]={
 			[1]={
 				limit={
@@ -18262,7 +19337,7 @@ return {
 			[1]="skill_aura_also_disables_non_blessing_mana_reservation_skills"
 		}
 	},
-	[777]={
+	[828]={
 		[1]={
 			[1]={
 				limit={
@@ -18291,7 +19366,7 @@ return {
 			[1]="skill_buff_effect_+%"
 		}
 	},
-	[778]={
+	[829]={
 		[1]={
 			[1]={
 				limit={
@@ -18307,7 +19382,7 @@ return {
 			[1]="skill_can_own_mirage_archers"
 		}
 	},
-	[779]={
+	[830]={
 		[1]={
 			[1]={
 				[1]={
@@ -18340,7 +19415,7 @@ return {
 			[1]="skill_cannot_be_used_unless_stationary_for_X_ms"
 		}
 	},
-	[780]={
+	[831]={
 		[1]={
 			[1]={
 				limit={
@@ -18356,7 +19431,7 @@ return {
 			[1]="skill_cannot_generate_endurance_charges"
 		}
 	},
-	[781]={
+	[832]={
 		[1]={
 			[1]={
 				limit={
@@ -18372,7 +19447,7 @@ return {
 			[1]="skill_cannot_generate_frenzy_charges"
 		}
 	},
-	[782]={
+	[833]={
 		[1]={
 			[1]={
 				limit={
@@ -18388,7 +19463,7 @@ return {
 			[1]="skill_cannot_generate_power_charges"
 		}
 	},
-	[783]={
+	[834]={
 		[1]={
 			[1]={
 				limit={
@@ -18404,7 +19479,7 @@ return {
 			[1]="skill_conditional_requires_X_volatility"
 		}
 	},
-	[784]={
+	[835]={
 		[1]={
 			[1]={
 				[1]={
@@ -18446,7 +19521,7 @@ return {
 			[2]="skill_consume_up_to_X_corpses_on_use"
 		}
 	},
-	[785]={
+	[836]={
 		[1]={
 			[1]={
 				limit={
@@ -18462,7 +19537,7 @@ return {
 			[1]="skill_consume_frenzy_charge_to_armour_break_for_%_of_physical_damage"
 		}
 	},
-	[786]={
+	[837]={
 		[1]={
 			[1]={
 				limit={
@@ -18491,7 +19566,7 @@ return {
 			[1]="skill_consume_frenzy_charge_to_gain_skill_speed_+%_final"
 		}
 	},
-	[787]={
+	[838]={
 		[1]={
 			[1]={
 				limit={
@@ -18520,7 +19595,40 @@ return {
 			[1]="skill_consume_power_charge_to_gain_critical_strike_chance_+%_final"
 		}
 	},
-	[788]={
+	[839]={
+		[1]={
+			[1]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=1
+					}
+				},
+				text="Supported Skills have {0}% less effect of Darkness"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more effect of Darkness"
+			}
+		},
+		stats={
+			[1]="skill_count_as_consuming_darkness_amount_+%_final"
+		}
+	},
+	[840]={
 		[1]={
 			[1]={
 				limit={
@@ -18536,7 +19644,7 @@ return {
 			[1]="skill_detonate_random_volatility_amount_on_use"
 		}
 	},
-	[789]={
+	[841]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -18589,32 +19697,7 @@ return {
 			[1]="skill_detonation_time_+%"
 		}
 	},
-	[790]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Spells Echo {0} time per Seal broken"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Supported Spells Echo {0} times per Seal broken"
-			}
-		},
-		stats={
-			[1]="skill_echoes_per_seal_broken"
-		}
-	},
-	[791]={
+	[842]={
 		[1]={
 			[1]={
 				limit={
@@ -18643,7 +19726,7 @@ return {
 			[1]="skill_effect_and_damaging_ailment_duration_+%"
 		}
 	},
-	[792]={
+	[843]={
 		[1]={
 			[1]={
 				limit={
@@ -18672,7 +19755,7 @@ return {
 			[1]="skill_effect_duration_+%"
 		}
 	},
-	[793]={
+	[844]={
 		[1]={
 			[1]={
 				limit={
@@ -18701,7 +19784,7 @@ return {
 			[1]="skill_effect_duration_+%_while_dead"
 		}
 	},
-	[794]={
+	[845]={
 		[1]={
 			[1]={
 				limit={
@@ -18730,32 +19813,7 @@ return {
 			[1]="skill_enemies_affected_by_non_ailment_damage_over_time_life_regeneration_rate_+%"
 		}
 	},
-	[795]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills gain a Seal every time you Block"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills gain a Seal every {0} times you Block"
-			}
-		},
-		stats={
-			[1]="skill_gain_seal_every_x_hits_blocked"
-		}
-	},
-	[796]={
+	[846]={
 		[1]={
 			[1]={
 				limit={
@@ -18771,7 +19829,7 @@ return {
 			[1]="skill_grenade_detonate_only_at_end_of_duration"
 		}
 	},
-	[797]={
+	[847]={
 		[1]={
 			[1]={
 				limit={
@@ -18787,23 +19845,7 @@ return {
 			[1]="skill_has_double_limit"
 		}
 	},
-	[798]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Attacks with Supported Skills create a Spectral Projectile"
-			}
-		},
-		stats={
-			[1]="skill_has_spectral_arrows"
-		}
-	},
-	[799]={
+	[848]={
 		[1]={
 			[1]={
 				limit={
@@ -18819,7 +19861,7 @@ return {
 			[1]="skill_hyena_cackle_size"
 		}
 	},
-	[800]={
+	[849]={
 		[1]={
 			[1]={
 				limit={
@@ -18848,7 +19890,36 @@ return {
 			[1]="skill_maximum_energy_+%"
 		}
 	},
-	[801]={
+	[850]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="{0}% increased effect of Mysticism while a Supported Skill is active"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="{0}% reduced effect of Mysticism while a Supported Skill is active"
+			}
+		},
+		stats={
+			[1]="skill_mysticism_effect_+%"
+		}
+	},
+	[851]={
 		[1]={
 			[1]={
 				limit={
@@ -18864,23 +19935,7 @@ return {
 			[1]="skill_offering_targets_an_additional_skeleton"
 		}
 	},
-	[802]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills Repeat {0} time per Seal broken"
-			}
-		},
-		stats={
-			[1]="skill_rapid_fire_repeats_per_broken_seal"
-		}
-	},
-	[803]={
+	[852]={
 		[1]={
 			[1]={
 				limit={
@@ -18896,7 +19951,7 @@ return {
 			[1]="skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit"
 		}
 	},
-	[804]={
+	[853]={
 		[1]={
 			[1]={
 				limit={
@@ -18925,7 +19980,7 @@ return {
 			[1]="trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
 		}
 	},
-	[805]={
+	[854]={
 		[1]={
 			[1]={
 				[1]={
@@ -18945,7 +20000,7 @@ return {
 			[1]="skill_unusable_until_moved_X_distance"
 		}
 	},
-	[806]={
+	[855]={
 		[1]={
 			[1]={
 				limit={
@@ -18974,7 +20029,23 @@ return {
 			[1]="skill_used_by_fractured_mimic_spell_damage_+%_final"
 		}
 	},
-	[807]={
+	[856]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Werewolf Pack size {0}"
+			}
+		},
+		stats={
+			[1]="skill_werewolf_pack_size"
+		}
+	},
+	[857]={
 		[1]={
 			[1]={
 				limit={
@@ -18990,7 +20061,7 @@ return {
 			[1]="skill_wolf_pack_size"
 		}
 	},
-	[808]={
+	[858]={
 		[1]={
 			[1]={
 				limit={
@@ -19006,7 +20077,7 @@ return {
 			[1]="skills_are_usable_without_mana_cost_while_surrounded"
 		}
 	},
-	[809]={
+	[859]={
 		[1]={
 			[1]={
 				limit={
@@ -19015,14 +20086,43 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported skills have {0}% chance to cause an additional Aftershock"
+				text="Supported skills have {0}% Surpassing chance to cause an Aftershock"
 			}
 		},
 		stats={
 			[1]="slam_aftershock_chance_%"
 		}
 	},
-	[810]={
+	[860]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% increased Area of Effect"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% reduced Area of Effect"
+			}
+		},
+		stats={
+			[1]="slam_skill_area_of_effect_+%"
+		}
+	},
+	[861]={
 		[1]={
 			[1]={
 				limit={
@@ -19051,27 +20151,7 @@ return {
 			[1]="snipe_triggered_skill_damage_+%_final"
 		}
 	},
-	[811]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Pulses every {0} seconds"
-			}
-		},
-		stats={
-			[1]="solar_orb_base_pulse_frequency_ms"
-		}
-	},
-	[812]={
+	[862]={
 		[1]={
 			[1]={
 				limit={
@@ -19100,7 +20180,7 @@ return {
 			[1]="spell_critical_strike_chance_+%"
 		}
 	},
-	[813]={
+	[863]={
 		[1]={
 			[1]={
 				limit={
@@ -19129,7 +20209,7 @@ return {
 			[1]="spell_damage_+%"
 		}
 	},
-	[814]={
+	[864]={
 		[1]={
 			[1]={
 				limit={
@@ -19145,7 +20225,7 @@ return {
 			[1]="spell_daze_on_critical_hit_dealing_physical_damage"
 		}
 	},
-	[815]={
+	[865]={
 		[1]={
 			[1]={
 				limit={
@@ -19161,7 +20241,7 @@ return {
 			[1]="spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"
 		}
 	},
-	[816]={
+	[866]={
 		[1]={
 			[1]={
 				limit={
@@ -19177,7 +20257,7 @@ return {
 			[1]="spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack"
 		}
 	},
-	[817]={
+	[867]={
 		[1]={
 			[1]={
 				[1]={
@@ -19210,7 +20290,7 @@ return {
 			[1]="static_strike_base_zap_frequency_ms"
 		}
 	},
-	[818]={
+	[868]={
 		[1]={
 			[1]={
 				limit={
@@ -19226,7 +20306,7 @@ return {
 			[1]="static_strike_zap_speed_+%"
 		}
 	},
-	[819]={
+	[869]={
 		[1]={
 			[1]={
 				[1]={
@@ -19246,7 +20326,7 @@ return {
 			[1]="storm_barrier_grants_life_regeneration_rate_per_minute_%"
 		}
 	},
-	[820]={
+	[870]={
 		[1]={
 			[1]={
 				limit={
@@ -19262,7 +20342,7 @@ return {
 			[1]="storm_skills_spawn_at_initiator_location"
 		}
 	},
-	[821]={
+	[871]={
 		[1]={
 			[1]={
 				limit={
@@ -19278,23 +20358,7 @@ return {
 			[1]="stormfire_support_shocks_from_skill_do_not_expire_on_ingited_targets"
 		}
 	},
-	[822]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Strikes are Ancestrally Boosted"
-			}
-		},
-		stats={
-			[1]="strikes_are_ancestrally_boosted"
-		}
-	},
-	[823]={
+	[872]={
 		[1]={
 			[1]={
 				limit={
@@ -19310,7 +20374,7 @@ return {
 			[1]="summon_mirage_archer_on_hit"
 		}
 	},
-	[824]={
+	[873]={
 		[1]={
 			[1]={
 				limit={
@@ -19339,7 +20403,7 @@ return {
 			[1]="summon_totem_cast_speed_+%"
 		}
 	},
-	[825]={
+	[874]={
 		[1]={
 			[1]={
 				[1]={
@@ -19369,7 +20433,7 @@ return {
 			[3]="shock_nearby_enemy_base_area_of_effect_radius"
 		}
 	},
-	[826]={
+	[875]={
 		[1]={
 			[1]={
 				limit={
@@ -19378,7 +20442,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Trigger Coursing Current when a Hit from Supported Skills Shocks"
+				text="{0}% chance to Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes"
 			},
 			[2]={
 				limit={
@@ -19387,30 +20451,89 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Coursing Current when a Hit from Supported Skills Shocks"
+				text="Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes"
 			}
 		},
 		stats={
-			[1]="support_%_chance_to_trigger_deadly_current_on_shock"
+			[1]="support_%_chance_to_trigger_deadly_current_on_shock_or_electrocute"
 		}
 	},
-	[827]={
+	[876]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
+						[2]=99
+					}
+				},
+				text="Supported Skills have {0}% chance to Trigger\nFlesh Chunks when they inflict Bleeding"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
 						[2]="#"
 					}
 				},
-				text="Supported Spells gain a Seal every {0}% of cast time"
+				text="Supported Skills Trigger Flesh Chunks when\nthey inflict Bleeding"
 			}
 		},
 		stats={
-			[1]="support_%_of_total_cast_time_as_base_skill_seal_gain_interval"
+			[1]="support_%_chance_trigger_flesh_chunks_on_applying_bleed"
 		}
 	},
-	[828]={
+	[877]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					}
+				},
+				text="Supported Skills have {0}% chance to Trigger\nFlesh Chunks when they Dismember a target"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Trigger Flesh Chunks when\nthey Dismember a target"
+			}
+		},
+		stats={
+			[1]="support_%_chance_trigger_flesh_chunks_on_slice"
+		}
+	},
+	[878]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					}
+				},
+				text="Supported Skills have {0}% chance to Trigger\nFlesh Chunks when a Wind Blade it creates is activated"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Trigger Flesh Chunks when\nwhen a Wind Blade it creates is activated"
+			}
+		},
+		stats={
+			[1]="support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+		}
+	},
+	[879]={
 		[1]={
 			[1]={
 				limit={
@@ -19439,32 +20562,36 @@ return {
 			[1]="support_ablation_offering_skill_damage_+%_final"
 		}
 	},
-	[829]={
+	[880]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Non-Instant Skills have {0:+d} Cooldown Use"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
 						[2]="#"
 					}
 				},
-				text="Supported Non-Instant Skills have {0:+d} Cooldown Uses"
+				text="Supported Skills deal {0}% more non-Ailment Damage over Time"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less non-Ailment Damage over Time"
 			}
 		},
 		stats={
-			[1]="support_added_cooldown_count_if_not_instant"
+			[1]="support_acrimony_damage_over_time_+%_final"
 		}
 	},
-	[830]={
+	[881]={
 		[1]={
 			[1]={
 				limit={
@@ -19493,7 +20620,7 @@ return {
 			[1]="support_additional_accurary_rating_+%_final"
 		}
 	},
-	[831]={
+	[882]={
 		[1]={
 			[1]={
 				limit={
@@ -19522,7 +20649,7 @@ return {
 			[1]="support_additional_fissures_damage_+%_final"
 		}
 	},
-	[832]={
+	[883]={
 		[1]={
 			[1]={
 				limit={
@@ -19551,7 +20678,7 @@ return {
 			[1]="support_additional_fissures_skill_speed_+%_final"
 		}
 	},
-	[833]={
+	[884]={
 		[1]={
 			[1]={
 				limit={
@@ -19567,7 +20694,7 @@ return {
 			[1]="support_additional_trap_%_chance_for_1_additional_trap"
 		}
 	},
-	[834]={
+	[885]={
 		[1]={
 			[1]={
 				limit={
@@ -19576,7 +20703,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the last two seconds"
+				text="Supported Skills deal {0}% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit Recently"
 			},
 			[2]={
 				[1]={
@@ -19589,14 +20716,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the last two seconds"
+				text="Supported Skills deal {0}% less Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit Recently"
 			}
 		},
 		stats={
-			[1]="support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"
+			[1]="support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"
 		}
 	},
-	[835]={
+	[886]={
 		[1]={
 			[1]={
 				limit={
@@ -19605,7 +20732,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the last eight seconds"
+				text="Supported Skills deal {0}% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -19618,14 +20745,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the last eight seconds"
+				text="Supported Skills deal {0}% less Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the past 8 seconds"
 			}
 		},
 		stats={
 			[1]="support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"
 		}
 	},
-	[836]={
+	[887]={
 		[1]={
 			[1]={
 				limit={
@@ -19663,7 +20790,7 @@ return {
 			[1]="support_advancing_assault_projectile_damage_+%_final"
 		}
 	},
-	[837]={
+	[888]={
 		[1]={
 			[1]={
 				limit={
@@ -19692,7 +20819,7 @@ return {
 			[1]="support_ailment_cooldown_ailment_chance_+%_final"
 		}
 	},
-	[838]={
+	[889]={
 		[1]={
 			[1]={
 				limit={
@@ -19721,7 +20848,7 @@ return {
 			[1]="support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"
 		}
 	},
-	[839]={
+	[890]={
 		[1]={
 			[1]={
 				limit={
@@ -19750,7 +20877,7 @@ return {
 			[1]="support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"
 		}
 	},
-	[840]={
+	[891]={
 		[1]={
 			[1]={
 				limit={
@@ -19779,7 +20906,7 @@ return {
 			[1]="support_ammo_conservation_crossbow_reload_speed_+%_final"
 		}
 	},
-	[841]={
+	[892]={
 		[1]={
 			[1]={
 				limit={
@@ -19808,7 +20935,7 @@ return {
 			[1]="support_ancestral_call_damage_+%_final"
 		}
 	},
-	[842]={
+	[893]={
 		[1]={
 			[1]={
 				limit={
@@ -19837,7 +20964,7 @@ return {
 			[1]="support_ancestral_warrior_totem_attack_speed_+%_final"
 		}
 	},
-	[843]={
+	[894]={
 		[1]={
 			[1]={
 				limit={
@@ -19866,7 +20993,7 @@ return {
 			[1]="support_aoe_cooldown_aoe_+%_final"
 		}
 	},
-	[844]={
+	[895]={
 		[1]={
 			[1]={
 				limit={
@@ -19882,7 +21009,7 @@ return {
 			[1]="support_apply_daze_on_armour_break"
 		}
 	},
-	[845]={
+	[896]={
 		[1]={
 			[1]={
 				limit={
@@ -19898,7 +21025,40 @@ return {
 			[1]="support_apply_daze_on_warcry"
 		}
 	},
-	[846]={
+	[897]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills inflict Exposure for {0} second on inflicting Freeze"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills inflict Exposure for {0} seconds on inflicting Freeze"
+			}
+		},
+		stats={
+			[1]="support_apply_exposure_for_X_ms_on_freeze"
+		}
+	},
+	[898]={
 		[1]={
 			[1]={
 				limit={
@@ -19927,7 +21087,7 @@ return {
 			[1]="support_arcane_archery_damage_+%_final"
 		}
 	},
-	[847]={
+	[899]={
 		[1]={
 			[1]={
 				limit={
@@ -19956,7 +21116,7 @@ return {
 			[1]="support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge"
 		}
 	},
-	[848]={
+	[900]={
 		[1]={
 			[1]={
 				limit={
@@ -19985,7 +21145,36 @@ return {
 			[1]="support_area_of_effect_+%_final"
 		}
 	},
-	[849]={
+	[901]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more Attack Speed"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Attack Speed"
+			}
+		},
+		stats={
+			[1]="support_armour_break_attack_speed_+%_final"
+		}
+	},
+	[902]={
 		[1]={
 			[1]={
 				limit={
@@ -20001,7 +21190,7 @@ return {
 			[1]="support_armour_explosion"
 		}
 	},
-	[850]={
+	[903]={
 		[1]={
 			[1]={
 				limit={
@@ -20030,7 +21219,7 @@ return {
 			[1]="support_arms_length_knockback_distance_+%_final"
 		}
 	},
-	[851]={
+	[904]={
 		[1]={
 			[1]={
 				limit={
@@ -20059,7 +21248,49 @@ return {
 			[1]="support_astral_projection_aoe_+%_final"
 		}
 	},
-	[852]={
+	[905]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=4000,
+						[2]=4000
+					}
+				},
+				text="Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana Recently while a Supported Skill is active"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana in the past {0} second while a Supported Skill is active"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana in the past {0} seconds while a Supported Skill is active"
+			}
+		},
+		stats={
+			[1]="support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+		}
+	},
+	[906]={
 		[1]={
 			[1]={
 				limit={
@@ -20088,7 +21319,7 @@ return {
 			[1]="support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"
 		}
 	},
-	[853]={
+	[907]={
 		[1]={
 			[1]={
 				limit={
@@ -20117,27 +21348,7 @@ return {
 			[1]="support_atziri_curse_effect_+%_final"
 		}
 	},
-	[854]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Auras from Supported Skills have a base duration of {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_aura_duration_base_buff_duration"
-		}
-	},
-	[855]={
+	[908]={
 		[1]={
 			[1]={
 				limit={
@@ -20166,7 +21377,7 @@ return {
 			[1]="support_auto_shotgun_attack_speed_+%_final"
 		}
 	},
-	[856]={
+	[909]={
 		[1]={
 			[1]={
 				limit={
@@ -20195,7 +21406,7 @@ return {
 			[1]="support_auto_shotgun_damage_+%_final"
 		}
 	},
-	[857]={
+	[910]={
 		[1]={
 			[1]={
 				limit={
@@ -20224,7 +21435,7 @@ return {
 			[1]="support_auto_shotgun_projectile_count_+%_final"
 		}
 	},
-	[858]={
+	[911]={
 		[1]={
 			[1]={
 				limit={
@@ -20233,7 +21444,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more reload speed"
+				text="Supported Skills have {0}% more Reload speed"
 			},
 			[2]={
 				[1]={
@@ -20246,14 +21457,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less reload speed"
+				text="Supported Skills have {0}% less Reload speed"
 			}
 		},
 		stats={
 			[1]="support_auto_shotgun_reload_speed_+%_final"
 		}
 	},
-	[859]={
+	[912]={
 		[1]={
 			[1]={
 				limit={
@@ -20282,36 +21493,7 @@ return {
 			[1]="support_barrage_attack_time_+%_per_projectile_fired"
 		}
 	},
-	[860]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% more Trap and Mine Throwing Time per Projectile"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% less Trap and Mine Throwing Time per Projectile"
-			}
-		},
-		stats={
-			[1]="support_barrage_trap_and_mine_throwing_time_+%_final_per_projectile_fired"
-		}
-	},
-	[861]={
+	[913]={
 		[1]={
 			[1]={
 				limit={
@@ -20340,7 +21522,7 @@ return {
 			[1]="support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"
 		}
 	},
-	[862]={
+	[914]={
 		[1]={
 			[1]={
 				[1]={
@@ -20382,7 +21564,7 @@ return {
 			[2]="support_blazing_crits_base_duration_ms"
 		}
 	},
-	[863]={
+	[915]={
 		[1]={
 			[1]={
 				[1]={
@@ -20402,7 +21584,7 @@ return {
 			[1]="support_blood_fountain_life_regeneration_rate_per_minute_%"
 		}
 	},
-	[864]={
+	[916]={
 		[1]={
 			[1]={
 				limit={
@@ -20431,7 +21613,7 @@ return {
 			[1]="support_blood_thirst_damage_+%_final"
 		}
 	},
-	[865]={
+	[917]={
 		[1]={
 			[1]={
 				limit={
@@ -20456,7 +21638,7 @@ return {
 			[1]="support_blunt_chance_to_trigger_shockwave_on_hit_%"
 		}
 	},
-	[866]={
+	[918]={
 		[1]={
 			[1]={
 				limit={
@@ -20465,14 +21647,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of Pinned target's Maximum Life as Physical Damage"
+				text="Supported Skills Trigger Bone Spire on hitting Pinned enemies"
 			}
 		},
 		stats={
-			[1]="support_bone_shrapnel_physical_damage_equal_to_%_monster_life"
+			[1]="support_bone_spire_trigger_on_hit"
 		}
 	},
-	[867]={
+	[919]={
 		[1]={
 			[1]={
 				limit={
@@ -20501,7 +21683,7 @@ return {
 			[1]="support_brand_area_of_effect_+%_final"
 		}
 	},
-	[868]={
+	[920]={
 		[1]={
 			[1]={
 				limit={
@@ -20530,7 +21712,7 @@ return {
 			[1]="support_brand_damage_+%_final"
 		}
 	},
-	[869]={
+	[921]={
 		[1]={
 			[1]={
 				limit={
@@ -20546,7 +21728,7 @@ return {
 			[1]="support_break_%_armour_on_freeze_or_electrocute"
 		}
 	},
-	[870]={
+	[922]={
 		[1]={
 			[1]={
 				limit={
@@ -20575,7 +21757,7 @@ return {
 			[1]="support_brink_damage_+%_final_vs_heavy_stunned_target"
 		}
 	},
-	[871]={
+	[923]={
 		[1]={
 			[1]={
 				limit={
@@ -20604,7 +21786,65 @@ return {
 			[1]="support_brink_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[872]={
+	[924]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills Gain {0}% of Damage as Extra Cold Damage if a Frenzy Charge was Consumed"
+			}
+		},
+		stats={
+			[1]="support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"
+		}
+	},
+	[925]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=10,
+						[2]=10
+					}
+				},
+				text="You and Allies deal {0}% more Melee damage with Melee Weapons per Supported Buried Blade within {1} metre, up to a maximum of 5 Blades"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="You and Allies deal {0}% more Melee damage with Melee Weapons per Supported Buried Blade within {1} metres, up to a maximum of 5 Blades"
+			}
+		},
+		stats={
+			[1]="support_buried_blade_fountain_melee_weapon_damage_+%_final",
+			[2]="buried_blade_damage_font_radius"
+		}
+	},
+	[926]={
 		[1]={
 			[1]={
 				limit={
@@ -20633,7 +21873,7 @@ return {
 			[1]="support_burning_damage_+%_final"
 		}
 	},
-	[873]={
+	[927]={
 		[1]={
 			[1]={
 				limit={
@@ -20649,7 +21889,7 @@ return {
 			[1]="support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"
 		}
 	},
-	[874]={
+	[928]={
 		[1]={
 			[1]={
 				limit={
@@ -20670,7 +21910,7 @@ return {
 			[2]="support_bursting_plague_max_value_%_of_max_life"
 		}
 	},
-	[875]={
+	[929]={
 		[1]={
 			[1]={
 				limit={
@@ -20686,7 +21926,7 @@ return {
 			[1]="support_called_shots_additional_projectiles_when_matching_indicated_direction"
 		}
 	},
-	[876]={
+	[930]={
 		[1]={
 			[1]={
 				limit={
@@ -20715,7 +21955,7 @@ return {
 			[1]="support_called_shots_projectile_damage_+%_final_when_matching_direction"
 		}
 	},
-	[877]={
+	[931]={
 		[1]={
 			[1]={
 				limit={
@@ -20731,7 +21971,7 @@ return {
 			[1]="support_cannibalism_recover_%_maximum_life_on_kill"
 		}
 	},
-	[878]={
+	[932]={
 		[1]={
 			[1]={
 				limit={
@@ -20760,7 +22000,36 @@ return {
 			[1]="support_cast_on_crit_quality_attack_damage_+%_final"
 		}
 	},
-	[879]={
+	[933]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% increased Cast Speed for each different Spell you've Cast in the last eight seconds"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% reduced Cast Speed for each different Spell you've Cast in the last eight seconds"
+			}
+		},
+		stats={
+			[1]="support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"
+		}
+	},
+	[934]={
 		[1]={
 			[1]={
 				limit={
@@ -20789,7 +22058,7 @@ return {
 			[1]="support_cast_while_channelling_triggered_skill_non_damaging_ailment_effect_+%"
 		}
 	},
-	[880]={
+	[935]={
 		[1]={
 			[1]={
 				limit={
@@ -20798,14 +22067,72 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Catalysing Discharge when boosted by an Elemental Ground Surface"
+				text="Supported Skills Trigger the Matching Catalysing Discharge skill when boosted by an Elemental Ground Surface"
 			}
 		},
 		stats={
 			[1]="support_catalysing_elements_triggers_elemental_discharge"
 		}
 	},
-	[881]={
+	[936]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Trap Damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Trap Damage"
+			}
+		},
+		stats={
+			[1]="support_chain_reaction_damage_+%_final"
+		}
+	},
+	[937]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Damage for each previous Trap Triggered when leaving Stealth"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Damage for each previous Trap Triggered when leaving Stealth"
+			}
+		},
+		stats={
+			[1]="support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"
+		}
+	},
+	[938]={
 		[1]={
 			[1]={
 				limit={
@@ -20834,7 +22161,7 @@ return {
 			[1]="support_chance_to_bleed_bleeding_effect_+%_final"
 		}
 	},
-	[882]={
+	[939]={
 		[1]={
 			[1]={
 				limit={
@@ -20876,7 +22203,7 @@ return {
 			[2]="support_channelling_damage_cap"
 		}
 	},
-	[883]={
+	[940]={
 		[1]={
 			[1]={
 				limit={
@@ -20905,7 +22232,7 @@ return {
 			[1]="support_chaos_attacks_damage_+%_final"
 		}
 	},
-	[884]={
+	[941]={
 		[1]={
 			[1]={
 				limit={
@@ -20934,7 +22261,7 @@ return {
 			[1]="support_chaos_damage_+%_final_if_corpse_consumed_on_use"
 		}
 	},
-	[885]={
+	[942]={
 		[1]={
 			[1]={
 				limit={
@@ -20963,7 +22290,7 @@ return {
 			[1]="support_chaos_damage_+%_final_per_corpse_consumed_on_use"
 		}
 	},
-	[886]={
+	[943]={
 		[1]={
 			[1]={
 				limit={
@@ -20972,7 +22299,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more non-Chaos Damage"
+				text="Supported Skills deal {0}% more Elemental Damage"
 			},
 			[2]={
 				[1]={
@@ -20985,14 +22312,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less non-Chaos Damage"
+				text="Supported Skills deal {0}% less Elemental Damage"
 			}
 		},
 		stats={
-			[1]="support_chaos_support_non_chaos_damage_+%_final"
+			[1]="support_chaos_support_elemental_damage_+%_final"
 		}
 	},
-	[887]={
+	[944]={
 		[1]={
 			[1]={
 				limit={
@@ -21008,7 +22335,7 @@ return {
 			[1]="support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"
 		}
 	},
-	[888]={
+	[945]={
 		[1]={
 			[1]={
 				limit={
@@ -21037,7 +22364,7 @@ return {
 			[1]="support_chaotic_assassination_skill_effect_duration_+%_final"
 		}
 	},
-	[889]={
+	[946]={
 		[1]={
 			[1]={
 				limit={
@@ -21053,7 +22380,36 @@ return {
 			[1]="support_chaotic_freeze_dots_allow_enemies_to_be_frozen_by_chaos_damage"
 		}
 	},
-	[890]={
+	[947]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more damage if you have a Charge"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less damage if you have a Charge"
+			}
+		},
+		stats={
+			[1]="support_charge_inhibitor_damage_+%_final_if_you_have_charge"
+		}
+	},
+	[948]={
 		[1]={
 			[1]={
 				limit={
@@ -21078,7 +22434,7 @@ return {
 			[1]="support_charged_shots_applies_every_X_shots"
 		}
 	},
-	[891]={
+	[949]={
 		[1]={
 			[1]={
 				limit={
@@ -21094,7 +22450,7 @@ return {
 			[1]="support_charged_shots_%_damage_to_gain_as_lightning"
 		}
 	},
-	[892]={
+	[950]={
 		[1]={
 			[1]={
 				limit={
@@ -21110,7 +22466,7 @@ return {
 			[1]="support_charged_shots_recover_%_mana_cost_on_use"
 		}
 	},
-	[893]={
+	[951]={
 		[1]={
 			[1]={
 				limit={
@@ -21139,7 +22495,7 @@ return {
 			[1]="support_charm_charges_gained_+%_final_from_killing_blow"
 		}
 	},
-	[894]={
+	[952]={
 		[1]={
 			[1]={
 				limit={
@@ -21168,7 +22524,61 @@ return {
 			[1]="support_chilled_ground_effect_duration_+%_final"
 		}
 	},
-	[895]={
+	[953]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Chilled Ground gains {0}% More Radius per second, up to a maximum of {1}%"
+			}
+		},
+		stats={
+			[1]="support_chilly_blade_ground_effect_radius_+%_per_second",
+			[2]="support_chilly_blade_ground_effect_radius_+%_max"
+		}
+	},
+	[954]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=10,
+						[2]=10
+					}
+				},
+				text="Chilled Ground radius is {0} metre"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Chilled Ground radius is {0} metres"
+			}
+		},
+		stats={
+			[1]="support_chilly_blades_chilled_ground_radius"
+		}
+	},
+	[955]={
 		[1]={
 			[1]={
 				limit={
@@ -21197,7 +22607,7 @@ return {
 			[1]="support_clarity_mana_regeneration_rate_+%"
 		}
 	},
-	[896]={
+	[956]={
 		[1]={
 			[1]={
 				limit={
@@ -21213,7 +22623,7 @@ return {
 			[1]="support_close_combat_attack_damage_+%_final_from_distance"
 		}
 	},
-	[897]={
+	[957]={
 		[1]={
 			[1]={
 				limit={
@@ -21242,7 +22652,7 @@ return {
 			[1]="support_clustertrap_damage_+%_final"
 		}
 	},
-	[898]={
+	[958]={
 		[1]={
 			[1]={
 				limit={
@@ -21271,7 +22681,7 @@ return {
 			[1]="support_cold_and_fire_damage_+%_final"
 		}
 	},
-	[899]={
+	[959]={
 		[1]={
 			[1]={
 				limit={
@@ -21300,7 +22710,7 @@ return {
 			[1]="support_cold_and_lightning_damage_+%_final"
 		}
 	},
-	[900]={
+	[960]={
 		[1]={
 			[1]={
 				limit={
@@ -21329,7 +22739,65 @@ return {
 			[1]="support_cold_exposure_damage_+%_final"
 		}
 	},
-	[901]={
+	[961]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Cold damage while you have a Cold Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Cold damage while you have a Cold Infusion"
+			}
+		},
+		stats={
+			[1]="support_cold_inhibitor_cold_damage_+%_final_if_you_have_a_cold_infusion"
+		}
+	},
+	[962]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Fire and Lightning Damage if you have a Cold Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Fire and Lightning Damage if you have a Cold Infusion"
+			}
+		},
+		stats={
+			[1]="support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+		}
+	},
+	[963]={
 		[1]={
 			[1]={
 				limit={
@@ -21358,7 +22826,7 @@ return {
 			[1]="support_combo_finisher_damage_+%_final"
 		}
 	},
-	[902]={
+	[964]={
 		[1]={
 			[1]={
 				limit={
@@ -21387,7 +22855,7 @@ return {
 			[1]="support_combo_finisher_damage_+%_final_per_combo"
 		}
 	},
-	[903]={
+	[965]={
 		[1]={
 			[1]={
 				limit={
@@ -21403,7 +22871,7 @@ return {
 			[1]="support_combo_finisher_next_use_requires_x_additional_combo"
 		}
 	},
-	[904]={
+	[966]={
 		[1]={
 			[1]={
 				limit={
@@ -21437,7 +22905,7 @@ return {
 			[2]="support_combo_finisher_max_combo_required"
 		}
 	},
-	[905]={
+	[967]={
 		[1]={
 			[1]={
 				limit={
@@ -21466,7 +22934,7 @@ return {
 			[1]="support_command_skill_damage_+%_final"
 		}
 	},
-	[906]={
+	[968]={
 		[1]={
 			[1]={
 				limit={
@@ -21504,7 +22972,7 @@ return {
 			[2]="consume_%_of_maximum_life_flask_charges_on_skill_use"
 		}
 	},
-	[907]={
+	[969]={
 		[1]={
 			[1]={
 				limit={
@@ -21533,7 +23001,7 @@ return {
 			[1]="support_conduction_chance_to_shock_+%_final"
 		}
 	},
-	[908]={
+	[970]={
 		[1]={
 			[1]={
 				limit={
@@ -21558,7 +23026,7 @@ return {
 			[1]="support_consume_X_endurance_charges_on_use"
 		}
 	},
-	[909]={
+	[971]={
 		[1]={
 			[1]={
 				limit={
@@ -21587,7 +23055,7 @@ return {
 			[1]="support_consume_power_charge_to_gain_curse_duration_+%_final"
 		}
 	},
-	[910]={
+	[972]={
 		[1]={
 			[1]={
 				limit={
@@ -21616,7 +23084,7 @@ return {
 			[1]="support_cooldown_reduction_cooldown_recovery_+%"
 		}
 	},
-	[911]={
+	[973]={
 		[1]={
 			[1]={
 				limit={
@@ -21632,7 +23100,7 @@ return {
 			[1]="support_corrupting_cry_%_life_cost_per_supported_skill_trigger_or_use_recently_up_to_30%"
 		}
 	},
-	[912]={
+	[974]={
 		[1]={
 			[1]={
 				limit={
@@ -21661,7 +23129,7 @@ return {
 			[1]="support_corrupting_cry_area_of_effect_+%_final"
 		}
 	},
-	[913]={
+	[975]={
 		[1]={
 			[1]={
 				limit={
@@ -21677,7 +23145,23 @@ return {
 			[1]="support_corrupting_cry_%_life_lost_per_corrupting_blood_applied"
 		}
 	},
-	[914]={
+	[976]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Trigger Crater on landing"
+			}
+		},
+		stats={
+			[1]="support_crater_trigger_fissure_on_landing"
+		}
+	},
+	[977]={
 		[1]={
 			[1]={
 				limit={
@@ -21706,23 +23190,97 @@ return {
 			[1]="support_crazed_minions_minion_damage_+%_final_if_revived_recently"
 		}
 	},
-	[915]={
+	[978]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
-						[1]=1,
+						[1]="#",
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Jagged Ground when consuming an Endurance Charge"
+				text="Supported Minions cause {0}% more Freeze Buildup if they have Revived Recently"
 			}
 		},
 		stats={
-			[1]="support_create_jagged_ground_if_consumed_endurance_charge"
+			[1]="support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
 		}
 	},
-	[916]={
+	[979]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Minions Convert {0}% of Physical Damage to Cold Damage if they have Revived Recently"
+			}
+		},
+		stats={
+			[1]="support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+		}
+	},
+	[980]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Minions Gain {0}% of Damage as Extra Cold Damage if they have Revived Recently"
+			}
+		},
+		stats={
+			[1]="support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+		}
+	},
+	[981]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills create Jagged Ground lasting {1} seconds when consuming an Endurance Charge"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills create Jagged Ground lasting {1} seconds when consuming an Endurance Charge"
+			}
+		},
+		stats={
+			[1]="support_create_jagged_ground_if_consumed_endurance_charge",
+			[2]="support_jagged_ground_base_duration_ms"
+		}
+	},
+	[982]={
 		[1]={
 			[1]={
 				limit={
@@ -21747,7 +23305,7 @@ return {
 			[1]="support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"
 		}
 	},
-	[917]={
+	[983]={
 		[1]={
 			[1]={
 				limit={
@@ -21756,7 +23314,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks with Supported Skills that are not Final Strikes have {0}% more Attack Speed"
+				text="Attacks with Supported Skills that are not Final Strikes have {0}% increased Attack Speed"
 			},
 			[2]={
 				[1]={
@@ -21769,14 +23327,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Attacks with Supported Skills that are not Final Strikes have {0}% less Attack Speed"
+				text="Attacks with Supported Skills that are not Final Strikes have {0}% reduced Attack Speed"
 			}
 		},
 		stats={
-			[1]="support_crescendo_non_final_strike_attack_speed_+%_final"
+			[1]="support_crescendo_non_final_strike_attack_speed_+%"
 		}
 	},
-	[918]={
+	[984]={
 		[1]={
 			[1]={
 				limit={
@@ -21805,7 +23363,7 @@ return {
 			[1]="support_crit_cooldown_crit_chance_+%_final"
 		}
 	},
-	[919]={
+	[985]={
 		[1]={
 			[1]={
 				limit={
@@ -21834,7 +23392,7 @@ return {
 			[1]="support_critical_damage_critical_strike_chance_+%_final"
 		}
 	},
-	[920]={
+	[986]={
 		[1]={
 			[1]={
 				limit={
@@ -21863,7 +23421,7 @@ return {
 			[1]="support_critical_damage_hit_damage_+%_final"
 		}
 	},
-	[921]={
+	[987]={
 		[1]={
 			[1]={
 				[1]={
@@ -21883,7 +23441,7 @@ return {
 			[1]="support_crushing_stuns_crush_on_stun_ms"
 		}
 	},
-	[922]={
+	[988]={
 		[1]={
 			[1]={
 				[1]={
@@ -21908,23 +23466,7 @@ return {
 			[2]="support_crystalshatter_buff_duration"
 		}
 	},
-	[923]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have Culling Strike against Rare or Unique Enemies"
-			}
-		},
-		stats={
-			[1]="support_culling_strike_vs_rare_or_unique_enemy"
-		}
-	},
-	[924]={
+	[989]={
 		[1]={
 			[1]={
 				limit={
@@ -21953,7 +23495,7 @@ return {
 			[1]="support_culmination_damage_+%_final_per_combo_stack"
 		}
 	},
-	[925]={
+	[990]={
 		[1]={
 			[1]={
 				limit={
@@ -21982,7 +23524,7 @@ return {
 			[1]="support_focus_curse_curse_delay_+%_final"
 		}
 	},
-	[926]={
+	[991]={
 		[1]={
 			[1]={
 				limit={
@@ -22011,7 +23553,7 @@ return {
 			[1]="support_curse_effect_+%_final"
 		}
 	},
-	[927]={
+	[992]={
 		[1]={
 			[1]={
 				limit={
@@ -22036,7 +23578,7 @@ return {
 			[1]="support_cursed_ground_trigger_curse_explosion_on_hazard_trigger_chance_%"
 		}
 	},
-	[928]={
+	[993]={
 		[1]={
 			[1]={
 				limit={
@@ -22045,7 +23587,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that skill in the past 6 seconds"
+				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that Skill in the past 4 seconds"
 			},
 			[2]={
 				[1]={
@@ -22058,14 +23600,43 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that skill in the past 6 seconds"
+				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that Skill in the past 4 seconds"
+			}
+		},
+		stats={
+			[1]="support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"
+		}
+	},
+	[994]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that Skill in the past 6 seconds"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that Skill in the past 6 seconds"
 			}
 		},
 		stats={
 			[1]="support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"
 		}
 	},
-	[929]={
+	[995]={
 		[1]={
 			[1]={
 				limit={
@@ -22074,7 +23645,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that skill in the past 8 seconds"
+				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that Skill in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -22087,14 +23658,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that skill in the past 8 seconds"
+				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that Skill in the past 8 seconds"
 			}
 		},
 		stats={
 			[1]="support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"
 		}
 	},
-	[930]={
+	[996]={
 		[1]={
 			[1]={
 				limit={
@@ -22123,7 +23694,23 @@ return {
 			[1]="support_danse_macabre_offering_skill_damage_+%_final_if_consumed_additional_skeleton"
 		}
 	},
-	[931]={
+	[997]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills spend {0} Darkness if possible to\n count as Attacking from Stealth"
+			}
+		},
+		stats={
+			[1]="support_dark_torture_darkness_cost"
+		}
+	},
+	[998]={
 		[1]={
 			[1]={
 				[1]={
@@ -22169,7 +23756,7 @@ return {
 			[1]="support_daze_break_duration_ms"
 		}
 	},
-	[932]={
+	[999]={
 		[1]={
 			[1]={
 				[1]={
@@ -22215,7 +23802,7 @@ return {
 			[1]="support_dazed_cry_duration_ms"
 		}
 	},
-	[933]={
+	[1000]={
 		[1]={
 			[1]={
 				limit={
@@ -22244,7 +23831,7 @@ return {
 			[1]="support_deadly_poison_hit_damage_+%_final"
 		}
 	},
-	[934]={
+	[1001]={
 		[1]={
 			[1]={
 				limit={
@@ -22273,7 +23860,140 @@ return {
 			[1]="support_deadly_poison_poison_effect_+%_final"
 		}
 	},
-	[935]={
+	[1002]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills consume {0} Corpses within {1} metres when entering Stealth"
+			}
+		},
+		stats={
+			[1]="support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+			[2]="support_deatheater_corpse_search_radius"
+		}
+	},
+	[1003]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills recover {0}% of maximum Life per Corpse consumed\nSupported Skills recover {1}% of maximum Mana per Corpse consumed"
+			}
+		},
+		stats={
+			[1]="support_deatheater_recover_%_maximum_life_per_corpse",
+			[2]="support_deatheater_recover_%_maximum_mana_per_corpse"
+		}
+	},
+	[1004]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Damage"
+			}
+		},
+		stats={
+			[1]="support_decay_damage_+%_final"
+		}
+	},
+	[1005]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills inflict {0}% more Decay"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills inflict {0}% less Decay"
+			}
+		},
+		stats={
+			[1]="support_decay_decay_inflicted_+%_final"
+		}
+	},
+	[1006]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Projectiles from Supported Skills deal {0}% more Damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Projectiles from Supported Skills deal {0}% less Damage"
+			}
+		},
+		stats={
+			[1]="support_deceleration_projectile_damage_+%_final"
+		}
+	},
+	[1007]={
 		[1]={
 			[1]={
 				limit={
@@ -22302,7 +24022,7 @@ return {
 			[1]="support_deep_cuts_bleeding_effect_+%_final"
 		}
 	},
-	[936]={
+	[1008]={
 		[1]={
 			[1]={
 				limit={
@@ -22331,7 +24051,40 @@ return {
 			[1]="support_deep_cuts_hit_damage_+%_final"
 		}
 	},
-	[937]={
+	[1009]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Hazards created by Supported Skills that have no duration gain a base duration of {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hazards created by Supported Skills that have no duration gain a base duration of {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_delayed_reaction_base_hazard_duration_override"
+		}
+	},
+	[1010]={
 		[1]={
 			[1]={
 				limit={
@@ -22360,7 +24113,7 @@ return {
 			[1]="support_deliberation_damage_+%_final"
 		}
 	},
-	[938]={
+	[1011]={
 		[1]={
 			[1]={
 				limit={
@@ -22389,7 +24142,7 @@ return {
 			[1]="support_deliberation_movement_speed_penalty_+%_final_while_performing_action"
 		}
 	},
-	[939]={
+	[1012]={
 		[1]={
 			[1]={
 				limit={
@@ -22405,7 +24158,36 @@ return {
 			[1]="support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"
 		}
 	},
-	[940]={
+	[1013]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more non-Ailment Damage over time"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less non-Ailment Damage over time"
+			}
+		},
+		stats={
+			[1]="support_derange_damage_over_time_+%_final"
+		}
+	},
+	[1014]={
 		[1]={
 			[1]={
 				limit={
@@ -22434,7 +24216,7 @@ return {
 			[1]="support_discount_accuracy_rating_+%_final_if_empowered"
 		}
 	},
-	[941]={
+	[1015]={
 		[1]={
 			[1]={
 				limit={
@@ -22463,7 +24245,7 @@ return {
 			[1]="support_discount_skill_cost_+%_final_if_empowered"
 		}
 	},
-	[942]={
+	[1016]={
 		[1]={
 			[1]={
 				limit={
@@ -22492,7 +24274,7 @@ return {
 			[1]="support_divine_cry_damage_+%_final"
 		}
 	},
-	[943]={
+	[1017]={
 		[1]={
 			[1]={
 				limit={
@@ -22521,7 +24303,7 @@ return {
 			[1]="support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds"
 		}
 	},
-	[944]={
+	[1018]={
 		[1]={
 			[1]={
 				limit={
@@ -22530,7 +24312,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% less Reload Speed"
+				text="Supported Skills have {0}% less Reload speed"
 			},
 			[2]={
 				[1]={
@@ -22543,14 +24325,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% more Reload Speed"
+				text="Supported Skills have {0}% more Reload speed"
 			}
 		},
 		stats={
 			[1]="support_double_barrel_crossbow_reload_speed_-%_final"
 		}
 	},
-	[945]={
+	[1019]={
 		[1]={
 			[1]={
 				limit={
@@ -22575,7 +24357,7 @@ return {
 			[1]="support_double_barrel_number_of_crossbow_bolts_+"
 		}
 	},
-	[946]={
+	[1020]={
 		[1]={
 			[1]={
 				limit={
@@ -22591,7 +24373,7 @@ return {
 			[1]="support_double_number_of_cooldown_uses"
 		}
 	},
-	[947]={
+	[1021]={
 		[1]={
 			[1]={
 				limit={
@@ -22607,7 +24389,7 @@ return {
 			[1]="support_drained_ailment_damage_over_time_+%_final_if_ailment_consumed"
 		}
 	},
-	[948]={
+	[1022]={
 		[1]={
 			[1]={
 				limit={
@@ -22636,7 +24418,7 @@ return {
 			[1]="support_dual_cascade_aftershocks_attack_speed_+%_final"
 		}
 	},
-	[949]={
+	[1023]={
 		[1]={
 			[1]={
 				limit={
@@ -22665,7 +24447,7 @@ return {
 			[1]="support_echoing_cry_area_of_effect_+%_final"
 		}
 	},
-	[950]={
+	[1024]={
 		[1]={
 			[1]={
 				limit={
@@ -22694,7 +24476,7 @@ return {
 			[1]="support_echoing_cry_damage_+%_final"
 		}
 	},
-	[951]={
+	[1025]={
 		[1]={
 			[1]={
 				[1]={
@@ -22727,7 +24509,7 @@ return {
 			[1]="support_echoing_cry_warcry_monster_power_+%_final"
 		}
 	},
-	[952]={
+	[1026]={
 		[1]={
 			[1]={
 				limit={
@@ -22756,7 +24538,7 @@ return {
 			[1]="support_electrocute_damage_+%_final"
 		}
 	},
-	[953]={
+	[1027]={
 		[1]={
 			[1]={
 				limit={
@@ -22765,14 +24547,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Voltaic Fulmination on killing Electrocuted enemies"
+				text="Enemies Electrocuted by Supported Skills Trigger Voltaic Fulmination on death"
 			}
 		},
 		stats={
 			[1]="support_electrocute_lineage_triggers_explosion"
 		}
 	},
-	[954]={
+	[1028]={
 		[1]={
 			[1]={
 				limit={
@@ -22801,7 +24583,7 @@ return {
 			[1]="support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"
 		}
 	},
-	[955]={
+	[1029]={
 		[1]={
 			[1]={
 				limit={
@@ -22830,7 +24612,7 @@ return {
 			[1]="support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"
 		}
 	},
-	[956]={
+	[1030]={
 		[1]={
 			[1]={
 				limit={
@@ -22839,7 +24621,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage for each\nSkill used Recently of a different Elemental type"
+				text="Supported Skills deal {0}% more Elemental Damage for each\nElemental Type of Skills used in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -22852,30 +24634,43 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Damage for each\nSkill used Recently of a different Elemental type"
+				text="Supported Skills deal {0}% less Elemental Damage for each\nElemental Type of Skills used in the past 8 seconds"
+			}
+		},
+		stats={
+			[1]="support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"
+		}
+	},
+	[1031]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Elemental Damage for each\nElemental Type of Skills used Recently"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Elemental Damage for each\nElemental Type of Skills used Recently"
 			}
 		},
 		stats={
 			[1]="support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"
 		}
 	},
-	[957]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Generating a Power Charge with supported Skills Empowers {0} Attacks"
-			}
-		},
-		stats={
-			[1]="support_empower_X_attacks_with_spark_on_power_charge_gain"
-		}
-	},
-	[958]={
+	[1032]={
 		[1]={
 			[1]={
 				limit={
@@ -22891,7 +24686,7 @@ return {
 			[1]="support_empowered_culling_strike"
 		}
 	},
-	[959]={
+	[1033]={
 		[1]={
 			[1]={
 				limit={
@@ -22920,7 +24715,7 @@ return {
 			[1]="support_empowered_damage_+%_final"
 		}
 	},
-	[960]={
+	[1034]={
 		[1]={
 			[1]={
 				limit={
@@ -22945,7 +24740,23 @@ return {
 			[1]="support_empowers_x_additional_other_skills"
 		}
 	},
-	[961]={
+	[1035]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Gain {0} Darkness when you enter Stealth with Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_enter_shadow_gain_darkness_on_entering_stealth"
+		}
+	},
+	[1036]={
 		[1]={
 			[1]={
 				limit={
@@ -22974,7 +24785,7 @@ return {
 			[1]="support_eternal_flame_chance_to_ignite_+%_final"
 		}
 	},
-	[962]={
+	[1037]={
 		[1]={
 			[1]={
 				limit={
@@ -23003,7 +24814,7 @@ return {
 			[1]="support_executioner_damage_+%_final_while_on_low_life"
 		}
 	},
-	[963]={
+	[1038]={
 		[1]={
 			[1]={
 				limit={
@@ -23032,7 +24843,7 @@ return {
 			[1]="support_executioner_damage_vs_enemies_on_low_life_+%_final"
 		}
 	},
-	[964]={
+	[1039]={
 		[1]={
 			[1]={
 				[1]={
@@ -23052,7 +24863,7 @@ return {
 			[1]="support_executioner_gain_one_rare_monster_mod_on_kill_ms"
 		}
 	},
-	[965]={
+	[1040]={
 		[1]={
 			[1]={
 				[1]={
@@ -23072,7 +24883,7 @@ return {
 			[1]="support_executioner_gain_two_rare_monster_mod_on_kill_ms"
 		}
 	},
-	[966]={
+	[1041]={
 		[1]={
 			[1]={
 				limit={
@@ -23088,7 +24899,7 @@ return {
 			[1]="support_executioner_refresh_stolen_mod_on_hitting_rare_or_unique_monster_chance_%"
 		}
 	},
-	[967]={
+	[1042]={
 		[1]={
 			[1]={
 				limit={
@@ -23097,14 +24908,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Accelerated Growth on Overgrowing Plants created by Supported Skills"
+				text="Plants from Supported Skills Trigger the Matching Accelerated Growth skill when Overgrowing"
 			}
 		},
 		stats={
 			[1]="support_explosive_growth_trigger_explosion_on_plant_growth"
 		}
 	},
-	[968]={
+	[1043]={
 		[1]={
 			[1]={
 				limit={
@@ -23113,14 +24924,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Fan the Flames when Hitting an Ignited enemy with Supported Skills"
+				text="Trigger the Matching Fan the Flames skill when Hitting an Ignited enemy with Supported Skills"
 			}
 		},
 		stats={
 			[1]="support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"
 		}
 	},
-	[969]={
+	[1044]={
 		[1]={
 			[1]={
 				limit={
@@ -23136,7 +24947,7 @@ return {
 			[1]="support_far_combat_attack_damage_+%_final_from_distance"
 		}
 	},
-	[970]={
+	[1045]={
 		[1]={
 			[1]={
 				limit={
@@ -23165,7 +24976,7 @@ return {
 			[1]="support_faster_attacks_attack_speed_+%_final"
 		}
 	},
-	[971]={
+	[1046]={
 		[1]={
 			[1]={
 				limit={
@@ -23194,7 +25005,7 @@ return {
 			[1]="support_faster_attacks_damage_+%_final"
 		}
 	},
-	[972]={
+	[1047]={
 		[1]={
 			[1]={
 				limit={
@@ -23223,7 +25034,7 @@ return {
 			[1]="support_faster_casting_cast_speed_+%_final"
 		}
 	},
-	[973]={
+	[1048]={
 		[1]={
 			[1]={
 				limit={
@@ -23252,7 +25063,7 @@ return {
 			[1]="support_faster_casting_damage_+%_final"
 		}
 	},
-	[974]={
+	[1049]={
 		[1]={
 			[1]={
 				limit={
@@ -23281,7 +25092,37 @@ return {
 			[1]="support_faster_projectiles_projectile_speed_+%_final"
 		}
 	},
-	[975]={
+	[1050]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=3
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					},
+					[3]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Adds {0} to {1} Fire damage to Attacks for {2} seconds on Killing Enemies Ignited by Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_fiery_demise_buff_grant_minimum_added_fire_damage",
+			[2]="support_fiery_demise_buff_grant_maximum_added_fire_damage",
+			[3]="support_fiery_demise_base_buff_duration"
+		}
+	},
+	[1051]={
 		[1]={
 			[1]={
 				limit={
@@ -23310,7 +25151,7 @@ return {
 			[1]="support_fire_and_lightning_damage_+%_final"
 		}
 	},
-	[976]={
+	[1052]={
 		[1]={
 			[1]={
 				limit={
@@ -23339,32 +25180,65 @@ return {
 			[1]="support_fire_exposure_damage_+%_final"
 		}
 	},
-	[977]={
+	[1053]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
-						[2]=1
-					}
-				},
-				text="Supported Skills create {0} Fissure on landing"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
 						[2]="#"
 					}
 				},
-				text="Supported Skills create {0} Fissures on landing"
+				text="Supported Skills deal {0}% more Cold and Lightning Damage if you have a Fire Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Cold and Lightning Damage if you have a Fire Infusion"
 			}
 		},
 		stats={
-			[1]="support_fissure_on_landing_create_X_fissures_on_impact"
+			[1]="support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
 		}
 	},
-	[978]={
+	[1054]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Fire damage while you have a Fire Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Fire damage while you have a Fire Infusion"
+			}
+		},
+		stats={
+			[1]="support_fire_inhibitor_fire_damage_+%_final_if_you_have_a_fire_infusion"
+		}
+	},
+	[1055]={
 		[1]={
 			[1]={
 				limit={
@@ -23393,7 +25267,7 @@ return {
 			[1]="support_focus_curse_curse_delay_+%_final"
 		}
 	},
-	[979]={
+	[1056]={
 		[1]={
 			[1]={
 				limit={
@@ -23422,7 +25296,7 @@ return {
 			[1]="support_focused_ballista_totem_attack_speed_+%_final"
 		}
 	},
-	[980]={
+	[1057]={
 		[1]={
 			[1]={
 				limit={
@@ -23451,7 +25325,7 @@ return {
 			[1]="support_focused_ballista_totem_damage_+%_final"
 		}
 	},
-	[981]={
+	[1058]={
 		[1]={
 			[1]={
 				limit={
@@ -23480,7 +25354,7 @@ return {
 			[1]="support_fortify_melee_damage_+%_final"
 		}
 	},
-	[982]={
+	[1059]={
 		[1]={
 			[1]={
 				limit={
@@ -23509,23 +25383,7 @@ return {
 			[1]="support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
 		}
 	},
-	[983]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="DNT-UNUSED Deal Cold damage equal to {0}% of the killed Minion's maximum Life"
-			}
-		},
-		stats={
-			[1]="support_from_the_grave_%_minion_maximum_life_dealt_as_cold_damage"
-		}
-	},
-	[984]={
+	[1060]={
 		[1]={
 			[1]={
 				limit={
@@ -23534,7 +25392,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted on Frozen Unique enemies with Supported Skills"
+				text="{0}% more Magnitude of Ignite inflicted on enemies with Supported Skills per Freeze consumption"
 			},
 			[2]={
 				[1]={
@@ -23547,30 +25405,93 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted on Frozen Unique enemies with Supported Skills"
+				text="{0}% less Magnitude of Ignite inflicted on enemies with Supported Skills per Freeze consumption"
 			}
 		},
 		stats={
-			[1]="support_frostfire_ignite_effect_+%_final_vs_frozen_unique_enemies"
+			[1]="support_frostfire_ignite_effect_+%_final_per_freeze_consumption"
 		}
 	},
-	[985]={
+	[1061]={
 		[1]={
 			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Ice Crystals created by Supported Skills Trigger Ice Fragment for every {0} Life they lose"
+			}
+		},
+		stats={
+			[1]="support_frozen_fragments_create_ice_fragment_every_X_life_lost"
+		}
+	},
+	[1062]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain {0}% of Damage as Physical Damage for {1} seconds on Heavy Stunning an enemy with Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_fury_buff_grant_%_added_physical_damage",
+			[2]="support_fury_base_buff_duration"
+		}
+	},
+	[1063]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=-100,
+						[2]=-100
+					}
+				},
+				text="Supported Skills do not cause Stun buildup"
+			},
+			[2]={
 				limit={
 					[1]={
 						[1]=1,
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of Frozen target's Maximum Life as Cold Damage"
+				text="Supported Skills have {0}% more Stun buildup"
+			},
+			[3]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Stun buildup"
 			}
 		},
 		stats={
-			[1]="support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"
+			[1]="support_fury_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[986]={
+	[1064]={
 		[1]={
 			[1]={
 				limit={
@@ -23599,7 +25520,32 @@ return {
 			[1]="support_fusillade_skill_speed_+%_final"
 		}
 	},
-	[987]={
+	[1065]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Grants a Frenzy Charge on Dismembering with supported Skills"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Grants {0} Frenzy Charges on Dismembering with supported Skills"
+			}
+		},
+		stats={
+			[1]="support_gain_X_frenzy_charges_on_dismembering_killing_blow"
+		}
+	},
+	[1066]={
 		[1]={
 			[1]={
 				limit={
@@ -23628,7 +25574,7 @@ return {
 			[1]="support_gambleshot_projectile_damage_+%_final"
 		}
 	},
-	[988]={
+	[1067]={
 		[1]={
 			[1]={
 				limit={
@@ -23657,7 +25603,7 @@ return {
 			[1]="support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"
 		}
 	},
-	[989]={
+	[1068]={
 		[1]={
 			[1]={
 				[1]={
@@ -23677,7 +25623,7 @@ return {
 			[1]="support_ghost_base_duration"
 		}
 	},
-	[990]={
+	[1069]={
 		[1]={
 			[1]={
 				limit={
@@ -23706,7 +25652,7 @@ return {
 			[1]="support_glacier_ice_crystal_maximum_life_+%_final"
 		}
 	},
-	[991]={
+	[1070]={
 		[1]={
 			[1]={
 				limit={
@@ -23735,39 +25681,7 @@ return {
 			[1]="support_glory_required_+%_final"
 		}
 	},
-	[992]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills grant {0} Life Flask Charges for each Corpse Consumed"
-			}
-		},
-		stats={
-			[1]="support_grants_X_life_flask_charges_on_using_corpse"
-		}
-	},
-	[993]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills grant {0} Mana Flask Charges for each Corpse Consumed"
-			}
-		},
-		stats={
-			[1]="support_grants_X_mana_flask_charges_on_using_corpse"
-		}
-	},
-	[994]={
+	[1071]={
 		[1]={
 			[1]={
 				limit={
@@ -23796,7 +25710,7 @@ return {
 			[1]="support_greater_projectile_intensity_projectile_damage_+%_final"
 		}
 	},
-	[995]={
+	[1072]={
 		[1]={
 			[1]={
 				[1]={
@@ -23816,7 +25730,7 @@ return {
 			[1]="support_greatwood_life_regeneration_rate_per_minute_%_per_totem_in_radius"
 		}
 	},
-	[996]={
+	[1073]={
 		[1]={
 			[1]={
 				limit={
@@ -23845,7 +25759,7 @@ return {
 			[1]="support_greatwood_maximum_life_+%_final"
 		}
 	},
-	[997]={
+	[1074]={
 		[1]={
 			[1]={
 				limit={
@@ -23861,7 +25775,7 @@ return {
 			[1]="support_greatwood_maximum_number_of_active_totems_in_radius_for_effects"
 		}
 	},
-	[998]={
+	[1075]={
 		[1]={
 			[1]={
 				[1]={
@@ -23894,65 +25808,7 @@ return {
 			[1]="support_greatwood_number_of_active_totems_in_base_radius_to_track"
 		}
 	},
-	[999]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% more Attack speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% less Attack speed"
-			}
-		},
-		stats={
-			[1]="support_grenade_ballista_attack_speed_+%_final"
-		}
-	},
-	[1000]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Grenade Skills deal {0}% more Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Grenade Skills deal {0}% less Damage"
-			}
-		},
-		stats={
-			[1]="support_grenade_ballista_damage_+%_final"
-		}
-	},
-	[1001]={
+	[1076]={
 		[1]={
 			[1]={
 				limit={
@@ -23981,7 +25837,7 @@ return {
 			[1]="support_grenade_damage_+%_final"
 		}
 	},
-	[1002]={
+	[1077]={
 		[1]={
 			[1]={
 				limit={
@@ -23994,7 +25850,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ground Surfaces created by Supported Skills gain {0}% increased Area of Effect per second, up to a maximum of {1}%"
+				text="Ground Surfaces created by Supported Skills gain {0}% more Radius per second, up to a maximum of {1}%"
 			},
 			[2]={
 				[1]={
@@ -24015,31 +25871,57 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ground Surfaces created by Supported Skills lose {0}% increased Area of Effect per second, up to a maximum of {1}%"
+				text="Ground Surfaces created by Supported Skills lose {0}% more Radius per second, up to a maximum of {1}%"
 			}
 		},
 		stats={
-			[1]="support_ground_effect_area_of_effect_+%_final_per_second",
-			[2]="support_ground_effect_area_of_effect_+%_final_per_second_max"
+			[1]="support_ground_effect_radius_+%_final_per_second",
+			[2]="support_ground_effect_radius_+%_final_per_second_max"
 		}
 	},
-	[1003]={
+	[1078]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
 						[1]=1,
 						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
 					}
 				},
-				text="Maximum {0} active Haemocrystals"
+				text="Ground Surfaces created by Supported Skills gain {0}% more Radius per second, up to a maximum of {1}%"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				[2]={
+					k="negate",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Ground Surfaces created by Supported Skills lose {0}% Radius per second, up to a maximum of {1}%"
 			}
 		},
 		stats={
-			[1]="support_haemocrystals_maximum_allowed_crystals"
+			[1]="support_ground_effect_radius_+%_per_second",
+			[2]="support_ground_effect_radius_+%_max"
 		}
 	},
-	[1004]={
+	[1079]={
 		[1]={
 			[1]={
 				limit={
@@ -24064,83 +25946,23 @@ return {
 			[1]="support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"
 		}
 	},
-	[1005]={
+	[1080]={
 		[1]={
 			[1]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=2
-				},
 				limit={
 					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]=10,
-						[2]=10
-					}
-				},
-				text="After {0} Enemy is killed within {1} metre of objects created by Supported Skills, they will shatter and Trigger Skittering Stones"
-			},
-			[2]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=2
-				},
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					},
-					[2]={
-						[1]=10,
-						[2]=10
-					}
-				},
-				text="After {0} Enemies are killed within {1} metre of objects created by Supported Skills, they will shatter and Trigger Skittering Stones"
-			},
-			[3]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=2
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
 						[1]="#",
 						[2]="#"
 					}
 				},
-				text="After {0} Enemy is killed within {1} metres of objects created by Supported Skills, they will shatter and Trigger Skittering Stones"
-			},
-			[4]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=2
-				},
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="After {0} Enemies are killed within {1} metres of objects created by Supported Skills, they will shatter and Trigger Skittering Stones"
+				text="Earthen Formations created by Supported Skills Trigger Skittering Stones when shattered"
 			}
 		},
 		stats={
-			[1]="support_hatching_elementals_hatch_after_X_deaths_in_radius",
-			[2]="support_hatching_elementals_base_radius"
+			[1]="support_hatching_elementals_triggered_on_shatter"
 		}
 	},
-	[1006]={
+	[1081]={
 		[1]={
 			[1]={
 				[1]={
@@ -24191,7 +26013,7 @@ return {
 			[3]="support_healing_runes_healing_per_ward_spent_%"
 		}
 	},
-	[1007]={
+	[1082]={
 		[1]={
 			[1]={
 				limit={
@@ -24220,7 +26042,7 @@ return {
 			[1]="support_heft_maximum_physical_damage_+%_final"
 		}
 	},
-	[1008]={
+	[1083]={
 		[1]={
 			[1]={
 				limit={
@@ -24249,7 +26071,7 @@ return {
 			[1]="support_herbalism_life_recovery_+%_from_life_flasks"
 		}
 	},
-	[1009]={
+	[1084]={
 		[1]={
 			[1]={
 				[1]={
@@ -24282,7 +26104,7 @@ return {
 			[1]="support_hide_of_helbrym_soak_duration_ms"
 		}
 	},
-	[1010]={
+	[1085]={
 		[1]={
 			[1]={
 				limit={
@@ -24298,7 +26120,7 @@ return {
 			[1]="support_hinder_dots_also_apply_hinder"
 		}
 	},
-	[1011]={
+	[1086]={
 		[1]={
 			[1]={
 				limit={
@@ -24323,7 +26145,23 @@ return {
 			[1]="support_hit_damage_stun_multiplier_+%_final_from_current_poise"
 		}
 	},
-	[1012]={
+	[1087]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills inflict Sundered Armour on targets with Fully Broken Armour they Hit"
+			}
+		},
+		stats={
+			[1]="support_hits_inflict_sundered_armour_on_hit"
+		}
+	},
+	[1088]={
 		[1]={
 			[1]={
 				[1]={
@@ -24343,7 +26181,7 @@ return {
 			[1]="support_holy_descent_consecrated_ground_base_duration_ms"
 		}
 	},
-	[1013]={
+	[1089]={
 		[1]={
 			[1]={
 				[1]={
@@ -24376,7 +26214,7 @@ return {
 			[1]="support_holy_descent_consecrated_ground_on_landing_radius"
 		}
 	},
-	[1014]={
+	[1090]={
 		[1]={
 			[1]={
 				[1]={
@@ -24409,7 +26247,7 @@ return {
 			[1]="support_hourglass_display_cooldown_time_ms"
 		}
 	},
-	[1015]={
+	[1091]={
 		[1]={
 			[1]={
 				limit={
@@ -24438,7 +26276,7 @@ return {
 			[1]="support_hypothermia_cold_damage_over_time_+%_final"
 		}
 	},
-	[1016]={
+	[1092]={
 		[1]={
 			[1]={
 				limit={
@@ -24467,7 +26305,7 @@ return {
 			[1]="support_hypothermia_damage_+%_vs_chilled_enemies_final"
 		}
 	},
-	[1017]={
+	[1093]={
 		[1]={
 			[1]={
 				limit={
@@ -24496,32 +26334,101 @@ return {
 			[1]="support_hypothermia_hit_damage_freeze_multiplier_+%_final"
 		}
 	},
-	[1018]={
+	[1094]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills grant Ice Bite Buff when Freezing a target\nIce Bite grants {0}% of Damage Gained as Extra Cold Damage"
+			}
+		},
+		stats={
+			[1]="support_ice_bite_buff_grant_%_added_cold_attack_damage"
+		}
+	},
+	[1095]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="{0}% more Ice Bite duration when Freezing a Unique target"
+			}
+		},
+		stats={
+			[1]="support_ice_bite_vs_unique_buff_duration_+%_final"
+		}
+	},
+	[1096]={
 		[1]={
 			[1]={
 				[1]={
 					k="milliseconds_to_seconds",
-					v=2
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Ice Bite duration is {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
 				},
 				limit={
 					[1]={
 						[1]=1,
 						[2]="#"
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Cold Damage for {1} seconds on Freezing an enemy with Supported Skills"
+				text="Ice Bite duration is {0} seconds"
 			}
 		},
 		stats={
-			[1]="support_ice_bite_buff_grant_%_added_cold_attack_damage",
-			[2]="support_ice_bite_base_buff_duration"
+			[1]="support_ice_bite_base_buff_duration"
 		}
 	},
-	[1019]={
+	[1097]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills cause {0}% more Freeze Buildup"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills cause {0}% less Freeze Buildup"
+			}
+		},
+		stats={
+			[1]="support_ice_bite_hit_damage_freeze_multiplier_+%_final"
+		}
+	},
+	[1098]={
 		[1]={
 			[1]={
 				limit={
@@ -24550,7 +26457,7 @@ return {
 			[1]="support_icicle_ice_crystal_maximum_life_+%_final"
 		}
 	},
-	[1020]={
+	[1099]={
 		[1]={
 			[1]={
 				limit={
@@ -24579,7 +26486,7 @@ return {
 			[1]="support_ignite_duration_ignite_effect_+%_final"
 		}
 	},
-	[1021]={
+	[1100]={
 		[1]={
 			[1]={
 				limit={
@@ -24608,7 +26515,7 @@ return {
 			[1]="support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"
 		}
 	},
-	[1022]={
+	[1101]={
 		[1]={
 			[1]={
 				limit={
@@ -24637,7 +26544,7 @@ return {
 			[1]="support_ignited_ground_effect_duration_+%_final"
 		}
 	},
-	[1023]={
+	[1102]={
 		[1]={
 			[1]={
 				limit={
@@ -24666,7 +26573,61 @@ return {
 			[1]="support_ignition_chance_to_ignite_+%_final"
 		}
 	},
-	[1024]={
+	[1103]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain {0}% of Damage as Fire Damage for {1} seconds on Igniting an enemy with Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_immolate_buff_grant_%_added_fire_damage",
+			[2]="support_immolate_base_buff_duration"
+		}
+	},
+	[1104]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more Flammability Magnitude"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Flammability Magnitude"
+			}
+		},
+		stats={
+			[1]="support_immolate_chance_to_ignite_+%_final"
+		}
+	},
+	[1105]={
 		[1]={
 			[1]={
 				[1]={
@@ -24699,7 +26660,36 @@ return {
 			[1]="support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"
 		}
 	},
-	[1025]={
+	[1106]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more Curse Duration"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Curse Duration"
+			}
+		},
+		stats={
+			[1]="support_impending_doom_curse_duration_+%_final"
+		}
+	},
+	[1107]={
 		[1]={
 			[1]={
 				limit={
@@ -24715,7 +26705,7 @@ return {
 			[1]="support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"
 		}
 	},
-	[1026]={
+	[1108]={
 		[1]={
 			[1]={
 				limit={
@@ -24744,7 +26734,7 @@ return {
 			[1]="support_increased_area_damage_+%_final"
 		}
 	},
-	[1027]={
+	[1109]={
 		[1]={
 			[1]={
 				limit={
@@ -24773,7 +26763,7 @@ return {
 			[1]="support_increased_armour_break_armour_break_amount_+%_final"
 		}
 	},
-	[1028]={
+	[1110]={
 		[1]={
 			[1]={
 				limit={
@@ -24794,7 +26784,7 @@ return {
 			[2]="support_inevitable_criticals_critical_strike_chance_+%_cap"
 		}
 	},
-	[1029]={
+	[1111]={
 		[1]={
 			[1]={
 				[1]={
@@ -24844,7 +26834,36 @@ return {
 			[2]="support_inevitable_criticals_critical_strike_multiplier_+%_final_cap"
 		}
 	},
-	[1030]={
+	[1112]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more damage if you have an Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less damage if you have an Infusion"
+			}
+		},
+		stats={
+			[1]="support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"
+		}
+	},
+	[1113]={
 		[1]={
 			[1]={
 				limit={
@@ -24873,7 +26892,7 @@ return {
 			[1]="support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"
 		}
 	},
-	[1031]={
+	[1114]={
 		[1]={
 			[1]={
 				[1]={
@@ -24890,7 +26909,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Lightning Damage for {1} seconds on killing a Shocked enemy with Supported Skills"
+				text="Gain {0}% of Damage as Lightning Damage for {1} seconds on Shocking or Electrocuting targets with Supported Skills"
 			}
 		},
 		stats={
@@ -24898,7 +26917,36 @@ return {
 			[2]="support_innervate_buff_base_duration_ms"
 		}
 	},
-	[1032]={
+	[1115]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more chance to Shock"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less chance to Shock"
+			}
+		},
+		stats={
+			[1]="support_innervate_chance_to_shock_+%_final"
+		}
+	},
+	[1116]={
 		[1]={
 			[1]={
 				limit={
@@ -24927,7 +26975,7 @@ return {
 			[1]="support_inspiration_cost_+%_final"
 		}
 	},
-	[1033]={
+	[1117]={
 		[1]={
 			[1]={
 				limit={
@@ -24956,27 +27004,7 @@ return {
 			[1]="support_jagged_ground_area_of_effect_+%_final"
 		}
 	},
-	[1034]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Jagged Ground lasts {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_jagged_ground_base_duration_ms"
-		}
-	},
-	[1035]={
+	[1118]={
 		[1]={
 			[1]={
 				limit={
@@ -24992,7 +27020,7 @@ return {
 			[1]="support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action"
 		}
 	},
-	[1036]={
+	[1119]={
 		[1]={
 			[1]={
 				limit={
@@ -25008,7 +27036,7 @@ return {
 			[1]="support_knockback_wave_on_stunned"
 		}
 	},
-	[1037]={
+	[1120]={
 		[1]={
 			[1]={
 				[1]={
@@ -25041,7 +27069,7 @@ return {
 			[1]="support_last_gasp_duration_ms"
 		}
 	},
-	[1038]={
+	[1121]={
 		[1]={
 			[1]={
 				limit={
@@ -25057,7 +27085,7 @@ return {
 			[1]="support_last_gasp_minion_soul_eater_while_undying"
 		}
 	},
-	[1039]={
+	[1122]={
 		[1]={
 			[1]={
 				limit={
@@ -25086,7 +27114,7 @@ return {
 			[1]="support_lasting_shock_chance_to_shock_+%_final"
 		}
 	},
-	[1040]={
+	[1123]={
 		[1]={
 			[1]={
 				limit={
@@ -25115,7 +27143,7 @@ return {
 			[1]="support_life_flask_charges_gained_+%_final_from_killing_blow"
 		}
 	},
-	[1041]={
+	[1124]={
 		[1]={
 			[1]={
 				limit={
@@ -25131,7 +27159,7 @@ return {
 			[1]="support_lifetap_spent_life_threshold"
 		}
 	},
-	[1042]={
+	[1125]={
 		[1]={
 			[1]={
 				limit={
@@ -25160,7 +27188,7 @@ return {
 			[1]="support_lifetap_damage_+%_final_while_buffed"
 		}
 	},
-	[1043]={
+	[1126]={
 		[1]={
 			[1]={
 				[1]={
@@ -25219,7 +27247,7 @@ return {
 			[2]="quality_display_lifetap_is_gem"
 		}
 	},
-	[1044]={
+	[1127]={
 		[1]={
 			[1]={
 				limit={
@@ -25248,7 +27276,65 @@ return {
 			[1]="support_lightning_exposure_damage_+%_final"
 		}
 	},
-	[1045]={
+	[1128]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Fire and Cold Damage if you have a Lightning Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Fire and Cold Damage if you have a Lightning Infusion"
+			}
+		},
+		stats={
+			[1]="support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+		}
+	},
+	[1129]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Lightning damage while you have a Lightning Infusion"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less ]Lightning] damage ehile you have a Lightning Infusion"
+			}
+		},
+		stats={
+			[1]="support_lightning_inhibitor_lightning_damage_+%_final_if_you_have_a_lightning_infusion"
+		}
+	},
+	[1130]={
 		[1]={
 			[1]={
 				limit={
@@ -25277,7 +27363,7 @@ return {
 			[1]="support_limit_skill_effect_duration_+%_final"
 		}
 	},
-	[1046]={
+	[1131]={
 		[1]={
 			[1]={
 				limit={
@@ -25293,7 +27379,7 @@ return {
 			[1]="support_lineage_remnants_grant_cdr_buff_on_collection"
 		}
 	},
-	[1047]={
+	[1132]={
 		[1]={
 			[1]={
 				limit={
@@ -25322,7 +27408,7 @@ return {
 			[1]="support_lingering_mirage_damage_+%_final"
 		}
 	},
-	[1048]={
+	[1133]={
 		[1]={
 			[1]={
 				limit={
@@ -25351,7 +27437,7 @@ return {
 			[1]="support_lockdown_distance_based_pin_damage_+%_final"
 		}
 	},
-	[1049]={
+	[1134]={
 		[1]={
 			[1]={
 				limit={
@@ -25380,7 +27466,88 @@ return {
 			[1]="support_long_fuse_detonation_damage_+%_final"
 		}
 	},
-	[1050]={
+	[1135]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% of Damage you take from Hits is taken from Supported Companions' Life before you"
+			}
+		},
+		stats={
+			[1]="support_loyalty_parent_damage_takes_%_from_companion_life"
+		}
+	},
+	[1136]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="You Recoup {0}% of Damage taken from Supported Minions' Life this way as Life"
+			}
+		},
+		stats={
+			[1]="loyalty_%_of_redirected_damage_recouped_as_life_for_owner"
+		}
+	},
+	[1137]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Storm Skills Trigger Gale every {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Storm Skills Trigger Gale every {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_lundaras_gale_base_repeat_interval_ms"
+		}
+	},
+	[1138]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Modifiers to Cooldown Recovery Rate of Supported Skills also apply to Gale Trigger frequency"
+			}
+		},
+		stats={
+			[1]="support_lundaras_gale_cooldown_recovery_modifiers_also_apply_to_repeat_interval"
+		}
+	},
+	[1139]={
 		[1]={
 			[1]={
 				limit={
@@ -25409,7 +27576,7 @@ return {
 			[1]="support_maimed_enemies_physical_damage_taken_+%"
 		}
 	},
-	[1051]={
+	[1140]={
 		[1]={
 			[1]={
 				limit={
@@ -25438,7 +27605,7 @@ return {
 			[1]="support_mana_flask_charges_gained_+%_final_from_killing_blow"
 		}
 	},
-	[1052]={
+	[1141]={
 		[1]={
 			[1]={
 				limit={
@@ -25467,7 +27634,7 @@ return {
 			[1]="support_mana_fountain_mana_regeneration_rate_+%"
 		}
 	},
-	[1053]={
+	[1142]={
 		[1]={
 			[1]={
 				limit={
@@ -25496,7 +27663,7 @@ return {
 			[1]="support_manaforged_arrows_damage_+%_final"
 		}
 	},
-	[1054]={
+	[1143]={
 		[1]={
 			[1]={
 				limit={
@@ -25512,7 +27679,7 @@ return {
 			[1]="support_manaforged_arrows_hit_damage_+%_final_per_mana_spent"
 		}
 	},
-	[1055]={
+	[1144]={
 		[1]={
 			[1]={
 				limit={
@@ -25521,7 +27688,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal up to {0}% more Attack Damage, scaling up as your Stun Bar increases"
+				text="Supported Skills deal {0}% more Attack Damage while you have Stun Buildup"
 			},
 			[2]={
 				[1]={
@@ -25534,14 +27701,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal up to {0}% less Attack Damage, scaling down as your Stun Bar increases"
+				text="Supported Skills deal {0}% less Attack Damage while you have Stun Buildup"
 			}
 		},
 		stats={
-			[1]="support_max_attack_damage_+%_final_from_current_poise"
+			[1]="support_max_attack_damage_+%_final_if_current_poise_is_nonzero"
 		}
 	},
-	[1056]={
+	[1145]={
 		[1]={
 			[1]={
 				limit={
@@ -25570,7 +27737,7 @@ return {
 			[1]="support_measured_speed_attack_speed_+%_final_per_stack"
 		}
 	},
-	[1057]={
+	[1146]={
 		[1]={
 			[1]={
 				[1]={
@@ -25612,7 +27779,7 @@ return {
 			[2]="support_measured_speed_disabled_ms"
 		}
 	},
-	[1058]={
+	[1147]={
 		[1]={
 			[1]={
 				limit={
@@ -25641,7 +27808,7 @@ return {
 			[1]="support_meat_shield_minion_damage_+%_final"
 		}
 	},
-	[1059]={
+	[1148]={
 		[1]={
 			[1]={
 				limit={
@@ -25717,7 +27884,7 @@ return {
 			[2]="support_melee_damage_+%_final_vs_lower_percent_life_target"
 		}
 	},
-	[1060]={
+	[1149]={
 		[1]={
 			[1]={
 				limit={
@@ -25746,65 +27913,7 @@ return {
 			[1]="support_melee_physical_damage_attack_speed_+%_final"
 		}
 	},
-	[1061]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills deal {0}% more Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills deal {0}% less Damage"
-			}
-		},
-		stats={
-			[1]="support_minefield_mine_damage_+%_final"
-		}
-	},
-	[1062]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% more Mine Throwing Speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% less Mine Throwing Speed"
-			}
-		},
-		stats={
-			[1]="support_minefield_mine_throwing_speed_+%_final"
-		}
-	},
-	[1063]={
+	[1150]={
 		[1]={
 			[1]={
 				limit={
@@ -25825,7 +27934,7 @@ return {
 			[2]="global_maximum_added_fire_damage_vs_burning_enemies"
 		}
 	},
-	[1064]={
+	[1151]={
 		[1]={
 			[1]={
 				limit={
@@ -25854,7 +27963,7 @@ return {
 			[1]="support_minion_damage_+%_final"
 		}
 	},
-	[1065]={
+	[1152]={
 		[1]={
 			[1]={
 				limit={
@@ -25883,7 +27992,7 @@ return {
 			[1]="support_minion_damage_minion_life_+%_final"
 		}
 	},
-	[1066]={
+	[1153]={
 		[1]={
 			[1]={
 				limit={
@@ -25912,7 +28021,7 @@ return {
 			[1]="support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana"
 		}
 	},
-	[1067]={
+	[1154]={
 		[1]={
 			[1]={
 				limit={
@@ -25941,7 +28050,7 @@ return {
 			[1]="support_minion_damage_with_non_command_skills_+%_final"
 		}
 	},
-	[1068]={
+	[1155]={
 		[1]={
 			[1]={
 				limit={
@@ -25970,7 +28079,7 @@ return {
 			[1]="support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"
 		}
 	},
-	[1069]={
+	[1156]={
 		[1]={
 			[1]={
 				limit={
@@ -25999,7 +28108,7 @@ return {
 			[1]="support_minion_defensive_stance_minion_damage_taken_+%_final"
 		}
 	},
-	[1070]={
+	[1157]={
 		[1]={
 			[1]={
 				limit={
@@ -26015,7 +28124,7 @@ return {
 			[1]="minion_fire_damage_resistance_%"
 		}
 	},
-	[1071]={
+	[1158]={
 		[1]={
 			[1]={
 				limit={
@@ -26044,7 +28153,7 @@ return {
 			[1]="support_minion_focus_fire_critical_strike_chance_+%_vs_focused_target"
 		}
 	},
-	[1072]={
+	[1159]={
 		[1]={
 			[1]={
 				limit={
@@ -26060,7 +28169,7 @@ return {
 			[1]="support_minion_focus_fire_critical_strike_multiplier_+_vs_focused_target"
 		}
 	},
-	[1073]={
+	[1160]={
 		[1]={
 			[1]={
 				limit={
@@ -26089,7 +28198,7 @@ return {
 			[1]="support_minion_focus_fire_damage_+%_final_vs_focussed_target"
 		}
 	},
-	[1074]={
+	[1161]={
 		[1]={
 			[1]={
 				limit={
@@ -26118,7 +28227,7 @@ return {
 			[1]="support_minion_maximum_life_+%_final"
 		}
 	},
-	[1075]={
+	[1162]={
 		[1]={
 			[1]={
 				limit={
@@ -26139,7 +28248,7 @@ return {
 			[2]="support_minion_pact_damage_+%_final"
 		}
 	},
-	[1076]={
+	[1163]={
 		[1]={
 			[1]={
 				limit={
@@ -26168,7 +28277,7 @@ return {
 			[1]="support_minion_totem_resistance_elemental_damage_+%_final"
 		}
 	},
-	[1077]={
+	[1164]={
 		[1]={
 			[1]={
 				limit={
@@ -26184,7 +28293,7 @@ return {
 			[1]="support_minion_use_focussed_target"
 		}
 	},
-	[1078]={
+	[1165]={
 		[1]={
 			[1]={
 				[1]={
@@ -26209,7 +28318,7 @@ return {
 			[2]="infernal_legion_minion_burning_effect_radius"
 		}
 	},
-	[1079]={
+	[1166]={
 		[1]={
 			[1]={
 				limit={
@@ -26238,7 +28347,7 @@ return {
 			[1]="support_mirage_archer_attack_speed_+%_final"
 		}
 	},
-	[1080]={
+	[1167]={
 		[1]={
 			[1]={
 				[1]={
@@ -26258,7 +28367,7 @@ return {
 			[1]="support_mirage_archer_base_duration"
 		}
 	},
-	[1081]={
+	[1168]={
 		[1]={
 			[1]={
 				limit={
@@ -26287,7 +28396,7 @@ return {
 			[1]="support_mirage_archer_damage_+%_final"
 		}
 	},
-	[1082]={
+	[1169]={
 		[1]={
 			[1]={
 				limit={
@@ -26316,7 +28425,7 @@ return {
 			[1]="support_mobile_assault_skill_speed_+%_final"
 		}
 	},
-	[1083]={
+	[1170]={
 		[1]={
 			[1]={
 				limit={
@@ -26345,7 +28454,7 @@ return {
 			[1]="support_mobility_damage_+%_final"
 		}
 	},
-	[1084]={
+	[1171]={
 		[1]={
 			[1]={
 				limit={
@@ -26374,7 +28483,7 @@ return {
 			[1]="support_mobility_movement_speed_penalty_+%_final_while_performing_action"
 		}
 	},
-	[1085]={
+	[1172]={
 		[1]={
 			[1]={
 				[1]={
@@ -26458,7 +28567,7 @@ return {
 			[2]="support_momnetum_damage_+%_final_with_momentum"
 		}
 	},
-	[1086]={
+	[1173]={
 		[1]={
 			[1]={
 				limit={
@@ -26487,7 +28596,7 @@ return {
 			[1]="support_more_duration_skill_effect_duration_+%_final"
 		}
 	},
-	[1087]={
+	[1174]={
 		[1]={
 			[1]={
 				[1]={
@@ -26520,7 +28629,7 @@ return {
 			[1]="support_mothers_declaration_intimidate_enemies_when_they_enter_your_presence_base_duration_ms"
 		}
 	},
-	[1088]={
+	[1175]={
 		[1]={
 			[1]={
 				[1]={
@@ -26540,7 +28649,7 @@ return {
 			[1]="support_mothers_ward_base_duration_ms"
 		}
 	},
-	[1089]={
+	[1176]={
 		[1]={
 			[1]={
 				limit={
@@ -26573,7 +28682,36 @@ return {
 			[1]="support_multi_poison_poison_duration_+%_final"
 		}
 	},
-	[1090]={
+	[1177]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more Projectile speed"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Projectile speed"
+			}
+		},
+		stats={
+			[1]="support_multiple_arrows_projectile_speed_+%_final"
+		}
+	},
+	[1178]={
 		[1]={
 			[1]={
 				limit={
@@ -26602,7 +28740,7 @@ return {
 			[1]="support_multiple_attack_and_cast_speed_+%_final"
 		}
 	},
-	[1091]={
+	[1179]={
 		[1]={
 			[1]={
 				limit={
@@ -26631,7 +28769,36 @@ return {
 			[1]="support_multiple_orbs_area_of_effect_+%_final"
 		}
 	},
-	[1092]={
+	[1180]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Skills used from Supported Ready Stance have {0}% increased Area of Effect"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Skills used from Supported Ready Stance have {0}% reduced Area of Effect"
+			}
+		},
+		stats={
+			[1]="support_next_skill_used_from_readied_gains_area_of_effect_+%"
+		}
+	},
+	[1181]={
 		[1]={
 			[1]={
 				[1]={
@@ -26651,7 +28818,7 @@ return {
 			[1]="support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"
 		}
 	},
-	[1093]={
+	[1182]={
 		[1]={
 			[1]={
 				limit={
@@ -26667,7 +28834,7 @@ return {
 			[1]="support_no_fear_damage_+%_final_per_second_up_to_30%"
 		}
 	},
-	[1094]={
+	[1183]={
 		[1]={
 			[1]={
 				limit={
@@ -26696,7 +28863,7 @@ return {
 			[1]="support_nova_projectiles_damage_+%_final"
 		}
 	},
-	[1095]={
+	[1184]={
 		[1]={
 			[1]={
 				limit={
@@ -26721,7 +28888,55 @@ return {
 			[1]="support_number_of_additional_uses_before_expiry"
 		}
 	},
-	[1096]={
+	[1185]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Provides a Buff that causes your next {0} Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+		}
+	},
+	[1186]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Provides a Buff that causes your next {0} Attacks to trigger Moonbeams when you generate a Frenzy Charge with Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
+		}
+	},
+	[1187]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Generate a Power Charge with Supported Skills provides a Buff that causes your next {0} Spell casts to Trigger Spark"
+			}
+		},
+		stats={
+			[1]="support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
+		}
+	},
+	[1188]={
 		[1]={
 			[1]={
 				limit={
@@ -26750,7 +28965,87 @@ return {
 			[1]="support_overextend_critical_strike_multiplier_+%_final"
 		}
 	},
-	[1097]={
+	[1189]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Gain Overchannel after Channelling Supported\nSkills for {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Gain Overchannel after Channelling Supported\nSkills for {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"
+		}
+	},
+	[1190]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=0,
+						[2]=0
+					}
+				},
+				text="Overchannel grants Skills {0}% more damage"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=0,
+						[2]=0
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Overchannel grants Skills {0}% increased area of effect"
+			},
+			[3]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Overchannel grants Skills {0}% more\ndamage and {1}% increased area of effect"
+			}
+		},
+		stats={
+			[1]="support_overflowing_channel_damage_+%_final",
+			[2]="overflowing_channel_support_area_of_effect_+%"
+		}
+	},
+	[1191]={
 		[1]={
 			[1]={
 				limit={
@@ -26779,7 +29074,7 @@ return {
 			[1]="support_overpower_damage_+%_final"
 		}
 	},
-	[1098]={
+	[1192]={
 		[1]={
 			[1]={
 				limit={
@@ -26804,7 +29099,7 @@ return {
 			[1]="support_overpower_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[1099]={
+	[1193]={
 		[1]={
 			[1]={
 				limit={
@@ -26829,7 +29124,7 @@ return {
 			[1]="support_parallel_projectile_number_of_points_per_side"
 		}
 	},
-	[1100]={
+	[1194]={
 		[1]={
 			[1]={
 				limit={
@@ -26858,7 +29153,7 @@ return {
 			[1]="support_parallel_projectiles_damage_+%_final"
 		}
 	},
-	[1101]={
+	[1195]={
 		[1]={
 			[1]={
 				limit={
@@ -26887,7 +29182,7 @@ return {
 			[1]="support_phys_chaos_projectile_chaos_damage_over_time_+%_final"
 		}
 	},
-	[1102]={
+	[1196]={
 		[1]={
 			[1]={
 				limit={
@@ -26916,7 +29211,7 @@ return {
 			[1]="support_phys_chaos_projectile_physical_damage_over_time_+%_final"
 		}
 	},
-	[1103]={
+	[1197]={
 		[1]={
 			[1]={
 				limit={
@@ -26945,7 +29240,7 @@ return {
 			[1]="support_phys_chaos_projectile_spell_physical_projectile_damage_+%_final"
 		}
 	},
-	[1104]={
+	[1198]={
 		[1]={
 			[1]={
 				limit={
@@ -26961,7 +29256,36 @@ return {
 			[1]="support_physical_damage_%_to_gain_as_daze_build_up"
 		}
 	},
-	[1105]={
+	[1199]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Targets take {0}% increased Physical Damage while they are Bleeding from Supported Skills"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Targets take {0}% reduced Physical Damage while they are Bleeding from Supported Skills"
+			}
+		},
+		stats={
+			[1]="support_physical_damage_taken_while_bleeding_+%"
+		}
+	},
+	[1200]={
 		[1]={
 			[1]={
 				limit={
@@ -26990,7 +29314,7 @@ return {
 			[1]="support_pierce_damage_+%_final_per_pierced_target"
 		}
 	},
-	[1106]={
+	[1201]={
 		[1]={
 			[1]={
 				limit={
@@ -27019,7 +29343,7 @@ return {
 			[1]="support_pierce_projectile_damage_+%_final_if_pierced_enemy"
 		}
 	},
-	[1107]={
+	[1202]={
 		[1]={
 			[1]={
 				limit={
@@ -27035,7 +29359,7 @@ return {
 			[1]="support_pin_buildup_pin_instead_of_stun"
 		}
 	},
-	[1108]={
+	[1203]={
 		[1]={
 			[1]={
 				limit={
@@ -27073,7 +29397,7 @@ return {
 			[1]="support_pin_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[1109]={
+	[1204]={
 		[1]={
 			[1]={
 				limit={
@@ -27089,7 +29413,7 @@ return {
 			[1]="support_pin_physical_damage_can_pin"
 		}
 	},
-	[1110]={
+	[1205]={
 		[1]={
 			[1]={
 				limit={
@@ -27118,7 +29442,7 @@ return {
 			[1]="support_pin_pin_buildup_+%_final"
 		}
 	},
-	[1111]={
+	[1206]={
 		[1]={
 			[1]={
 				limit={
@@ -27147,7 +29471,36 @@ return {
 			[1]="support_pin_pin_duration_+%_final"
 		}
 	},
-	[1112]={
+	[1207]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Pin caused by Supported Skills has {0}% more duration"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Pin caused by Supported Skills has {0}% less duration"
+			}
+		},
+		stats={
+			[1]="support_pinned_pin_duration_+%_final"
+		}
+	},
+	[1208]={
 		[1]={
 			[1]={
 				limit={
@@ -27176,7 +29529,7 @@ return {
 			[1]="support_pinpoint_critical_strike_chance_+%_final"
 		}
 	},
-	[1113]={
+	[1209]={
 		[1]={
 			[1]={
 				limit={
@@ -27205,7 +29558,23 @@ return {
 			[1]="support_pinpoint_critical_strike_multiplier_+%_final"
 		}
 	},
-	[1114]={
+	[1210]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Traps cannot be Triggered by Enemies"
+			}
+		},
+		stats={
+			[1]="support_planned_trap_cannot_be_triggered_by_enemies"
+		}
+	},
+	[1211]={
 		[1]={
 			[1]={
 				limit={
@@ -27234,7 +29603,7 @@ return {
 			[1]="support_power_charge_on_crit_damage_+%_final_per_power_charge"
 		}
 	},
-	[1115]={
+	[1212]={
 		[1]={
 			[1]={
 				limit={
@@ -27263,7 +29632,7 @@ return {
 			[1]="support_precision_accuracy_rating_+%"
 		}
 	},
-	[1116]={
+	[1213]={
 		[1]={
 			[1]={
 				limit={
@@ -27292,7 +29661,7 @@ return {
 			[1]="support_projectile_attack_physical_damage_+%_final"
 		}
 	},
-	[1117]={
+	[1214]={
 		[1]={
 			[1]={
 				limit={
@@ -27321,7 +29690,7 @@ return {
 			[1]="support_projectile_attack_speed_+%_final"
 		}
 	},
-	[1118]={
+	[1215]={
 		[1]={
 			[1]={
 				limit={
@@ -27350,7 +29719,7 @@ return {
 			[1]="support_pulverise_area_of_effect_+%_final"
 		}
 	},
-	[1119]={
+	[1216]={
 		[1]={
 			[1]={
 				limit={
@@ -27379,7 +29748,7 @@ return {
 			[1]="support_pulverise_attack_speed_+%_final"
 		}
 	},
-	[1120]={
+	[1217]={
 		[1]={
 			[1]={
 				limit={
@@ -27408,7 +29777,23 @@ return {
 			[1]="support_pulverise_melee_area_damage_+%_final"
 		}
 	},
-	[1121]={
+	[1218]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% Surpassing Chance to gain a Puppet Master stack when one of your Minions is Revived while a Supported Skill is active"
+			}
+		},
+		stats={
+			[1]="support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"
+		}
+	},
+	[1219]={
 		[1]={
 			[1]={
 				limit={
@@ -27437,7 +29822,7 @@ return {
 			[1]="support_pure_shock_shock_duration_+%_final"
 		}
 	},
-	[1122]={
+	[1220]={
 		[1]={
 			[1]={
 				limit={
@@ -27466,7 +29851,7 @@ return {
 			[1]="support_greater_volley_projectile_damage_+%_final"
 		}
 	},
-	[1123]={
+	[1221]={
 		[1]={
 			[1]={
 				limit={
@@ -27495,7 +29880,7 @@ return {
 			[1]="support_rage_attack_damage_+%_final"
 		}
 	},
-	[1124]={
+	[1222]={
 		[1]={
 			[1]={
 				limit={
@@ -27524,7 +29909,7 @@ return {
 			[1]="support_rage_attack_speed_+%_while_not_at_maximum_rage"
 		}
 	},
-	[1125]={
+	[1223]={
 		[1]={
 			[1]={
 				[1]={
@@ -27544,7 +29929,7 @@ return {
 			[1]="support_rage_fountain_rage_regeneration_per_minute"
 		}
 	},
-	[1126]={
+	[1224]={
 		[1]={
 			[1]={
 				[1]={
@@ -27564,7 +29949,7 @@ return {
 			[1]="support_rage_gain_rage_on_melee_hit_cooldown_ms"
 		}
 	},
-	[1127]={
+	[1225]={
 		[1]={
 			[1]={
 				limit={
@@ -27602,7 +29987,7 @@ return {
 			[2]="support_rageforged_enraged_damage_+%_final"
 		}
 	},
-	[1128]={
+	[1226]={
 		[1]={
 			[1]={
 				[1]={
@@ -27627,7 +30012,7 @@ return {
 			[2]="support_randomise_higher_aoe_+%_final"
 		}
 	},
-	[1129]={
+	[1227]={
 		[1]={
 			[1]={
 				[1]={
@@ -27652,7 +30037,7 @@ return {
 			[2]="support_randomise_higher_projectile_speed_+%_final"
 		}
 	},
-	[1130]={
+	[1228]={
 		[1]={
 			[1]={
 				[1]={
@@ -27677,7 +30062,7 @@ return {
 			[2]="support_randomise_higher_damage_+%_final"
 		}
 	},
-	[1131]={
+	[1229]={
 		[1]={
 			[1]={
 				[1]={
@@ -27702,7 +30087,7 @@ return {
 			[2]="support_randomise_higher_recover_%_cost_on_use"
 		}
 	},
-	[1132]={
+	[1230]={
 		[1]={
 			[1]={
 				limit={
@@ -27731,7 +30116,7 @@ return {
 			[1]="support_rapid_activation_brand_activation_rate_+%_final"
 		}
 	},
-	[1133]={
+	[1231]={
 		[1]={
 			[1]={
 				limit={
@@ -27760,7 +30145,7 @@ return {
 			[1]="support_reach_accuracy_within_2m_+%_final"
 		}
 	},
-	[1134]={
+	[1232]={
 		[1]={
 			[1]={
 				limit={
@@ -27789,7 +30174,7 @@ return {
 			[1]="support_reach_area_of_effect_+%_final"
 		}
 	},
-	[1135]={
+	[1233]={
 		[1]={
 			[1]={
 				limit={
@@ -27805,7 +30190,7 @@ return {
 			[1]="support_recover_%_maximum_energy_shield_killing_shocked_enemies"
 		}
 	},
-	[1136]={
+	[1234]={
 		[1]={
 			[1]={
 				limit={
@@ -27834,7 +30219,7 @@ return {
 			[1]="critical_strike_chance_+%_per_righteous_charge"
 		}
 	},
-	[1137]={
+	[1235]={
 		[1]={
 			[1]={
 				limit={
@@ -27863,7 +30248,7 @@ return {
 			[1]="elemental_damage_+%_final_per_righteous_charge"
 		}
 	},
-	[1138]={
+	[1236]={
 		[1]={
 			[1]={
 				limit={
@@ -27879,7 +30264,7 @@ return {
 			[1]="lose_all_righteous_charges_on_mana_use_threshold"
 		}
 	},
-	[1139]={
+	[1237]={
 		[1]={
 			[1]={
 				[1]={
@@ -27899,7 +30284,7 @@ return {
 			[1]="support_regenerate_mana_per_minute_on_shock"
 		}
 	},
-	[1140]={
+	[1238]={
 		[1]={
 			[1]={
 				limit={
@@ -27920,114 +30305,7 @@ return {
 			[2]="support_relentless_rage_gain_X_rage_on_skill_use_if_enough_was_spent"
 		}
 	},
-	[1141]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Supported Skills have a Base Mine Detonation Time of {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_remote_mine_2_base_mine_detonation_time_ms"
-		}
-	},
-	[1142]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills deal {0}% more Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills deal {0}% less Damage"
-			}
-		},
-		stats={
-			[1]="support_remote_mine_2_damage_+%_final"
-		}
-	},
-	[1143]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills deal {0}% more Damage for each prior Mine in Detonation Sequence"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills deal {0}% less Damage for each prior Mine in Detonation Sequence"
-			}
-		},
-		stats={
-			[1]="support_remote_mine_damage_+%_final_per_mine_detonation_cascade"
-		}
-	},
-	[1144]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills deal {0}% more Mine Damage with Hits"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills deal {0}% less Mine Damage with Hits"
-			}
-		},
-		stats={
-			[1]="support_remote_mine_hit_damage_+%_final"
-		}
-	},
-	[1145]={
+	[1239]={
 		[1]={
 			[1]={
 				limit={
@@ -28065,7 +30343,7 @@ return {
 			[1]="support_retreating_assault_melee_damage_+%_final"
 		}
 	},
-	[1146]={
+	[1240]={
 		[1]={
 			[1]={
 				limit={
@@ -28074,7 +30352,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage if you have Damaged an Enemy with a Melee Hit in the last 2 seconds"
+				text="Supported Skills deal {0}% more Projectile Damage if you have Damaged an Enemy with a Melee Hit Recently"
 			},
 			[2]={
 				[1]={
@@ -28087,14 +30365,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage if you have Damaged an Enemy with a Melee Hit in the last 2 seconds"
+				text="Supported Skills deal {0}% less Projectile Damage if you have Damaged an Enemy with a Melee Hit Recently"
 			}
 		},
 		stats={
-			[1]="support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds"
+			[1]="support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"
 		}
 	},
-	[1147]={
+	[1241]={
 		[1]={
 			[1]={
 				limit={
@@ -28103,7 +30381,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage if you have Damaged an Enemy with a Melee Hit in the last 8 seconds"
+				text="Supported Skills deal {0}% more Projectile Damage if you have Damaged an Enemy with a Melee Hit in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -28116,14 +30394,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage if you have Damaged an Enemy with a Melee Hit in the last 8 seconds"
+				text="Supported Skills deal {0}% less Projectile Damage if you have Damaged an Enemy with a Melee Hit in the past 8 seconds"
 			}
 		},
 		stats={
 			[1]="support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"
 		}
 	},
-	[1148]={
+	[1242]={
 		[1]={
 			[1]={
 				limit={
@@ -28152,7 +30430,7 @@ return {
 			[1]="support_ritual_curse_curse_delay_+%_final"
 		}
 	},
-	[1149]={
+	[1243]={
 		[1]={
 			[1]={
 				limit={
@@ -28168,7 +30446,7 @@ return {
 			[1]="support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"
 		}
 	},
-	[1150]={
+	[1244]={
 		[1]={
 			[1]={
 				[1]={
@@ -28201,7 +30479,56 @@ return {
 			[1]="support_sacrificial_lamb_base_radius"
 		}
 	},
-	[1151]={
+	[1245]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Sacrificing a Shade avoids detection for {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Sacrificing a Shade avoids detection for {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_sacrificial_shades_detection_immunity_ms"
+		}
+	},
+	[1246]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hits from Sand Disks created by Supported\nSkills Break {0} Armour"
+			}
+		},
+		stats={
+			[1]="support_sand_disk_break_X_armour_on_hit"
+		}
+	},
+	[1247]={
 		[1]={
 			[1]={
 				limit={
@@ -28230,7 +30557,7 @@ return {
 			[1]="support_scattershot_skill_speed_+%_final"
 		}
 	},
-	[1152]={
+	[1248]={
 		[1]={
 			[1]={
 				limit={
@@ -28259,7 +30586,7 @@ return {
 			[1]="support_scion_onslaught_duration_+%"
 		}
 	},
-	[1153]={
+	[1249]={
 		[1]={
 			[1]={
 				limit={
@@ -28280,7 +30607,7 @@ return {
 			[2]="support_scion_onslaught_on_unique_hit_duration_ms"
 		}
 	},
-	[1154]={
+	[1250]={
 		[1]={
 			[1]={
 				[1]={
@@ -28310,7 +30637,7 @@ return {
 			[3]="virtual_support_scion_onslaught_on_killing_blow_duration_ms"
 		}
 	},
-	[1155]={
+	[1251]={
 		[1]={
 			[1]={
 				limit={
@@ -28339,7 +30666,32 @@ return {
 			[1]="support_scouring_flame_ignite_effect_+%_final"
 		}
 	},
-	[1156]={
+	[1252]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Shades from Supported Skills have +{0}% to all Elemental Resistances"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Shades from Supported Skills have -{0}% to all Elemental Resistances"
+			}
+		},
+		stats={
+			[1]="support_shade_all_elemental_resistance_%"
+		}
+	},
+	[1253]={
 		[1]={
 			[1]={
 				limit={
@@ -28368,7 +30720,7 @@ return {
 			[1]="support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"
 		}
 	},
-	[1157]={
+	[1254]={
 		[1]={
 			[1]={
 				limit={
@@ -28397,7 +30749,7 @@ return {
 			[1]="support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
 		}
 	},
-	[1158]={
+	[1255]={
 		[1]={
 			[1]={
 				limit={
@@ -28426,7 +30778,7 @@ return {
 			[1]="support_shocked_ground_effect_duration_+%_final"
 		}
 	},
-	[1159]={
+	[1256]={
 		[1]={
 			[1]={
 				[1]={
@@ -28518,7 +30870,7 @@ return {
 			[2]="support_shocking_leap_shocked_ground_radius"
 		}
 	},
-	[1160]={
+	[1257]={
 		[1]={
 			[1]={
 				limit={
@@ -28547,7 +30899,7 @@ return {
 			[1]="support_short_fuse_damage_+%_final"
 		}
 	},
-	[1161]={
+	[1258]={
 		[1]={
 			[1]={
 				limit={
@@ -28572,7 +30924,7 @@ return {
 			[1]="support_slam_spend_%_supported_skill_cost_as_ward_for_runic_boost"
 		}
 	},
-	[1162]={
+	[1259]={
 		[1]={
 			[1]={
 				[1]={
@@ -28605,7 +30957,7 @@ return {
 			[1]="support_slashing_buff_base_duration_ms"
 		}
 	},
-	[1163]={
+	[1260]={
 		[1]={
 			[1]={
 				limit={
@@ -28634,7 +30986,7 @@ return {
 			[1]="support_slashing_buff_attack_speed_+%_final_to_grant"
 		}
 	},
-	[1164]={
+	[1261]={
 		[1]={
 			[1]={
 				limit={
@@ -28663,7 +31015,7 @@ return {
 			[1]="support_slow_cast_cast_speed_+%_final"
 		}
 	},
-	[1165]={
+	[1262]={
 		[1]={
 			[1]={
 				limit={
@@ -28692,7 +31044,7 @@ return {
 			[1]="support_slow_cast_spell_damage_+%_final"
 		}
 	},
-	[1166]={
+	[1263]={
 		[1]={
 			[1]={
 				limit={
@@ -28721,7 +31073,7 @@ return {
 			[1]="support_slower_projectiles_damage_+%_final"
 		}
 	},
-	[1167]={
+	[1264]={
 		[1]={
 			[1]={
 				limit={
@@ -28737,40 +31089,7 @@ return {
 			[1]="support_soulbreaker_%_enemy_energy_shield_dealt_as_chaos_damage"
 		}
 	},
-	[1168]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Spectral Projectiles will fire if no Spectral Projectiles have been created in the last {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Spectral Projectiles will fire if no Spectral Projectiles have been created in the last {0} seconds"
-			}
-		},
-		stats={
-			[1]="support_spectral_arrows_base_duration_ms"
-		}
-	},
-	[1169]={
+	[1265]={
 		[1]={
 			[1]={
 				limit={
@@ -28799,7 +31118,7 @@ return {
 			[1]="support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"
 		}
 	},
-	[1170]={
+	[1266]={
 		[1]={
 			[1]={
 				limit={
@@ -28828,7 +31147,7 @@ return {
 			[1]="support_spectral_arrows_damage_+%_final_with_spectral_projectiles"
 		}
 	},
-	[1171]={
+	[1267]={
 		[1]={
 			[1]={
 				limit={
@@ -28844,7 +31163,7 @@ return {
 			[1]="support_spectral_arrows_maximum_spectral_arrows"
 		}
 	},
-	[1172]={
+	[1268]={
 		[1]={
 			[1]={
 				limit={
@@ -28920,7 +31239,7 @@ return {
 			[2]="support_spell_boost_area_of_effect_+%_final_per_charge"
 		}
 	},
-	[1173]={
+	[1269]={
 		[1]={
 			[1]={
 				limit={
@@ -28949,7 +31268,7 @@ return {
 			[1]="support_spell_cascade_area_delay_+%"
 		}
 	},
-	[1174]={
+	[1270]={
 		[1]={
 			[1]={
 				limit={
@@ -28978,7 +31297,7 @@ return {
 			[1]="support_spell_cascade_area_of_effect_+%_final"
 		}
 	},
-	[1175]={
+	[1271]={
 		[1]={
 			[1]={
 				limit={
@@ -29007,7 +31326,7 @@ return {
 			[1]="support_spell_cascade_area_of_effect_+%_for_cascade"
 		}
 	},
-	[1176]={
+	[1272]={
 		[1]={
 			[1]={
 				limit={
@@ -29036,7 +31355,7 @@ return {
 			[1]="support_spell_cascade_damage_+%_final"
 		}
 	},
-	[1177]={
+	[1273]={
 		[1]={
 			[1]={
 				limit={
@@ -29070,7 +31389,7 @@ return {
 			[2]="support_spell_cascade_sideways"
 		}
 	},
-	[1178]={
+	[1274]={
 		[1]={
 			[1]={
 				limit={
@@ -29099,36 +31418,7 @@ return {
 			[1]="support_spell_damage_+%_final_while_above_90%_maximum_mana"
 		}
 	},
-	[1179]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Deal {0}% increased Spell Damage while on full Energy Shield while a Supported Skill is active"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Deal {0}% reduced Spell Damage while on full Energy Shield while a Supported Skill is active"
-			}
-		},
-		stats={
-			[1]="support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"
-		}
-	},
-	[1180]={
+	[1275]={
 		[1]={
 			[1]={
 				limit={
@@ -29157,7 +31447,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final"
 		}
 	},
-	[1181]={
+	[1276]={
 		[1]={
 			[1]={
 				limit={
@@ -29186,7 +31476,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_0"
 		}
 	},
-	[1182]={
+	[1277]={
 		[1]={
 			[1]={
 				limit={
@@ -29215,7 +31505,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_1"
 		}
 	},
-	[1183]={
+	[1278]={
 		[1]={
 			[1]={
 				limit={
@@ -29244,7 +31534,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_2"
 		}
 	},
-	[1184]={
+	[1279]={
 		[1]={
 			[1]={
 				limit={
@@ -29273,7 +31563,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_3"
 		}
 	},
-	[1185]={
+	[1280]={
 		[1]={
 			[1]={
 				limit={
@@ -29302,7 +31592,7 @@ return {
 			[1]="support_spell_echo_damage_+%_final"
 		}
 	},
-	[1186]={
+	[1281]={
 		[1]={
 			[1]={
 				limit={
@@ -29331,7 +31621,7 @@ return {
 			[1]="support_spellslinger_damage_+%_final"
 		}
 	},
-	[1187]={
+	[1282]={
 		[1]={
 			[1]={
 				limit={
@@ -29360,7 +31650,7 @@ return {
 			[1]="support_spiral_projectiles_damage_+%_final"
 		}
 	},
-	[1188]={
+	[1283]={
 		[1]={
 			[1]={
 				limit={
@@ -29389,7 +31679,7 @@ return {
 			[1]="support_spiritual_cry_damage_+%_final"
 		}
 	},
-	[1189]={
+	[1284]={
 		[1]={
 			[1]={
 				limit={
@@ -29414,7 +31704,7 @@ return {
 			[1]="support_splinter_totem_X_times"
 		}
 	},
-	[1190]={
+	[1285]={
 		[1]={
 			[1]={
 				[1]={
@@ -29443,7 +31733,7 @@ return {
 			[1]="support_splinter_totem_area_of_effect_+%_final_each_splinter"
 		}
 	},
-	[1191]={
+	[1286]={
 		[1]={
 			[1]={
 				[1]={
@@ -29472,7 +31762,7 @@ return {
 			[1]="support_splinter_totem_damage_+%_final_each_splinter"
 		}
 	},
-	[1192]={
+	[1287]={
 		[1]={
 			[1]={
 				[1]={
@@ -29501,7 +31791,7 @@ return {
 			[1]="support_splinter_totem_maximum_life_+%_final_each_splinter"
 		}
 	},
-	[1193]={
+	[1288]={
 		[1]={
 			[1]={
 				[1]={
@@ -29530,7 +31820,7 @@ return {
 			[1]="support_splinter_totem_skill_speed_+%_final_each_splinter"
 		}
 	},
-	[1194]={
+	[1289]={
 		[1]={
 			[1]={
 				limit={
@@ -29555,7 +31845,7 @@ return {
 			[1]="support_splinter_totem_splinter_after_X_actions"
 		}
 	},
-	[1195]={
+	[1290]={
 		[1]={
 			[1]={
 				limit={
@@ -29584,7 +31874,7 @@ return {
 			[1]="support_stability_heavy_stun_threshold_+%_final_while_performing_action"
 		}
 	},
-	[1196]={
+	[1291]={
 		[1]={
 			[1]={
 				limit={
@@ -29609,7 +31899,32 @@ return {
 			[1]="support_static_charge_X_chains_per_10_charge"
 		}
 	},
-	[1197]={
+	[1292]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Supported Skills Chain {0} time per 40 Voltaic Charge consumed"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Chain {0} times per 40 Voltaic Charge consumed"
+			}
+		},
+		stats={
+			[1]="support_static_charge_X_chains_per_40_charge"
+		}
+	},
+	[1293]={
 		[1]={
 			[1]={
 				limit={
@@ -29625,7 +31940,7 @@ return {
 			[1]="support_static_charge_%_damage_gained_as_lightning_per_10_charge"
 		}
 	},
-	[1198]={
+	[1294]={
 		[1]={
 			[1]={
 				limit={
@@ -29654,7 +31969,7 @@ return {
 			[1]="support_steadfast_ailment_threshold_+%_final_while_channelling"
 		}
 	},
-	[1199]={
+	[1295]={
 		[1]={
 			[1]={
 				limit={
@@ -29683,7 +31998,36 @@ return {
 			[1]="support_steadfast_stun_threshold_+%_final_while_channelling"
 		}
 	},
-	[1200]={
+	[1296]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills deal {0}% more Elemental Damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills deal {0}% less Elemental Damage"
+			}
+		},
+		stats={
+			[1]="support_steel_infusion_elemental_damage_+%_final"
+		}
+	},
+	[1297]={
 		[1]={
 			[1]={
 				limit={
@@ -29712,7 +32056,7 @@ return {
 			[1]="support_sticky_grenade_damage_+%_final"
 		}
 	},
-	[1201]={
+	[1298]={
 		[1]={
 			[1]={
 				limit={
@@ -29728,7 +32072,7 @@ return {
 			[1]="support_stomping_ground"
 		}
 	},
-	[1202]={
+	[1299]={
 		[1]={
 			[1]={
 				[1]={
@@ -29761,7 +32105,7 @@ return {
 			[1]="support_storm_barrier_damage_buff_base_duration_ms"
 		}
 	},
-	[1203]={
+	[1300]={
 		[1]={
 			[1]={
 				[1]={
@@ -29833,7 +32177,7 @@ return {
 			[2]="support_storm_barrier_damage_buff_time_threshold_ms"
 		}
 	},
-	[1204]={
+	[1301]={
 		[1]={
 			[1]={
 				limit={
@@ -29862,7 +32206,7 @@ return {
 			[1]="support_storm_barrier_damage_+%_final"
 		}
 	},
-	[1205]={
+	[1302]={
 		[1]={
 			[1]={
 				limit={
@@ -29891,7 +32235,7 @@ return {
 			[1]="support_storm_barrier_physical_damage_taken_when_hit_+%_final"
 		}
 	},
-	[1206]={
+	[1303]={
 		[1]={
 			[1]={
 				limit={
@@ -29920,7 +32264,7 @@ return {
 			[1]="support_storm_barrier_skill_type_damage_+%_final"
 		}
 	},
-	[1207]={
+	[1304]={
 		[1]={
 			[1]={
 				[1]={
@@ -29940,7 +32284,7 @@ return {
 			[1]="support_storm_barrier_skill_type_damage_taken_when_hit_+%_final"
 		}
 	},
-	[1208]={
+	[1305]={
 		[1]={
 			[1]={
 				limit={
@@ -29949,14 +32293,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Shocked by Supported Skills take {0}% of damage from Ignite as Lightning damage as well as Fire damage"
+				text="Ignite on Targets Shocked by Supported Skills deals {0}% of Fire damage as additional Lightning damage"
 			}
 		},
 		stats={
 			[1]="support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"
 		}
 	},
-	[1209]={
+	[1306]={
 		[1]={
 			[1]={
 				limit={
@@ -29985,7 +32329,7 @@ return {
 			[1]="support_stronger_ignites_hit_damage_+%_final"
 		}
 	},
-	[1210]={
+	[1307]={
 		[1]={
 			[1]={
 				limit={
@@ -30014,7 +32358,75 @@ return {
 			[1]="support_stronger_ignites_ignite_effect_+%_final"
 		}
 	},
-	[1211]={
+	[1308]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Targets grant Forged in Flame when Heavily Stunned by Supported Skills, or when Hit by Strikes while Heavily Stunned by Supported Skills\nEach Targets can grant Forged in Flame this way no more than once per different Strike every {0} seconds"
+			}
+		},
+		stats={
+			[1]="support_stunforged_forged_in_flame_base_gain_cooldown_ms"
+		}
+	},
+	[1309]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Normal and Magic targets grant {0} Forged in Flame"
+			}
+		},
+		stats={
+			[1]="support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"
+		}
+	},
+	[1310]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Rare targets grant {0} Forged in Flame"
+			}
+		},
+		stats={
+			[1]="support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"
+		}
+	},
+	[1311]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Unique targets grant {0} Forged in Flame"
+			}
+		},
+		stats={
+			[1]="support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"
+		}
+	},
+	[1312]={
 		[1]={
 			[1]={
 				[1]={
@@ -30031,7 +32443,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain {0}% increased Spell damage for {1} second on Heavy Stunning an enemy with Supported Skills"
+				text="Gain {0}% more Spell damage for {1} second on Heavy Stunning an enemy with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -30048,15 +32460,15 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% increased Spell damage for {1} seconds on Heavy Stunning an enemy with Supported Skills"
+				text="Gain {0}% more Spell damage for {1} seconds on Heavy Stunning an enemy with Supported Skills"
 			}
 		},
 		stats={
-			[1]="support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning",
+			[1]="support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning",
 			[2]="support_stunning_magic_buff_duration_ms"
 		}
 	},
-	[1212]={
+	[1313]={
 		[1]={
 			[1]={
 				limit={
@@ -30085,7 +32497,7 @@ return {
 			[1]="support_sunblast_hazard_hazard_damage_+%_final"
 		}
 	},
-	[1213]={
+	[1314]={
 		[1]={
 			[1]={
 				limit={
@@ -30114,7 +32526,65 @@ return {
 			[1]="support_sunblast_hazard_hazard_duration_+%_final"
 		}
 	},
-	[1214]={
+	[1315]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more Critical Hit Chance when Ambushing"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Critical Hit Chance when Ambushing"
+			}
+		},
+		stats={
+			[1]="support_surprise_attack_ambushing_critical_strike_chance_+%_final"
+		}
+	},
+	[1316]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more Critical Damage Bonus when Ambushing"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less Critical Damage Bonus when Ambushing"
+			}
+		},
+		stats={
+			[1]="support_surprise_attack_ambushing_critical_strike_multiplier_+%_final"
+		}
+	},
+	[1317]={
 		[1]={
 			[1]={
 				limit={
@@ -30143,7 +32613,7 @@ return {
 			[1]="support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"
 		}
 	},
-	[1215]={
+	[1318]={
 		[1]={
 			[1]={
 				limit={
@@ -30172,7 +32642,7 @@ return {
 			[1]="support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final"
 		}
 	},
-	[1216]={
+	[1319]={
 		[1]={
 			[1]={
 				limit={
@@ -30188,7 +32658,7 @@ return {
 			[1]="support_tangmazu_light_radius_+%"
 		}
 	},
-	[1217]={
+	[1320]={
 		[1]={
 			[1]={
 				limit={
@@ -30217,7 +32687,7 @@ return {
 			[1]="support_tangmazu_slow_potency_+%"
 		}
 	},
-	[1218]={
+	[1321]={
 		[1]={
 			[1]={
 				limit={
@@ -30233,7 +32703,7 @@ return {
 			[1]="support_tangmazu_sprint_speed_+%"
 		}
 	},
-	[1219]={
+	[1322]={
 		[1]={
 			[1]={
 				limit={
@@ -30242,14 +32712,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Banners apply Refractive Dissolution to Enemies in their radius\nRefractive Dissolution applies {0}% Elemental Exposure per 1000 player Armour, up to 80%"
+				text="Enemies within radius of Supported Banners have {0}% Elemental Exposure per 1000 player Armour, up to a maximum of 50%"
 			}
 		},
 		stats={
 			[1]="support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"
 		}
 	},
-	[1220]={
+	[1323]={
 		[1]={
 			[1]={
 				limit={
@@ -30265,7 +32735,7 @@ return {
 			[1]="support_tempered_valour_deflection_rating_%_of_evasion_rating"
 		}
 	},
-	[1221]={
+	[1324]={
 		[1]={
 			[1]={
 				limit={
@@ -30281,7 +32751,7 @@ return {
 			[1]="support_tempered_valour_%_armour_to_apply_to_elemental_damage"
 		}
 	},
-	[1222]={
+	[1325]={
 		[1]={
 			[1]={
 				limit={
@@ -30310,32 +32780,40 @@ return {
 			[1]="support_thorns_spirit_cost_thorns_damage_+%"
 		}
 	},
-	[1223]={
+	[1326]={
 		[1]={
 			[1]={
 				[1]={
 					k="milliseconds_to_seconds",
-					v=2
+					v=1
 				},
 				limit={
 					[1]={
-						[1]=1,
-						[2]="#"
-					},
-					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Gain Thrill of the Kill Buff for {0} second on Culling a Shocked or Electrocuted target with Supported Skills"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds",
+					v=1
+				},
+				limit={
+					[1]={
 						[1]="#",
 						[2]="#"
 					}
 				},
-				text="Attacks Gain {0}% of Damage as Lightning Damage for {1} seconds on Culling an enemy with Supported Skills"
+				text="Gain Thrill of the Kill Buff for {0} seconds on Culling a Shocked or Electrocuted target with Supported Skills"
 			}
 		},
 		stats={
-			[1]="support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage",
-			[2]="support_thrill_of_the_kill_buff_base_duration_ms"
+			[1]="support_thrill_of_the_kill_buff_base_duration_ms"
 		}
 	},
-	[1224]={
+	[1327]={
 		[1]={
 			[1]={
 				limit={
@@ -30344,7 +32822,23 @@ return {
 						[2]="#"
 					}
 				},
-				text="Thrill of the Kill Buff also grants {0}% increased Shock chance"
+				text="Thrill of the Kill Buff grants {0}% of Damage Gained as extra Lightning Damage"
+			}
+		},
+		stats={
+			[1]="support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"
+		}
+	},
+	[1328]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Thrill of the Kill Buff grants {0}% increased Shock chance"
 			},
 			[2]={
 				[1]={
@@ -30357,14 +32851,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Thrill of the Kill Buff also grants {0}% reduced Shock chance"
+				text="Thrill of the Kill Buff grants {0}% reduced Shock chance"
 			}
 		},
 		stats={
 			[1]="support_thrill_of_the_kill_buff_shock_chance_+%"
 		}
 	},
-	[1225]={
+	[1329]={
 		[1]={
 			[1]={
 				limit={
@@ -30389,7 +32883,7 @@ return {
 			[1]="support_timerot_stacks_gained_per_500_ms"
 		}
 	},
-	[1226]={
+	[1330]={
 		[1]={
 			[1]={
 				limit={
@@ -30418,7 +32912,7 @@ return {
 			[1]="support_titanic_arrows_attack_speed_+%_final"
 		}
 	},
-	[1227]={
+	[1331]={
 		[1]={
 			[1]={
 				limit={
@@ -30447,65 +32941,7 @@ return {
 			[1]="support_titanic_arrows_projectile_speed_+%_final"
 		}
 	},
-	[1228]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% more Mine Throwing Speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% less Mine Throwing Speed"
-			}
-		},
-		stats={
-			[1]="support_trap_and_mine_damage_mine_throwing_speed_+%_final"
-		}
-	},
-	[1229]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% more Trap Throwing Speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% less Trap Throwing Speed"
-			}
-		},
-		stats={
-			[1]="support_trap_and_mine_damage_trap_throwing_speed_+%_final"
-		}
-	},
-	[1230]={
+	[1332]={
 		[1]={
 			[1]={
 				limit={
@@ -30534,7 +32970,7 @@ return {
 			[1]="support_trap_hit_damage_+%_final"
 		}
 	},
-	[1231]={
+	[1333]={
 		[1]={
 			[1]={
 				limit={
@@ -30543,14 +32979,154 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Mana Flare on Critical Hit"
+				text="Supported Skills Trigger Blood Nova on Attack Hit"
+			}
+		},
+		stats={
+			[1]="support_trigger_blood_nova_on_attack_hit"
+		}
+	},
+	[1334]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Slams Trigger Brambles"
+			}
+		},
+		stats={
+			[1]="support_trigger_brambleslam_on_slam"
+		}
+	},
+	[1335]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills have {0}% chance to Trigger Buried Blade on Hit, no more than once every second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% chance to Trigger Buried Blade on Hit, no more than once every {1} seconds"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Supported Skills Trigger Buried Blade on Hit, no more than once every second"
+			},
+			[4]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Trigger Buried Blade on Hit, no more than once every {1} seconds"
+			}
+		},
+		stats={
+			[1]="support_trigger_buried_blade_on_hit_%",
+			[2]="support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
+		}
+	},
+	[1336]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Melee Attacks Empowered by Supported Skills Trigger Combust on Killing Blow"
+			}
+		},
+		stats={
+			[1]="support_trigger_empowered_fire_explosion_on_kill"
+		}
+	},
+	[1337]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="DNT-UNUSED Supported Skills Trigger the Matching Mana Flare skill when used if they have a Mana Cost and you are at Full Mana"
+			}
+		},
+		stats={
+			[1]="support_trigger_mana_flare_on_cast_if_on_full_mana_and_mana_cost"
+		}
+	},
+	[1338]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skills Trigger the Matching Mana Flare skill on Critical Hit"
 			}
 		},
 		stats={
 			[1]="support_trigger_mana_flare_on_crit"
 		}
 	},
-	[1232]={
+	[1339]={
 		[1]={
 			[1]={
 				limit={
@@ -30566,7 +33142,7 @@ return {
 			[1]="support_trigger_pummel_on_heavy_stun"
 		}
 	},
-	[1233]={
+	[1340]={
 		[1]={
 			[1]={
 				limit={
@@ -30582,7 +33158,7 @@ return {
 			[1]="support_trigger_shocked_ground_on_mark_activate"
 		}
 	},
-	[1234]={
+	[1341]={
 		[1]={
 			[1]={
 				limit={
@@ -30598,7 +33174,7 @@ return {
 			[1]="support_triple_number_of_cooldown_uses"
 		}
 	},
-	[1235]={
+	[1342]={
 		[1]={
 			[1]={
 				limit={
@@ -30627,7 +33203,7 @@ return {
 			[1]="support_trusty_companion_minion_life_+%_final"
 		}
 	},
-	[1236]={
+	[1343]={
 		[1]={
 			[1]={
 				limit={
@@ -30636,7 +33212,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage for each different Skill with a Cooldown you have used in the last 8 seconds"
+				text="Supported Skills deal {0}% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -30649,14 +33225,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage for each different Skill with a Cooldown you have used in the last 8 seconds"
+				text="Supported Skills deal {0}% less Damage for each different Skill with a Cooldown you have used in the past 8 seconds"
 			}
 		},
 		stats={
 			[1]="support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"
 		}
 	},
-	[1237]={
+	[1344]={
 		[1]={
 			[1]={
 				limit={
@@ -30685,7 +33261,7 @@ return {
 			[1]="support_unbound_ailments_damaging_ailment_effect_+%_final"
 		}
 	},
-	[1238]={
+	[1345]={
 		[1]={
 			[1]={
 				limit={
@@ -30714,7 +33290,7 @@ return {
 			[1]="support_unbreakable_light_stun_threshold_+%_final_while_performing_action"
 		}
 	},
-	[1239]={
+	[1346]={
 		[1]={
 			[1]={
 				limit={
@@ -30723,7 +33299,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Duration of Ailments on Enemies"
+				text="Supported Undead Minions deal {0}% more damage for each different type of Reviving Undead Minion you have summoned"
 			},
 			[2]={
 				[1]={
@@ -30736,14 +33312,43 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Duration of Ailments on Enemies"
+				text="Supported Undead Minions deal {0}% less damage for each different type of Reviving Undead Minion you have summoned"
+			}
+		},
+		stats={
+			[1]="support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"
+		}
+	},
+	[1347]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Skills have {0}% more duration of Ailments on enemies"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Skills have {0}% less duration of Ailments on enemies"
 			}
 		},
 		stats={
 			[1]="support_unending_ailments_all_ailment_duration_+%_final"
 		}
 	},
-	[1240]={
+	[1348]={
 		[1]={
 			[1]={
 				limit={
@@ -30781,7 +33386,7 @@ return {
 			[2]="support_unmoving_damage_multiplier_cap"
 		}
 	},
-	[1241]={
+	[1349]={
 		[1]={
 			[1]={
 				limit={
@@ -30810,7 +33415,7 @@ return {
 			[1]="support_unseen_critical_damage_multiplier_+%_final_vs_blinded_enemies"
 		}
 	},
-	[1242]={
+	[1350]={
 		[1]={
 			[1]={
 				limit={
@@ -30839,7 +33444,7 @@ return {
 			[1]="support_unseen_critical_strike_chance_+%_final_vs_blinded_enemies"
 		}
 	},
-	[1243]={
+	[1351]={
 		[1]={
 			[1]={
 				limit={
@@ -30868,7 +33473,7 @@ return {
 			[1]="support_upheaval_area_of_effect_+%_final"
 		}
 	},
-	[1244]={
+	[1352]={
 		[1]={
 			[1]={
 				limit={
@@ -30877,43 +33482,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Fiery Reclamation on landing"
+				text="Supported Skills Trigger Fiery Reclamation on landing"
 			}
 		},
 		stats={
 			[1]="support_vaal_lineage_trigger_detonate_on_landing"
 		}
 	},
-	[1245]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Minions deal {0}% more damage for each different type of Reviving Minion you have summoned"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Minions deal {0}% less damage for each different type of Reviving Minion you have summoned"
-			}
-		},
-		stats={
-			[1]="support_varied_troops_damage_+%_final_per_different_persistent_ominion"
-		}
-	},
-	[1246]={
+	[1353]={
 		[1]={
 			[1]={
 				limit={
@@ -30942,7 +33518,7 @@ return {
 			[1]="support_vicious_projectiles_physical_damage_+%_final"
 		}
 	},
-	[1247]={
+	[1354]={
 		[1]={
 			[1]={
 				limit={
@@ -30971,7 +33547,7 @@ return {
 			[1]="support_vicious_projectiles_chaos_damage_+%_final"
 		}
 	},
-	[1248]={
+	[1355]={
 		[1]={
 			[1]={
 				[1]={
@@ -30991,7 +33567,7 @@ return {
 			[1]="support_vitality_life_regeneration_rate_per_minute_%"
 		}
 	},
-	[1249]={
+	[1356]={
 		[1]={
 			[1]={
 				limit={
@@ -31016,7 +33592,7 @@ return {
 			[1]="support_volcanic_eruption_%_chance_to_trigger_vs_ignited_enemies"
 		}
 	},
-	[1250]={
+	[1357]={
 		[1]={
 			[1]={
 				limit={
@@ -31032,7 +33608,7 @@ return {
 			[1]="support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies"
 		}
 	},
-	[1251]={
+	[1358]={
 		[1]={
 			[1]={
 				limit={
@@ -31061,7 +33637,7 @@ return {
 			[1]="support_wall_fortress_area_of_effect_+%_final"
 		}
 	},
-	[1252]={
+	[1359]={
 		[1]={
 			[1]={
 				limit={
@@ -31094,7 +33670,7 @@ return {
 			[1]="support_wall_fortress_hit_damage_+%_final"
 		}
 	},
-	[1253]={
+	[1360]={
 		[1]={
 			[1]={
 				limit={
@@ -31115,7 +33691,7 @@ return {
 			[2]="support_enraged_warcry_+%_damage_final_for_exerted_attacks"
 		}
 	},
-	[1254]={
+	[1361]={
 		[1]={
 			[1]={
 				limit={
@@ -31144,7 +33720,7 @@ return {
 			[1]="support_window_of_opportunity_perfect_timing_damage_+%_final"
 		}
 	},
-	[1255]={
+	[1362]={
 		[1]={
 			[1]={
 				limit={
@@ -31173,7 +33749,7 @@ return {
 			[1]="support_winterblast_chill_effect_+%_final"
 		}
 	},
-	[1256]={
+	[1363]={
 		[1]={
 			[1]={
 				limit={
@@ -31202,7 +33778,7 @@ return {
 			[1]="support_withering_touch_damage_+%_final"
 		}
 	},
-	[1257]={
+	[1364]={
 		[1]={
 			[1]={
 				limit={
@@ -31218,7 +33794,7 @@ return {
 			[1]="support_zerphis_legacy_area_of_effect_+%"
 		}
 	},
-	[1258]={
+	[1365]={
 		[1]={
 			[1]={
 				limit={
@@ -31234,7 +33810,7 @@ return {
 			[1]="support_zerphis_legacy_damage_+%_final"
 		}
 	},
-	[1259]={
+	[1366]={
 		[1]={
 			[1]={
 				[1]={
@@ -31254,23 +33830,7 @@ return {
 			[1]="supported_offerings_grant_you_a_powercharge_every_x_ms"
 		}
 	},
-	[1260]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Attack Speed per 5 Rage"
-			}
-		},
-		stats={
-			[1]="supported_skill_attack_speed_+%_per_5_rage"
-		}
-	},
-	[1261]={
+	[1367]={
 		[1]={
 			[1]={
 				limit={
@@ -31286,7 +33846,7 @@ return {
 			[1]="supported_skill_can_only_use_axe_and_sword"
 		}
 	},
-	[1262]={
+	[1368]={
 		[1]={
 			[1]={
 				limit={
@@ -31302,7 +33862,7 @@ return {
 			[1]="skill_can_only_use_bow"
 		}
 	},
-	[1263]={
+	[1369]={
 		[1]={
 			[1]={
 				limit={
@@ -31318,7 +33878,7 @@ return {
 			[1]="supported_skill_can_only_use_dagger_and_claw"
 		}
 	},
-	[1264]={
+	[1370]={
 		[1]={
 			[1]={
 				limit={
@@ -31334,7 +33894,7 @@ return {
 			[1]="supported_skill_can_only_use_mace_and_staff"
 		}
 	},
-	[1265]={
+	[1371]={
 		[1]={
 			[1]={
 				limit={
@@ -31350,7 +33910,7 @@ return {
 			[1]="skill_can_only_use_non_melee_weapons"
 		}
 	},
-	[1266]={
+	[1372]={
 		[1]={
 			[1]={
 				[1]={
@@ -31383,7 +33943,76 @@ return {
 			[1]="supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"
 		}
 	},
-	[1267]={
+	[1373]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Supported Skill Triggers Living Lightning on dealing Lightning Damage Hits"
+			}
+		},
+		stats={
+			[1]="supported_skill_triggers_living_lightning_on_dealing_lightning_damage"
+		}
+	},
+	[1374]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills"
+			}
+		},
+		stats={
+			[1]="surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"
+		}
+	},
+	[1375]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% Surpassing Chance per enemy Power to gain an Endurance Charge on Heavy Stunning with Supported Skills"
+			}
+		},
+		stats={
+			[1]="surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"
+		}
+	},
+	[1376]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Targets Electrocuted by Supported Skills gain 1 Jolt each second, up to a maximum of 6\nAfter Electrocution ends on the target, Jolts persist for a duration equal to the Electrocution's duration"
+			}
+		},
+		stats={
+			[1]="targets_electrocuted_by_you_gain_1_jolt_per_second",
+			[2]="jolt_lightning_damage_taken_+%_per_stack"
+		}
+	},
+	[1377]={
 		[1]={
 			[1]={
 				limit={
@@ -31399,7 +34028,7 @@ return {
 			[1]="totem_elemental_resistance_%"
 		}
 	},
-	[1268]={
+	[1378]={
 		[1]={
 			[1]={
 				[1]={
@@ -31432,7 +34061,45 @@ return {
 			[1]="totem_gain_onslaught_for_x_ms_after_summon"
 		}
 	},
-	[1269]={
+	[1379]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Totems created by Supported Skills have {0}% increased Skill Speed per second they've existed, up to a maximum of {1}%"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Totems created by Supported Skills have {0}% reduced Skill Speed per second they've existed, up to a maximum of {1}%"
+			}
+		},
+		stats={
+			[1]="totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+			[2]="totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+		}
+	},
+	[1380]={
 		[1]={
 			[1]={
 				limit={
@@ -31448,7 +34115,7 @@ return {
 			[1]="transfer_hexes_to_X_nearby_enemies_on_kill"
 		}
 	},
-	[1270]={
+	[1381]={
 		[1]={
 			[1]={
 				limit={
@@ -31464,7 +34131,7 @@ return {
 			[1]="trap_critical_strike_multiplier_+_per_power_charge"
 		}
 	},
-	[1271]={
+	[1382]={
 		[1]={
 			[1]={
 				limit={
@@ -31493,7 +34160,36 @@ return {
 			[1]="trap_damage_+%"
 		}
 	},
-	[1272]={
+	[1383]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Traps thrown by Supported Skills have {0}% more Trigger range"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Traps thrown by Supported Skills have {0}% less Trigger range"
+			}
+		},
+		stats={
+			[1]="trap_detonation_radius_+%"
+		}
+	},
+	[1384]={
 		[1]={
 			[1]={
 				limit={
@@ -31522,65 +34218,7 @@ return {
 			[1]="trap_spread_+%"
 		}
 	},
-	[1273]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Trap Throwing Speed"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Trap Throwing Speed"
-			}
-		},
-		stats={
-			[1]="trap_throwing_speed_+%"
-		}
-	},
-	[1274]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Supported Skills have {0}% increased Trap Throwing Speed per Frenzy Charge"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Supported Skills have {0}% reduced Trap Throwing Speed per Frenzy Charge"
-			}
-		},
-		stats={
-			[1]="trap_throwing_speed_+%_per_frenzy_charge"
-		}
-	},
-	[1275]={
+	[1385]={
 		[1]={
 			[1]={
 				limit={
@@ -31609,7 +34247,7 @@ return {
 			[1]="trap_trigger_radius_+%"
 		}
 	},
-	[1276]={
+	[1386]={
 		[1]={
 			[1]={
 				limit={
@@ -31638,7 +34276,7 @@ return {
 			[1]="trap_trigger_radius_+%_per_power_charge"
 		}
 	},
-	[1277]={
+	[1387]={
 		[1]={
 			[1]={
 				limit={
@@ -31663,7 +34301,7 @@ return {
 			[1]="treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"
 		}
 	},
-	[1278]={
+	[1388]={
 		[1]={
 			[1]={
 				limit={
@@ -31672,14 +34310,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Ice Fragments on killing Frozen Enemies"
+				text="Supported Skills trigger Ice Fragments on Killing Blow against Frozen Enemies"
 			}
 		},
 		stats={
 			[1]="trigger_ballistic_ice_chunks_on_killing_frozen_enemy"
 		}
 	},
-	[1279]={
+	[1389]={
 		[1]={
 			[1]={
 				limit={
@@ -31688,14 +34326,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Bone Shrapnel Explosions on killing Pinned Enemies"
+				text="Supported Skills trigger Bone Shrapnel Explosions on Killing Blow against Pinned Enemies"
 			}
 		},
 		stats={
 			[1]="trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"
 		}
 	},
-	[1280]={
+	[1390]={
 		[1]={
 			[1]={
 				limit={
@@ -31724,7 +34362,7 @@ return {
 			[1]="trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"
 		}
 	},
-	[1281]={
+	[1391]={
 		[1]={
 			[1]={
 				limit={
@@ -31733,14 +34371,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills trigger Caltrops when they reach the end of their flight"
+				text="Projectiles from Supported Skills Trigger Caltrops when they reach the end of their flight"
 			}
 		},
 		stats={
 			[1]="trigger_caltrops_at_end_of_projectile_flight"
 		}
 	},
-	[1282]={
+	[1392]={
 		[1]={
 			[1]={
 				[1]={
@@ -31773,7 +34411,7 @@ return {
 			[1]="trigger_from_hayhoxis_binding_after_x_ms"
 		}
 	},
-	[1283]={
+	[1393]={
 		[1]={
 			[1]={
 				limit={
@@ -31789,7 +34427,7 @@ return {
 			[1]="trigger_frozen_vortex_on_shattering_enemy"
 		}
 	},
-	[1284]={
+	[1394]={
 		[1]={
 			[1]={
 				limit={
@@ -31805,7 +34443,7 @@ return {
 			[1]="trigger_on_attack_hit_against_rare_or_unique"
 		}
 	},
-	[1285]={
+	[1395]={
 		[1]={
 			[1]={
 				limit={
@@ -31821,7 +34459,7 @@ return {
 			[1]="trigger_on_trigger_link_target_hit"
 		}
 	},
-	[1286]={
+	[1396]={
 		[1]={
 			[1]={
 				limit={
@@ -31837,7 +34475,7 @@ return {
 			[1]="trigger_poison_spore_pustule"
 		}
 	},
-	[1287]={
+	[1397]={
 		[1]={
 			[1]={
 				limit={
@@ -31862,7 +34500,7 @@ return {
 			[1]="trigger_prismatic_burst_on_hit_%_chance"
 		}
 	},
-	[1288]={
+	[1398]={
 		[1]={
 			[1]={
 				limit={
@@ -31878,7 +34516,7 @@ return {
 			[1]="trigger_skills_refund_half_energy_spent_chance_%"
 		}
 	},
-	[1289]={
+	[1399]={
 		[1]={
 			[1]={
 				limit={
@@ -31903,7 +34541,7 @@ return {
 			[1]="trigger_spiked_gauntlets_for_X_hits_after_thorns_trigger"
 		}
 	},
-	[1290]={
+	[1400]={
 		[1]={
 			[1]={
 				limit={
@@ -31919,7 +34557,7 @@ return {
 			[1]="trigger_titanic_arrows_on_impact"
 		}
 	},
-	[1291]={
+	[1401]={
 		[1]={
 			[1]={
 				limit={
@@ -31935,7 +34573,7 @@ return {
 			[1]="triggered_by_brand_support"
 		}
 	},
-	[1292]={
+	[1402]={
 		[1]={
 			[1]={
 				limit={
@@ -31951,7 +34589,7 @@ return {
 			[1]="triggered_by_divine_cry"
 		}
 	},
-	[1293]={
+	[1403]={
 		[1]={
 			[1]={
 				limit={
@@ -31985,7 +34623,7 @@ return {
 			[2]="support_manaforged_arrows_mana_cost_%_threshold"
 		}
 	},
-	[1294]={
+	[1404]={
 		[1]={
 			[1]={
 				limit={
@@ -32001,7 +34639,7 @@ return {
 			[1]="triggered_by_spiritual_cry"
 		}
 	},
-	[1295]={
+	[1405]={
 		[1]={
 			[1]={
 				limit={
@@ -32017,7 +34655,7 @@ return {
 			[1]="triggered_fan_the_flames_spread_ignite_to_hit_enemies"
 		}
 	},
-	[1296]={
+	[1406]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -32056,90 +34694,14 @@ return {
 			[1]="triggered_skill_damage_+%"
 		}
 	},
-	[1297]={
+	[1407]={
 		[1]={
 		},
 		stats={
 			[1]="triggers_burning_runes_on_placing_ground_rune"
 		}
 	},
-	[1298]={
-		[1]={
-			[1]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="On Shocking an enemy where there is at least {1}\nShocked enemy within {0} metre that are not already\nin a Shocking Rift, Supported Skills Consume Shock of\nall enemies within {0} metre to trigger Shocking Rift"
-			},
-			[2]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="On Shocking an enemy where there is at least {1}\nShocked enemies within {0} metre that are not already\nin a Shocking Rift, Supported Skills Consume Shock of\nall enemies within {0} metre to trigger Shocking Rift"
-			},
-			[3]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="On Shocking an enemy where there is at least {1}\nShocked enemy within {0} metres that are not already\nin a Shocking Rift, Supported Skills Consume Shock of\nall enemies within {0} metres to trigger Shocking Rift"
-			},
-			[4]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					},
-					[2]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="On Shocking an enemy where there are at least {1}\nShocked enemies within {0} metres that are not already\nin a Shocking Rift, Supported Skills Consume Shock of\nall enemies within {0} metres to trigger Shocking Rift"
-			}
-		},
-		stats={
-			[1]="try_consuming_shock_to_trigger_shocking_rift_in_radius_on_shocking_enemy",
-			[2]="consume_shock_of_X_enemies_to_trigger_shocking_rift"
-		}
-	},
-	[1299]={
+	[1408]={
 		[1]={
 			[1]={
 				limit={
@@ -32155,7 +34717,7 @@ return {
 			[1]="wall_is_created_along_a_fissure_instead"
 		}
 	},
-	[1300]={
+	[1409]={
 		[1]={
 			[1]={
 				limit={
@@ -32171,7 +34733,7 @@ return {
 			[1]="wall_is_created_in_a_circle_instead"
 		}
 	},
-	[1301]={
+	[1410]={
 		[1]={
 			[1]={
 				limit={
@@ -32187,7 +34749,7 @@ return {
 			[1]="warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"
 		}
 	},
-	[1302]={
+	[1411]={
 		[1]={
 			[1]={
 				limit={
@@ -32255,7 +34817,7 @@ return {
 			[2]="warcry_echo_delay_ms_from_support"
 		}
 	},
-	[1303]={
+	[1412]={
 		[1]={
 			[1]={
 				[1]={
@@ -32284,7 +34846,7 @@ return {
 			[1]="warcry_echo_area_of_effect_+%_final_per_repeat"
 		}
 	},
-	[1304]={
+	[1413]={
 		[1]={
 			[1]={
 				limit={
@@ -32300,7 +34862,7 @@ return {
 			[1]="warcry_grant_X_rage_per_5_power"
 		}
 	},
-	[1305]={
+	[1414]={
 		[1]={
 			[1]={
 				limit={
@@ -32329,7 +34891,7 @@ return {
 			[1]="warcry_speed_+%"
 		}
 	},
-	[1306]={
+	[1415]={
 		[1]={
 			[1]={
 				limit={
@@ -32345,7 +34907,7 @@ return {
 			[1]="warcry_triggers_corrupting_cry"
 		}
 	},
-	[1307]={
+	[1416]={
 		[1]={
 			[1]={
 				limit={
@@ -32361,7 +34923,7 @@ return {
 			[1]="warcry_triggers_paquates_pact"
 		}
 	},
-	[1308]={
+	[1417]={
 		[1]={
 			[1]={
 				limit={
@@ -32390,7 +34952,7 @@ return {
 			[1]="weapon_elemental_damage_+%"
 		}
 	},
-	[1309]={
+	[1418]={
 		[1]={
 			[1]={
 				limit={
@@ -32406,7 +34968,7 @@ return {
 			[1]="wither_applies_additional_wither_%"
 		}
 	},
-	[1310]={
+	[1419]={
 		[1]={
 			[1]={
 				limit={
@@ -32422,7 +34984,7 @@ return {
 			[1]="wither_on_hit_chance_rollovercapped"
 		}
 	},
-	[1311]={
+	[1420]={
 		[1]={
 			[1]={
 				limit={
@@ -32447,7 +35009,7 @@ return {
 			[1]="withered_on_chaos_damage_hit_chance_%"
 		}
 	},
-	[1312]={
+	[1421]={
 		[1]={
 			[1]={
 				[1]={
@@ -32467,7 +35029,7 @@ return {
 			[1]="withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"
 		}
 	},
-	[1313]={
+	[1422]={
 		[1]={
 			[1]={
 				limit={
@@ -32496,7 +35058,7 @@ return {
 			[1]="support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"
 		}
 	},
-	[1314]={
+	[1423]={
 		[1]={
 			[1]={
 				limit={
@@ -32525,7 +35087,23 @@ return {
 			[1]="support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"
 		}
 	},
-	[1315]={
+	[1424]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="You have Mysticism while on full Energy Shield while a Supported Skill is active"
+			}
+		},
+		stats={
+			[1]="you_have_mysticism_while_on_full_energy_shield"
+		}
+	},
+	[1425]={
 		[1]={
 			[1]={
 				limit={
@@ -32550,7 +35128,23 @@ return {
 			[1]="your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"
 		}
 	},
-	[1316]={
+	[1426]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Traps can be Detonated by Detonator skills"
+			}
+		},
+		stats={
+			[1]="hazard_can_be_detonated_by_detonator_skills"
+		}
+	},
+	[1427]={
 		[1]={
 			[1]={
 				limit={
@@ -32566,7 +35160,7 @@ return {
 			[1]="support_active_skill_consume_enemy_freeze_to_apply_chill"
 		}
 	},
-	[1317]={
+	[1428]={
 		[1]={
 			[1]={
 				limit={
@@ -32595,23 +35189,7 @@ return {
 			[1]="support_spell_rapid_fire_repeat_use_damage_+%_final"
 		}
 	},
-	[1318]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Each Mine from Supported Skills applies {0}% chance to deal Double Damage to Hits against Enemies near it, up to a maximum of 100%"
-			}
-		},
-		stats={
-			[1]="support_remote_mine_2_chance_to_deal_double_damage_%_against_enemies_near_mines"
-		}
-	},
-	[1319]={
+	[1429]={
 		[1]={
 			[1]={
 				limit={
@@ -32627,7 +35205,7 @@ return {
 			[1]="minion_larger_aggro_radius"
 		}
 	},
-	[1320]={
+	[1430]={
 		[1]={
 			[1]={
 				limit={
@@ -32643,7 +35221,7 @@ return {
 			[1]="minions_are_defensive"
 		}
 	},
-	[1321]={
+	[1431]={
 		[1]={
 			[1]={
 				limit={
@@ -32659,7 +35237,7 @@ return {
 			[1]="support_slam_chance_for_one_additional_aftershock_%"
 		}
 	},
-	[1322]={
+	[1432]={
 		[1]={
 			[1]={
 				limit={
@@ -32675,7 +35253,7 @@ return {
 			[1]="support_warcries_explode_ice_crystals"
 		}
 	},
-	[1323]={
+	[1433]={
 		[1]={
 			[1]={
 				limit={
@@ -32691,7 +35269,7 @@ return {
 			[1]="support_slam_chance_for_two_additional_aftershocks_%"
 		}
 	},
-	[1324]={
+	[1434]={
 		[1]={
 			[1]={
 				limit={
@@ -32707,7 +35285,7 @@ return {
 			[1]="support_warcries_detonate_your_ice_fragments"
 		}
 	},
-	[1325]={
+	[1435]={
 		[1]={
 			[1]={
 				limit={
@@ -32723,7 +35301,7 @@ return {
 			[1]="fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"
 		}
 	},
-	[1326]={
+	[1436]={
 		[1]={
 			[1]={
 				limit={
@@ -32752,7 +35330,7 @@ return {
 			[1]="support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"
 		}
 	},
-	[1327]={
+	[1437]={
 		[1]={
 			[1]={
 				limit={
@@ -32781,7 +35359,7 @@ return {
 			[1]="support_last_gasp_attack_and_cast_speed_+%_while_undying"
 		}
 	},
-	[1328]={
+	[1438]={
 		[1]={
 			[1]={
 				limit={
@@ -32797,7 +35375,7 @@ return {
 			[1]="returning_projectiles_always_pierce"
 		}
 	},
-	[1329]={
+	[1439]={
 		[1]={
 			[1]={
 				limit={
@@ -32813,7 +35391,7 @@ return {
 			[1]="support_slam_chance_for_three_additional_aftershocks_%"
 		}
 	},
-	[1330]={
+	[1440]={
 		[1]={
 			[1]={
 				[1]={
@@ -32846,7 +35424,7 @@ return {
 			[1]="support_timerot_reparation_duration_per_timerot_lost_ms"
 		}
 	},
-	[1331]={
+	[1441]={
 		[1]={
 			[1]={
 				limit={
@@ -32875,7 +35453,7 @@ return {
 			[1]="support_unstable_earth_damage_+%_final"
 		}
 	},
-	[1332]={
+	[1442]={
 		[1]={
 			[1]={
 				limit={
@@ -32891,1416 +35469,1545 @@ return {
 			[1]="support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed"
 		}
 	},
-	["%_chance_to_gain_frenzy_charge_on_mine_detonated_targeting_an_enemy"]=713,
-	["%_chance_to_gain_frenzy_charge_on_trap_triggered_by_an_enemy"]=714,
-	["%_chance_to_gain_power_charge_on_mine_detonated_targeting_an_enemy"]=715,
-	["%_chance_to_gain_power_charge_on_trap_triggered_by_an_enemy"]=716,
-	["accuracy_rating"]=227,
-	["accuracy_rating_+%"]=228,
-	["active_skill_additional_projectiles_description_mode"]=702,
-	["active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value"]=229,
-	["active_skill_base_physical_damage_%_to_convert_to_lightning"]=230,
-	["active_skill_base_physical_damage_%_to_gain_as_fire"]=231,
-	["active_skill_can_overload"]=232,
-	["active_skill_cannot_manually_reload"]=233,
-	["active_skill_fire_damage_+%_final"]=234,
-	["active_skill_generates_%_of_life_spent_as_glory"]=235,
-	["active_skill_minion_attack_speed_+%_final"]=236,
-	["active_skill_never_freeze_shock_ignite"]=237,
-	["active_skill_projectile_speed_+%_final"]=238,
-	["active_skill_requires_X_glory"]=2,
-	["add_power_charge_on_critical_strike_%"]=239,
-	["add_power_charge_on_kill_%_chance"]=240,
-	["added_cold_damage_%_ward_cost"]=241,
-	["added_damage_+%_final"]=242,
-	["added_physical_damage_%_ward_cost"]=243,
-	["additional_base_critical_strike_chance"]=244,
-	["additional_chance_to_freeze_chilled_enemies_%"]=245,
-	["additional_combo_gain_chance_%"]=246,
-	["additional_critical_strike_chance_permyriad_while_affected_by_elusive"]=248,
-	["additional_critical_strike_chance_permyriad_while_dead"]=247,
-	["additional_projectiles_per_intensity"]=249,
-	["aftershock_area_of_effect_+%_final"]=251,
-	["aftershock_area_of_effect_+%_final_from_support_dual_cascade_aftershocks"]=250,
-	["aftershock_damage_+%_final_from_support_dual_cascade_aftershocks"]=252,
-	["aftershocks_create_jagged_ground"]=253,
-	["aggravate_bleeding_on_pin_chance_%"]=254,
-	["ailment_effect_+%_while_afflicted_by_relevant_ailment"]=256,
-	["ailment_threshold_+%_while_channelling"]=257,
-	["all_damage_gained_as_cold_instead"]=258,
-	["all_exposure_on_hit_for_duration_ms"]=259,
-	["allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life"]=260,
-	["allies_in_font_of_mana_radius_leech_%_of_my_physical_damage_as_mana"]=261,
-	["always_freeze"]=303,
-	["always_pierce"]=210,
-	["always_shock_wet_enemies"]=262,
-	["ancestor_totem_buff_effect_+%"]=263,
-	["ancestor_totem_grants_owner_area_of_effect_+%_with_melee_skills"]=264,
-	["ancestral_aid_required_count_of_recent_blocks"]=265,
-	["ancestral_call_spirit_strike_interval_ms"]=266,
-	["ancestral_slam_interval_duration"]=196,
-	["ancestral_slam_stun_threshold_reduction_+%"]=267,
-	["apply_%_cold_exposure_for_4_seconds_on_chill"]=268,
-	["apply_%_cold_exposure_for_4_seconds_on_freeze"]=269,
-	["apply_X_incision_on_hit"]=270,
-	["apply_attack_projectile_weakness_%_per_1m_knockback"]=271,
-	["apply_linked_curses_on_hit_%"]=133,
-	["apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry"]=272,
-	["area_damage_+%"]=273,
-	["area_of_effect_+%_per_combo_stack"]=274,
-	["area_of_effect_+%_per_totem_in_radius_from_support_greatwood"]=275,
-	["area_of_effect_+%_while_dead"]=47,
-	["armour_+%_while_performing_action_per_250_ms_attack_time"]=279,
-	["armour_break_for_%_of_poison_damage_over_poison_duration"]=276,
-	["armour_break_physical_damage_%_dealt_as_armour_break"]=277,
-	["armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies"]=278,
-	["attack_and_cast_speed_+%"]=281,
-	["attack_and_cast_speed_+%_during_onslaught"]=282,
-	["attack_and_cast_speed_+%_while_all_resonance_is_at_least_25"]=202,
-	["attack_critical_strike_chance_+%"]=283,
-	["attack_damage_+%"]=286,
-	["attack_damage_+%_per_1000_accuracy_rating"]=287,
-	["attack_damage_+1%_per_X_armour"]=284,
-	["attack_damage_is_lucky_if_surrounded"]=285,
-	["attack_maximum_added_physical_damage_as_%_of_strength"]=280,
-	["attack_maximum_added_physical_damage_per_10_rage"]=288,
-	["attack_maximum_added_physical_damage_with_at_least_10_rage"]=289,
-	["attack_maximum_added_physical_damage_with_weapons"]=290,
-	["attack_minimum_added_physical_damage_as_%_of_strength"]=280,
-	["attack_minimum_added_physical_damage_per_10_rage"]=288,
-	["attack_minimum_added_physical_damage_with_at_least_10_rage"]=289,
-	["attack_minimum_added_physical_damage_with_weapons"]=290,
-	["attack_skills_additional_ballista_totems_allowed"]=70,
-	["attack_speed_+%"]=291,
-	["attack_speed_+%_when_on_low_life"]=292,
-	["attack_speed_+%_with_atleast_20_rage"]=293,
-	["attacks_impale_on_hit_%_chance"]=294,
-	["attacks_inflict_bleeding_on_hit"]=360,
-	["attacks_roll_crits_twice"]=295,
-	["aura_can_affect_self"]=157,
-	["aura_effect_+%"]=49,
-	["avoid_interruption_while_using_this_skill_%"]=296,
-	["barrage_support_projectile_spread_+%"]=297,
-	["base_all_ailment_duration_+%"]=298,
-	["base_aura_area_of_effect_+%"]=48,
-	["base_bleed_chance_is_poison_chance_instead"]=299,
-	["base_bleed_duration_+%"]=300,
-	["base_cast_speed_+%"]=301,
-	["base_chance_to_destroy_corpse_on_kill_%_vs_ignited"]=302,
-	["base_chance_to_freeze_%"]=303,
-	["base_chance_to_inflict_bleeding_%"]=304,
-	["base_chance_to_not_consume_corpse_%"]=411,
-	["base_chance_to_pierce_%"]=305,
-	["base_chance_to_poison_on_hit_%"]=166,
-	["base_chance_to_shock_%"]=306,
-	["base_chaos_damage_can_ignite"]=307,
-	["base_chaos_damage_to_deal_per_minute"]=145,
-	["base_cold_damage_to_deal_per_minute"]=149,
-	["base_combo_stacks_decay_delay_ms"]=308,
-	["base_consume_enemy_freeze_on_hit"]=309,
-	["base_consume_enemy_shock_on_hit"]=310,
-	["base_cooldown_modifier_ms"]=311,
-	["base_cooldown_speed_+%"]=312,
-	["base_cooldown_speed_+%_final"]=313,
-	["base_cost_+%"]=39,
-	["base_critical_strike_multiplier_+"]=81,
-	["base_curse_delay_+%"]=314,
-	["base_curse_duration_+%"]=315,
-	["base_damage_+%_while_an_ailment_on_you"]=316,
-	["base_deal_no_chaos_damage"]=317,
-	["base_debuff_slow_magnitude_+%"]=318,
-	["base_es_cost_%"]=319,
-	["base_fire_damage_to_deal_per_minute"]=146,
-	["base_freezing_enemy_chills_enemies_in_radius"]=536,
-	["base_global_chance_to_knockback_%"]=320,
-	["base_inflict_cold_exposure_on_hit_%_chance"]=321,
-	["base_inflict_fire_exposure_on_hit_%_chance"]=322,
-	["base_inflict_lightning_exposure_on_hit_%_chance"]=323,
-	["base_killed_monster_dropped_item_quantity_+%"]=324,
-	["base_killed_monster_dropped_item_rarity_+%"]=325,
-	["base_life_cost_%"]=326,
-	["base_life_cost_+%"]=40,
-	["base_life_gain_per_target"]=117,
-	["base_life_leech_from_physical_attack_damage_permyriad"]=327,
-	["base_life_reservation_+%"]=329,
-	["base_life_reservation_efficiency_+%"]=328,
-	["base_lightning_damage_can_electrocute"]=330,
-	["base_limit_+"]=331,
-	["base_mana_cost_%"]=332,
-	["base_mana_cost_+"]=207,
-	["base_mana_cost_-%"]=41,
-	["base_mana_cost_efficiency_+%"]=333,
-	["base_mana_cost_efficiency_+%_during_mana_flask"]=222,
-	["base_mana_leech_from_physical_attack_damage_permyriad"]=334,
-	["base_mana_reservation_+%"]=335,
-	["base_maximum_seals_for_skill"]=336,
-	["base_mine_detonation_time_ms"]=337,
-	["base_mine_duration"]=68,
-	["base_number_of_additional_fissures"]=338,
-	["base_number_of_remote_mines_allowed"]=74,
-	["base_number_of_runic_aftershocks_allowed"]=339,
-	["base_number_of_support_ghosts_allowed"]=340,
-	["base_number_of_totems_allowed"]=71,
-	["base_number_of_traps_allowed"]=73,
-	["base_overkill_icy_vortex_duration_ms"]=341,
-	["base_physical_damage_to_deal_per_minute"]=147,
-	["base_poison_chance_is_bleed_chance_instead"]=342,
-	["base_poison_duration_+%"]=343,
-	["base_projectile_speed_+%"]=344,
-	["base_reduce_enemy_cold_resistance_%"]=83,
-	["base_reduce_enemy_fire_resistance_%"]=82,
-	["base_reduce_enemy_lightning_resistance_%"]=85,
-	["base_remnant_duration_ms"]=345,
-	["base_reservation_+%"]=347,
-	["base_reservation_efficiency_+%"]=346,
-	["base_skill_area_of_effect_+%"]=45,
-	["base_skill_cost_life_instead_of_mana"]=51,
-	["base_skill_cost_life_instead_of_mana_%"]=348,
-	["base_skill_no_reservation"]=349,
-	["base_skill_reserve_life_instead_of_mana"]=52,
-	["base_skill_seal_gain_interval_ms"]=350,
-	["base_skill_ward_cost_as_%_of_life_and_mana_cost"]=351,
-	["base_spell_cooldown_speed_+%"]=352,
-	["base_spirit_reservation_efficiency_+%"]=353,
-	["base_stun_duration_+%"]=354,
-	["base_stun_threshold_reduction_+%"]=355,
-	["base_totem_duration"]=65,
-	["base_trap_duration"]=67,
-	["base_use_life_in_place_of_mana"]=53,
-	["base_warcry_echo_X_times"]=1302,
-	["base_ward_cost_%"]=356,
-	["base_ward_cost_+"]=357,
-	["base_ward_cost_+_%_of_maximum_ward"]=208,
-	["bleed_chance_%_vs_full_life_enemy"]=358,
-	["bleed_chance_+%_vs_full_life_enemy"]=359,
-	["bleed_on_hit_base_duration"]=156,
-	["bleed_on_hit_with_attacks_%"]=360,
-	["bleeding_monsters_attack_speed_+%"]=361,
-	["bleeding_monsters_movement_velocity_+%"]=362,
-	["blind_duration_+%"]=78,
-	["blind_effect_+%"]=363,
-	["blood_magic_skill_life_cost_+%_final"]=364,
-	["blood_price_gain_%_maximum_life_as_added_physical_damage_with_weapons_while_on_low_life"]=365,
-	["branching_fissure_area_of_effect_+%_final"]=206,
-	["branching_fissure_damage_+%_final"]=205,
-	["break_armour_equal_to_%_of_dexterity_vs_parried_enemies"]=366,
-	["burn_damage_+%"]=367,
-	["can_only_damage_low_life_enemies"]=368,
-	["cannot_break_armour"]=369,
-	["cannot_cast_curses"]=134,
-	["cannot_cause_bleeding"]=360,
-	["cannot_cause_stun_but_allow_stun_buildup"]=370,
-	["cannot_consume_impale"]=371,
-	["cannot_consume_infusions"]=372,
-	["cannot_consume_power_frenzy_endurance_charges"]=373,
-	["cannot_daze"]=374,
-	["cannot_inflict_blind"]=375,
-	["cannot_inflict_elemental_ailments"]=168,
-	["cannot_inflict_maim"]=376,
-	["cannot_kill_enemies_with_hits"]=377,
-	["cannot_miss_against_full_life_enemies"]=378,
-	["cannot_pin"]=379,
-	["cascadeable_offering_support_offering_casted_spell_damage_+%_final"]=380,
-	["cascadeable_spells_occur_from_offering"]=380,
-	["cast_linked_spells_on_attack_crit_%"]=135,
-	["cast_linked_spells_on_melee_kill_%"]=136,
-	["cast_on_damage_taken_%"]=143,
-	["cast_on_damage_taken_damage_+%_final"]=129,
-	["cast_on_damage_taken_threshold"]=143,
-	["cast_on_death_%"]=140,
-	["cast_on_death_damage_+%_final_while_dead"]=128,
-	["cast_on_stunned_%"]=141,
-	["cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"]=381,
-	["cast_speed_+%_per_num_unique_spells_cast_recently"]=382,
-	["cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value"]=383,
-	["cast_when_damage_taken_trigger_threshold_+%"]=384,
-	["cast_while_channelling_time_ms"]=144,
-	["chaining_range_+%"]=385,
-	["chance_%_to_create_additional_remnant"]=390,
-	["chance_%_to_double_effect_of_removing_charges"]=391,
-	["chance_%_to_gain_abyssal_modifier_on_minion_death"]=392,
-	["chance_%_to_gain_power_charges_per_combo_spent"]=386,
-	["chance_for_coin_shower_on_kill_%"]=387,
-	["chance_for_exerted_attacks_to_not_reduce_count_%"]=388,
-	["chance_for_extra_damage_roll_%"]=389,
-	["chance_to_aftershock_+%_per_250_ms_attack_time"]=394,
-	["chance_to_bleed_on_hit_%_vs_maimed"]=395,
-	["chance_to_chain_from_shocked_enemy_%"]=396,
-	["chance_to_crush_on_hit_%"]=224,
-	["chance_to_double_stun_duration_%"]=397,
-	["chance_to_fork_extra_projectile_%"]=398,
-	["chance_to_fork_from_frozen_enemy_%"]=399,
-	["chance_to_fortify_on_melee_hit_+%"]=400,
-	["chance_to_gain_1_more_charge_%"]=401,
-	["chance_to_gain_1_more_random_charge_%"]=402,
-	["chance_to_gain_endurance_charge_on_armour_break_%"]=403,
-	["chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%"]=404,
-	["chance_to_gain_endurance_charge_on_perfect_timing_hit_%"]=405,
-	["chance_to_gain_frenzy_charge_on_killing_frozen_enemy_%"]=406,
-	["chance_to_ignore_hexproof_%"]=407,
-	["chance_to_inflict_additional_impale_%"]=408,
-	["chance_to_intimidate_on_hit_%"]=409,
-	["chance_to_load_a_bolt_on_killing_an_enemy_%"]=410,
-	["chance_to_not_consume_glory_%"]=412,
-	["chance_to_pierce_ignited_enemy_%"]=413,
-	["chance_to_place_an_additional_mine_%"]=414,
-	["chance_to_summon_support_ghost_on_hitting_rare_or_unique_%"]=415,
-	["chance_to_summon_support_ghost_on_killing_blow_%"]=180,
-	["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"]=416,
-	["chance_to_unnerve_on_hit_%"]=418,
-	["channelled_skill_damage_+%"]=419,
-	["chaos_damage_%_dealt_as_armour_break"]=420,
-	["chaos_damage_+%"]=422,
-	["chaos_damage_can_freeze"]=421,
-	["chaos_damage_can_shock"]=219,
-	["charge_skip_consume_chance_%"]=423,
-	["chill_duration_+%"]=182,
-	["chill_effect_+%"]=181,
-	["chilled_ground_applies_%_freeze_multiplier_taken"]=424,
-	["chilling_ice_create_chilled_ground_on_freeze_base_duration_ms"]=425,
-	["cold_ailment_effect_+%"]=426,
-	["cold_damage_+%"]=428,
-	["cold_damage_can_impale"]=427,
-	["combat_rush_effect_+%"]=429,
-	["combo_falloff_speed_+%"]=430,
-	["companion_deflection_rating_+_per_10_summoner_deflection_rating"]=433,
-	["companion_evasion_rating_+_per_10_summoner_evasion_rating"]=432,
-	["companion_takes_%_damage_before_you_from_support"]=434,
-	["companions_are_gigantic"]=431,
-	["conditional_skill_additional_usages_after_meeting_requirement"]=435,
-	["conditional_skill_additional_usages_duration_ms"]=435,
-	["consume_%_of_maximum_life_flask_charges_on_skill_use"]=906,
-	["consume_%_of_maximum_mana_flask_charges_on_skill_use"]=554,
-	["consume_armour_break_to_trigger_battershout_explosion"]=436,
-	["consume_bleed_to_create_X_haemocrystals"]=437,
-	["consume_endurance_charges_on_use_to_recover_%_maximum_life_per_charge"]=438,
-	["consume_enemy_daze_to_always_hit"]=439,
-	["consume_enemy_freeze_to_guarantee_crit"]=440,
-	["consume_enemy_freeze_to_trigger_morrigan_ward"]=441,
-	["consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"]=442,
-	["consume_ignite_on_hit"]=443,
-	["consume_maim_on_hit_to_break_%_armour"]=444,
-	["consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"]=445,
-	["consume_shock_of_X_enemies_to_trigger_shocking_rift"]=1298,
-	["cooldown_recovery_rate_+%_when_a_unique_enemy_in_your_presence"]=446,
-	["create_X_briar_thorns_on_slam"]=447,
-	["create_life_remnant_on_melee_kill_bleeding_enemy_%"]=448,
-	["create_mini_bell_on_expending_combo_per_X_combo_expended"]=449,
-	["create_verisium_remmant_on_kill_enemy_%"]=450,
-	["critical_hit_damaging_ailment_effect_+%"]=451,
-	["critical_strike_chance_+%"]=79,
-	["critical_strike_chance_+%_per_5_rage"]=452,
-	["critical_strike_chance_+%_per_righteous_charge"]=1136,
-	["critical_strike_chance_+%_vs_blinded_enemies"]=453,
-	["critical_strike_chance_+%_vs_immobilised_enemies"]=454,
-	["critical_strike_multiplier_+_while_affected_by_elusive"]=170,
-	["crossbow_attack_%_chance_to_not_consume_ammo"]=455,
-	["crossbow_load_x_bolts_on_dodge"]=456,
-	["crossbow_reload_on_heavy_stun"]=457,
-	["cruelty_duration_+%"]=172,
-	["cruelty_effect_+%"]=458,
-	["crush_for_2_seconds_on_hit_%_chance"]=459,
-	["crushed_target_%_physical_damage_taken_as_armour_break"]=226,
-	["crushing_blow_vs_ignited_and_fully_armour_broken"]=460,
-	["cull_frozen_enemies_on_hit"]=461,
-	["curse_apply_as_aura"]=19,
-	["curse_apply_as_curse_zone"]=462,
-	["curse_area_of_effect_+%"]=463,
-	["curse_effect_+%"]=150,
-	["curse_ignores_curse_limit"]=464,
-	["curse_pacify_for_final_%_of_duration"]=177,
-	["curse_supported_by_blasphemy"]=19,
-	["curse_triggers_decaying_hex"]=465,
-	["curse_zones_are_hazards"]=466,
-	["curses_reflected_to_self"]=467,
-	["damage_+%"]=470,
-	["damage_+%_final_per_totem_in_radius_from_support_greatwood"]=468,
-	["damage_+%_for_non_minions"]=471,
-	["damage_+%_if_lost_endurance_charge_in_past_8_seconds"]=472,
-	["damage_+%_on_full_energy_shield"]=480,
-	["damage_+%_per_200_mana_spent_recently"]=473,
-	["damage_+%_per_endurance_charge"]=474,
-	["damage_+%_per_frenzy_charge"]=475,
-	["damage_+%_per_power_charge"]=476,
-	["damage_+%_vs_enemies_on_full_life"]=477,
-	["damage_+%_vs_enemies_per_freeze_shock_ignite"]=478,
-	["damage_+%_vs_frozen_enemies"]=479,
-	["damage_+%_when_on_full_life"]=481,
-	["damage_+%_when_on_low_life"]=482,
-	["damage_+%_while_an_ailment_on_you"]=483,
-	["damage_+%_while_life_leeching"]=484,
-	["damage_+%_while_mana_leeching"]=485,
-	["damage_over_time_+%"]=469,
-	["damage_penetrates_%_elemental_resistances_while_all_resonance_is_25"]=201,
-	["damage_taken_%_recouped_as_life_while_performing_attack_per_250_ms_attack_time"]=486,
-	["damage_taken_%_recouped_as_mana_while_performing_spell_per_250_ms_cast_time"]=487,
-	["damage_vs_cursed_enemies_per_enemy_curse_+%"]=488,
-	["damage_vs_enemies_on_low_life_+%"]=489,
-	["damaging_ailments_deal_damage_+%_faster"]=490,
-	["dangerous_resolve_attack_damage_+1%_final_per_X_armour"]=491,
-	["dangerous_resolve_explosion_cooldown_ms"]=492,
-	["dangerous_resolve_stack_duration_ms"]=493,
-	["daze_on_hit_vs_enemies_at_full_life"]=494,
-	["daze_self_on_critical_hit_for_X_ms"]=495,
-	["deal_chaos_damage_per_second_for_10_seconds_on_hit"]=496,
-	["deal_no_elemental_damage"]=497,
-	["deal_thorns_damage_on_hit_for_X_hits_after_thorns_trigger"]=498,
-	["deal_thorns_damage_twice_on_hit_for_X_hits_after_thorns_trigger"]=499,
-	["deathmark_minion_damage_+%_final"]=500,
-	["difficulty_of_meeting_conditional_requirement_+%"]=501,
-	["display_base_intensity_loss"]=502,
-	["distance_scaled_accuracy_rating_penalty_+%"]=503,
-	["doedre_cursed_ground_toad_spawn_interval_ms"]=504,
-	["dot_multiplier_+"]=505,
-	["double_ancestral_boost_effect"]=506,
-	["echoed_spell_area_of_effect_+%"]=507,
-	["elemental_damage_+%"]=509,
-	["elemental_damage_+%_final_per_5_lowest_resonance"]=200,
-	["elemental_damage_+%_final_per_righteous_charge"]=1137,
-	["elemental_damage_cannot_be_reflected"]=508,
-	["elusive_effect_+%"]=510,
-	["enemies_you_shock_movement_speed_+%"]=511,
-	["enemies_you_shock_take_%_increased_physical_damage"]=512,
-	["enemy_phys_reduction_%_penalty_vs_hit"]=514,
-	["energy_generated_+%"]=515,
-	["evasion_+%_while_performing_action_per_250_ms_attack_time"]=516,
-	["explode_on_low_life_%_maximum_life_to_deal"]=517,
-	["exposure_effect_+%"]=518,
-	["extra_target_targeting_distance_+%"]=44,
-	["faster_bleed_%"]=519,
-	["faster_burn_%"]=520,
-	["faster_poison_%"]=521,
-	["faster_poison_%_per_current_rage"]=522,
-	["feeding_frenzy_minion_damage_+%_final"]=523,
-	["feeding_frenzy_minion_damage_taken_+%_final"]=524,
-	["final_strike_attack_damage_%_dealt_as_armour_break"]=525,
-	["final_strike_is_ancestrally_boosted"]=526,
-	["fire_damage_+%"]=527,
-	["fire_dot_multiplier_+"]=528,
-	["firestorm_drop_burning_ground_duration_ms"]=529,
-	["flame_pillar_support_maximum_pillars_per_skill_use"]=530,
-	["font_of_blood_radius"]=260,
-	["font_of_mana_radius"]=261,
-	["fortify_duration_+%"]=531,
-	["freeze_applies_%_physical_damage_taken_as_armour_break"]=532,
-	["freeze_applies_cold_resistance_+"]=533,
-	["freeze_duration_+%"]=535,
-	["freeze_duration_ms_+"]=534,
-	["freeze_mine_cold_resistance_+_while_frozen"]=169,
-	["from_quality_brand_activation_rate_+%_final_if_75%_attached_duration_expired"]=537,
-	["frost_bomb_damage_+%_final_per_100ms_duration"]=538,
-	["fully_break_enemies_armour_on_heavy_stun"]=539,
-	["fully_broken_armour_and_sundered_armour_duration_ms_+"]=540,
-	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"]=1325,
-	["fully_broken_armour_duration_ms_removed_on_hit"]=541,
-	["gain_%_damage_as_lighting_per_mana_flask_charge_consumed"]=554,
-	["gain_%_of_base_wand_damage_as_added_spell_damage"]=542,
-	["gain_%_of_damage_as_physical_per_20_life_cost_up_to_40_%"]=555,
-	["gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds"]=556,
-	["gain_1_rage_on_use_%_chance"]=543,
-	["gain_X_guard_on_heavy_stun_per_10_strength"]=544,
-	["gain_X_guard_on_stun_per_10_strength"]=544,
-	["gain_X_perfection_on_successful_perfect_timing"]=545,
-	["gain_X_tasalios_perfection_on_perfect_timing"]=546,
-	["gain_X_volatility_on_empowered_skill_use"]=547,
-	["gain_X_wildshard_stacks_on_cast"]=548,
-	["gain_archon_fire_when_you_ignite_enemy_chance_%"]=393,
-	["gain_dangerous_resolve_stack_per_X_ms_channeling"]=549,
-	["gain_elusive_on_crit_%_chance"]=164,
-	["gain_endurance_charge_on_melee_stun"]=550,
-	["gain_endurance_charge_on_melee_stun_%"]=550,
-	["gain_energy_shield_cost_equal_to_intelligence"]=551,
-	["gain_frenzy_charge_on_kill_vs_enemies_with_5+_poisons_%"]=552,
-	["gain_frenzy_charge_on_killing_blow_vs_enemies_with_5+_poisons_%"]=553,
-	["gain_power_charge_on_kill_with_hit_%"]=557,
-	["gain_resonance_of_majority_damage_on_hit_for_2_seconds"]=199,
-	["gain_righteous_charge_on_mana_spent_%"]=558,
-	["gain_unholy_might_for_X_ms_on_command"]=559,
-	["gain_vaal_soul_on_hit_cooldown_ms"]=560,
-	["gain_x%_of_maximum_rage_on_melee_hit"]=561,
-	["gain_x_endurance_charges_on_heavy_stunning_unique_enemy"]=562,
-	["gain_x_rage_on_melee_hit"]=563,
-	["gem_display_quality_has_no_effect"]=564,
-	["global_cannot_crit"]=209,
-	["global_chance_to_blind_on_hit_%"]=77,
-	["global_hit_causes_monster_flee_%"]=565,
-	["global_knockback"]=566,
-	["global_maximum_added_chaos_damage"]=567,
-	["global_maximum_added_cold_damage"]=568,
-	["global_maximum_added_fire_damage"]=569,
-	["global_maximum_added_fire_damage_vs_burning_enemies"]=1063,
-	["global_maximum_added_lightning_damage"]=570,
-	["global_maximum_added_physical_damage"]=571,
-	["global_minimum_added_chaos_damage"]=567,
-	["global_minimum_added_cold_damage"]=568,
-	["global_minimum_added_fire_damage"]=569,
-	["global_minimum_added_fire_damage_vs_burning_enemies"]=1063,
-	["global_minimum_added_lightning_damage"]=570,
-	["global_minimum_added_physical_damage"]=571,
-	["global_poison_on_hit"]=165,
-	["greater_projectile_intensity_projectile_damage_+%_final_per_intensity"]=572,
-	["grenade_only_detonate_from_detonators"]=573,
-	["grenade_skill_%_chance_to_explode_twice"]=574,
-	["grenade_skill_cooldown_speed_+%"]=575,
-	["grenade_skill_does_not_bounce_off_ground"]=576,
-	["ground_effects_apply_cooldown_speed_+%_final"]=577,
-	["ground_effects_cannot_trigger"]=578,
-	["grounding_shocks_chance_%_to_create_orb_on_shocking_enemy"]=579,
-	["guard_on_stun_guard_duration_ms"]=544,
-	["haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed"]=580,
-	["hazard_rearm_%_chance"]=581,
-	["hazards_trigger_at_end_of_duration_instead"]=582,
-	["herald_effect_on_self_+%"]=583,
-	["hex_transfer_on_death_range_+%"]=584,
-	["hit_damage_+%"]=585,
-	["hits_grant_cruelty"]=203,
-	["hits_ignore_enemy_fire_resistance"]=586,
-	["hits_ignore_enemy_monster_physical_damage_reduction_%_chance"]=587,
-	["ice_crystal_explosion_cold_damage_can_impale"]=588,
-	["ice_crystal_explosion_impale_chance_%"]=589,
-	["ignite_duration_+%"]=590,
-	["ignite_effect_+%_final_against_frozen_enemies"]=591,
-	["ignites_apply_fire_resistance_+"]=592,
-	["impale_magnitude_+%"]=593,
-	["impale_on_hit_%_chance"]=594,
-	["impale_support_physical_damage_+%_final"]=595,
-	["inc_aoe_plus_more_area_damage_+%_final"]=596,
-	["infernal_legion_minion_burning_effect_radius"]=1078,
+	["accuracy_rating"]=247,
+	["accuracy_rating_+%"]=248,
+	["active_skill_additional_projectiles_description_mode"]=755,
+	["active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value"]=249,
+	["active_skill_base_physical_damage_%_to_gain_as_fire"]=250,
+	["active_skill_can_overload"]=251,
+	["active_skill_cannot_manually_reload"]=252,
+	["active_skill_electrocute_duration_+%_final"]=253,
+	["active_skill_generates_%_of_life_spent_as_glory"]=254,
+	["active_skill_generates_mp_%_glory_per_attack_hit"]=16,
+	["active_skill_minion_attack_speed_+%_final"]=255,
+	["active_skill_never_freeze_shock_ignite"]=256,
+	["active_skill_requires_X_glory"]=15,
+	["add_power_charge_on_critical_strike_%"]=257,
+	["add_power_charge_on_kill_%_chance"]=258,
+	["added_cold_damage_%_ward_cost"]=259,
+	["added_cooldown_count_if_not_instant"]=260,
+	["added_damage_+%_final"]=261,
+	["added_physical_damage_%_ward_cost"]=262,
+	["additional_ballista_totems_allowed"]=76,
+	["additional_base_combo_stacks_decay_delay_ms"]=263,
+	["additional_base_critical_strike_chance"]=264,
+	["additional_chance_to_freeze_chilled_enemies_%"]=265,
+	["additional_combo_gain_chance_%"]=266,
+	["additional_critical_strike_chance_permyriad_while_affected_by_elusive"]=268,
+	["additional_critical_strike_chance_permyriad_while_dead"]=267,
+	["additional_projectiles_per_intensity"]=269,
+	["aftershock_area_of_effect_+%_final"]=271,
+	["aftershock_area_of_effect_+%_final_from_support_dual_cascade_aftershocks"]=270,
+	["aftershock_damage_+%_final_from_support_dual_cascade_aftershocks"]=272,
+	["aftershocks_create_jagged_ground"]=273,
+	["aggravate_bleeding_on_pin_chance_%"]=274,
+	["ailment_effect_+%_while_afflicted_by_relevant_ailment"]=276,
+	["ailment_threshold_+%_while_channelling"]=277,
+	["all_damage_gained_as_cold_instead"]=278,
+	["all_exposure_on_hit_for_duration_ms"]=279,
+	["allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"]=280,
+	["allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life"]=281,
+	["allies_in_font_of_mana_radius_leech_%_of_my_physical_damage_as_mana"]=282,
+	["always_freeze"]=328,
+	["always_pierce"]=218,
+	["always_shock_wet_enemies"]=283,
+	["ancestor_totem_buff_effect_+%"]=284,
+	["ancestor_totem_grants_owner_area_of_effect_+%_with_melee_skills"]=285,
+	["ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried"]=286,
+	["ancestral_advantage_cooldown_ms"]=286,
+	["ancestral_aid_required_count_of_recent_blocks"]=287,
+	["ancestral_call_spirit_strike_interval_ms"]=196,
+	["ancestral_slam_interval_duration"]=197,
+	["ancestral_slam_stun_threshold_reduction_+%"]=288,
+	["apply_%_cold_exposure_for_4_seconds_on_chill"]=289,
+	["apply_%_cold_exposure_for_4_seconds_on_freeze"]=290,
+	["apply_X_incision_on_hit"]=291,
+	["apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"]=292,
+	["apply_attack_projectile_weakness_%_on_knockback"]=293,
+	["apply_attack_projectile_weakness_%_per_1m_knockback"]=294,
+	["apply_coated_in_blood_on_killing_a_bleeding_enemy"]=295,
+	["apply_coated_in_sand_on_killing_a_blinded_enemy"]=296,
+	["apply_linked_curses_on_hit_%"]=139,
+	["apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry"]=297,
+	["apply_x_wind_blade_stacks_on_hit"]=246,
+	["area_damage_+%"]=298,
+	["area_of_effect_+%_per_combo_stack"]=299,
+	["area_of_effect_+%_per_totem_in_radius_from_support_greatwood"]=300,
+	["area_of_effect_+%_while_dead"]=57,
+	["armour_+%_while_performing_action_per_250_ms_attack_time"]=304,
+	["armour_break_for_%_of_poison_damage_over_poison_duration"]=301,
+	["armour_break_physical_damage_%_dealt_as_armour_break"]=302,
+	["armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies"]=303,
+	["attack_and_cast_speed_+%"]=306,
+	["attack_and_cast_speed_+%_during_onslaught"]=307,
+	["attack_and_cast_speed_+%_while_all_resonance_is_at_least_25"]=210,
+	["attack_critical_strike_chance_+%"]=308,
+	["attack_damage_+%"]=311,
+	["attack_damage_+%_per_1000_accuracy_rating"]=312,
+	["attack_damage_+1%_per_X_armour"]=309,
+	["attack_damage_is_lucky_if_surrounded"]=310,
+	["attack_maximum_added_physical_damage_as_%_of_strength"]=305,
+	["attack_maximum_added_physical_damage_per_10_rage"]=313,
+	["attack_maximum_added_physical_damage_with_at_least_10_rage"]=314,
+	["attack_maximum_added_physical_damage_with_weapons"]=315,
+	["attack_minimum_added_physical_damage_as_%_of_strength"]=305,
+	["attack_minimum_added_physical_damage_per_10_rage"]=313,
+	["attack_minimum_added_physical_damage_with_at_least_10_rage"]=314,
+	["attack_minimum_added_physical_damage_with_weapons"]=315,
+	["attack_speed_+%"]=316,
+	["attack_speed_+%_when_on_low_life"]=317,
+	["attack_speed_+%_with_atleast_20_rage"]=318,
+	["attacks_inflict_bleeding_on_hit"]=385,
+	["attacks_roll_crits_twice"]=319,
+	["aura_can_affect_self"]=160,
+	["aura_effect_+%"]=59,
+	["avoid_interruption_while_using_this_skill_%"]=320,
+	["barrage_support_projectile_spread_+%"]=321,
+	["base_all_ailment_duration_+%"]=322,
+	["base_aura_area_of_effect_+%"]=58,
+	["base_bleed_chance_is_poison_chance_instead"]=323,
+	["base_bleed_duration_+%"]=324,
+	["base_cannot_apply_parried"]=325,
+	["base_cast_speed_+%"]=326,
+	["base_chance_to_destroy_corpse_on_kill_%_vs_ignited"]=327,
+	["base_chance_to_freeze_%"]=328,
+	["base_chance_to_inflict_bleeding_%"]=329,
+	["base_chance_to_not_consume_corpse_%"]=440,
+	["base_chance_to_pierce_%"]=330,
+	["base_chance_to_poison_on_hit_%"]=169,
+	["base_chance_to_shock_%"]=331,
+	["base_chaos_damage_can_ignite"]=332,
+	["base_consume_enemy_freeze_on_hit"]=333,
+	["base_consume_enemy_shock_on_hit"]=334,
+	["base_cooldown_modifier_ms"]=335,
+	["base_cooldown_speed_+%"]=336,
+	["base_cooldown_speed_+%_final"]=337,
+	["base_cost_+%"]=49,
+	["base_critical_strike_multiplier_+"]=84,
+	["base_curse_delay_+%"]=338,
+	["base_curse_duration_+%"]=339,
+	["base_damage_+%_while_an_ailment_on_you"]=340,
+	["base_deal_no_chaos_damage"]=341,
+	["base_debuff_slow_magnitude_+%"]=342,
+	["base_es_cost_%"]=343,
+	["base_freezing_enemy_chills_enemies_in_radius"]=575,
+	["base_global_chance_to_knockback_%"]=344,
+	["base_grenade_limit"]=345,
+	["base_inflict_cold_exposure_on_hit_%_chance"]=346,
+	["base_inflict_fire_exposure_on_hit_%_chance"]=347,
+	["base_inflict_lightning_exposure_on_hit_%_chance"]=348,
+	["base_killed_monster_dropped_item_quantity_+%"]=349,
+	["base_killed_monster_dropped_item_rarity_+%"]=350,
+	["base_life_cost_%"]=351,
+	["base_life_cost_+%"]=50,
+	["base_life_gain_per_target"]=123,
+	["base_life_leech_from_physical_attack_damage_permyriad"]=352,
+	["base_life_reservation_+%"]=354,
+	["base_life_reservation_efficiency_+%"]=353,
+	["base_lightning_damage_can_electrocute"]=355,
+	["base_limit_+"]=356,
+	["base_mana_cost_%"]=357,
+	["base_mana_cost_+"]=215,
+	["base_mana_cost_-%"]=51,
+	["base_mana_cost_efficiency_+%"]=358,
+	["base_mana_cost_efficiency_+%_during_mana_flask"]=231,
+	["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"]=359,
+	["base_mana_leech_from_physical_attack_damage_permyriad"]=360,
+	["base_mana_reservation_+%"]=361,
+	["base_maximum_seals_for_skill"]=24,
+	["base_number_of_additional_fissures"]=362,
+	["base_number_of_additional_traps_to_attempt_to_throw"]=363,
+	["base_number_of_runic_aftershocks_allowed"]=364,
+	["base_number_of_support_ghosts_allowed"]=365,
+	["base_number_of_totems_allowed"]=77,
+	["base_overkill_icy_vortex_duration_ms"]=366,
+	["base_penetrate_elemental_resistances_%"]=88,
+	["base_poison_chance_is_bleed_chance_instead"]=367,
+	["base_poison_duration_+%"]=368,
+	["base_projectile_speed_+%"]=369,
+	["base_reduce_enemy_cold_resistance_%"]=86,
+	["base_reduce_enemy_fire_resistance_%"]=85,
+	["base_reduce_enemy_lightning_resistance_%"]=89,
+	["base_remnant_duration_ms"]=370,
+	["base_reservation_+%"]=372,
+	["base_reservation_efficiency_+%"]=371,
+	["base_skill_area_of_effect_+%"]=55,
+	["base_skill_cost_life_instead_of_mana"]=61,
+	["base_skill_cost_life_instead_of_mana_%"]=373,
+	["base_skill_gain_es_cost_%_of_mana_cost"]=374,
+	["base_skill_no_reservation"]=375,
+	["base_skill_reserve_life_instead_of_mana"]=62,
+	["base_skill_seal_gain_interval_ms"]=20,
+	["base_skill_ward_cost_as_%_of_life_and_mana_cost"]=376,
+	["base_spell_cooldown_speed_+%"]=377,
+	["base_spirit_reservation_efficiency_+%"]=378,
+	["base_stun_duration_+%"]=379,
+	["base_stun_threshold_reduction_+%"]=380,
+	["base_totem_duration"]=71,
+	["base_trap_duration_+"]=75,
+	["base_trap_duration_override"]=73,
+	["base_use_life_in_place_of_mana"]=63,
+	["base_warcry_echo_X_times"]=1411,
+	["base_ward_cost_%"]=381,
+	["base_ward_cost_+"]=382,
+	["base_ward_cost_+_%_of_maximum_ward"]=216,
+	["bleed_chance_%_vs_full_life_enemy"]=383,
+	["bleed_chance_+%_vs_full_life_enemy"]=384,
+	["bleed_on_hit_base_duration"]=159,
+	["bleed_on_hit_with_attacks_%"]=385,
+	["bleeding_monsters_attack_speed_+%"]=386,
+	["bleeding_monsters_movement_velocity_+%"]=387,
+	["blind_duration_+%"]=81,
+	["blind_effect_+%"]=388,
+	["blind_on_hit_vs_enemies_on_full_life"]=389,
+	["blood_magic_skill_life_cost_+%_final"]=390,
+	["blood_price_gain_%_maximum_life_as_added_physical_damage_with_weapons_while_on_low_life"]=391,
+	["branching_fissure_area_of_effect_+%_final"]=214,
+	["branching_fissure_damage_+%_final"]=213,
+	["break_armour_equal_to_%_of_dexterity_vs_parried_enemies"]=392,
+	["buried_blade_damage_font_radius"]=925,
+	["burn_damage_+%"]=393,
+	["can_only_damage_low_life_enemies"]=394,
+	["cannot_break_armour"]=395,
+	["cannot_cast_curses"]=140,
+	["cannot_cause_bleeding"]=385,
+	["cannot_cause_stun_but_allow_stun_buildup"]=396,
+	["cannot_consume_cold_infusions"]=397,
+	["cannot_consume_fire_infusions"]=398,
+	["cannot_consume_infusions"]=399,
+	["cannot_consume_lightning_infusions"]=400,
+	["cannot_consume_power_frenzy_endurance_charges"]=401,
+	["cannot_daze"]=402,
+	["cannot_electrocute"]=224,
+	["cannot_extract_impale"]=403,
+	["cannot_impale"]=403,
+	["cannot_inflict_blind"]=404,
+	["cannot_inflict_elemental_ailments"]=171,
+	["cannot_inflict_maim"]=405,
+	["cannot_kill_enemies_with_hits"]=406,
+	["cannot_miss_against_full_life_enemies"]=407,
+	["cannot_pin"]=408,
+	["cascadeable_offering_support_offering_casted_spell_damage_+%_final"]=409,
+	["cascadeable_spells_occur_from_offering"]=409,
+	["cast_linked_spells_on_attack_crit_%"]=141,
+	["cast_linked_spells_on_melee_kill_%"]=142,
+	["cast_on_damage_taken_%"]=151,
+	["cast_on_damage_taken_damage_+%_final"]=135,
+	["cast_on_damage_taken_threshold"]=151,
+	["cast_on_death_%"]=148,
+	["cast_on_death_damage_+%_final_while_dead"]=134,
+	["cast_on_stunned_%"]=149,
+	["cast_speed_+%_per_num_unique_spells_cast_recently"]=410,
+	["cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value"]=411,
+	["cast_when_damage_taken_trigger_threshold_+%"]=412,
+	["cast_while_channelling_time_ms"]=152,
+	["chaining_range_+%"]=413,
+	["chance_%_to_create_additional_remnant"]=418,
+	["chance_%_to_double_effect_of_removing_charges"]=419,
+	["chance_%_to_gain_a_power_charge_per_combo_spent"]=414,
+	["chance_%_to_gain_abyssal_modifier_for_20_sec_on_cull"]=420,
+	["chance_%_to_gain_abyssal_modifier_on_minion_death"]=421,
+	["chance_for_coin_shower_on_kill_%"]=415,
+	["chance_for_exerted_attacks_to_not_reduce_count_%"]=416,
+	["chance_for_extra_damage_roll_%"]=417,
+	["chance_to_aftershock_+%_per_250_ms_attack_time"]=423,
+	["chance_to_apply_wind_blade_on_hit_%"]=424,
+	["chance_to_bleed_on_hit_%_vs_maimed"]=425,
+	["chance_to_chain_from_shocked_enemy_%"]=426,
+	["chance_to_crush_on_hit_%"]=233,
+	["chance_to_double_stun_duration_%"]=427,
+	["chance_to_fork_extra_projectile_%"]=428,
+	["chance_to_fork_from_frozen_enemy_%"]=429,
+	["chance_to_fortify_on_melee_hit_+%"]=430,
+	["chance_to_gain_1_more_charge_%"]=431,
+	["chance_to_gain_1_more_random_charge_%"]=432,
+	["chance_to_gain_endurance_charge_on_armour_break_%"]=433,
+	["chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%"]=434,
+	["chance_to_gain_endurance_charge_on_perfect_timing_hit_%"]=435,
+	["chance_to_gain_frenzy_charge_on_killing_frozen_enemy_%"]=436,
+	["chance_to_ignore_hexproof_%"]=437,
+	["chance_to_intimidate_on_hit_%"]=438,
+	["chance_to_load_a_bolt_on_killing_an_enemy_%"]=439,
+	["chance_to_not_consume_glory_%"]=441,
+	["chance_to_pierce_ignited_enemy_%"]=442,
+	["chance_to_summon_support_ghost_on_hitting_rare_or_unique_%"]=443,
+	["chance_to_summon_support_ghost_on_killing_blow_%"]=182,
+	["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"]=444,
+	["chance_to_unnerve_on_hit_%"]=445,
+	["channelled_skill_damage_+%"]=446,
+	["chaos_damage_%_dealt_as_armour_break"]=447,
+	["chaos_damage_+%"]=449,
+	["chaos_damage_can_freeze"]=448,
+	["chaos_damage_can_shock"]=228,
+	["charge_skip_consume_chance_%"]=450,
+	["chill_duration_+%"]=184,
+	["chill_effect_+%"]=183,
+	["chilled_ground_applies_%_freeze_multiplier_taken"]=451,
+	["chilling_ice_create_chilled_ground_on_freeze_base_duration_ms"]=452,
+	["cold_ailment_effect_+%"]=453,
+	["cold_damage_+%"]=455,
+	["cold_damage_can_impale"]=454,
+	["combat_rush_effect_+%"]=456,
+	["combo_falloff_speed_+%"]=457,
+	["companion_deflection_rating_+_per_10_summoner_deflection_rating"]=460,
+	["companion_evasion_rating_+_per_10_summoner_evasion_rating"]=459,
+	["companions_are_gigantic"]=458,
+	["conditional_skill_additional_usages_after_meeting_requirement"]=461,
+	["conditional_skill_additional_usages_duration_ms"]=461,
+	["consume_%_of_maximum_life_flask_charges_on_skill_use"]=968,
+	["consume_%_of_maximum_mana_flask_charges_on_skill_use"]=600,
+	["consume_all_freeze_on_ignite"]=462,
+	["consume_armour_break_to_trigger_battershout_explosion"]=463,
+	["consume_endurance_charges_on_use_to_recover_%_maximum_life_per_charge"]=464,
+	["consume_enemy_daze_to_always_hit"]=465,
+	["consume_enemy_freeze_to_guarantee_crit"]=466,
+	["consume_enemy_freeze_to_trigger_morrigan_ward"]=467,
+	["consume_enemy_fully_broken_armour_to_trigger_armour_implosion"]=468,
+	["consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"]=469,
+	["consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"]=470,
+	["consume_ignite_on_hit"]=471,
+	["consume_maim_on_hit_to_break_%_armour"]=472,
+	["consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"]=473,
+	["consume_shock_or_electrocute_of_X_enemies_to_trigger_shocking_rift"]=474,
+	["cooldown_recovery_rate_+%_when_a_unique_enemy_in_your_presence"]=475,
+	["create_X_briar_thorns_on_slam"]=476,
+	["create_life_remnant_on_melee_kill_bleeding_enemy_%"]=477,
+	["create_mini_bell_on_expending_combo_per_X_combo_expended"]=478,
+	["create_verisium_remmant_on_kill_enemy_%"]=479,
+	["critical_hit_damaging_ailment_effect_+%"]=480,
+	["critical_strike_chance_+%"]=82,
+	["critical_strike_chance_+%_per_5_rage"]=481,
+	["critical_strike_chance_+%_per_righteous_charge"]=1234,
+	["critical_strike_chance_+%_vs_blinded_enemies"]=482,
+	["critical_strike_chance_+%_vs_immobilised_enemies"]=483,
+	["critical_strike_multiplier_+_while_affected_by_elusive"]=172,
+	["crossbow_attack_%_chance_to_not_consume_ammo"]=484,
+	["crossbow_load_x_bolts_on_dodge"]=485,
+	["crossbow_reload_on_heavy_stun"]=486,
+	["cruelty_duration_+%"]=174,
+	["cruelty_effect_+%"]=487,
+	["crush_for_2_seconds_on_hit_%_chance"]=488,
+	["crushed_target_%_physical_damage_taken_as_armour_break"]=237,
+	["crushing_blow_vs_ignited_and_fully_armour_broken"]=489,
+	["cull_frozen_enemies_on_hit"]=490,
+	["culling_strike_vs_rare_or_unique_enemy"]=491,
+	["curse_apply_as_curse_zone"]=492,
+	["curse_area_of_effect_+%"]=493,
+	["curse_effect_+%"]=153,
+	["curse_ignores_curse_limit"]=494,
+	["curse_pacify_for_final_%_of_duration"]=179,
+	["curse_triggers_decaying_hex"]=495,
+	["curse_triggers_wasting_hex"]=496,
+	["curse_zones_are_hazards"]=497,
+	["curses_reflected_to_self"]=498,
+	["damage_+%"]=501,
+	["damage_+%_final_per_totem_in_radius_from_support_greatwood"]=499,
+	["damage_+%_for_non_minions"]=502,
+	["damage_+%_if_lost_endurance_charge_in_past_8_seconds"]=503,
+	["damage_+%_on_full_energy_shield"]=511,
+	["damage_+%_per_200_mana_spent_recently"]=504,
+	["damage_+%_per_endurance_charge"]=505,
+	["damage_+%_per_frenzy_charge"]=506,
+	["damage_+%_per_power_charge"]=507,
+	["damage_+%_vs_enemies_on_full_life"]=508,
+	["damage_+%_vs_enemies_per_freeze_shock_ignite"]=509,
+	["damage_+%_vs_frozen_enemies"]=510,
+	["damage_+%_when_on_full_life"]=512,
+	["damage_+%_when_on_low_life"]=513,
+	["damage_+%_while_an_ailment_on_you"]=514,
+	["damage_+%_while_life_leeching"]=515,
+	["damage_+%_while_mana_leeching"]=516,
+	["damage_over_time_+%"]=500,
+	["damage_penetrates_%_elemental_resistances_while_all_resonance_is_25"]=209,
+	["damage_taken_%_recouped_as_life_while_performing_attack_per_250_ms_attack_time"]=517,
+	["damage_taken_%_recouped_as_mana_while_performing_spell_per_250_ms_cast_time"]=518,
+	["damage_vs_cursed_enemies_per_enemy_curse_+%"]=519,
+	["damage_vs_enemies_on_low_life_+%"]=520,
+	["damaging_ailments_deal_damage_+%_faster"]=521,
+	["dangerous_resolve_attack_damage_+1%_final_per_X_armour"]=522,
+	["dangerous_resolve_explosion_cooldown_ms"]=523,
+	["dangerous_resolve_stack_duration_ms"]=524,
+	["daze_on_hit_vs_enemies_at_full_life"]=525,
+	["daze_self_on_critical_hit_for_X_ms"]=526,
+	["deal_chaos_damage_per_second_for_10_seconds_on_hit"]=527,
+	["deal_no_elemental_damage"]=528,
+	["deal_thorns_damage_on_hit_for_X_hits_after_thorns_trigger"]=529,
+	["deal_thorns_damage_twice_on_hit_for_X_hits_after_thorns_trigger"]=530,
+	["deathmark_minion_damage_+%_final"]=531,
+	["difficulty_of_meeting_conditional_requirement_+%"]=532,
+	["display_base_intensity_loss"]=533,
+	["distance_scaled_accuracy_rating_penalty_+%"]=534,
+	["doedre_cursed_ground_toad_spawn_interval_ms"]=535,
+	["dot_multiplier_+"]=536,
+	["double_ancestral_boost_effect"]=537,
+	["echoed_spell_area_of_effect_+%"]=538,
+	["elemental_damage_+%"]=540,
+	["elemental_damage_+%_final_per_5_lowest_resonance"]=208,
+	["elemental_damage_+%_final_per_righteous_charge"]=1235,
+	["elemental_damage_cannot_be_reflected"]=539,
+	["elusive_effect_+%"]=541,
+	["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]=542,
+	["enemies_within_x_units_avoid_your_projectiles"]=543,
+	["enemies_you_shock_movement_speed_+%"]=544,
+	["enemies_you_shock_take_%_increased_physical_damage"]=545,
+	["enemy_phys_reduction_%_penalty_vs_hit"]=547,
+	["energy_generated_+%"]=548,
+	["entering_readied_stance_guard_duration_X_ms"]=549,
+	["evasion_+%_while_performing_action_per_250_ms_attack_time"]=550,
+	["explode_on_low_life_%_maximum_life_to_deal"]=551,
+	["exposure_effect_+%"]=552,
+	["extra_target_targeting_distance_+%"]=54,
+	["extract_up_to_X_additional_impale_stacks_on_hit"]=553,
+	["faster_bleed_%"]=554,
+	["faster_burn_%"]=555,
+	["faster_poison_%"]=556,
+	["faster_poison_%_per_current_rage"]=557,
+	["feeding_frenzy_minion_damage_+%_final"]=558,
+	["feeding_frenzy_minion_damage_taken_+%_final"]=559,
+	["final_strike_apply_X_armour_break_on_hit"]=560,
+	["final_strike_attack_damage_%_dealt_as_armour_break"]=561,
+	["final_strike_is_ancestrally_boosted"]=198,
+	["fire_damage_+%"]=562,
+	["fire_dot_multiplier_+"]=563,
+	["firestorm_drop_burning_ground_duration_ms"]=564,
+	["flame_pillar_support_maximum_pillars_per_skill_use"]=565,
+	["flamepierce_maximum_added_fire_damage_if_pierced_ignited_enemy"]=566,
+	["flamepierce_minimum_added_fire_damage_if_pierced_ignited_enemy"]=566,
+	["flamepierce_pierce_one_ignited_enemy"]=567,
+	["font_of_anger_radius"]=280,
+	["font_of_blood_radius"]=281,
+	["font_of_mana_radius"]=282,
+	["fortify_duration_+%"]=568,
+	["freeze_applies_%_physical_damage_taken_as_armour_break"]=569,
+	["freeze_applies_cold_resistance_+"]=570,
+	["freeze_duration_+%"]=572,
+	["freeze_duration_ms_+"]=571,
+	["freezefork_fork_once_on_hitting_frozen_enemy"]=573,
+	["freezefork_maximum_added_cold_damage_if_forked_from_frozen_enemy"]=574,
+	["freezefork_minimum_added_cold_damage_if_forked_from_frozen_enemy"]=574,
+	["from_quality_brand_activation_rate_+%_final_if_75%_attached_duration_expired"]=576,
+	["frost_bomb_damage_+%_final_per_100ms_duration"]=577,
+	["fully_break_enemies_armour_on_heavy_stun"]=578,
+	["fully_broken_armour_and_sundered_armour_duration_ms_+"]=579,
+	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"]=1435,
+	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_damage"]=580,
+	["fully_broken_armour_duration_ms_removed_on_hit"]=581,
+	["gain_%_damage_as_lighting_per_mana_flask_charge_consumed"]=600,
+	["gain_%_of_base_wand_damage_as_added_spell_damage"]=582,
+	["gain_%_of_damage_as_physical_per_20_life_cost_up_to_40_%"]=601,
+	["gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds"]=602,
+	["gain_%_of_maximum_life_as_guard_on_entering_readied_stance"]=585,
+	["gain_1_rage_on_use_%_chance"]=583,
+	["gain_X_flask_and_charm_charges_after_4_seconds_after_on_kill"]=74,
+	["gain_X_flask_and_charm_charges_on_kill"]=65,
+	["gain_X_glory_when_an_enemy_is_killed"]=584,
+	["gain_X_guard_on_entering_readied_stance"]=585,
+	["gain_X_guard_on_heavy_stun"]=586,
+	["gain_X_guard_on_heavy_stun_per_10_strength"]=587,
+	["gain_X_guard_on_stun"]=586,
+	["gain_X_guard_on_stun_per_10_strength"]=587,
+	["gain_X_life_flask_charges_on_using_corpse"]=588,
+	["gain_X_mana_flask_charges_on_using_corpse"]=589,
+	["gain_X_perfection_on_successful_perfect_timing"]=590,
+	["gain_X_tasalios_perfection_on_perfect_timing"]=591,
+	["gain_X_volatility_on_empowered_skill_use"]=592,
+	["gain_X_wildshard_stacks_on_cast"]=593,
+	["gain_archon_fire_when_you_ignite_enemy_chance_%"]=422,
+	["gain_corrupted_blood_%_maximum_life_on_hit"]=594,
+	["gain_dangerous_resolve_stack_per_X_ms_channeling"]=595,
+	["gain_elusive_on_crit_%_chance"]=167,
+	["gain_endurance_charge_on_melee_stun"]=596,
+	["gain_endurance_charge_on_melee_stun_%"]=596,
+	["gain_energy_shield_cost_equal_to_intelligence"]=597,
+	["gain_frenzy_charge_on_kill_vs_enemies_with_5+_poisons_%"]=598,
+	["gain_frenzy_charge_on_killing_blow_vs_enemies_with_5+_poisons_%"]=599,
+	["gain_power_charge_on_kill_with_hit_%"]=603,
+	["gain_resonance_of_majority_damage_on_hit_for_2_seconds"]=207,
+	["gain_righteous_charge_on_mana_spent_%"]=604,
+	["gain_unholy_might_for_X_ms_on_command"]=605,
+	["gain_vaal_soul_on_hit_cooldown_ms"]=606,
+	["gain_x_endurance_charges_on_heavy_stunning_unique_enemy"]=607,
+	["gain_x_rage_on_hit_bleeding_enemy"]=608,
+	["gain_x_rage_on_melee_hit"]=609,
+	["gem_display_quality_has_no_effect"]=610,
+	["global_cannot_crit"]=217,
+	["global_chance_to_blind_on_hit_%"]=80,
+	["global_hit_causes_monster_flee_%"]=611,
+	["global_knockback"]=612,
+	["global_maximum_added_chaos_damage"]=613,
+	["global_maximum_added_cold_damage"]=614,
+	["global_maximum_added_fire_damage"]=615,
+	["global_maximum_added_fire_damage_vs_burning_enemies"]=1150,
+	["global_maximum_added_lightning_damage"]=616,
+	["global_maximum_added_physical_damage"]=617,
+	["global_minimum_added_chaos_damage"]=613,
+	["global_minimum_added_cold_damage"]=614,
+	["global_minimum_added_fire_damage"]=615,
+	["global_minimum_added_fire_damage_vs_burning_enemies"]=1150,
+	["global_minimum_added_lightning_damage"]=616,
+	["global_minimum_added_physical_damage"]=617,
+	["global_poison_on_hit"]=168,
+	["greater_projectile_intensity_projectile_damage_+%_final_per_intensity"]=618,
+	["grenade_hit_damage_+%_final_per_500_ms_stopped_cap"]=623,
+	["grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap"]=623,
+	["grenade_only_detonate_from_detonators"]=619,
+	["grenade_skill_%_chance_to_explode_twice"]=620,
+	["grenade_skill_cooldown_speed_+%"]=621,
+	["grenade_skill_does_not_bounce_off_ground"]=622,
+	["grenades_can_be_detonated_by_detonators"]=624,
+	["grenades_have_infinite_fuse"]=625,
+	["ground_effects_apply_cooldown_speed_+%_final"]=626,
+	["ground_effects_cannot_trigger"]=627,
+	["grounding_rod_create_rod_on_electrocuting_enemy"]=628,
+	["grounding_shocks_chance_%_to_create_orb_on_shocking_enemy"]=629,
+	["guard_on_stun_guard_duration_ms"]=630,
+	["haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed"]=41,
+	["hazard_can_be_detonated_by_detonator_skills"]=1426,
+	["hazard_rearm_surpassing_%_chance"]=631,
+	["hazards_trigger_at_end_of_duration_instead"]=632,
+	["herald_effect_on_self_+%"]=633,
+	["hex_transfer_on_death_range_+%"]=634,
+	["hit_damage_+%"]=635,
+	["hits_cannot_consume_corrupted_blood"]=636,
+	["hits_grant_cruelty"]=211,
+	["hits_ignore_enemy_fire_resistance"]=637,
+	["hits_ignore_enemy_monster_physical_damage_reduction_%_chance"]=638,
+	["ice_crystal_explosion_cold_damage_can_impale"]=639,
+	["ice_crystal_explosion_impales_X_times_on_hit"]=640,
+	["ignite_duration_+%"]=641,
+	["ignite_effect_+%_final_against_frozen_enemies"]=642,
+	["ignites_apply_fire_resistance_+"]=643,
+	["impale_magnitude_+%"]=644,
+	["impale_support_physical_damage_+%_final"]=645,
+	["inc_aoe_plus_more_area_damage_+%_final"]=646,
+	["infernal_legion_minion_burning_effect_radius"]=1165,
 	["infernal_legion_minions_have_burning_effect_radius_+"]=195,
-	["inflict_exposure_for_x_ms_on_cold_crit"]=597,
-	["inflict_exposure_for_x_ms_on_ignite"]=598,
-	["inflict_exposure_for_x_ms_on_shock"]=599,
-	["inspiration_charge_duration_+%"]=600,
-	["instability_on_critical_%_chance"]=601,
-	["instilling_all_damage_%_to_gain_as_instilling_type"]=602,
-	["intensity_loss_frequency_while_moving_+%"]=603,
-	["intimidate_on_heavy_stun_vs_ignited_and_fully_armour_broken"]=604,
-	["iron_grip_damage_modifier_effectiveness_%"]=605,
-	["iron_will_damage_modifier_effectiveness_%"]=606,
-	["is_remote_mine"]=59,
-	["keystone_point_blank"]=58,
-	["kill_enemy_on_hit_if_under_10%_life"]=57,
-	["knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"]=608,
-	["knockback_chance_%_at_close_range"]=609,
-	["knockback_distance_+%"]=610,
-	["life_leech_from_source_not_removed_at_full_life"]=611,
-	["lightning_ailment_effect_+%"]=612,
-	["lightning_damage_+%"]=613,
-	["lightning_damage_roll_always_min_or_max"]=614,
-	["local_gem_dex_requirement_+%"]=615,
-	["local_gem_int_requirement_+%"]=616,
-	["local_gem_str_requirement_+%"]=617,
-	["lose_%_of_life_es_and_mana_when_skill_is_used"]=618,
-	["lose_%_of_maximum_rage_on_dealing_critical_strike"]=619,
-	["lose_all_righteous_charges_on_mana_use_threshold"]=1138,
-	["lose_x%_of_life_per_5_rage_on_supported_skill_use"]=223,
-	["loyalty_%_of_redirected_damage_recouped_as_life_for_owner"]=620,
-	["maim_effect_+%"]=621,
-	["maim_on_hit_%"]=622,
-	["mana_gain_per_target"]=118,
-	["mana_leech_from_elemental_instead"]=623,
-	["manaweave_added_cold_damage_%_cost_if_payable"]=625,
-	["manaweave_added_lightning_damage_%_cost_if_payable"]=624,
-	["manaweave_cost_equals_%_unreserved_mana"]=624,
-	["mark_effect_+%"]=218,
-	["marked_enemies_leech_physical_attack_damage_taken_as_life_to_you_permyriad"]=627,
-	["marked_enemies_leech_physical_attack_damage_taken_as_mana_to_you_permyriad"]=626,
-	["marked_target_%_physical_damage_taken_as_armour_break"]=628,
-	["marks_avoid_consumption_when_first_activated"]=629,
-	["max_toads_per_doedre_cursed_ground"]=504,
-	["maximum_added_cold_damage_per_frenzy_charge"]=642,
-	["maximum_curse_zones_allowed"]=631,
-	["maximum_dangerous_resolve_stacks"]=632,
-	["maximum_intensify_stacks"]=633,
-	["melee_attack_number_of_spirit_strikes"]=42,
-	["melee_damage_+%"]=634,
-	["melee_damage_vs_bleeding_enemies_+%"]=635,
-	["melee_physical_damage_+%"]=636,
-	["melee_range_+"]=637,
-	["melee_splash"]=120,
-	["mine_critical_strike_chance_+%_per_power_charge"]=184,
-	["mine_detonation_radius_+%"]=638,
-	["mine_detonation_speed_+%"]=639,
-	["mine_duration_+%"]=76,
-	["mine_laying_speed_+%"]=640,
-	["mine_projectile_speed_+%_per_frenzy_charge"]=641,
-	["mine_throwing_speed_+%_per_frenzy_charge"]=183,
-	["minimum_added_cold_damage_per_frenzy_charge"]=642,
-	["minimum_power_from_quality"]=643,
-	["minion_actor_scale_+%"]=644,
-	["minion_additional_physical_damage_reduction_%"]=645,
-	["minion_attack_speed_+%"]=646,
-	["minion_block_%"]=647,
-	["minion_burning_damage_+%"]=648,
-	["minion_cast_speed_+%"]=649,
-	["minion_cathas_brilliance_blind_aura_radius"]=650,
-	["minion_chance_to_deal_double_damage_%"]=651,
-	["minion_chance_to_taunt_on_hit_%"]=652,
-	["minion_command_skill_cooldown_speed_+%"]=653,
-	["minion_cooldown_recovery_+%"]=654,
-	["minion_damage_+%"]=655,
-	["minion_damage_+%_on_full_life"]=656,
+	["inflict_exposure_for_x_ms_on_cold_crit"]=647,
+	["inflict_exposure_for_x_ms_on_ignite"]=648,
+	["inflict_exposure_for_x_ms_on_shock"]=649,
+	["inflict_impale_X_times_on_hit"]=650,
+	["inspiration_charge_duration_+%"]=651,
+	["instability_on_critical_%_chance"]=652,
+	["instilling_all_damage_%_to_gain_as_instilling_type"]=653,
+	["intensity_loss_frequency_while_moving_+%"]=654,
+	["intimidate_on_heavy_stun_vs_ignited_and_fully_armour_broken"]=655,
+	["iron_grip_damage_modifier_effectiveness_%"]=656,
+	["iron_will_damage_modifier_effectiveness_%"]=657,
+	["jagged_ground_enemy_damage_taken_+%"]=659,
+	["jolt_lightning_damage_taken_+%_per_stack"]=1376,
+	["keystone_point_blank"]=69,
+	["kill_enemy_on_hit_if_under_10%_life"]=68,
+	["knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"]=660,
+	["knockback_chance_%_at_close_range"]=661,
+	["knockback_distance_+%"]=662,
+	["life_leech_from_source_not_removed_at_full_life"]=663,
+	["lightning_ailment_effect_+%"]=664,
+	["lightning_damage_+%"]=665,
+	["lightning_damage_roll_always_min_or_max"]=666,
+	["local_gem_dex_requirement_+%"]=667,
+	["local_gem_int_requirement_+%"]=668,
+	["local_gem_str_requirement_+%"]=669,
+	["lose_%_of_life_es_and_mana_when_skill_is_used"]=670,
+	["lose_%_of_maximum_rage_on_dealing_critical_strike"]=671,
+	["lose_all_righteous_charges_on_mana_use_threshold"]=1236,
+	["loyalty_%_of_redirected_damage_recouped_as_life_for_owner"]=1136,
+	["maim_effect_+%"]=672,
+	["maim_on_hit_%"]=673,
+	["mana_gain_per_target"]=124,
+	["mana_leech_from_elemental_instead"]=674,
+	["manaweave_added_cold_damage_%_cost_if_payable"]=676,
+	["manaweave_added_lightning_damage_%_cost_if_payable"]=675,
+	["manaweave_cost_equals_%_unreserved_mana"]=675,
+	["mark_effect_+%"]=227,
+	["marked_enemies_leech_physical_attack_damage_taken_as_life_to_you_permyriad"]=679,
+	["marked_enemies_leech_physical_attack_damage_taken_as_mana_to_you_permyriad"]=677,
+	["marked_enemy_armour_break_taken_+%"]=678,
+	["marked_target_%_physical_damage_taken_as_armour_break"]=680,
+	["marks_avoid_consumption_when_first_activated"]=681,
+	["max_toads_per_doedre_cursed_ground"]=535,
+	["maximum_added_cold_damage_per_frenzy_charge"]=690,
+	["maximum_curse_zones_allowed"]=683,
+	["maximum_dangerous_resolve_stacks"]=684,
+	["maximum_intensify_stacks"]=685,
+	["melee_attack_number_of_spirit_strikes"]=52,
+	["melee_damage_+%"]=686,
+	["melee_damage_vs_bleeding_enemies_+%"]=687,
+	["melee_physical_damage_+%"]=688,
+	["melee_range_+"]=689,
+	["melee_splash"]=126,
+	["minimum_added_cold_damage_per_frenzy_charge"]=690,
+	["minimum_power_from_quality"]=691,
+	["minion_actor_scale_+%"]=692,
+	["minion_additional_physical_damage_reduction_%"]=693,
+	["minion_attack_speed_+%"]=694,
+	["minion_block_%"]=695,
+	["minion_burning_damage_+%"]=696,
+	["minion_cast_speed_+%"]=697,
+	["minion_cathas_brilliance_blind_aura_radius"]=698,
+	["minion_chance_to_deal_double_damage_%"]=699,
+	["minion_chance_to_taunt_on_hit_%"]=700,
+	["minion_command_skill_cooldown_speed_+%"]=701,
+	["minion_cooldown_recovery_+%"]=702,
+	["minion_critical_strike_chance_+%_per_recent_attack_crit_cap"]=703,
+	["minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap"]=703,
+	["minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"]=704,
+	["minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap"]=704,
+	["minion_damage_+%"]=705,
+	["minion_damage_+%_on_full_life"]=706,
 	["minion_elemental_resistance_%"]=185,
 	["minion_fire_damage_%_of_maximum_life_taken_per_minute"]=192,
-	["minion_fire_damage_resistance_%"]=1070,
+	["minion_fire_damage_resistance_%"]=1157,
 	["minion_fire_damage_taken_+%"]=193,
-	["minion_gain_unholy_might_for_X_ms_on_command"]=657,
-	["minion_larger_aggro_radius"]=1319,
+	["minion_gain_unholy_might_for_X_ms_on_command"]=707,
+	["minion_larger_aggro_radius"]=1429,
 	["minion_maximum_all_elemental_resistances_%"]=186,
-	["minion_maximum_life_+%"]=658,
-	["minion_melee_splash"]=659,
-	["minion_movement_speed_+%"]=660,
-	["minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments"]=661,
-	["minion_on_death_heal_radius"]=661,
-	["minion_projectile_speed_+%"]=662,
-	["minion_recover_%_maximum_life_on_hit"]=663,
-	["minions_are_defensive"]=1320,
-	["minions_are_gigantic"]=664,
-	["minions_cannot_be_damaged"]=665,
-	["minions_deal_no_damage"]=666,
-	["minions_inflict_exposure_on_hit_%_chance"]=667,
-	["mirage_archer_number_of_additional_projectiles"]=668,
-	["mixed_maladies_bleed_effect_+%_final_vs_poisoned"]=669,
-	["mixed_maladies_poison_effect_+%_final_vs_bleeding"]=670,
-	["modifiers_to_number_of_projectiles_instead_apply_to_terrain_only_chains"]=671,
-	["movement_speed_penalty_+%_while_performing_action"]=672,
-	["multiple_projectiles_projectile_spread_+%"]=673,
-	["never_freeze"]=674,
-	["never_ignite"]=214,
-	["never_shock"]=215,
-	["nightblade_elusive_grants_critical_strike_multiplier_+_to_supported_skills"]=675,
-	["no_cost"]=676,
-	["no_spirit_strikes"]=43,
-	["non_curse_aura_effect_+%"]=677,
-	["non_damaging_ailment_effect_+%"]=678,
-	["non_skill_base_all_damage_%_to_gain_as_chaos"]=679,
-	["non_skill_base_all_damage_%_to_gain_as_chaos_with_attacks"]=680,
-	["non_skill_base_all_damage_%_to_gain_as_cold_with_attacks"]=681,
-	["non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"]=682,
-	["non_skill_base_all_damage_%_to_gain_as_fire_with_attacks_vs_burning_enemies"]=683,
-	["non_skill_base_all_damage_%_to_gain_as_lightning_with_attacks"]=684,
-	["non_skill_base_cold_damage_%_to_convert_to_fire"]=685,
-	["non_skill_base_cold_damage_%_to_gain_as_chaos"]=686,
-	["non_skill_base_cold_damage_%_to_gain_as_fire"]=687,
-	["non_skill_base_fire_damage_%_to_gain_as_chaos"]=688,
-	["non_skill_base_lightning_damage_%_to_gain_as_chaos"]=689,
-	["non_skill_base_physical_damage_%_to_convert_to_chaos"]=690,
-	["non_skill_base_physical_damage_%_to_convert_to_cold"]=691,
-	["non_skill_base_physical_damage_%_to_convert_to_fire"]=692,
-	["non_skill_base_physical_damage_%_to_convert_to_lightning"]=693,
-	["non_skill_base_physical_damage_%_to_convert_to_random_element"]=694,
-	["non_skill_base_physical_damage_%_to_gain_as_chaos"]=695,
-	["non_skill_base_physical_damage_%_to_gain_as_fire"]=696,
-	["non_skill_base_physical_damage_%_to_gain_as_lightning"]=697,
-	["nova_skills_cast_at_target_location"]=698,
-	["number_of_additional_curses_allowed"]=699,
-	["number_of_additional_forks_base"]=90,
-	["number_of_additional_mines_to_place"]=700,
-	["number_of_additional_poison_stacks"]=701,
-	["number_of_additional_projectiles"]=702,
-	["number_of_additional_remote_mines_allowed"]=703,
-	["number_of_additional_traps_allowed"]=704,
-	["number_of_additional_traps_to_throw"]=60,
-	["number_of_branching_fissures"]=204,
-	["number_of_chains"]=86,
-	["number_of_dual_cascade_aftershocks"]=705,
-	["number_of_mines_to_place"]=59,
-	["number_of_totems_allowed_is_1"]=1,
-	["number_of_warcries_exerting_this_action"]=607,
-	["offering_spells_effect_+%"]=706,
-	["offering_spells_effect_+%_if_consumed_additional_skeleton"]=707,
-	["on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies"]=708,
-	["onslaught_time_granted_on_killing_shocked_enemy_ms"]=709,
-	["overwhelm_%_physical_damage_reduction_while_max_fortification"]=710,
-	["palm_skill_number_of_spirit_strikes"]=711,
-	["parallel_projectile_firing_point_x_dist_+%"]=712,
+	["minion_maximum_life_+%"]=708,
+	["minion_melee_splash"]=709,
+	["minion_movement_speed_+%"]=710,
+	["minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments"]=711,
+	["minion_on_death_heal_radius"]=711,
+	["minion_projectile_speed_+%"]=712,
+	["minion_recover_%_maximum_life_on_hit"]=713,
+	["minions_are_defensive"]=1430,
+	["minions_are_gigantic"]=714,
+	["minions_cannot_be_damaged"]=715,
+	["minions_deal_no_damage"]=716,
+	["minions_inflict_exposure_on_hit_%_chance"]=717,
+	["mirage_archer_number_of_additional_projectiles"]=718,
+	["mixed_maladies_bleed_effect_+%_final_vs_poisoned"]=719,
+	["mixed_maladies_poison_effect_+%_final_vs_bleeding"]=720,
+	["modifiers_to_number_of_projectiles_instead_apply_to_terrain_only_chains"]=721,
+	["movement_speed_penalty_+%_while_performing_action"]=722,
+	["multiple_projectiles_projectile_spread_+%"]=723,
+	["never_freeze"]=724,
+	["never_ignite"]=222,
+	["never_shock"]=223,
+	["nightblade_elusive_grants_critical_strike_multiplier_+_to_supported_skills"]=725,
+	["no_cost"]=726,
+	["no_spirit_strikes"]=53,
+	["non_curse_aura_effect_+%"]=727,
+	["non_damaging_ailment_effect_+%"]=728,
+	["non_skill_base_all_damage_%_to_gain_as_chaos"]=729,
+	["non_skill_base_all_damage_%_to_gain_as_chaos_with_attacks"]=730,
+	["non_skill_base_all_damage_%_to_gain_as_cold"]=731,
+	["non_skill_base_all_damage_%_to_gain_as_cold_with_attacks"]=732,
+	["non_skill_base_all_damage_%_to_gain_as_fire"]=733,
+	["non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"]=734,
+	["non_skill_base_all_damage_%_to_gain_as_fire_with_attacks_vs_burning_enemies"]=735,
+	["non_skill_base_all_damage_%_to_gain_as_lightning"]=736,
+	["non_skill_base_all_damage_%_to_gain_as_lightning_with_attacks"]=737,
+	["non_skill_base_all_damage_%_to_gain_as_physical"]=738,
+	["non_skill_base_cold_damage_%_to_convert_to_fire"]=739,
+	["non_skill_base_cold_damage_%_to_gain_as_chaos"]=740,
+	["non_skill_base_cold_damage_%_to_gain_as_fire"]=741,
+	["non_skill_base_fire_damage_%_to_gain_as_chaos"]=742,
+	["non_skill_base_lightning_damage_%_to_gain_as_chaos"]=743,
+	["non_skill_base_physical_damage_%_to_convert_to_chaos"]=744,
+	["non_skill_base_physical_damage_%_to_convert_to_cold"]=745,
+	["non_skill_base_physical_damage_%_to_convert_to_fire"]=746,
+	["non_skill_base_physical_damage_%_to_convert_to_lightning"]=747,
+	["non_skill_base_physical_damage_%_to_convert_to_random_element"]=748,
+	["non_skill_base_physical_damage_%_to_gain_as_chaos"]=749,
+	["non_skill_base_physical_damage_%_to_gain_as_fire"]=750,
+	["non_skill_base_physical_damage_%_to_gain_as_lightning"]=751,
+	["nova_skills_cast_at_target_location"]=752,
+	["number_of_additional_curses_allowed"]=753,
+	["number_of_additional_forks_base"]=94,
+	["number_of_additional_poison_stacks"]=754,
+	["number_of_additional_projectiles"]=755,
+	["number_of_additional_traps_allowed"]=756,
+	["number_of_branching_fissures"]=212,
+	["number_of_chains"]=90,
+	["number_of_dual_cascade_aftershocks"]=757,
+	["number_of_totems_allowed_is_1"]=17,
+	["number_of_warcries_exerting_this_action"]=658,
+	["offering_spells_effect_+%"]=758,
+	["offering_spells_effect_+%_if_consumed_additional_skeleton"]=759,
+	["on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies"]=760,
+	["onslaught_time_granted_on_killing_shocked_enemy_ms"]=761,
+	["overflowing_channel_support_area_of_effect_+%"]=1190,
+	["overwhelm_%_physical_damage_reduction_while_max_fortification"]=762,
+	["palm_skill_number_of_spirit_strikes"]=763,
+	["parallel_projectile_firing_point_x_dist_+%"]=764,
 	parent="stat_descriptions",
-	["perfect_timing_window_ms_+%"]=717,
-	["physical_damage_+%"]=718,
-	["pillar_of_flame_X_additional_pillars_on_consuming_aggravated_ignite"]=719,
-	["pillar_of_flame_consume_ignite_to_create_X_pillars"]=178,
-	["pin_almost_pinned_enemies"]=720,
-	["placing_traps_cooldown_recovery_+%"]=721,
-	["plant_skill_damage_+%_final_when_wet"]=722,
-	["poison_effect_+%_vs_non_poisoned_enemies"]=723,
-	["projectile_base_number_of_targets_to_pierce"]=66,
-	["projectile_chance_to_chain_1_extra_time_from_terrain_%"]=724,
-	["projectile_chance_to_not_pierce_%"]=725,
-	["projectile_damage_+%"]=726,
-	["projectile_damage_+%_if_pierced_enemy"]=727,
-	["projectile_damage_+%_vs_nearby_enemies"]=730,
-	["projectile_number_to_split"]=88,
-	["projectile_randomly_fork_chain_or_pierce"]=728,
-	["projectile_return_%_chance"]=91,
-	["projectile_speed_additive_modifiers_also_apply_to_projectile_damage"]=729,
-	["projectiles_fork"]=89,
-	["projectiles_nova"]=731,
-	["projectiles_pierce_all_targets_in_x_range"]=732,
-	["projectiles_rain"]=54,
-	["projectiles_return"]=91,
-	["projectiles_spiral"]=733,
-	["pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet"]=734,
-	["quality_display_base_totem_duration_is_gem"]=65,
-	["quality_display_lifetap_is_gem"]=1043,
-	["quality_display_melee_splash_is_gem"]=121,
-	["quality_display_swiftbrand_is_gem"]=162,
-	["rage_skip_consume_chance_%"]=735,
-	["random_projectile_direction"]=736,
-	["randomly_curse_self_on_skill_use"]=737,
-	["recoup_%_of_spell_cost_as_mana_on_cast"]=739,
-	["recoup_mana_%_on_minion_death"]=738,
-	["recover_%_life_and_mana_per_minute_for_supported_offering_lifetime"]=740,
-	["recover_%_life_when_stunning_an_enemy_permyriad"]=742,
-	["recover_%_maximum_life_on_cull"]=743,
-	["recover_%_maximum_mana_on_cull"]=744,
-	["recover_mana_%_on_minion_death"]=741,
-	["recover_permyriad_life_on_skill_use"]=745,
-	["reduce_enemy_chaos_resistance_%"]=746,
-	["reduce_enemy_elemental_resistance_%"]=84,
-	["refresh_bleeding_duration_on_hit_%_chance"]=747,
-	["refresh_ignite_duration_on_critical_strike_chance_%"]=748,
-	["regenerate_%_life_over_1_second_on_skill_use"]=749,
-	["reload_speed_+%"]=750,
-	["remnant_delay_X_ms"]=751,
-	["remnant_effect_+%"]=752,
-	["remnant_pickup_range_+%"]=753,
-	["remnants_affect_allies_in_presence_instead"]=754,
-	["remnants_vanish_after_X_ms"]=755,
-	["remote_mined_by_support"]=756,
-	["remove_ailment_when_applying_relevant_ailment"]=757,
-	["remove_freeze_on_ignite"]=758,
-	["repeat_last_step_of_combo_attack"]=759,
-	["restore_%_life_on_skill_use_per_1000_ms_cooldown"]=760,
-	["return_%_of_maximum_mana_as_lightning_damage_to_attacker_while_channelling"]=761,
-	["returning_projectiles_always_pierce"]=1328,
-	["rip_support_buff_base_duration"]=448,
-	["rip_support_life_regeneration_rate_+%"]=448,
-	["rip_support_life_remnant_creation_radius"]=762,
-	["runic_boosted_attack_damage_%_gained_as_physical"]=763,
-	["sacrifice_%_life_on_skill_use"]=764,
-	["sacrificial_lamb_minion_always_detonatable"]=765,
-	["seal_gain_frequency_+%"]=766,
-	["secondary_base_fire_damage_to_deal_per_minute"]=148,
-	["shapeshift_slam_skill_aftershock_chance_%"]=767,
-	["shock_chance_+%"]=768,
-	["shock_duration_+%"]=769,
-	["shock_effect_+%"]=770,
-	["shock_nearby_enemy_area_of_effect_radius"]=825,
-	["shock_nearby_enemy_base_area_of_effect_radius"]=825,
-	["shocks_reflected_to_self"]=771,
-	["sigil_repeat_frequency_+%"]=772,
-	["skill_additional_projectiles_per_seal_broken"]=774,
-	["skill_area_of_effect_+%_per_broken_seal"]=775,
-	["skill_aura_also_disables_non_blessing_mana_reservation_skills"]=776,
-	["skill_buff_effect_+%"]=777,
-	["skill_can_only_use_bow"]=1262,
-	["skill_can_only_use_non_melee_weapons"]=1265,
-	["skill_can_own_mirage_archers"]=778,
-	["skill_cannot_be_used_unless_stationary_for_X_ms"]=779,
-	["skill_cannot_generate_endurance_charges"]=780,
-	["skill_cannot_generate_frenzy_charges"]=781,
-	["skill_cannot_generate_power_charges"]=782,
-	["skill_conditional_requires_X_volatility"]=783,
-	["skill_consume_corpse_within_X_units_on_use"]=784,
-	["skill_consume_frenzy_charge_to_armour_break_for_%_of_physical_damage"]=785,
-	["skill_consume_frenzy_charge_to_gain_skill_speed_+%_final"]=786,
-	["skill_consume_power_charge_to_gain_critical_strike_chance_+%_final"]=787,
-	["skill_consume_up_to_X_corpses_on_use"]=784,
-	["skill_detonate_random_volatility_amount_on_use"]=788,
-	["skill_detonation_time_+%"]=789,
-	["skill_echoes_per_seal_broken"]=790,
-	["skill_effect_and_damaging_ailment_duration_+%"]=791,
-	["skill_effect_duration_+%"]=792,
-	["skill_effect_duration_+%_while_dead"]=793,
-	["skill_enemies_affected_by_non_ailment_damage_over_time_life_regeneration_rate_+%"]=794,
-	["skill_gain_seal_every_x_hits_blocked"]=795,
-	["skill_grenade_detonate_only_at_end_of_duration"]=796,
-	["skill_has_double_limit"]=797,
-	["skill_has_spectral_arrows"]=798,
-	["skill_hyena_cackle_size"]=799,
-	["skill_is_blessing_skill"]=773,
-	["skill_maximum_energy_+%"]=800,
-	["skill_maximum_number_of_combo_stacks"]=211,
-	["skill_offering_targets_an_additional_skeleton"]=801,
-	["skill_rapid_fire_repeats_per_broken_seal"]=802,
-	["skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit"]=803,
-	["skill_uncapped_combo_counter"]=212,
-	["skill_unusable_until_moved_X_distance"]=805,
-	["skill_used_by_fractured_mimic_spell_damage_+%_final"]=806,
-	["skill_wolf_pack_size"]=807,
-	["skills_are_usable_without_mana_cost_while_surrounded"]=808,
-	["slam_aftershock_chance_%"]=809,
-	["snipe_triggered_skill_damage_+%_final"]=810,
-	["solar_orb_base_pulse_frequency_ms"]=811,
-	["spell_critical_strike_chance_+%"]=812,
-	["spell_damage_+%"]=813,
-	["spell_daze_on_critical_hit_dealing_physical_damage"]=814,
-	["spell_only_castable_on_death"]=139,
-	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"]=815,
-	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack"]=816,
-	["spell_uncastable_if_triggerable"]=139,
-	["spellslinger_trigger_on_wand_attack_%"]=142,
-	["static_strike_base_zap_frequency_ms"]=817,
-	["static_strike_zap_speed_+%"]=818,
-	["storm_barrier_grants_life_regeneration_rate_per_minute_%"]=819,
-	["storm_skills_spawn_at_initiator_location"]=820,
-	["stormfire_support_shocks_from_skill_do_not_expire_on_ingited_targets"]=821,
-	["strikes_are_ancestrally_boosted"]=822,
-	["summon_2_totems"]=72,
-	["summon_cold_resistance_+"]=131,
-	["summon_fire_resistance_+"]=130,
-	["summon_lightning_resistance_+"]=132,
-	["summon_mirage_archer_on_hit"]=823,
-	["summon_totem_cast_speed_+%"]=824,
-	["support_%_chance_to_shock_nearby_enemy_on_shock"]=825,
-	["support_%_chance_to_trigger_deadly_current_on_shock"]=826,
-	["support_%_of_total_cast_time_as_base_skill_seal_gain_interval"]=827,
-	["support_ablation_offering_skill_damage_+%_final"]=828,
-	["support_active_skill_consume_enemy_freeze_to_apply_chill"]=1316,
-	["support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"]=1313,
-	["support_added_cooldown_count_if_not_instant"]=829,
-	["support_additional_accurary_rating_+%_final"]=830,
-	["support_additional_fissures_damage_+%_final"]=831,
-	["support_additional_fissures_skill_speed_+%_final"]=832,
-	["support_additional_totem_damage_+%_final"]=106,
-	["support_additional_trap_%_chance_for_1_additional_trap"]=833,
-	["support_additional_trap_mine_%_chance_for_1_additional_trap_mine"]=61,
-	["support_additional_trap_mine_%_chance_for_2_additional_trap_mine"]=62,
-	["support_additional_trap_mine_%_chance_for_3_additional_trap_mine"]=63,
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"]=834,
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"]=835,
-	["support_advancing_assault_projectile_damage_+%_final"]=836,
-	["support_ailment_cooldown_ailment_chance_+%_final"]=837,
-	["support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"]=838,
-	["support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"]=839,
-	["support_ammo_conservation_crossbow_reload_speed_+%_final"]=840,
-	["support_ancestor_slam_totem_damage_+%_final"]=20,
-	["support_ancestral_call_damage_+%_final"]=841,
-	["support_ancestral_slam_big_hit_area_+%"]=198,
-	["support_ancestral_slam_big_hit_hit_damage_+%_final"]=197,
-	["support_ancestral_warrior_totem_attack_speed_+%_final"]=842,
-	["support_aoe_cooldown_aoe_+%_final"]=843,
-	["support_apply_daze_on_armour_break"]=844,
-	["support_apply_daze_on_warcry"]=845,
-	["support_arcane_archery_damage_+%_final"]=846,
-	["support_arcane_surge_base_duration_ms"]=171,
-	["support_arcane_surge_gain_buff_on_%_of_maximum_mana_use_threshold"]=171,
-	["support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge"]=847,
-	["support_area_concentrate_area_damage_+%_final"]=26,
-	["support_area_of_effect_+%_final"]=848,
-	["support_armour_explosion"]=849,
-	["support_arms_length_knockback_distance_+%_final"]=850,
-	["support_astral_projection_aoe_+%_final"]=851,
-	["support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"]=852,
-	["support_attack_skills_elemental_damage_+%_final"]=24,
-	["support_attack_totem_attack_speed_+%_final"]=155,
-	["support_atziri_curse_effect_+%_final"]=853,
-	["support_aura_duration_base_buff_duration"]=854,
-	["support_auto_shotgun_attack_speed_+%_final"]=855,
-	["support_auto_shotgun_damage_+%_final"]=856,
-	["support_auto_shotgun_projectile_count_+%_final"]=857,
-	["support_auto_shotgun_reload_speed_+%_final"]=858,
-	["support_bane_curse_effect_+%_final"]=151,
-	["support_barrage_attack_time_+%_per_projectile_fired"]=859,
-	["support_barrage_damage_+%_final"]=27,
-	["support_barrage_trap_and_mine_throwing_time_+%_final_per_projectile_fired"]=860,
-	["support_base_cruelty_duration_ms"]=173,
-	["support_base_lifetap_buff_duration"]=1043,
-	["support_better_ailments_damaging_ailment_effect_+%_final"]=107,
-	["support_better_ailments_hit_damage_+%_final"]=108,
-	["support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"]=861,
-	["support_blasphemy_curse_effect_+%_final"]=152,
-	["support_blazing_crits_base_duration_ms"]=862,
-	["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"]=862,
-	["support_blood_fountain_life_regeneration_rate_per_minute_%"]=863,
-	["support_blood_thirst_damage_+%_final"]=864,
-	["support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies"]=158,
-	["support_blunt_chance_to_trigger_shockwave_on_hit_%"]=865,
-	["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"]=866,
-	["support_brand_area_of_effect_+%_final"]=867,
-	["support_brand_damage_+%_final"]=868,
-	["support_break_%_armour_on_freeze_or_electrocute"]=869,
-	["support_brink_damage_+%_final_vs_heavy_stunned_target"]=870,
-	["support_brink_hit_damage_stun_multiplier_+%_final"]=871,
-	["support_brutality_physical_damage_+%_final"]=109,
-	["support_burning_damage_+%_final"]=872,
-	["support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"]=873,
-	["support_bursting_plague_max_value_%_of_max_life"]=874,
-	["support_bursting_plague_store_%_poison_applied_magnitude_towards_burst"]=874,
-	["support_called_shots_additional_projectiles_when_matching_indicated_direction"]=875,
-	["support_called_shots_enable_directional_buff"]=213,
-	["support_called_shots_projectile_damage_+%_final_when_matching_direction"]=876,
-	["support_cannibalism_recover_%_maximum_life_on_kill"]=877,
-	["support_cast_on_crit_quality_attack_damage_+%_final"]=878,
-	["support_cast_on_crit_spell_damage_+%_final"]=35,
-	["support_cast_on_melee_kill_spell_damage_+%_final"]=36,
-	["support_cast_while_channelling_triggered_skill_damage_+%_final"]=37,
-	["support_cast_while_channelling_triggered_skill_non_damaging_ailment_effect_+%"]=879,
-	["support_catalysing_elements_triggers_elemental_discharge"]=880,
-	["support_chain_hit_damage_+%_final"]=92,
-	["support_chance_to_bleed_bleeding_effect_+%_final"]=881,
-	["support_chance_to_ignite_fire_damage_+%_final"]=110,
-	["support_chanelling_damage_+%_final_per_second_channelling"]=882,
-	["support_channelling_damage_cap"]=882,
-	["support_chaos_attacks_damage_+%_final"]=883,
-	["support_chaos_damage_+%_final_if_corpse_consumed_on_use"]=884,
-	["support_chaos_damage_+%_final_per_corpse_consumed_on_use"]=885,
-	["support_chaos_support_non_chaos_damage_+%_final"]=886,
-	["support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"]=887,
-	["support_chaotic_assassination_skill_effect_duration_+%_final"]=888,
-	["support_chaotic_freeze_dots_allow_enemies_to_be_frozen_by_chaos_damage"]=889,
-	["support_charged_shots_%_damage_to_gain_as_lightning"]=891,
-	["support_charged_shots_applies_every_X_shots"]=890,
-	["support_charged_shots_recover_%_mana_cost_on_use"]=892,
-	["support_charm_charges_gained_+%_final_from_killing_blow"]=893,
-	["support_chilled_ground_effect_duration_+%_final"]=894,
-	["support_clarity_mana_regeneration_rate_+%"]=895,
-	["support_close_combat_attack_damage_+%_final_from_distance"]=896,
-	["support_clustertrap_damage_+%_final"]=897,
-	["support_cold_and_fire_damage_+%_final"]=898,
-	["support_cold_and_lightning_damage_+%_final"]=899,
-	["support_cold_exposure_damage_+%_final"]=900,
-	["support_combo_finisher_damage_+%_final"]=901,
-	["support_combo_finisher_damage_+%_final_per_combo"]=902,
-	["support_combo_finisher_max_combo_required"]=904,
-	["support_combo_finisher_next_use_requires_x_additional_combo"]=903,
-	["support_combo_finisher_required_number_of_combo_stacks"]=904,
-	["support_command_skill_damage_+%_final"]=905,
-	["support_concentrated_effect_skill_area_of_effect_+%_final"]=46,
-	["support_concoct_bleed_effect_+%_final_per_life_flask_charge_consumed"]=906,
-	["support_conduction_chance_to_shock_+%_final"]=907,
-	["support_consume_X_endurance_charges_on_use"]=908,
-	["support_consume_power_charge_to_gain_curse_duration_+%_final"]=909,
-	["support_controlled_destruction_critical_strike_chance_+%_final"]=80,
-	["support_controlled_destruction_spell_damage_+%_final"]=102,
-	["support_cooldown_reduction_cooldown_recovery_+%"]=910,
-	["support_corrupting_cry_%_life_cost_per_supported_skill_trigger_or_use_recently_up_to_30%"]=911,
-	["support_corrupting_cry_%_life_lost_per_corrupting_blood_applied"]=913,
-	["support_corrupting_cry_area_of_effect_+%_final"]=912,
-	["support_crazed_minions_minion_damage_+%_final_if_revived_recently"]=914,
-	["support_create_jagged_ground_if_consumed_endurance_charge"]=915,
-	["support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"]=916,
-	["support_crescendo_non_final_strike_attack_speed_+%_final"]=917,
-	["support_crit_cooldown_crit_chance_+%_final"]=918,
-	["support_critical_damage_critical_strike_chance_+%_final"]=919,
-	["support_critical_damage_hit_damage_+%_final"]=920,
-	["support_cruelty_hit_damage_+%_final"]=111,
-	["support_crushing_stuns_crush_on_stun_ms"]=921,
-	["support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life"]=922,
-	["support_crystalshatter_buff_duration"]=922,
-	["support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"]=1326,
-	["support_culling_strike_vs_rare_or_unique_enemy"]=923,
-	["support_culmination_damage_+%_final_per_combo_stack"]=924,
-	["support_curse_effect_+%_final"]=926,
-	["support_cursed_ground_trigger_curse_explosion_on_hazard_trigger_chance_%"]=927,
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"]=928,
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"]=929,
-	["support_damage_while_on_full_life_+%_final"]=23,
-	["support_danse_macabre_offering_skill_damage_+%_final_if_consumed_additional_skeleton"]=930,
-	["support_daze_break_duration_ms"]=931,
-	["support_dazed_cry_duration_ms"]=932,
-	["support_deadly_poison_hit_damage_+%_final"]=933,
-	["support_deadly_poison_poison_effect_+%_final"]=934,
-	["support_debilitate_hit_damage_+%_final_per_poison_stack"]=96,
-	["support_debilitate_hit_damage_max_poison_stacks"]=96,
-	["support_debilitate_poison_effect_+%_final"]=97,
-	["support_deep_cuts_bleeding_effect_+%_final"]=935,
-	["support_deep_cuts_hit_damage_+%_final"]=936,
-	["support_deliberation_damage_+%_final"]=937,
-	["support_deliberation_movement_speed_penalty_+%_final_while_performing_action"]=938,
-	["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"]=939,
-	["support_discount_accuracy_rating_+%_final_if_empowered"]=940,
-	["support_discount_skill_cost_+%_final_if_empowered"]=941,
-	["support_divine_cry_damage_+%_final"]=942,
-	["support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds"]=943,
-	["support_dominus_grasp_chain_count_+%_final"]=87,
-	["support_double_barrel_crossbow_reload_speed_-%_final"]=944,
-	["support_double_barrel_number_of_crossbow_bolts_+"]=945,
-	["support_double_number_of_cooldown_uses"]=946,
-	["support_drained_ailment_damage_over_time_+%_final_if_ailment_consumed"]=947,
-	["support_dual_cascade_aftershocks_attack_speed_+%_final"]=948,
-	["support_echo_damage_+%_final"]=21,
-	["support_echoing_cry_area_of_effect_+%_final"]=949,
-	["support_echoing_cry_damage_+%_final"]=950,
-	["support_echoing_cry_warcry_monster_power_+%_final"]=951,
-	["support_efficacy_damage_over_time_+%_final"]=105,
-	["support_efficacy_spell_damage_+%_final"]=103,
-	["support_electrocute_damage_+%_final"]=952,
-	["support_electrocute_lineage_triggers_explosion"]=953,
-	["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"]=954,
-	["support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"]=955,
-	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"]=956,
-	["support_elemental_proliferation_damage_+%_final"]=22,
-	["support_empower_X_attacks_with_spark_on_power_charge_gain"]=957,
-	["support_empowered_culling_strike"]=958,
-	["support_empowered_damage_+%_final"]=959,
-	["support_empowers_x_additional_other_skills"]=960,
-	["support_enraged_warcry_+%_damage_final_for_exerted_attacks"]=1253,
-	["support_eternal_flame_chance_to_ignite_+%_final"]=961,
-	["support_executioner_damage_+%_final_while_on_low_life"]=962,
-	["support_executioner_damage_vs_enemies_on_low_life_+%_final"]=963,
-	["support_executioner_gain_one_rare_monster_mod_on_kill_ms"]=964,
-	["support_executioner_gain_two_rare_monster_mod_on_kill_ms"]=965,
-	["support_executioner_refresh_stolen_mod_on_hitting_rare_or_unique_monster_chance_%"]=966,
-	["support_explosive_growth_trigger_explosion_on_plant_growth"]=967,
-	["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"]=968,
-	["support_far_combat_attack_damage_+%_final_from_distance"]=969,
-	["support_faster_attacks_attack_speed_+%_final"]=970,
-	["support_faster_attacks_damage_+%_final"]=971,
-	["support_faster_casting_cast_speed_+%_final"]=972,
-	["support_faster_casting_damage_+%_final"]=973,
-	["support_faster_projectiles_projectile_speed_+%_final"]=974,
-	["support_fire_and_lightning_damage_+%_final"]=975,
-	["support_fire_exposure_damage_+%_final"]=976,
-	["support_fissure_on_landing_create_X_fissures_on_impact"]=977,
-	["support_focus_curse_curse_delay_+%_final"]=978,
-	["support_focused_ballista_totem_attack_speed_+%_final"]=979,
-	["support_focused_ballista_totem_damage_+%_final"]=980,
-	["support_fork_forked_projectile_damage_+%_final"]=98,
-	["support_fork_projectile_damage_+%_final"]=95,
-	["support_fortify_melee_damage_+%_final"]=981,
-	["support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"]=982,
-	["support_from_the_grave_%_minion_maximum_life_dealt_as_cold_damage"]=983,
-	["support_frostfire_ignite_effect_+%_final_vs_frozen_unique_enemies"]=984,
-	["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"]=985,
-	["support_fusillade_skill_speed_+%_final"]=986,
-	["support_gambleshot_projectile_damage_+%_final"]=987,
-	["support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"]=988,
-	["support_gem_elemental_damage_+%_final"]=112,
-	["support_gem_mine_damage_+%_final"]=31,
-	["support_ghost_base_duration"]=989,
-	["support_glacier_ice_crystal_maximum_life_+%_final"]=990,
-	["support_glory_required_+%_final"]=991,
-	["support_grants_X_life_flask_charges_on_using_corpse"]=992,
-	["support_grants_X_mana_flask_charges_on_using_corpse"]=993,
-	["support_greater_projectile_intensity_projectile_damage_+%_final"]=994,
-	["support_greater_volley_projectile_damage_+%_final"]=1122,
-	["support_greatwood_life_regeneration_rate_per_minute_%_per_totem_in_radius"]=995,
-	["support_greatwood_maximum_life_+%_final"]=996,
-	["support_greatwood_maximum_number_of_active_totems_in_radius_for_effects"]=997,
-	["support_greatwood_number_of_active_totems_in_base_radius_to_track"]=998,
-	["support_grenade_ballista_attack_speed_+%_final"]=999,
-	["support_grenade_ballista_damage_+%_final"]=1000,
-	["support_grenade_damage_+%_final"]=1001,
-	["support_ground_effect_area_of_effect_+%_final_per_second"]=1002,
-	["support_ground_effect_area_of_effect_+%_final_per_second_max"]=1002,
-	["support_haemocrystals_maximum_allowed_crystals"]=1003,
-	["support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"]=1004,
-	["support_hatching_elementals_base_radius"]=1005,
-	["support_hatching_elementals_hatch_after_X_deaths_in_radius"]=1005,
-	["support_healing_runes_healing_per_ward_spent_%"]=1006,
-	["support_healing_runes_healing_pulse_interval_ms"]=1006,
-	["support_healing_runes_maximum_ward_spent_per_pulse_%"]=1006,
-	["support_heft_maximum_physical_damage_+%_final"]=1007,
-	["support_herbalism_life_recovery_+%_from_life_flasks"]=1008,
-	["support_hextouch_curse_effect_+%_final"]=153,
-	["support_hide_of_helbrym_soak_duration_ms"]=1009,
-	["support_hinder_dots_also_apply_hinder"]=1010,
-	["support_hit_damage_stun_multiplier_+%_final_from_current_poise"]=1011,
-	["support_holy_descent_consecrated_ground_base_duration_ms"]=1012,
-	["support_holy_descent_consecrated_ground_on_landing_radius"]=1013,
-	["support_hourglass_display_cooldown_time_ms"]=1014,
-	["support_hypothermia_cold_damage_over_time_+%_final"]=1015,
-	["support_hypothermia_damage_+%_vs_chilled_enemies_final"]=1016,
-	["support_hypothermia_hit_damage_freeze_multiplier_+%_final"]=1017,
-	["support_ice_bite_base_buff_duration"]=1018,
-	["support_ice_bite_buff_grant_%_added_cold_attack_damage"]=1018,
-	["support_icicle_ice_crystal_maximum_life_+%_final"]=1019,
-	["support_ignite_duration_ignite_effect_+%_final"]=1020,
-	["support_ignite_prolif_ignite_effect_+%_final"]=113,
-	["support_ignite_proliferation_radius"]=55,
-	["support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"]=1021,
-	["support_ignited_ground_effect_duration_+%_final"]=1022,
-	["support_ignition_chance_to_ignite_+%_final"]=1023,
-	["support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"]=1024,
-	["support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"]=1025,
-	["support_increased_area_damage_+%_final"]=1026,
-	["support_increased_armour_break_armour_break_amount_+%_final"]=1027,
-	["support_inevitable_criticals_critical_strike_chance_+%_cap"]=1028,
-	["support_inevitable_criticals_critical_strike_chance_+%_per_second"]=1028,
-	["support_inevitable_criticals_critical_strike_multiplier_+%_final_cap"]=1029,
-	["support_inevitable_criticals_critical_strike_multiplier_+%_final_per_second"]=1029,
-	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"]=1030,
-	["support_innervate_buff_base_duration_ms"]=1031,
-	["support_innervate_buff_grant_%_added_lightning_attack_damage"]=1031,
-	["support_inspiration_cost_+%_final"]=1032,
-	["support_jagged_ground_area_of_effect_+%_final"]=1033,
-	["support_jagged_ground_base_duration_ms"]=1034,
-	["support_knights_ferocity_crush_on_hit_ms"]=225,
-	["support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action"]=1035,
-	["support_knockback_wave_on_stunned"]=1036,
-	["support_last_gasp_attack_and_cast_speed_+%_while_undying"]=1327,
-	["support_last_gasp_duration_ms"]=1037,
-	["support_last_gasp_minion_soul_eater_while_undying"]=1038,
-	["support_lasting_shock_chance_to_shock_+%_final"]=1039,
-	["support_lesser_multiple_projectile_damage_+%_final"]=30,
-	["support_life_flask_charges_gained_+%_final_from_killing_blow"]=1040,
-	["support_lifetap_damage_+%_final_while_buffed"]=1042,
-	["support_lifetap_spent_life_threshold"]=1041,
-	["support_lightning_exposure_damage_+%_final"]=1044,
-	["support_limit_skill_effect_duration_+%_final"]=1045,
-	["support_lineage_remnants_grant_cdr_buff_on_collection"]=1046,
-	["support_lingering_mirage_damage_+%_final"]=1047,
-	["support_lockdown_distance_based_pin_damage_+%_final"]=1048,
-	["support_long_fuse_detonation_damage_+%_final"]=1049,
-	["support_maim_chance_physical_damage_+%_final"]=114,
-	["support_maimed_enemies_physical_damage_taken_+%"]=1050,
-	["support_mana_flask_charges_gained_+%_final_from_killing_blow"]=1051,
-	["support_mana_fountain_mana_regeneration_rate_+%"]=1052,
-	["support_manaforged_arrows_damage_+%_final"]=1053,
-	["support_manaforged_arrows_hit_damage_+%_final_per_mana_spent"]=1054,
-	["support_manaforged_arrows_mana_cost_%_threshold"]=1293,
-	["support_max_attack_damage_+%_final_from_current_poise"]=1055,
-	["support_measured_speed_attack_speed_+%_final_per_stack"]=1056,
-	["support_measured_speed_disabled_ms"]=1057,
-	["support_measured_speed_maximum_stacks"]=1057,
-	["support_meat_shield_minion_damage_+%_final"]=1058,
-	["support_melee_damage_+%_final_vs_higher_percent_life_target"]=1059,
-	["support_melee_damage_+%_final_vs_lower_percent_life_target"]=1059,
-	["support_melee_physical_damage_+%_final"]=630,
-	["support_melee_physical_damage_attack_speed_+%_final"]=1060,
-	["support_melee_splash_damage_+%_final"]=119,
-	["support_melee_splash_damage_+%_final_for_splash"]=121,
-	["support_minefield_mine_damage_+%_final"]=1061,
-	["support_minefield_mine_throwing_speed_+%_final"]=1062,
-	["support_minion_damage_+%_final"]=1064,
-	["support_minion_damage_minion_life_+%_final"]=1065,
-	["support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana"]=1066,
-	["support_minion_damage_with_non_command_skills_+%_final"]=1067,
-	["support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"]=1068,
-	["support_minion_defensive_stance_minion_damage_taken_+%_final"]=1069,
-	["support_minion_focus_fire_critical_strike_chance_+%_vs_focused_target"]=1071,
-	["support_minion_focus_fire_critical_strike_multiplier_+_vs_focused_target"]=1072,
-	["support_minion_focus_fire_damage_+%_final_vs_focussed_target"]=1073,
+	["perfect_timing_window_ms_+%"]=765,
+	["physical_damage_+%"]=766,
+	["pillar_of_flame_X_additional_pillars_on_consuming_aggravated_ignite"]=767,
+	["pillar_of_flame_consume_ignite_to_create_X_pillars"]=180,
+	["pin_almost_pinned_enemies"]=768,
+	["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"]=769,
+	["pinned_enemies_have_physical_damage_taken_+%"]=770,
+	["pinned_enemies_take_X_armour_break_when_hit"]=771,
+	["placing_traps_cooldown_recovery_+%"]=772,
+	["plant_skill_damage_+%_final_when_wet"]=773,
+	["poison_clouds_trigger_cloud_of_vipers"]=774,
+	["poison_effect_+%_vs_non_poisoned_enemies"]=775,
+	["projectile_base_number_of_targets_to_pierce"]=72,
+	["projectile_chance_to_chain_1_extra_time_from_terrain_%"]=776,
+	["projectile_chance_to_not_pierce_%"]=777,
+	["projectile_damage_+%"]=778,
+	["projectile_damage_+%_if_pierced_enemy"]=779,
+	["projectile_damage_+%_vs_nearby_enemies"]=782,
+	["projectile_number_to_split"]=92,
+	["projectile_randomly_fork_chain_or_pierce"]=780,
+	["projectile_return_%_chance"]=95,
+	["projectile_speed_additive_modifiers_also_apply_to_projectile_damage"]=781,
+	["projectiles_fork"]=93,
+	["projectiles_nova"]=783,
+	["projectiles_pierce_all_targets_in_x_range"]=784,
+	["projectiles_rain"]=64,
+	["projectiles_return"]=95,
+	["projectiles_spiral"]=785,
+	["quality_display_lifetap_is_gem"]=1126,
+	["quality_display_melee_splash_is_gem"]=127,
+	["quality_display_swiftbrand_is_gem"]=165,
+	["rage_skip_consume_chance_%"]=786,
+	["random_projectile_direction"]=787,
+	["randomly_curse_self_on_skill_use"]=788,
+	["recoup_%_of_spell_cost_as_mana_on_cast"]=790,
+	["recoup_mana_%_on_minion_death"]=789,
+	["recover_%_life_and_mana_per_minute_for_supported_offering_lifetime"]=791,
+	["recover_%_life_when_stunning_an_enemy_permyriad"]=793,
+	["recover_%_maximum_life_on_cull"]=794,
+	["recover_%_maximum_mana_on_cull"]=795,
+	["recover_mana_%_on_minion_death"]=792,
+	["recover_permyriad_life_on_skill_use"]=796,
+	["reduce_enemy_chaos_resistance_%"]=797,
+	["reduce_enemy_elemental_resistance_%"]=87,
+	["refresh_bleeding_duration_on_hit_%_chance"]=798,
+	["refresh_ignite_duration_on_critical_strike_chance_%"]=799,
+	["regenerate_%_life_over_1_second_on_skill_use"]=800,
+	["reload_speed_+%"]=801,
+	["remnant_delay_X_ms"]=802,
+	["remnant_effect_+%"]=803,
+	["remnant_pickup_range_+%"]=804,
+	["remnants_affect_allies_in_presence_instead"]=805,
+	["remnants_vanish_after_X_ms"]=806,
+	["remove_ailment_when_applying_relevant_ailment"]=807,
+	["repeat_last_step_of_combo_attack"]=808,
+	["restore_%_life_on_skill_use_per_1000_ms_cooldown"]=809,
+	["return_%_of_maximum_mana_as_lightning_damage_to_attacker_while_channelling"]=810,
+	["returning_projectiles_always_pierce"]=1438,
+	["rip_support_buff_base_duration"]=477,
+	["rip_support_life_regeneration_rate_+%"]=477,
+	["rip_support_life_remnant_creation_radius"]=811,
+	["runic_boosted_attack_damage_%_gained_as_physical"]=812,
+	["sacrifice_%_life_on_skill_use"]=813,
+	["sacrificial_lamb_minion_always_detonatable"]=814,
+	["sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"]=815,
+	["sand_disk_physical_damage_+%_final_from_sandstorm_support"]=816,
+	["seal_gain_frequency_+%"]=23,
+	["shapeshift_slam_skill_aftershock_chance_%"]=818,
+	["sharpened_blades_duration_ms"]=241,
+	["sharpened_blades_gain_%_of_damage_as_physical_on_slicing"]=242,
+	["sharpened_blades_max_stacks"]=243,
+	["shock_chance_+%"]=819,
+	["shock_duration_+%"]=820,
+	["shock_effect_+%"]=821,
+	["shock_nearby_enemy_area_of_effect_radius"]=874,
+	["shock_nearby_enemy_base_area_of_effect_radius"]=874,
+	["shocks_reflected_to_self"]=822,
+	["sigil_repeat_frequency_+%"]=823,
+	["skill_additional_projectiles_per_seal_broken"]=25,
+	["skill_area_of_effect_+%_from_storm_current_lifetime_cap"]=826,
+	["skill_area_of_effect_+%_if_used_from_readied"]=825,
+	["skill_area_of_effect_+%_per_broken_seal"]=26,
+	["skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap"]=826,
+	["skill_aura_also_disables_non_blessing_mana_reservation_skills"]=827,
+	["skill_buff_effect_+%"]=828,
+	["skill_can_only_use_bow"]=1368,
+	["skill_can_only_use_non_melee_weapons"]=1371,
+	["skill_can_own_mirage_archers"]=829,
+	["skill_cannot_be_used_unless_stationary_for_X_ms"]=830,
+	["skill_cannot_generate_endurance_charges"]=831,
+	["skill_cannot_generate_frenzy_charges"]=832,
+	["skill_cannot_generate_power_charges"]=833,
+	["skill_conditional_requires_X_volatility"]=834,
+	["skill_consume_corpse_within_X_units_on_use"]=835,
+	["skill_consume_frenzy_charge_to_armour_break_for_%_of_physical_damage"]=836,
+	["skill_consume_frenzy_charge_to_gain_skill_speed_+%_final"]=837,
+	["skill_consume_power_charge_to_gain_critical_strike_chance_+%_final"]=838,
+	["skill_consume_up_to_X_corpses_on_use"]=835,
+	["skill_count_as_consuming_darkness_amount_+%_final"]=839,
+	["skill_detonate_random_volatility_amount_on_use"]=840,
+	["skill_detonation_time_+%"]=841,
+	["skill_echoes_per_seal_broken"]=27,
+	["skill_effect_and_damaging_ailment_duration_+%"]=842,
+	["skill_effect_duration_+%"]=843,
+	["skill_effect_duration_+%_while_dead"]=844,
+	["skill_enemies_affected_by_non_ailment_damage_over_time_life_regeneration_rate_+%"]=845,
+	["skill_gain_seal_every_x_hits_blocked"]=21,
+	["skill_grenade_detonate_only_at_end_of_duration"]=846,
+	["skill_has_double_limit"]=847,
+	["skill_has_spectral_arrows"]=238,
+	["skill_hyena_cackle_size"]=848,
+	["skill_is_blessing_skill"]=824,
+	["skill_maximum_energy_+%"]=849,
+	["skill_maximum_number_of_combo_stacks"]=219,
+	["skill_mysticism_effect_+%"]=850,
+	["skill_offering_targets_an_additional_skeleton"]=851,
+	["skill_rapid_fire_repeats_per_broken_seal"]=28,
+	["skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit"]=852,
+	["skill_uncapped_combo_counter"]=220,
+	["skill_unusable_until_moved_X_distance"]=854,
+	["skill_used_by_fractured_mimic_spell_damage_+%_final"]=855,
+	["skill_werewolf_pack_size"]=856,
+	["skill_wolf_pack_size"]=857,
+	["skills_are_usable_without_mana_cost_while_surrounded"]=858,
+	["slam_aftershock_chance_%"]=859,
+	["slam_skill_area_of_effect_+%"]=860,
+	["snipe_triggered_skill_damage_+%_final"]=861,
+	["spell_critical_strike_chance_+%"]=862,
+	["spell_damage_+%"]=863,
+	["spell_daze_on_critical_hit_dealing_physical_damage"]=864,
+	["spell_only_castable_on_death"]=147,
+	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"]=865,
+	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack"]=866,
+	["spell_uncastable_if_triggerable"]=147,
+	["spells_consume_x_endurance_charges_to_become_ancestrally_boosted"]=199,
+	["spellslinger_trigger_on_wand_attack_%"]=150,
+	["static_strike_base_zap_frequency_ms"]=867,
+	["static_strike_zap_speed_+%"]=868,
+	["storm_barrier_grants_life_regeneration_rate_per_minute_%"]=869,
+	["storm_skills_spawn_at_initiator_location"]=870,
+	["stormfire_support_shocks_from_skill_do_not_expire_on_ingited_targets"]=871,
+	["strikes_are_ancestrally_boosted"]=200,
+	["summon_2_totems"]=78,
+	["summon_cold_resistance_+"]=137,
+	["summon_fire_resistance_+"]=136,
+	["summon_lightning_resistance_+"]=138,
+	["summon_mirage_archer_on_hit"]=872,
+	["summon_totem_cast_speed_+%"]=873,
+	["support_%_chance_to_shock_nearby_enemy_on_shock"]=874,
+	["support_%_chance_to_trigger_deadly_current_on_shock_or_electrocute"]=875,
+	["support_%_chance_trigger_flesh_chunks_on_applying_bleed"]=876,
+	["support_%_chance_trigger_flesh_chunks_on_slice"]=877,
+	["support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"]=878,
+	["support_%_of_total_cast_time_as_base_skill_seal_gain_interval"]=22,
+	["support_ablation_offering_skill_damage_+%_final"]=879,
+	["support_acrimony_damage_over_time_+%_final"]=880,
+	["support_active_skill_consume_enemy_freeze_to_apply_chill"]=1427,
+	["support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"]=1422,
+	["support_additional_accurary_rating_+%_final"]=881,
+	["support_additional_fissures_damage_+%_final"]=882,
+	["support_additional_fissures_skill_speed_+%_final"]=883,
+	["support_additional_totem_damage_+%_final"]=112,
+	["support_additional_trap_%_chance_for_1_additional_trap"]=884,
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"]=885,
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"]=886,
+	["support_advancing_assault_projectile_damage_+%_final"]=887,
+	["support_ailment_cooldown_ailment_chance_+%_final"]=888,
+	["support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"]=889,
+	["support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"]=890,
+	["support_ammo_conservation_crossbow_reload_speed_+%_final"]=891,
+	["support_ancestor_slam_totem_damage_+%_final"]=29,
+	["support_ancestral_call_damage_+%_final"]=892,
+	["support_ancestral_slam_big_hit_area_+%"]=206,
+	["support_ancestral_slam_big_hit_hit_damage_+%_final"]=205,
+	["support_ancestral_warrior_totem_attack_speed_+%_final"]=893,
+	["support_aoe_cooldown_aoe_+%_final"]=894,
+	["support_apply_daze_on_armour_break"]=895,
+	["support_apply_daze_on_warcry"]=896,
+	["support_apply_exposure_for_X_ms_on_freeze"]=897,
+	["support_arcane_archery_damage_+%_final"]=898,
+	["support_arcane_surge_base_duration_ms"]=173,
+	["support_arcane_surge_gain_buff_on_%_of_maximum_mana_use_threshold"]=173,
+	["support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge"]=899,
+	["support_area_concentrate_area_damage_+%_final"]=35,
+	["support_area_of_effect_+%_final"]=900,
+	["support_armour_break_attack_speed_+%_final"]=901,
+	["support_armour_explosion"]=902,
+	["support_arms_length_knockback_distance_+%_final"]=903,
+	["support_astral_projection_aoe_+%_final"]=904,
+	["support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"]=905,
+	["support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"]=906,
+	["support_attack_skills_elemental_damage_+%_final"]=33,
+	["support_attack_totem_attack_speed_+%_final"]=158,
+	["support_atziri_curse_effect_+%_final"]=907,
+	["support_auto_shotgun_attack_speed_+%_final"]=908,
+	["support_auto_shotgun_damage_+%_final"]=909,
+	["support_auto_shotgun_projectile_count_+%_final"]=910,
+	["support_auto_shotgun_reload_speed_+%_final"]=911,
+	["support_bane_curse_effect_+%_final"]=154,
+	["support_barrage_attack_time_+%_per_projectile_fired"]=912,
+	["support_barrage_damage_+%_final"]=36,
+	["support_base_cruelty_duration_ms"]=175,
+	["support_base_lifetap_buff_duration"]=1126,
+	["support_better_ailments_damaging_ailment_effect_+%_final"]=113,
+	["support_better_ailments_hit_damage_+%_final"]=114,
+	["support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"]=913,
+	["support_blasphemy_curse_effect_+%_final"]=155,
+	["support_blazing_crits_base_duration_ms"]=914,
+	["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"]=914,
+	["support_blood_fountain_life_regeneration_rate_per_minute_%"]=915,
+	["support_blood_thirst_damage_+%_final"]=916,
+	["support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies"]=161,
+	["support_blunt_chance_to_trigger_shockwave_on_hit_%"]=917,
+	["support_bone_spire_trigger_on_hit"]=918,
+	["support_brand_area_of_effect_+%_final"]=919,
+	["support_brand_damage_+%_final"]=920,
+	["support_break_%_armour_on_freeze_or_electrocute"]=921,
+	["support_brink_damage_+%_final_vs_heavy_stunned_target"]=922,
+	["support_brink_hit_damage_stun_multiplier_+%_final"]=923,
+	["support_brutality_physical_damage_+%_final"]=115,
+	["support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"]=924,
+	["support_buried_blade_fountain_melee_weapon_damage_+%_final"]=925,
+	["support_burning_damage_+%_final"]=926,
+	["support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"]=927,
+	["support_bursting_plague_max_value_%_of_max_life"]=928,
+	["support_bursting_plague_store_%_poison_applied_magnitude_towards_burst"]=928,
+	["support_called_shots_additional_projectiles_when_matching_indicated_direction"]=929,
+	["support_called_shots_enable_directional_buff"]=221,
+	["support_called_shots_projectile_damage_+%_final_when_matching_direction"]=930,
+	["support_cannibalism_recover_%_maximum_life_on_kill"]=931,
+	["support_cast_on_crit_quality_attack_damage_+%_final"]=932,
+	["support_cast_on_crit_spell_damage_+%_final"]=45,
+	["support_cast_on_melee_kill_spell_damage_+%_final"]=46,
+	["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"]=933,
+	["support_cast_while_channelling_triggered_skill_damage_+%_final"]=47,
+	["support_cast_while_channelling_triggered_skill_non_damaging_ailment_effect_+%"]=934,
+	["support_catalysing_elements_triggers_elemental_discharge"]=935,
+	["support_chain_hit_damage_+%_final"]=97,
+	["support_chain_hit_damage_+%_final_after_chaining"]=96,
+	["support_chain_reaction_damage_+%_final"]=936,
+	["support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"]=937,
+	["support_chance_to_bleed_bleeding_effect_+%_final"]=938,
+	["support_chance_to_ignite_fire_damage_+%_final"]=116,
+	["support_chanelling_damage_+%_final_per_second_channelling"]=939,
+	["support_channelling_damage_cap"]=939,
+	["support_chaos_attacks_damage_+%_final"]=940,
+	["support_chaos_damage_+%_final_if_corpse_consumed_on_use"]=941,
+	["support_chaos_damage_+%_final_per_corpse_consumed_on_use"]=942,
+	["support_chaos_support_elemental_damage_+%_final"]=943,
+	["support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"]=944,
+	["support_chaotic_assassination_skill_effect_duration_+%_final"]=945,
+	["support_chaotic_freeze_dots_allow_enemies_to_be_frozen_by_chaos_damage"]=946,
+	["support_charge_inhibitor_damage_+%_final_if_you_have_charge"]=947,
+	["support_charged_shots_%_damage_to_gain_as_lightning"]=949,
+	["support_charged_shots_applies_every_X_shots"]=948,
+	["support_charged_shots_recover_%_mana_cost_on_use"]=950,
+	["support_charm_charges_gained_+%_final_from_killing_blow"]=951,
+	["support_chilled_ground_effect_duration_+%_final"]=952,
+	["support_chilly_blade_ground_effect_radius_+%_max"]=953,
+	["support_chilly_blade_ground_effect_radius_+%_per_second"]=953,
+	["support_chilly_blades_chilled_ground_radius"]=954,
+	["support_clarity_mana_regeneration_rate_+%"]=955,
+	["support_close_combat_attack_damage_+%_final_from_distance"]=956,
+	["support_clustertrap_damage_+%_final"]=957,
+	["support_cold_and_fire_damage_+%_final"]=958,
+	["support_cold_and_lightning_damage_+%_final"]=959,
+	["support_cold_exposure_damage_+%_final"]=960,
+	["support_cold_inhibitor_cold_damage_+%_final_if_you_have_a_cold_infusion"]=961,
+	["support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"]=962,
+	["support_combo_finisher_damage_+%_final"]=963,
+	["support_combo_finisher_damage_+%_final_per_combo"]=964,
+	["support_combo_finisher_max_combo_required"]=966,
+	["support_combo_finisher_next_use_requires_x_additional_combo"]=965,
+	["support_combo_finisher_required_number_of_combo_stacks"]=966,
+	["support_command_skill_damage_+%_final"]=967,
+	["support_concentrated_effect_skill_area_of_effect_+%_final"]=56,
+	["support_concoct_bleed_effect_+%_final_per_life_flask_charge_consumed"]=968,
+	["support_conduction_chance_to_shock_+%_final"]=969,
+	["support_consume_X_endurance_charges_on_use"]=970,
+	["support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"]=245,
+	["support_consume_power_charge_to_gain_curse_duration_+%_final"]=971,
+	["support_controlled_destruction_critical_strike_chance_+%_final"]=83,
+	["support_controlled_destruction_spell_damage_+%_final"]=107,
+	["support_cooldown_reduction_cooldown_recovery_+%"]=972,
+	["support_corrupting_cry_%_life_cost_per_supported_skill_trigger_or_use_recently_up_to_30%"]=973,
+	["support_corrupting_cry_%_life_lost_per_corrupting_blood_applied"]=975,
+	["support_corrupting_cry_area_of_effect_+%_final"]=974,
+	["support_crater_trigger_fissure_on_landing"]=976,
+	["support_crazed_minions_minion_damage_+%_final_if_revived_recently"]=977,
+	["support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"]=978,
+	["support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"]=979,
+	["support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"]=980,
+	["support_create_jagged_ground_if_consumed_endurance_charge"]=981,
+	["support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"]=982,
+	["support_crescendo_non_final_strike_attack_speed_+%"]=983,
+	["support_crit_cooldown_crit_chance_+%_final"]=984,
+	["support_critical_damage_critical_strike_chance_+%_final"]=985,
+	["support_critical_damage_hit_damage_+%_final"]=986,
+	["support_cruelty_hit_damage_+%_final"]=117,
+	["support_crushing_stuns_crush_on_stun_ms"]=987,
+	["support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life"]=988,
+	["support_crystalshatter_buff_duration"]=988,
+	["support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"]=1436,
+	["support_culmination_damage_+%_final_per_combo_stack"]=989,
+	["support_curse_effect_+%_final"]=991,
+	["support_cursed_ground_trigger_curse_explosion_on_hazard_trigger_chance_%"]=992,
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"]=993,
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"]=994,
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"]=995,
+	["support_damage_while_on_full_life_+%_final"]=32,
+	["support_danse_macabre_offering_skill_damage_+%_final_if_consumed_additional_skeleton"]=996,
+	["support_dark_torture_darkness_cost"]=997,
+	["support_daze_break_duration_ms"]=998,
+	["support_dazed_cry_duration_ms"]=999,
+	["support_deadly_poison_hit_damage_+%_final"]=1000,
+	["support_deadly_poison_poison_effect_+%_final"]=1001,
+	["support_deatheater_consume_up_to_X_corpses_on_entering_stealth"]=1002,
+	["support_deatheater_corpse_search_radius"]=1002,
+	["support_deatheater_recover_%_maximum_life_per_corpse"]=1003,
+	["support_deatheater_recover_%_maximum_mana_per_corpse"]=1003,
+	["support_debilitate_hit_damage_+%_final_max"]=101,
+	["support_debilitate_hit_damage_+%_final_per_poison_stack"]=101,
+	["support_debilitate_poison_effect_+%_final"]=102,
+	["support_decay_damage_+%_final"]=1004,
+	["support_decay_decay_inflicted_+%_final"]=1005,
+	["support_deceleration_projectile_damage_+%_final"]=1006,
+	["support_deep_cuts_bleeding_effect_+%_final"]=1007,
+	["support_deep_cuts_hit_damage_+%_final"]=1008,
+	["support_delayed_reaction_base_hazard_duration_override"]=1009,
+	["support_deliberation_damage_+%_final"]=1010,
+	["support_deliberation_movement_speed_penalty_+%_final_while_performing_action"]=1011,
+	["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"]=1012,
+	["support_derange_damage_over_time_+%_final"]=1013,
+	["support_discount_accuracy_rating_+%_final_if_empowered"]=1014,
+	["support_discount_skill_cost_+%_final_if_empowered"]=1015,
+	["support_divine_cry_damage_+%_final"]=1016,
+	["support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds"]=1017,
+	["support_dominus_grasp_chain_count_+%_final"]=91,
+	["support_double_barrel_crossbow_reload_speed_-%_final"]=1018,
+	["support_double_barrel_number_of_crossbow_bolts_+"]=1019,
+	["support_double_number_of_cooldown_uses"]=1020,
+	["support_drained_ailment_damage_over_time_+%_final_if_ailment_consumed"]=1021,
+	["support_dual_cascade_aftershocks_attack_speed_+%_final"]=1022,
+	["support_echo_damage_+%_final"]=30,
+	["support_echoing_cry_area_of_effect_+%_final"]=1023,
+	["support_echoing_cry_damage_+%_final"]=1024,
+	["support_echoing_cry_warcry_monster_power_+%_final"]=1025,
+	["support_efficacy_damage_over_time_+%_final"]=111,
+	["support_efficacy_spell_damage_+%_final"]=108,
+	["support_electrocute_damage_+%_final"]=1026,
+	["support_electrocute_lineage_triggers_explosion"]=1027,
+	["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"]=1028,
+	["support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"]=1029,
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"]=1030,
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"]=1031,
+	["support_elemental_proliferation_damage_+%_final"]=31,
+	["support_empowered_culling_strike"]=1032,
+	["support_empowered_damage_+%_final"]=1033,
+	["support_empowers_x_additional_other_skills"]=1034,
+	["support_enraged_warcry_+%_damage_final_for_exerted_attacks"]=1360,
+	["support_enter_shadow_gain_darkness_on_entering_stealth"]=1035,
+	["support_eternal_flame_chance_to_ignite_+%_final"]=1036,
+	["support_executioner_damage_+%_final_while_on_low_life"]=1037,
+	["support_executioner_damage_vs_enemies_on_low_life_+%_final"]=1038,
+	["support_executioner_gain_one_rare_monster_mod_on_kill_ms"]=1039,
+	["support_executioner_gain_two_rare_monster_mod_on_kill_ms"]=1040,
+	["support_executioner_refresh_stolen_mod_on_hitting_rare_or_unique_monster_chance_%"]=1041,
+	["support_explosive_growth_trigger_explosion_on_plant_growth"]=1042,
+	["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"]=1043,
+	["support_far_combat_attack_damage_+%_final_from_distance"]=1044,
+	["support_faster_attacks_attack_speed_+%_final"]=1045,
+	["support_faster_attacks_damage_+%_final"]=1046,
+	["support_faster_casting_cast_speed_+%_final"]=1047,
+	["support_faster_casting_damage_+%_final"]=1048,
+	["support_faster_projectiles_projectile_speed_+%_final"]=1049,
+	["support_fiery_demise_base_buff_duration"]=1050,
+	["support_fiery_demise_buff_grant_maximum_added_fire_damage"]=1050,
+	["support_fiery_demise_buff_grant_minimum_added_fire_damage"]=1050,
+	["support_fire_and_lightning_damage_+%_final"]=1051,
+	["support_fire_exposure_damage_+%_final"]=1052,
+	["support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"]=1053,
+	["support_fire_inhibitor_fire_damage_+%_final_if_you_have_a_fire_infusion"]=1054,
+	["support_focus_curse_curse_delay_+%_final"]=1055,
+	["support_focused_ballista_totem_attack_speed_+%_final"]=1056,
+	["support_focused_ballista_totem_damage_+%_final"]=1057,
+	["support_fork_forked_projectile_damage_+%_final"]=103,
+	["support_fork_projectile_damage_+%_final"]=100,
+	["support_fortify_melee_damage_+%_final"]=1058,
+	["support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"]=1059,
+	["support_frostfire_ignite_effect_+%_final_per_freeze_consumption"]=1060,
+	["support_frozen_fragments_create_ice_fragment_every_X_life_lost"]=1061,
+	["support_fury_base_buff_duration"]=1062,
+	["support_fury_buff_grant_%_added_physical_damage"]=1062,
+	["support_fury_hit_damage_stun_multiplier_+%_final"]=1063,
+	["support_fusillade_skill_speed_+%_final"]=1064,
+	["support_gain_X_frenzy_charges_on_dismembering_killing_blow"]=1065,
+	["support_gain_X_guard_on_skill_use"]=234,
+	["support_gambleshot_projectile_damage_+%_final"]=1066,
+	["support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"]=1067,
+	["support_gem_elemental_damage_+%_final"]=118,
+	["support_ghost_base_duration"]=1068,
+	["support_glacier_ice_crystal_maximum_life_+%_final"]=1069,
+	["support_glory_required_+%_final"]=1070,
+	["support_greater_projectile_intensity_projectile_damage_+%_final"]=1071,
+	["support_greater_volley_projectile_damage_+%_final"]=1220,
+	["support_greatwood_life_regeneration_rate_per_minute_%_per_totem_in_radius"]=1072,
+	["support_greatwood_maximum_life_+%_final"]=1073,
+	["support_greatwood_maximum_number_of_active_totems_in_radius_for_effects"]=1074,
+	["support_greatwood_number_of_active_totems_in_base_radius_to_track"]=1075,
+	["support_grenade_damage_+%_final"]=1076,
+	["support_ground_effect_radius_+%_final_per_second"]=1077,
+	["support_ground_effect_radius_+%_final_per_second_max"]=1077,
+	["support_ground_effect_radius_+%_max"]=1078,
+	["support_ground_effect_radius_+%_per_second"]=1078,
+	["support_guard_on_skill_use_cooldown_ms"]=234,
+	["support_guard_on_skill_use_duration_ms"]=236,
+	["support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"]=1079,
+	["support_hatching_elementals_triggered_on_shatter"]=1080,
+	["support_healing_runes_healing_per_ward_spent_%"]=1081,
+	["support_healing_runes_healing_pulse_interval_ms"]=1081,
+	["support_healing_runes_maximum_ward_spent_per_pulse_%"]=1081,
+	["support_heft_maximum_physical_damage_+%_final"]=1082,
+	["support_herbalism_life_recovery_+%_from_life_flasks"]=1083,
+	["support_hextouch_curse_effect_+%_final"]=156,
+	["support_hide_of_helbrym_soak_duration_ms"]=1084,
+	["support_hinder_dots_also_apply_hinder"]=1085,
+	["support_hit_damage_stun_multiplier_+%_final_from_current_poise"]=1086,
+	["support_hits_inflict_sundered_armour_on_hit"]=1087,
+	["support_holy_descent_consecrated_ground_base_duration_ms"]=1088,
+	["support_holy_descent_consecrated_ground_on_landing_radius"]=1089,
+	["support_hourglass_display_cooldown_time_ms"]=1090,
+	["support_hypothermia_cold_damage_over_time_+%_final"]=1091,
+	["support_hypothermia_damage_+%_vs_chilled_enemies_final"]=1092,
+	["support_hypothermia_hit_damage_freeze_multiplier_+%_final"]=1093,
+	["support_ice_bite_base_buff_duration"]=1096,
+	["support_ice_bite_buff_grant_%_added_cold_attack_damage"]=1094,
+	["support_ice_bite_hit_damage_freeze_multiplier_+%_final"]=1097,
+	["support_ice_bite_vs_unique_buff_duration_+%_final"]=1095,
+	["support_icicle_ice_crystal_maximum_life_+%_final"]=1098,
+	["support_ignite_duration_ignite_effect_+%_final"]=1099,
+	["support_ignite_prolif_ignite_effect_+%_final"]=119,
+	["support_ignite_proliferation_radius"]=66,
+	["support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"]=1100,
+	["support_ignited_ground_effect_duration_+%_final"]=1101,
+	["support_ignition_chance_to_ignite_+%_final"]=1102,
+	["support_immolate_base_buff_duration"]=1103,
+	["support_immolate_buff_grant_%_added_fire_damage"]=1103,
+	["support_immolate_chance_to_ignite_+%_final"]=1104,
+	["support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"]=1105,
+	["support_impending_doom_curse_duration_+%_final"]=1106,
+	["support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"]=1107,
+	["support_increased_area_damage_+%_final"]=1108,
+	["support_increased_armour_break_armour_break_amount_+%_final"]=1109,
+	["support_inevitable_criticals_critical_strike_chance_+%_cap"]=1110,
+	["support_inevitable_criticals_critical_strike_chance_+%_per_second"]=1110,
+	["support_inevitable_criticals_critical_strike_multiplier_+%_final_cap"]=1111,
+	["support_inevitable_criticals_critical_strike_multiplier_+%_final_per_second"]=1111,
+	["support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"]=201,
+	["support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"]=1112,
+	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"]=1113,
+	["support_innervate_buff_base_duration_ms"]=1114,
+	["support_innervate_buff_grant_%_added_lightning_attack_damage"]=1114,
+	["support_innervate_chance_to_shock_+%_final"]=1115,
+	["support_inspiration_cost_+%_final"]=1116,
+	["support_jagged_ground_area_of_effect_+%_final"]=1117,
+	["support_jagged_ground_base_duration_ms"]=981,
+	["support_knights_ferocity_crush_on_hit_ms"]=235,
+	["support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action"]=1118,
+	["support_knockback_wave_on_stunned"]=1119,
+	["support_last_gasp_attack_and_cast_speed_+%_while_undying"]=1437,
+	["support_last_gasp_duration_ms"]=1120,
+	["support_last_gasp_minion_soul_eater_while_undying"]=1121,
+	["support_lasting_shock_chance_to_shock_+%_final"]=1122,
+	["support_lesser_multiple_projectile_damage_+%_final"]=39,
+	["support_life_flask_charges_gained_+%_final_from_killing_blow"]=1123,
+	["support_lifetap_damage_+%_final_while_buffed"]=1125,
+	["support_lifetap_spent_life_threshold"]=1124,
+	["support_lightning_exposure_damage_+%_final"]=1127,
+	["support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"]=1128,
+	["support_lightning_inhibitor_lightning_damage_+%_final_if_you_have_a_lightning_infusion"]=1129,
+	["support_limit_skill_effect_duration_+%_final"]=1130,
+	["support_lineage_remnants_grant_cdr_buff_on_collection"]=1131,
+	["support_lingering_mirage_damage_+%_final"]=1132,
+	["support_lockdown_distance_based_pin_damage_+%_final"]=1133,
+	["support_long_fuse_detonation_damage_+%_final"]=1134,
+	["support_loyalty_parent_damage_takes_%_from_companion_life"]=1135,
+	["support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms"]=202,
+	["support_lundaras_gale_base_repeat_interval_ms"]=1137,
+	["support_lundaras_gale_cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=1138,
+	["support_maim_chance_physical_damage_+%_final"]=120,
+	["support_maimed_enemies_physical_damage_taken_+%"]=1139,
+	["support_mana_flask_charges_gained_+%_final_from_killing_blow"]=1140,
+	["support_mana_fountain_mana_regeneration_rate_+%"]=1141,
+	["support_manaforged_arrows_damage_+%_final"]=1142,
+	["support_manaforged_arrows_hit_damage_+%_final_per_mana_spent"]=1143,
+	["support_manaforged_arrows_mana_cost_%_threshold"]=1403,
+	["support_max_attack_damage_+%_final_if_current_poise_is_nonzero"]=1144,
+	["support_measured_speed_attack_speed_+%_final_per_stack"]=1145,
+	["support_measured_speed_disabled_ms"]=1146,
+	["support_measured_speed_maximum_stacks"]=1146,
+	["support_meat_shield_minion_damage_+%_final"]=1147,
+	["support_medveds_felling_lose_x%_of_life_per_5_rage_on_skill_use"]=232,
+	["support_meginord_damage_+%_final"]=121,
+	["support_melee_damage_+%_final_vs_higher_percent_life_target"]=1148,
+	["support_melee_damage_+%_final_vs_lower_percent_life_target"]=1148,
+	["support_melee_physical_damage_+%_final"]=682,
+	["support_melee_physical_damage_attack_speed_+%_final"]=1149,
+	["support_melee_splash_damage_+%_final"]=125,
+	["support_melee_splash_damage_+%_final_for_splash"]=127,
+	["support_minion_damage_+%_final"]=1151,
+	["support_minion_damage_minion_life_+%_final"]=1152,
+	["support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana"]=1153,
+	["support_minion_damage_with_non_command_skills_+%_final"]=1154,
+	["support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"]=1155,
+	["support_minion_defensive_stance_minion_damage_taken_+%_final"]=1156,
+	["support_minion_focus_fire_critical_strike_chance_+%_vs_focused_target"]=1158,
+	["support_minion_focus_fire_critical_strike_multiplier_+_vs_focused_target"]=1159,
+	["support_minion_focus_fire_damage_+%_final_vs_focussed_target"]=1160,
 	["support_minion_instability_minion_base_fire_area_damage_%_of_maximum_life_per_minute"]=194,
-	["support_minion_maximum_life_+%_final"]=1074,
-	["support_minion_pact_damage_+%_final"]=1075,
-	["support_minion_pact_user_life_%_removed_from_nearby_minion"]=1075,
-	["support_minion_totem_resistance_elemental_damage_+%_final"]=1076,
-	["support_minion_use_focussed_target"]=1077,
-	["support_minions_ignite_for_%_max_life"]=1078,
-	["support_mirage_archer_attack_speed_+%_final"]=1079,
-	["support_mirage_archer_base_duration"]=1080,
-	["support_mirage_archer_damage_+%_final"]=1081,
-	["support_mobile_assault_skill_speed_+%_final"]=1082,
-	["support_mobility_damage_+%_final"]=1083,
-	["support_mobility_movement_speed_penalty_+%_final_while_performing_action"]=1084,
-	["support_momentum_distance_travelled_to_gain_momentum"]=1085,
-	["support_momnetum_damage_+%_final_with_momentum"]=1085,
-	["support_more_duration_skill_effect_duration_+%_final"]=1086,
-	["support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"]=1314,
-	["support_mothers_declaration_intimidate_enemies_when_they_enter_your_presence_base_duration_ms"]=1087,
-	["support_mothers_ward_base_duration_ms"]=1088,
-	["support_multi_poison_poison_duration_+%_final"]=1089,
-	["support_multicast_cast_speed_+%_final"]=123,
-	["support_multiple_attack_and_cast_speed_+%_final"]=1090,
-	["support_multiple_attack_damage_+%_final"]=125,
-	["support_multiple_attacks_melee_attack_speed_+%_final"]=124,
-	["support_multiple_damage_+%_final"]=28,
-	["support_multiple_orbs_area_of_effect_+%_final"]=1091,
-	["support_multiple_projectiles_critical_strike_chance_+%_final"]=50,
-	["support_multithrow_damage_+%_final"]=127,
-	["support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"]=1092,
-	["support_no_fear_damage_+%_final_per_second_up_to_30%"]=1093,
-	["support_nova_projectiles_damage_+%_final"]=1094,
-	["support_number_of_additional_uses_before_expiry"]=1095,
-	["support_overextend_critical_strike_multiplier_+%_final"]=1096,
-	["support_overpower_damage_+%_final"]=1097,
-	["support_overpower_hit_damage_stun_multiplier_+%_final"]=1098,
-	["support_parallel_projectile_number_of_points_per_side"]=1099,
-	["support_parallel_projectiles_damage_+%_final"]=1100,
-	["support_phys_chaos_projectile_chaos_damage_over_time_+%_final"]=1101,
-	["support_phys_chaos_projectile_physical_damage_over_time_+%_final"]=1102,
-	["support_phys_chaos_projectile_spell_physical_projectile_damage_+%_final"]=1103,
-	["support_physical_damage_%_to_gain_as_daze_build_up"]=1104,
-	["support_pierce_damage_+%_final_per_pierced_target"]=1105,
-	["support_pierce_projectile_damage_+%_final_if_pierced_enemy"]=1106,
-	["support_pin_buildup_pin_instead_of_stun"]=1107,
-	["support_pin_hit_damage_stun_multiplier_+%_final"]=1108,
-	["support_pin_physical_damage_can_pin"]=1109,
-	["support_pin_pin_buildup_+%_final"]=1110,
-	["support_pin_pin_duration_+%_final"]=1111,
-	["support_pinpoint_critical_strike_chance_+%_final"]=1112,
-	["support_pinpoint_critical_strike_multiplier_+%_final"]=1113,
-	["support_poison_poison_effect_+%_final"]=99,
-	["support_power_charge_on_crit_damage_+%_final_per_power_charge"]=1114,
-	["support_precision_accuracy_rating_+%"]=1115,
-	["support_projectile_attack_physical_damage_+%_final"]=1116,
-	["support_projectile_attack_speed_+%_final"]=1117,
-	["support_pulverise_area_of_effect_+%_final"]=1118,
-	["support_pulverise_attack_speed_+%_final"]=1119,
-	["support_pulverise_melee_area_damage_+%_final"]=1120,
-	["support_pure_shock_shock_duration_+%_final"]=1121,
-	["support_rage_attack_damage_+%_final"]=1123,
-	["support_rage_attack_speed_+%_while_not_at_maximum_rage"]=1124,
-	["support_rage_fountain_rage_regeneration_per_minute"]=1125,
-	["support_rage_gain_rage_on_melee_hit_cooldown_ms"]=1126,
-	["support_rageforged_consumes_X_rage_to_enrage_skill_use"]=1127,
-	["support_rageforged_enraged_damage_+%_final"]=1127,
-	["support_rain_projectile_damage_+%_final"]=29,
-	["support_randomise_higher_aoe_+%_final"]=1128,
-	["support_randomise_higher_damage_+%_final"]=1130,
-	["support_randomise_higher_projectile_speed_+%_final"]=1129,
-	["support_randomise_higher_recover_%_cost_on_use"]=1131,
-	["support_randomise_lower_aoe_+%_final"]=1128,
-	["support_randomise_lower_damage_+%_final"]=1130,
-	["support_randomise_lower_projectile_speed_+%_final"]=1129,
-	["support_randomise_lower_recover_%_cost_on_use"]=1131,
-	["support_rapid_activation_brand_activation_rate_+%_final"]=1132,
-	["support_rapid_activation_brand_skill_only_primary_duration_+%_final"]=162,
-	["support_rapid_activation_brand_skill_only_secondary_duration_+%_final"]=163,
-	["support_rapid_decay_damage_over_time_+%_final"]=104,
-	["support_reach_accuracy_within_2m_+%_final"]=1133,
-	["support_reach_area_of_effect_+%_final"]=1134,
-	["support_recover_%_maximum_energy_shield_killing_shocked_enemies"]=1135,
-	["support_reduced_duration_damage_+%_final"]=160,
-	["support_reduced_duration_skill_effect_duration_+%_final"]=161,
-	["support_regenerate_mana_per_minute_on_shock"]=1139,
-	["support_relentless_rage_gain_X_rage_on_skill_use_if_enough_was_spent"]=1140,
-	["support_relentless_rage_spending_X_rage_grants_rage_on_next_skill_use"]=1140,
-	["support_remote_mine_2_base_mine_detonation_time_ms"]=1141,
-	["support_remote_mine_2_base_mine_duration"]=69,
-	["support_remote_mine_2_chance_to_deal_double_damage_%_against_enemies_near_mines"]=1318,
-	["support_remote_mine_2_damage_+%_final"]=1142,
-	["support_remote_mine_damage_+%_final_per_mine_detonation_cascade"]=1143,
-	["support_remote_mine_hit_damage_+%_final"]=1144,
-	["support_retreating_assault_melee_damage_+%_final"]=1145,
-	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds"]=1146,
-	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"]=1147,
-	["support_return_projectile_damage_+%_final"]=100,
+	["support_minion_maximum_life_+%_final"]=1161,
+	["support_minion_pact_damage_+%_final"]=1162,
+	["support_minion_pact_user_life_%_removed_from_nearby_minion"]=1162,
+	["support_minion_totem_resistance_elemental_damage_+%_final"]=1163,
+	["support_minion_use_focussed_target"]=1164,
+	["support_minions_ignite_for_%_max_life"]=1165,
+	["support_mirage_archer_attack_speed_+%_final"]=1166,
+	["support_mirage_archer_base_duration"]=1167,
+	["support_mirage_archer_damage_+%_final"]=1168,
+	["support_mobile_assault_skill_speed_+%_final"]=1169,
+	["support_mobility_damage_+%_final"]=1170,
+	["support_mobility_movement_speed_penalty_+%_final_while_performing_action"]=1171,
+	["support_momentum_distance_travelled_to_gain_momentum"]=1172,
+	["support_momnetum_damage_+%_final_with_momentum"]=1172,
+	["support_more_duration_skill_effect_duration_+%_final"]=1173,
+	["support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"]=1423,
+	["support_mothers_declaration_intimidate_enemies_when_they_enter_your_presence_base_duration_ms"]=1174,
+	["support_mothers_ward_base_duration_ms"]=1175,
+	["support_multi_poison_poison_duration_+%_final"]=1176,
+	["support_multicast_cast_speed_+%_final"]=129,
+	["support_multiple_arrows_projectile_speed_+%_final"]=1177,
+	["support_multiple_attack_and_cast_speed_+%_final"]=1178,
+	["support_multiple_attack_damage_+%_final"]=131,
+	["support_multiple_attacks_melee_attack_speed_+%_final"]=130,
+	["support_multiple_damage_+%_final"]=37,
+	["support_multiple_orbs_area_of_effect_+%_final"]=1179,
+	["support_multiple_projectiles_critical_strike_chance_+%_final"]=60,
+	["support_multithrow_damage_+%_final"]=133,
+	["support_next_skill_used_from_readied_gains_area_of_effect_+%"]=1180,
+	["support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"]=1181,
+	["support_no_fear_damage_+%_final_per_second_up_to_30%"]=1182,
+	["support_nova_projectiles_damage_+%_final"]=1183,
+	["support_number_of_additional_uses_before_expiry"]=1184,
+	["support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"]=1185,
+	["support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"]=1186,
+	["support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"]=1187,
+	["support_overextend_critical_strike_multiplier_+%_final"]=1188,
+	["support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"]=1189,
+	["support_overflowing_channel_damage_+%_final"]=1190,
+	["support_overpower_damage_+%_final"]=1191,
+	["support_overpower_hit_damage_stun_multiplier_+%_final"]=1192,
+	["support_parallel_projectile_number_of_points_per_side"]=1193,
+	["support_parallel_projectiles_damage_+%_final"]=1194,
+	["support_phys_chaos_projectile_chaos_damage_over_time_+%_final"]=1195,
+	["support_phys_chaos_projectile_physical_damage_over_time_+%_final"]=1196,
+	["support_phys_chaos_projectile_spell_physical_projectile_damage_+%_final"]=1197,
+	["support_physical_damage_%_to_gain_as_daze_build_up"]=1198,
+	["support_physical_damage_taken_while_bleeding_+%"]=1199,
+	["support_pierce_damage_+%_final_per_pierced_target"]=1200,
+	["support_pierce_projectile_damage_+%_final_if_pierced_enemy"]=1201,
+	["support_pin_buildup_pin_instead_of_stun"]=1202,
+	["support_pin_hit_damage_stun_multiplier_+%_final"]=1203,
+	["support_pin_physical_damage_can_pin"]=1204,
+	["support_pin_pin_buildup_+%_final"]=1205,
+	["support_pin_pin_duration_+%_final"]=1206,
+	["support_pinned_pin_duration_+%_final"]=1207,
+	["support_pinpoint_critical_strike_chance_+%_final"]=1208,
+	["support_pinpoint_critical_strike_multiplier_+%_final"]=1209,
+	["support_planned_trap_cannot_be_triggered_by_enemies"]=1210,
+	["support_poison_poison_effect_+%_final"]=104,
+	["support_power_charge_on_crit_damage_+%_final_per_power_charge"]=1211,
+	["support_precision_accuracy_rating_+%"]=1212,
+	["support_projectile_attack_physical_damage_+%_final"]=1213,
+	["support_projectile_attack_speed_+%_final"]=1214,
+	["support_pulverise_area_of_effect_+%_final"]=1215,
+	["support_pulverise_attack_speed_+%_final"]=1216,
+	["support_pulverise_melee_area_damage_+%_final"]=1217,
+	["support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"]=1218,
+	["support_pure_shock_shock_duration_+%_final"]=1219,
+	["support_rage_attack_damage_+%_final"]=1221,
+	["support_rage_attack_speed_+%_while_not_at_maximum_rage"]=1222,
+	["support_rage_fountain_rage_regeneration_per_minute"]=1223,
+	["support_rage_gain_rage_on_melee_hit_cooldown_ms"]=1224,
+	["support_rageforged_consumes_X_rage_to_enrage_skill_use"]=1225,
+	["support_rageforged_enraged_damage_+%_final"]=1225,
+	["support_rain_projectile_damage_+%_final"]=38,
+	["support_randomise_higher_aoe_+%_final"]=1226,
+	["support_randomise_higher_damage_+%_final"]=1228,
+	["support_randomise_higher_projectile_speed_+%_final"]=1227,
+	["support_randomise_higher_recover_%_cost_on_use"]=1229,
+	["support_randomise_lower_aoe_+%_final"]=1226,
+	["support_randomise_lower_damage_+%_final"]=1228,
+	["support_randomise_lower_projectile_speed_+%_final"]=1227,
+	["support_randomise_lower_recover_%_cost_on_use"]=1229,
+	["support_rapid_activation_brand_activation_rate_+%_final"]=1230,
+	["support_rapid_activation_brand_skill_only_primary_duration_+%_final"]=165,
+	["support_rapid_activation_brand_skill_only_secondary_duration_+%_final"]=166,
+	["support_rapid_decay_damage_over_time_+%_final"]=109,
+	["support_reach_accuracy_within_2m_+%_final"]=1231,
+	["support_reach_area_of_effect_+%_final"]=1232,
+	["support_recover_%_maximum_energy_shield_killing_shocked_enemies"]=1233,
+	["support_reduced_duration_damage_+%_final"]=163,
+	["support_reduced_duration_skill_effect_duration_+%_final"]=164,
+	["support_regenerate_mana_per_minute_on_shock"]=1237,
+	["support_relentless_rage_gain_X_rage_on_skill_use_if_enough_was_spent"]=1238,
+	["support_relentless_rage_spending_X_rage_grants_rage_on_next_skill_use"]=1238,
+	["support_retreating_assault_melee_damage_+%_final"]=1239,
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"]=1240,
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"]=1241,
+	["support_return_projectile_damage_+%_final"]=105,
 	["support_rigwald_attack_speed_+%_in_weapon_set_one"]=188,
 	["support_rigwald_attack_speed_+%_in_weapon_set_two"]=190,
 	["support_rigwald_damage_+%_final_in_weapon_set_one"]=189,
 	["support_rigwald_damage_+%_final_in_weapon_set_two"]=191,
-	["support_ritual_curse_curse_delay_+%_final"]=1148,
-	["support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"]=1149,
-	["support_ruthless_big_hit_max_count"]=176,
-	["support_ruthless_big_hit_stun_damage_+%_final"]=176,
-	["support_sacrificial_lamb_base_radius"]=1150,
-	["support_scattershot_skill_speed_+%_final"]=1151,
-	["support_scion_onslaught_duration_+%"]=1152,
-	["support_scion_onslaught_for_3_seconds_on_hitting_unique_enemy_%_chance"]=1153,
-	["support_scion_onslaught_on_killing_blow_%_chance"]=1154,
-	["support_scion_onslaught_on_killing_blow_duration_ms"]=1154,
-	["support_scion_onslaught_on_unique_hit_duration_ms"]=1153,
-	["support_scouring_flame_ignite_effect_+%_final"]=1155,
-	["support_seraphs_heart_enemy_hits_%_chance_to_treat_all_resistances_as_90%"]=513,
-	["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"]=1156,
-	["support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"]=1157,
-	["support_shocked_ground_effect_duration_+%_final"]=1158,
-	["support_shocking_leap_shocked_ground_duration_ms"]=1159,
-	["support_shocking_leap_shocked_ground_radius"]=1159,
-	["support_short_fuse_damage_+%_final"]=1160,
-	["support_slam_chance_for_one_additional_aftershock_%"]=1321,
-	["support_slam_chance_for_three_additional_aftershocks_%"]=1329,
-	["support_slam_chance_for_two_additional_aftershocks_%"]=1323,
-	["support_slam_spend_%_supported_skill_cost_as_ward_for_runic_boost"]=1161,
-	["support_slashing_buff_attack_speed_+%_final_to_grant"]=1163,
-	["support_slashing_buff_base_duration_ms"]=1162,
-	["support_slashing_damage_+%_final_from_distance"]=115,
-	["support_slow_cast_cast_speed_+%_final"]=1164,
-	["support_slow_cast_spell_damage_+%_final"]=1165,
-	["support_slower_projectiles_damage_+%_final"]=1166,
-	["support_slower_projectiles_projectile_speed_+%_final"]=159,
-	["support_soulbreaker_%_enemy_energy_shield_dealt_as_chaos_damage"]=1167,
-	["support_spectral_arrows_base_duration_ms"]=1168,
-	["support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"]=1169,
-	["support_spectral_arrows_damage_+%_final_with_spectral_projectiles"]=1170,
-	["support_spectral_arrows_maximum_spectral_arrows"]=1171,
-	["support_spell_boost_area_damage_+%_final_per_charge"]=1172,
-	["support_spell_boost_area_of_effect_+%_final_per_charge"]=1172,
-	["support_spell_cascade_area_delay_+%"]=1173,
-	["support_spell_cascade_area_of_effect_+%_final"]=1174,
-	["support_spell_cascade_area_of_effect_+%_for_cascade"]=1175,
-	["support_spell_cascade_damage_+%_final"]=1176,
-	["support_spell_cascade_number_of_cascades_per_side"]=1177,
-	["support_spell_cascade_sideways"]=1177,
-	["support_spell_damage_+%_final_while_above_90%_maximum_mana"]=1178,
-	["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"]=1179,
-	["support_spell_echo_area_of_effect_+%_final"]=1180,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_0"]=1181,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_1"]=1182,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_2"]=1183,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_3"]=1184,
-	["support_spell_echo_damage_+%_final"]=1185,
-	["support_spell_echo_number_of_echo_cascades"]=122,
-	["support_spell_rapid_fire_repeat_use_damage_+%_final"]=1317,
-	["support_spell_totem_cast_speed_+%_final"]=154,
-	["support_spellslinger_damage_+%_final"]=1186,
-	["support_spiral_projectiles_damage_+%_final"]=1187,
-	["support_spirit_strike_damage_+%_final"]=93,
-	["support_spiritual_cry_damage_+%_final"]=1188,
-	["support_splinter_totem_X_times"]=1189,
-	["support_splinter_totem_area_of_effect_+%_final_each_splinter"]=1190,
-	["support_splinter_totem_damage_+%_final_each_splinter"]=1191,
-	["support_splinter_totem_maximum_life_+%_final_each_splinter"]=1192,
-	["support_splinter_totem_skill_speed_+%_final_each_splinter"]=1193,
-	["support_splinter_totem_splinter_after_X_actions"]=1194,
-	["support_split_projectile_damage_+%_final"]=94,
-	["support_stability_heavy_stun_threshold_+%_final_while_performing_action"]=1195,
-	["support_static_charge_%_damage_gained_as_lightning_per_10_charge"]=1197,
-	["support_static_charge_X_chains_per_10_charge"]=1196,
-	["support_static_charge_charge_gain_per_metre"]=32,
-	["support_static_charge_maximum_charge"]=56,
-	["support_steadfast_ailment_threshold_+%_final_while_channelling"]=1198,
-	["support_steadfast_stun_threshold_+%_final_while_channelling"]=1199,
-	["support_sticky_grenade_damage_+%_final"]=1200,
-	["support_stomping_ground"]=1201,
-	["support_storm_barrier_damage_+%_final"]=1204,
-	["support_storm_barrier_damage_buff_base_duration_ms"]=1202,
-	["support_storm_barrier_damage_buff_time_threshold_ms"]=1203,
-	["support_storm_barrier_damage_buff_uses_time_threshold"]=1203,
-	["support_storm_barrier_physical_damage_taken_when_hit_+%_final"]=1205,
-	["support_storm_barrier_skill_type_damage_+%_final"]=1206,
-	["support_storm_barrier_skill_type_damage_taken_when_hit_+%_final"]=1207,
-	["support_storm_skill_limit_+"]=3,
-	["support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"]=1208,
-	["support_stronger_ignites_hit_damage_+%_final"]=1209,
-	["support_stronger_ignites_ignite_effect_+%_final"]=1210,
-	["support_stunning_magic_buff_duration_ms"]=1211,
-	["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning"]=1211,
-	["support_sunblast_hazard_hazard_damage_+%_final"]=1212,
-	["support_sunblast_hazard_hazard_duration_+%_final"]=1213,
-	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"]=1214,
-	["support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final"]=1215,
-	["support_tangmazu_light_radius_+%"]=1216,
-	["support_tangmazu_slow_potency_+%"]=1217,
-	["support_tangmazu_sprint_speed_+%"]=1218,
-	["support_tempered_valour_%_armour_to_apply_to_elemental_damage"]=1221,
-	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"]=1219,
-	["support_tempered_valour_deflection_rating_%_of_evasion_rating"]=1220,
-	["support_thorns_spirit_cost_thorns_damage_+%"]=1222,
-	["support_thrill_of_the_kill_buff_base_duration_ms"]=1223,
-	["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"]=1223,
-	["support_thrill_of_the_kill_buff_shock_chance_+%"]=1224,
-	["support_timerot_reparation_duration_per_timerot_lost_ms"]=1330,
-	["support_timerot_stacks_gained_per_500_ms"]=1225,
-	["support_titanic_arrows_attack_speed_+%_final"]=1226,
-	["support_titanic_arrows_projectile_speed_+%_final"]=1227,
-	["support_totem_damage_+%_final"]=33,
-	["support_totem_life_+%_final"]=179,
-	["support_trap_and_mine_damage_+%_final"]=116,
-	["support_trap_and_mine_damage_mine_throwing_speed_+%_final"]=1228,
-	["support_trap_and_mine_damage_trap_throwing_speed_+%_final"]=1229,
-	["support_trap_damage_+%_final"]=126,
-	["support_trap_hit_damage_+%_final"]=1230,
-	["support_tricksters_shard_trigger_fractured_self_on_cast"]=138,
-	["support_trigger_link_damage_+%_final"]=38,
-	["support_trigger_mana_flare_on_crit"]=1231,
-	["support_trigger_pummel_on_heavy_stun"]=1232,
-	["support_trigger_shocked_ground_on_mark_activate"]=1233,
-	["support_triple_number_of_cooldown_uses"]=1234,
-	["support_trusty_companion_minion_life_+%_final"]=1235,
-	["support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"]=1236,
-	["support_uhtreds_chalice_buff_on_skill_use_duration_ms_per_1000_ms_cooldown"]=220,
-	["support_uhtreds_chalice_damage_+%_final_during_life_flask"]=221,
-	["support_unbound_ailments_damaging_ailment_effect_+%_final"]=1237,
-	["support_unbreakable_light_stun_threshold_+%_final_while_performing_action"]=1238,
-	["support_unending_ailments_all_ailment_duration_+%_final"]=1239,
-	["support_unmoving_damage_+%_final_per_250_ms_stationary"]=1240,
-	["support_unmoving_damage_multiplier_cap"]=1240,
-	["support_unseen_critical_damage_multiplier_+%_final_vs_blinded_enemies"]=1241,
-	["support_unseen_critical_strike_chance_+%_final_vs_blinded_enemies"]=1242,
-	["support_unstable_earth_damage_+%_final"]=1331,
-	["support_upheaval_area_of_effect_+%_final"]=1243,
-	["support_vaal_lineage_trigger_detonate_on_landing"]=1244,
-	["support_varied_troops_damage_+%_final_per_different_persistent_ominion"]=1245,
-	["support_vicious_projectiles_chaos_damage_+%_final"]=1247,
-	["support_vicious_projectiles_physical_damage_+%_final"]=1246,
-	["support_vitality_life_regeneration_rate_per_minute_%"]=1248,
-	["support_void_manipulation_chaos_damage_+%_final"]=101,
-	["support_volcanic_eruption_%_chance_to_trigger_vs_ignited_enemies"]=1249,
-	["support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies"]=1250,
-	["support_wall_fortress_area_of_effect_+%_final"]=1251,
-	["support_wall_fortress_hit_damage_+%_final"]=1252,
-	["support_warcries_detonate_your_ice_fragments"]=1324,
-	["support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed"]=1332,
-	["support_warcries_explode_ice_crystals"]=1322,
-	["support_warcry_consumes_up_to_X_rage"]=1253,
-	["support_weapon_elemental_damage_+%_final"]=25,
-	["support_window_of_opportunity_perfect_timing_damage_+%_final"]=1254,
-	["support_winterblast_chill_effect_+%_final"]=1255,
-	["support_withered_base_duration_ms"]=175,
-	["support_withering_touch_damage_+%_final"]=1256,
-	["support_zerphis_legacy_area_of_effect_+%"]=1257,
-	["support_zerphis_legacy_damage_+%_final"]=1258,
-	["supported_active_skill_gem_level_+"]=6,
-	["supported_active_skill_gem_level_+_if_no_other_supports"]=7,
-	["supported_active_skill_gem_level_+_if_one_other_support"]=4,
-	["supported_active_skill_gem_level_+_if_two_other_supports"]=5,
-	["supported_aura_skill_gem_level_+"]=8,
-	["supported_chaos_skill_gem_level_+"]=9,
-	["supported_cold_skill_gem_level_+"]=10,
-	["supported_curse_skill_gem_level_+"]=11,
-	["supported_elemental_skill_gem_level_+"]=12,
-	["supported_fire_skill_gem_level_+"]=13,
-	["supported_lightning_skill_gem_level_+"]=14,
-	["supported_minion_skill_gem_level_+"]=15,
-	["supported_offerings_grant_you_a_powercharge_every_x_ms"]=1259,
-	["supported_physical_skill_gem_level_+"]=16,
-	["supported_skill_attack_speed_+%_per_5_rage"]=1260,
-	["supported_skill_can_only_use_axe_and_sword"]=1261,
-	["supported_skill_can_only_use_dagger_and_claw"]=1263,
-	["supported_skill_can_only_use_mace_and_staff"]=1264,
-	["supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"]=1266,
-	["supported_skill_triggers_living_lightning_on_dealing_lightning_damage"]=417,
-	["supported_strike_skill_gem_level_+"]=17,
-	["throw_traps_in_circle_radius"]=64,
-	["totem_elemental_resistance_%"]=1267,
-	["totem_gain_onslaught_for_x_ms_after_summon"]=1268,
+	["support_ritual_curse_curse_delay_+%_final"]=1242,
+	["support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"]=1243,
+	["support_ruthless_big_hit_max_count"]=178,
+	["support_ruthless_big_hit_stun_damage_+%_final"]=178,
+	["support_sacrificial_lamb_base_radius"]=1244,
+	["support_sacrificial_shades_detection_immunity_ms"]=1245,
+	["support_sand_disk_break_X_armour_on_hit"]=1246,
+	["support_scattershot_skill_speed_+%_final"]=1247,
+	["support_scion_onslaught_duration_+%"]=1248,
+	["support_scion_onslaught_for_3_seconds_on_hitting_unique_enemy_%_chance"]=1249,
+	["support_scion_onslaught_on_killing_blow_%_chance"]=1250,
+	["support_scion_onslaught_on_killing_blow_duration_ms"]=1250,
+	["support_scion_onslaught_on_unique_hit_duration_ms"]=1249,
+	["support_scouring_flame_ignite_effect_+%_final"]=1251,
+	["support_seraphs_heart_enemy_hits_%_chance_to_treat_all_resistances_as_90%"]=546,
+	["support_shade_all_elemental_resistance_%"]=1252,
+	["support_shade_maximum_life_+%_final"]=817,
+	["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"]=1253,
+	["support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"]=1254,
+	["support_shocked_ground_effect_duration_+%_final"]=1255,
+	["support_shocking_leap_shocked_ground_duration_ms"]=1256,
+	["support_shocking_leap_shocked_ground_radius"]=1256,
+	["support_short_fuse_damage_+%_final"]=1257,
+	["support_slam_chance_for_one_additional_aftershock_%"]=1431,
+	["support_slam_chance_for_three_additional_aftershocks_%"]=1439,
+	["support_slam_chance_for_two_additional_aftershocks_%"]=1433,
+	["support_slam_spend_%_supported_skill_cost_as_ward_for_runic_boost"]=1258,
+	["support_slashing_buff_attack_speed_+%_final_to_grant"]=1260,
+	["support_slashing_buff_base_duration_ms"]=1259,
+	["support_slashing_damage_+%_final_from_distance"]=122,
+	["support_slow_cast_cast_speed_+%_final"]=1261,
+	["support_slow_cast_spell_damage_+%_final"]=1262,
+	["support_slower_projectiles_damage_+%_final"]=1263,
+	["support_slower_projectiles_projectile_speed_+%_final"]=162,
+	["support_soulbreaker_%_enemy_energy_shield_dealt_as_chaos_damage"]=1264,
+	["support_spectral_arrows_base_duration_ms"]=239,
+	["support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"]=1265,
+	["support_spectral_arrows_damage_+%_final_with_spectral_projectiles"]=1266,
+	["support_spectral_arrows_delay_between_projectiles_ms"]=240,
+	["support_spectral_arrows_maximum_spectral_arrows"]=1267,
+	["support_spell_boost_area_damage_+%_final_per_charge"]=1268,
+	["support_spell_boost_area_of_effect_+%_final_per_charge"]=1268,
+	["support_spell_cascade_area_delay_+%"]=1269,
+	["support_spell_cascade_area_of_effect_+%_final"]=1270,
+	["support_spell_cascade_area_of_effect_+%_for_cascade"]=1271,
+	["support_spell_cascade_damage_+%_final"]=1272,
+	["support_spell_cascade_number_of_cascades_per_side"]=1273,
+	["support_spell_cascade_sideways"]=1273,
+	["support_spell_damage_+%_final_while_above_90%_maximum_mana"]=1274,
+	["support_spell_echo_area_of_effect_+%_final"]=1275,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_0"]=1276,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_1"]=1277,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_2"]=1278,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_3"]=1279,
+	["support_spell_echo_damage_+%_final"]=1280,
+	["support_spell_echo_number_of_echo_cascades"]=128,
+	["support_spell_rapid_fire_repeat_use_damage_+%_final"]=1428,
+	["support_spell_totem_cast_speed_+%_final"]=157,
+	["support_spellslinger_damage_+%_final"]=1281,
+	["support_spiral_projectiles_damage_+%_final"]=1282,
+	["support_spirit_strike_damage_+%_final"]=98,
+	["support_spiritual_cry_damage_+%_final"]=1283,
+	["support_splinter_totem_X_times"]=1284,
+	["support_splinter_totem_area_of_effect_+%_final_each_splinter"]=1285,
+	["support_splinter_totem_damage_+%_final_each_splinter"]=1286,
+	["support_splinter_totem_maximum_life_+%_final_each_splinter"]=1287,
+	["support_splinter_totem_skill_speed_+%_final_each_splinter"]=1288,
+	["support_splinter_totem_splinter_after_X_actions"]=1289,
+	["support_split_projectile_damage_+%_final"]=99,
+	["support_stability_heavy_stun_threshold_+%_final_while_performing_action"]=1290,
+	["support_static_charge_%_damage_gained_as_lightning_per_10_charge"]=1293,
+	["support_static_charge_X_chains_per_10_charge"]=1291,
+	["support_static_charge_X_chains_per_40_charge"]=1292,
+	["support_static_charge_charge_gain_per_metre"]=42,
+	["support_static_charge_maximum_charge"]=67,
+	["support_steadfast_ailment_threshold_+%_final_while_channelling"]=1294,
+	["support_steadfast_stun_threshold_+%_final_while_channelling"]=1295,
+	["support_steel_infusion_elemental_damage_+%_final"]=1296,
+	["support_sticky_grenade_damage_+%_final"]=1297,
+	["support_stomping_ground"]=1298,
+	["support_storm_barrier_damage_+%_final"]=1301,
+	["support_storm_barrier_damage_buff_base_duration_ms"]=1299,
+	["support_storm_barrier_damage_buff_time_threshold_ms"]=1300,
+	["support_storm_barrier_damage_buff_uses_time_threshold"]=1300,
+	["support_storm_barrier_physical_damage_taken_when_hit_+%_final"]=1302,
+	["support_storm_barrier_skill_type_damage_+%_final"]=1303,
+	["support_storm_barrier_skill_type_damage_taken_when_hit_+%_final"]=1304,
+	["support_storm_skill_limit_+"]=19,
+	["support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"]=1305,
+	["support_stronger_ignites_hit_damage_+%_final"]=1306,
+	["support_stronger_ignites_ignite_effect_+%_final"]=1307,
+	["support_stunforged_forged_in_flame_base_gain_cooldown_ms"]=1308,
+	["support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"]=1309,
+	["support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"]=1310,
+	["support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"]=1311,
+	["support_stunning_magic_buff_duration_ms"]=1312,
+	["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"]=1312,
+	["support_sunblast_hazard_hazard_damage_+%_final"]=1313,
+	["support_sunblast_hazard_hazard_duration_+%_final"]=1314,
+	["support_surprise_attack_ambushing_critical_strike_chance_+%_final"]=1315,
+	["support_surprise_attack_ambushing_critical_strike_multiplier_+%_final"]=1316,
+	["support_swift_affliction_damaging_ailment_effect_+%_final"]=110,
+	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"]=1317,
+	["support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final"]=1318,
+	["support_tangmazu_light_radius_+%"]=1319,
+	["support_tangmazu_slow_potency_+%"]=1320,
+	["support_tangmazu_sprint_speed_+%"]=1321,
+	["support_tempered_valour_%_armour_to_apply_to_elemental_damage"]=1324,
+	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"]=1322,
+	["support_tempered_valour_deflection_rating_%_of_evasion_rating"]=1323,
+	["support_thorns_spirit_cost_thorns_damage_+%"]=1325,
+	["support_thrill_of_the_kill_buff_base_duration_ms"]=1326,
+	["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"]=1327,
+	["support_thrill_of_the_kill_buff_shock_chance_+%"]=1328,
+	["support_timerot_reparation_duration_per_timerot_lost_ms"]=1440,
+	["support_timerot_stacks_gained_per_500_ms"]=1329,
+	["support_titanic_arrows_attack_speed_+%_final"]=1330,
+	["support_titanic_arrows_projectile_speed_+%_final"]=1331,
+	["support_totem_damage_+%_final"]=43,
+	["support_totem_life_+%_final"]=181,
+	["support_trap_damage_+%_final"]=132,
+	["support_trap_hit_damage_+%_final"]=1332,
+	["support_tricksters_shard_trigger_fractured_self_on_cast"]=146,
+	["support_trigger_blood_nova_on_attack_hit"]=1333,
+	["support_trigger_brambleslam_on_slam"]=1334,
+	["support_trigger_buried_blade_on_hit_%"]=1335,
+	["support_trigger_buried_blade_on_hit_base_minimum_interval_ms"]=1335,
+	["support_trigger_empowered_fire_explosion_on_kill"]=1336,
+	["support_trigger_link_damage_+%_final"]=48,
+	["support_trigger_mana_flare_on_cast_if_on_full_mana_and_mana_cost"]=1337,
+	["support_trigger_mana_flare_on_crit"]=1338,
+	["support_trigger_pummel_on_heavy_stun"]=1339,
+	["support_trigger_shocked_ground_on_mark_activate"]=1340,
+	["support_triple_number_of_cooldown_uses"]=1341,
+	["support_trusty_companion_minion_life_+%_final"]=1342,
+	["support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"]=1343,
+	["support_uhtreds_chalice_buff_on_skill_use_duration_ms_per_1000_ms_cooldown"]=229,
+	["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"]=230,
+	["support_unbound_ailments_damaging_ailment_effect_+%_final"]=1344,
+	["support_unbreakable_light_stun_threshold_+%_final_while_performing_action"]=1345,
+	["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"]=1346,
+	["support_unending_ailments_all_ailment_duration_+%_final"]=1347,
+	["support_unmoving_damage_+%_final_per_250_ms_stationary"]=1348,
+	["support_unmoving_damage_multiplier_cap"]=1348,
+	["support_unseen_critical_damage_multiplier_+%_final_vs_blinded_enemies"]=1349,
+	["support_unseen_critical_strike_chance_+%_final_vs_blinded_enemies"]=1350,
+	["support_unstable_earth_damage_+%_final"]=1441,
+	["support_upheaval_area_of_effect_+%_final"]=1351,
+	["support_vaal_lineage_trigger_detonate_on_landing"]=1352,
+	["support_vampiric_strikes_empower_after_x_ms"]=203,
+	["support_vicious_projectiles_chaos_damage_+%_final"]=1354,
+	["support_vicious_projectiles_physical_damage_+%_final"]=1353,
+	["support_vitality_life_regeneration_rate_per_minute_%"]=1355,
+	["support_void_manipulation_chaos_damage_+%_final"]=106,
+	["support_volcanic_eruption_%_chance_to_trigger_vs_ignited_enemies"]=1356,
+	["support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies"]=1357,
+	["support_wall_fortress_area_of_effect_+%_final"]=1358,
+	["support_wall_fortress_hit_damage_+%_final"]=1359,
+	["support_warcries_detonate_your_ice_fragments"]=1434,
+	["support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed"]=1442,
+	["support_warcries_explode_ice_crystals"]=1432,
+	["support_warcry_consumes_up_to_X_rage"]=1360,
+	["support_weapon_elemental_damage_+%_final"]=34,
+	["support_window_of_opportunity_perfect_timing_damage_+%_final"]=1361,
+	["support_winterblast_chill_effect_+%_final"]=1362,
+	["support_withered_base_duration_ms"]=177,
+	["support_withering_touch_damage_+%_final"]=1363,
+	["support_zerphis_legacy_area_of_effect_+%"]=1364,
+	["support_zerphis_legacy_damage_+%_final"]=1365,
+	["supported_active_skill_gem_level_+"]=3,
+	["supported_active_skill_gem_level_+_if_no_other_supports"]=4,
+	["supported_active_skill_gem_level_+_if_one_other_support"]=1,
+	["supported_active_skill_gem_level_+_if_two_other_supports"]=2,
+	["supported_aura_skill_gem_level_+"]=5,
+	["supported_chaos_skill_gem_level_+"]=6,
+	["supported_cold_skill_gem_level_+"]=7,
+	["supported_curse_skill_gem_level_+"]=8,
+	["supported_elemental_skill_gem_level_+"]=9,
+	["supported_fire_skill_gem_level_+"]=10,
+	["supported_lightning_skill_gem_level_+"]=11,
+	["supported_minion_skill_gem_level_+"]=12,
+	["supported_offerings_grant_you_a_powercharge_every_x_ms"]=1366,
+	["supported_physical_skill_gem_level_+"]=13,
+	["supported_skill_can_only_use_axe_and_sword"]=1367,
+	["supported_skill_can_only_use_dagger_and_claw"]=1369,
+	["supported_skill_can_only_use_mace_and_staff"]=1370,
+	["supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"]=1372,
+	["supported_skill_triggers_living_lightning_on_dealing_lightning_damage"]=1373,
+	["supported_strike_skill_gem_level_+"]=14,
+	["surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"]=1374,
+	["surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"]=1375,
+	["targets_electrocuted_by_you_gain_1_jolt_per_second"]=1376,
+	["throw_traps_in_circle_radius"]=70,
+	["totem_elemental_resistance_%"]=1377,
+	["totem_gain_onslaught_for_x_ms_after_summon"]=1378,
 	["totem_maximum_all_elemental_resistances_%"]=187,
-	["totem_skill_attack_speed_+%"]=217,
-	["totem_skill_cast_speed_+%"]=216,
-	["transfer_hexes_to_X_nearby_enemies_on_kill"]=1269,
-	["trap_critical_strike_multiplier_+_per_power_charge"]=1270,
-	["trap_damage_+%"]=1271,
-	["trap_duration_+%"]=75,
-	["trap_spread_+%"]=1272,
-	["trap_throwing_speed_+%"]=1273,
-	["trap_throwing_speed_+%_per_frenzy_charge"]=1274,
-	["trap_trigger_radius_+%"]=1275,
-	["trap_trigger_radius_+%_per_power_charge"]=1276,
-	["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]=1277,
-	["trigger_ballistic_ice_chunks_on_killing_frozen_enemy"]=1278,
-	["trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"]=1279,
-	["trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"]=1280,
-	["trigger_caltrops_at_end_of_projectile_flight"]=1281,
-	["trigger_from_hayhoxis_binding_after_x_ms"]=1282,
-	["trigger_frozen_vortex_on_shattering_enemy"]=1283,
-	["trigger_on_attack_hit_against_rare_or_unique"]=1284,
-	["trigger_on_trigger_link_target_hit"]=1285,
-	["trigger_poison_spore_pustule"]=1286,
-	["trigger_prismatic_burst_on_hit_%_chance"]=1287,
-	["trigger_skills_refund_half_energy_spent_chance_%"]=1288,
-	["trigger_spiked_gauntlets_for_X_hits_after_thorns_trigger"]=1289,
-	["trigger_titanic_arrows_on_impact"]=1290,
-	["trigger_vicious_hex_explosion_when_curse_ends"]=137,
-	["triggered_by_brand_support"]=1291,
-	["triggered_by_divine_cry"]=1292,
-	["triggered_by_manaforged_arrows_support_%_chance"]=1293,
-	["triggered_by_spiritual_cry"]=1294,
-	["triggered_fan_the_flames_spread_ignite_to_hit_enemies"]=1295,
-	["triggered_skill_damage_+%"]=1296,
-	["triggered_spell_spell_damage_+%"]=34,
-	["triggers_burning_runes_on_placing_ground_rune"]=1297,
-	["trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"]=804,
-	["try_consuming_shock_to_trigger_shocking_rift_in_radius_on_shocking_enemy"]=1298,
-	["virtual_cast_when_damage_taken_threshold"]=143,
-	["virtual_support_scion_onslaught_on_killing_blow_duration_ms"]=1154,
-	["wall_is_created_along_a_fissure_instead"]=1299,
-	["wall_is_created_in_a_circle_instead"]=1300,
-	["warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"]=1301,
-	["warcry_echo_area_of_effect_+%_final_per_repeat"]=1303,
-	["warcry_echo_delay_ms_from_support"]=1302,
-	["warcry_grant_X_rage_per_5_power"]=1304,
-	["warcry_speed_+%"]=1305,
-	["warcry_triggers_corrupting_cry"]=1306,
-	["warcry_triggers_paquates_pact"]=1307,
-	["weapon_elemental_damage_+%"]=1308,
-	["wither_applies_additional_wither_%"]=1309,
-	["wither_on_hit_chance_rollovercapped"]=1310,
-	["withered_on_chaos_damage_hit_chance_%"]=1311,
-	["withered_on_hit_chance_%"]=167,
-	["withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"]=1312,
-	["your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"]=1315
+	["totem_skill_attack_speed_+%"]=226,
+	["totem_skill_cast_speed_+%"]=225,
+	["totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"]=1379,
+	["totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap"]=1379,
+	["transfer_hexes_to_X_nearby_enemies_on_kill"]=1380,
+	["trap_critical_strike_multiplier_+_per_power_charge"]=1381,
+	["trap_damage_+%"]=1382,
+	["trap_detonation_radius_+%"]=1383,
+	["trap_duration_+%"]=79,
+	["trap_spread_+%"]=1384,
+	["trap_trigger_radius_+%"]=1385,
+	["trap_trigger_radius_+%_per_power_charge"]=1386,
+	["traps_have_legs"]=244,
+	["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]=1387,
+	["trigger_ballistic_ice_chunks_on_killing_frozen_enemy"]=1388,
+	["trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"]=1389,
+	["trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"]=1390,
+	["trigger_caltrops_at_end_of_projectile_flight"]=1391,
+	["trigger_doom_blast_when_curse_is_removed"]=143,
+	["trigger_doom_blast_when_target_is_killed"]=144,
+	["trigger_from_hayhoxis_binding_after_x_ms"]=1392,
+	["trigger_frozen_vortex_on_shattering_enemy"]=1393,
+	["trigger_haemocrystals_on_hit_vs_bleeding_enemy"]=40,
+	["trigger_on_attack_hit_against_rare_or_unique"]=1394,
+	["trigger_on_trigger_link_target_hit"]=1395,
+	["trigger_poison_spore_pustule"]=1396,
+	["trigger_prismatic_burst_on_hit_%_chance"]=1397,
+	["trigger_skills_refund_half_energy_spent_chance_%"]=1398,
+	["trigger_spiked_gauntlets_for_X_hits_after_thorns_trigger"]=1399,
+	["trigger_titanic_arrows_on_impact"]=1400,
+	["triggered_by_brand_support"]=1401,
+	["triggered_by_divine_cry"]=1402,
+	["triggered_by_manaforged_arrows_support_%_chance"]=1403,
+	["triggered_by_spiritual_cry"]=1404,
+	["triggered_fan_the_flames_spread_ignite_to_hit_enemies"]=1405,
+	["triggered_skill_damage_+%"]=1406,
+	["triggered_spell_spell_damage_+%"]=44,
+	["triggers_burning_runes_on_placing_ground_rune"]=1407,
+	["trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"]=853,
+	["try_consuming_shock_or_electrocute_to_trigger_shocking_rift_in_radius_on_hit"]=474,
+	["vicious_hex_explosion_delay_ms_maximum"]=145,
+	["virtual_cast_when_damage_taken_threshold"]=151,
+	["virtual_support_scion_onslaught_on_killing_blow_duration_ms"]=1250,
+	["wall_is_created_along_a_fissure_instead"]=1408,
+	["wall_is_created_in_a_circle_instead"]=1409,
+	["warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"]=1410,
+	["warcry_echo_area_of_effect_+%_final_per_repeat"]=1412,
+	["warcry_echo_delay_ms_from_support"]=1411,
+	["warcry_grant_X_rage_per_5_power"]=1413,
+	["warcry_speed_+%"]=1414,
+	["warcry_triggers_corrupting_cry"]=1415,
+	["warcry_triggers_paquates_pact"]=1416,
+	["weapon_elemental_damage_+%"]=1417,
+	["wither_applies_additional_wither_%"]=1418,
+	["wither_on_hit_chance_rollovercapped"]=1419,
+	["withered_on_chaos_damage_hit_chance_%"]=1420,
+	["withered_on_hit_chance_%"]=170,
+	["withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"]=1421,
+	["you_have_mysticism_while_on_full_energy_shield"]=1424,
+	["your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"]=1425,
+	["your_strikes_are_vampirically_boosted"]=204
 }

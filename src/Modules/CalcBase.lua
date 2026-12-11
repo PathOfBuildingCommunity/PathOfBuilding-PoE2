@@ -111,6 +111,7 @@ return calcs
 ---@field itemList? table<string, Item>
 ---@field weaponData1? table
 ---@field weaponData2? table
+---@field grenadesUseMainHandMartialWeapon? boolean
 ---@field weaponRange1 number?
 ---@field weaponRange2 number?
 ---@field minionData table?

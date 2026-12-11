@@ -126,7 +126,7 @@ Dueling Wand]])
 			assert.True(output.EnergyShield == 0)
 		end)
 		it("applies Arcane Archery to wand bonuses and revalidates the off hand", function()
-			local archery = "You can equip a Wand while wielding a Bow\n50% reduced bonuses gained from Equipped Wand"
+			local archery = "You can equip a Wand while wielding a Bow\n50% less bonuses gained from Equipped Wand"
 			local bonusWand = new("Item"):Item([[Rarity: Rare
 Test Wand
 Dueling Wand
@@ -143,6 +143,21 @@ Implicits: 0
 			allocateKeystone("")
 			assert.are.equals(0, build.itemsTab.slots["Weapon 2"].selItemId)
 			assert.is_falsy(build.itemsTab:IsItemValidForSlot(bonusWand, "Weapon 2"))
+		end)
+		it("stacks less wand bonus modifiers multiplicatively with reduced modifiers", function()
+			local node = { id = 65536, dn = "Arcane Archery", type = "Keystone", allocMode = 0, sd = {
+				"You can equip a Wand while wielding a Bow\n50% less bonuses gained from Equipped Wand",
+			} }
+			build.spec.tree:ProcessStats(node)
+			build.spec.allocNodes[node.id] = node
+			allocateKeystone("20% less bonuses gained from Equipped Wand\n20% reduced bonuses gained from Equipped Wand")
+			equipInSlot(bow, "Weapon 1")
+			equipInSlot(new("Item"):Item([[Rarity: Rare
+Test Wand
+Dueling Wand
+Implicits: 0
++100 to maximum Energy Shield]]), "Weapon 2")
+			assert.are.equals(32, build.calcsTab.mainOutput.EnergyShield)
 		end)
 		it("retains a wand when comparing a bow with Arcane Archery", function()
 			local bonusWand = new("Item"):Item([[Rarity: Rare
