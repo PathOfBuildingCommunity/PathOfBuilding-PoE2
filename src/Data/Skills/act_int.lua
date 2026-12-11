@@ -14182,6 +14182,8 @@ skills["IncineratePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "incinerate_player_statset_0",
 			statMap = {
+				["base_skill_show_average_damage_instead_of_dps"] = {
+				},
 				["incinerate_damage_+%_final_per_stage"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
 				},
