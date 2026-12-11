@@ -221,6 +221,7 @@ return calcs
 ---@field minionBuffs? table<string, ModList>
 ---@field debuffs? table<string, ModList>
 ---@field curseSlots? table[]
+---@field markSlots? table[]
 ---@field limitedSkills? table<string, boolean>
 ---@field talismanModList? ModList
 ---@field theIronMass? ModList

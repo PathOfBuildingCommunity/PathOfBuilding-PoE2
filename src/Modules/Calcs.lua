@@ -855,7 +855,7 @@ function calcs.buildOutput(build, mode)
 				curseList[index] = name .. " (" .. stackCount .. " stack" .. (stackCount > 1 and "s" or "") .. ")"
 			end
 		end
-		for _, slot in ipairs(env.curseSlots) do
+		for _, slot in ipairs(tableConcat(env.curseSlots, env.markSlots)) do
 			t_insert(curseList, slot.name)
 			if slot.modList then
 				for _, mod in ipairs(slot.modList) do

@@ -2860,10 +2860,10 @@ return function(mod, flag, skill)
 	mod("CurseEffectAgainstPlayer", "INC", nil),
 },
 ["mark_skills_curse_effect_+%"] = {
-	mod("CurseEffect", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Mark }),
+	mod("MarkEffect", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Mark }),
 },
 ["mark_effect_+%"] = {
-	mod("CurseEffect", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Mark }),
+	mod("MarkEffect", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Mark }),
 },
 ["curse_area_of_effect_+%"] = {
 	mod("AreaOfEffect", "INC", nil, 0, KeywordFlag.Curse),

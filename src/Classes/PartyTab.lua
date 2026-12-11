@@ -839,6 +839,9 @@ function PartyTabClass:ParseBuffs(list, buf, buffType, label)
 								currentModType = tag.effectType
 							end
 						end
+						if isMark then
+							currentModType = "Mark"
+						end
 						list[currentModType] = list[currentModType] or {}
 						local listElement = list[currentModType]
 						if currentName:sub(1,4) == "Vaal" then
@@ -850,9 +853,6 @@ function PartyTabClass:ParseBuffs(list, buf, buffType, label)
 								modList = new("ModList"):ModList(),
 								effectMult = currentEffect
 							}
-							if isMark then
-								listElement[currentName].isMark = true
-							end
 						elseif listElement[currentName].effectMult ~= currentEffect then
 							if listElement[currentName].effectMult < currentEffect then
 								listElement[currentName] = {
@@ -967,8 +967,10 @@ function PartyTabClass:ParseBuffs(list, buf, buffType, label)
 				end
 			elseif buffType == "Curse" then
 				local labelList = {}
-				for curse, curseMod in pairs(list["Curse"] or {}) do
-					t_insert(labelList, curse..": "..curseMod.effectMult.."%\n")
+				for _, debuffType in ipairs({ "Curse", "Mark" }) do
+					for curse, curseMod in pairs(list[debuffType] or {}) do
+						t_insert(labelList, curse..": "..curseMod.effectMult.."%\n")
+					end
 				end
 				if #labelList > 0 then
 					table.sort(labelList)

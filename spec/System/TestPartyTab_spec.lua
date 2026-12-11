@@ -32,4 +32,26 @@ describe("PartyTab", function()
 		assert.are.equals(4.5, partyTab.actor["output"].MainHand.CritChance)
 		assert.are.equals(1.2, partyTab.actor["output"].MainHand.Speed)
 	end)
+
+	it("imports exported marks and curses into their own slots", function()
+		build.partyTab.enableExportBuffs = true
+		build.skillsTab:PasteSocketGroup("Freezing Mark 20/0  1")
+		build.skillsTab:PasteSocketGroup("Despair 20/0  1")
+		runCallback("OnFrame")
+		local exported = build.partyTab:exportBuffs("Curse")
+
+		newBuild()
+		local partyTab = build.partyTab
+		partyTab:ParseBuffs(partyTab.actor["Curse"], exported, "Curse", partyTab.controls.simpleCurses)
+		assert.truthy(partyTab.actor["Curse"]["Mark"]["Freezing Mark"])
+		assert.truthy(partyTab.actor["Curse"]["Curse"]["Despair"])
+		assert.truthy(partyTab.controls.simpleCurses.label:find("Freezing Mark"))
+
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local enemyDB = build.calcsTab.mainEnv.enemyDB
+		assert.True(enemyDB.conditions["Marked"])
+		assert.True(enemyDB.conditions["Cursed"])
+		assert.True(enemyDB:More(nil, "FreezeBuildup") > 1)
+	end)
 end)
