@@ -49,7 +49,7 @@ Implicits: 1
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
 {variant:1}{tags:life}100% increased amount of Life Leeched
 {variant:2,3}{tags:life}(100-200)% increased amount of Life Leeched
-{variant:3}(25-50)% increased Damage while Leeching
+{variant:3}50% increased Damage while Leeching
 ]],[[
 Choir of the Storm
 Jade Amulet
@@ -148,8 +148,8 @@ Requires Level 44
 Implicits: 2
 Grants Skill: Level (1-20) Future-Past
 {tags:attribute}+(5-7) to all Attributes
-{tags:attack}+(300-600) to Accuracy Rating
-{tags:defences}+(300-600) to Evasion Rating
+{tags:attack}+(500-1000) to Accuracy Rating
+{tags:defences}+(500-1000) to Evasion Rating
 Cannot be Blinded
 ]],[[
 Idol of Uldurn
@@ -173,7 +173,7 @@ Implicits: 1
 {tags:mana}(20-30)% increased Mana Regeneration Rate
 25% increased Light Radius
 Life Recovery from Regeneration is not applied
-Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration
+Every 4 seconds, Recover 4 Life for every 0.2 Life Recovery per second from Regeneration
 ]],[[
 Immaculate Adherence
 Solar Amulet
@@ -184,7 +184,7 @@ Implicits: 1
 {tags:defences}Cannot have Energy Shield
 {tags:defences}Convert 100% of maximum Energy Shield to maximum Divinity
 (0-100)% increased maximum Divinity
-20% reduced maximum Divinity per Corrupted Item Equipped
+50% reduced maximum Divinity per Corrupted Item Equipped
 {tags:life,mana}Skills Cost Divinity instead of Mana or Life
 ]],[[
 Ligurium Talisman
@@ -193,7 +193,7 @@ Requires Level 35
 Implicits: 1
 {tags:attribute}+(10-15) to Intelligence
 {tags:defences}+(30-40) to maximum Energy Shield
-+(25-35) to Spirit
++(30-35) to Spirit
 {tags:attribute}+(20-30) to Intelligence
 Life Regeneration is applied to Energy Shield instead
 ]],[[
@@ -216,16 +216,16 @@ Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}+(40-60) to maximum Life
 {tags:life}(20-30)% increased Flask Life Recovery rate
-Life Flasks gain (0.17-0.25) charges per Second
+Life Flasks gain (0.3-0.5) charges per Second
 ]],[[
 Rondel of Fragility
 Lunar Amulet
 Implicits: 1
 {tags:defences}+(20-30) to maximum Energy Shield
-{tags:speed}(15-30)% increased Skill Speed
-(20-30)% increased Critical Hit Chance
-{tags:fire,cold,lightning}-30% to all Elemental Resistances
-(30-50)% increased Damage
+{tags:speed}10% increased Skill Speed
+(12-15)% increased Critical Hit Chance
+{tags:fire,cold,lightning}-10% to all Elemental Resistances
+(20-30)% increased Damage
 ]],[[
 Serpent's Egg
 Gold Amulet
@@ -250,7 +250,7 @@ Jade Amulet
 Implicits: 1
 {tags:attribute}+(10-15) to Dexterity
 {tags:life}+(40-60) to maximum Life
-{tags:attribute}+(5-15) to Dexterity
+{tags:attribute}+(10-15) to Dexterity
 +1 metre to Dodge Roll distance
 50% increased Evasion Rating if you've Dodge Rolled Recently
 ]],[[

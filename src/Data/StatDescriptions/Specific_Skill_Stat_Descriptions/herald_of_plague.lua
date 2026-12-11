@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spreads the most Damaging Poison on enemies you kill in a {0} metre radius"
+				text="Each Poison affecting enemies you Kill is Spread to an enemy within {0} metres"
 			}
 		},
 		stats={

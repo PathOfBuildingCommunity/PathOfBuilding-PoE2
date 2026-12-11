@@ -126,6 +126,7 @@ end
 ---@field ignoreForItems? boolean
 ---@field reverseSort? boolean
 ---@field itemField string?
+---@field requiresEHP? boolean Whether this stat requires effective health and maximum hit estimations
 
 ---@type PowerStat[]
 data.powerStatList = {
@@ -143,16 +144,16 @@ data.powerStatList = {
 	{ stat="PoisonDPS", label="Poison DPS" },
 	{ stat="Life", label="Life" },
 	{ stat="LifeRegen", label="Life regen" },
-	{ stat="LifeLeechRate", label="Life leech" },
+	{ stat="LifeLeechRateTotal", label="Life leech" },
 	{ stat="Armour", label="Armour" },
 	{ stat="Evasion", label="Evasion" },
 	{ stat="EnergyShield", label="Energy Shield" },
 	{ stat="EnergyShieldRecoveryCap", label="Recoverable ES" },
 	{ stat="EnergyShieldRegen", label="Energy Shield regen" },
-	{ stat="EnergyShieldLeechRate", label="Energy Shield leech" },
+	{ stat="EnergyShieldLeechRateTotal", label="Energy Shield leech" },
 	{ stat="Mana", label="Mana" },
 	{ stat="ManaRegen", label="Mana regen" },
-	{ stat="ManaLeechRate", label="Mana leech" },
+	{ stat="ManaLeechRateTotal", label="Mana leech" },
 	{ stat="Ward", label="Runic Ward" },
 	{ stat="Spirit", label="Spirit" },
 	{ stat="Str", label="Strength" },
@@ -162,13 +163,18 @@ data.powerStatList = {
 	{ stat="MeleeAvoidChance", label="Melee avoid chance" },
 	{ stat="SpellAvoidChance", label="Spell avoid chance" },
 	{ stat="ProjectileAvoidChance", label="Projectile avoid chance" },
-	{ stat="TotalEHP", label="Effective Hit Pool" },
-	{ stat="SecondMinimalMaximumHitTaken", label="Eff. Maximum Hit Taken" },
-	{ stat="PhysicalTakenHit", label="Taken Phys dmg", transform=function(value) return -value end },
-	{ stat="LightningTakenHit", label="Taken Lightning dmg", transform=function(value) return -value end },
-	{ stat="ColdTakenHit", label="Taken Cold dmg", transform=function(value) return -value end },
-	{ stat="FireTakenHit", label="Taken Fire dmg", transform=function(value) return -value end },
-	{ stat="ChaosTakenHit", label="Taken Chaos dmg", transform=function(value) return -value end },
+	{ stat="TotalEHP", label="Effective Hit Pool", requiresEHP=true },
+	{ stat="SecondMinimalMaximumHitTaken", label="Eff. Maximum Hit Taken", requiresEHP=true },
+	{ stat="PhysicalMaximumHitTaken", label="Physical Max Hit", requiresEHP=true },
+	{ stat="LightningMaximumHitTaken", label="Lightning Max Hit", requiresEHP=true },
+	{ stat="ColdMaximumHitTaken", label="Cold Max Hit", requiresEHP=true },
+	{ stat="FireMaximumHitTaken", label="Fire Max Hit", requiresEHP=true },
+	{ stat="ChaosMaximumHitTaken", label="Chaos Max Hit", requiresEHP=true },
+	{ stat="PhysicalTakenHit", label="Taken Phys dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="LightningTakenHit", label="Taken Lightning dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="ColdTakenHit", label="Taken Cold dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="FireTakenHit", label="Taken Fire dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="ChaosTakenHit", label="Taken Chaos dmg", transform=function(value) return -value end, requiresEHP=true },
 	{ stat="CritChance", label="Crit Chance" },
 	{ stat="CritMultiplier", label="Crit Multiplier" },
 	{ stat="BleedChance", label="Bleed Chance" },
@@ -265,7 +271,8 @@ data.misc = { -- magic numbers
 	EnergyShieldRechargeDelay = 4,
 	Transfiguration = 0.3,
 	EnemyMaxResist = data.monsterConstants["base_maximum_all_resistances_%"],
-	LeechRateBase = 0.02,
+	LeechBaseDuration = 1, -- in seconds
+	LeechDmgCap = data.gameConstants["EffectiveMaxDamageForLeech"],
 	DotDpsCap = 35791394, -- (2 ^ 31 - 1) / 60 (int max / 60 seconds)
 	BleedPercentBase = data.gameConstants["BleedingHitDamagePercentPerMinute"] / 60 / 100,
 	BleedDurationBase = data.gameConstants["BaseBleedingDuration"],
@@ -279,6 +286,7 @@ data.misc = { -- magic numbers
 	MineAuraRadiusBase = 35,
 	SurroundedRadiusBase = 30,
 	MinionRevivalTimeBase = data.characterConstants["global_resummon_time_ms"] / 1000,
+	CompanionRevivalTimeBase = data.characterConstants["global_companion_resummon_time_ms"] / 1000,
 	BrandAttachmentRangeBase = 30,
 	ProjectileDistanceCap = 150,
 	MinStunChanceNeeded = 20,
@@ -397,6 +405,7 @@ data.keystones = {
 	"Resonance",
 	"Ritual Cadence",
 	"Scarred Faith",
+	"Trarthan Ingenuity",
 	"Trusted Kinship",
 	"Unwavering Stance",
 	"Vaal Pact",
@@ -627,6 +636,8 @@ data.unarmedWeaponData = {
 	[0] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Scion
 	[1] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Witch
 	[2] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Ranger
+	[3] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Duelist
+	[4] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Shadow
 	[6] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 8 }, -- Warrior
 	[7] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Sorceress
 	[8] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Huntress
@@ -680,8 +691,42 @@ data.jewelRadii = {
 		{ inner = 1400, outer = 1700, col = "^xFFCC00", label = "Variable" },
 		{ inner = 1650, outer = 1950, col = "^xFF6600", label = "Variable" },
 		{ inner = 1800, outer = 2100, col = "^x0099FF", label = "Variable" },
+
+		-- Baryanic Leylines (Disciple of Varashta): non-unique Time-Lost radius +40%
+		-- `increased` keeps these out of the radius previews unless the jewel is upgraded
+		{ inner = 0, outer = 1400, col = "^xBB6600", label = "Increased Small", increased = true },
+		{ inner = 0, outer = 1610, col = "^x66FFCC", label = "Increased Medium", increased = true },
+		{ inner = 0, outer = 1820, col = "^x2222CC", label = "Increased Large", increased = true },
+		{ inner = 0, outer = 2100, col = "^xC100FF", label = "Increased Very Large", increased = true },
 	}
 }
+
+-- Maps a base Time-Lost Jewel radius index to the upgraded index granted by
+-- "Non-Unique Time-Lost Jewels have X% increased radius" effects. Keyed by
+-- percentage so additional tiers can be added later.
+data.nonUniqueTimeLostJewelRadiusUpgrades = {
+	[40] = { [1] = 13, [2] = 14, [3] = 15, [4] = 16 },
+}
+
+-- Returns the radius index that should be used for a non-unique Time-Lost Jewel
+-- given the base index and the total "% increased radius" value in effect.
+-- Picks the largest supported tier at or below upgradePct; returns baseIndex
+-- unchanged when no tier applies.
+function data.resolveTimeLostRadiusIndex(baseIndex, upgradePct)
+	if not baseIndex or not upgradePct or upgradePct <= 0 then
+		return baseIndex
+	end
+	local bestPct
+	for pct, map in pairs(data.nonUniqueTimeLostJewelRadiusUpgrades) do
+		if pct <= upgradePct and map[baseIndex] and (not bestPct or pct > bestPct) then
+			bestPct = pct
+		end
+	end
+	if bestPct then
+		return data.nonUniqueTimeLostJewelRadiusUpgrades[bestPct][baseIndex]
+	end
+	return baseIndex
+end
 
 data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
@@ -927,6 +972,12 @@ for _, type in pairs(skillTypes) do
 	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
 for skillId, grantedEffect in pairs(data.skills) do
+	-- Supports granting both an Attack and a Spell version of a skill, e.g. "Mana Flare (<<support_context_spell>>)"
+	local name, context = grantedEffect.name:match("^(.-)%s*%(<<support_context_(%a+)>>%)$")
+	if name then
+		grantedEffect.name = name
+		grantedEffect.supportContext = context
+	end
 	grantedEffect.name = sanitiseText(grantedEffect.name)
 	grantedEffect.id = skillId
 	grantedEffect.modSource = "Skill:"..skillId
@@ -984,14 +1035,18 @@ local function setupGem(gem, gemId)
 	data.gemsByGameId[gem.gameId] = data.gemsByGameId[gem.gameId] or {}
 	data.gemsByGameId[gem.gameId][gem.variantId] = gem
 	data.gemNameForModSource[gem.grantedEffect.modSource] = gem.name
+	-- Unique items' own triggered versions of skill gems share the gem's name
+	gem.uniqueTriggered = gem.grantedEffect.fromItem and gem.grantedEffect.skillTypes[SkillType.InbuiltTrigger] or nil
 	local baseName = gem.name
 	if gem.grantedEffect.support and gem.grantedEffectId ~= "SupportBarrage" then
 		baseName = baseName .. " Support"
 	end
-	data.gemForBaseName[baseName:lower()] = gemId
-	-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
-	if gem.baseTypeName and gem.baseTypeName ~= baseName then
-		data.gemForBaseName[gem.baseTypeName:lower()] = gemId
+	if not gem.uniqueTriggered then
+		data.gemForBaseName[baseName:lower()] = gemId
+		-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
+		if gem.baseTypeName and gem.baseTypeName ~= baseName then
+			data.gemForBaseName[gem.baseTypeName:lower()] = gemId
+		end
 	end
 	gem.additionalGrantedEffects = {}
 	gem.grantedEffectList = {
@@ -1052,10 +1107,9 @@ end
 
 local toAddGems = { }
 for gemId, gem in pairs(data.gems) do
-    gem.name = sanitiseText(gem.name)
-    setupGem(gem, gemId)
-    local loc, _ = gemId:find('Vaal')
-	if loc then
+  gem.name = sanitiseText(gem.name)
+  setupGem(gem, gemId)
+	if gem.vaalGem then
 		data.gemGrantedEffectIdForVaalGemId[gem.secondaryGrantedEffectId] = gemId
 		for otherGemId, otherGem in pairs(data.gems) do
 			if otherGem.grantedEffectId == gem.secondaryGrantedEffectId then
@@ -1105,23 +1159,94 @@ data.printMissingMinionSkills = function()
 end
 
 data.runeforgingCrafts = require("Data.VerisiumCrafts")
--- Item bases
+-- Item bases, keyed by GGG base type Id
 ---@type table<string, table>
 data.itemBases = { }
 for _, type in pairs(itemTypes) do
 	LoadModule("Data/Bases/" .. type)(data.itemBases)
 end
+-- Bases sharing a display name, best default first
+---@type table<string, table[]>
+data.itemBasesByName = { }
+for id, base in pairs(data.itemBases) do
+	base.id = id
+	base.implicitLines = { }
+	for line in (base.implicit or ""):gmatch("[^\n]+") do
+		table.insert(base.implicitLines, line)
+	end
+	data.itemBasesByName[base.name] = data.itemBasesByName[base.name] or { }
+	table.insert(data.itemBasesByName[base.name], base)
+end
+for _, list in pairs(data.itemBasesByName) do
+	table.sort(list, function(a, b)
+		if not a.hidden ~= not b.hidden then
+			return not a.hidden
+		end
+		if (a.req.level or 1) ~= (b.req.level or 1) then
+			return (a.req.level or 1) < (b.req.level or 1)
+		end
+		return a.id < b.id
+	end)
+end
+
+-- Returns the default (first) base for a display name
+function data.getItemBase(name)
+	local list = name and (data.itemBasesByName[name] or data.itemBasesByName[name:gsub(" %(.+%)$", "")])
+	return list and list[1]
+end
+
+-- Map from old base names from before 1.0 to new base names
+---@type table<string, string>
+data.renamedBases = LoadModule("Data/RenamedBases_1_0")
+
+-- Returns a suffix that tells apart bases sharing a name: an implicit or level no other base has, or the base index
+function data.getItemBaseDistinction(base, others)
+	for index, line in ipairs(base.implicitLines) do
+		local unique = true
+		for _, other in ipairs(others) do
+			if other ~= base and other.implicitLines[index] == line then
+				unique = false
+				break
+			end
+		end
+		if unique then
+			return (line:gsub("^Grants Skill: Level %(%d+%-%d+%) ", ""))
+		end
+	end
+	local uniqueLevel = true
+	for _, other in ipairs(others) do
+		if other ~= base and other.req.level == base.req.level then
+			uniqueLevel = false
+			break
+		end
+	end
+	if uniqueLevel then
+		return "Level " .. (base.req.level or 1)
+	end
+	for index, other in ipairs(data.itemBasesByName[base.name]) do
+		if other == base then
+			return "#" .. index
+		end
+	end
+end
 
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
-for name, base in pairs(data.itemBases) do
-	if not base.hidden then
+for name, list in pairs(data.itemBasesByName) do
+	local visible = { }
+	for _, base in ipairs(list) do
+		if not base.hidden then
+			table.insert(visible, base)
+		end
+	end
+	for _, base in ipairs(visible) do
 		local type = base.type
 		if base.subType then
 			type = type .. ": " .. base.subType
 		end
+		local label = #visible > 1 and name .. " (" .. data.getItemBaseDistinction(base, visible) .. ")" or name
 		data.itemBaseLists[type] = data.itemBaseLists[type] or { }
-		table.insert(data.itemBaseLists[type], { label = name:gsub(" %(.+%)",""), name = name, base = base })
+		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base })
 	end
 end
 data.itemBaseTypeList = { }
@@ -1130,7 +1255,7 @@ for type, list in pairs(data.itemBaseLists) do
 	table.sort(list, function(a, b)
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
-				return a.name < b.name
+				return a.label < b.label
 			else
 				return (a.base.req.level or 1) > (b.base.req.level or 1)
 			end
@@ -1139,11 +1264,15 @@ for type, list in pairs(data.itemBaseLists) do
 		elseif b.base.req and not a.base.req then
 			return false
 		else
-			return a.name < b.name
+			return a.label < b.label
 		end
 	end)
 end
 table.sort(data.itemBaseTypeList)
+-- Old names resolve to the renamed base, but stay out of the base lists
+for oldName, newName in pairs(data.renamedBases) do
+	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
+end
 
 -- Rare templates
 data.rares = LoadModule("Data/Rares")

@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Rusted Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr1"] = {
+	name = "Rusted Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -13,7 +14,8 @@ itemBases["Rusted Cuirass"] = {
 	armour = { Armour = 45, MovementPenalty = 0.05, },
 	req = { },
 }
-itemBases["Fur Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr2"] = {
+	name = "Fur Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -23,7 +25,8 @@ itemBases["Fur Plate"] = {
 	armour = { Armour = 66, MovementPenalty = 0.05, },
 	req = { str = 10, },
 }
-itemBases["Iron Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3"] = {
+	name = "Iron Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -33,7 +36,8 @@ itemBases["Iron Cuirass"] = {
 	armour = { Armour = 115, MovementPenalty = 0.05, },
 	req = { level = 11, str = 21, },
 }
-itemBases["Raider Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr4"] = {
+	name = "Raider Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -43,7 +47,8 @@ itemBases["Raider Plate"] = {
 	armour = { Armour = 150, MovementPenalty = 0.05, },
 	req = { level = 16, str = 28, },
 }
-itemBases["Maraketh Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr5"] = {
+	name = "Maraketh Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -53,7 +58,8 @@ itemBases["Maraketh Cuirass"] = {
 	armour = { Armour = 178, MovementPenalty = 0.05, },
 	req = { level = 20, str = 34, },
 }
-itemBases["Steel Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6"] = {
+	name = "Steel Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -63,7 +69,8 @@ itemBases["Steel Plate"] = {
 	armour = { Armour = 228, MovementPenalty = 0.05, },
 	req = { level = 27, str = 45, },
 }
-itemBases["Full Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr7"] = {
+	name = "Full Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -73,7 +80,8 @@ itemBases["Full Plate"] = {
 	armour = { Armour = 270, MovementPenalty = 0.05, },
 	req = { level = 33, str = 54, },
 }
-itemBases["Vaal Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8"] = {
+	name = "Vaal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -83,7 +91,8 @@ itemBases["Vaal Cuirass"] = {
 	armour = { Armour = 298, MovementPenalty = 0.05, },
 	req = { level = 37, str = 60, },
 }
-itemBases["Juggernaut Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr9"] = {
+	name = "Juggernaut Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -93,7 +102,8 @@ itemBases["Juggernaut Plate"] = {
 	armour = { Armour = 355, MovementPenalty = 0.05, },
 	req = { level = 45, str = 72, },
 }
-itemBases["Chieftain Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr10"] = {
+	name = "Chieftain Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -103,59 +113,67 @@ itemBases["Chieftain Cuirass"] = {
 	armour = { Armour = 390, MovementPenalty = 0.05, },
 	req = { level = 50, str = 80, },
 }
-itemBases["Colosseum Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr11"] = {
+	name = "Colosseum Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 404, MovementPenalty = 0.05, },
-	req = { level = 52, str = 83, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_armour = true, },
+	implicit = "Cannot be Light Stunned",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 418, MovementPenalty = 0.05, },
+	req = { level = 54, str = 86, },
 }
-itemBases["Champion Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr12"] = {
+	name = "Champion Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicitModTypes = { },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_armour = true, },
+	implicit = "Grants (10-15)% of this item's Armour to Allies in your Presence",
+	implicitModTypes = { {  }, },
 	armour = { Armour = 446, MovementPenalty = 0.05, },
 	req = { level = 58, str = 92, },
 }
-itemBases["Glorious Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr13"] = {
+	name = "Glorious Plate",
+	type = "Body Armour",
+	subType = "Armour",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, str_armour = true, thebeast_basetype = true, },
+	implicit = "Skills generate (3-5) Glory when you Warcry",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 467, MovementPenalty = 0.05, },
+	req = { level = 61, str = 113, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr14"] = {
+	name = "Conqueror Plate",
+	type = "Body Armour",
+	subType = "Armour",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
+	implicit = "Intimidate enemies when they Hit you",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 496, MovementPenalty = 0.05, },
+	req = { level = 67, str = 121, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr15"] = {
+	name = "Abyssal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 496, MovementPenalty = 0.05, },
-	req = { level = 65, str = 121, },
-}
-itemBases["Conqueror Plate"] = {
-	type = "Body Armour",
-	subType = "Armour",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicit = "(30-40)% increased Stun Threshold",
-	implicitModTypes = { {  }, },
-	armour = { Armour = 496, MovementPenalty = 0.05, },
-	req = { level = 68, str = 121, },
-}
-itemBases["Abyssal Cuirass"] = {
-	type = "Body Armour",
-	subType = "Armour",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
-	implicit = "Regenerate (1.5-2.5)% of maximum Life per second",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Armour = 496, MovementPenalty = 0.05, },
+	armour = { Armour = 570, MovementPenalty = 0.05, },
 	req = { level = 73, str = 121, },
 }
-itemBases["Barbarian Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr2Cruel"] = {
+	name = "Barbarian Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -165,7 +183,8 @@ itemBases["Barbarian Plate"] = {
 	armour = { Armour = 355, MovementPenalty = 0.05, },
 	req = { level = 45, str = 72, },
 }
-itemBases["Rugged Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3Cruel"] = {
+	name = "Rugged Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -175,7 +194,8 @@ itemBases["Rugged Cuirass"] = {
 	armour = { Armour = 376, MovementPenalty = 0.05, },
 	req = { level = 48, str = 77, },
 }
-itemBases["Sandsworn Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr5Cruel"] = {
+	name = "Sandsworn Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -185,7 +205,8 @@ itemBases["Sandsworn Cuirass"] = {
 	armour = { Armour = 397, MovementPenalty = 0.05, },
 	req = { level = 51, str = 82, },
 }
-itemBases["Elegant Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6Cruel"] = {
+	name = "Elegant Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -195,7 +216,8 @@ itemBases["Elegant Plate"] = {
 	armour = { Armour = 418, MovementPenalty = 0.05, },
 	req = { level = 54, str = 86, },
 }
-itemBases["Heavy Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr7Cruel"] = {
+	name = "Heavy Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -205,7 +227,8 @@ itemBases["Heavy Plate"] = {
 	armour = { Armour = 453, MovementPenalty = 0.05, },
 	req = { level = 59, str = 94, },
 }
-itemBases["Stone Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8Cruel"] = {
+	name = "Stone Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -215,17 +238,19 @@ itemBases["Stone Cuirass"] = {
 	armour = { Armour = 474, MovementPenalty = 0.05, },
 	req = { level = 62, str = 98, },
 }
-itemBases["Soldier Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3Endgame"] = {
+	name = "Soldier Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 570, MovementPenalty = 0.05, },
+	armour = { Armour = 496, MovementPenalty = 0.05, },
 	req = { level = 65, str = 121, },
 }
-itemBases["Ornate Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6Endgame"] = {
+	name = "Ornate Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -236,7 +261,8 @@ itemBases["Ornate Plate"] = {
 	armour = { Armour = 496, MovementPenalty = 0.05, },
 	req = { level = 70, str = 121, },
 }
-itemBases["Utzaal Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8Endgame"] = {
+	name = "Utzaal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -247,7 +273,8 @@ itemBases["Utzaal Cuirass"] = {
 	armour = { Armour = 496, MovementPenalty = 0.05, },
 	req = { level = 75, str = 121, },
 }
-itemBases["Warlord Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr10Endgame"] = {
+	name = "Warlord Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -258,7 +285,8 @@ itemBases["Warlord Cuirass"] = {
 	armour = { Armour = 496, MovementPenalty = 0.05, },
 	req = { level = 80, str = 121, },
 }
-itemBases["Runeforged Rusted Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr1Verisium"] = {
+	name = "Runeforged Rusted Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -268,7 +296,8 @@ itemBases["Runeforged Rusted Cuirass"] = {
 	armour = { Armour = 45, Ward = 29, MovementPenalty = 0.05, },
 	req = { },
 }
-itemBases["Runeforged Fur Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr2Verisium"] = {
+	name = "Runeforged Fur Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -278,7 +307,8 @@ itemBases["Runeforged Fur Plate"] = {
 	armour = { Armour = 66, Ward = 33, MovementPenalty = 0.05, },
 	req = { str = 10, },
 }
-itemBases["Runeforged Iron Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3Verisium"] = {
+	name = "Runeforged Iron Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -288,7 +318,8 @@ itemBases["Runeforged Iron Cuirass"] = {
 	armour = { Armour = 115, Ward = 43, MovementPenalty = 0.05, },
 	req = { level = 11, str = 21, },
 }
-itemBases["Runeforged Raider Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr4Verisium"] = {
+	name = "Runeforged Raider Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -298,7 +329,8 @@ itemBases["Runeforged Raider Plate"] = {
 	armour = { Armour = 150, Ward = 53, MovementPenalty = 0.05, },
 	req = { level = 16, str = 28, },
 }
-itemBases["Runeforged Maraketh Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr5Verisium"] = {
+	name = "Runeforged Maraketh Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -308,7 +340,8 @@ itemBases["Runeforged Maraketh Cuirass"] = {
 	armour = { Armour = 178, Ward = 61, MovementPenalty = 0.05, },
 	req = { level = 20, str = 34, },
 }
-itemBases["Runeforged Steel Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6Verisium"] = {
+	name = "Runeforged Steel Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -318,7 +351,8 @@ itemBases["Runeforged Steel Plate"] = {
 	armour = { Armour = 228, Ward = 64, MovementPenalty = 0.05, },
 	req = { level = 27, str = 45, },
 }
-itemBases["Runeforged Full Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr7Verisium"] = {
+	name = "Runeforged Full Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -328,7 +362,8 @@ itemBases["Runeforged Full Plate"] = {
 	armour = { Armour = 270, Ward = 69, MovementPenalty = 0.05, },
 	req = { level = 33, str = 54, },
 }
-itemBases["Runeforged Vaal Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8Verisium"] = {
+	name = "Runeforged Vaal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -338,7 +373,8 @@ itemBases["Runeforged Vaal Cuirass"] = {
 	armour = { Armour = 298, Ward = 70, MovementPenalty = 0.05, },
 	req = { level = 37, str = 60, },
 }
-itemBases["Runeforged Juggernaut Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr9Verisium"] = {
+	name = "Runeforged Juggernaut Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -348,7 +384,8 @@ itemBases["Runeforged Juggernaut Plate"] = {
 	armour = { Armour = 355, Ward = 76, MovementPenalty = 0.05, },
 	req = { level = 45, str = 72, },
 }
-itemBases["Runeforged Chieftain Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr10Verisium"] = {
+	name = "Runeforged Chieftain Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -358,60 +395,67 @@ itemBases["Runeforged Chieftain Cuirass"] = {
 	armour = { Armour = 390, Ward = 69, MovementPenalty = 0.05, },
 	req = { level = 50, str = 80, },
 }
-itemBases["Runeforged Colosseum Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr11Verisium"] = {
+	name = "Runeforged Colosseum Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.05, },
-	req = { level = 52, str = 83, },
+	implicit = "Cannot be Light Stunned",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 418, Ward = 66, MovementPenalty = 0.05, },
+	req = { level = 54, str = 86, },
 }
-itemBases["Runeforged Champion Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr12Verisium"] = {
+	name = "Runeforged Champion Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicit = "+(750-1000) to maximum Runic Ward",
-	implicitModTypes = { { "runic_ward" }, },
-	armour = { MovementPenalty = 0.05, },
+	implicit = "Grants (10-15)% of this item's Armour to Allies in your Presence",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 402, Ward = 117, MovementPenalty = 0.05, },
 	req = { level = 58, str = 92, },
 }
-itemBases["Runeforged Glorious Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr13Verisium"] = {
+	name = "Runeforged Glorious Plate",
+	type = "Body Armour",
+	subType = "Armour",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
+	implicit = "Skills generate (3-5) Glory when you Warcry",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 351, Ward = 203, MovementPenalty = 0.05, },
+	req = { level = 61, str = 113, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr14Verisium"] = {
+	name = "Runeforged Conqueror Plate",
+	type = "Body Armour",
+	subType = "Armour",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
+	implicit = "Intimidate enemies when they Hit you",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 496, Ward = 129, MovementPenalty = 0.05, },
+	req = { level = 67, str = 121, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr15Verisium"] = {
+	name = "Runeforged Abyssal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.05, },
-	req = { level = 65, str = 121, },
-}
-itemBases["Runeforged Conqueror Plate"] = {
-	type = "Body Armour",
-	subType = "Armour",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicit = "(30-40)% increased Stun Threshold",
-	implicitModTypes = { {  }, },
-	armour = { Armour = 595, MovementPenalty = 0.05, },
-	req = { level = 68, str = 121, },
-}
-itemBases["Runeforged Abyssal Cuirass"] = {
-	type = "Body Armour",
-	subType = "Armour",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_armour = true, },
-	implicit = "Regenerate (1.5-2.5)% of maximum Life per second",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Ward = 430, MovementPenalty = 0.05, },
+	armour = { Armour = 248, Ward = 301, MovementPenalty = 0.05, },
 	req = { level = 73, str = 121, },
 }
-itemBases["Runeforged Elegant Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6CruelVerisium"] = {
+	name = "Runeforged Elegant Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -421,7 +465,8 @@ itemBases["Runeforged Elegant Plate"] = {
 	armour = { Armour = 401, Ward = 73, MovementPenalty = 0.05, },
 	req = { level = 54, str = 86, },
 }
-itemBases["Runeforged Heavy Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr7CruelVerisium"] = {
+	name = "Runeforged Heavy Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -431,7 +476,8 @@ itemBases["Runeforged Heavy Plate"] = {
 	armour = { Armour = 363, Ward = 158, MovementPenalty = 0.05, },
 	req = { level = 59, str = 94, },
 }
-itemBases["Runeforged Stone Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8CruelVerisium"] = {
+	name = "Runeforged Stone Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -441,7 +487,8 @@ itemBases["Runeforged Stone Cuirass"] = {
 	armour = { Armour = 417, Ward = 103, MovementPenalty = 0.05, },
 	req = { level = 62, str = 98, },
 }
-itemBases["Runeforged Soldier Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3EndgameVerisium"] = {
+	name = "Runeforged Soldier Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -451,7 +498,8 @@ itemBases["Runeforged Soldier Cuirass"] = {
 	armour = { Armour = 258, Ward = 365, MovementPenalty = 0.05, },
 	req = { level = 65, str = 121, },
 }
-itemBases["Runeforged Ornate Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6EndgameVerisium"] = {
+	name = "Runeforged Ornate Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -462,7 +510,8 @@ itemBases["Runeforged Ornate Plate"] = {
 	armour = { Armour = 327, Ward = 236, MovementPenalty = 0.05, },
 	req = { level = 70, str = 121, },
 }
-itemBases["Runeforged Utzaal Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8EndgameVerisium"] = {
+	name = "Runeforged Utzaal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -473,7 +522,8 @@ itemBases["Runeforged Utzaal Cuirass"] = {
 	armour = { Armour = 446, Ward = 107, MovementPenalty = 0.05, },
 	req = { level = 75, str = 121, },
 }
-itemBases["Runeforged Warlord Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr10EndgameVerisium"] = {
+	name = "Runeforged Warlord Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -484,7 +534,8 @@ itemBases["Runeforged Warlord Cuirass"] = {
 	armour = { Armour = 466, Ward = 86, MovementPenalty = 0.05, },
 	req = { level = 80, str = 121, },
 }
-itemBases["Runeforged Fur Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr2VerisiumUnique1"] = {
+	name = "Runeforged Fur Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -495,7 +546,8 @@ itemBases["Runeforged Fur Plate"] = {
 	armour = { Armour = 275, Ward = 69, MovementPenalty = 0.05, },
 	req = { level = 38, str = 61, },
 }
-itemBases["Runemastered Rusted Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr1VerisiumUnique1"] = {
+	name = "Runemastered Rusted Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -506,7 +558,8 @@ itemBases["Runemastered Rusted Cuirass"] = {
 	armour = { Armour = 244, Ward = 110, MovementPenalty = 0.05, },
 	req = { level = 38, str = 61, },
 }
-itemBases["Runemastered Iron Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr3VerisiumUnique1"] = {
+	name = "Runemastered Iron Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -517,7 +570,8 @@ itemBases["Runemastered Iron Cuirass"] = {
 	armour = { Armour = 260, Ward = 55, MovementPenalty = 0.05, },
 	req = { level = 38, str = 61, },
 }
-itemBases["Runemastered Raider Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr4VerisiumUnique1"] = {
+	name = "Runemastered Raider Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -528,7 +582,8 @@ itemBases["Runemastered Raider Plate"] = {
 	armour = { Armour = 61, Ward = 221, MovementPenalty = 0.05, },
 	req = { level = 38, str = 61, },
 }
-itemBases["Runemastered Maraketh Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr5VerisiumUnique1"] = {
+	name = "Runemastered Maraketh Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -539,7 +594,8 @@ itemBases["Runemastered Maraketh Cuirass"] = {
 	armour = { Armour = 275, Ward = 28, MovementPenalty = 0.05, },
 	req = { level = 38, str = 61, },
 }
-itemBases["Runemastered Steel Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr6VerisiumUnique1"] = {
+	name = "Runemastered Steel Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -550,7 +606,8 @@ itemBases["Runemastered Steel Plate"] = {
 	armour = { Armour = 271, Ward = 43, MovementPenalty = 0.05, },
 	req = { level = 40, str = 65, },
 }
-itemBases["Runemastered Full Plate"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr7VerisiumUnique1"] = {
+	name = "Runemastered Full Plate",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -561,7 +618,8 @@ itemBases["Runemastered Full Plate"] = {
 	armour = { Armour = 231, Ward = 126, MovementPenalty = 0.05, },
 	req = { level = 45, str = 72, },
 }
-itemBases["Runemastered Vaal Cuirass"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStr8VerisiumUnique1"] = {
+	name = "Runemastered Vaal Cuirass",
 	type = "Body Armour",
 	subType = "Armour",
 	quality = 20,
@@ -573,7 +631,8 @@ itemBases["Runemastered Vaal Cuirass"] = {
 	req = { level = 55, str = 87, },
 }
 
-itemBases["Leather Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex1"] = {
+	name = "Leather Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -583,7 +642,8 @@ itemBases["Leather Vest"] = {
 	armour = { Evasion = 30, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Quilted Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex2"] = {
+	name = "Quilted Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -593,7 +653,8 @@ itemBases["Quilted Vest"] = {
 	armour = { Evasion = 49, MovementPenalty = 0.03, },
 	req = { dex = 10, },
 }
-itemBases["Pathfinder Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex3"] = {
+	name = "Pathfinder Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -603,7 +664,8 @@ itemBases["Pathfinder Coat"] = {
 	armour = { Evasion = 96, MovementPenalty = 0.03, },
 	req = { level = 11, dex = 21, },
 }
-itemBases["Shrouded Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex4"] = {
+	name = "Shrouded Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -613,7 +675,8 @@ itemBases["Shrouded Vest"] = {
 	armour = { Evasion = 128, MovementPenalty = 0.03, },
 	req = { level = 16, dex = 28, },
 }
-itemBases["Rhoahide Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex5"] = {
+	name = "Rhoahide Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -623,7 +686,8 @@ itemBases["Rhoahide Coat"] = {
 	armour = { Evasion = 168, MovementPenalty = 0.03, },
 	req = { level = 22, dex = 37, },
 }
-itemBases["Studded Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6"] = {
+	name = "Studded Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -633,7 +697,8 @@ itemBases["Studded Vest"] = {
 	armour = { Evasion = 194, MovementPenalty = 0.03, },
 	req = { level = 26, dex = 43, },
 }
-itemBases["Scout's Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex7"] = {
+	name = "Scout's Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -643,7 +708,8 @@ itemBases["Scout's Vest"] = {
 	armour = { Evasion = 240, MovementPenalty = 0.03, },
 	req = { level = 33, dex = 54, },
 }
-itemBases["Serpentscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8"] = {
+	name = "Serpentscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -653,7 +719,8 @@ itemBases["Serpentscale Coat"] = {
 	armour = { Evasion = 260, MovementPenalty = 0.03, },
 	req = { level = 36, dex = 59, },
 }
-itemBases["Corsair Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex9"] = {
+	name = "Corsair Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -663,7 +730,8 @@ itemBases["Corsair Vest"] = {
 	armour = { Evasion = 320, MovementPenalty = 0.03, },
 	req = { level = 45, dex = 72, },
 }
-itemBases["Smuggler Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex10"] = {
+	name = "Smuggler Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -673,59 +741,68 @@ itemBases["Smuggler Coat"] = {
 	armour = { Evasion = 359, MovementPenalty = 0.03, },
 	req = { level = 51, dex = 82, },
 }
-itemBases["Strider Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex11"] = {
+	name = "Strider Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 366, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 83, },
-}
-itemBases["Hardleather Coat"] = {
-	type = "Body Armour",
-	subType = "Evasion",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 392, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 89, },
-}
-itemBases["Exquisite Vest"] = {
-	type = "Body Armour",
-	subType = "Evasion",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 451, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 121, },
-}
-itemBases["Mail Coat"] = {
-	type = "Body Armour",
-	subType = "Evasion",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicit = "(20-30)% reduced Slowing Potency of Debuffs on You",
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, oriath_basetype = true, },
+	implicit = "(15-20)% increased Effect of your Mark Skills",
 	implicitModTypes = { {  }, },
-	armour = { Evasion = 451, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 121, },
+	armour = { Evasion = 379, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 86, },
 }
-itemBases["Armoured Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex12"] = {
+	name = "Hardleather Coat",
+	type = "Body Armour",
+	subType = "Evasion",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, oriath_basetype = true, },
+	implicit = "Gain Deflection Rating equal to (15-20)% of Evasion Rating",
+	implicitModTypes = { { "defences", "evasion" }, },
+	armour = { Evasion = 405, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 92, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13"] = {
+	name = "Exquisite Vest",
+	type = "Body Armour",
+	subType = "Evasion",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, thebeast_basetype = true, },
+	implicit = "Ignore all Movement Penalties from Armour",
+	implicitModTypes = { { "speed" }, },
+	armour = { Evasion = 425, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 113, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex14"] = {
+	name = "Belted Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
-	implicit = "(30-40)% increased Elemental Ailment Threshold",
-	implicitModTypes = { { "ailment" }, },
+	implicit = "Charms applied to you have (15-25)% increased Effect",
+	implicitModTypes = { { "charm" }, },
+	armour = { Evasion = 451, MovementPenalty = 0.03, },
+	req = { level = 67, dex = 121, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex15"] = {
+	name = "Adorned Coat",
+	type = "Body Armour",
+	subType = "Evasion",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
+	implicit = "You are Immune to Bleeding",
+	implicitModTypes = { {  }, },
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 121, },
 }
-itemBases["Patchwork Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex2Cruel"] = {
+	name = "Patchwork Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -735,7 +812,8 @@ itemBases["Patchwork Vest"] = {
 	armour = { Evasion = 320, MovementPenalty = 0.03, },
 	req = { level = 45, dex = 72, },
 }
-itemBases["Hunting Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex3Cruel"] = {
+	name = "Hunting Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -745,7 +823,8 @@ itemBases["Hunting Coat"] = {
 	armour = { Evasion = 339, MovementPenalty = 0.03, },
 	req = { level = 48, dex = 77, },
 }
-itemBases["Riding Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex5Cruel"] = {
+	name = "Riding Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -755,7 +834,8 @@ itemBases["Riding Coat"] = {
 	armour = { Evasion = 359, MovementPenalty = 0.03, },
 	req = { level = 51, dex = 82, },
 }
-itemBases["Layered Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6Cruel"] = {
+	name = "Layered Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -765,7 +845,8 @@ itemBases["Layered Vest"] = {
 	armour = { Evasion = 379, MovementPenalty = 0.03, },
 	req = { level = 54, dex = 86, },
 }
-itemBases["Runner Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex7Cruel"] = {
+	name = "Runner Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -775,7 +856,8 @@ itemBases["Runner Vest"] = {
 	armour = { Evasion = 412, MovementPenalty = 0.03, },
 	req = { level = 59, dex = 94, },
 }
-itemBases["Lizardscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8Cruel"] = {
+	name = "Lizardscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -785,7 +867,8 @@ itemBases["Lizardscale Coat"] = {
 	armour = { Evasion = 432, MovementPenalty = 0.03, },
 	req = { level = 62, dex = 98, },
 }
-itemBases["Swiftstalker Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex3Endgame"] = {
+	name = "Swiftstalker Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -796,7 +879,8 @@ itemBases["Swiftstalker Coat"] = {
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 121, },
 }
-itemBases["Slipstrike Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6Endgame"] = {
+	name = "Slipstrike Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -806,7 +890,8 @@ itemBases["Slipstrike Vest"] = {
 	armour = { Evasion = 519, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 121, },
 }
-itemBases["Wyrmscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8Endgame"] = {
+	name = "Wyrmscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -817,7 +902,8 @@ itemBases["Wyrmscale Coat"] = {
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
 	req = { level = 75, dex = 121, },
 }
-itemBases["Corsair Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex10Endgame"] = {
+	name = "Corsair Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -828,7 +914,8 @@ itemBases["Corsair Coat"] = {
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
 	req = { level = 80, dex = 121, },
 }
-itemBases["Runeforged Leather Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex1Verisium"] = {
+	name = "Runeforged Leather Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -838,7 +925,8 @@ itemBases["Runeforged Leather Vest"] = {
 	armour = { Evasion = 30, Ward = 29, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Runeforged Quilted Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex2Verisium"] = {
+	name = "Runeforged Quilted Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -848,7 +936,8 @@ itemBases["Runeforged Quilted Vest"] = {
 	armour = { Evasion = 49, Ward = 33, MovementPenalty = 0.03, },
 	req = { dex = 10, },
 }
-itemBases["Runeforged Pathfinder Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex3Verisium"] = {
+	name = "Runeforged Pathfinder Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -858,7 +947,8 @@ itemBases["Runeforged Pathfinder Coat"] = {
 	armour = { Evasion = 96, Ward = 43, MovementPenalty = 0.03, },
 	req = { level = 11, dex = 21, },
 }
-itemBases["Runeforged Shrouded Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex4Verisium"] = {
+	name = "Runeforged Shrouded Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -868,7 +958,8 @@ itemBases["Runeforged Shrouded Vest"] = {
 	armour = { Evasion = 128, Ward = 53, MovementPenalty = 0.03, },
 	req = { level = 16, dex = 28, },
 }
-itemBases["Runeforged Rhoahide Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex5Verisium"] = {
+	name = "Runeforged Rhoahide Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -878,7 +969,8 @@ itemBases["Runeforged Rhoahide Coat"] = {
 	armour = { Evasion = 168, Ward = 65, MovementPenalty = 0.03, },
 	req = { level = 22, dex = 37, },
 }
-itemBases["Runeforged Studded Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6Verisium"] = {
+	name = "Runeforged Studded Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -888,7 +980,8 @@ itemBases["Runeforged Studded Vest"] = {
 	armour = { Evasion = 194, Ward = 62, MovementPenalty = 0.03, },
 	req = { level = 26, dex = 43, },
 }
-itemBases["Runeforged Scout's Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex7Verisium"] = {
+	name = "Runeforged Scout's Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -898,7 +991,8 @@ itemBases["Runeforged Scout's Vest"] = {
 	armour = { Evasion = 240, Ward = 69, MovementPenalty = 0.03, },
 	req = { level = 33, dex = 54, },
 }
-itemBases["Runeforged Serpentscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8Verisium"] = {
+	name = "Runeforged Serpentscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -908,7 +1002,8 @@ itemBases["Runeforged Serpentscale Coat"] = {
 	armour = { Evasion = 260, Ward = 69, MovementPenalty = 0.03, },
 	req = { level = 36, dex = 59, },
 }
-itemBases["Runeforged Corsair Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex9Verisium"] = {
+	name = "Runeforged Corsair Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -918,7 +1013,8 @@ itemBases["Runeforged Corsair Vest"] = {
 	armour = { Evasion = 320, Ward = 76, MovementPenalty = 0.03, },
 	req = { level = 45, dex = 72, },
 }
-itemBases["Runeforged Smuggler Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex10Verisium"] = {
+	name = "Runeforged Smuggler Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -928,59 +1024,68 @@ itemBases["Runeforged Smuggler Coat"] = {
 	armour = { Evasion = 359, Ward = 70, MovementPenalty = 0.03, },
 	req = { level = 51, dex = 82, },
 }
-itemBases["Runeforged Strider Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex11Verisium"] = {
+	name = "Runeforged Strider Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 83, },
-}
-itemBases["Runeforged Hardleather Coat"] = {
-	type = "Body Armour",
-	subType = "Evasion",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 378, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 89, },
-}
-itemBases["Runeforged Exquisite Vest"] = {
-	type = "Body Armour",
-	subType = "Evasion",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 85, int = 85, },
-}
-itemBases["Runeforged Mail Coat"] = {
-	type = "Body Armour",
-	subType = "Evasion",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicit = "(20-30)% reduced Slowing Potency of Debuffs on You",
+	implicit = "(15-20)% increased Effect of your Mark Skills",
 	implicitModTypes = { {  }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 121, },
+	armour = { Evasion = 379, Ward = 81, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 86, },
 }
-itemBases["Runeforged Armoured Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex12Verisium"] = {
+	name = "Runeforged Hardleather Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
-	implicit = "(30-40)% increased Elemental Ailment Threshold",
-	implicitModTypes = { { "ailment" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
+	implicit = "Gain Deflection Rating equal to (15-20)% of Evasion Rating",
+	implicitModTypes = { { "defences", "evasion" }, },
+	armour = { Evasion = 365, Ward = 117, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 92, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13Verisium"] = {
+	name = "Runeforged Exquisite Vest",
+	type = "Body Armour",
+	subType = "Evasion",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
+	implicit = "Ignore all Movement Penalties from Armour",
+	implicitModTypes = { { "speed" }, },
+	armour = { Evasion = 187, EnergyShield = 58, Ward = 142, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 80, int = 80, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex14Verisium"] = {
+	name = "Runeforged Belted Coat",
+	type = "Body Armour",
+	subType = "Evasion",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
+	implicit = "Charms applied to you have (15-25)% increased Effect",
+	implicitModTypes = { { "charm" }, },
+	armour = { Evasion = 316, Ward = 215, MovementPenalty = 0.03, },
+	req = { level = 67, dex = 121, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex15Verisium"] = {
+	name = "Runeforged Adorned Coat",
+	type = "Body Armour",
+	subType = "Evasion",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
+	implicit = "You are Immune to Bleeding",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 203, Ward = 344, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 121, },
 }
-itemBases["Runeforged Layered Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6CruelVerisium"] = {
+	name = "Runeforged Layered Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -990,7 +1095,8 @@ itemBases["Runeforged Layered Vest"] = {
 	armour = { Evasion = 364, Ward = 73, MovementPenalty = 0.03, },
 	req = { level = 54, dex = 86, },
 }
-itemBases["Runeforged Runner Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex7CruelVerisium"] = {
+	name = "Runeforged Runner Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1000,7 +1106,8 @@ itemBases["Runeforged Runner Vest"] = {
 	armour = { Evasion = 362, Ward = 119, MovementPenalty = 0.03, },
 	req = { level = 59, dex = 94, },
 }
-itemBases["Runeforged Lizardscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8CruelVerisium"] = {
+	name = "Runeforged Lizardscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1010,7 +1117,8 @@ itemBases["Runeforged Lizardscale Coat"] = {
 	armour = { Evasion = 345, Ward = 144, MovementPenalty = 0.03, },
 	req = { level = 62, dex = 98, },
 }
-itemBases["Runeforged Swiftstalker Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex3EndgameVerisium"] = {
+	name = "Runeforged Swiftstalker Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1021,7 +1129,8 @@ itemBases["Runeforged Swiftstalker Coat"] = {
 	armour = { Evasion = 442, Ward = 64, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 121, },
 }
-itemBases["Runeforged Slipstrike Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6EndgameVerisium"] = {
+	name = "Runeforged Slipstrike Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1031,7 +1140,8 @@ itemBases["Runeforged Slipstrike Vest"] = {
 	armour = { Evasion = 226, Ward = 378, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 121, },
 }
-itemBases["Runeforged Wyrmscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8EndgameVerisium"] = {
+	name = "Runeforged Wyrmscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1042,7 +1152,8 @@ itemBases["Runeforged Wyrmscale Coat"] = {
 	armour = { Evasion = 298, Ward = 236, MovementPenalty = 0.03, },
 	req = { level = 75, dex = 121, },
 }
-itemBases["Runeforged Corsair Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex10EndgameVerisium"] = {
+	name = "Runeforged Corsair Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1053,7 +1164,8 @@ itemBases["Runeforged Corsair Coat"] = {
 	armour = { Evasion = 406, Ward = 107, MovementPenalty = 0.03, },
 	req = { level = 80, dex = 121, },
 }
-itemBases["Runemastered Leather Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique1"] = {
+	name = "Runemastered Leather Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1064,7 +1176,8 @@ itemBases["Runemastered Leather Vest"] = {
 	armour = { Evasion = 82, Ward = 165, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 61, },
 }
-itemBases["Runemastered Quilted Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex2VerisiumUnique1"] = {
+	name = "Runemastered Quilted Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1075,7 +1188,8 @@ itemBases["Runemastered Quilted Vest"] = {
 	armour = { Evasion = 178, Ward = 152, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 61, },
 }
-itemBases["Runemastered Pathfinder Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex3VerisiumUnique1"] = {
+	name = "Runemastered Pathfinder Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1086,7 +1200,8 @@ itemBases["Runemastered Pathfinder Coat"] = {
 	armour = { Evasion = 219, Ward = 55, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 61, },
 }
-itemBases["Runemastered Shrouded Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex4VerisiumUnique1"] = {
+	name = "Runemastered Shrouded Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1097,7 +1212,8 @@ itemBases["Runemastered Shrouded Vest"] = {
 	armour = { Evasion = 164, Ward = 138, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 61, },
 }
-itemBases["Runemastered Rhoahide Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex5VerisiumUnique1"] = {
+	name = "Runemastered Rhoahide Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1108,7 +1224,8 @@ itemBases["Runemastered Rhoahide Coat"] = {
 	armour = { Evasion = 219, Ward = 69, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 61, },
 }
-itemBases["Runemastered Studded Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex6VerisiumUnique1"] = {
+	name = "Runemastered Studded Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1119,7 +1236,8 @@ itemBases["Runemastered Studded Vest"] = {
 	armour = { Evasion = 301, Ward = 29, MovementPenalty = 0.03, },
 	req = { level = 40, dex = 65, },
 }
-itemBases["Runemastered Scout's Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex7VerisiumUnique1"] = {
+	name = "Runemastered Scout's Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1130,7 +1248,8 @@ itemBases["Runemastered Scout's Vest"] = {
 	armour = { Evasion = 270, Ward = 130, MovementPenalty = 0.03, },
 	req = { level = 55, dex = 87, },
 }
-itemBases["Runemastered Serpentscale Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex8VerisiumUnique1"] = {
+	name = "Runemastered Serpentscale Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1141,7 +1260,8 @@ itemBases["Runemastered Serpentscale Coat"] = {
 	armour = { Evasion = 385, Ward = 19, MovementPenalty = 0.03, },
 	req = { level = 55, dex = 87, },
 }
-itemBases["Runemastered Smuggler Coat"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex10VerisiumUnique1"] = {
+	name = "Runemastered Smuggler Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1152,7 +1272,8 @@ itemBases["Runemastered Smuggler Coat"] = {
 	armour = { Evasion = 406, Ward = 86, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 103, },
 }
-itemBases["Runemastered Strider Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex11VerisiumUnique1"] = {
+	name = "Runemastered Strider Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1163,7 +1284,8 @@ itemBases["Runemastered Strider Vest"] = {
 	armour = { Evasion = 384, Ward = 107, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 103, },
 }
-itemBases["Runemastered Exquisite Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex13VerisiumUnique1"] = {
+	name = "Runemastered Exquisite Vest",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1174,7 +1296,8 @@ itemBases["Runemastered Exquisite Vest"] = {
 	armour = { Evasion = 338, Ward = 86, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 121, },
 }
-itemBases["Runemastered Armoured Vest"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDex15VerisiumUnique1"] = {
+	name = "Runemastered Adorned Coat",
 	type = "Body Armour",
 	subType = "Evasion",
 	quality = 20,
@@ -1187,7 +1310,8 @@ itemBases["Runemastered Armoured Vest"] = {
 	req = { level = 80, dex = 121, },
 }
 
-itemBases["Tattered Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt1"] = {
+	name = "Tattered Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1197,7 +1321,8 @@ itemBases["Tattered Robe"] = {
 	armour = { EnergyShield = 28, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Feathered Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt2"] = {
+	name = "Feathered Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1207,7 +1332,8 @@ itemBases["Feathered Robe"] = {
 	armour = { EnergyShield = 35, MovementPenalty = 0.03, },
 	req = { level = 5, int = 11, },
 }
-itemBases["Hexer's Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt3"] = {
+	name = "Hexer's Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1217,7 +1343,8 @@ itemBases["Hexer's Robe"] = {
 	armour = { EnergyShield = 45, MovementPenalty = 0.03, },
 	req = { level = 11, int = 21, },
 }
-itemBases["Bone Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt4"] = {
+	name = "Bone Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1227,7 +1354,8 @@ itemBases["Bone Raiment"] = {
 	armour = { EnergyShield = 54, MovementPenalty = 0.03, },
 	req = { level = 16, int = 28, },
 }
-itemBases["Silk Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt5"] = {
+	name = "Silk Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1237,7 +1365,8 @@ itemBases["Silk Robe"] = {
 	armour = { EnergyShield = 64, MovementPenalty = 0.03, },
 	req = { level = 22, int = 37, },
 }
-itemBases["Keth Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6"] = {
+	name = "Keth Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1247,7 +1376,8 @@ itemBases["Keth Raiment"] = {
 	armour = { EnergyShield = 74, MovementPenalty = 0.03, },
 	req = { level = 28, int = 47, },
 }
-itemBases["Votive Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt7"] = {
+	name = "Votive Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1257,7 +1387,8 @@ itemBases["Votive Raiment"] = {
 	armour = { EnergyShield = 83, MovementPenalty = 0.03, },
 	req = { level = 33, int = 54, },
 }
-itemBases["Altar Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8"] = {
+	name = "Altar Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1267,7 +1398,8 @@ itemBases["Altar Robe"] = {
 	armour = { EnergyShield = 95, MovementPenalty = 0.03, },
 	req = { level = 40, int = 65, },
 }
-itemBases["Elementalist Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt9"] = {
+	name = "Elementalist Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1277,7 +1409,8 @@ itemBases["Elementalist Robe"] = {
 	armour = { EnergyShield = 103, MovementPenalty = 0.03, },
 	req = { level = 45, int = 72, },
 }
-itemBases["Mystic Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt10"] = {
+	name = "Mystic Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1287,59 +1420,66 @@ itemBases["Mystic Raiment"] = {
 	armour = { EnergyShield = 110, MovementPenalty = 0.03, },
 	req = { level = 49, int = 78, },
 }
-itemBases["Imperial Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt11"] = {
+	name = "Imperial Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 115, MovementPenalty = 0.03, },
-	req = { level = 52, int = 83, },
+	armour = { EnergyShield = 119, MovementPenalty = 0.03, },
+	req = { level = 54, int = 86, },
 }
-itemBases["Plated Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt12"] = {
+	name = "Scholar's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
 	armour = { EnergyShield = 126, MovementPenalty = 0.03, },
 	req = { level = 58, int = 92, },
 }
-itemBases["Havoc Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13"] = {
+	name = "Havoc Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
-	implicitModTypes = { },
-	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
-	req = { level = 65, int = 121, },
+	tags = { armour = true, body_armour = true, default = true, int_armour = true, thebeast_basetype = true, },
+	implicit = "Offering Skills have (20-30)% increased Buff effect",
+	implicitModTypes = { {  }, },
+	armour = { EnergyShield = 131, MovementPenalty = 0.03, },
+	req = { level = 61, int = 113, },
 }
-itemBases["Enlightened Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt14"] = {
+	name = "Arcane Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
-	implicit = "(40-50)% increased Mana Regeneration Rate",
-	implicitModTypes = { { "resource", "mana" }, },
+	implicit = "+1 to maximum number of Elemental Infusions",
+	implicitModTypes = { { "elemental" }, },
 	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
-	req = { level = 68, int = 121, },
+	req = { level = 67, int = 121, },
 }
-itemBases["Arcane Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt15"] = {
+	name = "Enlightened Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
-	implicit = "(20-25)% increased Energy Shield Recharge Rate",
-	implicitModTypes = { { "defences", "energy_shield" }, },
+	implicit = "(25-35)% increased effect of Arcane Surge on you",
+	implicitModTypes = { { "resource", "mana", "caster" }, },
 	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
 	req = { level = 73, int = 121, },
 }
-itemBases["Avian Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt2Cruel"] = {
+	name = "Avian Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1349,7 +1489,8 @@ itemBases["Avian Robe"] = {
 	armour = { EnergyShield = 103, MovementPenalty = 0.03, },
 	req = { level = 45, int = 72, },
 }
-itemBases["Cursespeaker's Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt3Cruel"] = {
+	name = "Cursespeaker's Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1359,7 +1500,8 @@ itemBases["Cursespeaker's Robe"] = {
 	armour = { EnergyShield = 109, MovementPenalty = 0.03, },
 	req = { level = 48, int = 77, },
 }
-itemBases["Luxurious Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt5Cruel"] = {
+	name = "Luxurious Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1369,7 +1511,8 @@ itemBases["Luxurious Robe"] = {
 	armour = { EnergyShield = 114, MovementPenalty = 0.03, },
 	req = { level = 51, int = 82, },
 }
-itemBases["River Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6Cruel"] = {
+	name = "River Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1379,7 +1522,8 @@ itemBases["River Raiment"] = {
 	armour = { EnergyShield = 119, MovementPenalty = 0.03, },
 	req = { level = 54, int = 86, },
 }
-itemBases["Adherent's Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt7Cruel"] = {
+	name = "Adherent's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1389,7 +1533,8 @@ itemBases["Adherent's Raiment"] = {
 	armour = { EnergyShield = 127, MovementPenalty = 0.03, },
 	req = { level = 59, int = 94, },
 }
-itemBases["Ceremonial Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8Cruel"] = {
+	name = "Ceremonial Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1399,7 +1544,8 @@ itemBases["Ceremonial Robe"] = {
 	armour = { EnergyShield = 132, MovementPenalty = 0.03, },
 	req = { level = 62, int = 98, },
 }
-itemBases["Vile Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt3Endgame"] = {
+	name = "Vile Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1409,7 +1555,8 @@ itemBases["Vile Robe"] = {
 	armour = { EnergyShield = 171, MovementPenalty = 0.03, },
 	req = { level = 65, int = 121, },
 }
-itemBases["Flowing Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6Endgame"] = {
+	name = "Flowing Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1420,7 +1567,8 @@ itemBases["Flowing Raiment"] = {
 	armour = { EnergyShield = 153, MovementPenalty = 0.03, },
 	req = { level = 70, int = 121, },
 }
-itemBases["Sacramental Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8Endgame"] = {
+	name = "Sacramental Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1431,7 +1579,8 @@ itemBases["Sacramental Robe"] = {
 	armour = { EnergyShield = 153, MovementPenalty = 0.03, },
 	req = { level = 75, int = 121, },
 }
-itemBases["Feathered Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt10Endgame"] = {
+	name = "Feathered Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1442,7 +1591,8 @@ itemBases["Feathered Raiment"] = {
 	armour = { EnergyShield = 153, MovementPenalty = 0.03, },
 	req = { level = 80, int = 121, },
 }
-itemBases["Runeforged Tattered Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt1Verisium"] = {
+	name = "Runeforged Tattered Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1452,7 +1602,8 @@ itemBases["Runeforged Tattered Robe"] = {
 	armour = { EnergyShield = 28, Ward = 29, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Runeforged Feathered Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt2Verisium"] = {
+	name = "Runeforged Feathered Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1462,7 +1613,8 @@ itemBases["Runeforged Feathered Robe"] = {
 	armour = { EnergyShield = 35, Ward = 35, MovementPenalty = 0.03, },
 	req = { level = 5, int = 11, },
 }
-itemBases["Runeforged Hexer's Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt3Verisium"] = {
+	name = "Runeforged Hexer's Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1472,7 +1624,8 @@ itemBases["Runeforged Hexer's Robe"] = {
 	armour = { EnergyShield = 45, Ward = 43, MovementPenalty = 0.03, },
 	req = { level = 11, int = 21, },
 }
-itemBases["Runeforged Bone Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt4Verisium"] = {
+	name = "Runeforged Bone Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1482,7 +1635,8 @@ itemBases["Runeforged Bone Raiment"] = {
 	armour = { EnergyShield = 54, Ward = 53, MovementPenalty = 0.03, },
 	req = { level = 16, int = 28, },
 }
-itemBases["Runeforged Silk Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt5Verisium"] = {
+	name = "Runeforged Silk Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1492,7 +1646,8 @@ itemBases["Runeforged Silk Robe"] = {
 	armour = { EnergyShield = 64, Ward = 65, MovementPenalty = 0.03, },
 	req = { level = 22, int = 37, },
 }
-itemBases["Runeforged Keth Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6Verisium"] = {
+	name = "Runeforged Keth Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1502,7 +1657,8 @@ itemBases["Runeforged Keth Raiment"] = {
 	armour = { EnergyShield = 74, Ward = 66, MovementPenalty = 0.03, },
 	req = { level = 28, int = 47, },
 }
-itemBases["Runeforged Votive Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt7Verisium"] = {
+	name = "Runeforged Votive Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1512,7 +1668,8 @@ itemBases["Runeforged Votive Raiment"] = {
 	armour = { EnergyShield = 83, Ward = 69, MovementPenalty = 0.03, },
 	req = { level = 33, int = 54, },
 }
-itemBases["Runeforged Altar Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8Verisium"] = {
+	name = "Runeforged Altar Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1522,7 +1679,8 @@ itemBases["Runeforged Altar Robe"] = {
 	armour = { EnergyShield = 95, Ward = 75, MovementPenalty = 0.03, },
 	req = { level = 40, int = 65, },
 }
-itemBases["Runeforged Elementalist Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt9Verisium"] = {
+	name = "Runeforged Elementalist Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1532,7 +1690,8 @@ itemBases["Runeforged Elementalist Robe"] = {
 	armour = { EnergyShield = 103, Ward = 76, MovementPenalty = 0.03, },
 	req = { level = 45, int = 72, },
 }
-itemBases["Runeforged Mystic Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt10Verisium"] = {
+	name = "Runeforged Mystic Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1542,59 +1701,66 @@ itemBases["Runeforged Mystic Raiment"] = {
 	armour = { EnergyShield = 110, Ward = 68, MovementPenalty = 0.03, },
 	req = { level = 49, int = 78, },
 }
-itemBases["Runeforged Imperial Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt11Verisium"] = {
+	name = "Runeforged Imperial Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.03, },
-	req = { level = 52, int = 83, },
+	armour = { EnergyShield = 119, Ward = 73, MovementPenalty = 0.03, },
+	req = { level = 54, int = 86, },
 }
-itemBases["Runeforged Plated Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt12Verisium"] = {
+	name = "Runeforged Scholar's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 390, MovementPenalty = 0.03, },
+	armour = { EnergyShield = 113, Ward = 117, MovementPenalty = 0.03, },
 	req = { level = 58, int = 92, },
 }
-itemBases["Runeforged Havoc Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13Verisium"] = {
+	name = "Runeforged Havoc Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
-	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, int = 121, },
+	implicit = "Offering Skills have (20-30)% increased Buff effect",
+	implicitModTypes = { {  }, },
+	armour = { EnergyShield = 88, Ward = 277, MovementPenalty = 0.03, },
+	req = { level = 61, int = 113, },
 }
-itemBases["Runeforged Enlightened Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt14Verisium"] = {
+	name = "Runeforged Arcane Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
-	implicit = "(40-50)% increased Mana Regeneration Rate",
-	implicitModTypes = { { "resource", "mana" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, int = 121, },
+	implicit = "+1 to maximum number of Elemental Infusions",
+	implicitModTypes = { { "elemental" }, },
+	armour = { EnergyShield = 113, Ward = 181, MovementPenalty = 0.03, },
+	req = { level = 67, int = 121, },
 }
-itemBases["Runeforged Arcane Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt15Verisium"] = {
+	name = "Runeforged Enlightened Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
-	implicit = "(20-25)% increased Energy Shield Recharge Rate",
-	implicitModTypes = { { "defences", "energy_shield" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
+	implicit = "(25-35)% increased effect of Arcane Surge on you",
+	implicitModTypes = { { "resource", "mana", "caster" }, },
+	armour = { EnergyShield = 62, Ward = 387, MovementPenalty = 0.03, },
 	req = { level = 73, int = 121, },
 }
-itemBases["Runeforged River Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6CruelVerisium"] = {
+	name = "Runeforged River Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1604,7 +1770,8 @@ itemBases["Runeforged River Raiment"] = {
 	armour = { EnergyShield = 114, Ward = 73, MovementPenalty = 0.03, },
 	req = { level = 54, int = 86, },
 }
-itemBases["Runeforged Adherent's Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt7CruelVerisium"] = {
+	name = "Runeforged Adherent's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1614,7 +1781,8 @@ itemBases["Runeforged Adherent's Raiment"] = {
 	armour = { EnergyShield = 107, Ward = 138, MovementPenalty = 0.03, },
 	req = { level = 59, int = 94, },
 }
-itemBases["Runeforged Ceremonial Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8CruelVerisium"] = {
+	name = "Runeforged Ceremonial Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1624,7 +1792,8 @@ itemBases["Runeforged Ceremonial Robe"] = {
 	armour = { EnergyShield = 117, Ward = 103, MovementPenalty = 0.03, },
 	req = { level = 62, int = 98, },
 }
-itemBases["Runeforged Vile Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt3EndgameVerisium"] = {
+	name = "Runeforged Vile Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1634,7 +1803,8 @@ itemBases["Runeforged Vile Robe"] = {
 	armour = { EnergyShield = 66, Ward = 387, MovementPenalty = 0.03, },
 	req = { level = 65, int = 121, },
 }
-itemBases["Runeforged Flowing Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6EndgameVerisium"] = {
+	name = "Runeforged Flowing Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1645,7 +1815,8 @@ itemBases["Runeforged Flowing Raiment"] = {
 	armour = { EnergyShield = 91, Ward = 236, MovementPenalty = 0.03, },
 	req = { level = 70, int = 121, },
 }
-itemBases["Runeforged Sacramental Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8EndgameVerisium"] = {
+	name = "Runeforged Sacramental Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1656,7 +1827,8 @@ itemBases["Runeforged Sacramental Robe"] = {
 	armour = { EnergyShield = 142, Ward = 64, MovementPenalty = 0.03, },
 	req = { level = 75, int = 121, },
 }
-itemBases["Runeforged Feathered Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt10EndgameVerisium"] = {
+	name = "Runeforged Feathered Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1667,7 +1839,8 @@ itemBases["Runeforged Feathered Raiment"] = {
 	armour = { EnergyShield = 132, Ward = 133, MovementPenalty = 0.03, },
 	req = { level = 80, int = 121, },
 }
-itemBases["Runemastered Tattered Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt1VerisiumUnique1"] = {
+	name = "Runemastered Tattered Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1678,7 +1851,8 @@ itemBases["Runemastered Tattered Robe"] = {
 	armour = { EnergyShield = 9, Ward = 138, MovementPenalty = 0.03, },
 	req = { level = 38, int = 61, },
 }
-itemBases["Runemastered Feathered Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt2VerisiumUnique1"] = {
+	name = "Runemastered Feathered Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1689,7 +1863,8 @@ itemBases["Runemastered Feathered Robe"] = {
 	armour = { EnergyShield = 55, Ward = 99, MovementPenalty = 0.03, },
 	req = { level = 38, int = 61, },
 }
-itemBases["Runemastered Hexer's Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt3VerisiumUnique1"] = {
+	name = "Runemastered Hexer's Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1700,7 +1875,8 @@ itemBases["Runemastered Hexer's Robe"] = {
 	armour = { EnergyShield = 64, Ward = 83, MovementPenalty = 0.03, },
 	req = { level = 38, int = 61, },
 }
-itemBases["Runemastered Bone Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt4VerisiumUnique1"] = {
+	name = "Runemastered Bone Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1711,7 +1887,8 @@ itemBases["Runemastered Bone Raiment"] = {
 	armour = { EnergyShield = 46, Ward = 138, MovementPenalty = 0.03, },
 	req = { level = 38, int = 61, },
 }
-itemBases["Runemastered Silk Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt5VerisiumUnique1"] = {
+	name = "Runemastered Silk Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1722,7 +1899,8 @@ itemBases["Runemastered Silk Robe"] = {
 	armour = { EnergyShield = 27, Ward = 110, MovementPenalty = 0.03, },
 	req = { level = 38, int = 61, },
 }
-itemBases["Runemastered Keth Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt6VerisiumUnique1"] = {
+	name = "Runemastered Keth Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1733,7 +1911,8 @@ itemBases["Runemastered Keth Raiment"] = {
 	armour = { EnergyShield = 73, Ward = 55, MovementPenalty = 0.03, },
 	req = { level = 38, int = 61, },
 }
-itemBases["Runemastered Votive Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt7VerisiumUnique1"] = {
+	name = "Runemastered Votive Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1744,7 +1923,8 @@ itemBases["Runemastered Votive Raiment"] = {
 	armour = { EnergyShield = 48, Ward = 186, MovementPenalty = 0.03, },
 	req = { level = 55, int = 87, },
 }
-itemBases["Runemastered Altar Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt8VerisiumUnique1"] = {
+	name = "Runemastered Altar Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1755,7 +1935,8 @@ itemBases["Runemastered Altar Robe"] = {
 	armour = { EnergyShield = 72, Ward = 149, MovementPenalty = 0.03, },
 	req = { level = 55, int = 87, },
 }
-itemBases["Runemastered Elementalist Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt9VerisiumUnique1"] = {
+	name = "Runemastered Elementalist Robe",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1766,7 +1947,8 @@ itemBases["Runemastered Elementalist Robe"] = {
 	armour = { EnergyShield = 96, Ward = 75, MovementPenalty = 0.03, },
 	req = { level = 55, int = 87, },
 }
-itemBases["Runemastered Plated Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt12VerisiumUnique1"] = {
+	name = "Runemastered Scholar's Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1777,7 +1959,8 @@ itemBases["Runemastered Plated Raiment"] = {
 	armour = { EnergyShield = 124, Ward = 43, MovementPenalty = 0.03, },
 	req = { level = 65, int = 103, },
 }
-itemBases["Runemastered Havoc Raiment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt13VerisiumUnique1"] = {
+	name = "Runemastered Havoc Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1788,7 +1971,8 @@ itemBases["Runemastered Havoc Raiment"] = {
 	armour = { EnergyShield = 96, Ward = 129, MovementPenalty = 0.03, },
 	req = { level = 70, int = 121, },
 }
-itemBases["Runemastered Enlightened Robe"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyInt14VerisiumUnique1"] = {
+	name = "Runemastered Arcane Raiment",
 	type = "Body Armour",
 	subType = "Energy Shield",
 	quality = 20,
@@ -1801,7 +1985,8 @@ itemBases["Runemastered Enlightened Robe"] = {
 	req = { level = 75, int = 121, },
 }
 
-itemBases["Chain Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex1"] = {
+	name = "Chain Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1811,7 +1996,8 @@ itemBases["Chain Mail"] = {
 	armour = { Armour = 25, Evasion = 16, MovementPenalty = 0.04, },
 	req = { },
 }
-itemBases["Rogue Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex2"] = {
+	name = "Rogue Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1821,7 +2007,8 @@ itemBases["Rogue Armour"] = {
 	armour = { Armour = 63, Evasion = 53, MovementPenalty = 0.04, },
 	req = { level = 11, str = 13, dex = 13, },
 }
-itemBases["Vagabond Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex3"] = {
+	name = "Vagabond Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1831,7 +2018,8 @@ itemBases["Vagabond Armour"] = {
 	armour = { Armour = 83, Evasion = 71, MovementPenalty = 0.04, },
 	req = { level = 16, str = 17, dex = 17, },
 }
-itemBases["Cloaked Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4"] = {
+	name = "Cloaked Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1841,7 +2029,8 @@ itemBases["Cloaked Mail"] = {
 	armour = { Armour = 121, Evasion = 107, MovementPenalty = 0.04, },
 	req = { level = 26, str = 25, dex = 25, },
 }
-itemBases["Explorer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex5"] = {
+	name = "Explorer Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1851,7 +2040,8 @@ itemBases["Explorer Armour"] = {
 	armour = { Armour = 149, Evasion = 132, MovementPenalty = 0.04, },
 	req = { level = 33, str = 31, dex = 31, },
 }
-itemBases["Scale Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6"] = {
+	name = "Scale Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1861,7 +2051,8 @@ itemBases["Scale Mail"] = {
 	armour = { Armour = 164, Evasion = 147, MovementPenalty = 0.04, },
 	req = { level = 37, str = 34, dex = 34, },
 }
-itemBases["Knight Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex7"] = {
+	name = "Knight Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1871,7 +2062,8 @@ itemBases["Knight Armour"] = {
 	armour = { Armour = 195, Evasion = 176, MovementPenalty = 0.04, },
 	req = { level = 45, str = 41, dex = 41, },
 }
-itemBases["Ancestral Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex8"] = {
+	name = "Ancestral Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1881,38 +2073,44 @@ itemBases["Ancestral Mail"] = {
 	armour = { Armour = 214, Evasion = 194, MovementPenalty = 0.04, },
 	req = { level = 50, str = 44, dex = 44, },
 }
-itemBases["Lamellar Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex9"] = {
+	name = "Lamellar Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 222, Evasion = 201, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, dex = 46, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_dex_armour = true, },
+	implicit = "(15-20)% increased Cooldown Recovery Rate",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 230, Evasion = 208, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, dex = 48, },
 }
-itemBases["Gladiator Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10"] = {
+	name = "Gladiator Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_dex_armour = true, },
+	implicit = "Generate 1 Glory when Hit by an Enemy",
+	implicitModTypes = { {  }, },
 	armour = { Armour = 245, Evasion = 223, MovementPenalty = 0.04, },
 	req = { level = 58, str = 51, dex = 51, },
 }
-itemBases["Heroic Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11"] = {
+	name = "Heroic Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicit = "+(60-80) to maximum Life",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, dex = 67, },
+	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, thebeast_basetype = true, },
+	implicit = "Banner Skills have (12-20)% increased Aura Magnitudes",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 257, Evasion = 234, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, dex = 62, },
 }
-itemBases["Tournament Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12a"] = {
+	name = "Tournament Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1921,9 +2119,10 @@ itemBases["Tournament Mail"] = {
 	implicit = "+(20-25)% to Fire Resistance",
 	implicitModTypes = { { "elemental_resistance", "fire_resistance", "elemental", "fire", "resistance" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	req = { level = 67, str = 67, dex = 67, },
 }
-itemBases["Tournament Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12b"] = {
+	name = "Tournament Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1932,9 +2131,10 @@ itemBases["Tournament Mail"] = {
 	implicit = "+(20-25)% to Cold Resistance",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "elemental", "cold", "resistance" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	req = { level = 67, str = 67, dex = 67, },
 }
-itemBases["Tournament Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12c"] = {
+	name = "Tournament Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1943,19 +2143,22 @@ itemBases["Tournament Mail"] = {
 	implicit = "+(20-25)% to Lightning Resistance",
 	implicitModTypes = { { "elemental_resistance", "lightning_resistance", "elemental", "lightning", "resistance" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	req = { level = 67, str = 67, dex = 67, },
 }
-itemBases["Slayer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex13"] = {
+	name = "Overclad Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
-	implicitModTypes = { },
+	implicit = "Gain (5-8)% of Evasion Rating as extra Armour",
+	implicitModTypes = { { "defences", "armour", "evasion" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, dex = 67, },
 }
-itemBases["Ring Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex1Cruel"] = {
+	name = "Ring Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1965,7 +2168,8 @@ itemBases["Ring Mail"] = {
 	armour = { Armour = 195, Evasion = 176, MovementPenalty = 0.04, },
 	req = { level = 45, str = 41, dex = 41, },
 }
-itemBases["Scoundrel Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex2Cruel"] = {
+	name = "Scoundrel Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1975,7 +2179,8 @@ itemBases["Scoundrel Armour"] = {
 	armour = { Armour = 207, Evasion = 187, MovementPenalty = 0.04, },
 	req = { level = 48, str = 43, dex = 43, },
 }
-itemBases["Wanderer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex3Cruel"] = {
+	name = "Wanderer Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1985,7 +2190,8 @@ itemBases["Wanderer Armour"] = {
 	armour = { Armour = 218, Evasion = 197, MovementPenalty = 0.04, },
 	req = { level = 51, str = 45, dex = 45, },
 }
-itemBases["Mantled Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4Cruel"] = {
+	name = "Mantled Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -1995,7 +2201,8 @@ itemBases["Mantled Mail"] = {
 	armour = { Armour = 230, Evasion = 208, MovementPenalty = 0.04, },
 	req = { level = 54, str = 48, dex = 48, },
 }
-itemBases["Trailblazer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex5Cruel"] = {
+	name = "Trailblazer Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2005,7 +2212,8 @@ itemBases["Trailblazer Armour"] = {
 	armour = { Armour = 249, Evasion = 226, MovementPenalty = 0.04, },
 	req = { level = 59, str = 52, dex = 52, },
 }
-itemBases["Golden Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6Cruel"] = {
+	name = "Golden Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2015,7 +2223,8 @@ itemBases["Golden Mail"] = {
 	armour = { Armour = 261, Evasion = 237, MovementPenalty = 0.04, },
 	req = { level = 62, str = 54, dex = 54, },
 }
-itemBases["Dastard Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex2Endgame"] = {
+	name = "Dastard Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2026,7 +2235,8 @@ itemBases["Dastard Armour"] = {
 	armour = { Armour = 303, Evasion = 276, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, dex = 67, },
 }
-itemBases["Shrouded Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4aEndgame"] = {
+	name = "Shrouded Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2037,7 +2247,8 @@ itemBases["Shrouded Mail"] = {
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, dex = 67, },
 }
-itemBases["Shrouded Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4bEndgame"] = {
+	name = "Shrouded Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2048,7 +2259,8 @@ itemBases["Shrouded Mail"] = {
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, dex = 67, },
 }
-itemBases["Shrouded Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4cEndgame"] = {
+	name = "Shrouded Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2059,7 +2271,8 @@ itemBases["Shrouded Mail"] = {
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, dex = 67, },
 }
-itemBases["Death Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6Endgame"] = {
+	name = "Death Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2069,7 +2282,8 @@ itemBases["Death Mail"] = {
 	armour = { Armour = 313, Evasion = 285, MovementPenalty = 0.04, },
 	req = { level = 75, str = 67, dex = 67, },
 }
-itemBases["Thane Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex8Endgame"] = {
+	name = "Thane Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2080,7 +2294,8 @@ itemBases["Thane Mail"] = {
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
 	req = { level = 80, str = 67, dex = 67, },
 }
-itemBases["Runeforged Chain Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex1Verisium"] = {
+	name = "Runeforged Chain Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2090,7 +2305,8 @@ itemBases["Runeforged Chain Mail"] = {
 	armour = { Armour = 25, Evasion = 16, Ward = 29, MovementPenalty = 0.04, },
 	req = { },
 }
-itemBases["Runeforged Rogue Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex2Verisium"] = {
+	name = "Runeforged Rogue Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2100,7 +2316,8 @@ itemBases["Runeforged Rogue Armour"] = {
 	armour = { Armour = 63, Evasion = 53, Ward = 43, MovementPenalty = 0.04, },
 	req = { level = 11, str = 13, dex = 13, },
 }
-itemBases["Runeforged Vagabond Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex3Verisium"] = {
+	name = "Runeforged Vagabond Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2110,7 +2327,8 @@ itemBases["Runeforged Vagabond Armour"] = {
 	armour = { Armour = 83, Evasion = 71, Ward = 53, MovementPenalty = 0.04, },
 	req = { level = 16, str = 17, dex = 17, },
 }
-itemBases["Runeforged Cloaked Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4Verisium"] = {
+	name = "Runeforged Cloaked Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2120,7 +2338,8 @@ itemBases["Runeforged Cloaked Mail"] = {
 	armour = { Armour = 121, Evasion = 107, Ward = 73, MovementPenalty = 0.04, },
 	req = { level = 26, str = 25, dex = 25, },
 }
-itemBases["Runeforged Explorer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex5Verisium"] = {
+	name = "Runeforged Explorer Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2130,7 +2349,8 @@ itemBases["Runeforged Explorer Armour"] = {
 	armour = { Armour = 149, Evasion = 132, Ward = 74, MovementPenalty = 0.04, },
 	req = { level = 33, str = 31, dex = 31, },
 }
-itemBases["Runeforged Scale Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6Verisium"] = {
+	name = "Runeforged Scale Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2140,7 +2360,8 @@ itemBases["Runeforged Scale Mail"] = {
 	armour = { Armour = 164, Evasion = 147, Ward = 78, MovementPenalty = 0.04, },
 	req = { level = 37, str = 34, dex = 34, },
 }
-itemBases["Runeforged Knight Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex7Verisium"] = {
+	name = "Runeforged Knight Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2150,7 +2371,8 @@ itemBases["Runeforged Knight Armour"] = {
 	armour = { Armour = 195, Evasion = 176, Ward = 85, MovementPenalty = 0.04, },
 	req = { level = 45, str = 41, dex = 41, },
 }
-itemBases["Runeforged Ancestral Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex8Verisium"] = {
+	name = "Runeforged Ancestral Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2160,38 +2382,44 @@ itemBases["Runeforged Ancestral Mail"] = {
 	armour = { Armour = 214, Evasion = 194, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 50, str = 44, dex = 44, },
 }
-itemBases["Runeforged Lamellar Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex9Verisium"] = {
+	name = "Runeforged Lamellar Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, dex = 46, },
+	implicit = "(15-20)% increased Cooldown Recovery Rate",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 230, Evasion = 208, Ward = 95, MovementPenalty = 0.04, },
+	req = { level = 54, str = 48, dex = 48, },
 }
-itemBases["Runeforged Gladiator Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex10Verisium"] = {
+	name = "Runeforged Gladiator Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 390, MovementPenalty = 0.04, },
+	implicit = "Generate 1 Glory when Hit by an Enemy",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 221, Evasion = 201, Ward = 129, MovementPenalty = 0.04, },
 	req = { level = 58, str = 51, dex = 51, },
 }
-itemBases["Runeforged Heroic Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11Verisium"] = {
+	name = "Runeforged Heroic Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicit = "+(60-80) to maximum Life",
-	implicitModTypes = { { "resource", "life" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, dex = 67, },
+	implicit = "Banner Skills have (12-20)% increased Aura Magnitudes",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 193, Evasion = 175, Ward = 203, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, dex = 62, },
 }
-itemBases["Runeforged Tournament Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12aVerisium"] = {
+	name = "Runeforged Tournament Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2199,10 +2427,11 @@ itemBases["Runeforged Tournament Mail"] = {
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicit = "+(20-25)% to Fire Resistance",
 	implicitModTypes = { { "elemental_resistance", "fire_resistance", "elemental", "fire", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	armour = { Armour = 232, Evasion = 211, Ward = 129, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, dex = 67, },
 }
-itemBases["Runeforged Tournament Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12bVerisium"] = {
+	name = "Runeforged Tournament Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2210,10 +2439,11 @@ itemBases["Runeforged Tournament Mail"] = {
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicit = "+(20-25)% to Cold Resistance",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "elemental", "cold", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	armour = { Armour = 232, Evasion = 211, Ward = 129, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, dex = 67, },
 }
-itemBases["Runeforged Tournament Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex12cVerisium"] = {
+	name = "Runeforged Tournament Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2221,20 +2451,23 @@ itemBases["Runeforged Tournament Mail"] = {
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicit = "+(20-25)% to Lightning Resistance",
 	implicitModTypes = { { "elemental_resistance", "lightning_resistance", "elemental", "lightning", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, dex = 67, },
+	armour = { Armour = 232, Evasion = 211, Ward = 129, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, dex = 67, },
 }
-itemBases["Runeforged Slayer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex13Verisium"] = {
+	name = "Runeforged Overclad Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 218, Evasion = 199, Ward = 107, MovementPenalty = 0.04, },
+	implicit = "Gain (5-8)% of Evasion Rating as extra Armour",
+	implicitModTypes = { { "defences", "armour", "evasion" }, },
+	armour = { Armour = 136, Evasion = 124, Ward = 344, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, dex = 67, },
 }
-itemBases["Runeforged Mantled Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4CruelVerisium"] = {
+	name = "Runeforged Mantled Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2244,7 +2477,8 @@ itemBases["Runeforged Mantled Mail"] = {
 	armour = { Armour = 221, Evasion = 200, Ward = 73, MovementPenalty = 0.04, },
 	req = { level = 54, str = 48, dex = 48, },
 }
-itemBases["Runeforged Trailblazer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex5CruelVerisium"] = {
+	name = "Runeforged Trailblazer Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2254,7 +2488,8 @@ itemBases["Runeforged Trailblazer Armour"] = {
 	armour = { Armour = 199, Evasion = 181, Ward = 158, MovementPenalty = 0.04, },
 	req = { level = 59, str = 52, dex = 52, },
 }
-itemBases["Runeforged Golden Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6CruelVerisium"] = {
+	name = "Runeforged Golden Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2264,7 +2499,8 @@ itemBases["Runeforged Golden Mail"] = {
 	armour = { Armour = 235, Evasion = 214, Ward = 124, MovementPenalty = 0.04, },
 	req = { level = 62, str = 54, dex = 54, },
 }
-itemBases["Runeforged Dastard Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex2EndgameVerisium"] = {
+	name = "Runeforged Dastard Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2275,7 +2511,8 @@ itemBases["Runeforged Dastard Armour"] = {
 	armour = { Armour = 180, Evasion = 164, Ward = 236, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, dex = 67, },
 }
-itemBases["Runeforged Shrouded Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4aEndgameVerisium"] = {
+	name = "Runeforged Shrouded Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2286,7 +2523,8 @@ itemBases["Runeforged Shrouded Mail"] = {
 	armour = { Armour = 245, Evasion = 223, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, dex = 67, },
 }
-itemBases["Runeforged Shrouded Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4bEndgameVerisium"] = {
+	name = "Runeforged Shrouded Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2297,7 +2535,8 @@ itemBases["Runeforged Shrouded Mail"] = {
 	armour = { Armour = 245, Evasion = 223, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, dex = 67, },
 }
-itemBases["Runeforged Shrouded Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4cEndgameVerisium"] = {
+	name = "Runeforged Shrouded Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2308,7 +2547,8 @@ itemBases["Runeforged Shrouded Mail"] = {
 	armour = { Armour = 245, Evasion = 223, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, dex = 67, },
 }
-itemBases["Runeforged Death Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6EndgameVerisium"] = {
+	name = "Runeforged Death Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2318,7 +2558,8 @@ itemBases["Runeforged Death Mail"] = {
 	armour = { Armour = 120, Evasion = 109, Ward = 408, MovementPenalty = 0.04, },
 	req = { level = 75, str = 67, dex = 67, },
 }
-itemBases["Runeforged Thane Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex8EndgameVerisium"] = {
+	name = "Runeforged Thane Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2329,7 +2570,8 @@ itemBases["Runeforged Thane Mail"] = {
 	armour = { Armour = 267, Evasion = 243, Ward = 64, MovementPenalty = 0.04, },
 	req = { level = 80, str = 67, dex = 67, },
 }
-itemBases["Runemastered Chain Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex1VerisiumUnique1"] = {
+	name = "Runemastered Chain Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2340,7 +2582,8 @@ itemBases["Runemastered Chain Mail"] = {
 	armour = { Armour = 151, Evasion = 135, Ward = 55, MovementPenalty = 0.04, },
 	req = { level = 38, str = 35, dex = 35, },
 }
-itemBases["Runemastered Rogue Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex2VerisiumUnique1"] = {
+	name = "Runemastered Rogue Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2351,7 +2594,8 @@ itemBases["Runemastered Rogue Armour"] = {
 	armour = { Armour = 118, Evasion = 105, Ward = 83, MovementPenalty = 0.04, },
 	req = { level = 38, str = 35, dex = 35, },
 }
-itemBases["Runemastered Vagabond Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex3VerisiumUnique1"] = {
+	name = "Runemastered Vagabond Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2362,7 +2606,8 @@ itemBases["Runemastered Vagabond Armour"] = {
 	armour = { Armour = 143, Evasion = 128, Ward = 41, MovementPenalty = 0.04, },
 	req = { level = 38, str = 35, dex = 35, },
 }
-itemBases["Runemastered Cloaked Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex4VerisiumUnique1"] = {
+	name = "Runemastered Cloaked Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2373,7 +2618,8 @@ itemBases["Runemastered Cloaked Mail"] = {
 	armour = { Armour = 114, Evasion = 102, Ward = 115, MovementPenalty = 0.04, },
 	req = { level = 40, str = 36, dex = 36, },
 }
-itemBases["Runemastered Explorer Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex5VerisiumUnique1"] = {
+	name = "Runemastered Explorer Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2384,7 +2630,8 @@ itemBases["Runemastered Explorer Armour"] = {
 	armour = { Armour = 199, Evasion = 180, Ward = 56, MovementPenalty = 0.04, },
 	req = { level = 55, str = 49, dex = 49, },
 }
-itemBases["Runemastered Scale Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex6VerisiumUnique1"] = {
+	name = "Runemastered Scale Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2395,7 +2642,8 @@ itemBases["Runemastered Scale Mail"] = {
 	armour = { Armour = 187, Evasion = 170, Ward = 75, MovementPenalty = 0.04, },
 	req = { level = 55, str = 49, dex = 49, },
 }
-itemBases["Runemastered Knight Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex7VerisiumUnique1"] = {
+	name = "Runemastered Knight Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2406,7 +2654,8 @@ itemBases["Runemastered Knight Armour"] = {
 	armour = { Armour = 175, Evasion = 159, Ward = 93, MovementPenalty = 0.04, },
 	req = { level = 55, str = 49, dex = 49, },
 }
-itemBases["Runemastered Ancestral Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex8VerisiumUnique1"] = {
+	name = "Runemastered Ancestral Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2417,7 +2666,8 @@ itemBases["Runemastered Ancestral Mail"] = {
 	armour = { Armour = 191, Evasion = 174, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 65, str = 57, dex = 57, },
 }
-itemBases["Runemastered Heroic Armour"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDex11VerisiumUnique1"] = {
+	name = "Runemastered Heroic Armour",
 	type = "Body Armour",
 	subType = "Armour/Evasion",
 	quality = 20,
@@ -2429,8 +2679,21 @@ itemBases["Runemastered Heroic Armour"] = {
 	armour = { Armour = 136, Evasion = 124, Ward = 215, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, dex = 67, },
 }
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexUnique1"] = {
+	name = "Maji Platemail",
+	type = "Body Armour",
+	subType = "Armour/Evasion",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, str_dex_armour = true, },
+	implicitModTypes = { },
+	armour = { Armour = 303, Evasion = 276, MovementPenalty = 0.04, },
+	req = { level = 65, str = 67, dex = 67, },
+}
 
-itemBases["Pilgrim Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1"] = {
+	name = "Pilgrim Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2440,7 +2703,8 @@ itemBases["Pilgrim Vestments"] = {
 	armour = { Armour = 25, EnergyShield = 16, MovementPenalty = 0.04, },
 	req = { },
 }
-itemBases["Pelt Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt2"] = {
+	name = "Pelt Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2450,7 +2714,8 @@ itemBases["Pelt Mantle"] = {
 	armour = { Armour = 59, EnergyShield = 24, MovementPenalty = 0.04, },
 	req = { level = 10, str = 12, int = 12, },
 }
-itemBases["Mail Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt3"] = {
+	name = "Mail Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2460,7 +2725,8 @@ itemBases["Mail Vestments"] = {
 	armour = { Armour = 83, EnergyShield = 30, MovementPenalty = 0.04, },
 	req = { level = 16, str = 17, int = 17, },
 }
-itemBases["Shaman Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4"] = {
+	name = "Shaman Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2470,7 +2736,8 @@ itemBases["Shaman Mantle"] = {
 	armour = { Armour = 129, EnergyShield = 41, MovementPenalty = 0.04, },
 	req = { level = 28, str = 26, int = 26, },
 }
-itemBases["Ironclad Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt5"] = {
+	name = "Ironclad Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2480,7 +2747,8 @@ itemBases["Ironclad Vestments"] = {
 	armour = { Armour = 149, EnergyShield = 46, MovementPenalty = 0.04, },
 	req = { level = 33, str = 31, int = 31, },
 }
-itemBases["Sacrificial Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6"] = {
+	name = "Sacrificial Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2490,7 +2758,8 @@ itemBases["Sacrificial Mantle"] = {
 	armour = { Armour = 160, EnergyShield = 48, MovementPenalty = 0.04, },
 	req = { level = 36, str = 33, int = 33, },
 }
-itemBases["Cleric Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt7"] = {
+	name = "Cleric Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2500,7 +2769,8 @@ itemBases["Cleric Vestments"] = {
 	armour = { Armour = 195, EnergyShield = 57, MovementPenalty = 0.04, },
 	req = { level = 45, str = 41, int = 41, },
 }
-itemBases["Tideseer Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt8"] = {
+	name = "Tideseer Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2510,59 +2780,65 @@ itemBases["Tideseer Mantle"] = {
 	armour = { Armour = 218, EnergyShield = 63, MovementPenalty = 0.04, },
 	req = { level = 51, str = 45, int = 45, },
 }
-itemBases["Gilded Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt9"] = {
+	name = "Gilded Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
-	implicitModTypes = { },
-	armour = { Armour = 222, EnergyShield = 63, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, int = 46, },
-}
-itemBases["Venerated Mantle"] = {
-	type = "Body Armour",
-	subType = "Armour/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_int_armour = true, },
 	implicitModTypes = { },
 	armour = { Armour = 230, EnergyShield = 65, MovementPenalty = 0.04, },
 	req = { level = 54, str = 48, int = 48, },
 }
-itemBases["Revered Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt10"] = {
+	name = "Venerated Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
-	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, int = 67, },
+	tags = { armour = true, body_armour = true, default = true, oriath_basetype = true, str_int_armour = true, },
+	implicitModTypes = { },
+	armour = { Armour = 242, EnergyShield = 68, MovementPenalty = 0.04, },
+	req = { level = 57, str = 50, int = 50, },
 }
-itemBases["Corvus Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11"] = {
+	name = "Revered Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
-	implicit = "+(20-30) to Spirit",
+	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, thebeast_basetype = true, },
+	implicit = "Immune to Curses",
 	implicitModTypes = { {  }, },
-	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, int = 67, },
+	armour = { Armour = 257, EnergyShield = 72, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, int = 62, },
 }
-itemBases["Zenith Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12"] = {
+	name = "Corvus Mantle",
+	type = "Body Armour",
+	subType = "Armour/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
+	implicit = "Temporary Minion Skills have +(1-2) to Limit of Minions summoned",
+	implicitModTypes = { { "minion" }, },
+	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, int = 67, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt13"] = {
+	name = "Zenith Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
+	armour = { Armour = 313, EnergyShield = 87, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, int = 67, },
 }
-itemBases["Templar Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1Cruel"] = {
+	name = "Templar Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2572,7 +2848,8 @@ itemBases["Templar Vestments"] = {
 	armour = { Armour = 195, EnergyShield = 57, MovementPenalty = 0.04, },
 	req = { level = 45, str = 41, int = 41, },
 }
-itemBases["Bearskin Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt2Cruel"] = {
+	name = "Bearskin Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2582,7 +2859,8 @@ itemBases["Bearskin Mantle"] = {
 	armour = { Armour = 207, EnergyShield = 60, MovementPenalty = 0.04, },
 	req = { level = 48, str = 43, int = 43, },
 }
-itemBases["Chain Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt3Cruel"] = {
+	name = "Chain Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2592,7 +2870,8 @@ itemBases["Chain Vestments"] = {
 	armour = { Armour = 218, EnergyShield = 63, MovementPenalty = 0.04, },
 	req = { level = 51, str = 45, int = 45, },
 }
-itemBases["Occultist Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4Cruel"] = {
+	name = "Occultist Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2602,7 +2881,8 @@ itemBases["Occultist Mantle"] = {
 	armour = { Armour = 230, EnergyShield = 65, MovementPenalty = 0.04, },
 	req = { level = 54, str = 48, int = 48, },
 }
-itemBases["Plated Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt5Cruel"] = {
+	name = "Plated Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2612,7 +2892,8 @@ itemBases["Plated Vestments"] = {
 	armour = { Armour = 249, EnergyShield = 70, MovementPenalty = 0.04, },
 	req = { level = 59, str = 52, int = 52, },
 }
-itemBases["Heartcarver Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6Cruel"] = {
+	name = "Heartcarver Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2622,17 +2903,19 @@ itemBases["Heartcarver Mantle"] = {
 	armour = { Armour = 261, EnergyShield = 73, MovementPenalty = 0.04, },
 	req = { level = 62, str = 54, int = 54, },
 }
-itemBases["Wolfskin Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt2Endgame"] = {
+	name = "Wolfskin Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 313, EnergyShield = 87, MovementPenalty = 0.04, },
+	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, int = 67, },
 }
-itemBases["Conjurer Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4Endgame"] = {
+	name = "Conjurer Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2643,7 +2926,8 @@ itemBases["Conjurer Mantle"] = {
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
-itemBases["Death Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6Endgame"] = {
+	name = "Death Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2654,7 +2938,8 @@ itemBases["Death Mantle"] = {
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
 	req = { level = 75, str = 67, int = 67, },
 }
-itemBases["Seastorm Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt8Endgame"] = {
+	name = "Seastorm Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2665,7 +2950,8 @@ itemBases["Seastorm Mantle"] = {
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
 	req = { level = 80, str = 67, int = 67, },
 }
-itemBases["Runeforged Pilgrim Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1Verisium"] = {
+	name = "Runeforged Pilgrim Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2675,7 +2961,8 @@ itemBases["Runeforged Pilgrim Vestments"] = {
 	armour = { Armour = 25, EnergyShield = 16, Ward = 29, MovementPenalty = 0.04, },
 	req = { },
 }
-itemBases["Runeforged Pelt Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt2Verisium"] = {
+	name = "Runeforged Pelt Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2685,7 +2972,8 @@ itemBases["Runeforged Pelt Mantle"] = {
 	armour = { Armour = 59, EnergyShield = 24, Ward = 41, MovementPenalty = 0.04, },
 	req = { level = 10, str = 12, int = 12, },
 }
-itemBases["Runeforged Mail Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt3Verisium"] = {
+	name = "Runeforged Mail Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2695,7 +2983,8 @@ itemBases["Runeforged Mail Vestments"] = {
 	armour = { Armour = 83, EnergyShield = 30, Ward = 53, MovementPenalty = 0.04, },
 	req = { level = 16, str = 17, int = 17, },
 }
-itemBases["Runeforged Shaman Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4Verisium"] = {
+	name = "Runeforged Shaman Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2705,7 +2994,8 @@ itemBases["Runeforged Shaman Mantle"] = {
 	armour = { Armour = 129, EnergyShield = 41, Ward = 77, MovementPenalty = 0.04, },
 	req = { level = 28, str = 26, int = 26, },
 }
-itemBases["Runeforged Ironclad Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt5Verisium"] = {
+	name = "Runeforged Ironclad Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2715,7 +3005,8 @@ itemBases["Runeforged Ironclad Vestments"] = {
 	armour = { Armour = 149, EnergyShield = 46, Ward = 74, MovementPenalty = 0.04, },
 	req = { level = 33, str = 31, int = 31, },
 }
-itemBases["Runeforged Sacrificial Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6Verisium"] = {
+	name = "Runeforged Sacrificial Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2725,7 +3016,8 @@ itemBases["Runeforged Sacrificial Mantle"] = {
 	armour = { Armour = 160, EnergyShield = 48, Ward = 77, MovementPenalty = 0.04, },
 	req = { level = 36, str = 33, int = 33, },
 }
-itemBases["Runeforged Cleric Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt7Verisium"] = {
+	name = "Runeforged Cleric Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2735,7 +3027,8 @@ itemBases["Runeforged Cleric Vestments"] = {
 	armour = { Armour = 195, EnergyShield = 57, Ward = 85, MovementPenalty = 0.04, },
 	req = { level = 45, str = 41, int = 41, },
 }
-itemBases["Runeforged Tideseer Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt8Verisium"] = {
+	name = "Runeforged Tideseer Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2745,59 +3038,65 @@ itemBases["Runeforged Tideseer Mantle"] = {
 	armour = { Armour = 218, EnergyShield = 63, Ward = 87, MovementPenalty = 0.04, },
 	req = { level = 51, str = 45, int = 45, },
 }
-itemBases["Runeforged Gilded Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt9Verisium"] = {
+	name = "Runeforged Gilded Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.04, },
-	req = { level = 52, str = 46, int = 46, },
-}
-itemBases["Runeforged Venerated Mantle"] = {
-	type = "Body Armour",
-	subType = "Armour/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicitModTypes = { },
-	armour = { Ward = 367, MovementPenalty = 0.04, },
+	armour = { Armour = 230, EnergyShield = 65, Ward = 95, MovementPenalty = 0.04, },
 	req = { level = 54, str = 48, int = 48, },
 }
-itemBases["Runeforged Revered Vestments"] = {
-	type = "Body Armour",
-	subType = "Armour/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, int = 67, },
-}
-itemBases["Runeforged Corvus Mantle"] = {
-	type = "Body Armour",
-	subType = "Armour/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+(20-30) to Spirit",
-	implicitModTypes = { {  }, },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, int = 67, },
-}
-itemBases["Runeforged Zenith Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt10Verisium"] = {
+	name = "Runeforged Venerated Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.04, },
+	armour = { Armour = 221, EnergyShield = 62, Ward = 125, MovementPenalty = 0.04, },
+	req = { level = 58, str = 51, int = 51, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11Verisium"] = {
+	name = "Runeforged Revered Vestments",
+	type = "Body Armour",
+	subType = "Armour/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
+	implicit = "Immune to Curses",
+	implicitModTypes = { {  }, },
+	armour = { Armour = 193, EnergyShield = 54, Ward = 203, MovementPenalty = 0.04, },
+	req = { level = 61, str = 62, int = 62, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12Verisium"] = {
+	name = "Runeforged Corvus Mantle",
+	type = "Body Armour",
+	subType = "Armour/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
+	implicit = "Temporary Minion Skills have +(1-2) to Limit of Minions summoned",
+	implicitModTypes = { { "minion" }, },
+	armour = { Armour = 223, EnergyShield = 62, Ward = 172, MovementPenalty = 0.04, },
+	req = { level = 67, str = 67, int = 67, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt13Verisium"] = {
+	name = "Runeforged Zenith Vestments",
+	type = "Body Armour",
+	subType = "Armour/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
+	implicitModTypes = { },
+	armour = { Armour = 82, EnergyShield = 23, Ward = 408, MovementPenalty = 0.04, },
 	req = { level = 73, str = 67, int = 67, },
 }
-itemBases["Runeforged Occultist Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4CruelVerisium"] = {
+	name = "Runeforged Occultist Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2807,7 +3106,8 @@ itemBases["Runeforged Occultist Mantle"] = {
 	armour = { Armour = 193, EnergyShield = 55, Ward = 128, MovementPenalty = 0.04, },
 	req = { level = 54, str = 48, int = 48, },
 }
-itemBases["Runeforged Plated Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt5CruelVerisium"] = {
+	name = "Runeforged Plated Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2817,7 +3117,8 @@ itemBases["Runeforged Plated Vestments"] = {
 	armour = { Armour = 199, EnergyShield = 56, Ward = 158, MovementPenalty = 0.04, },
 	req = { level = 59, str = 52, int = 52, },
 }
-itemBases["Runeforged Heartcarver Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6CruelVerisium"] = {
+	name = "Runeforged Heartcarver Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2827,7 +3128,8 @@ itemBases["Runeforged Heartcarver Mantle"] = {
 	armour = { Armour = 230, EnergyShield = 64, Ward = 103, MovementPenalty = 0.04, },
 	req = { level = 62, str = 54, int = 54, },
 }
-itemBases["Runeforged Wolfskin Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt2EndgameVerisium"] = {
+	name = "Runeforged Wolfskin Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2837,7 +3139,8 @@ itemBases["Runeforged Wolfskin Mantle"] = {
 	armour = { Armour = 114, EnergyShield = 32, Ward = 417, MovementPenalty = 0.04, },
 	req = { level = 65, str = 67, int = 67, },
 }
-itemBases["Runeforged Conjurer Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4EndgameVerisium"] = {
+	name = "Runeforged Conjurer Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2848,7 +3151,8 @@ itemBases["Runeforged Conjurer Mantle"] = {
 	armour = { Armour = 245, EnergyShield = 68, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
-itemBases["Runeforged Death Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6EndgameVerisium"] = {
+	name = "Runeforged Death Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2859,7 +3163,8 @@ itemBases["Runeforged Death Mantle"] = {
 	armour = { Armour = 191, EnergyShield = 53, Ward = 215, MovementPenalty = 0.04, },
 	req = { level = 75, str = 67, int = 67, },
 }
-itemBases["Runeforged Seastorm Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt8EndgameVerisium"] = {
+	name = "Runeforged Seastorm Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2870,7 +3175,8 @@ itemBases["Runeforged Seastorm Mantle"] = {
 	armour = { Armour = 112, EnergyShield = 31, Ward = 344, MovementPenalty = 0.04, },
 	req = { level = 80, str = 67, int = 67, },
 }
-itemBases["Runemastered Pilgrim Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt1VerisiumUnique1"] = {
+	name = "Runemastered Pilgrim Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2881,7 +3187,8 @@ itemBases["Runemastered Pilgrim Vestments"] = {
 	armour = { Armour = 202, EnergyShield = 60, Ward = 55, MovementPenalty = 0.04, },
 	req = { level = 38, str = 35, int = 35, },
 }
-itemBases["Runemastered Mail Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt3VerisiumUnique1"] = {
+	name = "Runemastered Mail Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2892,7 +3199,8 @@ itemBases["Runemastered Mail Vestments"] = {
 	armour = { Armour = 118, EnergyShield = 35, Ward = 83, MovementPenalty = 0.04, },
 	req = { level = 38, str = 35, int = 35, },
 }
-itemBases["Runemastered Shaman Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt4VerisiumUnique1"] = {
+	name = "Runemastered Shaman Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2903,7 +3211,8 @@ itemBases["Runemastered Shaman Mantle"] = {
 	armour = { Armour = 141, EnergyShield = 42, Ward = 44, MovementPenalty = 0.04, },
 	req = { level = 38, str = 35, int = 35, },
 }
-itemBases["Runemastered Ironclad Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt5VerisiumUnique1"] = {
+	name = "Runemastered Ironclad Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2914,7 +3223,8 @@ itemBases["Runemastered Ironclad Vestments"] = {
 	armour = { Armour = 210, EnergyShield = 60, Ward = 37, MovementPenalty = 0.04, },
 	req = { level = 55, str = 49, int = 49, },
 }
-itemBases["Runemastered Sacrificial Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt6VerisiumUnique1"] = {
+	name = "Runemastered Sacrificial Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2925,7 +3235,8 @@ itemBases["Runemastered Sacrificial Mantle"] = {
 	armour = { Armour = 210, EnergyShield = 60, Ward = 37, MovementPenalty = 0.04, },
 	req = { level = 55, str = 49, int = 49, },
 }
-itemBases["Runemastered Cleric Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt7VerisiumUnique1"] = {
+	name = "Runemastered Cleric Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2936,7 +3247,8 @@ itemBases["Runemastered Cleric Vestments"] = {
 	armour = { Armour = 187, EnergyShield = 53, Ward = 75, MovementPenalty = 0.04, },
 	req = { level = 55, str = 49, int = 49, },
 }
-itemBases["Runemastered Tideseer Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt8VerisiumUnique1"] = {
+	name = "Runemastered Tideseer Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2947,7 +3259,8 @@ itemBases["Runemastered Tideseer Mantle"] = {
 	armour = { Armour = 55, EnergyShield = 15, Ward = 129, MovementPenalty = 0.04, },
 	req = { level = 65, str = 57, int = 57, },
 }
-itemBases["Runemastered Gilded Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt9VerisiumUnique1"] = {
+	name = "Runemastered Gilded Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -2958,43 +3271,47 @@ itemBases["Runemastered Gilded Vestments"] = {
 	armour = { Armour = 218, EnergyShield = 61, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 65, str = 57, int = 57, },
 }
-itemBases["Runemastered Revered Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11VerisiumUnique1"] = {
+	name = "Runemastered Revered Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances\n(30-50)% increased effect of Arcane Surge on you",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, { "resource", "mana", "caster" }, },
+	implicit = "(30-50)% increased effect of Arcane Surge on you\nImmune to Curses",
+	implicitModTypes = { { "resource", "mana", "caster" }, {  }, },
 	armour = { Armour = 232, EnergyShield = 64, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
-itemBases["Runemastered Revered Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11VerisiumUnique2"] = {
+	name = "Runemastered Revered Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances\n(10-15)% increased Energy Shield Recharge Rate",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, { "defences", "energy_shield" }, },
+	implicit = "(10-15)% increased Energy Shield Recharge Rate\nImmune to Curses",
+	implicitModTypes = { { "defences", "energy_shield" }, {  }, },
 	armour = { Armour = 199, EnergyShield = 88, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 70, str = 57, int = 85, },
 }
-itemBases["Runemastered Revered Vestments"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt11VerisiumUnique3"] = {
+	name = "Runemastered Revered Vestments",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_int_armour = true, },
-	implicit = "+1% to all Maximum Elemental Resistances",
-	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
+	implicit = "Immune to Curses",
+	implicitModTypes = { {  }, },
 	armour = { Armour = 164, EnergyShield = 45, Ward = 301, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
-itemBases["Runemastered Corvus Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrInt12VerisiumUnique1"] = {
+	name = "Runemastered Corvus Mantle",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -3006,7 +3323,8 @@ itemBases["Runemastered Corvus Mantle"] = {
 	armour = { Armour = 218, EnergyShield = 61, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
-itemBases["Ornate Ringmail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrIntUnique1"] = {
+	name = "Ornate Ringmail",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -3017,7 +3335,8 @@ itemBases["Ornate Ringmail"] = {
 	armour = { Armour = 749, EnergyShield = 220, MovementPenalty = 0.04, },
 	req = { level = 43, str = 45, int = 45, },
 }
-itemBases["Ancient Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrIntUnique2"] = {
+	name = "Ancient Mail",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -3028,7 +3347,8 @@ itemBases["Ancient Mail"] = {
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
 	req = { level = 70, str = 67, int = 67, },
 }
-itemBases["Runemastered Ornate Ringmail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrIntUnique1VerisiumUnique1"] = {
+	name = "Runemastered Ornate Ringmail",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -3039,7 +3359,8 @@ itemBases["Runemastered Ornate Ringmail"] = {
 	armour = { Armour = 725, EnergyShield = 206, Ward = 130, MovementPenalty = 0.04, },
 	req = { level = 55, str = 57, int = 57, },
 }
-itemBases["Runemastered Ancient Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrIntUnique2VerisiumUnique1"] = {
+	name = "Runemastered Ancient Mail",
 	type = "Body Armour",
 	subType = "Armour/Energy Shield",
 	quality = 20,
@@ -3051,7 +3372,8 @@ itemBases["Runemastered Ancient Mail"] = {
 	req = { level = 70, str = 67, int = 67, },
 }
 
-itemBases["Hermit Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt1"] = {
+	name = "Hermit Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3061,7 +3383,8 @@ itemBases["Hermit Garb"] = {
 	armour = { Evasion = 16, EnergyShield = 16, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Waxed Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2"] = {
+	name = "Waxed Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3071,7 +3394,8 @@ itemBases["Waxed Jacket"] = {
 	armour = { Evasion = 53, EnergyShield = 25, MovementPenalty = 0.03, },
 	req = { level = 11, dex = 13, int = 13, },
 }
-itemBases["Marabout Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt3"] = {
+	name = "Marabout Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3081,7 +3405,8 @@ itemBases["Marabout Garb"] = {
 	armour = { Evasion = 71, EnergyShield = 30, MovementPenalty = 0.03, },
 	req = { level = 16, dex = 17, int = 17, },
 }
-itemBases["Wayfarer Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4"] = {
+	name = "Wayfarer Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3091,7 +3416,8 @@ itemBases["Wayfarer Jacket"] = {
 	armour = { Evasion = 114, EnergyShield = 41, MovementPenalty = 0.03, },
 	req = { level = 28, dex = 26, int = 26, },
 }
-itemBases["Anchorite Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt5"] = {
+	name = "Anchorite Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3101,7 +3427,8 @@ itemBases["Anchorite Garb"] = {
 	armour = { Evasion = 132, EnergyShield = 46, MovementPenalty = 0.03, },
 	req = { level = 33, dex = 31, int = 31, },
 }
-itemBases["Scalper's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6"] = {
+	name = "Scalper's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3111,7 +3438,8 @@ itemBases["Scalper's Jacket"] = {
 	armour = { Evasion = 154, EnergyShield = 51, MovementPenalty = 0.03, },
 	req = { level = 39, dex = 35, int = 35, },
 }
-itemBases["Scoundrel Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt7"] = {
+	name = "Scoundrel Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3121,7 +3449,8 @@ itemBases["Scoundrel Jacket"] = {
 	armour = { Evasion = 176, EnergyShield = 57, MovementPenalty = 0.03, },
 	req = { level = 45, dex = 41, int = 41, },
 }
-itemBases["Ascetic Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt8"] = {
+	name = "Ascetic Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3131,59 +3460,65 @@ itemBases["Ascetic Garb"] = {
 	armour = { Evasion = 197, EnergyShield = 63, MovementPenalty = 0.03, },
 	req = { level = 51, dex = 45, int = 45, },
 }
-itemBases["Clandestine Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt9"] = {
+	name = "Clandestine Jacket",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, oriath_basetype = true, },
+	implicitModTypes = { },
+	armour = { Evasion = 208, EnergyShield = 65, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 48, int = 48, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10"] = {
+	name = "Monastic Garb",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, oriath_basetype = true, },
+	implicitModTypes = { },
+	armour = { Evasion = 223, EnergyShield = 69, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 51, int = 51, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11"] = {
+	name = "Reckoner Jacket",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, thebeast_basetype = true, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 234, EnergyShield = 72, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 62, int = 62, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt12"] = {
+	name = "Umbral Garb",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
+	implicit = "Gain Accuracy Rating equal to your Intelligence",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
+	req = { level = 67, dex = 67, int = 67, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13"] = {
+	name = "Assassin Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 201, EnergyShield = 63, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 46, int = 46, },
-}
-itemBases["Monastic Garb"] = {
-	type = "Body Armour",
-	subType = "Evasion/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 216, EnergyShield = 67, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 50, int = 50, },
-}
-itemBases["Torment Jacket"] = {
-	type = "Body Armour",
-	subType = "Evasion/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicitModTypes = { },
-	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 67, int = 67, },
-}
-itemBases["Devout Garb"] = {
-	type = "Body Armour",
-	subType = "Evasion/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicit = "+(7-13)% to Chaos Resistance",
-	implicitModTypes = { { "chaos_resistance", "chaos", "resistance" }, },
-	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 67, int = 67, },
-}
-itemBases["Assassin Garb"] = {
-	type = "Body Armour",
-	subType = "Evasion/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
-	implicit = "5% increased Movement Speed",
-	implicitModTypes = { { "speed" }, },
-	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
+	armour = { Evasion = 285, EnergyShield = 87, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 67, int = 67, },
 }
-itemBases["Ascetic Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt1Cruel"] = {
+	name = "Ascetic Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3193,7 +3528,8 @@ itemBases["Ascetic Garb"] = {
 	armour = { Evasion = 176, EnergyShield = 57, MovementPenalty = 0.03, },
 	req = { level = 45, dex = 41, int = 41, },
 }
-itemBases["Oiled Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2Cruel"] = {
+	name = "Oiled Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3203,7 +3539,8 @@ itemBases["Oiled Jacket"] = {
 	armour = { Evasion = 187, EnergyShield = 60, MovementPenalty = 0.03, },
 	req = { level = 48, dex = 43, int = 43, },
 }
-itemBases["Evangelist Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt3Cruel"] = {
+	name = "Evangelist Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3213,7 +3550,8 @@ itemBases["Evangelist Garb"] = {
 	armour = { Evasion = 197, EnergyShield = 63, MovementPenalty = 0.03, },
 	req = { level = 51, dex = 45, int = 45, },
 }
-itemBases["Itinerant Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4Cruel"] = {
+	name = "Itinerant Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3223,7 +3561,8 @@ itemBases["Itinerant Jacket"] = {
 	armour = { Evasion = 208, EnergyShield = 65, MovementPenalty = 0.03, },
 	req = { level = 54, dex = 48, int = 48, },
 }
-itemBases["Hatungo Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt5Cruel"] = {
+	name = "Hatungo Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3233,7 +3572,8 @@ itemBases["Hatungo Garb"] = {
 	armour = { Evasion = 226, EnergyShield = 70, MovementPenalty = 0.03, },
 	req = { level = 59, dex = 52, int = 52, },
 }
-itemBases["Hawker's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6Cruel"] = {
+	name = "Hawker's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3243,17 +3583,19 @@ itemBases["Hawker's Jacket"] = {
 	armour = { Evasion = 237, EnergyShield = 73, MovementPenalty = 0.03, },
 	req = { level = 62, dex = 54, int = 54, },
 }
-itemBases["Sleek Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2Endgame"] = {
+	name = "Sleek Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 285, EnergyShield = 87, MovementPenalty = 0.03, },
+	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 67, int = 67, },
 }
-itemBases["Rambler Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4Endgame"] = {
+	name = "Rambler Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3264,7 +3606,8 @@ itemBases["Rambler Jacket"] = {
 	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 67, int = 67, },
 }
-itemBases["Falconer's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6Endgame"] = {
+	name = "Falconer's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3275,7 +3618,8 @@ itemBases["Falconer's Jacket"] = {
 	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
 	req = { level = 75, dex = 67, int = 67, },
 }
-itemBases["Austere Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt8Endgame"] = {
+	name = "Austere Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3286,7 +3630,8 @@ itemBases["Austere Garb"] = {
 	armour = { Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
 	req = { level = 80, dex = 67, int = 67, },
 }
-itemBases["Runeforged Hermit Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt1Verisium"] = {
+	name = "Runeforged Hermit Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3296,7 +3641,8 @@ itemBases["Runeforged Hermit Garb"] = {
 	armour = { Evasion = 16, EnergyShield = 16, Ward = 29, MovementPenalty = 0.03, },
 	req = { },
 }
-itemBases["Runeforged Waxed Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2Verisium"] = {
+	name = "Runeforged Waxed Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3306,7 +3652,8 @@ itemBases["Runeforged Waxed Jacket"] = {
 	armour = { Evasion = 53, EnergyShield = 25, Ward = 43, MovementPenalty = 0.03, },
 	req = { level = 11, dex = 13, int = 13, },
 }
-itemBases["Runeforged Marabout Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt3Verisium"] = {
+	name = "Runeforged Marabout Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3316,7 +3663,8 @@ itemBases["Runeforged Marabout Garb"] = {
 	armour = { Evasion = 71, EnergyShield = 30, Ward = 53, MovementPenalty = 0.03, },
 	req = { level = 16, dex = 17, int = 17, },
 }
-itemBases["Runeforged Wayfarer Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4Verisium"] = {
+	name = "Runeforged Wayfarer Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3326,7 +3674,8 @@ itemBases["Runeforged Wayfarer Jacket"] = {
 	armour = { Evasion = 114, EnergyShield = 41, Ward = 77, MovementPenalty = 0.03, },
 	req = { level = 28, dex = 26, int = 26, },
 }
-itemBases["Runeforged Anchorite Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt5Verisium"] = {
+	name = "Runeforged Anchorite Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3336,7 +3685,8 @@ itemBases["Runeforged Anchorite Garb"] = {
 	armour = { Evasion = 132, EnergyShield = 46, Ward = 74, MovementPenalty = 0.03, },
 	req = { level = 33, dex = 31, int = 31, },
 }
-itemBases["Runeforged Scalper's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6Verisium"] = {
+	name = "Runeforged Scalper's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3346,7 +3696,8 @@ itemBases["Runeforged Scalper's Jacket"] = {
 	armour = { Evasion = 154, EnergyShield = 51, Ward = 82, MovementPenalty = 0.03, },
 	req = { level = 39, dex = 35, int = 35, },
 }
-itemBases["Runeforged Scoundrel Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt7Verisium"] = {
+	name = "Runeforged Scoundrel Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3356,7 +3707,8 @@ itemBases["Runeforged Scoundrel Jacket"] = {
 	armour = { Evasion = 176, EnergyShield = 57, Ward = 85, MovementPenalty = 0.03, },
 	req = { level = 45, dex = 41, int = 41, },
 }
-itemBases["Runeforged Ascetic Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt8Verisium"] = {
+	name = "Runeforged Ascetic Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3366,59 +3718,65 @@ itemBases["Runeforged Ascetic Garb"] = {
 	armour = { Evasion = 197, EnergyShield = 63, Ward = 87, MovementPenalty = 0.03, },
 	req = { level = 51, dex = 45, int = 45, },
 }
-itemBases["Runeforged Clandestine Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt9Verisium"] = {
+	name = "Runeforged Clandestine Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 356, MovementPenalty = 0.03, },
-	req = { level = 52, dex = 46, int = 46, },
+	armour = { Evasion = 208, EnergyShield = 65, Ward = 92, MovementPenalty = 0.03, },
+	req = { level = 54, dex = 48, int = 48, },
 }
-itemBases["Runeforged Monastic Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt10Verisium"] = {
+	name = "Runeforged Monastic Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 378, MovementPenalty = 0.03, },
-	req = { level = 56, dex = 50, int = 50, },
+	armour = { Evasion = 201, EnergyShield = 62, Ward = 156, MovementPenalty = 0.03, },
+	req = { level = 58, dex = 51, int = 51, },
 }
-itemBases["Runeforged Torment Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11Verisium"] = {
+	name = "Runeforged Reckoner Jacket",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 199, EnergyShield = 61, Ward = 163, MovementPenalty = 0.03, },
+	req = { level = 61, dex = 62, int = 62, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt12Verisium"] = {
+	name = "Runeforged Umbral Garb",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
+	implicit = "Gain Accuracy Rating equal to your Intelligence",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 236, EnergyShield = 72, Ward = 64, MovementPenalty = 0.03, },
+	req = { level = 67, dex = 67, int = 67, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13Verisium"] = {
+	name = "Runeforged Assassin Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
 	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 67, int = 67, },
-}
-itemBases["Runeforged Devout Garb"] = {
-	type = "Body Armour",
-	subType = "Evasion/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
-	implicit = "+(7-13)% to Chaos Resistance",
-	implicitModTypes = { { "chaos_resistance", "chaos", "resistance" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, dex = 67, int = 67, },
-}
-itemBases["Runeforged Assassin Garb"] = {
-	type = "Body Armour",
-	subType = "Evasion/Energy Shield",
-	quality = 20,
-	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
-	implicit = "5% increased Movement Speed",
-	implicitModTypes = { { "speed" }, },
-	armour = { Ward = 430, MovementPenalty = 0.03, },
+	armour = { Evasion = 124, EnergyShield = 38, Ward = 301, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 67, int = 67, },
 }
-itemBases["Runeforged Itinerant Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4CruelVerisium"] = {
+	name = "Runeforged Itinerant Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3428,7 +3786,8 @@ itemBases["Runeforged Itinerant Jacket"] = {
 	armour = { Evasion = 192, EnergyShield = 60, Ward = 92, MovementPenalty = 0.03, },
 	req = { level = 54, dex = 48, int = 48, },
 }
-itemBases["Runeforged Hatungo Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt5CruelVerisium"] = {
+	name = "Runeforged Hatungo Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3438,7 +3797,8 @@ itemBases["Runeforged Hatungo Garb"] = {
 	armour = { Evasion = 181, EnergyShield = 56, Ward = 158, MovementPenalty = 0.03, },
 	req = { level = 59, dex = 52, int = 52, },
 }
-itemBases["Runeforged Hawker's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6CruelVerisium"] = {
+	name = "Runeforged Hawker's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3448,7 +3808,8 @@ itemBases["Runeforged Hawker's Jacket"] = {
 	armour = { Evasion = 209, EnergyShield = 64, Ward = 103, MovementPenalty = 0.03, },
 	req = { level = 62, dex = 54, int = 54, },
 }
-itemBases["Runeforged Sleek Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2EndgameVerisium"] = {
+	name = "Runeforged Sleek Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3458,7 +3819,8 @@ itemBases["Runeforged Sleek Jacket"] = {
 	armour = { Evasion = 114, EnergyShield = 35, Ward = 395, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 67, int = 67, },
 }
-itemBases["Runeforged Rambler Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4EndgameVerisium"] = {
+	name = "Runeforged Rambler Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3469,7 +3831,8 @@ itemBases["Runeforged Rambler Jacket"] = {
 	armour = { Evasion = 223, EnergyShield = 68, Ward = 107, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 67, int = 67, },
 }
-itemBases["Runeforged Falconer's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6EndgameVerisium"] = {
+	name = "Runeforged Falconer's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3480,7 +3843,8 @@ itemBases["Runeforged Falconer's Jacket"] = {
 	armour = { Evasion = 186, EnergyShield = 57, Ward = 189, MovementPenalty = 0.03, },
 	req = { level = 75, dex = 67, int = 67, },
 }
-itemBases["Runeforged Austere Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt8EndgameVerisium"] = {
+	name = "Runeforged Austere Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3491,7 +3855,8 @@ itemBases["Runeforged Austere Garb"] = {
 	armour = { Evasion = 246, EnergyShield = 75, Ward = 86, MovementPenalty = 0.03, },
 	req = { level = 80, dex = 67, int = 67, },
 }
-itemBases["Runemastered Hermit Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Hermit Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3502,7 +3867,8 @@ itemBases["Runemastered Hermit Garb"] = {
 	armour = { Evasion = 135, EnergyShield = 45, Ward = 28, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 35, int = 35, },
 }
-itemBases["Runemastered Waxed Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt2VerisiumUnique1"] = {
+	name = "Runemastered Waxed Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3513,7 +3879,8 @@ itemBases["Runemastered Waxed Jacket"] = {
 	armour = { Evasion = 113, EnergyShield = 38, Ward = 69, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 35, int = 35, },
 }
-itemBases["Runemastered Marabout Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt3VerisiumUnique1"] = {
+	name = "Runemastered Marabout Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3524,7 +3891,8 @@ itemBases["Runemastered Marabout Garb"] = {
 	armour = { Evasion = 90, EnergyShield = 30, Ward = 110, MovementPenalty = 0.03, },
 	req = { level = 38, dex = 35, int = 35, },
 }
-itemBases["Runemastered Wayfarer Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt4VerisiumUnique1"] = {
+	name = "Runemastered Wayfarer Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3535,7 +3903,8 @@ itemBases["Runemastered Wayfarer Jacket"] = {
 	armour = { Evasion = 134, EnergyShield = 44, Ward = 43, MovementPenalty = 0.03, },
 	req = { level = 40, dex = 36, int = 36, },
 }
-itemBases["Runemastered Anchorite Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt5VerisiumUnique1"] = {
+	name = "Runemastered Anchorite Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3546,7 +3915,8 @@ itemBases["Runemastered Anchorite Garb"] = {
 	armour = { Evasion = 138, EnergyShield = 43, Ward = 130, MovementPenalty = 0.03, },
 	req = { level = 55, dex = 49, int = 49, },
 }
-itemBases["Runemastered Scalper's Jacket"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt6VerisiumUnique1"] = {
+	name = "Runemastered Scalper's Jacket",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3557,7 +3927,21 @@ itemBases["Runemastered Scalper's Jacket"] = {
 	armour = { Evasion = 170, EnergyShield = 53, Ward = 75, MovementPenalty = 0.03, },
 	req = { level = 55, dex = 49, int = 49, },
 }
-itemBases["Runemastered Assassin Garb"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1"] = {
+	name = "Runemastered Torment Jacket",
+	type = "Body Armour",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	hidden = true,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, dex_int_armour = true, runeforged = true, },
+	implicit = "Gain 1 Tailwind when you enter Stealth",
+	implicitModTypes = { {  }, },
+	armour = { Evasion = 223, EnergyShield = 68, Ward = 150, MovementPenalty = 0.03, },
+	req = { level = 65, dex = 67, int = 67, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexInt13VerisiumUnique1"] = {
+	name = "Runemastered Assassin Garb",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3569,7 +3953,8 @@ itemBases["Runemastered Assassin Garb"] = {
 	armour = { Evasion = 223, EnergyShield = 68, Ward = 43, MovementPenalty = 0.03, },
 	req = { level = 73, dex = 67, int = 67, },
 }
-itemBases["Primal Markings"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexIntUnique1"] = {
+	name = "Primal Markings",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3580,7 +3965,8 @@ itemBases["Primal Markings"] = {
 	armour = { Evasion = 268, EnergyShield = 82, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 67, int = 67, },
 }
-itemBases["Runeforged Primal Markings"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexIntUnique1Verisium"] = {
+	name = "Runeforged Primal Markings",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3591,7 +3977,8 @@ itemBases["Runeforged Primal Markings"] = {
 	armour = { Evasion = 236, EnergyShield = 72, Ward = 86, MovementPenalty = 0.03, },
 	req = { level = 70, dex = 67, int = 67, },
 }
-itemBases["Runemastered Primal Markings"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDexIntUnique1VerisiumUnique1"] = {
+	name = "Runemastered Primal Markings",
 	type = "Body Armour",
 	subType = "Evasion/Energy Shield",
 	quality = 20,
@@ -3603,7 +3990,8 @@ itemBases["Runemastered Primal Markings"] = {
 	req = { level = 80, dex = 67, int = 67, },
 }
 
-itemBases["Grand Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt1"] = {
+	name = "Grand Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3613,7 +4001,8 @@ itemBases["Grand Regalia"] = {
 	armour = { Armour = 182, Evasion = 165, EnergyShield = 50, MovementPenalty = 0.04, },
 	req = { level = 65, str = 41, dex = 41, int = 41, },
 }
-itemBases["Sacrificial Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2"] = {
+	name = "Sacrificial Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3624,121 +4013,132 @@ itemBases["Sacrificial Regalia"] = {
 	armour = { Armour = 273, Evasion = 248, EnergyShield = 76, MovementPenalty = 0.03, },
 	req = { level = 65, str = 72, dex = 72, int = 72, },
 }
-itemBases["Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3"] = {
+	name = "Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Armour = 182, Evasion = 165, EnergyShield = 50, MovementPenalty = 0.04, },
 	req = { level = 65, str = 41, dex = 41, int = 41, },
 }
-itemBases["Runeforged Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium1"] = {
+	name = "Runeforged Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Armour = 232, Evasion = 211, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 65, str = 61, dex = 61, },
 }
-itemBases["Runeforged Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium2"] = {
+	name = "Runeforged Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Evasion = 211, EnergyShield = 64, Ward = 107, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 61, int = 61, },
 }
-itemBases["Runeforged Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium3"] = {
+	name = "Runeforged Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Armour = 232, EnergyShield = 64, Ward = 107, MovementPenalty = 0.04, },
 	req = { level = 65, str = 61, int = 61, },
 }
-itemBases["Runeforged Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium4"] = {
+	name = "Runeforged Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Armour = 136, Evasion = 124, EnergyShield = 38, Ward = 215, MovementPenalty = 0.04, },
 	req = { level = 65, str = 41, dex = 41, int = 41, },
 }
-itemBases["Runemastered Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium5"] = {
+	name = "Runemastered Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Armour = 421, Ward = 150, MovementPenalty = 0.04, },
 	req = { level = 65, str = 112, },
 }
-itemBases["Runemastered Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium6"] = {
+	name = "Runemastered Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Evasion = 384, Ward = 150, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 112, },
 }
-itemBases["Runemastered Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium7"] = {
+	name = "Runemastered Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { EnergyShield = 117, Ward = 150, MovementPenalty = 0.04, },
 	req = { level = 65, int = 112, },
 }
-itemBases["Runemastered Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium8"] = {
+	name = "Runemastered Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	hidden = true,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Armour = 136, Evasion = 124, EnergyShield = 38, Ward = 322, MovementPenalty = 0.04, },
 	req = { level = 65, str = 41, dex = 41, int = 41, },
 }
-itemBases["Runefather's Grasping Mail"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3Verisium9"] = {
+	name = "Runefather's Grasping Mail",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 4,
-	tags = { armour = true, body_armour = true, default = true, runeforged = true, str_dex_int_armour = true, },
+	tags = { armour = true, body_armour = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, runeforged = true, str_dex_int_armour = true, },
 	implicit = "Can roll Ring Modifiers\nCatalysts can be applied to this item",
 	implicitModTypes = { {  }, {  }, },
 	armour = { Ward = 550, },
 	req = { level = 65, str = 57, dex = 57, int = 57, },
 }
-itemBases["Runeforged Grand Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt1Verisium"] = {
+	name = "Runeforged Grand Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3748,7 +4148,8 @@ itemBases["Runeforged Grand Regalia"] = {
 	armour = { Armour = 182, Evasion = 165, EnergyShield = 50, Ward = 215, MovementPenalty = 0.04, },
 	req = { level = 65, str = 41, dex = 41, int = 41, },
 }
-itemBases["Runeforged Sacrificial Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2Verisium1"] = {
+	name = "Runeforged Sacrificial Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3759,7 +4160,8 @@ itemBases["Runeforged Sacrificial Regalia"] = {
 	armour = { Armour = 200, Evasion = 182, EnergyShield = 56, Ward = 301, MovementPenalty = 0.03, },
 	req = { level = 65, str = 72, dex = 72, int = 72, },
 }
-itemBases["Runeforged Sacrificial Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2Verisium2"] = {
+	name = "Runeforged Sacrificial Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3770,7 +4172,8 @@ itemBases["Runeforged Sacrificial Regalia"] = {
 	armour = { Armour = 273, Evasion = 248, Ward = 129, MovementPenalty = 0.03, },
 	req = { level = 65, str = 80, dex = 80, },
 }
-itemBases["Runeforged Sacrificial Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2Verisium3"] = {
+	name = "Runeforged Sacrificial Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3781,7 +4184,8 @@ itemBases["Runeforged Sacrificial Regalia"] = {
 	armour = { Evasion = 248, EnergyShield = 76, Ward = 129, MovementPenalty = 0.03, },
 	req = { level = 65, dex = 80, int = 80, },
 }
-itemBases["Runeforged Sacrificial Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2Verisium4"] = {
+	name = "Runeforged Sacrificial Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3792,7 +4196,8 @@ itemBases["Runeforged Sacrificial Regalia"] = {
 	armour = { Armour = 273, EnergyShield = 76, Ward = 129, MovementPenalty = 0.03, },
 	req = { level = 65, str = 80, int = 80, },
 }
-itemBases["Runemastered Grand Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt1VerisiumUnique1"] = {
+	name = "Runemastered Grand Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3803,7 +4208,8 @@ itemBases["Runemastered Grand Regalia"] = {
 	armour = { Armour = 145, Evasion = 132, EnergyShield = 40, Ward = 86, MovementPenalty = 0.04, },
 	req = { level = 65, str = 41, dex = 41, int = 41, },
 }
-itemBases["Runemastered Sacrificial Regalia"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2VerisiumUnique1"] = {
+	name = "Runemastered Sacrificial Regalia",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3815,7 +4221,8 @@ itemBases["Runemastered Sacrificial Regalia"] = {
 	armour = { Armour = 136, Evasion = 124, EnergyShield = 38, Ward = 215, MovementPenalty = 0.03, },
 	req = { level = 65, str = 72, dex = 72, int = 72, },
 }
-itemBases["Garment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexIntBase"] = {
+	name = "Garment",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3825,7 +4232,8 @@ itemBases["Garment"] = {
 	armour = { },
 	req = { },
 }
-itemBases["Runeforged Garment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexIntBaseVerisium"] = {
+	name = "Runeforged Garment",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3835,7 +4243,8 @@ itemBases["Runeforged Garment"] = {
 	armour = { Ward = 100, },
 	req = { },
 }
-itemBases["Runemastered Garment"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyStrDexIntBaseVerisiumUnique1"] = {
+	name = "Runemastered Garment",
 	type = "Body Armour",
 	subType = "Armour/Evasion/Energy Shield",
 	quality = 20,
@@ -3847,7 +4256,8 @@ itemBases["Runemastered Garment"] = {
 	req = { level = 38, },
 }
 
-itemBases["Golden Mantle"] = {
+itemBases["Metadata/Items/Armours/BodyArmours/BodyDemigods1"] = {
+	name = "Golden Mantle",
 	type = "Body Armour",
 	quality = 20,
 	socketLimit = 4,
@@ -3856,5 +4266,15 @@ itemBases["Golden Mantle"] = {
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	armour = { Armour = 216, Evasion = 187, EnergyShield = 74, },
 	req = { level = 20, str = 7, dex = 7, int = 7, },
+}
+itemBases["Metadata/Items/Armours/BodyArmours/FourBodyDemigod"] = {
+	name = "Golden Plate",
+	type = "Body Armour",
+	quality = 20,
+	socketLimit = 4,
+	tags = { armour = true, body_armour = true, default = true, },
+	implicitModTypes = { },
+	armour = { MovementPenalty = 0.05, },
+	req = { },
 }
 			end

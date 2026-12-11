@@ -235,6 +235,7 @@ function TreeTabClass:TreeTab(build)
 			end
 		end
 	end)
+	self.controls.nodePowerMaxDepthSelect:SelByValue(5)
 	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
 
 	-- Control for setting max node depth by custom value
@@ -285,17 +286,18 @@ function TreeTabClass:TreeTab(build)
 	-- Progress callback from the CalcsTab power builder coroutine
 	self.powerBuilderToastActive = false
 	self.lastProgressToastUpdate = 0
-	self.build.powerBuilderProgressCallback = function(percent)
+	self.build.powerBuilderProgressCallback = function(percent, pathPower)
 		local now = GetTime()
 		if now - self.lastProgressToastUpdate < 100 then
 			return
 		end
 
-		local message = percent and string.format("Building Power Report... (%d%%)", percent) or "Building Power Report..."
+		local message = pathPower and "Building Report Paths" or "Building Power Report"
+		message = percent and string.format("%s... (%d%%)", message, percent) or message .. "..."
 
 		self.controls.powerReportList.label = message
 		self.lastProgressToastUpdate = now
-		local toastIndex = findToastIndex("^Building Power Report")
+		local toastIndex = findToastIndex("^Building .*Report")
 		if toastIndex then
 			main.toastMessages[toastIndex] = message
 		else
@@ -308,7 +310,7 @@ function TreeTabClass:TreeTab(build)
 		local powerStat = self.build.calcsTab.powerStat or data.powerStatList[1]
 		local report = self:BuildPowerReportList(powerStat)
 		self.controls.powerReportList:SetReport(powerStat, report)
-		local toastIndex = findToastIndex("^Building Power Report")
+		local toastIndex = findToastIndex("^Building .*Report")
 		if self.powerBuilderToastActive and toastIndex then
 			-- Remove the toast from the queue instead of triggering hide animation
 			-- This prevents issues when the toast is not currently displayed (queued behind another toast)
@@ -442,6 +444,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		self.jumpToNode = false
 	end
 	self.viewer.compareSpec = self.isComparing and self.specList[self.activeCompareSpec] or nil
+	self.build.calcsTab.pathPowerWanted = self.controls.powerReportList.shown
 	self.viewer:Draw(self.build, treeViewPort, inputEvents)
 
 	local newSpecList = self:GetSpecList()
@@ -848,16 +851,73 @@ function TreeTabClass:OpenExportPopup()
 	popup = main:OpenPopup(380, 100, "Export Tree", controls, "done", "edit")
 end
 
-function TreeTabClass:ModifyAttributePopup(hoverNode)
+function TreeTabClass:ModifyVariantPopup(node)
 	local controls = { }
 	local spec = self.build.spec
-	local attributes = { "Strength", "Dexterity", "Intelligence" }
+	local tracePath = self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
+	local options = { }
+	local nameCounts = { }
+	for _, option in ipairs(node.options) do
+		nameCounts[option.name] = (nameCounts[option.name] or 0) + 1
+	end
+	for _, option in ipairs(node.options) do
+		local label = option.name
+		if nameCounts[label] > 1 then
+			label = label .. ": " .. table.concat(option.stats, "; ")
+		end
+		t_insert(options, label)
+	end
+	controls.variantSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 130, 30, 290, 18 }, options, nil)
+	controls.variantSelect.tooltipFunc = function(tooltip, mode, index)
+		tooltip:Clear()
+		if mode ~= "OUT" and node.options[index] then
+			for _, line in ipairs(node.options[index].sd) do
+				tooltip:AddLine(16, "^7" .. line)
+			end
+		end
+	end
+	local selected = spec.hashOverrides[node.id]
+	if selected then
+		for i, option in ipairs(node.options) do
+			if option.effectId == selected.variantEffectId then
+				controls.variantSelect:SetSel(i)
+				break
+			end
+		end
+	end
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
+		if spec:SwitchVariantNode(node.id, node.options[controls.variantSelect.selIndex].effectId) then
+			if node.alloc then
+				spec:BuildAllDependsAndPaths()
+			else
+				spec:AllocNode(node, tracePath)
+			end
+			spec:AddUndoState()
+			self.build.buildFlag = true
+		end
+		main:ClosePopup()
+	end)
+	controls.close = new("ButtonControl"):ButtonControl(nil, { 50, 65, 80, 20 }, "Cancel", function()
+		main:ClosePopup()
+	end)
+	main:OpenPopup(550, 100, "Choose " .. node.name, controls, "save")
+end
+
+function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
+	local controls = { }
+	local spec = self.build.spec
+	local attributes = spec:GetUnlockedAttributeListForNodeId(hoverNode.id)
+	local tracePath = self.viewer.tracePath and hoverNode == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
 	
 	controls.attrSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 225, 30, 100, 18 }, attributes, nil)
 	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
-		spec:SwitchAttributeNode(hoverNode.id, controls.attrSelect.selIndex)
-		spec.attributeIndex = controls.attrSelect.selIndex
-		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath)
+		local attributeIndex = spec:GetAttributeIndexForNodeId(hoverNode.id, controls.attrSelect:GetSelValue())
+		spec:SwitchAttributeNode(hoverNode.id, attributeIndex)
+		spec.attributeIndex = attributeIndex
+		local prevAllocMode = spec.allocMode
+		spec.allocMode = allocMode or prevAllocMode
+		spec:AllocNode(hoverNode, tracePath)
+		spec.allocMode = prevAllocMode
 		spec:AddUndoState()
 		self.build.buildFlag = true
 		main:ClosePopup()
@@ -929,6 +989,10 @@ function TreeTabClass:SetPowerCalc(powerStat)
 	self.controls.powerReportList:SetReport(powerStat, nil)
 end
 
+function TreeTabClass:IsPowerReportNode(node)
+	return not node.ascendancyName and (node.type == "Normal" or node.type == "Keystone" or node.type == "Notable")
+end
+
 function TreeTabClass:BuildPowerReportList(currentStat)
 	local report = {}
 
@@ -961,7 +1025,7 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 	-- search all nodes, ignoring ascendancies, sockets, etc.
 	for nodeId, node in pairs(self.build.spec.nodes) do
 		local isAlloc = node.alloc or self.build.calcsTab.mainEnv.grantedPassives[nodeId]
-		if (node.type == "Normal" or node.type == "Keystone" or node.type == "Notable") and not node.ascendancyName then
+		if self:IsPowerReportNode(node) then
 			local pathDist
 			if isAlloc then
 				pathDist = #(node.depends or { }) == 0 and 1 or #node.depends
@@ -969,12 +1033,11 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 				pathDist = node.power.distance or #(node.path or {}) == 0 and 1 or #node.path
 			end
 			local nodePower = (node.power.singleStat or 0) * ((displayStat.pc or displayStat.mod) and 100 or 1)
-			local pathPower = (node.power.pathPower or 0) / pathDist * ((displayStat.pc or displayStat.mod) and 100 or 1)
+			local pathPower = not node.power.pathPowerPending and (node.power.pathPower or 0) / pathDist * ((displayStat.pc or displayStat.mod) and 100 or 1) or 0
 			local nodePowerStr = s_format("%"..displayStat.fmt, nodePower)
-			local pathPowerStr = s_format("%"..displayStat.fmt, pathPower)
+			local pathPowerStr = node.power.pathPowerPending and "..." or formatNumSep(s_format("%"..displayStat.fmt, pathPower))
 
 			nodePowerStr = formatNumSep(nodePowerStr)
-			pathPowerStr = formatNumSep(pathPowerStr)
 
 			if (nodePower > 0 and not displayStat.lowerIsBetter) or (nodePower < 0 and displayStat.lowerIsBetter) then
 				nodePowerStr = colorCodes.POSITIVE .. nodePowerStr

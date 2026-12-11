@@ -601,6 +601,16 @@ function isValueInArrayPred(table, predicate)
 	end
 end
 
+local weaponSetSlotSuffix = { "", " Swap", " Set 3" }
+-- "Weapon 1 Swap Jewel Socket 1" -> "Weapon 1 Jewel Socket 1"
+function baseWeaponSlotName(slotName)
+	return (slotName:gsub(" Swap", ""):gsub(" Set 3", ""))
+end
+-- ("Weapon 1 Jewel Socket 1", 3) -> "Weapon 1 Set 3 Jewel Socket 1"
+function weaponSetSlotName(slotName, weaponSet)
+	return (baseWeaponSlotName(slotName):gsub("^Weapon %d", "%0" .. weaponSetSlotSuffix[weaponSet]))
+end
+
 -- Pretty-prints a table
 function prettyPrintTable(tbl, pre, outFile)
 	pre = pre or ""
@@ -928,6 +938,24 @@ function cacheSkillUUID(skill, env)
 end
 
 -- Global Cache related
+---@class CachedSkillData
+---@field Name string
+---@field Speed number
+---@field HitSpeed number?
+---@field ManaCost number?
+---@field LifeCost number?
+---@field ESCost number?
+---@field RageCost number?
+---@field HitChance number?
+---@field AccuracyHitChance number?
+---@field PreEffectiveCritChance number?
+---@field CritChance number?
+---@field TotalDPS number?
+---@field ActiveSkill ActiveSkill
+---@field Env Env
+
+---@param uuid string
+---@param env Env
 function cacheData(uuid, env)
 	GlobalCache.cachedData[env.mode][uuid] = {
 		Name = env.player.mainSkill.activeEffect.grantedEffect.name,

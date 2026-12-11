@@ -8,7 +8,10 @@ describe("Unique variant export", function()
 			print = function() end,
 			LoadModule = function(path)
 				if path:find("/Bases/", 1, true) then
-					return function(bases) bases["Gold Ring"] = base end
+					return function(bases)
+						base.name = "Gold Ring"
+						bases["Metadata/Items/Rings/FourRing4"] = base
+					end
 				end
 				return path:find("ModItemExclusive", 1, true) and mods or { }
 			end,

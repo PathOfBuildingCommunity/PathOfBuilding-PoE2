@@ -78,7 +78,7 @@ UniqueIncreasedStunThresholdPerRage1
 -- Helmet: Evasion
 [[
 Alpha's Howl
-Armoured Cap
+Plumed Cap
 UniqueLocalIncreasedEvasionRatingPercent18
 UniqueIncreasedSpirit4
 UniqueColdResist16

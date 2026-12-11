@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Hardwood Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear1"] = {
+	name = "Hardwood Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -12,7 +13,8 @@ itemBases["Hardwood Spear"] = {
 	weapon = { PhysicalMin = 5, PhysicalMax = 9, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { },
 }
-itemBases["Ironhead Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear2"] = {
+	name = "Ironhead Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -22,7 +24,8 @@ itemBases["Ironhead Spear"] = {
 	weapon = { PhysicalMin = 9, PhysicalMax = 12, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 5, dex = 10, },
 }
-itemBases["Hunting Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear3"] = {
+	name = "Hunting Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -32,47 +35,52 @@ itemBases["Hunting Spear"] = {
 	weapon = { PhysicalMin = 10, PhysicalMax = 17, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 10, str = 9, dex = 17, },
 }
-itemBases["Winged Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear4"] = {
+	name = "Winged Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 12, PhysicalMax = 22, CritChanceBase = 5, AttackRateBase = 1.7, Range = 15, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 23, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 16, str = 12, dex = 25, },
 }
-itemBases["War Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear5"] = {
+	name = "War Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 16, PhysicalMax = 27, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 16, PhysicalMax = 27, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 21, str = 14, dex = 31, },
 }
-itemBases["Forked Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear6"] = {
+	name = "Forked Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 13, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
+	implicit = "Grants Skill: Spear Throw\nFinal Strikes can be performed twice in succession",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 35, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 26, str = 17, dex = 38, },
 }
-itemBases["Barbed Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear7"] = {
+	name = "Barbed Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, vaal_basetype = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals Damage (10-20)% faster",
+	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals damage (10-20)% faster",
 	implicitModTypes = { { "bleed", "physical_damage", "damage", "physical", "attack", "ailment" }, },
 	weapon = { PhysicalMin = 20, PhysicalMax = 38, CritChanceBase = 6, AttackRateBase = 1.5, Range = 15, },
 	req = { level = 33, str = 20, dex = 47, },
 }
-itemBases["Broad Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear8"] = {
+	name = "Broad Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -82,57 +90,63 @@ itemBases["Broad Spear"] = {
 	weapon = { PhysicalMin = 32, PhysicalMax = 48, CritChanceBase = 5, AttackRateBase = 1.4, Range = 15, },
 	req = { level = 40, str = 26, dex = 55, },
 }
-itemBases["Crossblade Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear9"] = {
+	name = "Crossblade Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\nPrevent +(3-7)% of Damage from Deflected Hits",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 25, PhysicalMax = 52, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 26, PhysicalMax = 53, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 45, str = 26, dex = 63, },
 }
-itemBases["Seaglass Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear10"] = {
+	name = "Seaglass Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 29, PhysicalMax = 53, CritChanceBase = 7, AttackRateBase = 1.6, Range = 15, },
+	implicit = "Grants Skill: Spear Throw\nStrikes are Ancestrally Boosted, no more than once every 6 seconds",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 26, PhysicalMax = 49, CritChanceBase = 7.5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 51, str = 29, dex = 71, int = 50, },
 }
-itemBases["Sword Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear11"] = {
+	name = "Bladed Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 30, PhysicalMax = 56, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
-	req = { level = 52, str = 29, dex = 72, },
+	tags = { default = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, spear = true, weapon = true, },
+	implicit = "Grants Skill: Spear Throw\n(15-20)% of Blood Loss on enemies Leeched as Life on Killing Blow",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 62, CritChanceBase = 5, AttackRateBase = 1.5, Range = 15, },
+	req = { level = 54, str = 30, dex = 75, },
 }
-itemBases["Striking Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear12"] = {
+	name = "Striking Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 11, PhysicalMax = 45, LightningMin = 11, LightningMax = 45, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
-	req = { level = 55, str = 31, dex = 76, },
+	tags = { default = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, spear = true, weapon = true, },
+	implicit = "Grants Skill: Spear Throw\n+20 to Spirit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 13, PhysicalMax = 53, LightningMin = 13, LightningMax = 53, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
+	req = { level = 58, str = 32, dex = 80, },
 }
-itemBases["Helix Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear13"] = {
+	name = "Helix Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 37, PhysicalMax = 68, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
-	req = { level = 65, str = 36, dex = 89, },
+	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, thebeast_basetype = true, weapon = true, },
+	implicit = "Grants Skill: Spear Throw\nPhysical Damage with Hits is Lucky",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 38, PhysicalMax = 71, CritChanceBase = 5, AttackRateBase = 1.45, Range = 15, },
+	req = { level = 61, str = 34, dex = 84, },
 }
-itemBases["Steelhead Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear2Cruel"] = {
+	name = "Steelhead Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -142,7 +156,8 @@ itemBases["Steelhead Spear"] = {
 	weapon = { PhysicalMin = 33, PhysicalMax = 44, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 45, str = 26, dex = 63, },
 }
-itemBases["Coursing Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear3Cruel"] = {
+	name = "Coursing Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -152,17 +167,19 @@ itemBases["Coursing Spear"] = {
 	weapon = { PhysicalMin = 31, PhysicalMax = 52, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 48, str = 27, dex = 67, },
 }
-itemBases["Swift Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear5Cruel"] = {
+	name = "Swift Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 32, PhysicalMax = 53, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 55, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 51, str = 29, dex = 71, },
 }
-itemBases["Branched Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear6Cruel"] = {
+	name = "Branched Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -172,17 +189,19 @@ itemBases["Branched Spear"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 54, str = 30, dex = 75, },
 }
-itemBases["Jagged Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear7Cruel"] = {
+	name = "Jagged Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals Damage (10-20)% faster",
+	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals damage (10-20)% faster",
 	implicitModTypes = { { "bleed", "physical_damage", "damage", "physical", "attack", "ailment" }, },
 	weapon = { PhysicalMin = 33, PhysicalMax = 61, CritChanceBase = 6, AttackRateBase = 1.5, Range = 15, },
 	req = { level = 59, str = 33, dex = 81, },
 }
-itemBases["Massive Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear8Cruel"] = {
+	name = "Massive Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -192,7 +211,8 @@ itemBases["Massive Spear"] = {
 	weapon = { PhysicalMin = 46, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.4, Range = 15, },
 	req = { level = 62, str = 40, dex = 80, },
 }
-itemBases["Runeforged Hardwood Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium1"] = {
+	name = "Runeforged Hardwood Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -202,7 +222,8 @@ itemBases["Runeforged Hardwood Spear"] = {
 	weapon = { PhysicalMin = 24, PhysicalMax = 45, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 40, str = 23, dex = 56, },
 }
-itemBases["Runeforged Ironhead Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium2a"] = {
+	name = "Runeforged Ironhead Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -212,7 +233,8 @@ itemBases["Runeforged Ironhead Spear"] = {
 	weapon = { PhysicalMin = 40, PhysicalMax = 54, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 38, str = 23, dex = 54, },
 }
-itemBases["Runemastered Ironhead Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium2b"] = {
+	name = "Runemastered Ironhead Spear",
 	type = "Spear",
 	quality = 20,
 	hidden = true,
@@ -223,7 +245,8 @@ itemBases["Runemastered Ironhead Spear"] = {
 	weapon = { PhysicalMin = 94, PhysicalMax = 127, CritChanceBase = 5, AttackRateBase = 1.25, Range = 15, },
 	req = { level = 55, str = 31, dex = 76, },
 }
-itemBases["Runeforged Hunting Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium3"] = {
+	name = "Runeforged Hunting Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -233,27 +256,30 @@ itemBases["Runeforged Hunting Spear"] = {
 	weapon = { PhysicalMin = 65, PhysicalMax = 108, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 38, str = 23, dex = 54, },
 }
-itemBases["Runeforged Winged Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium4"] = {
+	name = "Runeforged Winged Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { LightningMin = 0, LightningMax = 125, CritChanceBase = 5, AttackRateBase = 1.7, Range = 15, },
+	weapon = { LightningMin = 0, LightningMax = 133, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 40, str = 23, dex = 56, },
 }
-itemBases["Runeforged War Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium5"] = {
+	name = "Runeforged War Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 59, PhysicalMax = 98, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 61, PhysicalMax = 101, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 40, str = 23, dex = 56, },
 }
-itemBases["Runeforged Forked Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium6"] = {
+	name = "Runeforged Forked Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -263,87 +289,96 @@ itemBases["Runeforged Forked Spear"] = {
 	weapon = { PhysicalMin = 8, PhysicalMax = 57, CritChanceBase = 7, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 55, str = 31, dex = 76, },
 }
-itemBases["Runeforged Barbed Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearVerisium7"] = {
+	name = "Runeforged Barbed Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, runeforged = true, spear = true, vaal_basetype = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals Damage (10-20)% faster",
+	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals damage (10-20)% faster",
 	implicitModTypes = { { "bleed", "physical_damage", "damage", "physical", "attack", "ailment" }, },
 	weapon = { PhysicalMin = 26, PhysicalMax = 49, FireMin = 51, FireMax = 95, CritChanceBase = 6, AttackRateBase = 1.5, Range = 15, },
 	req = { level = 55, str = 31, dex = 76, },
 }
-itemBases["Orichalcum Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear2Endgame"] = {
+	name = "Orichalcum Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
+	tags = { default = true, ezomyte_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
 	weapon = { PhysicalMin = 46, PhysicalMax = 62, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 67, str = 41, dex = 104, },
 }
-itemBases["Soaring Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear4Endgame"] = {
+	name = "Soaring Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 35, PhysicalMax = 65, CritChanceBase = 5, AttackRateBase = 1.7, Range = 15, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 70, str = 41, dex = 115, },
 }
-itemBases["Pronged Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear6Endgame"] = {
+	name = "Pronged Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 30, PhysicalMax = 89, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
+	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
+	implicit = "Grants Skill: Spear Throw\nFinal Strikes can be performed twice in succession",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 24, PhysicalMax = 71, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 72, str = 46, dex = 115, },
 }
-itemBases["Stalking Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear3Endgame"] = {
+	name = "Stalking Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
+	tags = { default = true, ezomyte_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(15-25)% chance to Maim on Hit",
 	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 47, PhysicalMax = 79, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 77, str = 50, dex = 127, },
 }
-itemBases["Flying Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear5Endgame"] = {
+	name = "Flying Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
+	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 46, PhysicalMax = 77, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 79, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 78, str = 50, dex = 127, },
 }
-itemBases["Grand Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear8Endgame"] = {
+	name = "Grand Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
+	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n25% increased Melee Strike Range with this weapon",
 	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 56, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.4, Range = 15, },
 	req = { level = 79, str = 68, dex = 109, },
 }
-itemBases["Spiked Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear7Endgame"] = {
+	name = "Spiked Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals Damage (10-20)% faster",
+	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, vaal_basetype = true, weapon = true, },
+	implicit = "Grants Skill: Spear Throw\nBleeding you inflict deals damage (10-20)% faster",
 	implicitModTypes = { { "bleed", "physical_damage", "damage", "physical", "attack", "ailment" }, },
-	weapon = { PhysicalMin = 41, PhysicalMax = 76, CritChanceBase = 6, AttackRateBase = 1.5, Range = 15, },
+	weapon = { PhysicalMin = 41, PhysicalMax = 77, CritChanceBase = 6, AttackRateBase = 1.5, Range = 15, },
 	req = { level = 77, str = 50, dex = 127, },
 }
-itemBases["Guardian Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear9Endgame"] = {
+	name = "Guardian Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
@@ -353,14 +388,26 @@ itemBases["Guardian Spear"] = {
 	weapon = { PhysicalMin = 38, PhysicalMax = 79, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 75, str = 50, dex = 127, },
 }
-itemBases["Akoyan Spear"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear10Endgame"] = {
+	name = "Akoyan Spear",
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
-	implicit = "Grants Skill: Spear Throw",
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 39, PhysicalMax = 72, CritChanceBase = 7, AttackRateBase = 1.6, Range = 15, },
+	implicit = "Grants Skill: Spear Throw\nStrikes are Ancestrally Boosted, no more than once every 6 seconds",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 69, CritChanceBase = 7.5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 78, str = 50, dex = 127, int = 90, },
+}
+itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear12Endgame"] = {
+	name = "Temple Spear",
+	type = "Spear",
+	quality = 20,
+	socketLimit = 3,
+	tags = { default = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, spear = true, weapon = true, },
+	implicit = "Grants Skill: Spear Throw\n+20 to Spirit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 17, PhysicalMax = 67, LightningMin = 17, LightningMax = 67, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
+	req = { level = 76, str = 44, dex = 124, int = 50, },
 }
 			end
