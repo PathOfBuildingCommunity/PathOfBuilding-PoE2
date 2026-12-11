@@ -2566,6 +2566,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- Cache global damage disabling flags
+	local canDealDamageOverTime = not skillModList:Flag(skillCfg, "DealNoDamageOverTime")
 	local canDeal = { }
 	for _, damageType in ipairs(dmgTypeList) do
 		canDeal[damageType] = not skillModList:Flag(skillCfg, "DealNo"..damageType, "DealNoDamage")
@@ -5529,7 +5530,7 @@ function calcs.offence(env, actor, activeSkill)
 		---@param defaultDamageTypes table
 		local function calcDamagingAilmentOutputs(ailment, ailmentDamageType, defaultDamageTypes)
 
-			if not canDeal[ailmentDamageType] then
+			if not canDealDamageOverTime or not canDeal[ailmentDamageType] then
 				return
 			end
 
@@ -6310,7 +6311,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ImpaleModifier", "CHANCE", "ImpaleChance")
 	end
 
-	if skillData.decay and canDeal.Chaos then
+	if canDealDamageOverTime and skillData.decay and canDeal.Chaos then
 		-- Calculate DPS for Decay effect
 		skillFlags.decay = true
 		activeSkill.decayCfg = {
@@ -6356,7 +6357,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	local baseDropsBurningGround = modDB:Sum("BASE", nil, "DropsBurningGround")
-	if baseDropsBurningGround > 0 then
+	if canDealDamageOverTime and baseDropsBurningGround > 0 then
 		if canDeal.Fire then
 			local dotCfg = {
 				flags = bor(ModFlag.Dot),
@@ -6418,7 +6419,9 @@ function calcs.offence(env, actor, activeSkill)
 	activeSkill.dotCfg = dotCfg
 	output.TotalDotInstance = 0
 
-	runSkillFunc("preDotFunc")
+	if canDealDamageOverTime then
+		runSkillFunc("preDotFunc")
+	end
 
 	---Section Handles Generic Damage over time [DOT]
 	for _, damageType in ipairs(dmgTypeList) do
@@ -6431,7 +6434,7 @@ function calcs.offence(env, actor, activeSkill)
 		else
 			baseVal = 0
 		end
-		if baseVal > 0 or (output[damageType.."Dot"] or 0) > 0 then
+		if canDealDamageOverTime and (baseVal > 0 or (output[damageType.."Dot"] or 0) > 0) then
 			skillFlags.dot = true
 			local effMult = 1
 			--Section handles Enemy Damage Taken based on Configs
