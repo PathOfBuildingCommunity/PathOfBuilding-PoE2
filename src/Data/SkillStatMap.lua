@@ -3,9 +3,8 @@
 -- Stat to internal modifier mapping table for skills
 -- Stat data (c) Grinding Gear Games
 --
-local mod, flag, skill = ...
-
-return {
+return function(mod, flag, skill)
+	return {
 --
 -- Skill data modifiers
 --
@@ -179,11 +178,100 @@ return {
 ["base_skill_reserve_life_instead_of_mana"] = {
 	flag("BloodMagicReserved"),
 },
+["skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit"] = {
+	mod("LifeReservePercentPerSpirit", "BASE", nil),
+	div = 100,
+},
+["display_skill_reserves_in_all_weapon_sets"] = {
+	skill("reservesInAllWeaponSets", true),
+},
 ["base_skill_cost_life_instead_of_mana"] = {
 	flag("CostLifeInsteadOfMana"),
 },
 ["generic_ongoing_triggerer_is_invocation_skill"] = {
 	flag("Condition:InvocationSkill"),
+},
+-- Meta gem Energy
+["energy_generated_+%"] = {
+	mod("EnergyGenerated", "INC", nil),
+},
+["generic_ongoing_trigger_triggers_at_maximum_energy"] = {
+	skill("triggersAtMaxEnergy", true),
+},
+["generic_ongoing_trigger_maximum_energy_is_total_of_socketed_skills"] = {
+	skill("maxEnergyFromSocketedSkills", true),
+},
+["generic_ongoing_trigger_maximum_energy"] = {
+	skill("maxEnergy", nil),
+},
+["skill_maximum_energy_+%"] = {
+	mod("MaximumEnergy", "INC", nil),
+},
+-- Applied by the hidden support to each skill socketed in the meta gem
+["generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time"] = {
+	skill("energyPerCastTimeMs", nil),
+},
+["trigger_skills_refund_half_energy_spent_chance_%"] = {
+	mod("EnergyRefundChance", "BASE", nil),
+},
+["trigger_meta_gem_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["cast_on_dodge_dodge_roll_distance_granted_+"] = {
+	mod("DodgeRollDistance", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	div = 10,
+},
+-- Energy that meta gems gain from this skill's hits
+["active_skill_energy_generated_+%_final"] = {
+	mod("EnergyGeneratedFromSkill", "MORE", nil),
+},
+["cast_on_crit_gain_X_centienergy_per_monster_power_on_crit"] = {
+	skill("energyPerPowerOnCrit", nil),
+	div = 100,
+},
+["cast_on_dodge_roll_gain_X_centienergy_per_unit_travelled_while_dodge_rolling"] = {
+	skill("energyPerMetreDodgeRolling", nil),
+	div = 100,
+},
+["cast_fire_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"] = {
+	skill("energyPerPowerOnMeleeHit", nil),
+	div = 100,
+},
+["cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"] = {
+	skill("energyPerPowerOnMeleeHit", nil),
+	div = 100,
+},
+["cast_on_shock_gain_X_centienergy_per_monster_power_on_shock"] = {
+	skill("energyPerPowerOnShock", nil),
+	div = 100,
+},
+["cast_on_ignite_gain_X_centienergy_per_monster_power_on_ignite"] = {
+	skill("energyPerPowerOnIgnite", nil),
+	div = 100,
+},
+["cast_on_freeze_gain_X_centienergy_per_monster_power_on_freeze"] = {
+	skill("energyPerPowerOnFreeze", nil),
+	div = 100,
+},
+["elemental_invocation_gain_X_centienergy_per_monster_power_on_shock"] = {
+	skill("energyPerPowerOnShock", nil),
+	div = 100,
+},
+["elemental_invocation_gain_X_centienergy_per_monster_power_on_ignite"] = {
+	skill("energyPerPowerOnIgnite", nil),
+	div = 100,
+},
+["elemental_invocation_gain_X_centienergy_per_monster_power_on_freeze"] = {
+	skill("energyPerPowerOnFreeze", nil),
+	div = 100,
+},
+["cast_on_block_gain_X_centienergy_on_block"] = {
+	skill("energyOnBlock", nil),
+	div = 100,
+},
+["cast_on_using_charm_gain_X_centienergy_per_charm_charge_used_on_using_charm"] = {
+	skill("energyPerCharmCharge", nil),
+	div = 100,
 },
 ["base_skill_cost_life_instead_of_mana_%"] = {
 	mod("HybridManaAndLifeCost_Life", "BASE", nil),
@@ -229,6 +317,39 @@ return {
 },
 ["cast_linked_spells_on_attack_crit_%"] = {
 	skill("chanceToTriggerOnCrit", nil, { type = "SkillType", skillType = SkillType.Attack }),
+},
+["chance_to_trigger_carried_spectral_bell_shockwave_on_crit_%"] = {
+	skill("triggerOnCrit", true),
+	skill("chanceToTriggerOnCrit", nil),
+},
+["triggered_on_critical_strike_%"] = {
+	skill("triggerOnCrit", true),
+	skill("chanceToTriggerOnCrit", nil),
+},
+["triggered_by_mana_flare_support_%"] = {
+	skill("triggerOnCrit", true),
+	skill("chanceToTriggerOnCrit", nil),
+},
+["chance_to_trigger_volcanic_eruption"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+},
+["triggered_by_support_fan_the_flames_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+},
+["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+},
+["triggered_by_frozen_spite_support_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+},
+["triggered_by_support_electrocute_lineage_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+},
+["triggered_by_bone_shrapnel_support_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+},
+["triggered_on_killing_shocked_enemy_%_with_enemy_location_as_origin"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
 },
 ["cast_spell_on_linked_melee_kill"] = {
 	skill("triggeredByMeleeKill", true, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }, { type = "Condition", var = "KilledRecently" }),
@@ -278,15 +399,27 @@ return {
 ["skill_double_hits_when_dual_wielding"] = {
 	skill("doubleHitsWhenDualWielding", true),
 },
+["skill_combines_hits_when_dual_wielding"] = { -- NOTE: This is before PoE2 has "combined hit" dual wield skills, so stat will have to be updated in the future
+	skill("combinesHitsWhenDualWielding", true),
+},
 ["support_spell_echo_number_of_echo_cascades"] = {
 	mod("RepeatCount", "BASE", nil, 0, 0, {type = "SkillType", skillType = SkillType.Cascadable }),
 },
 ["support_spell_echo_area_of_effect_+%"] = {
 	mod("RepeatAreaOfEffect", "INC", nil),
 },
+["echoed_spell_area_of_effect_+%"] = {
+	mod("RepeatAreaOfEffect", "INC", nil),
+},
 ["base_melee_attack_repeat_count"] = {
 	mod("RepeatCount", "BASE", nil, 0, 0, { type = "ModFlagOr", modFlags = bit.bor(ModFlag.WeaponMelee, ModFlag.Unarmed) }),
 	mod("RepeatCount", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.RequiresShield }),
+},
+["skill_repeat_count"] = {
+	mod("RepeatCount", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Multicastable }),
+},
+["disable_skill_repeats"] = {
+	flag("CannotRepeat"),
 },
 ["display_skill_minions_level_is_corpse_level"] = {
 	skill("minionLevelIsEnemyLevel", true),
@@ -335,6 +468,9 @@ return {
 },
 ["support_deliberation_movement_speed_penalty_+%_final_while_performing_action"] = {
 	mod("MovementSpeedPenalty", "MORE", nil),
+},
+["movement_speed_penalty_+%_while_performing_action"] = {
+	mod("MovementSpeedPenalty", "INC", nil),
 },
 --
 -- Defensive modifiers
@@ -408,7 +544,7 @@ return {
 	mod("Cost", "MORE", nil),
 	value = -100,
 },
-["base_mana_cost_efficiency_"] = {
+["base_mana_cost_efficiency_+%"] = {
 	mod("ManaCostEfficiency", "INC", nil),
 },
 ["base_life_cost_+%"] = {
@@ -487,12 +623,6 @@ return {
 	mod("DamageEnergyShieldLeech", "BASE", nil, ModFlag.Spell),
 	div = 100,
 },
-["maximum_life_leech_amount_per_leech_+%"] = {
-	mod("MaxLifeLeechRate", "INC", nil)
-},
-["maximum_energy_shield_leech_amount_per_leech_+%"] = {
-	mod("MaxEnergyShieldLeechRate", "INC", nil)
-},
 ["mana_gain_per_target"] = {
 	mod("ManaOnHit", "BASE", nil)
 },
@@ -506,7 +636,7 @@ return {
 	mod("Damage", "INC", nil, 0, 0, { type = "Condition", var = "LeechingEnergyShield" }),
 },
 ["aura_effect_+%"] = {
-	mod("AuraEffect", "INC", nil),
+	mod("Magnitude", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Aura }),
 },
 ["elusive_effect_+%"] = {
 	mod("ElusiveEffect", "MAX", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
@@ -553,6 +683,9 @@ return {
 ["attack_speed_+%_with_atleast_20_rage"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "MultiplierThreshold", var = "Rage", threshold = 20 })
 },
+["supported_skill_attack_speed_+%_per_5_rage"] = {
+	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 })
+},
 ["base_cooldown_speed_+%"] = {
 	mod("CooldownRecovery", "INC", nil),
 },
@@ -564,11 +697,17 @@ return {
 	div = 1000,
 },
 ["support_hourglass_display_cooldown_time_ms"] = {
+	-- handled around 700 of CalcActiveSkill, search for level.cooldown
+},
+["base_cooldown_modifiable_repeat_interval_ms"] = {
 	mod("CooldownRecovery", "BASE", nil),
 	div = 1000,
 },
 ["base_cooldown_speed_+%_final"] = {
 	mod("CooldownRecovery", "MORE", nil),
+},
+["support_cooldown_reduction_cooldown_recovery_+%"] = {
+	mod("CooldownRecovery", "INC", nil),
 },
 ["additional_weapon_base_attack_time_ms"] = {
 	mod("Speed", "BASE", nil, ModFlag.Attack),
@@ -577,8 +716,17 @@ return {
 ["warcry_speed_+%"] = {
 	mod("WarcrySpeed", "INC", nil, 0, KeywordFlag.Warcry),
 },
+["warcry_empowers_per_X_monster_power_mp_cap"] = {
+	mod("WarcryPowerCap", "BASE", nil),
+},
+["warcry_empowers_per_X_monster_power"] = {
+	mod("WarcryPowerPer", "BASE", nil),
+},
 ["display_this_skill_cooldown_does_not_recover_during_buff"] = {
 	flag("NoCooldownRecoveryInDuration"),
+},
+["channelled_skill_do_not_go_on_cooldown_on_finishing_channel"] = {
+	flag("CooldownDoesNotLimitSkillSpeed"),
 },
 ["totem_skill_cast_speed_+%"] = {
 	mod("Speed", "INC", nil, ModFlag.Cast, KeywordFlag.Totem),
@@ -588,6 +736,9 @@ return {
 },
 ["grenade_skill_cooldown_speed_+%"] = {
 	mod("CooldownRecovery", "INC", nil),
+},
+["cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
+	mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
 },
 -- AoE
 ["active_skill_base_area_of_effect_radius"] = {
@@ -615,7 +766,7 @@ return {
 	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "CastOnFrostbolt" }),
 },
 ["active_skill_area_of_effect_radius_+%_final"] = {
-	mod("AreaOfEffect", "MORE", nil),
+	mod("AreaOfEffectRadius", "MORE", nil),
 },
 ["active_skill_area_of_effect_+%_final"] = {
 	mod("AreaOfEffect", "MORE", nil),
@@ -643,6 +794,9 @@ return {
 ["critical_strike_chance_+%"] = {
 	mod("CritChance", "INC", nil),
 },
+["active_skill_critical_strike_chance_+%_final"] = {
+	mod("CritChance", "MORE", nil)
+},
 ["spell_critical_strike_chance_+%"] = {
 	mod("CritChance", "INC", nil, ModFlag.Spell),
 },
@@ -667,6 +821,9 @@ return {
 },
 ["critical_strike_chance_+%_per_power_charge"] = {
 	mod("CritChance", "INC", nil, 0, 0, { type = "Multiplier", var = "PowerCharge" }),
+},
+["critical_strike_chance_+%_per_5_rage"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "PerStat", stat = "Rage", div = 5 })
 },
 ["critical_strike_multiplier_+_per_power_charge"] = {
 	mod("CritMultiplier", "BASE", nil, 0, 0, { type = "Multiplier", var = "PowerCharge" }),
@@ -749,6 +906,9 @@ return {
 ["chance_for_extra_damage_roll_%"] = {
 	mod("LuckyHitsChance", "BASE", nil)
 },
+["chance_for_extra_damage_roll_with_lightning_damage_%"] = {
+	mod("LightningLuckyHitsChance", "BASE", nil)
+},
 ["chance_to_deal_double_damage_%"] = {
 	mod("DoubleDamageChance", "BASE", nil)
 },
@@ -811,6 +971,12 @@ return {
 },
 ["active_skill_damage_+%_final"] = {
 	mod("Damage", "MORE", nil),
+},
+["support_culmination_damage_+%_final_per_combo_stack"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "ComboStacks", limitVar = "ComboStacksMax" }),
+},
+["skill_maximum_number_of_combo_stacks"] = {
+	mod("Multiplier:ComboStacksMax", "BASE", nil),
 },
 ["support_no_fear_damage_+%_final_per_second_up_to_30%"] = {
 	mod("Damage", "MORE", nil, 0, 0,
@@ -877,6 +1043,9 @@ return {
 ["active_skill_damage_+%_final_vs_immobilised_enemies"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Immobilised" }),
 },
+["active_skill_damage_+%_final_vs_burning_enemies"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Burning" }),
+},
 ["base_reduce_enemy_fire_resistance_%"] = {
 	mod("FirePenetration", "BASE", nil),
 },
@@ -885,6 +1054,15 @@ return {
 },
 ["base_reduce_enemy_lightning_resistance_%"] = {
 	mod("LightningPenetration", "BASE", nil),
+},
+["hits_ignore_enemy_fire_resistance"] =  {
+	flag("IgnoreFireResistance")
+},
+["hits_ignore_enemy_cold_resistance"] = {
+	flag("IgnoreColdResistance")
+},
+["hits_ignore_enemy_lightning_resistance"] = {
+	flag("IgnoreLightningResistance")
 },
 ["reduce_enemy_chaos_resistance_%"] = {
 	mod("ChaosPenetration", "BASE", nil),
@@ -996,7 +1174,7 @@ return {
 	mod("ImprovedSpellDamageAppliesToAttacks", "MAX", nil),
 },
 ["additive_thorns_damage_modifiers_apply_to_attack_damage"] = {
-	flag("ThornsDamageAppliesToHits"),
+	flag("ThornsDamageApplyToAttackDamage"),
 },
 ["active_skill_main_hand_weapon_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "MainHandAttack" }),
@@ -1020,7 +1198,10 @@ return {
 	mod("PhysicalDamageGainAsLightning", "BASE", nil),
 },
 ["active_skill_base_physical_damage_%_to_gain_as_cold"] = {
-	mod("SkillPhysicalDamageGainAsCold", "BASE", nil),
+	mod("PhysicalDamageGainAsCold", "BASE", nil),
+},
+["active_skill_base_physical_damage_%_to_gain_as_fire"] = {
+	mod("PhysicalDamageGainAsFire", "BASE", nil),
 },
 ["physical_damage_%_to_add_as_cold"] = {
 	mod("PhysicalDamageGainAsCold", "BASE", nil),
@@ -1045,6 +1226,33 @@ return {
 },
 ["lightning_damage_%_to_add_as_chaos"] = {
 	mod("LightningDamageGainAsChaos", "BASE", nil),
+},
+["active_skill_base_all_damage_%_to_gain_as_physical"] = {
+	mod("DamageGainAsPhysical", "BASE", nil),
+},
+["active_skill_base_all_damage_%_to_gain_as_lightning"] = {
+	mod("DamageGainAsLightning", "BASE", nil),
+},
+["non_skill_base_all_damage_%_to_gain_as_lightning"] = {
+	mod("DamageGainAsLightning", "BASE", nil),
+},
+["non_skill_base_all_damage_%_to_gain_as_lightning_with_spells_from_buff"] = {
+	mod("DamageGainAsLightning", "BASE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "StatThreshold", stat = "ManaCost", threshold = 1 }),
+},
+["active_skill_base_all_damage_%_to_gain_as_cold"] = {
+	mod("DamageGainAsCold", "BASE", nil),
+},
+["non_skill_base_all_damage_%_to_gain_as_cold"] = {
+	mod("DamageGainAsCold", "BASE", nil),
+},
+["active_skill_base_all_damage_%_to_gain_as_fire"] = {
+	mod("DamageGainAsFire", "BASE", nil),
+},
+["non_skill_base_all_damage_%_to_gain_as_fire"] = {
+	mod("DamageGainAsFire", "BASE", nil),
+},
+["active_skill_base_all_damage_%_to_gain_as_chaos"] = {
+	mod("DamageGainAsChaos", "BASE", nil),
 },
 ["non_skill_base_all_damage_%_to_gain_as_chaos"] = {
 	mod("DamageGainAsChaos", "BASE", nil),
@@ -1168,10 +1376,10 @@ return {
 },
 -- Ailments
 ["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%"] = {
-	mod("EnemyAilmentThreshold", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence"}),
+	mod("EnemyAilmentThreshold", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }, { type = "Limit", limit = 90, neg = true }),
 },
 ["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%"] = {
-	mod("EnemyStunThreshold", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence"}),
+	mod("EnemyStunThreshold", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }, { type = "Limit", limit = 90, neg = true }),
 },
 ["bleed_on_hit_with_attacks_%"] = {
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
@@ -1186,6 +1394,9 @@ return {
 ["attacks_inflict_bleeding_on_hit"] = {
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
+},
+["display_statset_no_hit_damage"] = {
+	skillFlag = "fakeHit",
 },
 ["display_fake_attack_hit_bleed"] = {
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
@@ -1453,7 +1664,9 @@ return {
 ["active_skill_pins_as_though_dealt_damage_+%_final"] = {
 	mod("EnemyPinBuildup", "MORE", nil),
 },
-
+["hit_damage_immobilisation_multiplier_+%"] = {
+	mod("EnemyImmobilisationBuildup", "INC", nil),
+},
 -- Global flags
 ["never_ignite"] = {
 	flag("CannotIgnite"),
@@ -1529,6 +1742,9 @@ return {
 	flag("ColdCanShock"),
 	flag("FireCanShock"),
 	flag("ChaosCanShock"),
+},
+["physical_damage_can_freeze"] = {
+	flag("PhysicalCanFreeze"),
 },
 ["chaos_damage_can_freeze"] = {
 	flag("ChaosCanFreeze"),
@@ -1616,6 +1832,9 @@ return {
 ["number_of_additional_curses_allowed"] = {
 	mod("EnemyCurseLimit", "BASE", nil),
 },
+["curse_ignores_curse_limit"] = {
+	flag("CursesIgnoreCurseLimit")
+},
 ["consecrated_ground_enemy_damage_taken_+%"] = {
 	mod("DamageTakenConsecratedGround", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "OnConsecratedGround" }),
 },
@@ -1634,11 +1853,49 @@ return {
 ["base_inflict_fire_exposure_on_hit_%_chance"] = {
 	mod("FireExposureChance", "BASE", nil),
 },
+["inflict_exposure_for_x_ms_on_shock"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
+	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
+},
+["inflict_exposure_for_x_ms_on_cold_crit"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
+	flag("InflictExposure", { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
+},
+["inflict_exposure_for_x_ms_on_ignite"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited"}),
+	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Ignited"}),
+},
+["inflict_exposure_on_hit_%_chance"] = {
+	mod("LightningExposureChance", "BASE", nil),
+	mod("ColdExposureChance", "BASE", nil),
+	mod("FireExposureChance", "BASE", nil),
+},
+["all_exposure_on_hit_for_duration_ms"] = {
+	mod("ExposureDuration", "BASE", nil),
+	flag("InflictExposure"),
+},
+["inflict_all_exposure_on_hit"] = {
+	flag("InflictExposure"),
+},
 ["all_exposure_on_hit_magnitude"] = {
 	mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
 	mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
 	mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
-	mult = -1,
+},
+['active_skill_all_elemental_exposure_magnitude'] = {
+	mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+	mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+	mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+},
+["skill_base_oil_exposure_-_to_total_elemental_resistance"] = {
+	mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+	mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+	mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+},
+["exposure_effect_+%"] = {
+	mod("FireExposureEffect", "INC", nil),
+	mod("ColdExposureEffect", "INC", nil),
+	mod("LightningExposureEffect", "INC", nil),
 },
 ["offering_spells_effect_+%"] = {
 	mod("BuffEffect", "INC", nil),
@@ -1649,12 +1906,19 @@ return {
 ["gain_energy_shield_cost_equal_to_intelligence"] = {
 	mod("ESCostNoMult", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Int", percent = 100 }),
 },
+["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
+	mod("WardCostAsPercentOfManaCost", "BASE", nil),
+	mod("WardCostAsPercentOfLifeCost", "BASE", nil),
+},
 -- Projectiles
+["skill_can_fire_arrows"] = {
+	skillFlag = "arrow",
+},
 ["base_projectile_speed_+%"] = {
 	mod("ProjectileSpeed", "INC", nil),
 },
 ["base_arrow_speed_+%"] = {
-	mod("ProjectileSpeed", "INC", nil),
+	mod("ProjectileSpeed", "INC", nil, 0, KeywordFlag.Arrow),
 },
 ["active_skill_projectile_speed_+%_final"] = {
 	mod("ProjectileSpeed", "MORE", nil),
@@ -1667,7 +1931,7 @@ return {
 	mod("PierceCount", "BASE", nil),
 },
 ["arrow_base_number_of_targets_to_pierce"] = {
-	mod("PierceCount", "BASE", nil, ModFlag.Attack),
+	mod("PierceCount", "BASE", nil, 0, KeywordFlag.Arrow),
 },
 ["pierce_%"] = {
 	mod("PierceChance", "BASE", nil),
@@ -1724,12 +1988,18 @@ return {
 ["modifiers_to_projectile_count_do_not_apply"] = {
 	flag("NoAdditionalProjectiles"),
 },
+["number_of_projectiles_cannot_be_modified"] = {
+	flag("NoAdditionalProjectiles"),
+},
+["base_modifiers_to_projectile_count_do_not_apply"] = {
+	flag("NoAdditionalProjectiles"),
+},
 ["base_number_of_arrows"] = {
-	mod("ProjectileCount", "BASE", nil),
+	mod("ProjectileCount", "BASE", nil, 0, KeywordFlag.Arrow),
 	base = -1,
 },
 ["number_of_additional_arrows"] = {
-	mod("ProjectileCount", "BASE", nil),
+	mod("ProjectileCount", "BASE", nil, 0, KeywordFlag.Arrow),
 },
 ["base_number_of_projectiles"] = {
 	mod("ProjectileCount", "BASE", nil),
@@ -1754,7 +2024,7 @@ return {
 },
 ["spell_skills_fire_2_additional_projectiles_final_chance_%"] = {
 	mod("TwoAdditionalProjectilesChance", "BASE", nil),
-},	
+},
 ["additional_beam_only_chains"] = {
 	mod("BeamChainCountMax", "BASE", nil),
 },
@@ -2123,7 +2393,7 @@ return {
 	div = 1000,
 },
 ["base_spell_cast_time_ms"] = {
-	mod("TotalCastTime", "BASE", nil),
+	mod("Speed", "BASE", nil, ModFlag.Cast),
 	div = 1000,
 },
 ["active_skill_cast_speed_+%_final"] = {
@@ -2164,6 +2434,27 @@ return {
 },
 ["spell_maximum_added_chaos_damage"] = {
 	mod("ChaosMax", "BASE", nil, 0, KeywordFlag.Spell),
+},
+["support_spell_damage_+%_final_while_above_90%_maximum_mana"] = {
+	mod("Damage", "MORE", nil, 0, KeywordFlag.Spell, { type = "Condition", var = "FullMana"}),
+},
+["support_anticipation_rapid_fire_count"] = {
+	mod("SealCount", "BASE", nil),
+},
+["base_maximum_seals_for_skill"] = {
+	mod("SealCount", "BASE", nil),
+},
+["unleash_support_seal_gain_frequency_as_%_of_total_cast_time"] = {
+	mod("SealGainFrequency", "BASE", nil),
+},
+["support_%_of_total_cast_time_as_base_skill_seal_gain_interval"] = {
+	mod("SealGainFrequency", "BASE", nil),
+},
+["support_spell_rapid_fire_repeat_use_damage_+%_final"] = {
+	mod("SealRepeatPenalty", "MORE", nil),
+},
+["base_skill_is_sealed_skill"] = {
+	flag("HasSeals"),
 },
 
 --
@@ -2352,6 +2643,9 @@ return {
 ["summon_fire_resistance_+"] = {
 	mod("MinionModifier", "LIST", { mod = mod("FireResist", "BASE", nil) }),
 },
+["minion_fire_damage_resistance_%"] = {
+	mod("MinionModifier", "LIST", { mod = mod("FireResist", "BASE", nil) }),
+},
 ["summon_cold_resistance_+"] = {
 	mod("MinionModifier", "LIST", { mod = mod("ColdResist", "BASE", nil) }),
 },
@@ -2380,11 +2674,30 @@ return {
 ["minions_are_gigantic"] = {
 	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
 },
+["companions_are_gigantic"] = {
+	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
+},
+["companion_takes_%_damage_before_you_from_support"] = {
+	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+},
+["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) }),
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Chilled" }) }),
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }) }),
+},
 ["base_number_of_zombies_allowed"] = {
 	mod("ActiveZombieLimit", "BASE", nil),
 },
 ["base_number_of_skeletons_allowed"] = {
 	mod("ActiveSkeletonLimit", "BASE", nil),
+},
+["base_number_of_animated_weapons_allowed"] = {
+	mod("ActiveAnimatedWeaponLimit", "BASE", nil),
+},
+["base_number_of_support_ghosts_allowed"] = {
+	mod("ActivePhantasmLimit", "BASE", nil),
 },
 ["base_number_of_raging_spirits_allowed"] = {
 	mod("ActiveRagingSpiritLimit", "BASE", nil),
@@ -2421,6 +2734,12 @@ return {
 },
 ["maximum_corpse_beetles_allowed"] = {
 	mod("BeetleLimit", "BASE", nil),
+},
+["max_azmerian_swarms"] = {
+	mod("AzmerianSwarmLimit", "BASE", nil),
+},
+["base_number_of_wardbound_minions_allowed"] = {
+	mod("WardboundLimit", "BASE", nil),
 },
 ["active_skill_minion_damage_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }),
@@ -2489,6 +2808,10 @@ return {
 ["is_resummoning_minion"] = {
 	flag("RevivingMinion")
 },
+["minion_base_resummon_time_ms"] = {
+	mod("BaseReviveTime", "OVERRIDE", nil),
+	div = 1000,
+},
 --Golem
 ["golem_buff_effect_+%"] = {
 	mod("BuffEffect", "INC", nil, 0, 0)
@@ -2503,6 +2826,32 @@ return {
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },
+-- Final Strike
+["final_strike_is_ancestrally_boosted"] = {
+	flag("Condition:AncestrallyBoosted", { type = "Condition", var = "FinalStrike" }),
+	flag("MaxBoostedUptimeRatio", { type = "Condition", var = "FinalStrike"}),
+},
+["is_final_strike"] = {
+	flag("Condition:FinalStrike"),
+},
+["ancestral_slam_interval_duration"] = {
+	{
+		mod("FistOfWarCooldown", "BASE", nil),
+		div = 1000,
+	},
+	flag("Condition:AncestrallyBoosted"),
+},
+["ancestral_call_spirit_strike_interval_ms"] = {
+	{
+		mod("AncestralCallCooldown", "BASE", nil),
+		div = 1000,
+	},
+	flag("Condition:AncestrallyBoosted"),
+},
+["double_ancestral_boost_effect"] = {
+	mod("Multiplier:AncestralBoostEffect", "BASE", nil),
+	value = 1,
+},
 -- Curse
 ["curse_effect_+%"] = {
 	mod("CurseEffect", "INC", nil),
@@ -2511,6 +2860,9 @@ return {
 	mod("CurseEffectAgainstPlayer", "INC", nil),
 },
 ["mark_skills_curse_effect_+%"] = {
+	mod("CurseEffect", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Mark }),
+},
+["mark_effect_+%"] = {
 	mod("CurseEffect", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Mark }),
 },
 ["curse_area_of_effect_+%"] = {
@@ -2560,6 +2912,9 @@ return {
 },
 ["base_reservation_efficiency_+%"] = {
 	mod("ReservationEfficiency", "INC", nil)
+},
+["base_spirit_reservation_efficiency_+%"] = {
+	mod("SpiritReservationEfficiency", "INC", nil)
 },
 -- Brand
 ["sigil_attached_target_damage_+%_final"] = {
@@ -2621,9 +2976,22 @@ return {
 ["frost_wall_maximum_life"] = {
 	mod("IceCrystalLifeBase", "BASE", nil),
 },
+["ice_crystal_maximum_life_+%"] = {
+	mod("IceCrystalLife", "INC", nil),
+},
+-- Parry
+["base_parry_buff_damage_taken_+%_final_to_apply"] = {
+	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+	skill("parryDebuffBaseMagnitude", nil),
+	flag("CanParry"),
+},
+["base_parry_duration_ms"] = {
+	skill("parryDebuffDuration", nil),
+	div = 1000,
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
-	mod("TriggeredDamage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Triggered }),
+	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),
 },
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),
@@ -2647,6 +3015,9 @@ return {
 ["withered_on_hit_chance_%"] = {
 	flag("Condition:CanWither"),
 },
+["apply_x_wither_on_hit"] = {
+	flag("Condition:CanWither"),
+},
 ["minions_have_%_chance_to_inflict_wither_on_hit"] = {
 	mod("MinionModifier", "LIST", { mod = flag("Condition:CanWither") }),
 },
@@ -2657,6 +3028,9 @@ return {
 	flag("Condition:CanWither"),
 },
 ["withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"] = {
+	flag("Condition:CanWither"),
+},
+["wither_on_hit_chance_rollovercapped"] = {
 	flag("Condition:CanWither"),
 },
 ["discharge_damage_+%_if_3_charge_types_removed"] = {
@@ -2671,9 +3045,14 @@ return {
 ["base_limit_+"] = {
 	mod("AdditionalCooldownUses", "BASE", nil),
 },
+["support_storm_skill_limit_+"] = {
+	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
+},
 ["kill_enemy_on_hit_if_under_10%_life"] = {
-	mod("CullPercent", "MAX", nil),
-	value = 10
+	flag("CanCull"), -- none of the skills with this stat say anything about a 10% threshold
+},
+["spells_have_culling_strike"] = {
+	flag("CanCull"), -- none of the skills with this stat say anything about a 10% threshold
 },
 ["spell_cast_time_added_to_cooldown_if_triggered"] = {
 	flag("SpellCastTimeAddedToCooldownIfTriggered"),
@@ -2683,12 +3062,16 @@ return {
 },
 ["gain_x_rage_on_melee_hit"] = {
 	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+	mod("MinionModifier", "LIST", { mod = flag("Condition:CanGainRage") }),
+},
+["gain_x%_of_maximum_rage_on_melee_hit"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
 },
 ["warcry_grant_X_rage_per_5_power"] = {
 	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
 },
 ["warcry_count_power_from_enemies"] = {
-	flag("UsesWarcryPower", { type = "GlobalEffect", effectType = "Buff" })
+	flag("UsesWarcryPower", { type = "GlobalEffect", effectType = "Warcry" })
 },
 ["chance_to_gain_1_more_charge_%"] = {
 	mod("AdditionalChargeChance", "BASE", nil)
@@ -2700,12 +3083,27 @@ return {
 ["apply_X_incision_on_hit"] = {
 	flag("Condition:CanInflictIncision", { type = "GlobalEffect", effectType = "Buff", effectName = "Incision" }),
 },
+["%_chance_to_apply_hounded_by_wisps_on_hit"] = {
+	flag("Condition:CanInflictFaerieFire", { type = "GlobalEffect", effectType = "Buff", effectName = "FaerieFire" }),
+},
 ["armour_break_physical_damage_%_dealt_as_armour_break"] = {
+	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+},
+["chaos_damage_%_dealt_as_armour_break"] = {
+	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+},
+["crushed_target_%_physical_damage_taken_as_armour_break"] = {
+	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }, { type = "ActorCondition", actor = "enemy", var = "Crushed" }),
+},
+["armour_break_fire_damage_%_dealt_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 },
 --
 -- Spectre or Minion-specific stats
 --
+["skeletal_graft_buff_effect_magnitude"] = {
+	mod("UmbralWellBuffValue", "BASE", nil),
+},
 ["physical_damage_reduction_rating_+%"] = {
 	mod("Armour", "INC", nil),
 },
@@ -2719,6 +3117,9 @@ return {
 ["minions_deal_no_damage"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }),
 	value = -100,
+},
+["minion_damage_taken_+%"] = {
+	mod("MinionModifier", "LIST", { mod = mod("DamageTaken", "INC", nil) }),
 },
 ["base_cannot_be_stunned"] = {
 	flag("StunImmune"),
@@ -2756,6 +3157,17 @@ return {
 ["set_max_power_charges"] = {
 	mod("PowerChargesMax", "OVERRIDE", nil),
 },
+["chance_%_to_double_effect_of_removing_charges"] = {
+	mod("Multiplier:ConsumedEnduranceChargeEffect", "BASE", nil),
+	mod("Multiplier:ConsumedFrenzyChargeEffect", "BASE", nil),
+	mod("Multiplier:ConsumedPowerChargeEffect", "BASE", nil),
+},
+["cannot_consume_power_frenzy_endurance_charges"] = {
+	flag("Condition:CannotConsumeCharges"),
+},
+["cannot_consume_infusions"] = {
+	flag("Condition:CannotConsumeInfusion"),
+},
 ["set_base_heavy_stun_duration_ms"] = {
 	mod("StunDuration", "OVERRIDE", nil),
 	div = 1000,
@@ -2767,28 +3179,31 @@ return {
 	mod("DamageTaken", "MORE", nil),
 	value = -100,
 },
+["set_base_damage_taken_+%"] = {
+	mod("DamageTaken", "INC", nil),
+},
 --
 -- Gem Levels / quality
 --
 --Fire
 ["supported_fire_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Fire }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Fire" }),
 },
 --Cold
 ["supported_cold_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Cold }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Cold" }),
 },
 --Lightning
 ["supported_lightning_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Lightning }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Lightning" }),
 },
 --Chaos
 ["supported_chaos_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Chaos }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Chaos" }),
 },
 --Physical
 ["supported_physical_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Physical }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Physical" }),
 },
 --Active
 ["supported_active_skill_gem_level_+"] = {
@@ -2799,23 +3214,48 @@ return {
 },
 --Aura
 ["supported_aura_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Aura }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Aura" }),
 },
 --Curse
 ["supported_curse_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, KeywordFlag.Curse),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Curse" }),
 },
 --Strike
 ["supported_strike_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.MeleeSingleTarget }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Strike" }),
 },
 --Elemental
 ["supported_elemental_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, OR64(KeywordFlag.Lightning, KeywordFlag.Cold, KeywordFlag.Fire)),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTagList = { "Lightning", "Cold", "Fire" } }),
 },
 --Minion
 ["supported_minion_skill_gem_level_+"] = {
-	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "SkillType", skillType = SkillType.Minion }),
+	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Minion" }),
+},
+-- Remnant stats
+["remnants_affect_allies_in_presence_instead"] = {
+	flag("RemnantsAffectAllies"),
+},
+["sanguine_revelry_rage_gain_per_pickup"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", remnant = true }),
+},
+["remnant_effect_+%"] = {
+	mod("RemnantEffect", "INC", nil),
+},
+["life_remnants_gain_per_globe"] = {
+	mod("LifeGainPerRemnant", "BASE", nil),
+},
+["mana_remnants_mana_gain_per_globe"] = {
+	mod("ManaGainPerRemnant", "BASE", nil),
+},
+["breach_flame_life_leech_%"] = {
+	mod("BreachFlameLifeLeech", "BASE", nil),
+},
+["breach_flame_mana_leech_%"] = {
+	mod("BreachFlameManaLeech", "BASE", nil),
+},
+["breach_flame_chaos_addition_%"] = {
+	mod("BreachFlameChaosGain", "BASE", nil),
 },
 -- Display only
 ["quality_display_base_additional_arrows_is_gem"] = {
@@ -2909,3 +3349,4 @@ return {
 	-- Display Only
 },
 }
+end

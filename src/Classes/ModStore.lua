@@ -27,14 +27,59 @@ local conditionName = setmetatable({ }, { __index = function(t, var)
 	return t[var]
 end })
 
-local ModStoreClass = newClass("ModStore", function(self, parent)
+-- TODO: very incomplete
+---@class ModCfg
+---@field flags number? bit mask
+---@field keywordFlags number?
+---@field skillName string?
+---@field source string?
+
+---@class TabulatedMod
+---@field value any
+---@field mod Mod
+
+---@class ModStore
+---@field ScaleAddMod fun(self: ModStore, mod: Mod, scale: number, roundToNearest?: boolean)
+---@field CopyList fun(self: ModStore, modList: Mod[])
+---@field ScaleAddList fun(self: ModStore, modList: Mod[], scale: number, roundToNearest?: boolean)
+---@field NewMod fun(self: ModStore, modName: string, modType: NumericModTypes|"FLAG"|"LIST", modVal?: any, sourceOrTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag)
+---@field ReplaceMod fun(self: ModStore, modName: string, modType: NumericModTypes|"FLAG"|"LIST", modVal?: any, sourceOrTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag)
+---@field ConvertMod fun(self: ModStore, oldName: string, modName: string, modType: NumericModTypes|"FLAG"|"LIST", modVal?: any, sourceOrTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag)
+---@field Combine fun(self: ModStore, modType: NumericModTypes|"FLAG"|"LIST", cfg: ModCfg?, ...: string): any
+---@field Sum fun(self: ModStore, modType: NumericModTypes, cfg: ModCfg?, ...: string): number
+---@field SumPositiveValues fun(self: ModStore, modType: NumericModTypes, cfg: ModCfg?, modName: string, ...: string): number
+---@field SumNegativeValues fun(self: ModStore, modType: NumericModTypes, cfg: ModCfg?, modName: string, ...: string): number
+---@field More fun(self: ModStore, cfg: ModCfg?, ...: string): number
+---@field Flag fun(self: ModStore, cfg: ModCfg?, ...: string): boolean?
+---@field Override fun(self: ModStore, cfg: ModCfg?, ...: string): any
+---@field List fun(self: ModStore, cfg: ModCfg?, ...: string): any[]
+---@field Tabulate fun(self: ModStore, modType: NumericModTypes|"FLAG"|"LIST"|nil, cfg: ModCfg?, ...: string): TabulatedMod[]
+---@field Max fun(self: ModStore, cfg: ModCfg?, ...: string): number?
+---@field HasMod fun(self: ModStore, modType: NumericModTypes|"FLAG"|"LIST", cfg: ModCfg?, ...: string): boolean
+---@field GetCondition fun(self: ModStore, var: string, cfg?: ModCfg, noMod?: boolean): boolean
+---@field GetMultiplier fun(self: ModStore, var: string, cfg?: ModCfg, noMod?: boolean): number
+---@field GetStat fun(self: ModStore, stat: string, cfg?: ModCfg): number
+---@field EvalMod fun(self: ModStore, mod: Mod, cfg?: ModCfg, globalLimits?: table): any
+local ModStoreClass = newClass("ModStore")
+
+function ModStoreClass:ModStore(parent)
 	self.parent = parent or false
 	self.actor = parent and parent.actor or { }
 	self.multipliers = { }
 	self.conditions = { }
-end)
+	return self
+end
 
-function ModStoreClass:ScaleAddMod(mod, scale)
+local function getActor(self, actorType)
+	if actorType == "player" then
+		return self.actor.player or (self.actor.parent and self.actor.parent.player) or (self.actor.enemy and self.actor.enemy.player)
+	else
+		return self.actor[actorType]
+	end
+end
+
+-- roundToNearest is reserved for effects that the game rounds instead of truncates.
+function ModStoreClass:ScaleAddMod(mod, scale, roundToNearest)
 	local unscalable = false
 	for _, effects in ipairs(mod) do
 		if effects.unscalable then
@@ -63,6 +108,8 @@ function ModStoreClass:ScaleAddMod(mod, scale)
 			if precision then
 				local power = 10 ^ precision
 				subMod.value = m_floor(subMod.value * scale * power) / power
+			elseif roundToNearest then
+				subMod.value = roundSymmetric(subMod.value * scale)
 			else
 				subMod.value = m_modf(round(subMod.value * scale, 2))
 			end
@@ -77,16 +124,21 @@ function ModStoreClass:CopyList(modList)
 	end
 end
 
-function ModStoreClass:ScaleAddList(modList, scale)
+function ModStoreClass:ScaleAddList(modList, scale, roundToNearest)
 	if scale == 1 then
 		self:AddList(modList)
 	else
 		for i = 1, #modList do
-			self:ScaleAddMod(modList[i], scale)
+			self:ScaleAddMod(modList[i], scale, roundToNearest)
 		end
 	end
 end
 
+--- Creates a new mod and adds it to this store.
+---@overload fun(self: ModStore, modName: string, modType: NumericModTypes, modVal?: number, sourceOrModTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag)
+---@overload fun(self: ModStore, modName: string, modType: "FLAG", modVal: boolean|number, sourceOrModTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag)
+---@overload fun(self: ModStore, modName: string, modType: "LIST", modVal: any, sourceOrModTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag)
+---@param ... any @Parameters to be passed along to the modLib.createMod function
 function ModStoreClass:NewMod(...)
 	self:AddMod(mod_createMod(...))
 end
@@ -110,6 +162,23 @@ function ModStoreClass:ReplaceMod(...)
 	end
 end
 
+---ConvertMod
+---  Converts an existing mod to a new name, replacing it in the store.
+---  Finds a mod matching oldName with the same type, flags, keywordFlags, and source as the new mod.
+---  If no matching mod exists, the new mod is added instead.
+---@param oldName string @The name of the existing mod to convert
+---@param ... any @Parameters to be passed along to the modLib.createMod function (new name, type, value, source, ...)
+function ModStoreClass:ConvertMod(oldName, ...)
+	local mod = mod_createMod(...)
+	if not self:ConvertModInternal(oldName, mod) then
+		self:AddMod(mod)
+	end
+end
+
+---@param modType NumericModTypes|"FLAG"|"LIST"
+---@param cfg? ModCfg
+---@param ... string
+---@return any
 function ModStoreClass:Combine(modType, cfg, ...)
 	if modType == "MORE" then
 		return self:More(cfg, ...)
@@ -126,6 +195,10 @@ function ModStoreClass:Combine(modType, cfg, ...)
 	end
 end
 
+---@param modType NumericModTypes
+---@param cfg? ModCfg
+---@param ... string  Mod names to query. Maximum 8 names due to JIT performance concerns.
+---@return number
 function ModStoreClass:Sum(modType, cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -134,16 +207,24 @@ function ModStoreClass:Sum(modType, cfg, ...)
 		keywordFlags = cfg.keywordFlags or 0
 		source = cfg.source
 	end
-	return self:SumInternal(self, modType, cfg, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		return self:SumInternal(self, modType, cfg, flags, keywordFlags, source, arg)
+	end
+	local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+	return self:SumInternalMulti(self, modType, cfg, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
 end
 
 
 --- Returns the value of all positive modifiers to a mod added together, ignoring any negative modifiers.
 --- Works by creating a table using Tabulate and then filtering for positive values.
 ---
---- @param modType string # the mod type for which we want to create the table, e.g. "INC" or "MORE"
---- @param cfg table | nil # passed configuration, may be nil
---- @param modName string # the name of the mod for which we want to create the table, e.g. "FlaskRecoveryRate", "ActionSpeed", ...
+---@param modType NumericModTypes The modifier type, such as "INC" or "MORE"
+---@param cfg? ModCfg
+---@param modName string
+---@param ... string
+---@return number
 function ModStoreClass:SumPositiveValues(modType, cfg, modName, ...)
 	local total = 0
 	local modTable = self:Tabulate(modType, cfg, modName)
@@ -155,6 +236,28 @@ function ModStoreClass:SumPositiveValues(modType, cfg, modName, ...)
 	return total
 end
 
+--- Returns the value of all negative modifiers to a mod added together, ignoring any negative modifiers.
+--- Works by creating a table using Tabulate and then filtering for negative values.
+---
+---@param modType NumericModTypes The modifier type, such as "INC" or "MORE"
+---@param cfg? ModCfg
+---@param modName string
+---@param ... string
+---@return number
+function ModStoreClass:SumNegativeValues(modType, cfg, modName, ...)
+	local total = 0
+	local modTable = self:Tabulate(modType, cfg, modName)
+	for i = 1, #modTable do
+		if modTable[i].value < 0 then
+			total = total + modTable[i].value
+		end
+	end
+	return total
+end
+
+---@param cfg? ModCfg
+---@param ... string  Mod names to query. Maximum 8 names due to JIT performance concerns.
+---@return number
 function ModStoreClass:More(cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -163,9 +266,18 @@ function ModStoreClass:More(cfg, ...)
 		keywordFlags = cfg.keywordFlags or 0
 		source = cfg.source
 	end
-	return self:MoreInternal(self, cfg, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		return self:MoreInternal(self, cfg, flags, keywordFlags, source, arg)
+	end
+	local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+	return self:MoreInternalMulti(self, cfg, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
 end
 
+---@param cfg? ModCfg
+---@param ... string
+---@return boolean?
 function ModStoreClass:Flag(cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -174,9 +286,18 @@ function ModStoreClass:Flag(cfg, ...)
 		keywordFlags = cfg.keywordFlags or 0
 		source = cfg.source
 	end
-	return self:FlagInternal(self, cfg, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		return self:FlagInternal(self, cfg, flags, keywordFlags, source, arg)
+	end
+	local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+	return self:FlagInternalMulti(self, cfg, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
 end
 
+---@param cfg? ModCfg
+---@param ... string
+---@return any
 function ModStoreClass:Override(cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -185,9 +306,18 @@ function ModStoreClass:Override(cfg, ...)
 		keywordFlags = cfg.keywordFlags or 0
 		source = cfg.source
 	end
-	return self:OverrideInternal(self, cfg, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		return self:OverrideInternal(self, cfg, flags, keywordFlags, source, arg)
+	end
+	local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+	return self:OverrideInternalMulti(self, cfg, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
 end
 
+---@param cfg? ModCfg
+---@param ... string
+---@return any[]
 function ModStoreClass:List(cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -197,10 +327,21 @@ function ModStoreClass:List(cfg, ...)
 		source = cfg.source
 	end
 	local result = { }
-	self:ListInternal(self, result, cfg, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		self:ListInternal(self, result, cfg, flags, keywordFlags, source, arg)
+	else
+		local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+		self:ListInternalMulti(self, result, cfg, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
+	end
 	return result
 end
 
+---@param modType? NumericModTypes|"FLAG"|"LIST"
+---@param cfg? ModCfg
+---@param ... string  Mod names to query. Maximum 8 names due to JIT performance concerns.
+---@return TabulatedMod[]
 function ModStoreClass:Tabulate(modType, cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -209,11 +350,22 @@ function ModStoreClass:Tabulate(modType, cfg, ...)
 		keywordFlags = cfg.keywordFlags or 0
 		source = cfg.source
 	end
+	---@type TabulatedMod[]
 	local result = { }
-	self:TabulateInternal(self, result, modType, cfg, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		self:TabulateInternal(self, result, modType, cfg, flags, keywordFlags, source, arg)
+	else
+		local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+		self:TabulateInternalMulti(self, result, modType, cfg, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
+	end
 	return result
 end
 
+---@param cfg? ModCfg
+---@param ... string
+---@return number?
 function ModStoreClass:Max(cfg, ...)
 	local max
 	for _, value in ipairs(self:Tabulate("MAX", cfg, ...)) do
@@ -229,10 +381,10 @@ end
 ---  Checks if a mod exists with the given properties.
 ---  Useful for determining if the other aggregate functions will find
 ---  anything to aggregate.
----@param modType string @Mod type to match
----@param cfg table @Optional configuration to use - contains flags, keywordFlags, and source to match
----@param ... string @Mod name(s) to check for.
----@return boolean @true if the mod is found, false otherwise.
+---@param modType NumericModTypes|"FLAG"|"LIST" Mod type to match
+---@param cfg? ModCfg Configuration to use - contains flags, keywordFlags, and source to match
+---@param ... string Mod names to query. Maximum 8 names due to JIT performance concerns.
+---@return boolean result True if the mod is found, false otherwise.
 function ModStoreClass:HasMod(modType, cfg, ...)
 	local flags, keywordFlags = 0, 0
 	local source
@@ -241,9 +393,19 @@ function ModStoreClass:HasMod(modType, cfg, ...)
 		keywordFlags = cfg.keywordFlags or 0
 		source = cfg.source
 	end
-	return self:HasModInternal(modType, flags, keywordFlags, source, ...)
+	local n = select('#', ...)
+	if n == 1 then
+		local arg = ...
+		return self:HasModInternal(modType, flags, keywordFlags, source, arg)
+	end
+	local n1, n2, n3, n4, n5, n6, n7, n8 = ...
+	return self:HasModInternalMulti(modType, flags, keywordFlags, source, n, n1, n2, n3, n4, n5, n6, n7, n8)
 end
 
+---@param var string
+---@param cfg? ModCfg
+---@param noMod? boolean
+---@return boolean
 function ModStoreClass:GetCondition(var, cfg, noMod)
 	if (cfg and cfg.overrideCond and cfg.overrideCond[var] ~= nil) then
 		return cfg.overrideCond[var]
@@ -252,10 +414,17 @@ function ModStoreClass:GetCondition(var, cfg, noMod)
 	end
 end
 
+---@param var string
+---@param cfg? ModCfg
+---@param noMod? boolean
+---@return number
 function ModStoreClass:GetMultiplier(var, cfg, noMod)
 	return (not noMod and self:Override(cfg, multiplierName[var])) or (self.multipliers[var] or 0) + (self.parent and self.parent:GetMultiplier(var, cfg, true) or 0) + (not noMod and self:Sum("BASE", cfg, multiplierName[var]) or 0)
 end
 
+---@param stat string
+---@param cfg? ModCfg
+---@return number
 function ModStoreClass:GetStat(stat, cfg)
 	if stat == "ManaReservedPercent" then
 		local reservedPercentMana = 0
@@ -301,6 +470,23 @@ function ModStoreClass:GetStat(stat, cfg)
 	end
 end
 
+local function upperFirst(a, b)
+	return string.upper(a) .. b
+end
+
+local function isValidSocket(sockets, targetSocket)
+	for _, val in ipairs(sockets) do
+		if val == targetSocket then
+			return true
+		end
+	end
+	return false
+end
+
+---@param mod Mod
+---@param cfg? ModCfg
+---@param globalLimits? table
+---@return any
 function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 	local value = mod.value
 	local GetStat = self.GetStat
@@ -315,15 +501,17 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			-- This explicit target is necessary because even though the GetMultiplier method does call self.parent.GetMultiplier, it does so with noMod = true,
 			-- disabling the summation (3rd part): (not noMod and self:Sum("BASE", cfg, multiplierName[var]) or 0)
 			if tag.limitActor then
-				if self.actor[tag.limitActor] then
-					limitTarget = self.actor[tag.limitActor].modDB
+				local limitActor = getActor(self, tag.limitActor)
+				if limitActor then
+					limitTarget = limitActor.modDB
 				else
 					return
 				end
 			end
 			if tag.actor then
-				if self.actor[tag.actor] then
-					target = self.actor[tag.actor].modDB
+				local actor = getActor(self, tag.actor)
+				if actor then
+					target = actor.modDB
 				else
 					return
 				end
@@ -387,15 +575,17 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			local target = self
 			local thresholdTarget = self
 			if tag.thresholdActor then
-				if self.actor[tag.thresholdActor] then
-					thresholdTarget = self.actor[tag.thresholdActor].modDB
+				local thresholdActor = getActor(self, tag.thresholdActor)
+				if thresholdActor then
+					thresholdTarget = thresholdActor.modDB
 				else
 					return
 				end
 			end
 			if tag.actor then
-				if self.actor[tag.actor] then
-					target = self.actor[tag.actor].modDB
+				local actor = getActor(self, tag.actor)
+				if actor then
+					target = actor.modDB
 				else
 					return
 				end
@@ -409,7 +599,7 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 				mult = GetMultiplier(target, tag.var, cfg)
 			end
 			local threshold = tag.threshold or GetMultiplier(tag.thresholdActor and thresholdTarget or target, tag.thresholdVar, cfg)
-			if (tag.upper and mult > threshold) or (tag.equals and mult ~= threshold) or (not (tag.upper and tag.exact) and mult < threshold) then
+			if (tag.upper and mult > threshold) or (tag.equals and mult ~= threshold) or (not tag.upper and mult < threshold) then
 				return
 			end
 		elseif tag.type == "PerStat" then
@@ -417,8 +607,9 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			local target = self
 			-- This functions similar to the above tagTypes in regard to which actor to use, but for PerStat
 			-- if the actor is 'parent', we don't want to return if we're already using 'parent', just keep using 'self'
-			if tag.actor and self.actor[tag.actor] then
-				target = self.actor[tag.actor].modDB
+			local actor = getActor(self, tag.actor)
+			if actor then
+				target = actor.modDB
 			end
 			if tag.statList then
 				base = 0
@@ -465,8 +656,9 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			local target = self
 			-- This functions similar to the above tagTypes in regard to which actor to use, but for PercentStat
 			-- if the actor is 'parent', we don't want to return if we're already using 'parent', just keep using 'self'
-			if tag.actor and self.actor[tag.actor] then
-				target = self.actor[tag.actor].modDB
+			local actor = getActor(self, tag.actor)
+			if actor then
+				target = actor.modDB
 			end
 			if tag.statList then
 				base = 0
@@ -513,8 +705,8 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			local stat
 			if tag.statList then
 				stat = 0
-				for _, stat in ipairs(tag.statList) do
-					stat = stat + GetStat(self, stat, cfg)
+				for _, statName in ipairs(tag.statList) do
+					stat = stat + GetStat(self, statName, cfg)
 				end
 			else
 				stat = GetStat(self, tag.stat, cfg)
@@ -545,7 +737,8 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 				end
 			end
 		elseif tag.type == "Limit" then
-			value = m_min(value, tag.limit or GetMultiplier(self, tag.limitVar, cfg))
+			local limit = tag.limit or GetMultiplier(self, tag.limitVar, cfg)
+			value = tag.neg and m_max(value, -limit) or m_min(value, limit)
 		elseif tag.type == "Condition" then
 			local match = false
 			local allOneH = ((self.actor.weaponData1 and self.actor.weaponData1.countsAsAll1H) and self.actor.weaponData1) or ((self.actor.weaponData2 and self.actor.weaponData2.countsAsAll1H) and self.actor.weaponData2)
@@ -581,7 +774,8 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			local match = false
 			local target = self
 			if tag.actor then
-				target = self.actor[tag.actor] and self.actor[tag.actor].modDB
+				local actor = getActor(self, tag.actor)
+				target = actor and actor.modDB
 			end
 			if target and (tag.var or tag.varList) then
 				if tag.varList then
@@ -605,7 +799,7 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			end
 		elseif tag.type == "ItemCondition" then
 			local matches = {}
-			local itemSlot = tag.itemSlot:lower():gsub("(%l)(%w*)", function(a,b) return string.upper(a)..b end):gsub('^%s*(.-)%s*$', '%1')
+			local itemSlot = tag.itemSlot:lower():gsub("(%l)(%w*)", upperFirst):gsub('^%s*(.-)%s*$', '%1')
 			local items = {}
 			if tag.allSlots then
 				items = self.actor.itemList
@@ -664,15 +858,6 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			if not cfg or (not tag.slotName and not tag.keyword and not tag.socketColor and not tag.slotType) then
 				return
 			else
-				local function isValidSocket(sockets, targetSocket)
-					for _, val in ipairs(sockets) do
-						if val == targetSocket then
-							return true
-						end
-					end
-					return false
-				end
-				
 				local match = {}
 				if tag.slotType then
 					match["slotType"] = true  -- implemented in CalcSetup.lua
@@ -782,6 +967,38 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			if not match then
 				return
 			end
+		elseif tag.type == "GemTag" then
+			local match = false
+			local gemTags = cfg and cfg.skillGem and cfg.skillGem.tags
+			if tag.gemTagList then
+				for _, gemTag in pairs(tag.gemTagList) do
+					if gemTags and gemTags[gemTag:lower()] then
+						match = true
+						break
+					end
+				end
+			else
+				match = gemTags and gemTags[tag.gemTag:lower()]
+			end
+			if tag.neg then
+				match = not match
+			end
+			if not match then
+				return
+			end
+		elseif tag.type == "BaseFlag" then
+			local match = false
+			if cfg and cfg.skillGem and cfg.skillGem.grantedEffect and cfg.skillGem.grantedEffect.statSets and cfg.skillGem.grantedEffect.statSets[1] then
+				match = cfg.skillGem.grantedEffect.statSets[1].baseFlags[tag.baseFlag]
+			else
+				match = cfg and cfg.baseFlags and cfg.baseFlags[tag.baseFlag]
+			end
+			if tag.neg then
+				match = not match
+			end
+			if not match then
+				return
+			end
 		elseif tag.type == "SlotName" then
 			if not cfg then
 				return
@@ -852,7 +1069,8 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 	end
 
 	-- Apply global limits
-	for _, tag in ipairs(mod) do
+	for i = 1, #mod do
+		local tag = mod[i]
 		if globalLimits and tag.globalLimit and tag.globalLimitKey then
 			value = value or 0
 			globalLimits[tag.globalLimitKey] = globalLimits[tag.globalLimitKey] or 0

@@ -50,6 +50,7 @@ local itemTypes = {
 	"belt",
 	"jewel",
 	"flask",
+	"incursionlimb"
 }
 
 local function makeSkillMod(modName, modType, modVal, flags, keywordFlags, ...)
@@ -73,14 +74,14 @@ local function processMod(grantedEffect, mod, statName)
 	if type(mod.value) == "table" and mod.value.mod then
 		mod.value.mod.source = "Skill:"..grantedEffect.id
 	end
-	
+
 	for _, tag in ipairs(mod) do
 		if tag.type == "GlobalEffect" then
 			grantedEffect.hasGlobalEffect = true
 			break
 		end
 	end
-	
+
 	local notMinionStat = false
 	for _, statStet in ipairs(grantedEffect.statSets) do
 		if statStet.notMinionStat and statName and (grantedEffect.support or grantedEffect.skillTypes and grantedEffect.skillTypes[SkillType.Buff]) then
@@ -111,8 +112,23 @@ end
 data = { }
 
 -- Misc data tables
-LoadModule("Data/Misc", data)
+local miscData = LoadModule("Data/Misc")
+for k, v in pairs(miscData) do
+	data[k] = v
+end
 
+---@class PowerStat
+---@field stat? string stat ID
+---@field label string A short description of the stat
+---@field transform? fun(in: number|string): number|string A function to e.g. invert the value, if the stat represents something where lower is better
+---@field combinedOffDef? boolean
+---@field ignoreForNodes? boolean
+---@field ignoreForItems? boolean
+---@field reverseSort? boolean
+---@field itemField string?
+---@field requiresEHP? boolean Whether this stat requires effective health and maximum hit estimations
+
+---@type PowerStat[]
 data.powerStatList = {
 	{ stat=nil, label="Offence/Defence", combinedOffDef=true, ignoreForItems=true },
 	{ stat=nil, label="Name", itemField="Name", ignoreForNodes=true, reverseSort=true, transform=function(value) return value:gsub("^The ","") end},
@@ -128,17 +144,17 @@ data.powerStatList = {
 	{ stat="PoisonDPS", label="Poison DPS" },
 	{ stat="Life", label="Life" },
 	{ stat="LifeRegen", label="Life regen" },
-	{ stat="LifeLeechRate", label="Life leech" },
+	{ stat="LifeLeechRateTotal", label="Life leech" },
 	{ stat="Armour", label="Armour" },
 	{ stat="Evasion", label="Evasion" },
 	{ stat="EnergyShield", label="Energy Shield" },
 	{ stat="EnergyShieldRecoveryCap", label="Recoverable ES" },
 	{ stat="EnergyShieldRegen", label="Energy Shield regen" },
-	{ stat="EnergyShieldLeechRate", label="Energy Shield leech" },
+	{ stat="EnergyShieldLeechRateTotal", label="Energy Shield leech" },
 	{ stat="Mana", label="Mana" },
 	{ stat="ManaRegen", label="Mana regen" },
-	{ stat="ManaLeechRate", label="Mana leech" },
-	{ stat="Ward", label="Ward" },
+	{ stat="ManaLeechRateTotal", label="Mana leech" },
+	{ stat="Ward", label="Runic Ward" },
 	{ stat="Spirit", label="Spirit" },
 	{ stat="Str", label="Strength" },
 	{ stat="Dex", label="Dexterity" },
@@ -147,13 +163,18 @@ data.powerStatList = {
 	{ stat="MeleeAvoidChance", label="Melee avoid chance" },
 	{ stat="SpellAvoidChance", label="Spell avoid chance" },
 	{ stat="ProjectileAvoidChance", label="Projectile avoid chance" },
-	{ stat="TotalEHP", label="Effective Hit Pool" },
-	{ stat="SecondMinimalMaximumHitTaken", label="Eff. Maximum Hit Taken" },
-	{ stat="PhysicalTakenHit", label="Taken Phys dmg", transform=function(value) return -value end },
-	{ stat="LightningTakenHit", label="Taken Lightning dmg", transform=function(value) return -value end },
-	{ stat="ColdTakenHit", label="Taken Cold dmg", transform=function(value) return -value end },
-	{ stat="FireTakenHit", label="Taken Fire dmg", transform=function(value) return -value end },
-	{ stat="ChaosTakenHit", label="Taken Chaos dmg", transform=function(value) return -value end },
+	{ stat="TotalEHP", label="Effective Hit Pool", requiresEHP=true },
+	{ stat="SecondMinimalMaximumHitTaken", label="Eff. Maximum Hit Taken", requiresEHP=true },
+	{ stat="PhysicalMaximumHitTaken", label="Physical Max Hit" },
+	{ stat="LightningMaximumHitTaken", label="Lightning Max Hit" },
+	{ stat="ColdMaximumHitTaken", label="Cold Max Hit" },
+	{ stat="FireMaximumHitTaken", label="Fire Max Hit" },
+	{ stat="ChaosMaximumHitTaken", label="Chaos Max Hit" },
+	{ stat="PhysicalTakenHit", label="Taken Phys dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="LightningTakenHit", label="Taken Lightning dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="ColdTakenHit", label="Taken Cold dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="FireTakenHit", label="Taken Fire dmg", transform=function(value) return -value end, requiresEHP=true },
+	{ stat="ChaosTakenHit", label="Taken Chaos dmg", transform=function(value) return -value end, requiresEHP=true },
 	{ stat="CritChance", label="Crit Chance" },
 	{ stat="CritMultiplier", label="Crit Multiplier" },
 	{ stat="BleedChance", label="Bleed Chance" },
@@ -161,12 +182,66 @@ data.powerStatList = {
 	{ stat="IgniteChance", label="Ignite Chance" },
 	{ stat="ShockChance", label="Shock Chance" },
 	{ stat="EffectiveMovementSpeedMod", label="Move speed" },
+	{ stat="LightRadiusMod", label="Light Radius" },
 	{ stat="BlockChance", label="Block Chance" },
 	{ stat="SpellBlockChance", label="Spell Block Chance" },
 	{ stat="SpellSuppressionChance", label="Spell Suppression Chance" },
 	{ stat="EffectiveLootRarityMod", label="Rarity of Items found" },
 }
 
+---@param output any Calc output
+---@param statTable PowerStat Table with stats as in data.powerStatList
+---@param skipTransform? boolean Whether the stat transform should be skipped. This is useful if you want to e.g. divide two less is better stats
+---@return number
+function data.powerStatList.GetFromOutput(output, statTable, skipTransform)
+	local function getEntry()
+		if statTable.stat == "FullDPS" then
+			if output[statTable.stat] ~= nil then
+				return output[statTable.stat] or 0
+			end
+			-- if the user doesn't have full dps, we default to adding the player and minion dps together
+			return (output.CombinedDPS or 0) + (output.Minion and output.Minion.CombinedDPS or 0)
+		end
+		-- minion-only stats
+		local minionStat = statTable.stat:match("^Minion(.+)")
+		if minionStat then
+			return output.Minion and output.Minion[minionStat] or 0
+		end
+		-- damage stats use a combination of player and minion dps
+		local isDamageStat = statTable.stat == "AverageDamage" or statTable.stat == "TotalDot" or
+			statTable.stat:match("DPS")
+		if isDamageStat then
+			return (output[statTable.stat] or 0) + (output.Minion and output.Minion[statTable.stat] or 0)
+		end
+		return output[statTable.stat] or 0
+	end
+	if statTable.transform and not skipTransform then
+		return statTable.transform(getEntry())
+	end
+	return getEntry()
+end
+-- these stats don't exist on minions or generally don't exist on both player and minion
+local minionNonApplicableStats = {
+	AverageDamage = true,
+	TotalDot = true,
+	Str = true,
+	Dex = true,
+	Int = true,
+	Spirit = true,
+	EffectiveLootRarityMod = true,
+	LightRadiusMod = true,
+}
+for i = 1, #data.powerStatList do
+	local statEntry = data.powerStatList[i]
+	if (not statEntry.stat) or statEntry.stat:match("DPS") or minionNonApplicableStats[statEntry.stat] then
+		goto statContinue
+	end
+	local minionStat = copyTable(statEntry)
+	minionStat.stat = "Minion" .. minionStat.stat
+	minionStat.label = "Minion " .. minionStat.label
+	t_insert(data.powerStatList, minionStat)
+	::statContinue::
+end
 data.misc = { -- magic numbers
 	ServerTickTime = 0.033,
 	ServerTickRate = 1 / 0.033,
@@ -179,6 +254,7 @@ data.misc = { -- magic numbers
 	ResistFloor = -200,
 	MaxResistCap = 90,
 	EvadeChanceCap = data.gameConstants["DefaultMaxEvadeChancePercent"],
+	DeflectionChanceCap = 95, -- maybe a gameConstant?
 	DodgeChanceCap = 75,
 	BlockChanceCap = 90,
 	SuppressionChanceCap = 100,
@@ -193,10 +269,10 @@ data.misc = { -- magic numbers
 	ManaRegenBase = data.characterConstants["character_inherent_mana_regeneration_rate_per_minute_%"] / 60 / 100,
 	EnergyShieldRechargeBase = data.characterConstants["energy_shield_recharge_rate_per_minute_%"] / 60 / 100,
 	EnergyShieldRechargeDelay = 4,
-	WardRechargeDelay = 2,
 	Transfiguration = 0.3,
 	EnemyMaxResist = data.monsterConstants["base_maximum_all_resistances_%"],
-	LeechRateBase = 0.02,
+	LeechBaseDuration = 1, -- in seconds
+	LeechDmgCap = data.gameConstants["EffectiveMaxDamageForLeech"],
 	DotDpsCap = 35791394, -- (2 ^ 31 - 1) / 60 (int max / 60 seconds)
 	BleedPercentBase = data.gameConstants["BleedingHitDamagePercentPerMinute"] / 60 / 100,
 	BleedDurationBase = data.gameConstants["BaseBleedingDuration"],
@@ -244,6 +320,7 @@ data.misc = { -- magic numbers
 	PvpElemental2 = 150,
 	PvpNonElemental1 = 0.57,
 	PvpNonElemental2 = 90,
+	SpectreBeastDamageFixup = 1.25 -- 25% more damage server side mod added in 0.3
 }
 
 data.skillColorMap = { colorCodes.STRENGTH, colorCodes.DEXTERITY, colorCodes.INTELLIGENCE, colorCodes.NORMAL }
@@ -425,6 +502,9 @@ data.highPrecisionMods = {
 	["EnergyShieldRegenPercent"] = {
 		["BASE"] = 2,
 	},
+	["WardRegenPercent"] = {
+		["BASE"] = 2,
+	},
 	["LifeRegen"] = {
 		["BASE"] = 1,
 	},
@@ -432,6 +512,9 @@ data.highPrecisionMods = {
 		["BASE"] = 1,
 	},
 	["EnergyShieldRegen"] = {
+		["BASE"] = 1,
+	},
+	["WardRegen"] = {
 		["BASE"] = 1,
 	},
 	["RageRegen"] = {
@@ -537,26 +620,26 @@ data.weaponTypeInfo = {
 	["Staff"] = { oneHand = false, melee = true, flag = "Staff", label = "Quarterstaff" },
 	["Warstaff"] = { oneHand = false, melee = true, flag = "Warstaff" },
 	["Wand"] = { oneHand = true, melee = false, flag = "Wand" },
-	["One Handed Axe"] = { oneHand = true, melee = true, flag = "Axe" },
-	["One Handed Mace"] = { oneHand = true, melee = true, flag = "Mace" },
-	["One Handed Sword"] = { oneHand = true, melee = true, flag = "Sword" },
-	["Thrusting One Handed Sword"] = { oneHand = true, melee = true, flag = "Sword", label = "One Handed Sword" },
+	["One Hand Axe"] = { oneHand = true, melee = true, flag = "Axe" },
+	["One Hand Mace"] = { oneHand = true, melee = true, flag = "Mace" },
+	["One Hand Sword"] = { oneHand = true, melee = true, flag = "Sword" },
+	["Thrusting One Hand Sword"] = { oneHand = true, melee = true, flag = "Sword", label = "One Hand Sword" },
 	["Fishing Rod"] = { oneHand = false, melee = true, flag = "Fishing" },
-	["Two Handed Axe"] = { oneHand = false, melee = true, flag = "Axe" },
-	["Two Handed Mace"] = { oneHand = false, melee = true, flag = "Mace" },
-	["Two Handed Sword"] = { oneHand = false, melee = true, flag = "Sword" },
+	["Two Hand Axe"] = { oneHand = false, melee = true, flag = "Axe" },
+	["Two Hand Mace"] = { oneHand = false, melee = true, flag = "Mace" },
+	["Two Hand Sword"] = { oneHand = false, melee = true, flag = "Sword" },
 	["Talisman"] = { oneHand = false, melee = true, flag = "Talisman" },
 }
 data.unarmedWeaponData = {
 	[0] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Scion
-	[1] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Ranger
-	[2] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Huntress
-	[3] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 8 }, -- Warrior
-	[4] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Mercenary
-	[5] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Druid
-	[6] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Witch
+	[1] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Witch
+	[2] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Ranger
+	[6] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 8 }, -- Warrior
 	[7] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Sorceress
-	[8] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Monk
+	[8] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Huntress
+	[9] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Mercenary
+	[10] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Monk
+	[11] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Druid
 }
 
 data.setJewelRadiiGlobally = function(treeVersion)
@@ -604,8 +687,42 @@ data.jewelRadii = {
 		{ inner = 1400, outer = 1700, col = "^xFFCC00", label = "Variable" },
 		{ inner = 1650, outer = 1950, col = "^xFF6600", label = "Variable" },
 		{ inner = 1800, outer = 2100, col = "^x0099FF", label = "Variable" },
+
+		-- Baryanic Leylines (Disciple of Varashta): non-unique Time-Lost radius +40%
+		-- `increased` keeps these out of the radius previews unless the jewel is upgraded
+		{ inner = 0, outer = 1400, col = "^xBB6600", label = "Increased Small", increased = true },
+		{ inner = 0, outer = 1610, col = "^x66FFCC", label = "Increased Medium", increased = true },
+		{ inner = 0, outer = 1820, col = "^x2222CC", label = "Increased Large", increased = true },
+		{ inner = 0, outer = 2100, col = "^xC100FF", label = "Increased Very Large", increased = true },
 	}
 }
+
+-- Maps a base Time-Lost Jewel radius index to the upgraded index granted by
+-- "Non-Unique Time-Lost Jewels have X% increased radius" effects. Keyed by
+-- percentage so additional tiers can be added later.
+data.nonUniqueTimeLostJewelRadiusUpgrades = {
+	[40] = { [1] = 13, [2] = 14, [3] = 15, [4] = 16 },
+}
+
+-- Returns the radius index that should be used for a non-unique Time-Lost Jewel
+-- given the base index and the total "% increased radius" value in effect.
+-- Picks the largest supported tier at or below upgradePct; returns baseIndex
+-- unchanged when no tier applies.
+function data.resolveTimeLostRadiusIndex(baseIndex, upgradePct)
+	if not baseIndex or not upgradePct or upgradePct <= 0 then
+		return baseIndex
+	end
+	local bestPct
+	for pct, map in pairs(data.nonUniqueTimeLostJewelRadiusUpgrades) do
+		if pct <= upgradePct and map[baseIndex] and (not bestPct or pct > bestPct) then
+			bestPct = pct
+		end
+	end
+	if bestPct then
+		return data.nonUniqueTimeLostJewelRadiusUpgrades[bestPct][baseIndex]
+	end
+	return baseIndex
+end
 
 data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
@@ -617,27 +734,33 @@ data.itemMods = {
 	Item = LoadModule("Data/ModItem"),
 	Flask = LoadModule("Data/ModFlask"),
 	Charm = LoadModule("Data/ModCharm"),
+	IncursionLimb = LoadModule("Data/ModIncursionLimb"),
 	Jewel = LoadModule("Data/ModJewel"),
 	Corruption = LoadModule("Data/ModCorrupted"),
 	Runes = LoadModule("Data/ModRunes"),
-	Exclusive = LoadModule("Data/ModItemExclusive")
+	Exclusive = LoadModule("Data/ModItemExclusive"),
+	Desecrated = LoadModule("Data/ModVeiled")
 }
 
 -- update JewelRadius affixes for Time-Lost jewels
 do
-	for index, value in pairs(data.itemMods.Jewel) do
-		if index:find("JewelRadius") and value.nodeType and value[1] then
-			if value.nodeType == 1 then
-				value[1] = "Small Passive Skills in Radius also grant "..value[1]
-			elseif value.nodeType == 2 then
-				value[1] = "Notable Passive Skills in Radius also grant "..value[1]
+	for _, key in ipairs({ "Jewel", "Desecrated" }) do
+		for index, value in pairs(data.itemMods[key]) do
+			if (index:find("JewelRadius") or index:find("AbyssModRadiusJewel")) and value.nodeType and value[1] then
+				if value.nodeType == 1 then
+					value[1] = "Small Passive Skills in Radius also grant " .. value[1]
+				elseif value.nodeType == 2 then
+					value[1] = "Notable Passive Skills in Radius also grant " .. value[1]
+				end
 			end
 		end
 	end
 end
 
 data.essences = LoadModule("Data/Essence")
+data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
+data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")
 do
 	local map = { }
 	for i, value in ipairs(data.costs) do
@@ -767,10 +890,10 @@ data.itemTagSpecialExclusionPattern = {
 }
 
 -- Load bosses
-do 
-	data.bosses = { }
-	LoadModule("Data/Bosses", data.bosses)
-	
+do
+	---@class BossData
+	data.bosses = LoadModule("Data/Bosses")
+
 	local count, uberCount = 0, 0
 	local armourTotal, evasionTotal = 0, 0
 	local uberArmourTotal, uberEvasionTotal = 0, 0
@@ -793,8 +916,9 @@ do
 		UberEvasionMean = 100 + uberEvasionTotal / uberCount
 	}
 
-	data.bossSkills, data.bossSkillsList = LoadModule("Data/BossSkills")
-
+	local bossSkillData     = LoadModule("Data/BossSkills")
+	data.bossSkills         = bossSkillData.bossSkills
+	data.bossSkillsList     = bossSkillData.bossSkillsList
 	data.enemyIsBossTooltip = [[Bosses' damage is monster damage scaled to an average damage of their attacks
 This is divided by 4.40 to represent 4 damage types + some (40% as much) ^xD02090chaos
 ^7Fill in the exact damage numbers if more precision is needed
@@ -826,7 +950,7 @@ end
 
 -- Load skills
 data.skills = { }
-data.skillStatMap = LoadModule("Data/SkillStatMap", makeSkillMod, makeFlagMod, makeSkillDataMod)
+data.skillStatMap = LoadModule("Data/SkillStatMap")(makeSkillMod, makeFlagMod, makeSkillDataMod)
 data.skillStatMapMeta = {
 	__index = function(t, key)
 		local map = data.skillStatMap[key]
@@ -841,7 +965,7 @@ data.skillStatMapMeta = {
 	end
 }
 for _, type in pairs(skillTypes) do
-	LoadModule("Data/Skills/"..type, data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
+	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
 for skillId, grantedEffect in pairs(data.skills) do
 	grantedEffect.name = sanitiseText(grantedEffect.name)
@@ -884,9 +1008,13 @@ end
 
 -- Load gems
 data.gems = LoadModule("Data/Gems")
+data.characterMeleeSkills = LoadModule("Data/CharacterMeleeSkills")
+data.assets = LoadModule("Data/Assets")
+data.skillAssets = LoadModule("Data/Skills/SkillAssets")
 data.gemForSkill = { }
 data.gemForBaseName = { }
 data.gemsByGameId = { }
+data.gemNameForModSource = { }
 -- Lookup table - [Gem.grantedEffectId] = VaalGemId
 data.gemGrantedEffectIdForVaalGemId = { }
 data.gemVaalGemIdForBaseGemId = { }
@@ -896,14 +1024,19 @@ local function setupGem(gem, gemId)
 	data.gemForSkill[gem.grantedEffect] = gemId
 	data.gemsByGameId[gem.gameId] = data.gemsByGameId[gem.gameId] or {}
 	data.gemsByGameId[gem.gameId][gem.variantId] = gem
+	data.gemNameForModSource[gem.grantedEffect.modSource] = gem.name
+	-- Unique items' own triggered versions of skill gems share the gem's name
+	gem.uniqueTriggered = gem.grantedEffect.fromItem and gem.grantedEffect.skillTypes[SkillType.InbuiltTrigger] or nil
 	local baseName = gem.name
 	if gem.grantedEffect.support and gem.grantedEffectId ~= "SupportBarrage" then
 		baseName = baseName .. " Support"
 	end
-	data.gemForBaseName[baseName:lower()] = gemId
-	-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
-	if gem.baseTypeName and gem.baseTypeName ~= baseName then
-		data.gemForBaseName[gem.baseTypeName:lower()] = gemId
+	if not gem.uniqueTriggered then
+		data.gemForBaseName[baseName:lower()] = gemId
+		-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
+		if gem.baseTypeName and gem.baseTypeName ~= baseName then
+			data.gemForBaseName[gem.baseTypeName:lower()] = gemId
+		end
 	end
 	gem.additionalGrantedEffects = {}
 	gem.grantedEffectList = {
@@ -911,18 +1044,50 @@ local function setupGem(gem, gemId)
 	}
 	local i = 1
 	while gem["additionalGrantedEffectId"..i] do
+		local abilityId = gem["additionalGrantedEffectId"..i]
+		local skill = data.skills[abilityId]
+
+		-- temporary fix. should actually have the command ability name, but it
+		-- is difficult to match currently
+		if skill and skill.name == "Command: {0} " then
+			skill.name = "Command"
+		end
+
+		table.insert(gem.grantedEffectList, skill)
+		table.insert(gem.additionalGrantedEffects, skill)
+		i = i + 1
+	end
+	--handle Barbs
+	if gem.name:sub(1, 7) == "Barbs I" then -- also covers Barbs II and Barbs III
+		local additionalGrantedEffectId = "TriggeredBarbsPlayer"
+		if gem.name == "Barbs II" then
+			additionalGrantedEffectId = additionalGrantedEffectId .. "Two"
+		else
+			if gem.name == "Barbs III" then
+				additionalGrantedEffectId = additionalGrantedEffectId .. "Three"
+			end
+		end
+		gem["additionalGrantedEffectId"..i] = additionalGrantedEffectId
 		table.insert(gem.grantedEffectList, data.skills[gem["additionalGrantedEffectId"..i]])
 		table.insert(gem.additionalGrantedEffects, data.skills[gem["additionalGrantedEffectId"..i]])
 		i = i + 1
 	end
 	if gem.grantedEffectDisplayOrder then
 		local tempTable = {}
-		local moved = false
-		for i, temp in ipairs(gem.grantedEffectList) do
-			if gem.grantedEffectDisplayOrder[i] then
-				tempTable[i] = gem.grantedEffectList[gem.grantedEffectDisplayOrder[i] + 1]
+		local used = {}
+		for i, order in ipairs(gem.grantedEffectDisplayOrder) do
+			local index = order + 1
+			if gem.grantedEffectList[index] and not used[index] then
+				tempTable[i] = gem.grantedEffectList[index]
+				used[index] = true
 			else
-				tempTable[i] = temp
+				tempTable[i] = gem.grantedEffectList[i]
+				used[i] = true
+			end
+		end
+		for i, effect in ipairs(gem.grantedEffectList) do
+			if not used[i] then
+				table.insert(tempTable, effect)
 			end
 		end
 		gem.grantedEffectList = tempTable
@@ -939,7 +1104,7 @@ for gemId, gem in pairs(data.gems) do
 		data.gemGrantedEffectIdForVaalGemId[gem.secondaryGrantedEffectId] = gemId
 		for otherGemId, otherGem in pairs(data.gems) do
 			if otherGem.grantedEffectId == gem.secondaryGrantedEffectId then
-				data.gemVaalGemIdForBaseGemId[gemId] = otherGemId 
+				data.gemVaalGemIdForBaseGemId[gemId] = otherGemId
 				break
 			end
 		end
@@ -949,11 +1114,20 @@ for id, gem in pairs(toAddGems) do
     data.gems[id] = gem
 end
 
+-- Resolve exported default-attack gem IDs once. Keep missing entries as false so
+-- later entries are still processed when a skill is not implemented yet.
+for _, offHandSkills in pairs(data.characterMeleeSkills) do
+	for _, gems in pairs(offHandSkills) do
+		for index, gameId in ipairs(gems) do
+			local variants = data.gemsByGameId[gameId]
+			gems[index] = variants and variants[next(variants)] or false
+		end
+	end
+end
+
 -- Load minions
-data.minions = { }
-LoadModule("Data/Minions", data.minions, makeSkillMod, makeFlagMod)
-data.spectres = { }
-LoadModule("Data/Spectres", data.spectres, makeSkillMod, makeFlagMod)
+data.minions = LoadModule("Data/Minions")(makeSkillMod, makeFlagMod)
+data.spectres = LoadModule("Data/Spectres")(makeSkillMod, makeFlagMod)
 for name, spectre in pairs(data.spectres) do
 	spectre.limit = "ActiveSpectreLimit"
 	data.minions[name] = spectre
@@ -975,22 +1149,91 @@ data.printMissingMinionSkills = function()
 	end
 end
 
--- Item bases
+data.runeforgingCrafts = require("Data.VerisiumCrafts")
+-- Item bases, keyed by GGG base type Id
+---@type table<string, table>
 data.itemBases = { }
 for _, type in pairs(itemTypes) do
-	LoadModule("Data/Bases/"..type, data.itemBases)
+	LoadModule("Data/Bases/" .. type)(data.itemBases)
+end
+-- Bases sharing a display name, best default first
+---@type table<string, table[]>
+data.itemBasesByName = { }
+for id, base in pairs(data.itemBases) do
+	base.id = id
+	base.implicitLines = { }
+	for line in (base.implicit or ""):gmatch("[^\n]+") do
+		table.insert(base.implicitLines, line)
+	end
+	data.itemBasesByName[base.name] = data.itemBasesByName[base.name] or { }
+	table.insert(data.itemBasesByName[base.name], base)
+end
+for _, list in pairs(data.itemBasesByName) do
+	table.sort(list, function(a, b)
+		if not a.hidden ~= not b.hidden then
+			return not a.hidden
+		end
+		if (a.req.level or 1) ~= (b.req.level or 1) then
+			return (a.req.level or 1) < (b.req.level or 1)
+		end
+		return a.id < b.id
+	end)
+end
+
+-- Returns the default (first) base for a display name
+function data.getItemBase(name)
+	local list = name and (data.itemBasesByName[name] or data.itemBasesByName[name:gsub(" %(.+%)$", "")])
+	return list and list[1]
+end
+
+-- Returns a suffix that tells apart bases sharing a name: an implicit or level no other base has, or the base index
+function data.getItemBaseDistinction(base, others)
+	for index, line in ipairs(base.implicitLines) do
+		local unique = true
+		for _, other in ipairs(others) do
+			if other ~= base and other.implicitLines[index] == line then
+				unique = false
+				break
+			end
+		end
+		if unique then
+			return (line:gsub("^Grants Skill: Level %(%d+%-%d+%) ", ""))
+		end
+	end
+	local uniqueLevel = true
+	for _, other in ipairs(others) do
+		if other ~= base and other.req.level == base.req.level then
+			uniqueLevel = false
+			break
+		end
+	end
+	if uniqueLevel then
+		return "Level " .. (base.req.level or 1)
+	end
+	for index, other in ipairs(data.itemBasesByName[base.name]) do
+		if other == base then
+			return "#" .. index
+		end
+	end
 end
 
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
-for name, base in pairs(data.itemBases) do
-	if not base.hidden then
+for name, list in pairs(data.itemBasesByName) do
+	local visible = { }
+	for _, base in ipairs(list) do
+		if not base.hidden then
+			table.insert(visible, base)
+		end
+	end
+	for _, base in ipairs(visible) do
 		local type = base.type
 		if base.subType then
 			type = type .. ": " .. base.subType
 		end
+		local label = #visible > 1 and name .. " (" .. data.getItemBaseDistinction(base, visible) .. ")" or name
 		data.itemBaseLists[type] = data.itemBaseLists[type] or { }
-		table.insert(data.itemBaseLists[type], { label = name:gsub(" %(.+%)",""), name = name, base = base })
+		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base })
 	end
 end
 data.itemBaseTypeList = { }
@@ -999,7 +1242,7 @@ for type, list in pairs(data.itemBaseLists) do
 	table.sort(list, function(a, b)
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
-				return a.name < b.name
+				return a.label < b.label
 			else
 				return (a.base.req.level or 1) > (b.base.req.level or 1)
 			end
@@ -1008,7 +1251,7 @@ for type, list in pairs(data.itemBaseLists) do
 		elseif b.base.req and not a.base.req then
 			return false
 		else
-			return a.name < b.name
+			return a.label < b.label
 		end
 	end)
 end
@@ -1030,4 +1273,14 @@ data.questRewards = LoadModule("Data/QuestRewards")
 
 data.flavourText = LoadModule("Data/FlavourText")
 data.worldAreas = {}
-LoadModule("Data/WorldAreas", data.worldAreas)
+LoadModule("Data/WorldAreas")(data.worldAreas)
+
+-- Maps socketed augment types to the spawn tags granted by their influence runes.
+data.runeInfluences = {
+	boots = { "chronomancy" },
+	gloves = { "marksman", "decay" },
+	helmet = { "berserking" },
+	weapon = { "destruction" },
+	caster = { "destruction" },
+	["body armour"] = { "soul" },
+}

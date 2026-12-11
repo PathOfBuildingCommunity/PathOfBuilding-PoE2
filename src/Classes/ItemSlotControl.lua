@@ -7,8 +7,20 @@ local pairs = pairs
 local t_insert = table.insert
 local m_min = math.min
 
-local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(self, anchor, x, y, itemsTab, slotName, slotLabel, nodeId)
-	self.DropDownControl(anchor, {x, y, 310, 20}, { }, function(index, value)
+local itemSlotHelper = LoadModule("Modules/ItemSlotHelper")
+local BuildExportPoE2 = LoadModule("Modules/BuildExportPoE2")
+---@class ItemSlotControl: DropDownControl
+local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl")
+
+---@param anchor Anchor?
+---@param x Prop<number>
+---@param y Prop<number>
+---@param itemsTab ItemsTab
+---@param slotName string
+---@param slotLabel? string
+---@param nodeId integer?
+function ItemSlotClass:ItemSlotControl(anchor, x, y, itemsTab, slotName, slotLabel, nodeId)
+	self:DropDownControl(anchor, {x, y, 310, 20}, { }, function(index, value)
 		if self.items[index] ~= self.selItemId then
 			self:SetSelItemId(self.items[index])
 			itemsTab:PopulateSlots()
@@ -28,8 +40,23 @@ local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(se
 	self.selItemId = 0
 	self.slotName = slotName
 	self.slotNum = tonumber(slotName:match("%d+$") or slotName:match("%d+"))
+	if data.buildFileInventorySlotMap[slotName] then
+		self.controls.noteButton = new("ButtonControl"):ButtonControl({"LEFT",self,"RIGHT"}, {2, 0, 20, 20}, "~", function()
+			local item = itemsTab.items[self.selItemId]
+			main:OpenNoteEditPopup(self.slotName, self.note or "", function(note)
+				self.note = note
+				itemsTab:PopulateSlots()
+				itemsTab:AddUndoState()
+				itemsTab.build.buildFlag = true
+			end, item and BuildExportPoE2.ItemAdditionalText(item))
+		end)
+		self.controls.noteButton.tooltipFunc = function(tooltip)
+			tooltip:Clear()
+			tooltip:AddBuildPlannerNote(14, self.note and self.note ~= "" and self.note or "Add a note for this item slot")
+		end
+	end
 	if slotName:match("Flask") then
-		self.controls.activate = new("CheckBoxControl", {"RIGHT",self,"LEFT"}, {-2, 0, 20}, nil, function(state)
+		self.controls.activate = new("CheckBoxControl"):CheckBoxControl({ "RIGHT", self, "LEFT" }, { -2, 0, 20 }, nil, function(state)
 			self.active = state
 			itemsTab.activeItemSet[self.slotName].active = state
 			itemsTab:AddUndoState()
@@ -41,7 +68,7 @@ local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(se
 		self.controls.activate.tooltipText = "Activate this flask."
 		self.labelOffset = -24
 	elseif slotName:match("Charm") then
-		self.controls.activate = new("CheckBoxControl", {"RIGHT",self,"LEFT"}, {-2, 0, 20}, nil, function(state)
+		self.controls.activate = new("CheckBoxControl"):CheckBoxControl({ "RIGHT", self, "LEFT" }, { -2, 0, 20 }, nil, function(state)
 			self.active = state
 			itemsTab.activeItemSet[self.slotName].active = state
 			itemsTab:AddUndoState()
@@ -56,18 +83,22 @@ local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(se
 		self.labelOffset = -2
 	end
 	self.socketList = { }
+	self.jewelSocketList = { }
 	self.tooltipFunc = function(tooltip, mode, index, itemId)
 		local item = itemsTab.items[self.items[index]]
 		-- not selControl.ListControl allows hover when All Items or Unique/Rare DB Sections are in focus
-		if main.popups[1] or mode == "OUT" or not item or (not self.dropped and itemsTab.selControl and itemsTab.selControl ~= self.controls.activate and not itemsTab.selControl.ListControl) then
+		if main.popups[1] or mode == "OUT" or not item
+			or self.controls.noteButton and self:GetMouseOverControl() == self.controls.noteButton -- Note button has its own tooltip
+			or (not self.dropped and itemsTab.selControl and itemsTab.selControl ~= self.controls.activate and not itemsTab.selControl.ListControl) then
 			tooltip:Clear(true)
-		elseif tooltip:CheckForUpdate(item, launch.devModeAlt, itemsTab.build.outputRevision) then
+			elseif tooltip:CheckForUpdate(item, launch.devModeAlt, itemsTab.build.outputRevision, IsKeyDown("SHIFT")) then
 			itemsTab:AddItemTooltip(tooltip, item, self)
 		end
 	end
 	self.label = slotLabel or slotName
 	self.nodeId = nodeId
-end)
+	return self
+end
 
 function ItemSlotClass:SetSelItemId(selItemId)
 	if self.nodeId then
@@ -101,6 +132,19 @@ function ItemSlotClass:Populate()
 	if not self.selItemId or not self.itemsTab.items[self.selItemId] or not self.itemsTab:IsItemValidForSlot(self.itemsTab.items[self.selItemId], self.slotName) then
 		self:SetSelItemId(0)
 	end
+
+	-- Update Jewel Sockets
+	local jewelSocketCount = 0
+	if self.selItemId > 0 then
+		local selItem = self.itemsTab.items[self.selItemId]
+		jewelSocketCount = selItem.jewelSocketCount or 0
+	end
+	for i, jewelSocket in ipairs(self.jewelSocketList) do
+		jewelSocket.inactive = i > jewelSocketCount
+	end
+	if not self.nodeId then
+		self.itemsTab.activeItemSet[self.slotName].note = self.note
+	end
 end
 
 function ItemSlotClass:CanReceiveDrag(type, value)
@@ -111,7 +155,7 @@ function ItemSlotClass:ReceiveDrag(type, value, source)
 	if value.id and self.itemsTab.items[value.id] then
 		self:SetSelItemId(value.id)
 	else
-		local newItem = new("Item", value.raw)
+		local newItem = new("Item"):Item(value.raw)
 		newItem:NormaliseQuality()
 		self.itemsTab:AddItem(newItem, true)
 		self:SetSelItemId(newItem.id)
@@ -128,38 +172,30 @@ function ItemSlotClass:Draw(viewPort)
 	self.DropDownControl:Draw(viewPort)
 	self:DrawControls(viewPort)
 	if not main.popups[1] and self.nodeId and (self.dropped or (self:IsMouseOver() and (self.otherDragSource or not self.itemsTab.selControl))) then
-		SetDrawLayer(nil, 15)
+		local width = 308
+		local height = 280
 		local viewerY
 		if self.DropDownControl.dropUp and self.DropDownControl.dropped then
 			viewerY = y + 20
 		else
-			viewerY = m_min(y - 300 - 5, viewPort.y + viewPort.height - 304)
+			viewerY = m_min(y - height - 4, viewPort.y + viewPort.height - height)
 		end
-		local viewerX = x
-		SetDrawColor(1, 1, 1)
-		DrawImage(nil, viewerX, viewerY, 304, 304)
-		local viewer = self.itemsTab.socketViewer
-		local node = self.itemsTab.build.spec.nodes[self.nodeId]
-		viewer.zoom = 20
-		local scale = self.itemsTab.build.spec.tree.size / 6000
-		viewer.zoomX = -node.x / scale
-		viewer.zoomY = -node.y / scale
-		SetViewport(viewerX + 2, viewerY + 2, 300, 300)
-		viewer:Draw(self.itemsTab.build, { x = 0, y = 0, width = 300, height = 300 }, { })
-		SetDrawLayer(nil, 30)
-		SetDrawColor(1, 1, 1, 0.2)
-		DrawImage(nil, 149, 0, 2, 300)
-		DrawImage(nil, 0, 149, 300, 2)
-		SetViewport()
-		SetDrawLayer(nil, 0)
+		itemSlotHelper.DrawViewer(self.itemsTab, self.nodeId, x, viewerY, width, height)
 	end
 end
 
 function ItemSlotClass:OnKeyDown(key)
-	if not self:IsShown() or not self:IsEnabled() then
+	if not self:IsShown() then
 		return
 	end
 	local mOverControl = self:GetMouseOverControl()
+	-- Notes don't care if the item slot is enabled or not
+	if mOverControl and mOverControl == self.controls.noteButton then
+		return mOverControl:OnKeyDown(key)
+	end
+	if not self:IsEnabled() then
+		return
+	end
 	if mOverControl and mOverControl == self.controls.activate then
 		return mOverControl:OnKeyDown(key)
 	end

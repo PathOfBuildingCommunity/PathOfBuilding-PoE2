@@ -31,7 +31,10 @@ end
 
 -- Path can be in any format recognized by the extractor at oozPath, ie,
 -- a .ggpk file or a Steam Path of Exile directory
-local GGPKClass = newClass("GGPKData", function(self, path, datPath, reExport)
+---@class GGPKData
+local GGPKClass = newClass("GGPKData")
+
+function GGPKClass:GGPKData(path, datPath, reExport)
 	if datPath then
 		self.oozPath = datPath:match("\\$") and datPath or (datPath .. "\\")
 	else
@@ -44,9 +47,10 @@ local GGPKClass = newClass("GGPKData", function(self, path, datPath, reExport)
 	self.dat = { }
 	self.txt = { }
 	self.ot = { }
-	
+
 	self:AddDat64Files()
-end)
+	return self
+end
 
 function GGPKClass:CleanDir(reExport)
 	if reExport then
@@ -127,14 +131,22 @@ end
 
 function GGPKClass:AddDat64Files()
 	local datFiles = self:GetNeededFiles()
+	local missingCount = 0
 	table.sort(datFiles, function(a, b) return a:lower() < b:lower() end)
 	for _, fname in ipairs(datFiles) do
 		local record = { }
 		record.name = fname:match("([^/\\]+)$") .. "c64"
 		local rawFile = io.open(self.oozPath .. fname:gsub("/", "\\") .. "c64", 'rb')
-		record.data = rawFile:read("*all")
-		rawFile:close()
-		t_insert(self.dat, record)
+		if rawFile then
+			record.data = rawFile:read("*all")
+			rawFile:close()
+			t_insert(self.dat, record)
+		else
+			missingCount = missingCount + 1
+		end
+	end
+	if missingCount > 0 then
+		t_insert(main.scriptOutput, { "^7"..string.format("Skipped %d missing cached GGPK data files. Press Ctrl+F5 to refresh GGPK data.", missingCount), height = 14 })
 	end
 end
 
@@ -254,7 +266,6 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/InfluenceTags.dat",
 		"Data/Balance/AttributeRequirements.dat",
 		"Data/Balance/GrantedEffectLabels.dat",
-		"Data/Balance/ItemInherentSkills.dat",
 		"Data/Balance/KeywordPopups.dat",
 		"Data/Balance/SoulCores.dat",
 		"Data/Balance/SoulCoreStats.dat",
@@ -358,6 +369,12 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/SupportGemFamily.dat",
 		"Data/Balance/TormentSpirits.dat",
 		"Data/Balance/CharacterShapeshiftBasicSkills.dat",
+		"Data/Balance/UniqueOrigins.dat",
+		"Data/Balance/Origin.dat",
+		"Data/Balance/LiquidEmotionOutcomes.dat",
+		"Data/Balance/BuildPlannerInventories.dat",
+		"Data/Balance/Inventories.dat",
+		"Data/Balance/Expedition2VerisiumCrafts.dat",
 	}
 	local csdFiles = {
 		"^Data/StatDescriptions/specific_skill_stat_descriptions/\\w+.csd$",
@@ -371,6 +388,8 @@ function GGPKClass:GetNeededFiles()
 	local itFiles = {
 		"Metadata/Items/Equipment.it",
 		"Metadata/Items/Item.it",
+		"Metadata/Items/Incursion2/Arm.it",
+		"Metadata/Items/Incursion2/Leg.it",
 		"Metadata/Items/Weapons/AbstractWeapon.it",
 		"Metadata/Items/Weapons/TwoHandWeapons/AbstractTwoHandWeapon.it",
 		"Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/StormbladeTwoHand.it",
@@ -414,6 +433,6 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Armours/BodyArmours/AbstractBodyArmour.it",
 		"Metadata/Items/Amulets/AbstractAmulet.it",
 	}
-	
+
 	return datFiles, csdFiles, otFiles, itFiles
 end

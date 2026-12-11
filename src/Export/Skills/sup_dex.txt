@@ -2,8 +2,8 @@
 -- Dexterity support gems
 -- Skill data (c) Grinding Gear Games
 --
-local skills, mod, flag, skill = ...
-
+return function(skills, mod, flag, skill)
+---@cast mod SkillModFunction
 #skill SupportAdhesiveGrenadesPlayer
 #set SupportAdhesiveGrenadesPlayer
 statMap = {
@@ -16,16 +16,6 @@ statMap = {
 
 #skill SupportAdhesiveGrenadesPlayerTwo
 #set SupportAdhesiveGrenadesPlayerTwo
-statMap = {
-	["support_sticky_grenade_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportAdhesiveGrenadesPlayerThree
-#set SupportAdhesiveGrenadesPlayerThree
 statMap = {
 	["support_sticky_grenade_damage_+%_final"] = {
 		mod("Damage", "MORE", nil),
@@ -153,11 +143,6 @@ statMap = {
 
 #skill SupportBountyPlayerTwo
 #set SupportBountyPlayerTwo
-#mods
-#skillEnd
-
-#skill SupportDazedBreakPlayer
-#set SupportDazedBreakPlayer
 #mods
 #skillEnd
 
@@ -319,21 +304,11 @@ statMap = {
 
 #skill SupportCooldownRecoveryPlayer
 #set SupportCooldownRecoveryPlayer
-statMap = {
-	["support_cooldown_reduction_cooldown_recovery_+%"] = {
-		mod("CooldownRecovery", "INC", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportCooldownRecoveryPlayerTwo
 #set SupportCooldownRecoveryPlayerTwo
-statMap = {
-	["support_cooldown_reduction_cooldown_recovery_+%"] = {
-		mod("CooldownRecovery", "INC", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -346,8 +321,7 @@ statMap = {
 #set SupportCullingStrikePlayer
 statMap = {
 	["support_culling_strike_vs_rare_or_unique_enemy"] = {
-		mod("CullPercent", "MAX", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
-		value = 10
+		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 },
 #mods
@@ -357,8 +331,7 @@ statMap = {
 #set SupportCullingStrikePlayerTwo
 statMap = {
 	["support_culling_strike_vs_rare_or_unique_enemy"] = {
-		mod("CullPercent", "MAX", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
-		value = 10
+		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 },
 #mods
@@ -376,11 +349,6 @@ statMap = {
 
 #skill SupportDazePlayer
 #set SupportDazePlayer
-#mods
-#skillEnd
-
-#skill SupportDazzlePlayer
-#set SupportDazzlePlayer
 #mods
 #skillEnd
 
@@ -450,6 +418,11 @@ statMap = {
 
 #skill SupportPietysMercyPlayer
 #set SupportPietysMercyPlayer
+statMap = {
+	["support_dominus_grasp_chain_count_+%_final"] = {
+		mod("ChainCountMax", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -460,6 +433,25 @@ statMap = {
 
 #skill SupportElectrocutePlayer
 #set SupportElectrocutePlayer
+#mods
+#skillEnd
+
+#skill SupportEonyrsThunderPlayer
+#set SupportEonyrsThunderPlayer
+#mods
+#skillEnd
+
+#skill TriggeredLightningDetonateDeadPlayer
+#set TriggeredLightningDetonateDeadPlayer
+#flags area hit
+statMap = {
+	["skill_specific_stat_description_mode"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 100,
+	},
+},
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Lightning")
 #mods
 #skillEnd
 
@@ -477,34 +469,15 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportExcoriatePlayer
-#set SupportExcoriatePlayer
-statMap = {
-	["support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"] = {
-		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
-		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "ActorCondition", actor = "enemy", var = "Chilled" }),
-		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
-		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
-		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
-	},
-},
-#mods
-#skillEnd
-
 #skill SupportFerocityPlayer
 #set SupportFerocityPlayer
 statMap = {
 	["skill_consume_frenzy_charge_to_gain_skill_speed_+%_final"] = {
-		mod("Speed", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1 }),
-		mod("WarcrySpeed", "MORE", nil, 0, KeywordFlag.Warcry, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1 }),
-		mod("TotemPlacementSpeed", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1 }),
+		mod("Speed", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
+		mod("WarcrySpeed", "MORE", nil, 0, KeywordFlag.Warcry, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
+		mod("TotemPlacementSpeed", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 },
-#mods
-#skillEnd
-
-#skill SupportFlowPlayer
-#set SupportFlowPlayer
 #mods
 #skillEnd
 
@@ -531,6 +504,14 @@ statMap = {
 #skill TriggeredSupportFrozenSpiteIceFragmentPlayer
 #set TriggeredSupportFrozenSpiteIceFragmentPlayer
 #flags hit area projectile
+statMap = {
+	["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 100,
+	},
+},
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Cold")
 #mods
 #skillEnd
 
@@ -571,11 +552,11 @@ statMap = {
 
 #skill SupportHitAndRunPlayer
 #set SupportHitAndRunPlayer
-#mods
-#skillEnd
-
-#skill SupportHobblePlayer
-#set SupportHobblePlayer
+statMap = {
+	["support_mobile_assault_skill_speed_+%_final"] = {
+		mod("Speed", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -600,11 +581,10 @@ statMap = {
 #set SupportInnervatePlayer
 statMap = {
 	["support_innervate_buff_grant_%_added_lightning_attack_damage"] = {
-		mod("DamageGainAsLightning", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Innervate" }),
+		mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Innervate" }),
 	},
 	["support_innervate_buff_base_duration_ms"] = {
-		mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff" }),
-		div = 1000,
+		-- Display Only
 	},
 },
 #mods
@@ -617,11 +597,6 @@ statMap = {
 		mod("EnemyShockChance", "MORE", nil),
 	},
 },
-#mods
-#skillEnd
-
-#skill SupportLeveragePlayer
-#set SupportLeveragePlayer
 #mods
 #skillEnd
 
@@ -742,11 +717,11 @@ statMap = {
 #skillEnd
 
 #skill SupportEmpoweredCullPlayer
+legacy = true
 #set SupportEmpoweredCullPlayer
 statMap = {
 	["support_empowered_culling_strike"] = {
-		mod("ExtraEmpowerMod", "LIST", { mod = mod("CullPercent", "MAX", nil), unscalable = true }),
-		value = 10,
+		mod("ExtraEmpowerMod", "LIST", { mod = mod("CanCull", "FLAG", nil), unscalable = true }),
 	}
 },
 #mods
@@ -777,11 +752,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportOutmaneuverPlayer
-#set SupportOutmaneuverPlayer
-#mods
-#skillEnd
-
 #skill SupportIncreaseLimitPlayer
 #set SupportIncreaseLimitPlayer
 statMap = {
@@ -802,22 +772,13 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportIncreaseLimitPlayerThree
-#set SupportIncreaseLimitPlayerThree
-statMap = {
-	["support_limit_skill_effect_duration_+%_final"] = {
-		mod("Duration", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
 #skill SupportOverchargePlayer
 #set SupportOverchargePlayer
 #mods
 #skillEnd
 
 #skill SupportOverextendPlayer
+legacy = true
 #set SupportOverextendPlayer
 statMap = {
 	["support_overextend_critical_strike_multiplier_+%_final"] = {
@@ -930,7 +891,7 @@ statMap = {
 #set SupportPrecisionPlayer
 statMap = {
 	["support_precision_accuracy_rating_+%"] = {
-		mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Precision" } ),
+		mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Precision I" } ),
 	},
 },
 #mods
@@ -940,7 +901,7 @@ statMap = {
 #set SupportPrecisionPlayerTwo
 statMap = {
 	["support_precision_accuracy_rating_+%"] = {
-		mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Precision" } ),
+		mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Precision II" } ),
 	},
 },
 #mods
@@ -1272,11 +1233,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportTumultPlayer
-#set SupportTumultPlayer
-#mods
-#skillEnd
-
 #skill SupportUnerringPowerPlayer
 #set SupportUnerringPowerPlayer
 statMap = {
@@ -1342,3 +1298,4 @@ statMap = {
 },
 #mods
 #skillEnd
+end

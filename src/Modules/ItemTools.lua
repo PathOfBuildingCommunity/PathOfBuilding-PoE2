@@ -10,6 +10,129 @@ local m_max = math.max
 local m_floor = math.floor
 
 itemLib = { }
+
+local runeforgedPrefixes = { "Runeforged", "Runemastered", "Runefather's" }
+function itemLib.getRuneforgedPrefix(baseName)
+	for _, prefix in ipairs(runeforgedPrefixes) do
+		if baseName:sub(1, #prefix + 1) == prefix .. " " then
+			return prefix
+		end
+	end
+end
+
+local function addRuneforgingBaseMappings(item, bases)
+	-- Older records can omit the current variant's base tag and rely on the header.
+	-- Make that fallback explicit so switching back from a crafted base is stable.
+	local currentBaseLine = item.baseLines[item.baseName]
+	if item.variantList and not item:UsesVersionedOrGroupedVariants() and currentBaseLine.variantList then
+		for variantId in ipairs(item.variantList) do
+			local hasBase = false
+			for _, baseLine in pairs(item.baseLines) do
+				if not baseLine.variantList or baseLine.variantList[variantId] then
+					hasBase = true
+					break
+				end
+			end
+			if not hasBase then
+				currentBaseLine.variantList[variantId] = true
+			end
+		end
+	end
+	for _, baseLine in pairs(item.baseLines) do
+		baseLine.baseVariantList = { [1] = true }
+	end
+	item.baseList = { }
+	item.baseTypeIds = { }
+	for baseId, base in ipairs(bases) do
+		t_insert(item.baseList, base.variantName)
+		item.baseTypeIds[baseId] = base.base.id
+		if baseId > 1 then
+			-- Same name crafts share one base line. Parsing resolves them from their implicits
+			item.baseLines[base.name] = item.baseLines[base.name] or { line = base.name, baseVariantList = {} }
+			item.baseLines[base.name].baseVariantList[baseId] = true
+		end
+	end
+end
+
+local function addRuneforgingImplicits(item, bases)
+	local originalBaseImplicits = { }
+	for line in (item.base.implicit or ""):gmatch("[^\n]+") do
+		originalBaseImplicits[line] = true
+	end
+	local existingItemImplicits = { }
+	for _, modLine in ipairs(item.implicitModLines) do
+		existingItemImplicits[modLine.line] = true
+	end
+	-- Only update original lines below, not the crafted implicits appended here.
+	local originalImplicitCount = #item.implicitModLines
+	for baseId = 2, #bases do
+		local baseData = bases[baseId].base
+		local craftImplicits = { }
+		local implicitIndex = 0
+		for line in (baseData.implicit or ""):gmatch("[^\n]+") do
+			implicitIndex += 1
+			craftImplicits[line] = true
+			-- Add only new base implicits; keep existing unique overrides intact.
+			if not originalBaseImplicits[line] and not existingItemImplicits[line] then
+				t_insert(item.implicitModLines, {
+					line = line,
+					range = 1,
+					modTags = baseData.implicitModTypes and baseData.implicitModTypes[implicitIndex],
+					baseVariantList = { [baseId] = true },
+				})
+			end
+		end
+		-- Original base implicits apply only to choices that still include them.
+		-- Other unique implicits retain their existing selection tags and rolls.
+		for modIndex = 1, originalImplicitCount do
+			local modLine = item.implicitModLines[modIndex]
+			if originalBaseImplicits[modLine.line] then
+				modLine.baseVariantList = modLine.baseVariantList or { [1] = true }
+				modLine.baseVariantList[baseId] = craftImplicits[modLine.line]
+			end
+		end
+	end
+end
+
+-- Add database crafting choices without discarding legacy bases or unique implicits.
+function itemLib.addRuneforgingBaseVariants(item)
+	if item.rarity ~= "UNIQUE" or not item.base or (item.baseList and next(item.baseList)) then
+		return
+	end
+	-- Choice 1 always represents the original item, including its legacy bases.
+	local bases = { { name = item.baseName, base = item.base, variantName = "Regular Base" } }
+	local seenBases = { [item.base.id] = true }
+	local craftBases = {}
+	for _, craft in ipairs(data.runeforgingCrafts[item.baseName] or { }) do
+		local base = data.itemBases[craft.baseTypeId]
+		if base and not seenBases[base.id] then
+			seenBases[base.id] = true
+			t_insert(craftBases, base)
+		end
+	end
+	for _, base in ipairs(craftBases) do
+		local variantName = itemLib.getRuneforgedPrefix(base.name) or base.name
+		local sameName = {}
+		for _, other in ipairs(craftBases) do
+			if other.name == base.name then
+				t_insert(sameName, other)
+			end
+		end
+		if #sameName > 1 then
+			variantName = variantName .. ": " .. data.getItemBaseDistinction(base, sameName)
+		end
+		t_insert(bases, { name = base.name, base = base, variantName = variantName })
+	end
+	if #bases == 1 then
+		return
+	end
+
+	addRuneforgingBaseMappings(item, bases)
+	addRuneforgingImplicits(item, bases)
+	item.selectedBase = 1
+	item:BuildAndParseRaw()
+end
+
 -- Apply a value scalar to the first n of any numbers present
 function itemLib.applyValueScalar(line, valueScalar, baseValueScalar, numbers, precision)
 	if not (valueScalar and type(valueScalar) == "number") then
@@ -53,7 +176,7 @@ function itemLib.formatValue(value, baseValueScalar, valueScalar, precision, dis
 	elseif displayPrecision then
 		return tostring(value, displayPrecision)
 	else
-		return tostring(roundSymmetric(value,  precision and m_min(2, m_floor(math.log(precision, 10))) or 2)) -- max decimals ingame is 2 
+		return tostring(roundSymmetric(value,  precision and m_min(2, m_floor(math.log(precision, 10) + 0.001)) or 2)) -- max decimals ingame is 2
 	end
 end
 
@@ -69,20 +192,81 @@ local function antonymFunc(num, word)
 	return antonym and (num.." "..antonym) or ("-"..num.." "..word)
 end
 
+function itemLib.isZeroValueLine(line)
+	return line:match("^%+?0%%? ") or (line:match(" %+?0%%? ") and not line:match("0 to [1-9]") and not line:match("0%% to %d+%%")) or line:match(" 0%-0 ") or line:match(" 0 to 0 ")
+end
+
+local function replaceNthInstance(input, pattern, replacement, n)
+	local count = 0
+	return input:gsub(pattern, function(match)
+		count = count + 1
+		if count == n then
+			return replacement
+		else
+			return match
+		end
+	end)
+end
+-- check combinations recursively largest to smallest
+local function checkSubstitutionCombinations(i, numSubstitutions, indices, line, values)
+	if #indices == numSubstitutions then
+		local modifiedLine = line
+		local substituted = 0
+		for _, i in ipairs(indices) do
+			modifiedLine = replaceNthInstance(modifiedLine, "#", values[i], i - substituted)
+			substituted = substituted + 1
+		end
+
+		-- Check if the modified line matches any scalability data
+		local key = modifiedLine:gsub("+#", "#")
+		if data.modScalability[key] then
+			-- Return modified line and remaining values (those not substituted)
+			local remainingValues = {}
+			local used = {}
+			for _, index in ipairs(indices) do
+				used[index] = true
+			end
+			for i, value in ipairs(values) do
+				if not used[i] then
+					table.insert(remainingValues, value)
+				end
+			end
+			return modifiedLine, remainingValues
+		end
+		return
+	end
+	for j = i, #values do
+		table.insert(indices, j)
+		local modifiedLine, remainingValues = checkSubstitutionCombinations(j + 1, numSubstitutions, indices, line, values)
+		if modifiedLine then
+			return modifiedLine, remainingValues
+		end
+		table.remove(indices)
+	end
+end
+
 -- Apply range value (0 to 1) to a modifier that has a range: "(x-x)" or "(x-x) to (x-x)"
+---@param line string
+---@param range number|number[]
+---@param valueScalar number?
+---@param baseValueScalar number?
 function itemLib.applyRange(line, range, valueScalar, baseValueScalar)
 	-- stripLines down to # in place of any number and store numbers inside values also remove all + signs are kept if value is positive
-	local values = { }
+	local values = {}
+	local rangeIndex = 0
+	local ranges = type(range) == "table" and range
 	local strippedLine = line:gsub("([%+-]?)%((%-?%d+%.?%d*)%-(%-?%d+%.?%d*)%)", function(sign, min, max)
-		local value = min + range * (tonumber(max) - min)
-		if sign == "-" then value = value * -1 end
-		return (sign == "+" and value >= 0 ) and sign..tostring(value) or tostring(value)
-	end)
-	:gsub("%-(%d+%.?%d*%%) (%a+)", antonymFunc)
-	:gsub("(%-?%d+%.?%d*)", function(value)
-		t_insert(values, value)
-		return "#"
-	end)
+			rangeIndex = rangeIndex + 1
+			local valueRange = ranges and (ranges[rangeIndex] or 0.5) or range
+			local value = min + valueRange * (tonumber(max) - min)
+			if sign == "-" then value = value * -1 end
+			return (sign == "+" and value > 0) and sign .. tostring(value) or tostring(value)
+		end)
+		:gsub("%-(%d+%.?%d*%%) (%a+)", antonymFunc)
+		:gsub("(%-?%d+%.?%d*)", function(value)
+			t_insert(values, value)
+			return "#"
+		end)
 
 	--- Takes a completely strippedLine where all values and ranges are replaced with a # + signs are kept for consistency upon re-substitution.
 	--- This will then substitute back in the values until a line in scalabilityData is found this start with substituting everything and until none.
@@ -92,58 +276,10 @@ function itemLib.applyRange(line, range, valueScalar, baseValueScalar)
 	---@return scalableLine line with only scalableValues replaced with #
 	---@return scalableValues values which can be scaled and added into scalableLine in place of a #
 	local function findScalableLine(line, values)
-		local function replaceNthInstance(input, pattern, replacement, n)
-			local count = 0
-			return input:gsub(pattern, function(match)
-				count = count + 1
-				if count == n then
-					return replacement
-				else
-					return match
-				end
-			end)
-		end
-
-		-- check combinations recursively largest to smallest
-		local function checkSubstitutionCombinations(i, numSubstitutions, indices)
-			if #indices == numSubstitutions then
-				local modifiedLine = line
-				local substituted = 0
-				for _, i in ipairs(indices) do
-					modifiedLine = replaceNthInstance(modifiedLine, "#", values[i], i - substituted)
-					substituted = substituted + 1
-				end
-	
-				-- Check if the modified line matches any scalability data
-				local key = modifiedLine:gsub("+#", "#")
-				if data.modScalability[key] then
-					-- Return modified line and remaining values (those not substituted)
-					local remainingValues = {}
-					local used = { }
-					for _, index in ipairs(indices) do
-						used[index] = true
-					end
-					for i, value in ipairs(values) do
-						if not used[i] then
-							table.insert(remainingValues, value)
-						end
-					end
-					return modifiedLine, remainingValues
-				end
-				return
-			end
-			for j = i, #values do
-				table.insert(indices, j)
-				local modifiedLine, remainingValues = checkSubstitutionCombinations(j + 1, numSubstitutions, indices)
-				if modifiedLine then
-					return modifiedLine, remainingValues
-				end
-				table.remove(indices)
-			end
-		end
-
+		local indices
 		for i = #values, 1, -1 do
-			local modifiedLine, remainingValues = checkSubstitutionCombinations(1, i, {})
+			indices = wipeTable(indices)
+			local modifiedLine, remainingValues = checkSubstitutionCombinations(1, i, indices, line, values)
 			if modifiedLine then
 				return modifiedLine, remainingValues
 			end
@@ -216,6 +352,9 @@ function itemLib.applyRange(line, range, valueScalar, baseValueScalar)
 						ifRequired = true
 					elseif format == "divide_by_one_thousand" then
 						precision = 1000
+					elseif format == "divide_by_ten_thousand_1dp" then
+						precision = 10000
+						displayPrecision = 1
 					elseif format == "per_minute_to_per_second" then
 						precision = 60
 					elseif format == "per_minute_to_per_second_0dp" then
@@ -244,6 +383,9 @@ function itemLib.applyRange(line, range, valueScalar, baseValueScalar)
 					elseif format == "milliseconds_to_seconds_2dp" then
 						precision = 1000
 						displayPrecision = 2
+					elseif format == "locations_to_metres" then
+						precision = 10
+						displayPrecision = 1
 					elseif format == "milliseconds_to_seconds_2dp_if_required" then
 						precision = 1000
 						displayPrecision = 2
@@ -318,20 +460,24 @@ function itemLib.applyRange(line, range, valueScalar, baseValueScalar)
 	end
 end
 
-function itemLib.formatModLine(modLine, dbMode)
-	local line = (not dbMode and modLine.range and itemLib.applyRange(modLine.line, modLine.range, modLine.valueScalar, modLine.corruptedRange)) or modLine.line
-	if line:match("^%+?0%%? ") or (line:match(" %+?0%%? ") and not line:match("0 to [1-9]") and not line:match("0%% to %d+%%")) or line:match(" 0%-0 ") or line:match(" 0 to 0 ") then -- Hack to hide 0-value modifiers
+function itemLib.formatModLine(modLine, dbMode, skipUnsupported)
+	local valueScalar = modLine.displayValueScalar and (modLine.valueScalar or 1) * modLine.displayValueScalar or modLine.valueScalar
+	local line = (not dbMode and (modLine.range or modLine.displayValueScalar) and itemLib.applyRange(modLine.line, modLine.range or main.defaultItemAffixQuality, valueScalar, modLine.corruptedRange)) or modLine.line
+	if itemLib.isZeroValueLine(line) then -- Hack to hide 0-value modifiers
 		return
 	end
+	if modLine.disabled then
+		return colorCodes.DISABLED .. line
+	end
 	local colorCode
-	if modLine.extra then
+	if modLine.extra and not skipUnsupported then
 		colorCode = colorCodes.UNSUPPORTED
 		line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
 		if launch.devModeAlt then
 			line = line .. "   ^1'" .. modLine.extra .. "'"
 		end
 	else
-		colorCode = (modLine.enchant and colorCodes.ENCHANTED) or (modLine.fractured and colorCodes.FRACTURED) or (modLine.mutated and colorCodes.MUTATED) or (modLine.custom and colorCodes.CUSTOM) or colorCodes.MAGIC
+		colorCode = (modLine.fractured and colorCodes.FRACTURED) or (modLine.crafted and colorCodes.CRAFTED) or (modLine.enchant and colorCodes.ENCHANTED) or (modLine.mutated and colorCodes.MUTATED) or (modLine.custom and (not modLine.desecrated and colorCodes.CUSTOM)) or colorCodes.MAGIC
 	end
 	return colorCode..line
 end

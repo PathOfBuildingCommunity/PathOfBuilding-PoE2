@@ -9,13 +9,15 @@ local t_remove = table.remove
 local m_min = math.min
 local m_max = math.max
 local m_floor = math.floor
+local m_abs = math.abs
 
 local dmgTypeList = {"Physical", "Lightning", "Cold", "Fire", "Chaos"}
-local catalystList = {"Flesh", "Neural", "Carapace", "Uul-Netol's", "Xoph's", "Tul's", "Esh's", "Chayula's", "Reaver", "Sibilant", "Skittering", "Adaptive"}
+local catalystList = {"Flesh", "Neural", "Carapace", "Uul-Netol's", "Xoph's", "Tul's", "Esh's", "Chayula's", "Reaver", "Sibilant", "Skittering", "Adaptive", "Necrotic"}
+local catalystDescriptorList = {"Life", "Mana", "Defence", "Physical", "Fire", "Cold", "Lightning", "Chaos", "Attack", "Caster", "Speed", "Attribute", "Minion"}
 local catalystTags = {
 	{ "life" },
 	{ "mana" },
-	{ "defences" },
+	{ "defences", "armour", "evasion", "energyshield" },
 	{ "physical" },
 	{ "fire" },
 	{ "cold" },
@@ -25,11 +27,14 @@ local catalystTags = {
 	{ "caster" },
 	{ "speed" },
 	{ "attribute" },
+	{ "minion" },
 }
 
-local minimumReqLevel = { }
-
-local function getCatalystScalar(catalystId, tags, quality)
+local function getCatalystScalar(catalystId, mod, quality)
+	if mod.unscalable then
+		return 1
+	end
+	local tags = mod.modTags
 	if not catalystId or type(catalystId) ~= "number" or not catalystTags[catalystId] or not tags or type(tags) ~= "table" or #tags == 0 then
 		return 1
 	end
@@ -42,6 +47,12 @@ local function getCatalystScalar(catalystId, tags, quality)
 	for _, curTag in ipairs(tags) do
 		tagLookup[curTag] = true;
 	end
+	-- these aren't actual mod tags but do sinistral/dextral catalyst
+	for _, lineFlag in ipairs({ "prefix", "suffix" }) do
+		if mod[lineFlag] then
+			tagLookup[lineFlag] = true
+		end
+	end
 
 	-- Find if any of the catalyst's tags match the provided tags
 	for _, catalystTag in ipairs(catalystTags[catalystId]) do
@@ -52,15 +63,67 @@ local function getCatalystScalar(catalystId, tags, quality)
 	return 1
 end
 
-local ItemClass = newClass("Item", function(self, raw, rarity, highQuality)
+local function normaliseModLine(line)
+	return line:gsub("%d+%.?%d*", "#")
+		:gsub("%(%-?#%-#%)", "#"):lower()
+		:gsub("\n", " ")
+end
+
+local uniqueModStatOrder
+
+local function sortCraftedModLines(modLines)
+	local sourceOrder = { }
+	for index, modLine in ipairs(modLines) do
+		sourceOrder[modLine] = index
+	end
+	table.sort(modLines, function(a, b)
+		local aGroup = (a.crafted or a.custom) and 3 or a.fractured and 1 or 2
+		local bGroup = (b.crafted or b.custom) and 3 or b.fractured and 1 or 2
+		if aGroup ~= bGroup then
+			return aGroup < bGroup
+		elseif aGroup < 3 and a.order ~= b.order then
+			return (a.order or math.huge) < (b.order or math.huge)
+		end
+		return sourceOrder[a] < sourceOrder[b]
+	end)
+end
+
+---@class Item
+local ItemClass = newClass("Item")
+
+function ItemClass:Item(raw, rarity, highQuality)
 	if raw then
 		self:ParseRaw(sanitiseText(raw), rarity, highQuality)
-	end	
-end)
+	end
+	return self
+end
 
+---@enum (key) LineFlags
 local lineFlags = {
-	["custom"] = true, ["fractured"] = true, ["desecrated"] = true, ["mutated"] = true, ["enchant"] = true, ["implicit"] = true, ["rune"] = true,
+	["crafted"] = true,
+	["custom"] = true,
+	["disabled"] = true,
+	["enchant"] = true,
+	["fractured"] = true,
+	["implicit"] = true,
+	["desecrated"] = true,
+	["mutated"] = true,
+	["rune"] = true,
+	["unscalable"] = true,
+	["prefix"] = true,
+	["suffix"] = true,
 }
+
+local function baseHasImplicitLine(item, line)
+	for _, base in ipairs(item.baseCandidates or { item.base }) do
+		for implicitLine in (base.implicit or ""):gmatch("[^\n]+") do
+			if implicitLine:match("^Grants Skill:") and (implicitLine == line or line:match("^" .. implicitLine:gsub("%(%d+%-%d+%)", "%%d+") .. "$")) then
+				return true
+			end
+		end
+	end
+	return false
+end
 
 -- Special function to store unique instances of modifier on specific item slots
 -- that require special handling for ItemConditions. Only called if line #224 is
@@ -231,17 +294,7 @@ function ItemClass:FindModifierSubstring(substring, itemSlotName)
 	end
 
 	for _,v in pairs(modLines) do
-		local currentVariant = false
-		if v.variantList then
-			for variant, enabled in pairs(v.variantList) do
-				if enabled and variant == self.variant then
-					currentVariant = true
-				end
-			end
-		else
-			currentVariant = true
-		end
-		if currentVariant then
+		if not v.disabled and self:CheckModLineVariant(v) then
 			if v.line:lower():find(substring) and not v.line:lower():find(substring .. " modifier") then
 				local excluded = false
 				if data.itemTagSpecialExclusionPattern[substring] and data.itemTagSpecialExclusionPattern[substring][itemSlotName] then
@@ -258,7 +311,7 @@ function ItemClass:FindModifierSubstring(substring, itemSlotName)
 			end
 			if data.itemTagSpecial[substring] and data.itemTagSpecial[substring][itemSlotName] then
 				for _, specialMod in ipairs(data.itemTagSpecial[substring][itemSlotName]) do
-					if v.line:lower():find(specialMod:lower()) and (not v.variantList or v.variantList[self.variant]) then
+					if v.line:lower():find(specialMod:lower()) then
 						return true
 					end
 				end
@@ -273,8 +326,166 @@ local function specToNumber(s)
 	return n and tonumber(n)
 end
 
+local function parseItemSpec(line)
+	local specName, specVal = line:match("^([%a %(%)]+:?): (.+)$")
+	if specName == "Class:" then
+		specName = "Requires Class"
+	elseif not specName then
+		specName, specVal = line:match("^(Requires %a+) (.+)$")
+	end
+	return specName, specVal
+end
+
+local function parseIdSpec(spec, positiveOnly)
+	local ids = { }
+	for id in (spec or ""):gmatch("%d+") do
+		id = tonumber(id)
+		if not positiveOnly or id > 0 then
+			ids[id] = true
+		end
+	end
+	return ids
+end
+
+local variantSelectionSpecNames = {
+	["Version"] = true,
+	["Variant"] = true,
+	["Base Variant"] = true,
+	["Selected Version"] = true,
+	["Selected Variant Group"] = true,
+	["Selected Variant"] = true,
+	["Selected Base Variant"] = true,
+}
+
+function ItemClass:HasVariantGroups()
+	return self.variantGroups and next(self.variantGroups) ~= nil or false
+end
+
+function ItemClass:HasIndependentVariants()
+	return self.versionList ~= nil and self.variantList ~= nil and not self:HasVariantGroups()
+end
+
+function ItemClass:UsesVersionedOrGroupedVariants()
+	return self.versionList ~= nil or self:HasVariantGroups()
+end
+
+function ItemClass:IsVariantGroupOptionEligible(groupId, variantId)
+	local group = self.variantGroups and self.variantGroups[groupId]
+	local versions = group and group[variantId]
+	return versions and (versions[0] or self.selectedVersion and versions[self.selectedVersion]) or false
+end
+
+function ItemClass:GetVariantGroupOptions(groupId, excludeSelected)
+	local options = { }
+	if not self.variantGroups or not self.variantGroups[groupId] then
+		return options
+	end
+	local used = { }
+	if excludeSelected then
+		for otherGroupId in pairsSortByKey(self.variantGroups) do
+			if otherGroupId ~= groupId then
+				local variantId = self.variantGroupSelections[otherGroupId]
+				if variantId and self:IsVariantGroupOptionEligible(otherGroupId, variantId) then
+					used[variantId] = true
+				end
+			end
+		end
+	end
+	for variantId = 1, #self.variantList do
+		if self:IsVariantGroupOptionEligible(groupId, variantId) and not used[variantId] then
+			t_insert(options, variantId)
+		end
+	end
+	return options
+end
+
+function ItemClass:NormaliseVariantSelections()
+	if self.versionList and #self.versionList > 0 then
+		self.selectedVersion = m_max(1, m_min(#self.versionList, self.selectedVersion or #self.versionList))
+	else
+		self.selectedVersion = nil
+	end
+	if self:HasIndependentVariants() then
+		self.variant = m_max(1, m_min(#self.variantList, self.variant or #self.variantList))
+	end
+	self.variantGroupSelections = self.variantGroupSelections or { }
+	for groupId in pairs(self.variantGroupSelections) do
+		if not self.variantGroups[groupId] then
+			self.variantGroupSelections[groupId] = nil
+		end
+	end
+
+	local used = { }
+	local needsSelection = { }
+	for groupId in pairsSortByKey(self.variantGroups) do
+		if #self:GetVariantGroupOptions(groupId, false) > 0 then
+			local selected = self.variantGroupSelections[groupId]
+			if selected and self:IsVariantGroupOptionEligible(groupId, selected) and not used[selected] then
+				used[selected] = true
+			else
+				t_insert(needsSelection, groupId)
+			end
+		end
+	end
+	for _, groupId in ipairs(needsSelection) do
+		local selected
+		for _, variantId in ipairs(self:GetVariantGroupOptions(groupId, false)) do
+			if not used[variantId] then
+				selected = variantId
+				break
+			end
+		end
+		self.variantGroupSelections[groupId] = selected
+		if selected then
+			used[selected] = true
+		end
+	end
+end
+
+function ItemClass:GetUniqueDBItem()
+	if (self.rarity == "UNIQUE" or self.rarity == "RELIC") and main.uniqueDB then
+		local dbItem = main.uniqueDB.list[self.name]
+		if not dbItem and self.title and self.baseName then
+			local prefix = itemLib.getRuneforgedPrefix(self.baseName)
+			local originalBaseName = prefix and self.baseName:sub(#prefix + 2)
+			dbItem = originalBaseName and main.uniqueDB.list[self.title .. ", " .. originalBaseName]
+		end
+		return dbItem
+	end
+end
+---@alias ItemRarity "NORMAL"|"MAGIC"|"RARE"|"UNIQUE"|"RELIC"
+---@class ModLine A modifier line on an item. An in-game mod can translate to multiple ModLines.
+---@field modList Mod[]
+---@field line string The actual text for the line. This might describe a range of values, in which case applyRange() can be used with this and the range value to get a ranged line.
+---@field range number?
+---@field extra string?
+---@field valueScalar number?
+---@field [LineFlags] boolean?
+---@field modTags string[]?
+---@field variantList table<number, boolean>?
+---@field versionList table<number, boolean>?
+---@field variantGroupList table<number, boolean>?
+---@field modId string?
+---@field rarity ItemRarity Defaults to unique, if not given in item string or constructor.
+
+local getRangedModList
+local function getAffixLimitChange(line)
+	local change, affixType = line:match("([+-]%d+) (%a+) modifiers? allowed")
+	if affixType == "prefix" or affixType == "suffix" then
+		return affixType, tonumber(change)
+	end
+end
+
+local function addAffixLimitChange(self, line)
+	local affixType, change = getAffixLimitChange(line)
+	local list = affixType == "prefix" and self.prefixes or affixType == "suffix" and self.suffixes
+	if list then
+		list.limit = (list.limit or 0) + change
+	end
+end
+
 -- Parse raw item data and extract item name, base type, quality, and modifiers
-function ItemClass:ParseRaw(raw, rarity, highQuality)
+function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	self.raw = raw
 	self.name = "?"
 	self.namePrefix = ""
@@ -283,7 +494,11 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	self.rarity = rarity or "UNIQUE"
 	self.charmLimit = nil
 	self.spiritValue = nil
+	self.runicItem = nil
 	self.quality = nil
+	self.canBeAnointed = nil
+	self.fractured = nil
+	self.canHaveCatalyst = nil
 	self.rawLines = { }
 	-- Find non-blank lines and trim whitespace
 	for line in raw:gmatch("%s*([^\n]*%S)") do
@@ -317,11 +532,14 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		end
 	end
 	if self.rawLines[l] then
+		if self.rawLines[l] == "--------" then
+			l = l + 1
+		end
 		-- Determine if "Unidentified" item
 		local unidentified = false
 		if self.rarity == "UNIQUE" then
-			local unidentifiedBase = data.itemBases[self.rawLines[l]]
-			local identifiedBase = data.itemBases[self.rawLines[l+1]]
+			local unidentifiedBase = data.getItemBase(self.rawLines[l])
+			local identifiedBase = data.getItemBase(self.rawLines[l + 1])
 			if unidentifiedBase and not identifiedBase then
 				unidentified = true
 				self.name = "Unidentified item"
@@ -349,14 +567,112 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	self.sockets = { }
 	self.runes = { }
 	self.itemSocketCount = 0
+	self.jewelSocketCount = 0
 	self.classRequirementModLines = { }
 	self.buffModLines = { }
+	---@type ModLine[]
 	self.enchantModLines = { }
+	---@type ModLine[]
 	self.runeModLines = { }
+	self.socketedAugmentTypeOverride = nil
+	self.socketedSoulCoreTypes = { }
+	---@type ModLine[]
 	self.implicitModLines = { }
+	---@type ModLine[]
 	self.explicitModLines = { }
+	-- old items or trade-sourced items have increases to modifiers baked in to the item text, which
+	-- means that we can't add e.g. quality or mod magnitude effect to them during parsing. we will
+	-- assume an item to be an advanced copy format if either has mod roll information, a modifier
+	-- line with a range, or advanced copy lines
+	self.advancedCopy = false
+	self.modMagnitudeMods = {}
 	local implicitLines = 0
+	local skippedRuneLines = 0
 	self.variantList = nil
+	self.baseList = nil
+	self.baseTypeIds = nil
+	self.versionList = nil
+	-- group ID -> variant ID -> eligible version IDs; version 0 means every version.
+	---@type table<number, table<number, table<number, boolean>>>
+	self.variantGroups = { }
+	self.variantGroupSelections = self.variantGroupSelections or { }
+	-- Resolve selection metadata first because tagged base lines can precede it.
+	-- The main parser reuses these parsed tag tables when it builds each ModLine.
+	local selectionTagsByLine = { }
+	for lineIndex, rawLine in ipairs(self.rawLines) do
+		local specName, specVal = parseItemSpec(rawLine)
+		if variantSelectionSpecNames[specName] then
+			if specName == "Version" then
+				self.versionList = self.versionList or { }
+				t_insert(self.versionList, specVal)
+			elseif specName == "Base Variant" then
+				self.baseList = self.baseList or {}
+				self.selectedBase = self.selectedBase or 1
+				t_insert(self.baseList, specVal)
+			elseif specName == "Variant" then
+				self.variantList = self.variantList or { }
+				-- This has to be kept for backwards compatibility
+				local _, name = specVal:match("{([%w_]+)}(.+)")
+				t_insert(self.variantList, name or specVal)
+			elseif specName == "Selected Version" then
+				self.selectedVersion = specToNumber(specVal)
+			elseif specName == "Selected Variant Group" then
+				local groupId, variantId = specVal:match("^(%d+)%s*=%s*(%d+)$")
+				if groupId and variantId then
+					self.variantGroupSelections[tonumber(groupId)] = tonumber(variantId)
+				end
+			elseif specName == "Selected Variant" then
+				self.variant = specToNumber(specVal)
+			elseif specName == "Selected Base Variant" then
+				self.selectedBase = specToNumber(specVal)
+			end
+		end
+
+		local variantSpec = rawLine:match("{variant:([^}]*)}")
+		local versionSpec = rawLine:match("{version:([^}]*)}")
+		local groupSpec = rawLine:match("{group:([^}]*)}")
+		local baseSpec = rawLine:match("{base:([^}]*)}")
+		if variantSpec or versionSpec or groupSpec or baseSpec then
+			local selectionTags = {
+				line = rawLine,
+				variantList = variantSpec and parseIdSpec(variantSpec) or nil,
+				versionList = versionSpec and parseIdSpec(versionSpec) or nil,
+				variantGroupList = groupSpec and parseIdSpec(groupSpec, true) or nil,
+				baseList = baseSpec and parseIdSpec(baseSpec) or nil,
+			}
+			selectionTagsByLine[lineIndex] = selectionTags
+		end
+	end
+	for _, selectionTags in pairsSortByKey(selectionTagsByLine) do
+		if selectionTags.variantGroupList and (not selectionTags.variantList or not next(selectionTags.variantList)) then
+			ConPrintf("Grouped item line has no variant: %s", selectionTags.line)
+		elseif selectionTags.variantGroupList then
+			for groupId in pairs(selectionTags.variantGroupList) do
+				local group = self.variantGroups[groupId] or { }
+				self.variantGroups[groupId] = group
+				for variantId in pairs(selectionTags.variantList) do
+					if self.variantList and self.variantList[variantId] then
+						local versions = group[variantId] or { }
+						group[variantId] = versions
+						if selectionTags.versionList then
+							for versionId in pairs(selectionTags.versionList) do
+								if self.versionList and self.versionList[versionId] then
+									versions[versionId] = true
+								end
+							end
+						else
+							versions[0] = true
+						end
+					else
+						ConPrintf("Grouped item line references unknown variant %d: %s", variantId, selectionTags.line)
+					end
+				end
+			end
+		end
+	end
+	if self:UsesVersionedOrGroupedVariants() then
+		self:NormaliseVariantSelections()
+	end
 	self.prefixes = { }
 	self.suffixes = { }
 	self.requirements = { }
@@ -365,34 +681,122 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	self.requirements.dex = 0
 	self.requirements.int = 0
 	self.baseLines = { }
+	self.baseCandidates = nil
 	local importedLevelReq
+	local savedBaseId = forcedBaseId
+	local reportedAttributeReq = {}
+	local reportedWeaponStats = {}
 	local flaskBuffLines
 	local charmBuffLines
 	local deferJewelRadiusIndexAssignment
+	local hasSerializedCraftedAffixes
 	local gameModeStage = "FINDIMPLICIT"
 	local foundExplicit, foundImplicit
-
-	while self.rawLines[l] do	
+	local linePrefix = ""
+	local linePostfix = ""
+	while self.rawLines[l] do
 		local line = self.rawLines[l]
 		if flaskBuffLines and flaskBuffLines[line] then
 			flaskBuffLines[line] = nil
 		elseif charmBuffLines and charmBuffLines[line] then
 			charmBuffLines[line] = nil
 		elseif line == "--------" then
+			linePrefix = ""
+			linePostfix = ""
 			self.checkSection = true
+		elseif line == "Sanctified" then
+			self.sanctified = true
+			self.corruptible = false
 		elseif line == "Mirrored" then
 			self.mirrored = true
 		elseif line == "Corrupted" then
 			self.corrupted = true
+		elseif line == "Twice Corrupted" then
+			self.corrupted = true
+			self.doubleCorrupted = true
 		elseif line == "Desecrated Prefix" or line == "Desecrated Suffix" then
 			self.desecrated = true
 		elseif line == "Requirements:" then
 			-- nothing to do
+		elseif line:match("^%(%a+") then
+			-- Reminder text, nothing to parse
+			while self.rawLines[l] and not self.rawLines[l]:match("%)$") do
+				l = l + 1
+			end
+		elseif self.base and self.base.flask and (
+			line:match("^Recovers .+ over .+ Seconds?$")
+			or line:match("^Consumes %d+.- of %d+.- Charges on use$")
+			or line:match("^Currently has %d+ Charges$")
+		) then
+			-- In-game flask state and base properties aren't modifier lines.
+		elseif line:match("^{ ") then
+			-- We're parsing advanced copy/paste format
+			self.advancedCopy = true
+			linePrefix = ""
+			linePostfix = ""
+			self.crafted = true
+			local fullModName, modTags, increasedAmt = line:match("^{ (.-) %- (.-)  %- (%d*).*}$")
+			if not fullModName then
+				fullModName, modTags = line:match("^{ (.-) %- (.-) }$")
+			end
+			if not fullModName then
+				fullModName = line:match("^{ (.-) }$")
+			end
+			local modName = fullModName:match("^.*Modifier \"(.*)\"")
+			if modName and modName ~= "" and self.affixes then
+				self.pendingAffixList = { }
+				local backupAffixList = { }
+				for modId, modData in pairs(self.affixes) do
+					-- these can produce false positives, and only ever exist on the monk glove base
+					if modId:match("^HandWraps") and not self.name:match("Fists of Stone") then
+						continue
+					end
+					if modData.affix == modName then
+						if self:GetModSpawnWeight(modData) > 0 then
+							if modData.type == "Prefix" then
+								t_insert(self.pendingAffixList, { modId = modId, table = self.prefixes })
+							elseif modData.type == "Suffix" then
+								t_insert(self.pendingAffixList, { modId = modId, table = self.suffixes })
+							end
+						else
+							-- Conqueror mods can't natively spawn on items, so we'll use those if we don't find a match otherwise
+							if modData.type == "Prefix" then
+								t_insert(backupAffixList, { modId = modId, table = self.prefixes })
+							elseif modData.type == "Suffix" then
+								t_insert(backupAffixList, { modId = modId, table = self.suffixes })
+							end
+						end
+					end
+				end
+				if #self.pendingAffixList == 0 and #backupAffixList > 0 then
+					self.pendingAffixList = backupAffixList
+				end
+				if #self.pendingAffixList == 0 then
+					-- Could be a veiled, temple, or other custom mod, so just keep it around
+					linePrefix = "{custom}"
+				end
+			elseif fullModName:match("(.*)Enhancement.*") then
+				linePostfix = " (enchant)"
+			end
+			local possibleLineFlags = fullModName:gsub("Vaal Unique", "Mutated"):match("(.*)Modifier.*")
+			if possibleLineFlags then
+				for flag in possibleLineFlags:gmatch("%a+") do
+					local flagLower = flag:lower()
+					if lineFlags[flagLower] then
+						linePrefix = linePrefix .. "{" .. flagLower .. "}"
+					end
+				end
+			end
+			if modTags and modTags ~= "" then
+				linePrefix = linePrefix .. "{tags:" .. modTags:lower():gsub("%s+", "") .. "}"
+			end
 		else
+			line = linePrefix .. line .. linePostfix
+			local lineIsBaseImplicit = mode == "GAME" and not self.crafted and baseHasImplicitLine(self, line)
 			if self.checkSection then
 				if gameModeStage == "IMPLICIT" then
-					if foundImplicit then
-						-- There were definitely implicits, so any following modifiers must be explicits
+					if foundImplicit and not lineIsBaseImplicit then
+						-- There were definitely implicits, so any following non-base-implicit modifiers must be explicits
 						gameModeStage = "EXPLICIT"
 						foundExplicit = true
 					else
@@ -407,17 +811,30 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 				end
 				self.checkSection = false
 			end
-			local specName, specVal = line:match("^([%a ]+:?): (.+)$")
-			if specName then
-				if specName == "Class:" then
-					specName = "Requires Class"
+			local levelReq = line:match("^Requires:? Level (%d+)")
+			if levelReq then
+				self.requirements.level = tonumber(levelReq)
+				-- e.g. 115 (unmet) Dex
+				for value, attribute in line:gmatch("(%d+) ?%(?%a*%)? (%a%a%a)") do
+					reportedAttributeReq[attribute:lower()] = tonumber(value)
 				end
-			else
-				specName, specVal = line:match("^(Requires %a+) (.+)$")
+				goto continue
 			end
+			local specName, specVal = parseItemSpec(line)
 			if specName then
 				if specName == "Unique ID" then
 					self.uniqueID = specVal
+					goto continue
+				elseif specName == "Base Type Id" then
+					-- Base variants save one Id per option as "<option>=<id>"
+					local index, id = specVal:match("^(%d+)=(.+)$")
+					if index and tonumber(index) then
+						self.baseTypeIds = self.baseTypeIds or { }
+						self.baseTypeIds[tonumber(index)] = id
+					else
+						savedBaseId = savedBaseId or specVal
+					end
+					goto continue
 				elseif specName == "Item Level" then
 					self.itemLevel = specToNumber(specVal)
 				elseif specName == "Requires Class" then
@@ -426,6 +843,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					self.charmLimit = specToNumber(specVal)
 				elseif specName == "Spirit" then
 					self.spiritValue = specToNumber(specVal)
+				elseif specName:match("Quality %(%a+ Modifiers%)") then
+					self.catalystQuality = specToNumber(specVal:match("(%d+)%%"))
+					for i=1, #catalystDescriptorList do
+						if specName:match("Quality %(([%a%s]+) Modifiers%)") == catalystDescriptorList[i] then
+							self.catalyst = i
+						end
+					end
 				elseif specName == "Quality" then
 					self.quality = specToNumber(specVal)
 				elseif specName == "Sockets" then
@@ -434,21 +858,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 						if c:match("[S]") then
 							t_insert(self.sockets, { group = group })
 							group = group + 1
+						elseif c:match("[J]") then -- e.g. specVal = "Sockets: J J J J J J"
+							self.jewelSocketCount = self.jewelSocketCount + 1
 						end
 					end
 					self.itemSocketCount = #self.sockets
 				elseif specName == "Rune" then
 					t_insert(self.runes, specVal)
-					local runeLevel = 0
-					local runeData = data.itemMods.Runes[specVal]
-					if runeData then
-						for _, slotData in pairs(runeData) do
-							runeLevel = math.max(runeLevel, slotData.rank[1])
-						end
-					end
-					if runeLevel > 0 and (not self.requirements.runeLevel or runeLevel > self.requirements.runeLevel) then
-						self.requirements.runeLevel = runeLevel
-					end
 				elseif specName == "Radius" and self.type == "Jewel" then
 					self.jewelRadiusLabel = specVal:match("^[%a ]+")
 					if specVal:match("^%a+") == "Variable" then
@@ -464,44 +880,25 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					end
 				elseif specName == "Limited to" and self.type == "Jewel" then
 					self.limit = specToNumber(specVal)
-				elseif specName == "Variant" then
-					if not self.variantList then
-						self.variantList = { }
-					end
-					-- This has to be kept for backwards compatibility
-					local ver, name = specVal:match("{([%w_]+)}(.+)")
-					if ver then
-						t_insert(self.variantList, name)
-					else
-						t_insert(self.variantList, specVal)
-					end
+				elseif variantSelectionSpecNames[specName] then
+					-- Parsed before item lines so tagged bases and modifiers see the final selection.
 				elseif specName == "Talisman Tier" then
 					self.talismanTier = specToNumber(specVal)
-				elseif specName == "Armour" or specName == "Evasion Rating" or specName == "Evasion" or specName == "Energy Shield" or specName == "Ward" then
+				elseif specName == "Armour" or specName == "Evasion Rating" or specName == "Evasion" or specName == "Energy Shield" or specName == "Ward" or specName == "Runic Ward" then
 					if specName == "Evasion Rating" then
 						specName = "Evasion"
-						if self.baseName == "Two-Toned Boots (Armour/Energy Shield)" then
-							-- Another hack for Two-Toned Boots
-							self.baseName = "Two-Toned Boots (Armour/Evasion)"
-							self.base = data.itemBases[self.baseName]
-						end
 					elseif specName == "Energy Shield" then
 						specName = "EnergyShield"
-						if self.baseName == "Two-Toned Boots (Armour/Evasion)" then
-							-- Yet another hack for Two-Toned Boots
-							self.baseName = "Two-Toned Boots (Evasion/Energy Shield)"
-							self.base = data.itemBases[self.baseName]
-						end
+					elseif specName == "Runic Ward" then
+						specName = "Ward"
 					end
 					self.armourData = self.armourData or { }
 					self.armourData[specName] = specToNumber(specVal)
-				elseif specName == "Requires Level" then
-					self.requirements.level = specToNumber(specVal)
-					minimumReqLevel = minimumReqLevel or {}
-					table.insert(minimumReqLevel, { name = self.name, level = specVal })
 				elseif specName == "Level" then
 					-- Requirements from imported items can't always be trusted
 					importedLevelReq = specToNumber(specVal)
+				elseif specName == "Requires Level" then
+					self.requirements.level = specToNumber(specVal)
 				elseif specName == "LevelReq" then
 					self.requirements.level = specToNumber(specVal)
 				elseif specName == "Has Alt Variant" then
@@ -514,8 +911,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					self.hasAltVariant4 = true
 				elseif specName == "Has Alt Variant Five" then
 					self.hasAltVariant5 = true
-				elseif specName == "Selected Variant" then
-					self.variant = specToNumber(specVal)
 				elseif specName == "Selected Alt Variant" then
 					self.variantAlt = specToNumber(specVal)
 				elseif specName == "Selected Alt Variant Two" then
@@ -526,6 +921,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					self.variantAlt4 = specToNumber(specVal)
 				elseif specName == "Selected Alt Variant Five" then
 					self.variantAlt5 = specToNumber(specVal)
+				elseif specName == "Selected Base Variant" then
+					self.selectedBase = specToNumber(specVal)
+				elseif specName == "Allow Duplicate Variants" then
+					self.allowDuplicateVariants = specVal == "true"
 				elseif specName == "Has Variants" or specName == "Selected Variants" then
 					-- Need to skip this line for backwards compatibility
 					-- with builds that used an old Watcher's Eye implementation
@@ -536,19 +935,28 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					self.crafted = true
 				elseif specName == "Implicit" then
 					self.implicit = true
-				elseif specName == "Prefix" then
-					local range, affix = specVal:match("{range:([%d.]+)}(.+)")
-					range = range or ((affix or specVal) ~= "None" and main.defaultItemAffixQuality)
-					t_insert(self.prefixes, {
+				elseif specName == "Prefix" or specName == "Suffix" then
+					hasSerializedCraftedAffixes = true
+					local affixes = specName == "Prefix" and self.prefixes or self.suffixes
+					local fractured = specVal:match("^{fractured}") and true
+					specVal = specVal:gsub("^{fractured}", "")
+					local range, affix = specVal:match("{range:([^}]+)}(.+)")
+					if range and range:find(",", 1, true) then
+						local ranges = { }
+						for value in range:gmatch("[^,]+") do
+							t_insert(ranges, tonumber(value))
+						end
+						range = ranges
+					else
+						range = tonumber(range)
+					end
+					if not range and (affix or specVal) ~= "None" then
+						range = main.defaultItemAffixQuality
+					end
+					t_insert(affixes, {
 						modId = affix or specVal,
-						range = tonumber(range),
-					})
-				elseif specName == "Suffix" then
-					local range, affix = specVal:match("{range:([%d.]+)}(.+)")
-					range = range or ((affix or specVal) ~= "None" and main.defaultItemAffixQuality)
-					t_insert(self.suffixes, {
-						modId = affix or specVal,
-						range = tonumber(range),
+						range = range,
+						fractured = fractured,
 					})
 				elseif specName == "Implicits" then
 					implicitLines = specToNumber(specVal) or 0
@@ -579,17 +987,22 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					self.catalystQuality = specToNumber(specVal)
 				elseif specName == "Note" then
 					self.note = specVal
-				elseif specName == "Str" or specName == "Strength" or specName == "Dex" or specName == "Dexterity" or
-				       specName == "Int" or specName == "Intelligence" then
-					self.requirements[specName:sub(1,3):lower()] = specToNumber(specVal)
 				elseif specName == "Critical Hit Range" or specName == "Attacks per Second" or specName == "Weapon Range" or
 				       specName == "Critical Hit Chance" or specName == "Physical Damage" or specName == "Elemental Damage" or
-				       specName == "Chaos Damage" or specName == "Fire Damage" or specName == "Cold Damage" or specName == "Lightning Damage" or 
-					   specName == "Reload Time" or specName == "Chance to Block" or specName == "Block chance" or 
+				       specName == "Chaos Damage" or specName == "Fire Damage" or specName == "Cold Damage" or specName == "Lightning Damage" or
+					   specName == "Reload Time" or specName == "Chance to Block" or specName == "Block chance" or
 					   specName == "Armour" or specName == "Energy Shield" or specName == "Evasion" or specName == "Requires" then
 					self.hidden_specs = true
+					if specName == "Attacks per Second" then
+						reportedWeaponStats.AttackRate = specToNumber(specVal)
+					elseif specName == "Critical Hit Chance" then
+						reportedWeaponStats.CritChance = specToNumber(specVal)
+					elseif specName == "Physical Damage" then
+						local min, max = specVal:match("^(%d+)%-(%d+)")
+						reportedWeaponStats.PhysicalMin, reportedWeaponStats.PhysicalMax = tonumber(min), tonumber(max)
+					end
 				-- Anything else is an explicit with a colon in it (Fortress Covenant, Pure Talent, etc) unless it's part of the custom name
-				elseif not (self.name:match(specName) and self.name:match(specVal)) then
+				elseif not lineIsBaseImplicit and not (self.name:match(specName) and self.name:match(specVal)) then
 					foundExplicit = true
 					gameModeStage = "EXPLICIT"
 				end
@@ -598,20 +1011,26 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 				foundExplicit = true
 				gameModeStage = "EXPLICIT"
 			end
-			if not specName or foundExplicit or foundImplicit then
+			if not specName or foundExplicit or foundImplicit or lineIsBaseImplicit then
+				---@type ModLine
 				local modLine = { modTags = {} }
+				local selectionTags = selectionTagsByLine[l]
 
 				line = line:gsub("{(%a*):?([^}]*)}", function(k,val)
 					if k == "variant" then
-						modLine.variantList = { }
-						for varId in val:gmatch("%d+") do
-							modLine.variantList[tonumber(varId)] = true
-						end
+						modLine.variantList = selectionTags and selectionTags.variantList or parseIdSpec(val)
+					elseif k == "version" then
+						modLine.versionList = selectionTags and selectionTags.versionList or parseIdSpec(val)
+					elseif k == "base" then
+						modLine.baseVariantList = selectionTags and selectionTags.baseList or parseIdSpec(val)
+					elseif k == "group" then
+						modLine.variantGroupList = selectionTags and selectionTags.variantGroupList or parseIdSpec(val, true)
 					elseif k == "tags" then
 						for tag in val:gmatch("[%a_]+") do
 							t_insert(modLine.modTags, tag)
 						end
 					elseif k == "range" then
+						self.advancedCopy = true
 						modLine.range = tonumber(val)
 					elseif k == "corruptedRange" then
 						modLine.corruptedRange = tonumber(val)
@@ -621,7 +1040,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 
 					return ""
 				end)
-
 				line = line:gsub(" %((%l+)%)", function(k)
 					if lineFlags[k] then
 						modLine[k] = true
@@ -629,15 +1047,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					return ""
 				end)
 
-				-- Used to flag Bonded soul core mods
-				if line:find("Bonded:") then
-					modLine.bonded = true
-				end
-
 				if modLine.rune then
 					modLine.enchant = true
 				end
 				if modLine.enchant then
+					modLine.implicit = true
+				end
+				if lineIsBaseImplicit then
 					modLine.implicit = true
 				end
 				if modLine.desecrated then
@@ -655,12 +1071,12 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					if self.name:match("Energy Blade") and itemClass then -- Special handling for energy blade base.
 						self.name = itemClass:match("One Hand") and "Energy Blade One Handed" or "Energy Blade Two Handed"
 					end
-					if data.itemBases[self.name] then
+					if data.itemBasesByName[self.name] then
 						baseName = self.name
 					else
 						local bestMatch = {length = -1}
 						-- Partial match (magic items with affixes)
-						for itemBaseName, baseData in pairs(data.itemBases) do
+						for itemBaseName in pairs(data.itemBasesByName) do
 							local s, e = self.name:find(itemBaseName, 1, true)
 							if s and e and (e-s > bestMatch.length) then
 								bestMatch.match = itemBaseName
@@ -675,47 +1091,41 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 							baseName = bestMatch.match
 						end
 					end
-					if not baseName then
-						local s, e = self.name:find("Two-Toned Boots", 1, true)
-						if s then
-							-- Hack for Two-Toned Boots
-							baseName = "Two-Toned Boots"
-							self.namePrefix = self.name:sub(1, s - 1)
-							self.nameSuffix = self.name:sub(e + 1)
-						end
-					end
 					self.name = self.name:gsub(" %(.+%)","")
 				end
 				if not baseName then
 					baseName = line:gsub("^Superior ", "")
 				end
-				if baseName == "Two-Toned Boots" then
-					baseName = "Two-Toned Boots (Armour/Energy Shield)"
+				if not data.itemBasesByName[baseName] then
+					-- Older builds saved some same-named bases with a suffix, e.g. "Shrine Sceptre (Purity of Fire)"
+					baseName = baseName:gsub(" %(.+%)$", "")
 				end
-				local base = data.itemBases[baseName]
-				if base then
+				local baseCandidates = data.itemBasesByName[baseName]
+				if baseCandidates then
 					-- Items with variants can have multiple bases
-					self.baseLines[baseName] = { line = baseName, variantList = modLine.variantList }
+					self.baseLines[baseName] = {
+						line = baseName,
+						variantList = modLine.variantList,
+						baseVariantList = modLine.baseVariantList,
+						versionList = modLine.versionList,
+						variantGroupList = modLine.variantGroupList,
+					}
 					-- Set the actual base if variant matches or doesn't have variants
-					if not self.variant or not modLine.variantList or modLine.variantList[self.variant] then
+					local usesVersionedOrGroupedVariants = self:UsesVersionedOrGroupedVariants()
+					local baseMatches = usesVersionedOrGroupedVariants and self:CheckModLineVariant(modLine)
+						or (not usesVersionedOrGroupedVariants and
+							((not self.variant or not modLine.variantList or modLine.variantList[self.variant])
+								and (not self.selectedBase or not modLine.baseVariantList or modLine.baseVariantList[self.selectedBase])
+							)
+						)
+					if baseMatches then
 						self.baseName = baseName
 						if not (self.rarity == "NORMAL" or self.rarity == "MAGIC") then
 							self.title = self.name
 						end
-						self.type = base.type
-						self.base = base
-						self.charmLimit = base.charmLimit
-						self.spiritValue = base.spirit
-						self.affixes = (self.base.subType and data.itemMods[self.base.type..self.base.subType])
-								or data.itemMods[self.base.type]
-								or data.itemMods.Item
-						self.corruptible = self.base.type ~= "Flask" and self.base.type ~= "Charm" and self.base.type ~= "Rune" and self.base.type ~= "SoulCore"
-						self.clusterJewel = data.clusterJewels and data.clusterJewels.jewels[self.baseName]
-						self.requirements.str = self.base.req.str or 0
-						self.requirements.dex = self.base.req.dex or 0
-						self.requirements.int = self.base.req.int or 0
-						local maxReq = m_max(self.requirements.str, self.requirements.dex, self.requirements.int)
-						self.defaultSocketColor = "S"
+						-- Same-named bases are resolved after all lines are parsed
+						self.baseCandidates = #baseCandidates > 1 and baseCandidates or nil
+						self:SetBase(baseCandidates[1])
 						if self.base.flask and self.base.flask.buff and not flaskBuffLines then
 							flaskBuffLines = { }
 							for _, line in ipairs(self.base.flask.buff) do
@@ -740,7 +1150,110 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					foundImplicit = true
 					gameModeStage = "IMPLICIT"
 				end
-				local catalystScalar = getCatalystScalar(self.catalyst, modLine.modTags, self.catalystQuality)
+				-- Bonded is display text, not modifier syntax; known rune lines are rebuilt below.
+				if modLine.rune and not modLine.disabled and line:match("^Bonded:%s+") then
+					skippedRuneLines = skippedRuneLines + 1
+					goto continue
+				end
+				local catalystScalar = 1
+				if line:match(" %- Unscalable Value$") or line:match(" — Unscalable Value$") then
+					line = line:gsub(" %- Unscalable Value$", ""):gsub(" — Unscalable Value$", "")
+					modLine.unscalable = true
+				else
+					catalystScalar = getCatalystScalar(self.catalyst, modLine, self.catalystQuality)
+				end
+				-- Advanced copy uses current(base) for fixed-value modifiers,
+				-- in addition to the current(min-max) form handled below.
+				line = line:gsub("(%-?%d+%.?%d*)%((%-?%d+%.?%d*)%)", "%1")
+				if self.pendingAffixList and #self.pendingAffixList > 0 then
+					if #self.pendingAffixList > 1 then
+						-- Probably a conqueror or Essence mod since the mod name is the same for all of them
+						-- Try to match the line against one of the mods there
+						local rangeLine = line:gsub("%-?%d+%.?%d*%(", "(")
+						local valueStrippedLine = rangeLine:gsub("%-?%d+%.?%d*", "#")
+						local exactAffix
+						local fallbackAffix
+						for _, pendingAffix in ipairs(self.pendingAffixList) do
+							local modData = self.affixes[pendingAffix.modId]
+							for _, modDataLine in ipairs(modData) do
+								if line == modDataLine or rangeLine == modDataLine then
+									exactAffix = pendingAffix
+									break
+								end
+								if not fallbackAffix and valueStrippedLine == modDataLine:gsub("%-?%d+%.?%d*", "#") then
+									fallbackAffix = pendingAffix
+								end
+							end
+							if exactAffix then
+								break
+							end
+						end
+						self.pendingAffixList = { exactAffix or fallbackAffix or self.pendingAffixList[1] }
+					end
+					-- Use rolling Delta/Range in case one range is 1-3 and another is 1-100 so we get the finest precision possible
+					local bestPrecisionDelta = -1
+					local bestPrecisionRange = -1
+					local rollRanges = { }
+					local affixMod = self.affixes[self.pendingAffixList[1].modId]
+					modLine.order = affixMod and affixMod.statOrder[1]
+					for value, range in line:gmatch("(%-?%d+%.?%d*)%((%-?%d+%.?%d*%-%-?%d+%.?%d*)%)") do
+						local min, max = range:match("(%-?%d+%.?%d*)%-(%-?%d+%.?%d*)")
+						local delta = tonumber(max) - min
+						t_insert(rollRanges, delta > 0 and round((value - min) / delta, 6) or 0.5)
+						line = line:gsub(value .. "%(" .. range:gsub("%-", "%%-") .. "%)", value)
+						if delta > bestPrecisionDelta then
+							bestPrecisionRange = round((value - min) / delta, 3)
+							bestPrecisionDelta = delta
+						end
+					end
+					t_insert(self.pendingAffixList[1].table, {
+						modId = self.pendingAffixList[1].modId,
+						-- Legacy modifiers can roll outside the current data range. Keep the
+						-- extrapolated range so crafting a different affix doesn't normalise it.
+						range = #rollRanges > 1 and rollRanges or bestPrecisionDelta > 0 and bestPrecisionRange or 0.5,
+						fractured = modLine.fractured,
+					})
+					self.pendingAffixList = {}
+				else
+					-- Use rolling Delta/Range in case one range is 1-3 and another is 1-100 so we get the finest precision possible
+					local bestPrecisionDelta = -1
+					local bestPrecisionRange = -1
+					local firstRollRange
+					local hasIndependentRolls
+
+					-- Advanced copy only provides the endpoints for enum ranges; keep the selected value.
+					line = line:gsub("(%s*)(%b())", function(space, range)
+						if range:find("-", 1, true) and not range:find("%d") then
+							return ""
+						end
+						return space .. range
+					end)
+					local advancedCopyLine = line
+
+					for value, range in line:gmatch("(%-?%d+%.?%d*)%((%-?%d+%.?%d*%-%-?%d+%.?%d*)%)") do
+						local min, max = range:match("(%-?%d+%.?%d*)%-(%-?%d+%.?%d*)")
+						local delta = tonumber(max) - min
+						local rollRange = delta > 0 and round((value - min) / delta, 6) or 0.5
+						if firstRollRange and firstRollRange ~= rollRange then
+							hasIndependentRolls = true
+						end
+						firstRollRange = firstRollRange or rollRange
+						if delta > bestPrecisionDelta then
+							bestPrecisionRange = rollRange
+							bestPrecisionDelta = delta
+						end
+						if bestPrecisionRange > 1 or bestPrecisionRange < 0 then
+							line = line:gsub(value .. "%(" .. range:gsub("%-", "%%-") .. "%)", value)
+						else
+							line = line:gsub(value .. "%(" .. range:gsub("%-", "%%-") .. "%)", (tonumber(value) < 0 and "+" or "") .. "(" .. min .. "-" .. max .. ")")
+						end
+					end
+					if hasIndependentRolls then
+						line = advancedCopyLine:gsub("(%-?%d+%.?%d*)%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)", "%1")
+					elseif bestPrecisionRange <= 1 and bestPrecisionRange >= 0 then
+						modLine.range = bestPrecisionRange
+					end
+				end
 				local rangedLine = itemLib.applyRange(line, 1, catalystScalar, modLine.corruptedRange)
 				local modList, extra = modLib.parseMod(rangedLine)
 				if (not modList or extra) and self.rawLines[l+1] then
@@ -757,17 +1270,76 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					end
 				end
 
-				local lineLower = line:lower()
+				local lineLower = modLine.disabled and "" or line:lower()
+				-- \d+% increased/reduced explicit/implicit/ *tags* modifier magnitudes
+				local modMagnitudePattern = { "(%d+)%% ([ir][ne][cd][ru][ec][ae][sd]e?d?) ?([%a%s]*) modifier magnitudes",
+					-- \d+% increased/reduced effect of suffixes/prefixes
+					"(%d+)%% ([ir][ne][cd][ru][ec][ae][sd]e?d?) effect of ([sp][ur][fe]fix)es",
+					-- eyes of the greatwolf
+					"([%a%s]*) modifier magnitudes are doubled" }
 				if lineLower == "implicit modifiers cannot be changed" then
 					self.implicitsCannotBeChanged = true
-				elseif lineLower:match(" prefix modifiers? allowed") then
-					self.prefixes.limit = (self.prefixes.limit or 0) + (tonumber(lineLower:match("%+(%d+) prefix modifiers? allowed")) or 0) - (tonumber(lineLower:match("%-(%d+) prefix modifiers? allowed")) or 0)
-				elseif lineLower:match(" suffix modifiers? allowed") then
-					self.suffixes.limit = (self.suffixes.limit or 0) + (tonumber(lineLower:match("%+(%d+) suffix modifiers? allowed")) or 0) - (tonumber(lineLower:match("%-(%d+) suffix modifiers? allowed")) or 0)
-				elseif lineLower == "this item can be anointed by cassia" then
+				elseif lineLower == "this item can be anointed by cassia" or lineLower == "raven-touched" then
 					self.canBeAnointed = true
+				elseif lineLower == "catalysts can be applied to this item" then
+					self.canHaveCatalyst = true
+				elseif (lineLower == "can have 1 additional instilled modifier" or lineLower == "can have an additional instilled modifier") then
+					self.canHaveTwoEnchants = true
+				elseif lineLower == "can have 2 additional instilled modifiers" then
+					self.canHaveTwoEnchants = true
+					self.canHaveThreeEnchants = true
+				elseif lineLower == "can have 3 additional instilled modifiers" then
+					self.canHaveTwoEnchants = true
+					self.canHaveThreeEnchants = true
+					self.canHaveFourEnchants = true
 				end
+				if not modLine.rune then
+					addAffixLimitChange(self, lineLower)
+				end
+				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
+				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
 
+				-- some tags might not match up exactly to tag strings. this has a list of exceptions
+				local modMagnitudeTagMap = {
+					defence = "defences",
+					-- 3.29 eyes of the greatwolf
+					enchantment = "enchant",
+				}
+				for _, pattern in ipairs(modMagnitudePattern) do
+					if not modLine.disabled and rangedLine:lower():find(pattern) then
+						local rangedLine = itemLib.applyRange(line, modLine.range or main.defaultItemAffixQuality or 1, catalystScalar, modLine.corruptedRange)
+						local amount, increaseOrDecrease, modTagsString = rangedLine:lower():match(pattern)
+						local multiplier
+						-- "are doubled" format -> swap variables
+						if amount and not (increaseOrDecrease or modTagsString) then
+							modTagsString = amount
+							amount = 100
+							increaseOrDecrease = "increased"
+							multiplier = 2
+						end
+						if amount and modTagsString and (increaseOrDecrease == "increased" or increaseOrDecrease == "reduced") then
+							local modTags = {}
+							local modType
+							local quality = increaseOrDecrease == "increased" and tonumber(amount) or -tonumber(amount)
+							if modTagsString == "explicit physical and chaos damage" then
+								table.insert(self.modMagnitudeMods, { tags = { "damage" }, anyTags = { "physical", "chaos" }, quality = quality, modType = "explicit", sourceLine = modLine })
+							else
+								-- explicit elemental damage -> tags = {elemental, damage}, modType = explicit
+								for word in (modTagsString .. " "):gmatch("%S+") do
+									word = word:lower()
+									word = modMagnitudeTagMap[word] or word
+									if word == "implicit" or word == "explicit" or word == "enchant" then
+										modType = word
+									else
+										table.insert(modTags, word)
+									end
+								end
+								table.insert(self.modMagnitudeMods, { tags = modTags, quality = quality, multiplier = multiplier, modType = modType, sourceLine = modLine })
+							end
+							break
+						end
+					end
+				end
 				local modLines
 				if modLine.rune then
 					modLines = self.runeModLines
@@ -775,12 +1347,19 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 					modLines = self.enchantModLines
 				elseif line:find("Requires Class") then
 					modLines = self.classRequirementModLines
-				elseif modLine.implicit or #self.runeModLines + #self.enchantModLines + #self.implicitModLines < implicitLines then
+				elseif modLine.implicit or #self.runeModLines + skippedRuneLines + #self.enchantModLines + #self.implicitModLines < implicitLines then
 					modLines = self.implicitModLines
 				else
 					modLines = self.explicitModLines
 				end
 				modLine.line = line
+				if self:CheckModLineVariant(modLine) then
+					if modLine.socketedAugmentTypeOverride then
+						self.socketedAugmentTypeOverride = modLine.socketedAugmentTypeOverride
+					elseif modLine.socketedSoulCoreType then
+						self.socketedSoulCoreTypes[modLine.socketedSoulCoreType] = true
+					end
+				end
 				if modList then
 					modLine.modList = modList
 					modLine.extra = extra
@@ -800,14 +1379,15 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 						foundExplicit = true
 					end
 				elseif mode == "GAME" then
-					if gameModeStage == "IMPLICIT" or gameModeStage == "EXPLICIT" or (gameModeStage == "FINDIMPLICIT" and (not data.itemBases[line]) and not (self.name == line) and not line:find("Two%-Toned") and not (self.base and (line == self.base.type or self.base.subType and line == self.base.subType .. " " .. self.base.type))) then
+					if gameModeStage == "IMPLICIT" or gameModeStage == "EXPLICIT" or (gameModeStage == "FINDIMPLICIT" and (not data.itemBasesByName[line]) and not (self.name == line) and not line:find("Two%-Toned") and not (self.base and (line == self.base.type or self.base.subType and line == self.base.subType .. " " .. self.base.type))) then
 						modLine.modList = { }
 						modLine.extra = line
 						t_insert(modLines, modLine)
 					elseif gameModeStage == "FINDEXPLICIT" then
 						gameModeStage = "DONE"
 					end
-				elseif foundExplicit or (not foundExplicit and gameModeStage == "EXPLICIT") then
+				elseif foundExplicit or gameModeStage == "EXPLICIT" or self.base then
+					-- Outside of game mode every line after the base line is a modifier, so keep unsupported ones
 					modLine.modList = { }
 					modLine.extra = line
 					t_insert(modLines, modLine)
@@ -817,172 +1397,272 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		::continue::
 		l = l + 1
 	end
+	if not self:UsesVersionedOrGroupedVariants() and self.variantList then
+		self.variant = m_min(#self.variantList, self.variant or #self.variantList)
+		if self.hasAltVariant then
+			self.variantAlt = m_min(#self.variantList, self.variantAlt or #self.variantList)
+		end
+		if self.hasAltVariant2 then
+			self.variantAlt2 = m_min(#self.variantList, self.variantAlt2 or #self.variantList)
+		end
+		if self.hasAltVariant3 then
+			self.variantAlt3 = m_min(#self.variantList, self.variantAlt3 or #self.variantList)
+		end
+		if self.hasAltVariant4 then
+			self.variantAlt4 = m_min(#self.variantList, self.variantAlt4 or #self.variantList)
+		end
+		if self.hasAltVariant5 then
+			self.variantAlt5 = m_min(#self.variantList, self.variantAlt5 or #self.variantList)
+		end
+	end
+	if self.baseCandidates then
+		local base = self:ResolveBaseCandidate(savedBaseId or self.baseTypeIds and self.baseTypeIds[self.selectedBase], self.requirements.level or importedLevelReq, reportedAttributeReq, reportedWeaponStats)
+		if base ~= self.base then
+			self:SetBase(base)
+		end
+	end
+	if self.baseName and itemLib.getRuneforgedPrefix(self.baseName) then
+		self.runicItem = true
+	end
 	if self.baseName and self.title then
 		self.name = self.title .. ", " .. self.baseName:gsub(" %(.+%)","")
 	end
 	-- this will need more advanced logic for jewel sockets in items to work properly but could just be removed as items like this was only introduced during development.
 	if self.base then
-		if self.base.weapon or self.base.armour or self.base.tags.wand or self.base.tags.staff or self.base.tags.sceptre then
+		if self.base.weapon or self.base.armour or self.base.tags.wand or self.base.tags.staff or self.base.tags.sceptre or self.itemSocketCount > 0 then
 			local shouldFixRunesOnItem = #self.runes == 0
-
-			-- Form a key value table with the following format
-			-- { [strippedModLine] = { { runeName1, runeValue1 }, etc, }, etc}
-			-- This will be used to more easily grab the relevant runes that combinations will need to be of.
-			-- This could be refactored to only needs to be called once.
-			local statGroupedRunes = { }
-			local broadItemType = self.base.weapon and "weapon" or (self.base.tags.wand or self.base.tags.staff) and "caster" or "armour" -- minor optimisation
-			local specificItemType = self.base.type:lower()
-			for runeName, runeMods in pairs(data.itemMods.Runes) do
-				local addModToGroupedRunes = function (modLine)
-					local runeValue = 1
-					local runeStrippedModLine = modLine:gsub("(%d%.?%d*)", function(val)
-						runeValue = val
-						return "#"
-					end)
-					if statGroupedRunes[runeStrippedModLine] == nil then
-						statGroupedRunes[runeStrippedModLine] = { }
-					end
-					t_insert(statGroupedRunes[runeStrippedModLine], { runeName, runeValue });
+			local canRebuildRunes = #self.runes > 0
+			for _, rune in ipairs(self.runes) do
+				if rune ~= "None" and not data.itemMods.Runes[rune] then
+					canRebuildRunes = false
+					break
 				end
-				for slotType, slotMod in pairs(runeMods) do
-					if slotType == broadItemType or slotType == specificItemType then
-						for _, mod in ipairs(slotMod) do
-							addModToGroupedRunes(mod)
+			end
+
+			local function getRuneLineParts(modLine)
+				local values = { }
+				local strippedModLine = modLine:gsub("(%d%.?%d*)", function(val)
+					t_insert(values, tonumber(val))
+					return "#"
+				end)
+				if #values == 0 then
+					t_insert(values, 1)
+				end
+				return strippedModLine, values
+			end
+
+			if canRebuildRunes then
+				local disabledRuneLines = { }
+				for _, modLine in ipairs(self.runeModLines) do
+					if modLine.disabled then
+						local strippedModLine = getRuneLineParts(modLine.line)
+						disabledRuneLines[strippedModLine] = (disabledRuneLines[strippedModLine] or 0) + 1
+					end
+				end
+				self:UpdateRunes()
+				for _, modLine in ipairs(self.runeModLines) do
+					local strippedModLine = getRuneLineParts(modLine.line)
+					if (disabledRuneLines[strippedModLine] or 0) > 0 then
+						modLine.disabled = true
+						disabledRuneLines[strippedModLine] -= 1
+					end
+				end
+			end
+
+			local function compareRuneValueSets(a, b)
+				for i = 1, math.max(#a, #b) do
+					local aVal = a[i] or 0
+					local bVal = b[i] or 0
+					if aVal ~= bVal then
+						return aVal > bVal
+					end
+				end
+				return false
+			end
+
+			local function runeValueSetsEqual(a, b)
+				for i = 1, math.max(#a, #b) do
+					if math.abs((a[i] or 0) - (b[i] or 0)) > 1e-9 then
+						return false
+					end
+				end
+				return true
+			end
+
+			local function addRuneValueSets(a, b)
+				local out = { }
+				for i = 1, math.max(#a, #b) do
+					out[i] = (a[i] or 0) + (b[i] or 0)
+				end
+				return out
+			end
+
+			local function runeValueSetExceeds(valueSet, target)
+				for i = 1, math.max(#valueSet, #target) do
+					if (valueSet[i] or 0) > (target[i] or 0) + 1e-9 then
+						return true
+					end
+				end
+				return false
+			end
+
+			local function findRuneCombination(groupedRunes, targetValues, maxRunes, maxRuneCounts)
+				local best = { }
+				local counts = { }
+
+				local function search(startIndex, count, sum)
+					if runeValueSetsEqual(sum, targetValues) then
+						if not best.count or count < best.count then
+							best.count = count
+							best.counts = { }
+							for index, value in pairs(counts) do
+								best.counts[index] = value
+							end
+						end
+						return
+					end
+					if count >= maxRunes or (best.count and count >= best.count) then
+						return
+					end
+
+					for index = startIndex, #groupedRunes do
+						if not maxRuneCounts or (counts[index] or 0) < (maxRuneCounts[groupedRunes[index].name] or 0) then
+							local nextSum = addRuneValueSets(sum, groupedRunes[index].values)
+							if not runeValueSetExceeds(nextSum, targetValues) then
+								counts[index] = (counts[index] or 0) + 1
+								search(index, count + 1, nextSum)
+								counts[index] = counts[index] - 1
+							end
+						end
+					end
+				end
+
+				search(1, 0, { })
+				return best.counts, best.count
+			end
+
+			local gameSocketedAugmentEffectModifiers = {
+				SocketedAugmentItemEffect = 0,
+				SocketedRuneEffect = 0,
+				SocketedSoulCoreEffect = 0,
+			}
+			if mode == "GAME" and shouldFixRunesOnItem then
+				for _, modLines in ipairs({ self.enchantModLines, self.implicitModLines, self.explicitModLines }) do
+					for _, effectModLine in ipairs(modLines) do
+						local effectModList = effectModLine.modList or { }
+						for _, mod in ipairs(effectModList) do
+							if mod.type == "INC" and gameSocketedAugmentEffectModifiers[mod.name] then
+								effectModList = getRangedModList(self, effectModLine) or effectModList
+								break
+							end
+						end
+						for _, mod in ipairs(effectModList) do
+							if mod.type == "INC" and gameSocketedAugmentEffectModifiers[mod.name] then
+								gameSocketedAugmentEffectModifiers[mod.name] = gameSocketedAugmentEffectModifiers[mod.name] + mod.value / 100
+							end
 						end
 					end
 				end
 			end
 
-			-- Sort table to ensure first entries are always largest.
+			local statGroupedRunes = { }
+			local broadItemType, specificItemType = self:GetSocketedAugmentTypes()
+			for runeName, runeMods in pairs(data.itemMods.Runes) do
+				for slotType, slotMod in pairs(runeMods) do
+					if slotType == broadItemType or slotType == specificItemType or (slotMod.type == "SoulCore" and self.socketedSoulCoreTypes[slotType]) then
+						local effectModifier = gameSocketedAugmentEffectModifiers.SocketedAugmentItemEffect + (gameSocketedAugmentEffectModifiers["Socketed" .. slotMod.type .. "Effect"] or 0)
+						local valueScalar = effectModifier ~= 0 and 1 + effectModifier
+						local addModToGroupedRunes = function(modLine)
+							local line = modLine
+							if valueScalar then
+								local bondedPrefix = line:match("^(Bonded: )") or ""
+								line = bondedPrefix .. itemLib.applyRange(line:gsub("^Bonded: ", ""), 1, valueScalar)
+							end
+							local strippedModLine, values = getRuneLineParts(line)
+							local groupedRunes = statGroupedRunes[strippedModLine]
+							if not groupedRunes then
+								groupedRunes = { }
+								statGroupedRunes[strippedModLine] = groupedRunes
+							end
+							local existingRune = groupedRunes[runeName]
+							if existingRune then
+								existingRune.values = addRuneValueSets(existingRune.values, values)
+							else
+								local rune = { name = runeName, type = slotMod.type, values = values, effectApplied = effectModifier ~= 0 }
+								groupedRunes[runeName] = rune
+								t_insert(groupedRunes, rune)
+							end
+						end
+						for _, modLine in ipairs(slotMod) do
+							addModToGroupedRunes(modLine)
+						end
+						if slotMod.bonded then
+							for _, modLine in ipairs(slotMod.bonded) do
+								addModToGroupedRunes("Bonded: " .. modLine)
+							end
+						end
+					end
+				end
+			end
 			for _, runes in pairs(statGroupedRunes) do
-				table.sort(runes,  function(a, b) return a[2] > b[2] end)
+				table.sort(runes, function(a, b) return compareRuneValueSets(a.values, b.values) end)
 			end
 
 			local remainingRunes = self.itemSocketCount
-			for i, modLine in ipairs(self.runeModLines) do
-				local value = 1
-				local strippedModLine = modLine.line:gsub("(%d%.?%d*)", function(val)
-					value = val
-					return "#"
-				end)
+			local inferredRuneCounts = { }
+			for _, modLine in ipairs(self.runeModLines) do
+				local strippedModLine, targetValues = getRuneLineParts(modLine.line)
 				local groupedRunes = statGroupedRunes[strippedModLine]
-				if groupedRunes then -- found the rune category with the relevant stat.
-					-- First a greedy base is found using the runes in the groupedRunes. If this matches the target value then that set of runes is applied.
-					-- If the greedy base isn't a solution we search all the possible combinations that could lead to a valid combination.
-					-- This done by recursing through all combinations that could lead to a valid value and pruning values that exceed the number
-					-- of runes and solutions that it would be impossible to reach the target value from. Visited combinations are recorded and are used such 
-					-- that candidates are only searched once. This makes for a fairly efficient algorithm that doesn't search unneeded values very much.
-					local function getNumberOfRunesOfEachType(values, target)
-						local function adjustCombination(values, target, result, best, visited, sum, count)
-							-- This is used to avoid unnecessary checks on decrement.
-							local function checkAndAdjustCombination(values, target, result, best, visited, sum, count)
-								-- If it's a valid solution, update best
-								if math.abs(sum-target) <  1e-9 then
-									if not best.count or count < best.count then
-										best.count = count
-										-- Copy solution to avoid side effects from continued searching.
-										local solution = {}
-										for k, v in pairs(result) do
-											solution[k] = v
-										end
-										best.solution = solution
-									end
-									return
-								end
-
-								-- Prune if we already used more runes than the best found
-								if best.count and count >= best.count then return end
-
-								return adjustCombination(values, target, result, best, visited, sum, count)
-							end
-
-							for _, v in ipairs(values) do
-								local function checkUnique(result)
-									-- Generate a unique key from the result table this prevents duplicates combinations being searched
-									local key = ""
-									for value, count in pairs(result) do
-										if count > 0 then
-											key = key .. value .. "x" .. count .. " "
-										end
-									end
-									if visited[key] then 
-										return false 
-									else
-										visited[key] = true
-										return true
-									end
-								end
-								
-								-- Incrementing is done first as to reach the target you will need to add a count as such it should be more efficient.
-								-- Try increasing (if it doesn't overshoot or exceed maximum number of remaining runes)
-								if sum + tonumber(v) <= target + 1e-9 and count < remainingRunes then
-									result[v] = (result[v] or 0) + 1
-									if checkUnique(result) then
-										checkAndAdjustCombination(values, target, result, best, visited, sum + v, count + 1)
-									end
-									result[v] = result[v] - 1
-								end
-
-								-- Try decreasing (if possible and only if target is still reachable).
-								if (result[v] or 0) > 0 and (not best.count or target - 1e-9 < sum - tonumber(v) + values[1] * (best.count - count + 1)) then
-									result[v] = result[v] - 1
-									if checkUnique(result) then
-										adjustCombination(values, target, result, best, visited, sum - v, count - 1)
-									end
-									result[v] = result[v] + 1
-								end
-							end
-						end
-						
-						-- Step 1: Perform greedy search and tests if a single rune is used as these are the most common use case.
-						local greedySolution = {}
-						local leftover = target
-
-						for _, v in ipairs(values) do
-							local count = math.floor(leftover / v)
-							greedySolution[v] = count
-							leftover = leftover - count * v
-						end
-
-						local greedyCount = 0
-						for v, c in pairs(greedySolution) do
-							greedyCount = greedyCount + c
-						end
-						if math.abs(leftover) <= 1e-9 then -- Greedy search found a solution
-							return greedySolution, greedyCount
-						end
-
-						-- Step 2. Perform search starting from the greedy base
-						local best = {count = nil, solution = nil}
-						local visited = {}
-
-						adjustCombination(values, target, greedySolution, best, visited, target - leftover, greedyCount)
-
-						return best.solution, best.count
-					end
-
-					local values = { }
-					for i, runes in ipairs(groupedRunes) do
-						t_insert(values, runes[2])
-					end
-					local result, numRunes = getNumberOfRunesOfEachType(values, tonumber(value))
+				if groupedRunes and not modLine.bonded then
+					local result, numRunes = findRuneCombination(groupedRunes, targetValues, self.itemSocketCount)
 
 					if result then -- we have found a valid combo for that rune category
-						remainingRunes = remainingRunes - numRunes
-						-- this code should probably be refactored to based off stored self.runes rather than the recomputed amounts off the runeModLines this 
-						-- is too avoid having to run the relatively expensive recomputation every time the item is parsed even if we know the runes on the item already.
-						modLine.soulCore = groupedRunes[1][1]:match("Soul Core") ~= nil
-						modLine.runeCount = numRunes
+						local addedRuneCount = 0
+						for index, rune in ipairs(groupedRunes) do
+							addedRuneCount = addedRuneCount + m_max((result[index] or 0) - (inferredRuneCounts[rune.name] or 0), 0)
+						end
+						if addedRuneCount <= remainingRunes then
+							remainingRunes = remainingRunes - addedRuneCount
+							modLine.runeCount = numRunes
 
-						if shouldFixRunesOnItem then
-							for i, rune in ipairs(groupedRunes) do
-								for _ = 1, tonumber(result[rune[2]]) do
-									t_insert(self.runes, groupedRunes[i][1])
+							local effectApplied
+							for index, rune in ipairs(groupedRunes) do
+								local runeCount = result[index] or 0
+								if runeCount > 0 then
+									modLine.augmentType = rune.type
+									effectApplied = effectApplied or rune.effectApplied
+									if shouldFixRunesOnItem then
+										for _ = (inferredRuneCounts[rune.name] or 0) + 1, runeCount do
+											t_insert(self.runes, rune.name)
+										end
+									end
+									inferredRuneCounts[rune.name] = m_max(inferredRuneCounts[rune.name] or 0, runeCount)
 								end
+							end
+							modLine.socketedRuneEffectAlreadyApplied = effectApplied
+						end
+					end
+				end
+			end
+			for _, modLine in ipairs(self.runeModLines) do
+				if modLine.bonded then
+					local strippedModLine, targetValues = getRuneLineParts(modLine.line)
+					local groupedRunes = statGroupedRunes[strippedModLine]
+					local result = groupedRunes and findRuneCombination(groupedRunes, targetValues, self.itemSocketCount, inferredRuneCounts)
+					if result then
+						for index, rune in ipairs(groupedRunes) do
+							if (result[index] or 0) > 0 then
+								modLine.augmentType = rune.type
+								modLine.socketedRuneEffectAlreadyApplied = rune.effectApplied or modLine.socketedRuneEffectAlreadyApplied
 							end
 						end
 					end
 				end
+			end
+			if shouldFixRunesOnItem and #self.runes > 0 then
+				-- Advanced item text omits the Rune fields. Once its regular lines identify the
+				-- socketed augments, rebuild every line from the exported normal/bonded data.
+				self:UpdateRunes()
 			end
 		else
 			self.sockets = { }
@@ -990,31 +1670,139 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			self.runes = { }
 		end
 	end
-	
-	if self.base and not self.requirements.level then
-		if importedLevelReq and #self.sockets == 0 then
-			-- Requirements on imported items can only be trusted for items with no sockets
-			self.requirements.level = importedLevelReq
-		else
-			self.requirements.level = self.base.req.level
-		end
-	end
-	if self.base and not self.requirements.baseLevel then
-		-- Add only if not already present, to prevent overwriting original value.
-		local exists = false
-		for _, entry in ipairs(minimumReqLevel) do
-			if entry.name == self.title then
-				exists = true
-				break
+	if self.advancedCopy and (self.rarity == "UNIQUE" or self.rarity == "RELIC") and not self:UsesVersionedOrGroupedVariants() then
+		if not uniqueModStatOrder then
+			uniqueModStatOrder = { exact = { }, normalised = { } }
+			for _, mod in pairs(data.itemMods.Exclusive) do
+				for index, line in ipairs(mod) do
+					local exactLine = line:lower():gsub("\n", " ")
+					local statLine = normaliseModLine(line)
+					uniqueModStatOrder.exact[exactLine] = m_min(uniqueModStatOrder.exact[exactLine] or math.huge, mod.statOrder[index])
+					uniqueModStatOrder.normalised[statLine] = m_min(uniqueModStatOrder.normalised[statLine] or math.huge, mod.statOrder[index])
+				end
 			end
 		end
-		if not exists then
-			self.requirements.baseLevel = self.base.req.level
+		for _, modLine in ipairs(self.explicitModLines) do
+			local exactLine = modLine.line:lower():gsub("\n", " ")
+			modLine.order = uniqueModStatOrder.exact[exactLine]
+				or uniqueModStatOrder.normalised[normaliseModLine(modLine.line)]
 		end
 	end
+	if self.advancedCopy and #self.explicitModLines > 1 then
+		sortCraftedModLines(self.explicitModLines)
+	end
+	if self.advancedCopy or self.crafted then
+		-- apply mod magnitude boost to matching mods
+		if #self.modMagnitudeMods > 0 then
+			for _, modMagnitudeMod in ipairs(self.modMagnitudeMods) do
+				if self:UsesVersionedOrGroupedVariants() and not self:CheckModLineVariant(modMagnitudeMod.sourceLine) then
+					continue
+				end
+				local modLists
+				if modMagnitudeMod.modType then
+					modLists = { self[modMagnitudeMod.modType .. "ModLines"] }
+				else
+					modLists = { self.implicitModLines, self.explicitModLines, self.enchantModLines }
+				end
+				for _, mods in ipairs(modLists) do
+					for _, mod in ipairs(mods or {}) do
+						-- avoid scaling variant lines which are not active
+						if self:GetModLineVariantCount(mod) == 0 or mod.unscalable then
+							continue
+						end
+						-- Modifiers that grant skills are not affected by modifier magnitude.
+						local grantsSkill = false
+						for _, parsedMod in ipairs(mod.modList) do
+							if parsedMod.name == "ExtraSkill" then
+								grantsSkill = true
+								break
+							end
+						end
+						if mod.extra and not grantsSkill then
+							local line = mod.line:lower()
+							grantsSkill = line:match("^grants skill:")
+						end
+						-- Create a fast lookup table for all provided tags
+						local tagLookup = {}
+						for _, curTag in ipairs(mod.modTags) do
+							tagLookup[curTag] = true;
+						end
+						-- these aren't actual mod tags but do appear in mod magnitude mods
+						for _, lineFlag in ipairs({ "desecrated", "prefix", "suffix" }) do
+							if mod[lineFlag] then
+								tagLookup[lineFlag] = true
+							end
+						end
+						local match = true
+						for _, magnitudeTag in ipairs(modMagnitudeMod.tags) do
+							if not tagLookup[magnitudeTag] then
+								match = false
+							end
+						end
+						if modMagnitudeMod.anyTags and not (tagLookup[modMagnitudeMod.anyTags[1]] or tagLookup[modMagnitudeMod.anyTags[2]]) then
+							match = false
+						end
+						if match and not grantsSkill then
+							if modMagnitudeMod.multiplier then
+								mod.valueScalar = (mod.valueScalar or 1) * modMagnitudeMod.multiplier
+							else
+								mod.valueScalar = (mod.valueScalar or 1) + (modMagnitudeMod.quality / 100)
+							end
+						end
+						if mod.valueScalar and mod.valueScalar ~= 1 then
+							local rangedLine = itemLib.applyRange(mod.line, mod.range or 1, mod.valueScalar, 1)
+							local modList, extra = modLib.parseMod(rangedLine)
+							if modList then
+								mod.displayValueScalar = 1
+								mod.modList = modList
+								mod.extra = extra
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+
+	for _, runeName in ipairs(self.runes) do
+		local runeData = data.itemMods.Runes[runeName]
+		if runeData then
+			for _, slotData in pairs(runeData) do
+				self.requirements.runeLevel = m_max(self.requirements.runeLevel, slotData.levelReq)
+			end
+		end
+	end
+	if self.base then
+		local dbItem = self:GetUniqueDBItem()
+		if dbItem then
+			self.requirements.naturalLevel = m_max(dbItem.requirements.naturalLevel or dbItem.requirements.level, self.base.req.level or 0)
+		else
+			if not self.requirements.level then
+				if importedLevelReq and #self.sockets == 0 then
+					-- Requirements on imported items can only be trusted for items with no sockets
+					self.requirements.level = importedLevelReq
+				else
+					self.requirements.level = self.base.req.level
+				end
+			end
+			self.requirements.naturalLevel = self.requirements.level
+		end
+		if not self.requirements.naturalLevel then
+			self.requirements.naturalLevel = 0
+		end
+		self.requirements.level = self.requirements.level or self.requirements.naturalLevel
+		self.requirements.level = m_max(self.requirements.level, self.requirements.naturalLevel, self.requirements.runeLevel)
+	end
+	-- Count rune capacity after named and inferred runes have been resolved.
+	for _, modLine in ipairs(self.runeModLines) do
+		if not modLine.disabled and not modLine.bonded and self:CheckModLineVariant(modLine) then
+			addAffixLimitChange(self, modLine.line:lower())
+		end
+	end
+	local trimmedAffixes, needsRecraft
 	self.affixLimit = 0
 	if self.crafted then
-		if not self.affixes then 
+		if not self.affixes then
 			self.crafted = false
 		elseif self.rarity == "MAGIC" then
 			if self.prefixes.limit or self.suffixes.limit then
@@ -1036,7 +1824,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 		end
 		if self.crafted then
 			for _, list in ipairs({self.prefixes,self.suffixes}) do
-				for i = 1, (list.limit or (self.affixLimit / 2)) do
+				local limit = list.limit or (self.affixLimit / 2)
+				for i = #list, limit + 1, -1 do
+					needsRecraft = needsRecraft or list[i].modId ~= "None"
+					list[i] = nil
+					trimmedAffixes = true
+				end
+				for i = 1, limit do
 					if not list[i] then
 						list[i] = { modId = "None" }
 					elseif list[i].modId ~= "None" and not self.affixes[list[i].modId] then
@@ -1054,24 +1848,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			end
 		end
 	end
-	if self.variantList then
-		self.variant = m_min(#self.variantList, self.variant or #self.variantList)
-		if self.hasAltVariant then
-			self.variantAlt = m_min(#self.variantList, self.variantAlt or #self.variantList)
-		end
-		if self.hasAltVariant2 then
-			self.variantAlt2 = m_min(#self.variantList, self.variantAlt2 or #self.variantList)
-		end
-		if self.hasAltVariant3 then
-			self.variantAlt3 = m_min(#self.variantList, self.variantAlt3 or #self.variantList)
-		end
-		if self.hasAltVariant4 then
-			self.variantAlt4 = m_min(#self.variantList, self.variantAlt4 or #self.variantList)
-		end
-		if self.hasAltVariant5 then
-			self.variantAlt5 = m_min(#self.variantList, self.variantAlt5 or #self.variantList)
-		end
-	end
 	if not self.quality then
 		self:NormaliseQuality()
 		if highQuality then
@@ -1080,6 +1856,11 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 			self:NormaliseQuality()
 		end
 	end
+	-- Advanced copies can infer more affixes than the controls support. Keep their imported lines.
+	if hasSerializedCraftedAffixes and needsRecraft then
+		-- Craft reparses the rebuilt item. Each retry has fewer selected affixes.
+		return self:Craft()
+	end
 	self:BuildModList()
 	if deferJewelRadiusIndexAssignment then
 		self.jewelRadiusIndex = self.jewelData.radiusIndex
@@ -1087,16 +1868,95 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 	if self.jewelData and self.jewelData.timeLostJewelRadiusOverride then
 		self.jewelRadiusIndex = self.jewelData.timeLostJewelRadiusOverride
 	end
+	if hasSerializedCraftedAffixes and trimmedAffixes then
+		self.raw = self:BuildRaw()
+	end
 end
 
+function ItemClass:SetBase(base)
+	self.type = base.type
+	self.base = base
+	self.charmLimit = base.charmLimit
+	self.spiritValue = base.spirit
+	self.affixes = (base.subType and data.itemMods[base.type .. base.subType])
+		or data.itemMods[base.type]
+		or data.itemMods.Item
+	self.corruptible = not self.sanctified and base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
+	self.requirements.str = base.req.str or 0
+	self.requirements.dex = base.req.dex or 0
+	self.requirements.int = base.req.int or 0
+	self.defaultSocketColor = "S"
+end
+
+-- Base implicits can carry tags, e.g. "{variant:1}Grants Skill: Level (1-20) Arctic Armour"
+local function implicitMatchKey(line)
+	return normaliseModLine(line:gsub("{[^}]*}", ""))
+end
+
+-- Picks the base among same-named candidates that best fits the parsed implicits and requirements
+function ItemClass:ResolveBaseCandidate(savedBaseId, reportedLevel, reportedAttributeReq, reportedWeaponStats)
+	for _, base in ipairs(self.baseCandidates) do
+		if base.id == savedBaseId then
+			return base
+		end
+	end
+	local implicitKeys = {}
+	for _, modLine in ipairs(self.implicitModLines) do
+		if self:CheckModLineVariant(modLine) then
+			implicitKeys[implicitMatchKey(modLine.line)] = true
+		end
+	end
+	-- Score candidates for matching implicits, levels, and attributes, keeping all that tie for the best score
+	local bestBases, bestScore = { }
+	for _, base in ipairs(self.baseCandidates) do
+		local score = 0
+		for _, line in ipairs(base.implicitLines) do
+			score += implicitKeys[implicitMatchKey(line)] and 1 or -1
+		end
+		if reportedLevel then
+			local baseLevel = base.req.level or 1
+			if baseLevel == reportedLevel then
+				score += 1
+			elseif baseLevel > reportedLevel then
+				score -= 1
+			end
+		end
+		for attribute, value in pairs(reportedAttributeReq) do
+			score += value == (base.req[attribute] or 0) and 1 or -1
+		end
+		if not bestScore or score > bestScore then
+			bestBases, bestScore = { base }, score
+		elseif score == bestScore then
+			t_insert(bestBases, base)
+		end
+	end
+	if #bestBases == 1 or not bestBases[1].weapon or not next(reportedWeaponStats) then
+		return bestBases[1]
+	end
+	-- Pasted weapon stats include local mods, so compare against a copy of this item on each tied base
+	local bestBase, bestWeaponScore
+	for _, base in ipairs(bestBases) do
+		local copy = new("Item")
+		copy:ParseRaw(self.raw, nil, nil, base.id)
+		local weaponData = copy.weaponData and copy.weaponData[1] or { }
+		local score = 0
+		for stat, value in pairs(reportedWeaponStats) do
+			score += m_abs((weaponData[stat] or 0) - value) < 0.01 and 1 or -1
+		end
+		if not bestWeaponScore or score > bestWeaponScore then
+			bestBase, bestWeaponScore = base, score
+		end
+	end
+	return bestBase
+end
 function ItemClass:NormaliseQuality()
 	if self.base and self.base.quality then
 		if not self.quality then
 			self.quality = 0
 		elseif not self.uniqueID and not self.corrupted and not self.mirrored and not (self.base.type == "Charm") and self.quality < self.base.quality then -- charms cannot be modified by quality currency.
-			self.quality = self.base.quality
+			self.quality = main.defaultItemQuality
 		end
-	end	
+	end
 end
 
 function ItemClass:GetModSpawnWeight(mod, includeTags, excludeTags)
@@ -1120,12 +1980,20 @@ end
 
 function ItemClass:BuildRaw()
 	local rawLines = { }
+	local usesVersionedOrGroupedVariants = self:UsesVersionedOrGroupedVariants()
+	if self.runeModLines and self.runeModLines[1] then
+		self:ApplySocketedRuneDisplayScalars()
+	end
 	t_insert(rawLines, "Rarity: " .. self.rarity)
 	if self.title then
 		t_insert(rawLines, self.title)
 		t_insert(rawLines, self.baseName)
 	else
 		t_insert(rawLines, (self.namePrefix or "") .. self.baseName .. (self.nameSuffix or ""))
+	end
+	-- Items with base variants re-resolve from their tagged implicits instead
+	if self.base and self.base.id and not self.baseList and #(data.itemBasesByName[self.baseName] or {}) > 1 then
+		t_insert(rawLines, "Base Type Id: " .. self.base.id)
 	end
 	if self.charmLimit then
 		t_insert(rawLines, "Charm Slots: " .. self.charmLimit)
@@ -1136,7 +2004,7 @@ function ItemClass:BuildRaw()
 	if self.armourData then
 		for _, type in ipairs({ "Armour", "Evasion", "EnergyShield", "Ward" }) do
 			if self.armourData[type] and self.armourData[type] > 0 then
-				t_insert(rawLines, type:gsub("EnergyShield", "Energy Shield") .. ": " .. self.armourData[type])
+				t_insert(rawLines, type:gsub("EnergyShield", "Energy Shield"):gsub("Ward", "Runic Ward") .. ": " .. self.armourData[type])
 			end
 		end
 	end
@@ -1151,11 +2019,13 @@ function ItemClass:BuildRaw()
 	end
 	if self.crafted then
 		t_insert(rawLines, "Crafted: true")
-		for i, affix in ipairs(self.prefixes or { }) do
-			t_insert(rawLines, "Prefix: " .. (affix.range and ("{range:" .. round(affix.range,3) .. "}") or "") .. affix.modId)
+		for _, affix in ipairs(self.prefixes or { }) do
+			local range = affix.range and "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}" or ""
+			t_insert(rawLines, "Prefix: " .. (affix.fractured and "{fractured}" or "") .. range .. affix.modId)
 		end
-		for i, affix in ipairs(self.suffixes or { }) do
-			t_insert(rawLines, "Suffix: " .. (affix.range and ("{range:" .. round(affix.range,3) .. "}") or "") .. affix.modId)
+		for _, affix in ipairs(self.suffixes or { }) do
+			local range = affix.range and "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}" or ""
+			t_insert(rawLines, "Suffix: " .. (affix.fractured and "{fractured}" or "") .. range .. affix.modId)
 		end
 	end
 	if self.catalyst and self.catalyst > 0 then
@@ -1180,8 +2050,24 @@ function ItemClass:BuildRaw()
 	end
 	local function writeModLine(modLine)
 		local line = modLine.line
+		local function prependToAllLines(prefix)
+			line = prefix .. line:gsub("\n", "\n" .. prefix)
+		end
+		local function makeIdSpec(idList)
+			local ids = { }
+			for id in pairsSortByKey(idList) do
+				t_insert(ids, id)
+			end
+			return table.concat(ids, ",")
+		end
+		-- confusingly, in-game rune modifiers DO have the scaling baked into the value, while
+		-- everything else does not. this matches that behaviour in PoB
+		if modLine.augmentType or modLine.rune then
+			local displayValueScalar = modLine.displayValueScalar and (modLine.valueScalar or 1) * modLine.displayValueScalar
+			line = displayValueScalar and itemLib.applyRange(modLine.line, modLine.range or main.defaultItemAffixQuality, displayValueScalar, modLine.corruptedRange) or modLine.line
+		end
 		if modLine.range and line:match("%(%-?[%d%.]+%-%-?[%d%.]+%)") then
-			line = "{range:" .. round(modLine.range, 3) .. "}" .. line
+			line = "{range:" .. round(modLine.range, 6) .. "}" .. line
 		end
 		if modLine.corruptedRange then
 			line = "{corruptedRange:" .. round(modLine.corruptedRange, 2) .. "}" .. line
@@ -1204,49 +2090,115 @@ function ItemClass:BuildRaw()
 		if modLine.mutated then
 			line = "{mutated}" .. line
 		end
-		if modLine.variantList then
-			local varSpec
-			for varId in pairs(modLine.variantList) do
-				varSpec = (varSpec and varSpec .. "," or "") .. varId
-			end
-			local var = "{variant:" .. varSpec .. "}"
-			line = var .. line:gsub("\n", "\n" .. var) -- Variants that go over 1 line need to have the gsub to fix there being no "variant:" at the start
+		if modLine.disabled then
+			line = "{disabled}" .. line
 		end
-		if modLine.modTags and #modLine.modTags > 0 then
+		if modLine.crafted then
+			line = "{crafted}" .. line
+		end
+		if modLine.prefix then
+			line = "{prefix}" .. line
+		end
+		if modLine.suffix then
+			line = "{suffix}" .. line
+		end
+		if modLine.unscalable then
+			line = "{unscalable}" .. line
+		end
+		local hasNewSelection = modLine.versionList or modLine.variantGroupList
+		if hasNewSelection and modLine.modTags and #modLine.modTags > 0 then
+			line = "{tags:" .. table.concat(modLine.modTags, ",") .. "}" .. line
+		end
+		if modLine.variantGroupList then
+			prependToAllLines("{group:" .. makeIdSpec(modLine.variantGroupList) .. "}")
+		end
+		if modLine.variantList then
+			prependToAllLines("{variant:" .. makeIdSpec(modLine.variantList) .. "}")
+		end
+		if modLine.versionList then
+			prependToAllLines("{version:" .. makeIdSpec(modLine.versionList) .. "}")
+		end
+		if modLine.baseVariantList then
+			prependToAllLines("{base:" .. makeIdSpec(modLine.baseVariantList) .. "}")
+		end
+		if not hasNewSelection and modLine.modTags and #modLine.modTags > 0 then
 			line = "{tags:" .. table.concat(modLine.modTags, ",") .. "}" .. line
 		end
 		t_insert(rawLines, line)
+	end
+	if self.versionList then
+		for _, versionName in ipairs(self.versionList) do
+			t_insert(rawLines, "Version: " .. versionName)
+		end
+		if self.selectedVersion then
+			t_insert(rawLines, "Selected Version: " .. self.selectedVersion)
+		end
+	end
+	if self.baseList then
+		for _, baseName in ipairs(self.baseList) do
+			t_insert(rawLines, "Base Variant: " .. baseName)
+		end
+		for index = 1, #self.baseList do
+			local baseTypeId = self.baseTypeIds?.[index]
+			if #(data.itemBasesByName[data.itemBases[baseTypeId]?.name] or { }) > 1 then
+				t_insert(rawLines, "Base Type Id: " .. index .. "=" .. baseTypeId)
+			end
+		end
+		if self.selectedBase then
+			t_insert(rawLines, "Selected Base Variant: " .. self.selectedBase)
+		end
 	end
 	if self.variantList then
 		for _, variantName in ipairs(self.variantList) do
 			t_insert(rawLines, "Variant: " .. variantName)
 		end
-		t_insert(rawLines, "Selected Variant: " .. self.variant)
+		if self:HasIndependentVariants() then
+			t_insert(rawLines, "Selected Variant: " .. self.variant)
+		elseif usesVersionedOrGroupedVariants then
+			for groupId in pairsSortByKey(self.variantGroups) do
+				local variantId = self.variantGroupSelections[groupId]
+				if variantId then
+					t_insert(rawLines, "Selected Variant Group: " .. groupId .. "=" .. variantId)
+				end
+			end
+		else
+			t_insert(rawLines, "Selected Variant: " .. self.variant)
+		end
 
-		for _, baseLine in pairs(self.baseLines) do
-			if baseLine.variantList then
+		for _, baseLine in pairs(self.baseLines or { }) do
+			if baseLine.variantList or baseLine.versionList or baseLine.variantGroupList or baseLine.baseVariantList then
 				writeModLine(baseLine)
 			end
-		end	
-		if self.hasAltVariant then
+		end
+		if not usesVersionedOrGroupedVariants and self.hasAltVariant then
 			t_insert(rawLines, "Has Alt Variant: true")
 			t_insert(rawLines, "Selected Alt Variant: " .. self.variantAlt)
 		end
-		if self.hasAltVariant2 then
+		if not usesVersionedOrGroupedVariants and self.hasAltVariant2 then
 			t_insert(rawLines, "Has Alt Variant Two: true")
 			t_insert(rawLines, "Selected Alt Variant Two: " .. self.variantAlt2)
 		end
-		if self.hasAltVariant3 then
+		if not usesVersionedOrGroupedVariants and self.hasAltVariant3 then
 			t_insert(rawLines, "Has Alt Variant Three: true")
 			t_insert(rawLines, "Selected Alt Variant Three: " .. self.variantAlt3)
 		end
-		if self.hasAltVariant4 then
+		if not usesVersionedOrGroupedVariants and self.hasAltVariant4 then
 			t_insert(rawLines, "Has Alt Variant Four: true")
 			t_insert(rawLines, "Selected Alt Variant Four: " .. self.variantAlt4)
 		end
-		if self.hasAltVariant5 then
+		if not usesVersionedOrGroupedVariants and self.hasAltVariant5 then
 			t_insert(rawLines, "Has Alt Variant Five: true")
 			t_insert(rawLines, "Selected Alt Variant Five: " .. self.variantAlt5)
+		end
+		if self.allowDuplicateVariants then
+			t_insert(rawLines, "Allow Duplicate Variants: true")
+		end
+	end
+	if not self.variantList then
+		for _, baseLine in pairs(self.baseLines or { }) do
+			if baseLine.versionList or baseLine.variantGroupList or baseLine.baseVariantList then
+				writeModLine(baseLine)
+			end
 		end
 	end
 	if self.quality then
@@ -1262,6 +2214,14 @@ function ItemClass:BuildRaw()
 		for i = 1, self.itemSocketCount do
 			t_insert(rawLines, "Rune: "..(self.runes[i] or "None"))
 		end
+	end
+	if self.jewelSocketCount and self.jewelSocketCount > 0 then
+		local socketString = ""
+		for _ = 1, self.jewelSocketCount do
+			socketString = socketString .. "J "
+		end
+		socketString = socketString:gsub(" $", "")
+		t_insert(rawLines, "Sockets: " .. socketString)
 	end
 	if self.requirements and self.requirements.level then
 		t_insert(rawLines, "LevelReq: " .. self.requirements.level)
@@ -1294,7 +2254,12 @@ function ItemClass:BuildRaw()
 	if self.mirrored then
 		t_insert(rawLines, "Mirrored")
 	end
-	if self.corrupted then
+	if self.sanctified then
+		t_insert(rawLines, "Sanctified")
+	end
+	if self.doubleCorrupted then
+		t_insert(rawLines, "Twice Corrupted")
+	elseif self.corrupted then
 		t_insert(rawLines, "Corrupted")
 	end
 	return table.concat(rawLines, "\n")
@@ -1307,74 +2272,137 @@ end
 
 -- Rebuild rune modifiers using the item's runes
 function ItemClass:UpdateRunes()
-	wipeTable(self.runeModLines)
-	local getModRunesForTypes = function(runeName, baseType, specificType) 
-		local rune = data.itemMods.Runes[runeName]
-		local gatheredRuneMods = { }
-		if rune then
-			if rune[baseType] then
-				-- for _, mod in pairs(rune[baseType]) do
-					t_insert(gatheredRuneMods, rune[baseType])
-				-- end
-			end
-			if rune[specificType] then 
-				-- for _, mod in pairs(rune[specificType]) do
-					t_insert(gatheredRuneMods, rune[specificType])
-				-- end
-			end
-		end
-		return gatheredRuneMods
+	if self.requirements and self.requirements.naturalLevel then
+		self.requirements.level = self.requirements.naturalLevel
 	end
-	
+	wipeTable(self.runeModLines)
 	local statOrder = {}
+	-- Normal and Bonded stats share display ordering and stacking, but Bonded is only
+	-- added for display; it is not part of the text sent to the modifier parser.
+	local addModLine = function(mod, line, order, bonded)
+		local orderValue = order or 0
+		local displayLine = bonded and "Bonded: " .. line or line
+		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. orderValue
+		if statOrder[orderKey] then
+			-- Combine stats
+			local start = 1
+			statOrder[orderKey].line = statOrder[orderKey].line:gsub("(%d%.?%d*)", function(num)
+				local _, e, other = displayLine:find("(%d%.?%d*)", start)
+				start = e + 1
+				return tonumber(num) + tonumber(other)
+			end)
+			local parseLine = statOrder[orderKey].line:gsub("^Bonded:%s*", "")
+			local modList, extra = modLib.parseMod(parseLine)
+			statOrder[orderKey].modList = modList or { }
+			statOrder[orderKey].extra = extra
+		else
+			local modList, extra = modLib.parseMod(line)
+			local modLine = { line = displayLine, order = orderValue, modList = modList or { }, extra = extra, rune = true, enchant = true, augmentType = mod.type }
+			if bonded then
+				modLine.bonded = true
+			end
+			for l = 1, #self.runeModLines + 1 do
+				if not self.runeModLines[l] or self.runeModLines[l].order > orderValue then
+					t_insert(self.runeModLines, l, modLine)
+					break
+				end
+			end
+			statOrder[orderKey] = modLine
+		end
+	end
+	local baseType, specificType = self:GetSocketedAugmentTypes()
+	local soulCoreTypes = self.socketedSoulCoreTypes
 	for i = 1, self.itemSocketCount do
 		local name = self.runes[i]
 		if name and name ~= "None" then
-			local baseType = self.base.weapon and "weapon" or self.base.armour and "armour" or (self.base.tags.wand or self.base.tags.staff) and "caster"
-			local specificType = self.base.type:lower()
-			local gatheredMods = getModRunesForTypes(name, baseType, specificType)
+			local rune = data.itemMods.Runes[name]
+			local gatheredMods = { }
+			if rune then
+				if rune[baseType] then
+					t_insert(gatheredMods, rune[baseType])
+				end
+				if rune[specificType] then
+					t_insert(gatheredMods, rune[specificType])
+				end
+				for soulCoreType in pairs(soulCoreTypes) do
+					local soulCoreMod = rune[soulCoreType]
+					if soulCoreMod and soulCoreMod.type == "SoulCore" then
+						t_insert(gatheredMods, soulCoreMod)
+					end
+				end
+			end
 			for _, mod in ipairs(gatheredMods) do
 				for i, modLine in ipairs(mod) do
-					local order = mod.statOrder[i]
-					if statOrder[order] then
-						-- Combine stats
-						local start = 1
-						statOrder[order].line = statOrder[order].line:gsub("(%d%.?%d*)", function(num)
-							local s, e, other = mod[i]:find("(%d%.?%d*)", start)
-							start = e + 1
-							return tonumber(num) + tonumber(other)
-						end)
-					else
-						local modLine = { line = modLine, order = order, rune = true, enchant = true }
-						for l = 1, #self.runeModLines + 1 do
-							if not self.runeModLines[l] or self.runeModLines[l].order > order then
-								t_insert(self.runeModLines, l, modLine)
-								break
-							end
-						end
-						statOrder[order] = modLine
-					end	
+					addModLine(mod, modLine, mod.statOrder and mod.statOrder[i], false)
+				end
+				if mod.bonded then
+					for i, modLine in ipairs(mod.bonded) do
+						addModLine(mod, modLine, mod.bonded.statOrder and mod.bonded.statOrder[i], true)
+					end
 				end
 			end
 		end
 	end
+end
 
+function ItemClass:ApplySocketedRuneDisplayScalars()
+	for _, modLine in ipairs(self.runeModLines or { }) do
+		local effectModifier = self.socketedAugmentItemEffectModifier or 0
+		if modLine.augmentType == "SoulCore" then
+			effectModifier = effectModifier + (self.socketedSoulCoreEffectModifier or 0)
+		elseif modLine.augmentType == "Rune" then
+			effectModifier = effectModifier + (self.socketedRuneEffectModifier or 0)
+		end
+		if effectModifier and effectModifier ~= 0 and not modLine.socketedRuneEffectAlreadyApplied then
+			modLine.displayValueScalar = 1 + effectModifier
+		else
+			modLine.displayValueScalar = nil
+		end
+	end
+end
+
+-- Return the item's calculated modifiers for a slot, including only Bonded modifiers
+-- enabled by the global Rune/Idol unlock or this item's Idol-only unlock.
+function ItemClass:GetActiveModListForSlotNum(slotNum, canUseBonded)
+	local bondedState = canUseBonded and "all" or self.socketedIdolsUseBondedModifiers and "idol" or nil
+	if self.activeBondedState ~= bondedState then
+		local baseList = self.baseModList
+		local activeBaseList
+		if bondedState then
+			for _, modLine in ipairs(self.runeModLines or { }) do
+				local canUseBondedMod = modLine.bonded and (bondedState == "all" or modLine.augmentType == "Idol")
+				if canUseBondedMod and modLine.bondedModList and modLine.bondedModList[1] then
+					activeBaseList = activeBaseList or new("ModList"):ModList()
+					activeBaseList:AddList(modLine.bondedModList)
+				end
+			end
+		end
+		if activeBaseList then
+			activeBaseList:AddList(baseList)
+			baseList = activeBaseList
+		end
+		self:BuildModListsForSlots(baseList)
+		self.activeBondedState = bondedState
+	end
+	return self.modList or self.slotModList[slotNum]
 end
 
 -- Rebuild explicit modifiers using the item's affixes
 function ItemClass:Craft()
-	-- Save off any custom mods so they can be re-added at the end
 	local savedMods = {}
+	local disabledCapacityLines = { }
 	for _, mod in ipairs(self.explicitModLines) do
 		if mod.custom then
 			t_insert(savedMods, mod)
+		elseif mod.disabled and getAffixLimitChange(mod.line:lower()) then
+			disabledCapacityLines[mod.line] = true
 		end
 	end
 
 	wipeTable(self.explicitModLines)
 	self.namePrefix = ""
 	self.nameSuffix = ""
-	self.requirements.level = self.base.req.level
+	self.requirements.level = m_max(self.base.req.level or 0, self.requirements.runeLevel)
 	local statOrder = { }
 	for _, list in ipairs({self.prefixes,self.suffixes}) do
 		for i = 1, (list.limit or (self.affixLimit / 2)) do
@@ -1389,10 +2417,9 @@ function ItemClass:Craft()
 				elseif mod.type == "Suffix" then
 					self.nameSuffix = self.nameSuffix .. " " .. mod.affix
 				end
-				self.requirements.level = m_max(self.requirements.level or 0, m_floor(mod.level * 0.8))
-				local rangeScalar = getCatalystScalar(self.catalyst, mod.modTags, self.catalystQuality)
+				self.requirements.level = m_max(self.requirements.level, m_floor(mod.level * 0.8))
 				for i, line in ipairs(mod) do
-					line = itemLib.applyRange(line, affix.range or 0.5, rangeScalar)
+					line = itemLib.applyRange(line, affix.range or 0.5)
 					local order = mod.statOrder[i]
 					if statOrder[order] then
 						-- Combine stats
@@ -1403,7 +2430,8 @@ function ItemClass:Craft()
 							return tonumber(num) + tonumber(other)
 						end)
 					else
-						local modLine = { line = line, order = order }
+						local modLine = { line = line, order = order, type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable, fractured = affix.fractured }
+						modLine[mod.type:lower()] = true
 						for l = 1, #self.explicitModLines + 1 do
 							if not self.explicitModLines[l] or self.explicitModLines[l].order > order then
 								t_insert(self.explicitModLines, l, modLine)
@@ -1411,28 +2439,95 @@ function ItemClass:Craft()
 							end
 						end
 						statOrder[order] = modLine
-					end	
+					end
 				end
 			end
 		end
 	end
 
+	for _, mod in ipairs(self.explicitModLines) do
+		mod.disabled = disabledCapacityLines[mod.line]
+	end
 	-- Restore the custom mods
 	for _, mod in ipairs(savedMods) do
 		t_insert(self.explicitModLines, mod)
+	end
+	if #self.explicitModLines > 1 then
+		sortCraftedModLines(self.explicitModLines)
 	end
 
 	self:BuildAndParseRaw()
 end
 
 function ItemClass:CheckModLineVariant(modLine)
-	return not modLine.variantList 
+	if self:UsesVersionedOrGroupedVariants() then
+		if modLine.versionList and (not self.selectedVersion or not modLine.versionList[self.selectedVersion]) then
+			return false
+		end
+		if modLine.baseVariantList and (not self.selectedBase or not modLine.baseVariantList[self.selectedBase]) then
+			return false
+		end
+		if modLine.variantGroupList then
+			if not modLine.variantList then
+				return false
+			end
+			for groupId in pairs(modLine.variantGroupList) do
+				local selectedVariant = self.variantGroupSelections[groupId]
+				if selectedVariant and modLine.variantList[selectedVariant] then
+					return true
+				end
+			end
+			return false
+		end
+		if self:HasIndependentVariants() and modLine.variantList then
+			return modLine.variantList[self.variant] or false
+		end
+		return not modLine.variantList
+	end
+	if self.baseList and modLine.baseVariantList and not modLine.baseVariantList[self.selectedBase] then
+		return false
+	end
+	return not modLine.variantList
 		or modLine.variantList[self.variant]
 		or (self.hasAltVariant and modLine.variantList[self.variantAlt])
 		or (self.hasAltVariant2 and modLine.variantList[self.variantAlt2])
 		or (self.hasAltVariant3 and modLine.variantList[self.variantAlt3])
 		or (self.hasAltVariant4 and modLine.variantList[self.variantAlt4])
 		or (self.hasAltVariant5 and modLine.variantList[self.variantAlt5])
+end
+
+function ItemClass:GetModLineVariantCount(modLine)
+	if self:UsesVersionedOrGroupedVariants() or not self.allowDuplicateVariants or not modLine.variantList then
+		return self:CheckModLineVariant(modLine) and 1 or 0
+	end
+
+	-- Mageblood can intentionally select the same variant more than once.
+	local variantList = modLine.variantList
+	local count = variantList[self.variant] and 1 or 0
+	for i = 1, 5 do
+		local suffix = i == 1 and "" or i
+		local variant = self["variantAlt" .. suffix]
+		if self["hasAltVariant" .. suffix] and variant and variantList[variant] then
+			count = count + 1
+		end
+	end
+	return count
+end
+
+function ItemClass:GetSocketedAugmentTypes()
+	local subType = self.base.subType and self.base.subType:lower()
+	local itemType = self.base.type:lower()
+	local baseType = self.base.weapon and "weapon" or self.base.armour and "armour" or (self.base.tags.wand or self.base.tags.staff or self.base.tags.sceptre) and "caster"
+	local specificType =
+		(subType == "warstaff" and "quarterstaff") or
+		(itemType == "shield" and subType == "evasion" and "buckler") or
+		itemType
+
+	if self.socketedAugmentTypeOverride then
+		return "armour", self.socketedAugmentTypeOverride
+	end
+
+	return baseType, specificType
 end
 
 -- Return the name of the slot this item is equipped in
@@ -1445,9 +2540,21 @@ function ItemClass:GetPrimarySlot()
 		return "Ring 1"
 	elseif self.type == "Flask" then
 		return "Flask 1"
+	elseif self.base.subType == "Transcendent Leg" then
+		return "Leg 1"
+	elseif self.base.subType == "Transcendent Arm" then
+		return "Arm 1"
 	else
 		return self.type
 	end
+end
+
+function ItemClass:GetArmourDataValue(name, level)
+	local armourData = self.armourData
+	if not armourData then
+		return 0
+	end
+	return (armourData[name] or 0) + round((armourData[name.."PerLevel"] or 0) * (level or 0))
 end
 
 -- Calculate local modifiers, and removes them from the modifier list
@@ -1488,7 +2595,7 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 	if slotNum == 2 then
 		slotName = slotName:gsub("1", "2")
 	end
-	local modList = new("ModList")
+	local modList = new("ModList"):ModList()
 	for _, baseMod in ipairs(baseList) do
 		local mod = copyTable(baseMod)
 		local add = true
@@ -1539,7 +2646,7 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		weaponData.AttackRate = round(self.base.weapon.AttackRateBase * (1 + weaponData.AttackSpeedInc / 100), 2)
 		weaponData.rangeBonus = calcLocal(modList, "WeaponRange", "BASE", 0) + 10 * calcLocal(modList, "WeaponRangeMetre", "BASE", 0) + m_floor(self.quality / 10 * calcLocal(modList, "AlternateQualityLocalWeaponRangePer10Quality", "BASE", 0))
 		weaponData.range = self.base.weapon.Range + weaponData.rangeBonus
-		if self.base.weapon.ReloadTimeBase then 
+		if self.base.weapon.ReloadTimeBase then
 			weaponData.ReloadSpeedInc = calcLocal(modList, "ReloadSpeed", "INC", ModFlag.Attack) + weaponData.AttackSpeedInc
 			weaponData.ReloadTime = round(self.base.weapon.ReloadTimeBase / (1 + weaponData.ReloadSpeedInc / 100), 2)
 		end
@@ -1575,9 +2682,9 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 			weaponData[value.key] = value.value
 		end
 		for _, mod in ipairs(modList) do
-			-- Convert accuracy, L/MGoH and PAD Leech modifiers to local
+			-- Convert accuracy, crit damage bonus, L/MGoH and PAD Leech modifiers to local
 			if (
-				(mod.name == "Accuracy" and mod.flags == 0) or (mod.name == "ImpaleChance" and mod.flags ~= ModFlag.Spell) or
+				(mod.name == "Accuracy" and mod.flags == 0) or (mod.name == "CritMultiplier" and mod.flags == 0) or (mod.name == "ImpaleChance" and mod.flags ~= ModFlag.Spell) or
 				((mod.name == "LifeOnHit" or mod.name == "ManaOnHit") and mod.flags == ModFlag.Attack) or
 				((mod.name == "PhysicalDamageLifeLeech" or mod.name == "PhysicalDamageManaLeech") and mod.flags == ModFlag.Attack)
 			   ) and (mod.keywordFlags == 0 or mod.keywordFlags == KeywordFlag.Attack) and not mod[1] then
@@ -1599,6 +2706,9 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		local energyShieldBase = calcLocal(modList, "EnergyShield", "BASE", 0) + (self.base.armour.EnergyShield or 0)
 		local armourEnergyShieldBase = calcLocal(modList, "ArmourAndEnergyShield", "BASE", 0)
 		local wardBase = calcLocal(modList, "Ward", "BASE", 0) + (self.base.armour.Ward or 0)
+		local evasionPerLevel = calcLocal(modList, "EvasionPerLevel", "BASE", 0)
+		local energyShieldPerLevel = calcLocal(modList, "EnergyShieldPerLevel", "BASE", 0)
+		local wardPerLevel = calcLocal(modList, "WardPerLevel", "BASE", 0)
 		local armourInc = calcLocal(modList, "Armour", "INC", 0)
 		local armourEvasionInc = calcLocal(modList, "ArmourAndEvasion", "INC", 0)
 		local evasionInc = calcLocal(modList, "Evasion", "INC", 0)
@@ -1612,13 +2722,20 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 			qualityScalar = 0
 		end
 
+		armourData.ArmourBase = self.base.armour.Armour or 0
 		armourData.Armour = round((armourBase + armourEvasionBase + armourEnergyShieldBase) * (1 + (armourInc + armourEvasionInc + armourEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EvasionBase = self.base.armour.Evasion or 0
 		armourData.Evasion = round((evasionBase + armourEvasionBase + evasionEnergyShieldBase) * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EnergyShieldBase = self.base.armour.EnergyShield or 0
 		armourData.EnergyShield = round((energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase) * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.WardBase = self.base.armour.Ward or 0
 		armourData.Ward = round((wardBase) * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EvasionPerLevel = evasionPerLevel * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.EnergyShieldPerLevel = energyShieldPerLevel * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.WardPerLevel = wardPerLevel * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
 
 		if self.base.armour.BlockChance then
-			armourData.BlockChance = m_floor((self.base.armour.BlockChance * (1 + calcLocal(modList, "BlockChance", "INC", 0) / 100) + calcLocal(modList, "BlockChance", "BASE", 0)))
+			armourData.BlockChance = m_floor((self.base.armour.BlockChance + calcLocal(modList, "BlockChance", "BASE", 0)) * (1 + calcLocal(modList, "BlockChance", "INC", 0) / 100))
 		end
 		if self.base.armour.MovementPenalty then
 			modList:NewMod("MovementSpeed", "BASE", -self.base.armour.MovementPenalty, self.modSource, { type = "Condition", var = "IgnoreMovementPenalties", neg = true })
@@ -1665,7 +2782,7 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		local charmData = self.charmData
 		local durationInc = calcLocal(modList, "Duration", "INC", 0)
 		local durationMore = calcLocal(modList, "Duration", "MORE", 0)
-		charmData.duration = round(self.base.charm.duration * (1 + durationInc / 100) * durationMore, 1)
+		charmData.duration = round(self.base.charm.duration * (1 + durationInc / 100) * (1 + self.quality / 100) * durationMore, 1)
 		charmData.chargesMax = (self.base.charm.chargesMax + calcLocal(modList, "FlaskCharges", "BASE", 0)) * (1 + calcLocal(modList, "FlaskCharges", "INC", 0) / 100)
 		charmData.chargesUsed = m_floor(self.base.charm.chargesUsed * (1 + calcLocal(modList, "FlaskChargesUsed", "INC", 0) / 100))
 		charmData.gainBase = calcLocal(modList, "FlaskChargesGenerated", "BASE", 0)
@@ -1683,12 +2800,20 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		end
 
 		local jewelData = self.jewelData
+		-- Rebuild the list from scratch: jewelData is only cleared when the item is reparsed,
+		-- while this runs again whenever the slot mod list is rebuilt (see GetActiveModListForSlotNum),
+		-- so appending would apply the jewel's radius functions once more on every rebuild
+		local funcList = nil
 		for _, func in ipairs(modList:List(nil, "JewelFunc")) do
-			jewelData.funcList = jewelData.funcList or { }
-			t_insert(jewelData.funcList, func)
+			funcList = funcList or { }
+			t_insert(funcList, func)
 		end
+		jewelData.funcList = funcList
 		for _, value in ipairs(modList:List(nil, "JewelData")) do
 			jewelData[value.key] = value.value
+		end
+		for _, className in ipairs(modList:List(nil, "AlternateClassStart")) do
+			jewelData.alternateClassStart = className
 		end
 		if modList:List(nil, "FromNothingKeystones") then
 			jewelData.fromNothingKeystones = { }
@@ -1719,20 +2844,42 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 			if jewelData.clusterJewelSkill and not self.clusterJewel.skills[jewelData.clusterJewelSkill] then
 				jewelData.clusterJewelSkill = nil
 			end
-			jewelData.clusterJewelValid = jewelData.clusterJewelKeystone 
-				or ((jewelData.clusterJewelSkill or jewelData.clusterJewelSmallsAreNothingness) and jewelData.clusterJewelNodeCount) 
+			jewelData.clusterJewelValid = jewelData.clusterJewelKeystone
+				or ((jewelData.clusterJewelSkill or jewelData.clusterJewelSmallsAreNothingness) and jewelData.clusterJewelNodeCount)
 				or (jewelData.clusterJewelSocketCountOverride and jewelData.clusterJewelNothingnessCount)
 		end
-	end	
+	end
 	return { unpack(modList) }
 end
 
+function ItemClass:BuildModListsForSlots(baseList)
+	if self.base.weapon or self.base.type == "Wand" or self.base.type == "Sceptre" or self.base.type == "Staff" or self.type == "Ring" then
+		self.slotModList = { }
+		for i = 1, self.type == "Ring" and 3 or 2 do
+			self.slotModList[i] = self:BuildModListForSlotNum(baseList, i)
+		end
+	else
+		self.modList = self:BuildModListForSlotNum(baseList)
+	end
+end
+
+function getRangedModList(item, modLine)
+	if not modLine.range or not modLine.line:find("%((%-?%d+%.?%d*)%-(%-?%d+%.?%d*)%)") then
+		return
+	end
+	local line = itemLib.applyRange(modLine.line:gsub("\n", " "), modLine.range, modLine.valueScalar, modLine.corruptedRange)
+	local list, extra = modLib.parseMod(line)
+	if itemLib.isZeroValueLine(line) then
+		return {}
+	end
+	return not extra and list
+end
 -- Build lists of modifiers for each slot the item can occupy
 function ItemClass:BuildModList()
 	if not self.base then
 		return
 	end
-	local baseList = new("ModList")
+	local baseList = new("ModList"):ModList()
 	if self.base.weapon then
 		self.weaponData = { }
 	elseif self.base.armour then
@@ -1758,31 +2905,37 @@ function ItemClass:BuildModList()
 		end
 	end
 	local function processModLine(modLine)
-		if self:CheckModLineVariant(modLine) then
+		modLine.bondedModList = nil
+		if modLine.disabled then
+			return
+		end
+		local variantCount = self:GetModLineVariantCount(modLine)
+		if variantCount > 0 then
 			-- special section for variant over-ride of pre-modifier item parameters
 			if modLine.line:find("Requires Class") then
 				self.classRestriction = modLine.line:gsub("{variant:([%d,]+)}", ""):match("Requires Class (.+)")
 			end
+			if modLine.socketedAugmentTypeOverride then
+				self.socketedAugmentTypeOverride = modLine.socketedAugmentTypeOverride
+			elseif modLine.socketedSoulCoreType then
+				self.socketedSoulCoreTypes[modLine.socketedSoulCoreType] = true
+			end
 			-- handle understood modifier variable properties
 			if not modLine.extra then
-				if modLine.range then
-					-- Check if line actually has a range
-					if modLine.line:find("%((%-?%d+%.?%d*)%-(%-?%d+%.?%d*)%)") then
-						local strippedModeLine = modLine.line:gsub("\n"," ")						
-						local catalystScalar = getCatalystScalar(self.catalyst, modLine.modTags, self.catalystQuality)
-						-- Put the modified value into the string
-						local line = itemLib.applyRange(strippedModeLine, modLine.range, catalystScalar, modLine.corruptedRange)
-						-- Check if we can parse it before adding the mods
-						local list, extra = modLib.parseMod(line)
-						if list and not extra then
-							modLine.modList = list
-							t_insert(self.rangeLineList, modLine)
-						end
-					end
+				local targetList = baseList
+				if modLine.bonded then
+					modLine.bondedModList = new("ModList"):ModList()
+					targetList = modLine.bondedModList
+				end
+				local rangedModList = getRangedModList(self, modLine)
+				if rangedModList then
+					modLine.modList = rangedModList
+					t_insert(self.rangeLineList, modLine)
 				end
 				for _, mod in ipairs(modLine.modList) do
-					mod = modLib.setSource(mod, self.modSource)
-					baseList:AddMod(mod)
+					for _ = 1, variantCount do
+						targetList:AddMod(modLib.setSource(mod, self.modSource))
+					end
 				end
 				if modLine.modTags and #modLine.modTags > 0 then
 					self.hasModTags = true
@@ -1790,6 +2943,8 @@ function ItemClass:BuildModList()
 			end
 		end
 	end
+	self.socketedAugmentTypeOverride = nil
+	self.socketedSoulCoreTypes = { }
 	for _, modLine in ipairs(self.enchantModLines) do
 		processModLine(modLine)
 	end
@@ -1805,71 +2960,70 @@ function ItemClass:BuildModList()
 	for _, modLine in ipairs(self.explicitModLines) do
 		processModLine(modLine)
 	end
+	self.socketedIdolsUseBondedModifiers = calcLocal(baseList, "SocketedIdolsUseBondedModifiers", "FLAG", 0)
+	self.socketedSoulCoreEffectModifier = calcLocal(baseList, "SocketedSoulCoreEffect", "INC", 0) / 100
+	self.socketedRuneEffectModifier = calcLocal(baseList, "SocketedRuneEffect", "INC", 0) / 100
+	self.socketedAugmentItemEffectModifier = calcLocal(baseList, "SocketedAugmentItemEffect", "INC", 0) / 100
+	if self.runeModLines[1] then
+		self:ApplySocketedRuneDisplayScalars()
+	end
+	for _, modLine in ipairs(self.runeModLines) do
+		local effectModifier = self.socketedAugmentItemEffectModifier or 0
+		if modLine.augmentType == "SoulCore" then
+			effectModifier = effectModifier + self.socketedSoulCoreEffectModifier
+		elseif modLine.augmentType == "Rune" then
+			effectModifier = effectModifier + self.socketedRuneEffectModifier
+		end
+		local targetList = modLine.bonded and modLine.bondedModList or baseList
+		if targetList and effectModifier and effectModifier ~= 0 and self:CheckModLineVariant(modLine) and not modLine.extra and not modLine.socketedRuneEffectAlreadyApplied then
+			for _, mod in ipairs(modLine.modList) do
+				targetList:ScaleAddMod(mod, effectModifier)
+			end
+		end
+	end
 	self.grantedSkills = { }
+	local skillVariants = { }
+	for _, variant in ipairs(baseList:List(nil, "ExtraSkillVariant")) do
+		skillVariants[variant.skillId] = variant.variantId
+	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
 			t_insert(self.grantedSkills, {
-				skillId = skill.skillId,
+				skillId = skillVariants[skill.skillId] or skill.skillId,
 				level = skill.level,
 				noSupports = skill.noSupports,
+				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
 				source = self.modSource,
 				triggered = skill.triggered,
 				triggerChance = skill.triggerChance,
 			})
 		end
 	end
-
-	local reqLevel = 0
-	local minReqLevel
-
-	for _, entry in ipairs(minimumReqLevel) do
-		if entry.name == self.title then
-			minReqLevel = tonumber(entry.level)
-			break
-		end
+	--Sekhema's Resolve
+	if baseList:Flag(nil, "JewelSocketRestriction") then
+		self.canSocketJewelBase = { }
+		self.canSocketJewelBase["Diamond"] = calcLocal(baseList, "CanSocketJewelBaseDiamond", "FLAG", 0)
+		self.canSocketJewelBase["Sapphire"] = calcLocal(baseList, "CanSocketJewelBaseSapphire", "FLAG", 0)
+		self.canSocketJewelBase["Emerald"] = calcLocal(baseList, "CanSocketJewelBaseEmerald", "FLAG", 0)
+		self.canSocketJewelBase["Ruby"] = calcLocal(baseList, "CanSocketJewelBaseRuby", "FLAG", 0)
 	end
-
-	if #self.grantedSkills >= 1 then
-		local skillDef = data.skills[self.grantedSkills[1].skillId]
-		local gemId = data.gemForSkill[skillDef]
-		local gem = data.gems[gemId]
-
-		local skillLevel = self.grantedSkills[1].level or #skillDef.levels
-		local chosenLevel = skillDef.levels[skillLevel] or skillDef.levels[#skillDef.levels]
-		local gemLevelReq = chosenLevel.levelRequirement
-
-		reqLevel = m_max(gemLevelReq, minReqLevel or 0, self.requirements.runeLevel or 0, self.requirements.baseLevel or 0)
-
-		-- Rune level and unique base level don't scale attribute requirements. Example, Cursecarver has 33 minimum required level
-		-- but the intelligence requirement will be 21 at level 4 skill.
-		local attrLevel = m_max(gemLevelReq, self.requirements.baseLevel or 0)
-
-		if self.base.type == "Sceptre" or self.base.type == "Wand" or self.base.type == "Staff" then
-			self.requirements.int = calcLib.getGemStatRequirement(attrLevel, gem.reqInt)
-			self.requirements.dex = calcLib.getGemStatRequirement(attrLevel, gem.reqDex)
-			self.requirements.str = calcLib.getGemStatRequirement(attrLevel, gem.reqStr)
-		end
-	else
-		-- If no granted skills, we want to use the "Requires Level" from the unique instead of the base armour type level requirement.
-		-- Currently there are no Uniques that use a lower level than the base, but maybe in the future.
-		reqLevel = m_max(minReqLevel or 0, self.requirements.runeLevel or 0, self.requirements.baseLevel or 0)
-	end
-
-	self.requirements.level = reqLevel
 
 	if self.name == "Tabula Rasa, Simple Robe" or self.name == "Skin of the Loyal, Simple Robe" or self.name == "Skin of the Lords, Simple Robe" or self.name == "The Apostate, Cabalist Regalia" then
 		-- Hack to remove the energy shield and base int requirement
 		baseList:NewMod("ArmourData", "LIST", { key = "EnergyShield", value = 0 })
 		self.requirements.int = 0
 	end
+	if self.name == "Geofri's Sanctuary, Revered Vestments" then
+		baseList:NewMod("ArmourData", "LIST", { key = "EnergyShield", value = 0 })
+	end
 	if calcLocal(baseList, "NoAttributeRequirements", "FLAG", 0) then
 		self.requirements.strMod = 0
 		self.requirements.dexMod = 0
 		self.requirements.intMod = 0
 	elseif calcLocal(baseList, "AttributeRequirementsConverted", "FLAG", 0) then
-		local strConversion = calcLocal(baseList, "AttributeRequirementsConvertedToStrength", "BASE", 0) / 100  
-		local dexConversion = calcLocal(baseList, "AttributeRequirementsConvertedToDexterity", "BASE", 0) / 100 
-		local intConversion = calcLocal(baseList, "AttributeRequirementsConvertedToIntelligence", "BASE", 0) / 100 
+		local strConversion = calcLocal(baseList, "AttributeRequirementsConvertedToStrength", "BASE", 0) / 100
+		local dexConversion = calcLocal(baseList, "AttributeRequirementsConvertedToDexterity", "BASE", 0) / 100
+		local intConversion = calcLocal(baseList, "AttributeRequirementsConvertedToIntelligence", "BASE", 0) / 100
 		self.requirements.intBase = intConversion * (self.requirements.str + self.requirements.dex) + (self.requirements.int + calcLocal(baseList, "IntRequirement", "BASE", 0)) - self.requirements.int * (strConversion + dexConversion)
 		self.requirements.intMod = m_floor(self.requirements.intBase * (1 + calcLocal(baseList, "IntRequirement", "INC", 0) / 100))
 		self.requirements.dexBase = dexConversion * (self.requirements.str + self.requirements.int) + (self.requirements.dex + calcLocal(baseList, "DexRequirement", "BASE", 0)) - self.requirements.dex * (strConversion + intConversion)
@@ -1892,16 +3046,6 @@ function ItemClass:BuildModList()
 		self.sockets = newSockets
 	end
 	self.socketedJewelEffectModifier = 1 + calcLocal(baseList, "SocketedJewelEffect", "INC", 0) / 100
-	if self.base.weapon or self.base.type == "Wand" or self.base.type == "Sceptre" or self.base.type == "Staff" or self.type == "Ring" then
-		self.slotModList = { }
-		for i = 1, 2 do
-			self.slotModList[i] = self:BuildModListForSlotNum(baseList, i)
-		end
-		if self.type == "Ring" then
-			self.slotModList[3] = self:BuildModListForSlotNum(baseList, 3)
-		end
-	else
-		self.modList = self:BuildModListForSlotNum(baseList)
-	end
-	self.socketedSoulCoreEffectModifier = calcLocal(baseList, "SocketedSoulCoreEffect", "INC", 0) / 100
+	self:BuildModListsForSlots(baseList)
+	self.activeBondedState = nil
 end

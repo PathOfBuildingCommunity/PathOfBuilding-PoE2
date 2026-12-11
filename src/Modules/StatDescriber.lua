@@ -135,6 +135,10 @@ local function applySpecial(val, spec)
 		val[spec.v].min = val[spec.v].min / 1000
 		val[spec.v].max = val[spec.v].max / 1000
 		val[spec.v].fmt = "g"
+	elseif spec.k == "divide_by_ten_thousand_1dp" then
+		val[spec.v].min = round(val[spec.v].min / 10000, 1)
+		val[spec.v].max = round(val[spec.v].max / 10000, 1)
+		val[spec.v].fmt = "g"
 	elseif spec.k == "per_minute_to_per_second" then
 		val[spec.v].min = floor(val[spec.v].min / 60, 1)
 		val[spec.v].max = floor(val[spec.v].max / 60, 1)
@@ -295,11 +299,11 @@ return function(stats, scopeName, quality)
 				else
 					return s_format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
 				end
-			end):gsub("{(%d):(%+?)d}", function(n, fmt)
+			end):gsub("{(%d):([%+%-]?)d}", function(n, fmt)
 				local v = val[tonumber(n)+1]
 				if v.min == v.max then
 					return s_format("%"..fmt..v.fmt, v.min)
-				elseif fmt == "+" then
+				elseif fmt == "+" or fmt == "-" then
 					if v.max < 0 then
 						return s_format("-(%d-%d)", -v.min, -v.max)
 					else

@@ -69,19 +69,33 @@ function loadStatFile(fileName)
 						end
 						table.insert(desc.limit, limit)
 					end
-					for k, v in special:gmatch("([%w%%_]+) (%d+)") do
-						table.insert(desc, {
-							k = k,
-							v = tonumber(v) or v,
-						})
-						nk[k] = v
+					local specialTokens = { }
+					for token in special:gmatch("([%w%%_]+)") do
+						table.insert(specialTokens, token)
 					end
-					if special:match("canonical_line") then
-						table.insert(desc, {
-							k = "canonical_line",
-							v = true,
-						})
-						nk["canonical_line"] = true
+					local tokenIndex = 1
+					while tokenIndex <= #specialTokens do
+						local token = specialTokens[tokenIndex]
+						if token == "canonical_line" then
+							table.insert(desc, {
+								k = "canonical_line",
+								v = true,
+							})
+							nk["canonical_line"] = true
+							tokenIndex = tokenIndex + 1
+						else
+							local value = specialTokens[tokenIndex + 1]
+							if value then
+								table.insert(desc, {
+									k = token,
+									v = tonumber(value) or value,
+								})
+								nk[token] = value
+								tokenIndex = tokenIndex + 2
+							else
+								tokenIndex = tokenIndex + 1
+							end
+						end
 					end
 					if quality:match("gem_quality") then
 						desc[quality] = true
@@ -269,6 +283,10 @@ function describeStats(stats)
 					val[spec.v].min = val[spec.v].min / 1000
 					val[spec.v].max = val[spec.v].max / 1000
 					val[spec.v].fmt = "g"
+				elseif spec.k == "divide_by_ten_thousand_1dp" then
+					val[spec.v].min = round(val[spec.v].min / 10000, 1)
+					val[spec.v].max = round(val[spec.v].max / 10000, 1)
+					val[spec.v].fmt = "g"
 				elseif spec.k == "per_minute_to_per_second" then
 					val[spec.v].min = val[spec.v].min / 60
 					val[spec.v].max = val[spec.v].max / 60
@@ -354,7 +372,7 @@ function describeStats(stats)
 					val[spec.v].max = val[spec.v].max + 200
 				elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 				elseif spec.k then
-					ConPrintf("Unknown description function: %s", spec.k)
+					print("Unknown description function: %s", spec.k)
 				end
 			end
 			local statDesc = desc.text:gsub("{(%d)}", function(n) 
@@ -371,14 +389,14 @@ function describeStats(stats)
 				else
 					return string.format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
 				end
-			end):gsub("{(%d?):(%+?)d?}", function(n, fmt)
+			end):gsub("{(%d?):([%+%-]?)d?}", function(n, fmt)
 				-- Most forms are {0:1}, however Chain Hook enchantment is {0:}
 				-- the above pattern supports both cases.
 				n = n ~= "" and n or "0"
 				local v = val[tonumber(n)+1]
 				if v.min == v.max then
 					return string.format("%"..fmt..v.fmt, v.min)
-				elseif fmt == "+" then
+				elseif fmt == "+" or fmt == "-" then
 					if v.max < 0 then
 						return string.format("-(%" .. v.fmt .. "-%" .. v.fmt .. ")", -v.min, -v.max)
 					else
@@ -417,7 +435,7 @@ end
 function describeScalability(fileName)
 	local out = { }
 	local stats = dat("stats")
-	for stat, statDescription in pairs(statDescriptors[fileName]) do
+	for stat, statDescription in pairsSortByKey(statDescriptors[fileName]) do
 		local scalability = { }
 		if statDescription.stats then
 			for i, stat in ipairs(statDescription.stats) do
@@ -453,4 +471,11 @@ function describeScalability(fileName)
 		end
 	end
 	return out
+end
+
+function getStatDescriptors(fileName)
+	if not statDescriptors[fileName] then
+		loadStatFile(fileName)
+	end
+	return statDescriptors[fileName]
 end

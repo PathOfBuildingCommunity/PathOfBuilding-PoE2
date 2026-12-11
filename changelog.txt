@@ -1,3 +1,552 @@
+VERSION[0.24.0][2026/12/08]
+
+--- New to Path of Building ---
+* Name the weapon set that has points available (lucaskarsten)
+* Add Path of Exile 2 BuildPlanner (.build) export (vaisest)
+* Improve "Buy Similar" matching (vaisest)
+* Use Currency Exchange API instead of poe.ninja in trader (vaisest)
+* Improve stat search with pseudo stats and word order ignore (vaisest)
+* Add NOT filters to trader (vaisest)
+* Add support for increased mod magnitude mods and Unborn Lich (vaisest)
+* Add support for Grip of Kulemak's Abyssal Wasting (vaisest)
+* Add sorting for modifier dropdowns in crafting UI (vaisest)
+* Allow recursive build list search with class filtering (xoxorwr)
+* Add items filter by loadout (xoxorwr)
+* Add Light Radius to weighted trade stats (ZenJediMind)
+* Fix item modifier classification on character import (czarandy)
+* Increase wait time for OAuth login and copy URL to clipboard (kylhuk, apYdr6uxv)
+* Update gem control to lazily sort by DPS (xoxorwr)
+* Implement scoring % breakdown to Trader result dropdown (Lawlzer)
+* Add Minion Rage configuration support (kylande01)
+* Add support for Runic ward (Blitz54)
+* Add support for Idolatry and change how Bonded lines are parsed (LocalIdentity)
+* Add Martial Artist Rune slots (vaisest)
+* Added support for Decree of Loyalty mods (ntcarlson)
+* Add individual skill weapon set handling (LocalIdentity)
+* Parse desecrated flag from imported items (vaisest)
+* Add support for Onslaught on Kill essence (vaisest)
+* Add Rune influenced mods to crafter (vaisest)
+* Add support for Geofri's Sanctuary and Sunken Vessel (vaisest)
+* Add catalyst box for jewels (vaisest)
+* Add gem quality breakdown and break down quality in tooltips (vaisest)
+* Add Runeforged and Runemastered variants for Unique items (vaisest)
+* Add support for various additional rune mods (vaisest)
+* Add support for Baryanic Leylines (Disciple of Varashta) (awlego)
+
+--- Fixed Crashes ---
+* Fix crash when using Adonia's Ego (juddisjudd)
+
+--- User Interface ---
+* Allow calc panes to become overlay windows (xoxorwr)
+* Add breakdowns to the build sidebar on mouseover (vaisest)
+* Add comparisons to config tab tooltips (vaisest)
+* Refactor custom modifiers block into toggleable blocks (vaisest)
+* Fix trader row hiding logic (vaisest)
+* Allow toggling individual item mods just by clicking on them (xoxorwr)
+* Show augmented Armour/Evasion/Ward/Energy Shield in blue on item tooltip (Blitz54)
+* Clarify stat-difference shortcut context (mcagnion)
+* Change "Mirrored" text colour to blue (Blitz54)
+* Allow config tab sections to be collapsed and expanded (vaisest)
+
+--- Fixed Calculations ---
+* Fix Shield block chance calcs (Blitz54)
+* Fix precision of Critical Strike Chance value (LocalIdentity)
+* Fix Mana cost efficiency rounding (LocalIdentity)
+* Fix skill Area of Effect rounding and minion skill AoE values (LocalIdentity)
+* Fix "x to Total Mana Cost" mods not working correctly with Life / ES cost conversion (LocalIdentity)
+* Fix rounding of scaled damage conversion percentages (LocalIdentity)
+* Fix calculation of Rakiatas Flow and sources of "ignore non-negative elemental resistances" (emptywalls)
+* Fix Ancestrally Boosted Strikes incorrectly having a base More Damage Multiplier (Peechey)
+* Fix radius jewel functions accumulating across mod list rebuilds (Rhaki)
+* Fix infinite DPS when using Doedre's Undoing (vaisest)
+* Fix gem level behaviour of support granted skills (vaisest)
+* Apply passive block to blockable spell hits (kylande01)
+
+--- Fixed Behaviours ---
+* Don't count support gems when deciding if a gem group is provided (lucaskarsten)
+* Fix Exposure mod on Whisper Ice not working (lucaskarsten)
+* Fix being unable to set Enemy Resistance to 0 in config tab (cupkax)
+* Fix mirrored items missing "Mirrored" text when using API character import (AdamZ-8113)
+* Fix allocated nodes appearing in unallocated power report list (mcagnion)
+* Fix reimport of skills showing old gem data (vaisest)
+* Fix various issues with advanced copy/paste (LocalIdentity)
+* Fix crash when adding +1 Suffix Rune (sengokudaikon)
+* Fix 2H weapons not removing off-hand items in comparisons (vaisest)
+* Fix Bringer of Rain not importing off hand Shield (LocalIdentity)
+* Fix Turning of the Seasons not applying Exposure (Visp1024)
+* Fix being able to path through sockets with weapon set active (vaisest)
+
+--- Accuracy Improvements ---
+* Parse "+#% to Maximum Quality" (lucaskarsten)
+* Fix several incorrect values on uniques (vaisest)
+* Fix "Buy similar" not working with Megalomaniac (vaisest)
+* Fix Drillneck per-pierce mods not being parsed (rajtik76)
+
+--- Fixed Bugs ---
+* Fix crash and stuck rate limit when the PoE login can't be refreshed (zediir)
+
+VERSION[0.23.1][2026/07/28]
+
+--- Fixed Crashes ---
+* Fix trader crash (vaisest)
+
+--- Fixed Calculations ---
+* Fix Gemling Frost Wall Ice Crystal life (xiaoyaoyang)
+
+--- Accuracy Improvements ---
+* Add legacy flag to Commandment support (moxaj)
+
+VERSION[0.23.0][2026/07/24]
+
+--- New to Path of Building ---
+* Add support for Darkness Enthroned and Atziri's Splendour augment mods (LocalIdentity)
+
+--- Fixed Crashes ---
+* Fix crash on Lich Jewel breakdown hover (Blitz54)
+* Fix buy similar popup not updating url and persist selections (vaisest)
+
+--- User Interface ---
+* Only show scalable mods in Corruption roll range UI (vaisest)
+
+--- Fixed Calculations ---
+* Fix Conductive Runes scaling with weapon damage (moxaj)
+* Fix Crit Chance and base damage for some skills (LocalIdentity)
+* Fix Infused Spark Cast time (LocalIdentity)
+* Fix Life Conversion with CI (Blitz54)
+* Fix Mirage Archer having no Spirit cost (okazakikun)
+* Fix Liminal Coil counting Marks as Curses (vaisest)
+
+--- Fixed Behaviours ---
+* Fix level requirements on staves, wands, and jewellery and unique items (Blitz54)
+* Fix Heavy Stunned enemies not counting as Stunned (moxaj)
+* Fix amulet auras having a Spirit cost (jokker23)
+* Fix "Shapeshifted" condition being toggled on every build. (briansonnenberg)
+* Fix gem group counting logic (moxaj)
+* Fix Rathpith magnitude of Ailments per 100 Life not scaling Ailments properly (vaisest)
+* Fix Normal and Magic Ward bases not importing (LocalIdentity)
+
+--- Accuracy Improvements ---
+* Fix parsing Vaal Unique modifiers on items (vaisest)
+* Remove `Are you fortified?` config option (moxaj)
+* Add new variant for Controlled Metamorphosis (moxaj)
+
+VERSION[0.22.0][2026/07/01]
+
+--- 0.5 Return of the Ancients ---
+* Add support for Sinister Jewel sockets (followingthefasciaplane, LocalIdentity)
+* Add support for Gemling's additional quality Stats (LocalIdentity)
+* Add support for Atziri's Communion support gem (cupkax, LocalIdentity)
+* Add support for new emotions anoints (cupkax)
+
+--- New to Path of Building ---
+* Performance improvements for gem dropdown sort when using Full DPS (ltogniolli)
+* Add item skill tooltips when holding shift while hovering over an item (vaisest)
+* Add more tamable beasts and their skills (ltogniolli)
+* Add support for effect of Socketed Augments mod (LocalIdentity)
+* Add support for automatic calculation of damage taken from Companion / Spectre Life before you mods (ltogniolli, LocalIdentity)
+* Add support for movement speed penalty mods on Resonating Shield, Raise Shield and Parry (moxaj)
+* Add support for Arc Lightning Infusion stats (majochem)
+* Add support for Atziri's Splendour mana to life cost conversion for corrupted gems (slaren)
+* Add minion stats to sorting options for trade and tree (vaisest)
+* Add Liquid Emotions and more Desecrate mods to crafter (vaisest)
+* Add missing genesis tree exclusive mods to Rings and Belts (ltogniolli)
+* Add Necrotic Catalyst to item crafter (Blitz54)
+* Allow From Nothing to shorten power report distance (vaisest)
+* Add "Buy similar" button to item view (vaisest)
+* Add socket position view to trader and compare tab (vaisest)
+* Add required stats filter to trader (vaisest)
+* Respect socket-bound augments in trader (vaisest)
+* Add support for "+X% to Fire Spell Critical Hit Chance" mod (luther-rotmg)
+* Channelling skills now benefit from Spell Damage with Spells that cost Life mods (cupkax)
+* Support Vestige of Darkness physical damage to Chill/Freeze modifier (bct8925)
+* Add support for some tree mods (Blitz54)
+
+--- Fixed Crashes ---
+* Fix crash when importing items with +1 suffix rune (vaisest)
+* Fix crash on hovering over legacy shared items (LocalIdentity)
+* Fix crash importing a character with a minion main skill (xh-forge)
+
+--- User Interface ---
+* Add option to return to build selection when crashing (vaisest)
+* Add option to disable scroll wheel interacting with controls (vaisest)
+* Change border size to be 1 px (vaisest)
+* Fix colour of Fractured crafted mods on items (Blitz54)
+* Fix "- level from corrupt" tooltip spacing and Item title spacing (Blitz54)
+
+--- Fixed Calculations ---
+* Fix Adorned not scaling Time-Lost jewels (LocalIdentity)
+* Fix dual wield skills with "both weapons hit..." combining into a single hit (majochem)
+* Fix Crit chance for Living Lightning and Caltrops (LocalIdentity)
+* Fix Ritualist Mystic Attunement node not scaling gem level mods (LocalIdentity)
+* Fix Curse rounding on enemies (LocalIdentity)
+* Fix Melee mods not scaling the damage of Combust (LocalIdentity)
+* Fix gem level supports not working properly with some skills (LocalIdentity)
+* Fix Overwhelming Presence not limiting to 90% (LocalIdentity)
+* Fix Warcries not working with Channelled skills (vaisest)
+* Fix Tamed Beast resistances (LocalIdentity)
+* Fix Shattering Palm Explosion using unarmed damage (LocalIdentity)
+
+--- Fixed Behaviours ---
+* Fix Legacy of Gold mods not increasing Item Rarity value (LocalIdentity)
+* Fix jewels socketed in Gloves not importing correctly (LocalIdentity)
+* Fix Undermine, Murderous Intent, Bloodlust and Lasting Ground missing the legacy tag (LocalIdentity)
+* Fix some radius jewels mods not working correctly (vaisest)
+* Fix not being able to highlight text in compare config tab (vaisest)
+* Fix Staff runes showing on Quarterstaves (vaisest)
+* Fix desecrate-only mods becoming monk glove mods (vaisest)
+* Fix Demon Form not counting as being Shapeshifted (cupkax)
+* Fix number of times block recently gated behind unique enemies (cupkax)
+* Fix Time-Lost jewel bonuses applying across weapon sets (cupkax)
+
+--- Accuracy Improvements ---
+* Fix searching for Low Life in Config tab (Blitz54)
+* Fix formatting of 'Waistgate Heavy Belt' in unique list (Pcodcsja)
+
+VERSION[0.21.1][2026/06/20]
+
+--- Fixed Crashes ---
+* Fix crash when trying to use PoB trader after 0.5.3 (vaisest)
+
+--- Fixed Calculations ---
+* Fix more Maximum Rage mod not working (Blitz54)
+* Fix general Grenade mods not working (LocalIdentity)
+* Fix Blazing Critical not applying as a global buff (LocalIdentity)
+* Fix Sine Aequo Immobilisation buildup calculation (LocalIdentity)
+* Fix Daze not applying 50% more Stun Buildup (LocalIdentity)
+* Fix Overwhelming Presence quality mod multiplying Aura magnitude (LocalIdentity)
+* Fix "+% to Critical Damage Bonus"  mods on weapons applying to Spells (luther-rotmg)
+
+--- Fixed Behaviours ---
+* Fix Ice Bite and Innervate only supporting Attacks (vaisest)
+* Fix power report and trade search not working with Minions (LocalIdentity)
+* Fix Bloodhounds Mark not counting the enemy as Marked (LocalIdentity)
+
+VERSION[0.21.0][2026/06/13]
+
+--- New to Path of Building ---
+* Add 0.5.2 Passive tree changes (trompetin17)
+* Add support for very large time-lost jewel mod (vaisest)
+
+--- User Interface ---
+* Fix window title changing in compare tab (vaisest)
+
+--- Fixed Calculations ---
+* Fix many supports not adding cooldown (Peechey)
+* Fix calculation of inverted Resistances when having a source of Penetration (LocalIdentity)
+* Fix Discipline not being converted by Eldritch Battery (LocalIdentity)
+
+--- Fixed Behaviours ---
+* Fix Split Personality not working with Monk and Druid starting points (LocalIdentity)
+* Fix mods duplicating when crafting some Crossbows (LocalIdentity)
+* Fix Full DPS breakdown and gem dropdowns showing the wrong name for Companion / Spectre skills (ltogniolli)
+* Fix PoB Trader search not working correctly after comparing a build (vaisest)
+* Fix Mageblood mods merging in item crafter (LocalIdentity)
+
+
+VERSION[0.20.0][2026/06/11]
+
+--- New to Path of Building ---
+* Add new 0.5 Uniques with support for some of them (Blitz54)
+* Update Uniques with 0.5 changes (Blitz54)
+* Add trader support for Heart of the Well, Against the Darkness, Desecrated mods, Rune-only mods and Breach tree mods (vaisest)
+* Add missing base types + hide unique-only bases from crafter (LocalIdentity)
+* Add support various immunity mods and dynamic immunity mod parsing (majochem)
+* Add support for various ailment and debuff mods (majochem)
+* Add Predator's Mark support (Pounce's ally-based Damage Taken curse) (mataide)
+* Add Bloodbarrier support (DS-Koala)
+* Add support for Fire Penetration II, ignoring Fire Resistance stat (Ariacell)
+* Add support for Idolatry Spirit Walker Ascendancy (ltogniolli)
+
+--- User Interface ---
+* Add unique item base type origin to tooltip (Blitz54)
+* Combine same stats from different mods in compare trade UI (vaisest)
+
+--- Fixed Calculations ---
+* Fix calculation of Bifurcated Crits (LocalIdentity)
+* Update calculation of added damage on Spectres and Beasts until GGG fixes the calculation (LocalIdentity)
+* Fix damage rounding for some player and minion skills (LocalIdentity)
+* Fix Evasion and Deflection granted by Tangmazu's Thurible (LocalIdentity)
+* Fix Cooldown recovery granted by Atziri's Impatience support (LocalIdentity)
+* Fix Fist of Stone more ES/Evasion mod on gloves (LocalIdentity)
+
+--- Fixed Behaviours ---
+* Fix Split Personality not allowing connection from other Ascendancies (LocalIdentity)
+* Fix parsing for Tree mods that scale based on item Evasion (vaisest)
+* Fix some beast companions not importing correctly (Blitz54)
+
+--- Accuracy Improvements ---
+* Fix pasting of legacy unique mods (Blitz54)
+
+VERSION[0.19.0][2026/06/05]
+
+--- New to Path of Building ---
+* Update passive tree with 0.5.1 changes (trompetin17)
+* Update skills with 0.5.1 changes (LocalIdentity)
+* Add Facebreaker unique gloves support (Anakior, LocalIdentity)
+* Add support for various Parry modifiers (Debuff Magnitude, Range, Duration) (majochem)
+* Implement parsing for remnant effect mods (moxaj)
+
+--- Fixed Crashes ---
+* Fix crash when importing a character that uses Facebreaker gloves (LocalIdentity)
+* Fix crash when clicking on empty rune list (vaisest)
+
+--- Fixed Calculations ---
+* Fix Deflect chance not being capped at 95% (LocalIdentity)
+* Fix Hollow Form support effects being switched (LocalIdentity)
+* Fix Virtuous Barrier not factoring the base 3 of each type of mote (LocalIdentity)
+
+--- User Interface ---
+* Fix hidden Oracle nodes being included in power report and missing connector lines (MrHB212)
+
+VERSION[0.18.0][2026/06/04]
+
+--- New to Path of Building ---
+* Add missing 0.5 skill gems (LocalIdentity)
+* Add new 0.5 Spectres (Blitz54)
+* Add new 0.5 Minions (LocalIdentity)
+* Add support for Eye of Winter ground damage buffs (LocalIdentity)
+* Add support for Flask instant recovery belt mod (LocalIdentity)
+* Add support for additional Warcry Empowers (Peechey)
+* Preserve skill selection on character reimport (LocalIdentity)
+* Disable right click to paste in the notes tab (LocalIdentity)
+
+--- User Interface ---
+* Show Runic item headers and change "Ward" text on items to "Runic Ward" (Blitz54)
+
+--- Fixed Calculations ---
+* Fix Shrine sceptre Auras not making linked buffs have no Spirit cost (LocalIdentity)
+* Fix Volcanic Eruption not scaling with Projectile damage (MrHB212)
+* Fix Smith of Kitava Flowing Metal node not working (vaisest)
+* Fix some bonded Rune affects applying without Wisdom of the Maji (LocalIdentity)
+* Fix Cold damage contributing to stun buildup (LocalIdentity)
+
+--- Fixed Behaviours ---
+* Fix Crafted mods not importing from items (LocalIdentity)
+* Fix Gloves not importing when using Way of the Stonefist (Eucelia)
+* Fix trade search not working (vaisest)
+* Fix Jewel mod sorting not working (LocalIdentity)
+* Fix Comet not showing DPS values (LocalIdentity)
+* Fix parsing for Hollow Palm Technique (Eucelia)
+
+
+VERSION[0.17.1][2026/06/02]
+
+--- Fixed Crashes ---
+* Fix crash on trying to use Trarthan Cannon (LocalIdentity)
+
+--- Fixed Calculations ---
+* Fix Zarokh's Revolt granting infinite DPS (LocalIdentity)
+* Fix incorrect Aggravated bleeding multiplier (Wires77)
+
+
+VERSION[0.17.0][2026/06/01]
+
+--- New to Path of Building ---
+* Add new 0.5 Data (LocalIdentity)
+* Add new runes from 0.5 (Blitz54)
+* Add support for Rapid Casting III (TarikBeentjes61)
+
+--- User Interface ---
+* Fix showing hidden Unseen Path nodes on search (MrHB212)
+
+--- Fixed Crashes ---
+* Fix issue creating Loadouts with link identifiers (FenikSRT4)
+
+--- Fixed Calculations ---
+* Fix rangeless mods not getting pasted properly (Wires77)
+* Update quest rewards for 0.5 (rasmuskl)
+* Fix Amazon's Critical Strike (Peechey)
+
+--- Fixed Bugs ---
+* Fix various tree bugs by using patch data (trompetin17)
+
+
+VERSION[0.16.0][2026/05/30]
+
+--- 0.5 Return of the Ancients ---
+* Add support for 0.5 skill tree (trompetin17)
+* Add support for Spirit Walker's The Catha's Balance, The Empty Roar's Empower mod, and some 0.5 passive nodes (Peechey)
+* Add support for new Blistering Bond mods (Peechey)
+* Update Culling Strike Implementation (Peechey)
+* Update Deflection formula (Edvinas-Smita)
+
+--- New to Path of Building ---
+* Add initial support for Thorns calculations (DS-Koala, DragoonWraith)
+* Add build comparison tab (oboking, vaisest)
+* Add support for advanced copy/paste (Wires77)
+* Add Loadout management UI (FenikSRT4)
+* Add OAuth support, fixes many local and essence mods, add price sorting, and add radius jewels to the trader tool (vaisest)
+* Add gem tooltips for tree nodes that grant skills (vaisest)
+* Update Gem tooltips to look more like in game (Blitz54)
+* Add support for Exposure on many skills (LocalIdentity)
+* Copy anoints and augments when comparing items, also change jewel socket comparison order (vaisest)
+* Add support for Ancestral Empowerment and Ancestrally Boosted mechanics (Peechey)
+* Add Desecrated mods to Custom modifiers dropdown (Blitz54)
+* Add stat sorting to mod and corruption lists (mcagnion)
+* Add support for double Corrupting + fix corruptions removing anoints (vaisest)
+* Add support for corrupting gems for +/- 1 level (Blitz54)
+* Add node description tooltip to Power Report (Peechey)
+* Add support for fractional Full DPS counts
+* Remember league for imported characters (Wires77)
+* Add progress bar to power report (ALameLlama)
+* Auto set Minion count in your presence based on skill gems in build (LocalIdentity)
+* Add 0.4 Uniques (Blitz54)
+* Add Talisman preset to rare item list (LocalIdentity)
+
+--- Tree ---
+* Add support for Witchhunter's Sorcery Ward and Ceremonial Ablution (Peechey)
+* Add support for Inevitable Critical hits (Dimencia)
+* Add support for Tactician's Strategic Embankments totem Auras (Peechey)
+* Add support for Lich's Price of Power, Stormweaver's Multiplying Squalls, and Acolyte of Chayula's Unravelling (Peechey)
+* Add support for Deadeye's Thrilling Chase and Heightened Charges support (Peechey)
+* Add support for Commanding Rage and Expendable Army passive nodes (Peechey)
+* Add support for Abyssal Lich's Eldritch Empowerment, Umbral Well, and Unwilling Offering (Peechey)
+* Add support for Into the Breach purple flames (greatnameincoming, LocalIdentity)
+* Add support for Lord of the Wilds reservation efficiency mod (ibabde)
+* Add support for Trusted Kinship non-companion skill reservation efficiency (Eucelia)
+* Add support for Ancestral Bond's Spirit Reservation (Peechey)
+
+--- Skills ---
+* Add DPS calculation for Firestorm, Rain of Arrows, Icestorm, Thunderstorm and Volcano (MrHB212)
+* Add support for the Decompose Poison Cloud (TarikBeentjes61)
+* Add support for many Lineage mods (Peechey)
+* Add support for Thunderstorm's Drenched mods (Peechey)
+* Add support for Ritualistic Curse's More Delay (Peechey)
+* Add support for Biting Frost and Glacial Cascade's Final Burst (Peechey)
+* Add support for Zenith (Peechey)
+* Add support for Zarokh's Revolt (Peechey)
+* Add support for Temporal Chains (Peechey)
+* Add support for Dark Effigy DPS scaling with Chaos Debuffs on enemy (LocalIdentity)
+* Add support for Flicker Strike and various support gems (vaisest)
+* Add support for Pinnacle of Power (Peechey)
+* Add support for Expand (Peechey)
+* Add support for Flame Wall's Projectile Buff (Peechey)
+* Add Mirage Deadeye gem (vaisest)
+
+--- Items ---
+* Add support for Tabula Rasa and Sekhema's Resolve (Peechey)
+* Add support for The Vertex "skill gems have no attribute requirement" (Blitz54)
+* Add support for Jarngreipr's Strength mod (Peechey)
+* Add support for Sacrosanctum's Energy Shield Recoup mod (Peechey)
+* Add support for Silks of Veneration and The Mutable Star's Current Energy Shield mods (Peechey)
+* Add support for Strugglescream (Peechey)
+* Add support for Solus Ipse's Lineage Support mod (Peechey)
+* Add support for Prisoner's Manacles and Sine Aequo's Immobilise mods and Kaltenhalt's Freeze Buildup for Parry mod (Peechey)
+* Add support for many "All Damage can Contribute" mods (Peechey)
+* Add support for many Unique mods (Peechey)
+* Add support for Ironbound unique mods (Peechey)
+* Add support for Liminal Coil unique mods (Peechey)
+* Add support for Twisted Empyrean, Periphery, and Sylvan's Effigy unique mods (Peechey)
+* Add support for Lethal Draw's Added Phys from Flask mod and Totem Max Elemental Res nodes (Peechey)
+
+--- Mods ---
+* Add support for 'Non-Channelling Spells have 3% increased Magnitude of Ailments per 100 maximum Life' (jacul)
+* Add support for damage per combo mods (Eucelia)
+* Add support for Legacy Grand Spectrum mods (LocalIdentity)
+
+--- Fixed Crashes ---
+* Fix crash when importing some builds to party tab
+* Fix crash on import from private league (LocalIdentity)
+* Fix crash on loading build due to some minion skills (LocalIdentity)
+* Fix crash when opening some old builds (LocalIdentity)
+* Fix Adonia's Ego power charge mod slider crash (LocalIdentity)
+
+--- User Interface ---
+* Add legacy toggle for gems that are no longer obtainable (Peechey)
+* Show "The Unseen Paths" nodes only when allocated (MrHB212)
+* Show Sanctified text on tooltip (Blitz54)
+* Add "aoe" filtering for gem search (Blitz54)
+* Dynamically position elements in items tab (meehl)
+* Fix import and crafting text colour (Blitz54)
+* Fix Ascendancy and Loadout Dropdowns visibility on smaller screens (Peechey)
+* Fix Rage tooltip (Eucelia)
+* Fix options menu overflowing screen boundaries (majochem)
+* Fix tooltip positioning and size for multi-column tooltips (majochem)
+
+--- Fixed Calculations ---
+* Fix the damage calculation for Spectres, Tamed Beasts and some minions (LocalIdentity)
+* Fix support gems importing as level other than 1 (Blitz54)
+* Fix Blasphemy rounding (Blitz54)
+* Fix scaling for Inexorable Critical II (Peechey)
+* Fix Projectile Spell Block eHP
+* Fix calculation of some stats when using Ingenuity (LocalIdentity)
+* Fix generic Minion damage mods applying to Inspiring Ally
+* Fix Undying Hate attribute passive bonuses not working
+* Fix Palm skills not using Quarterstaff Damage and Crit
+* Fix Flame Breath attack rate calculation (LocalIdentity)
+* Fix damage taken sorting on tree and unique list (LocalIdentity)
+* Fix Charm quality applying to effect instead of duration (LocalIdentity)
+* Fix increased Enemy damage taken mods doubling their affect in Ailment calcs (Andrew-Klotz)
+
+--- Fixed Behaviours ---
+* Fix eHP value sometimes decreasing when allocating defence nodes (LocalIdentity)
+* Fix persistent buff supports of the same category not stacking (Peechey)
+* Fix pasted items not selecting correct runes (LocalIdentity)
+* Fix weapon set allocation issues + add colour to nodes (LocalIdentity)
+* Fix Item granted skills not showing up as Implicits when pasting (LocalIdentity)
+* Fix Minion Pact damage applying without nearby minions (LocalIdentity)
+* Fix Rage Regeneration not granting the Rage damage effect (TarikBeentjes61)
+* Fix offhand weapon unequip during node power process with Giant's Blood (LocalIdentity)
+* Fix Mace Strike import and "Two Hand" naming on items (Blitz54)
+* Fix low life defence mods not applying sometimes when using Starkonja's, Rise of the Phoenix and Coward Legacy (NamNgHH)
+* Fix some build site links not working (Peechey)
+* Fix missing Eternal Mark support (Peechey)
+* Fix Corrupted Blood config not showing for Corrupting Cry Supports (Peechey)
+* Fix item-granted skills counting toward socket group limit (LocalIdentity)
+* Fix Uhtred supports counting Meta gems as supports
+* Fix Barrage incorrectly granting damage to some skills
+* Fix Stomping Ground and Ferocious Roar not working when using a Talisman (LocalIdentity)
+* Fix "against Enemies within 2m" mods not applying unless distance was exactly 2m (avtobus32)
+* Fix many skills not enabling the Wither config option (krryan)
+* Fix Essence mod list when using a Quarterstaff (vaisest)
+* Fix URL spoofing issue with imported URLs (Wires77)
+
+--- Accuracy Improvements ---
+* Remove weapon bases that did not exist yet (Blitz54)
+* Fix parsing of Molten One's Gift fire damage Armour Break mod (Eucelia)
+* Fix Keeper of the Arc legacy mod value (Blitz54)
+* Fix Show All Configurations hiding some options
+* Fix Effigy of Cruelty missing Critical Weakness mod (Blitz54)
+* Fix variant text ordering for The Adorned and Yoke of Suffering (poikende)
+
+VERSION[0.15.0][2026/01/14]
+
+--- New to Path of Building ---
+* Add support for Transcendent Limbs (Blitz54)
+* Add new Ancient Augment soul cores (Blitz54)
+* Add support for the rare variant of The Adorned (Wires77)
+* Add Guatelitzi's Ablation, Expand (Blitz54)
+* Add support for Rageforged support gems (laFleuere2)
+* Add support for Arakaali's Lust (ain9156)
+* Add support for Falling Thunder projectiles (mauriliogenovese)
+* Add support for count of minions in your Presence (Dimencia)
+* Add Default Item Quality Value option into options (mateokladaric)
+* Add support for Bulwark and Primal Hunger Keystones (MrHB212)
+
+--- Fixed Crashes ---
+* Fix crash on importing build using the rare variant of The Adorned (Wires77)
+
+--- User Interface ---
+* Show "Twice Corrupted" text on imported items (Blitz54)
+
+--- Fixed Calculations ---
+* Fix Qimah quest not importing when all resist was taken by the player (Kenishi)
+* Fix Berserk HP loss while inactive and Rage effect mod (mateokladaric)
+
+--- Fixed Behaviours ---
+* Fix being able to dual-wield Spears (mauriliogenovese)
+* Fix Armour Break not appearing when using Mark for Death (mateokladaric)
+
+--- Accuracy Improvements ---
+* Fixed names for Ascendancy root nodes (Nickomang)
+* Remove supports that aren't drop enabled (Blitz54)
+* Fix Maligaro's Virtuosity variant (Wires77)
+* Fix Artillery Ballista missing skill part name (mateokladaric)
+
+--- Fixed Bugs ---
+* Fix increased effect of notables from Time-Lost jewels breaking notable tooltip (paul-rl)
+
+
 VERSION[0.14.0][2025/12/19]
 
 --- New to Path of Building ---

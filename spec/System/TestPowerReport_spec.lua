@@ -1,0 +1,95 @@
+describe("PowerReportListControl", function()
+	local PowerReportListControl
+
+	before_each(function()
+		LoadModule("Classes/PowerReportListControl")
+		PowerReportListControl = common.classes.PowerReportListControl
+	end)
+
+	local function relist(originalList, showClusters, allocated)
+		local control = {
+			originalList = originalList,
+			showClusters = showClusters or false,
+			allocated = allocated or false,
+		}
+		PowerReportListControl.ReList(control)
+		return control.list
+	end
+
+	it("Show Unallocated excludes allocated nodes", function()
+		local list = relist({
+			{ name = "allocated", power = 10, pathDist = 1, allocated = true },
+			{ name = "unallocated", power = 5, pathDist = 1, allocated = false },
+		}, false, false)
+
+		assert.are.equal(1, #list)
+		assert.are.equal("unallocated", list[1].name)
+	end)
+
+	it("Show Allocated includes allocated nodes", function()
+		local list = relist({
+			{ name = "allocated", power = -10, pathDist = 1, allocated = true },
+			{ name = "unallocated", power = 5, pathDist = 1, allocated = false },
+		}, false, true)
+
+		assert.are.equal(1, #list)
+		assert.are.equal("allocated", list[1].name)
+	end)
+end)
+
+describe("PowerBuilder", function()
+	it("calculates multi-node paths for report rows and keeps standalone heat map scores", function()
+		newBuild()
+		local connector = { }
+		local hidden = { type = "Normal", modKey = "hidden", pathDist = 2, power = { } }
+		local visible = { type = "Notable", modKey = "visible", pathDist = 2, power = { } }
+		local mastery = { type = "Mastery", modKey = "mastery", pathDist = 2, power = { } }
+		local allocated = { type = "Normal", modKey = "allocated", alloc = true, pathDist = 0, power = { } }
+		local adjacent = { type = "Normal", modKey = "adjacent", pathDist = 1, power = { } }
+		for _, node in ipairs({ hidden, visible, mastery }) do
+			node.path = { node, connector }
+		end
+		allocated.depends = { allocated, connector }
+		adjacent.path = { adjacent }
+
+		local pathCalls = 0
+		local calcsTab = setmetatable({
+			powerStat = { stat = "TotalDPS" },
+			mainEnv = { grantedPassives = { }, radiusJewelList = { } },
+			build = {
+				treeTab = build.treeTab,
+				spec = { nodes = { hidden, visible, mastery, allocated, adjacent }, tree = { clusterNodeMap = { } } },
+			},
+			miscCalculator = { function(override)
+				local nodes = override.addNodes or override.removeNodes
+				local dps = 100
+				if nodes[connector] then
+					pathCalls = pathCalls + 1
+					dps = override.removeNodes and 90 or 130
+				elseif not nodes[hidden] and not nodes[allocated] then
+					dps = 110
+				end
+				return { TotalDPS = dps }
+			end, { TotalDPS = 100 } },
+		}, common.classes.CalcsTab)
+		local function runBuilder(func)
+			local builder = coroutine.create(func)
+			repeat
+				assert(coroutine.resume(builder, calcsTab))
+			until coroutine.status(builder) == "dead"
+		end
+		runBuilder(calcsTab.PowerBuilder)
+		assert.are.equal(0, pathCalls)
+		assert.is_true(visible.power.pathPowerPending)
+		runBuilder(calcsTab.PathPowerBuilder)
+
+		assert.are.equal(2, pathCalls)
+		assert.is_nil(visible.power.pathPowerPending)
+		assert.are.equal(0, hidden.power.singleStat)
+		assert.are.equal(10, mastery.power.singleStat)
+		assert.are.equal(10, adjacent.power.pathPower)
+		assert.are.equal(30, visible.power.pathPower)
+		assert.are.equal(0, allocated.power.singleStat)
+		assert.are.equal(-10, allocated.power.pathPower)
+	end)
+end)

@@ -1135,9 +1135,6 @@ return {
 			BGTree=1,
 			BGTreeActive=2
 		},
-		["background_1024_1024_BC7.dds.zst"]={
-			Background2=1
-		},
 		["group-background_104_104_BC7.dds.zst"]={
 			PSSkillFrame=3,
 			PSSkillFrameActive=2,
@@ -33012,7 +33009,7 @@ return {
 			group=1302,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
-			name="Master of the Elements",
+			name="Invoker",
 			orbit=9,
 			orbitIndex=24,
 			skill=9994,
@@ -51123,7 +51120,7 @@ return {
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			isSwitchable=true,
-			name="Necromancer",
+			name="Lich",
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich"
@@ -64496,7 +64493,7 @@ return {
 			group=35,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
-			name="Brute",
+			name="Warbringer",
 			orbit=6,
 			orbitIndex=48,
 			skill=33812,
@@ -95163,7 +95160,7 @@ return {
 			group=366,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
-			name="Gambler",
+			name="Gemling Legionnaire",
 			orbit=9,
 			orbitIndex=72,
 			skill=55536,

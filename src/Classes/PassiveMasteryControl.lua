@@ -10,19 +10,33 @@ local m_max = math.max
 local m_floor = math.floor
 
 --constructor
-local PassiveMasteryControlClass = newClass("PassiveMasteryControl", "ListControl", function(self, anchor, rect, list, treeTab, node, saveButton)
+---@class PassiveMasteryControl: ListControl
+local PassiveMasteryControlClass = newClass("PassiveMasteryControl", "ListControl")
+
+---@class MasterListElem
+---@field label string
+---@field id number
+
+---@param anchor Anchor?
+---@param rect Rect
+---@param list MasterListElem[]
+---@param treeTab TreeTab
+---@param node Node
+---@param saveButton ButtonControl
+function PassiveMasteryControlClass:PassiveMasteryControl(anchor, rect, list, treeTab, node, saveButton)
 	self.list = list or { }
 	-- automagical width
 	for j=1,#list do
 		rect[3] = m_max(rect[3], DrawStringWidth(16, "VAR", list[j].label) + 5)
 	end
-	self.ListControl(anchor, rect, 16, false, false, self.list)
+	self:ListControl(anchor, rect, 16, nil, false, self.list)
 	self.treeTab = treeTab
 	self.treeView = treeTab.viewer
 	self.node = node
 	self.selIndex = nil
 	self.saveButton = saveButton
-end)
+	return self
+end
 
 function PassiveMasteryControlClass:Draw(viewPort)
 	self.ListControl.Draw(self, viewPort)
@@ -39,7 +53,12 @@ function PassiveMasteryControlClass:AddValueTooltip(tooltip, index, effect)
 	self.node.sd = self.treeTab.build.spec.tree.masteryEffects[effect.id].sd
 	self.node.allMasteryOptions = false
 	self.treeTab.build.spec.tree:ProcessStats(self.node)
-	self.treeView:AddNodeTooltip(tooltip, self.node, self.treeTab.build)
+	-- calculate inc from SmallPassiveSkillEffect
+	local incSmallPassiveSkillEffect = 0
+	for _, node in pairs(self.treeTab.build.spec.allocNodes) do
+		incSmallPassiveSkillEffect = incSmallPassiveSkillEffect + node.modList:Sum("INC", nil ,"SmallPassiveSkillEffect")
+	end
+	self.treeView:AddNodeTooltip(tooltip, self.node, self.treeTab.build, incSmallPassiveSkillEffect)
 end
 
 function PassiveMasteryControlClass:OnSelClick(index, mastery, doubleClick)

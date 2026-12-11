@@ -3,13 +3,15 @@
 -- Module: Calc Defence
 -- Performs defence calculations.
 --
-local calcs = ...
+---@class Calcs
+local calcs = require("Modules.CalcBase")
 
 local pairs = pairs
 local ipairs = ipairs
 local t_insert = table.insert
 local m_min = math.min
 local m_max = math.max
+local m_abs = math.abs
 local m_floor = math.floor
 local m_ceil = math.ceil
 local m_sqrt = math.sqrt
@@ -48,8 +50,8 @@ function calcs.deflectChance(deflection, accuracy)
 	if deflection < 1 then
 		return 0
 	end
-	local rawChance = ( accuracy * 0.9 ) / ( accuracy + deflection * 0.2 ) * 100
-	return 100 - m_max(m_min(round(rawChance), 100), 0)
+	local chanceToNotDeflect = accuracy / ( accuracy + deflection * 0.12 ) * 150 - 50
+	return m_max(m_min(100 - round(chanceToNotDeflect), data.misc.DeflectionChanceCap), 0)
 end
 -- Calculate damage reduction from armour, float
 function calcs.armourReductionF(armour, raw)
@@ -85,14 +87,15 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 	for _, res in ipairs({ "Life", "Mana", "Spirit" }) do
 		local base = modDB:Sum("BASE", nil, res)
 		local extra = modDB:Sum("BASE", nil, "Extra" .. res)
+		local total = modDB:Sum("BASE", nil, res .. "Total")
 		local inc = modDB:Sum("INC", nil, res)
 		local more = modDB:More(nil, res)
 		local conv = m_min(modDB:Sum("BASE", nil, res .. "ConvertToEnergyShield", res .. "ConvertToArmour", res .. "ConvertToEvasion"), 100)
 		local override = modDB:Override(nil, res)
 		output[res.."HasOverride"] = override ~= nil
-		output[res] = override or m_max(round((base * (1 - conv/100) + extra) * (1 + inc/100) * more), 1)
+		output[res] = override or m_max(round((base * (1 - conv/100) + extra) * (1 + inc/100) * more + total), 1)
 		if breakdown then
-			if inc ~= 0 or more ~= 1 or conv ~= 0 or extra ~= 0 then
+			if inc ~= 0 or more ~= 1 or conv ~= 0 or extra ~= 0 or total ~= 0 then
 				breakdown[res][1] = s_format("%g ^8(base)", base)
 				if conv ~= 0 then
 					t_insert(breakdown[res], s_format("x %.2f ^8(converted from)", 1 - conv/100))
@@ -109,7 +112,10 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 				if more ~= 1 then
 					t_insert(breakdown[res], s_format("x %.2f ^8(more/less)", more))
 				end
-				if inc ~= 0 or more ~= 1 then
+				if total ~= 0 then
+					t_insert(breakdown[res], s_format("+ %g ^8(total)", total))
+				end
+				if inc ~= 0 or more ~= 1 or total ~= 0 then
 					t_insert(breakdown[res], s_format("= %g", output[res]))
 				end
 			end
@@ -189,7 +195,9 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		breakdown.SpiritReserved = { reservations = { } }
 	end
 	for _, activeSkill in ipairs(actor.activeSkillList) do
-		if (activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] then
+		local activeInWeaponSet = activeSkill.actor == actor or activeSkill.skillData.reservesInAllWeaponSets
+		local isTotemAndAncestralBond = activeSkill.skillTypes[SkillType.SummonsTotem] and modDB:Flag(nil, "AncestralBond")
+		if activeInWeaponSet and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
 			local skillModList = activeSkill.skillModList
 			local skillCfg = activeSkill.skillCfg
 			local mult = floor(skillModList:More(skillCfg, "ReservationMultiplier"), 4)
@@ -219,6 +227,16 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				pool.Life.baseFlat = skillModList:Sum("BASE", skillCfg, "LifeCostBase") + (activeSkill.activeEffect.grantedEffectLevel.cost.Life or 0)
 			end
 			pool.Life.basePercent = activeSkill.skillData.lifeReservationPercent or activeSkill.activeEffect.grantedEffectLevel.lifeReservationPercent or 0
+			if activeSkill.skillTypes[SkillType.IsBlasphemy] and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
+				-- Sadly no better way to get key/val table element count in lua.
+				local instances = 0
+				for _ in pairs(activeSkill.activeEffect.srcInstance.supportEffect.isSupporting) do
+					instances = instances + 1
+				end
+				for name, values in pairs(pool) do
+					values.baseFlat = values.baseFlat + (activeSkill.skillData["blasphemyReservationFlat" .. name] or 0) * instances
+				end
+			end
 			if skillModList:Flag(skillCfg, "BloodMagicReserved") then
 				pool.Life.baseFlat = pool.Life.baseFlat + pool.Mana.baseFlat
 				pool.Mana.baseFlat = 0
@@ -229,10 +247,18 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				activeSkill.skillData["LifeReservationPercentForced"] = activeSkill.skillData["ManaReservationPercentForced"]
 				activeSkill.skillData["ManaReservationPercentForced"] = nil
 			end
+			local spiritToLifeReservation = skillModList:Sum("BASE", skillCfg, "LifeReservePercentPerSpirit")
+			if spiritToLifeReservation > 0 then
+				pool.Life.basePercent = pool.Life.basePercent + pool.Spirit.baseFlat * spiritToLifeReservation
+				pool.Spirit.baseFlat = 0
+				pool.Life.basePercent = pool.Life.basePercent + pool.Spirit.basePercent * spiritToLifeReservation
+				pool.Spirit.basePercent = 0
+			end
 			for name, values in pairs(pool) do
 				values.more = skillModList:More(skillCfg, name.."Reserved", "Reserved")
 				values.inc = skillModList:Sum("INC", skillCfg, name.."Reserved", "Reserved")
 				values.efficiency = m_max(skillModList:Sum("INC", skillCfg, name.."ReservationEfficiency", "ReservationEfficiency"), -100)
+				values.efficiencyMore = skillModList:More(skillCfg, name.."ReservationEfficiency", "ReservationEfficiency")
 				-- used for Arcane Cloak calculations in ModStore.GetStat
 				actor[name.."Efficiency"] = values.efficiency
 				if activeSkill.skillData[name.."ReservationFlatForced"] then
@@ -241,7 +267,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 					local baseFlatVal = values.baseFlat * mult
 					values.reservedFlat = 0
 					if values.more > 0 and values.inc > -100 and baseFlatVal ~= 0 then
-						values.reservedFlat = m_max(round(baseFlatVal * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100), 0), 0)
+						values.reservedFlat = m_max(round(baseFlatVal * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100) / values.efficiencyMore, 0), 0)
 					end
 				end
 				if activeSkill.skillData[name.."ReservationPercentForced"] then
@@ -250,30 +276,18 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 					local basePercentVal = values.basePercent * mult
 					values.reservedPercent = 0
 					if values.more > 0 and values.inc > -100 and basePercentVal ~= 0 then
-						values.reservedPercent = m_max(round(basePercentVal * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100), 2), 0)
+						values.reservedPercent = m_max(round(basePercentVal * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100) / values.efficiencyMore, 2), 0)
 					end
 				end
 				if activeSkill.activeMineCount then
 					values.reservedFlat = values.reservedFlat * activeSkill.activeMineCount
 					values.reservedPercent = values.reservedPercent * activeSkill.activeMineCount
 				end
-				if activeSkill.skillTypes[SkillType.MultipleReservation] then
+				if activeSkill.skillTypes[SkillType.MultipleReservation] or isTotemAndAncestralBond then
 					local activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
 					values.count = activeSkillCount
 					local minionFreeSpiritCount = skillModList:Sum("BASE", skillCfg, "MinionFreeSpiritCount")
 					values.reservedFlat = values.reservedFlat * m_max(activeSkillCount - minionFreeSpiritCount, 0)
-				end
-				if activeSkill.skillTypes[SkillType.IsBlasphemy] and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting and activeSkill.skillData["blasphemyReservationFlat" .. name] then
-					-- Sadly no better way to get key/val table element count in lua.
-					local instances = 0
-					for _ in pairs(activeSkill.activeEffect.srcInstance.supportEffect.isSupporting) do
-						instances = instances + 1
-					end
-
-					-- Extra reservation of blasphemy needs to be separated from the reservation caused by curses
-					local blasphemyFlat = activeSkill.skillData["blasphemyReservationFlat" .. name]
-					local blasphemyEffectiveFlat = m_max(m_ceil(blasphemyFlat * mult * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100), 0), 0)
-					values.reservedFlat = values.reservedFlat + blasphemyEffectiveFlat * instances
 				end
 					-- Blood Sacrament increases reservation per stage channelled
 				if activeSkill.skillCfg.skillName == "Blood Sacrament" and activeSkill.activeStageCount then
@@ -291,6 +305,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 							more = values.more ~= 1 and ("x "..values.more),
 							inc = values.inc ~= 0 and ("x "..(1 + values.inc / 100)),
 							efficiency = values.efficiency ~= 0 and ("x " .. round(100 / (100 + values.efficiency), 4)),
+							efficiencyMore = values.efficiencyMore ~= 1 and ("x "..values.efficiencyMore),
 							count = values.count and ("x " ..values.count),
 							total = values.reservedFlat,
 						})
@@ -308,6 +323,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 							more = values.more ~= 1 and ("x "..values.more),
 							inc = values.inc ~= 0 and ("x "..(1 + values.inc / 100)),
 							efficiency = values.efficiency ~= 0 and ("x " .. round(100 / (100 + values.efficiency), 4)),
+							efficiencyMore = values.efficiencyMore ~= 1 and ("x "..values.efficiencyMore),
 							total = values.reservedPercent .. "%",
 						})
 					end
@@ -384,7 +400,7 @@ function calcs.applyDmgTakenConversion(activeSkill, output, breakdown, sourceTyp
 				local effArmourFromEvasion = (output.Evasion * percentOfEvasionApplies / 100)
 				local effArmourFromEnergyShield = (output.EnergyShield * percentOfEnergyShieldApplies / 100)
 				local effArmour = effArmourFromArmour + effArmourFromEvasion + effArmourFromEnergyShield
-				
+
 				armourReduct = round(effArmour ~= 0 and damage ~= 0 and calcs.armourReductionF(effArmour, damage) or 0)
 				armourReduct = m_min(output[damageType.."DamageReductionMax"], armourReduct)
 			end
@@ -408,6 +424,16 @@ function calcs.applyDmgTakenConversion(activeSkill, output, breakdown, sourceTyp
 	end
 	return damageBreakdown, totalDamageTaken
 end
+local function damageMitigationMultiplierForType(output, modDB, damageType, damage, type)
+	local effectiveAppliedArmour = output[type .. "EffectiveAppliedArmour"]
+	local armourDRPercent = calcs.armourReductionF(effectiveAppliedArmour, damage)
+	local flatDRPercent = modDB:Flag(nil, "SelfIgnore" .. "Base" .. type .. "DamageReduction") and 0 or output["Base" .. type .. "DamageReductionWhenHit"] or output["Base" .. type .. "DamageReduction"]
+	local totalDRPercent = m_min(output[damageType .. "DamageReductionMax"], armourDRPercent + flatDRPercent)
+	local enemyOverwhelmPercent = modDB:Flag(nil, "SelfIgnore" .. type .. "DamageReduction") and 0 or output[type .. "EnemyOverwhelm"]
+	local totalDRMulti = 1 - m_max(m_min(output[damageType .. "DamageReductionMax"], totalDRPercent - enemyOverwhelmPercent), 0) / 100
+	local totalResistMult = output[type .. "ResistTakenHitMulti"]
+	return totalResistMult * totalDRMulti
+end
 
 ---Calculates the taken damages from enemy outgoing damage
 ---@param rawDamage number raw incoming damage number, after enemy damage multiplier
@@ -415,18 +441,9 @@ end
 ---@param actor table actor (with output and modDB) for which to calculate the damage
 ---@return number, table sum of damages and a table of taken damage parts
 function calcs.takenHitFromDamage(rawDamage, damageType, actor)
+	---@class Output
 	local output = actor.output
 	local modDB = actor.modDB
-	local function damageMitigationMultiplierForType(damage, type)
-		local effectiveAppliedArmour = output[type .."EffectiveAppliedArmour"]
-		local armourDRPercent = calcs.armourReductionF(effectiveAppliedArmour, damage)
-		local flatDRPercent = modDB:Flag(nil, "SelfIgnore".."Base".. type .."DamageReduction") and 0 or output["Base".. type .."DamageReductionWhenHit"] or output["Base".. type .."DamageReduction"]
-		local totalDRPercent = m_min(output[damageType.."DamageReductionMax"], armourDRPercent + flatDRPercent)
-		local enemyOverwhelmPercent = modDB:Flag(nil, "SelfIgnore".. type .."DamageReduction") and 0 or output[type .."EnemyOverwhelm"]
-		local totalDRMulti = 1 - m_max(m_min(output[damageType.."DamageReductionMax"], totalDRPercent - enemyOverwhelmPercent), 0) / 100
-		local totalResistMult = output[type .."ResistTakenHitMulti"]
-		return totalResistMult * totalDRMulti
-	end
 	local receivedDamageSum = 0
 	local damages = { }
 	for damageConvertedType, convertPercent in pairs(actor.damageShiftTable[damageType]) do
@@ -434,7 +451,7 @@ function calcs.takenHitFromDamage(rawDamage, damageType, actor)
 		if convertPercent > 0 or takenFlat ~= 0 then
 			local convertedDamage = rawDamage * convertPercent / 100
 			local vaalArctic = m_min(-modDB:Sum("MORE", nil, "VaalArcticArmourMitigation") / 100, 1)
-			local reducedDamage = round(m_max(convertedDamage * damageMitigationMultiplierForType(convertedDamage, damageConvertedType) + takenFlat, 0) * output[damageConvertedType .."AfterReductionTakenHitMulti"]) * (1 - vaalArctic)
+			local reducedDamage = round(m_max(convertedDamage * damageMitigationMultiplierForType(output, modDB, damageType, convertedDamage, damageConvertedType) + takenFlat, 0) * output[damageConvertedType .. "AfterReductionTakenHitMulti"]) * (1 - vaalArctic)
 			receivedDamageSum = receivedDamageSum + reducedDamage
 			damages[damageConvertedType] = (reducedDamage > 0 or convertPercent > 0) and reducedDamage or nil
 		end
@@ -454,10 +471,11 @@ end
 ---@param actor table actor (with output and modDB) for which to calculate the pools
 ---@return table pools reduced by damage
 function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
+	---@class Output
 	local output = actor.output
 	local modDB = actor.modDB
 	local poolTbl = poolTable or { }
-	
+
 	local alliesTakenBeforeYou = poolTbl.AlliesTakenBeforeYou
 	if not alliesTakenBeforeYou then
 		alliesTakenBeforeYou = {}
@@ -476,11 +494,14 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 		if output.TotalRadianceSentinelLife then
 			alliesTakenBeforeYou["radianceSentinel"] = { remaining = output.TotalRadianceSentinelLife, percent = output.RadianceSentinelAllyDamageMitigation / 100 }
 		end
+		if output.TotalCompanionLife then
+			alliesTakenBeforeYou["companion"] = { remaining = output.TotalCompanionLife, percent = output.CompanionAllyDamageMitigation / 100 }
+		end
 		if output.AlliedEnergyShield then
 			alliesTakenBeforeYou["soulLink"] = { remaining = output.AlliedEnergyShield, percent = output.SoulLinkMitigation / 100 }
 		end
 	end
-	
+
 	local damageTakenThatCanBeRecouped = poolTbl.damageTakenThatCanBeRecouped or { }
 	local aegis = poolTbl.Aegis
 	if not aegis then
@@ -499,10 +520,10 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 			guard[damageType] = output[damageType.."GuardAbsorb"] or 0
 		end
 	end
-	
+
 	local ward = poolTbl.Ward or output.Ward or 0
-	local restoreWard = modDB:Flag(nil, "WardNotBreak") and ward or 0
-	
+	local wardApplies = modDB:Sum("BASE", nil, "WardBypass") == 0
+
 	local energyShield = poolTbl.EnergyShield or output.EnergyShieldRecoveryCap
 	local mana = poolTbl.Mana or output.ManaUnreserved or 0
 	local life = poolTbl.Life or output.LifeRecoverable or 0
@@ -513,7 +534,7 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 	local resourcesLostToTypeDamage = { Physical = { }, Lightning = { }, Cold = { }, Fire = { }, Chaos = { } }
 	local MoMPoolRemaining = m_huge
 	local esPoolRemaining = m_huge
-	
+
 	local damageRemaindersBeforeES = {}
 	for _, damageType in ipairs(dmgTypeList) do
 		local damageRemainder = damageTable[damageType]
@@ -560,16 +581,10 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 				damageRemainder = damageRemainder - tempDamage
 				resourcesLostToTypeDamage[damageType].sharedGuard = tempDamage >= 1 and tempDamage or nil
 			end
-			if ward > 0 then
-				local tempDamage = m_min(damageRemainder * (1 - (modDB:Sum("BASE", nil, "WardBypass") or 0) / 100), ward)
-				ward = ward - tempDamage
-				damageRemainder = damageRemainder - tempDamage
-				resourcesLostToTypeDamage[damageType].ward = tempDamage >= 1 and tempDamage or nil
-			end
 			damageRemaindersBeforeES[damageType] = damageRemainder > 0 and damageRemainder or nil
 		end
 	end
-	
+
 	for i=#dmgTypeList, 1, -1 do
 		local damageType = dmgTypeList[i]
 		local damageRemainder = damageRemaindersBeforeES[damageType]
@@ -642,23 +657,35 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 				end
 			end
 			if life > 0 then
-				local tempDamage = m_min(damageRemainder, life)
+				local tempDamage = m_min(damageRemainder, life - 1)
 				life = life - tempDamage
 				damageRemainder = damageRemainder - tempDamage
 				resourcesLostToTypeDamage[damageType].life = (resourcesLostToTypeDamage[damageType].life or 0) + (tempDamage > 0 and tempDamage or 0)
+				if ward > 0 and wardApplies then
+					local tempDamage = m_min(damageRemainder, ward)
+					ward = ward - tempDamage
+					damageRemainder = damageRemainder - tempDamage
+					resourcesLostToTypeDamage[damageType].runicWard = tempDamage >= 1 and tempDamage or nil
+				end
+				if damageRemainder > 0 then
+					local tempDamage = m_min(damageRemainder, life)
+					life = life - tempDamage
+					damageRemainder = damageRemainder - tempDamage
+					resourcesLostToTypeDamage[damageType].life = (resourcesLostToTypeDamage[damageType].life or 0) + (tempDamage > 0 and tempDamage or 0)
+				end
 			end
 			overkillDamage = overkillDamage + damageRemainder
 			resourcesLostToTypeDamage[damageType].overkill = damageRemainder >= 1 and damageRemainder or nil
 		end
 	end
 	local hitPoolRemaining = calcLifeHitPoolWithLossPrevention(life, output.Life, output.preventedLifeLoss, lifeLossBelowHalfPrevented) +
-		(MoMPoolRemaining ~= m_huge and MoMPoolRemaining or 0) + (esPoolRemaining ~= m_huge and esPoolRemaining or 0)
+		(MoMPoolRemaining ~= m_huge and MoMPoolRemaining or 0) + (esPoolRemaining ~= m_huge and esPoolRemaining or 0) + (wardApplies and ward or 0)
 
 	return {
 		AlliesTakenBeforeYou = alliesTakenBeforeYou,
 		Aegis = aegis,
 		Guard = guard,
-		Ward = restoreWard,
+		Ward = ward,
 		EnergyShield = energyShield,
 		Mana = mana,
 		Life = life,
@@ -693,6 +720,9 @@ local function incomingDamageBreakdown(breakdownTable, poolsRemaining, output)
 	if output.TotalRadianceSentinelLife and output.TotalRadianceSentinelLife > 0 then
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.GEM.."Total Sentinel of Radiance Life ^7(%d remaining)", output.TotalRadianceSentinelLife - poolsRemaining.AlliesTakenBeforeYou["radianceSentinel"].remaining, poolsRemaining.AlliesTakenBeforeYou["radianceSentinel"].remaining))
 	end
+	if output.TotalCompanionLife and output.TotalCompanionLife > 0 then
+		t_insert(breakdownTable, s_format("\t%d "..colorCodes.GEM.."Total Companion Life ^7(%d remaining)", output.TotalCompanionLife - poolsRemaining.AlliesTakenBeforeYou["companion"].remaining, poolsRemaining.AlliesTakenBeforeYou["companion"].remaining))
+	end
 	if output.AlliedEnergyShield and output.AlliedEnergyShield > 0 then
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.GEM.."Total Allied Energy shield ^7(%d remaining)", output.AlliedEnergyShield - poolsRemaining.AlliesTakenBeforeYou["soulLink"].remaining, poolsRemaining.AlliesTakenBeforeYou["soulLink"].remaining))
 	end
@@ -717,9 +747,6 @@ local function incomingDamageBreakdown(breakdownTable, poolsRemaining, output)
 	if output.sharedGuardAbsorb and output.sharedGuardAbsorb > 0 then
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.SCOURGE.."Shared Guard charge ^7(%d remaining)", output.sharedGuardAbsorb - poolsRemaining.Guard.shared, poolsRemaining.Guard.shared))
 	end
-	if output.Ward and output.Ward > 0 then
-		t_insert(breakdownTable, s_format("\t%d "..colorCodes.WARD.."Ward", output.Ward))
-	end
 	if output.EnergyShieldRecoveryCap ~= poolsRemaining.EnergyShield and output.EnergyShieldRecoveryCap and output.EnergyShieldRecoveryCap > 0 then
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.ES.."Energy Shield ^7(%d remaining)", output.EnergyShieldRecoveryCap - poolsRemaining.EnergyShield, poolsRemaining.EnergyShield))
 	end
@@ -733,6 +760,9 @@ local function incomingDamageBreakdown(breakdownTable, poolsRemaining, output)
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life ^7Loss Prevented", poolsRemaining.LifeLossLostOverTime + poolsRemaining.LifeBelowHalfLossLostOverTime))
 	end
 	t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life ^7(%d remaining)", output.LifeRecoverable - poolsRemaining.Life, poolsRemaining.Life))
+	if output.Ward and output.Ward > 0 then
+		t_insert(breakdownTable, s_format("\t%d "..colorCodes.WARD.."Runic Ward ^7(%d remaining)", output.Ward - poolsRemaining.Ward, poolsRemaining.Ward))
+	end
 	if poolsRemaining.OverkillDamage >= 1 then
 		t_insert(breakdownTable, s_format("\t%d "..colorCodes.NEGATIVE.."Overkill damage", poolsRemaining.OverkillDamage))
 	end
@@ -741,23 +771,42 @@ local function incomingDamageBreakdown(breakdownTable, poolsRemaining, output)
 	return breakdownTable
 end
 
+local function calcRecoup(output, breakdown, modDB, recoup, recoupType, damageType)
+	output[damageType .. recoupType .. "Recoup"] = recoup * output[recoupType .. "RecoveryRateMod"]
+	output["anyRecoup"] = output["anyRecoup"] + output[damageType .. recoupType .. "Recoup"]
+	if breakdown then
+		if output[recoupType .. "RecoveryRateMod"] ~= 1 then
+			breakdown[damageType .. recoupType .. "Recoup"] = {
+				s_format("%d%% ^8(base)", recoup),
+				s_format("* %.2f ^8(recovery rate modifier)", output[recoupType .. "RecoveryRateMod"]),
+				s_format("= %.1f%% over %d seconds", output[damageType .. recoupType .. "Recoup"], (modDB:Flag(nil, "4Second" .. recoupType .. "Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8)
+			}
+		else
+			breakdown[damageType .. recoupType .. "Recoup"] = { s_format("%d%% over %d seconds", output[damageType .. recoupType .. "Recoup"], (modDB:Flag(nil, "4Second" .. recoupType .. "Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8) }
+		end
+	end
+end
 -- Performs all ingame and related defensive calculations
 function calcs.defence(env, actor)
+	---@type ModDB
 	local modDB = actor.modDB
 	local enemyDB = actor.enemy.modDB
+	---@class Output
 	local output = actor.output
+	---@class Breakdown
 	local breakdown = actor.breakdown
 
 	local condList = modDB.conditions
 
 	-- Action Speed
 	output.ActionSpeedMod = calcs.actionSpeedMod(actor)
-	
+
 	-- Armour defence types for conditionals
 	for _, slot in pairs({"Helmet","Gloves","Boots","Body Armour","Weapon 2","Weapon 3"}) do
-		local armourData = actor.itemList[slot] and actor.itemList[slot].armourData
+		local item = actor.itemList[slot]
+		local armourData = item and item.armourData
 		if armourData then
-			local wardBase = armourData.Ward or 0
+			local wardBase = item:GetArmourDataValue("Ward", actor.level)
 			if wardBase > 0 then
 				output["WardOnAllArmourItems"] = (output["WardOnAllArmourItems"] or 0) + wardBase
 				if slot == "Body Armour" and modDB:Flag(nil, "DoubleBodyArmourDefence") then
@@ -767,7 +816,7 @@ function calcs.defence(env, actor)
 
 			end
 
-			local energyShieldBase = armourData.EnergyShield or 0
+			local energyShieldBase = item:GetArmourDataValue("EnergyShield", actor.level)
 			if energyShieldBase > 0 then
 				output["EnergyShieldOnAllArmourItems"] = (output["EnergyShieldOnAllArmourItems"] or 0) + energyShieldBase
 				if slot == "Body Armour" and modDB:Flag(nil, "DoubleBodyArmourDefence") then
@@ -776,10 +825,10 @@ function calcs.defence(env, actor)
 				output["EnergyShieldOn"..slot] = energyShieldBase
 			end
 
-			local armourBase = armourData.Armour or 0
+			local armourBase = item:GetArmourDataValue("Armour", actor.level)
 			if armourBase > 0 then
 				output["ArmourOnAllArmourItems"] = (output["ArmourOnAllArmourItems"] or 0) + armourBase
-				if slot == "Body Armour" then 
+				if slot == "Body Armour" then
 					if modDB:Flag(nil, "DoubleBodyArmourDefence") then
 						armourBase = armourBase * 2
 					end
@@ -790,7 +839,7 @@ function calcs.defence(env, actor)
 				output["ArmourOn"..slot] = armourBase
 			end
 
-			local evasionBase = armourData.Evasion or 0
+			local evasionBase = item:GetArmourDataValue("Evasion", actor.level)
 			if evasionBase > 0 then
 				output["EvasionOnAllArmourItems"] = (output["EvasionOnAllArmourItems"] or 0) + evasionBase
 				if slot == "Body Armour" then
@@ -807,9 +856,10 @@ function calcs.defence(env, actor)
 		end
 	end
 
+	---@alias MinMaxTotalBreakdownResist [string, string, string]
 	-- Resistances
 	output["PhysicalResist"] = 0
-	
+
 	-- Process Resistance conversion mods
 	for _, resFrom in ipairs(resistTypeList) do
 		local maxRes
@@ -830,7 +880,7 @@ function calcs.defence(env, actor)
 			end
 		end
 	end
-	
+
 	for _, resFrom in ipairs(resistTypeList) do
 		local res
 		for _, resTo in ipairs(resistTypeList) do
@@ -856,7 +906,7 @@ function calcs.defence(env, actor)
 			end
 		end
 	end
-	
+
 	-- Highest Maximum Elemental Resistance for Melding of the Flesh
 	if modDB:Flag(nil, "ElementalResistMaxIsHighestResistMax") then
 		local highestResistMax = 0;
@@ -874,7 +924,7 @@ function calcs.defence(env, actor)
 			end
 		end
 	end
-	
+
 	for _, elem in ipairs(resistTypeList) do
 		local min, max, total, dotTotal, totemTotal, totemMax
 		min = data.misc.ResistFloor
@@ -892,7 +942,7 @@ function calcs.defence(env, actor)
 			local base = modDB:Sum("BASE", nil, "Totem"..elem.."Resist", isElemental[elem] and "TotemElementalResist")
 			totemTotal = base * m_max(calcLib.mod(modDB, nil, "Totem"..elem.."Resist", isElemental[elem] and "TotemElementalResist"), 0)
 		end
-		
+
 		-- Fractional resistances are truncated
 		total = m_modf(total)
 		-- Unnatural Resilience needs FireResistTotal before we calc FireResistMax
@@ -902,14 +952,14 @@ function calcs.defence(env, actor)
 			max = modDB:Override(nil, elem.."ResistMax") or m_min(data.misc.MaxResistCap, modDB:Sum("BASE", nil, elem.."ResistMax", isElemental[elem] and "ElementalResistMax") + blockMaxBonus)
 		else
 			max = modDB:Override(nil, elem.."ResistMax") or m_min(data.misc.MaxResistCap, modDB:Sum("BASE", nil, elem.."ResistMax", isElemental[elem] and "ElementalResistMax"))
-		end		
-		
+		end
+
 		dotTotal = dotTotal and m_modf(dotTotal) or total
 		totemTotal = m_modf(totemTotal)
 		min = m_modf(min)
 		max = m_modf(max)
 		totemMax = m_modf(totemMax)
-		
+
 		local final = m_max(m_min(total, max), min)
 		local dotFinal = m_max(m_min(dotTotal, max), min)
 		local totemFinal = m_max(m_min(totemTotal, totemMax), min)
@@ -946,9 +996,9 @@ function calcs.defence(env, actor)
 		breakdown.Mana = { slots = { } }
 		breakdown.Spirit = { slots = { } }
 	end
-	if actor == env.minion then
-		calcs.doActorLifeManaSpirit(env.minion)
-		calcs.doActorLifeManaSpiritReservation(env.minion)
+	if actor == env.minion or actor == env.player then
+		calcs.doActorLifeManaSpirit(actor, true)
+		calcs.doActorLifeManaSpiritReservation(actor)
 	end
 
 	-- Block
@@ -980,7 +1030,9 @@ function calcs.defence(env, actor)
 	elseif modDB:Flag(nil, "MaxBlockIfNotBlockedRecently") then
 		output.BlockChance = output.BlockChanceMax
 	else
-		local totalBlockChance = (baseBlockChance + modDB:Sum("BASE", nil, "BlockChance")) * calcLib.mod(modDB, nil, "BlockChance")
+		local inc = modDB:Sum("INC", nil, "BlockChance")
+		local more = modDB:More(nil, "BlockChance")
+		local totalBlockChance = round((baseBlockChance + modDB:Sum("BASE", nil, "BlockChance")) * (1 + inc/100) * more)
 		output.BlockChance = m_min(totalBlockChance, output.BlockChanceMax)
 		output.BlockChanceOverCap = m_max(0, totalBlockChance - output.BlockChanceMax)
 	end
@@ -988,9 +1040,9 @@ function calcs.defence(env, actor)
 	if modDB:Flag(nil, "SpellBlockChanceMaxIsBlockChanceMax") then
 		output.SpellBlockChanceMax = output.BlockChanceMax
 	else
-		output.SpellBlockChanceMax = m_min(modDB:Override(nil, "BlockChanceMax") or (modDB:Sum("BASE", nil, "BaseSpellBlockChanceMax") + modDB:Sum("BASE", nil, "SpellBlockChanceMax")), data.misc.BlockChanceCap)
+		output.SpellBlockChanceMax = m_min(modDB:Override(nil, "BlockChanceMax") or (modDB:Sum("BASE", nil, "BaseSpellBlockChanceMax") + modDB:Sum("BASE", nil, "SpellBlockChanceMax") + modDB:Sum("BASE", nil, "BlockChanceMax")), data.misc.BlockChanceCap)
 	end
-	if modDB:Flag(nil, "MaxSpellBlockIfNotBlockedRecently") then 
+	if modDB:Flag(nil, "MaxSpellBlockIfNotBlockedRecently") then
 		output.SpellBlockChance = output.SpellBlockChanceMax
 		output.SpellProjectileBlockChance = output.SpellBlockChanceMax
 	elseif modDB:Flag(nil, "SpellBlockChanceIsBlockChance") then
@@ -998,10 +1050,13 @@ function calcs.defence(env, actor)
 		output.SpellProjectileBlockChance = output.ProjectileBlockChance
 		output.SpellBlockChanceOverCap = output.BlockChanceOverCap
 	else
-		local totalSpellBlockChance = modDB:Sum("BASE", nil, "SpellBlockChance") * calcLib.mod(modDB, nil, "SpellBlockChance")
+		local inc = modDB:Sum("INC", nil, "BlockChance")
+		local more = modDB:More(nil, "BlockChance")
+		local totalSpellBlockChance = round(output.BlockChance + modDB:Sum("BASE", nil, "SpellBlockChance") * (1 + inc/100) * more)
 		output.SpellBlockChance = m_min(totalSpellBlockChance, output.SpellBlockChanceMax)
 		output.SpellBlockChanceOverCap = m_max(0, totalSpellBlockChance - output.SpellBlockChanceMax)
-		output.SpellProjectileBlockChance = m_max(m_min(output.SpellBlockChance + modDB:Sum("BASE", nil, "ProjectileSpellBlockChance") * calcLib.mod(modDB, nil, "SpellBlockChance"), output.SpellBlockChanceMax), 0)
+		local spellProjectileBlockChance = m_min(output.SpellBlockChance + modDB:Sum("BASE", nil, "ProjectileSpellBlockChance") * calcLib.mod(modDB, nil, "SpellBlockChance"), output.SpellBlockChanceMax)
+		output.SpellProjectileBlockChance = m_max(spellProjectileBlockChance, output.ProjectileBlockChance, 0)
 	end
 	if breakdown then
 		breakdown.BlockChance = {
@@ -1043,7 +1098,7 @@ function calcs.defence(env, actor)
 		end
 	end
 	output.EffectiveAverageBlockChance = (output.EffectiveBlockChance + output.EffectiveProjectileBlockChance + output.EffectiveSpellBlockChance + output.EffectiveSpellProjectileBlockChance) / 4
-    output.BlockEffect = 100 - modDB:Sum("BASE", nil, "BlockEffect")
+	output.BlockEffect = 100 - modDB:Sum("BASE", nil, "BlockEffect")
 	if output.BlockEffect ~= 0 then
 		output.ShowBlockEffect = true
 		output.DamageTakenOnBlock = 100 - output.BlockEffect
@@ -1058,7 +1113,13 @@ function calcs.defence(env, actor)
 			modDB:NewMod("EnergyShieldRecharge", "INC", m_floor(mod.value * multiplier), mod.source, mod.flags, mod.keywordFlags, unpack(modifiers))
 		end
 	end
-	
+	if modDB:Flag(nil, "MovementSpeedAppliesToEnergyShieldRecharge") then
+		-- Jiquani's Thesis boots conversion
+		for i, value in ipairs(modDB:Tabulate("INC", {}, "MovementSpeed")) do
+			local mod = value.mod
+			modDB:NewMod("EnergyShieldRecharge", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+		end
+	end
 	if modDB:Flag(nil, "ManaRegenAppliesToEnergyShieldRecharge") then
 		-- Mana Regen conversion from Waveshaper
 		for i, value in ipairs(modDB:Tabulate("INC",  { }, "ManaRegen")) do
@@ -1066,46 +1127,73 @@ function calcs.defence(env, actor)
 			modDB:NewMod("EnergyShieldRecharge", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
 		end
 	end
-
+	if modDB:Flag(nil, "LifeRegenAppliesToManaRegen") then
+		-- Life Regen conversion from Kurgal's Gaze
+		for i, value in ipairs(modDB:Tabulate("INC", {}, "LifeRegen")) do
+			local mod = value.mod
+			modDB:NewMod("ManaRegen", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+		end
+	end
 	if modDB:Flag(nil, "EnergyShieldIncreasedByOvercappedColdRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EnergyShieldIncreasedByOvercappedColdRes")) do
-				local mod = value.mod
-				modDB:NewMod("EnergyShield", "INC", output.ColdResistOverCap, mod.source)
+			local mod = value.mod
+			modDB:NewMod("EnergyShield", "INC", output.ColdResistOverCap, mod.source)
+			break
+		end
+	end
+	if modDB:Flag(nil, "EnergyShieldIncreasedByUncappedColdRes") then
+		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EnergyShieldIncreasedByUncappedColdRes")) do
+			local mod = value.mod
+			modDB:NewMod("EnergyShield", "INC", output.ColdResistTotal, mod.source)
 			break
 		end
 	end
 	if modDB:Flag(nil, "ArmourIncreasedByUncappedFireRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "ArmourIncreasedByUncappedFireRes")) do
-				local mod = value.mod
-				modDB:NewMod("Armour", "INC", output.FireResistTotal, mod.source)
+			local mod = value.mod
+			modDB:NewMod("Armour", "INC", output.FireResistTotal, mod.source)
 			break
 		end
 	end
 	if modDB:Flag(nil, "ArmourIncreasedByOvercappedFireRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "ArmourIncreasedByOvercappedFireRes")) do
 			local mod = value.mod
-			modDB:NewMod("Armour", "INC", output.FireResistOverCap, mod.source)			
+			modDB:NewMod("Armour", "INC", output.FireResistOverCap, mod.source)
 			break
 		end
 	end
 	if modDB:Flag(nil, "EvasionRatingIncreasedByUncappedColdRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EvasionRatingIncreasedByUncappedColdRes")) do
 			local mod = value.mod
-			modDB:NewMod("Evasion", "INC", output.ColdResistTotal, mod.source)			
+			modDB:NewMod("Evasion", "INC", output.ColdResistTotal, mod.source)
+			break
+		end
+	end
+	if modDB:Flag(nil, "EvasionRatingIncreasedByUncappedLightningRes") then
+		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EvasionRatingIncreasedByUncappedLightningRes")) do
+			local mod = value.mod
+			modDB:NewMod("Evasion", "INC", output.LightningResistTotal, mod.source)
 			break
 		end
 	end
 	if modDB:Flag(nil, "EvasionRatingIncreasedByOvercappedColdRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EvasionRatingIncreasedByOvercappedColdRes")) do
 			local mod = value.mod
-			modDB:NewMod("Evasion", "INC", output.ColdResistOverCap, mod.source)			
+			modDB:NewMod("Evasion", "INC", output.ColdResistOverCap, mod.source)
 			break
 		end
 	end
 	if modDB:Flag(nil, "EvasionRatingIncreasedByOvercappedLightningRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EvasionRatingIncreasedByOvercappedLightningRes")) do
 			local mod = value.mod
-			modDB:NewMod("Evasion", "INC", output.LightningResistOverCap, mod.source)			
+			modDB:NewMod("Evasion", "INC", output.LightningResistOverCap, mod.source)
+			break
+		end
+	end
+	if modDB:Flag(nil, "AilmentThresholdIncreasedByUncappedChaosRes") then
+		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "AilmentThresholdIncreasedByUncappedChaosRes")) do
+			local mod = value.mod
+			modDB:NewMod("AilmentThreshold", "INC", output.ChaosResistTotal, mod.source)
 			break
 		end
 	end
@@ -1113,7 +1201,6 @@ function calcs.defence(env, actor)
 	do
 		-- Pre-calculate Life/Mana/Spirit for mods such as Beidat's hand
 		calcs.doActorLifeManaSpirit(actor, true)
-		local ward = 0
 		local energyShield = 0
 		local armour = 0
 		local evasion = 0
@@ -1124,10 +1211,11 @@ function calcs.defence(env, actor)
 		local gearEvasion = 0
 		local slotCfg = wipeTable(tempTable1)
 		for _, slot in pairs({"Helmet","Gloves","Boots","Body Armour","Weapon 2","Weapon 3"}) do
-			local armourData = actor.itemList[slot] and actor.itemList[slot].armourData
+			local item = actor.itemList[slot]
+			local armourData = item and item.armourData
 			if armourData then
 				slotCfg.slotName = slot
-				wardBase = armourData.Ward or 0
+				wardBase = item:GetArmourDataValue("Ward", actor.level)
 				if wardBase > 0 then
 					if slot == "Body Armour" and modDB:Flag(nil, "DoubleBodyArmourDefence") then
 						wardBase = wardBase * 2
@@ -1135,7 +1223,6 @@ function calcs.defence(env, actor)
 					if modDB:Flag(nil, "EnergyShieldToWard") then
 						local inc = modDB:Sum("INC", slotCfg, "Ward", "Defences", "EnergyShield")
 						local more = modDB:More(slotCfg, "Ward", "Defences")
-						ward = ward + wardBase * (1 + inc / 100) * more
 						gearWard = gearWard + wardBase
 						if breakdown then
 							t_insert(breakdown["Ward"].slots, {
@@ -1148,14 +1235,13 @@ function calcs.defence(env, actor)
 							})
 						end
 					else
-						ward = ward + wardBase * calcLib.mod(modDB, slotCfg, "Ward", "Defences")
 						gearWard = gearWard + wardBase
 						if breakdown then
 							breakdown.slot(slot, nil, slotCfg, wardBase, nil, "Ward", "Defences")
 						end
 					end
 				end
-				energyShieldBase = armourData.EnergyShield or 0
+				energyShieldBase = item:GetArmourDataValue("EnergyShield", actor.level)
 				if energyShieldBase > 0 then
 					if slot == "Body Armour" and modDB:Flag(nil, "DoubleBodyArmourDefence") then
 						energyShieldBase = energyShieldBase * 2
@@ -1179,13 +1265,13 @@ function calcs.defence(env, actor)
 						end
 					end
 				end
-				armourBase = armourData.Armour or 0
+				armourBase = item:GetArmourDataValue("Armour", actor.level)
 				if armourBase > 0 then
 					if slot == "Body Armour" then
 						if modDB:Flag(nil, "DoubleBodyArmourDefence") then
 							armourBase = armourBase * 2
 						end
-						if modDB:Flag(nil, "Unbreakable") then 
+						if modDB:Flag(nil, "Unbreakable") then
 							armourBase = armourBase * 2
 						end
 						if modDB:Flag(nil, "ConvertBodyArmourArmourEvasionToWard") then
@@ -1197,7 +1283,7 @@ function calcs.defence(env, actor)
 						breakdown.slot(slot, nil, slotCfg, armourBase, nil, "Armour", "ArmourAndEvasion", "Defences", slot.."ESAndArmour")
 					end
 				end
-				evasionBase = armourData.Evasion or 0
+				evasionBase = item:GetArmourDataValue("Evasion", actor.level)
 				if evasionBase > 0 then
 					if slot == "Body Armour" then
 						if modDB:Flag(nil, "DoubleBodyArmourDefence") then
@@ -1223,7 +1309,6 @@ function calcs.defence(env, actor)
 			if modDB:Flag(nil, "EnergyShieldToWard") then
 				local inc = modDB:Sum("INC", nil, "Ward", "Defences", "EnergyShield")
 				local more = modDB:More(nil, "Ward", "Defences")
-				ward = ward + wardBase * (1 + inc / 100) * more
 				if breakdown then
 					t_insert(breakdown["Ward"].slots, {
 						base = wardBase,
@@ -1235,7 +1320,6 @@ function calcs.defence(env, actor)
 					})
 				end
 			else
-				ward = ward + wardBase * calcLib.mod(modDB, nil, "Ward", "Defences")
 				if breakdown then
 					breakdown.slot("Global", nil, nil, wardBase, nil, "Ward", "Defences")
 				end
@@ -1275,12 +1359,14 @@ function calcs.defence(env, actor)
 			{ name = "EnergyShield", basePerSlot = {}, globalBase = 0, conversionRate = { }, mods = { "EnergyShield", "Defences" }, modsTotal = { "EnergyShieldTotal" }, defence = true },
 			{ name = "Life", basePerSlot = {}, globalBase = 0, conversionRate = { }, mods = { "Life" }, modsTotal = { "LifeTotal" }, },
 			{ name = "Mana", basePerSlot = {}, globalBase = 0, conversionRate = { }, mods = { "Mana" }, modsTotal = { "ManaTotal" }, },
+			{ name = "Ward", basePerSlot = {}, globalBase = 0, conversionRate = { }, mods = { "Ward", "Defences" }, modsInc = modDB:Flag(nil, "EnergyShieldToWard") and { "EnergyShield" }, modsTotal = { "WardTotal" }, defence = true },
 		}
 		for _, source in ipairs(resourceList) do
 			output[source.name] = (output[source.name] or 0)
 			local totalConversion = 0
 			for _, target in ipairs(resourceList) do
-				source.conversionRate[target.name] = m_min(modDB:Sum("BASE", nil, source.name.."ConvertTo"..target.name), 100)
+				local conversionRate = modDB:Flag(nil, source.name .. "CannotBeConverted") and 0 or modDB:Sum("BASE", nil, source.name .. "ConvertTo" .. target.name)
+				source.conversionRate[target.name] = m_min(conversionRate, 100)
 				totalConversion = totalConversion + source.conversionRate[target.name]
 			end
 			if totalConversion > 100 then
@@ -1292,8 +1378,13 @@ function calcs.defence(env, actor)
 			end
 			source.totalConversion = totalConversion
 			for _, slot in pairs({"Helmet","Gloves","Boots","Body Armour","Weapon 2","Weapon 3"}) do
-				source.basePerSlot[slot] = actor.itemList[slot] and actor.itemList[slot].armourData and actor.itemList[slot].armourData[source.name] or 0
+				local item = actor.itemList[slot]
+				source.basePerSlot[slot] = item and item.armourData and item:GetArmourDataValue(source.name, actor.level) or 0
+				if source.name == "Ward" and slot == "Body Armour" and modDB:Flag(nil, "DoubleBodyArmourDefence") then
+					source.basePerSlot[slot] = source.basePerSlot[slot] * 2
+				end
 			end
+			source.totalBase = modDB:Sum("BASE", nil, unpack(source.modsTotal))
 		end
 		for _, source in ipairs(resourceList) do
 			local globalBase = modDB:Sum("BASE", nil, unpack(source.mods)) + source.globalBase
@@ -1301,6 +1392,7 @@ function calcs.defence(env, actor)
 			if globalOverride then
 				globalBase = globalOverride
 			end
+			local totalBase = source.totalBase
 			for _, target in ipairs(resourceList) do
 				if source.name ~= target.name then
 					if source.defence then
@@ -1321,18 +1413,22 @@ function calcs.defence(env, actor)
 									source.basePerSlot[slot] = source.basePerSlot[slot] * (100 - source.totalConversion) / 100
 								end
 							end
-							target.globalBase = target.globalBase + globalBase * rate / 100
+							local targetBase = globalBase * rate / 100
+							local targetTotalBase = totalBase * rate / 100
+							target.globalBase = target.globalBase + targetBase
+							target.totalBase = target.totalBase + targetTotalBase
 							if breakdown then
-								breakdown.slot("Global", source.name .. " to " .. target.name .. " conversion", nil, globalBase, nil, unpack(target.mods))
+								breakdown.slot("Global", source.name .. " to " .. target.name .. " conversion", nil, targetBase, nil, unpack(target.mods))
 							end
 						end
-						source.globalBase = globalBase * (100 - source.totalConversion) / 100
 					else
 						local gainRate = modDB:Sum("BASE", nil, source.name .. "GainAs" .. target.name)
 						local rate = source.conversionRate[target.name] + gainRate
 						if rate > 0 then
-							local targetBase = math.ceil(globalBase * rate / 100)
+							local targetBase = round(globalBase * rate / 100)
+							local targetTotalBase = round(totalBase * rate / 100)
 							target.globalBase = target.globalBase + targetBase
+							target.totalBase = target.totalBase + targetTotalBase
 							if breakdown then
 								breakdown.slot("Conversion", source.name .. " to " .. target.name, nil, targetBase, nil, unpack(target.mods))
 							end
@@ -1340,15 +1436,24 @@ function calcs.defence(env, actor)
 					end
 				end
 			end
+			if source.defence then
+				source.globalBase = globalBase * (100 - source.totalConversion) / 100
+				source.totalBase = totalBase * (100 - source.totalConversion) / 100
+			end
 		end
 		for _, res in ipairs(resourceList) do
 			if res.defence then
 				for _, slot in pairs({"Helmet","Gloves","Boots","Body Armour","Weapon 2","Weapon 3"}) do
-					output[res.name] = output[res.name] + res.basePerSlot[slot] * calcLib.mod(modDB, { slotName = slot }, unpack(res.mods))
+					local inc, more = calcLib.mods(modDB, { slotName = slot }, unpack(res.mods))
+					inc = inc + (res.modsInc and modDB:Sum("INC", { slotName = slot }, unpack(res.modsInc)) / 100 or 0)
+					output[res.name] = output[res.name] + res.basePerSlot[slot] * inc * more
 				end
-				output[res.name] = output[res.name] + res.globalBase * calcLib.mod(modDB, nil, unpack(res.mods)) + modDB:Sum("BASE", nil, unpack(res.modsTotal))
+				local inc, more = calcLib.mods(modDB, nil, unpack(res.mods))
+				inc = inc + (res.modsInc and modDB:Sum("INC", nil, unpack(res.modsInc)) / 100 or 0)
+				output[res.name] = output[res.name] + res.globalBase * inc * more + res.totalBase
 			else
 				modDB:NewMod("Extra"..res.name, "BASE", res.globalBase, "Conversion")
+				modDB:NewMod(res.name.."Total", "BASE", res.totalBase, "Conversion")
 			end
 		end
 
@@ -1367,7 +1472,7 @@ function calcs.defence(env, actor)
 		output.SpellEvasion = m_max(round(output.Evasion * calcLib.mod(modDB, nil, "SpellEvasion")), 0)
 		output.SpellProjectileEvasion = m_max(round(output.Evasion * calcLib.mod(modDB, nil, "SpellProjectileEvasion")), 0)
 		output.LowestOfArmourAndEvasion = m_min(output.Armour, output.Evasion)
-		output.Ward = m_max(m_floor(ward), 0)
+		output.Ward = m_max(round(output.Ward), 0)
 		output["Gear:Ward"] = gearWard
 		output["Gear:EnergyShield"] = gearEnergyShield
 		output["Gear:Armour"] = gearArmour
@@ -1387,7 +1492,7 @@ function calcs.defence(env, actor)
 			local accuracyPenalty = 1 - ((enemyDistance - 20) / 100) * (1 - 0.1)
 			enemyAccuracy = m_floor(enemyAccuracy * accuracyPenalty)
 		end
-		
+
 		if modDB:Flag(nil, "CannotEvade") or enemyDB:Flag(nil, "CannotBeEvaded") then
 			output.EvadeChance = 0
 			output.MeleeEvadeChance = 0
@@ -1456,8 +1561,8 @@ function calcs.defence(env, actor)
 				}
 			end
 		end
-		
-		output.DeflectionRating = (output.Evasion * modDB:Sum("BASE", nil, "EvasionGainAsDeflection") / 100 + output.Armour * modDB:Sum("BASE", nil, "ArmourGainAsDeflection") / 100) * calcLib.mod(modDB, nil, "DeflectionRating")
+
+		output.DeflectionRating = modDB:Sum("BASE", nil, "DeflectionRating") + (output.Evasion * modDB:Sum("BASE", nil, "EvasionGainAsDeflection") / 100 + output.Armour * modDB:Sum("BASE", nil, "ArmourGainAsDeflection") / 100) * calcLib.mod(modDB, nil, "DeflectionRating")
 		output.DeflectChance = calcs.deflectChance(output.DeflectionRating, enemyAccuracy)
 		if modDB:Flag(nil, "DeflectIsLucky") then
 			local notDeflect = 1 - output.DeflectChance / 100
@@ -1481,10 +1586,10 @@ function calcs.defence(env, actor)
 	if modDB:Flag(nil, "ConvertSpellSuppressionToSpellDodge") then
 		modDB:NewMod("SpellDodgeChance", "BASE", spellSuppressionChance / 2, "Acrobatics")
 	end
-	
+
 	output.SpellSuppressionChance = m_min(totalSpellSuppressionChance, data.misc.SuppressionChanceCap)
 	output.SpellSuppressionEffect = m_max(data.misc.SuppressionEffect + modDB:Sum("BASE", nil, "SpellSuppressionEffect"), 0)
-	
+
 	do
 		output.EffectiveSpellSuppressionChance = enemyDB:Flag(nil, "CannotBeSuppressed") and 0 or output.SpellSuppressionChance
 		local luck = 1
@@ -1503,7 +1608,7 @@ function calcs.defence(env, actor)
 			end
 		end
 	end
-	
+
 	output.SpellSuppressionChanceOverCap = m_max(0, totalSpellSuppressionChance - data.misc.SuppressionChanceCap)
 
 	-- Dodge
@@ -1523,6 +1628,8 @@ function calcs.defence(env, actor)
 	end
 	output.AttackDodgeChanceOverCap = m_max(0, totalAttackDodgeChance - attackDodgeChanceMax)
 	output.SpellDodgeChanceOverCap = m_max(0, totalSpellDodgeChance - spellDodgeChanceMax)
+
+	output.enemySkillTime = (env.configInput.enemySpeed or env.configPlaceholder.enemySpeed or 700) / (1 + enemyDB:Sum("INC", nil, "Speed") / 100) / 1000 / calcs.actionSpeedMod(actor.enemy)
 
 	if breakdown then
 		breakdown.AttackDodgeChance = {
@@ -1568,43 +1675,8 @@ function calcs.defence(env, actor)
 	output.ManaRecoveryRateMod = calcLib.mod(modDB, nil, "ManaRecoveryRate")
 	output.EnergyShieldRecoveryRateMod = calcLib.mod(modDB, nil, "EnergyShieldRecoveryRate")
 
-	-- Leech caps
-	output.MaxLifeLeechInstance = output.Life * calcLib.val(modDB, "MaxLifeLeechInstance") / 100
-	output.MaxLifeLeechRatePercent = calcLib.val(modDB, "MaxLifeLeechRate")
-	if modDB:Flag(nil, "MaximumLifeLeechIsEqualToParent") then
-		output.MaxLifeLeechRatePercent = actor.parent.output.MaxLifeLeechRatePercent
-	elseif modDB:Flag(nil, "MaximumLifeLeechIsEqualToPartyMember") then
-		output.MaxLifeLeechRatePercent = actor.partyMembers.output.MaxLifeLeechRatePercent
-	end
-	output.MaxLifeLeechRate = output.Life * output.MaxLifeLeechRatePercent / 100
-	if breakdown then
-		breakdown.MaxLifeLeechRate = {
-			s_format("%d ^8(maximum life)", output.Life),
-			s_format("x %d%% ^8(percentage of life to maximum leech rate)", output.MaxLifeLeechRatePercent),
-			s_format("= %.1f", output.MaxLifeLeechRate)
-		}
-	end
-	output.MaxEnergyShieldLeechInstance = output.EnergyShield * calcLib.val(modDB, "MaxEnergyShieldLeechInstance") / 100
-	output.MaxEnergyShieldLeechRate = output.EnergyShield * calcLib.val(modDB, "MaxEnergyShieldLeechRate") / 100
-	if breakdown then
-		breakdown.MaxEnergyShieldLeechRate = {
-			s_format("%d ^8(maximum energy shield)", output.EnergyShield),
-			s_format("x %d%% ^8(percentage of energy shield to maximum leech rate)", calcLib.val(modDB, "MaxEnergyShieldLeechRate")),
-			s_format("= %.1f", output.MaxEnergyShieldLeechRate)
-		}
-	end
-	output.MaxManaLeechInstance = output.Mana * calcLib.val(modDB, "MaxManaLeechInstance") / 100
-	output.MaxManaLeechRate = output.Mana * calcLib.val(modDB, "MaxManaLeechRate") / 100
-	if breakdown then
-		breakdown.MaxManaLeechRate = {
-			s_format("%d ^8(maximum mana)", output.Mana),
-			s_format("x %d%% ^8(percentage of mana to maximum leech rate)", calcLib.val(modDB, "MaxManaLeechRate")),
-			s_format("= %.1f", output.MaxManaLeechRate)
-		}
-	end
-
 	-- Regeneration
-	local resources = {"Mana", "Life", "Energy Shield", "Rage"}
+	local resources = {"Mana", "Life", "Energy Shield", "Rage", "Ward"}
 	for i, resourceName in ipairs(resources) do
 		local resource = resourceName:gsub(" ", "")
 		local pool = output[resource] or 0
@@ -1682,11 +1754,11 @@ function calcs.defence(env, actor)
 			end
 		end
 	end
-	
+
 	-- Energy Shield Recharge
-	output.EnergyShieldRechargeAppliesToLife = modDB:Flag(nil, "EnergyShieldRechargeAppliesToLife") and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") 
-	output.EnergyShieldRechargeAppliesToEnergyShield = not (modDB:Flag(nil, "NoEnergyShieldRecharge") or modDB:Flag(nil, "CannotGainEnergyShield") or output.EnergyShieldRechargeAppliesToLife)
-	
+	output.EnergyShieldRechargeAppliesToLife = modDB:Flag(nil, "EnergyShieldRechargeAppliesToLife") and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech")
+	output.EnergyShieldRechargeAppliesToEnergyShield = not (modDB:Flag(nil, "NoEnergyShieldRecharge") or modDB:Flag(nil, "CannotGainEnergyShield"))
+
 	if output.EnergyShieldRechargeAppliesToLife or output.EnergyShieldRechargeAppliesToEnergyShield then
 		local inc = modDB:Sum("INC", nil, "EnergyShieldRecharge")
 		local more = modDB:More(nil, "EnergyShieldRecharge")
@@ -1707,9 +1779,10 @@ function calcs.defence(env, actor)
 					base = { "%.1f", recharge },
 					{ "%.2f ^8(recovery rate modifier)", output.LifeRecoveryRateMod },
 					total = s_format("= %.1f ^8per second", output.LifeRecharge),
-				})	
+				})
 			end
-		else
+		end
+		if output.EnergyShieldRechargeAppliesToEnergyShield then
 			local recharge = output.EnergyShield * data.misc.EnergyShieldRechargeBase * (1 + inc/100) * more
 			output.EnergyShieldRecharge = round(recharge * output.EnergyShieldRecoveryRateMod, 1)
 			if breakdown then
@@ -1743,60 +1816,32 @@ function calcs.defence(env, actor)
 	else
 		output.EnergyShieldRecharge = 0
 	end
-	
-	-- recoup
+
 	do
+		-- base Life/Mana/Energy Shield Recoup calcs
 		output["anyRecoup"] = 0
 		local recoupTypeList = {"Life", "Mana", "EnergyShield"}
 		for _, recoupType in ipairs(recoupTypeList) do
-			local baseRecoup = modDB:Sum("BASE", nil, recoupType.."Recoup")
-			output[recoupType.."Recoup"] =  baseRecoup * output[recoupType.."RecoveryRateMod"]
-			output["anyRecoup"] = output["anyRecoup"] + output[recoupType.."Recoup"]
-			if breakdown then
-				if output[recoupType.."RecoveryRateMod"] ~= 1 then
-					breakdown[recoupType.."Recoup"] = {
-						s_format("%d%% ^8(base)", baseRecoup),
-						s_format("* %.2f ^8(recovery rate modifier)", output[recoupType.."RecoveryRateMod"]),
-						s_format("= %.1f%% over %d seconds", output[recoupType.."Recoup"], (modDB:Flag(nil, "4Second"..recoupType.."Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8)
-					}
-				else
-					breakdown[recoupType.."Recoup"] = { s_format("%d%% over %d seconds", output[recoupType.."Recoup"], (modDB:Flag(nil, "4Second"..recoupType.."Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8) }
-				end
-			end
-		end
+			local recoup = modDB:Sum("BASE", nil, recoupType.."Recoup")
+			calcRecoup(output, breakdown, modDB, recoup, recoupType, "")
 
-		local ElementalEnergyShieldRecoup = modDB:Sum("BASE", nil, "ElementalEnergyShieldRecoup")
-		output.ElementalEnergyShieldRecoup = ElementalEnergyShieldRecoup * output.EnergyShieldRecoveryRateMod
-		output["anyRecoup"] = output["anyRecoup"] + output.ElementalEnergyShieldRecoup
-		if breakdown then
-			if output.EnergyShieldRecoveryRateMod ~= 1 then
-				breakdown.ElementalEnergyShieldRecoup = {
-					s_format("%d%% ^8(base)", ElementalEnergyShieldRecoup),
-					s_format("* %.2f ^8(recovery rate modifier)", output.EnergyShieldRecoveryRateMod),
-					s_format("= %.1f%% over %d seconds", output.ElementalEnergyShieldRecoup, (modDB:Flag(nil, "4SecondEnergyShieldRecoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8)
-				}
-			else
-				breakdown.ElementalEnergyShieldRecoup = { s_format("%d%% over %d seconds", output.ElementalEnergyShieldRecoup, (modDB:Flag(nil, "4SecondEnergyShieldRecoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8) }
+			if modDB:Flag(nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup") then -- Sacrosanctum
+				local mod = modDB:Tabulate("FLAG", nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup")[1].mod
+				modDB:ReplaceMod("EnergyShieldRecoup", "BASE", recoup, mod.source)
 			end
 		end
-		
-		for _, damageType in ipairs(dmgTypeList) do
-			local LifeRecoup = modDB:Sum("BASE", nil, damageType.."LifeRecoup")
-			output[damageType.."LifeRecoup"] =  LifeRecoup * output.LifeRecoveryRateMod
-			output["anyRecoup"] = output["anyRecoup"] + output[damageType.."LifeRecoup"]
-			if breakdown then
-				if output.LifeRecoveryRateMod ~= 1 then
-					breakdown[damageType.."LifeRecoup"] = {
-						s_format("%d%% ^8(base)", LifeRecoup),
-						s_format("* %.2f ^8(recovery rate modifier)", output.LifeRecoveryRateMod),
-						s_format("= %.1f%% over %d seconds", output[damageType.."LifeRecoup"], (modDB:Flag(nil, "4SecondLifeRecoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8)
-					}
-				else
-					breakdown[damageType.."LifeRecoup"] = { s_format("%d%% over %d seconds", output[damageType.."LifeRecoup"], (modDB:Flag(nil, "4SecondLifeRecoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8) }
+		-- iterate over each damageType and add to base Life/Mana/Energy Shield Recoup
+		for _, recoupType in ipairs(recoupTypeList) do
+			for _, damageType in ipairs(dmgTypeList) do
+				local recoup = modDB:Sum("BASE", nil, damageType..recoupType.."Recoup")
+				calcRecoup(output, breakdown, modDB, recoup, recoupType, damageType)
+
+				if modDB:Flag(nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup") then -- Sacrosanctum
+					local mod = modDB:Tabulate("FLAG", nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup")[1].mod
+					modDB:ReplaceMod(damageType.."EnergyShieldRecoup", "BASE", recoup, mod.source)
 				end
 			end
 		end
-		
 		-- pseudo recoup (eg %physical damage prevented from hits regenerated)
 		for _, resource in ipairs(recoupTypeList) do
 			if not modDB:Flag(nil, "No"..resource.."Regen") and not modDB:Flag(nil, "CannotGain"..resource) then
@@ -1825,18 +1870,6 @@ function calcs.defence(env, actor)
 					end
 				end
 			end
-		end
-	end
-
-	-- Ward recharge
-	output.WardRechargeDelay = data.misc.WardRechargeDelay / (1 + modDB:Sum("INC", nil, "WardRechargeFaster") / 100)
-	if breakdown then
-		if output.WardRechargeDelay ~= data.misc.WardRechargeDelay then
-			breakdown.WardRechargeDelay = {
-				s_format("%.2fs ^8(base)", data.misc.WardRechargeDelay),
-				s_format("/ %.2f ^8(faster start)", 1 + modDB:Sum("INC", nil, "WardRechargeFaster") / 100),
-				s_format("= %.2fs", output.WardRechargeDelay)
-			}
 		end
 	end
 
@@ -1879,7 +1912,7 @@ function calcs.defence(env, actor)
 	output.WeaponSwapSpeed = modDB:Sum("BASE", nil, "WeaponSwapSpeed")
 	output.WeaponSwapSpeedMod = calcLib.mod(modDB, nil, "WeaponSwapSpeed")
 	output.WeaponSwapSpeed = output.WeaponSwapSpeed / output.WeaponSwapSpeedMod
-	
+
 	-- recovery on block, needs to be after primary defences
 	output.LifeOnBlock = 0
 	output.LifeOnSuppress = 0
@@ -1890,10 +1923,12 @@ function calcs.defence(env, actor)
 
 	output.ManaOnBlock = modDB:Sum("BASE", nil, "ManaOnBlock")
 
+	output.WardOnBlock = modDB:Sum("BASE", nil, "WardOnBlock")
+
 	output.EnergyShieldOnBlock = modDB:Sum("BASE", nil, "EnergyShieldOnBlock")
 	output.EnergyShieldOnSpellBlock = modDB:Sum("BASE", nil, "EnergyShieldOnSpellBlock")
 	output.EnergyShieldOnSuppress = modDB:Sum("BASE", nil, "EnergyShieldOnSuppress")
-	
+
 	-- damage avoidances
 	output.specificTypeAvoidance = false
 	for _, damageType in ipairs(dmgTypeList) do
@@ -1983,17 +2018,187 @@ function calcs.defence(env, actor)
 	end
 end
 
+-- function that iteratively reduces pools until life hits 0 to determine the number of hits it would take with given damage to die
+local function numberOfHitsToDie(output, actor, DamageIn)
+	local numHits = 0
+	DamageIn["cycles"] = DamageIn["cycles"] or 1
+	DamageIn["iterations"] = DamageIn["iterations"] or 0
+
+	-- Check damage in isn't 0
+	for _, damageType in ipairs(dmgTypeList) do
+		numHits = numHits + DamageIn[damageType]
+	end
+	if numHits == 0 then
+		return m_huge
+	else
+		numHits = 0
+	end
+
+	local ward = output.Ward or 0
+	-- Don't apply Runic Ward when batching hits, as it only protects the first hit.
+	if DamageIn["cycles"] > 1 then
+		ward = 0
+	end
+	local aegis = {}
+	aegis["shared"] = output["sharedAegis"] or 0
+	aegis["sharedElemental"] = output["sharedElementalAegis"] or 0
+	local guard = {}
+	guard["shared"] = output.sharedGuardAbsorb or 0
+	for _, damageType in ipairs(dmgTypeList) do
+		aegis[damageType] = output[damageType .. "Aegis"] or 0
+		guard[damageType] = output[damageType .. "GuardAbsorb"] or 0
+	end
+	local alliesTakenBeforeYou = {}
+	if output.FrostShieldLife then
+		alliesTakenBeforeYou["frostShield"] = { remaining = output.FrostShieldLife, percent = output.FrostShieldDamageMitigation / 100 }
+	end
+	if output.TotalSpectreLife then
+		alliesTakenBeforeYou["spectres"] = { remaining = output.TotalSpectreLife, percent = output.SpectreAllyDamageMitigation / 100 }
+	end
+	if output.TotalTotemLife then
+		alliesTakenBeforeYou["totems"] = { remaining = output.TotalTotemLife, percent = output.TotemAllyDamageMitigation / 100 }
+	end
+	if output.TotalVaalRejuvenationTotemLife then
+		alliesTakenBeforeYou["vaalRejuvenationTotems"] = { remaining = output.TotalVaalRejuvenationTotemLife, percent = output.VaalRejuvenationTotemAllyDamageMitigation / 100 }
+	end
+	if output.TotalRadianceSentinelLife then
+		alliesTakenBeforeYou["radianceSentinel"] = { remaining = output.TotalRadianceSentinelLife, percent = output.RadianceSentinelAllyDamageMitigation / 100 }
+	end
+	if output.TotalCompanionLife then
+		alliesTakenBeforeYou["companion"] = { remaining = output.TotalCompanionLife, percent = output.CompanionAllyDamageMitigation / 100 }
+	end
+	if output.AlliedEnergyShield then
+		alliesTakenBeforeYou["soulLink"] = { remaining = output.AlliedEnergyShield, percent = output.SoulLinkMitigation / 100 }
+	end
+
+	local poolTable = {
+		AlliesTakenBeforeYou = alliesTakenBeforeYou,
+		Aegis = aegis,
+		Guard = guard,
+		Ward = ward,
+		EnergyShield = output.EnergyShieldRecoveryCap,
+		Mana = output.ManaUnreserved or 0,
+		Life = output.LifeRecoverable or 0,
+		LifeLossLostOverTime = output.LifeLossLostOverTime or 0,
+		LifeBelowHalfLossLostOverTime = output.LifeBelowHalfLossLostOverTime or 0,
+		damageTakenThatCanBeRecouped = {}
+	}
+
+	if DamageIn["cycles"] == 1 then
+		DamageIn["TrackRecoupable"] = DamageIn["TrackRecoupable"] or false
+		DamageIn["TrackLifeLossOverTime"] = DamageIn["TrackLifeLossOverTime"] or false
+	else
+		DamageIn["TrackRecoupable"] = false
+		DamageIn["TrackLifeLossOverTime"] = false
+	end
+	local VaalArcticArmourHitsLeft = output.VaalArcticArmourLife
+	if DamageIn["cycles"] > 1 then
+		VaalArcticArmourHitsLeft = 0
+	end
+
+	local iterationMultiplier = 1
+	local damageTotal = 0
+	local maxDamage = data.misc.ehpCalcMaxDamage
+	local maxIterations = data.misc.ehpCalcMaxIterationsToCalc
+	while poolTable.Life > 0 and DamageIn["iterations"] < maxIterations do
+		DamageIn["iterations"] = DamageIn["iterations"] + 1
+		local Damage = {}
+		damageTotal = 0
+		local VaalArcticArmourMultiplier = VaalArcticArmourHitsLeft > 0 and ((1 - output["VaalArcticArmourMitigation"] * m_min(VaalArcticArmourHitsLeft / iterationMultiplier, 1))) or 1
+		VaalArcticArmourHitsLeft = VaalArcticArmourHitsLeft - iterationMultiplier
+		for _, damageType in ipairs(dmgTypeList) do
+			local damage = DamageIn[damageType] or 0
+			Damage[damageType] = damage > 0 and damage * iterationMultiplier * VaalArcticArmourMultiplier or nil
+			damageTotal = damageTotal + damage
+		end
+		if DamageIn.GainWhenHit and (iterationMultiplier > 1 or DamageIn["cycles"] > 1) then
+			local gainMult = iterationMultiplier * DamageIn["cycles"]
+			poolTable.Life = m_min(poolTable.Life + DamageIn.LifeWhenHit * (gainMult - 1), gainMult * (output.LifeRecoverable or 0))
+			poolTable.Mana = m_min(poolTable.Mana + DamageIn.ManaWhenHit * (gainMult - 1), gainMult * (output.ManaUnreserved or 0))
+			poolTable.EnergyShield = m_min(poolTable.EnergyShield + DamageIn.EnergyShieldWhenHit * (gainMult - 1), gainMult * output.EnergyShieldRecoveryCap)
+			poolTable.Ward = m_min(poolTable.Ward + DamageIn.WardWhenHit * (gainMult - 1), gainMult * (output.Ward or 0))
+		end
+		poolTable = calcs.reducePoolsByDamage(poolTable, Damage, actor)
+
+		-- If still living and the amount of damage exceeds maximum threshold we survived infinite number of hits.
+		if poolTable.Life > 0 and damageTotal >= maxDamage then
+			return m_huge
+		end
+		if DamageIn.GainWhenHit and poolTable.Life > 0 then
+			poolTable.Life = m_min(poolTable.Life + DamageIn.LifeWhenHit, output.LifeRecoverable or 0)
+			poolTable.Mana = m_min(poolTable.Mana + DamageIn.ManaWhenHit, output.ManaUnreserved or 0)
+			poolTable.EnergyShield = m_min(poolTable.EnergyShield + DamageIn.EnergyShieldWhenHit, output.EnergyShieldRecoveryCap)
+			poolTable.Ward = m_min(poolTable.Ward + (DamageIn.WardWhenHit or 0), output.Ward or 0)
+		end
+		iterationMultiplier = 1
+		-- to speed it up, run recursively but accelerated
+		-- MoM/life-loss-prevention mechanics can collapse too many hits into one
+		-- resulting in eHP jumps so we slow the acceleration.
+		local speedUp = DamageIn["LimitEHPSpeedup"] and 4 or data.misc.ehpCalcSpeedUp
+		DamageIn["cyclesRan"] = DamageIn["cyclesRan"] or false
+		if not DamageIn["cyclesRan"] and poolTable.Life > 0 and DamageIn["iterations"] < maxIterations then
+			Damage = {}
+			for _, damageType in ipairs(dmgTypeList) do
+				Damage[damageType] = DamageIn[damageType] * speedUp
+			end
+			Damage["LimitEHPSpeedup"] = DamageIn["LimitEHPSpeedup"]
+			if DamageIn.GainWhenHit then
+				Damage.GainWhenHit = true
+				Damage.LifeWhenHit = DamageIn.LifeWhenHit
+				Damage.ManaWhenHit = DamageIn.ManaWhenHit
+				Damage.EnergyShieldWhenHit = DamageIn.EnergyShieldWhenHit
+				Damage.WardWhenHit = DamageIn.WardWhenHit
+			end
+			Damage["cycles"] = DamageIn["cycles"] * speedUp
+			Damage["iterations"] = DamageIn["iterations"]
+			iterationMultiplier = m_max((numberOfHitsToDie(output, actor, Damage) - 1) * speedUp - 1, 1)
+			if iterationMultiplier == m_huge then -- avoid unnecessary calculations if we know we survive infinite hits.
+				return m_huge
+			end
+			DamageIn["iterations"] = Damage["iterations"]
+			DamageIn["cyclesRan"] = true
+		end
+		numHits = numHits + iterationMultiplier
+	end
+	if DamageIn.TrackRecoupable then
+		for damageType, recoupable in pairs(poolTable.damageTakenThatCanBeRecouped) do
+			output[damageType .. "RecoupableDamageTaken"] = output[damageType .. "RecoupableDamageTaken"] + recoupable
+		end
+	end
+	if DamageIn["TrackLifeLossOverTime"] then
+		output.LifeLossLostOverTime = output.LifeLossLostOverTime + poolTable.LifeLossLostOverTime
+		output.LifeBelowHalfLossLostOverTime = output.LifeBelowHalfLossLostOverTime + poolTable.LifeBelowHalfLossLostOverTime
+	end
+
+	if poolTable.Life == 0 and DamageIn["cycles"] == 1 then -- Don't count overkill damage and only on final pass as to not break speedup.
+		numHits = numHits - poolTable.OverkillDamage / damageTotal
+	end
+	-- Recalculate total hit damage
+	damageTotal = 0
+	for _, damageType in ipairs(dmgTypeList) do
+		damageTotal = damageTotal + DamageIn[damageType] * numHits
+	end
+	if poolTable.Life >= 0 and damageTotal >= maxDamage then -- If still living and the amount of damage exceeds maximum threshold we survived infinite number of hits.
+		return m_huge
+	end
+	if numHits ~= numHits then
+		return 0
+	end
+	return m_max(numHits, 0)
+end
 -- Performs all extra defensive calculations ( eg EHP, maxHit )
 function calcs.buildDefenceEstimations(env, actor)
 	local modDB = actor.modDB
 	local enemyDB = actor.enemy.modDB
+	---@class Output
 	local output = actor.output
+	---@class Breakdown
 	local breakdown = actor.breakdown
 
 	local condList = modDB.conditions
 
 	local damageCategoryConfig = env.configInput.enemyDamageType or "Average"
-	
+
 	-- chance to not be hit calculations
 	if damageCategoryConfig ~= "DamageOverTime" then
 		local worstOf = env.configInput.EHPUnluckyWorstOf or 1
@@ -2029,7 +2234,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		end
 	else
 		if breakdown then
-			breakdown["totalEnemyDamage"] = { 
+			breakdown["totalEnemyDamage"] = {
 				label = "Total damage from the enemy",
 				rowList = { },
 				colList = {
@@ -2068,10 +2273,10 @@ function calcs.buildDefenceEstimations(env, actor)
 			if enemyOverwhelm == nil then
 				enemyOverwhelm = tonumber(env.configPlaceholder["enemy"..damageType.."enemyOverwhelm"]) or 0
 			end
-			
+
 			-- Add min-max enemy damage from mods
 			enemyDamage = enemyDamage + (enemyDB:Sum("BASE", enemyCfg, (damageType.."Min")) + enemyDB:Sum("BASE", enemyCfg, (damageType.."Max"))) / 2
-			
+
 			-- Conversion and Gain As Mods
 			local conversionTotal = 0
 			if damageType == "Physical" then
@@ -2108,7 +2313,7 @@ function calcs.buildDefenceEstimations(env, actor)
 					end
 				end
 			end
-			
+
 			enemyOverwhelm = enemyOverwhelm + enemyDB:Sum("BASE", nil, "PhysicalOverwhelm") + modDB:Sum("BASE", nil, "EnemyPhysicalOverwhelm")
 
 			output[damageType.."EnemyPen"] = enemyPen
@@ -2147,7 +2352,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	--Damage Taken as
 	do
 		actor.damageShiftTable = wipeTable(actor.damageShiftTable)
@@ -2170,11 +2375,11 @@ function calcs.buildDefenceEstimations(env, actor)
 			actor.damageOverTimeShiftTable[damageType] = dotShiftTable
 			shiftTable[damageType] = m_max(100 - destTotal, 0)
 			actor.damageShiftTable[damageType] = shiftTable
-			
+
 			--add same type damage
 			output[damageType.."TakenDamage"] = output[damageType.."EnemyDamage"] * actor.damageShiftTable[damageType][damageType] / 100
 			if breakdown then
-				breakdown[damageType.."TakenDamage"] = { 
+				breakdown[damageType.."TakenDamage"] = {
 					label = "Taken",
 					rowList = { },
 					colList = {
@@ -2206,7 +2411,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		--total
 		output["totalTakenDamage"] = 0
 		if breakdown then
-			breakdown["totalTakenDamage"] = { 
+			breakdown["totalTakenDamage"] = {
 				label = "Total damage taken from the enemy after taken as",
 				rowList = { },
 				colList = {
@@ -2243,7 +2448,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				takenMore = takenMore * modDB:More(nil, "ElementalDamageTakenWhenHit")
 			end
 			output[damageType.."TakenHitMult"] = m_max((1 + takenInc / 100) * takenMore, 0)
-			
+
 			for _, hitType in ipairs(hitSourceList) do
 				local baseTakenIncType = takenInc + modDB:Sum("INC", nil, hitType.."DamageTaken")
 				local baseTakenMoreType = takenMore * modDB:More(nil, hitType.."DamageTaken")
@@ -2291,7 +2496,7 @@ function calcs.buildDefenceEstimations(env, actor)
 	-- Incoming hit damage multipliers
 	output["totalTakenHit"] = 0
 	if breakdown then
-		breakdown["totalTakenHit"] = { 
+		breakdown["totalTakenHit"] = {
 			label = "Total damage taken after mitigation",
 			rowList = { },
 			colList = {
@@ -2311,11 +2516,17 @@ function calcs.buildDefenceEstimations(env, actor)
 		local enemyOverwhelm = modDB:Flag(nil, "SelfIgnore"..damageType.."DamageReduction") and 0 or output[damageType.."EnemyOverwhelm"]
 		local damage = output[damageType.."TakenDamage"]
 		local impaleDamage = enemyImpaleChance > 0 and (damageType == "Physical" and (damage * data.misc.ImpaleStoredDamageBase) or 0) or 0
-		
+
 		--armour/PDR calculations
 		local armourReduct = 0
 		local impaleArmourReduct = 0
-		local percentOfArmourApplies = (not modDB:Flag(nil, "ArmourDoesNotApplyTo"..damageType.."DamageTaken") and modDB:Sum("BASE", nil, "ArmourAppliesTo"..damageType.."DamageTaken") or 0)
+		local percentOfArmourApplies = 0
+		if not modDB:Flag(nil, "ArmourDoesNotApplyTo"..damageType.."DamageTaken") then
+			percentOfArmourApplies = modDB:Sum("BASE", nil, "ArmourAppliesTo"..damageType.."DamageTaken")
+		end
+		if isElemental[damageType] and not modDB:Flag(nil, "ArmourDoesNotApplyToElementalDamageTaken") then
+			percentOfArmourApplies = percentOfArmourApplies + modDB:Sum("BASE", nil, "ArmourAppliesToElementalDamageTaken")
+		end
 		local effectiveAppliedArmour = (output.Armour * percentOfArmourApplies / 100) * (1 + output.ArmourDefense)
 		local effectiveArmourFromArmour = effectiveAppliedArmour;
 		local effectiveArmourFromOther = { }
@@ -2335,7 +2546,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			-- should this be done BEFORE percentOfArmourApplies and ArmourDefense is used? Probably needs GGG confirmation
 			effectiveAppliedArmour = effectiveAppliedArmour + amount
 		end
-		
+
 		local resMult = 1 - (resist > 0 and m_max(resist - enemyPen, 0) or resist) / 100
 		local reductMult = 1
 		local takenFlat = modDB:Sum("BASE", nil, "DamageTaken", damageType.."DamageTaken", "DamageTakenWhenHit", damageType.."DamageTakenWhenHit")
@@ -2370,7 +2581,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				end
 				if effectiveArmourFromArmour == effectiveAppliedArmour then
 					t_insert(breakdown[damageType.."DamageReduction"], s_format("Reduction from Armour: %d%%", armourReduct))
-				else	
+				else
 					for source, amount in pairs(effectiveArmourFromOther) do
 						local label = source:gsub("(%l)(%u)", "%1 %2")
 						t_insert(breakdown[damageType.."DamageReduction"], s_format("%d%% percent of %s applies", mapArmourFromOther[source], label))
@@ -2497,7 +2708,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	-- stun
 	do
 		local stunThresholdBase = 0
@@ -2523,16 +2734,16 @@ function calcs.buildDefenceEstimations(env, actor)
 			stunThresholdSource = stunThresholdSource.." and "..ESMult.."% of Energy Shield"
 		end
 		local StunThresholdInc = 1 + modDB:Sum("INC", nil, "StunThreshold") / 100
-		local StunThresholdMore = modDB:More("INC", nil, "StunThreshold")
+		local StunThresholdMore = modDB:More(nil, "StunThreshold")
 		local StunThresholdModBase = modDB:Sum("BASE", nil, "StunThreshold")
 		output.StunThreshold = (stunThresholdBase + StunThresholdModBase) * StunThresholdInc * StunThresholdMore
-		
+
 		local notAvoidChance = modDB:Flag(nil, "StunImmune") and 0 or 100 - m_min(modDB:Sum("BASE", nil, "AvoidStun"), 100)
 		if output.EnergyShield > output["totalTakenHit"] and not env.modDB:Flag(nil, "EnergyShieldProtectsMana") then
 			notAvoidChance = notAvoidChance * 0.5
 		end
 		output.StunAvoidChance = 100 - notAvoidChance
-		
+
 		if breakdown then
 			breakdown.StunThreshold = { s_format("%d ^8(base from %s)", stunThresholdBase, stunThresholdSource) }
 			for _, source in ipairs({"Tree", "Item", "Skill"}) do
@@ -2544,10 +2755,10 @@ function calcs.buildDefenceEstimations(env, actor)
 			if StunThresholdInc ~= 1 then
 				t_insert(breakdown.StunThreshold, s_format("* %.2f ^8(increased threshold)", StunThresholdInc))
 			end
-			if StunThresholdMore ~= 1 then	
+			if StunThresholdMore ~= 1 then
 				t_insert(breakdown.StunThreshold, s_format("* %.2f ^8(more threshold)", StunThresholdMore))
 			end
-			if StunThresholdInc ~= 1 or StunThresholdMore ~= 1 then	
+			if StunThresholdInc ~= 1 or StunThresholdMore ~= 1 then
 				t_insert(breakdown.StunThreshold, s_format("= %d", output.StunThreshold))
 			end
 			breakdown.StunAvoidChance = {
@@ -2584,7 +2795,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				end
 				t_insert(breakdown.StunDuration, s_format("rounded up to nearest server tick"))
 				t_insert(breakdown.StunDuration, s_format("= %.2fs", output.StunDuration))
-				
+
 				t_insert(breakdown.BlockDuration, s_format("rounded up to nearest server tick"))
 				t_insert(breakdown.BlockDuration, s_format("= %.2fs", output.BlockDuration))
 			end
@@ -2615,7 +2826,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	-- Life Recoverable
 	output.LifeRecoverable = output.LifeUnreserved
 	if env.configInput["conditionLowLife"] then
@@ -2626,12 +2837,12 @@ function calcs.buildDefenceEstimations(env, actor)
 	end
 
 	-- Dissolution of the flesh life pool change
-	if modDB:Flag(nil, "DamageInsteadReservesLife") then 
+	if modDB:Flag(nil, "DamageInsteadReservesLife") then
 		output.LifeRecoverable = (output.LifeCancellableReservation / 100) * output.Life
 	end
-	
+
 	output.LifeRecoverable = m_max(output.LifeRecoverable, 1)
-	
+
 	-- Prevented life loss taken over 4 seconds (and Petrified Blood)
 	do
 		local recoverable = output.LifeRecoverable
@@ -2648,7 +2859,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			output["preventedLifeLossTotal"] = output["preventedLifeLoss"] + output["preventedLifeLossBelowHalf"]
 		end
 		output.LifeHitPool = calcLifeHitPoolWithLossPrevention(recoverable, output.Life, preventedLifeLoss, initialLifeLossBelowHalfPrevented)
-		
+
 		if breakdown then
 			breakdown["preventedLifeLossTotal"] = {
 				s_format("Total life protected:"),
@@ -2830,7 +3041,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	--aegis
 	output.AnyAegis = false
 	output["sharedAegis"] = modDB:Max(nil, "AegisValue") or 0
@@ -2855,13 +3066,13 @@ function calcs.buildDefenceEstimations(env, actor)
 			output[damageType.."AegisDisplay"] = output[damageType.."Aegis"] + output["sharedElementalAegis"]
 		end
 	end
-	
+
 	-- taken from allies before you, eg. frost shield
 	do
 		-- frost shield
 		output["FrostShieldLife"] = modDB:Sum("BASE", nil, "FrostGlobeHealth")
 		output["FrostShieldDamageMitigation"] = modDB:Sum("BASE", nil, "FrostGlobeDamageMitigation")
-		
+
 		local lifeProtected = output["FrostShieldLife"] / (output["FrostShieldDamageMitigation"] / 100) * (1 - output["FrostShieldDamageMitigation"] / 100)
 		if breakdown then
 			breakdown["FrostShieldLife"] = {
@@ -2872,31 +3083,66 @@ function calcs.buildDefenceEstimations(env, actor)
 				s_format("= %d", lifeProtected),
 			}
 		end
-		
+
 		-- from spectres
-		output["SpectreAllyDamageMitigation"] = modDB:Sum("BASE", nil, "takenFromSpectresBeforeYou")
+		output["SpectreAllyDamageMitigation"] = modDB:Sum("BASE", nil, "TakenFromSpectresBeforeYou")
 		if output["SpectreAllyDamageMitigation"] ~= 0 then
-			output["TotalSpectreLife"] = modDB:Sum("BASE", nil, "TotalSpectreLife")
+			output["TotalSpectreLife"] = modDB:Override(nil, "TotalSpectreLife") or modDB:Sum("BASE", nil, "TotalSpectreLife")
+			if breakdown then
+				breakdown["TotalSpectreLife"] = { }
+				if modDB:Override(nil, "TotalSpectreLife") then
+					t_insert(breakdown["TotalSpectreLife"], s_format("%d ^8(from config)", output["TotalSpectreLife"]))
+				else
+					for _, spectre in ipairs(actor.spectreLifeList or { }) do
+						t_insert(breakdown["TotalSpectreLife"], s_format("%d ^8(%s)", spectre.life, spectre.name))
+					end
+				end
+			end
 		end
-		
+
 		-- from totems
-		output["TotemAllyDamageMitigation"] = modDB:Sum("BASE", nil, "takenFromTotemsBeforeYou")
+		output["TotemAllyDamageMitigation"] = modDB:Sum("BASE", nil, "TakenFromTotemsBeforeYou")
 		if output["TotemAllyDamageMitigation"] ~= 0 then
 			output["TotalTotemLife"] = modDB:Sum("BASE", nil, "TotalTotemLife")
 		end
-		
+
 		-- from VaalRejuveTotem
 		output["VaalRejuvenationTotemAllyDamageMitigation"] = modDB:Sum("BASE", nil, "takenFromVaalRejuvenationTotemsBeforeYou") + output["TotemAllyDamageMitigation"]
 		if output["VaalRejuvenationTotemAllyDamageMitigation"] ~= output["TotemAllyDamageMitigation"] then
 			output["TotalVaalRejuvenationTotemLife"] = modDB:Sum("BASE", nil, "TotalVaalRejuvenationTotemLife")
 		end
-		
+
 		-- from Sentinel of Radiance
 		output["RadianceSentinelAllyDamageMitigation"] = modDB:Sum("BASE", nil, "takenFromRadianceSentinelBeforeYou")
 		if output["RadianceSentinelAllyDamageMitigation"] ~= 0 then
 			output["TotalRadianceSentinelLife"] = modDB:Sum("BASE", nil, "TotalRadianceSentinelLife")
 		end
-		
+
+		-- from companions
+		local companionMitigation = modDB:Sum("BASE", nil, "TakenFromCompanionBeforeYou")
+		local companionMitigationFromDeflected = modDB:Sum("BASE", nil, "TakenFromCompanionBeforeYouFromDeflected")
+		output["CompanionAllyDamageMitigation"] = companionMitigation + companionMitigationFromDeflected * (output.DeflectChance or 0) / 100
+		if output["CompanionAllyDamageMitigation"] ~= 0 then
+			output["TotalCompanionLife"] = modDB:Override(nil, "TotalCompanionLife") or modDB:Sum("BASE", nil, "TotalCompanionLife")
+			if breakdown then
+				breakdown["TotalCompanionLife"] = { }
+				if modDB:Override(nil, "TotalCompanionLife") then
+					t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(from config)", output["TotalCompanionLife"]))
+				else
+					for _, companion in ipairs(actor.companionLifeList or { }) do
+						t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(%s)", companion.life, companion.name))
+					end
+				end
+				if companionMitigationFromDeflected ~= 0 then
+					breakdown["CompanionAllyDamageMitigation"] = {
+						s_format("%d%% ^8(taken from hits)", companionMitigation),
+						s_format("+ %d%% x %.2f ^8(taken from deflected hits, scaled by deflect chance)", companionMitigationFromDeflected, (output.DeflectChance or 0) / 100),
+						s_format("= %.1f%%", output["CompanionAllyDamageMitigation"]),
+					}
+				end
+			end
+		end
+
 		-- from Allied Energy Shield
 		output["SoulLinkMitigation"] = modDB:Sum("BASE", nil, "TakenFromParentESBeforeYou")
 		if output["SoulLinkMitigation"] ~= 0 then
@@ -2908,7 +3154,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	-- Vaal Arctic Armour
 	do
 		output["VaalArcticArmourLife"] = modDB:Sum("BASE", nil, "VaalArcticArmourMaxHits")
@@ -2916,6 +3162,7 @@ function calcs.buildDefenceEstimations(env, actor)
 	end
 
 	--total pool
+	local ward = modDB:Sum("BASE", nil, "WardBypass") == 0 and output.Ward or 0
 	for _, damageType in ipairs(dmgTypeList) do
 		output[damageType.."TotalPool"] = output[damageType.."ManaEffectiveLife"]
 		output[damageType.."TotalHitPool"] = output[damageType.."MoMHitPool"]
@@ -2924,7 +3171,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		if modDB:Flag(nil, "EternalLife") then
 			output[damageType.."TotalPool"] = output[damageType.."TotalPool"] + output.EnergyShieldRecoveryCap / (1 - esBypass) / chaosESMultiplier
 			output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output.EnergyShieldRecoveryCap / (1 - esBypass) / chaosESMultiplier
-		elseif esBypass < 1 then 
+		elseif esBypass < 1 then
 			if esBypass > 0 then
 				local poolProtected = output.EnergyShieldRecoveryCap / (1 - esBypass) * esBypass / chaosESMultiplier
 				output[damageType.."TotalPool"] = m_max(output[damageType.."TotalPool"] - poolProtected, 0) + m_min(output[damageType.."TotalPool"], poolProtected) / esBypass
@@ -2934,6 +3181,8 @@ function calcs.buildDefenceEstimations(env, actor)
 				output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output.EnergyShieldRecoveryCap / chaosESMultiplier
 			end
 		end
+		local poolBeforeWard = output[damageType.."TotalPool"]
+		output[damageType.."TotalPool"] = poolBeforeWard + ward
 		if breakdown then
 			breakdown[damageType.."TotalPool"] = {
 				s_format("Life: %d", output.LifeRecoverable)
@@ -2943,175 +3192,17 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 			if modDB:Flag(nil, "EternalLife") then
 				t_insert(breakdown[damageType.."TotalPool"], s_format("Energy Shield: %d%s", output.EnergyShieldRecoveryCap / chaosESMultiplier, damageType == "Chaos" and "^8 (ES takes double damage from chaos)" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") or ""))
-				t_insert(breakdown[damageType.."TotalPool"], s_format("Life change prevented by Eternal Life: %d", output[damageType.."TotalPool"] - output[damageType.."ManaEffectiveLife"] - output.EnergyShieldRecoveryCap / chaosESMultiplier))
+				t_insert(breakdown[damageType.."TotalPool"], s_format("Life change prevented by Eternal Life: %d", poolBeforeWard - output[damageType.."ManaEffectiveLife"] - output.EnergyShieldRecoveryCap / chaosESMultiplier))
 			elseif esBypass < 1 then
-				t_insert(breakdown[damageType.."TotalPool"], s_format("Non-bypassed Energy Shield: %d", output[damageType.."TotalPool"] - output[damageType.."ManaEffectiveLife"]))
+				t_insert(breakdown[damageType.."TotalPool"], s_format("Non-bypassed Energy Shield: %d", poolBeforeWard - output[damageType.."ManaEffectiveLife"]))
+			end
+			if ward > 0 then
+				t_insert(breakdown[damageType.."TotalPool"], s_format("Runic Ward: %d", ward))
 			end
 			t_insert(breakdown[damageType.."TotalPool"], s_format("Total Pool: %d", output[damageType.."TotalPool"]))
 		end
 	end
-	
-	-- helper function that iteratively reduces pools until life hits 0 to determine the number of hits it would take with given damage to die
-	local function numberOfHitsToDie(DamageIn)
-		local numHits = 0
-		DamageIn["cycles"] = DamageIn["cycles"] or 1
-		DamageIn["iterations"] = DamageIn["iterations"] or 0
-		
-		-- check damage in isn't 0 and that ward doesn't mitigate all damage
-		for _, damageType in ipairs(dmgTypeList) do
-			numHits = numHits + DamageIn[damageType]
-		end
-		if numHits == 0 then
-			return m_huge
-		elseif modDB:Flag(nil, "WardNotBreak") and output.Ward > 0 and numHits < output.Ward then
-			return m_huge
-		else
-			numHits = 0
-		end
 
-		local ward = output.Ward or 0
-		-- don't apply non-perma ward for speed up calcs as it won't zero it correctly per hit
-		if (not modDB:Flag(nil, "WardNotBreak")) and DamageIn["cycles"] > 1 then
-			ward = 0
-		end
-		local aegis = { }
-		aegis["shared"] = output["sharedAegis"] or 0
-		aegis["sharedElemental"] = output["sharedElementalAegis"] or 0
-		local guard = { }
-		guard["shared"] = output.sharedGuardAbsorb or 0
-		for _, damageType in ipairs(dmgTypeList) do
-			aegis[damageType] = output[damageType.."Aegis"] or 0
-			guard[damageType] = output[damageType.."GuardAbsorb"] or 0
-		end
-		local alliesTakenBeforeYou = {}
-		if output.FrostShieldLife then
-			alliesTakenBeforeYou["frostShield"] = { remaining = output.FrostShieldLife, percent = output.FrostShieldDamageMitigation / 100 }
-		end
-		if output.TotalSpectreLife then
-			alliesTakenBeforeYou["spectres"] = { remaining = output.TotalSpectreLife, percent = output.SpectreAllyDamageMitigation / 100 }
-		end
-		if output.TotalTotemLife then
-			alliesTakenBeforeYou["totems"] = { remaining = output.TotalTotemLife, percent = output.TotemAllyDamageMitigation / 100 }
-		end
-		if output.TotalVaalRejuvenationTotemLife then
-			alliesTakenBeforeYou["vaalRejuvenationTotems"] = { remaining = output.TotalVaalRejuvenationTotemLife, percent = output.VaalRejuvenationTotemAllyDamageMitigation / 100 }
-		end
-		if output.TotalRadianceSentinelLife then
-			alliesTakenBeforeYou["radianceSentinel"] = { remaining = output.TotalRadianceSentinelLife, percent = output.RadianceSentinelAllyDamageMitigation / 100 }
-		end
-		if output.AlliedEnergyShield then
-			alliesTakenBeforeYou["soulLink"] = { remaining = output.AlliedEnergyShield, percent = output.SoulLinkMitigation / 100 }
-		end
-		
-		local poolTable = {
-			AlliesTakenBeforeYou = alliesTakenBeforeYou,
-			Aegis = aegis,
-			Guard = guard,
-			Ward = ward,
-			EnergyShield = output.EnergyShieldRecoveryCap,
-			Mana = output.ManaUnreserved or 0,
-			Life = output.LifeRecoverable or 0,
-			LifeLossLostOverTime = output.LifeLossLostOverTime or 0,
-			LifeBelowHalfLossLostOverTime = output.LifeBelowHalfLossLostOverTime or 0,
-			damageTakenThatCanBeRecouped = { }
-		}
-		
-		if DamageIn["cycles"] == 1 then
-			DamageIn["TrackRecoupable"] = DamageIn["TrackRecoupable"] or false
-			DamageIn["TrackLifeLossOverTime"] = DamageIn["TrackLifeLossOverTime"] or false
-		else
-			DamageIn["TrackRecoupable"] = false
-			DamageIn["TrackLifeLossOverTime"] = false
-		end
-		DamageIn["WardBypass"] = DamageIn["WardBypass"] or modDB:Sum("BASE", nil, "WardBypass") or 0
-		
-		local VaalArcticArmourHitsLeft = output.VaalArcticArmourLife
-		if DamageIn["cycles"] > 1 then
-			VaalArcticArmourHitsLeft = 0
-		end
-
-		local iterationMultiplier = 1
-		local damageTotal = 0
-		local maxDamage = data.misc.ehpCalcMaxDamage
-		local maxIterations = data.misc.ehpCalcMaxIterationsToCalc
-		while poolTable.Life > 0 and DamageIn["iterations"] < maxIterations do
-			DamageIn["iterations"] = DamageIn["iterations"] + 1
-			local Damage = { }
-			damageTotal = 0
-			local VaalArcticArmourMultiplier = VaalArcticArmourHitsLeft > 0 and (( 1 - output["VaalArcticArmourMitigation"] * m_min(VaalArcticArmourHitsLeft / iterationMultiplier, 1))) or 1
-			VaalArcticArmourHitsLeft = VaalArcticArmourHitsLeft - iterationMultiplier
-			for _, damageType in ipairs(dmgTypeList) do
-				local damage = DamageIn[damageType] or 0
-				Damage[damageType] = damage > 0 and damage * iterationMultiplier * VaalArcticArmourMultiplier or nil
-				damageTotal = damageTotal + damage
-			end
-			if DamageIn.GainWhenHit and (iterationMultiplier > 1 or DamageIn["cycles"] > 1) then
-				local gainMult = iterationMultiplier * DamageIn["cycles"]
-				poolTable.Life = m_min(poolTable.Life + DamageIn.LifeWhenHit * (gainMult - 1), gainMult * (output.LifeRecoverable or 0))
-				poolTable.Mana = m_min(poolTable.Mana + DamageIn.ManaWhenHit * (gainMult - 1), gainMult * (output.ManaUnreserved or 0))
-				poolTable.EnergyShield = m_min(poolTable.EnergyShield + DamageIn.EnergyShieldWhenHit * (gainMult - 1), gainMult * output.EnergyShieldRecoveryCap)
-			end
-			poolTable = calcs.reducePoolsByDamage(poolTable, Damage, actor)
-			
-			-- If still living and the amount of damage exceeds maximum threshold we survived infinite number of hits.
-			if poolTable.Life > 0 and damageTotal >= maxDamage then
-				return m_huge
-			end
-			if DamageIn.GainWhenHit and poolTable.Life > 0 then
-				poolTable.Life = m_min(poolTable.Life + DamageIn.LifeWhenHit, output.LifeRecoverable or 0)
-				poolTable.Mana = m_min(poolTable.Mana + DamageIn.ManaWhenHit, output.ManaUnreserved or 0)
-				poolTable.EnergyShield = m_min(poolTable.EnergyShield + DamageIn.EnergyShieldWhenHit, output.EnergyShieldRecoveryCap)
-			end
-			iterationMultiplier = 1
-			-- to speed it up, run recursively but accelerated
-			local speedUp = data.misc.ehpCalcSpeedUp
-			DamageIn["cyclesRan"] = DamageIn["cyclesRan"] or false
-			if not DamageIn["cyclesRan"] and poolTable.Life > 0 and DamageIn["iterations"] < maxIterations then
-				Damage = { }
-				for _, damageType in ipairs(dmgTypeList) do
-					Damage[damageType] = DamageIn[damageType] * speedUp
-				end
-				if DamageIn.GainWhenHit then
-					Damage.GainWhenHit = true
-					Damage.LifeWhenHit = DamageIn.LifeWhenHit
-					Damage.ManaWhenHit = DamageIn.ManaWhenHit
-					Damage.EnergyShieldWhenHit = DamageIn.EnergyShieldWhenHit
-				end
-				Damage["cycles"] = DamageIn["cycles"] * speedUp
-				Damage["iterations"] = DamageIn["iterations"]
-				iterationMultiplier = m_max((numberOfHitsToDie(Damage) - 1) * speedUp - 1, 1)
-				if iterationMultiplier == m_huge then -- avoid unnecessary calculations if we know we survive infinite hits.
-					return m_huge
-				end
-				DamageIn["iterations"] = Damage["iterations"]
-				DamageIn["cyclesRan"] = true
-			end
-			numHits = numHits + iterationMultiplier
-		end
-		if DamageIn.TrackRecoupable then
-			for damageType, recoupable in pairs(poolTable.damageTakenThatCanBeRecouped) do
-				output[damageType.."RecoupableDamageTaken"] = output[damageType.."RecoupableDamageTaken"] + recoupable
-			end
-		end
-		if DamageIn["TrackLifeLossOverTime"] then
-			output.LifeLossLostOverTime = output.LifeLossLostOverTime + poolTable.LifeLossLostOverTime
-			output.LifeBelowHalfLossLostOverTime = output.LifeBelowHalfLossLostOverTime + poolTable.LifeBelowHalfLossLostOverTime
-		end
-		
-		if poolTable.Life == 0 and DamageIn["cycles"] == 1 then -- Don't count overkill damage and only on final pass as to not break speedup.
-			numHits = numHits - poolTable.OverkillDamage / damageTotal
-		end
-		-- Recalculate total hit damage
-		damageTotal = 0
-		for _, damageType in ipairs(dmgTypeList) do
-			damageTotal = damageTotal + DamageIn[damageType] * numHits
-		end
-		if poolTable.Life >= 0 and damageTotal >= maxDamage then -- If still living and the amount of damage exceeds maximum threshold we survived infinite number of hits.
-			return m_huge
-		end
-		return numHits
-	end
-	
 	if damageCategoryConfig ~= "DamageOverTime" then
 		-- number of damaging hits needed to be taken to die
 		do
@@ -3119,10 +3210,11 @@ function calcs.buildDefenceEstimations(env, actor)
 			for _, damageType in ipairs(dmgTypeList) do
 				DamageIn[damageType] = output[damageType.."TakenHit"]
 			end
-			output["NumberOfDamagingHits"] = numberOfHitsToDie(DamageIn)
+			DamageIn["LimitEHPSpeedup"] = output["preventedLifeLossTotal"] > 0
+			output["NumberOfDamagingHits"] = numberOfHitsToDie(output, actor, DamageIn)
 		end
 
-	
+
 		do
 			local DamageIn = { }
 			local BlockChance = output.EffectiveBlockChance / 100
@@ -3138,6 +3230,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				DamageIn.LifeWhenHit = output.LifeOnBlock * BlockChance
 				DamageIn.ManaWhenHit = output.ManaOnBlock * BlockChance
 				DamageIn.EnergyShieldWhenHit = output.EnergyShieldOnBlock * BlockChance
+				DamageIn.WardWhenHit = output.WardOnBlock * BlockChance
 				if damageCategoryConfig == "Spell" or damageCategoryConfig == "SpellProjectile" then
 					DamageIn.EnergyShieldWhenHit = DamageIn.EnergyShieldWhenHit + output.EnergyShieldOnSpellBlock * BlockChance
 				elseif damageCategoryConfig == "Average" then
@@ -3169,18 +3262,19 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 			-- gain when hit (currently just gain on block/suppress)
 			if not env.configInput.DisableEHPGainOnBlock then
-				if (DamageIn.LifeWhenHit or 0) ~= 0 or (DamageIn.ManaWhenHit or 0) ~= 0 or DamageIn.EnergyShieldWhenHit ~= 0 then
+				if (DamageIn.LifeWhenHit or 0) ~= 0 or (DamageIn.ManaWhenHit or 0) ~= 0 or DamageIn.EnergyShieldWhenHit ~= 0 or DamageIn.WardWhenHit ~= 0 then
 					DamageIn.GainWhenHit = true
 				end
 			else
 				DamageIn.LifeWhenHit = 0
 				DamageIn.ManaWhenHit = 0
 				DamageIn.EnergyShieldWhenHit = 0
+				DamageIn.WardWhenHit = 0
 			end
 			for _, damageType in ipairs(dmgTypeList) do
 				 -- Emperor's Vigilance (this needs to fail with divine flesh as it can't override it, hence the check for high bypass)
 				if modDB:Flag(nil, "BlockedDamageDoesntBypassES") and (output[damageType.."EnergyShieldBypass"] < 100 and damageType ~= "Chaos") then
-					DamageIn[damageType.."EnergyShieldBypass"] = output[damageType.."EnergyShieldBypass"] * (1 - BlockChance) 
+					DamageIn[damageType.."EnergyShieldBypass"] = output[damageType.."EnergyShieldBypass"] * (1 - BlockChance)
 				end
 				local AvoidChance = 0
 				if output.specificTypeAvoidance then
@@ -3210,13 +3304,14 @@ function calcs.buildDefenceEstimations(env, actor)
 				output["LifeLossLostOverTime"] = 0
 				output["LifeBelowHalfLossLostOverTime"] = 0
 			end
+			DamageIn["LimitEHPSpeedup"] = DamageIn["TrackRecoupable"] or DamageIn["TrackLifeLossOverTime"] or DamageIn.GainWhenHit
 			averageAvoidChance = averageAvoidChance / 5
 			output["ConfiguredDamageChance"] = 100 * (blockEffect * suppressionEffect * effectiveDeflectMulti * (1 - averageAvoidChance / 100))
-			output["NumberOfMitigatedDamagingHits"] = (output["ConfiguredDamageChance"] ~= 100 or DamageIn["TrackRecoupable"] or DamageIn["TrackLifeLossOverTime"] or DamageIn.GainWhenHit) and numberOfHitsToDie(DamageIn) or output["NumberOfDamagingHits"]
+			output["NumberOfMitigatedDamagingHits"] = (output["ConfiguredDamageChance"] ~= 100 or DamageIn["TrackRecoupable"] or DamageIn["TrackLifeLossOverTime"] or DamageIn.GainWhenHit) and numberOfHitsToDie(output, actor, DamageIn) or output["NumberOfDamagingHits"]
 			if breakdown then
 				breakdown["ConfiguredDamageChance"] = {
 					s_format("%.2f ^8(chance for block to fail)", 1 - BlockChance)
-				}	
+				}
 				if output.ShowBlockEffect then
 					t_insert(breakdown["ConfiguredDamageChance"], s_format("x %.2f ^8(block effect)", output.BlockEffect / 100))
 				end
@@ -3232,7 +3327,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				t_insert(breakdown["ConfiguredDamageChance"], s_format("= %.1f%% ^8(of damage taken from a%s hit)", output["ConfiguredDamageChance"], (damageCategoryConfig == "Average" and "n " or (damageCategoryConfig == "Untyped" and "n " or " "))..damageCategoryConfig))
 			end
 		end
-		
+
 		-- chance to not be hit breakdown
 		do
 			output["TotalNumberOfHits"] = output["NumberOfMitigatedDamagingHits"] / (1 - output["ConfiguredNotHitChance"] / 100)
@@ -3284,7 +3379,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				}
 			end
 		end
-		
+
 		-- effective hit pool
 		output["TotalEHP"] = output["TotalNumberOfHits"] * output["totalEnemyDamageIn"]
 		if breakdown then
@@ -3294,12 +3389,9 @@ function calcs.buildDefenceEstimations(env, actor)
 				s_format("= %d ^8(total damage you can take)", output["TotalEHP"]),
 			}
 		end
-		
+
 		-- survival time
 		do
-			output.enemySkillTime = (env.configInput.enemySpeed or env.configPlaceholder.enemySpeed or 700) / (1 + enemyDB:Sum("INC", nil, "Speed") / 100)
-			local enemyActionSpeed = calcs.actionSpeedMod(actor.enemy)
-			output.enemySkillTime = output.enemySkillTime / 1000 / enemyActionSpeed
 			output["EHPSurvivalTime"] = output["TotalNumberOfHits"] * output.enemySkillTime
 			if breakdown then
 				breakdown["EHPSurvivalTime"] = {
@@ -3310,7 +3402,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	-- recoup
 	if output["anyRecoup"] > 0 and damageCategoryConfig ~= "DamageOverTime" then
 		local totalDamage = 0
@@ -3399,7 +3491,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	-- petrified blood "degen"
 	if output.preventedLifeLossTotal > 0 and (output["LifeLossLostOverTime"] and output["LifeBelowHalfLossLostOverTime"]) then
 		local LifeLossBelowHalfLost = modDB:Sum("BASE", nil, "LifeLossBelowHalfLost") / 100
@@ -3435,7 +3527,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			t_insert(breakdown["LifeLossLostAvg"], s_format("= %.2f per second", output["LifeLossLostAvg"]))
 		end
 	end
-	
+
 	-- net recovery over time from enemy hits
 	if (output["LifeRecoupRecoveryAvg"] or 0) > 0 or output.preventedLifeLossTotal > 0 then
 		output["netLifeRecoupAndLossLostOverTimeMax"] = (output["LifeRecoupRecoveryMax"] or 0) - (output["LifeLossLostMax"] or 0)
@@ -3456,12 +3548,12 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 		end
 	end
-	
+
 	-- pvp
 	if env.configInput.PvpScaling then
 		local PvpTvalue = output.enemySkillTime
 		local PvpMultiplier = (env.configInput.enemyMultiplierPvpDamage or 100) / 100
-		
+
 		local PvpNonElemental1 = data.misc.PvpNonElemental1
 		local PvpNonElemental2 = data.misc.PvpNonElemental2
 		local PvpElemental1 = data.misc.PvpElemental1
@@ -3504,20 +3596,14 @@ function calcs.buildDefenceEstimations(env, actor)
 			t_insert(breakdown.PvPTotalTakenHit, s_format("= %.1f", output.PvPTotalTakenHit))
 		end
 	end
-	
+
 	-- maximum hit taken
 	do
 		-- fix total pools, as they aren't used anymore
 		for _, damageType in ipairs(dmgTypeList) do
 			-- ward
-			local wardBypass = modDB:Sum("BASE", nil, "WardBypass") or 0
-			if wardBypass > 0 then
-				local poolProtected = output.Ward / (1 - wardBypass / 100) * (wardBypass / 100)
-				local sourcePool = output[damageType.."TotalHitPool"]
-				sourcePool = m_max(sourcePool - poolProtected, 0) + m_min(sourcePool, poolProtected) / (wardBypass / 100)
-				output[damageType.."TotalHitPool"] = sourcePool
-			else
-				output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output.Ward or 0
+			if modDB:Sum("BASE", nil, "WardBypass") == 0 then
+				output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output.Ward
 			end
 			-- aegis
 			output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + m_max(m_max(output[damageType.."Aegis"], output["sharedAegis"]), isElemental[damageType] and output[damageType.."AegisDisplay"] or 0)
@@ -3556,6 +3642,15 @@ function calcs.buildDefenceEstimations(env, actor)
 				local poolProtected = output["TotalRadianceSentinelLife"] / (output["RadianceSentinelAllyDamageMitigation"] / 100) * (1 - output["RadianceSentinelAllyDamageMitigation"] / 100)
 				output[damageType.."TotalHitPool"] = m_max(output[damageType.."TotalHitPool"] - poolProtected, 0) + m_min(output[damageType.."TotalHitPool"], poolProtected) / (1 - output["RadianceSentinelAllyDamageMitigation"] / 100)
 			end
+			-- companions
+			if output["TotalCompanionLife"] and output["TotalCompanionLife"] > 0 then
+				if output["CompanionAllyDamageMitigation"] >= 100 then
+					output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output["TotalCompanionLife"]
+				else
+					local poolProtected = output["TotalCompanionLife"] / (output["CompanionAllyDamageMitigation"] / 100) * (1 - output["CompanionAllyDamageMitigation"] / 100)
+					output[damageType.."TotalHitPool"] = m_max(output[damageType.."TotalHitPool"] - poolProtected, 0) + m_min(output[damageType.."TotalHitPool"], poolProtected) / (1 - output["CompanionAllyDamageMitigation"] / 100)
+				end
+			end
 			-- soul link
 			if output["AlliedEnergyShield"] and output["AlliedEnergyShield"] > 0 then
 				local poolProtected = output["AlliedEnergyShield"] / (output["SoulLinkMitigation"] / 100) * (1 - output["SoulLinkMitigation"] / 100)
@@ -3575,9 +3670,12 @@ function calcs.buildDefenceEstimations(env, actor)
 					local damageConvertedMulti = convertPercent / 100
 					local totalHitPool = output[damageConvertedType.."TotalHitPool"]
 					local totalTakenMulti = output[damageConvertedType.."AfterReductionTakenHitMulti"] * (1 - output["VaalArcticArmourMitigation"])
-
-					if effectiveAppliedArmour == 0 and convertPercent == 100 then	-- use a simpler calculation for no armour DR
-						local drMulti = output[damageConvertedType.."ResistTakenHitMulti"] * (1 - output[damageConvertedType.."DamageReduction"] / 100)
+					if damageConvertedMulti <= 0 then
+						local takenWithoutIncoming = m_max(takenFlat, 0) * totalTakenMulti
+						hitTaken = takenWithoutIncoming >= totalHitPool and 0 or m_huge
+					elseif effectiveAppliedArmour == 0 and convertPercent == 100 then -- use a simpler calculation for no armour DR
+						local totalResistMult = output[damageConvertedType.."ResistTakenHitMulti"]
+						local drMulti = totalResistMult * (1 - output[damageConvertedType.."DamageReduction"] / 100)
 						hitTaken = m_max(totalHitPool / damageConvertedMulti / drMulti - takenFlat, 0) / totalTakenMulti
 					else
 						-- get relevant raw reductions and reduction modifiers
@@ -3606,12 +3704,12 @@ function calcs.buildDefenceEstimations(env, actor)
 
 						local oneMinusFlatPlusOverwhelm = (1 - flatDR + enemyOverwhelmPercent / 100)
 						local HP_tTM_tF_DCM_tRM = (totalHitPool / totalTakenMulti - takenFlat) / (damageConvertedMulti * totalResistMult)
-						
+
 						local a = data.misc.ArmourRatio * damageConvertedMulti * oneMinusFlatPlusOverwhelm
 						local b = (effectiveAppliedArmour * oneMinusFlatPlusOverwhelm - effectiveAppliedArmour - HP_tTM_tF_DCM_tRM * data.misc.ArmourRatio * damageConvertedMulti)
 						local c = -HP_tTM_tF_DCM_tRM * effectiveAppliedArmour
 
-						local RAW = (m_sqrt(b * b - 4 * a * c) - b) / (2 * a)
+						local RAW = a ~= 0 and (m_sqrt(m_max(b * b - 4 * a * c, 0)) - b) / (2 * a) or m_huge
 
 						-- tack on some caps
 						local noDRMaxHit = totalHitPool / damageConvertedMulti / totalResistMult / totalTakenMulti * (1 - takenFlat * totalTakenMulti / totalHitPool)
@@ -3637,9 +3735,18 @@ function calcs.buildDefenceEstimations(env, actor)
 					local passOverkill = passPools.OverkillDamage - passPools.hitPoolRemaining
 					local passRatio = 0
 					for partType, _ in pairs(passDamages) do
-						passRatio = m_max(passRatio, (passOverkill + output[partType.."TotalHitPool"]) / output[partType.."TotalHitPool"])
+						local partPool = output[partType.."TotalHitPool"] or 0
+						if partPool > 0 then
+							passRatio = m_max(passRatio, (passOverkill + partPool) / partPool)
+						end
 					end
-					local stepSize = n > 1 and m_min(math.abs((passOverkill - previousOverkill) / previousOverkill), 2) or 1
+					if passRatio <= 0 then
+						passRatio = 1
+					end
+					local stepSize = 1
+					if n > 1 and previousOverkill and previousOverkill ~= 0 and previousOverkill == previousOverkill then
+						stepSize = m_min(m_abs((passOverkill - previousOverkill) / previousOverkill), 2)
+					end
 					local stepAdjust = stepSize > 1 and -passOverkill / stepSize or n > 1 and -passOverkill * stepSize or 0
 					previousOverkill = passOverkill
 					passIncomingDamage = (passIncomingDamage + stepAdjust) / m_sqrt(passRatio)
@@ -3647,12 +3754,12 @@ function calcs.buildDefenceEstimations(env, actor)
 						break
 					end
 				end
-				
+
 				finalMaxHit = round(passIncomingDamage / enemyDamageMult)
 			else
 				finalMaxHit = round(partMin / enemyDamageMult)
 			end
-			
+
 			local maxHitCurType = damageType.."MaximumHitTaken"
 			output[maxHitCurType] = finalMaxHit
 
@@ -3668,10 +3775,10 @@ function calcs.buildDefenceEstimations(env, actor)
 						{ label = "Taken", key = "taken" },
 					},
 				}
-				
+
 				local fullTaken, takenDamages = calcs.takenHitFromDamage(finalMaxHit * enemyDamageMult, damageType, actor)
 				fullTaken = fullTaken == fullTaken and fullTaken or 0
-				
+
 				for takenType, takenAmt in pairs(takenDamages) do
 					local conversion = actor.damageShiftTable[damageType][takenType]
 					local incoming = finalMaxHit * enemyDamageMult * conversion / 100
@@ -3728,7 +3835,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			}
 		end
 	end
-	
+
 	-- degens
 	do
 		output.TotalBuildDegen = 0
@@ -3741,7 +3848,7 @@ function calcs.buildDefenceEstimations(env, actor)
 						output[damageConvertedType.."BuildDegen"] = (output[damageConvertedType.."BuildDegen"] or 0) + total
 						output.TotalBuildDegen = output.TotalBuildDegen + total
 						if breakdown then
-							breakdown.TotalBuildDegen = breakdown.TotalBuildDegen or { 
+							breakdown.TotalBuildDegen = breakdown.TotalBuildDegen or {
 								rowList = { },
 								colList = {
 									{ label = "Base Type", key = "type" },
@@ -3760,7 +3867,7 @@ function calcs.buildDefenceEstimations(env, actor)
 								mult = s_format("x %.2f", output[damageConvertedType.."TakenDotMult"]),
 								total = s_format("%.1f", total),
 							})
-							breakdown[damageConvertedType.."BuildDegen"] = breakdown[damageConvertedType.."BuildDegen"] or { 
+							breakdown[damageConvertedType.."BuildDegen"] = breakdown[damageConvertedType.."BuildDegen"] or {
 								rowList = { },
 								colList = {
 									{ label = "Base Type", key = "type" },
@@ -3788,11 +3895,12 @@ function calcs.buildDefenceEstimations(env, actor)
 			output.NetLifeRegen = output.LifeRegenRecovery
 			output.NetManaRegen = output.ManaRegenRecovery
 			output.NetEnergyShieldRegen = output.EnergyShieldRegenRecovery
+			output.NetWardRegen = output.WardRegenRecovery
 			local totalLifeDegen = 0
 			local totalManaDegen = 0
 			local totalEnergyShieldDegen = 0
 			if breakdown then
-				breakdown.NetLifeRegen = { 
+				breakdown.NetLifeRegen = {
 						label = "Total Life Degen",
 						rowList = { },
 						colList = {
@@ -3800,7 +3908,7 @@ function calcs.buildDefenceEstimations(env, actor)
 							{ label = "Degen", key = "degen" },
 						},
 					}
-				breakdown.NetManaRegen = { 
+				breakdown.NetManaRegen = {
 						label = "Total Mana Degen",
 						rowList = { },
 						colList = {
@@ -3808,7 +3916,7 @@ function calcs.buildDefenceEstimations(env, actor)
 							{ label = "Degen", key = "degen" },
 						},
 					}
-				breakdown.NetEnergyShieldRegen = { 
+				breakdown.NetEnergyShieldRegen = {
 						label = "Total Energy Shield Degen",
 						rowList = { },
 						colList = {
@@ -3818,12 +3926,12 @@ function calcs.buildDefenceEstimations(env, actor)
 					}
 			end
 			for _, damageType in ipairs(dmgTypeList) do
-				if output[damageType.."BuildDegen"] then 
+				if output[damageType.."BuildDegen"] then
 					local energyShieldDegen = 0
 					local lifeDegen = 0
 					local manaDegen = 0
 					local takenFromMana = output[damageType.."MindOverMatter"] + output["sharedMindOverMatter"]
-					if output.EnergyShieldRegenRecovery > 0 then 
+					if output.EnergyShieldRegenRecovery > 0 then
 						if modDB:Flag(nil, "EnergyShieldProtectsMana") then
 							lifeDegen = output[damageType.."BuildDegen"] * (1 - takenFromMana / 100)
 							energyShieldDegen = output[damageType.."BuildDegen"] * (1 - output[damageType.."EnergyShieldBypass"] / 100) * (takenFromMana / 100)
@@ -3858,7 +3966,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			output.NetLifeRegen = output.NetLifeRegen - totalLifeDegen
 			output.NetManaRegen = output.NetManaRegen - totalManaDegen
 			output.NetEnergyShieldRegen = output.NetEnergyShieldRegen - totalEnergyShieldDegen
-			output.TotalNetRegen = output.NetLifeRegen + output.NetManaRegen + output.NetEnergyShieldRegen
+			output.TotalNetRegen = output.NetLifeRegen + output.NetManaRegen + output.NetEnergyShieldRegen + output.NetWardRegen
 			if breakdown then
 				t_insert(breakdown.NetLifeRegen, s_format("%.1f ^8(total life regen)", output.LifeRegenRecovery))
 				t_insert(breakdown.NetLifeRegen, s_format("- %.1f ^8(total life degen)", totalLifeDegen))
@@ -3866,6 +3974,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				t_insert(breakdown.NetManaRegen, s_format("%.1f ^8(total mana regen)", output.ManaRegenRecovery))
 				t_insert(breakdown.NetManaRegen, s_format("- %.1f ^8(total mana degen)", totalManaDegen))
 				t_insert(breakdown.NetManaRegen, s_format("= %.1f", output.NetManaRegen))
+				breakdown.NetWardRegen = { s_format("%.1f ^8(total runic ward regen)", output.WardRegenRecovery) }
 				t_insert(breakdown.NetEnergyShieldRegen, s_format("%.1f ^8(total energy shield regen)", output.EnergyShieldRegenRecovery))
 				t_insert(breakdown.NetEnergyShieldRegen, s_format("- %.1f ^8(total energy shield degen)", totalEnergyShieldDegen))
 				t_insert(breakdown.NetEnergyShieldRegen, s_format("= %.1f", output.NetEnergyShieldRegen))
@@ -3873,6 +3982,7 @@ function calcs.buildDefenceEstimations(env, actor)
 					s_format("Net Life Regen: %.1f", output.NetLifeRegen),
 					s_format("+ Net Mana Regen: %.1f", output.NetManaRegen),
 					s_format("+ Net Energy Shield Regen: %.1f", output.NetEnergyShieldRegen),
+					s_format("+ Net Runic Ward Regen: %.1f", output.NetWardRegen),
 					s_format("= Total Net Regen: %.1f", output.TotalNetRegen)
 				}
 			end
@@ -3908,7 +4018,7 @@ function calcs.buildDefenceEstimations(env, actor)
 								output[damageConvertedType.."EnemyDegen"] = (output[damageConvertedType.."EnemyDegen"] or 0) + total
 								output.TotalDegen = output.TotalDegen + total
 								if breakdown then
-									breakdown.TotalDegen = breakdown.TotalDegen or { 
+									breakdown.TotalDegen = breakdown.TotalDegen or {
 										rowList = { },
 										colList = {
 											{ label = "Source", key = "source" },
@@ -3929,7 +4039,7 @@ function calcs.buildDefenceEstimations(env, actor)
 										mult = s_format("x %.2f", output[damageConvertedType.."TakenDotMult"]),
 										total = s_format("%.1f", total),
 									})
-									breakdown[damageConvertedType.."EnemyDegen"] = breakdown[damageConvertedType.."EnemyDegen"] or { 
+									breakdown[damageConvertedType.."EnemyDegen"] = breakdown[damageConvertedType.."EnemyDegen"] or {
 										rowList = { },
 										colList = {
 											{ label = "Source", key = "source" },
@@ -3977,7 +4087,7 @@ function calcs.buildDefenceEstimations(env, actor)
 								output[damageConvertedType.."EnemyDegen"] = (output[damageConvertedType.."EnemyDegen"] or 0) + total
 								output.TotalDegen = output.TotalDegen + total
 								if breakdown then
-									breakdown.TotalDegen = breakdown.TotalDegen or { 
+									breakdown.TotalDegen = breakdown.TotalDegen or {
 										rowList = { },
 										colList = {
 											{ label = "Source", key = "source" },
@@ -3998,7 +4108,7 @@ function calcs.buildDefenceEstimations(env, actor)
 										mult = s_format("x %.2f", output[damageConvertedType.."TakenDotMult"]),
 										total = s_format("%.1f", total),
 									})
-									breakdown[damageConvertedType.."EnemyDegen"] = breakdown[damageConvertedType.."EnemyDegen"] or { 
+									breakdown[damageConvertedType.."EnemyDegen"] = breakdown[damageConvertedType.."EnemyDegen"] or {
 										rowList = { },
 										colList = {
 											{ label = "Source", key = "source" },
@@ -4028,12 +4138,13 @@ function calcs.buildDefenceEstimations(env, actor)
 			else
 				output.ComprehensiveNetLifeRegen = output.LifeRegenRecovery
 				output.ComprehensiveNetManaRegen = output.ManaRegenRecovery
+				output.ComprehensiveNetWardRegen = output.WardRegenRecovery
 				output.ComprehensiveNetEnergyShieldRegen = output.EnergyShieldRegenRecovery
 				local totalLifeDegen = 0
 				local totalManaDegen = 0
 				local totalEnergyShieldDegen = 0
 				if breakdown then
-					breakdown.ComprehensiveNetLifeRegen = { 
+					breakdown.ComprehensiveNetLifeRegen = {
 							label = "Total Life Degen",
 							rowList = { },
 							colList = {
@@ -4041,7 +4152,7 @@ function calcs.buildDefenceEstimations(env, actor)
 								{ label = "Degen", key = "degen" },
 							},
 						}
-					breakdown.ComprehensiveNetManaRegen = { 
+					breakdown.ComprehensiveNetManaRegen = {
 							label = "Total Mana Degen",
 							rowList = { },
 							colList = {
@@ -4049,7 +4160,7 @@ function calcs.buildDefenceEstimations(env, actor)
 								{ label = "Degen", key = "degen" },
 							},
 						}
-					breakdown.ComprehensiveNetEnergyShieldRegen = { 
+					breakdown.ComprehensiveNetEnergyShieldRegen = {
 							label = "Total Energy Shield Degen",
 							rowList = { },
 							colList = {
@@ -4060,12 +4171,12 @@ function calcs.buildDefenceEstimations(env, actor)
 				end
 				for _, damageType in ipairs(dmgTypeList) do
 					local typeDegen = (output[damageType.."BuildDegen"] or 0) + (output[damageType.."EnemyDegen"] or 0)
-					if typeDegen ~= 0 then 
+					if typeDegen ~= 0 then
 						local energyShieldDegen = 0
 						local lifeDegen = 0
 						local manaDegen = 0
 						local takenFromMana = output[damageType.."MindOverMatter"] + output["sharedMindOverMatter"]
-						if output.EnergyShieldRegenRecovery > 0 then 
+						if output.EnergyShieldRegenRecovery > 0 then
 							if modDB:Flag(nil, "EnergyShieldProtectsMana") then
 								lifeDegen = typeDegen * (1 - takenFromMana / 100)
 								energyShieldDegen = typeDegen * (1 - output[damageType.."EnergyShieldBypass"] / 100) * (takenFromMana / 100)
@@ -4100,7 +4211,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				output.ComprehensiveNetLifeRegen = output.ComprehensiveNetLifeRegen + (output.LifeRecoupRecoveryAvg or 0) - totalLifeDegen - (output.LifeLossLostAvg or 0)
 				output.ComprehensiveNetManaRegen = output.ComprehensiveNetManaRegen + (output.ManaRecoupRecoveryAvg or 0) - totalManaDegen
 				output.ComprehensiveNetEnergyShieldRegen = output.ComprehensiveNetEnergyShieldRegen + (output.EnergyShieldRecoupRecoveryAvg or 0) - totalEnergyShieldDegen
-				output.ComprehensiveTotalNetRegen = output.ComprehensiveNetLifeRegen + output.ComprehensiveNetManaRegen + output.ComprehensiveNetEnergyShieldRegen
+				output.ComprehensiveTotalNetRegen = output.ComprehensiveNetLifeRegen + output.ComprehensiveNetManaRegen + output.ComprehensiveNetWardRegen + output.ComprehensiveNetEnergyShieldRegen
 				if breakdown then
 					t_insert(breakdown.ComprehensiveNetLifeRegen, s_format("%.1f ^8(total life regen)", output.LifeRegenRecovery))
 					if (output.LifeRecoupRecoveryAvg or 0) ~= 0 then
@@ -4117,6 +4228,7 @@ function calcs.buildDefenceEstimations(env, actor)
 					end
 					t_insert(breakdown.ComprehensiveNetManaRegen, s_format("- %.1f ^8(total mana degen)", totalManaDegen))
 					t_insert(breakdown.ComprehensiveNetManaRegen, s_format("= %.1f", output.ComprehensiveNetManaRegen))
+					breakdown.ComprehensiveNetWardRegen = { s_format("%.1f ^8(total runic ward regen)", output.WardRegenRecovery) }
 					t_insert(breakdown.ComprehensiveNetEnergyShieldRegen, s_format("%.1f ^8(total energy shield regen)", output.EnergyShieldRegenRecovery))
 					if (output.EnergyShieldRecoupRecoveryAvg or 0) ~= 0 then
 						t_insert(breakdown.ComprehensiveNetEnergyShieldRegen, s_format("+ %.1f ^8(average energy shield recoup)", (output.EnergyShieldRecoupRecoveryAvg or 0)))
@@ -4126,6 +4238,7 @@ function calcs.buildDefenceEstimations(env, actor)
 					breakdown.ComprehensiveTotalNetRegen = {
 						s_format("Net Life Regen: %.1f", output.ComprehensiveNetLifeRegen),
 						s_format("+ Net Mana Regen: %.1f", output.ComprehensiveNetManaRegen),
+						s_format("+ Net Runic Ward Regen: %.1f", output.ComprehensiveNetWardRegen),
 						s_format("+ Net Energy Shield Regen: %.1f", output.ComprehensiveNetEnergyShieldRegen),
 						s_format("= Total Net Regen: %.1f", output.ComprehensiveTotalNetRegen)
 					}
@@ -4147,7 +4260,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			})
 		end
 		local poolsRemaining = calcs.reducePoolsByDamage(nil, takenHit, actor)
-		
+
 		t_insert(breakdown["totalTakenHit"], "Such a hit would drain the following resources:")
 		breakdown["totalTakenHit"] = incomingDamageBreakdown(breakdown["totalTakenHit"], poolsRemaining, output)
 
@@ -4206,10 +4319,6 @@ function calcs.buildDefenceEstimations(env, actor)
 				resourcesLostSum = resourcesLostSum + resourcesLost.sharedGuard
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.SCOURGE.."Shared Guard charge", resourcesLost.sharedGuard))
 			end
-			if resourcesLost.ward then
-				resourcesLostSum = resourcesLostSum + resourcesLost.ward
-				t_insert(breakdownTable, s_format("\t%d "..colorCodes.WARD.."Ward", resourcesLost.ward))
-			end
 			if resourcesLost.energyShield then
 				resourcesLostSum = resourcesLostSum + resourcesLost.energyShield
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.ES.."Energy Shield%s", resourcesLost.energyShield, damageType == "Chaos" and "^8 (ES takes double damage from chaos)" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") or ""))
@@ -4229,6 +4338,10 @@ function calcs.buildDefenceEstimations(env, actor)
 				resourcesLostSum = resourcesLostSum + resourcesLost.life
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.LIFE.."Life", resourcesLost.life))
 			end
+			if resourcesLost.runicWard then
+				resourcesLostSum = resourcesLostSum + resourcesLost.runicWard
+				t_insert(breakdownTable, s_format("\t%d "..colorCodes.WARD.."Runic Ward", resourcesLost.runicWard))
+			end
 			if resourcesLost.overkill then
 				resourcesLostSum = resourcesLostSum + resourcesLost.overkill
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.NEGATIVE.."Overkill damage", resourcesLost.overkill))
@@ -4239,3 +4352,5 @@ function calcs.buildDefenceEstimations(env, actor)
 	end
 	--endregion
 end
+
+return calcs
