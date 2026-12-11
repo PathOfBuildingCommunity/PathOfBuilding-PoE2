@@ -1493,11 +1493,9 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		local spec = build.spec
 		local brewConcoctionNode = spec.nodes[57141]
-		local shatteringConcoctionNode = spec.nodes[18940]
+		assert.is_true(spec:SwitchVariantNode(brewConcoctionNode.id, 18940))
 		brewConcoctionNode.alloc = true
-		shatteringConcoctionNode.alloc = true
 		spec.allocNodes[brewConcoctionNode.id] = brewConcoctionNode
-		spec.allocNodes[shatteringConcoctionNode.id] = shatteringConcoctionNode
 		build.buildFlag = true
 		runCallback("OnFrame")
 		build.calcsTab.input.skill_number = 1
@@ -1505,6 +1503,9 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.are.equals("Fireball", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
+		local grantedGroup = findGrantedGroup("sourceNode", brewConcoctionNode)
+		assert.is_not_nil(grantedGroup)
+		assert.are.equals("ShatteringConcoctionPlayer", grantedGroup.gemList[1].skillId)
 		assert.True(build.calcsTab.mainEnv.player.modDB:GetCondition("CanApplyFireExposure"))
 		assert.True(build.configTab.varControls.conditionEnemyFireExposure:shown())
 	end)
