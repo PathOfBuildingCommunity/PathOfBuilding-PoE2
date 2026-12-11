@@ -369,11 +369,8 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 				types[row.mod.type] = true
 				t_insert(typeList, row.mod.type)
 			end
-			if not row.mod.source then
-				ConPrintTable(row.mod)
-			end
-			local sourceType = row.mod.source:match("[^:]+")
-			if not sourceTotals[sourceType] then
+			local sourceType = row.mod.source and row.mod.source:match("[^:]+")
+			if sourceType and not sourceTotals[sourceType] then
 				sourceTotals[sourceType] = { }
 			end
 		end
@@ -417,9 +414,9 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			-- Multiple stat names specified, add this modifier's stat to the table
 			row.name = self:FormatModName(row.mod.name)
 		end
-		local sourceType = row.mod.source:match("[^:]+") or ""
-		row.source = sourceType
-		if not modList and not sectionData.modSource then
+		local sourceType = row.mod.source and row.mod.source:match("[^:]+")
+		row.source = sourceType or "Unknown"
+		if sourceType and not modList and not sectionData.modSource then
 			-- No modifier source specified, add the source type to the table
 			row.sourceTooltip = function(tooltip)
 				tooltip:AddLine(16, "Total from "..sourceType..":")

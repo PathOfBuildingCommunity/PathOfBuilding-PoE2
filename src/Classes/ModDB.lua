@@ -220,7 +220,7 @@ function ModDBClass:MoreInternal(context, cfg, flags, keywordFlags, source, modN
 	if modList then
 		for i = 1, #modList do
 			local mod = modList[i]
-			if mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				local value
 				if mod[1] then
 					if not globalLimits then
@@ -262,7 +262,7 @@ function ModDBClass:MoreInternalMulti(context, cfg, flags, keywordFlags, source,
 		if modList then
 			for i = 1, #modList do
 				local mod = modList[i]
-				if mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+				if mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 					local value
 					if mod[1] then
 						if not globalLimits then
@@ -300,7 +300,7 @@ function ModDBClass:FlagInternal(context, cfg, flags, keywordFlags, source, modN
 		for i = 1, #modList do
 			local mod = modList[i]
 			local checkSource = not cfg or not cfg.ignoreSourceInCheckConditions
-			if mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not checkSource or not source or mod.source:match("[^:]+") == source) then
+			if mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not checkSource or not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					if context:EvalMod(mod, cfg) then
 						return true
@@ -324,7 +324,7 @@ function ModDBClass:FlagInternalMulti(context, cfg, flags, keywordFlags, source,
 			for i = 1, #modList do
 				local mod = modList[i]
 				local checkSource = not cfg or not cfg.ignoreSourceInCheckConditions
-				if mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not checkSource or not source or mod.source:match("[^:]+") == source) then
+				if mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not checkSource or not source or mod.source and mod.source:match("[^:]+") == source) then
 					if mod[1] then
 						if context:EvalMod(mod, cfg) then
 							return true
@@ -346,7 +346,7 @@ function ModDBClass:OverrideInternal(context, cfg, flags, keywordFlags, source, 
 	if modList then
 		for i = 1, #modList do
 			local mod = modList[i]
-			if mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					local value = context:EvalMod(mod, cfg)
 					if value then
@@ -370,7 +370,7 @@ function ModDBClass:OverrideInternalMulti(context, cfg, flags, keywordFlags, sou
 		if modList then
 			for i = 1, #modList do
 				local mod = modList[i]
-				if mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+				if mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 					if mod[1] then
 						local value = context:EvalMod(mod, cfg)
 						if value then
@@ -393,7 +393,7 @@ function ModDBClass:ListInternal(context, result, cfg, flags, keywordFlags, sour
 	if modList then
 		for i = 1, #modList do
 			local mod = modList[i]
-			if mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					local value = context:EvalMod(mod, cfg) or nullValue
 					if value then
@@ -417,7 +417,7 @@ function ModDBClass:ListInternalMulti(context, result, cfg, flags, keywordFlags,
 		if modList then
 			for i = 1, #modList do
 				local mod = modList[i]
-				if mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+				if mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 					if mod[1] then
 						local value = context:EvalMod(mod, cfg) or nullValue
 						if value then
@@ -441,7 +441,7 @@ function ModDBClass:TabulateInternal(context, result, modType, cfg, flags, keywo
 	if modList then
 		for i = 1, #modList do
 			local mod = modList[i]
-			if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				local value
 				if mod[1] then
 					if not globalLimits then
@@ -470,7 +470,7 @@ function ModDBClass:TabulateInternalMulti(context, result, modType, cfg, flags, 
 		if modList then
 			for i = 1, #modList do
 				local mod = modList[i]
-				if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+				if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 					local value
 					if mod[1] then
 						if not globalLimits then
@@ -497,7 +497,7 @@ function ModDBClass:HasModInternal(modType, flags, keywordFlags, source, modName
 	if modList then
 		for i = 1, #modList do
 			local mod = modList[i]
-			if mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				return true
 			end
 		end
@@ -517,7 +517,7 @@ function ModDBClass:HasModInternalMulti(modType, flags, keywordFlags, source, ar
 		if modList then
 			for i = 1, #modList do
 				local mod = modList[i]
-				if mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+				if mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 					return true
 				end
 			end

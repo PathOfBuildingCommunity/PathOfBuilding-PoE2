@@ -32,6 +32,99 @@ describe("Build display stats", function()
 		end
 	end)
 
+	it("shows source-less modifiers alongside sourced modifiers in a sidebar breakdown", function()
+		local actor = build.calcsTab.mainEnv.player
+		actor.modDB:NewMod("Life", "BASE", 12)
+		actor.modDB:NewMod("Life", "MORE", 10)
+		actor.modDB:NewMod("Life", "MORE", 20, "Test source")
+
+		local lifeLine = getSidebarLine("Life")
+		assert.is_not_nil(lifeLine)
+		build:SetDisplayStat({ line = lifeLine, x = 0, y = 0, width = 300 }, false)
+		assert.is_true(build.controls.breakdown.shown)
+
+		local unknownCount, sourcedRow = 0
+		for _, section in ipairs(build.controls.breakdown.sectionList) do
+			for _, row in ipairs(section.rowList or { }) do
+				if row.mod and row.mod.name == "Life" then
+					if not row.mod.source then
+						unknownCount = unknownCount + 1
+						assert.are.equal("Unknown", row.source)
+						assert.is_nil(row.sourceTooltip)
+					elseif row.mod.source == "Test source" then
+						sourcedRow = row
+					end
+				end
+			end
+		end
+		assert.are.equal(2, unknownCount)
+		assert.is_not_nil(sourcedRow)
+		assert.are.equal("Test source", sourcedRow.source)
+		assert.is_function(sourcedRow.sourceTooltip)
+		local tooltipLines = { }
+		sourcedRow.sourceTooltip({ AddLine = function(_, _, text)
+			table.insert(tooltipLines, text)
+		end })
+		assert.same({ "Total from Test source:", "20% more" }, tooltipLines)
+	end)
+
+	it("keeps source filters correct when modifier stores contain source-less entries", function()
+		for _, storeName in ipairs({ "ModDB", "ModList" }) do
+			local store = new(storeName)
+			store[storeName](store)
+			store:NewMod("Life", "BASE", 100)
+			store:NewMod("Life", "BASE", 20, "Test:Named")
+			store:NewMod("Mana", "BASE", 5, "Test:Named")
+			store:NewMod("Life", "MORE", 10)
+			store:NewMod("Life", "MORE", 20, "Test:Named")
+			store:NewMod("Mana", "MORE", 50, "Test:Named")
+			store:NewMod("CanBlock", "FLAG", true)
+			store:NewMod("CanBlock", "FLAG", true, "Test:Named")
+			store:NewMod("TestOverride", "OVERRIDE", 8)
+			store:NewMod("TestOverride", "OVERRIDE", 9, "Test:Named")
+			store:NewMod("TestList", "LIST", "unknown")
+			store:NewMod("TestList", "LIST", "named", "Test:Named")
+
+			local cfg = { source = "Test" }
+			assert.are.equal(20, store:Sum("BASE", cfg, "Life"))
+			assert.are.equal(25, store:Sum("BASE", cfg, "Life", "Mana"))
+			assert.are.equal(1.2, store:More(cfg, "Life"))
+			assert.is_true(math.abs(store:More(cfg, "Life", "Mana") - 1.8) < 0.000001)
+			assert.is_true(store:Flag(cfg, "CanBlock"))
+			assert.is_true(store:Flag(cfg, "CanBlock", "Other"))
+			assert.are.equal(9, store:Override(cfg, "TestOverride"))
+			assert.are.equal(9, store:Override(cfg, "TestOverride", "Other"))
+			assert.same({ "named" }, store:List(cfg, "TestList"))
+			assert.same({ "named" }, store:List(cfg, "TestList", "Other"))
+			assert.are.equal(1, #store:Tabulate("BASE", cfg, "Life"))
+			assert.are.equal(2, #store:Tabulate("BASE", cfg, "Life", "Mana"))
+			assert.is_true(store:HasMod("BASE", cfg, "Life"))
+			assert.is_true(store:HasMod("BASE", cfg, "Life", "Mana"))
+		end
+	end)
+
+	it("shows missing sources in the Calcs breakdown with and without grouped totals", function()
+		local actor = build.calcsTab.calcsEnv.player
+		actor.modDB:NewMod("Life", "BASE", 12)
+		local control = build.calcsTab.controls.breakdown
+		for _, data in ipairs({
+			{ { modName = "Life" } },
+			{ { modName = "Life", modType = "BASE" } },
+		}) do
+			control:SetBreakdownData(data)
+			local found = false
+			for _, section in ipairs(control.sectionList) do
+				for _, row in ipairs(section.rowList or { }) do
+					if row.mod and row.mod.name == "Life" and not row.mod.source then
+						assert.are.equal("Unknown", row.source)
+						found = true
+					end
+				end
+			end
+			assert.is_true(found)
+		end
+	end)
+
 	it("links resource sidebar stats to their breakdowns", function()
 		local expectedBreakdowns = {
 			LifeUnreserved = "LifeReserved",

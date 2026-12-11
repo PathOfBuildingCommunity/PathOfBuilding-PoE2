@@ -126,7 +126,7 @@ function ModListClass:SumInternal(context, modType, cfg, flags, keywordFlags, so
 	local result = 0
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			if mod[1] then
 				result = result + (context:EvalMod(mod, cfg) or 0)
 			else
@@ -146,7 +146,7 @@ function ModListClass:SumInternalMulti(context, modType, cfg, flags, keywordFlag
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					result = result + (context:EvalMod(mod, cfg) or 0)
 				else
@@ -167,7 +167,7 @@ function ModListClass:MoreInternal(context, cfg, flags, keywordFlags, source, mo
 	local modResult = 1
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			if mod[1] then
 				modResult = modResult * (1 + (context:EvalMod(mod, cfg) or 0) / 100)
 			else
@@ -200,7 +200,7 @@ function ModListClass:MoreInternalMulti(context, cfg, flags, keywordFlags, sourc
 		local modResult = 1
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and mod.type == "MORE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					modResult = modResult * (1 + (context:EvalMod(mod, cfg) or 0) / 100)
 				else
@@ -229,7 +229,7 @@ end
 function ModListClass:FlagInternal(context, cfg, flags, keywordFlags, source, modName)
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			if mod[1] then
 				if context:EvalMod(mod, cfg) then
 					return true
@@ -249,7 +249,7 @@ function ModListClass:FlagInternalMulti(context, cfg, flags, keywordFlags, sourc
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and mod.type == "FLAG" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					if context:EvalMod(mod, cfg) then
 						return true
@@ -268,7 +268,7 @@ end
 function ModListClass:OverrideInternal(context, cfg, flags, keywordFlags, source, modName)
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			if mod[1] then
 				local value = context:EvalMod(mod, cfg)
 				if value then
@@ -289,7 +289,7 @@ function ModListClass:OverrideInternalMulti(context, cfg, flags, keywordFlags, s
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and mod.type == "OVERRIDE" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					local value = context:EvalMod(mod, cfg)
 					if value then
@@ -309,7 +309,7 @@ end
 function ModListClass:ListInternal(context, result, cfg, flags, keywordFlags, source, modName)
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			if mod[1] then
 				local value = context:EvalMod(mod, cfg) or nullValue
 				if value then
@@ -330,7 +330,7 @@ function ModListClass:ListInternalMulti(context, result, cfg, flags, keywordFlag
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and mod.type == "LIST" and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				if mod[1] then
 					local value = context:EvalMod(mod, cfg) or nullValue
 					if value then
@@ -350,7 +350,7 @@ end
 function ModListClass:TabulateInternal(context, result, modType, cfg, flags, keywordFlags, source, modName)
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			local value
 			if mod[1] then
 				value = context:EvalMod(mod, cfg)
@@ -372,7 +372,7 @@ function ModListClass:TabulateInternalMulti(context, result, modType, cfg, flags
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				local value
 				if mod[1] then
 					value = context:EvalMod(mod, cfg)
@@ -392,7 +392,7 @@ end
 function ModListClass:HasModInternal(modType, flags, keywordFlags, source, modName)
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 			return true
 		end
 	end
@@ -409,7 +409,7 @@ function ModListClass:HasModInternalMulti(modType, flags, keywordFlags, source, 
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and mod.type == modType and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source and mod.source:match("[^:]+") == source) then
 				return true
 			end
 		end
