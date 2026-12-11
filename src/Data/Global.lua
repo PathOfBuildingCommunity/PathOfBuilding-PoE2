@@ -627,6 +627,30 @@ SkillType = {
 	SupportedByAbidingHex = 288,
 	SupportedByFrenziedRiposte = 289,
 	SupportedByCreepingChill = 290,
+	-- PoE2 1.0 ActiveSkillType names
+	AppliesDecay = 291,
+	AppliesParried = 292,
+	Bone = 293,
+	CanGainGlory = 294,
+	CannotHaveCooldown = 295,
+	CannotHaveUsageCondition = 296,
+	ChannelSkillCanRequeue = 297,
+	ConsumesInfusion = 298,
+	CreatesGasCloud = 299,
+	CreatesPackCompanion = 300,
+	CreatesShades = 301,
+	DoesNotBreakStealth = 302,
+	Fragment = 303,
+	Hit = 304,
+	IceFragment = 305,
+	IsTempestBell = 306,
+	Merging = 307,
+	NotUsedByDuplicants = 308,
+	ReadiedSkill = 309,
+	ShieldSkill = 310,
+	Strike = 311,
+	SupportedByBrutusBrain = 312,
+	TriggeredByTrap = 313,
 }
 
 -- build reverse lookup
@@ -634,6 +658,8 @@ SkillTypeName = {}
 for k, v in pairs(SkillType) do
   SkillTypeName[v] = k
 end
+-- PoE2 1.0 renamed Triggers; alias added after the reverse lookup so SkillTypeName stays unambiguous
+SkillType.TriggersOtherSkill = SkillType.Triggers
 
 GlobalCache = {
 	cachedData = { MAIN = {}, CALCS = {}, CALCULATOR = {}, CACHE = {}, },
