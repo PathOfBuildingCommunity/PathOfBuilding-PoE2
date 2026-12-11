@@ -1284,4 +1284,309 @@ statMap = {
 },
 #mods
 #skillEnd
+
+-- PoE2 1.0 skills added automatically from SkillGemsExport.txt; flags inferred from skill types
+
+#skill SupportAdhesiveGrenadesPlayerThree
+#set SupportAdhesiveGrenadesPlayerThree
+#mods
+#skillEnd
+
+#skill SupportOverchargeTwoPlayer
+#set SupportOverchargeTwoPlayer
+#mods
+#skillEnd
+
+#skill SupportBladeEruptionPlayer
+#set SupportBladeEruptionPlayer
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarOnHitPlayer
+#set TriggeredBladePillarOnHitPlayer
+#flags attack melee duration triggerable
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration triggerable
+#mods
+#skillEnd
+
+#skill SupportBloodCoatingPlayer
+#set SupportBloodCoatingPlayer
+#mods
+#skillEnd
+
+#skill SupportDazedBreakPlayer
+#set SupportDazedBreakPlayer
+#mods
+#skillEnd
+
+#skill SupportChainReactionPlayer
+#set SupportChainReactionPlayer
+#mods
+#skillEnd
+
+#skill SupportWideStancePlayer
+#set SupportWideStancePlayer
+#mods
+#skillEnd
+
+#skill SupportCloudOfVipersPlayer
+#set SupportCloudOfVipersPlayer
+#mods
+#skillEnd
+
+#skill CloudOfVipersAttackPlayer
+#set CloudOfVipersAttackPlayer
+#flags attack area duration triggerable
+#mods
+#skillEnd
+
+#skill CloudOfVipersSpellPlayer
+#set CloudOfVipersSpellPlayer
+#flags spell area duration triggerable
+#mods
+#skillEnd
+
+#skill SupportConcealPlayer
+#set SupportConcealPlayer
+#mods
+#skillEnd
+
+#skill SupportDarkTorturePlayer
+#set SupportDarkTorturePlayer
+#mods
+#skillEnd
+
+#skill SupportDazzlePlayer
+#set SupportDazzlePlayer
+#mods
+#skillEnd
+
+#skill SupportDeatheaterPlayer
+#set SupportDeatheaterPlayer
+#mods
+#skillEnd
+
+#skill SupportDismemberPlayer
+#set SupportDismemberPlayer
+#mods
+#skillEnd
+
+#skill TriggeredSupportDismemberPlayer
+#set TriggeredSupportDismemberPlayer
+#flags attack projectile area triggerable
+#mods
+#skillEnd
+
+#skill SupportDismemberPlayerTwo
+#set SupportDismemberPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportDurabilityTwoPlayer
+#set SupportDurabilityTwoPlayer
+#mods
+#skillEnd
+
+#skill SupportExcisionPlayer
+#set SupportExcisionPlayer
+#mods
+#skillEnd
+
+#skill SupportExcoriatePlayer
+#set SupportExcoriatePlayer
+#mods
+#skillEnd
+
+#skill SupportExplosiveRetreatPlayer
+#set SupportExplosiveRetreatPlayer
+#mods
+#skillEnd
+
+#skill TriggeredExplosiveRetreatPlayer
+#set TriggeredExplosiveRetreatPlayer
+#flags attack projectile area triggerable
+#mods
+#skillEnd
+
+#skill SupportFlowPlayer
+#set SupportFlowPlayer
+#mods
+#skillEnd
+
+#skill SupportFrenzyOnDismemberPlayer
+#set SupportFrenzyOnDismemberPlayer
+#mods
+#skillEnd
+
+#skill SupportGalvanisingBladesPlayer
+#set SupportGalvanisingBladesPlayer
+#mods
+#skillEnd
+
+#skill SupportGalvanisingBladesPlayerTwo
+#set SupportGalvanisingBladesPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportHobblePlayer
+#set SupportHobblePlayer
+#mods
+#skillEnd
+
+#skill SupportHyrrisDrawPlayer
+#set SupportHyrrisDrawPlayer
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayer
+#set SupportImpalingBladePlayer
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayer
+#set TriggeredImpalingBladePlayer
+#flags attack melee area triggerable
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerTwo
+#set SupportImpalingBladePlayerTwo
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerTwo
+#set TriggeredImpalingBladePlayerTwo
+#flags attack melee area triggerable
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerThree
+#set SupportImpalingBladePlayerThree
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerThree
+#set TriggeredImpalingBladePlayerThree
+#flags attack melee area triggerable
+#mods
+#skillEnd
+
+#skill SupportLeveragePlayer
+#set SupportLeveragePlayer
+#mods
+#skillEnd
+
+#skill SupportLightningInhibitionPlayer
+#set SupportLightningInhibitionPlayer
+#mods
+#skillEnd
+
+#skill SupportMultiTrapPlayer
+#set SupportMultiTrapPlayer
+#mods
+#skillEnd
+
+#skill SupportOutmaneuverPlayer
+#set SupportOutmaneuverPlayer
+#mods
+#skillEnd
+
+#skill SupportIncreaseLimitPlayerThree
+#set SupportIncreaseLimitPlayerThree
+#mods
+#skillEnd
+
+#skill SupportOverchannelPlayer
+#set SupportOverchannelPlayer
+#mods
+#skillEnd
+
+#skill TriggeredOverchannelPlayer
+#set TriggeredOverchannelPlayer
+#flags triggerable
+#mods
+#skillEnd
+
+#skill SupportPoisonSporesPlayer
+#set SupportPoisonSporesPlayer
+#mods
+#skillEnd
+
+#skill TriggeredPoisonSporesPustulePlayer
+#set TriggeredPoisonSporesPustulePlayer
+#flags attack area duration buff
+#mods
+#skillEnd
+
+#skill SupportQuenchPlayer
+#set SupportQuenchPlayer
+#mods
+#skillEnd
+
+#skill SupportRicochetPlayerThree
+#set SupportRicochetPlayerThree
+#mods
+#skillEnd
+
+#skill SupportSandCoatedPlayer
+#set SupportSandCoatedPlayer
+#mods
+#skillEnd
+
+#skill SupportSandstormPlayer
+#set SupportSandstormPlayer
+#mods
+#skillEnd
+
+#skill SupportSharpenedBladesPlayer
+#set SupportSharpenedBladesPlayer
+#mods
+#skillEnd
+
+#skill SupportParryArmourBreakPlayer
+#set SupportParryArmourBreakPlayer
+#mods
+#skillEnd
+
+#skill SupportSevirasHungerPlayer
+#set SupportSevirasHungerPlayer
+#mods
+#skillEnd
+
+#skill SupportSittingDuckPlayer
+#set SupportSittingDuckPlayer
+#mods
+#skillEnd
+
+#skill SupportSpectralStaggershotPlayer
+#set SupportSpectralStaggershotPlayer
+#mods
+#skillEnd
+
+#skill SupportSpectralTwinshotPlayer
+#set SupportSpectralTwinshotPlayer
+#mods
+#skillEnd
+
+#skill SupportTumultPlayer
+#set SupportTumultPlayer
+#mods
+#skillEnd
+
+#skill SupportVampirismPlayer
+#set SupportVampirismPlayer
+#mods
+#skillEnd
+
+#skill SupportViridisLeadPlayer
+#set SupportViridisLeadPlayer
+#mods
+#skillEnd
+
+#skill SupportWindBladesPlayer
+#set SupportWindBladesPlayer
+#mods
+#skillEnd
 end

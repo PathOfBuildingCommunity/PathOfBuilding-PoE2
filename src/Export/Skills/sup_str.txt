@@ -1838,4 +1838,277 @@ statMap = {
 },
 #mods
 #skillEnd
+
+-- PoE2 1.0 skills added automatically from SkillGemsExport.txt; flags inferred from skill types
+
+#skill SupportAftershockChancePlayerThree
+#set SupportAftershockChancePlayerThree
+#mods
+#skillEnd
+
+#skill SupportAncestralCallPlayerThree
+#set SupportAncestralCallPlayerThree
+#mods
+#skillEnd
+
+#skill SupportAncestralAdvantagePlayer
+#set SupportAncestralAdvantagePlayer
+#mods
+#skillEnd
+
+#skill SupportAncestralInfernoPlayer
+#set SupportAncestralInfernoPlayer
+#mods
+#skillEnd
+
+#skill TriggeredArmourExplosionPlayer
+#set TriggeredArmourExplosionPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill SupportArmourImplosionPlayer
+#set SupportArmourImplosionPlayer
+#mods
+#skillEnd
+
+#skill TriggeredArmourImplosionPlayer
+#set TriggeredArmourImplosionPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill SupportBloodRagePlayer
+#set SupportBloodRagePlayer
+#mods
+#skillEnd
+
+#skill SupportEnduranceChargeOnArmourBreak
+#set SupportEnduranceChargeOnArmourBreak
+#mods
+#skillEnd
+
+#skill SupportBreakingPinPlayer
+#set SupportBreakingPinPlayer
+#mods
+#skillEnd
+
+#skill SupportCombustionPlayer
+#set SupportCombustionPlayer
+#mods
+#skillEnd
+
+#skill SupportDazingCryPlayer
+#set SupportDazingCryPlayer
+#mods
+#skillEnd
+
+#skill SupportDefensiveStancePlayer
+#set SupportDefensiveStancePlayer
+#mods
+#skillEnd
+
+#skill SupportDesperationPlayer
+#set SupportDesperationPlayer
+#mods
+#skillEnd
+
+#skill SupportDevastatePlayer
+#set SupportDevastatePlayer
+#mods
+#skillEnd
+
+#skill SupportErodingSandsPlayer
+#set SupportErodingSandsPlayer
+#mods
+#skillEnd
+
+#skill SupportEscalatingTotemsPlayer
+#set SupportEscalatingTotemsPlayer
+#mods
+#skillEnd
+
+#skill TriggeredFanTheFlamesSpellPlayer
+#set TriggeredFanTheFlamesSpellPlayer
+#flags spell area triggerable
+#mods
+#skillEnd
+
+#skill TriggeredFanTheFlamesSpellPlayerTwo
+#set TriggeredFanTheFlamesSpellPlayerTwo
+#flags spell area triggerable
+#mods
+#skillEnd
+
+#skill SupportFireInhibitionPlayer
+#set SupportFireInhibitionPlayer
+#mods
+#skillEnd
+
+#skill SupportFirstBloodPlayer
+#set SupportFirstBloodPlayer
+#mods
+#skillEnd
+
+#skill SupportFontofAngerPlayer
+#set SupportFontofAngerPlayer
+#mods
+#skillEnd
+
+#skill SupportRageFountainPlayer
+#set SupportRageFountainPlayer
+#mods
+#skillEnd
+
+#skill SupportGloryOnKillPlayer
+#set SupportGloryOnKillPlayer
+#mods
+#skillEnd
+
+#skill SupportGougePlayer
+#set SupportGougePlayer
+#mods
+#skillEnd
+
+#skill TriggeredSupportGougePlayer
+#set TriggeredSupportGougePlayer
+#flags attack projectile area triggerable
+#mods
+#skillEnd
+
+#skill SupportSevirasWrathPlayer
+#set SupportSevirasWrathPlayer
+#mods
+#skillEnd
+
+#skill TriggeredSevirasWrathBeamPlayer
+#set TriggeredSevirasWrathBeamPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill SupportGreatwoodPlayerTwo
+#set SupportGreatwoodPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportInfernalEmpowermentPlayer
+#set SupportInfernalEmpowermentPlayer
+#mods
+#skillEnd
+
+#skill TriggeredInfernalEmpowermentExplosionPlayer
+#set TriggeredInfernalEmpowermentExplosionPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill SupportDeathsFuryPlayer
+#set SupportDeathsFuryPlayer
+#mods
+#skillEnd
+
+#skill SupportMeginordsPridePlayer
+#set SupportMeginordsPridePlayer
+#mods
+#skillEnd
+
+#skill SupportNgamahusFirePlayer
+#set SupportNgamahusFirePlayer
+#mods
+#skillEnd
+
+#skill SupportOpenWoundPlayerTwo
+#set SupportOpenWoundPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportOpenWoundPlayer
+#set SupportOpenWoundPlayer
+#mods
+#skillEnd
+
+#skill SupportOverpoweringFuryPlayer
+#set SupportOverpoweringFuryPlayer
+#mods
+#skillEnd
+
+#skill SupportPlannedFusePlayer
+#set SupportPlannedFusePlayer
+#mods
+#skillEnd
+
+#skill SupportEmpoweredDamagePlayer
+#set SupportEmpoweredDamagePlayer
+#mods
+#skillEnd
+
+#skill ProlongedDurationSupportPlayerThree
+#set ProlongedDurationSupportPlayerThree
+#mods
+#skillEnd
+
+#skill SupportRallyPlayer
+#set SupportRallyPlayer
+#mods
+#skillEnd
+
+#skill SupportDeadlyIgnitesPlayerThree
+#set SupportDeadlyIgnitesPlayerThree
+#mods
+#skillEnd
+
+#skill SupportSeeRedPlayer
+#set SupportSeeRedPlayer
+#mods
+#skillEnd
+
+#skill SupportBloodNovaPlayer
+#set SupportGemBloodNovaPlayer
+#mods
+#skillEnd
+
+#skill TriggeredBloodNovaPlayer
+#set TriggeredBloodNovaPlayer
+#flags attack area duration triggerable
+#mods
+#set TriggeredBloodNovaGroundPlayer
+#flags attack area duration triggerable
+#mods
+#skillEnd
+
+#skill SupportStunforgedPlayer
+#set SupportStunforgedPlayer
+#mods
+#skillEnd
+
+#skill SupportTremorsPlayer
+#set SupportTremorsPlayer
+#mods
+#skillEnd
+
+#skill SupportUnabatingPlayer
+#set SupportUnabatingPlayer
+#mods
+#skillEnd
+
+#skill UnbreakableSupportPlayer
+#set UnbreakableSupportPlayer
+#mods
+#skillEnd
+
+#skill SupportJaggedGroundThreePlayer
+#set SupportJaggedGroundThreePlayer
+#mods
+#skillEnd
+
+#skill SupportUnsteadyTempoPlayer
+#set SupportUnsteadyTempoPlayer
+#mods
+#skillEnd
+
+#skill SupportUnyieldingPlayer
+#set SupportUnyieldingPlayer
+#mods
+#skillEnd
 end

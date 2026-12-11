@@ -1269,4 +1269,369 @@ statMap = {
 #flags minion
 #mods
 #skillEnd
+
+-- PoE2 1.0 skills added automatically from SkillGemsExport.txt; flags inferred from skill types
+
+#skill ArcaneParryPlayer
+#set ArcaneParryPlayer
+#flags area buff
+#mods
+#skillEnd
+
+#skill ArcaneParryExplosionPlayer
+#set ArcaneParryExplosionPlayer
+#flags attack melee area duration triggerable
+#mods
+#skillEnd
+
+#skill ArcticCyclonePlayer
+#set ArcticCyclonePlayer
+#flags attack melee area duration
+#mods
+#set ArcticCycloneSandPlayer
+#flags attack melee area duration
+#mods
+#set ArcticCycloneBloodPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill BladeConduitPlayer
+#set BladeConduitPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill BladePlungePlayer
+#set BladePlungePlayer
+#flags attack melee area duration
+#mods
+#set BladePlungeFinalExplosionPlayer
+#flags attack melee area duration
+#mods
+#set BladePlungeLightningBeamsPlayer
+#flags attack melee area duration
+#mods
+#set BladePlungeBloodGroundPlayer
+#flags attack melee area duration
+#mods
+#set BladePlungeSandDisksPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarPlayer
+#set TriggeredBladePillarPlayer
+#flags attack melee duration triggerable
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration triggerable
+#mods
+#skillEnd
+
+#skill BlessingOfLunarisPlayer
+#set BlessingOfLunarisPlayer
+#flags duration buff
+#mods
+#skillEnd
+
+#skill BlessingOfLunarisBeamSpellPlayer
+#set BlessingOfLunarisBeamSpellPlayer
+#flags spell area triggerable
+#mods
+#skillEnd
+
+#skill BloodRagePlayer
+#set BloodRagePlayer
+#flags buff
+#mods
+#skillEnd
+
+#skill ChannelledBloodiedBladePlayer
+#set ChannelledBloodiedBladePlayer
+#flags attack melee area
+#mods
+#set ChannelledBloodiedBladeExplodePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill ReadiedStancePlayer
+#set ReadiedStancePlayer
+#flags 
+#mods
+#skillEnd
+
+#skill ChargedSlashPlayer
+#set ChargedSlashPlayer
+#flags attack melee projectile area triggerable
+#mods
+#set ChargedSlashReadyStancePlayer
+#flags attack melee projectile area triggerable
+#mods
+#set ChargedSlashReadyStanceBeamPlayer
+#flags attack melee projectile area triggerable
+#mods
+#skillEnd
+
+#skill CyclonePlayer
+#set CyclonePlayer
+#flags attack melee area duration
+#mods
+#set CycloneSandPlayer
+#flags attack melee area duration
+#mods
+#set CycloneBloodPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill EarthrendPlayer
+#set EarthrendPlayer
+#flags attack melee area duration
+#mods
+#set EarthrendReadiedPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill EchoingStrikesPlayer
+#set EchoingStrikesPlayer
+#flags spell buff
+#mods
+#skillEnd
+
+#skill EngagePlayer
+#set EngagePlayer
+#flags attack melee area
+#mods
+#set EngageShockwavePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill EvisceratePlayer
+#set EvisceratePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill FangsOfAgnarDividePlayer
+#set FangsOfAgnarPlayer
+#flags attack melee area duration
+#mods
+#set FangsOfAgnarCrystalPlayer
+#flags attack melee area duration
+#mods
+#set FangsOfAgnarSlashPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill GladiatorsProwessPlayer
+#set GladiatorsProwessPlayer
+#flags attack melee area duration
+#mods
+#set GladiatorsProwessExplodePlayer
+#flags attack melee area duration
+#mods
+#set GladiatorsProwessSandSlashPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill GuillotineDropPlayer
+#set GuillotineDropPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill HaemorrhagePlayer
+#set HaemorrhagePlayer
+#flags attack melee area triggerable
+#mods
+#set HaemorrhageFinalStrikePlayer
+#flags attack melee area triggerable
+#mods
+#set HaemorrhageExplodePlayer
+#flags attack melee area triggerable
+#mods
+#skillEnd
+
+#skill IntimidatePlayer
+#set IntimidatePlayer
+#flags area warcry
+#mods
+#skillEnd
+
+#skill TriggeredIntimidateShockwavePlayer
+#set TriggeredIntimidateShockwavePlayer
+#flags attack melee area triggerable
+#mods
+#skillEnd
+
+#skill GalvanicRoundsAmmoPlayer
+#set GalvanicRoundsAmmoPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill GalvanicRoundsPlayer
+#set GalvanicRoundsPlayer
+#flags attack projectile area
+#mods
+#set GalvanicRoundsBeamPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill ShockburstShardsAmmoPlayer
+#set ShockburstShardsAmmoPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill ShockburstShardsPlayer
+#set ShockburstShardsPlayer
+#flags attack projectile chaining
+#mods
+#set ShockburstShardsExplosionPlayer
+#flags attack projectile chaining
+#mods
+#skillEnd
+
+#skill MoltenForgeFallPlayer
+#set MoltenForgeFallPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill MoltenForgeAnvilPlayer
+#set MoltenForgeAnvilPlayer
+#flags attack melee area duration triggerable
+#mods
+#set MoltenForgeShockwavePlayer
+#flags attack melee area duration triggerable
+#mods
+#skillEnd
+
+#skill PerforatePlayer
+#set PerforatePlayer
+#flags attack melee area duration
+#mods
+#set PerforateFinalStrikeDrillPlayer
+#flags attack melee area duration
+#mods
+#set PerforateFinalStrikeBloodSlashPlayer
+#flags attack melee area duration
+#mods
+#set PerforateFinalStrikeMiniSandPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill PrimalAvatarPlayer
+#set PrimalAvatarPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill RainOfSteelPlayer
+#set RainOfSteelPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarPlayerHighLimit
+#set TriggeredBladePillarPlayerHighLimit
+#flags attack melee duration triggerable
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration triggerable
+#mods
+#skillEnd
+
+#skill RendingDashPlayer
+#set RendingDashPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill ChannelledSandScourPlayer
+#set ChannelledSandScourPlayer
+#flags attack melee area duration
+#mods
+#set ChannelledSandScourSandSlashPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill SandblastPlayer
+#set SandblastPlayer
+#flags attack melee area duration
+#mods
+#set SandblastSandDiskPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill SeethingMetalReservationPlayer
+#set SeethingMetalReservationPlayer
+#flags attack projectile area buff
+#mods
+#skillEnd
+
+#skill SeethingMetalProjectilePlayer
+#set SeethingMetalProjectilePlayer
+#flags attack projectile area duration triggerable
+#mods
+#skillEnd
+
+#skill ShieldThrowPlayer
+#set ShieldThrowPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill ShockAndAwePlayer
+#set ShockAndAwePlayer
+#flags spell duration buff
+#mods
+#skillEnd
+
+#skill ChargedArcBoltsPlayer
+#set ChargedArcBoltsPlayer
+#flags attack projectile triggerable
+#mods
+#skillEnd
+
+#skill SkewerPlayer
+#set SkewerPlayer
+#flags attack melee
+#mods
+#skillEnd
+
+#skill SlicingWindsPlayer
+#set SlicingWindsPlayer
+#flags spell duration buff
+#mods
+#skillEnd
+
+#skill SlicingWindsShockwavePlayer
+#set SlicingWindsShockwavePlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill WorldcutterPlayer
+#set WorldcutterPlayer
+#flags attack melee area duration
+#mods
+#set WorldcutterBloodPlayer
+#flags attack melee area duration
+#mods
+#set WorldcutterSandPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
 end

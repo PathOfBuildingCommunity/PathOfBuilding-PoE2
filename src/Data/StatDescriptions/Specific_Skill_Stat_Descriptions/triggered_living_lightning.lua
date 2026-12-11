@@ -5,47 +5,6 @@ return {
 	[1]={
 		[1]={
 			[1]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="This Skill is Triggered on dealing Lightning Damage with Supported Skill"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="{0} chance to Trigger this Skill on dealing Lightning Damage with Supported Skill"
-			}
-		},
-		stats={
-			[1]="chance_to_trigger_living_lightning_on_lightning_damage_%"
-		}
-	},
-	[2]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Creates 1 Minion\nLevel of Minions is based on Level of Triggering Skill"
-			}
-		},
-		stats={
-			[1]="display_minion_level_from_triggering_skill_level"
-		}
-	},
-	[3]={
-		[1]={
-			[1]={
 				[1]={
 					k="milliseconds_to_seconds_2dp_if_required",
 					v=1
@@ -56,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Minion duration is {0} second"
+				text="Living Lightning duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -69,14 +28,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minion duration is {0} seconds"
+				text="Living Lightning duration is {0} seconds"
 			}
 		},
 		stats={
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[4]={
+	[2]={
 		[1]={
 			[1]={
 				limit={
@@ -85,7 +44,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Minion"
+				text="Limit {0} Living Lightning"
 			},
 			[2]={
 				limit={
@@ -94,14 +53,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Minions"
+				text="Limit {0} Living Lightnings"
 			}
 		},
 		stats={
 			[1]="base_number_of_living_lightning_allowed"
 		}
 	},
-	[5]={
+	[3]={
 		[1]={
 			[1]={
 				limit={
@@ -117,7 +76,7 @@ return {
 			[1]="minion_base_physical_damage_%_to_convert_to_lightning"
 		}
 	},
-	[6]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -150,7 +109,7 @@ return {
 			[1]="living_lightning_beam_attack_time_ms"
 		}
 	},
-	[7]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -159,7 +118,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Minions disperse after {0} Attack"
+				text="Living Lightning disperse after {0} Bolt"
 			},
 			[2]={
 				limit={
@@ -168,27 +127,25 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions disperse after {0} Attacks"
+				text="Living Lightnings disperse after {0} Bolts"
 			}
 		},
 		stats={
 			[1]="living_lightning_maximum_number_of_attacks"
 		}
 	},
-	[8]={
+	[6]={
 		[1]={
 		},
 		stats={
 			[1]="minion_duration"
 		}
 	},
-	["base_number_of_living_lightning_allowed"]=4,
-	["base_skill_effect_duration"]=3,
-	["chance_to_trigger_living_lightning_on_lightning_damage_%"]=1,
-	["display_minion_level_from_triggering_skill_level"]=2,
-	["living_lightning_beam_attack_time_ms"]=6,
-	["living_lightning_maximum_number_of_attacks"]=7,
-	["minion_base_physical_damage_%_to_convert_to_lightning"]=5,
-	["minion_duration"]=8,
+	["base_number_of_living_lightning_allowed"]=2,
+	["base_skill_effect_duration"]=1,
+	["living_lightning_beam_attack_time_ms"]=4,
+	["living_lightning_maximum_number_of_attacks"]=5,
+	["minion_base_physical_damage_%_to_convert_to_lightning"]=3,
+	["minion_duration"]=6,
 	parent="skill_stat_descriptions"
 }

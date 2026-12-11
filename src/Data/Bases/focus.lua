@@ -104,34 +104,34 @@ itemBases["Metadata/Items/Armours/Focii/FourFocus10"] = {
 	req = { level = 51, int = 73, },
 }
 itemBases["Metadata/Items/Armours/Focii/FourFocus11"] = {
-	name = "Elegant Focus",
-	type = "Focus",
-	quality = 20,
-	socketLimit = 3,
-	tags = { armour = true, default = true, focus = true, int_armour = true, },
-	implicitModTypes = { },
-	armour = { EnergyShield = 47, },
-	req = { level = 52, int = 74, },
-}
-itemBases["Metadata/Items/Armours/Focii/FourFocus12"] = {
 	name = "Attuned Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, focus = true, int_armour = true, },
+	tags = { armour = true, default = true, focus = true, int_armour = true, oriath_basetype = true, },
+	implicitModTypes = { },
+	armour = { EnergyShield = 49, },
+	req = { level = 54, int = 77, },
+}
+itemBases["Metadata/Items/Armours/Focii/FourFocus12"] = {
+	name = "Radiant Focus",
+	type = "Focus",
+	quality = 20,
+	socketLimit = 3,
+	tags = { armour = true, default = true, focus = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
 	armour = { EnergyShield = 51, },
 	req = { level = 57, int = 81, },
 }
 itemBases["Metadata/Items/Armours/Focii/FourFocus13"] = {
-	name = "Magus Focus",
+	name = "Oracular Focus",
 	type = "Focus",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, default = true, focus = true, int_armour = true, },
+	tags = { armour = true, default = true, focus = true, int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 56, },
-	req = { level = 65, int = 91, },
+	armour = { EnergyShield = 54, },
+	req = { level = 61, int = 86, },
 }
 itemBases["Metadata/Items/Armours/Focii/FourFocus2Cruel"] = {
 	name = "Wreath Focus",
@@ -340,8 +340,8 @@ itemBases["Metadata/Items/Armours/Focii/FourFocus11Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, focus = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 146, },
-	req = { level = 52, int = 74, },
+	armour = { EnergyShield = 49, Ward = 42, },
+	req = { level = 54, int = 77, },
 }
 itemBases["Metadata/Items/Armours/Focii/FourFocus12Verisium"] = {
 	name = "Runeforged Attuned Focus",
@@ -350,7 +350,7 @@ itemBases["Metadata/Items/Armours/Focii/FourFocus12Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, focus = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 157, },
+	armour = { EnergyShield = 46, Ward = 63, },
 	req = { level = 57, int = 81, },
 }
 itemBases["Metadata/Items/Armours/Focii/FourFocus13Verisium"] = {
@@ -360,8 +360,8 @@ itemBases["Metadata/Items/Armours/Focii/FourFocus13Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, focus = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 176, },
-	req = { level = 65, int = 91, },
+	armour = { EnergyShield = 43, Ward = 83, },
+	req = { level = 61, int = 86, },
 }
 itemBases["Metadata/Items/Armours/Focii/FourFocus6CruelVerisium"] = {
 	name = "Runeforged Arrayed Focus",

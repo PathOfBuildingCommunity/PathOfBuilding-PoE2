@@ -782,4 +782,48 @@ statMap = {
 #flags attack area melee
 #mods
 #skillEnd
+
+-- PoE2 1.0 skills added automatically from SkillGemsExport.txt; flags inferred from skill types
+
+#skill BonespearFieldPlayer
+#set BonespearFieldPlayer
+#flags attack melee area duration
+#mods
+#set BonespearFieldHazardPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill ElementalSiphonPlayer
+#set ElementalSiphonPlayer
+#flags attack melee duration
+#mods
+#set ElementalSiphonColdPlayer
+#flags attack melee duration
+#mods
+#set ElementalSiphonFirePlayer
+#flags attack melee duration
+#mods
+#set ElementalSiphonLightningPlayer
+#flags attack melee duration
+#mods
+#skillEnd
+
+#skill SerpentBearerPlayer
+#set SerpentBearerPlayer
+#flags buff
+#mods
+#skillEnd
+
+#skill SerpentBearerNovaPlayer
+#set SerpentBearerNovaPlayer
+#flags hit area triggerable
+#mods
+#skillEnd
+
+#skill ToxicDomainPustulePlayer
+#set ToxicDomainPustulePlayer
+#flags attack area duration buff
+#mods
+#skillEnd
 end

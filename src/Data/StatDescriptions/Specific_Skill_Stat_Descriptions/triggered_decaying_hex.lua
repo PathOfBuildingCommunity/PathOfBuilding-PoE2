@@ -11,15 +11,15 @@ return {
 				},
 				limit={
 					[1]={
-						[1]="#",
+						[1]=1,
 						[2]="#"
 					}
 				},
-				text="Decay deals {0} Chaos damage per second"
+				text="Debuff inflicts {0} Decay per second"
 			}
 		},
 		stats={
-			[1]="base_chaos_damage_to_deal_per_minute"
+			[1]="base_decay_to_inflict_per_minute"
 		}
 	},
 	[2]={
@@ -39,7 +39,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Decay duration is {0} second"
+				text="Debuff duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Decay duration is {0} seconds"
+				text="Debuff duration is {0} seconds"
 			}
 		},
 		stats={
@@ -68,12 +68,12 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="buff_effect_duration"
 		}
 	},
-	["base_chaos_damage_to_deal_per_minute"]=1,
+	["base_decay_to_inflict_per_minute"]=1,
 	["base_skill_effect_duration"]=2,
+	["buff_effect_duration"]=3,
 	parent="skill_stat_descriptions",
-	["quality_display_base_skill_effect_duration_is_gem"]=2,
-	["skill_effect_duration"]=3
+	["quality_display_base_skill_effect_duration_is_gem"]=2
 }

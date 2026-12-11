@@ -1642,4 +1642,474 @@ statMap = {
 },
 #mods
 #skillEnd
+
+-- PoE2 1.0 skills added automatically from SkillGemsExport.txt; flags inferred from skill types
+
+#skill AbyssalPactPlayer
+#set AbyssalPactPlayer
+#flags spell area triggerable
+#mods
+#skillEnd
+
+#skill ArohonguiBloodMoonPlayer
+#set ArohonguiBloodMoonPlayer
+#flags spell projectile area duration triggerable
+#mods
+#skillEnd
+
+#skill ArohonguiBloodMoonFragmentsPlayer
+#set ArohonguiBloodMoonIceFragmentsPlayer
+#flags spell projectile area triggerable
+#mods
+#skillEnd
+
+#skill BladeVortexPlayer
+#set BladeVortexPlayer
+#flags attack area duration
+#mods
+#set BladeVortexStormPlayer
+#flags attack area duration
+#mods
+#set BladeVortexDisplayOnlyDoNotEdit
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill BladeOfNightPlayer
+#set BladeOfNightPlayer
+#flags attack melee area
+#mods
+#set BladeOfNightStealthPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill EngulfedInDarknessPlayer
+#set EngulfedInDarknessPlayer
+#flags attack area duration triggerable
+#mods
+#skillEnd
+
+#skill FlameEffigyPlayer
+#set FlameEffigyPlayer
+#flags duration totem
+#mods
+#skillEnd
+
+#skill FlameEffigyProjectilePlayer
+#set FlameEffigyProjectilePlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill CandlemakersIncineratePlayer
+#set CandlemakersIncineratePlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill MetaCastOnDeathPlayer
+#set MetaCastOnDeathPlayer
+#flags buff
+#mods
+#skillEnd
+
+#skill SupportMetaCastOnDeathPlayer
+#set SupportMetaCastOnDeathPlayer
+#mods
+#skillEnd
+
+#skill CloakOfDarknessPlayer
+#set CloakOfDarknessPlayer
+#flags buff
+#mods
+#skillEnd
+
+#skill ClusterTrapThrowPlayer
+#set ClusterTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill ClusterTrapPlayer
+#set ClusterTrapPlayer
+#flags attack projectile area triggerable
+#mods
+#set ClusterTrapBombletPlayer
+#flags attack projectile area triggerable
+#mods
+#skillEnd
+
+#skill CobraLashPlayer
+#set CobraLashPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill ConcussiveTrapThrowPlayer
+#set ConcussiveTrapThrowPlayer
+#flags attack duration
+#mods
+#skillEnd
+
+#skill ConcussiveTrapPlayer
+#set ConcussiveTrapPlayer
+#flags attack area duration triggerable
+#mods
+#set ConcussiveTrapFrozenExplosionPlayer
+#flags attack area duration triggerable
+#mods
+#set ConcussiveTrapFireExplosionPlayer
+#flags attack area duration triggerable
+#mods
+#skillEnd
+
+#skill ConductivityPlayer
+#set ConductivityPlayer
+#flags spell area duration curse triggerable
+#mods
+#skillEnd
+
+#skill ContingencyPlanPlayer
+#set ContingencyPlanPlayer
+#flags duration buff
+#mods
+#skillEnd
+
+#skill CrushingEarthPlayer
+#set CrushingEarthPlayer
+#flags spell projectile area duration
+#mods
+#skillEnd
+
+#skill DeadRingerPlayer
+#set DeadRingerPlayer
+#flags 
+#mods
+#skillEnd
+
+#skill SupportDeadRingerPlayer
+#set SupportDeadRingerPlayer
+#mods
+#skillEnd
+
+#skill DuplicityPlayer
+#set DuplicityPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill EclipsePlayer
+#set EclipsePlayer
+#flags spell buff
+#mods
+#skillEnd
+
+#skill ElectrocutionTrapThrowPlayer
+#set ElectrocutionTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill ElectrocutionTrapPlayer
+#set ElectrocutionTrapPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill EtherealKnivesPlayer
+#set EtherealKnivesPlayer
+#flags attack projectile
+#mods
+#set EtherealKnivesStealthPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill FireTrapThrowPlayer
+#set FireTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill FireTrapPlayer
+#set FireTrapPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill FlammabilityPlayer
+#set FlammabilityPlayer
+#flags spell area duration curse triggerable
+#mods
+#skillEnd
+
+#skill FreezingTrapThrowPlayer
+#set FreezingTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill FreezingTrapPlayer
+#set FreezingTrapPlayer
+#flags attack area triggerable
+#mods
+#set FreezingTrapSecondaryPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill IceFragmentsFreezingTrapPlayer
+#set IceFragmentsFreezingTrapPlayer
+#flags attack projectile area triggerable
+#mods
+#skillEnd
+
+#skill FungalTerrainPlayer
+#set FungalTerrainPlayer
+#flags spell area duration
+#mods
+#set FungalTerrainMushroomPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill GeyserPlayer
+#set GeyserPlayer
+#flags spell area duration triggerable
+#mods
+#skillEnd
+
+#skill GrimBargainPlayer
+#set GrimBargainPlayer
+#flags buff
+#mods
+#skillEnd
+
+#skill HypothermiaPlayer
+#set HypothermiaPlayer
+#flags spell area duration curse triggerable
+#mods
+#skillEnd
+
+#skill JaggedEdgePlayer
+#set JaggedEdgePlayer
+#flags duration buff
+#mods
+#skillEnd
+
+#skill EternalManaTempestPlayer
+#set EternalManaTempestPlayer
+#flags spell buff triggerable
+#mods
+#skillEnd
+
+#skill NightmarePlayer
+#set NightmarePlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill NightmareStrikePlayer
+#set NightmareStrikePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill NullTrapThrowPlayer
+#set NullTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill NullTrapPlayer
+#set NullTrapPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill PestilentVolleyPlayer
+#set PestilentVolleyPlayer
+#flags attack projectile area duration
+#mods
+#set PestilentVolleyGasDegenPlayer
+#flags attack projectile area duration
+#mods
+#set PestilentVolleyGasExplosionPlayer
+#flags attack projectile area duration
+#mods
+#skillEnd
+
+#skill PoisonTrapThrowPlayer
+#set PoisonTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill PoisonTrapPlayer
+#set PoisonTrapPlayer
+#flags attack area duration triggerable
+#mods
+#set PoisonTrapGasExplosionPlayer
+#flags attack area duration triggerable
+#mods
+#skillEnd
+
+#skill RaiseHuskPlayer
+#set RaiseHuskPlayer
+#flags duration triggerable
+#mods
+#skillEnd
+
+#skill ScrapCollectorPlayer
+#set ScrapCollectorPlayer
+#flags buff
+#mods
+#skillEnd
+
+#skill ShadowAssaultPlayer
+#set ShadowAssaultPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill ShadowAssaultShadeStabPlayer
+#set ShadowAssaultShadeStabPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill ShadowExtractionPlayer
+#set ShadowExtractionPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill ShadowExtractionBackstabPlayer
+#set ShadowExtractionBackstabPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill ShardOfWinterPlayer
+#set ShardOfWinterPlayer
+#flags spell projectile area duration triggerable
+#mods
+#skillEnd
+
+#skill ShardOfWinterFragmentsPlayer
+#set ShardOfWinterIceFragmentsPlayer
+#flags spell projectile area triggerable
+#mods
+#skillEnd
+
+#skill ShroudPlayer
+#set ShroudPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill CommandSkeletalArsonistPlayer
+#set CommandSkeletalArsonistPlayer
+#flags 
+#mods
+#skillEnd
+
+#skill CommandSkeletalBrutesPlayer
+#set CommandSkeletalBrutesPlayer
+#flags 
+#mods
+#skillEnd
+
+#skill CommandSkeletalFrostMagePlayer
+#set CommandSkeletalFrostMagePlayer
+#flags 
+#mods
+#skillEnd
+
+#skill CommandSkeletalReaversPlayer
+#set CommandSkeletalReaversPlayer
+#flags 
+#mods
+#skillEnd
+
+#skill CommandSkeletalSniperPlayer
+#set CommandSkeletalSniperPlayer
+#flags 
+#mods
+#skillEnd
+
+#skill CommandSkeletalStormMagePlayer
+#set CommandSkeletalStormMagePlayer
+#flags 
+#mods
+#skillEnd
+
+#skill SoulCrystalPlayer
+#set SoulCrystalPlayer
+#flags triggerable
+#mods
+#skillEnd
+
+#skill SoulExtractionPlayer
+#set SoulExtractionPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill TransiencePlayer
+#set TransiencePlayer
+#flags aura buff
+#mods
+#skillEnd
+
+#skill AbyssalLivingBomb
+#set AbyssalLivingBomb
+#flags spell area duration triggerable
+#mods
+#skillEnd
+
+#skill ViperStrikePlayer
+#set ViperStrikePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill TriggeredViperStrikeNovaPlayer
+#set TriggeredViperStrikeNovaPlayer
+#flags attack area triggerable
+#mods
+#skillEnd
+
+#skill VipersBitePlayer
+#set VipersBitePlayer
+#flags attack melee area
+#mods
+#set VipersBiteSerpentPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill WeaverTrapThrowPlayer
+#set WeaverTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill SupportWeaverTrapPlayer
+#set SupportWeaverTrapPlayer
+#mods
+#skillEnd
+
+#skill WhirlingBladesPlayer
+#set WhirlingBladesPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill WhispersOfTheDamnedPlayer
+#set WhispersOfTheDamnedPlayer
+#flags area duration warcry
+#mods
+#skillEnd
 end

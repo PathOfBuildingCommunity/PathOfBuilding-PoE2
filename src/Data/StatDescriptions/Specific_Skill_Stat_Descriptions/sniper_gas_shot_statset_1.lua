@@ -89,7 +89,7 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="skill_ground_effect_duration"
 		}
 	},
 	["active_skill_area_of_effect_radius"]=3,
@@ -98,5 +98,5 @@ return {
 	["base_skill_effect_duration"]=5,
 	parent="specific_skill_stat_descriptions/sniper_gas_shot_statset_0",
 	["secondary_skill_effect_duration"]=1,
-	["skill_effect_duration"]=6
+	["skill_ground_effect_duration"]=6
 }

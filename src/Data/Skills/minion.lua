@@ -10,7 +10,7 @@ skills["MeleeAtAnimationSpeed"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -46,7 +46,7 @@ skills["MinionMelee"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -80,7 +80,7 @@ skills["MinionMeleeStep"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -117,7 +117,7 @@ skills["MinionMeleeBow"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -134,9 +134,6 @@ skills["MinionMeleeBow"] = {
 			baseFlags = {
 				attack = true,
 				projectile = true,
-			},
-			constantStats = {
-				{ "arrow_projectile_variation", 1002 },
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -156,8 +153,8 @@ skills["GasShotSkeletonSniperMinion"] = {
 	name = "Gas Arrow",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/WitchArcherSkeleton.dds",
-	description = "Rain an arrow down from above, creating a cloud of flammable poisonous gas where it lands. The cloud will detonate if hit by a Detonator skill or if an Ignited enemy touches it, creating a fiery explosion.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Area] = true, [SkillType.ProjectileNumber] = true, [SkillType.ProjectileSpeed] = true, [SkillType.Rain] = true, [SkillType.DamageOverTime] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.MirageArcherCanUse] = true, },
+	description = "Rain an arrow down from above, creating a cloud of flammable gas that inflicts Necrotic Poison on enemies within it. The cloud will explode if hit by a Detonator Skill, creating a fiery explosion.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.Area] = true, [SkillType.ProjectileNumber] = true, [SkillType.ProjectileSpeed] = true, [SkillType.Rain] = true, [SkillType.DamageOverTime] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.CreatesGasCloud] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "dummy_stat_display_nothing", 0.001, {  } },
@@ -166,7 +163,7 @@ skills["GasShotSkeletonSniperMinion"] = {
 		{ "active_skill_fire_damage_+%_final", 2.5, {  } },
 	},
 	levels = {
-		[1] = { attackSpeedMultiplier = 20, baseMultiplier = 0.8, cooldown = 6, levelRequirement = 0, storedUses = 1, },
+		[1] = { attackSpeedMultiplier = 20, baseMultiplier = 0.8, cooldown = 4, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
@@ -191,14 +188,14 @@ skills["GasShotSkeletonSniperMinion"] = {
 				"skill_cannot_be_electrocuted",
 				"skill_cannot_be_knocked_back",
 				"skill_cannot_be_stunned",
-				"quality_display_active_skill_ground_effect_area_of_effect_+%_final_per_second_max_is_gem",
+				"quality_display_active_skill_ground_effect_radius_+%_final_per_second_max_is_gem",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
 			},
 		},
 		[2] = {
-			label = "Poison Cloud",
+			label = "Gas Cloud",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "sniper_gas_shot_statset_1",
 			baseFlags = {
@@ -210,8 +207,8 @@ skills["GasShotSkeletonSniperMinion"] = {
 				{ "active_skill_base_area_of_effect_radius", 14 },
 				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "base_skill_effect_duration", 8000 },
-				{ "active_skill_ground_effect_area_of_effect_+%_final_per_second", 20 },
-				{ "active_skill_ground_effect_area_of_effect_+%_final_per_second_max", 80 },
+				{ "active_skill_ground_effect_radius_+%_final_per_second", 20 },
+				{ "active_skill_ground_effect_radius_+%_final_per_second_max", 80 },
 			},
 			stats = {
 				"is_commandable_skill",
@@ -222,10 +219,10 @@ skills["GasShotSkeletonSniperMinion"] = {
 				"skill_cannot_be_electrocuted",
 				"skill_cannot_be_knocked_back",
 				"skill_cannot_be_stunned",
-				"quality_display_active_skill_ground_effect_area_of_effect_+%_final_per_second_max_is_gem",
+				"quality_display_active_skill_ground_effect_radius_+%_final_per_second_max_is_gem",
 				"display_statset_no_hit_damage",
 				"display_statset_hide_usage_stats",
-				"display_fake_attack_hit_poison",
+				"display_fake_attack_hit_gas_poison",
 				"display_skill_poisons_without_hit",
 			},
 			levels = {
@@ -254,7 +251,7 @@ skills["GasShotSkeletonSniperMinion"] = {
 				"skill_cannot_be_electrocuted",
 				"skill_cannot_be_knocked_back",
 				"skill_cannot_be_stunned",
-				"quality_display_active_skill_ground_effect_area_of_effect_+%_final_per_second_max_is_gem",
+				"quality_display_active_skill_ground_effect_radius_+%_final_per_second_max_is_gem",
 			},
 			levels = {
 				[1] = { baseMultiplier = 6.3, actorLevel = 1, },
@@ -267,7 +264,7 @@ skills["BoneshatterBruteMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BruteBoneshatter.dds",
 	description = "A Strike that causes a Heavy Stun on enemies that are Primed for Stun. Upon causing a Heavy Stun it will also create a Shockwave, dealing a large amount of damage in an area.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -326,21 +323,21 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/WitchBruteSkeleton.dds",
 	description = "Command a Skeletal Brute to use a Warcry, Intimidating nearby enemies and Consuming Freeze on enemies and allies to deal damage in an Area around them.",
-	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Cold] = true, [SkillType.Damage] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.Minion] = true, [SkillType.AttackInPlace] = true, [SkillType.SkillConsumesFreeze] = true, },
+	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Cold] = true, [SkillType.Hit] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.Minion] = true, [SkillType.AttackInPlace] = true, [SkillType.SkillConsumesFreeze] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 8, critChance = 12, levelRequirement = 0, storedUses = 1, },
+		[1] = { cooldown = 3, critChance = 12, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
 			label = "Shattering Roar",
-			baseEffectiveness = 1.5,
+			baseEffectiveness = 2,
 			incrementalEffectiveness = 0.25,
-			damageIncrementalEffectiveness = 0.034499999135733,
+			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "brute_warcry",
 			baseFlags = {
 				hit = true,
@@ -362,46 +359,46 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 				"secondary_maximum_base_cold_damage",
 			},
 			levels = {
-				[1] = { 5, 7, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 8, 12, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 14, 21, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 21, 32, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 31, 47, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 44, 66, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 61, 91, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 83, 124, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 112, 169, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 152, 228, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 204, 306, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 274, 411, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 368, 552, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 495, 743, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 667, 1001, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 902, 1353, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 1223, 1834, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 1664, 2495, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 2273, 3409, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 3119, 4678, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 4300, 6450, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 5958, 8937, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 8298, 12447, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 11619, 17429, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 16360, 24540, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 23165, 34748, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 32993, 49490, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 47269, 70904, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 68133, 102200, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 98810, 148216, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 144195, 216293, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 211757, 317636, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 312967, 469450, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 465542, 698314, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 697026, 1045539, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 1050492, 1575738, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 1593726, 2390589, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 2434072, 3651108, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 3742586, 5613879, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 5793584, 8690377, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 6, 9, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 11, 17, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 19, 29, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 30, 45, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 45, 68, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 66, 98, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 93, 140, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 132, 197, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 184, 276, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 257, 385, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 357, 536, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 497, 746, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 694, 1041, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 971, 1456, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 1362, 2044, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 1920, 2881, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 2720, 4080, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 3872, 5808, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 5543, 8315, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 7983, 11974, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 11568, 17352, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 16872, 25309, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 24774, 37161, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 36627, 54941, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 54534, 81801, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 81783, 122674, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 123548, 185322, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 188040, 282060, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 288368, 432553, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 445628, 668441, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 694005, 1041007, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 1089317, 1633975, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 1723375, 2585062, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 2748328, 4122493, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 4418229, 6627344, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 7160507, 10740760, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 11699798, 17549698, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 19274078, 28911117, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 32014699, 48022049, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 53619698, 80429547, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -411,7 +408,7 @@ skills["ArcSkeletonMageMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressArc.dds",
 	description = "An arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Shocked enemies Hit release damaging pulses.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Trappable] = true, [SkillType.Totemable] = true, [SkillType.Mineable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Lightning] = true, [SkillType.Unleashable] = true, [SkillType.Invokable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Lightning] = true, [SkillType.Unleashable] = true, [SkillType.Invokable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.ConsumesInfusion] = true, },
 	castTime = 1.25,
 	qualityStats = {
 	},
@@ -440,6 +437,7 @@ skills["ArcSkeletonMageMinion"] = {
 				"spell_maximum_base_lightning_damage",
 				"number_of_chains",
 				"disable_visual_hit_effect",
+				"is_source_of_chaining_lightning_damage",
 			},
 			notMinionStat = {
 				"spell_minimum_base_lightning_damage",
@@ -459,7 +457,7 @@ skills["DeathStormSkeletonStormMageMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/WitchStormSkeleton.dds",
 	description = "Lightning bolts strike all fallen Skeletons in the area, creating Shocked Ground around them.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.CreatesGroundEffect] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Duration] = true, },
 	castTime = 2,
 	qualityStats = {
 	},
@@ -494,6 +492,7 @@ skills["DeathStormSkeletonStormMageMinion"] = {
 				"skill_cannot_be_electrocuted",
 				"skill_cannot_be_knocked_back",
 				"skill_cannot_be_stunned",
+				"is_area_damage",
 			},
 			notMinionStat = {
 				"spell_minimum_base_lightning_damage",
@@ -509,7 +508,7 @@ skills["FrostBoltSkeletonMageMinion"] = {
 	name = "Ice Shard",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/FreezingBolts.dds",
-	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Multicastable] = true, [SkillType.Cold] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Multicastable] = true, [SkillType.Cold] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1.25,
 	qualityStats = {
 	},
@@ -600,7 +599,7 @@ skills["IceArmourSkeletonMageMinion"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 12, levelRequirement = 0, storedUses = 1, },
+		[1] = { cooldown = 6, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
@@ -615,7 +614,7 @@ skills["IceArmourSkeletonMageMinion"] = {
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
-				{ "base_skill_effect_duration", 6000 },
+				{ "base_skill_effect_duration", 4000 },
 				{ "rime_damage_taken_+%_final", -40 },
 			},
 			stats = {
@@ -745,7 +744,7 @@ skills["FireBombSkeletonMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrenade.dds",
 	description = "Attacks with a bouncing bomb that explodes on hit.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Area] = true, [SkillType.ProjectileNumber] = true, [SkillType.ProjectileSpeed] = true, [SkillType.Duration] = true, [SkillType.Grenade] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Projectile] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.Area] = true, [SkillType.ProjectileNumber] = true, [SkillType.ProjectileSpeed] = true, [SkillType.Duration] = true, [SkillType.Grenade] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Projectile] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -817,7 +816,7 @@ skills["DestructiveLinkSkeletonBombadierMinion"] = {
 	icon = "Art/2DArt/SkillIcons/WitchArsonistSkeleton.dds",
 	color = 2,
 	description = "Detonate an allied Minion whose current Life is below a threshold, dealing heavy Attack damage to nearby enemies.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Cooldown] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.Damage] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Cooldown] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.Detonator] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "arsonist_destructive_link_%_of_life_as_fire_damage", 0.2, {  } },
@@ -980,7 +979,7 @@ skills["GAAncestralJadeHulkLeapImpact"] = {
 	name = "Leap Slam",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1012,7 +1011,7 @@ skills["TCAncestralLeagueKaruiHulk"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconshieldcharge.dds",
 	description = "Charges at an enemy, bashing it with the character's shield and striking it. This knocks it back and stuns it. Enemies in the way are pushed to the side. Damage and stun are proportional to distance travelled. Cannot be supported by Multistrike.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Movement] = true, [SkillType.Travel] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Movement] = true, [SkillType.Travel] = true, [SkillType.AttackInPlace] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -1057,7 +1056,7 @@ skills["MPSAncestralTotemSpiritSoulCasterProjectile"] = {
 	name = "Projectile Spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/passives/MaceNotable2.dds",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Triggerable] = true, [SkillType.Damage] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1.5,
 	qualityStats = {
 	},
@@ -1076,7 +1075,6 @@ skills["MPSAncestralTotemSpiritSoulCasterProjectile"] = {
 				projectile = true,
 			},
 			constantStats = {
-				{ "monster_projectile_variation", 1389 },
 				{ "spell_maximum_action_distance_+%", -23 },
 			},
 			stats = {
@@ -1136,7 +1134,7 @@ skills["GAAnimateWeaponMaceSlam"] = {
 	name = "Mace Slam",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1168,7 +1166,7 @@ skills["DTTAnimateWeaponSpearDashStabImpact"] = {
 	name = "Spear Dash",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1201,7 +1199,7 @@ skills["GAAnimateWeaponQuarterstaffSweep"] = {
 	name = "Quarterstaff Sweep",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1233,7 +1231,7 @@ skills["GAManifestWeaponTalismanRake"] = {
 	name = "Talisman Rake",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Area] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1266,7 +1264,7 @@ skills["RavenousSwarmAttack"] = {
 	name = "Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Chaos] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Chaos] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1325,90 +1323,51 @@ skills["RavenousSwarmAttack"] = {
 				area = true,
 			},
 			stats = {
+				"apply_X_armour_break_on_hit",
 				"global_poison_on_hit",
+				"is_area_damage",
 			},
 			levels = {
-				[1] = { actorLevel = 1, },
-				[2] = { actorLevel = 3.4519999027252, },
-				[3] = { actorLevel = 6.7670001983643, },
-				[4] = { actorLevel = 10.307999610901, },
-				[5] = { actorLevel = 14.074999809265, },
-				[6] = { actorLevel = 18.068000793457, },
-				[7] = { actorLevel = 22.287000656128, },
-				[8] = { actorLevel = 26.732000350952, },
-				[9] = { actorLevel = 31.40299987793, },
-				[10] = { actorLevel = 36.299999237061, },
-				[11] = { actorLevel = 41.423000335693, },
-				[12] = { actorLevel = 46.771999359131, },
-				[13] = { actorLevel = 52.34700012207, },
-				[14] = { actorLevel = 58.147998809814, },
-				[15] = { actorLevel = 64.175003051758, },
-				[16] = { actorLevel = 70.428001403809, },
-				[17] = { actorLevel = 76.906997680664, },
-				[18] = { actorLevel = 83.611999511719, },
-				[19] = { actorLevel = 90.542999267578, },
-				[20] = { actorLevel = 97.699996948242, },
-				[21] = { actorLevel = 105.08300018311, },
-				[22] = { actorLevel = 112.69200134277, },
-				[23] = { actorLevel = 120.52700042725, },
-				[24] = { actorLevel = 128.58799743652, },
-				[25] = { actorLevel = 136.875, },
-				[26] = { actorLevel = 145.38800048828, },
-				[27] = { actorLevel = 154.12699890137, },
-				[28] = { actorLevel = 163.09199523926, },
-				[29] = { actorLevel = 172.28300476074, },
-				[30] = { actorLevel = 181.69999694824, },
-				[31] = { actorLevel = 191.34300231934, },
-				[32] = { actorLevel = 201.21200561523, },
-				[33] = { actorLevel = 211.30700683594, },
-				[34] = { actorLevel = 221.62800598145, },
-				[35] = { actorLevel = 232.17500305176, },
-				[36] = { actorLevel = 242.94799804688, },
-				[37] = { actorLevel = 253.94700622559, },
-				[38] = { actorLevel = 265.17199707031, },
-				[39] = { actorLevel = 276.62298583984, },
-				[40] = { actorLevel = 288.29998779297, },
-			},
-		},
-	}
-}
-skills["LivingLightningZap"] = {
-	name = "Zap",
-	hidden = true,
-	icon = "",
-	description = "Teleport to a target, dealing Lightning Attack Damage.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Melee] = true, [SkillType.CannotTerrainChain] = true, [SkillType.AttackInPlace] = true, },
-	castTime = 1,
-	qualityStats = {
-	},
-	altQualityStats = {
-	},
-	levels = {
-		[1] = { cooldown = 0.25, critChance = 9, levelRequirement = 0, storedUses = 1, },
-	},
-	statSets = {
-		[1] = {
-			label = "Zap",
-			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "skill_stat_descriptions",
-			statMap = {
-				["living_lightning_damage_+%_final_per_additional_hit"] = {
-					mod("Damage", "MORE", nil),
-					div = 3/2, --Average over 3 hits
-				},
-			},
-			baseFlags = {
-				attack = true,
-				melee = true,
-				chaining = true,
-			},
-			baseMods = {
-				skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" }),
-			},
-			stats = {
-			},
-			levels = {
-				[1] = { actorLevel = 1, },
+				[1] = { 1, statInterpolation = { 1, }, actorLevel = 1, },
+				[2] = { 2, statInterpolation = { 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 2, statInterpolation = { 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 3, statInterpolation = { 1, }, actorLevel = 10.307999610901, },
+				[5] = { 4, statInterpolation = { 1, }, actorLevel = 14.074999809265, },
+				[6] = { 5, statInterpolation = { 1, }, actorLevel = 18.068000793457, },
+				[7] = { 8, statInterpolation = { 1, }, actorLevel = 22.287000656128, },
+				[8] = { 11, statInterpolation = { 1, }, actorLevel = 26.732000350952, },
+				[9] = { 16, statInterpolation = { 1, }, actorLevel = 31.40299987793, },
+				[10] = { 23, statInterpolation = { 1, }, actorLevel = 36.299999237061, },
+				[11] = { 33, statInterpolation = { 1, }, actorLevel = 41.423000335693, },
+				[12] = { 45, statInterpolation = { 1, }, actorLevel = 46.771999359131, },
+				[13] = { 54, statInterpolation = { 1, }, actorLevel = 52.34700012207, },
+				[14] = { 65, statInterpolation = { 1, }, actorLevel = 58.147998809814, },
+				[15] = { 82, statInterpolation = { 1, }, actorLevel = 64.175003051758, },
+				[16] = { 98, statInterpolation = { 1, }, actorLevel = 70.428001403809, },
+				[17] = { 105, statInterpolation = { 1, }, actorLevel = 76.906997680664, },
+				[18] = { 112, statInterpolation = { 1, }, actorLevel = 83.611999511719, },
+				[19] = { 119, statInterpolation = { 1, }, actorLevel = 90.542999267578, },
+				[20] = { 127, statInterpolation = { 1, }, actorLevel = 97.699996948242, },
+				[21] = { 135, statInterpolation = { 1, }, actorLevel = 105.08300018311, },
+				[22] = { 144, statInterpolation = { 1, }, actorLevel = 112.69200134277, },
+				[23] = { 154, statInterpolation = { 1, }, actorLevel = 120.52700042725, },
+				[24] = { 164, statInterpolation = { 1, }, actorLevel = 128.58799743652, },
+				[25] = { 174, statInterpolation = { 1, }, actorLevel = 136.875, },
+				[26] = { 185, statInterpolation = { 1, }, actorLevel = 145.38800048828, },
+				[27] = { 197, statInterpolation = { 1, }, actorLevel = 154.12699890137, },
+				[28] = { 210, statInterpolation = { 1, }, actorLevel = 163.09199523926, },
+				[29] = { 223, statInterpolation = { 1, }, actorLevel = 172.28300476074, },
+				[30] = { 238, statInterpolation = { 1, }, actorLevel = 181.69999694824, },
+				[31] = { 253, statInterpolation = { 1, }, actorLevel = 191.34300231934, },
+				[32] = { 269, statInterpolation = { 1, }, actorLevel = 201.21200561523, },
+				[33] = { 286, statInterpolation = { 1, }, actorLevel = 211.30700683594, },
+				[34] = { 304, statInterpolation = { 1, }, actorLevel = 221.62800598145, },
+				[35] = { 322, statInterpolation = { 1, }, actorLevel = 232.17500305176, },
+				[36] = { 341, statInterpolation = { 1, }, actorLevel = 242.94799804688, },
+				[37] = { 372, statInterpolation = { 1, }, actorLevel = 253.94700622559, },
+				[38] = { 405, statInterpolation = { 1, }, actorLevel = 265.17199707031, },
+				[39] = { 445, statInterpolation = { 1, }, actorLevel = 276.62298583984, },
+				[40] = { 500, statInterpolation = { 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -1418,7 +1377,7 @@ skills["DeathFromAboveDaemonMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/TacticianDeathFromAboveSkillIcon.dds",
 	description = "Fires a flare at a target location, attaching to an enemy if it lands on one, then launches a series of arrow volleys centred around the flare.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Rain] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.Rain] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1469,7 +1428,7 @@ skills["HyenaCompanionMelee"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1506,7 +1465,7 @@ skills["MeleeAtAnimationSpeedWolfCompanion"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1542,8 +1501,8 @@ skills["WolfLeapAttackMinion"] = {
 	name = "Leap Slam",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BruteLeapSlam.dds",
-	description = "Jump into the air, damaging and Knocking Back back enemies with your weapon where you land. Enemies you would land on are pushed out of the way.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Movement] = true, [SkillType.Travel] = true, [SkillType.Slam] = true, [SkillType.Totemable] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
+	description = "Jump into the air, damaging and Knocking Back enemies with your weapon where you land. Enemies you would land on are pushed out of the way.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Movement] = true, [SkillType.Travel] = true, [SkillType.Slam] = true, [SkillType.Totemable] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
 	weaponTypes = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
@@ -1589,7 +1548,7 @@ skills["CorpseBeetleExplode"] = {
 	name = "Sandblast",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSandDjinnCorpseBeetles.dds",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Damage] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -1688,7 +1647,7 @@ skills["ChilledGroundBurstWaterDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressWaterDjinnChiilldedGroundBurst.dds",
 	description = "Command Navira to fracture all nearby areas of Chilled Ground that have enemies standing on them, doing high Spell damage with extreme Freeze potential.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Cold] = true, [SkillType.Damage] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Cold] = true, [SkillType.Hit] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1.2,
 	qualityStats = {
 		{ "active_skill_hit_damage_freeze_multiplier_+%_final", 2, {  } },
@@ -1738,7 +1697,7 @@ skills["ESRechargeForceRestartWaterDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressWaterDjinnESRechargeCommand.dds",
 	description = "Command Navira to bolster your Energy Shield, causing it to begin Recharging immediately and granting you increased Energy Shield Recharge Rate for a duration.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, [SkillType.Duration] = true, },
 	castTime = 2.1,
 	qualityStats = {
 		{ "djinn_granted_energy_shield_recharge_rate_+%", 1, {  } },
@@ -1907,11 +1866,11 @@ skills["LivingBombFireDjinn"] = {
 	}
 }
 skills["FireRuneFireDjinn"] = {
-	name = "Ruzhan's Trap",
+	name = "Ruzhan's Gambit",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressFireDjinnFlameRunes.dds",
 	description = "Command Ruzhan to hurl his greatsword, spreading hazardous runes on the ground where it lands. If an enemy steps on a rune, it erupts in a fiery tornado that deals Spell damage.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Fire] = true, [SkillType.Projectile] = true, [SkillType.SingleMainProjectile] = true, [SkillType.CannotChain] = true, [SkillType.CannotTerrainChain] = true, [SkillType.Limit] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Fire] = true, [SkillType.Projectile] = true, [SkillType.SingleMainProjectile] = true, [SkillType.CannotChain] = true, [SkillType.CannotTerrainChain] = true, [SkillType.Limit] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "base_skill_effect_duration", 100, { 1, 2 } },
@@ -2038,7 +1997,7 @@ skills["MeteorFireDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressFireDjinnMeteoricSlam.dds",
 	description = "Command Ruzhan to teleport to the target location. Upon arrival, the Djinn deals Spell damage to enemies around him then slams his blazing sword into the ground, creating a wave of lava that also deals Spell damage.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Fire] = true, [SkillType.Cooldown] = true, [SkillType.Cascadable] = true, [SkillType.Detonator] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Fire] = true, [SkillType.Cooldown] = true, [SkillType.Cascadable] = true, [SkillType.Detonator] = true, },
 	castTime = 2.3,
 	qualityStats = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
@@ -2119,7 +2078,7 @@ skills["MassFusilladeFireDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressFireDjinnEmberSlash.dds",
 	description = "Command Ruzhan to conjure two volleys of flaming embers and fire them forward. The embers explode on impact, dealing Spell damage.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.Damage] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.Hit] = true, [SkillType.Cooldown] = true, },
 	castTime = 2.3,
 	qualityStats = {
 		{ "base_number_of_projectiles", 0.2, {  } },
@@ -2207,7 +2166,7 @@ skills["FlameSliceFireDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSummonFireDjinn.dds",
 	description = "When you use a damaging Skill, Ruzhan emerges to Strike enemies near your target with zealous fervour, inflicting Exposure.",
-	skillTypes = { [SkillType.Melee] = true, [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.Cooldown] = true, [SkillType.MeleeSingleTarget] = true, },
+	skillTypes = { [SkillType.Melee] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.Cooldown] = true, [SkillType.Strike] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "melee_range_+", 0.2, {  } },
@@ -2249,7 +2208,7 @@ skills["KnifeThrowSandDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSummonSandDjinn.dds",
 	description = "Command Kelari to throw a volley of knives at the target location. The knives burrow into the ground, then erupt into the air after a short delay, dealing Spell damage.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Damage] = true, [SkillType.Cooldown] = true, [SkillType.Projectile] = true, [SkillType.CannotChain] = true, [SkillType.GroundTargetedProjectile] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Hit] = true, [SkillType.Cooldown] = true, [SkillType.Projectile] = true, [SkillType.CannotChain] = true, [SkillType.GroundTargetedProjectile] = true, },
 	castTime = 0.8,
 	qualityStats = {
 		{ "djinn_knife_throw_number_of_knives_created", 0.1, { 0 } },
@@ -2337,7 +2296,7 @@ skills["ExplosiveTeleportSandDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSandDjinnExplosiveTeleport.dds",
 	description = "Command Kelari to create a blast at the target location that deals Spell damage, and leave behind a clone that persists for a short duration. This skill can store multiple charges, and using it again while a clone from a previous use is still alive causes that clone to explode, dealing even more damage.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Damage] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Hit] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, },
 	castTime = 0.8,
 	qualityStats = {
 		{ "djinn_damage_+%_final_per_teleport_in_sequence", 0.5, {  } },
@@ -2418,11 +2377,11 @@ skills["ExplosiveTeleportSandDjinn"] = {
 	}
 }
 skills["HandSlamSandDjinn"] = {
-	name = "Kelari's Judgment",
+	name = "Kelari's Judgement",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSandDjinnDaggerslamSkill.dds",
 	description = "Channel and Command Kelari to Channel alongside you, creating blades that hang over the target location. The longer you Channel, the more blades Kelari will create. Upon release, his blades plunge into the ground and create shockwaves that deal Spell damage.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Damage] = true, [SkillType.Channel] = true, [SkillType.Cooldown] = true, [SkillType.GainsStages] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Hit] = true, [SkillType.Channel] = true, [SkillType.Cooldown] = true, [SkillType.GainsStages] = true, },
 	castTime = 0.5,
 	qualityStats = {
 		{ "apply_X_stacks_of_critical_weakness_on_hit", 0.1, {  } },
@@ -2434,7 +2393,7 @@ skills["HandSlamSandDjinn"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Kelari's Judgment",
+			label = "Kelari's Judgement",
 			baseEffectiveness = 4.9000000953674,
 			incrementalEffectiveness = 0.25,
 			damageIncrementalEffectiveness = 0.041499998420477,
@@ -2555,6 +2514,7 @@ skills["ApplyTangmazuSwarmAuraPlayer"] = {
 				"base_physical_damage_to_deal_per_minute",
 				"display_statset_no_hit_damage",
 				"display_statset_hide_usage_stats",
+				"is_area_damage",
 			},
 			levels = {
 				[1] = { 26.666667660077, 6.6666669150194, statInterpolation = { 3, 3, }, actorLevel = 1, },
@@ -2567,7 +2527,7 @@ skills["TangmazuMadFlightMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RoostOfTheRavenKingCommand.dds",
 	description = "Command part of your flock to leave and crash through a set of illusory mirrors, Attacking enemies in the area between the mirrors with frequent Hits.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2609,7 +2569,7 @@ skills["AzmerianSwarmAttack"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2643,7 +2603,7 @@ skills["MeleeAtAnimationSpeedWolfPackleader"] = {
 	name = "Basic Attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2679,7 +2639,7 @@ skills["WolfPackleaderDashAttack"] = {
 	name = "Dash",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2715,7 +2675,7 @@ skills["WolfPackleaderLungeBite"] = {
 	name = "Bite",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2753,7 +2713,7 @@ skills["GreatHuntPackleaderMinion"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ThePackleaderCommandSkill.dds",
 	description = "The Azmerian Wolf howls, reaching out to the spirits to begin an Eternal Hunt. While the Eternal Hunt persists, spirits manifest as spectral wolves to ambush foes, damaging and Maiming enemies they Hit before disappearing.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Damage] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, },
 	castTime = 4,
 	qualityStats = {
 	},
@@ -2794,7 +2754,7 @@ skills["CompanionBearMaul"] = {
 	name = "Maul",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/DruidBearMaul.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2832,7 +2792,7 @@ skills["CompanionBearSlam"] = {
 	name = "Slam",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Slam] = true, [SkillType.Melee] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Slam] = true, [SkillType.Melee] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2872,7 +2832,7 @@ skills["CompanionBearLeapImpact"] = {
 	name = "Leap Slam",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
@@ -2914,7 +2874,7 @@ skills["GSWardboundMinionBlast"] = {
 	name = "Cold Spell",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
