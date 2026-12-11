@@ -57,6 +57,19 @@ local function allocNextAttributeNodes(spec, count, allocMode)
 	return allocated
 end
 
+-- Helper: find the nearest reachable normal jewel socket deterministically
+local function nearestJewelSocket(spec)
+	local best = nil
+	for _, node in pairs(spec.nodes) do
+		if node.isJewelSocket and node.name == "Jewel Socket" and node.path then
+			if not best or #node.path < #best.path or (#node.path == #best.path and node.id < best.id) then
+				best = node
+			end
+		end
+	end
+	return best
+end
+
 describe("TestAutoAttribute", function()
 	before_each(function()
 		newBuild()
@@ -138,7 +151,16 @@ describe("TestAutoAttribute", function()
 	end)
 
 	it("supports ignoring equipment mods and jewel mods independently", function()
-		-- Equip a ring granting +100 Strength
+		-- Allocate a real jewel socket first so baseline includes any passive path attributes
+		local socket = nearestJewelSocket(build.spec)
+		assert.is_not_nil(socket)
+		build.spec:AllocNode(socket)
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local baselineCache = AutoAttribute.InitAutoAttributePlayerCache(build.calcsTab.mainEnv, { ignoreEquipmentMods = false, ignoreJewelMods = false })
+
+		-- Equip a real ring (+100 Str) and socket a real jewel (+50 Dex)
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			Rarity: Rare
 			Test Strength Ring
@@ -146,35 +168,41 @@ describe("TestAutoAttribute", function()
 			+100 to Strength
 		]])
 		build.itemsTab:AddDisplayItem()
+		local jewel = new("Item"):Item([[
+			Rarity: Rare
+			Test Dex Jewel
+			Sapphire
+			+50 to Dexterity
+		]])
+		build.itemsTab:AddItem(jewel, true)
+		build.spec.jewels[socket.id] = jewel.id
+		if build.itemsTab.sockets[socket.id] then
+			build.itemsTab.sockets[socket.id]:SetSelItemId(jewel.id)
+		end
+		build.buildFlag = true
 		runCallback("OnFrame")
 
-		-- Inject a synthetic jewel item + mod into env to test independent equipment vs jewel filtering
 		local env = build.calcsTab.mainEnv
-		local jewelId = 999999
-		build.itemsTab.items[jewelId] = { id = jewelId, type = "Jewel", name = "Test Dex Jewel" }
-		local jewelMod = modLib.createMod("Dex", "BASE", 50, "Item:" .. jewelId .. ":Test Dex Jewel")
-		env.itemModDB:AddMod(jewelMod)
-		env.player.modDB:AddMod(jewelMod)
-
 		local baseCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = false, ignoreJewelMods = false })
 		local ignoreEquipCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = true, ignoreJewelMods = false })
 		local ignoreJewelCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = false, ignoreJewelMods = true })
 		local ignoreBothCache = AutoAttribute.InitAutoAttributePlayerCache(env, { ignoreEquipmentMods = true, ignoreJewelMods = true })
 
-		-- Ignoring equipment removes the +100 Str ring but keeps the +50 Dex jewel
-		assert.is_true(baseCache.str.total >= ignoreEquipCache.str.total + 100)
+		-- Verify both the ring and jewel actually contributed to totals
+		assert.is_true(baseCache.str.total > baselineCache.str.total)
+		assert.is_true(baseCache.dex.total > baselineCache.dex.total)
+
+		-- Ignoring equipment restores baseline Str while keeping the jewel's Dex
+		assert.are.equals(baselineCache.str.total, ignoreEquipCache.str.total)
 		assert.are.equals(baseCache.dex.total, ignoreEquipCache.dex.total)
 
-		-- Ignoring jewels removes the +50 Dex jewel but keeps the +100 Str ring
+		-- Ignoring jewels restores baseline Dex while keeping the ring's Str
 		assert.are.equals(baseCache.str.total, ignoreJewelCache.str.total)
-		assert.is_true(baseCache.dex.total >= ignoreJewelCache.dex.total + 50)
+		assert.are.equals(baselineCache.dex.total, ignoreJewelCache.dex.total)
 
-		-- Ignoring both removes both
-		assert.is_true(baseCache.str.total >= ignoreBothCache.str.total + 100)
-		assert.is_true(baseCache.dex.total >= ignoreBothCache.dex.total + 50)
-
-		-- Clean up synthetic jewel
-		build.itemsTab.items[jewelId] = nil
+		-- Ignoring both restores baseline for both attributes
+		assert.are.equals(baselineCache.str.total, ignoreBothCache.str.total)
+		assert.are.equals(baselineCache.dex.total, ignoreBothCache.dex.total)
 	end)
 
 	it("does not overwrite already-allocated attribute nodes when promoting a weapon-set branch", function()
@@ -219,10 +247,9 @@ describe("TestAutoAttribute", function()
 		assert.are.equals("Intelligence", spec.nodes[firstAttr.id].dn)
 	end)
 
-	it("supports Set N Only vs Shared + Set N reallocation and skips non-Str/Dex/Int attribute nodes", function()
+	it("supports Set N Only vs Shared + Set N reallocation", function()
 		local spec = build.spec
-		-- Allocate 2 shared nodes (allocMode 0) as Strength and 1 Set 2 node (allocMode 2) as Strength
-		spec.attributeIndex = 1
+		spec.attributeIndex = 1 -- Strength
 		local sharedNodes = allocNextAttributeNodes(spec, 2, 0)
 		local set2Nodes = allocNextAttributeNodes(spec, 1, 2)
 		assert.are.equals(0, spec.nodes[sharedNodes[1].id].allocMode)
@@ -232,7 +259,6 @@ describe("TestAutoAttribute", function()
 		assert.is_true(AutoAttribute.HasWeaponSetAttributeNodes(spec, 2))
 		assert.is_false(AutoAttribute.HasWeaponSetAttributeNodes(spec, 1))
 
-		-- Configure Set 2 to prefer Intelligence exclusively
 		local configs = AutoAttribute.CreateDefaultConfigs()
 		configs[2].enabled = true
 		configs[2].str.weight = 0
@@ -247,16 +273,37 @@ describe("TestAutoAttribute", function()
 		assert.are.equals("Strength", spec.nodes[sharedNodes[2].id].dn)
 		assert.are.equals("Intelligence", spec.nodes[set2Nodes[1].id].dn)
 
+		-- Reallocate Shared + Set 2 (includeShared = true): shared nodes also become Intelligence
+		AutoAttribute.AutoReallocAllAttributeNodes(spec, 2, true)
+		runCallback("OnFrame")
+		assert.are.equals("Intelligence", spec.nodes[sharedNodes[1].id].dn)
+		assert.are.equals("Intelligence", spec.nodes[sharedNodes[2].id].dn)
+		assert.are.equals("Intelligence", spec.nodes[set2Nodes[1].id].dn)
+	end)
+
+	it("skips non-Str/Dex/Int attribute nodes during reallocation", function()
+		local spec = build.spec
+		spec.attributeIndex = 1 -- Strength
+		local sharedNodes = allocNextAttributeNodes(spec, 2, 0)
+
 		-- Simulate a non-Str/Dex/Int attribute node (e.g. Pathfinder Traveller's Wisdom) on sharedNodes[1]
 		spec.nodes[sharedNodes[1].id].dn = "Traveller's Wisdom Bonus"
 		spec.hashOverrides[sharedNodes[1].id].dn = "Traveller's Wisdom Bonus"
+		local unlockedStub = stub(spec, "IsUnlockedAttributeForNodeId").returns(true)
 
-		-- Reallocate Shared + Set 2 (includeShared = true): sharedNodes[2] becomes Intelligence, simulated custom node is untouched
-		AutoAttribute.AutoReallocAllAttributeNodes(spec, 2, true)
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 0
+		configs[1].dex.weight = 0
+		configs[1].int.weight = 100
+		spec.autoAttributeConfigs = configs
+
+		AutoAttribute.AutoReallocAllAttributeNodes(spec, 1, true)
 		runCallback("OnFrame")
+		unlockedStub:revert()
+
 		assert.are.equals("Traveller's Wisdom Bonus", spec.nodes[sharedNodes[1].id].dn)
 		assert.are.equals("Intelligence", spec.nodes[sharedNodes[2].id].dn)
-		assert.are.equals("Intelligence", spec.nodes[set2Nodes[1].id].dn)
 	end)
 
 	it("returns an accurate reallocation summary and skips work when no nodes need to change", function()
@@ -379,7 +426,7 @@ describe("TestAutoAttribute", function()
 		configs[1].str.weight = 0
 		configs[1].dex.weight = 100
 		configs[1].int.weight = 0
-		-- Set 2 is disabled and configured for Intelligence, but Set 1 overrides both sets
+		-- Set 2 is disabled and configured for Intelligence, but Set 1 overrides all sets
 		configs[2].enabled = false
 		configs[2].str.weight = 0
 		configs[2].dex.weight = 0
@@ -520,79 +567,82 @@ describe("TestAutoAttribute", function()
 		assert.are.equals(1, AutoAttribute.ResolveTargetWeaponSet(build, 1))
 	end)
 
-	it("supports 3+ weapon sets for configs, XML round-trip, active set resolution, and node filtering", function()
+	it("supports 3rd weapon set resolution, node filtering, and reallocation", function()
+		build.configTab.input.customMods = "Gain an additional Weapon Set"
+		build.configTab:BuildModList()
+		build.itemsTab.activeItemSet.weaponSet = 3
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local spec = build.spec
 		local configs = AutoAttribute.CreateDefaultConfigs(3)
 		configs[3].enabled = true
-		configs[3].str.weight = 1
-		configs[3].dex.weight = 2
-		configs[3].int.weight = 3
+		configs[3].str.weight = 0
+		configs[3].dex.weight = 0
+		configs[3].int.weight = 100
+		spec.autoAttributeConfigs = configs
 
-		-- XML round-trip preserves WeaponSet3
-		local xmlNode = AutoAttribute.SaveToXML(configs)
-		assert.is_not_nil(xmlNode)
-		assert.are.equals(3, #xmlNode)
-		assert.are.equals("WeaponSet3", xmlNode[3].elem)
-		local loaded = AutoAttribute.LoadFromXML(xmlNode)
-		assert.are.same(configs, loaded)
-
-		-- Active weapon set resolution with PR #2684 APIs (GetWeaponSetCount + activeItemSet.weaponSet)
-		local mockBuild = {
-			itemsTab = {
-				GetWeaponSetCount = function() return 3 end,
-				activeItemSet = { weaponSet = 3 },
-			},
-			spec = { autoAttributeConfigs = configs },
-		}
-		assert.are.equals(3, AutoAttribute.GetWeaponSetCount(mockBuild))
-		assert.are.equals(3, AutoAttribute.GetActiveWeaponSet(mockBuild))
-		assert.are.equals(3, AutoAttribute.ResolveTargetWeaponSet(mockBuild, 0))
-		assert.are.equals(3, AutoAttribute.ResolveTargetWeaponSet(mockBuild, 3))
-		assert.are.equals(3, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild, 3, configs))
-		assert.is_true(AutoAttribute.IsEnabledForAllocMode(mockBuild, 3))
+		assert.are.equals(3, AutoAttribute.GetWeaponSetCount(build))
+		assert.are.equals(3, AutoAttribute.GetActiveWeaponSet(build))
+		assert.are.equals(3, AutoAttribute.ResolveTargetWeaponSet(build, 0))
+		assert.are.equals(3, AutoAttribute.ResolveTargetWeaponSet(build, 3))
+		assert.are.equals(3, AutoAttribute.ActiveAutoAttributeSetIdx(build, 3, configs))
+		assert.is_true(AutoAttribute.IsEnabledForAllocMode(build, 3))
 
 		-- Override from Set 1 applies to Set 3 as well
 		configs[1].useForAllSets = true
-		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild, 3, configs))
+		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(build, 3, configs))
 		configs[1].useForAllSets = false
 
-		-- If Set 3 had useForAllSets enabled but build drops back to 2 weapon sets:
-		-- 1) Hidden Set 3 must not override Set 1/2 (no lockout)
-		-- 2) SaveToXML with maxWeaponSets prunes Set 3 on build save
-		configs[3].useForAllSets = true
-		local mockBuild2Sets = {
-			itemsTab = {
-				GetWeaponSetCount = function() return 2 end,
-				activeItemSet = { weaponSet = 1 },
-			},
-			spec = { autoAttributeConfigs = configs },
-		}
-		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild2Sets, 1, configs))
-		assert.are.equals(2, AutoAttribute.ActiveAutoAttributeSetIdx(mockBuild2Sets, 2, configs))
-		local prunedXml = AutoAttribute.SaveToXML(configs, AutoAttribute.GetWeaponSetCount(mockBuild2Sets))
-		assert.are.equals(2, #prunedXml)
-		assert.are.equals("WeaponSet2", prunedXml[2].elem)
-		configs[3].useForAllSets = false
+		-- Allocate a shared node as Strength and a Set 3 node (auto-allocated as Intelligence)
+		spec.attributeIndex = 1
+		configs[3].enabled = false
+		local sharedNodes = allocNextAttributeNodes(spec, 1, 0)
+		configs[3].enabled = true
+		local set3Nodes = allocNextAttributeNodes(spec, 1, 3)
+		assert.are.equals("Strength", spec.nodes[sharedNodes[1].id].dn)
+		assert.are.equals("Intelligence", spec.nodes[set3Nodes[1].id].dn)
 
-		-- Node filtering recognizes allocMode == 3 nodes
-		local fakeSpec = {
-			allocNodes = {
-				[101] = { id = 101, isAttribute = true, allocMode = 0, dn = "Strength" },
-				[102] = { id = 102, isAttribute = true, allocMode = 3, dn = "Intelligence" },
-			},
-		}
-		assert.is_true(AutoAttribute.HasWeaponSetAttributeNodes(fakeSpec, 3))
-		local set3Only = AutoAttribute.GetEligibleAttributeNodes(fakeSpec, 3, false)
-		assert.are.equals(1, #set3Only)
-		assert.are.equals(102, set3Only[1].id)
-		local sharedAndSet3 = AutoAttribute.GetEligibleAttributeNodes(fakeSpec, 3, true)
-		assert.are.equals(2, #sharedAndSet3)
+		assert.is_true(AutoAttribute.HasWeaponSetAttributeNodes(spec, 3))
+		assert.are.equals(1, #AutoAttribute.GetEligibleAttributeNodes(spec, 3, false))
+		assert.are.equals(2, #AutoAttribute.GetEligibleAttributeNodes(spec, 3, true))
+
+		-- Reallocate Set 3 Only to Dexterity: Set 3 node changes, shared node stays Strength
+		configs[3].dex.weight = 100
+		configs[3].int.weight = 0
+		local summary = AutoAttribute.AutoReallocAllAttributeNodes(spec, 3, false)
+		assert.is_not_nil(summary)
+		assert.are.equals(1, summary.totalChanged)
+		assert.are.equals("Strength", spec.nodes[sharedNodes[1].id].dn)
+		assert.are.equals("Dexterity", spec.nodes[set3Nodes[1].id].dn)
 	end)
 
-	it("omits XML when unconfigured, round-trips deterministically when configured, and preserves configs on CopyTree", function()
+	it("prevents hidden Set 3 lockout and prunes Set 3 on build save when dropping back to 2 weapon sets", function()
+		local configs = AutoAttribute.CreateDefaultConfigs(3)
+		configs[1].enabled = true
+		configs[1].str.weight = 1
+		configs[3].enabled = true
+		configs[3].useForAllSets = true
+		configs[3].int.weight = 100
+		build.spec.autoAttributeConfigs = configs
+
+		-- Build only has 2 weapon sets: hidden Set 3 must not override Set 1 or Set 2
+		assert.are.equals(2, AutoAttribute.GetWeaponSetCount(build))
+		assert.are.equals(1, AutoAttribute.ActiveAutoAttributeSetIdx(build, 1, configs))
+		assert.are.equals(2, AutoAttribute.ActiveAutoAttributeSetIdx(build, 2, configs))
+
+		-- Saving and reloading the full build prunes WeaponSet3 via PassiveSpec:Save
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.are.equals(2, #build.spec.autoAttributeConfigs)
+		assert.is_true(build.spec.autoAttributeConfigs[1].enabled)
+		assert.are.equals(1, build.spec.autoAttributeConfigs[1].str.weight)
+		assert.is_nil(build.spec.autoAttributeConfigs[3])
+	end)
+
+	it("saves and loads autoAttributeConfigs through build XML and omits XML when unconfigured", function()
 		-- Unconfigured spec emits no AutoAttributeConfigs XML
 		assert.is_nil(AutoAttribute.SaveToXML(build.spec.autoAttributeConfigs))
 
-		-- Configure and round-trip via XML
 		local configs = AutoAttribute.CreateDefaultConfigs()
 		configs[1].enabled = true
 		configs[1].useAttrReq = true
@@ -607,6 +657,7 @@ describe("TestAutoAttribute", function()
 		configs[2].useForAllSets = false
 		build.spec.autoAttributeConfigs = configs
 
+		-- Verify deterministic XML structure and omission of nil fields
 		local xmlNode = AutoAttribute.SaveToXML(configs)
 		assert.is_not_nil(xmlNode)
 		assert.are.equals("AutoAttributeConfigs", xmlNode.elem)
@@ -615,13 +666,15 @@ describe("TestAutoAttribute", function()
 		assert.are.equals("str", xmlNode[1][1].elem)
 		assert.are.equals("dex", xmlNode[1][2].elem)
 		assert.are.equals("int", xmlNode[1][3].elem)
-		-- Nil max/weight values are omitted from XML attributes
 		assert.is_nil(xmlNode[1][2].attrib.max)
 		assert.is_nil(xmlNode[2][1].attrib.weight)
 
-		local loaded = AutoAttribute.LoadFromXML(xmlNode)
-		assert.are.same(configs, loaded)
+		-- Full build SaveDB / loadBuildFromXML round-trip exercises PassiveSpec:Save and PassiveSpec:Load
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.are.same(configs, build.spec.autoAttributeConfigs)
+	end)
 
+	it("handles legacy ignoreItemMods and malformed AutoAttributeConfigs XML gracefully", function()
 		-- Legacy ignoreItemMods="true" maps to both ignoreEquipmentMods and ignoreJewelMods
 		local legacyXml = {
 			elem = "AutoAttributeConfigs",
@@ -651,252 +704,256 @@ describe("TestAutoAttribute", function()
 		assert.are.equals(5, malformedLoaded[1].str.weight)
 		assert.is_nil(malformedLoaded[1].str.max)
 		assert.is_false(malformedLoaded[1].enabled)
+	end)
 
-		-- TreeTab:CopyTree preserves configs
+	it("preserves independent autoAttributeConfigs on CopyTree", function()
+		local configs = AutoAttribute.CreateDefaultConfigs()
+		configs[1].enabled = true
+		configs[1].str.weight = 1
+		configs[1].dex.weight = 2
+		configs[1].int.weight = 3
+		build.spec.autoAttributeConfigs = configs
+
 		local copiedSpec = build.treeTab:CopyTree(build.treeTab.activeSpec, "Copied Tree")
 		assert.are.same(configs, copiedSpec.autoAttributeConfigs)
 		-- Mutating copiedSpec does not affect original spec
 		copiedSpec.autoAttributeConfigs[1].str.weight = 99
 		assert.are.equals(1, build.spec.autoAttributeConfigs[1].str.weight)
 	end)
+end)
 
-	describe("GetAutoAttribute unit matrix", function()
-		local function makeConfig(overrides)
-			local configSet = AutoAttribute.CreateDefaultConfigs()[1]
-			for key, value in pairs(overrides) do
-				if key == "str" or key == "dex" or key == "int" then
-					for subKey, subValue in pairs(value) do
-						configSet[key][subKey] = subValue
-					end
-				else
-					configSet[key] = value
+describe("TestAutoAttribute GetAutoAttribute unit matrix", function()
+	local function makeConfig(overrides)
+		local configSet = AutoAttribute.CreateDefaultConfigs()[1]
+		for key, value in pairs(overrides) do
+			if key == "str" or key == "dex" or key == "int" then
+				for subKey, subValue in pairs(value) do
+					configSet[key][subKey] = subValue
 				end
+			else
+				configSet[key] = value
 			end
-			return configSet
 		end
+		return configSet
+	end
 
-		local function createMockPlayerAttr(strTotal, dexTotal, intTotal)
-			return {
-				str = { total = strTotal, base = strTotal, mult = 1 },
-				dex = { total = dexTotal, base = dexTotal, mult = 1 },
-				int = { total = intTotal, base = intTotal, mult = 1 },
-			}
-		end
+	local function createMockPlayerAttr(strTotal, dexTotal, intTotal)
+		return {
+			str = { total = strTotal, base = strTotal, mult = 1 },
+			dex = { total = dexTotal, base = dexTotal, mult = 1 },
+			int = { total = intTotal, base = intTotal, mult = 1 },
+		}
+	end
 
-		-- SCENARIO 1: Basic Weight Ratios
-		describe("Basic Weight Ratios", function()
-			it("should choose highest weighted attribute when all have equal totals", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 2 },
-					int = { weight = 7 },
-				})
+	describe("Basic Weight Ratios", function()
+		it("chooses highest weighted attribute when all have equal totals", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 2 },
+				int = { weight = 7 },
+			})
 
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
-				assert.are.equals("int", attrKey)
-			end)
-
-			it("should balance towards target ratios with unequal starting values", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 3 },
-					dex = { weight = 2 },
-					int = { weight = 1 },
-				})
-
-				-- str is too low relative to its weight (3/6 = 50% target, but 10/60 = 16.7% actual)
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 25, 25))
-				assert.are.equals("str", attrKey)
-			end)
-
-			it("should handle equal weights correctly", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 1 },
-					int = { weight = 1 },
-				})
-
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
-				assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
-			end)
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
+			assert.are.equals("int", attrKey)
 		end)
 
-		-- SCENARIO 2: Maximum Value Constraints - All Combinations
-		describe("Maximum Value Constraints", function()
-			it("should exclude STR when at maximum and recalculate ratios", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 3, max = 40, useMaxVal = true },
-					dex = { weight = 1 },
-					int = { weight = 2 },
-				})
+		it("balances towards target ratios with unequal starting values", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 3 },
+				dex = { weight = 2 },
+				int = { weight = 1 },
+			})
 
-				-- STR at max, dex:int should be 1:2 ratio
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(40, 15, 15))
-				assert.are.equals("int", attrKey)
-			end)
-
-			it("should exclude DEX when at maximum and recalculate ratios", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 3, max = 50, useMaxVal = true },
-					int = { weight = 2 },
-				})
-
-				-- DEX at max, str:int should be 1:2 ratio (with slight imbalance favoring int)
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 50, 19))
-				assert.are.equals("int", attrKey)
-			end)
-
-			it("should exclude INT when at maximum and recalculate ratios", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 2 },
-					int = { weight = 7, max = 60, useMaxVal = true },
-				})
-
-				-- INT at max, str:dex should be 1:2 ratio (with slight imbalance favoring dex)
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 19, 60))
-				assert.are.equals("dex", attrKey)
-			end)
-
-			it("should handle STR and DEX both at maximum", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 2, max = 40, useMaxVal = true },
-					dex = { weight = 3, max = 50, useMaxVal = true },
-					int = { weight = 1 },
-				})
-
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(40, 50, 30))
-				assert.are.equals("int", attrKey)
-			end)
-
-			it("should handle STR and INT both at maximum", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 3, max = 45, useMaxVal = true },
-					dex = { weight = 2 },
-					int = { weight = 1, max = 35, useMaxVal = true },
-				})
-
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(45, 25, 35))
-				assert.are.equals("dex", attrKey)
-			end)
-
-			it("should handle DEX and INT both at maximum", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 2, max = 55, useMaxVal = true },
-					int = { weight = 4, max = 65, useMaxVal = true },
-				})
-
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(20, 55, 65))
-				assert.are.equals("str", attrKey)
-			end)
-
-			it("should maintain correct 1:2 ratio when third attribute is maxed", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 2 },
-					int = { weight = 7, max = 50, useMaxVal = true },
-				})
-
-				-- INT maxed, STR and DEX should follow 1:2 ratio
-				-- STR is underrepresented (should be 10:20 for 1:2 ratio, but is 10:30)
-				assert.are.equals("str", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 30, 50)))
-
-				-- When ratios are exact (15:30), should still choose str or dex, never int
-				local attrKey2 = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(15, 30, 50))
-				assert.is_true(attrKey2 == "str" or attrKey2 == "dex")
-
-				-- When dex is underrepresented (20:30)
-				assert.are.equals("dex", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(20, 30, 50)))
-			end)
-
-			it("should handle edge case where all attributes are at maximum", function()
-				-- This should technically be impossible, but is only limited by the UI, so could still happen through e.g. corrupted save file
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1, max = 40, useMaxVal = true },
-					dex = { weight = 2, max = 50, useMaxVal = true },
-					int = { weight = 3, max = 60, useMaxVal = true },
-				})
-
-				-- Should return default ("str") when no attributes are eligible
-				assert.are.equals("str", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(40, 50, 60)))
-			end)
+			-- str is too low relative to its weight (3/6 = 50% target, but 10/60 = 16.7% actual)
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 25, 25))
+			assert.are.equals("str", attrKey)
 		end)
 
-		-- Additional edge cases for robustness
-		describe("Edge Cases", function()
-			it("should handle zero weights", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 0 },
-					dex = { weight = 0 },
-					int = { weight = 0 },
-				})
+		it("balances towards lowest attribute when weights are equal", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 1 },
+				int = { weight = 1 },
+			})
 
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
-				assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
-			end)
+			assert.are.equals("str", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 30, 30)))
+			assert.are.equals("dex", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 10, 30)))
+			assert.are.equals("int", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 10)))
+		end)
+	end)
 
-			it("should handle nil weights without errors", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = nil },
-					dex = { weight = nil },
-					int = { weight = nil },
-				})
+	describe("Maximum Value Constraints", function()
+		it("excludes STR when at maximum and recalculates ratios", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 3, max = 40, useMaxVal = true },
+				dex = { weight = 1 },
+				int = { weight = 2 },
+			})
 
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
-				assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
-			end)
+			-- STR at max, dex:int should be 1:2 ratio
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(40, 15, 15))
+			assert.are.equals("int", attrKey)
+		end)
 
-			it("should handle nil max values without errors", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { max = nil, useMaxVal = true },
-					dex = { max = nil, useMaxVal = true },
-					int = { max = nil, useMaxVal = true },
-				})
+		it("excludes DEX when at maximum and recalculates ratios", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 3, max = 50, useMaxVal = true },
+				int = { weight = 2 },
+			})
 
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
-				assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
-			end)
+			-- DEX at max, str:int should be 1:2 ratio (with slight imbalance favoring int)
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 50, 19))
+			assert.are.equals("int", attrKey)
+		end)
 
-			it("should handle zero total attributes without division by zero", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 1 },
-					dex = { weight = 2 },
-					int = { weight = 3 },
-				})
+		it("excludes INT when at maximum and recalculates ratios", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 2 },
+				int = { weight = 7, max = 60, useMaxVal = true },
+			})
 
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(0, 0, 0))
-				assert.are.equals("int", attrKey)
-			end)
+			-- INT at max, str:dex should be 1:2 ratio (with slight imbalance favoring dex)
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 19, 60))
+			assert.are.equals("dex", attrKey)
+		end)
 
-			it("should handle very close ratios consistently", function()
-				local configSet = makeConfig({
-					enabled = true,
-					str = { weight = 100 },
-					dex = { weight = 100 },
-					int = { weight = 100 },
-				})
+		it("handles STR and DEX both at maximum", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 2, max = 40, useMaxVal = true },
+				dex = { weight = 3, max = 50, useMaxVal = true },
+				int = { weight = 1 },
+			})
 
-				-- Test with very close but not identical values
-				-- Should choose dex or int (both are underrepresented compared to str), also purposely not choosing strength as an option because it's the fallback
-				local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(34, 33, 33))
-				assert.is_true(attrKey == "dex" or attrKey == "int")
-			end)
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(40, 50, 30))
+			assert.are.equals("int", attrKey)
+		end)
+
+		it("handles STR and INT both at maximum", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 3, max = 45, useMaxVal = true },
+				dex = { weight = 2 },
+				int = { weight = 1, max = 35, useMaxVal = true },
+			})
+
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(45, 25, 35))
+			assert.are.equals("dex", attrKey)
+		end)
+
+		it("handles DEX and INT both at maximum", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 2, max = 55, useMaxVal = true },
+				int = { weight = 4, max = 65, useMaxVal = true },
+			})
+
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(20, 55, 65))
+			assert.are.equals("str", attrKey)
+		end)
+
+		it("maintains correct 1:2 ratio when third attribute is maxed", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 2 },
+				int = { weight = 7, max = 50, useMaxVal = true },
+			})
+
+			-- INT maxed, STR and DEX should follow 1:2 ratio
+			-- STR is underrepresented (should be 10:20 for 1:2 ratio, but is 10:30)
+			assert.are.equals("str", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(10, 30, 50)))
+
+			-- When ratios are exact (15:30), should still choose str or dex, never int
+			local attrKey2 = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(15, 30, 50))
+			assert.is_true(attrKey2 == "str" or attrKey2 == "dex")
+
+			-- When dex is underrepresented (20:30)
+			assert.are.equals("dex", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(20, 30, 50)))
+		end)
+
+		it("falls back to str when all attributes are at maximum", function()
+			-- This should technically be impossible, but is only limited by the UI, so could still happen through e.g. corrupted save file
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1, max = 40, useMaxVal = true },
+				dex = { weight = 2, max = 50, useMaxVal = true },
+				int = { weight = 3, max = 60, useMaxVal = true },
+			})
+
+			assert.are.equals("str", AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(40, 50, 60)))
+		end)
+	end)
+
+	describe("Edge Cases", function()
+		it("handles zero weights without errors", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 0 },
+				dex = { weight = 0 },
+				int = { weight = 0 },
+			})
+
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
+			assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
+		end)
+
+		it("handles nil weights without errors", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = nil },
+				dex = { weight = nil },
+				int = { weight = nil },
+			})
+
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
+			assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
+		end)
+
+		it("handles nil max values without errors", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { max = nil, useMaxVal = true },
+				dex = { max = nil, useMaxVal = true },
+				int = { max = nil, useMaxVal = true },
+			})
+
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(30, 30, 30))
+			assert.is_true(attrKey == "str" or attrKey == "dex" or attrKey == "int")
+		end)
+
+		it("handles zero total attributes without division by zero", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 1 },
+				dex = { weight = 2 },
+				int = { weight = 3 },
+			})
+
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(0, 0, 0))
+			assert.are.equals("int", attrKey)
+		end)
+
+		it("handles very close ratios consistently", function()
+			local configSet = makeConfig({
+				enabled = true,
+				str = { weight = 100 },
+				dex = { weight = 100 },
+				int = { weight = 100 },
+			})
+
+			-- Should choose dex or int (both are underrepresented compared to str), also purposely not choosing strength as an option because it's the fallback
+			local attrKey = AutoAttribute.GetAutoAttribute(configSet, nil, createMockPlayerAttr(34, 33, 33))
+			assert.is_true(attrKey == "dex" or attrKey == "int")
 		end)
 	end)
 end)
