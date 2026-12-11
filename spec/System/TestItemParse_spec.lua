@@ -41,6 +41,38 @@ describe("TestItemParse", function()
 			assert.are.same({ type = "PerStat", stat = "PiercedCount" }, mods[1][1])
 		end
 	end)
+	it("parses thorns damage with separate min and max percent of maximum life", function()
+		-- Cat O' Nine Tails: "{0}% - {1}%" are the minimum and maximum thorns damage stats, not a roll range
+		local function findTag(mod, tagType)
+			for _, tag in ipairs(mod) do
+				if tag.type == tagType then
+					return tag
+				end
+			end
+		end
+		local function assertThornsPercentOfLife(line, minPercent, maxPercent)
+			local mods, extra = modLib.parseMod(line)
+			assert.is_nil(extra)
+			assert.are.equals(2, #mods)
+			assert.are.equals("PhysicalMin", mods[1].name)
+			assert.are.equals("PhysicalMax", mods[2].name)
+			for i, percent in ipairs({ minPercent, maxPercent }) do
+				assert.are.equals(ModFlag.Thorns, mods[i].flags)
+				assert.are.equals(1, mods[i].value)
+				assert.are.same({ type = "PercentStat", stat = "Life", percent = percent }, findTag(mods[i], "PercentStat"))
+			end
+			return mods
+		end
+
+		assertThornsPercentOfLife("Gain Physical Thorns damage equal to 8% - 12% of maximum Life", 8, 12)
+		local mods = assertThornsPercentOfLife("Gain Physical Thorns damage equal to 8% - 12% of maximum Life while Shapeshifted", 8, 12)
+		for i = 1, 2 do
+			assert.are.same({ type = "Condition", var = "Shapeshifted" }, findTag(mods[i], "Condition"))
+		end
+		-- single value wording keeps working
+		assertThornsPercentOfLife("Gain Physical Thorns damage equal to 10% of maximum Life", 10, 10)
+	end)
+
 	it("grants the skill gem over supports and unique triggered skills of the same name", function()
 		local function grantedSkillIds(item)
 			local ids = { }
