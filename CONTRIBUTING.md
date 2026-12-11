@@ -337,6 +337,7 @@ After running `docker-compose up` the code will wait at the `dbg.waitIDE()` line
 * [How are mods parsed?](docs/addingMods.md)
 * [Mod Syntax](docs/modSyntax.md)
 * [How skills work in Path of Building](docs/addingSkills.md)
+* [How are unique items updated](docs/updatingUniques.md)
 
 ## Exporting GGPK data from Path of Exile
 > [!WARNING]   
