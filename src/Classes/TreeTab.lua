@@ -854,6 +854,7 @@ end
 function TreeTabClass:ModifyVariantPopup(node)
 	local controls = { }
 	local spec = self.build.spec
+	local tracePath = self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
 	local options = { }
 	local nameCounts = { }
 	for _, option in ipairs(node.options) do
@@ -889,7 +890,7 @@ function TreeTabClass:ModifyVariantPopup(node)
 			if node.alloc then
 				spec:BuildAllDependsAndPaths()
 			else
-				spec:AllocNode(node, self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and self.viewer.tracePath)
+				spec:AllocNode(node, tracePath)
 			end
 			spec:AddUndoState()
 			self.build.buildFlag = true
@@ -906,6 +907,7 @@ function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 	local controls = { }
 	local spec = self.build.spec
 	local attributes = spec:GetUnlockedAttributeListForNodeId(hoverNode.id)
+	local tracePath = self.viewer.tracePath and hoverNode == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
 	
 	controls.attrSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 225, 30, 100, 18 }, attributes, nil)
 	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
@@ -914,7 +916,7 @@ function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 		spec.attributeIndex = attributeIndex
 		local prevAllocMode = spec.allocMode
 		spec.allocMode = allocMode or prevAllocMode
-		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath)
+		spec:AllocNode(hoverNode, tracePath)
 		spec.allocMode = prevAllocMode
 		spec:AddUndoState()
 		self.build.buildFlag = true
