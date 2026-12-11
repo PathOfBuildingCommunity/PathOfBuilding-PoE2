@@ -554,7 +554,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				end
 				if hoverNode.path and not shouldBlockGlobalNodeAllocation(hoverNode) then
 					-- Handle allocation of unallocated nodes
-					if hoverNode.isAttribute and not hotkeyPressed then
+					if hoverNode.isMultipleChoiceVariant then
+						build.treeTab:ModifyVariantPopup(hoverNode)
+					elseif hoverNode.isAttribute and not hotkeyPressed then
 						build.treeTab:ModifyAttributePopup(hoverNode, spec.allocMode)
 					else
 						-- the odd conditional here is so the popup only calls AllocNode inside and to avoid duplicating some code
@@ -581,6 +583,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					spec.nodeNotes[nodeId] = text
 					build.modFlag = true
 				end)
+			elseif hoverNode.alloc and hoverNode.isMultipleChoiceVariant then
+				build.treeTab:ModifyVariantPopup(hoverNode)
 			elseif hoverNode.alloc and (hoverNode.type == "Socket" or hoverNode.containJewelSocket) then
 				local slot = build.itemsTab.sockets[hoverNode.id]
 				if slot:IsEnabled() then

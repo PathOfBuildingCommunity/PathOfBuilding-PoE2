@@ -264,6 +264,7 @@ for id, node in pairsSortByKey(data.nodes) do
 		["isAscendancyStart"] = node.isAscendancyStart,
 		["isMultipleChoice"] = node.isMultipleChoice,
 		["isMultipleChoiceOption"] = node.isMultipleChoiceOption,
+		["isMultipleChoiceVariant"] = node.isMultipleChoiceVariant,
 		["isFreeAllocate"] = node.isFree,
 		["ascendancyName"] = node.ascendancyId and ascendancySearchNameById[node.ascendancyId] or nil,
 		["connections"] = { }
@@ -336,6 +337,7 @@ for id, node in pairsSortByKey(data.nodes) do
 				printf("Override node ".. overrideId .. " not found")
 				return
 			end
+
 			local optionData = {
 				["id"] = overrideId,
 				["name"] = overrideNode.name,
@@ -347,6 +349,27 @@ for id, node in pairsSortByKey(data.nodes) do
 			end
 
 			table.insert(nodeData["options"], optionData)
+		end
+	end
+
+	if node.isMultipleChoiceVariant then
+		nodeData.options = { }
+		for _, variant in ipairs(node.variantEffects) do
+			local override = data.skillOverrides[tostring(variant.effect)]
+			if not override then
+				printf("Variant override " .. variant.effect .. " not found for node " .. nodeId)
+				return
+			end
+			local option = {
+				effectId = variant.effect,
+				name = escapeGGGString(override.name),
+				icon = override.icon,
+				stats = { },
+			}
+			for _, stat in ipairs(override.stats) do
+				table.insert(option.stats, sanitiseText(escapeGGGString(stat)))
+			end
+			table.insert(nodeData.options, option)
 		end
 	end
 

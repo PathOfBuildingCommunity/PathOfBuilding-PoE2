@@ -590,10 +590,10 @@ function PassiveTreeClass:ProcessNode(node)
 	self:ProcessStats(node)
 
 	-- if this node isSwitchable then parse also subnodes
-	if node.isSwitchable or node.isAttribute then
+	if node.isSwitchable or node.isAttribute or node.isMultipleChoiceVariant then
 		for class, switchNode in pairs(node.options) do
 			setmetatable(switchNode, { __index = node })
-			if node.isAttribute then
+			if node.isAttribute or node.isMultipleChoiceVariant then
 				switchNode.id = node.id
 			end
 			switchNode.dn = switchNode.name

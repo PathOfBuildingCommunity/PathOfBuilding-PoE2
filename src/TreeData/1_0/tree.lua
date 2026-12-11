@@ -27322,12 +27322,39 @@ return {
 			flavourText="The warbands of Wraeclast wage war eternal.\nTo join them in arms, you must choose a side.",
 			group=1087,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Lessons in War",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=19007,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.png",
+					name="Redblade",
+					stats={
+						[1]="Grants Skill: Forge of the Molten One"
+					}
+				},
+				[2]={
+					effectId=19993,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.png",
+					name="Mutewind",
+					stats={
+						[1]="Grants Skill: Tempest of the Snowy Peaks"
+					}
+				},
+				[3]={
+					effectId=20051,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.png",
+					name="Brinerot",
+					stats={
+						[1]="Grants Skill: Conduit of the Stormy Seas"
+					}
+				}
 			},
 			orbit=3,
 			orbitIndex=12,
@@ -32996,12 +33023,47 @@ return {
 			},
 			group=2008,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingUnallocated.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Threads of Chaos",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=63530,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingFire.png",
+					name="Weaving Fire",
+					stats={
+						[1]="Chaos Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+					}
+				},
+				[2]={
+					effectId=48096,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingCold.png",
+					name="Weaving Cold",
+					stats={
+						[1]="Chaos Damage from Hits also Contributes to Freeze Buildup"
+					}
+				},
+				[3]={
+					effectId=53592,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingLightning.png",
+					name="Weaving Lightning",
+					stats={
+						[1]="Chaos Damage from Hits also Contributes to Shock Chance"
+					}
+				},
+				[4]={
+					effectId=42427,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.png",
+					name="Unravelling",
+					stats={
+						[1]="Grants Unravelling"
+					}
+				}
 			},
 			orbit=6,
 			orbitIndex=25,
@@ -46472,12 +46534,33 @@ return {
 			flavourText="Shadows of the Underworld gather at your whim.\nThe darkness is where you belong.",
 			group=1982,
 			icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadows.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Into the Shadows",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=176,
+					icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadowsSubNode2.png",
+					name="Veil of Night",
+					stats={
+						[1]="Deflected Hits do not break Stealth",
+						[2]="Grants Skill: Into The Shadows"
+					}
+				},
+				[2]={
+					effectId=7897,
+					icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadowsSubNode1.png",
+					name="Elusive Shade",
+					stats={
+						[1]="Deflect all Hits while in Stealth",
+						[2]="Grants Skill: Into The Shadows"
+					}
+				}
 			},
 			orbit=7,
 			orbitIndex=8,
@@ -54320,12 +54403,59 @@ return {
 			flavourText="The King of Kalguur's personal forge is tended by untold hammers. Legends of what they've wrought somehow have carried across the sea.",
 			group=1966,
 			icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Target: Cadigan's Forge",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=53147,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.png",
+					name="Target: Cadigan's Forge",
+					stats={
+						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+						[2]="+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+						[3]="Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation",
+						[4]="Grants Skill: Leylines"
+					}
+				},
+				[2]={
+					effectId=51605,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.png",
+					name="Target: Cadigan's Forge",
+					stats={
+						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+						[2]="+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+						[3]="Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation",
+						[4]="Grants Skill: Remnants of Kalguur"
+					}
+				},
+				[3]={
+					effectId=9043,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.png",
+					name="Target: Cadigan's Forge",
+					stats={
+						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+						[2]="+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+						[3]="Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation",
+						[4]="Grants Skill: Conductive Runes"
+					}
+				},
+				[4]={
+					effectId=53928,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.png",
+					name="Target: Cadigan's Forge",
+					stats={
+						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+						[2]="+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+						[3]="Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation",
+						[4]="Grants Skill: Fragments Of The Past"
+					}
+				}
 			},
 			orbit=3,
 			orbitIndex=8,
@@ -55785,12 +55915,33 @@ return {
 			},
 			group=2001,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Path Seeker",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=12795,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.png",
+					name="Path of the Sorceress",
+					stats={
+						[1]="Can Allocate Passive Skills from the Sorceress's starting point",
+						[2]="Grants 4 Passive Skill Points"
+					}
+				},
+				[2]={
+					effectId=57253,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.png",
+					name="Path of the Warrior",
+					stats={
+						[1]="Can Allocate Passive Skills from the Warrior's starting point",
+						[2]="Grants 4 Passive Skill Points"
+					}
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -59257,12 +59408,39 @@ return {
 			},
 			group=1000,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Infernal Covenant",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=60556,
+					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.png",
+					name="Surrender to Beidat",
+					stats={
+						[1]="Grants Skill: Covenant of Beidat"
+					}
+				},
+				[2]={
+					effectId=14424,
+					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.png",
+					name="Surrender to Ghorr",
+					stats={
+						[1]="Grants Skill: Covenant of Ghorr"
+					}
+				},
+				[3]={
+					effectId=10155,
+					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.png",
+					name="Surrender to K'Tash",
+					stats={
+						[1]="Grants Skill: Covenant of K'Tash"
+					}
+				}
 			},
 			orbit=9,
 			orbitIndex=12,
@@ -81607,12 +81785,39 @@ return {
 			flavourText="The choices of your past inform the strategies of your future.",
 			group=1154,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Formative Years",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=19496,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.png",
+					name="Blackguard Training",
+					stats={
+						[1]="Grants Skill: Blades of the Blackguard"
+					}
+				},
+				[2]={
+					effectId=49529,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.png",
+					name="Pit Fighter",
+					stats={
+						[1]="Grants Skill: Blood of the Arena"
+					}
+				},
+				[3]={
+					effectId=52303,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.png",
+					name="Slumborn Cunning",
+					stats={
+						[1]="Grants Skill: Sand of the Dunes"
+					}
+				}
 			},
 			orbit=7,
 			orbitIndex=12,
@@ -92411,12 +92616,55 @@ return {
 			},
 			group=950,
 			icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerBase.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Bannerlord",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=20710,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.png",
+					name="Bannerlord of the Maraketh",
+					stats={
+						[1]="Grants Skill: Maraketh Standard"
+					}
+				},
+				[2]={
+					effectId=21650,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.png",
+					name="Bannerlord of the Karui",
+					stats={
+						[1]="Grants Skill: Karui Standard"
+					}
+				},
+				[3]={
+					effectId=44073,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.png",
+					name="Bannerlord of the Vaal",
+					stats={
+						[1]="Grants Skill: Vaal Standard"
+					}
+				},
+				[4]={
+					effectId=55212,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.png",
+					name="Bannerlord of the Ezomyte",
+					stats={
+						[1]="Grants Skill: Ezomyte Standard"
+					}
+				},
+				[5]={
+					effectId=4106,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.png",
+					name="Bannerlord of the Kalguur",
+					stats={
+						[1]="Grants Skill: Kalguuran Standard"
+					}
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -103348,12 +103596,39 @@ return {
 			flavourText="Put your life on the line for the ultimate prize.",
 			group=1906,
 			icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorUltimateHeist.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="The Grand Heist",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=15108,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.png",
+					name="Maligaro's Perfection",
+					stats={
+						[1]="Grants Item: Maligaro's Perfection"
+					}
+				},
+				[2]={
+					effectId=42117,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.png",
+					name="Izaro's Prototype",
+					stats={
+						[1]="Grants Skill: Izaro's Prototype"
+					}
+				},
+				[3]={
+					effectId=54955,
+					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.png",
+					name="Cadigan's Masterwork",
+					stats={
+						[1]="Grants Skill: Cadigan's Masterwork"
+					}
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -103836,12 +104111,31 @@ return {
 			},
 			group=1986,
 			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeProjectileDamageChoose.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Projectile Proximity Specialisation",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=59542,
+					icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.png",
+					name="Far Shot",
+					stats={
+						[1]="Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach 20% after 7 metres"
+					}
+				},
+				[2]={
+					effectId=41875,
+					icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.png",
+					name="Point Blank",
+					stats={
+						[1]="Projectiles deal 20% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres"
+					}
+				}
 			},
 			orbit=5,
 			orbitIndex=24,
@@ -122058,12 +122352,35 @@ return {
 			},
 			group=939,
 			icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMultichoice.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Lead the Crusade",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=48839,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.png",
+					name="Crusade of Justice",
+					stats={
+						[1]="Skills which require Glory generate 3 Glory every 2 seconds",
+						[2]="15% more Damage while a single Rare or Unique enemy is in your Presence",
+						[3]="15% less Damage taken while Surrounded"
+					}
+				},
+				[2]={
+					effectId=996,
+					icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.png",
+					name="Crusade of Faith",
+					stats={
+						[1]="Skills which require Glory generate 3 Glory every 2 seconds",
+						[2]="15% more Damage while Surrounded",
+						[3]="15% less Damage taken while a single Rare or Unique enemy is in your Presence"
+					}
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -122677,12 +122994,45 @@ return {
 			},
 			group=2008,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaFlameSelector.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Lucid Dreaming",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=664,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachFlameDoubles.png",
+					name="Choice of Power",
+					stats={
+						[1]="Remnants you create have 50% increased effect",
+						[2]="Remnants can be collected from 50% further away",
+						[3]="All Flames of Chayula that you manifest are Purple"
+					}
+				},
+				[2]={
+					effectId=26283,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageBlue.png",
+					name="Choice of Mana",
+					stats={
+						[1]="Remnants you create have 50% increased effect",
+						[2]="Remnants can be collected from 50% further away",
+						[3]="All Flames of Chayula that you manifest are Blue"
+					}
+				},
+				[3]={
+					effectId=56331,
+					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageRed.png",
+					name="Choice of Life",
+					stats={
+						[1]="Remnants you create have 50% increased effect",
+						[2]="Remnants can be collected from 50% further away",
+						[3]="All Flames of Chayula that you manifest are Red"
+					}
+				}
 			},
 			orbit=5,
 			orbitIndex=28,
@@ -131579,12 +131929,42 @@ return {
 			flavourText="The first lesson of the arena? Stay alive.\nNone can slay you if they cannot hit you.",
 			group=1154,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Defensive Styles",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=60964,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.png",
+					name="Restraint",
+					stats={
+						[1]="Prevent 0.5% of Life Loss from Hits per Rage, up to a maximum of 50%, then lose\nthat much Life over 4 seconds",
+						[2]="30% less effects of Rage"
+					}
+				},
+				[2]={
+					effectId=14514,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.png",
+					name="Abundance",
+					stats={
+						[1]="Life Leech can Overflow maximum Life",
+						[2]="80% less amount of Life Leeched while on Full Life"
+					}
+				},
+				[3]={
+					effectId=25284,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.png",
+					name="Bait and Switch",
+					stats={
+						[1]="Deflect Hits you take if you haven't Deflected Recently",
+						[2]="Deflecting grants a Frenzy Charge if you haven't Deflected Recently"
+					}
+				}
 			},
 			orbit=7,
 			orbitIndex=3,
@@ -131791,12 +132171,55 @@ return {
 			},
 			group=1997,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Brew Concoction",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=38004,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.png",
+					name="Explosive Concoction",
+					stats={
+						[1]="Grants Skill: Explosive Concoction"
+					}
+				},
+				[2]={
+					effectId=18940,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.png",
+					name="Shattering Concoction",
+					stats={
+						[1]="Grants Skill: Shattering Concoction"
+					}
+				},
+				[3]={
+					effectId=56618,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.png",
+					name="Fulminating Concoction",
+					stats={
+						[1]="Grants Skill: Fulminating Concoction"
+					}
+				},
+				[4]={
+					effectId=58379,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.png",
+					name="Acidic Concoction",
+					stats={
+						[1]="Grants Skill: Acidic Concoction"
+					}
+				},
+				[5]={
+					effectId=9710,
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.png",
+					name="Bleeding Concoction",
+					stats={
+						[1]="Grants Skill: Bleeding Concoction"
+					}
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -137347,12 +137770,39 @@ return {
 			},
 			group=481,
 			icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelAllSkillGems.png",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Implanted Gems",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				[1]={
+					effectId=32952,
+					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.png",
+					name="Bolstering Implants",
+					stats={
+						[1]="+2 to Level of all Skills with a Strength requirement"
+					}
+				},
+				[2]={
+					effectId=63259,
+					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.png",
+					name="Motoric Implants",
+					stats={
+						[1]="+2 to Level of all Skills with a Dexterity requirement"
+					}
+				},
+				[3]={
+					effectId=37397,
+					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.png",
+					name="Neurological Implants",
+					stats={
+						[1]="+2 to Level of all Skills with an Intelligence requirement"
+					}
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
