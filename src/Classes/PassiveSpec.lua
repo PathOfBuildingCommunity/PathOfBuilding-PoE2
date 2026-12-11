@@ -1080,6 +1080,14 @@ end
 
 -- Deallocate the given node, and all nodes which depend on it (i.e. which are only connected to the tree through this node)
 function PassiveSpecClass:DeallocNode(node)
+	self.build.treeTab.viewer.searchStrCached = ""
+	local providesAttributeOption = false
+	for i = 1, #node.modList do
+		if node.modList[i].name == "AttributeOption" then
+			providesAttributeOption = true
+			break
+		end
+	end
 	for _, depNode in ipairs(node.depends) do
 		-- reset any switched attribute nodes
 		if depNode.isAttribute then
@@ -2896,14 +2904,45 @@ function PassiveSpecClass:GetDynamicAttributeOptions()
 end
 
 function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
-	if self.tree.nodes[nodeId] then --Make sure node exists on current tree
-		local newNode = copyTableSafe(self.tree.nodes[nodeId], false, true)
-		if not newNode.isAttribute then return end -- safety check
-		
-		local option = newNode.options[attributeIndex]
-		self:ReplaceNode(newNode, option)
-		self.tree:ProcessStats(newNode)
-		
-		self.hashOverrides[nodeId] = newNode
+	local node = self.tree.nodes[nodeId]
+	if node then
+		-- A shallow copy: ReplaceNode and ProcessStats give it its own stats and mods. A deep copy would copy the
+		-- tree node's ModList, whose class proxies write back into the shared tree node, which then grows with every copy.
+		local newNode = copyTableSafe(node, true, true)
+		if not newNode.isAttribute then return end
+
+		local option
+		if type(attributeIndex) == "number" and attributeIndex <= 3 then
+			option = newNode.options[attributeIndex]
+		else
+			local optionText
+			local index = attributeIndex
+			if type(attributeIndex) == "string" then
+				-- Find by stat string (used for loading)
+				optionText = attributeIndex
+				index = 4 -- Assign an arbitrary index > 3 so it's treated as custom by Save() and UI
+			else
+				-- Find by index (used for UI/Hotkeys)
+				local dynamicOptions = self:GetDynamicAttributeOptions()
+				optionText = dynamicOptions[attributeIndex - 3]
+			end
+
+			if optionText then
+				option = { name = optionDisplayName(optionText), sd = { optionText }, icon = "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds" }
+				attributeIndex = index
+			end
+		end
+
+		if option then
+			self:ReplaceNode(newNode, option)
+			newNode.attributeIndex = attributeIndex
+			if attributeIndex > 3 then
+				-- Persist the stat string so Save() and DeallocNode reversion can find it
+				-- (ReplaceNode does not copy the stats field)
+				newNode.stats = option.sd
+			end
+			self.tree:ProcessStats(newNode)
+			self.hashOverrides[nodeId] = newNode
+		end
 	end
 end
