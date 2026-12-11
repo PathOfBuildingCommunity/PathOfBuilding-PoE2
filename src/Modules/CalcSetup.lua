@@ -1587,6 +1587,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 					if item.rarity == "UNIQUE" or item.rarity == "RELIC" then env.itemModDB.multipliers["UniqueAbyssJewels"] = (env.itemModDB.multipliers["UniqueAbyssJewels"] or 0) + 1 end
 					env.itemModDB.multipliers[item.baseName:gsub(" ","")] = (env.itemModDB.multipliers[item.baseName:gsub(" ","")] or 0) + 1
 				end
+				local wandEffect
+				if item.type == "Wand" then
+					local inc = nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")
+					wandEffect = (1 + inc / 100) * nodesModsList:More(nil, "EffectOfBonusesFromWand") * modDB:More(nil, "EffectOfBonusesFromWand")
+				end
+
 				if item.type == "Amulet" and env.allocNodes[39935] and env.allocNodes[39935].dn == "Necromantic Talisman" then
 					-- Special handling for Necromantic Talisman
 					env.talismanModList = new("ModList"):ModList()
@@ -1663,13 +1669,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 							env.itemModDB:ScaleAddMod(mod, scale)
 						end
 					end
-				elseif item.type == "Wand" and (nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")) ~= 0 then
-					local effect = 1 + (nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")) / 100
+				elseif wandEffect and wandEffect ~= 1 then
 					local combinedList = new("ModList"):ModList()
 					for _, mod in ipairs(srcList) do
 						combinedList:MergeMod(mod)
 					end
-					env.itemModDB:ScaleAddList(combinedList, scale * effect)
+					env.itemModDB:ScaleAddList(combinedList, scale * wandEffect)
 				elseif item.type == "Focus" and calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") ~=1 then
 					scale = calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") - 1
 					local combinedList = new("ModList"):ModList()
