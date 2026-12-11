@@ -38,27 +38,41 @@ describe("TestDefence", function()
 		assert.are.equals("Embrace the Night", mods[1].value)
 	end)
 
-	it("applies Embrace the Night from a simulated tree entry only once", function()
+	it("applies the supported Embrace the Night stats once via allocation or named grants", function()
 		build.characterLevel = 80
 		build.characterLevelAutoMode = false
 		build.controls.characterLevel:SetText(80)
-		local tree = build.spec.tree
-		local previous = tree.keystoneMap["Embrace the Night"]
-		local node = { id = 0, dn = "Embrace the Night", type = "Keystone", sd = {
-			"You have no Spirit",
-			"Base Maximum Nightguard is 100",
-			"+10 to Maximum Nightguard per Level",
+		local spec = build.spec
+		local tree = spec.tree
+		local node = { id = 0, dn = "Embrace the Night", type = "Keystone", allocMode = 0, sd = {
+			[[You have no Spirit
+Base Maximum Nightguard is 100
++10 to Maximum Nightguard per Level
+If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able
+Nightguard Reservation lasts for 5 seconds]],
 		} }
 		tree:ProcessStats(node)
-		tree.keystoneMap["Embrace the Night"] = node
+		local previous = tree.keystoneMap[node.dn]
+		tree.keystoneMap[node.dn] = node
+		finally(function()
+			spec.allocNodes[node.id] = nil
+			tree.keystoneMap[node.dn] = previous
+		end)
+
 		build.configTab.input.customMods = "+100 to maximum Spirit\nEmbrace the Night\nEmbrace the Night"
 		build.configTab:BuildModList()
+		build.buildFlag = true
 		runCallback("OnFrame")
-		local spirit = build.calcsTab.mainOutput.Spirit
-		local nightguard = build.calcsTab.mainOutput.Nightguard
-		tree.keystoneMap["Embrace the Night"] = previous
-		assert.are.equals(0, spirit)
-		assert.are.equals(900, nightguard)
+		assert.are.equals(0, build.calcsTab.mainOutput.Spirit)
+		assert.are.equals(900, build.calcsTab.mainOutput.Nightguard)
+
+		spec.allocNodes[node.id] = node
+		build.configTab.input.customMods = "+100 to maximum Spirit"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(0, build.calcsTab.mainOutput.Spirit)
+		assert.are.equals(900, build.calcsTab.mainOutput.Nightguard)
 	end)
 
 	it("calculates Embrace the Night capacity and removes Spirit", function()
