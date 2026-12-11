@@ -1106,8 +1106,8 @@ end
 
 local toAddGems = { }
 for gemId, gem in pairs(data.gems) do
-    gem.name = sanitiseText(gem.name)
-    setupGem(gem, gemId)
+  gem.name = sanitiseText(gem.name)
+  setupGem(gem, gemId)
 	if gem.vaalGem then
 		data.gemGrantedEffectIdForVaalGemId[gem.secondaryGrantedEffectId] = gemId
 		for otherGemId, otherGem in pairs(data.gems) do
