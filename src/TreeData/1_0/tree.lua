@@ -30234,7 +30234,11 @@ return {
 				[1]="Brinerot Arc Chains an additional time",
 				[2]="Conduit of the Stormy Seas creates two Conduits"
 			},
-			stringId="AscendancyDuelist1Style2Choice3Notable1_"
+			stringId="AscendancyDuelist1Style2Choice3Notable1_",
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
+			}
 		},
 		[2350]={
 			activeEffectImage="Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryStealthPattern.png",
@@ -30818,7 +30822,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable2_"
+			stringId="AscendancyDuelist1BlankNotable2_",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[2732]={
 			connections={
@@ -35800,7 +35807,11 @@ return {
 			stats={
 				[1]="Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within the its radius"
 			},
-			stringId="AscendancyDuelist1Style2Choice3Notable2"
+			stringId="AscendancyDuelist1Style2Choice3Notable2",
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
+			}
 		},
 		[5257]={
 			connections={
@@ -42264,7 +42275,11 @@ return {
 				[2]="Lightning damage from Hits Contributes to Electrocution Buildup",
 				[3]="Targets you Electrocute are Shocked"
 			},
-			stringId="AscendancyDuelist1Style2Choice3Notable3"
+			stringId="AscendancyDuelist1Style2Choice3Notable3",
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
+			}
 		},
 		[9037]={
 			connections={
@@ -53829,7 +53844,11 @@ return {
 			stats={
 				[1]="Gain added Fire Attack damage equal to 30% of thrown weapon's Fire damage"
 			},
-			stringId="AscendancyDuelist1Style2Choice1Notable4_"
+			stringId="AscendancyDuelist1Style2Choice1Notable4_",
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
+			}
 		},
 		[15247]={
 			connections={
@@ -54183,7 +54202,11 @@ return {
 			stats={
 				[1]="Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike"
 			},
-			stringId="AscendancyDuelist1Style2Choice1Notable2"
+			stringId="AscendancyDuelist1Style2Choice1Notable2",
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
+			}
 		},
 		[15484]={
 			connections={
@@ -74831,7 +74854,11 @@ return {
 			stats={
 				[1]="Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"
 			},
-			stringId="AscendancyDuelist1Style2Choice2Notable2"
+			stringId="AscendancyDuelist1Style2Choice2Notable2",
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
+			}
 		},
 		[26969]={
 			connections={
@@ -78766,7 +78793,11 @@ return {
 			stats={
 				[1]="Ignites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds"
 			},
-			stringId="AscendancyDuelist1Style2Choice1Notable3"
+			stringId="AscendancyDuelist1Style2Choice1Notable3",
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
+			}
 		},
 		[29074]={
 			ascendancyName="Pathfinder",
@@ -92463,7 +92494,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable4_"
+			stringId="AscendancyDuelist1BlankNotable4_",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[36100]={
 			connections={
@@ -96500,7 +96534,11 @@ return {
 			stats={
 				[1]="Gain added Cold Attack damage equal to 30% of thrown weapon's Cold damage"
 			},
-			stringId="AscendancyDuelist1Style2Choice2Notable4"
+			stringId="AscendancyDuelist1Style2Choice2Notable4",
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
+			}
 		},
 		[38215]={
 			connections={
@@ -100897,7 +100935,11 @@ return {
 			stats={
 				[1]="Create 3 Tempests with 40% less Durability\nTempests no longer copy Projectiles"
 			},
-			stringId="AscendancyDuelist1Style2Choice2Notable1_"
+			stringId="AscendancyDuelist1Style2Choice2Notable1_",
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
+			}
 		},
 		[40597]={
 			connections={
@@ -123222,7 +123264,11 @@ return {
 			stats={
 				[1]="Molten Eruptions grant Redblade-Forged on Hit"
 			},
-			stringId="AscendancyDuelist1Style2Choice1Notable1"
+			stringId="AscendancyDuelist1Style2Choice1Notable1",
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
+			}
 		},
 		[52454]={
 			connections={
@@ -127693,7 +127739,11 @@ return {
 			stats={
 				[1]="Freeze you inflict can be Consumed +1 times before being removed"
 			},
-			stringId="AscendancyDuelist1Style2Choice2Notable3"
+			stringId="AscendancyDuelist1Style2Choice2Notable3",
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
+			}
 		},
 		[54990]={
 			connections={
@@ -130137,7 +130187,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable3"
+			stringId="AscendancyDuelist1BlankNotable3",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[56156]={
 			connections={
@@ -141324,7 +141377,11 @@ return {
 			stats={
 				[1]="Gain added Lightning Attack damage equal to 30% of thrown weapon's Lightning damage"
 			},
-			stringId="AscendancyDuelist1Style2Choice3Notable4"
+			stringId="AscendancyDuelist1Style2Choice3Notable4",
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
+			}
 		},
 		[62323]={
 			connections={
@@ -146529,7 +146586,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable1"
+			stringId="AscendancyDuelist1BlankNotable1",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[65353]={
 			activeEffectImage="Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBannerPattern.png",
