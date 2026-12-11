@@ -1069,6 +1069,34 @@ return {
 			refTo="",
 			type="String",
 			width=240
+		},
+		[41]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[42]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[43]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[44]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	activeskilltype={
@@ -1243,6 +1271,48 @@ return {
 			refTo="WorldAreas",
 			type="Key",
 			width=150
+		},
+		[18]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[19]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[20]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[21]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[22]={
+			list=false,
+			name="",
+			refTo="",
+			type="UInt",
+			width=150
+		},
+		[23]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	addbufftotargetvarieties={
@@ -1310,6 +1380,13 @@ return {
 			width=150
 		},
 		[10]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[11]={
 			list=false,
 			name="",
 			refTo="",
@@ -4889,6 +4966,13 @@ return {
 			refTo="",
 			type="String",
 			width=240
+		},
+		[15]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
 		}
 	},
 	atlaspassiveskilltreegrouptype={
@@ -5449,6 +5533,13 @@ return {
 			refTo="",
 			type="String",
 			width=240
+		},
+		[2]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	awarddisplay={
@@ -5541,6 +5632,13 @@ return {
 			name="SoundEffect",
 			refTo="SoundEffects",
 			type="Key",
+			width=150
+		},
+		[14]={
+			list=false,
+			name="",
+			refTo="",
+			type="Float",
 			width=150
 		}
 	},
@@ -6014,7 +6112,7 @@ return {
 		},
 		[25]={
 			list=false,
-			name="",
+			name="ItemStance",
 			refTo="",
 			type="Key",
 			width=100
@@ -6081,6 +6179,20 @@ return {
 			refTo="",
 			type="Key",
 			width=300
+		},
+		[35]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[36]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	battlepasses={
@@ -7483,6 +7595,34 @@ return {
 			name="Boss",
 			refTo="MonsterVarieties",
 			type="Key",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[5]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[6]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
 			width=150
 		}
 	},
@@ -9351,6 +9491,13 @@ return {
 			refTo="",
 			type="Bool",
 			width=50
+		},
+		[56]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
 		}
 	},
 	buffgroups={
@@ -9463,6 +9610,13 @@ return {
 			name="",
 			refTo="",
 			type="Bool",
+			width=150
+		},
+		[16]={
+			list=false,
+			name="",
+			refTo="Stats",
+			type="Key",
 			width=150
 		}
 	},
@@ -10533,13 +10687,6 @@ return {
 			refTo="SkillGems",
 			type="Key",
 			width=700
-		},
-		[4]={
-			list=false,
-			name="",
-			refTo="",
-			type="Bool",
-			width=50
 		}
 	},
 	characterpaneldescriptionmodes={
@@ -12492,6 +12639,13 @@ return {
 			refTo="",
 			type="Int",
 			width=150
+		},
+		[13]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	componentarmour={
@@ -12857,6 +13011,13 @@ return {
 		[24]={
 			list=false,
 			name="AtlasStat",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[25]={
+			list=false,
+			name="",
 			refTo="Stats",
 			type="Key",
 			width=150
@@ -14039,6 +14200,13 @@ return {
 			refTo="",
 			type="Int",
 			width=150
+		},
+		[25]={
+			list=false,
+			name="",
+			refTo="QuestFlags",
+			type="Key",
+			width=150
 		}
 	},
 	currencyperitemclassconditions={
@@ -14614,7 +14782,7 @@ return {
 		},
 		[33]={
 			list=false,
-			name="",
+			name="ColdFreezeMultiplierStat",
 			refTo="Stats",
 			type="Key",
 			width=150
@@ -14628,7 +14796,7 @@ return {
 		},
 		[35]={
 			list=false,
-			name="",
+			name="ChaosFreezeMultiplierStat",
 			refTo="Stats",
 			type="Key",
 			width=100
@@ -14663,7 +14831,7 @@ return {
 		},
 		[40]={
 			list=false,
-			name="",
+			name="ChaosPinMultiplierStat",
 			refTo="Stats",
 			type="Key",
 			width=370
@@ -14677,49 +14845,49 @@ return {
 		},
 		[42]={
 			list=false,
-			name="",
+			name="AccuracyRatingStat",
 			refTo="Stats",
 			type="Key",
 			width=150
 		},
 		[43]={
 			list=false,
-			name="",
+			name="AccuracyRatingIncreasedStat",
 			refTo="Stats",
 			type="Key",
 			width=150
 		},
 		[44]={
 			list=false,
-			name="",
+			name="AccuracyOverrideFromMinionParentStat",
 			refTo="Stats",
 			type="Key",
 			width=150
 		},
 		[45]={
 			list=false,
-			name="",
+			name="AccuracyRatingFinalStat",
 			refTo="Stats",
 			type="Key",
 			width=150
 		},
 		[46]={
 			list=false,
-			name="",
+			name="AccuracyUnaffectedByDistanceStat",
 			refTo="Stats",
 			type="Key",
 			width=150
 		},
 		[47]={
 			list=false,
-			name="",
+			name="AlwaysHitStat",
 			refTo="Stats",
 			type="Key",
 			width=150
 		},
 		[48]={
 			list=false,
-			name="",
+			name="CanEvadeStat",
 			refTo="Stats",
 			type="Key",
 			width=150
@@ -14727,6 +14895,48 @@ return {
 		[49]={
 			list=false,
 			name="InevitableCrit",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[50]={
+			list=false,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[51]={
+			list=true,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[52]={
+			list=true,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[53]={
+			list=true,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[54]={
+			list=true,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[55]={
+			list=true,
+			name="",
 			refTo="Stats",
 			type="Key",
 			width=150
@@ -16718,6 +16928,34 @@ return {
 			refTo="",
 			type="Bool",
 			width=150
+		},
+		[9]={
+			list=true,
+			name="",
+			refTo="BuffDefinitions",
+			type="Key",
+			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[11]={
+			list=false,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[12]={
+			list=false,
+			name="",
+			refTo="MiscEffectPacks",
+			type="Key",
+			width=150
 		}
 	},
 	dialogueevent={
@@ -16849,24 +17087,52 @@ return {
 			width=150
 		},
 		[2]={
-			list=false,
-			name="VirtualFile",
-			refTo="",
-			type="String",
-			width=240
-		},
-		[3]={
 			list=true,
 			name="Influences",
 			refTo="InfluenceTypes",
 			type="Enum",
 			width=300
 		},
-		[4]={
+		[3]={
 			list=false,
 			name="",
 			refTo="",
 			type="Key",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[5]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[6]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[7]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[8]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
 			width=150
 		}
 	},
@@ -18337,6 +18603,41 @@ return {
 			refTo="",
 			type="Bool",
 			width=150
+		},
+		[16]={
+			list=true,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[17]={
+			list=true,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[18]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[19]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[20]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	endgamemapcontentframetype={
@@ -19130,6 +19431,13 @@ return {
 			refTo="SoundEffects",
 			type="Key",
 			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	endgameregionactionbuttons={
@@ -19641,6 +19949,13 @@ return {
 			name="OutcomeModWeights",
 			refTo="",
 			type="Int",
+			width=150
+		},
+		[8]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
 			width=150
 		}
 	},
@@ -20434,6 +20749,13 @@ return {
 			refTo="Words",
 			type="Key",
 			width=300
+		},
+		[4]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
 		}
 	},
 	expedition2recipes={
@@ -22148,6 +22470,13 @@ return {
 			refTo="WorldAreas",
 			type="Key",
 			width=150
+		},
+		[9]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	fixedmissions={
@@ -22749,6 +23078,13 @@ return {
 			refTo="",
 			type="Bool",
 			width=150
+		},
+		[9]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	gamepadbutton={
@@ -23052,6 +23388,13 @@ return {
 			refTo="",
 			type="Int",
 			width=50
+		},
+		[16]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	gemitemvisualeffect={
@@ -23236,6 +23579,13 @@ return {
 			list=false,
 			name="MiscAnimated",
 			refTo="MiscAnimated",
+			type="Key",
+			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="MiscEffectPacks",
 			type="Key",
 			width=150
 		}
@@ -23964,6 +24314,34 @@ return {
 			name="",
 			refTo="",
 			type="Int",
+			width=150
+		},
+		[23]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[24]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[25]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[26]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
 			width=150
 		}
 	},
@@ -24741,130 +25119,130 @@ return {
 			width=100
 		},
 		[5]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[6]={
 			list=true,
 			name="AddTypes",
 			refTo="ActiveSkillType",
 			type="Key",
 			width=90
 		},
-		[6]={
+		[7]={
 			list=true,
 			name="ExcludeTypes",
 			refTo="ActiveSkillType",
 			type="Key",
 			width=150
 		},
-		[7]={
+		[8]={
 			list=false,
 			name="SupportGemsOnly",
 			refTo="",
 			type="Bool",
 			width=100
 		},
-		[8]={
+		[9]={
 			list=false,
 			name="Hash32",
 			refTo="",
 			type="UInt",
 			width=80
 		},
-		[9]={
+		[10]={
 			list=false,
 			name="CannotBeSupported",
 			refTo="",
 			type="Bool",
 			width=110
 		},
-		[10]={
+		[11]={
 			list=false,
 			name="LifeLeech?",
 			refTo="",
 			type="Int",
 			width=70
 		},
-		[11]={
+		[12]={
 			list=false,
 			name="CastTime",
 			refTo="",
 			type="Int",
 			width=70
 		},
-		[12]={
+		[13]={
 			list=false,
 			name="ActiveSkill",
 			refTo="ActiveSkills",
 			type="Key",
 			width=250
 		},
-		[13]={
+		[14]={
 			list=false,
 			name="IgnoreMinionTypes",
 			refTo="",
 			type="Bool",
 			width=100
 		},
-		[14]={
+		[15]={
 			list=false,
 			name="CooldownNotRecoverDuringActive",
 			refTo="",
 			type="Bool",
 			width=180
 		},
-		[15]={
+		[16]={
 			list=true,
 			name="AddMinionTypes",
 			refTo="ActiveSkillType",
 			type="Key",
 			width=150
 		},
-		[16]={
+		[17]={
 			list=false,
 			name="Animation",
 			refTo="Animation",
 			type="Key",
 			width=100
 		},
-		[17]={
+		[18]={
 			list=false,
 			name="MultiPartAchievement",
 			refTo="MultiPartAchievements",
 			type="Key",
 			width=150
 		},
-		[18]={
+		[19]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
 			width=40
 		},
-		[19]={
+		[20]={
 			list=false,
 			name="RegularVariant",
 			refTo="GrantedEffects",
 			type="ShortKey",
 			width=120
 		},
-		[20]={
+		[21]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
 			width=50
 		},
-		[21]={
+		[22]={
 			list=false,
 			name="SkillId",
 			refTo="",
 			type="Int",
 			width=60
-		},
-		[22]={
-			list=false,
-			name="",
-			refTo="",
-			type="Int",
-			width=50
 		},
 		[23]={
 			list=false,
@@ -24877,94 +25255,101 @@ return {
 			list=false,
 			name="",
 			refTo="",
-			type="Bool",
+			type="Int",
 			width=50
 		},
 		[25]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=50
+		},
+		[26]={
 			list=false,
 			name="GrantedEffectStatSets",
 			refTo="GrantedEffectStatSets",
 			type="Key",
 			width=250
 		},
-		[26]={
+		[27]={
 			list=true,
 			name="AdditionalStatSets",
 			refTo="GrantedEffectStatSets",
 			type="Key",
 			width=500
 		},
-		[27]={
+		[28]={
 			list=false,
 			name="Audio",
 			refTo="",
 			type="String",
 			width=100
 		},
-		[28]={
+		[29]={
 			list=true,
 			name="CostType",
 			refTo="CostTypes",
 			type="Key",
 			width=150
 		},
-		[29]={
+		[30]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[30]={
-			list=true,
-			name="",
-			refTo="",
-			type="Int",
-			width=150
-		},
 		[31]={
-			list=false,
+			list=true,
 			name="",
 			refTo="",
 			type="Int",
 			width=150
 		},
 		[32]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[33]={
 			list=true,
 			name="WeaponRestrictions",
 			refTo="ItemClasses",
 			type="Key",
 			width=290
 		},
-		[33]={
+		[34]={
 			list=false,
 			name="HitAudio",
 			refTo="",
 			type="String",
 			width=360
 		},
-		[34]={
+		[35]={
 			list=false,
 			name="MinionType",
 			refTo="MinionType",
 			type="Key",
 			width=150
 		},
-		[35]={
+		[36]={
 			list=false,
 			name="CostBaseEffectiveness",
 			refTo="",
 			type="Float",
 			width=150
 		},
-		[36]={
+		[37]={
 			list=false,
 			name="CostIncrementalEffectiveness",
 			refTo="",
 			type="Float",
 			width=150
 		},
-		[37]={
+		[38]={
 			list=false,
 			name="MaxInheritedLevel",
 			refTo="",
@@ -25132,6 +25517,13 @@ return {
 			refTo="",
 			type="Int",
 			width=150
+		},
+		[24]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	grantedeffectstatsets={
@@ -25204,6 +25596,27 @@ return {
 			refTo="",
 			type="Bool",
 			width=130
+		},
+		[11]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[12]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[13]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
 		}
 	},
 	grantedeffectstatsetsperlevel={
@@ -25257,69 +25670,55 @@ return {
 			width=190
 		},
 		[8]={
-			list=false,
-			name="",
-			refTo="",
-			type="Bool",
-			width=70
-		},
-		[9]={
-			list=false,
-			name="",
-			refTo="",
-			type="Int",
-			width=150
-		},
-		[10]={
 			list=true,
 			name="AdditionalBooleanStats",
 			refTo="Stats",
 			type="Key",
 			width=200
 		},
-		[11]={
+		[9]={
 			list=true,
 			name="FloatStats",
 			refTo="Stats",
 			type="Key",
 			width=400
 		},
-		[12]={
+		[10]={
 			list=true,
 			name="InterpolationBases",
 			refTo="EffectivenessCostConstants",
 			type="Key",
 			width=150
 		},
-		[13]={
+		[11]={
 			list=true,
 			name="AdditionalStats",
 			refTo="Stats",
 			type="Key",
 			width=400
 		},
-		[14]={
+		[12]={
 			list=true,
 			name="StatInterpolations",
 			refTo="",
 			type="Int",
 			width=150
 		},
-		[15]={
+		[13]={
 			list=true,
 			name="FloatStatsValues",
 			refTo="",
 			type="Float",
 			width=270
 		},
-		[16]={
+		[14]={
 			list=false,
 			name="ActorLevel",
 			refTo="",
 			type="Float",
 			width=150
 		},
-		[17]={
+		[15]={
 			list=false,
 			name="BaseMultiplier",
 			refTo="",
@@ -25668,6 +26067,13 @@ return {
 			name="",
 			refTo="",
 			type="Int",
+			width=150
+		},
+		[20]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
 			width=150
 		}
 	},
@@ -29511,6 +29917,20 @@ return {
 			refTo="",
 			type="Int",
 			width=150
+		},
+		[9]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	hideoutstashdoodads={
@@ -29797,9 +30217,23 @@ return {
 		},
 		[3]={
 			list=false,
+			name="HudManaVisual",
+			refTo="HudManaVisuals",
+			type="Key",
+			width=150
+		},
+		[4]={
+			list=false,
 			name="HudESVisual",
 			refTo="HudEnergyShieldVisuals",
 			type="Key",
+			width=150
+		},
+		[5]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
 			width=150
 		}
 	},
@@ -29903,7 +30337,7 @@ return {
 			list=false,
 			name="",
 			refTo="",
-			type="Bool",
+			type="Int",
 			width=150
 		},
 		[7]={
@@ -29919,6 +30353,20 @@ return {
 			refTo="",
 			type="Int",
 			width=300
+		},
+		[9]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	incursion2corruptioncurrencies={
@@ -30839,14 +31287,14 @@ return {
 			list=false,
 			name="",
 			refTo="",
-			type="Int",
+			type="Key",
 			width=150
 		},
 		[12]={
 			list=false,
 			name="",
 			refTo="",
-			type="Int",
+			type="Key",
 			width=150
 		},
 		[13]={
@@ -32078,6 +32526,13 @@ return {
 			refTo="",
 			type="String",
 			width=240
+		},
+		[3]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	itemtradedata={
@@ -32257,6 +32712,20 @@ return {
 			refTo="",
 			type="String",
 			width=240
+		},
+		[26]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[27]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
 		}
 	},
 	itemvisualheldbodymodel={
@@ -33253,6 +33722,13 @@ return {
 		[3]={
 			list=false,
 			name="VisualIdentity",
+			refTo="ItemVisualIdentity",
+			type="Key",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="",
 			refTo="ItemVisualIdentity",
 			type="Key",
 			width=150
@@ -36092,30 +36568,30 @@ return {
 		},
 		[4]={
 			list=false,
-			name="RestrictedAreaText",
-			refTo="",
-			type="String",
-			width=240
+			name="QuestFlagEnd",
+			refTo="QuestFlags",
+			type="Key",
+			width=150
 		},
 		[5]={
 			list=false,
-			name="QuestFlagEnd",
-			refTo="QuestFlags",
+			name="",
+			refTo="",
 			type="Key",
 			width=150
 		},
 		[6]={
 			list=false,
 			name="",
-			refTo="",
+			refTo="QuestFlags",
 			type="Key",
 			width=150
 		},
 		[7]={
 			list=false,
 			name="",
-			refTo="QuestFlags",
-			type="Key",
+			refTo="",
+			type="Int",
 			width=150
 		},
 		[8]={
@@ -36128,8 +36604,15 @@ return {
 		[9]={
 			list=false,
 			name="",
-			refTo="",
-			type="Int",
+			refTo="QuestFlags",
+			type="Key",
+			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="QuestFlags",
+			type="Key",
 			width=150
 		}
 	},
@@ -36182,7 +36665,7 @@ return {
 		},
 		[3]={
 			list=true,
-			name="",
+			name="WorldAreas",
 			refTo="",
 			type="String",
 			width=300
@@ -36368,6 +36851,13 @@ return {
 			list=false,
 			name="HideoutDoodad",
 			refTo="HideoutDoodads",
+			type="Key",
+			width=150
+		},
+		[15]={
+			list=false,
+			name="",
+			refTo="MicrotransactionPortalVariations",
 			type="Key",
 			width=150
 		}
@@ -37905,6 +38395,34 @@ return {
 			refTo="",
 			type="String",
 			width=240
+		},
+		[9]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[10]={
+			list=true,
+			name="",
+			refTo="WieldableClasses",
+			type="Key",
+			width=150
+		},
+		[11]={
+			list=true,
+			name="",
+			refTo="WieldableClasses",
+			type="Key",
+			width=150
+		},
+		[12]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
 		}
 	},
 	microtransactioncategoryid={
@@ -39586,6 +40104,20 @@ return {
 			name="Invulnerable",
 			refTo="",
 			type="Bool",
+			width=150
+		},
+		[23]={
+			list=false,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[24]={
+			list=false,
+			name="",
+			refTo="Stats",
+			type="Key",
 			width=150
 		}
 	},
@@ -45068,6 +45600,62 @@ return {
 			refTo="",
 			type="Int",
 			width=300
+		},
+		[9]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[10]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[11]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[12]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[13]={
+			list=true,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[14]={
+			list=true,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[15]={
+			list=true,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[16]={
+			list=true,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	npcconversations={
@@ -46508,71 +47096,92 @@ return {
 			list=true,
 			name="",
 			refTo="",
+			type="Int",
+			width=150
+		},
+		[11]={
+			list=true,
+			name="",
+			refTo="",
 			type="Key",
 			width=300
 		},
-		[11]={
+		[12]={
 			list=true,
 			name="NPC2",
 			refTo="NPCs",
 			type="Key",
 			width=300
 		},
-		[12]={
+		[13]={
 			list=true,
 			name="NPC3",
 			refTo="NPCs",
 			type="Key",
 			width=300
 		},
-		[13]={
+		[14]={
 			list=true,
 			name="QuestFlag1",
 			refTo="QuestFlags",
 			type="Key",
 			width=300
 		},
-		[14]={
+		[15]={
 			list=true,
 			name="QuestFlag2",
 			refTo="QuestFlags",
 			type="Key",
 			width=300
 		},
-		[15]={
+		[16]={
 			list=true,
 			name="QuestFlag3",
 			refTo="QuestFlags",
 			type="Key",
 			width=300
 		},
-		[16]={
+		[17]={
 			list=true,
 			name="QuestFlag4",
 			refTo="",
 			type="Int",
 			width=300
 		},
-		[17]={
+		[18]={
 			list=true,
 			name="QuestFlag5",
 			refTo="",
 			type="Int",
 			width=300
 		},
-		[18]={
+		[19]={
 			list=false,
 			name="Video",
 			refTo="NPCTalkVideo",
 			type="Key",
 			width=150
 		},
-		[19]={
+		[20]={
 			list=false,
 			name="Script",
 			refTo="",
 			type="String",
 			width=240
+		},
+		[21]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[22]={
+			list=true,
+			name="",
+			refTo="Ascendancy",
+			type="Key",
+			width=150
 		}
 	},
 	npctalkmobilegroup={
@@ -46920,6 +47529,13 @@ return {
 			refTo="Stats",
 			type="Key",
 			width=360
+		},
+		[8]={
+			list=true,
+			name="",
+			refTo="Stats",
+			type="Key",
+			width=150
 		}
 	},
 	ongoingtriggervariations={
@@ -47411,6 +48027,13 @@ return {
 			refTo="",
 			type="Int",
 			width=100
+		},
+		[5]={
+			list=false,
+			name="",
+			refTo="ClientStrings",
+			type="Key",
+			width=150
 		}
 	},
 	passivejewelradiiart={
@@ -48168,76 +48791,69 @@ return {
 			width=100
 		},
 		[19]={
-			list=true,
-			name="ReminderTexts",
-			refTo="ReminderText",
-			type="Key",
-			width=150
-		},
-		[20]={
 			list=false,
 			name="PassivePointsGranted",
 			refTo="",
 			type="Int",
 			width=120
 		},
-		[21]={
+		[20]={
 			list=false,
 			name="MultipleChoice",
 			refTo="",
 			type="Bool",
 			width=80
 		},
-		[22]={
+		[21]={
 			list=false,
 			name="MultipleChoiceOption",
 			refTo="",
 			type="Bool",
 			width=110
 		},
-		[23]={
+		[22]={
 			list=false,
 			name="Stat5",
 			refTo="",
 			type="Int",
 			width=50
 		},
-		[24]={
+		[23]={
 			list=true,
 			name="PassiveSkillBuffs",
 			refTo="BuffTemplates",
 			type="Key",
 			width=150
 		},
-		[25]={
+		[24]={
 			list=false,
 			name="AnointOnly",
 			refTo="",
 			type="Bool",
 			width=50
 		},
-		[26]={
+		[25]={
 			list=false,
 			name="",
 			refTo="",
 			type="Int",
 			width=50
 		},
-		[27]={
+		[26]={
 			list=false,
 			name="ClusterNode",
 			refTo="",
 			type="Bool",
 			width=70
 		},
-		[28]={
+		[27]={
 			list=false,
 			name="Proxy",
 			refTo="",
 			type="Bool",
 			width=60
 		},
-		[29]={
+		[28]={
 			enumBase=1,
 			list=false,
 			name="Type",
@@ -48245,33 +48861,40 @@ return {
 			type="Enum",
 			width=80
 		},
-		[30]={
+		[29]={
 			list=false,
 			name="MasteryGroup",
 			refTo="PassiveSkillMasteryGroups",
 			type="Key",
 			width=150
 		},
-		[31]={
+		[30]={
 			list=false,
 			name="AtlasMastery_rid",
 			refTo="AtlasPassiveSkillTreeGroupType",
 			type="Key",
 			width=150
 		},
-		[32]={
+		[31]={
 			list=false,
 			name="SoundEffect",
 			refTo="SoundEffects",
 			type="Key",
 			width=150
 		},
-		[33]={
+		[32]={
 			list=false,
 			name="AtlasnodeGroup",
 			refTo="",
 			type="String",
 			width=190
+		},
+		[33]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=50
 		},
 		[34]={
 			list=false,
@@ -48305,187 +48928,187 @@ return {
 			list=false,
 			name="",
 			refTo="",
-			type="Int",
-			width=50
-		},
-		[39]={
-			list=false,
-			name="",
-			refTo="",
 			type="Bool",
 			width=50
 		},
-		[40]={
+		[39]={
 			list=true,
 			name="",
 			refTo="",
 			type="Key",
 			width=150
 		},
-		[41]={
+		[40]={
 			list=false,
 			name="",
 			refTo="",
 			type="Int",
 			width=50
 		},
-		[42]={
+		[41]={
 			list=true,
 			name="",
 			refTo="",
 			type="Key",
 			width=50
 		},
-		[43]={
+		[42]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
 			width=50
 		},
-		[44]={
+		[43]={
 			list=false,
 			name="AudioEvent",
 			refTo="CharacterAudioEvents",
 			type="Key",
 			width=150
 		},
-		[45]={
+		[44]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[46]={
+		[45]={
 			list=false,
 			name="Attribute",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[47]={
+		[46]={
 			list=false,
 			name="AtlasSubTree",
 			refTo="AtlasPassiveSkillSubTrees",
 			type="Key",
 			width=150
 		},
-		[48]={
+		[47]={
 			list=false,
 			name="IsRootOfAtlas",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[49]={
+		[48]={
 			list=false,
 			name="GrantedSkill",
 			refTo="SkillGems",
 			type="Key",
 			width=340
 		},
-		[50]={
+		[49]={
 			list=false,
 			name="WeaponPointsGranted",
 			refTo="",
 			type="Int",
 			width=150
 		},
-		[51]={
+		[50]={
 			list=false,
 			name="FreeAllocate",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[52]={
+		[51]={
 			list=false,
 			name="ApplyToArmour?",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[53]={
+		[52]={
 			list=true,
 			name="ConstraintNode",
 			refTo="PassiveSkills",
 			type="ShortKey",
 			width=200
 		},
-		[54]={
+		[53]={
 			list=false,
 			name="AscendancyUnlock",
 			refTo="Ascendancy",
 			type="Key",
 			width=150
 		},
-		[55]={
+		[54]={
 			list=false,
 			name="RequiresQuest",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[56]={
+		[55]={
 			list=false,
 			name="FrameArt",
 			refTo="PassiveSkillTreeNodeFrameArt",
 			type="Key",
 			width=330
 		},
-		[57]={
+		[56]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
+			width=150
+		},
+		[57]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
 			width=150
 		},
 		[58]={
 			list=false,
 			name="",
 			refTo="",
-			type="Int",
-			width=150
-		},
-		[59]={
-			list=false,
-			name="",
-			refTo="",
 			type="Bool",
 			width=150
 		},
-		[60]={
+		[59]={
 			list=false,
 			name="BrequelTree",
 			refTo="BrequelPassiveSubTrees",
 			type="Key",
 			width=150
 		},
-		[61]={
+		[60]={
 			list=false,
 			name="",
 			refTo="",
 			type="Int",
 			width=150
 		},
-		[62]={
+		[61]={
 			list=false,
 			name="",
 			refTo="",
 			type="Bool",
 			width=150
 		},
-		[63]={
+		[62]={
 			list=false,
 			name="Stat6",
 			refTo="",
 			type="Int",
 			width=150
 		},
-		[64]={
+		[63]={
 			list=false,
 			name="Stat7",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[64]={
+			list=false,
+			name="",
 			refTo="",
 			type="Int",
 			width=150
@@ -48499,37 +49122,79 @@ return {
 		},
 		[66]={
 			list=false,
-			name="",
+			name="VariantType",
 			refTo="",
-			type="Int",
+			type="Key",
 			width=150
 		},
 		[67]={
 			list=false,
 			name="",
 			refTo="",
-			type="Key",
-			width=150
-		},
-		[68]={
-			list=false,
-			name="",
-			refTo="",
 			type="Int",
 			width=150
 		},
-		[69]={
+		[68]={
 			list=false,
 			name="QuestFlag",
 			refTo="QuestFlags",
 			type="Key",
 			width=150
 		},
-		[70]={
+		[69]={
 			list=false,
 			name="Requirement",
 			refTo="ClientStrings",
 			type="Key",
+			width=150
+		},
+		[70]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[71]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[72]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[73]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[74]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[75]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[76]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
 			width=150
 		}
 	},
@@ -49740,6 +50405,20 @@ return {
 			refTo="GroundEffects",
 			type="Key",
 			width=300
+		},
+		[8]={
+			list=true,
+			name="",
+			refTo="SkillWeaponEffects",
+			type="Key",
+			width=150
+		},
+		[9]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
 		}
 	},
 	preloadgroups={
@@ -50573,6 +51252,13 @@ return {
 			refTo="BuffVisuals",
 			type="Key",
 			width=150
+		},
+		[17]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
 		}
 	},
 	questrewardoffers={
@@ -50675,6 +51361,13 @@ return {
 			width=150
 		},
 		[15]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[16]={
 			list=false,
 			name="",
 			refTo="",
@@ -51100,6 +51793,20 @@ return {
 			name="",
 			refTo="",
 			type="Bool",
+			width=150
+		},
+		[22]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[23]={
+			list=false,
+			name="",
+			refTo="EndgameMapAtlas",
+			type="Key",
 			width=150
 		}
 	},
@@ -54148,13 +54855,6 @@ return {
 			refTo="",
 			type="Int",
 			width=80
-		},
-		[3]={
-			list=false,
-			name="",
-			refTo="",
-			type="Int",
-			width=150
 		}
 	},
 	shopcategory={
@@ -54551,6 +55251,13 @@ return {
 			refTo="BuffTemplates",
 			type="Key",
 			width=150
+		},
+		[29]={
+			list=false,
+			name="",
+			refTo="",
+			type="String",
+			width=150
 		}
 	},
 	shrinesounds={
@@ -54932,6 +55639,20 @@ return {
 			list=false,
 			name="ArtVariationStat",
 			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[20]={
+			list=true,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[21]={
+			list=true,
+			name="",
+			refTo="",
 			type="Key",
 			width=150
 		}
@@ -55520,20 +56241,6 @@ return {
 			width=150
 		},
 		[9]={
-			list=false,
-			name="",
-			refTo="",
-			type="Bool",
-			width=150
-		},
-		[10]={
-			list=false,
-			name="ActiveSkill",
-			refTo="ActiveSkills",
-			type="Key",
-			width=150
-		},
-		[11]={
 			list=false,
 			name="",
 			refTo="",
@@ -56847,6 +57554,13 @@ return {
 			refTo="",
 			type="String",
 			width=310
+		},
+		[3]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	statistictrackingmapdevicelabels={
@@ -57160,7 +57874,7 @@ return {
 		},
 		[2]={
 			list=false,
-			name="",
+			name="IsPublic",
 			refTo="",
 			type="Bool",
 			width=50
@@ -57188,7 +57902,7 @@ return {
 		},
 		[6]={
 			list=false,
-			name="",
+			name="IsParty",
 			refTo="",
 			type="Bool",
 			width=50
@@ -57216,7 +57930,7 @@ return {
 		},
 		[10]={
 			list=false,
-			name="",
+			name="IsProxied",
 			refTo="",
 			type="Bool",
 			width=50
@@ -57251,7 +57965,7 @@ return {
 		},
 		[15]={
 			list=false,
-			name="",
+			name="IsApplyDamageFunctionStat",
 			refTo="",
 			type="Bool",
 			width=50
@@ -59699,6 +60413,13 @@ return {
 			refTo="",
 			type="Int",
 			width=150
+		},
+		[10]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	tormentmodcolours={
@@ -60476,6 +61197,13 @@ return {
 			width=150
 		},
 		[13]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[14]={
 			list=false,
 			name="",
 			refTo="",
@@ -61259,7 +61987,7 @@ return {
 		},
 		[10]={
 			list=true,
-			name="",
+			name="DaemonMods",
 			refTo="",
 			type="Int",
 			width=300
@@ -61310,6 +62038,13 @@ return {
 			list=false,
 			name="RequiredMapStat",
 			refTo="Stats",
+			type="Key",
+			width=150
+		},
+		[18]={
+			list=true,
+			name="",
+			refTo="",
 			type="Key",
 			width=150
 		}
@@ -61771,6 +62506,34 @@ return {
 			width=150
 		},
 		[13]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[14]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[15]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[16]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[17]={
 			list=false,
 			name="",
 			refTo="",
@@ -62691,6 +63454,13 @@ return {
 			width=150
 		},
 		[28]={
+			list=false,
+			name="",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[29]={
 			list=false,
 			name="",
 			refTo="",
@@ -63618,6 +64388,13 @@ return {
 			refTo="SoundEffects",
 			type="Key",
 			width=150
+		},
+		[8]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	worldmaplegends={
@@ -63838,6 +64615,13 @@ return {
 			refTo="NPCTalk",
 			type="Key",
 			width=300
+		},
+		[4]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
 		}
 	},
 	zanalevels={
