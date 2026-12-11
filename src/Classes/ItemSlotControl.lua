@@ -39,7 +39,7 @@ function ItemSlotClass:ItemSlotControl(anchor, x, y, itemsTab, slotName, slotLab
 	self.items = { }
 	self.selItemId = 0
 	self.slotName = slotName
-	self.slotNum = tonumber(slotName:match("%d+$") or slotName:match("%d+"))
+	self.slotNum = tonumber(baseWeaponSlotName(slotName):match("%d+$") or slotName:match("%d+"))
 	if data.buildFileInventorySlotMap[slotName] then
 		self.controls.noteButton = new("ButtonControl"):ButtonControl({"LEFT",self,"RIGHT"}, {2, 0, 20, 20}, "~", function()
 			local item = itemsTab.items[self.selItemId]

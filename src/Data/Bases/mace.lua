@@ -19,7 +19,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace2"]
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 5, PhysicalMax = 9, FireMin = 5, FireMax = 9, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 5, PhysicalMax = 9, FireMin = 5, FireMax = 9, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { str = 11, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace3"] = {
@@ -29,7 +29,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace3"]
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 11, PhysicalMax = 17, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 18, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 10, str = 21, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace4"] = {
@@ -38,8 +38,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace4"]
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 15, PhysicalMax = 24, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	implicit = "25% increased Melee Strike Range with this weapon",
+	implicitModTypes = { { "attack" }, },
+	weapon = { PhysicalMin = 15, PhysicalMax = 25, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 16, str = 31, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace5"] = {
@@ -50,7 +51,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace5"]
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "+(5-10)% to Critical Damage Bonus",
 	implicitModTypes = { { "damage", "attack", "critical" }, },
-	weapon = { PhysicalMin = 18, PhysicalMax = 24, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 19, PhysicalMax = 25, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 22, str = 41, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6"] = {
@@ -59,8 +60,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6"]
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 18, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	implicit = "(20-25)% Surpassing chance for Empowered Slams to cause an Aftershock",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 17, PhysicalMax = 36, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 26, str = 48, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace7"] = {
@@ -69,8 +71,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace7"]
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 28, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	implicit = "Breaks (15-25) Armour on Hit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 26, PhysicalMax = 35, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 33, str = 60, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace8"] = {
@@ -79,9 +82,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace8"]
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
-	implicit = "40% chance to Daze on Hit",
+	implicit = "25% chance for Slam Skills to create Jagged Ground",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 45, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 36, str = 65, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace9"] = {
@@ -90,8 +93,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace9"]
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 6.5, AttackRateBase = 1.45, Range = 13, },
+	implicit = "(15-20)% chance to Sunder Fully Broken Armour on hit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 34, PhysicalMax = 51, CritChanceBase = 6.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 45, str = 80, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace10"] = {
@@ -100,9 +104,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace10"
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicit = "Always Hits",
-	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 51, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	implicit = "Generate 1 Glory when you kill an enemy",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 34, PhysicalMax = 56, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 49, str = 87, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace11"] = {
@@ -110,30 +114,32 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace11"
 	type = "One Hand Mace",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 36, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
-	req = { level = 52, str = 92, },
+	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, weapon = true, },
+	implicit = "Your Strikes are Holyflame Boosted once every 8 seconds",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 62, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	req = { level = 54, str = 96, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace12"] = {
 	name = "Execratus Hammer",
 	type = "One Hand Mace",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 40, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
-	req = { level = 55, str = 97, },
+	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, weapon = true, },
+	implicit = "Gain 1 Reckoning when Hit by an Enemy",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 41, PhysicalMax = 62, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	req = { level = 57, str = 101, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace13"] = {
 	name = "Torment Club",
 	type = "One Hand Mace",
 	quality = 20,
 	socketLimit = 3,
-	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
+	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, thebeast_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 44, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
-	req = { level = 65, str = 114, },
+	weapon = { PhysicalMin = 41, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	req = { level = 61, str = 108, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace13VerisiumUnique1"] = {
 	name = "Runemastered Torment Club",
@@ -224,7 +230,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace2Cr
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 22, PhysicalMax = 37, FireMin = 22, FireMax = 37, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 23, PhysicalMax = 38, FireMin = 23, FireMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 45, str = 80, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace3Cruel"] = {
@@ -234,7 +240,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace3Cr
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 33, PhysicalMax = 50, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 36, PhysicalMax = 54, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 48, str = 86, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace5Cruel"] = {
@@ -245,7 +251,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace5Cr
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "+(5-10)% to Critical Damage Bonus",
 	implicitModTypes = { { "damage", "attack", "critical" }, },
-	weapon = { PhysicalMin = 35, PhysicalMax = 47, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 36, PhysicalMax = 48, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 51, str = 91, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6Cruel"] = {
@@ -254,8 +260,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6Cr
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 33, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	implicit = "(20-25)% Surpassing chance for Empowered Slams to cause an Aftershock",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 35, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 54, str = 96, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6CruelVerisiumUnique1"] = {
@@ -265,8 +272,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6Cr
 	hidden = true,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 46, PhysicalMax = 96, CritChanceBase = 7.5, AttackRateBase = 1.4, Range = 13, },
+	implicit = "(20-25)% Surpassing chance for Empowered Slams to cause an Aftershock",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 49, PhysicalMax = 101, CritChanceBase = 7.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 65, str = 114, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace7Cruel"] = {
@@ -276,7 +284,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace7Cr
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 45, PhysicalMax = 61, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 64, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 59, str = 104, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace8Cruel"] = {
@@ -287,7 +295,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace8Cr
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "40% chance to Daze on Hit",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 49, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 55, PhysicalMax = 67, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 62, str = 109, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVerisium1a"] = {
@@ -320,7 +328,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVer
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, mace = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 48, PhysicalMax = 72, ColdMin = 48, ColdMax = 72, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 51, PhysicalMax = 77, ColdMin = 51, ColdMax = 77, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVerisium4"] = {
@@ -329,8 +337,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVer
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 56, PhysicalMax = 93, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
+	implicit = "25% increased Melee Strike Range with this weapon",
+	implicitModTypes = { { "attack" }, },
+	weapon = { PhysicalMin = 60, PhysicalMax = 99, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 40, str = 72, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVerisium5"] = {
@@ -339,9 +348,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVer
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
-	implicit = "(30-40)% increased effect of Fully Broken Armour",
-	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 75, PhysicalMax = 102, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	implicit = "+(5-10)% to Critical Damage Bonus\n(30-40)% increased effect of Fully Broken Armour",
+	implicitModTypes = { { "damage", "attack", "critical" }, { "physical" }, },
+	weapon = { PhysicalMin = 78, PhysicalMax = 106, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace14Verisium1"] = {
@@ -395,7 +404,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVer
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { FireMin = 90, FireMax = 134, CritChanceBase = 6.5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { FireMin = 98, FireMax = 147, CritChanceBase = 6.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 65, str = 114, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace3Endgame"] = {
@@ -405,7 +414,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace3En
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 45, PhysicalMax = 67, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 48, PhysicalMax = 72, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 67, str = 134, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6Endgame"] = {
@@ -414,8 +423,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace6En
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 43, PhysicalMax = 89, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	implicit = "(20-25)% Surpassing chance for Empowered Slams to cause an Aftershock",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 41, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 72, str = 149, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace2Endgame"] = {
@@ -425,7 +435,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace2En
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 35, PhysicalMax = 59, FireMin = 35, FireMax = 59, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 61, FireMin = 37, FireMax = 61, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace5Endgame"] = {
@@ -436,7 +446,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace5En
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "+(5-10)% to Critical Damage Bonus",
 	implicitModTypes = { { "damage", "attack", "critical" }, },
-	weapon = { PhysicalMin = 49, PhysicalMax = 66, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 51, PhysicalMax = 69, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 78, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace8Endgame"] = {
@@ -445,9 +455,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace8En
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicit = "40% chance to Daze on Hit",
+	implicit = "25% chance for Slam Skills to create Jagged Ground",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 60, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 70, PhysicalMax = 86, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 79, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace7Endgame"] = {
@@ -456,8 +466,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace7En
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
-	weapon = { PhysicalMin = 51, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	implicit = "Breaks (150-250) Armour on Hit",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 45, PhysicalMax = 74, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace10Endgame"] = {
@@ -466,9 +477,9 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace10E
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicit = "Always Hits",
-	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 46, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	implicit = "Generate 1 Glory when you kill an enemy",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 50, PhysicalMax = 83, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 78, str = 163, },
 }
 
@@ -479,7 +490,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace1"]
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 13, PhysicalMax = 18, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 11, PhysicalMax = 15, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace2"] = {
@@ -490,7 +501,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace2"]
 	tags = { default = true, ezomyte_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 16, PhysicalMax = 30, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 14, PhysicalMax = 25, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { str = 11, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace3"] = {
@@ -501,7 +512,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace3"]
 	tags = { default = true, ezomyte_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 26, PhysicalMax = 35, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 22, PhysicalMax = 30, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 11, str = 23, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace4"] = {
@@ -511,7 +522,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace4"]
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 32, PhysicalMax = 48, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 28, PhysicalMax = 42, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 16, str = 31, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace5"] = {
@@ -522,7 +533,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace5"]
 	tags = { default = true, mace = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Strikes deal Splash Damage",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 36, PhysicalMax = 49, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 35, PhysicalMax = 48, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 22, str = 41, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace6"] = {
@@ -532,7 +543,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace6"]
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 35, PhysicalMax = 72, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 32, PhysicalMax = 66, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 28, str = 52, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace7"] = {
@@ -542,7 +553,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace7"]
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 58, PhysicalMax = 78, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 53, PhysicalMax = 72, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 33, str = 60, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace8"] = {
@@ -553,7 +564,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace8"]
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 62, PhysicalMax = 75, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 56, PhysicalMax = 69, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace9"] = {
@@ -563,7 +574,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace9"]
 	socketLimit = 4,
 	tags = { default = true, karui_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 68, PhysicalMax = 102, CritChanceBase = 6.5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 62, PhysicalMax = 93, CritChanceBase = 6.5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 45, str = 80, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace10"] = {
@@ -574,7 +585,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace10"
 	tags = { default = true, karui_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Warcries Empower an additional Attack",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 77, PhysicalMax = 105, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 71, PhysicalMax = 96, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 50, str = 89, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace11"] = {
@@ -582,30 +593,30 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace11"
 	type = "Two Hand Mace",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	tags = { default = true, mace = true, oriath_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 74, PhysicalMax = 124, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
-	req = { level = 52, str = 92, },
+	weapon = { PhysicalMin = 70, PhysicalMax = 117, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	req = { level = 54, str = 96, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace12"] = {
 	name = "Precise Greathammer",
 	type = "Two Hand Mace",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	tags = { default = true, mace = true, oriath_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 87, PhysicalMax = 118, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
-	req = { level = 54, str = 96, },
+	weapon = { PhysicalMin = 74, PhysicalMax = 101, CritChanceBase = 8, AttackRateBase = 1.15, Range = 15, },
+	req = { level = 58, str = 102, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace13"] = {
 	name = "Giant Maul",
 	type = "Two Hand Mace",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	tags = { default = true, mace = true, thebeast_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 96, PhysicalMax = 144, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
-	req = { level = 65, str = 114, },
+	weapon = { PhysicalMin = 104, PhysicalMax = 156, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	req = { level = 61, str = 108, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace2Cruel"] = {
 	name = "Snakewood Greathammer",
@@ -615,7 +626,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace2Cr
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 62, PhysicalMax = 115, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 57, PhysicalMax = 105, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 45, str = 80, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace3Cruel"] = {
@@ -626,7 +637,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace3Cr
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 75, PhysicalMax = 102, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 65, PhysicalMax = 88, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 48, str = 86, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace5Cruel"] = {
@@ -637,7 +648,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace5Cr
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Strikes deal Splash Damage",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 70, PhysicalMax = 95, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 64, PhysicalMax = 87, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 51, str = 91, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace6Cruel"] = {
@@ -647,7 +658,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace6Cr
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 59, PhysicalMax = 123, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 54, PhysicalMax = 112, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 54, str = 96, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace7Cruel"] = {
@@ -657,7 +668,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace7Cr
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 94, PhysicalMax = 127, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 86, PhysicalMax = 116, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 59, str = 104, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace8Cruel"] = {
@@ -668,7 +679,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace8Cr
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 92, PhysicalMax = 112, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 84, PhysicalMax = 102, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 62, str = 109, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium1a"] = {
@@ -678,7 +689,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 146, PhysicalMax = 197, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 118, PhysicalMax = 160, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium1b"] = {
@@ -689,7 +700,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 217, PhysicalMax = 293, CritChanceBase = 10, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 176, PhysicalMax = 238, CritChanceBase = 10, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium2a"] = {
@@ -700,7 +711,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 73, PhysicalMax = 135, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 62, PhysicalMax = 116, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium2b"] = {
@@ -712,7 +723,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 111, PhysicalMax = 207, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 96, PhysicalMax = 177, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium3"] = {
@@ -723,7 +734,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 147, PhysicalMax = 199, CritChanceBase = 10, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 126, PhysicalMax = 171, CritChanceBase = 10, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 40, str = 72, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium4a"] = {
@@ -733,7 +744,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 23, PhysicalMax = 62, LightningMin = 70, LightningMax = 186, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 20, PhysicalMax = 53, LightningMin = 60, LightningMax = 160, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium4b"] = {
@@ -744,7 +755,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 15, PhysicalMax = 140, LightningMin = 46, LightningMax = 420, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 13, PhysicalMax = 120, LightningMin = 40, LightningMax = 362, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium5"] = {
@@ -755,7 +766,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	tags = { default = true, mace = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Strikes deal Splash Damage\n(20-30)% increased Bleeding Duration",
 	implicitModTypes = { { "attack" }, { "bleed", "physical", "attack", "ailment" }, },
-	weapon = { PhysicalMin = 144, PhysicalMax = 194, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 131, PhysicalMax = 178, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 40, str = 72, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium6"] = {
@@ -765,7 +776,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 64, PhysicalMax = 134, CritChanceBase = 5, AttackRateBase = 1.3, Range = 15, },
+	weapon = { PhysicalMin = 59, PhysicalMax = 122, CritChanceBase = 5, AttackRateBase = 1.3, Range = 15, },
 	req = { level = 55, str = 76, dex = 40, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium7"] = {
@@ -775,7 +786,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	socketLimit = 4,
 	tags = { default = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 132, PhysicalMax = 179, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 121, PhysicalMax = 164, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 55, str = 60, int = 50, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium8"] = {
@@ -786,7 +797,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	tags = { default = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 105, PhysicalMax = 128, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 96, PhysicalMax = 117, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium9"] = {
@@ -797,7 +808,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVer
 	tags = { default = true, karui_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Strikes deal Splash Damage",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 125, PhysicalMax = 188, CritChanceBase = 6.5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 114, PhysicalMax = 172, CritChanceBase = 6.5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 65, str = 114, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace3Endgame"] = {
@@ -808,7 +819,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace3En
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 101, PhysicalMax = 136, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 86, PhysicalMax = 117, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 67, str = 134, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace6Endgame"] = {
@@ -818,7 +829,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace6En
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 76, PhysicalMax = 158, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 69, PhysicalMax = 144, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 72, str = 149, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace2Endgame"] = {
@@ -829,7 +840,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace2En
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (30-50)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 105, PhysicalMax = 196, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 90, PhysicalMax = 168, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace5Endgame"] = {
@@ -840,7 +851,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace5En
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Strikes deal Splash Damage",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 101, PhysicalMax = 137, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 92, PhysicalMax = 125, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 78, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace8Endgame"] = {
@@ -851,7 +862,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace8En
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 104, PhysicalMax = 127, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 95, PhysicalMax = 116, CritChanceBase = 8, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 79, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace7Endgame"] = {
@@ -861,7 +872,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace7En
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 119, PhysicalMax = 161, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 109, PhysicalMax = 147, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace10Endgame"] = {
@@ -872,7 +883,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace10E
 	tags = { default = true, karui_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Warcries Empower an additional Attack",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 113, PhysicalMax = 153, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 103, PhysicalMax = 140, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 78, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUnique1"] = {
@@ -883,7 +894,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUni
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 74, PhysicalMax = 154, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 68, PhysicalMax = 141, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 70, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUnique1VerisiumUnique1"] = {
@@ -894,7 +905,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUni
 	socketLimit = 4,
 	tags = { default = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 151, PhysicalMax = 315, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 138, PhysicalMax = 288, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
 	req = { level = 70, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUnique1VerisiumUnique2"] = {
@@ -906,7 +917,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUni
 	tags = { default = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Skills which create Fissures have a 50% chance to create an additional Fissure",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 74, PhysicalMax = 154, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 68, PhysicalMax = 141, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 70, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUnique1VerisiumUnique3"] = {
@@ -918,7 +929,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUni
 	tags = { default = true, mace = true, no_chaos_spell_mods = true, no_fire_spell_mods = true, no_lightning_spell_mods = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(200-300)% increased Freeze Buildup",
 	implicitModTypes = { { "elemental", "cold", "ailment" }, },
-	weapon = { PhysicalMin = 74, PhysicalMax = 154, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 68, PhysicalMax = 141, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 70, str = 163, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUnique1VerisiumUnique4"] = {
@@ -929,7 +940,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceUni
 	socketLimit = 4,
 	tags = { default = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 29, PhysicalMax = 61, ColdMin = 118, ColdMax = 246, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
+	weapon = { PhysicalMin = 27, PhysicalMax = 56, ColdMin = 108, ColdMax = 225, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 70, str = 163, },
 }
 			end

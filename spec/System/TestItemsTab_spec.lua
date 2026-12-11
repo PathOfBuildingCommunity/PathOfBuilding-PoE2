@@ -299,7 +299,7 @@ Implicits: 0
 			{ false, true, false, "Weapon 1 Swap" },
 		}) do
 			group.set1, group.set2 = case[1], case[2]
-			build.itemsTab.activeItemSet.useSecondWeaponSet = case[3]
+			build.itemsTab.activeItemSet.weaponSet = case[3] and 2 or 1
 			build.buildFlag = true
 			runCallback("OnFrame")
 			for _, slotOnly in ipairs({ false, true }) do
@@ -724,13 +724,19 @@ Ruby]])
 				itemSetService:NewItemSet("First Set")
 				itemSetService:NewItemSet("Set with Weapon Swap")
 
-				build.itemsTab.activeItemSet.useSecondWeaponSet = true
+				build.itemsTab.activeItemSet.weaponSet = 2
 
 				build.itemsTab:SetActiveItemSet(2)
-				assert.is_not.truthy(build.itemsTab.activeItemSet.useSecondWeaponSet)
+				assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
 
 				build.itemsTab:SetActiveItemSet(3)
-				assert.is_true(build.itemsTab.activeItemSet.useSecondWeaponSet)
+				assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
+			end)
+
+			it("Loads the legacy useSecondWeaponSet flag", function()
+				local xml = build:SaveDB("test"):gsub(' weaponSet="%d"', ' useSecondWeaponSet="true"')
+				loadBuildFromXML(xml)
+				assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
 			end)
 
 			it("Preserves active slot flags when switching between item sets", function()

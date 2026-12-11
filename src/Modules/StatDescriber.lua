@@ -222,6 +222,9 @@ local function applySpecial(val, spec)
 	elseif spec.k == "plus_two_hundred" then
 		val[spec.v].min = val[spec.v].min + 200
 		val[spec.v].max = val[spec.v].max + 200
+	elseif spec.k == "subtract_one" then
+		val[spec.v].min = val[spec.v].min - 1
+		val[spec.v].max = val[spec.v].max - 1
 	elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 	elseif spec.k then
 		ConPrintf("Unknown description function: %s", spec.k)

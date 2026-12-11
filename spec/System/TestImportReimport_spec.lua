@@ -181,6 +181,8 @@ Fireball 20/0  1
 		local darkEffigyGroup = build.skillsTab.socketGroupList[1]
 		darkEffigyGroup.includeInFullDPS = true
 		darkEffigyGroup.mainActiveSkill = 2
+		darkEffigyGroup.set1 = false
+		darkEffigyGroup.set3 = false
 		local fireballGroup = build.skillsTab.socketGroupList[2]
 		fireballGroup.enabled = false
 		runCallback("OnFrame")
@@ -208,6 +210,9 @@ Fireball 20/0  1
 		assert.is_not_nil(groupsByGem.Fireball)
 		assert.is_true(groupsByGem["Dark Effigy"].includeInFullDPS)
 		assert.are.equal(2, groupsByGem["Dark Effigy"].mainActiveSkill)
+		assert.is_false(groupsByGem["Dark Effigy"].set1)
+		assert.is_true(groupsByGem["Dark Effigy"].set2)
+		assert.is_false(groupsByGem["Dark Effigy"].set3)
 		assert.is_false(groupsByGem.Fireball.enabled)
 	end)
 

@@ -79,39 +79,6 @@ return {
 	[4]={
 		[1]={
 			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Swarm duration is {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Swarm duration is {0} seconds"
-			}
-		},
-		stats={
-			[1]="base_skill_effect_duration"
-		}
-	},
-	[5]={
-		[1]={
-			[1]={
 				limit={
 					[1]={
 						[1]="#",
@@ -125,21 +92,30 @@ return {
 			[1]="cooldown_recovery_modifiers_also_apply_to_repeat_interval"
 		}
 	},
-	[6]={
+	[5]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Summons {0} Swarms"
+			}
 		},
 		stats={
-			[1]="minion_duration"
+			[1]="ravenous_swarm_maximum_swarm_count"
 		}
 	},
-	[7]={
+	[6]={
 		[1]={
 		},
 		stats={
 			[1]="virtual_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
-	[8]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -167,10 +143,9 @@ return {
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_cooldown_modifiable_repeat_interval_ms"]=3,
-	["base_skill_effect_duration"]=4,
-	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=5,
-	["minion_duration"]=6,
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=4,
 	parent="skill_stat_descriptions",
-	["virtual_cooldown_modifiable_repeat_interval_ms"]=7,
-	["virtual_ravenous_swarm_maximum_swarm_count"]=8
+	["ravenous_swarm_maximum_swarm_count"]=5,
+	["virtual_cooldown_modifiable_repeat_interval_ms"]=6,
+	["virtual_ravenous_swarm_maximum_swarm_count"]=7
 }

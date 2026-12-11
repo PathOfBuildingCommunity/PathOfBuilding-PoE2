@@ -11,7 +11,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Instantly reloads your Crossbow and restores one cooldown use for your Grenades upon Consuming\nFreeze, Shock, Ignite, or Fully Broken Armour\nMinimum duration between consumptions is {0} second"
+				text="Instantly Reloads your Crossbow and restores one cooldown use for your Grenades upon Consuming\nFreeze, Shock, Ignite, or Fully Broken Armour\nMinimum duration between consumptions is {0} second"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Instantly reloads your Crossbow and restores one cooldown use for your Grenades upon Consuming\nFreeze, Shock, Ignite, or Fully Broken Armour\nMinimum duration between consumptions is {0} seconds"
+				text="Instantly Reloads your Crossbow and restores one cooldown use for your Grenades upon Consuming\nFreeze, Shock, Ignite, or Fully Broken Armour\nMinimum duration between consumptions is {0} seconds"
 			}
 		},
 		stats={

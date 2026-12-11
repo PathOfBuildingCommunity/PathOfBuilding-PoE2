@@ -702,6 +702,7 @@ end
 local defaultAttackSlots = {
 	{ "Weapon 1", "Weapon 2" },
 	{ "Weapon 1 Swap", "Weapon 2 Swap" },
+	{ "Weapon 1 Set 3", "Weapon 2 Set 3" },
 }
 
 local function getCharacterMeleeSkillClass(item)
@@ -814,12 +815,12 @@ local function getGrantedSkillGroupKey(source, slot, skillId)
 	return (source or "") .. "\0" .. (slot or "") .. "\0" .. (skillId or "")
 end
 
-local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "mainActiveSkill", "mainActiveSkillCalcs" }
+local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "set3", "mainActiveSkill", "mainActiveSkillCalcs" }
 local function cacheGrantedSkillGroupState(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
 	local customized = #group.gemList > 1 or group.label and group.label:match("%S") or group.enabled == false
 		or group.includeInFullDPS or group.groupCount and group.groupCount ~= 1
-		or not (sourceSlot and sourceSlot.weaponSet) and (group.set1 == false or group.set2 == false)
+		or not (sourceSlot and sourceSlot.weaponSet) and (group.set1 == false or group.set2 == false or group.set3 == false)
 		or group.mainActiveSkill and group.mainActiveSkill ~= 1 or group.mainActiveSkillCalcs and group.mainActiveSkillCalcs ~= 1
 	if not customized then
 		return
@@ -1001,8 +1002,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("MovementSpeed", "INC", data.characterConstants["movement_velocity_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
 		modDB:NewMod("Speed", "INC", 5, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
 		modDB:NewMod("Speed", "INC", 5, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
-		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"], "Base")
-		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"], "Base")
+		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"] or data.characterConstants["TrapBaseLimit"] or 0, "Base")
+		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
 		modDB:NewMod("TrapThrowCount", "BASE", 1, "Base")
 		modDB:NewMod("ActiveBrandLimit", "BASE", 3, "Base")
@@ -1231,8 +1232,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local giantsBlood = weaponFlagState.giantsBlood
 		local instrumentsOfPower = weaponFlagState.instrumentsOfPower
 		local lordOfTheWilds = weaponFlagState.lordOfTheWilds
+		local weaponSetCount = m_max(build.itemsTab:GetWeaponSetCount(env.modDB), build.itemsTab:GetWeaponSetCount(nodesModsList))
 		for _, slot in pairs(build.itemsTab.orderedSlots) do
 			local slotName = slot.slotName
+			if slot.weaponSet and slot.weaponSet > weaponSetCount then
+				goto continue
+			end
 			-- ignore item in Ring 3 if The Unseen Hand is not allocated
 			if slotName == "Ring 3" and not nodesModsList:Flag(nil, "AdditionalRingSlot") then
 				goto continue
@@ -1289,8 +1294,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 			if slot.weaponSet and slot.weaponSet ~= env.weaponSet then
 				goto continue
 			end
-			if slot.weaponSet == 2 and env.weaponSet == 2 then
-				slotName = slotName:gsub(" Swap","")
+			if slot.weaponSet then
+				slotName = baseWeaponSlotName(slotName)
 			end
 			local node = slot.nodeId and env.spec.nodes[slot.nodeId]
 			if slot.nodeId then
@@ -1899,8 +1904,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 
 	if not accelerate.skills then
 		if env.mode == "MAIN" then
-			-- Keep both sets available, independently of the Items tab's selected set.
-			for _, slots in ipairs(defaultAttackSlots) do
+			-- Keep all sets available, independently of the Items tab's selected set.
+			for set = 1, build.itemsTab:GetWeaponSetCount(env.modDB) do
+				local slots = defaultAttackSlots[set]
 				local mainItem = build.itemsTab.items[build.itemsTab.slots[slots[1]].selItemId]
 				local offItem = build.itemsTab.items[build.itemsTab.slots[slots[2]].selItemId]
 				local skillsForMainHand = data.characterMeleeSkills[getCharacterMeleeSkillClass(mainItem)]
@@ -1944,7 +1950,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						if socketGroup.source == grantedSkill.source and socketGroup.slot == grantedSkill.slotName then
 							group = socketGroup
 						elseif not legacyGroup and not markList[socketGroup] and not socketGroup.source
-							and (grantedSkill.source ~= "Default Attack" or socketGroup.set1 and socketGroup.set2
+							and (grantedSkill.source ~= "Default Attack" or build.skillsTab:IsSocketGroupInAllWeaponSets(socketGroup)
 								or build.skillsTab:GetSocketGroupWeaponSet(socketGroup) == build.itemsTab.slots[grantedSkill.slotName].weaponSet) then
 							local matchingLevel = grantedSkill.source == "Default Attack" or gemInstance.level == grantedSkill.level
 							if not matchingLevel then
@@ -2237,7 +2243,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			end
 			-- if group is main skill or group is enabled
 			if index == env.mainSocketGroup or group.enabled then
-				local slotName = group.slot and group.slot:gsub(" Swap","")
+				local slotName = group.slot and baseWeaponSlotName(group.slot)
 				groupCfgList[slotName or "noSlot"] = groupCfgList[slotName or "noSlot"] or {}
 				groupCfgList[slotName or "noSlot"][group] = groupCfgList[slotName or "noSlot"][group] or {
 					slotName = slotName,
@@ -2306,7 +2312,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local socketGroupSkillListList = { }
 		for index, group in ipairs(build.skillsTab.socketGroupList) do
 			if index == env.mainSocketGroup or group.enabled then
-				local slotName = group.slot and group.slot:gsub(" Swap","")
+				local slotName = group.slot and baseWeaponSlotName(group.slot)
 				groupCfgList[slotName or "noSlot"][group] = groupCfgList[slotName or "noSlot"][group] or {
 					slotName = slotName,
 					propertyModList = env.modDB:Tabulate("LIST", {slotName = slotName}, "GemProperty")
@@ -2423,6 +2429,52 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 
+				-- Supports with Attack and Spell versions of their skill only grant the versions matching the skills they support,
+				-- or the first version if they support neither
+				local supportedContexts = { }
+				for _, activeSkill in ipairs(socketGroupSkillList) do
+					if not activeSkill.activeEffect.grantedEffect.supportContext then
+						for _, effect in ipairs(activeSkill.effectList) do
+							if effect.srcInstance and effect.grantedEffect.support then
+								local contexts = supportedContexts[effect.srcInstance] or { }
+								supportedContexts[effect.srcInstance] = contexts
+								contexts.attack = contexts.attack or activeSkill.skillTypes[SkillType.Attack]
+								contexts.spell = contexts.spell or activeSkill.skillTypes[SkillType.Spell]
+							end
+						end
+					end
+				end
+				local removedSkills
+				local hasContextSkill = { }
+				for i = 1, #socketGroupSkillList do
+					local activeSkill = socketGroupSkillList[i]
+					local context = activeSkill.activeEffect.grantedEffect.supportContext
+					if context then
+						local gem = activeSkill.activeEffect.srcInstance
+						local contexts = supportedContexts[gem]
+						local keep
+						if contexts and (contexts.attack or contexts.spell) then
+							keep = contexts[context]
+						else
+							keep = not hasContextSkill[gem]
+						end
+						hasContextSkill[gem] = true
+						if not keep then
+							removedSkills = removedSkills or { }
+							removedSkills[activeSkill] = true
+						end
+					end
+				end
+				if removedSkills then
+					for _, list in ipairs({ socketGroupSkillList, env.player.activeSkillList }) do
+						for i = #list, 1, -1 do
+							if removedSkills[list[i]] then
+								t_remove(list, i)
+							end
+						end
+					end
+				end
+
 				if not slotHasActiveSkill and group.displayGemList then
 					group.displayGemList = nil
 				end
@@ -2431,7 +2483,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 
 		-- Process calculated active skill lists
 		for index, group in ipairs(build.skillsTab.socketGroupList) do
-			local slotName = group.slot and group.slot:gsub(" Swap","")
+			local slotName = group.slot and baseWeaponSlotName(group.slot)
 			socketGroupSkillListList[slotName or "noSlot"] = socketGroupSkillListList[slotName or "noSlot"] or {}
 			socketGroupSkillListList[slotName or "noSlot"][group] = socketGroupSkillListList[slotName or "noSlot"][group] or {}
 			local socketGroupSkillList = socketGroupSkillListList[slotName or "noSlot"][group]
@@ -2541,35 +2593,44 @@ function calcs.initEnv(build, mode, override, specEnv)
 			calcs.buildActiveSkillModList(env, activeSkill)
 		end
 
-		-- Rebuild auxiliary groups assigned exclusively to the other weapon set in
-		-- that set's actor context. Their skill modifier lists retain that context
+		-- Rebuild auxiliary groups assigned exclusively to other weapon sets in
+		-- those sets' actor contexts. Their skill modifier lists retain that context
 		-- when their buffs and debuffs are applied to the selected main skill.
 		if not override.skipWeaponSetContexts then
-			local otherSet
-			local otherSetMainGroup
+			local otherSetMainGroups = { }
+			local weaponSetCount = build.itemsTab:GetWeaponSetCount(env.modDB)
 			for index, group in ipairs(build.skillsTab.socketGroupList) do
 				-- Bare default attacks have no auxiliary effects; evaluate their set when selected.
-				if group.enabled and group.usingSkillSet ~= env.weaponSet
+				if group.enabled and group.usingSkillSet ~= env.weaponSet and group.usingSkillSet <= weaponSetCount and not otherSetMainGroups[group.usingSkillSet]
 					and (group.source ~= "Default Attack" or #group.gemList > 1 or group.includeInFullDPS) then
-					otherSet = group.usingSkillSet
-					otherSetMainGroup = index
-					break
+					otherSetMainGroups[group.usingSkillSet] = index
 				end
 			end
-			if otherSet then
-				local contextOverride = copyTable(override, true)
-				contextOverride.weaponSet = otherSet
-				contextOverride.mainSocketGroup = otherSetMainGroup
-				contextOverride.skipWeaponSetContexts = true
+			if next(otherSetMainGroups) then
 				local contextMode = env.mode == "CALCS" and "CALCS" or "CALCULATOR"
-				local weaponSetEnv = calcs.initEnv(build, contextMode, contextOverride)
-				env.weaponSetEnvs = { [otherSet] = weaponSetEnv }
+				local setEnvs = { [env.weaponSet] = env }
+				env.weaponSetEnvs = { }
+				for otherSet, otherSetMainGroup in pairs(otherSetMainGroups) do
+					local contextOverride = copyTable(override, true)
+					contextOverride.weaponSet = otherSet
+					contextOverride.mainSocketGroup = otherSetMainGroup
+					contextOverride.skipWeaponSetContexts = true
+					local weaponSetEnv = calcs.initEnv(build, contextMode, contextOverride)
+					env.weaponSetEnvs[otherSet] = weaponSetEnv
+					setEnvs[otherSet] = weaponSetEnv
+				end
 				-- Preserve the uncomposed lists for checkbox validation; the composed lists
 				-- below intentionally replace groups with their assigned-set versions.
-				env.weaponSetValidationSkillList = env.player.activeSkillList
-				weaponSetEnv.weaponSetValidationSkillList = weaponSetEnv.player.activeSkillList
-				replaceWeaponSetActiveSkills(env, weaponSetEnv, otherSet)
-				replaceWeaponSetActiveSkills(weaponSetEnv, env, env.weaponSet)
+				for _, setEnv in pairs(setEnvs) do
+					setEnv.weaponSetValidationSkillList = setEnv.player.activeSkillList
+				end
+				for _, targetEnv in pairs(setEnvs) do
+					for sourceSet, sourceEnv in pairs(setEnvs) do
+						if sourceEnv ~= targetEnv then
+							replaceWeaponSetActiveSkills(targetEnv, sourceEnv, sourceSet)
+						end
+					end
+				end
 			end
 		end
 	else

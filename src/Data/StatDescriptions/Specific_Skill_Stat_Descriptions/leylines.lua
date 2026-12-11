@@ -11,11 +11,11 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal {0}% more Spell damage while on a Leyline"
+				text="Deal {0}% more damage while on a Leyline"
 			}
 		},
 		stats={
-			[1]="skill_leylines_spell_damage_+%_final"
+			[1]="skill_leylines_damage_+%_final"
 		}
 	},
 	[2]={
@@ -114,7 +114,7 @@ return {
 	["active_skill_area_of_effect_radius"]=3,
 	["active_skill_base_area_of_effect_radius"]=4,
 	parent="skill_stat_descriptions",
+	["skill_leylines_damage_+%_final"]=1,
 	["skill_leylines_respawn_time_ms"]=5,
-	["skill_leylines_spell_damage_+%_final"]=1,
 	["skill_leylines_ward_degeneration_per_minute"]=2
 }

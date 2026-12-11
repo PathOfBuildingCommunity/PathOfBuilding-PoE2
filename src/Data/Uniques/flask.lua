@@ -64,7 +64,7 @@ Transcendent Mana Flask
 League: Runes of Aldur
 (200-300)% increased Amount Recovered
 70% reduced Recovery rate
-(50-60)% reduced Charges
+(50-60)% reduced maximum Charges
 Lose 5% Life per second while you have no Runic Ward during Effect
 Mana Recovery from Flasks can Overflow maximum Mana during Effect
 ]],
@@ -75,7 +75,7 @@ Antidote Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Poisoned
-Recover Life equal to (15-20)% of Mana Flask's Recovery Amount when used
+Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used
 Recover Mana equal to (15-20)% of Life Flask's Recovery Amount when used
 ]],[[
 Beira's Anguish
@@ -83,7 +83,7 @@ Dousing Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Ignited
-(20-25)% Chance to gain a Charge when you kill an enemy
+(20-25)% Chance to gain a charge when you kill an enemy
 Creates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life
 ]],[[
 The Black Cat
@@ -128,7 +128,7 @@ Thawing Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Frozen
-(20-25)% Chance to gain a Charge when you kill an enemy
+(20-25)% Chance to gain a charge when you kill an enemy
 Energy Shield Recharge starts on use
 ]],[[
 Ngamahu's Chosen
@@ -136,7 +136,7 @@ Ruby Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you take Fire damage from a Hit
-(30-40)% increased Charges
+(30-40)% increased maximum Charges
 Grants up to your maximum Rage on use
 ]],[[
 Rite of Passage

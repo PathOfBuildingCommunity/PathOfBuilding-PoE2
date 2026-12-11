@@ -1643,4 +1643,413 @@ statMap = {
 },
 #mods
 #skillEnd
+
+#skill ArohonguiBloodMoonPlayer
+#set ArohonguiBloodMoonPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ArohonguiBloodMoonFragmentsPlayer
+#set ArohonguiBloodMoonIceFragmentsPlayer
+#flags
+#mods
+#skillEnd
+
+#skill BladeVortexPlayer
+#set BladeVortexPlayer
+#flags
+#mods
+#set BladeVortexStormPlayer
+#flags
+#mods
+#set BladeVortexDisplayOnlyDoNotEdit
+#flags
+#mods
+#skillEnd
+
+#skill BladeOfNightPlayer
+#set BladeOfNightPlayer
+#flags
+#mods
+#set BladeOfNightStealthPlayer
+#flags
+#mods
+#skillEnd
+
+#skill EngulfedInDarknessPlayer
+#set EngulfedInDarknessPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FlameEffigyPlayer
+#set FlameEffigyPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FlameEffigyProjectilePlayer
+#set FlameEffigyProjectilePlayer
+#flags
+#mods
+#skillEnd
+
+#skill CandlemakersIncineratePlayer
+#set CandlemakersIncineratePlayer
+#flags
+#mods
+#skillEnd
+
+#skill CloakOfDarknessPlayer
+#set CloakOfDarknessPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ClusterTrapThrowPlayer
+#set ClusterTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ClusterTrapPlayer
+#set ClusterTrapPlayer
+#flags
+#mods
+#set ClusterTrapBombletPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CobraLashPlayer
+#set CobraLashPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ConcussiveTrapThrowPlayer
+#set ConcussiveTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ConcussiveTrapPlayer
+#set ConcussiveTrapPlayer
+#flags
+#mods
+#set ConcussiveTrapFrozenExplosionPlayer
+#flags
+#mods
+#set ConcussiveTrapFireExplosionPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ContingencyPlanPlayer
+#set ContingencyPlanPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CrushingEarthPlayer
+#set CrushingEarthPlayer
+#flags
+#mods
+#skillEnd
+
+#skill DeadRingerPlayer
+#set DeadRingerPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportDeadRingerPlayer
+#set SupportDeadRingerPlayer
+#mods
+#skillEnd
+
+#skill DuplicityPlayer
+#set DuplicityPlayer
+#flags
+#mods
+#skillEnd
+
+#skill EclipsePlayer
+#set EclipsePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ElectrocutionTrapThrowPlayer
+#set ElectrocutionTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ElectrocutionTrapPlayer
+#set ElectrocutionTrapPlayer
+#flags
+#mods
+#skillEnd
+
+#skill EtherealKnivesPlayer
+#set EtherealKnivesPlayer
+#flags
+#mods
+#set EtherealKnivesStealthPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FireTrapThrowPlayer
+#set FireTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FireTrapPlayer
+#set FireTrapPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FreezingTrapThrowPlayer
+#set FreezingTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FreezingTrapPlayer
+#set FreezingTrapPlayer
+#flags
+#mods
+#set FreezingTrapSecondaryPlayer
+#flags
+#mods
+#skillEnd
+
+#skill IceFragmentsFreezingTrapPlayer
+#set IceFragmentsFreezingTrapPlayer
+#flags
+#mods
+#skillEnd
+
+#skill FungalTerrainPlayer
+#set FungalTerrainPlayer
+#flags
+#mods
+#set FungalTerrainMushroomPlayer
+#flags
+#mods
+#skillEnd
+
+#skill GeyserPlayer
+#set GeyserPlayer
+#flags
+#mods
+#skillEnd
+
+#skill GrimBargainPlayer
+#set GrimBargainPlayer
+#flags
+#mods
+#skillEnd
+
+#skill JaggedEdgePlayer
+#set JaggedEdgePlayer
+#flags
+#mods
+#skillEnd
+
+#skill EternalManaTempestPlayer
+#set EternalManaTempestPlayer
+#flags
+#mods
+#skillEnd
+
+#skill NightmarePlayer
+#set NightmarePlayer
+#flags
+#mods
+#skillEnd
+
+#skill NightmareStrikePlayer
+#set NightmareStrikePlayer
+#flags
+#mods
+#skillEnd
+
+#skill NullTrapThrowPlayer
+#set NullTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill NullTrapPlayer
+#set NullTrapPlayer
+#flags
+#mods
+#skillEnd
+
+#skill PestilentVolleyPlayer
+#set PestilentVolleyPlayer
+#flags
+#mods
+#set PestilentVolleyGasDegenPlayer
+#flags
+#mods
+#set PestilentVolleyGasExplosionPlayer
+#flags
+#mods
+#skillEnd
+
+#skill PoisonTrapThrowPlayer
+#set PoisonTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill PoisonTrapPlayer
+#set PoisonTrapPlayer
+#flags
+#mods
+#set PoisonTrapGasExplosionPlayer
+#flags
+#mods
+#skillEnd
+
+#skill RaiseHuskPlayer
+#set RaiseHuskPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ScrapCollectorPlayer
+#set ScrapCollectorPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowAssaultPlayer
+#set ShadowAssaultPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowAssaultShadeStabPlayer
+#set ShadowAssaultShadeStabPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowExtractionPlayer
+#set ShadowExtractionPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowExtractionBackstabPlayer
+#set ShadowExtractionBackstabPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShardOfWinterPlayer
+#set ShardOfWinterPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShardOfWinterFragmentsPlayer
+#set ShardOfWinterIceFragmentsPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShroudPlayer
+#set ShroudPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SoulCrystalPlayer
+#set SoulCrystalPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SoulExtractionPlayer
+#set SoulExtractionPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TransiencePlayer
+#set TransiencePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ViperStrikePlayer
+#set ViperStrikePlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredViperStrikeNovaPlayer
+#set TriggeredViperStrikeNovaPlayer
+#flags
+#mods
+#skillEnd
+
+#skill VipersBitePlayer
+#set VipersBitePlayer
+#flags
+#mods
+#set VipersBiteSerpentPlayer
+#flags
+#mods
+#skillEnd
+
+#skill WeaverTrapThrowPlayer
+#set WeaverTrapThrowPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportWeaverTrapPlayer
+#set SupportWeaverTrapPlayer
+#mods
+#skillEnd
+
+#skill WhirlingBladesPlayer
+#set WhirlingBladesPlayer
+#flags
+#mods
+#skillEnd
+
+#skill WhispersOfTheDamnedPlayer
+#set WhispersOfTheDamnedPlayer
+#flags
+#mods
+#skillEnd
+
+#skill DetonatePlayer
+#set DetonatePlayer
+#flags
+#mods
+#skillEnd
+
+#skill SpiritsOfSoleraiPlayer
+#set SpiritsOfSoleraiPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SpiritsOfSoleraiSpell
+#set SpiritsOfSoleraiSpell
+#flags
+#mods
+#skillEnd
 end

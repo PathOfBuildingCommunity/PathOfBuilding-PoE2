@@ -26,9 +26,9 @@ Bolstered Mitts
 League: Dawn of the Hunt
 (60-100)% increased Armour
 (20-30)% increased Critical Damage Bonus
-Critical Hits inflict Impale
-Critical Hits cannot Extract Impale
+Critical Hits Impale
 (20-31) to (32-49) Physical Thorns damage
+UniqueCriticalsCannotConsumeImpale1
 ]],[[
 Facebreaker
 Stocky Mitts
@@ -99,6 +99,7 @@ Adds (3-5) to (6-8) Cold damage to Attacks
 Horror's Flight
 Engraved Bracers
 League: Runes of Aldur
+Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Crushing Fear
 (200-300)% increased Evasion Rating
@@ -112,7 +113,7 @@ Idle Hands
 Sectioned Bracers
 (40-60)% increased Evasion Rating
 +(60-100) to Accuracy Rating
-+(5-10) to Intelligence
++(15-25) to Intelligence
 25% increased Attack Speed while on Full Mana
 You count as on Full Mana while at 90% of maximum Mana or above
 ]],[[
@@ -158,7 +159,7 @@ Sombre Gloves
 Variant: Pre 0.1.1
 Variant: Current
 (50-80)% increased Energy Shield
-{variant:2}(20-40)% increased Fire Damage
+{variant:2}(30-50)% increased Fire Damage
 {variant:2}(10-20)% reduced Cold Damage
 {variant:1}+(15-30)% to Fire Resistance
 {variant:2}+(20-40)% to Fire Resistance
@@ -211,32 +212,32 @@ Nightscale
 Pauascale Gloves
 League: Dawn of the Hunt
 (60-100)% increased Energy Shield
-(30-50)% increased Critical Hit Chance
+(30-40)% increased Critical Hit Chance
 +(10-20) to Intelligence
 +(20-30)% to Cold Resistance
-150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
 Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
 ]],[[
 Painter's Servant
 Torn Gloves
 Variant: Pre 0.1.1
 Variant: Current
+{variant:2}Gain (5-10)% of Elemental Damage as Extra Fire Damage
+{variant:2}Gain (5-10)% of Elemental Damage as Extra Lightning Damage
+{variant:2}Gain (5-10)% of Elemental Damage as Extra Cold Damage
+33% of Elemental Damage Converted to Fire Damage
+33% of Elemental Damage Converted to Lightning Damage
+33% of Elemental Damage Converted to Cold Damage
 {variant:1}+(5-10)% to Fire Resistance
 {variant:1}+(5-10)% to Cold Resistance
 {variant:1}+(5-10)% to Lightning Resistance
-{variant:2}Gain (5-10)% of Elemental Damage as Extra Cold Damage
-{variant:2}Gain (5-10)% of Elemental Damage as Extra Fire Damage
-{variant:2}Gain (5-10)% of Elemental Damage as Extra Lightning Damage
-33% of Elemental Damage Converted to Cold Damage
-33% of Elemental Damage Converted to Fire Damage
-33% of Elemental Damage Converted to Lightning Damage
 ]],
 -- Gloves: Armour/Evasion
 [[
 Aerisvane's Wings
 Burnished Gauntlets
-(50-70)% increased Armour and Evasion
-(5-10)% increased Attack Speed
+(80-120)% increased Armour and Evasion
+(8-14)% increased Attack Speed
 +(20-30) to Intelligence
 Decimating Strike
 ]],[[
@@ -280,11 +281,11 @@ Valako's Vice
 Plate Gauntlets
 League: Dawn of the Hunt
 (50-100)% increased Armour and Evasion
+100% of Fire damage Converted to Lightning damage
 (5-10)% increased Attack Speed
 +(20-30) to Strength
 +(20-30) to Dexterity
 +(30-50)% to Lightning Resistance
-100% of Fire damage Converted to Lightning damage
 ]],
 -- Gloves: Armour/Energy Shield
 [[
@@ -293,10 +294,10 @@ Goldcast Cuffs
 Variant: Pre 0.1.1
 Variant: Current
 {variant:2}+20 to maximum Energy Shield
-+(10-20) to Intelligence
-+(5-15)% to Fire Resistance
-+(5-15)% to Cold Resistance
 100% of Fire Damage Converted to Cold Damage
++(10-20) to Intelligence
++(20-30)% to Fire Resistance
++(20-30)% to Cold Resistance
 ]],[[
 Gravebind
 Rope Cuffs
@@ -359,8 +360,8 @@ Killjoy
 Linen Wraps
 Variant: Pre 0.1.1
 Variant: Current
-(30-60)% increased Evasion and Energy Shield
-+(30-50) to maximum Life
+(70-100)% increased Evasion and Energy Shield
++(60-90) to maximum Life
 {variant:2}(20-30)% increased Critical Damage Bonus
 Flasks do not recover Life
 On-Kill Effects happen twice
@@ -373,9 +374,9 @@ Variant: Current
 (30-50)% increased Evasion and Energy Shield
 (4-6)% increased Attack Speed
 {variant:3}Cannot inflict Elemental Ailments
+All Damage from Hits Contributes to Poison Magnitude
 {variant:1}(5-10)% chance to Poison on Hit
 {variant:2,3}(20-30)% chance to Poison on Hit
-All Damage from Hits Contributes to Poison Magnitude
 ]],[[
 Thunderfist
 Utility Wraps

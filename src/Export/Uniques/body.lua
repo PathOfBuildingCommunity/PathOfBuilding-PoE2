@@ -219,7 +219,7 @@ UniqueMovementVelocityOnFullLife1
 UniqueGlobalEvasionOnFullLife1
 ]],[[
 Hyrri's Ire
-Armoured Vest
+Adorned Coat
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
@@ -418,7 +418,7 @@ UniqueChaosResist13
 UniqueLifeRecharge1
 ]],[[
 Vis Mortis
-Plated Raiment
+Scholar's Raiment
 League: Dawn of the Hunt
 UniqueLocalIncreasedEnergyShieldPercent22
 UniqueIncreasedMana43

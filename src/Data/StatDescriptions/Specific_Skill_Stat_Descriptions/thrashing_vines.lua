@@ -4,12 +4,28 @@
 return {
 	[1]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Overgrown vines deal {0}% more damage"
+			}
+		},
+		stats={
+			[1]="plant_skill_damage_+%_final_when_wet"
+		}
+	},
+	[2]={
+		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[2]={
+	[3]={
 		[1]={
 			[1]={
 				[1]={
@@ -70,7 +86,7 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -103,14 +119,14 @@ return {
 			[1]="active_skill_base_tertiary_area_of_effect_radius"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_tertiary_area_of_effect_radius"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -126,48 +142,28 @@ return {
 			[1]="awakened_forest_area_of_effect_+%_final_when_wet"
 		}
 	},
-	[6]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Time between vine growths is {0}% of this Skill's Cast Time"
-			}
-		},
-		stats={
-			[1]="awakened_forest_spawn_vines_per_X%_cast_time"
-		}
-	},
 	[7]={
 		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Limit {0} vine growth area"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=2,
-						[2]="#"
-					}
-				},
-				text="Limit {0} vine growth areas"
-			}
 		},
 		stats={
-			[1]="base_number_of_awakened_forests_allowed"
+			[1]="number_of_awakened_forests_allowed"
 		}
 	},
 	[8]={
+		[1]={
+		},
+		stats={
+			[1]="skill_effect_duration"
+		}
+	},
+	[9]={
+		[1]={
+		},
+		stats={
+			[1]="virtual_thrashing_vines_retarget_cooldown_ms"
+		}
+	},
+	[10]={
 		[1]={
 			[1]={
 				[1]={
@@ -187,34 +183,20 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[9]={
-		[1]={
-		},
-		stats={
-			[1]="number_of_awakened_forests_allowed"
-		}
-	},
-	[10]={
+	[11]={
 		[1]={
 			[1]={
 				limit={
 					[1]={
-						[1]=1,
+						[1]="#",
 						[2]="#"
 					}
 				},
-				text="Overgrown vines deal {0}% more damage"
+				text="Time between vine growths is {0}% of this Skill's Cast Time"
 			}
 		},
 		stats={
-			[1]="plant_skill_damage_+%_final_when_wet"
-		}
-	},
-	[11]={
-		[1]={
-		},
-		stats={
-			[1]="skill_effect_duration"
+			[1]="awakened_forest_spawn_vines_per_X%_cast_time"
 		}
 	},
 	[12]={
@@ -247,20 +229,63 @@ return {
 			}
 		},
 		stats={
-			[1]="thrashing_vines_retarget_cooldown_ms"
+			[1]="thrashing_vines_base_retarget_frequency_ms"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=1,
-	["active_skill_base_area_of_effect_radius"]=2,
-	["active_skill_base_tertiary_area_of_effect_radius"]=3,
-	["active_skill_tertiary_area_of_effect_radius"]=4,
-	["awakened_forest_area_of_effect_+%_final_when_wet"]=5,
-	["awakened_forest_spawn_vines_per_X%_cast_time"]=6,
-	["base_number_of_awakened_forests_allowed"]=7,
-	["base_skill_effect_duration"]=8,
-	["number_of_awakened_forests_allowed"]=9,
+	[13]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Modifiers to Cast Speed also apply to per-target vine facing interval"
+			}
+		},
+		stats={
+			[1]="skill_specific_stat_description_mode"
+		}
+	},
+	[14]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Limit {0} vine growth area"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Limit {0} vine growth areas"
+			}
+		},
+		stats={
+			[1]="base_number_of_awakened_forests_allowed"
+		}
+	},
+	["active_skill_area_of_effect_radius"]=2,
+	["active_skill_base_area_of_effect_radius"]=3,
+	["active_skill_base_tertiary_area_of_effect_radius"]=4,
+	["active_skill_tertiary_area_of_effect_radius"]=5,
+	["awakened_forest_area_of_effect_+%_final_when_wet"]=6,
+	["awakened_forest_spawn_vines_per_X%_cast_time"]=11,
+	["base_number_of_awakened_forests_allowed"]=14,
+	["base_skill_effect_duration"]=10,
+	["number_of_awakened_forests_allowed"]=7,
 	parent="skill_stat_descriptions",
-	["plant_skill_damage_+%_final_when_wet"]=10,
-	["skill_effect_duration"]=11,
-	["thrashing_vines_retarget_cooldown_ms"]=12
+	["plant_skill_damage_+%_final_when_wet"]=1,
+	["skill_effect_duration"]=8,
+	["skill_specific_stat_description_mode"]=13,
+	["thrashing_vines_base_retarget_frequency_ms"]=12,
+	["virtual_thrashing_vines_retarget_cooldown_ms"]=9
 }

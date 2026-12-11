@@ -264,11 +264,12 @@ for id, node in pairsSortByKey(data.nodes) do
 		["isAscendancyStart"] = node.isAscendancyStart,
 		["isMultipleChoice"] = node.isMultipleChoice,
 		["isMultipleChoiceOption"] = node.isMultipleChoiceOption,
+		["isMultipleChoiceVariant"] = node.isMultipleChoiceVariant,
 		["isFreeAllocate"] = node.isFree,
 		["ascendancyName"] = node.ascendancyId and ascendancySearchNameById[node.ascendancyId] or nil,
-		["connections"] = { }
+		["connections"] = { },
+		["stringId"] = node.id
 	}
-	nodeData["stringId"] = nodeData.name
 
 	-- Fix background for ascendancyStart
 	if node.ascendancyId then
@@ -336,6 +337,7 @@ for id, node in pairsSortByKey(data.nodes) do
 				printf("Override node ".. overrideId .. " not found")
 				return
 			end
+
 			local optionData = {
 				["id"] = overrideId,
 				["name"] = overrideNode.name,
@@ -347,6 +349,27 @@ for id, node in pairsSortByKey(data.nodes) do
 			end
 
 			table.insert(nodeData["options"], optionData)
+		end
+	end
+
+	if node.isMultipleChoiceVariant then
+		nodeData.options = { }
+		for _, variant in ipairs(node.variantEffects) do
+			local override = data.skillOverrides[tostring(variant.effect)]
+			if not override then
+				printf("Variant override " .. variant.effect .. " not found for node " .. nodeId)
+				return
+			end
+			local option = {
+				effectId = variant.effect,
+				name = escapeGGGString(override.name),
+				icon = override.icon,
+				stats = { },
+			}
+			for _, stat in ipairs(override.stats) do
+				table.insert(option.stats, sanitiseText(escapeGGGString(stat)))
+			end
+			table.insert(nodeData.options, option)
 		end
 	end
 
@@ -393,11 +416,23 @@ for id, node in pairsSortByKey(data.nodes) do
 
 	-- build unlock constraint
 	if node.unlockConstraint ~= nil then
+		-- Variant effects share the ID space with ordinary passives but aren't nodes.
+		-- Resolve them through the adjacent choice node.
+		for _, linkedId in ipairs(node.out or {}) do
+			local linkedNode = data.nodes[linkedId]
+			for _, variant in ipairs(linkedNode and linkedNode.variantEffects or {}) do
+				if #node.unlockConstraint.nodes == 1 and node.unlockConstraint.nodes[1] == variant.effect then
+					nodeData.variantRequirement = { nodeId = tonumber(linkedId), effectId = variant.effect }
+				end
+			end
+		end
 		-- Since 1.0 constraints may reference nodes missing from the export: keep only existing ones
 		local constraintNodes = { }
 		for _, constraintId in ipairs(node.unlockConstraint.nodes) do
 			local target = data.nodes[tostring(constraintId)]
-			if target and target.id ~= nil then
+			if nodeData.variantRequirement and constraintId == nodeData.variantRequirement.effectId then
+				-- Handled through the linked multiple-choice node.
+			elseif target and target.id ~= nil then
 				table.insert(constraintNodes, constraintId)
 			else
 				printf("Dropping missing unlockConstraint node " .. constraintId .. " for " .. nodeId)
@@ -409,6 +444,11 @@ for id, node in pairsSortByKey(data.nodes) do
 				["nodes"] = constraintNodes,
 			}
 		end
+	end
+
+	-- The export links the four non-allocatable Warband previews to Lessons in War.
+	if node.id:match("^AscendancyDuelist1BlankNotable%d") then
+		nodeData.variantRequirement = { nodeId = tonumber(node["in"][1]) }
 	end
 
 	-- Oracle style art only for ascendancy-bound (Oracle) constraints

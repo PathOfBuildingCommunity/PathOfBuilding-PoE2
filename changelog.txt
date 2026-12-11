@@ -1,3 +1,72 @@
+VERSION[0.25.0][2026/12/11]
+
+--- 1.0 Updates ---
+* Add 1.0 passive tree (NavroO, trompetin17, soukipedia, and Wires77)
+* Add support for a third weapon set (vaisest)
+* Update Critical Weakness for 1.0 (AdamZ-8113)
+* Update Withered for 1.0 (AdamZ-8113)
+* Update Inevitable Crits for 1.0 (vaisest)
+* Add support for many 1.0 mods and conditions (soukipedia)
+* Update Fully Broken armour to 25% (Blitz54)
+* Add support new Keystone "Arcane Archery" (AdamZ-8113)
+* Add partial support for new Keystone "Trarthan Ingenuity" (AdamZ-8113)
+
+--- New to Path of Building ---
+* Add support for Runeforged items with different stats but the same name (vaisest)
+* Add missing Runeforged quarterstaff bases (vaisest)
+* Add pob.codes build sharing support (AdamZ-8113)
+* Support added attack damage of any type equal to % of maximum Life (JannSchippmann)
+* Support resistances per equipped item with a resistance modifier (JannSchippmann)
+* Add support for elemental and minion damaging ailment magnitude mods (JannSchippmann)
+* Implement support for PoE2 triggers (vaisest)
+* Add support for PoE2 leech calculation, breakdowns, and mod parsing (majochem)
+* Add support for various Unique mods (Blitz54)
+* Add support for Tetzlapokal's Desire Life recharge (Blitz54)
+* Add the Talisman attack to Manifest Weapon (juddisjudd)
+* Support Grasping Mail properly (vaisest)
+* Allow catalysts to be used on unique jewels (vaisest)
+* Add per damage type Max Hit to power stat options (515k4)
+* Add support for Selfless Remnants (DS-Koala)
+* Add Empowered Sparks II (juddisjudd)
+* Add Traveler's Wisdom Support (trompetin17)
+
+--- User Interface ---
+* Compare tab: pin calcs breakdowns, fix items scroll height, show jewels in item sockets (Celteron)
+* Highlight nodes allocated in a different weapon set in tree comparisons (Jetttyy777)
+* Mark config conditions that something else already grants (Celteron)
+* Set gem colour to normal if missing for skill select (Blitz54)
+* Add in-game Ctrl+Shift+Click shortcut for weapon sets (vaisest)
+* Highlight same name nodes like the official site tree (vaisest)
+
+--- Fixed Calculations ---
+* Apply Mana Tempest extra lightning damage to spells (AdamZ-8113)
+* Fix Spell Totem and Ancestral Bond totem limit (AdamZ-8113)
+* Fix Bitter Dead damage not using spell and area flags (Jetttyy777)
+* Fix chill and slow magnitude on bosses (vaisest)
+* Fix some incorrect calculations of More modifiers (vaisest)
+* Fix Node Power giving nodes another node's score (juddisjudd)
+* Fix Mana Cost on Archmage (Blitz54)
+* Fix power report correctness when factoring in Armour Break (AdamZ-8113)
+
+--- Fixed Behaviours ---
+* Fix Innervate and Ice Bite I/II leaking global base Duration (Devlin1991)
+* Fix Herald of Blood explosion ignoring Attack AoE and Attack Area Damage mods (Jetttyy777)
+* Fix stale crafted affixes when affix limits shrink (ooPG233)
+
+--- Accuracy Improvements ---
+* Fix uniques losing their first mod when added from the unique database (Jetttyy777)
+
+--- Fixed Bugs ---
+* Fix gem group count warning persisting on builds with no skills (serg9375)
+* Fix white box appearing when hovering jewels instead of the tree (vaisest)
+* Fix accuracy breakdown crash for distances and hit chances with unexpected length (Celteron)
+* Fix Inspiring Ally permanently tagging the player's skill as CreatesCompanion (rockifanze)
+* Calculate EHP for the Max Hit power stats (juddisjudd)
+
+--- Other changes ---
+* Improve speed of Node Power calculation (AdamZ-8113)
+* Improve tree report performance (vaisest)
+
 VERSION[0.24.0][2026/12/08]
 
 --- New to Path of Building ---
