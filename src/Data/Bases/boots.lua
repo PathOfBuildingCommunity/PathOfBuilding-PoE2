@@ -75,10 +75,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStr7"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, str_armour = true, },
+	tags = { armour = true, boots = true, default = true, oriath_basetype = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 199, },
-	req = { level = 52, str = 69, },
+	armour = { Armour = 206, },
+	req = { level = 54, str = 72, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStr8"] = {
 	name = "Totemic Greaves",
@@ -86,10 +86,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStr8"] = {
 	subType = "Armour",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, str_armour = true, },
+	tags = { armour = true, boots = true, default = true, str_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 244, },
-	req = { level = 65, str = 86, },
+	armour = { Armour = 230, },
+	req = { level = 61, str = 81, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStr2Cruel"] = {
 	name = "Plated Greaves",
@@ -253,8 +253,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStr7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 175, },
-	req = { level = 52, str = 69, },
+	armour = { Armour = 206, Ward = 45, },
+	req = { level = 54, str = 72, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStr8Verisium"] = {
 	name = "Runeforged Totemic Greaves",
@@ -264,8 +264,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStr8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 211, },
-	req = { level = 65, str = 86, },
+	armour = { Armour = 207, Ward = 70, },
+	req = { level = 61, str = 81, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStr4CruelVerisium"] = {
 	name = "Runeforged Elegant Greaves",
@@ -432,7 +432,7 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex3"] = {
 	req = { level = 16, dex = 23, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex4"] = {
-	name = "Steeltoe Boots",
+	name = "Studded Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -470,10 +470,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex7"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, dex_armour = true, },
+	tags = { armour = true, boots = true, default = true, dex_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 180, },
-	req = { level = 52, dex = 69, },
+	armour = { Evasion = 186, },
+	req = { level = 54, dex = 72, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex8"] = {
 	name = "Embroidered Boots",
@@ -481,10 +481,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex8"] = {
 	subType = "Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, dex_armour = true, },
+	tags = { armour = true, boots = true, default = true, dex_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 222, },
-	req = { level = 65, dex = 86, },
+	armour = { Evasion = 209, },
+	req = { level = 61, dex = 81, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex2Cruel"] = {
 	name = "Bound Boots",
@@ -608,7 +608,7 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex3Verisium"] = {
 	req = { level = 16, dex = 23, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex4Verisium"] = {
-	name = "Runeforged Steeltoe Boots",
+	name = "Runeforged Studded Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -648,8 +648,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, dex_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 175, },
-	req = { level = 52, dex = 69, },
+	armour = { Evasion = 186, Ward = 45, },
+	req = { level = 54, dex = 72, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex8Verisium"] = {
 	name = "Runeforged Embroidered Boots",
@@ -659,8 +659,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, dex_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 211, },
-	req = { level = 65, dex = 86, },
+	armour = { Evasion = 188, Ward = 70, },
+	req = { level = 61, dex = 81, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex4CruelVerisium"] = {
 	name = "Runeforged Studded Boots",
@@ -755,7 +755,7 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex3VerisiumUnique1"] = {
 	req = { level = 38, dex = 51, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1"] = {
-	name = "Runemastered Steeltoe Boots",
+	name = "Runemastered Studded Boots",
 	type = "Boots",
 	subType = "Evasion",
 	quality = 20,
@@ -789,6 +789,18 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex2EndgameVerisiumUnique1"] = 
 	implicitModTypes = { },
 	armour = { Evasion = 178, Ward = 74, },
 	req = { level = 65, dex = 86, },
+}
+itemBases["Metadata/Items/Armours/Boots/FourBootsDexUnique1"] = {
+	name = "Featherweight Boots",
+	type = "Boots",
+	subType = "Evasion",
+	quality = 20,
+	hidden = true,
+	socketLimit = 3,
+	tags = { armour = true, boots = true, default = true, dex_armour = true, },
+	implicitModTypes = { },
+	armour = { },
+	req = { },
 }
 
 itemBases["Metadata/Items/Armours/Boots/FourBootsInt1"] = {
@@ -863,10 +875,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsInt7"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, int_armour = true, },
+	tags = { armour = true, boots = true, default = true, int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 57, },
-	req = { level = 52, int = 69, },
+	armour = { EnergyShield = 58, },
+	req = { level = 54, int = 72, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsInt8"] = {
 	name = "Elaborate Sandals",
@@ -874,10 +886,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsInt8"] = {
 	subType = "Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, int_armour = true, },
+	tags = { armour = true, boots = true, default = true, int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { EnergyShield = 68, },
-	req = { level = 65, int = 86, },
+	armour = { EnergyShield = 64, },
+	req = { level = 61, int = 81, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsInt2Cruel"] = {
 	name = "Laced Sandals",
@@ -1041,8 +1053,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsInt7Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 175, },
-	req = { level = 52, int = 69, },
+	armour = { EnergyShield = 58, Ward = 45, },
+	req = { level = 54, int = 72, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsInt8Verisium"] = {
 	name = "Runeforged Elaborate Sandals",
@@ -1052,8 +1064,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsInt8Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 211, },
-	req = { level = 65, int = 86, },
+	armour = { EnergyShield = 58, Ward = 70, },
+	req = { level = 61, int = 81, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsInt4CruelVerisium"] = {
 	name = "Runeforged Elegant Slippers",
@@ -1235,10 +1247,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex5"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, str_dex_armour = true, },
+	tags = { armour = true, boots = true, default = true, oriath_basetype = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 109, Evasion = 99, },
-	req = { level = 52, str = 38, dex = 38, },
+	armour = { Armour = 113, Evasion = 102, },
+	req = { level = 54, str = 40, dex = 40, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex6"] = {
 	name = "Bold Sabatons",
@@ -1246,10 +1258,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex6"] = {
 	subType = "Armour/Evasion",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, str_dex_armour = true, },
+	tags = { armour = true, boots = true, default = true, str_dex_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 134, Evasion = 122, },
-	req = { level = 65, str = 47, dex = 47, },
+	armour = { Armour = 126, Evasion = 115, },
+	req = { level = 61, str = 45, dex = 45, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex1Cruel"] = {
 	name = "Soldiering Sabatons",
@@ -1380,8 +1392,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex5Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 175, },
-	req = { level = 52, str = 38, dex = 38, },
+	armour = { Armour = 113, Evasion = 102, Ward = 45, },
+	req = { level = 54, str = 40, dex = 40, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex6Verisium"] = {
 	name = "Runeforged Bold Sabatons",
@@ -1391,8 +1403,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex6Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 211, },
-	req = { level = 65, str = 47, dex = 47, },
+	armour = { Armour = 114, Evasion = 103, Ward = 70, },
+	req = { level = 61, str = 45, dex = 45, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrDex3CruelVerisium"] = {
 	name = "Runeforged Bastion Sabatons",
@@ -1551,10 +1563,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt5"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, str_int_armour = true, },
+	tags = { armour = true, boots = true, default = true, oriath_basetype = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 109, EnergyShield = 31, },
-	req = { level = 52, str = 38, int = 38, },
+	armour = { Armour = 113, EnergyShield = 32, },
+	req = { level = 54, str = 40, int = 40, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt6"] = {
 	name = "Pious Leggings",
@@ -1562,10 +1574,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt6"] = {
 	subType = "Armour/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, str_int_armour = true, },
+	tags = { armour = true, boots = true, default = true, str_int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Armour = 134, EnergyShield = 37, },
-	req = { level = 65, str = 47, int = 47, },
+	armour = { Armour = 126, EnergyShield = 35, },
+	req = { level = 61, str = 45, int = 45, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt1Cruel"] = {
 	name = "Adherent Leggings",
@@ -1696,8 +1708,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt5Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 175, },
-	req = { level = 52, str = 38, int = 38, },
+	armour = { Armour = 113, EnergyShield = 32, Ward = 45, },
+	req = { level = 54, str = 40, int = 40, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt6Verisium"] = {
 	name = "Runeforged Pious Leggings",
@@ -1707,8 +1719,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt6Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Ward = 211, },
-	req = { level = 65, str = 47, int = 47, },
+	armour = { Armour = 114, EnergyShield = 32, Ward = 70, },
+	req = { level = 61, str = 45, int = 45, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsStrInt3CruelVerisium"] = {
 	name = "Runeforged Shamanistic Leggings",
@@ -1853,10 +1865,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt5"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, dex_int_armour = true, },
+	tags = { armour = true, boots = true, default = true, dex_int_armour = true, oriath_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 99, EnergyShield = 31, },
-	req = { level = 52, dex = 38, int = 38, },
+	armour = { Evasion = 102, EnergyShield = 32, },
+	req = { level = 54, dex = 40, int = 40, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt6"] = {
 	name = "Bladed Shoes",
@@ -1864,10 +1876,10 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt6"] = {
 	subType = "Evasion/Energy Shield",
 	quality = 20,
 	socketLimit = 3,
-	tags = { armour = true, boots = true, default = true, dex_int_armour = true, },
+	tags = { armour = true, boots = true, default = true, dex_int_armour = true, thebeast_basetype = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 122, EnergyShield = 37, },
-	req = { level = 65, dex = 47, int = 47, },
+	armour = { Evasion = 115, EnergyShield = 35, },
+	req = { level = 61, dex = 45, int = 45, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt1Cruel"] = {
 	name = "Wayfarer Shoes",
@@ -1998,8 +2010,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt5Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 175, },
-	req = { level = 52, dex = 38, int = 38, },
+	armour = { Evasion = 102, EnergyShield = 32, Ward = 45, },
+	req = { level = 54, dex = 40, int = 40, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt6Verisium"] = {
 	name = "Runeforged Bladed Shoes",
@@ -2009,8 +2021,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt6Verisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, dex_int_armour = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Ward = 211, },
-	req = { level = 65, dex = 47, int = 47, },
+	armour = { Evasion = 103, EnergyShield = 32, Ward = 70, },
+	req = { level = 61, dex = 45, int = 45, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDexInt3CruelVerisium"] = {
 	name = "Runeforged Treerunner Shoes",
@@ -2136,7 +2148,7 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsStrDexInt1VerisiumUnique1"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, runeforged = true, str_dex_int_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 45, Evasion = 41, EnergyShield = 12, Ward = 106, },
+	armour = { Armour = 67, Evasion = 61, EnergyShield = 19, Ward = 148, },
 	req = { level = 65, str = 34, dex = 34, int = 34, },
 }
 
@@ -2150,5 +2162,15 @@ itemBases["Metadata/Items/Armours/Boots/BootsDemigods1"] = {
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	armour = { },
 	req = { level = 12, },
+}
+itemBases["Metadata/Items/Armours/Boots/FourBootsDemigod"] = {
+	name = "Golden Greaves",
+	type = "Boots",
+	quality = 20,
+	socketLimit = 3,
+	tags = { armour = true, boots = true, default = true, },
+	implicitModTypes = { },
+	armour = { },
+	req = { },
 }
 			end

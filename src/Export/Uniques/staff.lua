@@ -111,7 +111,7 @@ UniqueCausesBleeding1
 UniqueAttackerTakesDamage1
 ]],[[
 Collapsing Horizon
-Wyrm Quarterstaff
+Aeonic Quarterstaff
 Source: Drops from unique{Kosis, The Revelation}
 UniqueWeaponElementalDamage1
 UniqueLocalCriticalStrikeChance4

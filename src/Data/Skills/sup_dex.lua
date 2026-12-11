@@ -7,7 +7,7 @@
 ---@cast mod SkillModFunction
 skills["SupportAdhesiveGrenadesPlayer"] = {
 	name = "Adhesive Grenades I",
-	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land, but doing lower damage when they detonate.",
+	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they initially land.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Grenade, },
@@ -29,9 +29,6 @@ skills["SupportAdhesiveGrenadesPlayer"] = {
 			},
 			baseFlags = {
 			},
-			constantStats = {
-				{ "support_sticky_grenade_damage_+%_final", -10 },
-			},
 			stats = {
 				"grenade_skill_does_not_bounce_off_ground",
 			},
@@ -43,7 +40,7 @@ skills["SupportAdhesiveGrenadesPlayer"] = {
 }
 skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 	name = "Adhesive Grenades II",
-	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land.",
+	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they initially land, and deal more damage the longer they've been halted.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Grenade, },
@@ -65,6 +62,10 @@ skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 			},
 			baseFlags = {
 			},
+			constantStats = {
+				{ "grenade_hit_damage_+%_final_per_500_ms_stopped_cap", 40 },
+				{ "grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap", 10 },
+			},
 			stats = {
 				"grenade_skill_does_not_bounce_off_ground",
 			},
@@ -76,10 +77,10 @@ skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 }
 skills["SupportAdmixturePlayer"] = {
 	name = "Admixture",
-	description = "Supports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.",
+	description = "Supports any Skill that Hits. Bleeding inflicted by those Hits is more effective against Poisoned targets, and Poison is more effective against Bleeding targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.DegenOnlySpellDamage, },
 	gemFamily = { "Admixture",},
@@ -115,7 +116,7 @@ skills["SupportAdmixturePlayer"] = {
 }
 skills["SupportAilithLineagePlayer"] = {
 	name = "Ailith's Chimes",
-	description = "Supports Skills which can expend Combo. On expending Combo with Supported Skills, you have a chance to gain Power Charges based on the amount of Combo expended.",
+	description = "Supports Skills which can expend Combo. On expending Combo with Supported Skills, you gain a Power Charge",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.ComboStacking, },
@@ -136,7 +137,7 @@ skills["SupportAilithLineagePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_%_to_gain_power_charges_per_combo_spent", 25 },
+				{ "chance_%_to_gain_a_power_charge_per_combo_spent", 100 },
 			},
 			stats = {
 			},
@@ -148,10 +149,10 @@ skills["SupportAilithLineagePlayer"] = {
 }
 skills["SupportAlignmentPlayer"] = {
 	name = "Alignment I",
-	description = "Supports Bow Attacks. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction deal much more Damage. Cannot Support Channelled Skills.",
+	description = "Supports Bow Attacks that Hit. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction deal much more damage. Cannot Support Channelled Skills.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Channel, },
 	gemFamily = { "Alignment",},
@@ -181,10 +182,10 @@ skills["SupportAlignmentPlayer"] = {
 }
 skills["SupportAlignmentPlayerTwo"] = {
 	name = "Alignment II",
-	description = "Supports Bow Attacks. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction deal much more Damage. Cannot Support Channelled Skills.",
+	description = "Supports Bow Attacks that Hit. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction deal much more damage. Cannot Support Channelled Skills.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Channel, },
 	gemFamily = { "Alignment",},
@@ -247,7 +248,7 @@ skills["SupportAlignmentPlayerThree"] = {
 }
 skills["SupportAmmoConservationPlayer"] = {
 	name = "Ammo Conservation I",
-	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a Bolt when firing.",
+	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a bolt when firing.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
@@ -282,7 +283,7 @@ skills["SupportAmmoConservationPlayer"] = {
 }
 skills["SupportAmmoConservationPlayerTwo"] = {
 	name = "Ammo Conservation II",
-	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a Bolt when firing.",
+	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a bolt when firing.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
@@ -316,8 +317,8 @@ skills["SupportAmmoConservationPlayerTwo"] = {
 	}
 }
 skills["SupportAmmoConservationPlayerThree"] = {
-	name = "Ammo Conservation III",
-	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a Bolt when firing, at the cost of Reload speed.",
+	name = "Measured Ammo Conservation",
+	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a bolt when firing, at the cost of Reload speed.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
@@ -329,7 +330,7 @@ skills["SupportAmmoConservationPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Ammo Conservation III",
+			label = "Measured Ammo Conservation",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -343,7 +344,7 @@ skills["SupportAmmoConservationPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "crossbow_attack_%_chance_to_not_consume_ammo", 30 },
+				{ "crossbow_attack_%_chance_to_not_consume_ammo", 35 },
 				{ "support_ammo_conservation_crossbow_reload_speed_+%_final", -20 },
 			},
 			stats = {
@@ -356,10 +357,10 @@ skills["SupportAmmoConservationPlayerThree"] = {
 }
 skills["SupportArakaalisLustPlayer"] = {
 	name = "Arakaali's Lust",
-	description = "Supports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.",
+	description = "Supports any Skill that Hits, causing it to deal more damage the more Poisons are on the target.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "ArakaaliLineage",},
@@ -385,7 +386,7 @@ skills["SupportArakaalisLustPlayer"] = {
 			},
 			constantStats = {
 				{ "support_debilitate_hit_damage_+%_final_per_poison_stack", 8 },
-				{ "support_debilitate_hit_damage_max_poison_stacks", 40 },
+				{ "support_debilitate_hit_damage_+%_final_max", 40 },
 			},
 			stats = {
 			},
@@ -405,7 +406,7 @@ skills["SupportAmmoConservationPlayerFour"] = {
 	excludeSkillTypes = { },
 	gemFamily = { "AmmoConservation",},
 	isLineage = true,
-	flavourText = {"Confident their enemy was defenseless, the Keitans brazenly", "charged the walls - but Arjun's ammunition supply reports", "had been... 'inaccurate'... just like everything else Bardiyan.", },
+	flavourText = {"Confident their enemy was defenceless, the Keitans brazenly", "charged the walls - but Arjun's ammunition supply reports", "had been... 'inaccurate'... just like everything else Bardiyan.", },
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -429,7 +430,7 @@ skills["SupportAmmoConservationPlayerFour"] = {
 }
 skills["SupportAtzirisImpatiencePlayer"] = {
 	name = "Atziri's Impatience",
-	description = "Supports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.",
+	description = "Supports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or Skills used by Minions.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -462,11 +463,11 @@ skills["SupportAtzirisImpatiencePlayer"] = {
 	}
 }
 skills["SupportBlindPlayer"] = {
-	name = "Blind I",
-	description = "Supports any skill that Hits enemies, causing them to Blind on Hit.",
+	name = "Surprise Attack",
+	description = "Supports any Skill that Hits, causing it to Blind on Hit against targets on full life.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Blind",},
@@ -475,15 +476,13 @@ skills["SupportBlindPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Blind I",
+			label = "Surprise Attack",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
-			constantStats = {
-				{ "global_chance_to_blind_on_hit_%", 100 },
-			},
 			stats = {
+				"blind_on_hit_vs_enemies_on_full_life",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -492,11 +491,11 @@ skills["SupportBlindPlayer"] = {
 	}
 }
 skills["SupportBlindPlayerTwo"] = {
-	name = "Blind II",
-	description = "Supports any skill that Hits enemies, causing them to Blind on Hit with increased effect.",
+	name = "Blinding Potency",
+	description = "Supports any Skill that Hits, causing Blind it inflicts to have increased effect.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Blind",},
@@ -505,14 +504,13 @@ skills["SupportBlindPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Blind II",
+			label = "Blinding Potency",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
 			constantStats = {
-				{ "global_chance_to_blind_on_hit_%", 100 },
-				{ "blind_effect_+%", 20 },
+				{ "blind_effect_+%", 40 },
 			},
 			stats = {
 			},
@@ -524,10 +522,10 @@ skills["SupportBlindPlayerTwo"] = {
 }
 skills["SupportBlindsidePlayer"] = {
 	name = "Blindside",
-	description = "Supports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.",
+	description = "Supports any Skill that Hits. Supported Skills are more likely to Critically Hit Blinded targets, and deal more damage with Critical Hits against Blinded targets, but cannot themselves inflict Blind.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.DegenOnlySpellDamage, },
 	gemFamily = { "Blindside",},
@@ -563,11 +561,11 @@ skills["SupportBlindsidePlayer"] = {
 	}
 }
 skills["SupportBountyPlayer"] = {
-	name = "Bounty I",
-	description = "Supports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.",
+	name = "Bounty",
+	description = "Supports any Skill that Hits, causing enemies it kills to grant Flask and Charm charges.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Bounty",},
@@ -576,15 +574,14 @@ skills["SupportBountyPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Bounty I",
+			label = "Bounty",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_mana_flask_charges_gained_+%_final_from_killing_blow", 50 },
-				{ "support_life_flask_charges_gained_+%_final_from_killing_blow", 50 },
-				{ "support_charm_charges_gained_+%_final_from_killing_blow", 50 },
+				{ "gain_X_flask_and_charm_charges_on_kill", 5 },
+				{ "gain_X_flask_and_charm_charges_after_4_seconds_after_on_kill", 10 },
 			},
 			stats = {
 			},
@@ -596,10 +593,10 @@ skills["SupportBountyPlayer"] = {
 }
 skills["SupportBountyPlayerTwo"] = {
 	name = "Bounty II",
-	description = "Supports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.",
+	description = "Supports any Skill that Hits, causing enemies it kills to grant more Flask and Charm charges.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Bounty",},
@@ -628,10 +625,10 @@ skills["SupportBountyPlayerTwo"] = {
 }
 skills["SupportBurstingPlaguePlayer"] = {
 	name = "Bursting Plague",
-	description = "Supports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.",
+	description = "Supports any Skill that Hits, causing enemies it Poisons to gain Plague over time and explode in a Plague Burst on death. Cannot Support Skills used by Minions.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "BurstingPlague",},
@@ -663,14 +660,14 @@ skills["PlagueBurstPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RangerPlagueBearerSkill.dds",
 	description = "Triggered when an enemy Poisoned by a supported skill dies, dealing Physical damage around them based on the built-up Plague.",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Chaos] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Chaos] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[1] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
@@ -689,6 +686,7 @@ skills["PlagueBurstPlayer"] = {
 			stats = {
 				"is_area_damage",
 				"plague_burst_triggered_by_bursting_plague_death",
+				"cannot_poison",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -731,10 +729,10 @@ skills["SupportCadencePlayer"] = {
 }
 skills["SupportCaltropsPlayer"] = {
 	name = "Caltrops",
-	description = "Supports Ranged Spear Attacks. Supported Skills create Caltrops when Projectiles they create reach the end of their flight.",
+	description = "Supports ranged Spear Attacks. Supported Skills create Caltrops when Projectiles they create reach the end of their flight.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Spear, SkillType.RangedAttack, SkillType.AND, },
+	requireSkillTypes = { SkillType.Spear, SkillType.RangedAttack, SkillType.AND, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.SkillGrantedBySupport, },
 	gemFamily = { "Caltrops",},
@@ -762,14 +760,53 @@ skills["TriggeredCaltropsPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	description = "Maims and deals Attack area damage when triggered by an Enemy. Caltrops are destroyed when triggered, and a maximum of 20 Caltrops can be active at once.",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Hazard] = true, [SkillType.Duration] = true, [SkillType.CannotChain] = true, [SkillType.Attack] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Hazard] = true, [SkillType.Duration] = true, [SkillType.CannotChain] = true, [SkillType.Attack] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { attackTime = 1, levelRequirement = 0, cost = { Mana = 0, }, },
+		[1] = { attackTime = 1, baseMultiplier = 0.75, levelRequirement = 0, },
+		[2] = { baseMultiplier = 0.82, levelRequirement = 0, },
+		[3] = { baseMultiplier = 0.91, levelRequirement = 0, },
+		[4] = { baseMultiplier = 0.99, levelRequirement = 0, },
+		[5] = { baseMultiplier = 1.07, levelRequirement = 0, },
+		[6] = { baseMultiplier = 1.15, levelRequirement = 0, },
+		[7] = { baseMultiplier = 1.23, levelRequirement = 0, },
+		[8] = { baseMultiplier = 1.3, levelRequirement = 0, },
+		[9] = { baseMultiplier = 1.37, levelRequirement = 0, },
+		[10] = { baseMultiplier = 1.44, levelRequirement = 0, },
+		[11] = { baseMultiplier = 1.51, levelRequirement = 0, },
+		[12] = { baseMultiplier = 1.58, levelRequirement = 0, },
+		[13] = { baseMultiplier = 1.66, levelRequirement = 0, },
+		[14] = { baseMultiplier = 1.75, levelRequirement = 0, },
+		[15] = { baseMultiplier = 1.83, levelRequirement = 0, },
+		[16] = { baseMultiplier = 1.92, levelRequirement = 0, },
+		[17] = { baseMultiplier = 2.02, levelRequirement = 0, },
+		[18] = { baseMultiplier = 2.12, levelRequirement = 0, },
+		[19] = { baseMultiplier = 2.23, levelRequirement = 0, },
+		[20] = { baseMultiplier = 2.34, levelRequirement = 0, },
+		[21] = { baseMultiplier = 2.46, levelRequirement = 0, },
+		[22] = { baseMultiplier = 2.58, levelRequirement = 0, },
+		[23] = { baseMultiplier = 2.71, levelRequirement = 0, },
+		[24] = { baseMultiplier = 2.84, levelRequirement = 0, },
+		[25] = { baseMultiplier = 2.99, levelRequirement = 0, },
+		[26] = { baseMultiplier = 3.13, levelRequirement = 0, },
+		[27] = { baseMultiplier = 3.29, levelRequirement = 0, },
+		[28] = { baseMultiplier = 3.46, levelRequirement = 0, },
+		[29] = { baseMultiplier = 3.63, levelRequirement = 0, },
+		[30] = { baseMultiplier = 3.81, levelRequirement = 0, },
+		[31] = { baseMultiplier = 4, levelRequirement = 0, },
+		[32] = { baseMultiplier = 4.2, levelRequirement = 0, },
+		[33] = { baseMultiplier = 4.41, levelRequirement = 0, },
+		[34] = { baseMultiplier = 4.63, levelRequirement = 0, },
+		[35] = { baseMultiplier = 4.86, levelRequirement = 0, },
+		[36] = { baseMultiplier = 5.11, levelRequirement = 0, },
+		[37] = { baseMultiplier = 5.36, levelRequirement = 0, },
+		[38] = { baseMultiplier = 5.63, levelRequirement = 0, },
+		[39] = { baseMultiplier = 5.91, levelRequirement = 0, },
+		[40] = { baseMultiplier = 6.21, levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -783,14 +820,13 @@ skills["TriggeredCaltropsPlayer"] = {
 				area = true,
 			},
 			constantStats = {
-				{ "triggered_by_caltrops_support_%", 100 },
 				{ "base_number_of_projectiles", 1 },
 				{ "active_skill_base_area_of_effect_radius", 5 },
 				{ "active_skill_base_secondary_area_of_effect_radius", 30 },
 				{ "base_skill_effect_duration", 8000 },
-				{ "active_skill_has_%_standard_scaling_attack_damage", 75 },
 			},
 			stats = {
+				"skill_triggered_by_support_which_grants_it",
 				"global_maim_on_hit",
 				"additive_thorns_damage_modifiers_apply_to_attack_damage",
 				"replace_main_hand_unarmed_attack_stats_with_nothing_type",
@@ -801,13 +837,52 @@ skills["TriggeredCaltropsPlayer"] = {
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
 			},
 		},
 	}
 }
 skills["SupportChainPlayer"] = {
 	name = "Chain I",
-	description = "Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.",
+	description = "Supports Projectile Skills and any other Skills that Chain, causing them to Chain additional times.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Chains, SkillType.Projectile, },
@@ -831,7 +906,7 @@ skills["SupportChainPlayer"] = {
 			},
 			constantStats = {
 				{ "number_of_chains", 1 },
-				{ "support_chain_hit_damage_+%_final", -30 },
+				{ "support_chain_hit_damage_+%_final_after_chaining", -30 },
 			},
 			stats = {
 			},
@@ -843,7 +918,7 @@ skills["SupportChainPlayer"] = {
 }
 skills["SupportChainPlayerTwo"] = {
 	name = "Chain II",
-	description = "Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.",
+	description = "Supports Projectile Skills and any other Skills that Chain, causing them to Chain additional times.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Chains, SkillType.Projectile, },
@@ -867,7 +942,7 @@ skills["SupportChainPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "number_of_chains", 2 },
-				{ "support_chain_hit_damage_+%_final", -50 },
+				{ "support_chain_hit_damage_+%_final_after_chaining", -50 },
 			},
 			stats = {
 			},
@@ -879,7 +954,7 @@ skills["SupportChainPlayerTwo"] = {
 }
 skills["SupportChainPlayerThree"] = {
 	name = "Chain III",
-	description = "Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.",
+	description = "Supports Projectile Skills and any other Skills that Chain, causing them to Chain additional times.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Chains, SkillType.Projectile, },
@@ -903,7 +978,7 @@ skills["SupportChainPlayerThree"] = {
 			},
 			constantStats = {
 				{ "number_of_chains", 2 },
-				{ "support_chain_hit_damage_+%_final", -40 },
+				{ "support_chain_hit_damage_+%_final_after_chaining", -40 },
 			},
 			stats = {
 			},
@@ -915,7 +990,7 @@ skills["SupportChainPlayerThree"] = {
 }
 skills["SupportChargeProfusionPlayer"] = {
 	name = "Charge Profusion I",
-	description = "Supports skills that can generate Charges, giving them a chance to generate an additional Charge when they do so.",
+	description = "Supports Skills that can generate Charges, giving them a chance to generate an additional Charge when they do so.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.GeneratesCharges, },
@@ -945,7 +1020,7 @@ skills["SupportChargeProfusionPlayer"] = {
 }
 skills["SupportChargeProfusionPlayerTwo"] = {
 	name = "Charge Profusion II",
-	description = "Supports skills that can generate Charges, giving them a chance to generate an additional Charge when they do so, as well as a chance to generate an additional Charge of a random type.",
+	description = "Supports Skills that can generate Charges, giving them a chance to generate an additional Charge when they do so, as well as a chance to generate an additional Charge of a random type.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.GeneratesCharges, },
@@ -1006,53 +1081,53 @@ skills["TriggeredChargedMarkPlayer"] = {
 	name = "",
 	hidden = true,
 	icon = "",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Damage] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AreaSpell] = true, [SkillType.AttackInPlace] = true, [SkillType.SkillGrantedBySupport] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AreaSpell] = true, [SkillType.AttackInPlace] = true, [SkillType.SkillGrantedBySupport] = true, },
 	castTime = 0,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[2] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[3] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[4] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[5] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[6] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[7] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[8] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[9] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[10] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[11] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[12] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[13] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[14] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[15] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[16] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[17] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[18] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[19] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[20] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[21] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[22] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[23] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[24] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[25] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[26] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[27] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[28] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[29] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[30] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[31] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[32] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[33] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[34] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[35] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[36] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[37] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[38] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[39] = { levelRequirement = 0, cost = { Mana = 0, }, },
-		[40] = { levelRequirement = 0, cost = { Mana = 0, }, },
+		[1] = { levelRequirement = 0, },
+		[2] = { levelRequirement = 0, },
+		[3] = { levelRequirement = 0, },
+		[4] = { levelRequirement = 0, },
+		[5] = { levelRequirement = 0, },
+		[6] = { levelRequirement = 0, },
+		[7] = { levelRequirement = 0, },
+		[8] = { levelRequirement = 0, },
+		[9] = { levelRequirement = 0, },
+		[10] = { levelRequirement = 0, },
+		[11] = { levelRequirement = 0, },
+		[12] = { levelRequirement = 0, },
+		[13] = { levelRequirement = 0, },
+		[14] = { levelRequirement = 0, },
+		[15] = { levelRequirement = 0, },
+		[16] = { levelRequirement = 0, },
+		[17] = { levelRequirement = 0, },
+		[18] = { levelRequirement = 0, },
+		[19] = { levelRequirement = 0, },
+		[20] = { levelRequirement = 0, },
+		[21] = { levelRequirement = 0, },
+		[22] = { levelRequirement = 0, },
+		[23] = { levelRequirement = 0, },
+		[24] = { levelRequirement = 0, },
+		[25] = { levelRequirement = 0, },
+		[26] = { levelRequirement = 0, },
+		[27] = { levelRequirement = 0, },
+		[28] = { levelRequirement = 0, },
+		[29] = { levelRequirement = 0, },
+		[30] = { levelRequirement = 0, },
+		[31] = { levelRequirement = 0, },
+		[32] = { levelRequirement = 0, },
+		[33] = { levelRequirement = 0, },
+		[34] = { levelRequirement = 0, },
+		[35] = { levelRequirement = 0, },
+		[36] = { levelRequirement = 0, },
+		[37] = { levelRequirement = 0, },
+		[38] = { levelRequirement = 0, },
+		[39] = { levelRequirement = 0, },
+		[40] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -1117,10 +1192,10 @@ skills["TriggeredChargedMarkPlayer"] = {
 }
 skills["SupportChargedShotsPlayer"] = {
 	name = "Charged Shots I",
-	description = "Supports Bow Attacks. Every third shot with Supported Skills restores a portion of its Mana cost and Gains Damage as extra Lightning Damage.",
+	description = "Supports Bow Attacks that Hit. Every third shot with Supported Skills restores a portion of its Mana cost and Gains damage as extra Lightning damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "ChargedShots",},
@@ -1156,10 +1231,10 @@ skills["SupportChargedShotsPlayer"] = {
 }
 skills["SupportChargedShotsPlayerTwo"] = {
 	name = "Charged Shots II",
-	description = "Supports Bow Attacks. Every third shot with Supported Skills Gains Damage as extra Lightning Damage.",
+	description = "Supports Bow Attacks that Hit. Every third shot with Supported Skills Gains damage as extra Lightning damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Bow, SkillType.AND, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "ChargedShots",},
@@ -1194,10 +1269,10 @@ skills["SupportChargedShotsPlayerTwo"] = {
 }
 skills["SupportCharmBountyPlayer"] = {
 	name = "Charm Bounty",
-	description = "Supports any Skill that Hits Enemies, causing Enemies it kills to grant more Charm charges.",
+	description = "Supports any Skill that Hits, causing enemies it kills to grant more Charm charges.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Bounty",},
@@ -1224,10 +1299,10 @@ skills["SupportCharmBountyPlayer"] = {
 }
 skills["SupportCloseCombatPlayer"] = {
 	name = "Close Combat I",
-	description = "Supports Attacks, causing them to deal more damage to enemies based on how close they are to you.",
+	description = "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "CloseCombat",},
@@ -1260,10 +1335,10 @@ skills["SupportCloseCombatPlayer"] = {
 }
 skills["SupportCloseCombatPlayerTwo"] = {
 	name = "Close Combat II",
-	description = "Supports Attacks, causing them to deal more damage to enemies based on how close they are to you.",
+	description = "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "CloseCombat",},
@@ -1296,12 +1371,12 @@ skills["SupportCloseCombatPlayerTwo"] = {
 }
 skills["SupportComboFinisherPlayer"] = {
 	name = "Combo Finisher I",
-	description = "Supports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal more damage. Cannot support skills which already Combo.",
+	description = "Supports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal more damage. Cannot Support Skills which already Combo.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, },
 	addSkillTypes = { SkillType.ComboStacking, SkillType.SupportedByComboFinisher, SkillType.HasUsageCondition, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Cooldown, SkillType.HasUsageCondition, SkillType.SupportedByComboFinisher, SkillType.NOT, SkillType.AND, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Cooldown, SkillType.HasUsageCondition, SkillType.SupportedByComboFinisher, SkillType.NOT, SkillType.AND, SkillType.CannotHaveUsageCondition, },
 	gemFamily = { "ComboFinisher",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -1315,9 +1390,8 @@ skills["SupportComboFinisherPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_combo_finisher_required_number_of_combo_stacks", 3 },
-				{ "support_combo_finisher_damage_+%_final", 25 },
-				{ "base_combo_stacks_decay_delay_ms", 4000 },
+				{ "support_combo_finisher_required_number_of_combo_stacks", 6 },
+				{ "support_combo_finisher_damage_+%_final", 40 },
 			},
 			stats = {
 			},
@@ -1329,12 +1403,12 @@ skills["SupportComboFinisherPlayer"] = {
 }
 skills["SupportComboFinisherPlayerTwo"] = {
 	name = "Combo Finisher II",
-	description = "Supports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal massively more damage. Cannot support skills which already Combo.",
+	description = "Supports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal massively more damage. Cannot Support Skills which already Combo.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, },
 	addSkillTypes = { SkillType.ComboStacking, SkillType.SupportedByComboFinisher, SkillType.HasUsageCondition, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Cooldown, SkillType.HasUsageCondition, SkillType.SupportedByComboFinisher, SkillType.NOT, SkillType.AND, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Cooldown, SkillType.HasUsageCondition, SkillType.SupportedByComboFinisher, SkillType.NOT, SkillType.AND, SkillType.CannotHaveUsageCondition, },
 	gemFamily = { "ComboFinisher",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -1348,9 +1422,8 @@ skills["SupportComboFinisherPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_combo_finisher_required_number_of_combo_stacks", 5 },
-				{ "support_combo_finisher_damage_+%_final", 40 },
-				{ "base_combo_stacks_decay_delay_ms", 4000 },
+				{ "support_combo_finisher_required_number_of_combo_stacks", 8 },
+				{ "support_combo_finisher_damage_+%_final", 50 },
 			},
 			stats = {
 			},
@@ -1362,10 +1435,10 @@ skills["SupportComboFinisherPlayerTwo"] = {
 }
 skills["SupportCommiseratePlayer"] = {
 	name = "Commiserate",
-	description = "Supports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.",
+	description = "Supports Skills you use or Trigger yourself which Hit. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, },
 	gemFamily = { "Commiserate",},
@@ -1435,7 +1508,7 @@ skills["SupportControlledHazardPlayer"] = {
 }
 skills["SupportCooldownRecoveryPlayer"] = {
 	name = "Cooldown Recovery I",
-	description = "Supports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.",
+	description = "Supports Skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot Support the Skills of Minions.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -1454,7 +1527,7 @@ skills["SupportCooldownRecoveryPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_cooldown_reduction_cooldown_recovery_+%", 25 },
+				{ "support_cooldown_reduction_cooldown_recovery_+%", 30 },
 			},
 			stats = {
 			},
@@ -1466,7 +1539,7 @@ skills["SupportCooldownRecoveryPlayer"] = {
 }
 skills["SupportCooldownRecoveryPlayerTwo"] = {
 	name = "Cooldown Recovery II",
-	description = "Supports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.",
+	description = "Supports Skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot Support the Skills of Minions.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -1485,7 +1558,7 @@ skills["SupportCooldownRecoveryPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_cooldown_reduction_cooldown_recovery_+%", 30 },
+				{ "support_cooldown_reduction_cooldown_recovery_+%", 40 },
 			},
 			stats = {
 			},
@@ -1497,10 +1570,10 @@ skills["SupportCooldownRecoveryPlayerTwo"] = {
 }
 skills["SupportCorrosionPlayer"] = {
 	name = "Corrosion",
-	description = "Supports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.",
+	description = "Supports any Skill that Hits, causing Poison it applies to also Break target Armour. Cannot Support Skills that Consume Fully Broken Armour.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.ConsumesFullyBrokenArmour, },
 	gemFamily = { "Corrosion",},
@@ -1515,7 +1588,7 @@ skills["SupportCorrosionPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "armour_break_for_%_of_poison_damage_over_poison_duration", 80 },
+				{ "armour_break_for_%_of_poison_damage_over_poison_duration", 30 },
 			},
 			stats = {
 			},
@@ -1527,10 +1600,10 @@ skills["SupportCorrosionPlayer"] = {
 }
 skills["SupportCullingStrikePlayer"] = {
 	name = "Culling Strike I",
-	description = "Supports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.",
+	description = "Supports Attack Skills that Hit, causing them to Cull Rare and Unique targets on Hit.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "CullingStrike",},
@@ -1550,7 +1623,7 @@ skills["SupportCullingStrikePlayer"] = {
 			baseFlags = {
 			},
 			stats = {
-				"support_culling_strike_vs_rare_or_unique_enemy",
+				"culling_strike_vs_rare_or_unique_enemy",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -1560,10 +1633,10 @@ skills["SupportCullingStrikePlayer"] = {
 }
 skills["SupportCullingStrikePlayerTwo"] = {
 	name = "Culling Strike II",
-	description = "Supports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit, and increasing the threshold at which they will Cull Enemies.",
+	description = "Supports Attack Skills that Hit, causing them to Cull Rare and Unique targets on Hit, and increasing the threshold at which they will Cull targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "CullingStrike",},
@@ -1586,7 +1659,7 @@ skills["SupportCullingStrikePlayerTwo"] = {
 				{ "support_culling_strike_threshold_+%_on_cull_for_seconds_from_code", 20 },
 			},
 			stats = {
-				"support_culling_strike_vs_rare_or_unique_enemy",
+				"culling_strike_vs_rare_or_unique_enemy",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -1596,13 +1669,14 @@ skills["SupportCullingStrikePlayerTwo"] = {
 }
 skills["SupportCulminationPlayer"] = {
 	name = "Culmination I",
-	description = "Supports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills reset their Combo on use, dealing more Damage the higher Combo you had on use. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.",
+	description = "Supports Melee Attack Skills you use yourself that Hit. Supported Skills gain Combo when you successfully Strike targets with other Melee Attacks. Supported Skills reset their Combo on use, dealing more damage the higher Combo you had on use. Cannot Support Skills which already gain Combo.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Melee, SkillType.AND, },
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { SkillType.ComboStacking, SkillType.SupportedByComboMastery, SkillType.HasUsageCondition, },
-	excludeSkillTypes = { SkillType.HasUsageCondition, SkillType.SupportedByComboMastery, SkillType.NOT, SkillType.AND, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.HasUsageCondition, SkillType.SupportedByComboMastery, SkillType.NOT, SkillType.AND, SkillType.CannotHaveUsageCondition, },
 	gemFamily = { "Culmination",},
+	ignoreMinionTypes = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -1615,7 +1689,6 @@ skills["SupportCulminationPlayer"] = {
 			},
 			constantStats = {
 				{ "support_culmination_damage_+%_final_per_combo_stack", 3 },
-				{ "base_combo_stacks_decay_delay_ms", 4000 },
 				{ "skill_maximum_number_of_combo_stacks", 10 },
 			},
 			stats = {
@@ -1628,13 +1701,14 @@ skills["SupportCulminationPlayer"] = {
 }
 skills["SupportCulminationPlayerTwo"] = {
 	name = "Culmination II",
-	description = "Supports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills reset their Combo on use, dealing more Damage the higher Combo you had on use. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.",
+	description = "Supports Melee Attack Skills you use yourself that Hit. Supported Skills gain Combo when you successfully Strike targets with other Melee Attacks. Supported Skills reset their Combo on use, dealing more damage the higher Combo you had on use. Cannot Support Skills which already gain Combo.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Melee, SkillType.AND, },
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { SkillType.ComboStacking, SkillType.SupportedByComboMastery, SkillType.HasUsageCondition, },
-	excludeSkillTypes = { SkillType.HasUsageCondition, SkillType.SupportedByComboMastery, SkillType.NOT, SkillType.AND, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.HasUsageCondition, SkillType.SupportedByComboMastery, SkillType.NOT, SkillType.AND, SkillType.CannotHaveUsageCondition, },
 	gemFamily = { "Culmination",},
+	ignoreMinionTypes = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -1647,7 +1721,6 @@ skills["SupportCulminationPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_culmination_damage_+%_final_per_combo_stack", 4 },
-				{ "base_combo_stacks_decay_delay_ms", 6000 },
 				{ "skill_maximum_number_of_combo_stacks", 10 },
 			},
 			stats = {
@@ -1660,10 +1733,10 @@ skills["SupportCulminationPlayerTwo"] = {
 }
 skills["SupportDazePlayer"] = {
 	name = "Daze",
-	description = "Supports Attacks, causing them to build up Daze based on a portion of Physical Damage dealt.",
+	description = "Supports Attacks that Hit, causing them to build up Daze based on a portion of Physical damage dealt.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Discombobulate",},
@@ -1687,7 +1760,7 @@ skills["SupportDazePlayer"] = {
 }
 skills["SupportDeadlyHeraldsPlayer"] = {
 	name = "Deadly Herald",
-	description = "Supports Herald Skills, making their triggered effects deal more damage at the expense of higher Spirit cost.",
+	description = "Supports Herald Skills, causing them to deal more damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Herald, },
@@ -1722,10 +1795,10 @@ skills["SupportDeadlyHeraldsPlayer"] = {
 }
 skills["SupportDeadlyPoisonPlayer"] = {
 	name = "Deadly Poison I",
-	description = "Supports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.",
+	description = "Supports any Skill that Hits, causing it to deal less damage but inflict more potent Poison.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "DeadlyPoison",},
@@ -1761,10 +1834,10 @@ skills["SupportDeadlyPoisonPlayer"] = {
 }
 skills["SupportDeadlyPoisonPlayerTwo"] = {
 	name = "Deadly Poison II",
-	description = "Supports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.",
+	description = "Supports any Skill that Hits, causing it to deal less damage but inflict more potent Poison.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "DeadlyPoison",},
@@ -1800,7 +1873,7 @@ skills["SupportDeadlyPoisonPlayerTwo"] = {
 }
 skills["SupportDelayedGratificationPlayer"] = {
 	name = "Delayed Gratification",
-	description = "Supports Skills which require some Condition to be met for use. Supported Skills can be used an additional time after their Condition has been met, but meeting that Condition is harder.",
+	description = "Supports Skills with a Usage Condition. Supported Skills can be used an additional time after their Condition has been met, but meeting that Condition is harder.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.HasUsageCondition, },
@@ -1835,7 +1908,7 @@ skills["SupportDelayedReactionPlayer"] = {
 	description = "Supports Skills which create Hazards, causing those Hazards to only be able to trigger immediately after creation or at the end of their duration. Created Hazards have significantly lowered duration, and deal more damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Hazard, },
+	requireSkillTypes = { SkillType.Hazard, SkillType.TriggeredByTrap, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "DelayedReaction",},
@@ -1859,7 +1932,7 @@ skills["SupportDelayedReactionPlayer"] = {
 			},
 			constantStats = {
 				{ "support_sunblast_hazard_hazard_damage_+%_final", 15 },
-				{ "support_sunblast_hazard_hazard_duration_+%_final", -70 },
+				{ "support_delayed_reaction_base_hazard_duration_override", 2000 },
 			},
 			stats = {
 				"hazards_trigger_at_end_of_duration_instead",
@@ -1872,7 +1945,7 @@ skills["SupportDelayedReactionPlayer"] = {
 }
 skills["SupportDeliberationPlayer"] = {
 	name = "Deliberation",
-	description = "Supports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.",
+	description = "Supports Skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.UsableWhileMoving, },
@@ -1908,7 +1981,7 @@ skills["SupportDeliberationPlayer"] = {
 }
 skills["SupportPietysMercyPlayer"] = {
 	name = "Dominus' Grasp",
-	description = "Supports Projectile skills and any other skills that Chain, causing them to Chain more times.",
+	description = "Supports Projectile Skills and any other Skills that Chain, causing them to Chain more times.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Chains, SkillType.Projectile, },
@@ -1944,8 +2017,8 @@ skills["SupportPietysMercyPlayer"] = {
 	}
 }
 skills["SupportDurabilityPlayer"] = {
-	name = "Durability",
-	description = "Supports Skills which create objects that are destroyed after being Hit a number of times, allowing for them to last for additional Hits. Does not modify Skills used by Minions.",
+	name = "Durability I",
+	description = "Supports Skills which create objects that are destroyed after a set number of Hits, allowing for them to last for additional Hits. Cannot Support Skills used by Minions.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.ObjectDurability, },
@@ -1958,7 +2031,7 @@ skills["SupportDurabilityPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Durability",
+			label = "Durability I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -1976,10 +2049,10 @@ skills["SupportDurabilityPlayer"] = {
 }
 skills["SupportElectrocutePlayer"] = {
 	name = "Electrocute",
-	description = "Supports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.",
+	description = "Supports any Skill that Hits, causing its Lightning damage to Electrocute targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Electrocute",},
@@ -1995,7 +2068,6 @@ skills["SupportElectrocutePlayer"] = {
 			},
 			stats = {
 				"base_lightning_damage_can_electrocute",
-				"never_shock",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -2005,10 +2077,10 @@ skills["SupportElectrocutePlayer"] = {
 }
 skills["SupportEonyrsThunderPlayer"] = {
 	name = "Eonyr's Thunder",
-	description = "Supports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.",
+	description = "Supports any Skill that Hits, causing its Lightning damage to Electrocute targets but preventing it from inflicting Shock. Targets slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Electrocute",},
@@ -2039,53 +2111,53 @@ skills["TriggeredLightningDetonateDeadPlayer"] = {
 	name = "Voltaic Fulmination",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Spell] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Spell] = true, },
 	castTime = 0,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 0.3, levelRequirement = 0, storedUses = 5, },
-		[2] = { cooldown = 0.295, levelRequirement = 0, storedUses = 5, },
-		[3] = { cooldown = 0.29, levelRequirement = 0, storedUses = 5, },
-		[4] = { cooldown = 0.285, levelRequirement = 0, storedUses = 5, },
-		[5] = { cooldown = 0.28, levelRequirement = 0, storedUses = 5, },
-		[6] = { cooldown = 0.275, levelRequirement = 0, storedUses = 5, },
-		[7] = { cooldown = 0.27, levelRequirement = 0, storedUses = 5, },
-		[8] = { cooldown = 0.265, levelRequirement = 0, storedUses = 5, },
-		[9] = { cooldown = 0.26, levelRequirement = 0, storedUses = 5, },
-		[10] = { cooldown = 0.255, levelRequirement = 0, storedUses = 5, },
-		[11] = { cooldown = 0.25, levelRequirement = 0, storedUses = 5, },
-		[12] = { cooldown = 0.245, levelRequirement = 0, storedUses = 5, },
-		[13] = { cooldown = 0.24, levelRequirement = 0, storedUses = 5, },
-		[14] = { cooldown = 0.235, levelRequirement = 0, storedUses = 5, },
-		[15] = { cooldown = 0.23, levelRequirement = 0, storedUses = 5, },
-		[16] = { cooldown = 0.225, levelRequirement = 0, storedUses = 5, },
-		[17] = { cooldown = 0.22, levelRequirement = 0, storedUses = 5, },
-		[18] = { cooldown = 0.215, levelRequirement = 0, storedUses = 5, },
-		[19] = { cooldown = 0.21, levelRequirement = 0, storedUses = 5, },
-		[20] = { cooldown = 0.205, levelRequirement = 0, storedUses = 5, },
-		[21] = { cooldown = 0.2, levelRequirement = 0, storedUses = 5, },
-		[22] = { cooldown = 0.195, levelRequirement = 0, storedUses = 5, },
-		[23] = { cooldown = 0.19, levelRequirement = 0, storedUses = 5, },
-		[24] = { cooldown = 0.185, levelRequirement = 0, storedUses = 5, },
-		[25] = { cooldown = 0.18, levelRequirement = 0, storedUses = 5, },
-		[26] = { cooldown = 0.175, levelRequirement = 0, storedUses = 5, },
-		[27] = { cooldown = 0.17, levelRequirement = 0, storedUses = 5, },
-		[28] = { cooldown = 0.165, levelRequirement = 0, storedUses = 5, },
-		[29] = { cooldown = 0.16, levelRequirement = 0, storedUses = 5, },
-		[30] = { cooldown = 0.155, levelRequirement = 0, storedUses = 5, },
-		[31] = { cooldown = 0.15, levelRequirement = 0, storedUses = 5, },
-		[32] = { cooldown = 0.145, levelRequirement = 0, storedUses = 5, },
-		[33] = { cooldown = 0.14, levelRequirement = 0, storedUses = 5, },
-		[34] = { cooldown = 0.135, levelRequirement = 0, storedUses = 5, },
-		[35] = { cooldown = 0.13, levelRequirement = 0, storedUses = 5, },
-		[36] = { cooldown = 0.125, levelRequirement = 0, storedUses = 5, },
-		[37] = { cooldown = 0.12, levelRequirement = 0, storedUses = 5, },
-		[38] = { cooldown = 0.115, levelRequirement = 0, storedUses = 5, },
-		[39] = { cooldown = 0.11, levelRequirement = 0, storedUses = 5, },
-		[40] = { cooldown = 0.105, levelRequirement = 0, storedUses = 5, },
+		[1] = { levelRequirement = 0, },
+		[2] = { levelRequirement = 0, },
+		[3] = { levelRequirement = 0, },
+		[4] = { levelRequirement = 0, },
+		[5] = { levelRequirement = 0, },
+		[6] = { levelRequirement = 0, },
+		[7] = { levelRequirement = 0, },
+		[8] = { levelRequirement = 0, },
+		[9] = { levelRequirement = 0, },
+		[10] = { levelRequirement = 0, },
+		[11] = { levelRequirement = 0, },
+		[12] = { levelRequirement = 0, },
+		[13] = { levelRequirement = 0, },
+		[14] = { levelRequirement = 0, },
+		[15] = { levelRequirement = 0, },
+		[16] = { levelRequirement = 0, },
+		[17] = { levelRequirement = 0, },
+		[18] = { levelRequirement = 0, },
+		[19] = { levelRequirement = 0, },
+		[20] = { levelRequirement = 0, },
+		[21] = { levelRequirement = 0, },
+		[22] = { levelRequirement = 0, },
+		[23] = { levelRequirement = 0, },
+		[24] = { levelRequirement = 0, },
+		[25] = { levelRequirement = 0, },
+		[26] = { levelRequirement = 0, },
+		[27] = { levelRequirement = 0, },
+		[28] = { levelRequirement = 0, },
+		[29] = { levelRequirement = 0, },
+		[30] = { levelRequirement = 0, },
+		[31] = { levelRequirement = 0, },
+		[32] = { levelRequirement = 0, },
+		[33] = { levelRequirement = 0, },
+		[34] = { levelRequirement = 0, },
+		[35] = { levelRequirement = 0, },
+		[36] = { levelRequirement = 0, },
+		[37] = { levelRequirement = 0, },
+		[38] = { levelRequirement = 0, },
+		[39] = { levelRequirement = 0, },
+		[40] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -2109,66 +2181,27 @@ skills["TriggeredLightningDetonateDeadPlayer"] = {
 			constantStats = {
 				{ "triggered_by_support_electrocute_lineage_%", 100 },
 				{ "explosion_delay_ms", 400 },
+				{ "active_skill_base_area_of_effect_radius", 20 },
+				{ "skill_specific_stat_description_mode", 15 },
 			},
 			stats = {
-				"active_skill_base_area_of_effect_radius",
-				"skill_specific_stat_description_mode",
 				"triggerable_in_any_set",
 				"cannot_electrocute",
 				"display_statset_hide_usage_stats",
 				"is_area_damage",
 			},
 			levels = {
-				[1] = { 15, 5, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 15, 5, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 15, 6, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 16, 6, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 16, 7, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 16, 7, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 17, 8, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 17, 8, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 17, 9, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 18, 9, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 18, 10, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 18, 10, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 19, 11, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 19, 11, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 19, 12, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 20, 12, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 20, 13, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 20, 13, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 21, 14, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 21, 14, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 21, 15, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 22, 15, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 22, 15, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 22, 15, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 22, 16, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 22, 16, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 22, 16, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 23, 16, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 23, 17, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 23, 17, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 23, 17, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 23, 17, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 23, 18, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 24, 18, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 24, 18, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 24, 18, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 24, 19, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 24, 19, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 24, 19, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 25, 19, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { actorLevel = 1, },
 			},
 		},
 	}
 }
 skills["SupportEscalatingPoisonPlayer"] = {
 	name = "Escalating Poison",
-	description = "Supports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.",
+	description = "Supports any Skill that Hits, allowing it to inflict an extra Poison on targets but shortening the duration of those Poisons.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "EscalatingPoison",},
@@ -2205,10 +2238,10 @@ skills["SupportEscalatingPoisonPlayer"] = {
 }
 skills["SupportFerocityPlayer"] = {
 	name = "Ferocity",
-	description = "Supports Skills that you use yourself. Supported Skills will consume a Frenzy Charge on use if possible, and will gain significant Skill Speed if they do, but cannot generate Frenzy Charges. Cannot Support Skills which consume Frenzy Charges.",
+	description = "Supports Skills that you use yourself. Supported Skills will consume a Frenzy Charge on use if possible, and will gain significant Skill Speed if they do, but cannot generate Frenzy Charges. Cannot Support Skills which already consume Frenzy Charges.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.CrossbowAmmoSkill, SkillType.Attack, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { SkillType.ConsumesCharges, SkillType.SupportedByFerocity, SkillType.SkillConsumesFrenzyChargesOnUse, },
 	excludeSkillTypes = { SkillType.SkillConsumesFrenzyChargesOnUse, SkillType.SupportedByFerocity, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Ferocity",},
@@ -2244,7 +2277,7 @@ skills["SupportFerocityPlayer"] = {
 }
 skills["SupportForkPlayer"] = {
 	name = "Fork",
-	description = "Supports Projectile skills, making their Projectiles Fork.",
+	description = "Supports Projectile Skills, making their Projectiles Fork.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -2281,11 +2314,11 @@ skills["SupportForkPlayer"] = {
 }
 skills["SupportFrenziedRipostePlayer"] = {
 	name = "Frenzied Riposte",
-	description = "Supports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.",
+	description = "Supports Attacks you use or Trigger yourself that Hit, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot Support Skills which already Consume the Parried Debuff.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, },
-	addSkillTypes = { SkillType.SkillConsumesParried, SkillType.SupportedByFrenziedRiposte, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { SkillType.SkillConsumesParried, SkillType.SupportedByFrenziedRiposte, SkillType.GeneratesCharges, },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, SkillType.SkillConsumesParried, SkillType.SupportedByFrenziedRiposte, SkillType.NOT, SkillType.AND, },
 	gemFamily = { "Retort",},
 	ignoreMinionTypes = true,
@@ -2303,6 +2336,7 @@ skills["SupportFrenziedRipostePlayer"] = {
 				{ "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges", 1 },
 			},
 			stats = {
+				"base_cannot_apply_parried",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -2312,12 +2346,12 @@ skills["SupportFrenziedRipostePlayer"] = {
 }
 skills["SupportFrozenSpitePlayer"] = {
 	name = "Frozen Spite",
-	description = "Supports Skills that Hit enemies, causing them to create Ice Fragments on killing Frozen Enemies. Cannot Support Totem Skills and does not modify Skills used by Minions.",
+	description = "Supports Skills that Hit, causing Killing Blows on Frozen targets to Trigger Ice Fragments. Cannot Support Skills used by Minions or Totems.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
-	excludeSkillTypes = { SkillType.FrozenSpite, SkillType.UsedByTotem, SkillType.RemoteMined, SkillType.Trapped, SkillType.SummonsTotem, },
+	excludeSkillTypes = { SkillType.IceFragment, SkillType.UsedByTotem, },
 	gemFamily = { "FrozenSpite",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -2342,22 +2376,22 @@ skills["SupportFrozenSpitePlayer"] = {
 skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
-	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
 	description = "Explodes to deal Cold Damage in an area after a short delay, based on the life of the slain frozen Enemy.",
-	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Projectile] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.FrozenSpite] = true, [SkillType.AttackInPlace] = true, },
+	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.SkillGrantedBySupport] = true, },
 	castTime = 0,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { baseMultiplier = 0.75, levelRequirement = 0, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.75, levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
 			label = "Ice Fragments",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "triggered_support_frozen_spite_ice_fragment",
+			statDescriptionScope = "ice_fragments",
 			statMap = {
 				["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
 					skill("corpseExplosionLifeMultiplier", nil),
@@ -2376,13 +2410,12 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 			constantStats = {
 				{ "triggered_by_frozen_spite_support_%", 100 },
 				{ "active_skill_base_area_of_effect_radius", 15 },
-				{ "support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage", 10 },
-				{ "ballistic_ice_chunk_cone_angle", 360 },
+				{ "ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage", 10 },
 				{ "base_skill_detonation_time", 1500 },
 				{ "base_number_of_projectiles", 3 },
-				{ "ice_fragment_min_chunk_distance", 1 },
-				{ "ice_fragment_max_chunk_distance", 35 },
-				{ "ice_fragment_auto_aim_roll_fudge", 2 },
+				{ "skill_fragment_min_firing_distance", 1 },
+				{ "skill_fragment_max_firing_distance", 35 },
+				{ "skill_fragment_auto_aim_roll_fudge", 2 },
 			},
 			stats = {
 				"base_is_projectile",
@@ -2399,13 +2432,13 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 }
 skills["SupportGarukhansResolvePlayer"] = {
 	name = "Garukhan's Resolve",
-	description = "Supports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills have a maximum Critical Hit chance, but will Bifurcate Critical Hit Chance.",
+	description = "Supports Attacks you use yourself that Hit and do not have a Usage Condition. Supported Skills cannot be used until enough Combo has been built up, have a maximum Critical Hit chance, and will Bifurcate Critical Hit Chance.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, },
-	addSkillTypes = { SkillType.SupportedByGarukhan, SkillType.HasUsageCondition, },
-	excludeSkillTypes = { SkillType.HasUsageCondition, SkillType.SupportedByGarukhan, SkillType.NOT, SkillType.AND, SkillType.Instant, SkillType.Cooldown, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
-	gemFamily = { "GarukhansResolve",},
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { SkillType.ComboStacking, SkillType.SupportedByComboFinisher, SkillType.HasUsageCondition, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Cooldown, SkillType.HasUsageCondition, SkillType.SupportedByComboFinisher, SkillType.NOT, SkillType.AND, SkillType.CannotHaveUsageCondition, },
+	gemFamily = { "ComboFinisher",},
 	isLineage = true,
 	flavourText = {"At the last, her hope gone - but not her resolve - she threw her", "beloved Tangletongue. That was the day a god bled. For this, the", "Great Roc graced a Maraketh warrior with a feather for the first time.", },
 	ignoreMinionTypes = true,
@@ -2426,6 +2459,7 @@ skills["SupportGarukhansResolvePlayer"] = {
 			},
 			constantStats = {
 				{ "maximum_critical_strike_chance_is_%_from_support_garukhans_resolve", 50 },
+				{ "support_combo_finisher_required_number_of_combo_stacks", 12 },
 			},
 			stats = {
 				"attacks_roll_crits_twice",
@@ -2438,10 +2472,10 @@ skills["SupportGarukhansResolvePlayer"] = {
 }
 skills["SupportHeightenedAccuracyPlayer"] = {
 	name = "Heightened Accuracy I",
-	description = "Supports Attacks, causing them to gain Accuracy.",
+	description = "Supports Attacks that Hit, causing them to gain Accuracy.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "HeightenedAccuracy",},
@@ -2474,10 +2508,10 @@ skills["SupportHeightenedAccuracyPlayer"] = {
 }
 skills["SupportHeightenedAccuracyPlayerTwo"] = {
 	name = "Heightened Accuracy II",
-	description = "Supports Attacks, causing them to gain Accuracy, and never miss against Enemies on full Life.",
+	description = "Supports Attacks that Hit, causing them to gain Accuracy, and never miss against targets on full Life.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "HeightenedAccuracy",},
@@ -2511,7 +2545,7 @@ skills["SupportHeightenedAccuracyPlayerTwo"] = {
 }
 skills["SupportHeightenedChargesPlayer"] = {
 	name = "Heightened Charges",
-	description = "Supports any Skill that Consumes Charges, granting a chance for benefits of that Consumption to be doubled.",
+	description = "Supports any Skill that consume Charges, granting a chance for benefits of that consumption to be doubled.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.ConsumesCharges, },
@@ -2530,7 +2564,7 @@ skills["SupportHeightenedChargesPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_%_to_double_effect_of_removing_charges", 20 },
+				{ "chance_%_to_double_effect_of_removing_charges", 25 },
 			},
 			stats = {
 			},
@@ -2542,12 +2576,12 @@ skills["SupportHeightenedChargesPlayer"] = {
 }
 skills["SupportHitAndRunPlayer"] = {
 	name = "Hit and Run",
-	description = "Supports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills can only be used after you have moved a certain distance, but have massively increased Skill Speed. Cannot support Skills which have a cooldown.",
+	description = "Supports Attack Skills you use yourself. Supported Skills can only be used after you have moved a certain distance, but have massively increased Skill Speed. Cannot Support Skills which have a Cooldown or an existing Usage Condition.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, },
 	addSkillTypes = { SkillType.HasUsageCondition, SkillType.SupportedByMobileAssault, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.HasUsageCondition, SkillType.SupportedByMobileAssault, SkillType.NOT, SkillType.AND, SkillType.Instant, SkillType.Cooldown, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.HasUsageCondition, SkillType.SupportedByMobileAssault, SkillType.NOT, SkillType.AND, SkillType.Instant, SkillType.Cooldown, SkillType.CannotHaveUsageCondition, },
 	gemFamily = { "HitAndRun",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -2579,10 +2613,10 @@ skills["SupportHitAndRunPlayer"] = {
 }
 skills["SupportImpalePlayer"] = {
 	name = "Impale",
-	description = "Supports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves.",
+	description = "Supports Attacks that Hit, causing them to Impale on Hit, but be unable to extract Impales.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Impale",},
@@ -2597,10 +2631,9 @@ skills["SupportImpalePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "impale_on_hit_%_chance", 100 },
+				{ "inflict_impale_X_times_on_hit", 1 },
 			},
 			stats = {
-				"cannot_consume_impale",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -2609,11 +2642,11 @@ skills["SupportImpalePlayer"] = {
 	}
 }
 skills["SupportChargeInhibitionPlayer"] = {
-	name = "Inhibitor",
-	description = "Supports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.",
+	name = "Charge Inhibitor",
+	description = "Supports any Skill you use or Trigger yourself, causing it to deal more Damage if you have a Charge but prevents it from consuming Charges. Cannot Support Skills which require Charges to be used.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, SkillType.Spell, SkillType.DegenOnlySpellDamage, },
+	requireSkillTypes = { SkillType.Hit, SkillType.Spell, SkillType.DamageOverTime, SkillType.Attack, },
 	addSkillTypes = { SkillType.CannotConsumeCharges, },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, SkillType.RequiresCharges, },
 	gemFamily = { "Inhibitor",},
@@ -2623,7 +2656,7 @@ skills["SupportChargeInhibitionPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Inhibitor",
+			label = "Charge Inhibitor",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -2636,11 +2669,10 @@ skills["SupportChargeInhibitionPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type", 4 },
+				{ "support_charge_inhibitor_damage_+%_final_if_you_have_charge", 15 },
 			},
 			stats = {
 				"cannot_consume_power_frenzy_endurance_charges",
-				"cannot_consume_infusions",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -2650,12 +2682,12 @@ skills["SupportChargeInhibitionPlayer"] = {
 }
 skills["SupportInnervatePlayer"] = {
 	name = "Innervate",
-	description = "Supports damaging skills you use yourself. Killing a Shocked enemy with supported skills imbues your damage with Lightning damage for a short time.",
+	description = "Supports damaging Skills you use or Trigger yourself. Shocking or Electrocuting targets with Supported Skills imbues your damage with Lightning damage for a short time.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Damage, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { SkillType.Duration, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, },
 	gemFamily = { "Innervate",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -2679,6 +2711,7 @@ skills["SupportInnervatePlayer"] = {
 			constantStats = {
 				{ "support_innervate_buff_grant_%_added_lightning_attack_damage", 25 },
 				{ "support_innervate_buff_base_duration_ms", 5000 },
+				{ "support_innervate_chance_to_shock_+%_final", -50 },
 			},
 			stats = {
 			},
@@ -2690,10 +2723,10 @@ skills["SupportInnervatePlayer"] = {
 }
 skills["SupportLastingShockPlayer"] = {
 	name = "Lasting Shock",
-	description = "Supports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.",
+	description = "Supports any Skill that Hits or inflicts Shock, causing its Shocks to be inflicted less often but last longer.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "LastingShock",},
@@ -2726,10 +2759,10 @@ skills["SupportLastingShockPlayer"] = {
 }
 skills["SupportLifeFlaskPlayer"] = {
 	name = "Life Bounty",
-	description = "Supports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.",
+	description = "Supports any Skill that Hits, causing enemies it kills to grant more Life Flask charges.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Bounty",},
@@ -2756,10 +2789,10 @@ skills["SupportLifeFlaskPlayer"] = {
 }
 skills["SupportLifeOnCullPlayer"] = {
 	name = "Life Drain",
-	description = "Supports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.",
+	description = "Supports any Skill that Hits, causing you to recover Life when it Culls a target.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "LifeDrain",},
@@ -2786,10 +2819,10 @@ skills["SupportLifeOnCullPlayer"] = {
 }
 skills["SupportAddedLightningDamagePlayer"] = {
 	name = "Lightning Attunement",
-	description = "Supports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.",
+	description = "Supports any Skill that Hits, causing it to Gain Lightning damage but deal less Cold and Fire damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Damage, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "LightningAttunement",},
@@ -2799,7 +2832,7 @@ skills["SupportAddedLightningDamagePlayer"] = {
 	statSets = {
 		[1] = {
 			label = "Lightning Attunement",
-			baseEffectiveness = 0.52710002660751,
+			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -2824,10 +2857,10 @@ skills["SupportAddedLightningDamagePlayer"] = {
 }
 skills["SupportLightningExposurePlayer"] = {
 	name = "Lightning Exposure",
-	description = "Supports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.",
+	description = "Supports any Skill that Hits, causing it to inflict Exposure when it inflicts Shock.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { SkillType.Duration, },
 	excludeSkillTypes = { },
 	gemFamily = { "LightningExposure",},
@@ -2853,20 +2886,22 @@ skills["SupportLightningExposurePlayer"] = {
 	}
 }
 skills["SupportLightningPenetrationPlayer"] = {
-	name = "Lightning Penetration",
-	description = "Supports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.",
-	color = 2,
+	name = "SupportLightningPenetrationPlayer",
+	hidden = true,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "LightningPenetration",},
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
-			label = "Lightning Penetration",
+			label = "SupportLightningPenetrationPlayer",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -2884,10 +2919,10 @@ skills["SupportLightningPenetrationPlayer"] = {
 }
 skills["SupportLockdownPlayer"] = {
 	name = "Lockdown",
-	description = "Supports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.",
+	description = "Supports any Skill that Hits, causing any Pin buildup it inflicts to be stronger the closer the target is to you.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Lockdown",},
@@ -2914,10 +2949,10 @@ skills["SupportLockdownPlayer"] = {
 }
 skills["SupportFarCombatPlayer"] = {
 	name = "Longshot I",
-	description = "Supports Attacks, causing them to deal more damage from farther away.",
+	description = "Supports Attacks that Hit, causing them to deal more damage from farther away.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Longshot",},
@@ -2950,10 +2985,10 @@ skills["SupportFarCombatPlayer"] = {
 }
 skills["SupportFarCombatPlayerTwo"] = {
 	name = "Longshot II",
-	description = "Supports Attacks, causing them to deal more damage from farther away.",
+	description = "Supports Attacks that Hit, causing them to deal more damage from farther away.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Longshot",},
@@ -2986,10 +3021,10 @@ skills["SupportFarCombatPlayerTwo"] = {
 }
 skills["SupportMaimPlayer"] = {
 	name = "Maim",
-	description = "Supports Attacks, causing them to Maim enemies.",
+	description = "Supports Attacks that Hit, causing them to Maim targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { SkillType.AppliesMaim, },
 	excludeSkillTypes = { },
 	gemFamily = { "Maim",},
@@ -3016,10 +3051,10 @@ skills["SupportMaimPlayer"] = {
 }
 skills["SupportMaladyPlayer"] = {
 	name = "Malady",
-	description = "Supports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.",
+	description = "Supports Skills which Hit, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison and vice versa.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Malady",},
@@ -3045,10 +3080,10 @@ skills["SupportMaladyPlayer"] = {
 }
 skills["SupportManaFlaskPlayer"] = {
 	name = "Mana Bounty",
-	description = "Supports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.",
+	description = "Supports any Skill that Hits, causing enemies it kills to grant more Mana Flask charges.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Bounty",},
@@ -3075,7 +3110,7 @@ skills["SupportManaFlaskPlayer"] = {
 }
 skills["SupportMobilityPlayer"] = {
 	name = "Mobility",
-	description = "Supports skills that can be used while moving, allowing you to move faster while using them.",
+	description = "Supports Skills that can be used while moving, allowing you to move faster while using them.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.UsableWhileMoving, },
@@ -3106,10 +3141,10 @@ skills["SupportMobilityPlayer"] = {
 }
 skills["SupportMomentumPlayer"] = {
 	name = "Momentum",
-	description = "Supports any damaging skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the skill. Teleportation does not count towards the distance travelled.",
+	description = "Supports any damaging Skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the Skill. Teleportation does not count towards the distance travelled.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Momentum",},
@@ -3143,7 +3178,7 @@ skills["SupportMomentumPlayer"] = {
 }
 skills["SupportMultishotPlayer"] = {
 	name = "Multishot I",
-	description = "Supports Projectile skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.",
+	description = "Supports Projectile Skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of Supported Skills, as well as lessening their damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, },
@@ -3187,7 +3222,7 @@ skills["SupportMultishotPlayer"] = {
 }
 skills["SupportMultishotPlayerTwo"] = {
 	name = "Multishot II",
-	description = "Supports Projectile skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.",
+	description = "Supports Projectile Skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of Supported Skills, as well as lessening their damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, },
@@ -3230,7 +3265,7 @@ skills["SupportMultishotPlayerTwo"] = {
 }
 skills["SupportEmpoweredCullPlayer"] = {
 	name = "Murderous Intent",
-	description = "Supports skills that can Empower skills other than themselves, causing skills they Empower to Cull enemies.",
+	description = "Supports Skills that can Empower Skills other than themselves, causing Skills they Empower to Cull targets.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.EmpowersOtherSkill, },
@@ -3264,10 +3299,10 @@ skills["SupportEmpoweredCullPlayer"] = {
 }
 skills["SupportNeuralOverloadPlayer"] = {
 	name = "Neural Overload",
-	description = "Supports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.",
+	description = "Supports any Skill that Hits. Nearby targets are marked when they are Primed for Electrocution, and hitting a marked target with a Supported Skill will Electrocute them.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Electrocute",},
@@ -3322,11 +3357,11 @@ skills["SupportNimbleReloadPlayer"] = {
 	}
 }
 skills["SupportNovaProjectilesPlayer"] = {
-	name = "Nova Projectiles I",
+	name = "Nova Projectiles",
 	description = "Supports Projectile Skills, making them fire Projectiles in a circle. Does not Support Skills which rain down Projectiles from above.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, },
 	addSkillTypes = { SkillType.SupportedByNovaProjectiles, },
 	excludeSkillTypes = { SkillType.Rain, SkillType.ProjectilesNumberModifiersNotApplied, },
 	gemFamily = { "NovaProjectiles",},
@@ -3335,7 +3370,7 @@ skills["SupportNovaProjectilesPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Nova Projectiles I",
+			label = "Nova Projectiles",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -3350,20 +3385,20 @@ skills["SupportNovaProjectilesPlayer"] = {
 	}
 }
 skills["SupportNovaProjectilesTwoPlayer"] = {
-	name = "Nova Projectiles II",
-	description = "Supports Projectile Skills, making them fire extra Projectiles in a circle, at the cost of Damage and gaining a cooldown. Does not Support Skills which rain down Projectiles from above. Cannot Support Skills which already have a cooldown.",
+	name = "Burst Nova",
+	description = "Supports Projectile Skills, making them fire extra Projectiles in a circle, at the cost of damage and gaining a Cooldown. Does not Support Skills which rain down Projectiles from above. Cannot Support Skills which already have a Cooldown.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, },
 	addSkillTypes = { SkillType.Cooldown, SkillType.SupportedByNovaProjectiles, },
-	excludeSkillTypes = { SkillType.Cooldown, SkillType.SupportedByNovaProjectiles, SkillType.NOT, SkillType.AND, SkillType.SummonsTotem, SkillType.UsedByTotem, SkillType.Trapped, SkillType.RemoteMined, SkillType.Persistent, SkillType.Vaal, SkillType.Rain, SkillType.ProjectilesNumberModifiersNotApplied, },
+	excludeSkillTypes = { SkillType.Cooldown, SkillType.SupportedByNovaProjectiles, SkillType.NOT, SkillType.AND, SkillType.UsedByTotem, SkillType.Persistent, SkillType.Vaal, SkillType.Rain, SkillType.ProjectilesNumberModifiersNotApplied, SkillType.CannotHaveCooldown, },
 	gemFamily = { "AdditionalProjectiles","NovaProjectiles",},
 	levels = {
-		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
+		[1] = { cooldown = 4, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
-			label = "Nova Projectiles II",
+			label = "Burst Nova",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -3388,7 +3423,7 @@ skills["SupportNovaProjectilesTwoPlayer"] = {
 }
 skills["SupportIncreaseLimitPlayer"] = {
 	name = "Overabundance I",
-	description = "Supports Skills which have a Limit, increasing that Limit at the cost of their duration. Only applies to restrictions that use the word \"Limit\".",
+	description = "Supports Skills which have a Limit, increasing that Limit at the cost of their duration..",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Limit, },
@@ -3424,7 +3459,7 @@ skills["SupportIncreaseLimitPlayer"] = {
 }
 skills["SupportIncreaseLimitPlayerTwo"] = {
 	name = "Overabundance II",
-	description = "Supports Skills which have a Limit, increasing that Limit at the cost of their duration. Only applies to restrictions that use the word \"Limit\".",
+	description = "Supports Skills which have a Limit, increasing that Limit at the cost of their duration..",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Limit, },
@@ -3459,20 +3494,20 @@ skills["SupportIncreaseLimitPlayerTwo"] = {
 	}
 }
 skills["SupportOverchargePlayer"] = {
-	name = "Overcharge",
-	description = "Supports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.",
+	name = "Overamplification",
+	description = "Supports any Skill that Hits, making its Shocks more effective but reflecting them back to you as well.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "Overcharge",},
+	gemFamily = { "Amplification",},
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
-			label = "Overcharge",
+			label = "Overamplification",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -3491,10 +3526,10 @@ skills["SupportOverchargePlayer"] = {
 }
 skills["SupportOverextendPlayer"] = {
 	name = "Overextend",
-	description = "Supports Attack Skills you use yourself. Supported Skills deal more Damage with Critical Hits, but Critically Hitting an Enemy with them will Daze you for a short time.",
+	description = "Supports Attacks you use yourself that Hit. Supported Skills deal more damage with Critical Hits, but Critically Hitting a target with them will Daze you for a short time.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Overextend",},
@@ -3529,7 +3564,7 @@ skills["SupportOverextendPlayer"] = {
 }
 skills["SupportOverreachPlayer"] = {
 	name = "Overreach",
-	description = "Supports Attack Skills which deal Damage in an Area. Supported Skills have significantly increased Area of Effect, but are less Accurate against nearby targets.",
+	description = "Supports Attacks which deal damage in an area. Supported Skills have significantly increased area of effect, but are less Accurate against nearby targets.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Area, SkillType.AND, },
@@ -3565,7 +3600,7 @@ skills["SupportOverreachPlayer"] = {
 }
 skills["SupportPayloadPlayer"] = {
 	name = "Payload",
-	description = "Supports Skills which fire Grenades, giving fired Grenades a chance to activate again, but lengthening their cooldowns.",
+	description = "Supports Skills which fire Grenades, giving fired Grenades a chance to activate again, but lengthening their Cooldowns.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Grenade, },
@@ -3596,11 +3631,11 @@ skills["SupportPayloadPlayer"] = {
 }
 skills["SupportPerfectEndurancePlayer"] = {
 	name = "Perfected Endurance",
-	description = "Supports skills which have a benefit for Perfect Timing. Supported Skills grant at least one Endurance Charge when Hitting an enemy with Perfect Timing.",
+	description = "Supports Skills which have a benefit for Perfect Timing. Supported Skills grant at least one Endurance Charge when Hitting a target with Perfect Timing.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.PerfectTiming, },
-	addSkillTypes = { },
+	addSkillTypes = { SkillType.GeneratesCharges, },
 	excludeSkillTypes = { },
 	gemFamily = { "PerfectedEndurance",},
 	levels = {
@@ -3626,7 +3661,7 @@ skills["SupportPerfectEndurancePlayer"] = {
 }
 skills["SupportPerfectionPlayer"] = {
 	name = "Perfection",
-	description = "Supports skills which have a benefit for Perfectly Timing their use. On successfully executing Perfect Timing with Supported Skills, gain Perfection, which is a powerful damage buff. However, failing to execute any Perfect Timing (even with skills not supported by Perfection) will remove all Perfection on you.",
+	description = "Supports Skills which have a benefit for Perfectly Timing their use. On successfully executing Perfect Timing with Supported Skills, gain Perfection, which is a powerful damage buff. However, failing to execute any Perfect Timing (even with Skills not Supported by Perfection) will remove all Perfection on you.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.PerfectTiming, },
@@ -3656,7 +3691,7 @@ skills["SupportPerfectionPlayer"] = {
 }
 skills["SupportPiercePlayer"] = {
 	name = "Pierce I",
-	description = "Supports Projectile skills, making their Projectiles Pierce an enemy but deal less damage after doing so.",
+	description = "Supports Projectile Skills, making their Projectiles Pierce a target but deal less damage after doing so.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -3688,7 +3723,7 @@ skills["SupportPiercePlayer"] = {
 }
 skills["SupportPiercePlayerTwo"] = {
 	name = "Pierce II",
-	description = "Supports Projectile skills, making their Projectiles Pierce an enemy.",
+	description = "Supports Projectile Skills, making their Projectiles Pierce a target.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -3719,7 +3754,7 @@ skills["SupportPiercePlayerTwo"] = {
 }
 skills["SupportPiercePlayerThree"] = {
 	name = "Pierce III",
-	description = "Supports Projectile skills, making their Projectiles Pierce an unlimited number of enemies, losing damage as they do so.",
+	description = "Supports Projectile Skills, making their Projectiles Pierce an unlimited number of targets, losing damage as they do so.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -3755,11 +3790,11 @@ skills["SupportPiercePlayerThree"] = {
 	}
 }
 skills["SupportPinPlayer"] = {
-	name = "Pin I",
-	description = "Supports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.",
+	name = "Pin",
+	description = "Supports any Skill that Hits, allowing its Physical damage to Pin targets but making it unable to Stun.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pin",},
@@ -3768,7 +3803,7 @@ skills["SupportPinPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Pin I",
+			label = "Pin",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -3788,15 +3823,15 @@ skills["SupportPinPlayer"] = {
 }
 skills["SupportPinPlayerTwo"] = {
 	name = "Pin II",
-	description = "Supports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.",
+	description = "Supports any Skill that Hits, allowing its Physical damage to Pin targets but making it unable to Stun, as well as granting Critical Hit Chance against Immobilised targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pin",},
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 30, },
 	},
 	statSets = {
 		[1] = {
@@ -3807,7 +3842,7 @@ skills["SupportPinPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_pin_spell_pinned_art_variation", 1 },
-				{ "critical_strike_chance_+%_vs_immobilised_enemies", 50 },
+				{ "pinned_enemies_have_enemy_critical_strike_chance_+%_against_self", 30 },
 			},
 			stats = {
 				"support_pin_physical_damage_can_pin",
@@ -3821,10 +3856,10 @@ skills["SupportPinPlayerTwo"] = {
 }
 skills["SupportPinPlayerThree"] = {
 	name = "Pin III",
-	description = "Supports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.",
+	description = "Supports any Skill that Hits, allowing its Physical damage to Pin targets but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pin",},
@@ -3855,10 +3890,10 @@ skills["SupportPinPlayerThree"] = {
 }
 skills["SupportPoisonPlayer"] = {
 	name = "Poison I",
-	description = "Supports any skill that Hits enemies, giving it a chance to Poison enemies.",
+	description = "Supports any Skill that Hits, giving it a chance to Poison targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Poison",},
@@ -3885,10 +3920,10 @@ skills["SupportPoisonPlayer"] = {
 }
 skills["SupportPoisonPlayerTwo"] = {
 	name = "Poison II",
-	description = "Supports any skill that Hits enemies, giving it a chance to Poison enemies.",
+	description = "Supports any Skill that Hits, giving it a chance to Poison targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Poison",},
@@ -3915,10 +3950,10 @@ skills["SupportPoisonPlayerTwo"] = {
 }
 skills["SupportPoisonPlayerThree"] = {
 	name = "Poison III",
-	description = "Supports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.",
+	description = "Supports any Skill that Hits, giving it a chance to Poison targets and causing it to inflict more powerful Poisons against Bleeding targets.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Poison",},
@@ -3949,12 +3984,12 @@ skills["SupportPoisonPlayerThree"] = {
 		},
 	}
 }
-skills["SupportPoisonSpores"] = {
+skills["SupportPoisonSporesPlayer"] = {
 	name = "Poison Spores",
-	description = "Supports Plant Skills which Hit enemies. Supported Skills Trigger Toxic Pustule on Hitting an enemy.",
+	description = "Supports Plant Skills which Hit, making them Trigger Poison Pustule.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.OR, SkillType.Plant, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.OR, SkillType.Plant, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "PoisonSpores",},
@@ -3977,195 +4012,136 @@ skills["SupportPoisonSpores"] = {
 		},
 	}
 }
-skills["TriggeredPoisonSporesPustule"] = {
-	name = "Poison Spores",
+skills["TriggeredPoisonSporesPustulePlayer"] = {
+	name = "Poison Pustule",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RangerToxicDomain.dds",
-	description = "Attach a Toxic Pustule to the enemy, which Detonates after a delay, dealing Attack damage. They can also be Poisoned, causing them to Detonate faster and more violently.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Attack] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Physical] = true, [SkillType.Plant] = true, [SkillType.SkillGrantedBySupport] = true, },
+	description = "Attach a Toxic Pustule to the enemy, which Detonates after a delay, dealing Attack damage. Damage the enemy takes from Poison while the Pustule is attached will cause it to Detonate faster and more violently.",
+	skillTypes = { [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Physical] = true, [SkillType.Plant] = true, [SkillType.SkillGrantedBySupport] = true, },
 	castTime = 1,
 	qualityStats = {
 	},
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[2] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[3] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[4] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[5] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[6] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[7] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[8] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[9] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[10] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[11] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[12] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[13] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[14] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[15] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[16] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[17] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[18] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[19] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[20] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[21] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[22] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[23] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[24] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[25] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[26] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[27] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[28] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[29] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[30] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[31] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[32] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[33] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[34] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[35] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[36] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[37] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[38] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[39] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[40] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.38, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[2] = { baseMultiplier = 0.42, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[3] = { baseMultiplier = 0.46, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[4] = { baseMultiplier = 0.5, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[5] = { baseMultiplier = 0.54, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[6] = { baseMultiplier = 0.58, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[7] = { baseMultiplier = 0.62, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[8] = { baseMultiplier = 0.65, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[9] = { baseMultiplier = 0.68, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[10] = { baseMultiplier = 0.72, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[11] = { baseMultiplier = 0.75, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[12] = { baseMultiplier = 0.78, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[13] = { baseMultiplier = 0.82, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[14] = { baseMultiplier = 0.86, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[15] = { baseMultiplier = 0.89, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[16] = { baseMultiplier = 0.93, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[17] = { baseMultiplier = 0.97, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[18] = { baseMultiplier = 1.01, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[19] = { baseMultiplier = 1.06, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[20] = { baseMultiplier = 1.1, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[21] = { baseMultiplier = 1.15, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[22] = { baseMultiplier = 1.2, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[23] = { baseMultiplier = 1.25, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[24] = { baseMultiplier = 1.3, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[25] = { baseMultiplier = 1.35, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[26] = { baseMultiplier = 1.41, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[27] = { baseMultiplier = 1.47, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[28] = { baseMultiplier = 1.53, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[29] = { baseMultiplier = 1.6, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[30] = { baseMultiplier = 1.66, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[31] = { baseMultiplier = 1.73, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[32] = { baseMultiplier = 1.81, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[33] = { baseMultiplier = 1.88, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[34] = { baseMultiplier = 1.96, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[35] = { baseMultiplier = 2.04, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[36] = { baseMultiplier = 2.13, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[37] = { baseMultiplier = 2.22, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[38] = { baseMultiplier = 2.31, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[39] = { baseMultiplier = 2.41, cooldown = 1, levelRequirement = 0, storedUses = 1, },
+		[40] = { baseMultiplier = 2.51, cooldown = 1, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
-			label = "Toxic Pustule",
+			label = "Poison Pustule",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "poison_spore_support_statset_0",
-			baseFlags = {
-			},
-			constantStats = {
-				{ "triggered_pustule_from_poison_spores_on_hit_chance_%", 100 },
-				{ "skill_specific_stat_description_mode", 1 },
-			},
-			stats = {
-				"pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet",
-				"display_statset_hide_usage_stats",
-				"base_deal_no_damage",
-			},
-			levels = {
-				[1] = { 25, statInterpolation = { 1, }, actorLevel = 1, },
-				[2] = { 25, statInterpolation = { 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 50, statInterpolation = { 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 100, statInterpolation = { 1, }, actorLevel = 10.307999610901, },
-				[5] = { 150, statInterpolation = { 1, }, actorLevel = 14.074999809265, },
-				[6] = { 200, statInterpolation = { 1, }, actorLevel = 18.068000793457, },
-				[7] = { 300, statInterpolation = { 1, }, actorLevel = 22.287000656128, },
-				[8] = { 425, statInterpolation = { 1, }, actorLevel = 26.732000350952, },
-				[9] = { 600, statInterpolation = { 1, }, actorLevel = 31.40299987793, },
-				[10] = { 825, statInterpolation = { 1, }, actorLevel = 36.299999237061, },
-				[11] = { 1075, statInterpolation = { 1, }, actorLevel = 41.423000335693, },
-				[12] = { 1425, statInterpolation = { 1, }, actorLevel = 46.771999359131, },
-				[13] = { 1900, statInterpolation = { 1, }, actorLevel = 52.34700012207, },
-				[14] = { 2475, statInterpolation = { 1, }, actorLevel = 58.147998809814, },
-				[15] = { 3225, statInterpolation = { 1, }, actorLevel = 64.175003051758, },
-				[16] = { 4200, statInterpolation = { 1, }, actorLevel = 70.428001403809, },
-				[17] = { 5450, statInterpolation = { 1, }, actorLevel = 76.906997680664, },
-				[18] = { 7050, statInterpolation = { 1, }, actorLevel = 83.611999511719, },
-				[19] = { 9075, statInterpolation = { 1, }, actorLevel = 90.542999267578, },
-				[20] = { 11650, statInterpolation = { 1, }, actorLevel = 97.699996948242, },
-				[21] = { 12375, statInterpolation = { 1, }, actorLevel = 105.08300018311, },
-				[22] = { 13675, statInterpolation = { 1, }, actorLevel = 112.69200134277, },
-				[23] = { 15900, statInterpolation = { 1, }, actorLevel = 120.52700042725, },
-				[24] = { 18650, statInterpolation = { 1, }, actorLevel = 128.58799743652, },
-				[25] = { 22100, statInterpolation = { 1, }, actorLevel = 136.875, },
-				[26] = { 23650, statInterpolation = { 1, }, actorLevel = 145.38800048828, },
-				[27] = { 25300, statInterpolation = { 1, }, actorLevel = 154.12699890137, },
-				[28] = { 27025, statInterpolation = { 1, }, actorLevel = 163.09199523926, },
-				[29] = { 28850, statInterpolation = { 1, }, actorLevel = 172.28300476074, },
-				[30] = { 30825, statInterpolation = { 1, }, actorLevel = 181.69999694824, },
-				[31] = { 32625, statInterpolation = { 1, }, actorLevel = 191.34300231934, },
-				[32] = { 34550, statInterpolation = { 1, }, actorLevel = 201.21200561523, },
-				[33] = { 36600, statInterpolation = { 1, }, actorLevel = 211.30700683594, },
-				[34] = { 38725, statInterpolation = { 1, }, actorLevel = 221.62800598145, },
-				[35] = { 41000, statInterpolation = { 1, }, actorLevel = 232.17500305176, },
-				[36] = { 43400, statInterpolation = { 1, }, actorLevel = 242.94799804688, },
-				[37] = { 45950, statInterpolation = { 1, }, actorLevel = 253.94700622559, },
-				[38] = { 48625, statInterpolation = { 1, }, actorLevel = 265.17199707031, },
-				[39] = { 51500, statInterpolation = { 1, }, actorLevel = 276.62298583984, },
-				[40] = { 54450, statInterpolation = { 1, }, actorLevel = 288.29998779297, },
-			},
-		},
-		[2] = {
-			label = "Pustule Explosion",
-			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "poison_spore_support_statset_1",
+			statDescriptionScope = "poison_spore_support",
 			baseFlags = {
 				attack = true,
 				area = true,
 			},
 			constantStats = {
-				{ "triggered_pustule_from_poison_spores_on_hit_chance_%", 100 },
 				{ "skill_specific_stat_description_mode", 1 },
-				{ "base_chance_to_poison_on_hit_%", 100 },
 				{ "base_skill_detonation_time", 15000 },
+				{ "base_chance_to_poison_on_hit_%", 100 },
 				{ "active_skill_base_area_of_effect_radius", 10 },
 				{ "toxic_pustule_max_burst_damage_+%_final_from_stored_poison", 300 },
 				{ "toxic_pustule_max_additional_burst_base_radius_+", 15 },
 			},
 			stats = {
-				"pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet",
-				"toxic_pustule_burst_1%_more_damage_per_x_stored_poison",
-				"toxic_pustule_duration_expires_1%_faster_per_x_stored_poison_damage_multiplied_by_sixty",
-				"toxic_pustule_burst_base_radius_+1_per_x_stored_poison",
+				"pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown",
+				"toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus",
+				"toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken",
 				"display_statset_hide_usage_stats",
-				"skill_no_cost_or_reservation",
 				"is_area_damage",
+				"skill_no_cost_or_reservation",
+				"skill_triggered_by_support_which_grants_it",
 			},
 			levels = {
-				[1] = { 25, 2, 1, 17, baseMultiplier = 0.38, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 1, },
-				[2] = { 25, 3, 1, 31, baseMultiplier = 0.42, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 50, 5, 2, 53, baseMultiplier = 0.46, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 100, 9, 4, 85, baseMultiplier = 0.5, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 150, 12, 6, 127, baseMultiplier = 0.54, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 200, 19, 8, 182, baseMultiplier = 0.58, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 300, 26, 12, 258, baseMultiplier = 0.62, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 425, 36, 17, 359, baseMultiplier = 0.66, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 600, 49, 24, 491, baseMultiplier = 0.69, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 825, 66, 33, 667, baseMultiplier = 0.73, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 1075, 89, 43, 895, baseMultiplier = 0.76, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 1425, 119, 57, 1190, baseMultiplier = 0.8, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 1900, 157, 76, 1574, baseMultiplier = 0.84, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 2475, 206, 99, 2064, baseMultiplier = 0.88, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 3225, 270, 129, 2697, baseMultiplier = 0.93, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 4200, 351, 168, 3512, baseMultiplier = 0.98, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 5450, 455, 218, 4552, baseMultiplier = 1.02, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 7050, 588, 282, 5872, baseMultiplier = 1.08, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 9075, 755, 363, 7555, baseMultiplier = 1.13, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 11650, 969, 466, 9691, baseMultiplier = 1.19, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 12375, 1032, 495, 10308, baseMultiplier = 1.24, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 13675, 1141, 547, 11402, baseMultiplier = 1.31, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 15900, 1324, 636, 13248, baseMultiplier = 1.37, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 18650, 1555, 746, 15550, baseMultiplier = 1.44, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 22100, 1843, 884, 18423, baseMultiplier = 1.51, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 136.875, },
-				[26] = { 23650, 1971, 946, 19703, baseMultiplier = 1.59, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 25300, 2107, 1012, 21065, baseMultiplier = 1.67, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 27025, 2252, 1081, 22513, baseMultiplier = 1.75, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 28850, 2405, 1154, 24053, baseMultiplier = 1.84, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 30825, 2568, 1233, 25691, baseMultiplier = 1.93, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 32625, 2721, 1305, 27203, baseMultiplier = 2.03, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 34550, 2880, 1382, 28804, baseMultiplier = 2.13, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 36600, 3049, 1464, 30496, baseMultiplier = 2.23, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 38725, 3229, 1549, 32285, baseMultiplier = 2.35, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 41000, 3417, 1640, 34180, baseMultiplier = 2.46, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 43400, 3619, 1736, 36179, baseMultiplier = 2.59, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 45950, 3829, 1838, 38296, baseMultiplier = 2.72, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 48625, 4053, 1945, 40530, baseMultiplier = 2.85, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 51500, 4290, 2060, 42896, baseMultiplier = 2.99, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 54450, 4540, 2178, 45395, baseMultiplier = 3.14, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 50, 85, 25, statInterpolation = { 1, 1, 1, }, actorLevel = 1, },
+				[2] = { 70, 120, 25, statInterpolation = { 1, 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 100, 170, 50, statInterpolation = { 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 140, 240, 100, statInterpolation = { 1, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 190, 325, 150, statInterpolation = { 1, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 265, 455, 200, statInterpolation = { 1, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 355, 605, 300, statInterpolation = { 1, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 480, 820, 425, statInterpolation = { 1, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 645, 1100, 600, statInterpolation = { 1, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 855, 1455, 825, statInterpolation = { 1, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 1125, 1915, 1075, statInterpolation = { 1, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 1475, 2510, 1425, statInterpolation = { 1, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 1915, 3260, 1900, statInterpolation = { 1, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 2470, 4200, 2475, statInterpolation = { 1, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 3170, 5390, 3225, statInterpolation = { 1, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 4045, 6880, 4200, statInterpolation = { 1, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 5140, 8740, 5450, statInterpolation = { 1, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 6510, 11070, 7050, statInterpolation = { 1, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 8220, 13975, 9075, statInterpolation = { 1, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 10355, 17605, 11650, statInterpolation = { 1, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 11395, 19375, 12375, statInterpolation = { 1, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 12430, 21135, 13675, statInterpolation = { 1, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 13470, 22900, 15900, statInterpolation = { 1, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 14505, 24660, 18650, statInterpolation = { 1, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 15540, 26420, 22100, statInterpolation = { 1, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 16575, 28180, 23650, statInterpolation = { 1, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 17610, 29940, 25300, statInterpolation = { 1, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 18645, 31700, 27025, statInterpolation = { 1, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 19680, 33460, 28850, statInterpolation = { 1, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 20715, 35220, 30825, statInterpolation = { 1, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 21750, 36975, 32625, statInterpolation = { 1, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 22790, 38745, 34550, statInterpolation = { 1, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 23825, 40505, 36600, statInterpolation = { 1, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 24860, 42265, 38725, statInterpolation = { 1, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 25895, 44025, 41000, statInterpolation = { 1, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 26930, 45785, 43400, statInterpolation = { 1, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 27965, 47545, 45950, statInterpolation = { 1, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 29000, 49300, 48625, statInterpolation = { 1, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 30035, 51060, 51500, statInterpolation = { 1, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 31065, 52815, 54450, statInterpolation = { 1, 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
 }
 skills["SupportPracticedComboPlayer"] = {
 	name = "Practiced Combo",
-	description = "Supports Strike Skills. Supported Skills have a chance to build additional Combo on Hit. Cannot support Skills used by Minions.",
+	description = "Supports Strike Skills. Supported Skills have a chance to build additional Combo on Hit. Cannot Support Skills used by Minions.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.MeleeSingleTarget, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Strike, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Minion, },
 	gemFamily = { "PracticedCombo",},
@@ -4180,7 +4156,7 @@ skills["SupportPracticedComboPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "additional_combo_gain_chance_%", 40 },
+				{ "additional_combo_gain_chance_%", 50 },
 			},
 			stats = {
 			},
@@ -4261,8 +4237,8 @@ skills["SupportPrecisionPlayerTwo"] = {
 	}
 }
 skills["SupportProjectileAccelerationPlayer"] = {
-	name = "Projectile Acceleration I",
-	description = "Supports Projectile skills, making those Projectiles travel faster.",
+	name = "Projectile Acceleration",
+	description = "Supports Projectile Skills, making those Projectiles travel faster.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4274,7 +4250,7 @@ skills["SupportProjectileAccelerationPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Acceleration I",
+			label = "Projectile Acceleration",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
@@ -4286,7 +4262,7 @@ skills["SupportProjectileAccelerationPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_faster_projectiles_projectile_speed_+%_final", 40 },
+				{ "base_projectile_speed_+%", 40 },
 			},
 			stats = {
 			},
@@ -4297,8 +4273,8 @@ skills["SupportProjectileAccelerationPlayer"] = {
 	}
 }
 skills["SupportProjectileAccelerationPlayerTwo"] = {
-	name = "Projectile Acceleration II",
-	description = "Supports Projectile skills, making those Projectiles travel faster, and granting them a chance to Pierce Enemies.",
+	name = "Phasing",
+	description = "Supports Projectile Skills, making those Projectiles travel faster, and causing them to not collide with nearby targets.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4310,7 +4286,7 @@ skills["SupportProjectileAccelerationPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Acceleration II",
+			label = "Phasing",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
@@ -4322,8 +4298,8 @@ skills["SupportProjectileAccelerationPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_faster_projectiles_projectile_speed_+%_final", 40 },
-				{ "base_chance_to_pierce_%", 40 },
+				{ "base_projectile_speed_+%", 40 },
+				{ "enemies_within_x_units_avoid_your_projectiles", 60 },
 			},
 			stats = {
 			},
@@ -4334,8 +4310,8 @@ skills["SupportProjectileAccelerationPlayerTwo"] = {
 	}
 }
 skills["SupportProjectileAccelerationPlayerThree"] = {
-	name = "Projectile Acceleration III",
-	description = "Supports Projectile skills, making those Projectiles travel faster, and causing increases and reductions to Projectile speed to also apply to Damage.",
+	name = "Ballistics",
+	description = "Supports Projectile Skills, making those Projectiles travel faster, and causing increases and reductions to Projectile speed to also apply to damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4347,7 +4323,7 @@ skills["SupportProjectileAccelerationPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Acceleration III",
+			label = "Ballistics",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
@@ -4359,7 +4335,7 @@ skills["SupportProjectileAccelerationPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_faster_projectiles_projectile_speed_+%_final", 40 },
+				{ "base_projectile_speed_+%", 40 },
 			},
 			stats = {
 				"projectile_speed_additive_modifiers_also_apply_to_projectile_damage",
@@ -4371,8 +4347,8 @@ skills["SupportProjectileAccelerationPlayerThree"] = {
 	}
 }
 skills["SupportProjectileDecelerationPlayer"] = {
-	name = "Projectile Deceleration I",
-	description = "Supports Projectile skills, making those Projectiles travel more slowly.",
+	name = "Heavy Projectiles I",
+	description = "Supports Projectile Skills, making those Projectiles travel more slowly but deal more damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4384,7 +4360,7 @@ skills["SupportProjectileDecelerationPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Deceleration I",
+			label = "Heavy Projectiles I",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -4396,6 +4372,7 @@ skills["SupportProjectileDecelerationPlayer"] = {
 			},
 			constantStats = {
 				{ "support_slower_projectiles_projectile_speed_+%_final", -25 },
+				{ "support_deceleration_projectile_damage_+%_final", 10 },
 			},
 			stats = {
 			},
@@ -4406,8 +4383,8 @@ skills["SupportProjectileDecelerationPlayer"] = {
 	}
 }
 skills["SupportProjectileDecelerationPlayerTwo"] = {
-	name = "Projectile Deceleration II",
-	description = "Supports Projectile skills, making those Projectiles travel more slowly.",
+	name = "Heavy Projectiles II",
+	description = "Supports Projectile Skills, making those Projectiles travel more slowly but deal more damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4419,7 +4396,7 @@ skills["SupportProjectileDecelerationPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Deceleration II",
+			label = "Heavy Projectiles II",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -4431,6 +4408,7 @@ skills["SupportProjectileDecelerationPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_slower_projectiles_projectile_speed_+%_final", -30 },
+				{ "support_deceleration_projectile_damage_+%_final", 15 },
 			},
 			stats = {
 			},
@@ -4442,10 +4420,10 @@ skills["SupportProjectileDecelerationPlayerTwo"] = {
 }
 skills["SupportPunchThroughPlayer"] = {
 	name = "Punch Through",
-	description = "Supports Melee Attack Skills. Supported Skills apply Easy Target when Knocking Back Enemies, causing the next Projectile Attack Hit they take to deal increased Damage.",
+	description = "Supports Melee Attacks that Hit. Supported Skills apply Easy Target when Knocking Back targets, causing the next Projectile Attack Hit they take to deal increased damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Melee, },
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "PunchThrough",},
@@ -4460,7 +4438,7 @@ skills["SupportPunchThroughPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "apply_attack_projectile_weakness_%_per_1m_knockback", 3 },
+				{ "apply_attack_projectile_weakness_%_on_knockback", 15 },
 			},
 			stats = {
 			},
@@ -4472,10 +4450,10 @@ skills["SupportPunchThroughPlayer"] = {
 }
 skills["SupportPursuitPlayer"] = {
 	name = "Pursuit I",
-	description = "Supports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile Damage.",
+	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Melee, SkillType.Attack, SkillType.AND, },
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pursuit",},
@@ -4511,10 +4489,10 @@ skills["SupportPursuitPlayer"] = {
 }
 skills["SupportPursuitPlayerTwo"] = {
 	name = "Pursuit II",
-	description = "Supports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile Damage.",
+	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Melee, SkillType.Attack, SkillType.AND, },
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pursuit",},
@@ -4550,10 +4528,10 @@ skills["SupportPursuitPlayerTwo"] = {
 }
 skills["SupportPursuitPlayerThree"] = {
 	name = "Pursuit III",
-	description = "Supports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile Damage.",
+	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Melee, SkillType.Attack, SkillType.AND, },
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pursuit",},
@@ -4576,7 +4554,7 @@ skills["SupportPursuitPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds", 30 },
+				{ "support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds", 35 },
 				{ "support_advancing_assault_projectile_damage_+%_final", -100 },
 			},
 			stats = {
@@ -4589,10 +4567,10 @@ skills["SupportPursuitPlayerThree"] = {
 }
 skills["SupportRakiatasFlowPlayer"] = {
 	name = "Rakiata's Flow",
-	description = "Supports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.",
+	description = "Supports Skills that Hit, causing those Hits to treat target Elemental Resistances as inverted.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "RakiataLineage",},
@@ -4609,7 +4587,7 @@ skills["SupportRakiatasFlowPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance", 100 },
+				{ "empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance", 100 },
 			},
 			stats = {
 			},
@@ -4624,7 +4602,7 @@ skills["SupportRapidAttacksPlayer"] = {
 	description = "Supports Attacks, causing them to Attack faster.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Herald, SkillType.NoAttackOrCastTime, },
 	gemFamily = { "RapidAttacks",},
@@ -4655,7 +4633,7 @@ skills["SupportRapidAttacksPlayerTwo"] = {
 	description = "Supports Attacks, causing them to Attack faster.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Herald, SkillType.NoAttackOrCastTime, },
 	gemFamily = { "RapidAttacks",},
@@ -4670,7 +4648,7 @@ skills["SupportRapidAttacksPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "attack_speed_+%", 25 },
+				{ "attack_speed_+%", 20 },
 			},
 			stats = {
 			},
@@ -4681,11 +4659,11 @@ skills["SupportRapidAttacksPlayerTwo"] = {
 	}
 }
 skills["SupportRapidAttacksPlayerThree"] = {
-	name = "Rapid Attacks III",
-	description = "Supports Attacks, causing them to Attack faster at the cost of Damage.",
+	name = "Frantic Rapid Attacks",
+	description = "Supports Attacks, causing them to Attack faster at the cost of damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Herald, SkillType.NoAttackOrCastTime, },
 	gemFamily = { "RapidAttacks",},
@@ -4694,7 +4672,7 @@ skills["SupportRapidAttacksPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Rapid Attacks III",
+			label = "Frantic Rapid Attacks",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -4718,13 +4696,13 @@ skills["SupportRapidAttacksPlayerThree"] = {
 }
 skills["SupportCombatReloadPlayer"] = {
 	name = "Ratha's Assault",
-	description = "Supports Crossbow Ammunition Skills, causing them to load multiple extra bolts and attack faster. Supported Skills cannot reload normally, instead loading bolts when you Dodge.",
+	description = "Supports Crossbow Ammunition Skills, causing them to load multiple extra bolts and Attack faster. Supported Skills cannot Reload normally, instead loading bolts when you Dodge Roll.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "DoubleBarrel","RapidAttacks",},
+	gemFamily = { "DoubleBarrel",},
 	isLineage = true,
 	flavourText = {"\"No plan. No stealth. I want shock. Awe. I want them to", "know who did it, and I want them telling tales. That's the", "only way for us to earn their respect... and their fear.\"", },
 	levels = {
@@ -4740,7 +4718,6 @@ skills["SupportCombatReloadPlayer"] = {
 			constantStats = {
 				{ "crossbow_load_x_bolts_on_dodge", 4 },
 				{ "support_double_barrel_number_of_crossbow_bolts_+", 3 },
-				{ "attack_speed_+%", 10 },
 			},
 			stats = {
 				"active_skill_cannot_manually_reload",
@@ -4771,7 +4748,7 @@ skills["SupportRearmPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "hazard_rearm_%_chance", 20 },
+				{ "hazard_rearm_surpassing_%_chance", 25 },
 			},
 			stats = {
 			},
@@ -4801,7 +4778,7 @@ skills["SupportRearmPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "hazard_rearm_%_chance", 30 },
+				{ "hazard_rearm_surpassing_%_chance", 35 },
 			},
 			stats = {
 			},
@@ -4813,7 +4790,7 @@ skills["SupportRearmPlayerTwo"] = {
 }
 skills["SupportRetreatPlayer"] = {
 	name = "Retreat I",
-	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last eight seconds, but cannot themselves deal Melee Damage.",
+	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a damaging Melee Hit in the last eight seconds, but cannot themselves deal Melee damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -4852,7 +4829,7 @@ skills["SupportRetreatPlayer"] = {
 }
 skills["SupportRetreatPlayerTwo"] = {
 	name = "Retreat II",
-	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last eight seconds, but cannot themselves deal Melee Damage.",
+	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a damaging Melee Hit in the last eight seconds, but cannot themselves deal Melee damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -4891,7 +4868,7 @@ skills["SupportRetreatPlayerTwo"] = {
 }
 skills["SupportRetreatPlayerThree"] = {
 	name = "Retreat III",
-	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last two seconds, but cannot themselves deal Melee Damage.",
+	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a damaging Melee Hit Recently, but cannot themselves deal Melee damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -4917,7 +4894,7 @@ skills["SupportRetreatPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds", 30 },
+				{ "support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds", 35 },
 				{ "support_retreating_assault_melee_damage_+%_final", -100 },
 			},
 			stats = {
@@ -4938,7 +4915,7 @@ skills["SupportRicochetPlayer"] = {
 	excludeSkillTypes = { SkillType.CannotChain, SkillType.CannotTerrainChain, },
 	gemFamily = { "Ricochet",},
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
@@ -4948,7 +4925,7 @@ skills["SupportRicochetPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 40 },
+				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 75 },
 			},
 			stats = {
 			},
@@ -4968,7 +4945,7 @@ skills["SupportRicochetPlayerTwo"] = {
 	excludeSkillTypes = { SkillType.CannotChain, SkillType.CannotTerrainChain, },
 	gemFamily = { "Ricochet",},
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
@@ -4978,7 +4955,7 @@ skills["SupportRicochetPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 50 },
+				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 100 },
 			},
 			stats = {
 			},
@@ -4990,13 +4967,13 @@ skills["SupportRicochetPlayerTwo"] = {
 }
 skills["SupportRigwaldsFerocityPlayer"] = {
 	name = "Rigwald's Ferocity",
-	description = "Supports Attack skills, granting them Attack Speed at the cost of Damage or Damage at the cost of Attack Speed depending on Weapon Set they are used in. Does not modify skills used by Minions.",
+	description = "Supports Attacks, granting them Attack speed at the cost of damage or damage at the cost of Attack speed depending on the Weapon Set they are used in. Cannot Support Skills used by Minions.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.NoAttackOrCastTime, SkillType.Instant, },
-	gemFamily = { "RigwaldLineage",},
+	gemFamily = { "RapidAttacks",},
 	isLineage = true,
 	flavourText = {"\"Skothe kept us idle, sitting safe on these islands, while our", "brethren remain slaves. We are one and the same! We must", "fight! So, I bring you his head. I am now your Wolven King!\"", },
 	ignoreMinionTypes = true,
@@ -5040,7 +5017,7 @@ skills["SupportRigwaldsFerocityPlayer"] = {
 }
 skills["SupportSalvoPlayer"] = {
 	name = "Salvo",
-	description = "Supports Attack Skills you use yourself which fire Projectiles, Sealing them over time. The Seals are broken when used, causing additional Projectiles to be fired. Projectiles from Supported Skills are fired in random directions. Cannot Support Skills which require Combo, have a Cooldown or which already gain Seals.",
+	description = "Supports Attack Skills you use yourself which fire Projectiles, Sealing them over time. The Seals are broken when used, causing additional Projectiles to be fired. Projectiles from Supported Skills are fired in random directions. Cannot Support Skills which require Combo, have a Cooldown, or already gain Seals.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Projectile, SkillType.AND, },
@@ -5075,7 +5052,7 @@ skills["SupportSalvoPlayer"] = {
 }
 skills["SupportSecondWindPlayer"] = {
 	name = "Second Wind I",
-	description = "Supports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.",
+	description = "Supports non-instant Skills you use yourself which have a Cooldown, giving them extra uses of that Cooldown.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -5107,7 +5084,7 @@ skills["SupportSecondWindPlayer"] = {
 }
 skills["SupportSecondWindPlayerTwo"] = {
 	name = "Second Wind II",
-	description = "Supports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.",
+	description = "Supports non-instant Skills you use yourself which have a Cooldown, giving them extra uses of that Cooldown.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -5139,7 +5116,7 @@ skills["SupportSecondWindPlayerTwo"] = {
 }
 skills["SupportSecondWindPlayerThree"] = {
 	name = "Second Wind III",
-	description = "Supports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.",
+	description = "Supports non-instant Skills you use yourself which have a Cooldown, giving them extra uses of that Cooldown and causing them to recover your Life when a Skill is used and goes on Cooldown. ",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -5172,10 +5149,10 @@ skills["SupportSecondWindPlayerThree"] = {
 }
 skills["SupportShockPlayer"] = {
 	name = "Shock",
-	description = "Supports any skill that Hits enemies, making it more likely to Shock.",
+	description = "Supports any Skill that Hits, making it more likely to Shock.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Shock",},
@@ -5207,12 +5184,12 @@ skills["SupportShockPlayer"] = {
 }
 skills["SupportShockingLeapPlayer"] = {
 	name = "Shocking Leap",
-	description = "Supports Skills that leap into the air and deal damage, causing them to create Shocked Ground the first time they Critically Hit an enemy.",
+	description = "Supports Skills you use yourself that leap into the air, causing them to create Shocked Ground the first time they Critically Hit a target.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Jumping, },
 	addSkillTypes = { SkillType.CreatesGroundEffect, SkillType.Area, SkillType.Duration, },
-	excludeSkillTypes = { },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "ShockingLeap",},
 	levels = {
 		[1] = { levelRequirement = 0, },
@@ -5239,10 +5216,10 @@ skills["SupportShockingLeapPlayer"] = {
 }
 skills["SupportSlowPotencyPlayer"] = {
 	name = "Slow Potency",
-	description = "Supports any skill, causing inflicted Slows to be more powerful.",
+	description = "Supports any Skill, causing Slows it inflicts to be more powerful.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.Spell, SkillType.DegenOnlySpellDamage, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, SkillType.Spell, SkillType.DamageOverTime, SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Encumberance",},
@@ -5269,10 +5246,10 @@ skills["SupportSlowPotencyPlayer"] = {
 }
 skills["SupportManaOnCullPlayer"] = {
 	name = "Soul Drain",
-	description = "Supports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.",
+	description = "Supports any Skill that Hits, causing you to recover Mana when it Culls a target.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "SoulDrain",},
@@ -5299,7 +5276,7 @@ skills["SupportManaOnCullPlayer"] = {
 }
 skills["SupportSpectralVolleyPlayer"] = {
 	name = "Spectral Volley",
-	description = "Supports Bow or Spear Projectile Attacks you use yourself. Supported Skills deal lower damage initially, but generate Spectral Projectiles, which deal more damage when they fire. Spectral Projectiles linger and will fire a short duration after no new Spectral Projectiles have been created. Cannot support Channelling Skills, Leaping skills, or skills which rain Projectiles from above.",
+	description = "Supports Bow or Spear Projectile Attacks you use yourself. Supported Skills generate Spectral Projectiles, which will linger and fire a short duration after no new Spectral Projectiles have been created. Cannot Support Channelling Skills, Leaping Skills, or Skills which rain Projectiles from above.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Bow, SkillType.Attack, SkillType.AND, SkillType.Spear, SkillType.Projectile, SkillType.AND, SkillType.Attack, SkillType.AND, SkillType.OR, },
@@ -5318,8 +5295,8 @@ skills["SupportSpectralVolleyPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_spectral_arrows_damage_+%_final_with_spectral_projectiles", 20 },
-				{ "support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles", -60 },
+				{ "support_spectral_arrows_damage_+%_final_with_spectral_projectiles", -20 },
+				{ "support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles", 0 },
 				{ "support_spectral_arrows_base_duration_ms", 3000 },
 				{ "support_spectral_arrows_delay_between_projectiles_ms", 100 },
 				{ "support_spectral_arrows_maximum_spectral_arrows", 5 },
@@ -5335,7 +5312,7 @@ skills["SupportSpectralVolleyPlayer"] = {
 }
 skills["SupportStormchainPlayer"] = {
 	name = "Stormchain",
-	description = "Supports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked Enemy, but cannot themselves inflict Shock. Does not support Skills which cannot Chain.",
+	description = "Supports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked target, but cannot themselves inflict Shock. Does not Support Skills which cannot Chain.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Chains, SkillType.Projectile, },
@@ -5364,7 +5341,7 @@ skills["SupportStormchainPlayer"] = {
 }
 skills["SupportStreamlinedRoundsPlayer"] = {
 	name = "Streamlined Rounds",
-	description = "Supports Crossbow Ammunition Skills. Supported Skills have significantly higher Attack speed and bolt capacity, but deal less damage and have longer reload time.",
+	description = "Supports Crossbow Ammunition Skills. Supported Skills have significantly higher Attack speed and bolt capacity, but deal less damage and have a longer Reload time.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
@@ -5398,9 +5375,9 @@ skills["SupportStreamlinedRoundsPlayer"] = {
 			constantStats = {
 				{ "support_double_barrel_number_of_crossbow_bolts_+", 5 },
 				{ "support_auto_shotgun_attack_speed_+%_final", 50 },
-				{ "support_auto_shotgun_damage_+%_final", -60 },
+				{ "support_auto_shotgun_damage_+%_final", -50 },
 				{ "support_auto_shotgun_projectile_count_+%_final", 0 },
-				{ "support_auto_shotgun_reload_speed_+%_final", -50 },
+				{ "support_auto_shotgun_reload_speed_+%_final", -30 },
 			},
 			stats = {
 			},
@@ -5412,10 +5389,10 @@ skills["SupportStreamlinedRoundsPlayer"] = {
 }
 skills["SupportSwiftAfflictionPlayer"] = {
 	name = "Swift Affliction I",
-	description = "Supports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.",
+	description = "Supports any Skill that deals damage, causing it to deal more damage over time but have a shorter duration.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, SkillType.DamageOverTime, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "SwiftAffliction",},
@@ -5436,6 +5413,7 @@ skills["SupportSwiftAfflictionPlayer"] = {
 			},
 			constantStats = {
 				{ "support_rapid_decay_damage_over_time_+%_final", 30 },
+				{ "support_swift_affliction_damaging_ailment_effect_+%_final", 30 },
 				{ "support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final", -20 },
 			},
 			stats = {
@@ -5448,10 +5426,10 @@ skills["SupportSwiftAfflictionPlayer"] = {
 }
 skills["SupportSwiftAfflictionPlayerTwo"] = {
 	name = "Swift Affliction II",
-	description = "Supports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.",
+	description = "Supports any Skill that deals damage, causing it to deal more damage over time but have a shorter duration.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, SkillType.DamageOverTime, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "SwiftAffliction",},
@@ -5472,6 +5450,7 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_rapid_decay_damage_over_time_+%_final", 30 },
+				{ "support_swift_affliction_damaging_ailment_effect_+%_final", 30 },
 				{ "support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final", -10 },
 			},
 			stats = {
@@ -5483,11 +5462,11 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 	}
 }
 skills["SupportSwiftAfflictionPlayerThree"] = {
-	name = "Swift Affliction III",
-	description = "Supports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.",
+	name = "Acute Affliction",
+	description = "Supports any Skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Hit, SkillType.DamageOverTime, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "SwiftAffliction",},
@@ -5496,7 +5475,7 @@ skills["SupportSwiftAfflictionPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Swift Affliction III",
+			label = "Acute Affliction",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -5520,10 +5499,10 @@ skills["SupportSwiftAfflictionPlayerThree"] = {
 }
 skills["SupportTacatisIrePlayer"] = {
 	name = "Tacati's Ire",
-	description = "Supports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.",
+	description = "Supports Skills which Hit. Poison inflicted with Supported Skills deals damage faster the higher your Rage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Damage, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "TacatiLineage",},
@@ -5557,7 +5536,7 @@ skills["SupportTacatisIrePlayer"] = {
 }
 skills["SupportTasaliosRhythmPlayer"] = {
 	name = "Tasalio's Rhythm",
-	description = "Supports Skills which have a benefit for Perfectly Timing their use. On successfully executing Perfect Timing with Supported Skills, gain Tasalio's Rhythm. Tasalio's Rhythm causes Supported Skills to deal more damage and have shorter Perfect Timing windows for each stack. Failing to execute any Perfect Timing (even with skills not supported by Tasalio's Rhythm) will remove all Tasalio's Rhythm on you.",
+	description = "Supports Skills which have a benefit for Perfectly Timing their use. On successfully executing Perfect Timing with Supported Skills, gain Tasalio's Rhythm. Tasalio's Rhythm causes Supported Skills to deal more damage and have shorter Perfect Timing windows for each stack. Failing to execute any Perfect Timing (even with Skills not Supported by Tasalio's Rhythm) will remove all Tasalio's Rhythm on you.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.PerfectTiming, },
@@ -5590,10 +5569,10 @@ skills["SupportTasaliosRhythmPlayer"] = {
 }
 skills["SupportTulsStillnessPlayer"] = {
 	name = "Tul's Stillness",
-	description = "Supports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.",
+	description = "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, },
+	requireSkillTypes = { SkillType.Hit, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "BreachLineage",},
@@ -5623,10 +5602,10 @@ skills["SupportTulsStillnessPlayer"] = {
 }
 skills["SupportUnerringPowerPlayer"] = {
 	name = "Unerring Power",
-	description = "Supports Attack Skills you use yourself. When Supported Attacks are Empowered, they have significantly lowered cost and raised Accuracy.",
+	description = "Supports Attacks you use yourself. When Supported Attacks are Empowered, they have significantly lowered cost and raised Accuracy.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, },
+	requireSkillTypes = { SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "UnerringPower",},
@@ -5663,7 +5642,7 @@ skills["SupportUnerringPowerPlayer"] = {
 }
 skills["SupportUntouchablePlayer"] = {
 	name = "Untouchable",
-	description = "Supports Attack Skills you use yourself. While using Supported Skills, you gain increased Evasion Rating, with the increase scaling higher the longer the Attack time of the supported Skill. Cannot Support Channelling Skills.",
+	description = "Supports Attacks you use yourself. While using Supported Skills, you gain increased Evasion Rating, with the increase scaling higher the longer the Attack time of the Supported Skill. Cannot Support Channelling Skills.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, },
@@ -5694,10 +5673,10 @@ skills["SupportUntouchablePlayer"] = {
 }
 skills["SupportVoltPlayer"] = {
 	name = "Volt",
-	description = "Supports Projectile Attack Skills you use yourself. Supported Skills gain Voltaic Charge as you move, up to a maximum. When used, Supported Skills expend that Charge to gain extra Lightning Damage.",
+	description = "Supports Projectile Attack Skills you use yourself that Hit. Supported Skills gain Voltaic Charge as you move, up to a maximum. When used, Supported Skills expend that Charge to gain extra Lightning damage.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Attack, SkillType.Projectile, SkillType.AND, },
+	requireSkillTypes = { SkillType.Attack, SkillType.Projectile, SkillType.AND, SkillType.Hit, SkillType.AND, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Volt",},
@@ -5713,9 +5692,10 @@ skills["SupportVoltPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_static_charge_charge_gain_per_metre", 2 },
+				{ "support_static_charge_charge_gain_per_metre", 4 },
 				{ "support_static_charge_%_damage_gained_as_lightning_per_10_charge", 10 },
-				{ "support_static_charge_maximum_charge", 30 },
+				{ "support_static_charge_maximum_charge", 40 },
+				{ "support_static_charge_X_chains_per_40_charge", 1 },
 			},
 			stats = {
 			},
@@ -5762,7 +5742,7 @@ skills["SupportWarmbloodedPlayer"] = {
 }
 skills["SupportKnockbackWavePlayer"] = {
 	name = "Wind Wave",
-	description = "Supports any skill that you can use, triggering a blast of wind that Knocks Back enemies if you are Stunned while using it.",
+	description = "Supports any Skill you use yourself, Triggering a blast of wind that Knocks Back targets if you are Stunned while using it.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { },
@@ -5828,7 +5808,7 @@ skills["KnockbackWavePlayer"] = {
 }
 skills["SupportWindowOfOpportunityPlayer"] = {
 	name = "Window of Opportunity I",
-	description = "Supports Channelling skills that have special effects if released with Perfect Timing, causing them to deal much more damage if released with Perfect Timing but reducing the Perfect Timing window.",
+	description = "Supports Channelling Skills that have special effects if released with Perfect Timing, causing them to deal much more damage if released with Perfect Timing but reducing the Perfect Timing window.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.PerfectTiming, },
@@ -5864,7 +5844,7 @@ skills["SupportWindowOfOpportunityPlayer"] = {
 }
 skills["SupportWindowOfOpportunityPlayerTwo"] = {
 	name = "Window of Opportunity II",
-	description = "Supports Channelling skills that have special effects if released with Perfect Timing, causing them to deal much more damage and grant Perfect Deflection if released with Perfect Timing but reducing the Perfect Timing window.",
+	description = "Supports Channelling Skills that have special effects if released with Perfect Timing, causing them to deal much more damage if released with Perfect Timing but reducing the Perfect Timing window.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.PerfectTiming, },
@@ -5891,8 +5871,7 @@ skills["SupportWindowOfOpportunityPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "perfect_timing_window_ms_+%", -35 },
-				{ "support_window_of_opportunity_perfect_timing_damage_+%_final", 35 },
-				{ "gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds", 15 },
+				{ "support_window_of_opportunity_perfect_timing_damage_+%_final", 45 },
 			},
 			stats = {
 			},
@@ -5901,4 +5880,2300 @@ skills["SupportWindowOfOpportunityPlayerTwo"] = {
 			},
 		},
 	}
-}			end
+}
+skills["SupportOverchargeTwoPlayer"] = {
+	name = "Amplification",
+	description = "Supports any Skill that Hits, making its Shocks more effective.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Hit, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Amplification",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Amplification",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "shock_effect_+%", 30 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportBladeEruptionPlayer"] = {
+	name = "Blade Eruption",
+	description = "Supports Melee Attacks you use yourself that Hit, causing them to Trigger Buried Blade on Hit. Does not support Skills which Trigger Buried Blades.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { SkillType.CreatesBuriedBlades, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Aura, SkillType.CreatesBuriedBlades, },
+	gemFamily = { "BladeEruption",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Blade Eruption",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_trigger_buried_blade_on_hit_%", 5 },
+				{ "support_trigger_buried_blade_on_hit_base_minimum_interval_ms", 150 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredBladePillarOnHitPlayer"] = {
+	name = "Buried Blade",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/BuriedBladeSkillIcon.dds",
+	description = "A blade erupts from the ground, damaging nearby enemies and persisting for a duration. Blades can be charged by Chaining Lightning beams, causing them to fire their own Chain Lightning at nearby targets.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SkillGrantedBySupport] = true, },
+	weaponTypes = {
+		["Claw"] = true,
+		["Dagger"] = true,
+		["Flail"] = true,
+		["One Hand Axe"] = true,
+		["One Hand Mace"] = true,
+		["One Hand Sword"] = true,
+		["Spear"] = true,
+		["Staff"] = true,
+		["Talisman"] = true,
+		["Two Hand Axe"] = true,
+		["Two Hand Mace"] = true,
+		["Two Hand Sword"] = true,
+	},
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 0.25, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 0.27, levelRequirement = 0, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 0.3, levelRequirement = 0, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 0.33, levelRequirement = 0, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 0.36, levelRequirement = 0, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 0.38, levelRequirement = 0, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 0.41, levelRequirement = 0, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 0.43, levelRequirement = 0, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 0.46, levelRequirement = 0, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 0.48, levelRequirement = 0, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 0.5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[12] = { baseMultiplier = 0.53, levelRequirement = 0, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 0.55, levelRequirement = 0, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 0.58, levelRequirement = 0, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 0.61, levelRequirement = 0, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 0.64, levelRequirement = 0, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 0.67, levelRequirement = 0, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 0.71, levelRequirement = 0, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 0.74, levelRequirement = 0, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 0.78, levelRequirement = 0, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 0.82, levelRequirement = 0, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 0.86, levelRequirement = 0, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 0.9, levelRequirement = 0, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 0.95, levelRequirement = 0, cost = { Mana = 0, }, },
+		[25] = { levelRequirement = 0, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 1.04, levelRequirement = 0, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 1.1, levelRequirement = 0, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 1.15, levelRequirement = 0, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 1.21, levelRequirement = 0, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 1.27, levelRequirement = 0, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 1.33, levelRequirement = 0, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 1.4, levelRequirement = 0, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 1.47, levelRequirement = 0, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 1.54, levelRequirement = 0, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 1.62, levelRequirement = 0, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 1.7, levelRequirement = 0, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 1.79, levelRequirement = 0, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 1.88, levelRequirement = 0, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 1.97, levelRequirement = 0, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 2.07, levelRequirement = 0, cost = { Mana = 0, }, },
+	},
+	statSets = {
+		[1] = {
+			label = "Eruption",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "triggered_blade_pillar_statset_0",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "base_skill_effect_duration", 8000 },
+				{ "base_secondary_skill_effect_duration", 4000 },
+				{ "active_skill_base_area_of_effect_radius", 10 },
+				{ "base_maximum_number_of_blade_pillars_allowed", 10 },
+			},
+			stats = {
+				"is_area_damage",
+				"triggerable_in_any_set",
+				"skill_triggered_by_support_which_grants_it",
+				"display_statset_hide_usage_stats",
+				"is_buried_blade_stat_set",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+		[2] = {
+			label = "Charged Blades",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "triggered_blade_pillar_statset_1",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "base_skill_effect_duration", 8000 },
+				{ "base_secondary_skill_effect_duration", 4000 },
+				{ "base_maximum_number_of_blade_pillars_allowed", 10 },
+				{ "blade_pillar_number_of_beams_to_create", 3 },
+				{ "active_skill_base_area_of_effect_radius", 35 },
+				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
+				{ "blade_pillar_beam_frequency_ms", 800 },
+			},
+			stats = {
+				"triggerable_in_any_set",
+				"skill_triggered_by_support_which_grants_it",
+				"display_statset_hide_usage_stats",
+				"is_source_of_chaining_lightning_damage",
+				"attack_is_not_melee_override",
+			},
+			levels = {
+				[1] = { baseMultiplier = 0.12, actorLevel = 1, },
+				[2] = { baseMultiplier = 0.13, actorLevel = 3.4519999027252, },
+				[3] = { baseMultiplier = 0.15, actorLevel = 6.7670001983643, },
+				[4] = { baseMultiplier = 0.16, actorLevel = 10.307999610901, },
+				[5] = { baseMultiplier = 0.17, actorLevel = 14.074999809265, },
+				[6] = { baseMultiplier = 0.19, actorLevel = 18.068000793457, },
+				[7] = { baseMultiplier = 0.2, actorLevel = 22.287000656128, },
+				[8] = { baseMultiplier = 0.21, actorLevel = 26.732000350952, },
+				[9] = { baseMultiplier = 0.22, actorLevel = 31.40299987793, },
+				[10] = { baseMultiplier = 0.24, actorLevel = 36.299999237061, },
+				[11] = { baseMultiplier = 0.25, actorLevel = 41.423000335693, },
+				[12] = { baseMultiplier = 0.27, actorLevel = 46.771999359131, },
+				[13] = { baseMultiplier = 0.28, actorLevel = 52.34700012207, },
+				[14] = { baseMultiplier = 0.3, actorLevel = 58.147998809814, },
+				[15] = { baseMultiplier = 0.32, actorLevel = 64.175003051758, },
+				[16] = { baseMultiplier = 0.34, actorLevel = 70.428001403809, },
+				[17] = { baseMultiplier = 0.36, actorLevel = 76.906997680664, },
+				[18] = { baseMultiplier = 0.38, actorLevel = 83.611999511719, },
+				[19] = { baseMultiplier = 0.41, actorLevel = 90.542999267578, },
+				[20] = { baseMultiplier = 0.43, actorLevel = 97.699996948242, },
+				[21] = { baseMultiplier = 0.46, actorLevel = 105.08300018311, },
+				[22] = { baseMultiplier = 0.49, actorLevel = 112.69200134277, },
+				[23] = { baseMultiplier = 0.53, actorLevel = 120.52700042725, },
+				[24] = { baseMultiplier = 0.56, actorLevel = 128.58799743652, },
+				[25] = { baseMultiplier = 0.6, actorLevel = 136.875, },
+				[26] = { baseMultiplier = 0.64, actorLevel = 145.38800048828, },
+				[27] = { baseMultiplier = 0.68, actorLevel = 154.12699890137, },
+				[28] = { baseMultiplier = 0.73, actorLevel = 163.09199523926, },
+				[29] = { baseMultiplier = 0.78, actorLevel = 172.28300476074, },
+				[30] = { baseMultiplier = 0.83, actorLevel = 181.69999694824, },
+				[31] = { baseMultiplier = 0.88, actorLevel = 191.34300231934, },
+				[32] = { baseMultiplier = 0.94, actorLevel = 201.21200561523, },
+				[33] = { baseMultiplier = 1.01, actorLevel = 211.30700683594, },
+				[34] = { baseMultiplier = 1.07, actorLevel = 221.62800598145, },
+				[35] = { baseMultiplier = 1.14, actorLevel = 232.17500305176, },
+				[36] = { baseMultiplier = 1.22, actorLevel = 242.94799804688, },
+				[37] = { baseMultiplier = 1.3, actorLevel = 253.94700622559, },
+				[38] = { baseMultiplier = 1.39, actorLevel = 265.17199707031, },
+				[39] = { baseMultiplier = 1.48, actorLevel = 276.62298583984, },
+				[40] = { baseMultiplier = 1.58, actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportBloodCoatingPlayer"] = {
+	name = "Blood Reave",
+	description = "Supports Melee Attacks that Hit, causing you to gain Blood-Soaked when they kill a Bleeding target but preventing them from inflicting Bleeding.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "BloodReave",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Blood Reave",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			stats = {
+				"cannot_cause_bleeding",
+				"apply_coated_in_blood_on_killing_a_bleeding_enemy",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportChainReactionPlayer"] = {
+	name = "Chain Reaction",
+	description = "Supports Trap Skills, causing them to deal more damage for each Trap Triggered in sequence when you Ambush.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.ThrowsTrap, SkillType.TriggeredByTrap, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "ChainReaction",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Chain Reaction",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_chain_reaction_damage_+%_final", -25 },
+				{ "support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence", 10 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportWideStancePlayer"] = {
+	name = "Cleaving Stance",
+	description = "Supports Skills which place you in Ready Stance, causing Skills you use while Readied to have increased area of effect.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.ReadiedStance, SkillType.EntersReadiedStance, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "CleavingStance",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Cleaving Stance",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_next_skill_used_from_readied_gains_area_of_effect_+%", 25 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportCloudOfVipersPlayer"] = {
+	name = "Cloud Of Vipers",
+	description = "Supports Skills that create Poisonous gas clouds, causing them to be riddled with vipers that periodically bite enemies, damaging and Slowing them.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.CreatesGasCloud, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "CloudOfVipers",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Cloud Of Vipers",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			stats = {
+				"poison_clouds_trigger_cloud_of_vipers",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["CloudOfVipersAttackPlayer"] = {
+	name = "Cloud of Vipers (<<support_context_attack>>)",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 0.15, levelRequirement = 0, },
+		[2] = { baseMultiplier = 0.17, levelRequirement = 0, },
+		[3] = { baseMultiplier = 0.18, levelRequirement = 0, },
+		[4] = { baseMultiplier = 0.2, levelRequirement = 0, },
+		[5] = { baseMultiplier = 0.22, levelRequirement = 0, },
+		[6] = { baseMultiplier = 0.24, levelRequirement = 0, },
+		[7] = { baseMultiplier = 0.25, levelRequirement = 0, },
+		[8] = { baseMultiplier = 0.27, levelRequirement = 0, },
+		[9] = { baseMultiplier = 0.29, levelRequirement = 0, },
+		[10] = { baseMultiplier = 0.31, levelRequirement = 0, },
+		[11] = { baseMultiplier = 0.33, levelRequirement = 0, },
+		[12] = { baseMultiplier = 0.35, levelRequirement = 0, },
+		[13] = { baseMultiplier = 0.37, levelRequirement = 0, },
+		[14] = { baseMultiplier = 0.4, levelRequirement = 0, },
+		[15] = { baseMultiplier = 0.43, levelRequirement = 0, },
+		[16] = { baseMultiplier = 0.46, levelRequirement = 0, },
+		[17] = { baseMultiplier = 0.49, levelRequirement = 0, },
+		[18] = { baseMultiplier = 0.53, levelRequirement = 0, },
+		[19] = { baseMultiplier = 0.57, levelRequirement = 0, },
+		[20] = { baseMultiplier = 0.61, levelRequirement = 0, },
+		[21] = { baseMultiplier = 0.66, levelRequirement = 0, },
+		[22] = { baseMultiplier = 0.71, levelRequirement = 0, },
+		[23] = { baseMultiplier = 0.77, levelRequirement = 0, },
+		[24] = { baseMultiplier = 0.82, levelRequirement = 0, },
+		[25] = { baseMultiplier = 0.89, levelRequirement = 0, },
+		[26] = { baseMultiplier = 0.96, levelRequirement = 0, },
+		[27] = { baseMultiplier = 1.03, levelRequirement = 0, },
+		[28] = { baseMultiplier = 1.11, levelRequirement = 0, },
+		[29] = { baseMultiplier = 1.2, levelRequirement = 0, },
+		[30] = { baseMultiplier = 1.29, levelRequirement = 0, },
+		[31] = { baseMultiplier = 1.39, levelRequirement = 0, },
+		[32] = { baseMultiplier = 1.5, levelRequirement = 0, },
+		[33] = { baseMultiplier = 1.61, levelRequirement = 0, },
+		[34] = { baseMultiplier = 1.74, levelRequirement = 0, },
+		[35] = { baseMultiplier = 1.87, levelRequirement = 0, },
+		[36] = { baseMultiplier = 2.02, levelRequirement = 0, },
+		[37] = { baseMultiplier = 2.17, levelRequirement = 0, },
+		[38] = { baseMultiplier = 2.34, levelRequirement = 0, },
+		[39] = { baseMultiplier = 2.52, levelRequirement = 0, },
+		[40] = { baseMultiplier = 2.71, levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Cloud of Vipers ()",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "cloud_of_vipers",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
+				{ "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack", -15 },
+				{ "cloud_of_vipers_vine_duration_ms", 1000 },
+				{ "cloud_of_vipers_apply_vipers_every_X_ms", 330 },
+			},
+			stats = {
+				"is_area_damage",
+				"secondary_skill_triggered_by_primary_skill_of_gem",
+				"display_statset_hide_usage_stats",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["CloudOfVipersSpellPlayer"] = {
+	name = "Cloud of Vipers (<<support_context_spell>>)",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { levelRequirement = 0, },
+		[2] = { levelRequirement = 0, },
+		[3] = { levelRequirement = 0, },
+		[4] = { levelRequirement = 0, },
+		[5] = { levelRequirement = 0, },
+		[6] = { levelRequirement = 0, },
+		[7] = { levelRequirement = 0, },
+		[8] = { levelRequirement = 0, },
+		[9] = { levelRequirement = 0, },
+		[10] = { levelRequirement = 0, },
+		[11] = { levelRequirement = 0, },
+		[12] = { levelRequirement = 0, },
+		[13] = { levelRequirement = 0, },
+		[14] = { levelRequirement = 0, },
+		[15] = { levelRequirement = 0, },
+		[16] = { levelRequirement = 0, },
+		[17] = { levelRequirement = 0, },
+		[18] = { levelRequirement = 0, },
+		[19] = { levelRequirement = 0, },
+		[20] = { levelRequirement = 0, },
+		[21] = { levelRequirement = 0, },
+		[22] = { levelRequirement = 0, },
+		[23] = { levelRequirement = 0, },
+		[24] = { levelRequirement = 0, },
+		[25] = { levelRequirement = 0, },
+		[26] = { levelRequirement = 0, },
+		[27] = { levelRequirement = 0, },
+		[28] = { levelRequirement = 0, },
+		[29] = { levelRequirement = 0, },
+		[30] = { levelRequirement = 0, },
+		[31] = { levelRequirement = 0, },
+		[32] = { levelRequirement = 0, },
+		[33] = { levelRequirement = 0, },
+		[34] = { levelRequirement = 0, },
+		[35] = { levelRequirement = 0, },
+		[36] = { levelRequirement = 0, },
+		[37] = { levelRequirement = 0, },
+		[38] = { levelRequirement = 0, },
+		[39] = { levelRequirement = 0, },
+		[40] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Cloud of Vipers ()",
+			baseEffectiveness = 0.47999998927116,
+			incrementalEffectiveness = 0.12999999523163,
+			damageIncrementalEffectiveness = 0.0096000004559755,
+			statDescriptionScope = "cloud_of_vipers",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
+				{ "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack", -15 },
+				{ "cloud_of_vipers_vine_duration_ms", 1000 },
+				{ "cloud_of_vipers_apply_vipers_every_X_ms", 330 },
+			},
+			stats = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+				"is_area_damage",
+				"secondary_skill_triggered_by_primary_skill_of_gem",
+				"display_statset_hide_usage_stats",
+			},
+			notMinionStat = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+			},
+			levels = {
+				[1] = { 1, 2, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 2, 3, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 3, 4, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 4, 5, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 5, 7, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 6, 8, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 7, 10, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 8, 12, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 10, 15, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 12, 18, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 14, 21, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 16, 24, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 19, 28, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 22, 33, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 25, 38, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 29, 44, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 33, 50, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 39, 58, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 44, 67, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 51, 77, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 59, 88, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 67, 101, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 77, 116, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 89, 133, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 102, 153, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 117, 176, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 135, 202, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 155, 232, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 178, 267, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 205, 308, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 237, 355, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 273, 410, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 315, 473, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 364, 547, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 422, 633, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 489, 733, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 567, 850, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 658, 987, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 765, 1147, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 890, 1336, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportConcealPlayer"] = {
+	name = "Conceal",
+	description = "Supports Skills which can put you into Stealth, causing them to grant you Darkness when they do.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.GrantsStealth, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Conceal",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Conceal",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_enter_shadow_gain_darkness_on_entering_stealth", 10 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportDarkTorturePlayer"] = {
+	name = "Dark Torture",
+	description = "Supports Melee Attacks, causing them to spend Darkness to count as Attacking from Stealth.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Attack, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "DarkTorture",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Dark Torture",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_dark_torture_darkness_cost", 30 },
+				{ "skill_count_as_consuming_darkness_amount_+%_final", -30 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportDeatheaterPlayer"] = {
+	name = "Deatheater",
+	description = "Supports Skills that grant Stealth, causing them to consume nearby corpses when you enter Stealth to recover Life and Mana.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.GrantsStealth, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Deatheater",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Deatheater",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_deatheater_consume_up_to_X_corpses_on_entering_stealth", 15 },
+				{ "support_deatheater_corpse_search_radius", 50 },
+				{ "support_deatheater_recover_%_maximum_life_per_corpse", 1 },
+				{ "support_deatheater_recover_%_maximum_mana_per_corpse", 1 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportDismemberPlayer"] = {
+	name = "Dismember I",
+	description = "Supports Attacks you use yourself that Hit, causing them to carve Flesh Chunks from targets they Dismember.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.Persistent, SkillType.Triggered, SkillType.UsedByProxy, },
+	gemFamily = { "Dismember",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Dismember I",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_%_chance_trigger_flesh_chunks_on_slice", 100 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredSupportDismemberPlayer"] = {
+	name = "Flesh Chunks",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/FleshChunksSkillicon.dds",
+	description = "Carve off Volatile chunks of flesh that fall to the ground and Detonate after a short delay, dealing Attack damage in an area. Creates additional Flesh Chunks based on target Rarity.",
+	skillTypes = { [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.RangedAttack] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Attack] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Physical] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 0.54, levelRequirement = 0, },
+		[2] = { baseMultiplier = 0.59, levelRequirement = 0, },
+		[3] = { baseMultiplier = 0.65, levelRequirement = 0, },
+		[4] = { baseMultiplier = 0.71, levelRequirement = 0, },
+		[5] = { baseMultiplier = 0.77, levelRequirement = 0, },
+		[6] = { baseMultiplier = 0.83, levelRequirement = 0, },
+		[7] = { baseMultiplier = 0.88, levelRequirement = 0, },
+		[8] = { baseMultiplier = 0.94, levelRequirement = 0, },
+		[9] = { baseMultiplier = 0.98, levelRequirement = 0, },
+		[10] = { baseMultiplier = 1.03, levelRequirement = 0, },
+		[11] = { baseMultiplier = 1.09, levelRequirement = 0, },
+		[12] = { baseMultiplier = 1.14, levelRequirement = 0, },
+		[13] = { baseMultiplier = 1.2, levelRequirement = 0, },
+		[14] = { baseMultiplier = 1.26, levelRequirement = 0, },
+		[15] = { baseMultiplier = 1.32, levelRequirement = 0, },
+		[16] = { baseMultiplier = 1.39, levelRequirement = 0, },
+		[17] = { baseMultiplier = 1.45, levelRequirement = 0, },
+		[18] = { baseMultiplier = 1.53, levelRequirement = 0, },
+		[19] = { baseMultiplier = 1.6, levelRequirement = 0, },
+		[20] = { baseMultiplier = 1.68, levelRequirement = 0, },
+		[21] = { baseMultiplier = 1.77, levelRequirement = 0, },
+		[22] = { baseMultiplier = 1.86, levelRequirement = 0, },
+		[23] = { baseMultiplier = 1.95, levelRequirement = 0, },
+		[24] = { baseMultiplier = 2.05, levelRequirement = 0, },
+		[25] = { baseMultiplier = 2.15, levelRequirement = 0, },
+		[26] = { baseMultiplier = 2.26, levelRequirement = 0, },
+		[27] = { baseMultiplier = 2.37, levelRequirement = 0, },
+		[28] = { baseMultiplier = 2.49, levelRequirement = 0, },
+		[29] = { baseMultiplier = 2.61, levelRequirement = 0, },
+		[30] = { baseMultiplier = 2.74, levelRequirement = 0, },
+		[31] = { baseMultiplier = 2.88, levelRequirement = 0, },
+		[32] = { baseMultiplier = 3.02, levelRequirement = 0, },
+		[33] = { baseMultiplier = 3.18, levelRequirement = 0, },
+		[34] = { baseMultiplier = 3.33, levelRequirement = 0, },
+		[35] = { baseMultiplier = 3.5, levelRequirement = 0, },
+		[36] = { baseMultiplier = 3.68, levelRequirement = 0, },
+		[37] = { baseMultiplier = 3.86, levelRequirement = 0, },
+		[38] = { baseMultiplier = 4.05, levelRequirement = 0, },
+		[39] = { baseMultiplier = 4.26, levelRequirement = 0, },
+		[40] = { baseMultiplier = 4.47, levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Flesh Chunks",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "ballistic_flesh_chunks",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 15 },
+				{ "base_skill_detonation_time", 1500 },
+				{ "base_number_of_projectiles", 1 },
+				{ "skill_fragment_min_firing_distance", 1 },
+				{ "skill_fragment_max_firing_distance", 35 },
+				{ "skill_fragment_auto_aim_roll_fudge", 2 },
+				{ "unique_monster_additional_flesh_chunk_projectiles", 3 },
+				{ "rare_monster_additional_flesh_chunk_projectiles", 2 },
+				{ "magic_monster_additional_flesh_chunk_projectiles", 1 },
+			},
+			stats = {
+				"base_is_projectile",
+				"ballistic_projectiles_always_bounce",
+				"triggerable_in_any_set",
+				"is_area_damage",
+				"skill_triggered_by_support_which_grants_it",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportDismemberPlayerTwo"] = {
+	name = "Dismember II",
+	description = "Supports Attacks you use yourself that Hit, causing them to carve Flesh Chunks from targets they Dismember.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.Persistent, SkillType.Triggered, SkillType.UsedByProxy, },
+	gemFamily = { "Dismember",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Dismember II",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_%_chance_trigger_flesh_chunks_on_slice", 100 },
+				{ "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit", 10 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportDurabilityTwoPlayer"] = {
+	name = "Durability II",
+	description = "Supports Skills which create objects that are destroyed after a set number of Hits, allowing for them to last for additional Hits. Cannot Support Skills used by Minions.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.ObjectDurability, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Durability",},
+	ignoreMinionTypes = true,
+	levels = {
+		[1] = { levelRequirement = 0, reservationMultiplier = 10, },
+	},
+	statSets = {
+		[1] = {
+			label = "Durability II",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_number_of_additional_uses_before_expiry", 3 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportExcisionPlayer"] = {
+	name = "Excision",
+	description = "Supports Attacks that Hit, causing them to remove an additional Impale on Hit.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Impale",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+	},
+	statSets = {
+		[1] = {
+			label = "Excision",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "extract_up_to_X_additional_impale_stacks_on_hit", 1 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportExplosiveRetreatPlayer"] = {
+	name = "Explosive Retreat",
+	description = "Supports Skills which can put you into Stealth, causing them to drop a Detonating bomb Projectile at your feet when they do.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.GrantsStealth, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "ExplosiveRetreat",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Support",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			stats = {
+				"support_trigger_destructive_escape_on_entering_stealth",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredExplosiveRetreatPlayer"] = {
+	name = "Escape Bomb",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/ShadowClusterTrap.dds",
+	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNumber] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.CannotChain] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.Detonator] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Fire] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 0.5, levelRequirement = 0, },
+		[2] = { baseMultiplier = 0.55, levelRequirement = 0, },
+		[3] = { baseMultiplier = 0.61, levelRequirement = 0, },
+		[4] = { baseMultiplier = 0.66, levelRequirement = 0, },
+		[5] = { baseMultiplier = 0.72, levelRequirement = 0, },
+		[6] = { baseMultiplier = 0.77, levelRequirement = 0, },
+		[7] = { baseMultiplier = 0.83, levelRequirement = 0, },
+		[8] = { baseMultiplier = 0.88, levelRequirement = 0, },
+		[9] = { baseMultiplier = 0.93, levelRequirement = 0, },
+		[10] = { baseMultiplier = 0.99, levelRequirement = 0, },
+		[11] = { baseMultiplier = 1.05, levelRequirement = 0, },
+		[12] = { baseMultiplier = 1.11, levelRequirement = 0, },
+		[13] = { baseMultiplier = 1.17, levelRequirement = 0, },
+		[14] = { baseMultiplier = 1.25, levelRequirement = 0, },
+		[15] = { baseMultiplier = 1.32, levelRequirement = 0, },
+		[16] = { baseMultiplier = 1.41, levelRequirement = 0, },
+		[17] = { baseMultiplier = 1.5, levelRequirement = 0, },
+		[18] = { baseMultiplier = 1.59, levelRequirement = 0, },
+		[19] = { baseMultiplier = 1.7, levelRequirement = 0, },
+		[20] = { baseMultiplier = 1.81, levelRequirement = 0, },
+		[21] = { baseMultiplier = 1.93, levelRequirement = 0, },
+		[22] = { baseMultiplier = 2.06, levelRequirement = 0, },
+		[23] = { baseMultiplier = 2.2, levelRequirement = 0, },
+		[24] = { baseMultiplier = 2.34, levelRequirement = 0, },
+		[25] = { baseMultiplier = 2.5, levelRequirement = 0, },
+		[26] = { baseMultiplier = 2.67, levelRequirement = 0, },
+		[27] = { baseMultiplier = 2.84, levelRequirement = 0, },
+		[28] = { baseMultiplier = 3.03, levelRequirement = 0, },
+		[29] = { baseMultiplier = 3.24, levelRequirement = 0, },
+		[30] = { baseMultiplier = 3.45, levelRequirement = 0, },
+		[31] = { baseMultiplier = 3.68, levelRequirement = 0, },
+		[32] = { baseMultiplier = 3.93, levelRequirement = 0, },
+		[33] = { baseMultiplier = 4.19, levelRequirement = 0, },
+		[34] = { baseMultiplier = 4.47, levelRequirement = 0, },
+		[35] = { baseMultiplier = 4.76, levelRequirement = 0, },
+		[36] = { baseMultiplier = 5.08, levelRequirement = 0, },
+		[37] = { baseMultiplier = 5.42, levelRequirement = 0, },
+		[38] = { baseMultiplier = 5.78, levelRequirement = 0, },
+		[39] = { baseMultiplier = 6.17, levelRequirement = 0, },
+		[40] = { baseMultiplier = 6.58, levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Projectiles",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "cluster_trap",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 15 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 30 },
+				{ "base_skill_detonation_time", 2000 },
+				{ "base_number_of_projectiles", 1 },
+				{ "active_skill_projectile_speed_+%_variation_final", 15 },
+				{ "projectile_ballistic_angle_override", 20 },
+				{ "projectile_ballistic_gravity_override", 1400 },
+				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 50 },
+				{ "active_skill_projectile_speed_+%_final", -50 },
+			},
+			stats = {
+				"is_area_damage",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
+				"base_is_projectile",
+				"ballistic_projectiles_always_bounce",
+				"projectile_ballistic_angle_from_target_distance",
+				"projectiles_nova",
+				"projectiles_not_offset",
+				"projectiles_cannot_fork",
+				"secondary_skill_triggered_by_primary_skill_of_gem",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportFrenzyOnDismemberPlayer"] = {
+	name = "Frenzied Slicing",
+	description = "Supports Melee Attacks that Hit and are made with Bladed weapons. When Supported Skills Dismember a target, you gain a Frenzy Charge.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { SkillType.GeneratesCharges, },
+	excludeSkillTypes = { },
+	gemFamily = { "FrenzyOnDismember",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Frenzied Slicing",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_gain_X_frenzy_charges_on_dismembering_killing_blow", 1 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportGalvanisingBladesPlayer"] = {
+	name = "Galvanising Blades I",
+	description = "Supports Buried Blade skills, causing you and Allies to gain damage from neaby supported  Buried Blades.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.CreatesBuriedBlades, SkillType.BuriedBlade, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "GalvanisingBlades",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 30, },
+	},
+	statSets = {
+		[1] = {
+			label = "Galvanising Blades I",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_buried_blade_fountain_melee_weapon_damage_+%_final", 3 },
+				{ "buried_blade_damage_font_radius", 20 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportGalvanisingBladesPlayerTwo"] = {
+	name = "Galvanising Blades II",
+	description = "Supports Buried Blade skills, causing you and Allies to gain more damage the more supported  Buried Blades are nearby.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.CreatesBuriedBlades, SkillType.BuriedBlade, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "GalvanisingBlades",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 30, },
+	},
+	statSets = {
+		[1] = {
+			label = "Galvanising Blades II",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_buried_blade_fountain_melee_weapon_damage_+%_final", 4 },
+				{ "buried_blade_damage_font_radius", 20 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportHyrrisDrawPlayer"] = {
+	name = "Hyrri's Draw",
+	description = "Supports Bow Attacks, making them fire extra Projectiles but lowering their Attack speed and Projectile speed.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileNumber, SkillType.OR, SkillType.Attack, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.ProjectilesNumberModifiersNotApplied, },
+	gemFamily = { "AdditionalProjectiles",},
+	isLineage = true,
+	flavourText = {"\"They misunderstand our Way, and thus, they", "underestimate us. That will be their demise.", "Their mistake will rain death upon them.\"", },
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Hyrri's Draw",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "number_of_additional_projectiles", 2 },
+				{ "terrain_arrow_attachment_chance_reduction_+%", 200 },
+				{ "support_scattershot_skill_speed_+%_final", -20 },
+				{ "support_multiple_arrows_projectile_speed_+%_final", -20 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportImpalingBladePlayer"] = {
+	name = "Impaling Blade I",
+	description = "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Strike, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.Triggered, SkillType.Persistent, SkillType.UsedByProxy, },
+	gemFamily = { "ImpalingBlade",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+	},
+	statSets = {
+		[1] = {
+			label = "Impaling Blade I",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_%_chance_to_trigger_forward_sword_on_attack_hit", 100 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredImpalingBladePlayer"] = {
+	name = "Impaling Blade",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/ImpalingBlade.dds",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Melee] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 1.1, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[2] = { baseMultiplier = 1.21, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[3] = { baseMultiplier = 1.33, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[4] = { baseMultiplier = 1.45, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[5] = { baseMultiplier = 1.57, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[6] = { baseMultiplier = 1.68, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[7] = { baseMultiplier = 1.8, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[8] = { baseMultiplier = 1.91, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[9] = { baseMultiplier = 2.01, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[10] = { baseMultiplier = 2.11, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[11] = { baseMultiplier = 2.21, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[12] = { baseMultiplier = 2.32, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[13] = { baseMultiplier = 2.44, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[14] = { baseMultiplier = 2.56, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[15] = { baseMultiplier = 2.69, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[16] = { baseMultiplier = 2.82, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[17] = { baseMultiplier = 2.96, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[18] = { baseMultiplier = 3.11, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[19] = { baseMultiplier = 3.27, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[20] = { baseMultiplier = 3.43, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[21] = { baseMultiplier = 3.6, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[22] = { baseMultiplier = 3.78, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[23] = { baseMultiplier = 3.97, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[24] = { baseMultiplier = 4.17, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[25] = { baseMultiplier = 4.38, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[26] = { baseMultiplier = 4.6, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[27] = { baseMultiplier = 4.83, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[28] = { baseMultiplier = 5.07, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[29] = { baseMultiplier = 5.32, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[30] = { baseMultiplier = 5.59, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[31] = { baseMultiplier = 5.87, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[32] = { baseMultiplier = 6.16, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[33] = { baseMultiplier = 6.47, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[34] = { baseMultiplier = 6.79, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[35] = { baseMultiplier = 7.13, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[36] = { baseMultiplier = 7.49, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[37] = { baseMultiplier = 7.86, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[38] = { baseMultiplier = 8.26, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[39] = { baseMultiplier = 8.67, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[40] = { baseMultiplier = 9.1, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+	},
+	statSets = {
+		[1] = {
+			label = "Impaling Blade",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "triggered_impaling_blade",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 40 },
+			},
+			stats = {
+				"secondary_skill_triggered_by_primary_skill_of_gem",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
+				"is_area_damage",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportImpalingBladePlayerTwo"] = {
+	name = "Impaling Blade II",
+	description = "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you, Impaling them.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Strike, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.Triggered, SkillType.Persistent, SkillType.UsedByProxy, },
+	gemFamily = { "ImpalingBlade",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+	},
+	statSets = {
+		[1] = {
+			label = "Impaling Blade II",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_%_chance_to_trigger_forward_sword_on_attack_hit", 100 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredImpalingBladePlayerTwo"] = {
+	name = "Impaling Blade",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/ImpalingBlade.dds",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Melee] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 1.1, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[2] = { baseMultiplier = 1.21, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[3] = { baseMultiplier = 1.33, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[4] = { baseMultiplier = 1.45, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[5] = { baseMultiplier = 1.57, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[6] = { baseMultiplier = 1.68, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[7] = { baseMultiplier = 1.8, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[8] = { baseMultiplier = 1.91, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[9] = { baseMultiplier = 2.01, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[10] = { baseMultiplier = 2.11, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[11] = { baseMultiplier = 2.21, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[12] = { baseMultiplier = 2.32, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[13] = { baseMultiplier = 2.44, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[14] = { baseMultiplier = 2.56, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[15] = { baseMultiplier = 2.69, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[16] = { baseMultiplier = 2.82, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[17] = { baseMultiplier = 2.96, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[18] = { baseMultiplier = 3.11, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[19] = { baseMultiplier = 3.27, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[20] = { baseMultiplier = 3.43, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[21] = { baseMultiplier = 3.6, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[22] = { baseMultiplier = 3.78, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[23] = { baseMultiplier = 3.97, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[24] = { baseMultiplier = 4.17, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[25] = { baseMultiplier = 4.38, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[26] = { baseMultiplier = 4.6, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[27] = { baseMultiplier = 4.83, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[28] = { baseMultiplier = 5.07, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[29] = { baseMultiplier = 5.32, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[30] = { baseMultiplier = 5.59, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[31] = { baseMultiplier = 5.87, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[32] = { baseMultiplier = 6.16, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[33] = { baseMultiplier = 6.47, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[34] = { baseMultiplier = 6.79, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[35] = { baseMultiplier = 7.13, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[36] = { baseMultiplier = 7.49, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[37] = { baseMultiplier = 7.86, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[38] = { baseMultiplier = 8.26, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[39] = { baseMultiplier = 8.67, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[40] = { baseMultiplier = 9.1, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+	},
+	statSets = {
+		[1] = {
+			label = "Impaling Blade",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "triggered_impaling_blade",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 40 },
+				{ "inflict_impale_X_times_on_hit", 1 },
+			},
+			stats = {
+				"secondary_skill_triggered_by_primary_skill_of_gem",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
+				"is_area_damage",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportImpalingBladePlayerThree"] = {
+	name = "Impaling Blade III",
+	description = "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you, Impaling them.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Strike, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.Triggered, SkillType.Persistent, SkillType.UsedByProxy, },
+	gemFamily = { "ImpalingBlade",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+	},
+	statSets = {
+		[1] = {
+			label = "Impaling Blade III",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_%_chance_to_trigger_forward_sword_on_attack_hit", 100 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredImpalingBladePlayerThree"] = {
+	name = "Impaling Blade",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/ImpalingBlade.dds",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Melee] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 1.1, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[2] = { baseMultiplier = 1.21, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[3] = { baseMultiplier = 1.33, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[4] = { baseMultiplier = 1.45, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[5] = { baseMultiplier = 1.57, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[6] = { baseMultiplier = 1.68, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[7] = { baseMultiplier = 1.8, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[8] = { baseMultiplier = 1.91, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[9] = { baseMultiplier = 2.01, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[10] = { baseMultiplier = 2.11, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[11] = { baseMultiplier = 2.21, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[12] = { baseMultiplier = 2.32, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[13] = { baseMultiplier = 2.44, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[14] = { baseMultiplier = 2.56, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[15] = { baseMultiplier = 2.69, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[16] = { baseMultiplier = 2.82, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[17] = { baseMultiplier = 2.96, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[18] = { baseMultiplier = 3.11, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[19] = { baseMultiplier = 3.27, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[20] = { baseMultiplier = 3.43, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[21] = { baseMultiplier = 3.6, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[22] = { baseMultiplier = 3.78, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[23] = { baseMultiplier = 3.97, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[24] = { baseMultiplier = 4.17, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[25] = { baseMultiplier = 4.38, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[26] = { baseMultiplier = 4.6, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[27] = { baseMultiplier = 4.83, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[28] = { baseMultiplier = 5.07, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[29] = { baseMultiplier = 5.32, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[30] = { baseMultiplier = 5.59, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[31] = { baseMultiplier = 5.87, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[32] = { baseMultiplier = 6.16, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[33] = { baseMultiplier = 6.47, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[34] = { baseMultiplier = 6.79, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[35] = { baseMultiplier = 7.13, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[36] = { baseMultiplier = 7.49, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[37] = { baseMultiplier = 7.86, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[38] = { baseMultiplier = 8.26, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[39] = { baseMultiplier = 8.67, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+		[40] = { baseMultiplier = 9.1, cooldown = 5, levelRequirement = 0, storedUses = 1, },
+	},
+	statSets = {
+		[1] = {
+			label = "Impaling Blade",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "triggered_impaling_blade",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 45 },
+				{ "inflict_impale_X_times_on_hit", 3 },
+			},
+			stats = {
+				"secondary_skill_triggered_by_primary_skill_of_gem",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
+				"is_area_damage",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportLightningInhibitionPlayer"] = {
+	name = "Lightning Inhibitor",
+	description = "Supports Infusible Spells you use or Trigger yourself, causing them to deal more Fire and Cold Damage if you have a Lightning Infusion but prevents them from consuming Lightning Infusions.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.ConsumesInfusion, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, },
+	gemFamily = { "InfusionInhibitor",},
+	ignoreMinionTypes = true,
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Lightning Inhibitor",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion", 15 },
+			},
+			stats = {
+				"cannot_consume_lightning_infusions",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportMultiTrapPlayer"] = {
+	name = "Multitrap",
+	description = "Supports Trap Skills, making them throw an additional Trap but deal less damage. Each Trap thrown spends a Cooldown use.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.ThrowsTrap, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Multitrap",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 50, },
+	},
+	statSets = {
+		[1] = {
+			label = "Multitrap",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "base_number_of_additional_traps_to_attempt_to_throw", 1 },
+				{ "support_clustertrap_damage_+%_final", -30 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportOverchannelPlayer"] = {
+	name = "Overchannel",
+	description = "Supports Channelling Skills. Channelling a Supported Skill for long enough causes it to deal more damage. Using a non-Channelling Skill immediately after you finish Channelling Empowers that Skill with the same bonus.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Channel, SkillType.OverchannelSkill, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Overchannel",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Overchannel",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_overflowing_channel_become_prepared_after_X_ms_of_channel_time", 1500 },
+				{ "support_overflowing_channel_damage_+%_final", 15 },
+				{ "overflowing_channel_support_area_of_effect_+%", 0 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["TriggeredOverchannelPlayer"] = {
+	name = "",
+	hidden = true,
+	icon = "",
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Instant] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.OverchannelSkill] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { levelRequirement = 0, },
+		[2] = { levelRequirement = 0, },
+		[3] = { levelRequirement = 0, },
+		[4] = { levelRequirement = 0, },
+		[5] = { levelRequirement = 0, },
+		[6] = { levelRequirement = 0, },
+		[7] = { levelRequirement = 0, },
+		[8] = { levelRequirement = 0, },
+		[9] = { levelRequirement = 0, },
+		[10] = { levelRequirement = 0, },
+		[11] = { levelRequirement = 0, },
+		[12] = { levelRequirement = 0, },
+		[13] = { levelRequirement = 0, },
+		[14] = { levelRequirement = 0, },
+		[15] = { levelRequirement = 0, },
+		[16] = { levelRequirement = 0, },
+		[17] = { levelRequirement = 0, },
+		[18] = { levelRequirement = 0, },
+		[19] = { levelRequirement = 0, },
+		[20] = { levelRequirement = 0, },
+		[21] = { levelRequirement = 0, },
+		[22] = { levelRequirement = 0, },
+		[23] = { levelRequirement = 0, },
+		[24] = { levelRequirement = 0, },
+		[25] = { levelRequirement = 0, },
+		[26] = { levelRequirement = 0, },
+		[27] = { levelRequirement = 0, },
+		[28] = { levelRequirement = 0, },
+		[29] = { levelRequirement = 0, },
+		[30] = { levelRequirement = 0, },
+		[31] = { levelRequirement = 0, },
+		[32] = { levelRequirement = 0, },
+		[33] = { levelRequirement = 0, },
+		[34] = { levelRequirement = 0, },
+		[35] = { levelRequirement = 0, },
+		[36] = { levelRequirement = 0, },
+		[37] = { levelRequirement = 0, },
+		[38] = { levelRequirement = 0, },
+		[39] = { levelRequirement = 0, },
+		[40] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_overflowing_channel_base_duration_ms", 1000 },
+			},
+			stats = {
+				"skill_triggered_by_support_which_grants_it",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportQuenchPlayer"] = {
+	name = "Quench",
+	description = "Supports both Buried Blade and skills which Trigger it, causing the Triggering Skill to consume a Frenzy Charge if possible to Gain Cold damage, and causing Buried Blade to Gain Cold damage and create Chilled Ground if a Frenzy Charge was consumed by the Triggering skill this way. Cannot Support Skills that already consume Frenzy Charges.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.CreatesBuriedBlades, SkillType.BuriedBlade, },
+	addSkillTypes = { SkillType.CreatesGroundEffect, },
+	excludeSkillTypes = { SkillType.SkillConsumesFrenzyChargesOnUse, },
+	gemFamily = { "Quench",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Quench",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_chilly_blades_chilled_ground_radius", 14 },
+				{ "support_chilly_blades_chilled_ground_duration_ms", 6000 },
+				{ "support_chilly_blade_ground_effect_radius_+%_per_second", 50 },
+				{ "support_chilly_blade_ground_effect_radius_+%_max", 200 },
+				{ "support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades", 1 },
+				{ "support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground", 20 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportSandCoatedPlayer"] = {
+	name = "Sand and Death",
+	description = "Supports Melee Skills which Hit enemies. Grants Sand-Ingrained on Killing a Blinded enemy with a Hit from supported Skills.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "SandCoated",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Sand and Death",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			stats = {
+				"cannot_inflict_blind",
+				"apply_coated_in_sand_on_killing_a_blinded_enemy",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportSandstormPlayer"] = {
+	name = "Sandstorm",
+	description = "Supports Skills which create Sand Disks, causing those Sand Disks to deal extra Lightning damage.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.CreatesSandDisk, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "Sandstorm",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Sandstorm",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "sand_disk_non_skill_physical_damage_%_to_gain_as_lightning", 30 },
+			},
+			stats = {
+				"supported_sand_disks_are_imbued_with_lightning",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportSharpenedBladesPlayer"] = {
+	name = "Sharpened Blades",
+	description = "Supports Melee Attacks that Hit and are made with Bladed weapons. When Supported Skills Dismember a target, you gain a Buff that causes you to deal extra Physical damage.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "SharpenedBlades",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Sharpened Blades",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "sharpened_blades_gain_%_of_damage_as_physical_on_slicing", 10 },
+				{ "sharpened_blades_duration_ms", 8000 },
+				{ "sharpened_blades_max_stacks", 3 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportParryArmourBreakPlayer"] = {
+	name = "Shattering Parry",
+	description = "Supports Skills which inflict Parried, causing them to Break Armour when they do so.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.AppliesParried, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "ShatteringParry",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Shattering Parry",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			stats = {
+				"apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills",
+			},
+			levels = {
+				[1] = { 3, statInterpolation = { 1, }, actorLevel = 1, },
+				[2] = { 5, statInterpolation = { 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 10, statInterpolation = { 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 22, statInterpolation = { 1, }, actorLevel = 10.307999610901, },
+				[5] = { 38, statInterpolation = { 1, }, actorLevel = 14.074999809265, },
+				[6] = { 57, statInterpolation = { 1, }, actorLevel = 18.068000793457, },
+				[7] = { 84, statInterpolation = { 1, }, actorLevel = 22.287000656128, },
+				[8] = { 119, statInterpolation = { 1, }, actorLevel = 26.732000350952, },
+				[9] = { 179, statInterpolation = { 1, }, actorLevel = 31.40299987793, },
+				[10] = { 263, statInterpolation = { 1, }, actorLevel = 36.299999237061, },
+				[11] = { 380, statInterpolation = { 1, }, actorLevel = 41.423000335693, },
+				[12] = { 539, statInterpolation = { 1, }, actorLevel = 46.771999359131, },
+				[13] = { 807, statInterpolation = { 1, }, actorLevel = 52.34700012207, },
+				[14] = { 1191, statInterpolation = { 1, }, actorLevel = 58.147998809814, },
+				[15] = { 1739, statInterpolation = { 1, }, actorLevel = 64.175003051758, },
+				[16] = { 2376, statInterpolation = { 1, }, actorLevel = 70.428001403809, },
+				[17] = { 2880, statInterpolation = { 1, }, actorLevel = 76.906997680664, },
+				[18] = { 3482, statInterpolation = { 1, }, actorLevel = 83.611999511719, },
+				[19] = { 4450, statInterpolation = { 1, }, actorLevel = 90.542999267578, },
+				[20] = { 5361, statInterpolation = { 1, }, actorLevel = 97.699996948242, },
+				[21] = { 5768, statInterpolation = { 1, }, actorLevel = 105.08300018311, },
+				[22] = { 6206, statInterpolation = { 1, }, actorLevel = 112.69200134277, },
+				[23] = { 6676, statInterpolation = { 1, }, actorLevel = 120.52700042725, },
+				[24] = { 7177, statInterpolation = { 1, }, actorLevel = 128.58799743652, },
+				[25] = { 7716, statInterpolation = { 1, }, actorLevel = 136.875, },
+				[26] = { 8292, statInterpolation = { 1, }, actorLevel = 145.38800048828, },
+				[27] = { 8906, statInterpolation = { 1, }, actorLevel = 154.12699890137, },
+				[28] = { 9567, statInterpolation = { 1, }, actorLevel = 163.09199523926, },
+				[29] = { 10275, statInterpolation = { 1, }, actorLevel = 172.28300476074, },
+				[30] = { 11030, statInterpolation = { 1, }, actorLevel = 181.69999694824, },
+				[31] = { 11837, statInterpolation = { 1, }, actorLevel = 191.34300231934, },
+				[32] = { 12703, statInterpolation = { 1, }, actorLevel = 201.21200561523, },
+				[33] = { 13626, statInterpolation = { 1, }, actorLevel = 211.30700683594, },
+				[34] = { 14612, statInterpolation = { 1, }, actorLevel = 221.62800598145, },
+				[35] = { 15670, statInterpolation = { 1, }, actorLevel = 232.17500305176, },
+				[36] = { 16800, statInterpolation = { 1, }, actorLevel = 242.94799804688, },
+				[37] = { 18005, statInterpolation = { 1, }, actorLevel = 253.94700622559, },
+				[38] = { 19294, statInterpolation = { 1, }, actorLevel = 265.17199707031, },
+				[39] = { 20612, statInterpolation = { 1, }, actorLevel = 276.62298583984, },
+				[40] = { 22001, statInterpolation = { 1, }, actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}
+skills["SupportSevirasHungerPlayer"] = {
+	name = "Silas' Hunger",
+	description = "Supports Strikes you use yourself, providing them a powerful Vampiric Boost at the cost of inflicting Corrupted Blood on you.\nCannot Support Skills used by Minions.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Strike, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	gemFamily = { "BoostedStrike",},
+	isLineage = true,
+	flavourText = {"Until the Flaw of Flesh is cured, the demand for", "blood will continue to rise. Though I may slumber,", "I lend my strength to my most loyal acolytes.", },
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Silas' Hunger",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "gain_corrupted_blood_%_maximum_life_on_hit", 10 },
+			},
+			stats = {
+				"your_strikes_are_vampirically_boosted",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportSittingDuckPlayer"] = {
+	name = "Sitting Duck",
+	description = "Supports any Skill that Hits, causing targets Pinned by Supported Skills to also take increased Physical damage while Pinned.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Hit, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "SittingDuck",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Sitting Duck",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "pinned_enemies_have_physical_damage_taken_+%", 20 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportSpectralStaggershotPlayer"] = {
+	name = "Spectral Staggershot",
+	description = "Supports Bow or Spear Projectile Attacks you use yourself. Supported Skills generate Spectral Projectiles, which will linger and fire a short duration after no new Spectral Projectiles have been created. Spectral Projectiles have a delay between each shot fired. Cannot Support Channelling Skills, Leaping Skills, or Skills which rain Projectiles from above.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Bow, SkillType.Attack, SkillType.AND, SkillType.Spear, SkillType.Projectile, SkillType.AND, SkillType.Attack, SkillType.AND, SkillType.OR, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Rain, SkillType.Channel, SkillType.Jumping, },
+	gemFamily = { "SpectralVolley",},
+	ignoreMinionTypes = true,
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Spectral Staggershot",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_spectral_arrows_damage_+%_final_with_spectral_projectiles", -30 },
+				{ "support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles", 0 },
+				{ "support_spectral_arrows_base_duration_ms", 2000 },
+				{ "support_spectral_arrows_delay_between_projectiles_ms", 750 },
+				{ "support_spectral_arrows_maximum_spectral_arrows", 10 },
+			},
+			stats = {
+				"skill_has_spectral_arrows",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportSpectralTwinshotPlayer"] = {
+	name = "Spectral Twinshot",
+	description = "Supports Bow or Spear Projectile Attacks you use yourself. Supported Skills deal lower damage initially, but generate a Spectral Projectile which will linger and fire a short duration after no new Spectral Projectiles have been created. Cannot Support Channelling Skills, Leaping Skills, or Skills which rain Projectiles from above.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Bow, SkillType.Attack, SkillType.AND, SkillType.Spear, SkillType.Projectile, SkillType.AND, SkillType.Attack, SkillType.AND, SkillType.OR, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Rain, SkillType.Channel, SkillType.Jumping, },
+	gemFamily = { "SpectralVolley",},
+	ignoreMinionTypes = true,
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Spectral Twinshot",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_spectral_arrows_damage_+%_final_with_spectral_projectiles", -30 },
+				{ "support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles", -30 },
+				{ "support_spectral_arrows_base_duration_ms", 350 },
+				{ "support_spectral_arrows_delay_between_projectiles_ms", 100 },
+				{ "support_spectral_arrows_maximum_spectral_arrows", 1 },
+			},
+			stats = {
+				"skill_has_spectral_arrows",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportVampirismPlayer"] = {
+	name = "Vampirism",
+	description = "Supports Strikes you use yourself, providing a powerful Vampiric Boost every few seconds. Cannot Support Skills used by Minions.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Strike, },
+	addSkillTypes = { },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	gemFamily = { "BoostedStrike",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Vampirism",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_vampiric_strikes_empower_after_x_ms", 6000 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportViridisLeadPlayer"] = {
+	name = "Viridi's Lead",
+	description = "Supports Companion Skills, causing the Companion to gain Critical Hit Chance and Critical damage Bonus when you Critically Hit with an attack.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Companion, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "ViridisLead",},
+	isLineage = true,
+	flavourText = {"Viridi chose a path of cunning. Those who", "followed her benefitted in kind. Cataclysms", "were overcome. Time surrendered itself to her.", },
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Viridi's Lead",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap", 10 },
+				{ "minion_critical_strike_chance_+%_per_recent_attack_crit_cap", 100 },
+				{ "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap", 5 },
+				{ "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap", 50 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportWindBladesPlayer"] = {
+	name = "Wind Blades",
+	description = "Supports Melee Attacks that Hit and are made with Bladed weapons, causing them to inflict Wind Blades on Hit.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "WindBlades",},
+	levels = {
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+	},
+	statSets = {
+		[1] = {
+			label = "Wind Blades",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "apply_x_wind_blade_stacks_on_hit", 1 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+			end

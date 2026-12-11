@@ -6,8 +6,9 @@ return {
 Brutus' Lead Sprinkler
 Morning Star
 League: Runes of Aldur
-Implicits: 1
+Implicits: 2
 Grants Skill: Level (1-20) Molten Shower
+(15-20)% chance to Sunder Fully Broken Armour on hit
 Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength
 (80-120)% increased Physical Damage
 (5-10)% increased Attack Speed
@@ -49,7 +50,7 @@ Crushes Enemies on Hit
 -(300-200) to Accuracy Rating
 35% reduced Attack Speed
 Causes (40-60)% increased Stun Buildup
-Heavy Stuns Enemies that are on Full Life
+Heavy Stuns targets with Opening Blows
 ]],[[
 Mjölner
 Torment Club
@@ -69,10 +70,12 @@ Grants Skill: Level (1-20) Thundergod's Wrath
 Nebuloch
 Brigand Mace
 League: Dawn of the Hunt
+Implicits: 1
+Breaks (15-25) Armour on Hit
 Adds (39-48) to (69-79) Physical Damage
 +(20-30)% to Critical Damage Bonus
 Adds (25-36) to (44-55) Chaos damage
-Attacks consume an Endurance Charge to Critically Hit
+Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Critically Hit
 Take 100 Chaos damage per second per Endurance Charge
 ]],[[
 Olrovasara
@@ -117,6 +120,8 @@ Seeing Stars
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
+Implicits: 1
+(20-25)% Surpassing chance for Empowered Slams to cause an Aftershock
 {variant:1}Adds (9-12) to (18-22) Cold Damage
 {variant:2}Adds (12-16) to (22-25) Cold Damage
 {variant:3}Adds (24-31) to (36-46) Cold Damage
@@ -131,6 +136,8 @@ Spiked Club
 Variant: Pre 0.1.1
 Variant: Pre 0.2.0
 Variant: Current
+Implicits: 1
+25% increased Melee Strike Range with this weapon
 {variant:1}Adds (10-12) to (18-35) Physical Damage
 {variant:2,3}Adds (13-15) to (22-25) Physical Damage
 (20-30)% increased Attack Speed
@@ -149,7 +156,7 @@ Variant: Current
 {variant:2}Adds (4-6) to (8-10) Fire Damage
 {variant:2}+(10-20) to Strength
 {variant:2}+(20-30)% to Fire Resistance
-Hits Break (30-50) Armour
+Breaks (30-50) Armour on Hit
 Inflicts Elemental Exposure when this Weapon Fully Breaks Armour
 ]],
 -- Weapon: Two Handed Mace
@@ -185,7 +192,7 @@ Implicits: 1
 Strikes deal Splash Damage
 Adds (25-35) to (40-50) Physical Damage
 Leeches 10% of Physical Damage as Life
-(10-20)% chance to cause Bleeding on Hit
+(10-20)% chance to inflict Bleeding on Hit
 All Attacks count as Empowered Attacks
 Cannot use Warcries
 ]],[[
@@ -252,7 +259,7 @@ Skills which Empower an Attack have (10-20)% chance to not count that Attack
 Tidebreaker
 Pointed Maul
 League: Dawn of the Hunt
-(120-150)% increased Physical Damage
+(140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills
 +(20-30) to Intelligence
 Causes (150-200)% increased Stun Buildup

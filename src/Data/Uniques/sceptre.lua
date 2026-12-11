@@ -9,11 +9,11 @@ Variant: Pre 0.1.1
 Variant: Current
 Implicits: 1
 Grants Skill: Level (1-20) Skeletal Warrior Minion
+{variant:1}Gain 3% of Damage as Chaos Damage per Undead Minion
+{variant:2}Gain 5% of Damage as Chaos Damage per Undead Minion
 +(20-30) to maximum Mana
 +(5-10) to Intelligence
 (10-30)% increased Mana Regeneration Rate
-{variant:1}Gain 3% of Damage as Chaos Damage per Undead Minion
-{variant:2}Gain 5% of Damage as Chaos Damage per Undead Minion
 ]],[[
 Font of Power
 Omen Sceptre
@@ -93,11 +93,11 @@ League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Impurity
+Gain 27% of Damage as Extra Chaos Damage
 Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage
 +(7-13) to all Attributes
 23% reduced Light Radius
 (-13-13)% reduced Skill Effect Duration
-Gain 27% of Damage as Extra Chaos Damage
 Grants effect of Dreaming Gloom Shrine
 ]],[[
 Sacred Flame
