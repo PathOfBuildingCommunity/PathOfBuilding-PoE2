@@ -943,7 +943,7 @@ function PassiveSpecClass:GetAllocationPath(target, allocMode, allocatedOnly, sk
 		end
 		if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
-				if not self.nodes[nodeId].alloc then
+				if not (self.nodes[nodeId] and self.nodes[nodeId].alloc) then
 					goto continue
 				end
 			end
@@ -952,7 +952,7 @@ function PassiveSpecClass:GetAllocationPath(target, allocMode, allocatedOnly, sk
 			local canPath = true
 			if other.unlockConstraint then
 				for _, nodeId in ipairs(other.unlockConstraint.nodes) do
-					if not self.nodes[nodeId].alloc then
+					if not (self.nodes[nodeId] and self.nodes[nodeId].alloc) then
 						canPath = false
 						break
 					end
@@ -1434,7 +1434,7 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 		qStart = qStart + 1
 		if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
-				if not self.nodes[nodeId].alloc then
+				if not (self.nodes[nodeId] and self.nodes[nodeId].alloc) then
 					goto continueBuildPath
 				end
 			end
@@ -1453,7 +1453,7 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 			local canPath = true
 			if other.unlockConstraint then
 				for _, nodeId in ipairs(other.unlockConstraint.nodes) do
-					if not self.nodes[nodeId].alloc then
+					if not (self.nodes[nodeId] and self.nodes[nodeId].alloc) then
 						canPath = false
 						break
 					end

@@ -2221,7 +2221,7 @@ function PassiveTreeViewClass:checkUnlockConstraints(build, node)
 	end
 	if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
-				if nodeId and not build.spec.nodes[nodeId].alloc then
+				if nodeId and not (build.spec.nodes[nodeId] and build.spec.nodes[nodeId].alloc) then
 					return false
 				end
 			end
