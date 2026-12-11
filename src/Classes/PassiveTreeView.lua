@@ -1396,7 +1396,7 @@ function PassiveTreeViewClass:DrawAsset(data, x, y, scale, isHalf)
 		DrawImage(data.handle, x - width, y, width * 2, height * 2, 0, 1, 1, 0)
 	else
 		if data[2] then
-			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5])
+			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5] or 1)
 		else
 			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1])
 		end
@@ -1446,7 +1446,7 @@ function PassiveTreeViewClass:DrawImageRotated(handle, x, y, width, height, angl
 			-- bottom-left
 			data[1], data[4],
 			-- stack idx
-			data[5]
+			data[5] or 1
 		)
 	else
 		error("Invalid DrawImageRotated data length")
@@ -1498,7 +1498,7 @@ function PassiveTreeViewClass:DrawQuadAndRotate(data, xTree, yTree, angleRad, tr
 			-- bottom-left
 			data[1], data[4],
 			-- stack idx
-			data[5]
+			data[5] or 1
 		)
 	else
 		error("Invalid DrawQuadAndRotate data length")
