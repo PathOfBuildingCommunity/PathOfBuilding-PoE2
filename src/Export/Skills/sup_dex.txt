@@ -868,16 +868,13 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportPoisonSpores
-#set SupportPoisonSpores
+#skill SupportPoisonSporesPlayer
+#set SupportPoisonSporesPlayer
 #mods
 #skillEnd
 
-#skill TriggeredPoisonSporesPustule
-#set TriggeredPoisonSporesPustule
-#flags
-#mods
-#set TriggeredPoisonSporesExplosion
+#skill TriggeredPoisonSporesPustulePlayer
+#set TriggeredPoisonSporesPustulePlayer
 #flags attack area
 #mods
 #skillEnd
@@ -1298,4 +1295,242 @@ statMap = {
 },
 #mods
 #skillEnd
+
+#skill SupportOverchargeTwoPlayer
+#set SupportOverchargeTwoPlayer
+#mods
+#skillEnd
+
+#skill SupportBladeEruptionPlayer
+#set SupportBladeEruptionPlayer
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarOnHitPlayer
+#set TriggeredBladePillarOnHitPlayer
+#flags
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportBloodCoatingPlayer
+#set SupportBloodCoatingPlayer
+#mods
+#skillEnd
+
+#skill SupportChainReactionPlayer
+#set SupportChainReactionPlayer
+#mods
+#skillEnd
+
+#skill SupportWideStancePlayer
+#set SupportWideStancePlayer
+#mods
+#skillEnd
+
+#skill SupportCloudOfVipersPlayer
+#set SupportCloudOfVipersPlayer
+#mods
+#skillEnd
+
+#skill CloudOfVipersAttackPlayer
+#set CloudOfVipersAttackPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CloudOfVipersSpellPlayer
+#set CloudOfVipersSpellPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportConcealPlayer
+#set SupportConcealPlayer
+#mods
+#skillEnd
+
+#skill SupportDarkTorturePlayer
+#set SupportDarkTorturePlayer
+#mods
+#skillEnd
+
+#skill SupportDeatheaterPlayer
+#set SupportDeatheaterPlayer
+#mods
+#skillEnd
+
+#skill SupportDismemberPlayer
+#set SupportDismemberPlayer
+#mods
+#skillEnd
+
+#skill TriggeredSupportDismemberPlayer
+#set TriggeredSupportDismemberPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportDismemberPlayerTwo
+#set SupportDismemberPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportDurabilityTwoPlayer
+#set SupportDurabilityTwoPlayer
+#mods
+#skillEnd
+
+#skill SupportExcisionPlayer
+#set SupportExcisionPlayer
+#mods
+#skillEnd
+
+#skill SupportExplosiveRetreatPlayer
+#set SupportExplosiveRetreatPlayer
+#mods
+#skillEnd
+
+#skill TriggeredExplosiveRetreatPlayer
+#set TriggeredExplosiveRetreatPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportFrenzyOnDismemberPlayer
+#set SupportFrenzyOnDismemberPlayer
+#mods
+#skillEnd
+
+#skill SupportGalvanisingBladesPlayer
+#set SupportGalvanisingBladesPlayer
+#mods
+#skillEnd
+
+#skill SupportGalvanisingBladesPlayerTwo
+#set SupportGalvanisingBladesPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportHyrrisDrawPlayer
+#set SupportHyrrisDrawPlayer
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayer
+#set SupportImpalingBladePlayer
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayer
+#set TriggeredImpalingBladePlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerTwo
+#set SupportImpalingBladePlayerTwo
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerTwo
+#set TriggeredImpalingBladePlayerTwo
+#flags
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerThree
+#set SupportImpalingBladePlayerThree
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerThree
+#set TriggeredImpalingBladePlayerThree
+#flags
+#mods
+#skillEnd
+
+#skill SupportLightningInhibitionPlayer
+#set SupportLightningInhibitionPlayer
+#mods
+#skillEnd
+
+#skill SupportMultiTrapPlayer
+#set SupportMultiTrapPlayer
+#mods
+#skillEnd
+
+#skill SupportOverchannelPlayer
+#set SupportOverchannelPlayer
+#mods
+#skillEnd
+
+#skill TriggeredOverchannelPlayer
+#set TriggeredOverchannelPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportQuenchPlayer
+#set SupportQuenchPlayer
+#mods
+#skillEnd
+
+#skill SupportSandCoatedPlayer
+#set SupportSandCoatedPlayer
+#mods
+#skillEnd
+
+#skill SupportSandstormPlayer
+#set SupportSandstormPlayer
+#mods
+#skillEnd
+
+#skill SupportSharpenedBladesPlayer
+#set SupportSharpenedBladesPlayer
+#mods
+#skillEnd
+
+#skill SupportParryArmourBreakPlayer
+#set SupportParryArmourBreakPlayer
+#mods
+#skillEnd
+
+#skill SupportSevirasHungerPlayer
+#set SupportSevirasHungerPlayer
+#mods
+#skillEnd
+
+#skill SupportSittingDuckPlayer
+#set SupportSittingDuckPlayer
+#mods
+#skillEnd
+
+#skill SupportSpectralStaggershotPlayer
+#set SupportSpectralStaggershotPlayer
+#mods
+#skillEnd
+
+#skill SupportSpectralTwinshotPlayer
+#set SupportSpectralTwinshotPlayer
+#mods
+#skillEnd
+
+#skill SupportVampirismPlayer
+#set SupportVampirismPlayer
+#mods
+#skillEnd
+
+#skill SupportViridisLeadPlayer
+#set SupportViridisLeadPlayer
+#mods
+#skillEnd
+
+#skill SupportWindBladesPlayer
+#set SupportWindBladesPlayer
+#mods
+#skillEnd
+
 end

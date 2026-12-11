@@ -46,6 +46,69 @@ describe("TreeTab", function()
 		assert.are.equals("Path of the Sorceress", node.dn)
 	end)
 
+	it("reveals and allocates only the chosen Warband's passives", function()
+		local spec = build.spec
+		spec:SelectClass(spec.tree.classNameMap.Duelist)
+		spec:SelectAscendClass(spec.tree.ascendNameMap["Master at Arms"].ascendClassId)
+		local lessons = spec.nodes[635]
+		local preview = spec.nodes[65349]
+		local warbands = {
+			{ 52449, 15479, 29066, 15234 },
+			{ 40578, 26959, 54987, 38214 },
+			{ 2349, 5252, 9029, 62321 },
+		}
+		assert.is_true(spec:IsNodeVariantVisible(preview))
+		assert.is_nil(preview.path)
+		for _, ids in ipairs(warbands) do
+			for _, id in ipairs(ids) do
+				assert.is_false(spec:IsNodeVariantVisible(spec.nodes[id]))
+				assert.is_nil(spec.nodes[id].path)
+			end
+		end
+
+		for choice, ids in ipairs(warbands) do
+			build.treeTab:ModifyVariantPopup(lessons)
+			local controls = main.popups[1].controls
+			controls.variantSelect:SetSel(choice)
+			controls.save:Click()
+			assert.is_true(lessons.alloc)
+			assert.is_false(spec:IsNodeVariantVisible(preview))
+			for otherChoice, otherIds in ipairs(warbands) do
+				for _, id in ipairs(otherIds) do
+					local node = spec.nodes[id]
+					assert.are.equals(choice == otherChoice, spec:IsNodeVariantVisible(node))
+					assert.are.equals(choice == otherChoice, node.path ~= nil)
+					assert.is_nil(spec.allocNodes[id])
+				end
+			end
+			spec:AllocNode(spec.nodes[ids[1]])
+			assert.is_true(spec.nodes[ids[1]].alloc)
+		end
+
+		local xml = { }
+		spec:Save(xml)
+		local restored = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		restored:Load(xml, "warband-test.xml")
+		assert.are.equals("Brinerot", restored.nodes[635].dn)
+		assert.is_true(restored.nodes[2349].alloc)
+		assert.is_nil(restored.nodes[40578].path)
+
+		local linked = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		assert.is_nil(linked:DecodeURL(spec:EncodeURL()))
+		assert.are.equals("Brinerot", linked.nodes[635].dn)
+		assert.is_true(linked.nodes[2349].alloc)
+
+		spec:Undo()
+		assert.are.equals("Mutewind", lessons.dn)
+		assert.is_false(spec:IsNodeVariantVisible(spec.nodes[2349]))
+		spec:Redo()
+		assert.are.equals("Brinerot", lessons.dn)
+		spec:DeallocNode(lessons)
+		assert.are.equals("Lessons in War", lessons.dn)
+		assert.is_true(spec:IsNodeVariantVisible(preview))
+		assert.is_nil(spec.allocNodes[2349])
+	end)
+
 	it("distinguishes variants with the same name", function()
 		build.treeTab:ModifyVariantPopup(build.spec.nodes[15622])
 		local options = main.popups[1].controls.variantSelect.list

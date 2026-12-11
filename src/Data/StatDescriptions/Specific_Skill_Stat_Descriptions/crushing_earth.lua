@@ -42,7 +42,131 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="{0}% more Area of Effect per Stage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="{0}% less Area of Effect per Stage"
+			}
+		},
+		stats={
+			[1]="crushing_earth_area_of_effect_+%_final_per_stage"
+		}
+	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Deals {0}% more Damage per Stage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Deals {0}% less Damage per Stage"
+			}
+		},
+		stats={
+			[1]="crushing_earth_damage_+%_final_per_stage"
+		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0} maximum Stages"
+			}
+		},
+		stats={
+			[1]="crushing_earth_max_stages"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Modifiers to number of Projectiles instead apply to maximum Stages"
+			}
+		},
+		stats={
+			[1]="crushing_earth_max_stages_per_additional_projectile"
+		}
+	},
+	[7]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="{0}% more Stun buildup per Stage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="{0}% less Stun buildup per Stage"
+			}
+		},
+		stats={
+			[1]="crushing_earth_stun_buildup_+%_final_per_stage"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
+	["crushing_earth_area_of_effect_+%_final_per_stage"]=3,
+	["crushing_earth_damage_+%_final_per_stage"]=4,
+	["crushing_earth_max_stages"]=5,
+	["crushing_earth_max_stages_per_additional_projectile"]=6,
+	["crushing_earth_stun_buildup_+%_final_per_stage"]=7,
 	parent="skill_stat_descriptions"
 }

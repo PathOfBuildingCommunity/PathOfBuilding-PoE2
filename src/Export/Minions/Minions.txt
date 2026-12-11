@@ -77,6 +77,8 @@ return function(mod, flag)
 
 #monster Metadata/Monsters/Monsters/LivingLightningPlayerSummoned LivingLightning
 #limit ActiveLivingLightningLimit
+#skill LivingLightningZapAttack
+#skill LivingLightningZapSpell
 #emit
 
 #monster Metadata/Monsters/Daemon/ArtilleryPlayer/SummonArtilleryDaemon TacticianMinion

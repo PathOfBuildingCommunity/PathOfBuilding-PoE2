@@ -272,6 +272,10 @@ function calcs.getActiveSkillDisplayName(activeSkill)
 			return "Spectre: "..skillMinion.minionData.name
 		end
 	end
+	local context = activeSkill.activeEffect.grantedEffect.supportContext
+	if context then
+		return skillName .. " (" .. context:sub(1, 1):upper() .. context:sub(2) .. ")"
+	end
 	return skillName
 end
 
@@ -447,8 +451,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				-- a skill to which this specific support instance was applied.
 				for _, supportEffect in ipairs(skill.effectList) do
 					if supportEffect.grantedEffect.support and supportEffect.srcInstance == activeEffect.srcInstance then
-						supportGrantedInheritedLevel = effect.level
-						activeEffect.level = effect.level
+						supportGrantedInheritedLevel = m_max(effect.level - (effect.corruptLevel or 0), 1)
+						activeEffect.level = supportGrantedInheritedLevel
 						activeSkill.skillData.inheritsGemLevel = true
 						break
 					end

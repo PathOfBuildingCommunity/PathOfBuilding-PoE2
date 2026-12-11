@@ -14,7 +14,7 @@ Wrapped Greathelm
 Blood Price
 Fierce Greathelm
 League: Dawn of the Hunt
-(80-120)% increased Armour
+(80-100)% increased Armour
 (10-15) Life Regeneration per second
 +(100-150) to Stun Threshold
 (30-60)% increased Presence Area of Effect
@@ -28,7 +28,8 @@ Variant: Current
 +(60-80) to maximum Life
 {variant:2}+(20-25)% to Fire Resistance
 25% increased Light Radius
-Leeching Life from your Hits causes Allies in your Presence to also Leech the same amount of Life
+Leeching Life from your Hits causes Allies in your Presence to
+also Leech the same amount of Life
 ]],[[
 Deidbell
 Elite Greathelm
@@ -48,7 +49,7 @@ Variant: Current
 {variant:1}+(30-50) to maximum Life
 {variant:2}+(50-80) to maximum Life
 {variant:2}(3-6) Life Regeneration per second
-(10-20)% increased Area of Effect
+(15-25)% increased Area of Effect
 Unwavering Stance
 ]],[[
 Horns of Bynden
@@ -78,9 +79,9 @@ Every Rage also grants 1% increased Stun Threshold
 -- Helmet: Evasion
 [[
 Alpha's Howl
-Armoured Cap
+Plumed Cap
 (80-100)% increased Evasion Rating
-+100 to Spirit
++60 to Spirit
 +(50-75)% to Cold Resistance
 Presence Radius is doubled
 ]],[[
@@ -112,10 +113,10 @@ Variant: Current
 (50-80)% increased Evasion Rating
 {variant:1}+(10-20) to Dexterity
 {variant:2,3}+(20-30) to Dexterity
-{variant:1,2}Charms gain 0.5 charges per Second
-{variant:3}Charms gain 1 charge per Second
 {variant:2}+1 Charm Slot
 {variant:3}+(1-2) Charm Slot
+{variant:1,2}Charms gain 0.5 charges per Second
+{variant:3}Charms gain 1 charge per Second
 ]],[[
 Goldrim
 Felt Cap
@@ -127,10 +128,10 @@ Heatshiver
 Velvet Cap
 League: Dawn of the Hunt
 (50-70)% increased Evasion Rating
+Gain 1% of Cold damage as Extra Fire damage per 1% Chill Magnitude on enemy
 +(60-100) to maximum Mana
 +(20-30)% to Fire Resistance
 +(20-30)% to Cold Resistance
-Gain 1% of Cold damage as Extra Fire damage per 1% Chill Magnitude on enemy
 ]],[[
 Innsmouth
 Shabby Hood
@@ -154,7 +155,7 @@ Lace Hood
 Variant: Pre 0.5.0
 Variant: Current
 (80-100)% increased Evasion Rating
-+(15-25)% to Fire Resistance
++(25-35)% to Fire Resistance
 30% increased Light Radius
 {variant:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
 {variant:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage

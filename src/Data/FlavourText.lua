@@ -55,10 +55,12 @@ return {
 	},
 	{
 		["id"] = "FourUniqueBodyStr7",
-		["name"] = "Kingsguard",
-		["origin"] = "Ezomyte",
+		["name"] = "The Biting Gale",
 		["text"] = {
-			"The toughest armour is the trust of your people.",
+			"The caravan swayed over uneven snow. Iyaad turned his gaze",
+			"towards the mountains. His grandfather descended those",
+			"peaks, in this very armour. Those Mutewind were",
+			"now the greatest threat to safe passage.",
 		},
 	},
 	{
@@ -68,6 +70,14 @@ return {
 		["text"] = {
 			"Some would question if the risk was worth it.",
 			"The rest were already dead.",
+		},
+	},
+	{
+		["id"] = "FourUniqueBodyStr10",
+		["name"] = "The Leviathan",
+		["text"] = {
+			"Forged from the scales of that great beast, presumed",
+			"immortal, until Valako's lightning pierced its hide.",
 		},
 	},
 	{
@@ -105,14 +115,18 @@ return {
 		["name"] = "Ashrend",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"The blasted oak stands forever.",
+			"\"The Great Fire drove our people here long ago.",
+			"Now the Eternals bring fire to our gate. Let us not run",
+			"from flames any longer. Nay... let us command them!\"",
+			"- Count Lachlann",
 		},
 	},
 	{
 		["id"] = "FourUniqueBodyDex4",
 		["name"] = "Sands of Silk",
 		["text"] = {
-			"The desert is ever flowing.",
+			"\"Be as the sand: ever-shifting. Let no steel befoul your honour.\"",
+			"- Varashta, the Winter Sekhema",
 		},
 	},
 	{
@@ -146,7 +160,10 @@ return {
 		["name"] = "Quatl's Molt",
 		["origin"] = "Vaal",
 		["text"] = {
-			"As the serpent wills.",
+			"Once a respected architect, Quatl drew suspicion",
+			"when he alone survived a poisoned banquet.",
+			"Desiring such immunity for herself, Atziri decreed",
+			"he be the vessel upon which all toxins were tested.",
 		},
 	},
 	{
@@ -187,6 +204,16 @@ return {
 			"\"The boy is a bad omen,\" he cried. \"Ravens gather",
 			"before him!\" That night, a new raven appeared, and",
 			"shadowed the Auspex for the rest of his days.",
+		},
+	},
+	{
+		["id"] = "FourUniqueBodyDex17",
+		["name"] = "The Wanderer",
+		["text"] = {
+			"\"See how men of small ambition cling to the borders",
+			"of their parchment? The uncharted beyond – that is",
+			"where you will find me, drawing new edges to the world.\"",
+			"- Serle, c. 399 BIC",
 		},
 	},
 	{
@@ -314,7 +341,8 @@ return {
 		["id"] = "FourUniqueBodyStrDex3",
 		["name"] = "Irongrasp",
 		["text"] = {
-			"A power unknown aids your own.",
+			"We are as one – an extension of his will,",
+			"awash in the blinding light of his Benevolence.",
 		},
 	},
 	{
@@ -329,8 +357,11 @@ return {
 		["id"] = "FourUniqueBodyStrDex5",
 		["name"] = "Belly of the Beast",
 		["text"] = {
-			"There is no safer place",
-			"Than the Belly of the Beast",
+			"\"I have gorged myself on the sweet succour of Nightmare,",
+			"and now we are melded – the Beast to me and I to it.",
+			"I once sought to keep my mind my own. What a fool I was...",
+			"not for believing it possible, but for ever thinking it desirable.\"",
+			"- Malachai the Soulless",
 		},
 	},
 	{
@@ -364,10 +395,21 @@ return {
 	{
 		["id"] = "FourUniqueBodyStrDex9",
 		["name"] = "The Fallen Formation",
+		["origin"] = "Ezomyte",
 		["text"] = {
-			"\"I will never forget. I will carry your memory",
-			"forward, all of you, from this ghastly Vale.\"",
-			"- Artair, last survivor of the Ogham rebellion",
+			"\"Forgive me, brothers. I could not carry you all.",
+			"I shall bear the imperial blades that took your lives,",
+			"until the Empire has paid for every one of them!\"",
+			"- Artair, Commander of the Ogham Rebellion",
+		},
+	},
+	{
+		["id"] = "FourUniqueBodyStrDex10",
+		["name"] = "Daresso's Defiance",
+		["text"] = {
+			"Daresso stepped in rhythm, evading Barkhul's fury. Swing after",
+			"swing, Barkhul advanced, blindly snaring himself in Daresso's trap.",
+			"Barkhul's axe fell as Daresso gutted him, like any beast of the pit.",
 		},
 	},
 	{
@@ -512,8 +554,10 @@ return {
 		["id"] = "FourUniqueBodyDexInt2",
 		["name"] = "Gloomform",
 		["text"] = {
-			"It was in this forsaken land, where mists shroud the world in mystery,",
-			"that thieves, murderers, and outcasts, sought refuge.",
+			"\"It was in this forsaken land that thieves,",
+			"murderers, and outcasts sought refuge:",
+			"first from the Empire, and later from themselves.\"",
+			"- Kylian Cyaxan",
 		},
 	},
 	{
@@ -526,9 +570,13 @@ return {
 	},
 	{
 		["id"] = "FourUniqueBodyDexInt4",
-		["name"] = "The Dancing Mirage",
+		["name"] = "Vow of Naoma",
 		["text"] = {
-			"Be not where death falls.",
+			"\"Fear not, sweet Naoma. I will return to you someday...",
+			"and with me, a fortune to last all eternity.",
+			"The Winter Sekhema will regret spurning your kind.",
+			"And then we shall dance beneath the sun once more.\"",
+			"- Zarokh",
 		},
 	},
 	{
@@ -536,7 +584,10 @@ return {
 		["name"] = "Redflare Conduit",
 		["origin"] = "Vaal",
 		["text"] = {
-			"In all things, control.",
+			"Blood-red bolts leapt from subject to soul core",
+			"as Jiquani beheld his latest innovation.",
+			"Such progress only begat his hunger for power –",
+			"and he would soon grow insatiable.",
 		},
 	},
 	{
@@ -546,6 +597,14 @@ return {
 		["text"] = {
 			"Mortality is a curse.",
 			"The cure is simple.",
+		},
+	},
+	{
+		["id"] = "FourUniqueBodyDexInt8",
+		["name"] = "Sorrowshroud",
+		["text"] = {
+			"He waded deeper, wrapping grief like a cloak around his throat.",
+			"There, in the water between worlds, the Perandus found himself.",
 		},
 	},
 	{
@@ -584,10 +643,12 @@ return {
 	},
 	{
 		["id"] = "FourUniqueHelmetStr1a",
-		["name"] = "Horns of Bynden",
+		["name"] = "Horns of Brynden",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"The younger brother waded into battle, shrugging off blows.",
+			"\"We go to our deaths, brother.",
+			"Yet as in life, we go together.\"",
+			"- Brynden of Holten",
 		},
 	},
 	{
@@ -595,7 +656,9 @@ return {
 		["name"] = "Wings of Caelyn",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"The older brother retained calm in the midst of fury.",
+			"\"If we are to die, then let us die",
+			"with Eternal corpses piled at our feet.\"",
+			"- Caelyn of Holten",
 		},
 	},
 	{
@@ -644,7 +707,17 @@ return {
 		["id"] = "FourUniqueHelmetStr8",
 		["name"] = "Blood Price",
 		["text"] = {
-			"An eye for an eye makes the whole world dead.",
+			"\"All of life's maladies can be mastered. What is",
+			"mastered can be utilised. Blood fever is no exception.\"",
+			"- Toromai of the Rongokurai Tribe",
+		},
+	},
+	{
+		["id"] = "FourUniqueHelmetStr10",
+		["name"] = "Abyssus",
+		["text"] = {
+			"When you have slain all of your enemies,",
+			"what is left to fear?",
 		},
 	},
 	{
@@ -673,8 +746,8 @@ return {
 		["name"] = "Elevore",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"Ancient worshippers of the Greatwolf were overtaken",
-			"by a ravenous hunger for all things mystical.",
+			"She donned her mask, a carving most careful, and",
+			"danced with the First Ones 'neath the fey spirits' light.",
 		},
 	},
 	{
@@ -850,6 +923,16 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueHelmetStrDex6",
+		["name"] = "The Honoured Dead",
+		["text"] = {
+			"\"Look upon this helm. Your predecessor wore it with pride,",
+			"knowing that to die in service of his king would be the highest",
+			"of honours... and die he did. May you be so lucky.\"",
+			"- King Cadigan IV",
+		},
+	},
+	{
 		["id"] = "FourUniqueHelmetStrDex7",
 		["name"] = "The Bringer of Rain",
 		["text"] = {
@@ -922,6 +1005,16 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueHelmetStrInt10",
+		["name"] = "The Hallowed Monarch",
+		["text"] = {
+			"\"A true emperor leads from the front. He does not cower",
+			"behind his walls, or sit idle by the hearth. He is himself",
+			"the bellows... the wind that fans the flames of fealty.\"",
+			"- High Templar Voll",
+		},
+	},
+	{
 		["id"] = "FourUniqueHelmetDexInt1",
 		["name"] = "The Hollow Mask",
 		["text"] = {
@@ -969,6 +1062,16 @@ return {
 			"But it was the flames upon his lover's face",
 			"That roused him to vengeance.\"",
 			"- From 'The Three Dragons' by Victario of Sarn",
+		},
+	},
+	{
+		["id"] = "FourUniqueHelmetDexInt7",
+		["name"] = "Fidelio",
+		["text"] = {
+			"\"I, Fidelio, would wrest the stars themselves for you, my lady!\"",
+			"Balon Azadi proclaimed from behind his mask.",
+			"A brilliant flash of light elicited rapturous applause,",
+			"though not a sound came from the first two rows of Bardiyans.",
 		},
 	},
 	{
@@ -1036,6 +1139,16 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueGlovesStr8",
+		["name"] = "The Celestial Brace",
+		["text"] = {
+			"The role of Royal Protector was once a proud tradition under Aldur,",
+			"now a dubious distinction under Cadigan. To be assigned",
+			"to Aldur's protection was an honour without equal;",
+			"assignment to Cadigan's is a death sentence draped in silk.",
+		},
+	},
+	{
 		["id"] = "FourUniqueGlovesDex1_",
 		["name"] = "Northpaw",
 		["origin"] = "Ezomyte",
@@ -1100,7 +1213,9 @@ return {
 		["name"] = "Candlemaker",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"You can be the wick or the wax. Either way, your light goes out and mine goes on.",
+			"Athilda stood before the village pyre, her skin cold.",
+			"Under her silent breath, she captured her sister's burning soul.",
+			"The longer she would burn, the deadlier her anguish became.",
 		},
 	},
 	{
@@ -1162,7 +1277,9 @@ return {
 		["name"] = "Deathblow",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"Anticipation is a gift.",
+			"His heedless march to Utzaal would see them all killed.",
+			"That night, Irvin sharpened an axe. Treason, or death?",
+			"One opportune swing, and they'd be free of his folly.",
 		},
 	},
 	{
@@ -1175,9 +1292,11 @@ return {
 	},
 	{
 		["id"] = "FourUniqueGlovesStrDex5",
-		["name"] = "Aerisvane's Wings",
+		["name"] = "Pledge of Absolution",
 		["text"] = {
-			"The strongest souls are forged through struggle and defeat.",
+			"Salvation is not given, nor bestowed as a blessing.",
+			"It must be fought for, pursued with a temerity that only",
+			"desperation yields, lest the world succumb to wickedness.",
 		},
 	},
 	{
@@ -1244,6 +1363,16 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueGlovesDexInt7",
+		["name"] = "Dreamer's Benediction",
+		["text"] = {
+			"Her feet seemed to move of their own accord as many hands",
+			"beckoned her forward. In their twisted grasp, a bargain was made,",
+			"and the young woman coursed with newfound power. She could not know",
+			"the price she had paid... that her soul was no longer her own.",
+		},
+	},
+	{
 		["id"] = "FourUniqueBootsStr1",
 		["name"] = "Legionstride",
 		["origin"] = "Ezomyte",
@@ -1262,7 +1391,9 @@ return {
 		["id"] = "FourUniqueBootsStr3",
 		["name"] = "The Infinite Pursuit",
 		["text"] = {
-			"We move to be closer to her, but the distance yet grows.",
+			"Across emerald seas, over towering mountains, through",
+			"the endless sands, Uul-Netol followed him. A hundred",
+			"thousand bones left in the wake of her weeping flesh.",
 		},
 	},
 	{
@@ -1279,6 +1410,25 @@ return {
 		["text"] = {
 			"As the sun rises and the light approaches,",
 			"so too shall your enemies fear you.",
+		},
+	},
+	{
+		["id"] = "FourUniqueBootsStr6",
+		["name"] = "Torchoak Step",
+		["text"] = {
+			"\"Below the volcano stood an ancient grove. Every year, the",
+			"grove burned. Molten sap flowed as tears, shaping the bark.",
+			"Until one day, the bark broke free, alight with vengeful fire.\"",
+			"- Tawhanuku of the Hinekora Tribe",
+		},
+	},
+	{
+		["id"] = "FourUniqueBootsStr7",
+		["name"] = "Kaom's Roots",
+		["text"] = {
+			"\"The sky breaks. The wind bends. Water bows before us.",
+			"We are of earth and fire. When we move, all else stands still.\"",
+			"- Kaom, the Conqueror",
 		},
 	},
 	{
@@ -1301,8 +1451,9 @@ return {
 		["id"] = "FourUniqueBootsDex4",
 		["name"] = "Thunderstep",
 		["text"] = {
-			"Where legends tread,",
-			"the world hearkens.",
+			"Radya descended upon them, a raging tempest. The impact was heard",
+			"across the Vastiri. The thieves' bodies splayed across a crater of",
+			"sand, her storm clouds dispersing as fast as they'd formed.",
 		},
 	},
 	{
@@ -1322,6 +1473,16 @@ return {
 			"\"Those who dance are considered insane",
 			"by those who cannot hear the music.\"",
 			"- Atziri, Queen of the Vaal",
+		},
+	},
+	{
+		["id"] = "FourUniqueBootsDex10",
+		["name"] = "Seven-League Step",
+		["origin"] = "Seven-League",
+		["text"] = {
+			"\"Death can be outrun with these, but beware!",
+			"In running from death, you may forget to live.\"",
+			"- Icius Perandus, Antiquities Collection, Item 202",
 		},
 	},
 	{
@@ -1398,6 +1559,14 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueBootsStrDex6",
+		["name"] = "Duskblight",
+		["text"] = {
+			"\"A taste of Midnight, and you may never see the dawn.\"",
+			"- Inquisitor Maligaro",
+		},
+	},
+	{
 		["id"] = "FourUniqueBootsStrInt2",
 		["name"] = "Wake of Destruction",
 		["text"] = {
@@ -1411,6 +1580,16 @@ return {
 		["text"] = {
 			"\"Soar. Be swift. Let none trespass here, from",
 			"above or below, lest your purpose be forfeit.\"",
+		},
+	},
+	{
+		["id"] = "FourUniqueBootsDexInt1",
+		["name"] = "Nightwalker",
+		["text"] = {
+			"Balon, son of Ratha, sought the Silent Brotherhood",
+			"and bargained for the secrets of parleying with Prospero.",
+			"He took these lessons home, offering as recompense",
+			"the souls of House Azadi's finest assassins.",
 		},
 	},
 	{
@@ -1481,7 +1660,9 @@ return {
 		["id"] = "FourUniqueShieldStr7",
 		["name"] = "Redblade Banner",
 		["text"] = {
-			"Blood shed is blood shared.",
+			"Forged in flames of the Molten One's making,",
+			"and imbued with the screams",
+			"of those the caldera claimed.",
 		},
 	},
 	{
@@ -1597,6 +1778,17 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueShieldStrInt11",
+		["name"] = "Aegis Aurora",
+		["origin"] = "Kalguuran",
+		["text"] = {
+			"\"May the stars above bear witness to this oath:",
+			"for as long as I hold this throne, so shall the people",
+			"of Kalguur never want for my protection.\"",
+			"- King Aldur",
+		},
+	},
+	{
 		["id"] = "FourUniqueShieldDex1",
 		["name"] = "Dunkelhalt",
 		["origin"] = "Ezomyte",
@@ -1645,6 +1837,16 @@ return {
 		["text"] = {
 			"As a boy, in the arena, Daresso learned to",
 			"feign weakness to open up a lethal blow.",
+		},
+	},
+	{
+		["id"] = "FourUniqueShieldDex9",
+		["name"] = "Stalwart Ode",
+		["text"] = {
+			"\"Too many of our own have succumbed to the temptations of",
+			"Corruption. My dearest Baran, in your honour, I protect",
+			"that oath which lesser Templars would forsake.\"",
+			"- Landren, the Devout",
 		},
 	},
 	{
@@ -1788,6 +1990,26 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueQuiver14",
+		["name"] = "Spinehail",
+		["text"] = {
+			"Aggrieved by the loss of her children, Asinia hounded those responsible",
+			"until the war's end. She could not know who had struck the killing blow,",
+			"and so she tore out the spine of each and every person she considered",
+			"suspicious, determined to make examples of them one and all.",
+		},
+	},
+	{
+		["id"] = "FourUniqueQuiver15",
+		["name"] = "The Thaumic Draw",
+		["text"] = {
+			"The mage's soul was condemned, though not to a barya.",
+			"The Sekhema performed the ritual. For his heinous crimes,",
+			"Javad would serve the akhara against the Lightless. His anguish",
+			"soared with every arrow as though borne on the wings of a storm.",
+		},
+	},
+	{
 		["id"] = "FourUniqueAmulet1",
 		["name"] = "Igniferis",
 		["text"] = {
@@ -1859,13 +2081,48 @@ return {
 	{
 		["id"] = "FourUniqueAmulet10_",
 		["name"] = "Ligurium Talisman",
+		["origin"] = "Vaal",
 		["text"] = {
 			"Healing the soul requires sacrifice.",
 		},
 	},
 	{
+		["id"] = "FourUniqueAmulet11a",
+		["name"] = "Nighthowl",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"\"To receive the Greatwolf's gift, a price must",
+			"be paid... and for my people, I will pay it gladly.\"",
+			"- Thane Rigwald",
+		},
+	},
+	{
+		["id"] = "FourUniqueAmulet11b",
+		["name"] = "Dreadroar",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"\"Our crops have failed. We stand on the verge of starvation.",
+			"And so I submit myself to Farrul, First of the Plains,",
+			"that she might bestow upon us a bounty to last the winter.",
+			"Without it, we will not live to see the next.\"",
+			"- Count Diarmuid",
+		},
+	},
+	{
+		["id"] = "FourUniqueAmulet11c",
+		["name"] = "Fellflight",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"\"Come, honoured guests, and eat your fill. Saqawal",
+			"teaches us that we are all one – a people united. And so,",
+			"should any man go hungry, the whole village starves.\"",
+			"- Varric, the First Thane",
+		},
+	},
+	{
 		["id"] = "FourUniqueAmulet12",
 		["name"] = "Rondel of Fragility",
+		["origin"] = "Ezomyte",
 		["text"] = {
 			"Fanatics are the most dangerous enemy,",
 			"for they care not for their own survival.",
@@ -1943,6 +2200,13 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueAmulet21b",
+		["name"] = "Hinekora's Will",
+		["text"] = {
+			"Unravel the past, weave the future.",
+		},
+	},
+	{
 		["id"] = "FourUniqueAmulet22",
 		["name"] = "Eventide Petals",
 		["origin"] = "Kalguuran",
@@ -1957,6 +2221,36 @@ return {
 		["name"] = "Immaculate Adherence",
 		["text"] = {
 			"To stray is to condemn this world to sin.",
+		},
+	},
+	{
+		["id"] = "FourUniqueAmulet24",
+		["name"] = "Bonemeld",
+		["text"] = {
+			"\"Before you stands a horde, heaving, undulating,",
+			"longing to snuff out the light of the living. Ally with me,",
+			"and my golems shall banish them to the darkest depths,",
+			"for death only serves to replenish the Lightless ranks.\"",
+			"- Ahkeli, the Clayshaper",
+		},
+	},
+	{
+		["id"] = "FourUniqueAmulet25",
+		["name"] = "Vile Communion",
+		["text"] = {
+			"The Sanguar drank of his victim only as much as was needed.",
+			"The victim begged for death, but no reprieve came. Instead,",
+			"the Sanguar fed them, watered them, and bestowed upon them",
+			"a regenerative gift – so that they could be devoured again and again.",
+		},
+	},
+	{
+		["id"] = "FourUniqueAmulet26",
+		["name"] = "Reins of the Lord",
+		["text"] = {
+			"\"My wife, her sons, the city of Sarn – all deserve death. Let their ungrateful blood flow.",
+			"Let the city burn. Drink your fill of their penance. Tonight, we begin anew.\"",
+			"- Emperor Romira Phrecian",
 		},
 	},
 	{
@@ -2278,16 +2572,20 @@ return {
 		["name"] = "Midnight Braid",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"Adversity is the soil in",
-			"which persistence grows.",
+			"\"Gaius did not reckon on our appetite for rebellion.",
+			"Let him learn that our reserves are endless,",
+			"that we Ezomytes are stout of spirit and body.\"",
+			"- Thane Rigwald",
 		},
 	},
 	{
 		["id"] = "FourUniqueBelt3",
 		["name"] = "Keelhaul",
 		["text"] = {
-			"Below all living things,",
-			"there exists a flow...",
+			"As the storm raged, Kishara's crew flung possessions",
+			"overboard in a desperate attempt to appease",
+			"the Brine King. Kishara alone accepted her fate,",
+			"and willingly gave her body and soul to the depths.",
 		},
 	},
 	{
@@ -2324,9 +2622,11 @@ return {
 	},
 	{
 		["id"] = "FourUniqueBelt9",
-		["name"] = "Infernoclasp",
+		["name"] = "Molten Tenet",
 		["text"] = {
-			"Tempered by the forbidden flame.",
+			"\"Forged in their flame, tempered by our sands. Through that flux, the",
+			"Pact was drawn. All who are bound wear a piece of its promise.\"",
+			"- The Molten Sekhema",
 		},
 	},
 	{
@@ -2334,7 +2634,19 @@ return {
 		["name"] = "Goregirdle",
 		["origin"] = "Ezomyte",
 		["text"] = {
-			"Bleeding just means you're still alive.",
+			"\"Should I live to see the dawn, it will",
+			"be through a smear of Eternal blood",
+			"that I look upon the rising sun.\"",
+			"- Hrimnor, Ezomyte Commander",
+		},
+	},
+	{
+		["id"] = "FourUniqueBelt11",
+		["name"] = "Siegebreaker",
+		["text"] = {
+			"\"The Ezomytes will break under the weight of Eternal supremacy.",
+			"Victory shall be ours... by any means necessary.\"",
+			"- Gaius Sentari",
 		},
 	},
 	{
@@ -2357,7 +2669,9 @@ return {
 		["id"] = "FourUniqueBelt15",
 		["name"] = "Bijouborne",
 		["text"] = {
-			"Trifle not with the trinket mage.",
+			"Kabala was first to break her promise,",
+			"allowing her kin to swarm the ruins of Keth",
+			"in flagrant violation of the Third Pact.",
 		},
 	},
 	{
@@ -2412,6 +2726,24 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueBelt25",
+		["name"] = "Solerai's Radiance",
+		["text"] = {
+			"\"When we first saw the Sun, our eyes were not above,",
+			"but on her. She was the burning heart of fury, and the",
+			"dead turned to flee. We drove them beneath for all time.\"",
+		},
+	},
+	{
+		["id"] = "FourUniqueBelt26",
+		["name"] = "Belmund's Bandolier",
+		["text"] = {
+			"Riben Fell's courtyard filled with the sound of Belmund's practice",
+			"each night. Bleary-eyed, his deft hands rained torrential fire upon",
+			"his marks. He would not sleep until the Sanguar were slain.",
+		},
+	},
+	{
 		["id"] = "FourUniqueLifeFlask1",
 		["name"] = "Blood of the Warrior",
 		["text"] = {
@@ -2445,6 +2777,161 @@ return {
 			"Uhtred drank. Verisium burned through his veins.",
 			"He gazed at death's face. With all his strength,",
 			"he turned instead to the stars, and witnessed Truth.",
+		},
+	},
+	{
+		["id"] = "FourUniqueManaFlask3",
+		["name"] = "Cradle of Blood",
+		["text"] = {
+			"Her skin crawled at the sound of its cries. Something stirred",
+			"within the basin. She opened a vein, blood streaming",
+			"into the hungry vial. In time, she too would be fed.",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword1a",
+		["name"] = "Redbeak",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"\"Hear me, great Saqawal! Your skies blacken with the smoke",
+			"of conquest. Lend us the strength to cast off our oppressors,",
+			"so that we warriors of Ezomyr might fly free once more!\"",
+			"- Count Lachlann",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword1b",
+		["name"] = "Bluetongue",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"\"Do you know how many lives this blade",
+			"has claimed? All in the name of the First Ones,",
+			"and all in defiance of those who would stand",
+			"in our way of joining them in the Great Grove.\"",
+			"- Varric, the First Thane",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword1c",
+		["name"] = "Greentusk",
+		["text"] = {
+			"\"By the green tusks of Gorthir were the Eternal dogs repelled,",
+			"sent scurrying back to Sarn with their tails between their legs...",
+			"or else left to feed the soil they dared sully with their conquest.\"",
+			"- Thane Rigwald",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword6",
+		["name"] = "Elysium",
+		["text"] = {
+			"\"Like sands in the wind, time distorts beneath each strike.",
+			"You will carve glory for the Faridun into the fabric of destiny.\"",
+			"- Zarokh, the Temporal",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword14",
+		["name"] = "Benevolence",
+		["text"] = {
+			"The Keepers fashioned for their master",
+			"a symbol of their unerring devotion.",
+			"The Dreamer took the blade in hand,",
+			"and rent a hole in reality itself.",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword15",
+		["name"] = "Requiem",
+		["text"] = {
+			"\"There is no true death for one such as myself.",
+			"Time ebbs and flows in the direction of my choosing.",
+			"I will sever all that will be from all that has been.\"",
+			"- Zarokh, the Temporal",
+		},
+	},
+	{
+		["id"] = "FourUniqueOneHandSword16",
+		["name"] = "Silver Wolves Heirloom",
+		["text"] = {
+			"His father's sword felt heavy in Domhan's hands. A blade said to",
+			"only strike true. But, deceived, Domhan felled his own Captain.",
+			"As life drained from Oran's eyes, that betrayal bore itself into the steel.",
+			"The blade would now rend souls, not flesh.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword2",
+		["name"] = "Shiversting",
+		["text"] = {
+			"Hrimnor swung wildly, his blade carving chasms",
+			"out of flesh. Blood bloomed where it had struck,",
+			"but the rivulets soon hardened to ice, a deathly",
+			"frost that would not thaw.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword3",
+		["name"] = "Agnar",
+		["text"] = {
+			"\"We unite under magicks older than man! Those of the First Ones,",
+			"and those of the Stars. With the Greatwolf's strength, blessed by",
+			"Agnar's runes, we will rend man's Corruption from the very earth!\"",
+			"- Varric, the First Thane",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword6",
+		["name"] = "Hiltless",
+		["text"] = {
+			"Death marched on Highgate. The Black Sekhema watched,",
+			"tearing blade from hilt. Blood oozed between white",
+			"knuckles. She'd pay any price to stay time's hand.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword12",
+		["name"] = "Oro's Sacrifice",
+		["text"] = {
+			"Oro stepped forward. The field ahead shifted into a roiling caldera.",
+			"He took another step. Now, a dozen men lay charred at his feet.",
+			"He smiled. The stolen flame searing his palms would serve him well.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword14",
+		["name"] = "Makoto",
+		["text"] = {
+			"A deal was struck. From its unearthly domain, the entity wrapped",
+			"their bargain around her blade. But death did not take Aukuna",
+			"that day. Her blade is restored, its promise yet unfulfilled.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword15",
+		["name"] = "Edge of Confluence",
+		["text"] = {
+			"Orbala was a shining jewel, moulded by the sands; a woman worthy of",
+			"her ascension to Garukhan. Thereafter, the winds shaped her;",
+			"each gust taking with it grains of who Orbala once was.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword16",
+		["name"] = "Sable Edge",
+		["text"] = {
+			"\"The slightest caress ruptures the skin, so sharp is its bite.",
+			"Such wounds should elicit sanguine fountains... but the blade is greedy.\"",
+			"- Rencliffe, Pale Sovereign",
+		},
+	},
+	{
+		["id"] = "FourUniqueTwoHandSword17",
+		["name"] = "Echo of Kalandra",
+		["text"] = {
+			"\"You see in this blade an echo of the past: a time when my brothers",
+			"and sisters still roamed. I see in it a radiant future: the shattering",
+			"of glass, and my return to a world I have for so long only observed.\"",
 		},
 	},
 	{
@@ -2699,6 +3186,15 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueSpear10",
+		["name"] = "Riptide",
+		["text"] = {
+			"Pierce the surface. Charge into the depths.",
+			"Let the waters crest and break over you.",
+			"Emerge anew, one with the unstoppable Flow.",
+		},
+	},
+	{
 		["id"] = "FourUniqueSpear13",
 		["name"] = "Spire of Ire",
 		["text"] = {
@@ -2722,6 +3218,47 @@ return {
 		["name"] = "The Ordained",
 		["text"] = {
 			"May the Lightless drown in the violence of His devotion.",
+		},
+	},
+	{
+		["id"] = "FourUniqueDagger1",
+		["name"] = "Winter's Bite",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"His blade found the space between her ribs, and with a final thrust,",
+			"he pierced her heart... yet no deathrattle followed. Instead, Beira only",
+			"cackled. The dagger turned an icy white, and its wielder watched",
+			"in horror as a paralytic frost crept its way up his arm.",
+		},
+	},
+	{
+		["id"] = "FourUniqueDagger2",
+		["name"] = "Seske's Spoon",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"An eye peered up at Countess Seske from her soup.",
+			"She drove her spoon through the waiting girl's hand.",
+			"A wicked curse escaped the girl's tongue. Then she",
+			"and her kind were banished to the Grelwood forevermore.",
+		},
+	},
+	{
+		["id"] = "FourUniqueDagger8",
+		["name"] = "Viper's Pledge",
+		["text"] = {
+			"The blade wove a river through her flesh,",
+			"and with each serpentine twist, Napuatzi relished the pain.",
+			"There could be no clearer sign of her devotion to the Queen.",
+		},
+	},
+	{
+		["id"] = "FourUniqueDagger15",
+		["name"] = "Belmund's Bane",
+		["text"] = {
+			"The Sanguar drew closer. The bloodied hunter was quick.",
+			"His sword flashed. Bats shrieked and scattered.",
+			"The Sovereign was gone. Belmund's corpse remained,",
+			"her dagger in his heart.",
 		},
 	},
 	{
@@ -2764,6 +3301,15 @@ return {
 		["text"] = {
 			"The first witch hunter knew one critical tactic:",
 			"never let your enemy have a clear moment.",
+		},
+	},
+	{
+		["id"] = "FourUniqueQuarterstaff8",
+		["name"] = "Ako's Answer",
+		["text"] = {
+			"At Atziri's behest, Ako created his singular instrument",
+			"of war. A cascade of tuned bells, capable of carrying the",
+			"sound of command farther than sense would deem possible.",
 		},
 	},
 	{
@@ -2819,12 +3365,51 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueWand6",
+		["name"] = "Grasp of Undeath",
+		["text"] = {
+			"\"The dead deserve no rest. What foolishness to think",
+			"they are better given to the sky, or burned upon the pyre.",
+			"Why throw away what can still serve a purpose?\"",
+			"- Saresh, Necromancer of Weeping Black",
+		},
+	},
+	{
 		["id"] = "FourUniqueWand7",
 		["name"] = "Cursecarver",
 		["origin"] = "Ezomyte",
 		["text"] = {
 			"Lost in the Black Fen, Erian hoped that dawn would save him.",
 			"He had no idea how far away the light truly was.",
+		},
+	},
+	{
+		["id"] = "FourUniqueWand9",
+		["name"] = "Shattered Moon",
+		["text"] = {
+			"The sky itself was streaked with blood as Arohongui",
+			"gazed up at the moon that was her birthright.",
+			"Where once she found comfort, now there was grief...",
+			"a roaring absence in her heart that would not heal.",
+		},
+	},
+	{
+		["id"] = "FourUniqueWand10",
+		["name"] = "Graveturn Bell",
+		["text"] = {
+			"\"A proper necropolis flows. The plots are dug just so;",
+			"the corpses laid with care. My bell's call stirs the soil.",
+			"A heartbeat toll. The faithful rise once more.\"",
+			"- Balabus Arimor",
+		},
+	},
+	{
+		["id"] = "FourUniqueWand14",
+		["name"] = "Ashcaller",
+		["text"] = {
+			"\"We do not command fire.",
+			"Ngamahu lends it, and Hinekora returns it.\"",
+			"- Lavianga, Advisor to Kaom",
 		},
 	},
 	{
@@ -2874,6 +3459,16 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueStaff4",
+		["name"] = "Ervig's Cane",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"For three centuries, the Wayward Druid returned each",
+			"spring to bless the lands of Ogham. None knew from",
+			"whence he came, or where he went, but he was loved.",
+		},
+	},
+	{
 		["id"] = "FourUniqueStaff5",
 		["name"] = "The Searing Touch",
 		["text"] = {
@@ -2909,6 +3504,15 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueStaff15",
+		["name"] = "The Watcher in the Dark",
+		["text"] = {
+			"With Kulemak destroyed and the Abyssals defeated, the",
+			"Master Below All could do nothing but wait... and plan.",
+			"As the cold crept in, an age of gods and heroes began.",
+		},
+	},
+	{
 		["id"] = "FourUniqueStaff17",
 		["name"] = "Atziri's Rule",
 		["origin"] = "Vaal",
@@ -2923,6 +3527,17 @@ return {
 			"\"Where the boy went, ravens gathered,",
 			"feasting on misery. His vile influence",
 			"spread, swift as the carnage they wrought.\"",
+		},
+	},
+	{
+		["id"] = "FourUniqueStaff21",
+		["name"] = "Screamcatcher",
+		["text"] = {
+			"\"Capture their fear, their agony... their screams. No method is forbidden.",
+			"We are to forge a weapon without equal for his Gemling Legion.",
+			"Whatever it takes, Sabine, we must appease Emperor Chitus.",
+			"Lest we find ourselves in their stead.\"",
+			"- Inquisitor Maligaro",
 		},
 	},
 	{
@@ -2977,10 +3592,11 @@ return {
 		["id"] = "FourUniqueBow6",
 		["name"] = "Death's Harp",
 		["text"] = {
-			"The mournful music of the strings,",
-			"The creaking arch, the arrow sings.",
-			"A choking cry, a rattled breath,",
-			"The Reaper's Song, the Harp of Death.",
+			"\"Come, weary travellers, and lend me your ears!",
+			"Drink, be merry — let my song allay your fears!",
+			"As the final chord is struck, let the requiem begin,",
+			"and black wings descend upon all here within.\"",
+			"- Saquin, the Nocturn Bard",
 		},
 	},
 	{
@@ -3008,6 +3624,13 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueBow12",
+		["name"] = "Windripper",
+		["text"] = {
+			"Coming soon",
+		},
+	},
+	{
 		["id"] = "FourUniqueBow13_",
 		["name"] = "Lioneye's Glare",
 		["text"] = {
@@ -3026,11 +3649,21 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueBow15",
+		["name"] = "The Flame of Hope",
+		["text"] = {
+			"\"So long as a single flame flickers, our akhara lives.",
+			"And when there is nothing left to give to the fire,",
+			"we shall burn the enemy for warmth!\"",
+			"- Varashta, the Winter Sekhema",
+		},
+	},
+	{
 		["id"] = "FourUniqueCrossbow1",
 		["name"] = "Mist Whisper",
 		["text"] = {
 			"Sibilant promises surrounded them in the night.",
-			"All the travelers had to give him was their devotion...",
+			"All the travellers had to give him was their devotion...",
 		},
 	},
 	{
@@ -3043,11 +3676,30 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueCrossbow3",
+		["name"] = "Gatecrasher",
+		["origin"] = "Ezomyte",
+		["text"] = {
+			"\"Diplomacy is a civilised art,\" Gaius shouted. His Eternal legion",
+			"readied their weapons, aiming at the gate. Ezomytes gathered",
+			"above it, eyes wide. \"But to savages, we show no mercy!\"",
+		},
+	},
+	{
 		["id"] = "FourUniqueCrossbow5",
 		["name"] = "Double Vision",
 		["text"] = {
 			"For those without a home in the Vastiri, the",
 			"hot day is harsh, but the chill night is far worse.",
+		},
+	},
+	{
+		["id"] = "FourUniqueCrossbow10",
+		["name"] = "Ancestral Arbalest",
+		["text"] = {
+			"\"Hyrri's arrows broke tavukai, but also sealed Kaom's victory. The rules of men do",
+			"not sway my hand. With each bolt I draw, I call upon the ancestors themselves!\"",
+			"- Akamui of the Ngamahu Tribe",
 		},
 	},
 	{
@@ -3069,6 +3721,15 @@ return {
 			"then let them die gloriously... and loudly.",
 			"We are the masters of the Death Trades!\"",
 			"- Ratha Azadi",
+		},
+	},
+	{
+		["id"] = "FourUniqueCrossbow19",
+		["name"] = "Penance",
+		["text"] = {
+			"\"In the name of Avella, Martyr of Dawn, I wield your sin against you!",
+			"Mine own soul be damned! I will do whatever it takes to find her.\"",
+			"- Emile of the Dawn Crusade",
 		},
 	},
 	{
@@ -3137,11 +3798,40 @@ return {
 		},
 	},
 	{
+		["id"] = "FourUniqueSceptre8",
+		["name"] = "Death's Hand",
+		["text"] = {
+			"There are some whom even Hinekora spurns. Those wretched souls",
+			"who have long since hardened their hearts to all plights outside their own...",
+			"they are returned to the world of the living. Twisted. Tormented.",
+			"Left to wander forevermore.",
+		},
+	},
+	{
 		["id"] = "FourUniqueSceptre14",
 		["name"] = "Sylvan's Effigy",
 		["text"] = {
 			"Darkness howls through ancient bones, a wistful cry",
 			"on hollow winds. The moon listens. The pack gathers.",
+		},
+	},
+	{
+		["id"] = "FourUniqueSceptre15",
+		["name"] = "The Sands of Time",
+		["text"] = {
+			"A future of untold power and doom opened",
+			"before Zarokh in that moment. He realised",
+			"there was not one Time, but many...",
+		},
+	},
+	{
+		["id"] = "FourUniqueSceptre16",
+		["name"] = "Hand of Weeping Black",
+		["text"] = {
+			"\"I have defied death, bent it to my command.",
+			"You think me cursed? No. It is you who are plagued",
+			"by a pathetic impermanence that will one day betray you.\"",
+			"- Saresh",
 		},
 	},
 	{
@@ -3198,6 +3888,17 @@ return {
 			"Gruthkul was the Mother of Despair...",
 			"but one day, the Father will return,",
 			"and discover the fate of his children.",
+		},
+	},
+	{
+		["id"] = "FourUniqueTalisman15",
+		["name"] = "Zalatl's Ire",
+		["origin"] = "Vaal",
+		["text"] = {
+			"The subject lay whimpering on the table, begging for reprieve.",
+			"Its skin was peeled back, its eyes gouged, its bones shattered.",
+			"Zalatl administered another dose, and the wholly reforged creature",
+			"howled with unbound ferocity, its veins coursing with Corruption.",
 		},
 	},
 	{
@@ -3395,7 +4096,9 @@ return {
 		["name"] = "Zerphi's Genesis",
 		["origin"] = "Vaal",
 		["text"] = {
-			"The most horrifying ideas often begin with a simple innovation.",
+			"A horrific contagion spawned pustules across Zerphi's victims,",
+			"yet left him unscathed. Witnessing such stolen vitality,",
+			"Atziri awoke to her own lust for immortality.",
 		},
 	},
 	{
@@ -3517,8 +4220,10 @@ return {
 		["id"] = "FourUniqueRitual4",
 		["name"] = "Pragmatism",
 		["text"] = {
-			"In an endless war against darkness,",
-			"one must be ever vigilant.",
+			"The Wildwood was not Viridi's only gift -",
+			"in time, she bestowed another upon the Maji.",
+			"A shimmering light said to protect its wearer",
+			"against the dangers betwixt this realm and the Unlight.",
 		},
 	},
 	{
@@ -3601,7 +4306,7 @@ return {
 		["id"] = "FourUniqueCorruption3",
 		["name"] = "Death Articulated",
 		["text"] = {
-			"\"The mind at the center of the swarm... K'Tash does",
+			"\"The mind at the centre of the swarm... K'Tash does",
 			"the thinking... but it has only one thought... hate.\"",
 			"- Rantings of a Templar prisoner, page ninety-four",
 		},
@@ -3724,6 +4429,16 @@ return {
 		["name"] = "Voices",
 		["text"] = {
 			"Only a madman would ignore a god's instructions.",
+		},
+	},
+	{
+		["id"] = "FourUniqueJewel19",
+		["name"] = "Pale Sovereign's Demand",
+		["text"] = {
+			"Her endeavours to halt the Waking Decay demanded blood,",
+			"and the nations fell over themselves to answer her call.",
+			"Each offering was a new thread to unravel the Flaw of Flesh,",
+			"though treading new ground does result in some failures...",
 		},
 	},
 	{

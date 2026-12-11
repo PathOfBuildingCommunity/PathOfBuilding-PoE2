@@ -126,6 +126,31 @@ describe("TestItemParse", function()
 		assert.are.equal("Phoenix Paw, Furtive Wraps", item.name)
 	end)
 
+	it("Bases renamed in 1.0", function()
+		local item = new("Item"):Item([[
+			Rarity: Rare
+			Phoenix Shell
+			Armoured Vest
+		]])
+		assert.are.equal("Adorned Coat", item.baseName)
+		item = new("Item"):Item([[
+			Rarity: Normal
+			Superior Mail Coat
+		]])
+		assert.are.equal("Belted Coat", item.baseName)
+		item = new("Item"):Item([[
+			Rarity: Magic
+			Sturdy Torment Jacket of the Fox
+		]])
+		assert.are.equal("Reckoner Jacket", item.baseName)
+		-- Current base names that contain an old name are kept
+		item = new("Item"):Item([[
+			Rarity: Magic
+			Sturdy Runemastered Torment Jacket of the Fox
+		]])
+		assert.are.equal("Runemastered Torment Jacket", item.baseName)
+	end)
+
 	it("Unique ID", function()
 		local item = new("Item"):Item(raw("Unique ID: 40f9711d5bd7ad2bcbddaf71c705607aef0eecd3dcadaafec6c0192f79b82863"))
 		assert.are.equals("40f9711d5bd7ad2bcbddaf71c705607aef0eecd3dcadaafec6c0192f79b82863", item.uniqueID)
@@ -972,7 +997,7 @@ describe("TestItemParse", function()
 			Item Level: 81
 			--------
 			Adds 9 to 15 Cold Damage (rune)
-			Leeches 3% of Physical Damage as Life (rune)
+			Leeches 5% of Physical Damage as Life (rune)
 			Bonded: 5% increased maximum Life (rune)
 			Bonded: 30% increased Freeze Buildup (rune)
 			--------
@@ -993,7 +1018,7 @@ describe("TestItemParse", function()
 		end
 		assert.are.equals(4, #item.runeModLines)
 		assert.is_true(runeLines["Adds 9 to 15 Cold Damage"])
-		assert.is_true(runeLines["Leeches 3% of Physical Damage as Life"])
+		assert.is_true(runeLines["Leeches 5% of Physical Damage as Life"])
 		assert.is_true(runeLines["Bonded: 5% increased maximum Life"])
 		assert.is_true(runeLines["Bonded: 30% increased Freeze Buildup"])
 		for _, rune in ipairs(item.runes) do
@@ -1019,6 +1044,11 @@ describe("TestItemParse", function()
 		assert.are.equals("Mana", item.runeModLines[3].modList[1].name)
 	end)
 
+	-- The first number of a rune's modifier on an item type, so rune balance changes don't break the tests
+	local function runeValue(rune, slot)
+		return tonumber(data.itemMods.Runes[rune][slot][1]:match("%d+"))
+	end
+
 	it("applies increased effect of socketed runes", function()
 		local item = new("Item"):Item([[
 			Test Wand
@@ -1037,8 +1067,9 @@ describe("TestItemParse", function()
 				damageGainAsFire = damageGainAsFire + mod.value
 			end
 		end
-		assert.are.equals(18, damageGainAsFire)
-		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 18%% of Damage as Extra Fire Damage"))
+		local expected = 3 * runeValue("Lesser Desert Rune", "wand")
+		assert.are.equals(expected, damageGainAsFire)
+		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain " .. expected .. "%% of Damage as Extra Fire Damage"))
 	end)
 
 	it("applies increased effect of socketed augment items", function()
@@ -1059,8 +1090,9 @@ describe("TestItemParse", function()
 				damageGainAsFire = damageGainAsFire + mod.value
 			end
 		end
-		assert.are.equals(12, damageGainAsFire)
-		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 12%% of Damage as Extra Fire Damage"))
+		local expected = 2 * runeValue("Lesser Desert Rune", "wand")
+		assert.are.equals(expected, damageGainAsFire)
+		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain " .. expected .. "%% of Damage as Extra Fire Damage"))
 	end)
 
 	it("does not double-scale imported socketed rune text", function()
@@ -1102,10 +1134,12 @@ describe("TestItemParse", function()
 				spellDamage = spellDamage + mod.value
 			end
 		end
-		assert.are.equals(210, spellDamage)
+		-- Two Perfect Iron Runes, scaled once by 200% increased effect
+		local expected = 2 * 3 * runeValue("Perfect Iron Rune", "wand")
+		assert.are.equals(expected, spellDamage)
 		local rawItem = item:BuildRaw()
-		assert.is_not_nil(rawItem:match("{enchant}{rune}210%% increased Spell Damage"))
-		assert.is_not_nil(rawItem:match("{enchant}{rune}%+9 to Level of all Spell Skills"))
+		assert.is_not_nil(rawItem:match("{enchant}{rune}" .. expected .. "%% increased Spell Damage"))
+		assert.is_not_nil(rawItem:match("{enchant}{rune}%+" .. 3 * runeValue("Hedgewitch Assandra's Rune of Wisdom", "wand") .. " to Level of all Spell Skills"))
 	end)
 
 	it("infers pasted game rune lines with socketed rune effect", function()
@@ -1123,7 +1157,7 @@ describe("TestItemParse", function()
 			--------
 			Item Level: 86
 			--------
-			Gain 120% of Damage as Extra Lightning Damage (rune)
+			Gain 192% of Damage as Extra Lightning Damage (rune)
 			Remnants you create have 75% reduced effect (rune)
 			Remnants can be collected from 150% further away (rune)
 			--------
@@ -1149,7 +1183,7 @@ describe("TestItemParse", function()
 				damageGainAsLightning = damageGainAsLightning + mod.value
 			end
 		end
-		assert.are.equals(120, damageGainAsLightning)
+		assert.are.equals(192, damageGainAsLightning)
 
 		item:BuildAndParseRaw()
 		assert.are.equals(90, item.requirements.level)
@@ -1166,9 +1200,9 @@ describe("TestItemParse", function()
 				damageGainAsLightning = damageGainAsLightning + mod.value
 			end
 		end
-		assert.are.equals(120, damageGainAsLightning)
+		assert.are.equals(192, damageGainAsLightning)
 		local rawItem = item:BuildRaw()
-		assert.is_not_nil(rawItem:match("{enchant}{rune}Gain 120%% of Damage as Extra Lightning Damage"))
+		assert.is_not_nil(rawItem:match("{enchant}{rune}Gain 192%% of Damage as Extra Lightning Damage"))
 		assert.is_not_nil(rawItem:match("{enchant}{rune}Remnants you create have 75%% reduced effect"))
 		assert.is_not_nil(rawItem:match("{enchant}{rune}Remnants can be collected from 150%% further away"))
 
@@ -1980,9 +2014,11 @@ describe("TestAdvancedItemParse #item", function()
 			item.prefixes[1].range = 1
 			item.suffixes[1].range = 1
 			item:Craft()
-			assert.are.equals(42, item.baseModList:Sum("INC", nil, "ChaosDamage"))
+			-- The maximum roll, with 20% quality and 20% magnitude for chaos modifiers
+			local expected = math.floor(tonumber(data.itemMods.Item.ChaosDamagePercent6[1]:match("%-(%d+)%)")) * 1.4 + 1e-9)
+			assert.are.equals(expected, item.baseModList:Sum("INC", nil, "ChaosDamage"))
 			item:BuildAndParseRaw()
-			assert.are.equals(42, item.baseModList:Sum("INC", nil, "ChaosDamage"))
+			assert.are.equals(expected, item.baseModList:Sum("INC", nil, "ChaosDamage"))
 		end)
 
 		-- actually a ring so we don't have to allocate a socket

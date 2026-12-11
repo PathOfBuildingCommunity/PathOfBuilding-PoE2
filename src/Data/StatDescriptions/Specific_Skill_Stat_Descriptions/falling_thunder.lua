@@ -48,6 +48,31 @@ return {
 				limit={
 					[1]={
 						[1]=1,
+						[2]=1
+					}
+				},
+				text="DNT-UNUSED Fires {0} Projectile if a Power Charge was Consumed"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="DNT-UNUSED Fires {0} Projectiles if a Power Charge was Consumed"
+			}
+		},
+		stats={
+			[1]="lightning_strike_base_number_of_projectiles_when_charged"
+		}
+	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
 						[2]="#"
 					}
 				},
@@ -71,7 +96,7 @@ return {
 			[1]="lightning_strike_damage_+%_final_per_power_charge"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -100,7 +125,7 @@ return {
 			[1]="lightning_strike_damage_+%_final_when_charged"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -127,8 +152,9 @@ return {
 	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
-	["lightning_strike_base_number_of_projectiles_per_power_charge"]=5,
-	["lightning_strike_damage_+%_final_per_power_charge"]=3,
-	["lightning_strike_damage_+%_final_when_charged"]=4,
+	["lightning_strike_base_number_of_projectiles_per_power_charge"]=6,
+	["lightning_strike_base_number_of_projectiles_when_charged"]=3,
+	["lightning_strike_damage_+%_final_per_power_charge"]=4,
+	["lightning_strike_damage_+%_final_when_charged"]=5,
 	parent="skill_stat_descriptions"
 }

@@ -302,7 +302,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		-- Cursor is over the tree, check if it is over a node
 		local curTreeX, curTreeY = screenToTree(cursorX, cursorY)
 		for nodeId, node in pairs(spec.nodes) do
-			if node.rsq and node.group and not node.isProxy and not node.group.isProxy and not node.isAscendancyStart then
+			if node.rsq and node.group and not node.isProxy and not node.group.isProxy and not node.isAscendancyStart
+				and (not node.variantRequirement or spec:IsNodeVariantVisible(node)) then
 				-- Node has a defined size (i.e. has artwork)
 				local vX = curTreeX - node.x
 				local vY = curTreeY - node.y
@@ -804,12 +805,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			and vpMinY <= connector.maxY and connector.minY <= vpMaxY then
 			local node1 = spec.nodes[connector.nodeId1]
 			local node2 = spec.nodes[connector.nodeId2]
+			if (node1.variantRequirement and not spec:IsNodeVariantVisible(node1)) or (node2.variantRequirement and not spec:IsNodeVariantVisible(node2)) then
+				goto continueConnector
+			end
 			if not node1.unlockConstraint and not node2.unlockConstraint then
 				renderConnector(connector)
 			elseif self:checkUnlockConstraints(build, node1) and self:checkUnlockConstraints(build, node2) then
 				renderConnector(connector)
 			end
 		end
+		::continueConnector::
 	end
 
 	for _, subGraph in pairs(spec.subGraphs) do
@@ -942,6 +947,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	-- Draw the nodes
 	local halfGray = "^x808080"
 	for nodeId, node in pairs(spec.nodes) do
+		if node.variantRequirement and not spec:IsNodeVariantVisible(node) then
+			goto continueNode
+		end
 		-- Determine the base and overlay images for this node based on type and state
 		local compareNode = self.compareSpec and self.compareSpec.nodes[nodeId] or nil
 
@@ -1261,6 +1269,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					viewPort)
 			end
 		end
+		::continueNode::
 	end
 
 	-- Draw ring overlays for jewel sockets
@@ -1534,7 +1543,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 		return
 	end
 
-	if node.unlockConstraint and not self:checkUnlockConstraints(build, node) then
+	if node.unlockConstraint and not self:checkUnlockConstraints(build, node) or node.variantRequirement and not build.spec:IsNodeVariantVisible(node) then
 		return
 	end
 
@@ -2213,7 +2222,7 @@ function PassiveTreeViewClass:checkUnlockConstraints(build, node)
 	end
 	if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
-				if nodeId and not build.spec.nodes[nodeId].alloc then
+				if nodeId and not build.spec.nodes[nodeId]?.alloc then
 					return false
 				end
 			end
