@@ -115,5 +115,23 @@ UniqueNearbyAlliesLifeRegeneration1
 UniqueAllAttributes19
 UniqueCompanionDamageAgainstMarkedTargets1
 UniqueUnlimitedCompanionsOfDifferentTypes1
+]],[[
+Death's Hand
+Clasped Sceptre
+UniqueLocalIncreasedSpiritPercent5
+UniqueMinionLife7
+UniqueGainUnholyMightWhenYourMinionsRevive1
+UniqueMinionsGainUnholyMightOnRevive1
+UniqueAllMinionDamageCanFreeze1
+UniqueMinionReviveSpeed4
+]],[[
+Hand of Weeping Black
+Rattling Sceptre
+UniqueNoLocalSpirit1
+UniqueNearbyAlliesAddedPhysicalDamage1
+UniqueRaisedZombiesUseNoCorpsesOrCharges1
+UniqueTakePhysicalDamageOnRaisingZombies1
+UniqueRaisedZombiesAlwaysEmpowered1
+UniqueRaisedZombiesInfiniteDuration1
 ]],
 }

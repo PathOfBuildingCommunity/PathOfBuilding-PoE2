@@ -164,6 +164,15 @@ Variant: Current
 +(10-20) to Strength
 {variant:2}+(60-80) to Stun Threshold
 50% of Physical Damage prevented Recouped as Life
+]],[[
+The Leviathan
+Chieftain Cuirass
+(150-300)% increased Armour
++30 to Spirit
++(35-50)% to Fire and Cold Resistances
+Gain 1 Leviathan Scale every 4 seconds
+Gain 3 Leviathan Scales for each Endurance Charge you consume
+You have no Lightning Resistance
 ]],
 -- Body: Evasion
 [[
@@ -307,6 +316,15 @@ Implicits: 1
 (40-60)% reduced Duration of Bleeding on You
 (40-60)% reduced Poison Duration on you
 You can have two Companions of different types
+]],[[
+The Wanderer
+Leather Vest
++(100-150) to Ailment Threshold
+20% increased Experience gain
+1% reduced Experience gained per 5 Player levels
+Ignore all Movement Penalties from Armour
+You cannot increase the Rarity of Items found
+Wayfarer
 ]],
 
 -- Body: Energy Shield
@@ -599,6 +617,16 @@ Variant: Current
 {variant:1}until you take no Damage to Life for 5 seconds
 {variant:2}Life that would be lost by taking Damage is instead Reserved
 {variant:2}until you take no Damage to Life for 3 seconds
+]],[[
+Daresso's Defiance
+Gladiator Armour
+Implicits: 1
+Generate 1 Glory when Hit by an Enemy
+(120-160)% increased Armour and Evasion
++(10-20) to Strength and Dexterity
+Gain 1 Daresso's Dance whenever you Consume a Frenzy Charge
+Lose 1 Daresso's Dance when you take damage from a Hit
++5% of Armour also applies to Elemental Damage per 5% Chance to Deflect that Hit
 ]],
 -- Body: Armour/Energy Shield
 [[
@@ -812,6 +840,14 @@ League: Dawn of the Hunt
 (-30-30)% reduced Life Regeneration rate
 (-30-30)% reduced Mana Regeneration Rate
 Soul Eater
+]],[[
+Sorrowshroud
+Ascetic Garb
+(180-240)% increased Evasion and Energy Shield
++(20-30) to Dexterity
+(30-50)% increased Critical Hit chance with Ambushing Skills
+Shades cannot be damaged by enemies while you have no Equipped Helmet
+Shade duration is infinite
 ]],
 -- Body: Armour/Evasion/Energy Shield
 [[

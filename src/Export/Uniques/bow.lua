@@ -113,5 +113,26 @@ UniqueChaosDamageCanShock1
 Widowhail
 Crude Bow
 UniqueQuiverModifierEffect1
+]],[[
+The Flame of Hope
+Tribal Bow
+UniqueBlazingVortexSkill1
+UniqueLocalAddedFireDamage12
+UniqueLocalIncreasedAttackSpeed37
+UniqueBowAttackIgniteProliferation1
+IgniteSpeedAppliesToProliferationDelay1
+UniqueFasterIgnite1
+UniqueAvatarOfFire1
+]],[[
+Windripper
+Double Limb Bow
+UniquePerfectSquallSkill1
+UniqueLocalIncreasedPhysicalDamagePercent38
+UniqueDamageGainedAsLightning2
+UniqueDamageGainedAsCold3
+UniqueLocalIncreasedAttackSpeed34
+UniqueLocalHitsInfinitePenLightningRes1
+UniqueLocalHitsInfinitePenColdRes1
+UniqueAilmentMagnitude1
 ]],
 }

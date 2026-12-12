@@ -236,5 +236,22 @@ UniqueCharmChargesToLifeFlasks1
 {variant:3}UniqueLifeFlaskChargesToCharms1
 {variant:3}UniqueCorruptedSkillCostEfficiencyDuringFlaskEffect1
 {variant:3}UniqueCorruptedCharmDuration1
+]],[[
+Siegebreaker
+Ornate Belt
+UniqueGrantsSkillBunkerbuster1
+UniqueIncreasedLife24
+UniqueStrength52
+UniqueMinionLife1
+UniqueMinionLifeRegeneration1
+UniqueMinionResummonTimeBunkerbuster1
+]],[[
+Solerai's Radiance
+Plate Belt
+UniqueGrantsBlazingGlareSkill1
+UniqueFireResist37
+UniqueLightRadius24
+IgnitesOnBlindedTargetsDealDamageFasterUnique_1
+UniqueBlindedEnemiesCannotInflictDamagingAilments1
 ]],
 }

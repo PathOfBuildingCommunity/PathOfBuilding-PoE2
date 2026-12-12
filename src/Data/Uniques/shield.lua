@@ -195,6 +195,16 @@ League: Dawn of the Hunt
 Parrying applies 10 Stacks of Critical Weakness
 100% increased Parry Damage
 ]],[[
+Stalwart Ode
+Laminate Buckler
+Implicits: 1
+Grants Skill: Parry
++(80-120) to maximum Energy Shield
+(80-120)% increased Evasion Rating
++(10-15)% to all Elemental Resistances
+Prevent +(5-10)% of Damage from Deflected Hits while you have a Magic Barrier
+Gain 1 Magic Barrier when you inflict Parried
+]],[[
 Sunsplinter
 Array Buckler
 League: Dawn of the Hunt
@@ -303,6 +313,15 @@ Allies in your Presence have Block Chance equal to yours
 ]],
 -- Shield: Armour/Energy Shield
 [[
+Aegis Aurora
+Deified Crest Shield
+Implicits: 1
+Grants Skill: Raise Shield
+(200-300)% increased Armour and Energy Shield
++5% to Maximum Cold Resistance
++(15-25)% to all Elemental Resistances
+Recover Energy Shield equal to 2% of Armour over 4 seconds when you Block
+]],[[
 Alkem Eira
 Blazon Crest Shield
 Variant: Pre 0.1.1

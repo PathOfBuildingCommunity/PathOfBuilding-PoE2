@@ -107,5 +107,14 @@ UniqueStrength38
 UniqueMeleeSplash1
 UniqueLocalKnockback1
 UniqueCannotBeThrown1
+]],[[
+Riptide
+Seaglass Spear
+UniqueTasaliosChargeSkill1
+UniqueLocalAddedColdDamage10
+UniqueDamageAsExtraColdAgainstFrozenEnemies1
+UniqueDomhanAberration3
+UniqueDexterity49
+UniqueFreezeBuildupAgainstParriedEnemies1
 ]],
 }
