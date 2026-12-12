@@ -6355,12 +6355,12 @@ c["Allies' Aura Buffs do not affect you"]={{[1]={flags=0,keywordFlags=0,name="Al
 c["Allocates 2 Sinister Jewel sockets"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value={count=2,type="SinisterJewelSockets"}}},nil}
 c["Allocates 3 Sinister Jewel sockets"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value={count=3,type="SinisterJewelSockets"}}},nil}
 c["Allocates 4 Sinister Jewel sockets"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value={count=4,type="SinisterJewelSockets"}}},nil}
-c["Also grants 107 Guard"]={nil,"Also grants 107 Guard "}
-c["Also grants 174 Guard"]={nil,"Also grants 174 Guard "}
-c["Also grants 233 Guard"]={nil,"Also grants 233 Guard "}
-c["Also grants 308 Guard"]={nil,"Also grants 308 Guard "}
-c["Also grants 428 Guard"]={nil,"Also grants 428 Guard "}
-c["Also grants 55 Guard"]={nil,"Also grants 55 Guard "}
+c["Also grants 107 Guard"]={{[1]={flags=0,keywordFlags=0,name="GuardAbsorbRate",type="BASE",value=100},[2]={flags=0,keywordFlags=0,name="GuardAbsorbLimit",type="MAX",value=107}},nil}
+c["Also grants 174 Guard"]={{[1]={flags=0,keywordFlags=0,name="GuardAbsorbRate",type="BASE",value=100},[2]={flags=0,keywordFlags=0,name="GuardAbsorbLimit",type="MAX",value=174}},nil}
+c["Also grants 233 Guard"]={{[1]={flags=0,keywordFlags=0,name="GuardAbsorbRate",type="BASE",value=100},[2]={flags=0,keywordFlags=0,name="GuardAbsorbLimit",type="MAX",value=233}},nil}
+c["Also grants 308 Guard"]={{[1]={flags=0,keywordFlags=0,name="GuardAbsorbRate",type="BASE",value=100},[2]={flags=0,keywordFlags=0,name="GuardAbsorbLimit",type="MAX",value=308}},nil}
+c["Also grants 428 Guard"]={{[1]={flags=0,keywordFlags=0,name="GuardAbsorbRate",type="BASE",value=100},[2]={flags=0,keywordFlags=0,name="GuardAbsorbLimit",type="MAX",value=428}},nil}
+c["Also grants 55 Guard"]={{[1]={flags=0,keywordFlags=0,name="GuardAbsorbRate",type="BASE",value=100},[2]={flags=0,keywordFlags=0,name="GuardAbsorbLimit",type="MAX",value=55}},nil}
 c["Alternating every 5 seconds:"]={nil,"Alternating every 5 seconds: "}
 c["Alternating every 5 seconds: 100% increased Armour 100% increased Evasion Rating"]={nil,"Alternating every 5 seconds: 100% increased Armour 100% increased Evasion Rating "}
 c["Alternating every 5 seconds: Take 30% less Damage from Hits"]={nil,"Alternating every 5 seconds: Take 30% less Damage from Hits "}
