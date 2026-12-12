@@ -1702,6 +1702,14 @@ function calcs.perform(env, skipEHP)
 		return out
 	end
 
+	local function addFlaskGuard(type, item)
+		local percent = modDB:Sum("BASE", nil, "GuardFrom"..type.."FlaskRecovery")
+		if percent > 0 then
+			local recovery = item.flaskData[type:lower().."Total"] * (1 + modDB:Sum("INC", nil, "Flask"..type.."Recovery") / 100) * modDB:More(nil, "Flask"..type.."Recovery") * (1 + flaskDurInc / 100)
+			modDB:NewMod("GuardAbsorbRate", "BASE", 100, item.name)
+			modDB:NewMod("GuardAbsorbLimit", "MAX", recovery * percent / 100, item.name)
+		end
+	end
 
 	local function calcFlaskMods(item, baseName, buffModList, modList, onlyMinion, flaskBuffs, flaskBuffsPerBase, onlyRecovery, checkNonRecoveryFlasksForMinions, flaskBuffsNonPlayer, flaskBuffsPerBaseNonPlayer)
 			local flaskEffectInc = effectInc + item.flaskData.effectInc
@@ -1786,7 +1794,15 @@ function calcs.perform(env, skipEHP)
 			if item.base.flask.mana then
 				flaskConditions["UsingManaFlask"] = true
 			end
-
+			if not onlyRecovery and not modDB:Flag(nil, "FlasksDoNotApplyToPlayer") then
+				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
+					addFlaskGuard("Life", item)
+				end
+				if item.base.flask.mana then
+					addFlaskGuard("Mana", item)
+				end
+			end
+			
 			if onlyRecovery then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 					calcFlaskMods(item, "LifeFlask", calcFlaskRecovery("Life", item), {}, nil, flaskBuffs, flaskBuffsPerBase, onlyRecovery, checkNonRecoveryFlasksForMinions, flaskBuffsNonPlayer, flaskBuffsPerBaseNonPlayer)
