@@ -3023,17 +3023,21 @@ function calcs.offence(env, actor, activeSkill)
 			skillData.showAverage = false
 		else
 			local baseTime
+			local addedAttackTime
 			if isAttack then
+				addedAttackTime = skillModList:Sum("BASE", cfg, "Speed")
 				if skillData.attackSpeedMultiplier and source.AttackRate then
 					source.AttackRate = source.AttackRate * (1 + skillData.attackSpeedMultiplier / 100)
 				end
 				if skillData.castTimeOverridesAttackTime then
 					-- Skill is overriding weapon attack speed
-					baseTime = activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
-				elseif calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
-					baseTime = (1 / ( source.AttackRate or 1 ) + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
+					baseTime = activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100) + addedAttackTime
 				else
-					baseTime = 1 / ( source.AttackRate or 1 ) + skillModList:Sum("BASE", cfg, "Speed")
+					baseTime = 1 / (source.AttackRate or 1) + addedAttackTime
+					local skillAttackTimeMod = calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
+					if skillAttackTimeMod > 0 then
+						baseTime = baseTime * skillAttackTimeMod
+					end
 				end
 			else
 				baseTime = (skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime or 1) + skillModList:Sum("BASE", cfg, "Speed")
@@ -3155,6 +3159,13 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = output.Speed * totemActionSpeed
 				output.CastRate = output.Speed
 			end
+			local uncappedAttackRate
+			if isAttack and skillData.minAttackTime and skillData.minAttackTime > 0 and output.Speed > 1 / skillData.minAttackTime then
+				-- The minimum is measured in seconds per use, after action speed.
+				uncappedAttackRate = output.Speed
+				output.Speed = 1 / skillData.minAttackTime
+				output.CastRate = output.Speed
+			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
 				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
@@ -3206,25 +3217,30 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if breakdown then
 				breakdown.Speed = { }
+				if addedAttackTime and addedAttackTime ~= 0 then
+					t_insert(breakdown.Speed, s_format("%.2fs ^8(added attack time included in base)", addedAttackTime))
+				end
+				local reloading = output.ReloadTime and source.ReloadTime
+				local rateLabel = reloading and "bolts per second" or isAttack and "attacks per second" or "casts per second"
 				breakdown.multiChain(breakdown.Speed, {
 					base = { "%.2f ^8(base)", 1 / baseTime },
 					{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
 					{ "%.2f ^8(more/less)", more },
 					{ "%.2f ^8(action speed modifier)", (skillFlags.totem and output.TotemActionSpeed) or (skillFlags.selfCast and globalOutput.ActionSpeedMod) or 1 },
-					total = s_format("= %.2f ^8casts per second", output.CastRate)
+					total = s_format("= %.2f ^8%s", uncappedAttackRate or output.CastRate, rateLabel)
 				})
+				if uncappedAttackRate then
+					t_insert(breakdown.Speed, s_format("1 / %.2fs ^8(minimum attack time)", skillData.minAttackTime))
+					t_insert(breakdown.Speed, s_format("= %.2f ^8%s", output.CastRate, rateLabel))
+				end
 				-- Crossbows: adjust breakdown to account for effect of reload time, bolt count, etc.
 				-- note: if we are ever allowed to dual wield crossbows, this will need to be adjusted
 				-- TODO: properly reflect effects of "SkillAttackTime" mods in the breakdown. (This is also not currently done in the standard breakdown.Speed calculation)
-				if output.ReloadTime and source.ReloadTime then
-					globalBreakdown.FiringRate = { }
-					breakdown.multiChain(globalBreakdown.FiringRate, {
-						base = { "%.2f ^8(base)", 1 / baseTime },
-						{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
-						{ "%.2f ^8(more/less)", more },
-						{ "%.2f ^8(action speed modifier)", (skillFlags.totem and output.TotemActionSpeed) or (skillFlags.selfCast and globalOutput.ActionSpeedMod) or 1 }, -- currently no way fir standard crossbow skills to be used by totems, but leaving it in for future compatibility
-						total = s_format("= %.2f ^8bolts per second", output.FiringRate)
-					})
+				if reloading then
+					globalBreakdown.FiringRate = breakdown.Speed
+					if output.FiringRate < output.CastRate then
+						t_insert(globalBreakdown.FiringRate, s_format("= %.2f ^8bolts per second after rate limits", output.FiringRate))
+					end
 
 					globalBreakdown.TotalFiringTime = { }
 					t_insert(globalBreakdown.TotalFiringTime, s_format("  1.00s / %.2f ^8(firing rate)", output.FiringRate))
