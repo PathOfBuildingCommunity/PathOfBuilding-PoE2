@@ -705,17 +705,6 @@ local defaultAttackSlots = {
 	{ "Weapon 1 Set 3", "Weapon 2 Set 3" },
 }
 
-local function getCharacterMeleeSkillClass(item)
-	if item and item.base then
-		if item.base.tags.buckler then
-			return "Buckler"
-		elseif item.base.weapon then
-			return item.base.subType or item.base.type
-		end
-	end
-	return "Unarmed"
-end
-
 -- True if one of the item's active implicit or explicit modifiers grants the given resistance
 -- (for "per Equipped Item with a <Type> Resistance Modifier"); "all Elemental Resistances" counts for each element
 local function itemHasResistModifier(item, resist)
@@ -1912,14 +1901,18 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local slots = defaultAttackSlots[set]
 				local mainItem = build.itemsTab.items[build.itemsTab.slots[slots[1]].selItemId]
 				local offItem = build.itemsTab.items[build.itemsTab.slots[slots[2]].selItemId]
-				local skillsForMainHand = data.characterMeleeSkills[getCharacterMeleeSkillClass(mainItem)]
-				local defaultGems = skillsForMainHand and skillsForMainHand[getCharacterMeleeSkillClass(offItem)]
-				for _, gemData in ipairs(defaultGems or { }) do
-					if gemData then
-						t_insert(env.grantedSkills, {
-							skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slots[1], source = "Default Attack",
-							level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
-						})
+				local mainSkills, offSkills = itemLib.getDefaultSkills(mainItem, offItem)
+				for hand, slot in ipairs(slots) do
+					local gems = hand == 1 and mainSkills or offSkills
+					for _, gemData in ipairs(gems) do
+						if gemData then
+							t_insert(env.grantedSkills, {
+								skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slot, source = "Default Attack",
+								-- Pre-1.0 shield groups were keyed by the item. Keep their supports and settings.
+								legacySource = hand == 2 and offItem.type == "Shield" and offItem.modSource or nil,
+								level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
+							})
+						end
 					end
 				end
 			end
@@ -1950,7 +1943,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 				for _, socketGroup in pairs(build.skillsTab.socketGroupList) do
 					local gemInstance = socketGroup.gemList[1]
 					if gemInstance and gemInstance.skillId == grantedSkill.skillId then
-						if socketGroup.source == grantedSkill.source and socketGroup.slot == grantedSkill.slotName then
+						if socketGroup.slot == grantedSkill.slotName and (socketGroup.source == grantedSkill.source
+							or grantedSkill.legacySource and socketGroup.source == grantedSkill.legacySource) then
 							group = socketGroup
 						elseif not legacyGroup and not markList[socketGroup] and not socketGroup.source
 							and (grantedSkill.source ~= "Default Attack" or build.skillsTab:IsSocketGroupInAllWeaponSets(socketGroup)
@@ -1962,7 +1956,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 							end
 							local grantedEffect = gemInstance.grantedEffect or gemInstance.gemData and gemInstance.gemData.grantedEffect
 							if matchingLevel and grantedEffect and (grantedSkill.sourceItem and grantedEffect.fromItem or grantedSkill.sourceNode and grantedEffect.fromTree
-								or grantedSkill.source == "Default Attack" and grantedEffect.fromItem) then
+								or grantedSkill.source == "Default Attack") then
 								legacyGroup = socketGroup
 							end
 						end
@@ -1986,6 +1980,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 				end
 				if not group then
 					local removedKey = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, grantedSkill.skillId)
+					if grantedSkill.legacySource and not removedSocketGroupList[removedKey] then
+						removedKey = getGrantedSkillGroupKey(grantedSkill.legacySource, grantedSkill.slotName, grantedSkill.skillId)
+					end
 					local cachedState = removedSocketGroupList[removedKey]
 					if cachedState then
 						removedSocketGroupList[removedKey] = nil

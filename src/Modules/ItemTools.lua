@@ -11,6 +11,80 @@ local m_floor = math.floor
 
 itemLib = { }
 
+local function getCharacterMeleeSkillClass(item)
+	local base = item and item.base
+	if base and base.type == "Shield" then
+		return base.tags.buckler and "Buckler" or base.tags.targe and "Targe" or base.tags.crest and "CrestShield" or "TowerShield"
+	elseif base and base.weapon then
+		return base.subType or base.type
+	end
+	return "Unarmed"
+end
+
+local function getDisplaySkill(item)
+	local skills = item and item.base and data.characterSkillDisplayMods[item.base.type]
+	if not skills then return end
+	-- An explicit selection (including a disabled line) takes precedence over the base.
+	for _, modLine in ipairs(item.implicitModLines) do
+		if skills[modLine.line] and item:CheckModLineVariant(modLine) then
+			return skills[modLine.line], modLine.disabled
+		end
+	end
+	-- Imports and saved items may omit the built-in skill.
+	for _, line in ipairs(item.base.implicitLines) do
+		if skills[line] then return skills[line] end
+	end
+end
+
+local noDefaultSkills = { }
+
+-- Never edit the shared lists from CharacterMeleeSkills. A display mod can
+-- suppress a disabled grant or add a skill specific to an individual base.
+local function applyDisplaySkill(skills, display, disabled)
+	if not display.gem then return skills end
+	if disabled then
+		local index = isValueInArray(skills, display.gem)
+		if index then
+			skills = copyTable(skills, true)
+			t_remove(skills, index)
+		end
+	elseif not display.fromWeaponPair then
+		skills = copyTable(skills, true)
+		t_insert(skills, display.gem)
+	end
+	return skills
+end
+
+-- A specific weapon pair replaces the main-hand fallback. The off-hand skill is independent.
+function itemLib.getDefaultSkills(mainItem, offItem)
+	local mainType = getCharacterMeleeSkillClass(mainItem)
+	local offType = getCharacterMeleeSkillClass(offItem)
+	local skills = data.characterMeleeSkills[mainType]
+	local mainSkills = skills and (skills[offType] or skills.Any) or noDefaultSkills
+	local offSkills = data.characterMeleeSkills.Any[offType] or noDefaultSkills
+	local mainDisplay, mainDisabled = getDisplaySkill(mainItem)
+	local offDisplay, offDisabled = getDisplaySkill(offItem)
+	if mainDisplay and not mainDisplay.offHandOnly then
+		mainSkills = applyDisplaySkill(mainSkills, mainDisplay, mainDisabled)
+	end
+	if offItem and offItem.type == "Shield" then
+		-- Legacy and runemastered shields can override their class's grant.
+		if not offDisplay or offDisabled then
+			offSkills = noDefaultSkills
+		elseif offDisplay.gem ~= offSkills[1] then
+			offSkills = { offDisplay.gem }
+		end
+	elseif offDisplay then
+		-- Dual-wield skills can belong to the main-hand pair despite appearing on the off hand.
+		if offDisplay.offHandOnly and offDisplay.fromWeaponPair and isValueInArray(mainSkills, offDisplay.gem) then
+			mainSkills = applyDisplaySkill(mainSkills, offDisplay, offDisabled)
+		else
+			offSkills = applyDisplaySkill(offSkills, offDisplay, offDisabled)
+		end
+	end
+	return mainSkills, offSkills
+end
+
 local runeforgedPrefixes = { "Runeforged", "Runemastered", "Runefather's" }
 function itemLib.getRuneforgedPrefix(baseName)
 	for _, prefix in ipairs(runeforgedPrefixes) do

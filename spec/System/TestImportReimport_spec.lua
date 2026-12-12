@@ -276,7 +276,7 @@ Fireball 20/0  1
 			{ "Ironwood Greathammer", false, "2HMace" },
 			{ "Hardwood Spear", false, "Spear", "Spear Stab" },
 			{ "Hardwood Spear", "Leather Buckler", "SpearOffHand", "Spear Stab" },
-			{ "Hardwood Spear", "Splintered Tower Shield", "Spear", "Spear Stab" },
+			{ "Hardwood Spear", "Splintered Tower Shield", "SpearOffHand", "Spear Stab" },
 			{ "Hardwood Spear", "Leather Buckler", "SpearOffHand", "Spear Stab", true },
 		}) do
 			newBuild()
@@ -287,7 +287,14 @@ Fireball 20/0  1
 			local skill = makeGemEntry(false, case[4] or "Mace Strike", 1, { makeGemEntry(true, "Minion Pact I", 1) })
 			build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { skill }))
 			local group = build.skillsTab.socketGroupList[1]
-			assert.are.equals(case[5] and 3 or case[4] and 2 or 1, #build.skillsTab.socketGroupList) -- Spears also grant Spear Throw.
+			local shieldSkill = case[2] == "Leather Buckler" and "ParryPlayer" or case[2] == "Splintered Tower Shield" and "ShieldBlockPlayer"
+			local expectedGroups = (case[5] and 3 or case[4] and 2 or 1) + (shieldSkill and 1 or 0)
+			assert.are.equals(expectedGroups, #build.skillsTab.socketGroupList, case[1] or "Unarmed")
+			if shieldSkill then
+				local shieldGroup = build.skillsTab.socketGroupList[expectedGroups]
+				assert.are.equals(shieldSkill, shieldGroup.gemList[1].skillId)
+				assert.are.equals(case[5] and "Weapon 2 Swap" or "Weapon 2", shieldGroup.slot)
+			end
 			if case[5] then
 				assert.are.equals("Default Attack", group.source)
 				assert.are.equals("Weapon 1 Swap", group.slot)
@@ -295,6 +302,51 @@ Fireball 20/0  1
 			assert.are.equals("Metadata/Items/Gems/SkillGemPlayerDefault" .. case[3], group.gemList[1].gemData.id)
 			assert.are.equals(2, #group.gemList)
 			assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+		end
+	end)
+
+	it("keeps imported Parry supports on the matching weapon set without duplicating the grant", function()
+		local equipment = {
+			makeImportItem("Glass Shank", "Weapon", "dagger"),
+			makeImportItem("Parrying Dagger", "Offhand", "parrying-dagger"),
+			makeImportItem("Balanced Longsword", "Weapon2", "sword"),
+		}
+		local skills = {
+			makeGemEntry(false, "Parry", 1, { makeGemEntry(true, "Minion Pact I", 1) }),
+			makeGemEntry(false, "Parry", 1),
+		}
+		build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, skills))
+		runCallback("OnFrame")
+		local groups = build.skillsTab.socketGroupList
+		assert.are.equals(4, #groups)
+		assert.are.equals("ParryDaggerPlayer", groups[1].gemList[1].skillId)
+		assert.are.equals("Weapon 2", groups[1].slot)
+		assert.are.equals("Minion Pact I", groups[1].gemList[2].nameSpec)
+		assert.are.equals("ParrySwordTwoHandPlayer", groups[2].gemList[1].skillId)
+		assert.are.equals("Weapon 1 Swap", groups[2].slot)
+	end)
+
+	it("matches imported default attacks by weapon requirement before weapon set order", function()
+		for _, case in ipairs({
+			{ "Parry", "Glass Shank", "Parrying Dagger", "Balanced Longsword", "[Sword|Two Hand Sword]", "ParrySwordTwoHandPlayer", "ParryDaggerPlayer" },
+			{ "Mace Strike", "Ironwood Greathammer", false, "Wooden Club", "[Mace|One Hand Mace]", "Melee1HMacePlayer", "Melee2HMacePlayer" },
+		}) do
+			newBuild()
+			local equipment = {
+				makeImportItem(case[2], "Weapon", "main"),
+				makeImportItem(case[4], "Weapon2", "swap"),
+			}
+			if case[3] then table.insert(equipment, makeImportItem(case[3], "Offhand", "off")) end
+			local swapSkill = makeGemEntry(false, case[1], 1, { makeGemEntry(true, "Minion Pact I", 1) })
+			swapSkill.weaponRequirements = { { name = "", values = { { case[5], 0 } } } }
+			build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { swapSkill, makeGemEntry(false, case[1], 1) }))
+			runCallback("OnFrame")
+			local groups = build.skillsTab.socketGroupList
+			assert.are.equals(case[3] and 4 or 2, #groups)
+			assert.are.equals(case[6], groups[1].gemList[1].skillId)
+			assert.are.equals("Weapon 1 Swap", groups[1].slot)
+			assert.are.equals("Minion Pact I", groups[1].gemList[2].nameSpec)
+			assert.are.equals(case[7], groups[2].gemList[1].skillId)
 		end
 	end)
 
@@ -362,14 +414,16 @@ Fireball 20/0  1
 		build.importTab:ImportItemsAndSkills(buildImportPayload({
 			makeImportItem("Crude Bow", "Weapon", "test-import-bow"),
 		}, {
-			makeGemEntry(false, "Mirage Archer", 20, {
+			makeGemEntry(false, "Projected Mirage", 20, {
 				makeGemEntry(false, "Ice Shot", 20),
 			}),
 		}))
 
-		local mirageArcher = build.skillsTab.socketGroupList[1]
-		assert.is_true(mirageArcher.set1)
-		assert.is_false(mirageArcher.set2)
+		local mirage = build.skillsTab.socketGroupList[1]
+		assert.are.equals("MetaMirageArcherPlayer", mirage.gemList[1].skillId)
+		assert.are.equals("IceShotPlayer", mirage.gemList[2].skillId)
+		assert.is_true(mirage.set1)
+		assert.is_false(mirage.set2)
 	end)
 
 	it("attaches imported item-granted skills to their generated source group", function()

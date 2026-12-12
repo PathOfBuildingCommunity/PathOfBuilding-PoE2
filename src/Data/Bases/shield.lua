@@ -632,7 +632,7 @@ itemBases["Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique2"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, karui_basetype = true, runeforged = true, shield = true, str_armour = true, str_shield = true, },
 	implicit = "Grants Skill: Raise Shield\nRecover (15-25) Runic Ward when you Block",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	armour = { BlockChance = 26, Armour = 100, Ward = 100, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
@@ -658,7 +658,7 @@ itemBases["Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique4"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, karui_basetype = true, runeforged = true, shield = true, str_armour = true, str_shield = true, },
 	implicit = "Grants Skill: Raise Shield\n(15-25)% of Damage is taken from Mana before Life",
-	implicitModTypes = { { "resource", "life", "mana" }, },
+	implicitModTypes = { {  }, { "resource", "life", "mana" }, },
 	armour = { BlockChance = 26, Armour = 162, Ward = 35, MovementPenalty = 0.03, },
 	req = { level = 65, str = 91, },
 }
@@ -1788,7 +1788,7 @@ itemBases["Metadata/Items/Armours/Shields/FourShieldStrDex6EndgameVerisium"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, runeforged = true, shield = true, str_dex_armour = true, str_dex_shield = true, targe = true, },
 	implicit = "Grants Skill: Parry\nMaintain Ready Stance when you Parry",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	armour = { BlockChance = 25, Armour = 113, Evasion = 103, Ward = 53, MovementPenalty = 0.015, },
 	req = { level = 75, str = 59, dex = 59, },
 }

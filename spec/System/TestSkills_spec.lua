@@ -1864,6 +1864,74 @@ describe("TestSkills", function()
 		assert.are.equals(3, grantedGroup.displaySkillList[1].activeEffect.level)
 	end)
 
+	it("grants the equipment skills for each weapon pair exactly once", function()
+		for _, case in ipairs({
+			{ "Shortsword", false, "Melee1HSwordPlayer" },
+			{ "Shortsword", "Shortsword", "MeleeSwordSwordPlayer", "ParrySwordPlayer" },
+			{ "Shortsword", "Soaring Targe", "MeleeSwordShieldPlayer", "ParryPlayer" },
+			{ "Wooden Club", "Blazon Crest Shield", "Melee1HMacePlayer", "ShieldBlockPlayer" },
+			{ "Parrying Dagger", false, "MeleeDaggerPlayer" },
+			{ "Montante", false, "Melee2HSwordPlayer" },
+			{ "Basket Trap", false, "ShrapnelTrapThrowPlayer" },
+		}) do
+			for hand = 1, 2 do
+				local slot = build.itemsTab.slots["Weapon " .. hand]
+				if case[hand] then
+					local base = data.getItemBase(case[hand])
+					local item = new("Item"):Item("Rarity: Normal\n" .. base.name .. "\nImplicits: " .. #base.implicitLines .. "\n" .. (base.implicit or ""))
+					build.itemsTab:AddItem(item, true)
+					slot:SetSelItemId(item.id)
+				else
+					slot:SetSelItemId(0)
+				end
+			end
+			recalculate()
+			local actual = { }
+			for _, group in ipairs(build.skillsTab.socketGroupList) do
+				table.insert(actual, group.gemList[1].skillId)
+			end
+			assert.are.same({ case[3], case[4] }, actual, case[1])
+		end
+	end)
+
+	it("respects disabled equipment grants without suppressing the weapon attack", function()
+		local sword = new("Item"):Item("Rarity: Normal\nShortsword")
+		for _, case in ipairs({
+			{ "Shortsword", "Parry", "MeleeSwordSwordPlayer", "ParrySwordPlayer" },
+			{ "Soaring Targe", "Parry", "MeleeSwordShieldPlayer", "ParryPlayer" },
+			{ "Soaring Targe", "Raise Shield", "MeleeSwordShieldPlayer", "ShieldBlockPlayer" },
+			{ "Balanced Longsword", "Parry", "Melee2HSwordPlayer", "ParrySwordTwoHandPlayer", true },
+			{ "Hardwood Spear", "Spear Throw", "MeleeSpearPlayer", "SpearThrowPlayer", true },
+		}) do
+			local item = new("Item"):Item("Rarity: Normal\n" .. case[1] .. "\nImplicits: 1\nGrants Skill: " .. case[2])
+			for _, disabled in ipairs({ false, true, false }) do
+				item.implicitModLines[1].disabled = disabled
+				local mainSkills, offSkills = itemLib.getDefaultSkills(case[5] and item or sword, not case[5] and item or nil)
+				local grant = mainSkills[2] or offSkills[1]
+				assert.are.equals(case[3], mainSkills[1].grantedEffectId, case[1])
+				assert.are.equals(not disabled and case[4] or nil, grant and grant.grantedEffectId, case[1])
+			end
+		end
+	end)
+
+	it("keeps a legacy targe's saved Raise Shield and supports when it becomes a default attack", function()
+		local item = new("Item"):Item("Rarity: Normal\nSoaring Targe\nImplicits: 1\nGrants Skill: Raise Shield")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(item.id)
+		recalculate()
+		local group = findGrantedGroup("slot", "Weapon 2")
+		group.source = item.modSource
+		group.label = "Saved shield"
+		table.insert(group.gemList, { nameSpec = "Minion Pact I", level = 1, quality = 0, enabled = true })
+		build.skillsTab:ProcessSocketGroup(group)
+		loadBuildFromXML(build:SaveDB("test"))
+		group = findGrantedGroup("slot", "Weapon 2")
+		assert.are.equals("Default Attack", group.source)
+		assert.are.equals("Saved shield", group.label)
+		assert.are.equals("ShieldBlockPlayer", group.gemList[1].skillId)
+		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+	end)
+
 	it("keeps both sets' default attacks and treats a quiver as unarmed", function()
 		local bow = new("Item"):Item("New Item\nCrude Bow")
 		local quiver = new("Item"):Item("New Item\nBroadhead Quiver")
@@ -1989,6 +2057,25 @@ describe("TestSkills", function()
 
 		build.skillsTab:SetDisplayGroup(nil)
 		assert.is_false(build.skillsTab.controls.groupCountLabel:IsShown())
+	end)
+
+	it("matches pasted Parry to the grant on the selected weapon set", function()
+		local function equip(name, slot)
+			local item = new("Item"):Item("New Item\n" .. name)
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots[slot]:SetSelItemId(item.id)
+		end
+		equip("Glass Shank", "Weapon 1")
+		equip("Parrying Dagger", "Weapon 2")
+		equip("Balanced Longsword", "Weapon 1 Swap")
+		recalculate()
+		build.skillsTab:PasteSocketGroup("Weapon Set: Set 2\nParry 1/0  1\nMinion Pact I 1/0  1")
+		recalculate()
+		local group = build.skillsTab.displayGroup
+		assert.are.equals("ParrySwordTwoHandPlayer", group.gemList[1].skillId)
+		assert.are.equals("Weapon 1 Swap", group.slot)
+		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+		assert.are.equals(4, #build.skillsTab.socketGroupList)
 	end)
 
 	it("merges default attacks into the user group without losing settings or other active gems", function()
