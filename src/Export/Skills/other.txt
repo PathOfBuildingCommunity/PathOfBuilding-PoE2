@@ -44,7 +44,7 @@ statMap = {
 #minionList AncestralSpiritTurtle AncestralSpiritHulk AncestralSpiritCaster AncestralSpiritWarhorn
 #skill AncestralSpiritsPlayer
 #set AncestralSpiritsPlayer
-#flags spell minion
+#flags auto spell
 statMap = {
 	["minion_1%_damage_+%_per_X_player_strength"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
@@ -126,7 +126,7 @@ statMap = {
 #minionList AzmerianSwarm
 #skill AzmerianSwarmPlayer
 #set AzmerianSwarmPlayer
-#flags minion duration
+#flags auto duration
 statMap = {
 	["active_skill_minion_1%_attack_speed_+%_per_X_player_dexterity"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Dex", actor = "parent", div = 5 }) }),
@@ -259,7 +259,7 @@ statMap = {
 #flags attack duration
 #mods
 #set ConductiveRunesExplosionPlayer
-#flags nonWeaponAttack
+#flags auto -area -duration
 #mods
 #skillEnd
 
@@ -334,7 +334,7 @@ statMap = {
 #flags spell projectile
 #mods
 #set ElementalExpressionLightningPlayer
-#flags spell chaining
+#flags auto spell -attack
 #mods
 #skillEnd
 
@@ -697,7 +697,7 @@ minionUses = {
 	["Weapon 1"] = true,
 },
 #set ManifestWeaponPlayer
-#flags spell minion
+#flags auto spell
 statMap = {
 	["minion_1%_damage_+%_per_X_player_strength"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
@@ -859,7 +859,7 @@ statMap = {
 #from tree
 #skill ParryPlayer
 #set ParryPlayer
-#flags attack melee duration shieldAttack area
+#flags auto duration
 statMap = {
 	["base_maximum_active_block_distance_for_non_projectiles"] = {
 		skill("parryRangeNonProj", nil),
@@ -1234,7 +1234,7 @@ statMap = {
 #minionList SummonedHellhound
 #skill SummonInfernalHoundPlayer
 #set SummonInfernalHoundPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
@@ -1242,7 +1242,7 @@ statMap = {
 #minionList TacticianMinion
 #skill SupportingFirePlayer
 #set SupportingFirePlayer
-#flags minion duration
+#flags auto duration
 statMap = {
 	["minion_1%_damage_+%_per_X_player_strength"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
@@ -1468,7 +1468,7 @@ statMap = {
 #minionList Wardbound
 #skill WardboundMinionsPlayer
 #set WardboundMinionsPlayer
-#flags minion duration
+#flags auto duration -spell
 #mods
 #skillEnd
 

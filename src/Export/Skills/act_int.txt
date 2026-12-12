@@ -7,7 +7,7 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill ArcPlayer
 #set ArcPlayer
-#flags spell chaining projectile
+#flags auto
 statMap = {
 	["active_skill_projectile_damage_+%_final_for_each_remaining_chain"] = {
 		mod("Damage", "MORE", nil, bit.bor(ModFlag.Projectile, ModFlag.Hit), 0, { type = "PerStat", stat = "ChainRemaining" }),
@@ -340,7 +340,7 @@ statMap = {
 
 #skill DarkEffigyPlayer
 #set DarkEffigyPlayer
-#flags area spell totem duration
+#flags auto area spell duration
 #baseMod mod("Damage", "INC", 40, ModFlag.Dot, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
@@ -510,10 +510,10 @@ statMap = {
 #from item
 #skill ExsanguinatePlayer
 #set ExsanguinatePlayer
-#flags spell duration chaining
+#flags auto duration
 #mods
 #set ExsanguinateDotPlayer
-#flags spell duration chaining
+#flags auto duration
 #mods
 #skillEnd
 
@@ -1123,7 +1123,7 @@ statMap = {
 
 #skill OrbOfStormsPlayer
 #set OrbOfStormsPlayer
-#flags spell chaining
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -1196,21 +1196,21 @@ statMap = {
 #minionList SummonedRagingSpirit
 #skill RagingSpiritsPlayer
 #set RagingSpiritsPlayer
-#flags spell minion
+#flags auto spell
 #mods
 #skillEnd
 
 #minionList RaisedZombie
 #skill RaiseZombiePlayer
 #set RaiseZombiePlayer
-#flags spell minion
+#flags auto spell
 #mods
 #skillEnd
 
 #minionList RavenousSwarm
 #skill RavenousSwarmPlayer
 #set RavenousSwarmPlayer
-#flags spell minion
+#flags auto spell
 #mods
 #skillEnd
 
@@ -1292,35 +1292,35 @@ statMap = {
 #minionList RaisedSkeletonArsonist
 #skill SummonSkeletalArsonistsPlayer
 #set SummonSkeletalArsonistsPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonBrute
 #skill SummonSkeletalBrutesPlayer
 #set SummonSkeletalBrutesPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonCleric
 #skill SummonSkeletalClericsPlayer
 #set SummonSkeletalClericsPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonFrostMage
 #skill SummonSkeletalFrostMagesPlayer
 #set SummonSkeletalFrostMagesPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonReaver
 #skill SummonSkeletalReaversPlayer
 #set SummonSkeletalReaversPlayer
-#flags spell minion duration
+#flags auto spell duration
 statMap = {
 	["attack_speed_+%_per_rage"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "RageEffect" }) }),
@@ -1335,14 +1335,14 @@ statMap = {
 #minionList RaisedSkeletonSniper
 #skill SummonSkeletalSnipersPlayer
 #set SummonSkeletalSnipersPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonStormMage
 #skill SummonSkeletalStormMagesPlayer
 #set SummonSkeletalStormMagesPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
@@ -1350,7 +1350,7 @@ statMap = {
 #minionList RaisedSkeletonWarriors
 #skill SummonSkeletalWarriorsPlayer
 #set SummonSkeletalWarriorsPlayer
-#flags spell minion duration
+#flags auto spell duration
 #mods
 #skillEnd
 
@@ -1431,7 +1431,7 @@ statMap = {
 #minionList
 #skill SummonSpectrePlayer
 #set SummonSpectrePlayer
-#flags spell minion spectre duration
+#flags auto spell spectre duration
 #mods
 #skillEnd
 
@@ -1452,7 +1452,7 @@ statMap = {
 #minionList MistRaven
 #skill SummonSpiralingConspiracyPlayer
 #set SummonSpiralingConspiracyPlayer
-#flags spell minion
+#flags auto spell
 statMap = {
 	["base_skill_area_of_effect_+%"] = {
 		mod("MinionModifier", "LIST", { mod = mod("AreaOfEffect", "INC", nil) }),
@@ -1551,7 +1551,7 @@ statMap = {
 #minionList UnearthBoneConstruct
 #skill UnearthPlayer
 #set UnearthPlayer
-#flags auto minion
+#flags auto
 #mods
 #skillEnd
 

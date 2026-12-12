@@ -535,7 +535,7 @@ statMap = {
 
 #skill TriggeredDeadlyResolvePlayer
 #set TriggeredDeadlyResolvePlayer
-#flags nonWeaponAttack
+#flags auto -area
 statMap = {
 	["dangerous_resolve_attack_damage_+1%_final_per_X_armour"] = {
 		mod("Multiplier:DamagePerArmour", "BASE", nil),

@@ -4293,6 +4293,7 @@ skills["LightningArrowPlayer"] = {
 			statDescriptionScope = "lightning_arrow_statset_1",
 			baseFlags = {
 				attack = true,
+				chaining = true,
 				projectile = true,
 			},
 			constantStats = {

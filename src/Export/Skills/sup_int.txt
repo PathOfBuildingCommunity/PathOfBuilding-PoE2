@@ -1098,7 +1098,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningAttackPlayer
 #set TriggeredLivingLightningAttackPlayer
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1113,7 +1113,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningSpellPlayer
 #set TriggeredLivingLightningSpellPlayer
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1133,7 +1133,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningAttackPlayerTwo
 #set TriggeredLivingLightningAttackPlayerTwo
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1148,7 +1148,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningSpellPlayerTwo
 #set TriggeredLivingLightningSpellPlayerTwo
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),

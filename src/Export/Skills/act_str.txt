@@ -7,7 +7,7 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill AncestralCryPlayer
 #set AncestralCryPlayer
-#flags warcry area duration
+#flags auto area
 #mods
 #skillEnd
 
@@ -25,7 +25,7 @@ return function(skills, mod, flag, skill)
 
 #skill AncestralWarriorTotemPlayer
 #set AncestralWarriorTotemPlayer
-#flags totem attack
+#flags auto attack
 #baseMod mod("GloryGeneration", "INC", 40, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
@@ -42,7 +42,7 @@ addFlags = {
 
 #skill WolfArcticHowlPlayer
 #set WolfArcticHowlPlayer
-#flags warcry area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -54,7 +54,7 @@ addFlags = {
 
 #skill ArtilleryBallistaPlayer
 #set ArtilleryBallistaPlayer
-#flags totem duration
+#flags auto duration
 #baseMod mod("Speed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #baseMod mod("WarcrySpeed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #baseMod mod("TotemPlacementSpeed", "INC", 20, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
@@ -378,7 +378,7 @@ statMap = {
 
 #skill FerociousRoarMetaPlayer
 #set FerociousRoarMetaPlayer
-#flags warcry area
+#flags auto area
 #mods
 #skillEnd
 
@@ -410,7 +410,7 @@ statMap = {
 
 #skill FortifyingCryPlayer
 #set FortifyingCryPlayer
-#flags warcry area duration
+#flags auto area
 #mods
 #skillEnd
 
@@ -499,7 +499,7 @@ statMap = {
 
 #skill InfernalCryPlayer
 #set InfernalCryPlayer
-#flags warcry area duration
+#flags auto area
 statMap = {
 	["infernal_cry_exerted_attack_all_damage_%_to_gain_as_fire_%"] = {
 		mod("InfernalExtraFireDamageMultiplier", "BASE", nil),
@@ -825,7 +825,7 @@ statMap = {
 
 #skill MetaMortarCannonPlayer
 #set MetaMortarCannonPlayer
-#flags totem attack
+#flags auto attack
 #baseMod mod("DamageGainAsFire", "BASE", 25, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
@@ -995,7 +995,7 @@ statMap = {
 
 #skill SeismicCryPlayer
 #set SeismicCryPlayer
-#flags warcry hit area
+#flags auto hit
 #mods
 #skillEnd
 
@@ -1011,7 +1011,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = 1
 end,
 #set ShieldChargePlayer
-#flags attack area melee shieldAttack channelRelease
+#flags auto channelRelease
 statMap = {
 	["shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final"] = {
 		mod("EnemyHeavyStunBuildup", "MORE", nil),
@@ -1021,7 +1021,7 @@ statMap = {
 },
 #mods
 #set ShieldChargeFinalConePlayer
-#flags attack area melee shieldAttack channelRelease
+#flags auto channelRelease
 statMap = {
 	["shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final"] = {
 		mod("EnemyHeavyStunBuildup", "MORE", nil),
@@ -1051,7 +1051,7 @@ statMap = {
 #flags auto
 #mods
 #set ShockwaveTotemJaggedQuakePlayer
-#flags totem attack area
+#flags auto -melee
 #mods
 #skillEnd
 
@@ -1064,10 +1064,10 @@ statMap = {
 
 #skill SiegeBallistaProjectilePlayer Artillery
 #set SiegeBallistaProjectilePlayer
-#flags attack projectile totem
+#flags auto -area
 #mods
 #set SiegeBallistaProjectileExplodePlayer
-#flags attack projectile totem
+#flags auto -area
 #mods
 #skillEnd
 

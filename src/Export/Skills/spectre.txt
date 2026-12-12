@@ -80,7 +80,7 @@ statMap = {
 
 #skill BloodMageBloodTendrils
 #set BloodMageBloodTendrils
-#flags spell hit triggerable duration chaining
+#flags auto hit triggerable duration
 #mods
 #skillEnd
 
@@ -1052,7 +1052,7 @@ statMap = {
 
 #skill VaalBloodPriestExsanguinate
 #set VaalBloodPriestExsanguinate
-#flags spell hit triggerable duration chaining
+#flags auto hit triggerable duration
 #mods
 #skillEnd
 

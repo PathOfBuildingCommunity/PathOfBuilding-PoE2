@@ -837,9 +837,9 @@ local function inferBaseFlags(state)
 	add("area", stats.is_area_damage)
 	add("totem", types.SummonsTotem or types.UsedByTotem)
 	add("warcry", types.Warcry and types.Nova)
-	add("minion", types.Minion and types.CreatesMinion and not types.Offering and not types.Hit)
-	add("chaining", types.Chains and stats.number_of_chains and not projectile)
-	add("duration", types.Duration and not types.Minion and not types.CreatesMinion and
+	add("minion", state.minionList or (types.Minion and types.CreatesMinion and not types.Offering and not types.Hit))
+	add("chaining", types.Chains and (stats.number_of_chains or stats["active_skill_damage_+%_final_per_time_chained"]))
+	add("duration", types.Duration and not state.minionList and not types.Minion and not types.CreatesMinion and
 		(stats.base_skill_effect_duration or stats.base_secondary_skill_effect_duration or stats.base_tertiary_skill_effect_duration))
 end
 
