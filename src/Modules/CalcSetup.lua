@@ -714,7 +714,7 @@ local function getCharacterMeleeSkillClass(item)
 			return "CrestShield"
 		elseif tags.targe then
 			return "Targe"
-		elseif tags.shield then
+		elseif tags.str_shield then
 			return "TowerShield"
 		elseif item.base.weapon then
 			return item.base.subType or item.base.type

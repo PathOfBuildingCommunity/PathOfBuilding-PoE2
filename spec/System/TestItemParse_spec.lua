@@ -820,6 +820,19 @@ describe("TestItemParse", function()
 		end
 	end)
 
+	it("inherits the Raise Shield implicit from The Surrender's variant bases", function()
+		for _, rawUnique in ipairs(data.uniques.shield) do
+			if rawUnique:match("^The Surrender\n") then
+				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
+				local item = new("Item"):Item(rawUnique)
+				assert.are.equals(75, item.requirements.level)
+				assert.are.equals("Grants Skill: Raise Shield", item.implicitModLines[1].line)
+				return
+			end
+		end
+		assert(false, "The Surrender not found")
+	end)
+
 	it("parses current implicit skill variants for Svalinn", function()
 		for _, rawUnique in ipairs(data.uniques.shield) do
 			if rawUnique:match("Svalinn") then
