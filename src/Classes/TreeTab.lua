@@ -197,11 +197,6 @@ function TreeTabClass:TreeTab(build)
 	-- Show Node Power Checkbox
 	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
-		self.controls.treeHeatMapStatSelect.shown = state
-
-		if state == false then
-			self.controls.powerReportList.shown = false 
-		end
 	end)
 
 	-- Control for setting max node depth to limit calculation time of the heat map
@@ -227,10 +222,10 @@ function TreeTabClass:TreeTab(build)
 			self.build.calcsTab.nodePowerMaxDepth = nil
 		end
 
-		-- If the heat map is shown, tell it to recalculate
-		-- if the new value is larger than the old
+		-- An in-flight plan has a fixed depth. Completed results can still
+		-- serve a smaller depth without starting another report.
 		if oldMax ~= value and self.viewer.showHeatMap then
-			if oldMax ~= nil and (self.build.calcsTab.nodePowerMaxDepth == nil or self.build.calcsTab.nodePowerMaxDepth > oldMax) then
+			if self.build.calcsTab.powerBuilder or (oldMax ~= nil and (self.build.calcsTab.nodePowerMaxDepth == nil or self.build.calcsTab.nodePowerMaxDepth > oldMax)) then
 				self:SetPowerCalc(self.build.calcsTab.powerStat)
 			end
 		end
@@ -288,41 +283,37 @@ function TreeTabClass:TreeTab(build)
 	self.lastProgressToastUpdate = 0
 	self.build.powerBuilderProgressCallback = function(percent, pathPower)
 		local now = GetTime()
-		if now - self.lastProgressToastUpdate < 100 then
+		if self.powerBuilderProgressPhase == pathPower and now - self.lastProgressToastUpdate < 100 then
 			return
 		end
 
-		local message = pathPower and "Building Report Paths" or "Building Power Report"
+		local message = pathPower and "Scoring report paths" or "Scoring report nodes"
 		message = percent and string.format("%s... (%d%%)", message, percent) or message .. "..."
 
 		self.controls.powerReportList.label = message
 		self.lastProgressToastUpdate = now
-		local toastIndex = findToastIndex("^Building .*Report")
+		self.powerBuilderProgressPhase = pathPower
+		local toastIndex = findToastIndex("^Scoring report ")
 		if toastIndex then
+			if not self.powerBuilderToastActive and toastIndex == 1 and main.toastMode == "HIDING" then
+				main.toastMode = "SHOWN"
+			end
 			main.toastMessages[toastIndex] = message
-		else
+		elseif not self.powerBuilderToastActive then
 			t_insert(main.toastMessages, message)
-			self.powerBuilderToastActive = true
 		end
+		self.powerBuilderToastActive = true
 	end
 	-- Completion callback from the CalcsTab power builder coroutine
-	self.build.powerBuilderCallback = function()
+	self.build.powerBuilderCallback = function(pathsPending)
 		local powerStat = self.build.calcsTab.powerStat or data.powerStatList[1]
 		local report = self:BuildPowerReportList(powerStat)
 		self.controls.powerReportList:SetReport(powerStat, report)
-		local toastIndex = findToastIndex("^Building .*Report")
-		if self.powerBuilderToastActive and toastIndex then
-			-- Remove the toast from the queue instead of triggering hide animation
-			-- This prevents issues when the toast is not currently displayed (queued behind another toast)
-			-- TODO: look into allowing toast notifications to stack and have UUID's we can control them better
-			if toastIndex == 1 then
-				main.toastMode = "HIDING"
-				main.toastStart = GetTime()
-			else
-				t_remove(main.toastMessages, toastIndex)
-			end
+		if pathsPending then
+			self.build.powerBuilderProgressCallback(0, true)
+			return
 		end
-		self.powerBuilderToastActive = false
+		self:ClearPowerReportProgress()
 	end
 
 	self.controls.specConvertText = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.controls.specSelect, "TOPLEFT" }, { 0, -14, 0, 16 }, "^7This is an older tree version, which may not be fully compatible with the current game version.")
@@ -446,6 +437,12 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	self.viewer.compareSpec = self.isComparing and self.specList[self.activeCompareSpec] or nil
 	self.build.calcsTab.pathPowerWanted = self.controls.powerReportList.shown
 	self.viewer:Draw(self.build, treeViewPort, inputEvents)
+	-- The checkbox and the viewer's P shortcut both change showHeatMap.
+	if not self.viewer.showHeatMap and (self.build.calcsTab.powerBuilder or self.powerBuilderToastActive or self.controls.powerReportList.shown) then
+		self.build.calcsTab:CancelPowerReportWorker()
+		self:ClearPowerReportProgress()
+		self.controls.powerReportList.shown = false
+	end
 
 	local newSpecList = self:GetSpecList()
 	self.controls.compareSelect.selIndex = self.activeCompareSpec
@@ -981,9 +978,35 @@ function TreeTabClass:OpenMasteryPopup(node, viewPort)
 	end
 end
 
+function TreeTabClass:ClearPowerReportProgress()
+	local toastIndex = self.powerBuilderToastActive and findToastIndex("^Scoring report ")
+	if toastIndex then
+		-- Remove the toast from the queue instead of triggering hide animation
+		-- This prevents issues when the toast is not currently displayed (queued behind another toast)
+		-- TODO: look into allowing toast notifications to stack and have UUID's we can control them better
+		if toastIndex == 1 then
+			main.toastMode = "HIDING"
+			main.toastStart = GetTime()
+		else
+			t_remove(main.toastMessages, toastIndex)
+		end
+	end
+	self.powerBuilderToastActive = false
+	self.powerBuilderProgressPhase = nil
+end
+
+function TreeTabClass:FailPowerReport(message)
+	self.viewer.showHeatMap = false
+	self:ClearPowerReportProgress()
+	self.controls.powerReportList.shown = false
+	self.controls.powerReportList:SetReport(self.build.calcsTab.powerStat, nil)
+	main:OpenMessagePopup("Power Report stopped", tostring(message) .. "\nEnable Show Node Power to retry.")
+end
+
 function TreeTabClass:SetPowerCalc(powerStat)
 	self.viewer.showHeatMap = true
-	self.build.buildFlag = true
+	-- A metric or depth change only invalidates the report. Leave pending
+	-- character edits to the normal build refresh.
 	self.build.calcsTab.powerBuildFlag = true
 	self.build.calcsTab.powerStat = powerStat
 	self.controls.powerReportList:SetReport(powerStat, nil)

@@ -88,17 +88,32 @@ function launch:OnInit()
 	end
 end
 
+-- Synchronous helper calls need a live frame loop to return. Let helpers
+-- finish the current batch before handing exit or restart to the host.
+local function workersStopped(self)
+	local pool = self.main and self.main.powerReportPool
+	return not pool or pool.Shutdown()
+end
+
 function launch:CanExit()
 	if self.main and self.main.CanExit and not self.promptMsg then
 		local errMsg, ret = PCall(self.main.CanExit, self.main)
 		if errMsg then
 			self:ShowErrMsg("In 'CanExit': %s", errMsg)
 			return false
-		else
-			return ret
+		elseif not ret then
+			return false
 		end
 	end
-	return true
+	self.waitingToExit = not workersStopped(self)
+	return not self.waitingToExit
+end
+
+function launch:RequestExit()
+	self.waitingToExit = not workersStopped(self)
+	if not self.waitingToExit then
+		Exit()
+	end
 end
 
 function launch:OnExit()
@@ -108,7 +123,8 @@ function launch:OnExit()
 end
 
 function launch:OnFrame()
-	if self.main then
+	-- Keep drawing during shutdown, without scheduling new work.
+	if not self.waitingToExit and not self.doRestart and self.main then
 		if self.main.OnFrame then
 			local errMsg = PCall(self.main.OnFrame, self.main)
 			if errMsg then
@@ -123,13 +139,18 @@ function launch:OnFrame()
 		local r, g, b = unpack(self.promptCol)
 		self:DrawPopup(r, g, b, "^0%s", self.promptMsg)
 	end
-	if self.doRestart then
+	if self.waitingToExit or self.doRestart then
 		local screenW, screenH = GetVirtualScreenSize()
 		SetDrawColor(0, 0, 0, 0.75)
 		DrawImage(nil, 0, 0, screenW, screenH)
 		SetDrawColor(1, 1, 1)
-		DrawString(0, screenH/2, "CENTER", 24, "FIXED", self.doRestart)
-		Restart()
+		DrawString(0, screenH/2, "CENTER", 24, "FIXED", self.doRestart or "Stopping Power Report workers...")
+		if self.waitingToExit then
+			self:RequestExit()
+		elseif workersStopped(self) then
+			Restart()
+		end
+		return
 	end
 	if not self.devMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then
 		-- Do an update check every 12 hours if the user keeps the program open
@@ -325,11 +346,13 @@ function launch:ApplyUpdate(mode)
 		-- Need to revert to the basic environment to fully apply the update
 		LoadModule("UpdateApply")("Update/opFile.txt")
 		SpawnProcess(GetRuntimePath()..'/Update', 'UpdateApply.lua Update/opFileRuntime.txt')
-		Exit()
+		self:RequestExit()
 	elseif mode == "normal" then
 		-- Update can be applied while normal environment is running
 		LoadModule("UpdateApply")("Update/opFile.txt")
-		Restart()
+		if workersStopped(self) then
+			Restart()
+		end
 		self.doRestart = "Updating..."
 	end
 end
