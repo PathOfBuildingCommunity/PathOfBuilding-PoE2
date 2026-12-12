@@ -441,7 +441,7 @@ function ModDBClass:TabulateInternal(context, result, modType, cfg, flags, keywo
 	if modList then
 		for i = 1, #modList do
 			local mod = modList[i]
-			if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or modLib.getSourceType(mod, context.actor) == source) then
 				local value
 				if mod[1] then
 					if not globalLimits then
@@ -470,7 +470,7 @@ function ModDBClass:TabulateInternalMulti(context, result, modType, cfg, flags, 
 		if modList then
 			for i = 1, #modList do
 				local mod = modList[i]
-				if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+				if (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or modLib.getSourceType(mod, context.actor) == source) then
 					local value
 					if mod[1] then
 						if not globalLimits then

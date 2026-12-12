@@ -32,6 +32,57 @@ describe("Build display stats", function()
 		end
 	end)
 
+	it("attributes a normal sceptre's Spirit to gear in the sidebar and Calcs", function()
+		local initialSpirit = build.calcsTab.mainOutput.Spirit
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nRattling Sceptre", true)
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		assert.are.equal(initialSpirit + 100, build.calcsTab.mainOutput.Spirit)
+		local line = getSidebarLine("Total Spirit")
+		build:SetDisplayStat({ line = line, x = 0, y = 0, width = 300 }, false)
+		assert.is_true(build.controls.breakdown.shown)
+
+		local control = build.calcsTab.controls.breakdown
+		control:SetBreakdownData({ { modName = "Spirit", modType = "BASE", modSource = "Item" } })
+		local row = control.sectionList[1].rowList[1]
+		assert.are.equal(100, row.value)
+		assert.matches("Rattling Sceptre", row.sourceName, nil, true)
+		assert.is_function(row.sourceNameTooltip)
+	end)
+
+	it("identifies a modifier missing its source in the sidebar", function()
+		local line = getSidebarLine("Total Spirit")
+		assert.is_not_nil(line)
+		build.calcsTab.mainEnv.player.modDB:NewMod("Spirit", "BASE", 12)
+		assert.has_error(function()
+			build:SetDisplayStat({ line = line, x = 0, y = 0, width = 300 }, false)
+		end, "Modifier is missing its source.\nModifier: Spirit\nType: BASE\nValue: 12\nActor: Player\nBreakdown: Spirit")
+	end)
+
+	it("reports the missing source before filtering a Calcs breakdown by source", function()
+		local actor = build.calcsTab.calcsEnv.player
+		local control = build.calcsTab.controls.breakdown
+		actor.modDB:NewMod("Life", "BASE", 20, "Item:1:Test")
+		control:SetBreakdownData({ { modName = "Life", modType = "BASE", modSource = "Item" } })
+		assert.are.equal("Item", control.sectionList[1].rowList[1].source)
+
+		actor.modDB:NewMod("Life", "BASE", 12)
+		assert.has_error(function()
+			control:SetBreakdownData({ { modName = "Life", modType = "BASE", modSource = "Item" } })
+		end, "Modifier is missing its source.\nModifier: Life\nType: BASE\nValue: 12\nActor: Player\nBreakdown: Life")
+	end)
+
+	it("identifies a minion breakdown with a supplied modifier list", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Sniper 20/0  1")
+		runCallback("OnFrame")
+		local actor = build.calcsTab.calcsEnv.minion
+		actor.breakdown.SkillBuffs = { modList = { { mod = modLib.createMod("Speed", "INC", 15), value = 15 } } }
+		assert.has_error(function()
+			build.calcsTab.controls.breakdown:SetBreakdownData({ { breakdown = "SkillBuffs" } }, false, "minion")
+		end, "Modifier is missing its source.\nModifier: Speed\nType: INC\nValue: 15\nActor: Minion\nBreakdown: SkillBuffs")
+	end)
+
 	it("links resource sidebar stats to their breakdowns", function()
 		local expectedBreakdowns = {
 			LifeUnreserved = "LifeReserved",

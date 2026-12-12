@@ -358,6 +358,8 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 		end)
 	end
 
+	local modActor = sectionData.enemy and actor.enemy or actor
+	local breakdown = sectionData.breakdown or (self.sourceData and self.sourceData[1] and self.sourceData[1].breakdown)
 	local sourceTotals = { }
 	if not modList and not sectionData.modSource then
 		-- Build list of totals from each modifier source
@@ -369,10 +371,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 				types[row.mod.type] = true
 				t_insert(typeList, row.mod.type)
 			end
-			if not row.mod.source then
-				ConPrintTable(row.mod)
-			end
-			local sourceType = row.mod.source:match("[^:]+")
+			local sourceType = modLib.getSourceType(row.mod, modActor, breakdown or row.mod.name)
 			if not sourceTotals[sourceType] then
 				sourceTotals[sourceType] = { }
 			end
@@ -417,7 +416,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			-- Multiple stat names specified, add this modifier's stat to the table
 			row.name = self:FormatModName(row.mod.name)
 		end
-		local sourceType = row.mod.source:match("[^:]+") or ""
+		local sourceType = modLib.getSourceType(row.mod, modActor, breakdown or row.mod.name)
 		row.source = sourceType
 		if not modList and not sectionData.modSource then
 			-- No modifier source specified, add the source type to the table
