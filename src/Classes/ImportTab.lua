@@ -1241,11 +1241,42 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 		return nil
 	end
+	-- Skills granted by equipped items (e.g. "Grants Skill: Level 18 Cast on Critical") are also
+	-- listed in charData.skills. Link those entries to the item's granted skill group instead of
+	-- adding them as a normal gem group, otherwise the skill ends up in the build twice and the
+	-- copy counts towards the gem group limit.
+	local itemGrantedSkills = { }
+	for slotName, slot in pairs(self.build.itemsTab.slots) do
+		local item = slot.selItemId ~= 0 and self.build.itemsTab.items[slot.selItemId]
+		if item and item.grantedSkills then
+			for _, grantedSkill in ipairs(item.grantedSkills) do
+				t_insert(itemGrantedSkills, { skillId = grantedSkill.skillId, level = grantedSkill.level, source = grantedSkill.source, slot = slotName })
+			end
+		end
+	end
+	local function claimItemGrantedSkill(gemInstance)
+		local gemData = self.build.data.gems[gemInstance.gemId]
+		local grantedEffect = gemData and gemData.grantedEffect
+		if not grantedEffect or grantedEffect.support then
+			return
+		end
+		for index, grantedSkill in ipairs(itemGrantedSkills) do
+			if grantedSkill.skillId == grantedEffect.id and grantedSkill.level == gemInstance.level then
+				return t_remove(itemGrantedSkills, index)
+			end
+		end
+	end
+
 	for _, skillData in pairs(charData.skills) do
 		local gemInstance = funcGetGemInstance(skillData)
 
 		if gemInstance then
 			local group = { label = "", enabled = true, gemList = { } }
+			local grantedSkill = claimItemGrantedSkill(gemInstance)
+			if grantedSkill then
+				group.source = grantedSkill.source
+				group.slot = grantedSkill.slot
+			end
 			t_insert(group.gemList, gemInstance )
 
 			if skillData.socketedItems then

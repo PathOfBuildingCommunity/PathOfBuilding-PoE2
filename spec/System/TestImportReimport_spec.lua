@@ -398,6 +398,41 @@ Fireball 20/0  1
 		assert.are.equal("Feeding Frenzy II", wolfGroups[1].gemList[2].nameSpec)
 	end)
 
+	it("attaches imported item-granted skills that also exist as skill gems to their source group", function()
+		build.importTab.controls.charImportItemsClearItems.state = true
+		build.importTab.controls.charImportItemsClearSkills.state = true
+
+		-- Cast on Critical is a normal skill gem, so its granted effect has no fromItem flag.
+		local amulet = makeImportItem("Stellar Amulet", "Amulet")
+		amulet.explicitMods = { "Grants Skill: Level 18 Cast on Critical" }
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ amulet }, {
+			makeGemEntry(false, "Cast on Critical", 18, {
+				makeGemEntry(false, "Frost Wall", 20),
+			}),
+			makeGemEntry(false, "Cast on Critical", 20, {
+				makeGemEntry(false, "Frost Wall", 20),
+			}),
+		}))
+		runCallback("OnFrame")
+
+		local itemGroups, gemGroups = { }, { }
+		for _, socketGroup in ipairs(build.skillsTab.socketGroupList) do
+			if socketGroup.gemList[1] and socketGroup.gemList[1].nameSpec == "Cast on Critical" then
+				table.insert(socketGroup.slot and itemGroups or gemGroups, socketGroup)
+			end
+		end
+		assert.are.equal(1, #itemGroups)
+		assert.are.equal("Amulet", itemGroups[1].slot)
+		assert.is_not_nil(itemGroups[1].sourceItem)
+		assert.is_true(itemGroups[1].gemList[1].fromItem)
+		assert.are.equal(18, itemGroups[1].gemList[1].sourceLevel)
+		assert.are.equal("Frost Wall", itemGroups[1].gemList[2].nameSpec)
+		assert.are.equal(1, #gemGroups)
+		assert.are.equal(20, gemGroups[1].gemList[1].level)
+		build.skillsTab:UpdateGlobalGemCountAssignments()
+		assert.are.equal(1, GlobalGemAssignments["GemGroupCount"])
+	end)
+
 	it("downlevels item-granted skills to meet attribute requirements", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true

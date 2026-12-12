@@ -1883,19 +1883,21 @@ function SkillsTabClass:UpdateGlobalGemCountAssignments()
 	local countSocketGroups = 0
 	for _, socketGroup in ipairs(self.socketGroupList) do
 		local countGroup = false
+		local countDecided = false
 		if socketGroup.enabled then
 			for _, gemInstance in ipairs(socketGroup.gemList) do
-				if gemInstance.enabled and not countGroup then
+				if gemInstance.enabled and not countDecided then
 					local grantedEffect = gemInstance.grantedEffect or gemInstance.gemData and gemInstance.gemData.grantedEffect
-					-- Support gems never occupy a skill slot by themselves, so they must not
-					-- decide whether this group is counted. Without this, adding any support
-					-- to a group whose active skill is provided by an item or the tree (the
-					-- default weapon attack, a skill granted by a unique) flips the group to
-					-- counted, because the loop re-evaluates on every gem.
+					-- The group's first active skill decides whether it occupies a skill slot.
+					-- Support gems never do, and neither do further active gems socketed into a
+					-- skill provided by an item or the tree (e.g. Frost Wall socketed into
+					-- "Grants Skill: Cast on Critical" on an amulet). Without this, the loop
+					-- would re-evaluate on every gem and flip such groups to counted.
 					if not (grantedEffect and grantedEffect.support) then
 						local provided = gemInstance.fromItem or gemInstance.fromTree or
 							grantedEffect and (grantedEffect.fromItem or grantedEffect.fromTree)
 						countGroup = not provided
+						countDecided = true
 					end
 				end
 				if gemInstance.gemData and gemInstance.enabled then

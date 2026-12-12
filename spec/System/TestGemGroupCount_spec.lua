@@ -65,6 +65,19 @@ describe("TestGemGroupCount", function()
 		assert.are.equals(0, groupCount())
 	end)
 
+	-- A meta skill granted by an item (e.g. an amulet with "Grants Skill: Cast on Critical")
+	-- can have other active skills socketed into it; those do not take a skill slot.
+	it("does not count an item granted skill with another active skill socketed", function()
+		local group = addGroup(ICE_SHOT, ICE_SHOT, RAPID_ATTACKS)
+		group.gemList[1].fromItem = true
+		assert.are.equals(0, groupCount())
+	end)
+
+	it("counts a normal skill group with several active skills once", function()
+		addGroup(ICE_SHOT, ICE_SHOT, RAPID_ATTACKS)
+		assert.are.equals(1, groupCount())
+	end)
+
 	it("ignores a disabled group", function()
 		local group = addGroup(ICE_SHOT)
 		group.enabled = false
