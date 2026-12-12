@@ -139,6 +139,9 @@ return function(mod, flag, skill)
 ["support_decay_damage_+%_final"] = {
 	mod("Damage", "MORE", nil),
 },
+["skill_corrupted_blood_amount_to_apply"] = {
+	skill("PhysicalDot", nil),
+},
 ["critical_ailment_dot_multiplier_+"] = {
 	mod("DotMultiplier", "BASE", nil, 0, 0, {type = "Condition", var = "CriticalStrike"})
 },
@@ -346,14 +349,24 @@ return function(mod, flag, skill)
 	skill("chanceToTriggerOnCrit", nil),
 },
 ["support_trigger_mana_flare_on_crit"] = {
-	skill("triggerOnCrit", true),
-	skill("chanceToTriggerOnCrit", 100),
+	{
+		mod("TriggeredSkillMod", "LIST", { mod = skill("triggerOnCrit", nil) }),
+		value = { key = "triggerOnCrit", value = true },
+	},
+	{
+		mod("TriggeredSkillMod", "LIST", { mod = skill("chanceToTriggerOnCrit", nil) }),
+		value = { key = "chanceToTriggerOnCrit", value = 100 },
+	},
 },
 ["chance_to_trigger_volcanic_eruption"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 },
 ["triggered_by_support_fan_the_flames_%"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+},
+["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	value = 100,
 },
 ["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
 	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
@@ -2699,6 +2712,9 @@ return function(mod, flag, skill)
 ["companion_takes_%_damage_before_you_from_support"] = {
 	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
 },
+["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
+	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+},
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) }),
@@ -3003,6 +3019,20 @@ return function(mod, flag, skill)
 	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
 	skill("parryDebuffBaseMagnitude", nil),
 	flag("CanParry"),
+},
+["base_skill_applies_parry"] = {
+	{
+		mod("DamageTaken", "MORE", 50, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+		value = 50,
+	},
+	{
+		skill("parryDebuffBaseMagnitude", 50),
+		value = 50,
+	},
+	{
+		flag("CanParry"),
+		value = true,
+	},
 },
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),

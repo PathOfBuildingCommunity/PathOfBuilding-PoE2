@@ -707,8 +707,15 @@ local defaultAttackSlots = {
 
 local function getCharacterMeleeSkillClass(item)
 	if item and item.base then
-		if item.base.tags.buckler then
+		local tags = item.base.tags
+		if tags.buckler then
 			return "Buckler"
+		elseif tags.crest then
+			return "CrestShield"
+		elseif tags.targe then
+			return "Targe"
+		elseif tags.shield then
+			return "TowerShield"
 		elseif item.base.weapon then
 			return item.base.subType or item.base.type
 		end
@@ -1913,13 +1920,27 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local mainItem = build.itemsTab.items[build.itemsTab.slots[slots[1]].selItemId]
 				local offItem = build.itemsTab.items[build.itemsTab.slots[slots[2]].selItemId]
 				local skillsForMainHand = data.characterMeleeSkills[getCharacterMeleeSkillClass(mainItem)]
-				local defaultGems = skillsForMainHand and skillsForMainHand[getCharacterMeleeSkillClass(offItem)]
-				for _, gemData in ipairs(defaultGems or { }) do
-					if gemData then
-						t_insert(env.grantedSkills, {
-							skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slots[1], source = "Default Attack",
-							level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
-						})
+				local offHandClass = getCharacterMeleeSkillClass(offItem)
+				local defaultGems = skillsForMainHand and skillsForMainHand[offHandClass]
+				if not defaultGems or not defaultGems[1] then
+					defaultGems = skillsForMainHand and skillsForMainHand.Any
+				end
+				local offHandGems = data.characterMeleeSkills.Any[offHandClass]
+				local skillLists = { }
+				if defaultGems then
+					t_insert(skillLists, defaultGems)
+				end
+				if offHandGems and offHandGems ~= defaultGems then
+					t_insert(skillLists, offHandGems)
+				end
+				for _, skillList in ipairs(skillLists) do
+					for _, gemData in ipairs(skillList or { }) do
+						if gemData then
+							t_insert(env.grantedSkills, {
+								skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slots[1], source = "Default Attack",
+								level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
+							})
+						end
 					end
 				end
 			end

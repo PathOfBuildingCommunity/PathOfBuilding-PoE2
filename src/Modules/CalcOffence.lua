@@ -2559,10 +2559,11 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- Handle corpse and enemy explosions
 	local monsterLife = skillData.corpseLife or (env.enemyLevel and data.monsterLifeTable[env.enemyLevel] or 100)
-	if skillData.explodeCorpse and (skillData.corpseLife or env.enemyLevel) then
+	local corpseExplosionLifeMultiplier = skillData.corpseExplosionLifeMultiplier or skillData.selfFireExplosionLifeMultiplier
+	if skillData.explodeCorpse and corpseExplosionLifeMultiplier then
 		local damageType = skillData.corpseExplosionDamageType or "Physical"
-		skillData[damageType.."BonusMin"] = monsterLife * ( skillData.corpseExplosionLifeMultiplier or skillData.selfFireExplosionLifeMultiplier )
-		skillData[damageType.."BonusMax"] = monsterLife * ( skillData.corpseExplosionLifeMultiplier or skillData.selfFireExplosionLifeMultiplier )
+		skillData[damageType.."BonusMin"] = monsterLife * corpseExplosionLifeMultiplier
+		skillData[damageType.."BonusMax"] = monsterLife * corpseExplosionLifeMultiplier
 	end
 	if skillFlags.monsterExplode then
 		for _, damageType in ipairs(dmgTypeList) do
@@ -3157,7 +3158,7 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
-				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
+				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") and not activeSkill.skillTypes[SkillType.Channel] then
 					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
 				end
 			end

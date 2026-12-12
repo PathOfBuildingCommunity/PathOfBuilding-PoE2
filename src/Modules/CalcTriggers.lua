@@ -26,6 +26,13 @@ local function addTriggerSkillMods(skill, triggerSkill)
 	for _, value in ipairs(triggerSkill.skillModList:List(triggerSkill.skillCfg, "TriggeredSkillMod")) do
 		local mod = value.mod
 		skill.skillModList:NewMod(mod.name, mod.type, mod.value, mod.source or source, mod.flags, mod.keywordFlags, unpack(mod))
+		if mod.name == "SkillData" and mod.type == "LIST" and type(mod.value) == "table" then
+			if mod.value.merge == "MAX" then
+				skill.skillData[mod.value.key] = m_max(mod.value.value, skill.skillData[mod.value.key] or 0)
+			else
+				skill.skillData[mod.value.key] = mod.value.value
+			end
+		end
 	end
 end
 

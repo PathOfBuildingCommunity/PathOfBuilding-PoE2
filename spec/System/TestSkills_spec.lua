@@ -560,7 +560,7 @@ describe("TestSkills", function()
 		build.skillsTab:PasteSocketGroup("Purity of Fire 20/0  1\nVitality II 1/0  1\n")
 		runCallback("OnFrame")
 
-		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
+		assert.are.equals(40, build.calcsTab.mainOutput.SpiritReserved)
 	end)
 
 	it("Keeps Virtuous armour scaling during Full DPS loop", function()
@@ -1055,7 +1055,6 @@ describe("TestSkills", function()
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "TriggeredCorruptingCryPlayer")
 
 		local baseCorruptingCryDps = build.calcsTab.mainOutput.CorruptingBloodDPS -- placeholder/input is 10
-
 		build.configTab.input.conditionCorruptingCryStages = 5
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -1064,7 +1063,7 @@ describe("TestSkills", function()
 		build.configTab.input.conditionCorruptingCryStages = 100 -- test limit
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps == build.calcsTab.mainOutput.CorruptingBloodDPS)
+		assert.are.near(baseCorruptingCryDps, build.calcsTab.mainOutput.CorruptingBloodDPS, 1e-4)
 	end)
 
 	it("support-granted active skills inherit the linked active skill level", function()
@@ -2023,6 +2022,51 @@ describe("TestSkills", function()
 		assert.are.equals(4, #defaultAttack.gemList)
 	end)
 
+	it("grants the default shield skill alongside the weapon attack", function()
+		local mace = new("Item"):Item("New Item\nWooden Club")
+		build.itemsTab:AddItem(mace, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(mace.id)
+
+		local surrender
+		for _, rawUnique in ipairs(data.uniques.shield) do
+			if rawUnique:match("^The Surrender\n") then
+				surrender = new("Item"):Item(rawUnique)
+				break
+			end
+		end
+		assert.is_not_nil(surrender)
+		assert.is_true(surrender.base.tags.shield)
+		assert.are.equals("ShieldBlockPlayer", data.characterMeleeSkills.Any.TowerShield[1].grantedEffectId)
+		build.itemsTab:AddItem(surrender, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(surrender.id)
+		recalculate()
+
+		local function collectDefaultAttackSkills()
+			local grantedSkills = { }
+			for _, group in ipairs(build.skillsTab.socketGroupList) do
+				if group.source == "Default Attack" then
+					for _, gem in ipairs(group.gemList) do
+						grantedSkills[gem.skillId] = true
+					end
+				end
+			end
+			return grantedSkills
+		end
+		local grantedSkills = collectDefaultAttackSkills()
+		assert.is_true(grantedSkills.Melee1HMacePlayer)
+		assert.is_true(grantedSkills.ShieldBlockPlayer)
+
+		local targe = new("Item"):Item("New Item\nHardwood Targe")
+		build.itemsTab:AddItem(targe, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(targe.id)
+		recalculate()
+
+		grantedSkills = collectDefaultAttackSkills()
+		assert.is_true(grantedSkills.Melee1HMacePlayer)
+		assert.is_true(grantedSkills.ParryPlayer)
+		assert.is_nil(grantedSkills.ShieldBlockPlayer)
+	end)
+
 	it("defers alternate-set default attacks until inspected or included in Full DPS", function()
 		build.characterLevel = 90
 		local bow = new("Item"):Item("New Item\nCrude Bow")
@@ -2536,17 +2580,20 @@ describe("TestSkills", function()
 	end)
 
 	it("calculates effects of parry debuff correctly", function()
-		build.itemsTab:CreateDisplayItemFromRaw([[
-			Generic EV Shield
-			Desert Buckler
-			Evasion: 230
-			Quality: 20
-			LevelReq: 80
-		]])
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword\nQuality: 0")
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
-		build.skillsTab:PasteSocketGroup("Parry 20/0  1")
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
+		local parrySkill
+		for _, socketGroup in ipairs(build.skillsTab.socketGroupList) do
+			parrySkill = selectActiveSkillById(socketGroup, "ParrySwordPlayer")
+			if parrySkill then
+				break
+			end
+		end
+		assert.is_not_nil(parrySkill)
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()

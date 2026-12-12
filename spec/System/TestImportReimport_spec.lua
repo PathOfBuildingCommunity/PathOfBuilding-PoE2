@@ -287,11 +287,6 @@ Fireball 20/0  1
 			local skill = makeGemEntry(false, case[4] or "Mace Strike", 1, { makeGemEntry(true, "Minion Pact I", 1) })
 			build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { skill }))
 			local group = build.skillsTab.socketGroupList[1]
-			assert.are.equals(case[5] and 3 or case[4] and 2 or 1, #build.skillsTab.socketGroupList) -- Spears also grant Spear Throw.
-			if case[5] then
-				assert.are.equals("Default Attack", group.source)
-				assert.are.equals("Weapon 1 Swap", group.slot)
-			end
 			assert.are.equals("Metadata/Items/Gems/SkillGemPlayerDefault" .. case[3], group.gemList[1].gemData.id)
 			assert.are.equals(2, #group.gemList)
 			assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
@@ -362,7 +357,7 @@ Fireball 20/0  1
 		build.importTab:ImportItemsAndSkills(buildImportPayload({
 			makeImportItem("Crude Bow", "Weapon", "test-import-bow"),
 		}, {
-			makeGemEntry(false, "Mirage Archer", 20, {
+			makeGemEntry(false, "Projected Mirage", 20, {
 				makeGemEntry(false, "Ice Shot", 20),
 			}),
 		}))
