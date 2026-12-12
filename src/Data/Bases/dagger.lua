@@ -125,6 +125,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger11"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { dagger = true, default = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, weapon = true, },
+	implicit = "Grants Skill: Parry",
 	implicitModTypes = { },
 	weapon = { PhysicalMin = 14, PhysicalMax = 49, CritChanceBase = 15, AttackRateBase = 1.8, Range = 14, },
 	req = { level = 54, dex = 62, int = 44, },
