@@ -2393,7 +2393,7 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ice_fragments",
 			statMap = {
-				["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
+				["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"] = {
 					skill("corpseExplosionLifeMultiplier", nil),
 					div = 100,
 				},
