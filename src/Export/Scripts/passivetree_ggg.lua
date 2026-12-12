@@ -464,6 +464,14 @@ for id, node in pairsSortByKey(data.nodes) do
 		end
 	end
 
+	-- Shared nodes do not necessarily have an explicit override in GGG's tree data
+	local replacement = ascendancyReplacements[nodeData.ascendancyName]
+	if replacement then
+		nodeData.isSwitchable = true
+		nodeData.options = nodeData.options or { }
+		nodeData.options[replacement] = { ascendancyName = replacement }
+	end
+
 	orbitsConstants[node.orbit + 1] = math.max(orbitsConstants[node.orbit + 1] or 1, node.orbitIndex)
 	tree.nodes[nodeId] =  nodeData
 	:: nextNode ::

@@ -3,6 +3,29 @@ describe("TestPassiveSpec", function()
 		newBuild()
 	end)
 
+	it("shares the Lich start and opens adjacent passives for Abyssal Lich", function()
+		local spec = build.spec
+		local abyssal = spec.tree.ascendNameMap["Abyssal Lich"]
+		local start = spec.nodes[spec.tree.ascendNameMap.Lich.ascendClass.startNodeId]
+		spec:SelectClass(abyssal.classId)
+		spec:SelectAscendClass(abyssal.ascendClassId)
+		assert.is_true(start.alloc)
+		assert.are.equal(start, spec.allocNodes[start.id])
+
+		local adjacent
+		for _, node in ipairs(start.linked) do
+			if node.ascendancyName then
+				adjacent = node
+				break
+			end
+		end
+		assert.are.equal(1, #adjacent.path)
+		spec:AllocNode(adjacent)
+		assert.is_true(adjacent.alloc)
+		spec:SelectAscendClass(0)
+		assert.is_nil(spec.allocNodes[start.id])
+	end)
+
 	local function firstLoadedSocketNode(spec)
 		for nodeId in pairs(spec.tree.sockets) do
 			if spec.nodes[nodeId] then
