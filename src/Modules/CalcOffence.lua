@@ -6950,12 +6950,12 @@ local function calcHeavyStunCycle(env, actor, activeSkill)
 end
 
 -- The Heavy Stun estimate uses hits against an enemy that is not Heavy Stunned yet
-local heavyStunUnblendedStats = { HeavyStunBuildupAvg = true, HeavyStunDuration = true, HitsToHeavyStun = true, TimeToHeavyStun = true, HeavyStunUptime = true }
+local heavyStunStatsNotBlended = { HeavyStunBuildupAvg = true, HeavyStunDuration = true, HitsToHeavyStun = true, TimeToHeavyStun = true, HeavyStunUptime = true }
 
 local function blendHeavyStunOutput(output, stunnedOutput, uptime)
 	for stat, value in pairs(output) do
 		local stunnedValue = stunnedOutput[stat]
-		if type(value) == "number" and type(stunnedValue) == "number" and stunnedValue ~= value and not heavyStunUnblendedStats[stat] then
+		if type(value) == "number" and type(stunnedValue) == "number" and stunnedValue ~= value and not heavyStunStatsNotBlended[stat] then
 			output[stat] = value + (stunnedValue - value) * uptime
 		elseif (stat == "MainHand" or stat == "OffHand") and type(value) == "table" and type(stunnedValue) == "table" then
 			blendHeavyStunOutput(value, stunnedValue, uptime)
