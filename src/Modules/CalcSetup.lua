@@ -1267,7 +1267,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 				end
 			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
-			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
+			-- Sceptres have no weaponTypeInfo entry, so fall back to the base's onehand tag
+			local repBase = override.repItem and override.repItem.base
+			local overrideTwoHand = repBase and repBase.type and not ((env.data.weaponTypeInfo[repBase.type] or {}).oneHand or (repBase.tags and repBase.tags.onehand))
 			if overrideTwoHand and override.repSlotName and override.repSlotName:match("^Weapon 1") and slotName:match("^Weapon 2") then
 				local allowLordOfTheWilds = lordOfTheWilds and override.repItem.base.type == "Talisman" and item and item.base.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
