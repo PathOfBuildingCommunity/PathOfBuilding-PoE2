@@ -4765,6 +4765,7 @@ local specialModList = {
 		mod("ExtraSpirit", "BASE", num, { type = "SkillType", skillType = SkillType.SummonsTotem })
 	} end,
 	-- Minions
+	["summon (%d+) additional infernal hounds?"] = function(num) return { mod("ActiveInfernalHoundLimit", "BASE", num) } end,
 	["minions revive (%d+)%% faster"] = function(num) return { mod("MinionRevivalSpeed", "INC", num) } end,
 	["your strength is added to your minions"] = { flag("StrengthAddedToMinions") },
 	["your dexterity is added to your minions"] = { flag("DexterityAddedToMinions") },

@@ -2753,6 +2753,9 @@ return function(mod, flag, skill)
 ["number_of_spider_minions_allowed"] = {
 	mod("ActiveSpiderLimit", "BASE", nil),
 },
+["number_of_infernal_familiars_allowed"] = {
+	mod("ActiveInfernalHoundLimit", "BASE", nil),
+},
 ["skill_hyena_cackle_size"] = {
 	mod("HyenaLimit", "BASE", nil),
 },

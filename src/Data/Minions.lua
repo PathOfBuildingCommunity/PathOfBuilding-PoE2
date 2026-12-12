@@ -429,6 +429,7 @@ minions["SummonedHellhound"] = {
 	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
+	limit = "ActiveInfernalHoundLimit",
 	baseMovementSpeed = 37,
 	spectreReservation = 50,
 	companionReservation = 30,
