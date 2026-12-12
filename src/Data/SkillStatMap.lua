@@ -1460,6 +1460,7 @@ return function(mod, flag, skill)
 	skillFlag = "fakeHit",
 },
 ["display_fake_attack_hit_bleed"] = {
+	fakeHitAilment = "Bleed",
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
@@ -1495,8 +1496,28 @@ return function(mod, flag, skill)
 	value = 100,
 },
 ["display_fake_attack_hit_poison"] = {
+	fakeHitAilment = "Poison",
 	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
+},
+["display_fake_attack_hit_gas_poison"] = {
+	fakeHitAilment = "Poison",
+	skillFlag = "gasCloudPoison",
+	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
+	value = 100,
+},
+["corpse_explosion_monster_life_permillage_chaos"] = {
+	fakeHitAilment = "Poison",
+	skillFlag = "gasCloudPoison",
+},
+["display_fake_attack_hit_stacking_poison"] = {
+	fakeHitAilment = "Poison",
+	skillFlag = "necroticPoison",
+	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
+	value = 100,
+},
+["poisons_you_inflict_can_stack_infintely"] = {
+	skillFlag = "necroticPoison",
 },
 ["base_chance_to_ignite_%"] = {
 	mod("EnemyIgniteChance", "BASE", nil),
@@ -1511,7 +1532,11 @@ return function(mod, flag, skill)
 	mod("EnemyIgniteChance", "BASE", nil),
 	value = 100,
 },
+["display_fake_attack_hit_chill"] = {
+	fakeHitAilment = "Chill",
+},
 ["display_fake_attack_hit_ignite"] = {
+	fakeHitAilment = "Ignite",
 	mod("EnemyIgniteChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },

@@ -5393,9 +5393,13 @@ function calcs.offence(env, actor, activeSkill)
 			targetCfg.flags = bor(targetCfg.flags, band(cfg.flags, ModFlag.Weapon1H))
 		end
 
+		local function allowsAilment(ailment)
+			return not skillFlags.fakeHit or activeSkill.fakeHitAilment == ailment
+		end
+
 		-- Check if the skill can inflict a given ailment
 		local function canDoAilment(ailmentType, damageType, defaultDamageTypes)
-			if not canDeal[damageType] then
+			if not canDeal[damageType] or not allowsAilment(ailmentType) then
 				return false
 			end
 			-- check against input valid types
@@ -5626,7 +5630,15 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- We will be using a weighted average calculation
 			local maxStacks = 1
-			if skillModList:Flag(skillCfg, ailment .. "CanStack") then
+			local gasCloud = ailment == "Poison" and skillFlags.gasCloudPoison
+			local necrotic = ailment == "Poison" and skillFlags.necroticPoison
+			if gasCloud then
+				globalOutput.GasCloudPoison = true
+			elseif necrotic then
+				globalOutput.NecroticPoison = true
+				skillFlags.poisonCanStack = true
+				maxStacks = math.huge
+			elseif skillModList:Flag(skillCfg, ailment .. "CanStack") then
 				skillFlags[ailment:lower() .. "CanStack"] = true
 				maxStacks = skillModList:Override(cfg, ailment .. "Stacks") or ((maxStacks + skillModList:Sum("BASE", cfg, ailment .. "Stacks")) * skillModList:More(cfg, ailment .. "Stacks"))
 			end
@@ -5651,8 +5663,11 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- The average number of ailment that will be active on the enemy at once
 			local ailmentStacks = output.HitChance / 100 * ailmentChance * output.DpsMultiplier
-			local configStacks = enemyDB:Sum("BASE", nil, "Multiplier:" .. ailment .. "Stacks")
-			if not skillData.triggeredOnDeath then
+			local configStacks = (gasCloud or necrotic) and 0 or enemyDB:Sum("BASE", nil, "Multiplier:" .. ailment .. "Stacks")
+			if gasCloud then
+				-- Assume one active poison while the target is inside the cloud.
+				ailmentStacks = 1
+			elseif not skillData.triggeredOnDeath then
 				if output.Cooldown then
 					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] / m_max(output.Cooldown, (output.HitTime or output.Time))
 				elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
@@ -5667,15 +5682,15 @@ function calcs.offence(env, actor, activeSkill)
 				if configStacks > 0 then
 					ailmentStacks = configStacks
 				end
-				if ailmentStacks <= 1 then
-					skillModList:NewMod("Condition:Single" .. ailment, "FLAG", true, ailment:lower())
-				end
+			end
+			if ailmentStacks <= 1 and not skillData.triggeredOnDeath then
+				skillModList:NewMod("Condition:Single" .. ailment, "FLAG", true, ailment:lower())
 			end
 
 			-- Ratio of ailments applied : max effective ailments
 			globalOutput[ailment .. "StackPotential"] = ailmentStacks / maxStacks
 			globalOutput[ailment .. "StackPotentialPercent"] = globalOutput[ailment .. "StackPotential"] * 100
-			if globalBreakdown then
+			if globalBreakdown and not gasCloud then
 				globalBreakdown[ailment .. "StackPotential"] = {
 					s_format(colorCodes.CUSTOM.."The percentage of your max stacks that are applied on average if you are attacking constantly"),
 					s_format(""),
@@ -5931,7 +5946,7 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Calculate flat chance ailment (Poison, Bleed) chance on crit
 		for _, flatAilment in ipairs({"Bleed", "Poison"}) do
-			if not skillFlags.hit or skillModList:Flag(cfg, "Cannot"..flatAilment) then
+			if not skillFlags.hit or not allowsAilment(flatAilment) or skillModList:Flag(cfg, "Cannot"..flatAilment) then
 				output[flatAilment.."ChanceOnHit"] = 0
 				output[flatAilment.."ChanceOnCrit"] = 0
 				skillFlags["inflict"..flatAilment] = false
@@ -6036,7 +6051,7 @@ function calcs.offence(env, actor, activeSkill)
 				critElementalAilmentChance = critElementalAilmentChance + otherFlammability
 			end
 
-			if skillFlags.hit and not (skillFlags.fakeHit and ailment == "Shock") and not skillModList:Flag(cfg, "Cannot"..ailment) then
+			if skillFlags.hit and allowsAilment(ailment) and not skillModList:Flag(cfg, "Cannot"..ailment) then
 				output[ailment.."ChanceOnHit"] = m_min(100, hitElementalAilmentChance)
 				output[ailment.."ChanceOnCrit"] = m_min(100, critElementalAilmentChance)
 			else
