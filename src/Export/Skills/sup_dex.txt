@@ -1308,10 +1308,10 @@ statMap = {
 
 #skill TriggeredBladePillarOnHitPlayer
 #set TriggeredBladePillarOnHitPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1337,13 +1337,13 @@ statMap = {
 
 #skill CloudOfVipersAttackPlayer
 #set CloudOfVipersAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CloudOfVipersSpellPlayer
 #set CloudOfVipersSpellPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1369,7 +1369,7 @@ statMap = {
 
 #skill TriggeredSupportDismemberPlayer
 #set TriggeredSupportDismemberPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1395,7 +1395,7 @@ statMap = {
 
 #skill TriggeredExplosiveRetreatPlayer
 #set TriggeredExplosiveRetreatPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1426,7 +1426,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayer
 #set TriggeredImpalingBladePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1437,7 +1437,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayerTwo
 #set TriggeredImpalingBladePlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1448,7 +1448,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayerThree
 #set TriggeredImpalingBladePlayerThree
-#flags
+#flags auto
 #mods
 #skillEnd
 

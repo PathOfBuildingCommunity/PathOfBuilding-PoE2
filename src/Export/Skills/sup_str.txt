@@ -856,6 +856,7 @@ statMap = {
 
 #skill TriggeredFlamePillarPlayer
 #set TriggeredFlamePillarPlayer
+#flags auto
 #mods
 #skillEnd
 
@@ -1867,7 +1868,7 @@ statMap = {
 
 #skill TriggeredArmourImplosionPlayer
 #set TriggeredArmourImplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1935,7 +1936,7 @@ statMap = {
 
 #skill TriggeredSupportGougePlayer
 #set TriggeredSupportGougePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1946,7 +1947,7 @@ statMap = {
 
 #skill TriggeredSevirasWrathBeamPlayer
 #set TriggeredSevirasWrathBeamPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1957,7 +1958,7 @@ statMap = {
 
 #skill TriggeredInfernalEmpowermentExplosionPlayer
 #set TriggeredInfernalEmpowermentExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2008,10 +2009,10 @@ statMap = {
 
 #skill TriggeredBloodNovaPlayer
 #set TriggeredBloodNovaPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredBloodNovaGroundPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 

@@ -4192,6 +4192,8 @@ skills["TriggeredFlamePillarPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_pillar_of_flame",
 			baseFlags = {
+				area = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "triggered_by_flame_pillar_support_%", 100 },
@@ -9133,6 +9135,8 @@ skills["TriggeredArmourImplosionPlayer"] = {
 			label = "Implosion",
 			statDescriptionScope = "armour_implosion",
 			baseFlags = {
+				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 12 },
@@ -9959,6 +9963,9 @@ skills["TriggeredSupportGougePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				area = true,
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -10110,6 +10117,8 @@ skills["TriggeredSevirasWrathBeamPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_seviras_wrath_beam",
 			baseFlags = {
+				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "wolf_lunar_blessing_beam_attack_delay_ms", 950 },
@@ -10259,6 +10268,8 @@ skills["TriggeredInfernalEmpowermentExplosionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_empowered_fire_explosion",
 			baseFlags = {
+				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -10665,6 +10676,8 @@ skills["TriggeredBloodNovaPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blood_nova_statset_0",
 			baseFlags = {
+				area = true,
+				nonWeaponAttack = true,
 			},
 			constantStats = {
 				{ "support_blood_nova_%_of_current_life_consumed", 25 },
@@ -10729,6 +10742,9 @@ skills["TriggeredBloodNovaPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_blood_nova_statset_1",
 			baseFlags = {
+				area = true,
+				duration = true,
+				nonWeaponAttack = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },

@@ -795,10 +795,10 @@ statMap = {
 
 #skill BonespearFieldPlayer
 #set BonespearFieldPlayer
-#flags
+#flags auto
 #mods
 #set BonespearFieldHazardPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -810,16 +810,16 @@ statMap = {
 
 #skill SerpentBearerNovaPlayer
 #set SerpentBearerNovaPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BlazingVortexPlayer
 #set BlazingVortexPlayer
-#flags
+#flags auto
 #mods
 #set BlazingVortexNovaPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 end

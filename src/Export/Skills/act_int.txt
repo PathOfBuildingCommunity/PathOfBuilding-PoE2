@@ -1650,58 +1650,58 @@ statMap = {
 
 #skill ArohonguiBloodMoonPlayer
 #set ArohonguiBloodMoonPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ArohonguiBloodMoonFragmentsPlayer
 #set ArohonguiBloodMoonIceFragmentsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BladeVortexPlayer
 #set BladeVortexPlayer
-#flags
+#flags auto
 #mods
 #set BladeVortexStormPlayer
-#flags
+#flags auto
 #mods
 #set BladeVortexDisplayOnlyDoNotEdit
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BladeOfNightPlayer
 #set BladeOfNightPlayer
-#flags
+#flags auto
 #mods
 #set BladeOfNightStealthPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill EngulfedInDarknessPlayer
 #set EngulfedInDarknessPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FlameEffigyPlayer
 #set FlameEffigyPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FlameEffigyProjectilePlayer
 #set FlameEffigyProjectilePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CandlemakersIncineratePlayer
 #set CandlemakersIncineratePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1713,58 +1713,58 @@ statMap = {
 
 #skill ClusterTrapThrowPlayer
 #set ClusterTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ClusterTrapPlayer
 #set ClusterTrapPlayer
-#flags
+#flags auto
 #mods
 #set ClusterTrapBombletPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CobraLashPlayer
 #set CobraLashPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ConcussiveTrapThrowPlayer
 #set ConcussiveTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ConcussiveTrapPlayer
 #set ConcussiveTrapPlayer
-#flags
+#flags auto
 #mods
 #set ConcussiveTrapFrozenExplosionPlayer
-#flags
+#flags auto
 #mods
 #set ConcussiveTrapFireExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ContingencyPlanPlayer
 #set ContingencyPlanPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CrushingEarthPlayer
 #set CrushingEarthPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill DeadRingerPlayer
 #set DeadRingerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1775,82 +1775,82 @@ statMap = {
 
 #skill DuplicityPlayer
 #set DuplicityPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill EclipsePlayer
 #set EclipsePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ElectrocutionTrapThrowPlayer
 #set ElectrocutionTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ElectrocutionTrapPlayer
 #set ElectrocutionTrapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill EtherealKnivesPlayer
 #set EtherealKnivesPlayer
-#flags
+#flags auto
 #mods
 #set EtherealKnivesStealthPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FireTrapThrowPlayer
 #set FireTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FireTrapPlayer
 #set FireTrapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FreezingTrapThrowPlayer
 #set FreezingTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FreezingTrapPlayer
 #set FreezingTrapPlayer
-#flags
+#flags auto
 #mods
 #set FreezingTrapSecondaryPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill IceFragmentsFreezingTrapPlayer
 #set IceFragmentsFreezingTrapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FungalTerrainPlayer
 #set FungalTerrainPlayer
-#flags
+#flags auto
 #mods
 #set FungalTerrainMushroomPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill GeyserPlayer
 #set GeyserPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1868,64 +1868,64 @@ statMap = {
 
 #skill EternalManaTempestPlayer
 #set EternalManaTempestPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill NightmarePlayer
 #set NightmarePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill NightmareStrikePlayer
 #set NightmareStrikePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill NullTrapThrowPlayer
 #set NullTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill NullTrapPlayer
 #set NullTrapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill PestilentVolleyPlayer
 #set PestilentVolleyPlayer
-#flags
+#flags auto
 #mods
 #set PestilentVolleyGasDegenPlayer
-#flags
+#flags auto
 #mods
 #set PestilentVolleyGasExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill PoisonTrapThrowPlayer
 #set PoisonTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill PoisonTrapPlayer
 #set PoisonTrapPlayer
-#flags
+#flags auto
 #mods
 #set PoisonTrapGasExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill RaiseHuskPlayer
 #set RaiseHuskPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1937,55 +1937,55 @@ statMap = {
 
 #skill ShadowAssaultPlayer
 #set ShadowAssaultPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShadowAssaultShadeStabPlayer
 #set ShadowAssaultShadeStabPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShadowExtractionPlayer
 #set ShadowExtractionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShadowExtractionBackstabPlayer
 #set ShadowExtractionBackstabPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShardOfWinterPlayer
 #set ShardOfWinterPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShardOfWinterFragmentsPlayer
 #set ShardOfWinterIceFragmentsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShroudPlayer
 #set ShroudPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SoulCrystalPlayer
 #set SoulCrystalPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SoulExtractionPlayer
 #set SoulExtractionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1997,28 +1997,28 @@ statMap = {
 
 #skill ViperStrikePlayer
 #set ViperStrikePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredViperStrikeNovaPlayer
 #set TriggeredViperStrikeNovaPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill VipersBitePlayer
 #set VipersBitePlayer
-#flags
+#flags auto
 #mods
 #set VipersBiteSerpentPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill WeaverTrapThrowPlayer
 #set WeaverTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2029,13 +2029,13 @@ statMap = {
 
 #skill WhirlingBladesPlayer
 #set WhirlingBladesPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill WhispersOfTheDamnedPlayer
 #set WhispersOfTheDamnedPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2047,13 +2047,13 @@ statMap = {
 
 #skill SpiritsOfSoleraiPlayer
 #set SpiritsOfSoleraiPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SpiritsOfSoleraiSpell
 #set SpiritsOfSoleraiSpell
-#flags
+#flags auto
 #mods
 #skillEnd
 end

@@ -1593,7 +1593,7 @@ statMap = {
 
 #skill TriggeredXibaquasRendingPlayer
 #set TriggeredXibaquasRendingPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1630,7 +1630,7 @@ statMap = {
 
 #skill TriggeredExplosiveGrowthAttackPlayer
 #set TriggeredExplosiveGrowthAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1651,16 +1651,16 @@ statMap = {
 
 #skill TriggeredCatalysingDischargeAttackPlayer
 #set TriggeredCatalysingDischargeAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeFireAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeLightningAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeColdAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1671,7 +1671,7 @@ statMap = {
 
 #skill TriggeredDeadlyCurrentAttackPlayer
 #set TriggeredDeadlyCurrentAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1682,7 +1682,7 @@ statMap = {
 
 #skill TriggeredBoneSpirePlayer
 #set TriggeredBoneSpirePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1693,10 +1693,10 @@ statMap = {
 
 #skill TriggeredShockingRiftAttackPlayer
 #set TriggeredShockingRiftAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredShockingRiftFinalPulseAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1717,7 +1717,7 @@ statMap = {
 
 #skill TriggeredLightningBurstPlayer
 #set TriggeredLightningBurstPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1733,7 +1733,7 @@ statMap = {
 
 #skill DoomBlastPlayerTwo
 #set DoomBlastPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1749,7 +1749,7 @@ statMap = {
 
 #skill TriggeredLunarBombardmentPlayer
 #set TriggeredLunarBombardmentPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1772,7 +1772,7 @@ statMap = {
 
 #skill TriggeredExplosiveGrowthAttackPlayerTwo
 #set TriggeredExplosiveGrowthAttackPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1783,13 +1783,13 @@ statMap = {
 
 #skill TriggeredManaFlareTwoPlayer
 #set TriggeredManaFlareTwoPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredManaFlareTwoAttackPlayer
 #set TriggeredManaFlareTwoAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1827,7 +1827,7 @@ statMap = {
 
 #skill TriggeredReprievePlayer
 #set TriggeredReprievePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1858,19 +1858,19 @@ statMap = {
 
 #skill TriggeredSupportSplinteringIceIceFragmentSpellPlayer
 #set TriggeredSupportSplinteringIceIceFragmentSpellPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredSupportSplinteringIceIceFragmentAttackPlayer
 #set TriggeredSupportSplinteringIceIceFragmentAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredStaticShocksAttackPlayer
 #set TriggeredStaticShocksAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1881,7 +1881,7 @@ statMap = {
 
 #skill TriggeredVolatileShadesExplosionPlayer
 #set TriggeredVolatileShadesExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1892,7 +1892,7 @@ statMap = {
 
 #skill TriggeredWastingHexPlayer
 #set TriggeredWastingHexPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 end

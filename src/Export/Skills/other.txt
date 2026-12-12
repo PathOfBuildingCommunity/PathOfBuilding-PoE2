@@ -971,7 +971,7 @@ statMap = {
 
 #skill CurseOfRepulsionPlayer
 #set CurseOfRepulsionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1045,7 +1045,7 @@ statMap = {
 #from item
 #skill RunicTemperingPlayer
 #set RunicTempering
-#flags
+#flags auto
 statMap = {
 	["runic_tempering_damage_taken_+%_final"] = {
 		mod("DamageTaken", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
@@ -1688,52 +1688,52 @@ skills["ThornsPlayer"] = {
 #noGem
 #skill TriggeredAcceleratedGrowthOnDrenchPlayer
 #set TriggeredAcceleratedGrowthOnDrenchPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ArcticTombPlayer
 #set ArcticTombPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredArcticTombPlayer
 #set TriggeredArcticTombPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill AssassinsMarkPlayer
 #set AssassinsMarkPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BatwingBrumePlayer
 #set BatwingBrumePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BeetleSwarmPlayer
 #set BeetleSwarmPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BlazingGlarePlayer
 #set BlazingGlarePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredBloodNovaFromLifeFlaskPlayer
 #set TriggeredBloodNovaFromLifeFlaskPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredBloodNovaGroundFromLifeFlaskPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1745,50 +1745,50 @@ skills["ThornsPlayer"] = {
 
 #skill LeechBearerActivePlayer
 #set LeechBearerActivePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BloodSacrificePlayer
 #set BloodSacrificePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredBloodMoonCrystalPlayer
 #set TriggeredBloodMoonCrystalPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BloodstalkerPlayer
 #set BloodstalkerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BloodstalkerProjectilePlayer
 #set BloodstalkerProjectilePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill TriggeredBoneShrapnelOnPinPlayer
 #set TriggeredBoneShrapnelOnPinPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BunkerbusterPlayer
 #set BunkerbusterPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredBuriedBladeFromFrenzyChargePlayer
 #set TriggeredBuriedBladeFromFrenzyChargePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1806,112 +1806,112 @@ skills["ThornsPlayer"] = {
 
 #skill TriggeredChargedflamePlayer
 #set TriggeredChargedflameLightningHitPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ChayulasGraspPlayer
 #set ChayulasGraspPlayer
-#flags
+#flags auto
 #mods
 #set ChayulasGraspPlacedPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill AscendancyConductiveRunesPlayer
 #set AscendancyConductiveRunesPlayer
-#flags
+#flags auto
 #mods
 #set AscendancyConductiveRunesExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TrapConduitBeamPlayer
 #set TrapConduitBeamPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CovenantOfBeidatPlayer
 #set CovenantOfBeidatPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CovenantOfGhorrPlayer
 #set CovenantOfGhorrPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CovenantOfKtashPlayer
 #set CovenantOfKtashPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill TriggeredCraterFromEnduranceChargePlayer
 #set TriggeredCraterFromEnduranceChargePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CurtainCallPlayer
 #set CurtainCallPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeDaggerDaggerPlayer
 #set MeleeDaggerDaggerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeDaggerPlayer
 #set MeleeDaggerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill DancingMiragesPlayer
 #set DancingMiragesPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ReleaseDartsPlayer
 #set ReleaseDartsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill DominatePlayer
 #set DominatePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SummonDominatedSpectrePlayer
 #set SummonDominatedSpectrePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ChayulaCloneBodySwapPlayer
 #set ChayulaCloneBodySwapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill TriggeredElementalDischargeOnConsumeIgnitePlayer
 #set TriggeredElementalDischargeOnConsumeIgnitePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1939,32 +1939,32 @@ skills["ThornsPlayer"] = {
 
 #skill BloodHarvestReservationPlayer
 #set BloodHarvestReservationPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill FlamewalkerPlayer
 #set FlamewalkerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredFleshChunksOnKillPlayer
 #set TriggeredFleshChunksOnKillPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill AscendancyFragmentsOfThePastPlayer
 #set AscendancyFragmentsOfThePastPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill AscendancyFragmentsOfThePastFragmentPlayer
 #set AscendancyFragmentsOfThePastFragmentPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1976,22 +1976,22 @@ skills["ThornsPlayer"] = {
 
 #skill TriggeredFrostflamePlayer
 #set TriggeredFrostfireColdHitPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill HeraldOfChayulaPlayer
 #set HeraldOfChayulaPlayer
-#flags
+#flags auto
 #mods
 #set HeraldOfChayulaExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill HeraldOfChayulaActivePlayer
 #set HeraldOfChayulaActivePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2003,14 +2003,14 @@ skills["ThornsPlayer"] = {
 
 #skill HonourboundBladeShockwavePlayer
 #set HonourboundBladeShockwavePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill TriggeredIceFragmentsOnHitPlayer
 #set TriggeredIceFragmentsOnHitPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2022,31 +2022,31 @@ skills["ThornsPlayer"] = {
 
 #skill TriggeredImpalingBladeOnStunPlayer
 #set TriggeredImpalingBladeOnStunPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill InfernalStepPlayer
 #set InfernalStepPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill IntoTheShadowsPlayer
 #set IntoTheShadowsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill IzarosPrototypePlayer
 #set IzarosPrototypePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill IzarosPrototypePulsePlayer
 #set IzarosPrototypePulsePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2058,10 +2058,10 @@ skills["ThornsPlayer"] = {
 
 #skill CulturalBannerKalguurRunePlayer
 #set CulturalBannerKalguurRunePlayer
-#flags
+#flags auto
 #mods
 #set CulturalBannerKalguurRuneExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2073,13 +2073,13 @@ skills["ThornsPlayer"] = {
 
 #skill CulturalBannerKaruiStonePlayer
 #set CulturalBannerKaruiStonePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ChayulaClonePlayer
 #set ChayulaClonePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2090,7 +2090,7 @@ skills["ThornsPlayer"] = {
 
 #skill KineticOverloadPlayer
 #set KineticOverloadPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2103,49 +2103,49 @@ skills["ThornsPlayer"] = {
 
 #skill MountedChargePlayer
 #set MountedChargePlayer
-#flags
+#flags auto -channelRelease
 #mods
 #set MountedChargeExplosionPlayer
-#flags
+#flags auto -channelRelease
 #mods
 #set MountedChargeBannerAuraPlayer
-#flags
+#flags auto -channelRelease
 #mods
 #skillEnd
 
 #skill LightlessStalkerPlayer
 #set LightlessStalkerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill LightlessStalkerEyeSummonPlayer
 #set LightlessStalkerPhantasmalEyeSummonPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill GravenStakesAmmoPlayer
 #set GravenStakesAmmoPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill GravenStakesPlayer
 #set GravenStakesPlayer
-#flags
+#flags auto
 #mods
 #set GravenStakesExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MaligarosPerfectionPlayer
 #set MaligarosPerfectionExtractionPlayer
-#flags
+#flags auto -channelRelease
 #mods
 #set MaligarosPerfectionProjectilePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2157,19 +2157,19 @@ skills["ThornsPlayer"] = {
 
 #skill CulturalBannerMarakethWhirlwindPlayer
 #set CulturalBannerMarakethWhirlwindPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredMoonbeamFromPowerChargePlayer
 #set TriggeredMoonbeamFromPowerChargePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredMountainsWakePlayer
 #set TriggeredMountainsWakePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2181,46 +2181,46 @@ skills["ThornsPlayer"] = {
 
 #skill ParryDaggerPlayer
 #set ParryDaggerPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ParrySwordPlayer
 #set ParrySwordPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ParrySwordTwoHandPlayer
 #set ParrySwordTwoHandPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill PerfectDrawPlayer
 #set PerfectDrawPlayer
-#flags
+#flags auto
 #mods
 #set PerfectDrawSlashPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill PerfectSquallPlayer
 #set PerfectSquallPlayer
-#flags
+#flags auto
 #mods
 #set PerfectSquallLargePlayer
-#flags
+#flags auto
 #mods
 #set PerfectSquallSmallPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredToxicPustuleOnPoisonPlayer
 #set TriggeredToxicPustuleOnPoisonPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2238,16 +2238,16 @@ skills["ThornsPlayer"] = {
 
 #skill RadiancePlayer
 #set RadiancePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ReleaseToxinsPlayer
 #set ReleaseToxinsPlayer
-#flags
+#flags auto
 #mods
 #set ReleaseToxinsGasExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2260,7 +2260,7 @@ skills["ThornsPlayer"] = {
 
 #skill BlinkSandPlayer
 #set BlinkSandPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2290,61 +2290,61 @@ skills["ThornsPlayer"] = {
 
 #skill ShadowIllusionSpawnPlayer
 #set ShadowIllusionSpawnPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ExplodeShadowIllusionPlayer
 #set ExplodeShadowIllusionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShadowstepPlayer
 #set ShadowstepPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShrapnelTrapThrowPlayer
 #set ShrapnelTrapThrowPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ShrapnelTrapPlayer
 #set ShrapnelTrapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SiegeOfSandsPlayer
 #set SiegeOfSandsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CloneSiegeOfSandsDashPlayer
 #set CloneSiegeOfSandsDashPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SiegeOfTimePlayer
 #set SiegeOfTimePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CloneSiegeOfTimeDashPlayer
 #set CloneSiegeOfTimeDashPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SiegeOfTimePlayerTimeFreeze
 #set SiegeOfTimePlayerTimeFreeze
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2362,13 +2362,13 @@ skills["ThornsPlayer"] = {
 
 #skill SummonSpiritOfNgamahuPlayer
 #set SummonSpiritOfNgamahuPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SpiritOfNgamahuSpell
 #set SpiritOfNgamahuSpell
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2386,7 +2386,7 @@ skills["ThornsPlayer"] = {
 
 #skill ByrnabasTornadoColdPlayer
 #set ByrnabasTornadoColdPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2398,7 +2398,7 @@ skills["ThornsPlayer"] = {
 
 #skill ByrnabasTornadoLightningPlayer
 #set ByrnabasTornadoLightningPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2410,19 +2410,19 @@ skills["ThornsPlayer"] = {
 
 #skill StormhuntPlayer
 #set StormhuntPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill StormshroudPlayer
 #set StormshroudPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill DemonMagusPlayer
 #set DemonMagusPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2439,7 +2439,7 @@ skills["ThornsPlayer"] = {
 
 #skill SquireCompanionPlayer
 #set SquireCompanionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2450,88 +2450,88 @@ skills["ThornsPlayer"] = {
 
 #skill SuspendInTimePlayer
 #set SuspendInTimePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill Melee1HSwordPlayer
 #set Melee1HSwordPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashBloodPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashSandPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill Melee2HSwordPlayer
 #set Melee2HSwordPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashBloodPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashSandPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeSwordShieldPlayer
 #set Melee1HSwordPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashBloodPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashSandPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeSwordSwordPlayer
 #set MeleeSwordSwordPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashBloodPlayer
-#flags
+#flags auto
 #mods
 #set MeleeReadiedSlashSandPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TasaliosChargePlayer
 #set TasaliosChargePlayer
-#flags
+#flags auto
 #mods
 #set TasaliosChargePlayerImplosion
-#flags
+#flags auto
 #mods
 #set TasaliosChargePlayerExplosion
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TearThroughRealityPlayer
 #set TearThroughRealityPlayer
-#flags
+#flags auto
 #mods
 #set TearThroughRealityFakeIgnitePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2543,13 +2543,13 @@ skills["ThornsPlayer"] = {
 
 #skill CulturalBannerVaalBloodPoolPlayer
 #set CulturalBannerVaalBloodPoolPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ExplodeVoidIllusionPlayer
 #set ExplodeVoidIllusionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2562,7 +2562,7 @@ skills["ThornsPlayer"] = {
 #noGem
 #skill UniqueWitheringPresencePlayer
 #set UniqueWitheringPresencePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2573,28 +2573,28 @@ skills["ThornsPlayer"] = {
 
 #skill SoleraisSpiteOrbPlayer
 #set SoleraisSpiteOrbPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BastionOfLightPlayer
 #set BastionOfLightPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill WeaponmasterTriggeredBladePillarPlayer
 #set WeaponmasterTriggeredBladePillarPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredSandDiskBloodGroundPlayer
 #set TriggeredSandDiskBloodGroundPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2615,125 +2615,125 @@ skills["ThornsPlayer"] = {
 
 #skill BrinerotConduitPlayer
 #set BrinerotConduitPlayer
-#flags
+#flags auto
 #mods
 #set BrinerotConduitImpactExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BrinerotLivingLightningPlayer
 #set BrinerotLivingLightningPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BrinerotLivingLightningZapPlayer
 #set BrinerotLivingLightningZapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill BrinerotArcingLightningPlayer
 #set BrinerotArcingLightningPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill EmpoweredMedallionPlayer
 #set EmpoweredMedallionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill EternalScreamsPlayer
 #set EternalScreamsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill RedbladeForgePlayer
 #set RedbladeForgePlayer
-#flags
+#flags auto
 #mods
 #set RedbladeForgeImpactExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill RedbladeForgeFlarePlayer
 #set RedbladeForgeFlarePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill RedbladeForgeEruptionPlayer
 #set RedbladeForgeEruptionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill EngulfedInDarknessFromHitWithChaosSkillsPlayer
 #set EngulfedInDarknessFromHitWithChaosSkillsPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill HolyflameLinkPlayer
 #set HolyflameLinkPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill RedirectionPlayer
 #set RedirectionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill ReflectionPlayer
 #set ReflectionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #noGem
 #skill UniqueRendingDashPlayer
 #set UniqueRendingDashPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SandDiskPlayer
 #set WeaponmasterEncrustSandDiskPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MutewindTempestPlayer
 #set MutewindTempestPlayer
-#flags
+#flags auto
 #mods
 #set MutewindTempestImpactExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill MutewindTempestSnowballPlayer
 #set MutewindTempestSnowballPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredThunderousImpactPlayer
 #set TriggeredThunderousImpactPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill WerewolfPackPlayer
 #set WerewolfPackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 end
