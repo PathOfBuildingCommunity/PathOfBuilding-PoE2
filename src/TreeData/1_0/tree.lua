@@ -26203,11 +26203,17 @@ return {
 			group=1540,
 			icon="Art/2DArt/SkillIcons/passives/Lich/LichApplyAdditionalCurses.png",
 			isNotable=true,
+			isSwitchable=true,
 			name="Incessant Cacophony",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
 			},
 			orbit=8,
 			orbitIndex=50,
@@ -58765,11 +58771,17 @@ return {
 			group=1540,
 			icon="Art/2DArt/SkillIcons/passives/MasteryBlank.png",
 			isNotable=true,
+			isSwitchable=true,
 			name="Crystalline Phylactery",
 			nodeOverlay={
 				alloc="JewelSocketAltActive",
 				path="JewelSocketAltCanAllocate",
 				unalloc="JewelSocketAltNormal"
+			},
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
 			},
 			orbit=6,
 			orbitIndex=0,
@@ -69056,11 +69068,17 @@ return {
 			group=1540,
 			icon="Art/2DArt/SkillIcons/passives/damage.png",
 			isAscendancyStart=true,
+			isSwitchable=true,
 			name="Necromancer",
 			nodeOverlay={
 				alloc="AscendancyFrameNormalAllocated",
 				path="AscendancyFrameNormalCanAllocate",
 				unalloc="AscendancyFrameNormalUnallocated"
+			},
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
 			},
 			orbit=9,
 			orbitIndex=0,
@@ -77501,11 +77519,17 @@ return {
 			group=1540,
 			icon="Art/2DArt/SkillIcons/passives/Lich/LichLifeCannotChangeWhileES.png",
 			isNotable=true,
+			isSwitchable=true,
 			name="Eternal Life",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
 			},
 			orbit=9,
 			orbitIndex=40,
@@ -87379,11 +87403,17 @@ return {
 			group=1540,
 			icon="Art/2DArt/SkillIcons/passives/Lich/LichManaRegenBasedOnMaxLife.png",
 			isNotable=true,
+			isSwitchable=true,
 			name="Soulless Form",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
 			},
 			orbit=9,
 			orbitIndex=20,
@@ -135236,11 +135266,17 @@ return {
 			group=1451,
 			icon="Art/2DArt/SkillIcons/passives/Lich/LichSpellCostESandMoreDMG.png",
 			isNotable=true,
+			isSwitchable=true,
 			name="Eldritch Empowerment",
 			nodeOverlay={
 				alloc="AscendancyFrameNotableAllocated",
 				path="AscendancyFrameNotableCanAllocate",
 				unalloc="AscendancyFrameNotableUnallocated"
+			},
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
 			},
 			orbit=0,
 			orbitIndex=0,
