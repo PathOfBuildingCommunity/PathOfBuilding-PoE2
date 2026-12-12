@@ -38,7 +38,7 @@ function CalcsTabClass:CalcsTab(build)
 	self.colWidth = 230
 	self.sectionList = { }
 
-	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", "%c", 100, nil, nil, nil, true)
+	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", nil, 100, nil, nil, nil, true)
 	t_insert(self.controls, self.controls.search)
 
 	-- Special section for skill/mode selection
@@ -484,16 +484,7 @@ end
 
 function CalcsTabClass:SearchMatch(txt)
 	local searchStr = self.controls.search.buf:lower()
-	if searchStr == "" then
-		return false
-	end
-	local label = txt:lower()
-	local err, match = PCall(string.find, label, searchStr)
-	if err then
-		-- An unfinished pattern can still match literal text while typing.
-		return label:find(searchStr, 1, true)
-	end
-	return match
+	return string.len(searchStr) > 0 and txt:lower():find(searchStr)
 end
 
 -- Build the calculation output tables
