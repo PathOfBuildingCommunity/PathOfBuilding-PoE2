@@ -1,0 +1,7 @@
+-- Item data (c) Grinding Gear Games
+return function(itemBases)
+
+#type Prospero's Coin
+
+#baseMatch Metadata/Items/AssassinCoins/AssassinCoin%d+
+end

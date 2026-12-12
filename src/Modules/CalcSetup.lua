@@ -1242,6 +1242,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 			if slotName == "Ring 3" and not nodesModsList:Flag(nil, "AdditionalRingSlot") then
 				goto continue
 			end
+			if slotName:match("Prospero's Coin") and not nodesModsList:Flag(nil, "EnableProsperosCoins") then
+				goto continue
+			end
 			local item
 			if slotName == override.repSlotName then
 				item = override.repItem
