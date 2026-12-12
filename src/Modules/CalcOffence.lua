@@ -4430,13 +4430,13 @@ function calcs.offence(env, actor, activeSkill)
 					end
 					damageTypeHitMin = damageTypeHitMin * allMult
 					damageTypeHitMax = damageTypeHitMax * allMult
-					if skillModList:Flag(skillCfg, "LuckyHits")
-					or (pass == 2 and damageType == "Lightning" and skillModList:Flag(skillCfg, "LightningNoCritLucky"))
-					or (pass == 1 and skillModList:Flag(skillCfg, "CritLucky"))
-					or ((damageType == "Lightning" or damageType == "Cold" or damageType == "Fire") and skillModList:Flag(skillCfg, "ElementalLuckHits")) then
+					if skillModList:Flag(cfg, "LuckyHits")
+					or (pass == 2 and damageType == "Lightning" and skillModList:Flag(cfg, "LightningNoCritLucky"))
+					or (pass == 1 and skillModList:Flag(cfg, "CritLucky"))
+					or ((damageType == "Lightning" or damageType == "Cold" or damageType == "Fire") and skillModList:Flag(cfg, "ElementalLuckHits")) then
 						damageTypeLuckyChance = 1
 					else
-						damageTypeLuckyChance = m_min(skillModList:Sum("BASE", skillCfg, damageType.."LuckyHitsChance", "LuckyHitsChance"), 100) / 100
+						damageTypeLuckyChance = m_min(skillModList:Sum("BASE", cfg, damageType.."LuckyHitsChance", "LuckyHitsChance"), 100) / 100
 					end
 					damageTypeHitAvgNotLucky = (damageTypeHitMin / 2 + damageTypeHitMax / 2)
 					damageTypeHitAvgLucky = (damageTypeHitMin / 3 + 2 * damageTypeHitMax / 3)
