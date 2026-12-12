@@ -11282,6 +11282,22 @@ return {
 			width=250
 		}
 	},
+	characterskilldisplaymods={
+		[1]={
+			list=false,
+			name="Mod",
+			refTo="Mods",
+			type="Key",
+			width=240
+		},
+		[2]={
+			list=false,
+			name="SkillGem",
+			refTo="SkillGems",
+			type="Key",
+			width=360
+		}
+	},
 	characterstartitems={
 	},
 	characterstartqueststate={
