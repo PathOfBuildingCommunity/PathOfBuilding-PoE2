@@ -51,7 +51,8 @@ local itemTypes = {
 	"belt",
 	"jewel",
 	"flask",
-	"incursionlimb"
+	"incursionlimb",
+	"traptool",
 }
 
 local function makeSkillMod(modName, modType, modVal, flags, keywordFlags, ...)
@@ -620,6 +621,7 @@ data.weaponTypeInfo = {
 	["Dagger"] = { oneHand = true, melee = true, flag = "Dagger" },
 	["Spear"] = { oneHand = true, melee = true, flag = "Spear" },
 	["Flail"] = { oneHand = true, melee = true, flag = "Flail" },
+	["Trap"] = { oneHand = false, melee = false, flag = "Trap" },
 	["Staff"] = { oneHand = false, melee = true, flag = "Staff", label = "Quarterstaff" },
 	["Warstaff"] = { oneHand = false, melee = true, flag = "Warstaff" },
 	["Wand"] = { oneHand = true, melee = false, flag = "Wand" },
