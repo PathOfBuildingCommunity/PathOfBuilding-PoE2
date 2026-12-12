@@ -788,12 +788,12 @@ describe("TestTriggers", function()
 			setupElementalInvocation()
 			assert.are.equals("Comet", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
 			-- 1% increased damage of triggered skills per quality
-			assert.are.equals(20, damageFrom("INC", "Skill:MetaElementalInvocationPlayer"))
+			assert.are.equals(20, damageFrom("INC", "Skill:SupportElementalInvocationPlayer"))
 		end)
 
 		it("uses normal quality without the alternate quality effect", function()
 			setupElementalInvocation()
-			assert.is_nil(damageFrom("INC", "Skill:MetaElementalInvocationPlayer"))
+			assert.is_nil(damageFrom("INC", "Skill:SupportElementalInvocationPlayer"))
 		end)
 	end)
 
@@ -1071,26 +1071,37 @@ describe("TestTriggers", function()
 
 	describe("Support gem triggers", function()
 		-- The supported skill's group, with the support's triggered skill as the second skill
-		local function setupSupport(skill, support, weapon)
+		local function setupSupport(skill, support, weapon, extraGems)
 			if weapon then
 				build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon)
 				build.itemsTab:AddDisplayItem()
 				runCallback("OnFrame")
 			end
-			build.skillsTab:PasteSocketGroup(skill .. " 20/0  1\n" .. support .. " 20/0  1")
+			build.skillsTab:PasteSocketGroup(skill .. " 20/0  1\n" .. support .. " 20/0  1" .. (extraGems or ""))
 			runCallback("OnFrame")
 			selectSkill(groupIndex(skill), 2)
 		end
 
-		it("Mana Flare triggers on the first Critical Hit after its cooldown with the supported Spell", function()
-			setupSupport("Spark", "Mana Flare")
-			assert.are.equals("Mana Flare's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
-			local output = build.calcsTab.mainOutput
-			local cached = triggerSourceData()
-			local interval = 1 / (cached.HitSpeed or cached.Speed)
-			local hitsPerCooldown = math.max(math.ceil(1 / output.TriggerRateCap / interval - 1e-9), 1)
-			assertNear(1 / ((hitsPerCooldown - 1 + 100 / cached.CritChance) * interval), output.SkillTriggerRate)
-		end)
+		for _, case in ipairs({
+			{ "Spark", "TriggeredManaFlarePlayer" },
+			{ "Wind Blast", "TriggeredManaFlareAttackPlayer", "Wrapped Quarterstaff" },
+		}) do
+			it("Mana Flare triggers on the first Critical Hit after its cooldown with " .. case[1], function()
+				setupSupport(case[1], "Mana Flare", case[3])
+				local skill = build.calcsTab.mainEnv.player.mainSkill
+				assert.are.equals(case[2], skill.activeEffect.grantedEffect.id)
+				assert.are.equals("Mana Flare's Trigger: " .. case[1], skill.infoMessage)
+				local output = build.calcsTab.mainOutput
+				local cached = triggerSourceData()
+				local interval = 1 / (cached.HitSpeed or cached.Speed)
+				local hitsPerCooldown = math.max(math.ceil(1 / output.TriggerRateCap / interval - 1e-9), 1)
+				assertNear(1 / ((hitsPerCooldown - 1 + 100 / cached.CritChance) * interval), output.SkillTriggerRate)
+				assert.is_true(output.FireMinBase > 0)
+				assert.are.equals(0, output.PhysicalMinBase)
+				setConfig("multiplierCurrentManaPercentage", 50)
+				assert.is_true(build.calcsTab.mainOutput.FireMinBase < output.FireMinBase)
+			end)
+		end
 
 		it("Mana Flare is not triggered by a supported skill that is itself triggered", function()
 			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
@@ -1141,6 +1152,26 @@ describe("TestTriggers", function()
 				assert.is_true(output.TotalDPS > 0)
 			end)
 		end
+
+		it("uses Gale's hit interval for the spell version of Fan the Flames", function()
+			build.skillsTab:PasteSocketGroup("Tornado 20/0  1\nLundara's Gale 1/0  1\nFan The Flames II 1/0  1")
+			runCallback("OnFrame")
+			selectSkill(1, 3)
+			assert.are.equals("TriggeredFanTheFlamesSpellPlayerTwo", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("conditionEnemyIgnited", true)
+			assertNear(triggerSourceData().HitSpeed, build.calcsTab.mainOutput.SkillTriggerRate)
+			assert.is_true(build.calcsTab.mainOutput.TotalDPS > 0)
+		end)
+
+		it("keeps trigger conditions separate when supports share a source", function()
+			setupSupport("Wind Blast", "Fan The Flames I", "Wrapped Quarterstaff", "\nMana Flare 1/0  1\nBone Shrapnel 1/0  1")
+			setConfig("conditionEnemyIgnited", true)
+			local cached = triggerSourceData()
+			assertNear((cached.HitSpeed or cached.Speed) * cached.HitChance / 100, build.calcsTab.mainOutput.SkillTriggerRate)
+			selectSkill(groupIndex("Wind Blast"), 4)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
 
 		for _, case in ipairs({
 			{ "Fiery Death", "Fireball", nil, "conditionEnemyIgnited", 0.6 },

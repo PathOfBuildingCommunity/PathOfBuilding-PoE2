@@ -843,8 +843,8 @@ local function defaultTriggerHandler(env, actor, config)
 
 		-- Accuracy or Critical Hit chance. Unlike PoB1, Critical Hit chance already includes the hit check,
 		-- so it replaces hit chance instead of stacking with it
-		if (source.skillTypes[SkillType.Melee] or source.skillTypes[SkillType.Attack] or skillData.triggerOnCrit) and not config.triggerOnUse then
-			local onCrit = skillData.triggerOnCrit
+		local onCrit = skillData.triggerOnCrit or skillModList:Flag(skillCfg, "TriggerOnCrit")
+		if (source.skillTypes[SkillType.Melee] or source.skillTypes[SkillType.Attack] or onCrit) and not config.triggerOnUse then
 			if onCrit then
 				chanceToTrigger = chanceToTrigger or skillData.chanceToTriggerOnCrit or sourceData.Env.player.mainSkill.skillData.chanceToTriggerOnCrit
 			end
@@ -940,6 +940,11 @@ local function isSpell(skill)
 end
 
 ---@param skill ActiveSkill
+local function isAttack(skill)
+	return skill.skillTypes[SkillType.Attack]
+end
+
+---@param skill ActiveSkill
 local function isProjectileAttack(skill)
 	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
 end
@@ -981,7 +986,8 @@ local configTable = {
 	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
 	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
 	-- Support gems
-	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
+	["TriggeredManaFlarePlayer"] = { fromSupport = true, sourceCond = isSpell, comparer = critComparer },
+	["TriggeredManaFlareAttackPlayer"] = { fromSupport = true, sourceCond = isAttack, comparer = critComparer },
 	-- Impending Doom. Curses you cast yourself trigger it when the Cursed enemy is killed
 	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, assumingEveryHitKills = true },
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
@@ -996,8 +1002,10 @@ local configTable = {
 	["TriggeredBoneShrapnelPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
 	-- Melee Strike Skills you use yourself
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
-	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
-	["TriggeredFanTheFlamesPlayerTwo"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, sourceCond = isAttack, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesPlayerTwo"] = { fromSupport = true, sourceCond = isAttack, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesSpellPlayer"] = { fromSupport = true, sourceCond = isSpell, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesSpellPlayerTwo"] = { fromSupport = true, sourceCond = isSpell, chanceFromMods = true, allowTriggered = true },
 	["TriggeredBrambleslamPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	["TriggeredCraterPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 }

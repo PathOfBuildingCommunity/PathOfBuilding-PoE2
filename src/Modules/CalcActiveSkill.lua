@@ -179,7 +179,7 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 	skillFlags.hit = skillFlags.hit or activeSkill.skillTypes[SkillType.Attack] or activeSkill.skillTypes[SkillType.Damage] or activeSkill.skillTypes[SkillType.Projectile]
 	-- Some 1.0 skill stats ship with empty baseFlags. Fall back to the skill type so
 	-- these attacks still get their weapon flags and the mods that use them.
-	skillFlags.attack = skillFlags.attack or activeSkill.skillTypes[SkillType.Attack]
+	skillFlags.attack = skillFlags.attack or (not skillFlags.nonWeaponAttack and activeSkill.skillTypes[SkillType.Attack])
 
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
