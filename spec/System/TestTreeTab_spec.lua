@@ -3,6 +3,21 @@ describe("TreeTab", function()
 		newBuild()
 	end)
 
+	it("splits quoted tree searches without interpreting their contents as patterns", function()
+		local viewer = build.treeTab.viewer
+		local viewport = { x = 0, y = 0, width = 1920, height = 1080 }
+		viewer.searchStr = 'Life "[" "10%" "Attack Speed"'
+		viewer:Draw(build, viewport, {})
+		assert.are.same({ "[", "10%", "attack speed", "life" }, viewer.searchParams)
+
+		viewer.searchStr = "Fire Damage"
+		viewer:Draw(build, viewport, {})
+		assert.are.same({ "fire", "damage" }, viewer.searchParams)
+		viewer.searchStr = ""
+		viewer:Draw(build, viewport, {})
+		assert.are.same({}, viewer.searchParams)
+	end)
+
 	it("Draws after switching between tree versions with different connector assets", function()
 		local viewer = build.treeTab.viewer
 		local viewport = { x = 0, y = 0, width = 1920, height = 1080 }
