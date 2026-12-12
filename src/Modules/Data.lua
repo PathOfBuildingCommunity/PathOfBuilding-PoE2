@@ -390,6 +390,7 @@ data.keystones = {
 	"Dance with Death",
 	"Eldritch Battery",
 	"Elemental Equilibrium",
+	"Embrace the Night",
 	"Eternal Youth",
 	"Giant's Blood",
 	"Glancing Blows",

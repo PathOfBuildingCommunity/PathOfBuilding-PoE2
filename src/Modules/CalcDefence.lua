@@ -1653,6 +1653,8 @@ function calcs.defence(env, actor)
 	-- Calculate darkness and darkness reservation
 	calcs.doActorDarkness(actor)
 
+	output.Nightguard = modDB:Sum("BASE", nil, "Nightguard")
+
 	-- Stormweaver's Force of Will adds effect per max mana. Needs to happen before mana regen is calculated
 	if modDB.conditions["AffectedByArcaneSurge"] or modDB:Flag(nil, "Condition:ArcaneSurge") then
 		modDB.conditions["AffectedByArcaneSurge"] = true
