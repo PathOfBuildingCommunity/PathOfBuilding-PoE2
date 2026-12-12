@@ -1747,7 +1747,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.modDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.title)
 				end
 				if item.spiritValue and not nodesModsList:Flag(nil, "CannotGainSpiritFromEquipment") then
-					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.title)
+					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
 				end
 				if item.type ~= "Jewel" and item.type ~= "Flask" and item.type ~= "Charm" then
 					-- Update item counts

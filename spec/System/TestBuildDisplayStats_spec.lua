@@ -32,6 +32,25 @@ describe("Build display stats", function()
 		end
 	end)
 
+	it("attributes a normal sceptre's Spirit to gear in the sidebar and Calcs", function()
+		local initialSpirit = build.calcsTab.mainOutput.Spirit
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nRattling Sceptre", true)
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		assert.are.equal(initialSpirit + 100, build.calcsTab.mainOutput.Spirit)
+		local line = getSidebarLine("Total Spirit")
+		build:SetDisplayStat({ line = line, x = 0, y = 0, width = 300 }, false)
+		assert.is_true(build.controls.breakdown.shown)
+
+		local control = build.calcsTab.controls.breakdown
+		control:SetBreakdownData({ { modName = "Spirit", modType = "BASE", modSource = "Item" } })
+		local row = control.sectionList[1].rowList[1]
+		assert.are.equal(100, row.value)
+		assert.matches("Rattling Sceptre", row.sourceName, nil, true)
+		assert.is_function(row.sourceNameTooltip)
+	end)
+
 	it("identifies a modifier missing its source in the sidebar", function()
 		local line = getSidebarLine("Total Spirit")
 		assert.is_not_nil(line)
