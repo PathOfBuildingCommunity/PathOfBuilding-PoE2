@@ -506,7 +506,7 @@ statMap = {
 
 #skill TriggeredCraterPlayer
 #set TriggeredCraterPlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #skillEnd
 
@@ -902,7 +902,7 @@ statMap = {
 
 #skill TriggeredHaemocrystalsPlayer
 #set SupportHaemocrystalsPlayer
-#flags hit area
+#flags area
 #mods
 #skillEnd
 
@@ -1288,7 +1288,7 @@ statMap = {
 
 #skill TriggeredQuillburstPlayer
 #set TriggeredQuillburstPlayer
-#flags thorns
+#flags auto -area
 statMap = {
 	["display_skill_deals_thorns_damage"] = {
 		-- display only

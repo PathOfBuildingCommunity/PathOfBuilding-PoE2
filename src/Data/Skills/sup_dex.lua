@@ -2400,7 +2400,6 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
-				hit = true,
 				projectile = true,
 			},
 			baseMods = {

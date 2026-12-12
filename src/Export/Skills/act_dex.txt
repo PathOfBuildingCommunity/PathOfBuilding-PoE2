@@ -30,7 +30,7 @@ statMap = {
 
 #skill BarragePlayer
 #set BarragePlayer
-#flags spell duration buff
+#flags auto duration buff
 statMap = {
 	--["empower_barrage_maximum_cooldown_ms"] = {
 		-- how to implement max cooldown?
@@ -100,7 +100,7 @@ statMap = {
 #minionList
 #skill SummonBeastPlayer
 #set SummonBeastPlayer
-#flags auto spell summonBeast duration
+#flags auto spell duration
 #mods
 #skillEnd
 
@@ -116,7 +116,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
 end,
 #set DetonatingArrowPlayer
-#flags auto channelRelease
+#flags auto
 statMap = {
 	["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
 		mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
@@ -127,7 +127,7 @@ statMap = {
 },
 #mods
 #set DetonatingArrowExplosionPlayer
-#flags attack area channelRelease projectile
+#flags auto
 statMap = {
 	["detonating_arrow_max_number_of_stages"] = {
 		mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
@@ -167,7 +167,7 @@ statMap = {
 #flags
 #mods
 #set ElementalSunderingColdPlayer
-#flags attack area
+#flags auto -melee
 statMap = {
 	["elemental_sundering_damage_+%_final_if_created_from_unique"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
@@ -175,10 +175,10 @@ statMap = {
 },
 #mods
 #set ElementalSunderingFirePlayer
-#flags attack area
+#flags auto -melee
 #mods
 #set ElementalSunderingLightningPlayer
-#flags attack area
+#flags auto -melee
 #mods
 #skillEnd
 
@@ -202,7 +202,7 @@ statMap = {
 #flags auto
 #mods
 #set ExplosiveSpearInfusedExplodePlayer
-#flags attack area duration projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -226,7 +226,7 @@ statMap = {
 #flags auto
 #mods
 #set GasArrowGasDegenPlayer
-#flags attack area duration projectile
+#flags auto
 #mods
 #set GasArrowGasExplosionPlayer
 #flags auto
@@ -238,7 +238,7 @@ statMap = {
 #flags auto
 #mods
 #set GlacialLanceWallsPlayer
-#flags attack projectile duration area
+#flags auto
 #mods
 #skillEnd
 
@@ -451,7 +451,7 @@ statMap = {
 #flags auto -duration
 #mods
 #set RapidAssaultDetonation
-#flags attack area
+#flags auto -melee
 #mods
 #skillEnd
 
@@ -484,13 +484,13 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
 end,
 #set SnipePlayer
-#flags auto channelRelease
+#flags auto
 #mods
 #set SnipeExplosionPlayer
-#flags auto
+#flags auto -channelRelease
 #mods
 #set SnipeFrozenExplosionPlayer
-#flags auto
+#flags auto -channelRelease
 statMap = {
 	["snipe_damage_+%_final_if_created_from_unique"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
@@ -538,7 +538,7 @@ statMap = {
 
 #skill SpearfieldPlayer
 #set SpearfieldPlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #set SpearfieldHazardPlayer
 #flags attack area
@@ -574,7 +574,7 @@ statMap = {
 #flags auto -duration
 #mods
 #set StormLanceInfusedPlayer
-#flags projectile attack duration
+#flags auto
 statMap = {
 	["overcharged_spear_base_frequency_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -583,7 +583,7 @@ statMap = {
 },
 #mods
 #set StormLanceBeamPlayer
-#flags projectile attack duration
+#flags auto
 statMap = {
 	["overcharged_spear_base_frequency_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -656,13 +656,13 @@ statMap = {
 
 #skill TriggeredTrailOfCaltropsPlayer
 #set TriggeredTrailOfCaltropsPlayer
-#flags attack projectile duration
+#flags auto -area
 #mods
 #skillEnd
 
 #skill TwisterPlayer
 #set TwisterPlayer
-#flags attack area duration projectile
+#flags auto
 statMap = {
 	["twister_gain_%_elemental_damage_of_corresponding_type"] = {
 		mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "TwisterCold"}),
@@ -738,7 +738,7 @@ statMap = {
 #flags auto
 #mods
 #set WhirlwindLanceStormPlayer
-#flags attack duration melee area
+#flags auto melee -projectile
 statMap = {
 	["sandstorm_swipe_storm_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WhirlwindStageAfterFirst", limit = 3 })

@@ -34,10 +34,10 @@ return function(skills, mod, flag, skill)
 #flags auto
 #mods
 #set GasShotCloudSkeletonSniperMinion
-#flags attack area duration
+#flags auto -projectile
 #mods
 #set GasShotCloudExplodeSkeletonSniperMinion
-#flags attack area
+#flags auto -projectile
 #mods
 #skillEnd
 
@@ -46,13 +46,13 @@ return function(skills, mod, flag, skill)
 #flags auto
 #mods
 #set BoneshatterShockwaveBruteMinion
-#flags attack area
+#flags auto -melee
 #mods
 #skillEnd
 
 #skill ShatteringRoarSkeletalBruteMinion
 #set ShatteringRoarSkeletalBruteMinion
-#flags auto hit duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -64,7 +64,7 @@ return function(skills, mod, flag, skill)
 
 #skill DeathStormSkeletonStormMageMinion
 #set DeathStormSkeletonStormMageMinion
-#flags spell area hit
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -73,13 +73,13 @@ return function(skills, mod, flag, skill)
 #flags auto
 #mods
 #set FrostBoltSkeletonMageMinionExplosion
-#flags area hit
+#flags area
 #mods
 #skillEnd
 
 #skill IceArmourSkeletonMageMinion
 #set IceArmourSkeletonMageMinion
-#flags spell duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -91,7 +91,7 @@ return function(skills, mod, flag, skill)
 
 #skill FireBombSkeletonMinion
 #set FireBombSkeletonMinion
-#flags attack area duration
+#flags auto duration -projectile
 #mods
 #set FireBombBurningGroundSkeletonMinion
 #flags
@@ -181,7 +181,7 @@ skills["MinionInstability"] = {
 #addSkillTypes Melee MeleeSingleTarget Area
 #skill GAAnimateWeaponQuarterstaffSweep Quarterstaff Sweep
 #set GAAnimateWeaponQuarterstaffSweep
-#flags attack melee
+#flags auto -area
 #mods
 #skillEnd
 
@@ -293,7 +293,7 @@ statMap = {
 
 #skill LivingBombFireDjinn
 #set LivingBombFireDjinn
-#flags auto hit
+#flags auto
 #mods
 #skillEnd
 
@@ -359,7 +359,7 @@ statMap = {
 
 #skill ApplyTangmazuSwarmAuraPlayer
 #set ApplyTangmazuSwarmAuraPlayer
-#flags spell area
+#flags auto spell
 statMap = {
 	["flock_damage_over_time_+%_final_per_tangmazu_raven_in_owners_flock"] = {
 		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "Multiplier", var = "MistRavenCount", actor = "parent" }),
@@ -403,7 +403,7 @@ statMap = {
 
 #skill GreatHuntPackleaderMinion
 #set GreatHuntPackleaderMinion
-#flags attack melee
+#flags auto melee
 #mods
 #skillEnd
 
@@ -421,7 +421,7 @@ statMap = {
 
 #skill CompanionBearLeapImpact Leap Slam
 #set CompanionBearLeapImpact
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 

@@ -341,7 +341,6 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 			statDescriptionScope = "brute_warcry",
 			baseFlags = {
 				duration = true,
-				hit = true,
 				warcry = true,
 			},
 			constantStats = {
@@ -558,7 +557,6 @@ skills["FrostBoltSkeletonMageMinion"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1064 },
@@ -2888,6 +2886,7 @@ skills["HandSlamSandDjinn"] = {
 			statDescriptionScope = "djinn_hand_slam",
 			baseFlags = {
 				area = true,
+				channelRelease = true,
 				spell = true,
 			},
 			constantStats = {

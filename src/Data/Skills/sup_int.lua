@@ -1020,7 +1020,6 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 -- Do replace this if it returns later
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -4067,7 +4066,6 @@ skills["TriggeredEmpoweredSparkPlayer"] = {
 			statDescriptionScope = "triggered_empowered_spark_statset_0",
 			baseFlags = {
 				duration = true,
-				hit = true,
 				projectile = true,
 			},
 			constantStats = {
@@ -4198,7 +4196,6 @@ skills["TriggeredEmpoweredSparkPlayerTwo"] = {
 			statDescriptionScope = "triggered_empowered_spark_statset_0",
 			baseFlags = {
 				duration = true,
-				hit = true,
 				projectile = true,
 			},
 			constantStats = {

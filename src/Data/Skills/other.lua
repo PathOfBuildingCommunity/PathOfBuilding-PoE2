@@ -4737,7 +4737,6 @@ skills["DetonateLivingPlayer"] = {
 			statDescriptionScope = "detonate_living_statset_1",
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -8368,7 +8367,6 @@ skills["HarbingerOfMadnessPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "skill_grants_spawn_harbinger_of_madness_orb_on_melee_kill_once_per_timer_ms", 50 },
@@ -8553,7 +8551,6 @@ skills["UniqueAtziriHeraldPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "atziri_herald",
 			baseFlags = {
-				hit = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -13747,6 +13744,7 @@ skills["ShieldBlockPlayer"] = {
 			baseFlags = {
 				area = true,
 				attack = true,
+				channelRelease = true,
 				melee = true,
 				shieldAttack = true,
 			},

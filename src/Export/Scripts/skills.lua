@@ -831,13 +831,33 @@ local function inferBaseFlags(state)
 	add("attack", types.Attack and (shield or not types.NonWeaponAttack))
 	add("nonWeaponAttack", types.Attack and types.NonWeaponAttack and not shield)
 	add("shieldAttack", shield)
+	-- Concoctions require an empty hand but replace its damage with their own.
+	local restrictions = state.granted.ActiveSkill.WeaponRestrictions
+	local weapons = restrictions and restrictions.WeaponClass
+	add("unarmed", types.Attack and not stats.base_deal_no_damage and weapons and #weapons == 1 and weapons[1].ItemClass.Id == "Unarmed"
+		and not stats.replace_main_hand_unarmed_attack_stats_with_nothing_type)
+	add("thorns", stats.display_skill_deals_thorns_damage)
 	add("spell", types.Spell)
 	add("melee", types.Attack and (types.Melee or stats.attack_is_melee_override) and not stats.attack_is_not_melee_override and not projectile)
 	add("projectile", projectile)
-	add("area", stats.is_area_damage)
+	add("area", stats.is_area_damage or (types.AppliesCurse and types.Area and not types.Hit))
+	-- CalcActiveSkill already derives hit from Attack, Hit and Projectile. Some commanded
+	-- spells and delayed explosions deal direct area damage without any of those types.
+	if not (types.Attack or types.Hit or types.Projectile) and types.Area and stats.is_area_damage and not types.DamageOverTime then
+		add("hit", (types.Spell and stats.is_commandable_skill) or stats.explosion_delay_ms or stats.flame_pillar_explosion_delay_ms)
+	end
+	add("curse", types.AppliesCurse)
 	add("totem", types.SummonsTotem or types.UsedByTotem)
 	add("warcry", types.Warcry and types.Nova)
 	add("minion", state.minionList or (types.Minion and types.CreatesMinion and not types.Offering and not types.Hit))
+	-- An empty #minionList selects a monster from the build instead of a fixed summon.
+	if state.minionList and not next(state.minionList) then
+		add("summonBeast", types.CreatesCompanion)
+		add("spectre", types.CreatesUndeadMinion)
+	end
+	-- A sustained channel can hit repeatedly without a release.
+	add("channelRelease", types.Channel and types.Hit and not types.Sustained and
+		(types.GainsStages or types.Travel or stats.base_minimum_channel_time_ms or stats["channel_end_duration_as_%_of_use_time"]))
 	add("chaining", types.Chains and (stats.number_of_chains or stats["active_skill_damage_+%_final_per_time_chained"]))
 	add("duration", types.Duration and not state.minionList and not types.Minion and not types.CreatesMinion and
 		(stats.base_skill_effect_duration or stats.base_secondary_skill_effect_duration or stats.base_tertiary_skill_effect_duration))

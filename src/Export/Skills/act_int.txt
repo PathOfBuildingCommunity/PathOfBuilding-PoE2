@@ -60,7 +60,7 @@ statMap = {
 #flags auto
 #mods
 #set BallLightningIgnitedGround
-#flags spell area projectile duration fakeHit
+#flags auto fakeHit
 #mods
 #skillEnd
 
@@ -116,13 +116,13 @@ statMap = {
 #from item
 #skill BoneBlastPlayer
 #set BoneBlastPlayer
-#flags spell duration area
+#flags auto
 #mods
 #skillEnd
 
 #skill BoneCagePlayer
 #set BoneCagePlayer
-#flags area duration spell
+#flags auto
 #mods
 #skillEnd
 
@@ -139,7 +139,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
 end,
 #set BonestormPlayer
-#flags auto channelRelease
+#flags auto
 statMap = {
 	["base_number_of_allowed_bone_storm_projectiles"] = {
 		mod("Multiplier:BonestormMaxStages", "BASE", nil),
@@ -147,7 +147,7 @@ statMap = {
 },
 #mods
 #set BonestormExplosionPlayer
-#flags spell area projectile channelRelease
+#flags auto
 statMap = {
 	["bone_spear_power_charged_aoe_+%_final_per_additional_power_charge"] = {
 		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge" }),
@@ -297,7 +297,7 @@ statMap = {
 
 #skill ContagionPlayer
 #set ContagionPlayer
-#flags area duration spell
+#flags auto area
 #baseMod skill("debuff", true)
 #baseMod mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Contagion" })
 #mods
@@ -321,7 +321,7 @@ statMap = {
 #flags
 #mods
 #set CracklingPalmBoltPlayer
-#flags attack unarmed area
+#flags auto
 #mods
 #skillEnd
 
@@ -356,7 +356,7 @@ statMap = {
 #from item
 #skill CorpseCloudPlayer
 #set CorpseCloudPlayer
-#flags area duration
+#flags auto -spell
 #baseMod mod("PoisonChance", "BASE", 100)
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Chaos")
@@ -375,7 +375,7 @@ statMap = {
 #from item
 #skill CorpsewadeCorpseCloudPlayer
 #set CorpsewadeCorpseCloudPlayer
-#flags area duration
+#flags auto -spell
 #baseMod mod("PoisonChance", "BASE", 100)
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Chaos")
@@ -393,7 +393,7 @@ statMap = {
 
 #skill DespairPlayer
 #set DespairPlayer
-#flags spell curse area duration
+#flags auto
 statMap = {
 	["base_skill_buff_chaos_damage_resistance_%_to_apply"] = {
 		mod("ChaosResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -448,7 +448,7 @@ statMap = {
 
 #skill ElementalWeaknessPlayer
 #set ElementalWeaknessPlayer
-#flags area spell duration
+#flags auto
 statMap = {
 	["base_skill_buff_all_elements_resistance_%_to_apply"] = {
 		mod("ElementalResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -459,7 +459,7 @@ statMap = {
 
 #skill EmberFusilladePlayer
 #set EmberFusilladePlayer
-#flags spell duration projectile
+#flags auto
 #mods
 #set EmberFusilladeExplosionPlayer
 #flags auto
@@ -472,7 +472,7 @@ statMap = {
 #from item
 #skill UniqueDuskVigilTriggeredBlazingClusterPlayer
 #set UniqueDuskVigilTriggeredBlazingClusterPlayer
-#flags spell duration projectile
+#flags auto
 #mods
 #set EmberFusilladeExplosionPlayer
 #flags auto
@@ -484,7 +484,7 @@ statMap = {
 
 #skill EnfeeblePlayer
 #set EnfeeblePlayer
-#flags area spell duration
+#flags auto
 statMap = {
 	["base_skill_buff_damage_+%_final_to_apply"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
@@ -535,7 +535,7 @@ statMap = {
 #flags auto
 #mods
 #set FallingThunderProjectilePlayer
-#flags attack projectile
+#flags auto -area
 statMap = {
 	["lightning_strike_damage_+%_final_per_power_charge"] = {
 		mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }),
@@ -623,7 +623,7 @@ statMap = {
 
 #skill FlameWallPlayer
 #set FlameWallPlayer
-#flags spell area fakeHit
+#flags auto fakeHit -duration
 #mods
 #set FlameWallProjectileBuffPlayer
 #flags
@@ -649,7 +649,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
 end,
 #set FlameblastPlayer
-#flags auto channelRelease
+#flags auto
 statMap = {
 	["charged_blast_spell_damage_+%_final_per_stack"] = {
 		mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Multiplier", var = "FlameblastStage" }),
@@ -695,7 +695,7 @@ statMap = {
 
 #skill FreezingMarkPlayer
 #set FreezingMarkPlayer
-#flags area duration
+#flags auto area
 statMap = {
 	["active_skill_show_freeze_range_from_freezing_mark"] = {
 		mod("Dummy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -746,7 +746,7 @@ statMap = {
 
 #skill FrostboltPlayer
 #set FrostboltPlayer
-#flags spell area duration projectile
+#flags auto area duration
 #mods
 #set FrostboltExplosionPlayer
 #flags auto
@@ -785,7 +785,7 @@ statMap = {
 },
 #mods
 #set GalvanicFieldOrbPlayer
-#flags spell duration
+#flags auto -chaining
 statMap = {
 	["base_galvanic_field_beam_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -801,16 +801,16 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
 end,
 #set GatheringStormPlayer
-#flags attack area melee channelRelease
+#flags auto
 #mods
 #set GatheringStormPerfectPlayer
-#flags attack area melee channelRelease
+#flags auto
 #mods
 #set GatheringStormExplodePlayer
-#flags attack area melee channelRelease duration
+#flags auto duration
 #mods
 #set GatheringStormExplodeBetterPlayer
-#flags attack area melee channelRelease duration
+#flags auto
 #mods
 #skillEnd
 
@@ -822,10 +822,10 @@ end,
 
 #skill GlacialCascadePlayer
 #set GlacialCascadePlayer
-#flags attack area
+#flags auto -melee
 #mods
 #set GlacialCascadeLastSpikePlayer
-#flags attack area
+#flags auto -melee
 statMap = {
 	["active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique", neg = true })
@@ -931,7 +931,7 @@ statMap = {
 #from item
 #skill TriggeredHisWinnowingFlamePillarPlayer
 #set TriggeredHisWinnowingFlamePillarPlayer
-#flags hit area
+#flags auto
 #mods
 #skillEnd
 
@@ -1262,7 +1262,7 @@ statMap = {
 #from item
 #skill SigilOfPowerPlayer
 #set SigilOfPowerPlayer
-#flags spell area duration
+#flags auto area
 statMap = {
 	["circle_of_power_max_stages"] = {
 		mod("Multiplier:SigilOfPowerMaxStages", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
@@ -1285,7 +1285,7 @@ statMap = {
 #flags auto
 #mods
 #set SiphoningStrikePulsePlayer
-#flags attack area
+#flags auto -melee
 #mods
 #skillEnd
 
@@ -1431,7 +1431,7 @@ statMap = {
 #minionList
 #skill SummonSpectrePlayer
 #set SummonSpectrePlayer
-#flags auto spell spectre duration
+#flags auto spell duration
 #mods
 #skillEnd
 
@@ -1487,7 +1487,7 @@ statMap = {
 
 #skill TempestBellPlayer
 #set TempestBellPlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #set TempestBellSlamPlayer
 #flags auto
@@ -1502,16 +1502,16 @@ statMap = {
 #flags auto
 #mods
 #set TempestFlurryPlayerThirdStrike
-#flags attack melee
+#flags auto -area
 #mods
 #set TempestFlurryPlayerFinalStrike
-#flags attack melee
+#flags auto -area
 #mods
 #skillEnd
 
 #skill TemporalChainsPlayer
 #set TemporalChainsPlayer
-#flags area duration
+#flags auto -spell
 statMap = {
 	["base_skill_debuff_action_speed_+%_final_to_inflict"] = {
 		mod("TemporalChainsActionSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" })
@@ -1587,7 +1587,7 @@ statMap = {
 
 #skill VulnerabilityPlayer
 #set VulnerabilityPlayer
-#flags area duration
+#flags auto -spell
 statMap = {
 	["base_skill_buff_total_armour_-_to_grant"] = {
 		mod("IgnoreArmour", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -1632,7 +1632,7 @@ statMap = {
 #from item
 #skill WitherPlayer
 #set WitherPlayer
-#flags spell area duration
+#flags auto area duration
 #baseMod flag("Condition:CanWither")
 #mods
 #skillEnd

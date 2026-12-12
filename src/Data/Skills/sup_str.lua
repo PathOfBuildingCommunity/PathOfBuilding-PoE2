@@ -4406,7 +4406,6 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 			statDescriptionScope = "triggered_haemocrystals",
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed", 2 },

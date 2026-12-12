@@ -127,7 +127,7 @@ statMap = {
 #from item
 #skill BlackPowderBlitzPlayer
 #set BlackPowderBlitzPlayer
-#flags hit area
+#flags auto
 #mods
 #skillEnd
 
@@ -202,7 +202,7 @@ statMap = {
 
 #skill ClusterGrenadePlayer
 #set ClusterGrenadePlayer
-#flags attack area projectile duration
+#flags auto duration
 #mods
 #set ClusterGrenadeMiniPlayer
 #flags auto
@@ -323,7 +323,7 @@ statMap = {
 #flags auto -duration
 #mods
 #set EarthshatterSpikePlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #skillEnd
 
@@ -338,7 +338,7 @@ statMap = {
 #flags auto
 #mods
 #set EntangleVinePlayer
-#flags spell duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -401,10 +401,10 @@ statMap = {
 
 #skill ForgeHammerPlayer
 #set ForgeHammerPlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #set ForgeHammerFissurePlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #skillEnd
 
@@ -437,10 +437,10 @@ statMap = {
 
 #skill ToxicGrenadePlayer
 #set ToxicGrenadePlayer
-#flags attack area projectile duration
+#flags auto duration
 #mods
 #set ToxicGrenadeCloudPlayer
-#flags attack area projectile duration
+#flags auto
 #mods
 #set ToxicGrenadeCloudExplosionPlayer
 #flags auto
@@ -459,7 +459,7 @@ statMap = {
 
 #skill HammerOfTheGodsPlayer
 #set HammerOfTheGodsPlayer
-#flags attack area melee duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -510,7 +510,7 @@ statMap = {
 
 #skill InfernalCryCorpseExplosionPlayer
 #set InfernalCryCorpseExplosionPlayer
-#flags area hit
+#flags area
 #mods
 #skillEnd
 
@@ -522,7 +522,7 @@ statMap = {
 
 #skill IronWardNovaPlayer
 #set IronWardNovaPlayer
-#flags hit area
+#flags auto
 #mods
 #skillEnd
 
@@ -610,7 +610,7 @@ statMap = {
 #flags auto
 #mods
 #set GlacialBoltWallPlayer
-#flags attack area duration projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -692,10 +692,10 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = 1
 end,
 #set PlasmaBlastPlayer
-#flags auto channelRelease
+#flags auto
 #mods
 #set PlasmaBlastExplosionPlayer
-#flags auto channelRelease
+#flags auto
 #mods
 #skillEnd
 
@@ -774,7 +774,7 @@ statMap = {
 
 #skill WolfLunarBlessingPlayer
 #set WolfLunarBlessingPlayer
-#flags duration area
+#flags auto area
 #mods
 #skillEnd
 
@@ -862,10 +862,10 @@ statMap = {
 
 #skill OilGrenadePlayer
 #set OilGrenadePlayer
-#flags attack area projectile duration
+#flags auto
 #mods
 #set OilGrenadeOilGroundPlayer
-#flags attack area projectile duration
+#flags auto
 #mods
 #skillEnd
 
@@ -881,10 +881,10 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
 end,
 #set PerfectStrikePlayer
-#flags attack area melee duration channelRelease
+#flags auto duration
 #mods
 #set PerfectStrikeShockwavePlayer
-#flags attack area melee duration channelRelease
+#flags auto duration
 #mods
 #skillEnd
 
@@ -995,7 +995,7 @@ statMap = {
 
 #skill SeismicCryPlayer
 #set SeismicCryPlayer
-#flags auto hit
+#flags auto
 #mods
 #skillEnd
 
@@ -1011,7 +1011,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = 1
 end,
 #set ShieldChargePlayer
-#flags auto channelRelease
+#flags auto
 statMap = {
 	["shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final"] = {
 		mod("EnemyHeavyStunBuildup", "MORE", nil),
@@ -1021,7 +1021,7 @@ statMap = {
 },
 #mods
 #set ShieldChargeFinalConePlayer
-#flags auto channelRelease
+#flags auto
 statMap = {
 	["shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final"] = {
 		mod("EnemyHeavyStunBuildup", "MORE", nil),
@@ -1111,7 +1111,7 @@ statMap = {
 #flags auto
 #mods
 #set SunderShockwavePlayer
-#flags attack area
+#flags auto -melee
 #mods
 #skillEnd
 
@@ -1121,7 +1121,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
 end,
 #set SuperchargedSlamPlayer
-#flags attack area melee channelRelease
+#flags auto
 statMap = {
 	["channelled_slam_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" }),
@@ -1135,7 +1135,7 @@ statMap = {
 #baseMod mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" })
 #mods
 #set SuperchargedSlamAftershockPlayer
-#flags attack area melee channelRelease
+#flags auto
 statMap = {
 	["channelled_slam_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SuperchargedSlamStage" }),
@@ -1224,7 +1224,7 @@ statMap = {
 
 #skill VolcanicFissurePlayer
 #set VolcanicFissurePlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #skillEnd
 

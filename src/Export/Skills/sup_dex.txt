@@ -169,7 +169,7 @@ statMap = {
 
 #skill TriggeredCaltropsPlayer
 #set TriggeredCaltropsPlayer
-#flags attack projectile duration area
+#flags auto
 #mods
 #skillEnd
 
@@ -443,7 +443,7 @@ statMap = {
 
 #skill TriggeredLightningDetonateDeadPlayer
 #set TriggeredLightningDetonateDeadPlayer
-#flags area hit
+#flags auto -spell
 statMap = {
 	["skill_specific_stat_description_mode"] = {
 		skill("corpseExplosionLifeMultiplier", nil),
@@ -503,7 +503,7 @@ statMap = {
 
 #skill TriggeredSupportFrozenSpiteIceFragmentPlayer
 #set TriggeredSupportFrozenSpiteIceFragmentPlayer
-#flags hit area projectile
+#flags auto
 statMap = {
 	["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"] = {
 		skill("corpseExplosionLifeMultiplier", nil),

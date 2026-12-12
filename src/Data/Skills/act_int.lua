@@ -6235,6 +6235,7 @@ skills["ElementalWeaknessPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
+				curse = true,
 				duration = true,
 				spell = true,
 			},
@@ -6971,6 +6972,7 @@ skills["EnfeeblePlayer"] = {
 			},
 			baseFlags = {
 				area = true,
+				curse = true,
 				duration = true,
 				spell = true,
 			},
@@ -22495,6 +22497,7 @@ skills["TemporalChainsPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
+				curse = true,
 				duration = true,
 			},
 			constantStats = {
@@ -23456,6 +23459,7 @@ skills["VulnerabilityPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
+				curse = true,
 				duration = true,
 			},
 			constantStats = {

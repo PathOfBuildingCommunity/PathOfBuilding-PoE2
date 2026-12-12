@@ -1734,7 +1734,6 @@ skills["BlackPowderBlitzPlayer"] = {
 			statDescriptionScope = "black_powder_blitz",
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -7894,7 +7893,6 @@ skills["InfernalCryCorpseExplosionPlayer"] = {
 			statDescriptionScope = "infernal_cry_corpse_explosion",
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -8126,7 +8124,6 @@ skills["IronWardNovaPlayer"] = {
 			statDescriptionScope = "warding_steel_nova",
 			baseFlags = {
 				area = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 60 },
@@ -16872,7 +16869,6 @@ skills["SeismicCryPlayer"] = {
 			statDescriptionScope = "seismic_cry",
 			baseFlags = {
 				area = true,
-				hit = true,
 				warcry = true,
 			},
 			constantStats = {

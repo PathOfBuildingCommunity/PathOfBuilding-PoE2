@@ -18,7 +18,7 @@ return function(skills, mod, flag, skill)
 #flags auto
 #mods
 #set AcidicConcoctionCloudPlayer
-#flags attack area duration
+#flags auto -projectile
 statMap = {
 	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
 		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
@@ -29,7 +29,7 @@ statMap = {
 },
 #mods
 #set AcidicConcoctionCloudExplosionPlayer
-#flags attack area
+#flags auto -projectile
 #mods
 #skillEnd
 
@@ -118,7 +118,7 @@ statMap = {
 #from tree
 #skill ArchonOfChayulaTornadoPlayer
 #set ArchonOfChayulaTornadoPlayer
-#flags attack duration area
+#flags auto
 #mods
 #skillEnd
 
@@ -266,7 +266,7 @@ statMap = {
 #from item
 #skill MeleeCrossbowPlayer
 #set MeleeCrossbowPlayer
-#flags attack area projectile
+#flags auto area
 #mods
 #skillEnd
 
@@ -317,7 +317,7 @@ statMap = {
 #flags auto
 #mods
 #set DetonateLivingExplodePlayer
-#flags area hit
+#flags area
 #baseMod skill("explodeCorpse", true)
 #mods
 #skillEnd
@@ -341,7 +341,7 @@ statMap = {
 #from tree
 #skill ElementalStormPlayer
 #set ElementalStormPlayer
-#flags area duration
+#flags auto -spell
 statMap = {
 	["tornado_base_damage_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -412,7 +412,7 @@ statMap = {
 #from tree
 #skill ExplosiveConcoctionPlayer
 #set ExplosiveConcoctionPlayer
-#flags attack projectile duration area
+#flags auto duration
 #mods
 #skillEnd
 
@@ -489,7 +489,7 @@ statMap = {
 #from tree
 #skill FulminatingConcoctionPlayer
 #set FulminatingConcoctionPlayer
-#flags attack projectile duration area
+#flags auto duration
 #mods
 #skillEnd
 
@@ -506,7 +506,7 @@ statMap = {
 #flags
 #mods
 #set GelidPalmBoltPlayer
-#flags auto unarmed
+#flags auto
 #mods
 #skillEnd
 
@@ -529,7 +529,7 @@ statMap = {
 #from item
 #skill HarbingerOfMadnessPlayer
 #set HarbingerOfMadnessPlayer
-#flags area hit
+#flags auto
 statMap = {
 	["harbinger_of_madness_damage_+%_final_per_power_of_source_enemy"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "EnemyPower"}),
@@ -544,7 +544,7 @@ statMap = {
 #flags
 #mods
 #set UniqueAtziriHeraldExplosionPlayer
-#flags hit
+#flags
 #mods
 #skillEnd
 
@@ -1095,7 +1095,7 @@ statMap = {
 #from tree
 #skill ShatteringConcoctionPlayer
 #set ShatteringConcoctionPlayer
-#flags attack projectile duration area
+#flags auto duration
 #mods
 #skillEnd
 
@@ -1301,7 +1301,7 @@ statMap = {
 #from item
 #skill TheStarsAnswerPlayer
 #set TheStarsAnswerPlayer
-#flags spell duration
+#flags auto duration
 #mods
 #skillEnd
 
