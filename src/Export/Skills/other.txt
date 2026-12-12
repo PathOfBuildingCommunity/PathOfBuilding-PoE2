@@ -82,14 +82,14 @@ statMap = {
 #from tree
 #skill ApocalypseColdPlayer
 #set ApocalypseColdPlayer
-#flags spell area duration
+#flags auto duration
 #mods
 #skillEnd
 
 #from tree
 #skill ApocalypseFirePlayer
 #set ApocalypseFirePlayer
-#flags spell area duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -143,7 +143,7 @@ statMap = {
 #minionList AzmerianWolf
 #skill SummonAzmerianWolfPlayer
 #set SummonAzmerianWolfPlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 
@@ -159,13 +159,13 @@ statMap = {
 #flags
 #mods
 #set BitterDeadExplosionPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set BitterDeadChillAuraPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set BitterDeadRuneAuraPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -250,7 +250,7 @@ statMap = {
 #from item
 #skill ChaosSpearTriggerChaosSurgePlayer
 #set ChaosSpearTriggerChaosSurgePlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -350,7 +350,7 @@ statMap = {
 },
 #mods
 #set ElementalStormFirePlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["tornado_base_damage_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -359,7 +359,7 @@ statMap = {
 },
 #mods
 #set ElementalStormLightningPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["tornado_base_damage_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -368,7 +368,7 @@ statMap = {
 },
 #mods
 #set ElementalStormColdPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["tornado_base_damage_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -381,13 +381,13 @@ statMap = {
 #from tree
 #skill AmazonTriggerElementalSurgePlayer
 #set AmazonTriggerColdSurgePlayer
-#flags auto
+#flags auto -duration
 #mods
 #set AmazonTriggerFireSurgePlayer
-#flags auto
+#flags auto -duration
 #mods
 #set AmazonTriggerLightningSurgePlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -467,7 +467,7 @@ statMap = {
 
 #skill FragmentsOfThePastPlayer
 #set FragmentsOfThePastPlayer
-#flags attack duration
+#flags auto
 #mods
 #skillEnd
 
@@ -506,7 +506,7 @@ statMap = {
 #flags
 #mods
 #set GelidPalmBoltPlayer
-#flags attack area unarmed
+#flags auto unarmed
 #mods
 #skillEnd
 
@@ -519,10 +519,10 @@ statMap = {
 
 #skill GrimPillarsPlayer
 #set GrimPillarsPlayer
-#flags spell area duration
+#flags auto
 #mods
 #set GrimPillarsExplodePlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -805,7 +805,7 @@ statMap = {
 
 #skill TriggeredMorrigansInsightPlayer
 #set TriggeredMorrigansInsightPlayer
-#flags duration
+#flags auto
 statMap = {
 	["morrigan_ward_thorns_minimum_base_cold_damage"] = {
 		mod("ColdMin", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Nature's Exchange"}),
@@ -821,7 +821,7 @@ statMap = {
 #minionList WaterDjinn
 #skill SummonWaterDjinnPlayer
 #set SummonWaterDjinnPlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 
@@ -962,7 +962,7 @@ statMap = {
 
 #skill WyvernRendPlayer
 #set WyvernRendPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set WyvernRendEmpoweredPlayer
 #flags auto
@@ -1121,10 +1121,10 @@ statMap = {
 
 #skill SkyfallPlayer
 #set SkyfallPlayer
-#flags spell area duration
+#flags auto duration
 #mods
 #set SkyfallInfusedPlayer
-#flags spell area duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -1202,10 +1202,10 @@ statMap = {
 #from item
 #skill StarbornOnslaughtPlayer
 #set StarbornOnslaughtPlayer
-#flags attack area duration
+#flags auto
 #mods
 #set StarbornOnslaughtExplosions
-#flags attack area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1312,7 +1312,7 @@ statMap = {
 #baseMod skill("hitTimeOverride", 0.3)
 #mods
 #set TheStarsAnswerEmpoweredCometPlayer
-#flags auto
+#flags auto -duration
 #baseMod skill("hitTimeOverride", 2)
 #mods
 #skillEnd
@@ -1420,7 +1420,7 @@ statMap = {
 #from tree
 #skill VividStampedePlayer
 #set VividStampedePlayer
-#flags attack area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1476,7 +1476,7 @@ statMap = {
 #minionList BearCompanion
 #skill WildProtectorPlayer
 #set WildProtectorPlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 

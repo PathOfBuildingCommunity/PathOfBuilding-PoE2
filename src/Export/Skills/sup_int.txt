@@ -249,7 +249,7 @@ statMap = {
 		mod("IgniteFireHitDamage", "OVERRIDE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percent = 1 }),
 	},
 },
-#flags duration
+#flags auto
 #baseMod mod("EnemyIgniteChance", "BASE", 100)
 #baseMod mod("IgniteStacks", "OVERRIDE", 1)
 #baseMod flag("NeverCrit")
@@ -563,7 +563,7 @@ preDamageFunc = function(activeSkill, output)
 	end
 end,
 #set ChaosFrogExplosionPlayer
-#flags spell area triggered
+#flags auto triggered
 statMap = {
 	["triggered_by_chaos_frog_explosion_chance_%"] = {
 		-- Display Only
@@ -702,7 +702,7 @@ statMap = {
 #from item
 #skill EnervatingNovaPlayer
 #set EnervatingNovaPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 

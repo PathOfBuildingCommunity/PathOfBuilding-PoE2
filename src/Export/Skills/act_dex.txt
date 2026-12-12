@@ -116,7 +116,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
 end,
 #set DetonatingArrowPlayer
-#flags attack projectile channelRelease
+#flags auto channelRelease
 statMap = {
 	["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
 		mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
@@ -147,7 +147,7 @@ statMap = {
 
 #skill ElectrocutingArrowPlayer
 #set ElectrocutingArrowPlayer
-#flags attack projectile duration
+#flags auto
 statMap = {
 	["electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target"] = {
 		mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
@@ -211,7 +211,7 @@ statMap = {
 #flags auto
 #mods
 #set FangsOfFrostBurstPlayer
-#flags attack melee area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -235,7 +235,7 @@ statMap = {
 
 #skill GlacialLancePlayer
 #set GlacialLancePlayer
-#flags attack projectile duration
+#flags auto
 #mods
 #set GlacialLanceWallsPlayer
 #flags attack projectile duration area
@@ -302,7 +302,7 @@ statMap = {
 
 #skill LightningRodPlayer
 #set LightningRodPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -357,10 +357,10 @@ statMap = {
 #from item
 #skill PhantasmalArrowPlayer
 #set PhantasmalArrowPlayer
-#flags attack projectile duration
+#flags auto
 #mods
 #set PhantasmalArrowExplosionPlayer
-#flags attack projectile area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -394,7 +394,7 @@ statMap = {
 },
 #mods
 #set PoisonBurstArrowCloudPlayer
-#flags attack projectile area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -448,7 +448,7 @@ statMap = {
 #flags auto
 #mods
 #set RapidAssaultFinalHitPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set RapidAssaultDetonation
 #flags attack area
@@ -458,7 +458,7 @@ statMap = {
 #minionList SummonedRhoa
 #skill RhoaMountPlayer
 #set RhoaMountPlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 
@@ -471,7 +471,7 @@ statMap = {
 
 #skill ShockchainArrowPlayer
 #set ShockchainArrowPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set ShockchainArrowExplosionPlayer
 #flags auto
@@ -484,7 +484,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
 end,
 #set SnipePlayer
-#flags attack projectile channelRelease
+#flags auto channelRelease
 #mods
 #set SnipeExplosionPlayer
 #flags auto
@@ -501,7 +501,7 @@ statMap = {
 
 #skill SnipersMarkPlayer
 #set SnipersMarkPlayer
-#flags duration
+#flags auto
 statMap = {
 	["enemy_additional_critical_strike_multiplier_against_self"] = {
 		mod("SelfCritMultiplier", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -571,7 +571,7 @@ statMap = {
 
 #skill StormLancePlayer
 #set StormLancePlayer
-#flags auto
+#flags auto -duration
 #mods
 #set StormLanceInfusedPlayer
 #flags projectile attack duration
@@ -592,16 +592,16 @@ statMap = {
 },
 #mods
 #set StormLanceDetonatedBeamPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
 #skill StormcallerArrowPlayer
 #set StormcallerArrowPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set StormcallerArrowBoltPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -622,7 +622,7 @@ statMap = {
 #flags auto
 #mods
 #set TornadoShotNovaPlayer
-#flags attack projectile area duration
+#flags auto
 #baseMod skill("dotIsArea", true)
 #mods
 #skillEnd
@@ -635,7 +635,7 @@ statMap = {
 
 #skill ToxicDomainPustulePlayer
 #set ToxicDomainPustulePlayer
-#flags attack area duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -682,10 +682,10 @@ statMap = {
 
 #skill VineArrowPlayer
 #set VineArrowPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set VineArrowFlowerPlayer
-#flags attack projectile duration
+#flags auto
 statMap = {
 	["active_skill_base_slow_debuff_movement_speed_+%_final"] = {
 		mod("MovementSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Vine Arrow"}),
@@ -769,7 +769,7 @@ statMap = {
 
 #skill TriggeredWindDancerPlayer
 #set TriggeredWindDancerPlayer
-#flags attack area melee
+#flags auto melee
 statMap = {
 	["wind_dancer_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WindDancerStacks", limitVar = "WindDancerStacksLimit" }),

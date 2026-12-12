@@ -147,14 +147,14 @@ statMap = {
 
 #skill BriarpatchPlayer
 #set BriarpatchPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
 #minionList HyenaMinion
 #skill HyenaCacklePlayer
 #set HyenaCacklePlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 
@@ -226,7 +226,7 @@ statMap = {
 #from item
 #skill StaffConsecratePlayer
 #set StaffConsecratePlayer
-#flags spell duration
+#flags auto
 #mods
 #skillEnd
 
@@ -247,7 +247,7 @@ statMap = {
 
 #skill DefianceBannerPlayer
 #set DefianceBannerPlayer
-#flags duration
+#flags auto
 statMap = {
 	["base_skill_buff_armour_evasion_+%_final_to_apply"] = {
 		mod("Armour", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
@@ -274,7 +274,7 @@ statMap = {
 
 #skill DreadBannerPlayer
 #set DreadBannerPlayer
-#flags duration
+#flags auto
 statMap = {
 	["base_skill_buff_flask_charge_per_min_to_apply"] = {
 		mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
@@ -290,7 +290,7 @@ statMap = {
 
 #skill EarthquakePlayer
 #set EarthquakePlayer
-#flags attack melee area duration
+#flags auto duration
 statMap = {
 	["active_skill_base_area_of_effect_radius"] = {
 		skill("radius", nil),
@@ -320,7 +320,7 @@ statMap = {
 
 #skill EarthshatterPlayer
 #set EarthshatterPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set EarthshatterSpikePlayer
 #flags attack area melee duration
@@ -335,7 +335,7 @@ statMap = {
 
 #skill EntanglePlayer
 #set EntanglePlayer
-#flags spell area duration
+#flags auto
 #mods
 #set EntangleVinePlayer
 #flags spell duration
@@ -389,7 +389,7 @@ statMap = {
 
 #skill WyvernFlameBreathPlayer
 #set WyvernFlameBreathPlayer
-#flags attack area duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -422,16 +422,16 @@ statMap = {
 
 #skill FuriousSlamPlayer
 #set FuriousSlamPlayer
-#flags attack melee area duration
+#flags auto duration
 #mods
 #set FuriousSlamEnragedPlayer
-#flags attack melee area duration
+#flags auto
 #mods
 #skillEnd
 
 #skill BearFuryOfTheMountainPlayer
 #set BearFuryOfTheMountainPlayer
-#flags attack melee area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -450,10 +450,10 @@ statMap = {
 #from item
 #skill GeminiSurgePlayer
 #set GeminiSurgeColdPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set GeminiSurgeFirePlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -637,7 +637,7 @@ statMap = {
 #flags auto
 #mods
 #set HighVelocityRoundsArmourBrokenPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -652,7 +652,7 @@ statMap = {
 #flags auto
 #mods
 #set IceShardsShardPlayer
-#flags auto
+#flags auto -duration
 #baseMod flag("CanCreateHazards")
 #mods
 #skillEnd
@@ -692,10 +692,10 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = 1
 end,
 #set PlasmaBlastPlayer
-#flags attack projectile channelRelease
+#flags auto channelRelease
 #mods
 #set PlasmaBlastExplosionPlayer
-#flags attack projectile area channelRelease
+#flags auto channelRelease
 #mods
 #skillEnd
 
@@ -759,7 +759,7 @@ statMap = {
 
 #skill StormblastBoltsPlayer
 #set StormblastBoltsPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set StormblastBoltsExplosionPlayer
 #flags auto
@@ -816,10 +816,10 @@ statMap = {
 #from item
 #skill MoltenCrashPlayer
 #set MoltenCrashPlayer
-#flags attack melee area duration
+#flags auto
 #mods
 #set MoltenCrashFissurePlayer
-#flags attack melee area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -850,13 +850,13 @@ statMap = {
 
 #skill OilBarragePlayer
 #set OilBarragePlayer
-#flags attack projectile area duration
+#flags auto
 #mods
 #set OilBarrageOilPlayer
-#flags attack area duration
+#flags auto
 #mods
 #set OilBarrageEmpoweredPlayer
-#flags attack projectile area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -901,7 +901,7 @@ end,
 
 #skill WolfPounceMarkPlayer
 #set WolfPounceMarkPlayer
-#flags duration
+#flags auto
 statMap = {
 	["skill_wolf_mark_damage_taken_+%_per_nearby_enemy"] = {
 		mod("DamageTaken", "INC", nil, 0, 0, { type = "Multiplier", var = "MinionPresenceCount", actor = "player", limitVar = "PredatorsMarkLimit", limitTotal = true }, { type = "GlobalEffect", effectType = "Curse" }),
@@ -916,7 +916,7 @@ statMap = {
 #minionList WolfMinion
 #skill WolfPounceSummonWolfPlayer
 #set WolfPounceSummonWolfPlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 
@@ -958,7 +958,7 @@ statMap = {
 
 #skill SavageFuryActivePlayer
 #set SavageFuryActivePlayer
-#flags duration
+#flags auto
 statMap = {
 	["wild_beast_life_lost_%_per_minute_nonlethal"] = {
 		mod("LifeDegen", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Savage Fury" }, { type = "SkillType", skillTypeList = { SkillType.UsableWhileShapeshifted, SkillType.UsableWhileShapeshifted } }),
@@ -975,7 +975,7 @@ statMap = {
 #skill ScavengedPlatingPlayer
 grantsThornsDamage = true,
 #set ScavengedPlatingPlayer
-#flags duration
+#flags auto
 statMap = {
 	["scavenged_plating_armour_+%_final_per_stack"] = {
 		mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Scavenged Plating" }, { type = "Multiplier", var = "ScavengedPlatingStacks", limitVar = "ScavengedPlatingStacksLimit" }),
@@ -1035,7 +1035,7 @@ statMap = {
 
 #skill ShieldWallPlayer
 #set ShieldWallPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -1155,7 +1155,7 @@ statMap = {
 
 #skill ThrashingVinesPlayer
 #set ThrashingVinesPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1175,7 +1175,7 @@ statMap = {
 
 #skill ThunderstormPlayer
 #set ThunderstormPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["lightning_storm_hit_frequency_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1208,7 +1208,7 @@ statMap = {
 
 #skill TornadoPlayer
 #set TornadoPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1218,7 +1218,7 @@ statMap = {
 #flags area
 #mods
 #set ValakosChargeArcPlayer
-#flags spell chaining
+#flags auto
 #mods
 #skillEnd
 
@@ -1230,10 +1230,10 @@ statMap = {
 
 #skill VolcanoPlayer
 #set VolcanoPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set VolcanoProjectilePlayer
-#flags auto
+#flags auto -duration
 statMap = { 
 	["volcano_fires_projectiles_every_x_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1245,7 +1245,7 @@ statMap = {
 
 #skill ShockGrenadePlayer
 #set ShockGrenadePlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -1266,13 +1266,13 @@ statMap = {
 #flags auto
 #mods
 #set WalkingCalamityMeteorLargePlayer
-#flags attack area duration
+#flags auto
 #mods
 #skillEnd
 
 #skill WarBannerPlayer
 #set WarBannerPlayer
-#flags duration
+#flags auto
 statMap = {
 	["base_skill_buff_attack_damage_+%_final_to_apply"] = {
 		mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
@@ -1296,7 +1296,7 @@ statMap = {
 #minionList WolfMinion
 #skill WolfPackPlayer
 #set WolfPackPlayer
-#flags minion
+#flags auto
 #mods
 #skillEnd
 

@@ -139,7 +139,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
 end,
 #set BonestormPlayer
-#flags spell projectile channelRelease
+#flags auto channelRelease
 statMap = {
 	["base_number_of_allowed_bone_storm_projectiles"] = {
 		mod("Multiplier:BonestormMaxStages", "BASE", nil),
@@ -368,7 +368,7 @@ statMap = {
 },
 #mods
 #set CorpseCloudExplosionPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -387,7 +387,7 @@ statMap = {
 },
 #mods
 #set CorpsewadeCorpseCloudExplosionPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -423,7 +423,7 @@ statMap = {
 
 #skill ElementalConfluxPlayer
 #set ElementalConfluxPlayer
-#flags duration
+#flags auto
 statMap = {
 	["skill_elemental_conflux_active_element_damage_+%_final"] = {
 		mod("LightningDamage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Elemental Conflux" }, { type = "Multiplier", var = "ElementalConfluxLightningEffect", invert = true }),
@@ -501,7 +501,7 @@ statMap = {
 #flags auto
 #mods
 #set EssenceDrainDotPlayer
-#flags spell projectile duration
+#flags auto
 #baseMod skill("debuff", true)
 #baseMod mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Essence Drain" })
 #mods
@@ -581,7 +581,7 @@ statMap = {
 
 #skill FirestormPlayer
 #set FirestormPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["fire_storm_fireball_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -594,7 +594,7 @@ statMap = {
 },
 #mods
 #set FirestormColdInfusionPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["fire_storm_fireball_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -607,7 +607,7 @@ statMap = {
 },
 #mods
 #set FirestormLightningInfusionPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["fire_storm_fireball_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -649,7 +649,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
 end,
 #set FlameblastPlayer
-#flags spell area channelRelease
+#flags auto channelRelease
 statMap = {
 	["charged_blast_spell_damage_+%_final_per_stack"] = {
 		mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Multiplier", var = "FlameblastStage" }),
@@ -719,7 +719,7 @@ statMap = {
 
 #skill FrostBombPlayer
 #set FrostBombPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -737,10 +737,10 @@ statMap = {
 
 #skill FrostWallPlayer
 #set FrostWallPlayer
-#flags spell area duration
+#flags auto
 #mods
 #set FrostWallInfusedPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -894,7 +894,7 @@ statMap = {
 #from item
 #skill HisFoulEmergencePlayer
 #set HisFoulEmergencePlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["active_skill_withered_base_duration_ms"] = {
 		flag("Condition:CanWither"),
@@ -906,17 +906,17 @@ statMap = {
 #from item
 #skill ScatteringCalamityPlayer
 #set ScatteringCalamityPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set ScatteringCalamityExplosionPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
 #from item
 #skill VileDisruptionPlayer
 #set VileDisruptionPlayer
-#flags spell area duration
+#flags auto
 #baseMod skill("debuff", true)
 #mods
 #skillEnd
@@ -937,10 +937,10 @@ statMap = {
 
 #skill IceNovaPlayer
 #set IceNovaPlayer
-#flags auto
+#flags auto -duration
 #mods
 #set IceNovaColdInfusedPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -956,7 +956,7 @@ statMap = {
 #from item
 #skill IcestormPlayer
 #set IcestormPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["fire_storm_fireball_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -969,7 +969,7 @@ statMap = {
 },
 #mods
 #set IcestormEmpoweredPlayer
-#flags spell area duration
+#flags auto duration
 statMap = {
 	["rain_hit_delay_ms"] = {
 		skill("maxHitRatePerEnemy", nil),
@@ -996,7 +996,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
 end,
 #set IncineratePlayer
-#flags spell area duration channelRelease fakeHit
+#flags auto duration channelRelease fakeHit
 statMap = {
 	["incinerate_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
@@ -1011,7 +1011,7 @@ statMap = {
 },
 #mods
 #set IncinerateGroundPlayer
-#flags spell area duration fakeHit
+#flags auto fakeHit
 #mods
 #skillEnd
 
@@ -1048,7 +1048,7 @@ statMap = {
 
 #skill LightningWarpPlayer
 #set LightningWarpPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1060,14 +1060,14 @@ statMap = {
 
 #skill LingeringIllusionSpawnPlayer
 #set LingeringIllusionSpawnPlayer
-#flags duration
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill LivingBombPlayer
 #set LivingBombPlayer
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1217,7 +1217,7 @@ statMap = {
 #from item
 #skill ReapPlayer
 #set ReapPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -1373,7 +1373,7 @@ statMap = {
 
 #skill SolarOrbPlayer
 #set SolarOrbPlayer
-#flags spell area duration
+#flags auto
 statMap = {
 	["solar_orb_base_pulse_frequency_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1382,7 +1382,7 @@ statMap = {
 },
 #mods
 #set SolarOrbAuraPlayer
-#flags spell area fakeHit
+#flags auto fakeHit
 #mods
 #skillEnd
 
@@ -1403,7 +1403,7 @@ statMap = {
 #flags auto
 #mods
 #set SoulrendDotPlayer
-#flags spell duration
+#flags auto
 #baseMod skill("debuff", true)
 #baseMod mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Soulrend" })
 #mods
@@ -1411,20 +1411,20 @@ statMap = {
 
 #skill SparkPlayer
 #set SparkPlayer
-#flags spell projectile duration
+#flags auto
 #mods
 #set SparkColdInfusedPlayer
-#flags spell projectile duration
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill UniqueEarthboundTriggeredSparkPlayer
 #set UniqueEarthboundTriggeredSparkPlayer
-#flags spell projectile duration
+#flags auto
 #mods
 #set UniqueEarthboundTriggeredSparkColdInfusedPlayer
-#flags spell projectile duration
+#flags auto
 #mods
 #skillEnd
 
@@ -1469,7 +1469,7 @@ statMap = {
 
 #skill StaggeringPalmPlayer
 #set StaggeringPalmPlayer
-#flags auto
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -1551,7 +1551,7 @@ statMap = {
 #minionList UnearthBoneConstruct
 #skill UnearthPlayer
 #set UnearthPlayer
-#flags spell area minion
+#flags auto minion
 #mods
 #skillEnd
 
@@ -1575,13 +1575,13 @@ statMap = {
 #from item
 #skill VolatileDeadPlayer
 #set VolatileDeadPlayer
-#flags spell area duration
+#flags auto
 #mods
 #set VolatileDeadExplosionPlayer
-#flags spell area duration
+#flags auto
 #mods
 #set VolatileDeadIgniteAuraPlayer
-#flags spell area duration fakeHit
+#flags auto fakeHit
 #mods
 #skillEnd
 
@@ -1639,7 +1639,7 @@ statMap = {
 
 #skill WitheringPresencePlayer
 #set WitheringPresencePlayer
-#flags duration
+#flags auto
 statMap = {
 	["skill_withering_presence_frequency_ms"] = {
 		flag("Condition:CanWither"),
