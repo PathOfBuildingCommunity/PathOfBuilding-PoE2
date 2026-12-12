@@ -32,97 +32,36 @@ describe("Build display stats", function()
 		end
 	end)
 
-	it("shows source-less modifiers alongside sourced modifiers in a sidebar breakdown", function()
-		local actor = build.calcsTab.mainEnv.player
-		actor.modDB:NewMod("Life", "BASE", 12)
-		actor.modDB:NewMod("Life", "MORE", 10)
-		actor.modDB:NewMod("Life", "MORE", 20, "Test source")
-
-		local lifeLine = getSidebarLine("Life")
-		assert.is_not_nil(lifeLine)
-		build:SetDisplayStat({ line = lifeLine, x = 0, y = 0, width = 300 }, false)
-		assert.is_true(build.controls.breakdown.shown)
-
-		local unknownCount, sourcedRow = 0
-		for _, section in ipairs(build.controls.breakdown.sectionList) do
-			for _, row in ipairs(section.rowList or { }) do
-				if row.mod and row.mod.name == "Life" then
-					if not row.mod.source then
-						unknownCount = unknownCount + 1
-						assert.are.equal("Unknown", row.source)
-						assert.is_nil(row.sourceTooltip)
-					elseif row.mod.source == "Test source" then
-						sourcedRow = row
-					end
-				end
-			end
-		end
-		assert.are.equal(2, unknownCount)
-		assert.is_not_nil(sourcedRow)
-		assert.are.equal("Test source", sourcedRow.source)
-		assert.is_function(sourcedRow.sourceTooltip)
-		local tooltipLines = { }
-		sourcedRow.sourceTooltip({ AddLine = function(_, _, text)
-			table.insert(tooltipLines, text)
-		end })
-		assert.same({ "Total from Test source:", "20% more" }, tooltipLines)
+	it("identifies a modifier missing its source in the sidebar", function()
+		local line = getSidebarLine("Total Spirit")
+		assert.is_not_nil(line)
+		build.calcsTab.mainEnv.player.modDB:NewMod("Spirit", "BASE", 12)
+		assert.has_error(function()
+			build:SetDisplayStat({ line = line, x = 0, y = 0, width = 300 }, false)
+		end, "Modifier is missing its source.\nModifier: Spirit\nType: BASE\nValue: 12\nActor: Player\nBreakdown: Spirit")
 	end)
 
-	it("keeps source filters correct when modifier stores contain source-less entries", function()
-		for _, storeName in ipairs({ "ModDB", "ModList" }) do
-			local store = new(storeName)
-			store[storeName](store)
-			store:NewMod("Life", "BASE", 100)
-			store:NewMod("Life", "BASE", 20, "Test:Named")
-			store:NewMod("Mana", "BASE", 5, "Test:Named")
-			store:NewMod("Life", "MORE", 10)
-			store:NewMod("Life", "MORE", 20, "Test:Named")
-			store:NewMod("Mana", "MORE", 50, "Test:Named")
-			store:NewMod("CanBlock", "FLAG", true)
-			store:NewMod("CanBlock", "FLAG", true, "Test:Named")
-			store:NewMod("TestOverride", "OVERRIDE", 8)
-			store:NewMod("TestOverride", "OVERRIDE", 9, "Test:Named")
-			store:NewMod("TestList", "LIST", "unknown")
-			store:NewMod("TestList", "LIST", "named", "Test:Named")
-
-			local cfg = { source = "Test" }
-			assert.are.equal(20, store:Sum("BASE", cfg, "Life"))
-			assert.are.equal(25, store:Sum("BASE", cfg, "Life", "Mana"))
-			assert.are.equal(1.2, store:More(cfg, "Life"))
-			assert.is_true(math.abs(store:More(cfg, "Life", "Mana") - 1.8) < 0.000001)
-			assert.is_true(store:Flag(cfg, "CanBlock"))
-			assert.is_true(store:Flag(cfg, "CanBlock", "Other"))
-			assert.are.equal(9, store:Override(cfg, "TestOverride"))
-			assert.are.equal(9, store:Override(cfg, "TestOverride", "Other"))
-			assert.same({ "named" }, store:List(cfg, "TestList"))
-			assert.same({ "named" }, store:List(cfg, "TestList", "Other"))
-			assert.are.equal(1, #store:Tabulate("BASE", cfg, "Life"))
-			assert.are.equal(2, #store:Tabulate("BASE", cfg, "Life", "Mana"))
-			assert.is_true(store:HasMod("BASE", cfg, "Life"))
-			assert.is_true(store:HasMod("BASE", cfg, "Life", "Mana"))
-		end
-	end)
-
-	it("shows missing sources in the Calcs breakdown with and without grouped totals", function()
+	it("reports the missing source before filtering a Calcs breakdown by source", function()
 		local actor = build.calcsTab.calcsEnv.player
-		actor.modDB:NewMod("Life", "BASE", 12)
 		local control = build.calcsTab.controls.breakdown
-		for _, data in ipairs({
-			{ { modName = "Life" } },
-			{ { modName = "Life", modType = "BASE" } },
-		}) do
-			control:SetBreakdownData(data)
-			local found = false
-			for _, section in ipairs(control.sectionList) do
-				for _, row in ipairs(section.rowList or { }) do
-					if row.mod and row.mod.name == "Life" and not row.mod.source then
-						assert.are.equal("Unknown", row.source)
-						found = true
-					end
-				end
-			end
-			assert.is_true(found)
-		end
+		actor.modDB:NewMod("Life", "BASE", 20, "Item:1:Test")
+		control:SetBreakdownData({ { modName = "Life", modType = "BASE", modSource = "Item" } })
+		assert.are.equal("Item", control.sectionList[1].rowList[1].source)
+
+		actor.modDB:NewMod("Life", "BASE", 12)
+		assert.has_error(function()
+			control:SetBreakdownData({ { modName = "Life", modType = "BASE", modSource = "Item" } })
+		end, "Modifier is missing its source.\nModifier: Life\nType: BASE\nValue: 12\nActor: Player\nBreakdown: Life")
+	end)
+
+	it("identifies a minion breakdown with a supplied modifier list", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Sniper 20/0  1")
+		runCallback("OnFrame")
+		local actor = build.calcsTab.calcsEnv.minion
+		actor.breakdown.SkillBuffs = { modList = { { mod = modLib.createMod("Speed", "INC", 15), value = 15 } } }
+		assert.has_error(function()
+			build.calcsTab.controls.breakdown:SetBreakdownData({ { breakdown = "SkillBuffs" } }, false, "minion")
+		end, "Modifier is missing its source.\nModifier: Speed\nType: INC\nValue: 15\nActor: Minion\nBreakdown: SkillBuffs")
 	end)
 
 	it("links resource sidebar stats to their breakdowns", function()
