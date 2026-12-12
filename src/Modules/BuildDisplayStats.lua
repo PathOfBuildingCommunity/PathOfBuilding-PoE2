@@ -148,6 +148,7 @@ local displayStats = {
 	{ stat = "MainHand", childStat = "Accuracy", label = "MH Accuracy", fmt = "d", condFunc = function(v,o) return o.PreciseTechnique end, warnFunc = function(v,o) return v < o.Life and "You do not have enough Accuracy for Precise Technique" end, warnColor = true },
 	{ stat = "OffHand", childStat = "Accuracy", label = "OH Accuracy", fmt = "d", condFunc = function(v,o) return o.PreciseTechnique end, warnFunc = function(v,o) return v < o.Life and "You do not have enough Accuracy for Precise Technique" end, warnColor = true },
 	{ },
+	{ stat = "Nightguard", label = "Maximum Nightguard", fmt = "d", color = colorCodes.CHAOS },
 	{ stat = "Darkness", label = "Total Darkness", fmt = "d", color = colorCodes.CHAOS},
 	{ stat = "ReservedDarkness", label = "Reserved Darkness", fmt ="d", color = colorCodes.CHAOS},
 	{ },
