@@ -2850,6 +2850,9 @@ return function(mod, flag, skill)
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },
+["base_number_of_earthquakes_allowed"] = {
+	mod("ActiveEarthquakeLimit", "BASE", nil),
+},
 -- Final Strike
 ["final_strike_is_ancestrally_boosted"] = {
 	flag("Condition:AncestrallyBoosted", { type = "Condition", var = "FinalStrike" }),

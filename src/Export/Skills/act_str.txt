@@ -303,6 +303,7 @@ statMap = {
 		mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
 	},
 },
+#baseMod skill("cannotCauseAftershock", true)
 #mods
 #set EarthquakeAftershockPlayer
 #flags attack melee area
@@ -315,6 +316,7 @@ statMap = {
 	},
 },
 #baseMod skill("showAverage", true)
+#baseMod skill("hitRateLimitedByDetonation", true)
 #mods
 #skillEnd
 
