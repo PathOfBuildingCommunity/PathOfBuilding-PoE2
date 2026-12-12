@@ -2760,6 +2760,13 @@ local specialModList = {
 		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }),
 		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }),
 	},
+	-- Aftershocks (Surpassing: every full 100% is a guaranteed Aftershock)
+	["(%d+)%% surpassing chance for slam skills to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }) } end,
+	["(%d+)%% surpassing chance for slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }) } end, -- Earthbreaker (Titan Ascendancy)
+	["(%d+)%% surpassing chance for mace slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, nil, ModFlag.Mace, 0, { type = "SkillType", skillType = SkillType.Slam }) } end,
+	["(%d+)%% surpassing chance for shapeshift slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Shapeshift }) } end,
+	["(%d+)%% surpassing chance for empowered slams to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Empowered" }) } end,
+	["slam skills you use yourself cause an additional aftershock"] = { mod("AftershockChance", "BASE", 100, { type = "SkillType", skillType = SkillType.Slam }) }, -- Hrimnor's Hymn
 	-- Leech Related
 	["life leech is instant"] = { mod("InstantLifeLeech", "BASE", 100), },
 	["mana leech is instant"] = { mod("InstantManaLeech", "BASE", 100), },

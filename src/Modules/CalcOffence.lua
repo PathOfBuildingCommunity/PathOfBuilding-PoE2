@@ -4217,7 +4217,16 @@ function calcs.offence(env, actor, activeSkill)
 		output.DoubleDamageEffect = output.DoubleDamageChance / 100
 		output.ScaledDamageEffect = output.ScaledDamageEffect * (1 + output.DoubleDamageEffect + output.TripleDamageEffect)
 
-		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS")
+		-- Calculate chance for slam skills to cause an additional aftershock, which repeats the hit
+		-- Chance is not capped: each full 100% is a guaranteed aftershock and the remainder is a chance for one more
+		-- Some slams have a separate stat set for the aftershock (e.g. Earthquake): only that set can cause additional aftershocks
+		output.AftershockEffect = 1
+		if activeSkill.skillTypes[SkillType.Slam] and not skillData.cannotCauseAftershock then
+			output.AftershockChance = skillModList:Sum("BASE", cfg, "AftershockChance")
+			output.AftershockEffect = 1 + output.AftershockChance / 100
+		end
+
+		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS") * output.AftershockEffect
 		-- Triggered skills that keep hitting for their duration overlap instead of replacing each other
 		if skillData.triggerOverlapsDuration and skillData.triggerRate and globalOutput.Duration then
 			globalOutput.TriggerOverlaps = skillData.triggerRate * globalOutput.Duration
@@ -4969,6 +4978,8 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("AverageDamage", "DPS")
 		combineStat("PvpAverageDamage", "DPS")
 		combineStat("DpsMultiplier", "DPS")
+		combineStat("AftershockChance", "AVERAGE")
+		combineStat("AftershockEffect", "AVERAGE")
 		combineStat("TotalDPS", "DPS")
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeOnHit", "DPS")
@@ -5098,8 +5109,13 @@ function calcs.offence(env, actor, activeSkill)
 				output.HitSpeed and s_format("x %.2f ^8(hit rate)", output.HitSpeed) or s_format("x %.2f ^8(cast rate)", output.Speed),
 			}
 		end
-		if output.DpsMultiplier ~= 1 then
-			t_insert(breakdown.TotalDPS, s_format("x %g ^8(DPS multiplier for this skill)", output.DpsMultiplier))
+		local dpsMultiplier = output.DpsMultiplier
+		if output.AftershockEffect and output.AftershockEffect ~= 1 then
+			t_insert(breakdown.TotalDPS, s_format("x %.2f ^8(%d%% Surpassing chance to cause an Aftershock)", output.AftershockEffect, output.AftershockChance))
+			dpsMultiplier = round(dpsMultiplier / output.AftershockEffect, 4)
+		end
+		if dpsMultiplier ~= 1 then
+			t_insert(breakdown.TotalDPS, s_format("x %g ^8(DPS multiplier for this skill)", dpsMultiplier))
 		end
 		if quantityMultiplier > 1 then
 			t_insert(breakdown.TotalDPS, s_format("x %g ^8(quantity multiplier for this skill)", quantityMultiplier))

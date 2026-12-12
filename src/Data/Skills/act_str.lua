@@ -4151,6 +4151,9 @@ skills["EarthquakePlayer"] = {
 				area = true,
 				duration = true,
 			},
+			baseMods = {
+				skill("cannotCauseAftershock", true),
+			},
 			constantStats = {
 				{ "base_skill_detonation_time", 4000 },
 				{ "active_skill_base_area_of_effect_radius", 18 },
