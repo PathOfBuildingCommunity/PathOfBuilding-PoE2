@@ -24,22 +24,22 @@ local tradeCategoryNames = {
 	["Quiver"] = { "Quiver" },
 	["Shield"] = { "Shield", "Shield: Armour", "Shield: Armour/Energy Shield", "Shield: Armour/Evasion", "Shield: Evasion" },
 	["Focus"] = { "Focus" },
-	["1HWeapon"] = { "One Hand Mace", "Wand", "Sceptre", "Flail", "Spear" },
-	["2HWeapon"] = { "Staff", "Staff: Warstaff", "Two Hand Mace", "Crossbow", "Bow", "Talisman" },
-	-- ["1HAxe"] = { "One Hand Axe" },
-	-- ["1HSword"] = { "One Hand Sword", "Thrusting One Hand Sword" },
+	["1HWeapon"] = { "Wand", "Sceptre" },
+	["2HWeapon"] = { "Staff" },
+	["1HAxe"] = { "One Hand Axe" },
+	["1HSword"] = { "One Hand Sword" },
 	["1HMace"] = { "One Hand Mace" },
 	["Sceptre"] = { "Sceptre" },
-	-- ["Dagger"] = { "Dagger" },
+	["Dagger"] = { "Dagger" },
 	["Wand"] = { "Wand" },
-	-- ["Claw"] = { "Claw" },
+	["Claw"] = { "Claw" },
 	["Talisman"] = { "Talisman" },
 	["Staff"] = { "Staff" },
 	["Quarterstaff"] = { "Staff: Warstaff" },
 	["Bow"] = { "Bow" },
 	["Crossbow"] = { "Crossbow"},
-	-- ["2HAxe"] = { "Two Hand Axe" },
-	-- ["2HSword"] = { "Two Hand Sword" },
+	["2HAxe"] = { "Two Hand Axe" },
+	["2HSword"] = { "Two Hand Sword" },
 	["2HMace"] = { "Two Hand Mace" },
 	-- ["FishingRod"] = { "Fishing Rod" },
 	["BaseJewel"] = { "Jewel" },
@@ -48,12 +48,24 @@ local tradeCategoryNames = {
 	["LifeFlask"] = { "Flask: Life" },
 	["ManaFlask"] = { "Flask: Mana" },
 	["Charm"] = { "Charm" },
-	-- doesn't have trade mods
-	-- not in the game yet.
-	-- ["TrapTool"] = { "TrapTool"}, Unsure if correct
+	["Trap"] = { "Trap" },
 	["Flail"] = { "Flail" },
 	["Spear"] = { "Spear" }
 }
+
+local martialWeapons = { ["1HWeapon"] = true, ["2HWeapon"] = true }
+local essenceCategories = { Warstaff = "Quarterstaff", TrapTool = "Trap", ["Body Armour"] = "Chest" }
+for group, categories in pairs({
+	["1HWeapon"] = { "1HAxe", "1HSword", "1HMace", "Claw", "Dagger", "Spear", "Flail" },
+	["2HWeapon"] = { "2HAxe", "2HSword", "2HMace", "Quarterstaff", "Bow", "Crossbow", "Talisman", "Trap" },
+}) do
+	for _, category in ipairs(categories) do
+		local baseType = tradeCategoryNames[category][1]
+		t_insert(tradeCategoryNames[group], baseType)
+		martialWeapons[category] = true
+		essenceCategories[baseType] = category
+	end
+end
 
 -- Build lists of tags present on a given item category
 local tradeCategoryTags = { }
@@ -128,7 +140,7 @@ end
 
 local function canModSpawnForItemCategory(mod, names)
 	for _, name in pairs(tradeCategoryNames[names]) do
-		for _, tags in ipairs(tradeCategoryTags[name]) do
+		for _, tags in ipairs(tradeCategoryTags[name] or {}) do
 			for i, key in ipairs(mod.weightKey) do
 				if tags[key] then
 					if mod.weightVal[i] > 0 then
@@ -412,7 +424,12 @@ function TradeQueryGeneratorClass:InitMods()
 
 	local description = "This file contains the trade site data from https://www.pathofexile.com/api/trade2/data/stats"
 	utils.saveTableToFile("./Data/TradeSiteStats.lua", body.result, description)
+	package.loaded["Data.TradeSiteStats"] = body.result
 
+	self:BuildModData(queryModFilePath)
+end
+
+function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 	self.modData = {
 		["Explicit"] = { },
 		["Implicit"] = { },
@@ -473,9 +490,7 @@ function TradeQueryGeneratorClass:InitMods()
 		-- weird exception: linked to mod that says "% dex int or str"
 		if name:find("Perfect") and not (name == "Metadata/Items/Currency/CurrencyPerfectEssenceAttribute") then
 			for itemType, modName in pairs(essence.mods) do
-				local mask = {}
-				local itemType = itemType == "Warstaff" and "Quarterstaff" or itemType
-				mask[itemType] = true
+				local mask = { [essenceCategories[itemType] or itemType] = true }
 				self:ProcessMod(data.itemMods.Item[modName], regularItemMask, mask)
 			end
 		end
@@ -572,13 +587,22 @@ function TradeQueryGeneratorClass:InitMods()
 		::continue::
 	end
 
-	-- -- rune mods
+	local runeCategories = {
+		weapon = martialWeapons,
+		sword = { ["1HSword"] = true, ["2HSword"] = true, ["1HWeapon"] = true, ["2HWeapon"] = true },
+		quarterstaff = { Quarterstaff = true, ["2HWeapon"] = true },
+		["martial weapon wand or staff"] = copyTable(martialWeapons),
+	}
+	runeCategories["martial weapon wand or staff"].Wand = true
+	runeCategories["martial weapon wand or staff"].Staff = true
+
+	-- rune mods
 	for name, runeMods in pairsSortByKey(data.itemMods.Runes) do
 		for slotType, mods in pairs(runeMods) do
 			for i, modLine in ipairs(mods) do
 				local mod = {modLine, tradeHashes = mods.tradeHashes, type = "Rune"}
-				if slotType == "weapon" then
-					self:ProcessMod(mod, regularItemMask, { ["1HWeapon"] = true, ["2HWeapon"] = true, ["1HMace"] = true, ["Claw"] = true, ["Quarterstaff"] = true, ["Bow"] = true, ["2HMace"] = true, ["Crossbow"] = true, ["Spear"] = true, ["Flail"] = true, ["Talisman"] = true  })
+				if runeCategories[slotType] then
+					self:ProcessMod(mod, regularItemMask, runeCategories[slotType])
 				elseif slotType == "armour" then
 					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
 				elseif slotType == "caster" then
@@ -607,7 +631,7 @@ function TradeQueryGeneratorClass:InitMods()
 	-- 0.5 rune influence mods. e.g. can roll chronomancy modifiers
 
 	-- a map of slot to weight key which is on the mods
-	local runeInfluences = { Boots = { "chronomancy" }, Gloves = { "marksman", "decay" }, Helmets = { "berserking" }, Weapon = { "destruction" }, ["Body Armour"] = { "soul" } }
+	local runeInfluences = { Boots = { "chronomancy" }, Gloves = { "marksman", "decay" }, Helmet = { "berserking" }, Weapon = { "destruction" }, Chest = { "soul" } }
 	local function hasSpawnTag(mod, tag)
 		local idx = 1
 		while mod.weightKey[idx] do
@@ -626,7 +650,7 @@ function TradeQueryGeneratorClass:InitMods()
 					t_insert(mods, mod)
 				end
 			end
-			local itemCategories = (slot == "Weapon") and ({ ["1HWeapon"] = true, ["2HWeapon"] = true, ["1HMace"] = true, ["Claw"] = true, ["Quarterstaff"] = true, ["Bow"] = true, ["2HMace"] = true, ["Crossbow"] = true, ["Spear"] = true, ["Flail"] = true, ["Talisman"] = true }) or { [slot] = true }
+			local itemCategories = slot == "Weapon" and martialWeapons or { [slot] = true }
 			self:GenerateModData(mods, regularItemMask, itemCategories)
 		end
 	end
