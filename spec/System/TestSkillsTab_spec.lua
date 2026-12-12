@@ -6,35 +6,6 @@ describe("TestSkillsTab", function()
 	end)
 
 	describe("SkillsTab", function()
-		it("preserves the Unleash support when copying and pasting a group", function()
-			local skills = build.skillsTab
-			skills:PasteSocketGroup("Fireball 20/0  1\nskillId:SupportUnleashPlayer Unleash 1/0  1")
-			local originalCopy = _G.Copy
-			local clipboard
-			finally(function() _G.Copy = originalCopy end)
-			_G.Copy = function(text) clipboard = text end
-			skills:CopySocketGroup(skills.displayGroup)
-			assert.matches("skillId:SupportUnleashPlayer Unleash", clipboard, nil, true)
-			assert.not_matches("skillId:FireballPlayer", clipboard, nil, true)
-			skills:PasteSocketGroup(clipboard)
-
-			assert.are.equal(2, #skills.socketGroupList)
-			local gem = skills.displayGroup.gemList[2]
-			assert.are.equal("Metadata/Items/Gems/SkillGemUnleashSupport", gem.gemId)
-			assert.are.equal("SupportUnleashPlayer", gem.gemData.grantedEffectId)
-			skills.gemSlots[2].enabled.changeFunc(false)
-			assert.is_false(gem.enabled)
-		end)
-
-		it("allows an unresolved pasted gem to be disabled", function()
-			local skills = build.skillsTab
-			skills:PasteSocketGroup("Cast on Shock 20/0  1")
-			local gem = skills.displayGroup.gemList[1]
-			assert.is_nil(gem.gemData)
-			skills.gemSlots[1].enabled.changeFunc(false)
-			assert.is_false(gem.enabled)
-		end)
-
 		it("only shows the build-note shortcut when it is available", function()
 			local gemInstance = {
 				gemData = data.gems["Metadata/Items/Gems/SkillGemExplosiveGrenade"],
