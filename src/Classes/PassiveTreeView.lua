@@ -1147,12 +1147,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 							end
 						else
 							-- Jewel in socket is not Thread of Hope or similar
-							-- Use the increased radii instead of the base ones if the socketed jewel is upgraded
-							local isIncreased = jewel and spec:GetJewelRadiusIndex(jewel) ~= jewel.jewelRadiusIndex
+							local hoverRadiusScale = jewel and spec:GetNonUniqueTimeLostJewelRadiusScale(jewel) or 1
 							for index, data in ipairs(build.data.jewelRadius) do
-								if (not data.increased) == (not isIncreased) and hoverNode.nodesInRadius[index][node.id] then
-									-- Draw normal jewel radii
-									if data.inner == 0 then
+								if not data.increased and data.inner == 0 then
+									local nodesInRad = hoverRadiusScale == 1 and hoverNode.nodesInRadius[index] or tree:GetNodesInRadius(hoverNode, index, hoverRadiusScale)
+									if nodesInRad[node.id] then
+										-- Draw normal jewel radii
 										SetDrawColor(data.col)
 										break
 									end
@@ -1275,8 +1275,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	-- Draw ring overlays for jewel sockets
 	local function drawJewelRadius(jewel, scrX, scrY, tint, jewelSpec)
 		-- Use the spec the ring belongs to, so compared trees can differ (e.g. Baryanic Leylines)
-		local radData = build.data.jewelRadius[jewelSpec:GetJewelRadiusIndex(jewel)]
-		local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
+		local radData = build.data.jewelRadius[jewel.jewelRadiusIndex]
+		local radiusScale = jewelSpec:GetNonUniqueTimeLostJewelRadiusScale(jewel)
+		local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale * radiusScale
 		local innerSize = radData.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale * 1.06
 		SetDrawColor(tint[1], tint[2], tint[3], tint[4])
 		if jewel.title == "From Nothing" then
@@ -1324,11 +1325,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if node == hoverNode then
 				local effectiveJewel = jewel or cJewel
 				local isThreadOfHope = effectiveJewel and effectiveJewel.jewelRadiusLabel == "Variable"
-				-- Preview the increased radii instead of the base ones if the socketed jewel is upgraded
+				-- Preview scaled radii if the socketed jewel is a non-unique Time-Lost jewel with increased radius
 				local jewelSpec = jewel and spec or self.compareSpec
-				local isIncreased = effectiveJewel and jewelSpec and jewelSpec:GetJewelRadiusIndex(effectiveJewel) ~= effectiveJewel.jewelRadiusIndex
+				local hoverScale = effectiveJewel and jewelSpec and jewelSpec:GetNonUniqueTimeLostJewelRadiusScale(effectiveJewel) or 1
 				for _, radData in ipairs(build.data.jewelRadius) do
-					local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
+					local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale * hoverScale
 					local innerSize = radData.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
 					if isThreadOfHope then
 						-- Thread of Hope-like: draw the annulus (only radii with a non-zero inner)
@@ -1339,7 +1340,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 						end
 					else
 						-- Standard jewel: draw the full-disc radii (inner == 0)
-						if innerSize == 0 and (not radData.increased) == (not isIncreased) then
+						if innerSize == 0 and not radData.increased then
 							SetDrawColor(radData.col)
 							DrawImage(self.ring, scrX - outerSize, scrY - outerSize, outerSize * 2, outerSize * 2)
 						end
@@ -1352,7 +1353,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				local sameJewel = compareJewelsEqual(jewel, cJewel)
 				if sameJewel and pHasRadius and cHasRadius then
 					-- Identical jewels can have different radii when only one spec has a Time-Lost radius upgrade
-					sameJewel = spec:GetJewelRadiusIndex(jewel) == self.compareSpec:GetJewelRadiusIndex(cJewel)
+					sameJewel = spec:GetNonUniqueTimeLostJewelRadiusScale(jewel) == self.compareSpec:GetNonUniqueTimeLostJewelRadiusScale(cJewel)
 				end
 				if pHasRadius then
 					local tint = (not self.compareSpec or sameJewel) and JEWEL_RADIUS_TINT_NEUTRAL or JEWEL_RADIUS_TINT_PRIMARY_ONLY
@@ -1924,6 +1925,14 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 	end
 	local function isNodeInARadius(node)
+		local mainEnv = build.calcsTab and build.calcsTab.mainEnv
+		if mainEnv and mainEnv.radiusJewelList then
+			for _, rad in pairs(mainEnv.radiusJewelList) do
+				if rad.nodes and rad.nodes[node.id] then
+					return true
+				end
+			end
+		end
 		local isInRadius = false
 		for id, socket in pairs(build.itemsTab.sockets) do
 			if build.itemsTab.activeSocketList and socket.inactive == false or socket.inactive == nil then
