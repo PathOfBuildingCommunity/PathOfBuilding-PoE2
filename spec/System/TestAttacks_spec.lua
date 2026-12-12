@@ -165,7 +165,7 @@ describe("TestAttacks", function()
 		runCallback("OnFrame")
 		-- Add 2 skills with 1 red, 1 blue, 1 green support each
 		-- Test against Quarterstaff Strike (skill slot 1)
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 1/0  1\nArmour Break 1/0  1\nShock 1/0  1\nBiting Frost I 1/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 1/0  1\nArmour Break 1/0  1\nShock 1/0  1\nBiting Frost I 1/0  1")
 		runCallback("OnFrame")
 		build.skillsTab:PasteSocketGroup("Falling Thunder 1/0  1\nIgnite I 1/0  1\nDaze 1/0  1\nShock Conduction 1/0  1")
 		runCallback("OnFrame")
@@ -356,12 +356,12 @@ describe("TestAttacks", function()
 			return build.calcsTab.mainOutput.MainHand
 		end
 
-		local normalOutput = setup("Quarterstaff Strike 1/0  1")
+		local normalOutput = setup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 1/0  1")
 		assert.are.equals(50, normalOutput.CritChance)
 		assert.are.equals(10001, normalOutput.CritMultiplier)
 		assert.are.equals(5001, normalOutput.AverageHit)
 
-		local garukhanOutput = setup("Quarterstaff Strike 1/0  1\nGarukhan's Resolve 1/0  1")
+		local garukhanOutput = setup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 1/0  1\nGarukhan's Resolve 1/0  1")
 		assert.are.equals(50, garukhanOutput.PreBifurcateCritChance)
 		assert.are.equals(75, garukhanOutput.CritChance)
 		assert.is_true(math.abs(1 / 3 - (garukhanOutput.CritBifurcates - 1)) < 0.000001)

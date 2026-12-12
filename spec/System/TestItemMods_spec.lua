@@ -874,7 +874,7 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 		runCallback("OnFrame")
 
 		local baseBleedPlusAvatarWithoutBlistering = build.calcsTab.mainOutput.BleedDPS
