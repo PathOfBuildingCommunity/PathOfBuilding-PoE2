@@ -1349,7 +1349,7 @@ function ItemsTabClass:Load(xml, dbFileName)
 	self:ResetUndo()
 end
 
-function ItemsTabClass:Save(xml)
+function ItemsTabClass:Save(xml, yieldForReport)
 	xml.attrib = {
 		activeItemSet = tostring(self.activeItemSetId),
 		weaponSet = tostring(self.activeItemSet.weaponSet),
@@ -1369,6 +1369,11 @@ function ItemsTabClass:Save(xml)
 				variantAlt5 = item.variantAlt5 and tostring(item.variantAlt5)
 			}
 		}
+		if yieldForReport then
+			-- Reparse a private copy so the report keeps the same ModRange
+			-- records as a save without replacing the live item's modifier lists.
+			item = copyTableSafe(item, true, true)
+		end
 		item:BuildAndParseRaw()
 		t_insert(child, item.raw)
 		local id = #item.buffModLines + 1
@@ -1397,6 +1402,9 @@ function ItemsTabClass:Save(xml)
 			id = id + 1
 		end
 		t_insert(xml, child)
+		if yieldForReport then
+			yieldForReport()
+		end
 	end
 	for _, itemSetId in ipairs(self.itemSetOrderList) do
 		local itemSet = self.itemSets[itemSetId]

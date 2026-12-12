@@ -20,7 +20,7 @@ end
 ---@class Build: ControlHost
 ---@field spec PassiveSpec added by TreeTab
 ---@field powerBuilderProgressCallback fun(progress: number, pathPower: boolean?)?
----@field powerBuilderCallback fun()?
+---@field powerBuilderCallback fun(pathsPending: boolean)?
 local buildMode = new("ControlHost"):ControlHost()
 
 local function InsertIfNew(t, val)
@@ -1120,6 +1120,12 @@ function buildMode:CanExit(mode)
 end
 
 function buildMode:Shutdown()
+	if self.treeTab then
+		self.treeTab:ClearPowerReportProgress()
+	end
+	if self.calcsTab then
+		self.calcsTab:CancelPowerReportWorker()
+	end
 	if launch.devMode and (not main.disableDevAutoSave) and self.targetVersion and not self.abortSave then
 		if self.dbFileName then
 			self:SaveDBFile()
@@ -1594,7 +1600,7 @@ function buildMode:OpenSavePopup(mode)
 		if mode == "LIST" then
 			self:CloseBuild()
 		elseif mode == "EXIT" then
-			Exit()
+			launch:RequestExit()
 		elseif mode == "UPDATE" then
 			launch:ApplyUpdate(launch.updateAvailable)
 		end
@@ -2746,7 +2752,7 @@ function buildMode:LoadDBFile()
 	return self:LoadDB(xmlText, self.dbFileName)
 end
 
-function buildMode:SaveDB(fileName)
+function buildMode:SaveDB(fileName, yieldForReport)
 	local dbXML = { elem = "PathOfBuilding2" }
 
 	-- Save Build section first
@@ -2758,9 +2764,12 @@ function buildMode:SaveDB(fileName)
 
 	-- Call on all savers to save their data in their respective sections
 	for elem, saver in pairsSortByKey(self.savers) do
-		local node = { elem = elem }
-		saver:Save(node)
-		t_insert(dbXML, node)
+		-- Serializing notes and the tree view marks their edits as saved.
+		if not yieldForReport or (elem ~= "Notes" and elem ~= "TreeView") then
+			local node = { elem = elem }
+			saver:Save(node, elem == "Items" and yieldForReport or nil)
+			t_insert(dbXML, node)
+		end
 	end
 
 	-- Compose the XML
@@ -2798,7 +2807,7 @@ function buildMode:SaveDBFile()
 	if action == "LIST" then
 		self:CloseBuild()
 	elseif action == "EXIT" then
-		Exit()
+		launch:RequestExit()
 	elseif action == "UPDATE" then
 		launch:ApplyUpdate(launch.updateAvailable)
 	end

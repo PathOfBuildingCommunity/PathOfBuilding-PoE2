@@ -868,10 +868,15 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		SetDrawColor(1, 1, 1)
 	end
 
+	local reportHover
 	if self.showHeatMap then
 		-- Build the power numbers if needed
 		build.calcsTab:BuildPower()
 		self.heatMapStat = build.calcsTab.powerStat
+		if build.viewMode == "TREE" and self == build.treeTab.viewer then
+			local compare = self.showStatDifferences and not IsKeyDown("CTRL") and not main.popups[1]
+			reportHover = build.calcsTab:UpdatePowerReportHover(compare and hoverNode, self.tracePath)
+		end
 	end
 
 	-- Update cached node data
@@ -1212,8 +1217,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			-- Draw tooltip
 			SetDrawLayer(nil, 100)
 			local size = m_floor(node.size * scale)
-			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode) then
-				self:AddNodeTooltip(self.tooltip, node, build, incSmallPassiveSkillEffect)
+			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, reportHover, reportHover and reportHover.outputs) then
+				self:AddNodeTooltip(self.tooltip, node, build, incSmallPassiveSkillEffect, reportHover)
 			end
 			self.tooltip.center = true
 			local ttWidth, ttHeight = self.tooltip:GetDynamicSize(viewPort)
@@ -1696,7 +1701,8 @@ end
 ---@param node Node
 ---@param build Build
 ---@param incSmallPassiveSkillEffect number? Whether the function should stop after writing the mod info, before any allocation-specific info
-function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassiveSkillEffect)
+---@param reportHover table? Current main-tree comparison during a multi-worker Power Report
+function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassiveSkillEffect, reportHover)
 	local fontSizeBig = main.showFlavourText and 18 or 16
 	tooltip.center = true
 	tooltip.maxWidth = 800
@@ -2007,36 +2013,25 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddLine(fontSizeBig, colorCodes.UNIQUE..node.flavourText, "FONTIN ITALIC")
 	end
 
-	-- Mod differences
-	if self.showStatDifferences then
+	-- Keep the rest of the tooltip visible while the helper calculates differences.
+	if self.showStatDifferences and (not reportHover or reportHover.outputs) then
 		local calcFunc, calcBase = build.calcsTab:GetMiscCalculator(build)
 		tooltip:AddSeparator(14)
 		local path = (node.alloc and node.depends) or self.tracePath or node.path or { }
 		local pathLength = #path
-		local pathNodes = { }
-		for _, node in pairs(path) do
-			pathNodes[node] = true
-		end
 		local nodeOutput, pathOutput
 		local isGranted = build.calcsTab.mainEnv.grantedPassives[node.id]
-		local realloc = false
-		if node.alloc then
-			-- Calculate the differences caused by deallocating this node and its dependent nodes
-			nodeOutput = calcFunc({ removeNodes = { [node] = true } })
-			if pathLength > 1 then
-				pathOutput = calcFunc({ removeNodes = pathNodes })
-			end
-		elseif isGranted then
-			-- Calculate the differences caused by deallocating this node
-			nodeOutput = calcFunc({ removeNodes = { [node.id] = true } })
+		if reportHover then
+			nodeOutput, pathOutput = reportHover.outputs[1], reportHover.outputs[2]
 		else
-			nodeOutput = calcFunc({ addNodes = { [node] = true } })
-			if pathLength > 1 then
-				pathOutput = calcFunc({ addNodes = pathNodes })
+			local single, wholePath = build.calcsTab:GetNodeComparisonOverrides(node, path)
+			nodeOutput = calcFunc(single)
+			if wholePath then
+				pathOutput = calcFunc(wholePath)
 			end
 		end
-		local count = build:AddStatComparesToTooltip(tooltip, calcBase, nodeOutput, realloc and "^7Reallocating this node will give you:" or node.alloc and "^7Unallocating this node will give you:" or isGranted and "^7This node is granted by an item. Removing it will give you:" or "^7Allocating this node will give you:")
-		if pathLength > 1 and not isGranted and (#node.intuitiveLeapLikesAffecting == 0 or node.alloc) then
+		local count = build:AddStatComparesToTooltip(tooltip, calcBase, nodeOutput, node.alloc and "^7Unallocating this node will give you:" or isGranted and "^7This node is granted by an item. Removing it will give you:" or "^7Allocating this node will give you:")
+		if pathOutput then
 			count = count + build:AddStatComparesToTooltip(tooltip, calcBase, pathOutput, node.alloc and "^7Unallocating this node and all nodes depending on it will give you:" or "^7Allocating this node and all nodes leading to it will give you:", pathLength)
 		end
 		if count == 0 then
@@ -2047,7 +2042,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 		end
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to disable the display of stat differences.")
-	else
+	elseif not self.showStatDifferences then
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
 	end
