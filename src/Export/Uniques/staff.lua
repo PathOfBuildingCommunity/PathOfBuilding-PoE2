@@ -97,6 +97,39 @@ UniqueIncreasedCastSpeed16
 {variant:2}SpellDamagePerIntelligenceUniqueStaff12
 {variant:1}UniqueColdExposureOnHitWithMagnitude1[20,30]
 {variant:2}UniqueColdExposureOnHitWithMagnitude1
+]],[[
+Ervig's Cane
+Druidic Staff
+UniqueFungalTerrainSkill1
+UniqueStrengthRequirements4
+UniqueMorePhysicalSpellDamageOnWeapon1
+UniqueIncreasedCastSpeed19
+UniqueStunDamageIncrease4
+UniqueAreaOfEffect2
+UniqueCannotBeLightStunnedWhileChanneling1
+UniqueCrushHeavilyStunnedEnemies1
+UniqueDazeHinderedEnemies1
+]],[[
+Screamcatcher
+Roaring Staff
+UniqueEternalScreamsSkill1
+UniqueMoreSpellDamageOnStaff4
+UniqueIntelligence24
+UniqueGlobalPhysicalSpellGemLevel1
+UniqueSlowEffect2
+UniqueDealNoElementalDamage1
+UniqueEnemiesYouPinArePacified1
+UniquePinBuildup1
+UniqueTriggerEternalScreamsOnApplyingPin1
+]],[[
+The Watcher in the Dark
+Rotwood Oar
+UniqueLightlessStalker1
+UniqueIncreasedSpirit13
+UniqueGlobalMinionSpellSkillGemLevel2
+UniqueIncreasedCastSpeed18
+UniqueMinionDamage2
+UniqueMinionsExplodeAsPercentPhysicalOnDeath1
 ]],
 -- Weapon: Warstaff
 [[
@@ -208,5 +241,15 @@ UniqueDesecratedModEffect1
 {variant:10}UniqueKulemakSpellPhysicalDamageBleedChance_1
 {variant:11}UniqueKulemakChaosDamageAndExplosion_1
 {variant:12}UniqueKulemakUnholyMightAndMagnitude_1
+]],[[
+Ako's Answer
+Barrier Quarterstaff
+UniqueLocalIncreasedPhysicalDamagePercent31
+UniqueGlobalMeleeGemLevel2
+UniqueStunDamageIncrease3
+UniqueBellSkillsAreAncestrallyBoosted1
+UniqueBellSkillLimit1
+UniqueBellsAreImmuneToElementalAilments1
+UniqueHitsWithThisWeaponDoNotDecreaseBellCount1
 ]],
 }

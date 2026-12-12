@@ -192,6 +192,14 @@ UniqueAllResistances25
 UniqueCriticalWeaknessOnParry1
 UniqueParryDamage1
 ]],[[
+Stalwart Ode
+Laminate Buckler
+UniqueLocalIncreasedEnergyShield20
+UniqueLocalIncreasedEvasionRatingPercent37
+UniqueAllResistances30
+UniqueDeflectDamagePreventionWhileYouHaveMagicBarriers1
+UniqueMagicBarrierWhenInflictingParried1
+]],[[
 Sunsplinter
 Array Buckler
 League: Dawn of the Hunt
@@ -275,6 +283,13 @@ UniqueBlockChanceToAllies1
 ]],
 -- Shield: Armour/Energy Shield
 [[
+Aegis Aurora
+Deified Crest Shield
+UniqueLocalIncreasedArmourAndEnergyShield34
+IncreasedMaximumColdResistUniqueShieldStrInt4
+UniqueAllResistances33
+UniqueRecoverEnergyShieldPercentOfArmourOnBlock1
+]],[[
 Alkem Eira
 Blazon Crest Shield
 Variant: Pre 0.1.1

@@ -123,5 +123,28 @@ Allies in your Presence Regenerate (50-100) Life per second
 +(6-12) to all Attributes
 Companions deal (50-100)% increased damage to your Marked targets
 You can have any number of Companions of different types
+]],[[
+Death's Hand
+Clasped Sceptre
+Implicits: 1
+Grants Skill: Level (1-20) Heart of Ice
+(30-50)% increased Spirit
+Minions have (15-30)% reduced maximum Life
+Gain Unholy Might for 10 seconds when your Minions Revive
+Your Minions Gain Unholy Might for 10 seconds when they Revive
+All Damage dealt by Minions Contributes to Freeze Buildup
+Minions Revive (15-25)% faster
+]],[[
+Hand of Weeping Black
+Rattling Sceptre
+Requires Level 26
+Implicits: 1
+Grants Skill: Level (1-20) Skeletal Warrior Minion
+Has No Spirit
+Allies in your Presence deal (6-10) to (12-17) added Attack Physical Damage
+Raise Zombie does not Consume a Corpse or Power Charge
+Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie
+Raised Zombies are always empowered
+Raised Zombies have infinite Duration
 ]],
 }

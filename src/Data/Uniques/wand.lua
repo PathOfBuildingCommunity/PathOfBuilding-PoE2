@@ -16,6 +16,17 @@ Grants Skill: Pinnacle of Power
 -10% to all Elemental Resistances per Power Charge
 +(-1-1) to Maximum Power Charges
 ]],[[
+Ashcaller
+Searing Wand
+Implicits: 2
+Grants Skill: Level (1-20) Burning Effigy
+Grants Skill: Level (1-20) Spirit of Ngamahu
+Gain 50% of Damage as Extra Fire Damage
+(49-59)% more Spell Fire Damage
+The next (2-3) Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted
+Ancestral Boost has (15-25)% increased effect on your skills per summoned Spirit of Ngamahu
++1 to maximum Fire Infusions
+]],[[
 Cursecarver
 Acrid Wand
 League: Dawn of the Hunt
@@ -83,6 +94,17 @@ Grants Skill: Level (1-20) Bone Blast
 Gain (10-15) Life per enemy killed
 25% chance to inflict Bleeding
 25% of Spell Mana Cost Converted to Life Cost
+]],[[
+Shattered Moon
+Frigid Wand
+Implicits: 2
+Grants Skill: Level (1-20) Shard of Winter
+Grants Skill: Level (1-20) Bloodmoon Crystals
+Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target
+(51-63)% more Spell Cold Damage
+(25-50)% chance to inflict Bleeding on Critical Hit with Spells
+Cold Damage also Contributes to Bleeding Magnitude
+Aggravate Bleeding on targets you Freeze
 ]],[[
 The Wicked Quill
 Withered Wand

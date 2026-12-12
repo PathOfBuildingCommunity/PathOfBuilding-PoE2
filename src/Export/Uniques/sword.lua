@@ -2,9 +2,80 @@
 
 return {
 -- Weapon: One Handed Sword
+[[
+Benevolence
+Commander Sword
+UniqueGrantsTearThroughReality1
+UniqueLocalCriticalStrikeChance19
+UniqueLocalChaosDamage3
+UniqueHitsWithWeaponIgniteMagnitude1
+UniqueKeeperOfTheFlame1
+]],[[
+Elysium
+Sickle Sword
+UniqueGrantsSiegeOfSands1
+UniqueLocalAddedPhysicalDamage30
+UniqueLocalIncreasedAccuracy9
+UniqueLocalIncreasedAttackSpeed36
+UniqueAreaOfEffect3
+UniqueGainCoatedInSandOnReadiedSkillUse1
+UniqueLocalBreakArmourOnHit2
+]],[[
+Greentusk
+Sanctuary Sword
+UniqueLocalAddedPhysicalDamage35
+UniqueLocalIncreasedAttackSpeed44
+UniqueDexterity51
+]],
 
 -- Weapon: Thrusting Sword
 
 -- Weapon: Two Handed Sword
+[[
+Agnar
+Vampiric Longsword
+UniqueFangsOfAgnarSkill1
+UniqueColdDamagePerPlayerLevel1
+UniqueLocalCriticalMultiplier4
+UniqueColdPenetrationVsFrozen1
+UniqueImmobilisationBuildup1
+UniqueLocalCriticalStrikeChance17
+UniqueLifeLeechAlsoBasedOnColdDamage1
+]],[[
+Edge of Confluence
+Arced Blade
+UniqueLocalIncreasedPhysicalDamagePercent29
+UniqueLocalIncreasedAttackSpeed45
+UniqueSandDisksApplyWindBlades1
+UniqueAdditionalWindBladeAgainstUniqueEnemies1
+UniqueSandIngrainedAfterApplyingWindBlades1
+]],[[
+Hiltless
+Arced Blade
+UniqueLocalIncreasedPhysicalDamagePercent34
+UniqueLocalIncreasedAttackSpeed40
+UniqueAlwaysCoatedInBlood1
+UniqueBloodLossAppliesToBloodiedSkillsDamage1
+UniqueTakeDamageEqualToPercentMaxLifeAsBloodLossOnAttack1
+]],[[
+Oro's Sacrifice
+Twilight Longsword
+UniqueGrantsInfernalStep1
+UniqueLocalNoWeaponPhysicalDamage2
+UniqueLocalAddedFireDamage10
+UniqueLocalIncreasedAttackSpeed35
+UniqueLocalIgniteOnFullLife1
+UniqueDamageAsExtraFirePerSacrificialFlame1
+UniqueFrenzyChargePerSecondAtMaximumSacrificialFlame1
+]],[[
+Shiversting
+Bastard Sword
+UniqueGrantsArcticCycloneSkill1
+UniqueLocalIncreasedPhysicalDamagePercent33
+UniqueLocalAddedColdDamage13
+UniqueManaLeechLocal2
+UniqueFreezeDamageIncrease5
+UniqueCannotBeFrozen1
+]],
 
 }

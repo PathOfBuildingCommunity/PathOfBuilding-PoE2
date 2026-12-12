@@ -309,5 +309,68 @@ Implicits: 1
 {variant:2}your Ailments on them
 {variant:1}{tags:fire,cold,lightning}(20-30)% reduced Duration of Ignite, Shock and Chill on Enemies
 {variant:2}{tags:fire,cold,lightning}(30-40)% reduced Duration of Ignite, Shock and Chill on Enemies
+]],[[
+Bonemeld
+Gold Amulet
+Requires Level 45
+Implicits: 1
+(12-20)% increased Rarity of Items found
+{tags:minion}+(1-2) to Level of all Minion Skills
+{tags:attribute}+(10-15) to all Attributes
++1% Chance to Block per Undead Minion
+{tags:minion}Minions Revive (30-50)% slower
+{tags:defences}+50 to Armour per Undead Minion
+]],[[
+Dreadroar
+Bloodstone Amulet
+Requires Level 42
+Implicits: 2
+Grants Skill: Level (1-20) Maul
+{tags:life}+(30-40) to maximum Life
+{tags:physical,attack}Adds (8-13) to (17-22) Physical Damage to Attacks
+{tags:defences}(30-40)% increased Armour
+(30-40)% increased Stun Buildup
+Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost
+{tags:life}Recover 1% of maximum Life per maximum Rage over 4 seconds when you Warcry while at maximum Rage
+Feral
+]],[[
+Fellflight
+Stellar Amulet
+Requires Level 42
+Implicits: 2
+Grants Skill: Level (1-20) Rend
+{tags:attribute}+(5-7) to all Attributes
+{tags:fire,attack}Adds (5-8) to (11-15) Fire damage to Attacks
+{tags:lightning,attack}Adds 1 to (17-21) Lightning damage to Attacks
+{tags:fire}(30-40)% increased Flammability Magnitude
+{tags:lightning}(20-30)% increased chance to Shock
+Gain a Power Charge every 3 seconds while Sprinting
+Gain 2 Rage per second while Sprinting
+Feral
+]],[[
+Nighthowl
+Lunar Amulet
+Requires Level 42
+Implicits: 2
+Grants Skill: Level (1-20) Shred
+{tags:defences}+(20-30) to maximum Energy Shield
+{tags:cold,attack}Adds (8-13) to (19-25) Cold damage to Attacks
+{tags:life}+(40-60) to maximum Life
+{tags:cold}+(30-42)% to Cold Resistance
+Hits that Freeze targets always inflict Bleeding
+{tags:cold}Every Rage also Grants 2% increased Freeze Buildup
+{tags:speed}10% increased Movement Speed while Sprinting
+Feral
+]],[[
+Vile Communion
+Lapis Amulet
+Requires Level 53
+Implicits: 1
+{tags:attribute}+(10-15) to Intelligence
+{tags:chaos,caster}+1 to Level of all Chaos Spell Skills
+Mana Flasks gain 0.5 charges per Second
+{tags:chaos}When you cast a Spell, set a Mana Flask with greater than 50% of maximum Charges remaining to 50%
+{tags:chaos}That Spell deals 2% more Chaos Damage over Time per Flask Charge removed this way
+Consume all Power Charges every 8 seconds to cause Mana Flasks to gain 20 Flask Charges per Power Charge Consumed
 ]],
 }

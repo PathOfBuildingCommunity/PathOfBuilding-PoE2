@@ -13,6 +13,15 @@ UniqueIncreasedCastSpeed17
 UniqueElementalResistancesPerPowerCharge1
 UniqueMaximumPowerChargesWand_1
 ]],[[
+Ashcaller
+Searing Wand
+UniqueSummonSpiritOfNgamahu1
+UniqueDamageGainedAsFire5
+UniqueMoreFireSpellDamageOnWeapon2
+UniqueBoostXFireSpellsOnCollectingFireInfusion1
+UniqueAncestralBoostEffectPerAncestralSpirit1
+UniqueMaximumFireInfusions1
+]],[[
 Cursecarver
 Acrid Wand
 League: Dawn of the Hunt
@@ -69,6 +78,14 @@ UniqueSpellDamageOnWeapon2
 UniqueLifeGainedFromEnemyDeath7
 UniqueGlobalChanceToBleed3
 UniqueSpellLifeCostPercent1
+]],[[
+Shattered Moon
+Frigid Wand
+UniqueSkillBloodMoonCrystals1
+UniqueMoreColdSpellDamageOnWeapon1
+UniqueChanceToBleedOnCritWithSpells1
+UniqueColdDamageContributesToBleeding1
+UniqueAggravateBleedOnFreezing1
 ]],[[
 The Wicked Quill
 Withered Wand
