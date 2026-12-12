@@ -3010,9 +3010,18 @@ function calcs.buildDefenceEstimations(env, actor)
 	output["sharedGuardAbsorbRate"] = m_min(modDB:Sum("BASE", nil, "GuardAbsorbRate"), 100)
 	if output["sharedGuardAbsorbRate"] > 0 then
 		output.OnlySharedGuard = true
-		output["sharedGuardAbsorb"] = calcLib.val(modDB, "GuardAbsorbLimit")
+		local guardLimit = calcLib.val(modDB, "GuardAbsorbLimit")
+		local guardCapFromEnergyShield = modDB:Flag(nil, "GuardMaximumBasedOnEnergyShield")
+		local guardCap = 2 * (guardCapFromEnergyShield and output.EnergyShield or output.Life)
+		output["sharedGuardAbsorb"] = m_min(guardLimit, guardCap)
 		local lifeProtected = output["sharedGuardAbsorb"] / (output["sharedGuardAbsorbRate"] / 100) * (1 - output["sharedGuardAbsorbRate"] / 100)
-		if breakdown then
+		if breakdown and output["sharedGuardAbsorbRate"] >= 100 then
+			breakdown["sharedGuardAbsorb"] = {
+				s_format("%d ^8(guard)", guardLimit),
+				s_format("%d ^8(maximum guard: 200%% of maximum %s)", guardCap, guardCapFromEnergyShield and "energy shield" or "life"),
+				s_format("= %d", output["sharedGuardAbsorb"]),
+			}
+		elseif breakdown then
 			breakdown["sharedGuardAbsorb"] = {
 				s_format("Total life protected:"),
 				s_format("%d ^8(guard limit)", output["sharedGuardAbsorb"]),
