@@ -365,7 +365,7 @@ function CompareTabClass:InitControls()
 		if mainSocketGroup then
 			local srcInstance = mainSocketGroup.displaySkillList[mainSocketGroup.mainActiveSkill].activeEffect.srcInstance
 			srcInstance.statSet = srcInstance.statSet or { }
-			srcInstance.statSet[value.grantedEffectId] = index
+			srcInstance.statSet[value.grantedEffectId] = value.val
 			entry.buildFlag = true
 		end
 	end)
@@ -603,7 +603,7 @@ function CompareTabClass:InitControls()
 		if mainSocketGroup then
 			local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
 			srcInstance.statSetCalcs = srcInstance.statSetCalcs or { }
-			srcInstance.statSetCalcs[value.grantedEffectId] = index
+			srcInstance.statSetCalcs[value.grantedEffectId] = value.val
 			self.primaryBuild.buildFlag = true
 		end
 	end)
@@ -754,7 +754,7 @@ function CompareTabClass:InitControls()
 		if mainSocketGroup then
 			local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
 			srcInstance.statSetCalcs = srcInstance.statSetCalcs or { }
-			srcInstance.statSetCalcs[value.grantedEffectId] = index
+			srcInstance.statSetCalcs[value.grantedEffectId] = value.val
 			entry.buildFlag = true
 		end
 	end)

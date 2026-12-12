@@ -12350,6 +12350,7 @@ skills["HeraldOfIcePlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_ice",
+			hidden = true,
 			statMap = {
 				["display_herald_of_ice_behaviour"] = {
 					flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ice" }),

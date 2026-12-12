@@ -601,6 +601,40 @@ function isValueInArrayPred(table, predicate)
 	end
 end
 
+-- Returns the stat set index to use for a granted effect
+-- Stat sets flagged as hidden can't be selected, so fall back to the first visible stat set
+function getSelectableStatSetIndex(grantedEffect, index)
+	local statSets = grantedEffect and grantedEffect.statSets
+	if not statSets or not (statSets[index or 1] and statSets[index or 1].hidden) then
+		return index or 1
+	end
+	for i, statSet in ipairs(statSets) do
+		if not statSet.hidden then
+			return i
+		end
+	end
+	return index or 1
+end
+
+-- Fills a stat set dropdown with the selectable stat sets of the active effect and selects the current one
+function populateStatSetDropDown(dropDown, activeEffect, suffix)
+	local grantedEffect = activeEffect.grantedEffect
+	local savedIndexes = activeEffect.srcInstance["statSet"..suffix]
+	local selectedIndex = getSelectableStatSetIndex(grantedEffect, savedIndexes and savedIndexes[grantedEffect.id])
+	wipeTable(dropDown.list)
+	dropDown.selIndex = 1
+	for i, statSet in ipairs(grantedEffect.statSets) do
+		if not statSet.hidden then
+			table.insert(dropDown.list, { val = i, label = statSet.label, grantedEffectId = grantedEffect.id })
+			if i == selectedIndex then
+				dropDown.selIndex = #dropDown.list
+			end
+		end
+	end
+	dropDown.enabled = #dropDown.list > 1
+	dropDown.shown = true
+end
+
 local weaponSetSlotSuffix = { "", " Swap", " Set 3" }
 -- "Weapon 1 Swap Jewel Socket 1" -> "Weapon 1 Jewel Socket 1"
 function baseWeaponSlotName(slotName)

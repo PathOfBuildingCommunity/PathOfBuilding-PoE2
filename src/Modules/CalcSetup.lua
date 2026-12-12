@@ -2362,9 +2362,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 									activeEffect.level = m_max(activeEffect.level + activeEffect.corruptLevel, 1)
 								end
 								if env.mode == "CALCS" then
-									activeEffect.statSetCalcs = { index = gemInstance.statSetCalcs and gemInstance.statSetCalcs[grantedEffect.id] or 1}
+									activeEffect.statSetCalcs = { index = getSelectableStatSetIndex(grantedEffect, gemInstance.statSetCalcs and gemInstance.statSetCalcs[grantedEffect.id]) }
 								else
-									activeEffect.statSet = { index = gemInstance.statSet and gemInstance.statSet[grantedEffect.id] or 1}
+									activeEffect.statSet = { index = getSelectableStatSetIndex(grantedEffect, gemInstance.statSet and gemInstance.statSet[grantedEffect.id]) }
 								end
 								if gemInstance.gemData then
 									local playerItems = env.player.itemList

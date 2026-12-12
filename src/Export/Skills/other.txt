@@ -541,6 +541,7 @@ statMap = {
 #from item
 #skill UniqueAtziriHeraldPlayer
 #set UniqueAtziriHeraldPlayer
+#hideSet
 #flags
 #mods
 #set UniqueAtziriHeraldExplosionPlayer

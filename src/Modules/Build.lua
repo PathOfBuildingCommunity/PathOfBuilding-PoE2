@@ -383,7 +383,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		local mainSocketGroup = self.skillsTab.socketGroupList[self.mainSocketGroup]
 		local srcInstance = mainSocketGroup.displaySkillList[mainSocketGroup.mainActiveSkill].activeEffect.srcInstance
 		srcInstance.statSet = srcInstance.statSet or { }
-		srcInstance.statSet[value.grantedEffectId] = index
+		srcInstance.statSet[value.grantedEffectId] = value.val
 		self.modFlag = true
 		self.buildFlag = true
 	end)
@@ -2109,13 +2109,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 			local activeSkill = displaySkillList[mainActiveSkill]
 			local activeEffect = activeSkill.activeEffect
 			if activeEffect then
-				wipeTable(controls.statSet.list)
-				for i, statSet in ipairs(activeEffect.grantedEffect.statSets) do
-					t_insert(controls.statSet.list, { val = i, label = statSet.label, grantedEffectId = activeEffect.grantedEffect.id })
-				end
-				controls.statSet.selIndex = activeEffect.srcInstance["statSet"..suffix] and activeEffect.srcInstance["statSet"..suffix][activeEffect.grantedEffect.id] or 1
-				controls.statSet.enabled = #controls.statSet.list > 1
-				controls.statSet.shown = true
+				populateStatSetDropDown(controls.statSet, activeEffect, suffix)
 				if activeEffect.grantedEffect.parts and #activeEffect.grantedEffect.parts > 1 then
 					controls.mainSkillPart.shown = true
 					wipeTable(controls.mainSkillPart.list)

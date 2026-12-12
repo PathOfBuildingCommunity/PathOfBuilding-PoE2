@@ -2608,4 +2608,36 @@ Elemental Weakness 20/0  1]])
 			end
 		end
 	end)
+
+	it("Herald skills don't offer their Buff stat set (issue #2229)", function()
+		for _, case in ipairs({ { "Herald of Ash", "Explosion" }, { "Herald of Blood", "Explosion" }, { "Herald of Ice", "Explosion" }, { "Herald of Thunder", "Bolt" } }) do
+			newBuild()
+			local gemName, expectedLabel = case[1], case[2]
+			build.skillsTab:PasteSocketGroup(gemName .. " 20/0  1")
+			build.mainSocketGroup = 1
+			-- Builds that stored the hidden Buff stat set fall back to the first selectable one
+			for _, savedIndex in ipairs({ false, 1 }) do
+				local gemInstance = build.skillsTab.socketGroupList[1].gemList[1]
+				gemInstance.statSet = savedIndex and { [gemInstance.gemData.grantedEffect.id] = savedIndex } or { }
+				build.buildFlag = true
+				runCallback("OnFrame")
+
+				local activeEffect = build.calcsTab.mainEnv.player.mainSkill.activeEffect
+				assert.are.equals(expectedLabel, activeEffect.statSet.statSet.label, gemName)
+				assert.are.equals(1, #build.controls.statSet.list, gemName)
+				assert.are.equals(expectedLabel, build.controls.statSet.list[build.controls.statSet.selIndex].label, gemName)
+				assert.are.equals(2, build.controls.statSet.list[1].val, gemName)
+			end
+		end
+	end)
+
+	it("selecting a stat set stores the stat set index rather than the dropdown position", function()
+		build.skillsTab:PasteSocketGroup("Herald of Ash 20/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local dropDown = build.controls.statSet
+		dropDown.selFunc(1, dropDown.list[1])
+		local gemInstance = build.skillsTab.socketGroupList[1].gemList[1]
+		assert.are.equals(2, gemInstance.statSet[gemInstance.gemData.grantedEffect.id])
+	end)
 end)
