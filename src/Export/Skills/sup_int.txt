@@ -189,6 +189,10 @@ statMap = {
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
 #flags hit area
+-- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
+-- Do replace this if it returns later
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionLifeMultiplier", 0.25)
 #mods
 #skillEnd
 
@@ -1195,13 +1199,6 @@ statMap = {
 #set TriggeredManaFlarePlayer
 #flags spell area
 #baseMod skill("currentManaPercentage", true)
-statMap = {
-	["support_mana_flare_%_of_current_mana_consumed"] = {
-		mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-		mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-		div = 100,
-	},
-},
 #mods
 #skillEnd
 
@@ -1763,7 +1760,13 @@ statMap = {
 
 #skill TriggeredLundarasGalePlayer
 #set TriggeredLundarasGalePlayer
-#flags
+#flags spell area duration projectile
+statMap = {
+	["twister_hit_interval_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 
@@ -1792,7 +1795,8 @@ statMap = {
 
 #skill TriggeredManaFlareAttackPlayer
 #set TriggeredManaFlareAttackPlayer
-#flags
+#flags nonWeaponAttack area
+#baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
 

@@ -9591,6 +9591,8 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
+				spell = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -9712,6 +9714,8 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
+				spell = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },

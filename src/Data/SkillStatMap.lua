@@ -346,17 +346,22 @@ return function(mod, flag, skill)
 	skill("chanceToTriggerOnCrit", nil),
 },
 ["support_trigger_mana_flare_on_crit"] = {
-	skill("triggerOnCrit", true),
-	skill("chanceToTriggerOnCrit", 100),
+	mod("TriggeredSkillMod", "LIST", { mod = flag("TriggerOnCrit", { type = "SkillName", skillName = "Mana Flare" }) }),
+},
+["support_mana_flare_%_of_current_mana_consumed"] = {
+	mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+	mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+	div = 100,
 },
 ["chance_to_trigger_volcanic_eruption"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 },
-["triggered_by_support_fan_the_flames_%"] = {
-	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "SkillName", skillName = "Fan the Flames" }, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	value = 100,
 },
 ["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
-	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "SkillName", skillName = "Fiery Death" }, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
 },
 ["triggered_by_frozen_spite_support_%"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
@@ -3010,7 +3015,7 @@ return function(mod, flag, skill)
 },
 -- Other
 ["triggered_skill_damage_+%"] = {
-	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),
+	mod("Damage", "INC", nil),
 },
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),

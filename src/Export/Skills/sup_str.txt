@@ -1903,13 +1903,13 @@ statMap = {
 
 #skill TriggeredFanTheFlamesSpellPlayer
 #set TriggeredFanTheFlamesSpellPlayer
-#flags
+#flags spell area
 #mods
 #skillEnd
 
 #skill TriggeredFanTheFlamesSpellPlayerTwo
 #set TriggeredFanTheFlamesSpellPlayerTwo
-#flags
+#flags spell area
 #mods
 #skillEnd
 
