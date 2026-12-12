@@ -30,6 +30,22 @@ describe("TestDefence", function()
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
 
+	it("reserves Nightguard from Embrace the Night independently of Darkness", function()
+		build.characterLevelAutoMode = false
+		build.characterLevel = 50
+		local node = build.spec.nodes[14793]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.configTab.input.customMods = "+5 to Maximum Darkness"
+		build.configTab.input.reservedNightguard = 30
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(100 + 10 * build.characterLevel, output.Nightguard)
+		assert.are.equal(output.Nightguard - 30, output.UnreservedNightguard)
+	end)
+
 	it("converts total energy shield modifiers to mana", function()
 		build.configTab.input.customMods = "Convert 100% of maximum Energy Shield to maximum Mana\n100% increased maximum Mana"
 		build.configTab:BuildModList()

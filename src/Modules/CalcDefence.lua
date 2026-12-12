@@ -129,19 +129,18 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 end
 
 
--- Calculate Darkness and Darkness Reservation
+-- Calculate Nightguard and Nightguard Reservation
 ---@param actor table
-function calcs.doActorDarkness(actor)
+function calcs.doActorNightguard(actor)
 	local modDB = actor.modDB
 	local output = actor.output
-	local condList = modDB.conditions
-	local inc = modDB:Sum("INC", nil, "Darkness")
-	local base = modDB:Sum("BASE", nil, "Darkness")
-	output.Darkness = base * (1+inc/100)
+	local inc = modDB:Sum("INC", nil, "Nightguard")
+	local base = modDB:Sum("BASE", nil, "Nightguard")
+	output.Nightguard = base * (1+inc/100)
 
-	local reserved = modDB:Sum("BASE", nil, "ReservedDarkness")
-	output.ReservedDarkness = m_min(reserved, output.Darkness)
-	output.UnreservedDarkness = output.Darkness - output.ReservedDarkness
+	local reserved = modDB:Sum("BASE", nil, "ReservedNightguard")
+	output.ReservedNightguard = m_min(reserved, output.Nightguard)
+	output.UnreservedNightguard = output.Nightguard - output.ReservedNightguard
 end
 
 -- Return the gem count of the specified skill and it's enabled status
@@ -1650,8 +1649,8 @@ function calcs.defence(env, actor)
 	-- Calculate life and mana reservations
 	calcs.doActorLifeManaSpiritReservation(actor)
 
-	-- Calculate darkness and darkness reservation
-	calcs.doActorDarkness(actor)
+	-- Calculate nightguard and nightguard reservation
+	calcs.doActorNightguard(actor)
 
 	-- Stormweaver's Force of Will adds effect per max mana. Needs to happen before mana regen is calculated
 	if modDB.conditions["AffectedByArcaneSurge"] or modDB:Flag(nil, "Condition:ArcaneSurge") then
