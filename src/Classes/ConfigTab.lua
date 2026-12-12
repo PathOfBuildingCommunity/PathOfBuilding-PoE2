@@ -995,6 +995,10 @@ function ConfigTabClass:Load(xml, fileName)
 			configSet.customModsList = { { title = "Default", enabled = true, text = "" } }
 		end
 		if configSet.input then
+			if configSet.input.reservedDarkness then
+				configSet.input.reservedNightguard = configSet.input.reservedNightguard or configSet.input.reservedDarkness
+				configSet.input.reservedDarkness = nil
+			end
 			configSet.input.customMods = nil
 		end
 	end
