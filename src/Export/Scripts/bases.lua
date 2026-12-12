@@ -5,6 +5,8 @@ loadStatFile("stat_descriptions.csd")
 
 local s_format = string.format
 
+local displaySkills = { }
+
 local directiveTable = { }
 local bases = { All = { } }
 -- Each base Id is written once. Explicit #base directives take precedence over #baseMatch
@@ -178,12 +180,23 @@ directiveTable.base = function(state, args, out)
 	for _, mod in ipairs(implicitMods) do
 		local modDesc = describeMod(mod)
 		for _, line in ipairs(modDesc) do
+			-- Keep tags on their stat when a skill line precedes it.
+			while #implicitModTypes < #implicitLines do
+				table.insert(implicitModTypes, "")
+			end
 			table.insert(implicitLines, (mod.IsUnscalable and "{unscalable}" or "")..line)
 			table.insert(implicitModTypes, modDesc.modTags)
 		end
 		local skillImplicit = characterSkillMods:GetRow("Mod", mod)
 		if skillImplicit then
-			table.insert(implicitLines, "Grants Skill: " .. skillImplicit.SkillGem.BaseItemType.Name)
+			-- Different weapon types can display the same skill name with different gems.
+			local gem = skillImplicit.SkillGem.BaseItemType
+			local line = "Grants Skill: " .. gem.Name
+			table.insert(implicitLines, line)
+			displaySkills[state.type] = displaySkills[state.type] or { }
+			local previous = displaySkills[state.type][line]
+			assert(not previous or previous.gameId == gem.Id, "Ambiguous display skill for " .. state.type .. ": " .. line)
+			displaySkills[state.type][line] = { gameId = gem.Id, offHandOnly = skillImplicit.OffHandOnly }
 		end
 	end
 	local inherentSkillType = dat("ItemInherentSkills"):GetRow("BaseItemType", baseItemType)
@@ -547,6 +560,8 @@ for _, name in pairs(itemTypes) do
 	processTemplateFile(name, "Bases/", "../Data/Bases/", directiveTable)
 end
 
+local utils = LoadModule("../Modules/Utils")
+utils.saveTableToFile("../Data/CharacterSkillDisplayMods.lua", displaySkills, "Equipment skills keyed by item type and implicit text.")
 print("Item bases exported.")
 
 processTemplateFile("Rares", "Bases/", "../Data/", directiveTable)

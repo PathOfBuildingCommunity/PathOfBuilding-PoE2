@@ -1006,6 +1006,8 @@ local function getSocketGroupReimportKey(socketGroup)
 	end
 	return table.concat({
 		tostring(#socketGroup.gemList),
+		-- Same-name variants can arrive in a different order on reimport.
+		socketGroup.gemList[1] and socketGroup.gemList[1].skillId or "",
 		table.concat(gemNameParts, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR),
 	}, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR)
 end
@@ -1136,6 +1138,46 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		self:ImportItem(itemData)
 	end
 
+	-- Several default attacks share a name. Resolve variants from the same weapon pairs as CalcSetup.
+	local defaultSkills = { }
+	local itemsTab = self.build.itemsTab
+	for set = 1, itemsTab:GetWeaponSetCount() do
+		local mainItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 1", set)].selItemId]
+		local offItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 2", set)].selItemId]
+		local mainSkills, offSkills = itemLib.getDefaultSkills(mainItem, offItem)
+		for hand, gems in ipairs({ mainSkills, offSkills }) do
+			local item = hand == 1 and mainItem or offItem
+			for _, gem in ipairs(gems) do
+				if gem then
+					defaultSkills[gem.name] = defaultSkills[gem.name] or { }
+					t_insert(defaultSkills[gem.name], { id = gem.id, base = item and item.base })
+				end
+			end
+		end
+	end
+
+	-- Reserve exact weapon matches before assigning entries without requirements.
+	-- The character response need not list same-name skills in weapon set order.
+	local matchedSkills = { }
+	for _, skill in pairs(charData.skills) do
+		local requirement = skill.weaponRequirements and skill.weaponRequirements[1]
+		local value = requirement and requirement.values and requirement.values[1]
+		if value and value[1] then
+			local requiredType = escapeGGGString(value[1])
+			local name = sanitiseText(skill.typeLine)
+			local variants = defaultSkills[name]
+			local index = variants and isValueInArrayPred(variants, function(variant)
+				local base = variant.base
+				return base and (base.type == requiredType or base.subType == requiredType or base.tags[requiredType:lower()])
+			end)
+			if index then
+				matchedSkills[skill] = t_remove(variants, index).id
+			elseif name == "Mace Strike" and requiredType == "Two Hand Mace" then
+				matchedSkills[skill] = self.build.data.characterMeleeSkills[requiredType].Any[1].id
+			end
+		end
+	end
+
 	local funcGetGemInstance = function(skillData)
 		local typeLine = sanitiseText(skillData.typeLine) .. (skillData.support and " Support" or "")
 		local gemId = self.build.data.gemForBaseName[typeLine:lower()]
@@ -1147,25 +1189,14 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			gemId = "Metadata/Items/Gems/SkillGemSummonBeast"
 		end
 
-		-- Prefer the character skill requirement, then fall back to equipped items for older responses and dual wielding.
-		if typeLine:match("Mace Strike") then
-			local weaponRequirement = skillData.weaponRequirements and skillData.weaponRequirements[1]
-			local requiredWeaponType = weaponRequirement and escapeGGGString(weaponRequirement.values[1][1])
-			local mainItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 1"].selItemId]
-			local offItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 2"].selItemId]
+		local variants = defaultSkills[typeLine]
+		if matchedSkills[skillData] then
+			gemId = matchedSkills[skillData]
+		elseif variants and variants[1] then
+			gemId = t_remove(variants, 1).id
+		elseif typeLine == "Mace Strike" then
 			-- Facebreaker uses the one-handed variant when no mace is equipped.
-			local mainType = requiredWeaponType == "Two Hand Mace" and requiredWeaponType
-				or mainItem and mainItem.base.type == "Two Hand Mace" and mainItem.base.type or "One Hand Mace"
-			local offType = requiredWeaponType ~= "Two Hand Mace" and offItem and offItem.base.type or "Unarmed"
-			local maceSkills = self.build.data.characterMeleeSkills[mainType]
-			gemId = (maceSkills[offType] or maceSkills.Unarmed)[1].id
-		elseif typeLine:match("Spear Stab") then
-			local mainItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 1"].selItemId]
-			local swapItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 1 Swap"].selItemId]
-			local slot = (not mainItem or mainItem.base.type ~= "Spear") and swapItem and swapItem.base.type == "Spear" and "Weapon 2 Swap" or "Weapon 2"
-			local offItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet[slot].selItemId]
-			local offType = offItem and offItem.base.tags.buckler and "Buckler" or "Unarmed"
-			gemId = self.build.data.characterMeleeSkills.Spear[offType][1].id
+			gemId = self.build.data.characterMeleeSkills["One Hand Mace"].Any[1].id
 		end
 
 		if gemId then

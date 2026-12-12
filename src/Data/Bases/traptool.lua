@@ -29,7 +29,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3"] = {
 	quality = 20,
 	tags = { default = true, ezomyte_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nPhysical Damage is Pinning",
-	implicitModTypes = { { "physical" }, },
+	implicitModTypes = { {  }, { "physical" }, },
 	weapon = { PhysicalMin = 11, PhysicalMax = 20, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 11, dex = 14, int = 14, },
 }
@@ -49,7 +49,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5"] = {
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nIgnites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
-	implicitModTypes = { {  }, {  }, },
+	implicitModTypes = { {  }, {  }, {  }, },
 	weapon = { PhysicalMin = 14, PhysicalMax = 24, FireMin = 7, FireMax = 12, CritChanceBase = 10, AttackRateBase = 1.65, Range = 120, },
 	req = { level = 21, dex = 23, int = 23, },
 }
@@ -69,7 +69,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap7"] = {
 	quality = 20,
 	tags = { default = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nImpaling Hits with this Weapon Impale +1 time",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 21, PhysicalMax = 43, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 33, dex = 34, int = 34, },
 }
@@ -89,7 +89,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9"] = {
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSnares targets Hit",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 28, PhysicalMax = 47, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 45, dex = 45, int = 45, },
 }
@@ -99,7 +99,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10"] = {
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nTrap Rearm time is 4 seconds\nTraps have 100% Surpassing Chance to Rearm",
-	implicitModTypes = { {  }, {  }, },
+	implicitModTypes = { {  }, {  }, {  }, },
 	weapon = { PhysicalMin = 40, PhysicalMax = 61, CritChanceBase = 10, AttackRateBase = 1.5, Range = 120, },
 	req = { level = 48, dex = 48, int = 48, },
 }
@@ -119,7 +119,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12"] = {
 	quality = 20,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown Use",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 31, PhysicalMax = 58, CritChanceBase = 10, AttackRateBase = 1.8, Range = 120, },
 	req = { level = 57, dex = 56, int = 56, },
 }
@@ -129,7 +129,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13"] = {
 	quality = 20,
 	tags = { default = true, ranged = true, thebeast_basetype = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\n+1 to Trap Limit",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 36, PhysicalMax = 59, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 61, dex = 54, int = 64, },
 }
@@ -139,7 +139,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3Endgame"] = {
 	quality = 20,
 	tags = { default = true, ezomyte_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nPhysical Damage is Pinning",
-	implicitModTypes = { { "physical" }, },
+	implicitModTypes = { {  }, { "physical" }, },
 	weapon = { PhysicalMin = 39, PhysicalMax = 73, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 67, dex = 67, int = 67, },
 }
@@ -159,7 +159,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5Endgame"] = {
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nIgnites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
-	implicitModTypes = { {  }, {  }, },
+	implicitModTypes = { {  }, {  }, {  }, },
 	weapon = { PhysicalMin = 38, PhysicalMax = 63, FireMin = 20, FireMax = 34, CritChanceBase = 10, AttackRateBase = 1.65, Range = 120, },
 	req = { level = 75, dex = 85, int = 85, },
 }
@@ -189,7 +189,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9Endgame"] = {
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSnares targets Hit",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 40, PhysicalMax = 67, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 76, dex = 87, int = 87, },
 }
@@ -199,7 +199,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10Endgame"] = {
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nTrap Rearm time is 4 seconds\nTraps have 100% Surpassing Chance to Rearm",
-	implicitModTypes = { {  }, {  }, },
+	implicitModTypes = { {  }, {  }, {  }, },
 	weapon = { PhysicalMin = 59, PhysicalMax = 88, CritChanceBase = 10, AttackRateBase = 1.5, Range = 120, },
 	req = { level = 77, dex = 89, int = 89, },
 }
@@ -209,7 +209,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12Endgame"] = {
 	quality = 20,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown Use",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 41, PhysicalMax = 75, CritChanceBase = 10, AttackRateBase = 1.75, Range = 120, },
 	req = { level = 79, dex = 93, int = 93, },
 }
@@ -219,7 +219,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13Endgame"] = {
 	quality = 20,
 	tags = { default = true, ranged = true, thebeast_basetype = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\n+1 to Trap Limit",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 43, PhysicalMax = 71, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 78, dex = 86, int = 100, },
 }

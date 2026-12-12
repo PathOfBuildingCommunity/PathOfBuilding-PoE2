@@ -39,6 +39,7 @@ local itemTypes = {
 	"sceptre",
 	"sword",
 	"talisman",
+	"traptool",
 	"wand",
 	"body",
 	"gloves",
@@ -616,6 +617,7 @@ data.weaponTypeInfo = {
 	["None"] = { oneHand = true, melee = true, flag = "Unarmed" },
 	["Bow"] = { oneHand = false, melee = false, flag = "Bow" },
 	["Crossbow"] = { oneHand = false, melee = false, flag = "Crossbow" },
+	["TrapTool"] = { oneHand = false, melee = false, flag = "TrapTool" },
 	["Claw"] = { oneHand = true, melee = true, flag = "Claw" },
 	["Dagger"] = { oneHand = true, melee = true, flag = "Dagger" },
 	["Spear"] = { oneHand = true, melee = true, flag = "Spear" },
@@ -1127,12 +1129,27 @@ end
 
 -- Resolve exported default-attack gem IDs once. Keep missing entries as false so
 -- later entries are still processed when a skill is not implemented yet.
+local function gemByGameId(gameId)
+	local variants = data.gemsByGameId[gameId]
+	return variants and variants[next(variants)] or false
+end
+local weaponPairSkills = { }
 for _, offHandSkills in pairs(data.characterMeleeSkills) do
 	for _, gems in pairs(offHandSkills) do
 		for index, gameId in ipairs(gems) do
-			local variants = data.gemsByGameId[gameId]
-			gems[index] = variants and variants[next(variants)] or false
+			weaponPairSkills[gameId] = true
+			gems[index] = gemByGameId(gameId)
 		end
+	end
+end
+
+data.characterSkillDisplayMods = { }
+for itemType, skills in pairs(LoadModule("Data/CharacterSkillDisplayMods")) do
+	data.characterSkillDisplayMods[itemType] = { }
+	for line, display in pairs(skills) do
+		data.characterSkillDisplayMods[itemType][line:lower()] = display
+		display.gem = gemByGameId(display.gameId)
+		display.fromWeaponPair = weaponPairSkills[display.gameId]
 	end
 end
 
