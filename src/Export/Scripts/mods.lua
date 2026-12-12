@@ -13,6 +13,7 @@ local Domains = {
 	Veiled = 28,
 	-- not actually present on the table, but still referenced by mods
 	IncursionLimb = 37,
+	AssassinCoin = 40,
 }
 
 local GenTypes = {
@@ -234,6 +235,9 @@ writeMods("../Data/ModJewel.lua", function(mod)
 end)
 writeMods("../Data/ModIncursionLimb.lua", function(mod)
 	return (mod.Domain == Domains.IncursionLimb and mod.GenerationType == GenTypes.Intrinsic)
+end)
+writeMods("../Data/ModAssassinCoin.lua", function(mod)
+	return (mod.Domain == Domains.AssassinCoin and (mod.GenerationType == GenTypes.Prefix or mod.GenerationType == GenTypes.Suffix))
 end)
 writeMods("../Data/ModItemExclusive.lua",
 	-- contains primarily uniques and items implicits but also other mods only available on a single base or unique.

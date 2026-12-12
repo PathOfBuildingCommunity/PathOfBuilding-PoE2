@@ -1334,6 +1334,9 @@ local function getItemForGrantedPassiveSlot(spec, itemsTab, slot, allocNodes, ov
 	if slotName == "Ring 3" and not nodesModsList:Flag(nil, "AdditionalRingSlot") then
 		return
 	end
+	if slotName:match("Prospero's Coin") and not nodesModsList:Flag(nil, "EnableProsperosCoins") then
+		return
+	end
 	if slotName == override.repSlotName then
 		return override.repItem
 	end
