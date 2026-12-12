@@ -48,6 +48,7 @@ return function(mod, flag)
 #emit
 
 #monster Metadata/Monsters/Hellhound/HellhoundPlayerSummoned SummonedHellhound
+#limit ActiveInfernalHoundLimit
 #emit
 
 #monster Metadata/Monsters/LeagueAncestral/AncestralTurtleTotemSpirit AncestralSpiritTurtle
