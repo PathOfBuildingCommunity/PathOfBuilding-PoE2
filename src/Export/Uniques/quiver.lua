@@ -80,5 +80,25 @@ UniqueAddedPhysicalDamage5
 UniqueIncreasedPhysicalDamageReductionRating4
 UniqueProjectileSpeed3
 UniqueBlockPercent2
+]],[[
+Spinehail
+Penetrating Quiver
+UniqueMinionReviveSpeed6
+UniqueMinionReservationEfficiency1
+UniqueSacrificeMinionToFireAdditionalArrows1
+UniqueSacrificedMinionBowAttacksArePinning1
+UniqueSacrificedMinionBowAttacksGainPhysical1
+]],[[
+The Thaumic Draw
+Volant Quiver
+UniqueGrantsArchmageSkill1
+UniqueGrantsManaTempestSkill1
+UniqueIncreasedMana56
+UniqueIncreasedAttackSpeed18
+UniqueManaLeechLocal3
+UniqueManaFlaskRecovery1
+UniqueArchmageAffectsAttacks1
+UniqueManaLeechAlsoBasedOnLightningDamage1
+UniqueManaTempestAffectsAttacks1
 ]],
 }

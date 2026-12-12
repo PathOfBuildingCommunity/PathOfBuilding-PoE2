@@ -120,6 +120,46 @@ Grants Skill: Level (1-20) Icestorm
 {variant:2}2% increased Spell Damage per 10 Intelligence
 {variant:1}Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by (20-30)%
 {variant:2}Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by (50-60)%
+]],[[
+Ervig's Cane
+Druidic Staff
+Implicits: 2
+Grants Skill: Level (1-20) Crushing Earth
+Grants Skill: Level (1-20) Fungal Terrain
++20 Strength Requirement
+(49-61)% more Spell Physical Damage
+(5-10)% increased Cast Speed
+(70-100)% increased Stun Buildup
+(10-20)% increased Area of Effect
+Cannot be Light Stunned while Channeling
+Enemies you Heavy Stun are permanently Crushed
+Enemies you Hinder are Dazed
+]],[[
+Screamcatcher
+Roaring Staff
+Implicits: 2
+Grants Skill: Level (1-20) Unleash
+Grants Skill: Level (1-20) Eternal Screams
+(83-97)% more Spell Damage
++30 to Intelligence
++3 to Level of all Physical Spell Skills
+Debuffs you inflict have (20-30)% increased Slow Magnitude
+Deal no Elemental Damage
+Enemies Pinned by you are Pacified
+50% increased Pin Buildup
+Trigger Eternal Screams when you Pin a target
+]],[[
+The Watcher in the Dark
+Rotwood Oar
+Implicits: 2
+Grants Skill: Level (1-20) Abyssal Pact
+Grants Skill: Level (1-20) Lightless Stalker
++(100-150) to Spirit
++1 to Level of all Minion Skills
+(10-20)% reduced Cast Speed
+Minions deal (80-120)% increased Damage
+Minions explode on death, dealing (8-12)% of their maximum
+life as Physical Damage to enemies within 2 metres
 ]],
 -- Weapon: Warstaff
 [[
@@ -247,5 +287,17 @@ Grants Skill: Level (1-20) Feast of Flesh
 {variant:12}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
 {variant:12}{desecrated}You have Unholy Might
 {variant:10}{desecrated}(40-50)% increased Pin Buildup
+]],[[
+Ako's Answer
+Barrier Quarterstaff
+Implicits: 1
++(12-18)% to Block chance
+(130-180)% increased Physical Damage
++(1-3) to Level of all Melee Skills
+50% increased Stun Buildup
+Strike skills which create Bells are Ancestrally Boosted
+Skills which create Bells have +2 to Limit
+Bells you create are Immune to Elemental Ailments
+Hits with this weapon do not count towards the number of Hits Bells take to destroy
 ]],
 }

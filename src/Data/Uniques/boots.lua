@@ -65,6 +65,26 @@ Variant: Current
 (50-100)% increased Armour
 50% increased Attribute Requirements
 Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed
+]],[[
+Kaom's Roots
+Monument Greaves
+Implicits: 1
+Grants Skill: Level (1-20) Mountain's Wake
++(200-350) to maximum Life
+Cannot be Knocked Back
+Cannot be Light Stunned
+Your speed is unaffected by Slows
+Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15
+Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.2 seconds while moving
+]],[[
+Torchoak Step
+Reefsteel Greaves
+(15-20)% increased Movement Speed
+(60-80)% increased Armour
++(15-25)% to Fire Resistance
+(20-30)% increased Totem Placement speed
+Totems gain Fire Thorns damage equal to (80-100)% of their maximum Life
+Your Totems Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to (160-200)% of their maximum Life
 ]],
 -- Boots: Evasion
 [[
@@ -96,6 +116,10 @@ Variant: Current
 {variant:1}+(5-15)% to Lightning Resistance
 {variant:2}+(15-25)% to Lightning Resistance
 Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again
+]],[[
+Seven-League Step
+Featherweight Boots
+40% increased Movement Speed
 ]],[[
 Thunderstep
 Studded Boots
@@ -208,6 +232,16 @@ Grants Skill: Level (1-20) Black Powder Blitz
 Gain Deflection Rating equal to 20% of Armour
 +(200-300) to Stun Threshold
 You cannot Sprint
+]],[[
+Duskblight
+Bold Sabatons
+Implicits: 1
+Grants Skill: Level (1-20) Impurity
+(20-25)% increased Movement Speed
+(120-150)% increased Armour and Evasion
+(20-30)% increased Light Radius
++(40-50)% of Armour also applies to Chaos Damage
+(40-50)% of Evasion Rating also grants Chaos Damage reduction
 ]],
 -- Boots: Armour/Energy Shield
 [[
@@ -249,6 +283,16 @@ Variant: Current
 +(30-50) to maximum Mana
 +(17-23)% to Chaos Resistance
 Dodge Roll passes through Enemies
+]],[[
+Nightwalker
+Frayed Shoes
+Implicits: 1
+Grants Skill: Level (1-20) Shadowstep
+10% increased Movement Speed
++(20-30) to Evasion Rating
++(15-25) to maximum Energy Shield
+(20-30)% increased Damage with Ambushing Skills
+10% increased Movement Speed while in Stealth
 ]],[[
 Powertread
 Hunting Shoes

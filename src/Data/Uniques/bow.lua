@@ -123,5 +123,31 @@ Chaos Damage from Hits also Contributes to Shock Chance
 Widowhail
 Crude Bow
 (150-250)% increased bonuses gained from Equipped Quiver
+]],[[
+The Flame of Hope
+Tribal Bow
+Implicits: 2
+Grants Skill: Level (1-20) Blazing Vortex
+Targets can be affected by +1 of your Poisons at the same time
+Adds (152-195) to (449-517) Fire Damage
+(13-18)% increased Attack Speed
+Ignites inflicted with this Weapon Spread to other
+Enemies that stay within 2 metres for 0.5 seconds
+Modifiers which make Ignite deal damage faster also affect how quickly it Spreads
+Ignites you inflict deal Damage (50-100)% faster
+Avatar of Fire
+]],[[
+Windripper
+Double Limb Bow
+Implicits: 2
+Grants Skill: Level (1-20) Perfect Squall
+Repeatable Attacks have (20-25)% chance to Repeat an additional time
+(80-120)% increased Physical Damage
+Gain (20-30)% of Damage as Extra Lightning Damage
+Gain (20-30)% of Damage as Extra Cold Damage
+(12-18)% increased Attack Speed
+Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters
+Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters
+(30-50)% increased Magnitude of Non-Damaging Ailments you inflict
 ]],
 }
