@@ -120,6 +120,25 @@ return function(mod, flag, skill)
 	skill("PhysicalDot", nil),
 	div = 60,
 },
+-- Decay (1.0)
+["base_decay_to_inflict_per_minute"] = {
+	skill("decayPerSecond", nil),
+	div = 60,
+},
+["base_decay_to_consume_per_minute"] = {
+	skill("decayRemovedPerSecond", nil),
+	div = 60,
+},
+["base_chaos_damage_to_deal_per_minute_if_target_has_decay"] = {
+	skill("ChaosDotIfDecay", nil),
+	div = 60,
+},
+["support_decay_decay_inflicted_+%_final"] = {
+	mod("DecayInflicted", "MORE", nil),
+},
+["support_decay_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
 ["critical_ailment_dot_multiplier_+"] = {
 	mod("DotMultiplier", "BASE", nil, 0, 0, {type = "Condition", var = "CriticalStrike"})
 },

@@ -1235,6 +1235,24 @@ return {
 	}, },
 } }
 } },
+{ 1, "DecayDebuff", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Decay Debuff", data = {
+	extra = "{0:output:DecayUptimeRatio}% uptime",
+	flag = "decayInteraction",
+	{ label = "Decay Inflicted", haveOutput = "DecayInflicted", { format = "{1:output:DecayInflicted}/s",
+		{ label = "Player modifiers", modName = "DecayInflicted", cfg = "skill" },
+	}, },
+	{ label = "Total Inflicted", { format = "{1:output:DecayInflictedTotal}/s",
+		{ breakdown = "DecayInflictedTotal" },
+		{ label = "Config", modName = "DecayInflictedPerSecond" },
+	}, },
+	{ label = "Total Removed", { format = "{1:output:DecayRemovedTotal}/s",
+		{ breakdown = "DecayRemovedTotal" },
+	}, },
+	{ label = "Decay Uptime", { format = "{0:output:DecayUptimeRatio}%",
+		{ breakdown = "DecayUptimeRatio" },
+	}, },
+} }
+} },
 { 1, "LeechGain", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Leech & Gain on Hit", data = {
 	-- Life Leech
 	{ label = "Life Leech Base", flag = "leechLife", notFlag = "attack", haveOutput = "LifeLeechBaseMax", { format = "{0:output:LifeLeechBaseEffective}",

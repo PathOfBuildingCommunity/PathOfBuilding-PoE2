@@ -6326,6 +6326,12 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ImpaleModifier", "CHANCE", "ImpaleChance")
 	end
 
+	-- Decay debuff (1.0): totals are calculated for the whole build in calcs.perform
+	if output.DecayUptimeRatio then
+		skillFlags.decayInteraction = true
+		output.DecayInflicted = activeSkill.decayInflicted
+	end
+
 	if canDealDamageOverTime and skillData.decay and canDeal.Chaos then
 		-- Calculate DPS for Decay effect
 		skillFlags.decay = true
@@ -6444,8 +6450,16 @@ function calcs.offence(env, actor, activeSkill)
 		dotTypeCfg.keywordFlags = bor(dotTypeCfg.keywordFlags, KeywordFlag[damageType.."Dot"])
 		activeSkill["dot"..damageType.."Cfg"] = dotTypeCfg
 		local baseVal
+		local decayBonus
 		if canDeal[damageType] then
 			baseVal = skillData[damageType.."Dot"] or 0
+			if skillData[damageType.."DotIfDecay"] then
+				-- Extra damage while the target has Decay; this skill removes Decay, so it lasts only as long as the Decay does
+				skillFlags.removesDecay = true
+				decayBonus = skillData[damageType.."DotIfDecay"]
+				output.DecayBonusUptime = (output.DecayUptimeRatio or 0) / 100
+				baseVal = baseVal + decayBonus * output.DecayBonusUptime
+			end
 		else
 			baseVal = 0
 		end
@@ -6486,6 +6500,13 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if breakdown then
 				breakdown[damageType.."Dot"] = { }
+				if decayBonus then
+					t_insert(breakdown[damageType.."Dot"], "Base damage per second:")
+					t_insert(breakdown[damageType.."Dot"], s_format("%.1f ^8(base damage)", baseVal - decayBonus * output.DecayBonusUptime))
+					t_insert(breakdown[damageType.."Dot"], s_format("+ %.1f ^8(extra damage while target has Decay)", decayBonus))
+					t_insert(breakdown[damageType.."Dot"], s_format("x %.2f ^8(Decay uptime)", output.DecayBonusUptime))
+					t_insert(breakdown[damageType.."Dot"], s_format("= %.1f", baseVal))
+				end
 				breakdown.dot(breakdown[damageType.."Dot"], baseVal, inc, more, mult, nil, aura, effMult, total)
 			end
 		end
