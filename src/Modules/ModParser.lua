@@ -3517,7 +3517,7 @@ local specialModList = {
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
 	},
-	["idols socketed in this item gain the benefits of their bonded modifiers"] = {
+	["o?t?h?e?r? ?idols socketed in this item gain the benefits of their bonded modifiers"] = {
 		flag("SocketedIdolsUseBondedModifiers"),
 	},
 	-- Item local modifiers

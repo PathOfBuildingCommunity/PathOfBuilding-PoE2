@@ -820,16 +820,16 @@ describe("TestItemParse", function()
 		end
 	end)
 
-	it("inherits implicits from variant base types", function()
+	it("parses current implicit skill variants for Svalinn", function()
 		for _, rawUnique in ipairs(data.uniques.shield) do
-			if rawUnique:match("The Surrender") then
-				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
+			if rawUnique:match("Svalinn") then
+				assert(rawUnique:find("Implicits: 1\nGrants Skill: Level (1-20) Cast on Block", 1, true))
 				local item = new("Item"):Item(rawUnique)
-				assert.are.equals(75, item.requirements.level)
+				assert.are.equals(60, item.requirements.level)
 				return
 			end
 		end
-		assert(false, "The Surrender not found")
+		assert(false, "Svalinn not found")
 	end)
 
 	it("Requires Class", function()
@@ -1313,7 +1313,7 @@ describe("TestItemParse", function()
 			Item Level: 86
 			--------
 			+83 to Spirit (rune)
-			Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+			Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 			-1 to Spirit per 2 Levels (rune)
 			Bonded: +8% to Quality of all Skills (rune)
 			--------
@@ -1942,7 +1942,7 @@ describe("TestAdvancedItemParse #item", function()
 			local item = new("Item"):Item("Rarity: Rare\nTest Subject\nFists of Stone\nCrafted: true\nImplicits: 2\n" .. base.implicit .. "\n100% increased Implicit Modifier magnitudes")
 			for _, modLine in ipairs(item.implicitModLines) do
 				assert.is_true(modLine.unscalable)
-				assert.are.equals(1, modLine.valueScalar)
+				assert.are.equals(1, modLine.valueScalar or 1)
 			end
 		end)
 

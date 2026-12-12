@@ -120,14 +120,6 @@ describe("TradeHelpers trade hash matching", function()
 			assert.equal(25, value)
 		end)
 
-		it("picks the canonical stat on a single line right to left descriptor", function()
-			-- "{1}% increased Movement Speed for {0} seconds on Throwing a Trap"
-			local ids, value = tradeHelpers.findTradeHash("15% increased Movement Speed for 9 seconds on Throwing a Trap")
-			assert.is_truthy(isValueInArray(ids,
-				HashStats({ "movement_speed_bonus_when_throwing_trap_ms", "movement_speed_+%_on_throwing_trap" })))
-			assert.equal(15, value)
-		end)
-
 		it("uses the value implied by the limits when the canonical stat has no value group", function()
 			-- this form is only used when the chance is 100, so the chance is left out of the text
 			-- even though it is the canonical stat

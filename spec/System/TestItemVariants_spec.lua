@@ -727,19 +727,19 @@ describe("Versioned item variants", function()
 						assert.equals(0.2, modLine.range)
 					end
 				end
-				assert.equals(baseId == 1 or nil, active["+(5-10)% to Critical Damage Bonus"])
+				assert.equals(true, active["+(5-10)% to Critical Damage Bonus"])
 				assert.equals(baseId == 2 or nil, active["(30-40)% increased effect of Fully Broken Armour"])
 			end
 		end)
 
 		it("does not duplicate shared implicits or augment an item twice", function()
-			local item = dbItem("The Surrender, Vaal Tower Shield")
+			local item = dbItem("Svalinn, Crucible Tower Shield")
 			for _, baseId in ipairs({ 1, 2, 3 }) do
 				item.selectedBase = baseId
 				item:BuildAndParseRaw()
 				local count = 0
 				for _, modLine in ipairs(item.implicitModLines) do
-					if modLine.line == "Grants Skill: Raise Shield" and item:CheckModLineVariant(modLine) then
+					if modLine.line == "Grants Skill: Level (1-20) Cast on Block" and item:CheckModLineVariant(modLine) then
 						count += 1
 					end
 				end

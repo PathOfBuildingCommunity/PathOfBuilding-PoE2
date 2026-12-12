@@ -2397,6 +2397,10 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 					skill("corpseExplosionLifeMultiplier", nil),
 					div = 100,
 				},
+				["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"] = {
+					skill("corpseExplosionLifeMultiplier", nil),
+					div = 100,
+				},
 			},
 			baseFlags = {
 				hit = true,

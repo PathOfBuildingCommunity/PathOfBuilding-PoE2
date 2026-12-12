@@ -1102,7 +1102,7 @@ Ruby]])
 					Item Level: 86
 					--------
 					+83 to Spirit (rune)
-					Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+					Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 					-1 to Spirit per 2 Levels (rune)
 					Bonded: +8% to Quality of all Skills (rune)
 					--------
@@ -1371,12 +1371,37 @@ Ruby]])
 		end)
 
 		it("groups runes that share a named augment limit", function()
-			selectRune("Helmet Rune #1", "Legacy of Elevore")
-			selectRune("Body Armour Rune #1", "Legacy of Bramblejack")
+			local bodySlot = build.itemsTab.slots["Body Armour"]
+			local body = new("Item"):Item([[
+				New Item
+				Tattered Robe
+				Energy Shield: 116
+			]])
+			body.itemSocketCount = 1
+			body.runes = { "Citaqualotl's Thesis" }
+			body:UpdateRunes()
+			build.itemsTab:AddItem(body, true)
+			bodySlot:SetSelItemId(body.id)
+
+			local helmet = new("Item"):Item([[
+				Rarity: UNIQUE
+				Test Helmet
+				Rusted Greathelm
+				Sockets: S
+			]])
+			helmet.itemSocketCount = 1
+			helmet.runes = { "Guatelitzi's Thesis" }
+			helmet:UpdateRunes()
+			build.itemsTab:AddItem(helmet, true)
+			build.itemsTab.slots["Helmet"]:SetSelItemId(helmet.id)
+
+			build.characterLevel = 100
+			build.buildFlag = true
+			runCallback("OnFrame")
 
 			local warnings = build.controls.warnings.lines
 			assert.is_not_nil(warnings)
-			assert.equal("You are exceeding augment limit with: Legacy of Bramblejack, Legacy of Elevore", warnings[1])
+			assert.equal("You are exceeding augment limit with: Citaqualotl's Thesis, Guatelitzi's Thesis", warnings[1])
 		end)
 
 		it("does not group unrelated individually limited runes", function()

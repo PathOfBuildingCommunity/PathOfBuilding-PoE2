@@ -5947,6 +5947,7 @@ skills["MetaElementalInvocationPlayer"] = {
 		{ "generic_ongoing_trigger_maximum_energy", 5, {  } },
 	},
 	altQualityStats = {
+		{ "triggered_skill_damage_+%", 1, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 0.2, levelRequirement = 0, spiritReservationFlat = 60, storedUses = 1, },
@@ -6064,7 +6065,6 @@ skills["SupportElementalInvocationPlayer"] = {
 		{ "dummy_stat_display_nothing", 0.001, {  } },
 	},
 	altQualityStats = {
-		{ "triggered_skill_damage_+%", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, },

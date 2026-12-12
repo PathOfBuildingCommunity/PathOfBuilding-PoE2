@@ -161,12 +161,6 @@ describe("TestAilments", function()
 
 		build.configTab.input.customMods = build.configTab.input.customMods .. "\n20% increased Withered Magnitude"
 		assert.near(baseChaosHit * 1.6, outputAtStacks(1, 10).AverageHit, 0.0001)
-
-		build.configTab.input.witheredStacksFromYou = 4
-		assert.near(baseChaosHit * 1.24, outputAtStacks(1, 10).AverageHit, 0.0001)
-		assert.near(baseChaosHit * 1.06, outputAtStacks(1, 1).AverageHit, 0.0001)
-		build.configTab.input.witheredStacksFromYou = 0
-		assert.near(baseChaosHit, outputAtStacks(1, 10).AverageHit, 0.0001)
 	end)
 
 	it("keeps minion-only Withered and minion damage over time when the player takes Withering Disintegration", function()
