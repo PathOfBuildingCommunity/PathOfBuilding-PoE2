@@ -153,7 +153,7 @@ statMap = {
 
 #skill PlagueBurstPlayer
 #set PlagueBurstPlayer
-#flags area
+#flags auto
 #mods
 #skillEnd
 
@@ -875,7 +875,7 @@ statMap = {
 
 #skill TriggeredPoisonSporesPustulePlayer
 #set TriggeredPoisonSporesPustulePlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 

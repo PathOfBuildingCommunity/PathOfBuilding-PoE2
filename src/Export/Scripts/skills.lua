@@ -796,12 +796,63 @@ directiveTable.minionList = function(state, args, out)
 	end
 end
 
--- #flags <flag>[ <flag>[...]]
--- Sets the base flags for this active set
+local function inferBaseFlags(state)
+	if state.granted.IsSupport then
+		return
+	end
+	local types = { }
+	for _, skillType in ipairs(state.granted.ActiveSkill.SkillTypes) do
+		types[skillType.Id] = true
+	end
+	for _, skillType in ipairs(state.skill.addSkillTypes or { }) do
+		types[skillType] = true
+	end
+
+	-- Skill types cover every part. Use the merged #set stats to distinguish individual hits.
+	local stats = { }
+	for _, stat in ipairs(state.set.stats) do
+		stats[stat.id] = true
+	end
+	for _, stat in ipairs(state.set.constantStats) do
+		if stat[2] ~= 0 then
+			stats[stat[1]] = true
+		end
+	end
+
+	local function add(flag, enabled)
+		if enabled then
+			table.insert(state.set.baseFlags, flag)
+		end
+	end
+	-- Shield attacks can also have NonWeaponAttack, but need the offhand damage path.
+	local shield = types.Attack and types.ShieldSkill and (stats.replace_off_hand_unarmed_attack_stats_with_shield_wieldable_type
+		or stats.off_hand_weapon_minimum_physical_damage or stats.off_hand_weapon_minimum_fire_damage)
+	local projectile = stats.base_is_projectile and not stats.is_not_projectile_override
+	add("attack", types.Attack and (shield or not types.NonWeaponAttack))
+	add("nonWeaponAttack", types.Attack and types.NonWeaponAttack and not shield)
+	add("shieldAttack", shield)
+	add("spell", types.Spell)
+	add("melee", types.Attack and (types.Melee or stats.attack_is_melee_override) and not stats.attack_is_not_melee_override and not projectile)
+	add("projectile", projectile)
+	add("area", stats.is_area_damage)
+	add("totem", types.SummonsTotem or types.UsedByTotem)
+end
+
+-- #flags [auto] [<flag> | -<flag> ...]
+-- Start with inferred flags only when requested, e.g. #flags auto duration -melee.
 directiveTable.flags = function(state, args, out)
-	local set = state.set
-	for flag in args:gmatch("%a+") do
-		table.insert(set.baseFlags, flag)
+	local flags = state.set.baseFlags
+	for remove, flag in args:gmatch("(-?)(%a+)") do
+		local index = isValueInArray(flags, flag)
+		if flag == "auto" then
+			inferBaseFlags(state)
+		elseif remove == "-" then
+			if index then
+				table.remove(flags, index)
+			end
+		elseif not index then
+			table.insert(flags, flag)
+		end
 	end
 end
 

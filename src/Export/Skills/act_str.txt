@@ -13,13 +13,13 @@ return function(skills, mod, flag, skill)
 
 #skill AncestralCryShockwavePlayer
 #set AncestralCryShockwavePlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill AncestralCryProjectilePlayer
 #set AncestralCryProjectilePlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -48,7 +48,7 @@ addFlags = {
 
 #skill ArmourBreakerPlayer
 #set ArmourBreakerPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -64,7 +64,7 @@ addFlags = {
 
 #skill ArtilleryBallistaProjectilePlayer Ballista Bolt
 #set ArtilleryBallistaProjectilePlayer
-#flags attack area projectile totem
+#flags auto
 #mods
 #skillEnd
 
@@ -133,10 +133,10 @@ statMap = {
 
 #skill BoneshatterPlayer
 #set BoneshatterPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set BoneshatterShockwavePlayer
-#flags attack melee area
+#flags auto
 statMap = {
 	["boneshatter_damage_+%_final_if_created_from_unique"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
@@ -205,7 +205,7 @@ statMap = {
 #flags attack area projectile duration
 #mods
 #set ClusterGrenadeMiniPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -219,7 +219,7 @@ statMap = {
 #from item
 #skill CrossbowRequiemPlayer
 #set CrossbowRequiemPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -232,10 +232,10 @@ statMap = {
 
 #skill WolfCrossSlashPlayer
 #set WolfCrossSlashPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set WolfCrossSlashMarkConsumedPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -262,7 +262,7 @@ statMap = {
 
 #skill WyvernDevourPlayer
 #set WyvernDevourPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -305,7 +305,7 @@ statMap = {
 },
 #mods
 #set EarthquakeAftershockPlayer
-#flags attack melee area
+#flags auto
 statMap = {
 	["jagged_ground_effect_+%"] = {
 		mod("Damage", "MORE", nil, 0, 0),
@@ -320,7 +320,7 @@ statMap = {
 
 #skill EarthshatterPlayer
 #set EarthshatterPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set EarthshatterSpikePlayer
 #flags attack area melee duration
@@ -357,7 +357,7 @@ statMap = {
 
 #skill ExplosiveGrenadePlayer
 #set ExplosiveGrenadePlayer
-#flags attack area projectile
+#flags auto
 statMap = {
 	["base_skill_show_average_damage_instead_of_dps"] = {
 	},
@@ -395,7 +395,7 @@ statMap = {
 
 #skill FlashGrenadePlayer
 #set FlashGrenadePlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -416,7 +416,7 @@ statMap = {
 
 #skill FortifyingCryShockwavePlayer
 #set FortifyingCryShockwavePlayer
-#flags attack melee area shieldAttack
+#flags auto
 #mods
 #skillEnd
 
@@ -443,17 +443,17 @@ statMap = {
 #flags attack area projectile duration
 #mods
 #set ToxicGrenadeCloudExplosionPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill GeminiSurgePlayer
 #set GeminiSurgeColdPlayer
-#flags attack area
+#flags auto
 #mods
 #set GeminiSurgeFirePlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -528,7 +528,7 @@ statMap = {
 
 #skill LeapSlamPlayer
 #set LeapSlamPlayer
-#flags attack area melee
+#flags auto
 statMap = {
 	["active_skill_consume_enemy_fully_broken_armour_to_gain_hit_damage_stun_multiplier_+%"] = {
 		mod("EnemyHeavyStunBuildup", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "ArmourFullyBroken" }),
@@ -545,7 +545,7 @@ statMap = {
 
 #skill ArmourPiercingBoltsPlayer
 #set ArmourPiercingBoltsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -557,10 +557,10 @@ statMap = {
 
 #skill ExplosiveShotPlayer
 #set ExplosiveShotPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set ExplosiveShotExplosionPlayer
-#flags attack projectile area 
+#flags auto
 #mods
 #skillEnd
 
@@ -572,10 +572,10 @@ statMap = {
 
 #skill FragmentationRoundsPlayer
 #set FragmentationRoundsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set FragmentationRoundsFreezeShatterPlayer
-#flags attack projectile area
+#flags auto
 statMap = {
 	["frag_rounds_damage_+%_final_if_created_from_unique"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
@@ -592,10 +592,10 @@ statMap = {
 
 #skill GalvanicRoundsPlayer
 #set GalvanicRoundsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set GalvanicRoundsBeamPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -607,7 +607,7 @@ statMap = {
 
 #skill GlacialBoltPlayer
 #set GlacialBoltPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set GlacialBoltWallPlayer
 #flags attack area duration projectile
@@ -622,7 +622,7 @@ statMap = {
 
 #skill HailstormRoundsPlayer
 #set HailstormRoundsPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -634,10 +634,10 @@ statMap = {
 
 #skill HighVelocityRoundsPlayer
 #set HighVelocityRoundsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set HighVelocityRoundsArmourBrokenPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -649,10 +649,10 @@ statMap = {
 
 #skill IceShardsPlayer
 #set IceShardsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set IceShardsShardPlayer
-#flags attack projectile area
+#flags auto
 #baseMod flag("CanCreateHazards")
 #mods
 #skillEnd
@@ -665,7 +665,7 @@ statMap = {
 
 #skill IncendiaryShotPlayer
 #set IncendiaryShotPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -677,7 +677,7 @@ statMap = {
 
 #skill PermafrostBoltsPlayer
 #set PermafrostBoltsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -707,7 +707,7 @@ end,
 
 #skill RapidShotPlayer
 #set RapidShotPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -719,10 +719,10 @@ end,
 
 #skill ShockburstShardsPlayer
 #set ShockburstShardsPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set ShockburstShardsExplosionPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -734,7 +734,7 @@ end,
 
 #skill SiegeCascadePlayer
 #set SiegeCascadePlayer
-#flags attack projectile area
+#flags auto
 statMap = {
 	["siege_cascade_damage_+%_final_vs_immobilised_enemies"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Immobilised" }),
@@ -742,7 +742,7 @@ statMap = {
 },
 #mods
 #set SiegeCascadeExplodePlayer
-#flags attack projectile area
+#flags auto
 statMap = {
 	["siege_cascade_damage_+%_final_vs_immobilised_enemies"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Immobilised" }),
@@ -759,16 +759,16 @@ statMap = {
 
 #skill StormblastBoltsPlayer
 #set StormblastBoltsPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #set StormblastBoltsExplosionPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill LunarAssaultPlayer
 #set LunarAssaultPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -780,7 +780,7 @@ statMap = {
 
 #skill WolfLunarBlessingBeamAttackPlayer
 #set WolfLunarBlessingBeamAttackPlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -800,16 +800,16 @@ statMap = {
 
 #skill MagmaSprayPlayer
 #set MagmaSprayPlayer
-#flags attack area melee shieldAttack
+#flags auto
 #mods
 #skillEnd
 
 #skill MoltenBlastPlayer
 #set MoltenBlastPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #set MoltenBlastSecondaryPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -890,7 +890,7 @@ end,
 
 #skill WolfPouncePlayer
 #set WolfPouncePlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -922,31 +922,31 @@ statMap = {
 
 #skill BearRampagePlayer
 #set BearRampagePlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill ResonatingShieldPlayer
 #set ResonatingShieldPlayer
-#flags attack area melee shieldAttack
+#flags auto
 #mods
 #skillEnd
 
 #skill RollingMagmaPlayer
 #set RollingMagmaPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill RollingSlamPlayer
 #set RollingSlamPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set RollingSlamFirstSlamPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set RollingSlamSecondSlamPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -1035,20 +1035,20 @@ statMap = {
 
 #skill ShieldWallPlayer
 #set ShieldWallPlayer
-#flags attack shieldAttack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill ShockwaveTotemPlayer
 #set ShockwaveTotemPlayer
-#flags totem
+#flags auto
 #baseMod mod("AreaOfEffect", "INC", 30, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
 
 #skill ShockwaveTotemQuakePlayer
 #set ShockwaveTotemQuakePlayer
-#flags totem attack area melee
+#flags auto
 #mods
 #set ShockwaveTotemJaggedQuakePlayer
 #flags totem attack area
@@ -1057,7 +1057,7 @@ statMap = {
 
 #skill SiegeBallistaPlayer
 #set SiegeBallistaPlayer
-#flags totem
+#flags auto
 #baseMod mod("Damage", "MORE", 25, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"}, { type = "ActorCondition", actor = "enemy", var = "Immobilised" })
 #mods
 #skillEnd
@@ -1096,19 +1096,19 @@ statMap = {
 
 #skill StampedePlayer
 #set StampedePlayer
-#flags attack area melee
+#flags auto
 #mods
 #set StampedeSlamPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set StampedeEruptionPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
 #skill SunderPlayer
 #set SunderPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set SunderShockwavePlayer
 #flags attack area
@@ -1230,10 +1230,10 @@ statMap = {
 
 #skill VolcanoPlayer
 #set VolcanoPlayer
-#flags spell area
+#flags auto
 #mods
 #set VolcanoProjectilePlayer
-#flags spell area projectile
+#flags auto
 statMap = { 
 	["volcano_fires_projectiles_every_x_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1245,7 +1245,7 @@ statMap = {
 
 #skill ShockGrenadePlayer
 #set ShockGrenadePlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -1263,7 +1263,7 @@ statMap = {
 
 #skill WalkingCalamityMeteorPlayer
 #set WalkingCalamityMeteorPlayer
-#flags attack area
+#flags auto
 #mods
 #set WalkingCalamityMeteorLargePlayer
 #flags attack area duration
@@ -1286,10 +1286,10 @@ statMap = {
 
 #skill WingBlastPlayer
 #set WingBlastPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set WingBlastStunExplosionPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 

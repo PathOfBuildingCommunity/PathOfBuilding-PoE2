@@ -140,7 +140,7 @@ statMap = {
 
 #skill DTTKaruiBloodFeverButcherLeap
 #set DTTKaruiBloodFeverButcherLeap
-#flags attack
+#flags auto
 #mods
 #skillEnd
 
@@ -292,13 +292,13 @@ statMap = {
 
 #skill TCTwilghtOrderSoldierCharge Charge
 #set TCTwilghtOrderSoldierCharge
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill TCExcavatorOrbCharge Orb Charge
 #set TCExcavatorOrbCharge
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -365,13 +365,13 @@ statMap = {
 
 #skill GoreChargerCharge Charge
 #set GoreChargerCharge
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill GraveyardGhostDashToTarget Dash
 #set GraveyardGhostDashToTarget
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -517,13 +517,13 @@ statMap = {
 
 #skill HyenaCentaurMeleeStab
 #set HyenaCentaurMeleeStab
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill HyenaCentaurMeleeSwipe Swipe
 #set HyenaCentaurMeleeSwipe
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -535,13 +535,13 @@ statMap = {
 
 #skill MASExtraAttackDistance6
 #set MASExtraAttackDistance6
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MASExtraAttackDistance20
 #set MASExtraAttackDistance20
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -553,7 +553,7 @@ statMap = {
 
 #skill MASStatueWretchPush
 #set MASStatueWretchPush
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -571,37 +571,37 @@ statMap = {
 
 #skill MeleeAtAnimationSpeedUnique
 #set MeleeAtAnimationSpeedUnique
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedComboTEMP
 #set MeleeAtAnimationSpeedComboTEMP
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedFire Basic Attack (Fire)
 #set MeleeAtAnimationSpeedFire
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedCold Basic Attack (Cold)
 #set MeleeAtAnimationSpeedCold
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedFireCombo35 Basic Attack (Fire)
 #set MeleeAtAnimationSpeedFireCombo35
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedLightning Basic Attack (Lightning)
 #set MeleeAtAnimationSpeedLightning
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -614,7 +614,7 @@ statMap = {
 
 #skill MMSBoneRabbleMortar Mortar
 #set MMSBoneRabbleMortar
-#flags projectile spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -899,31 +899,31 @@ statMap = {
 
 #skill QuillCrabSpikeBurst Spike Burst
 #set QuillCrabSpikeBurst
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill QuillCrabSpikeBurstPoison Spike Burst
 #set QuillCrabSpikeBurstPoison
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill QuillCrabSpikeBurstTropical Spike Burst
 #set QuillCrabSpikeBurstTropical
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill RisenArbalestBasicProjectile Basic Attack
 #set RisenArbalestBasicProjectile
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill RisenArbalestSnipe Snipe
 #set RisenArbalestSnipe
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -949,19 +949,19 @@ statMap = {
 
 #skill SerpentClanTailWhip Tail Whip
 #set SerpentClanTailWhip
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill ShellMonsterDeathMortar Death Mortar
 #set ShellMonsterDeathMortar
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill ShellMonsterDeathMortarPoison Death Mortar
 #set ShellMonsterDeathMortarPoison
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -973,13 +973,13 @@ statMap = {
 
 #skill ShellMonsterSprayMortar Mortar
 #set ShellMonsterSprayMortar
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill ShellMonsterSprayMortarPoison Mortar
 #set ShellMonsterSprayMortarPoison
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -1095,13 +1095,13 @@ statMap = {
 
 #skill SSMJellyfishNettlerMinions Summon Minions
 #set SSMJellyfishNettlerMinions
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeGiantStarfishTentacle1
 #set MeleeGiantStarfishTentacle1
-#flags melee attack
+#flags auto
 #mods
 #skillEnd
 
@@ -1209,31 +1209,31 @@ statMap = {
 
 #skill MAASExpedition2ShakariBasicMelee
 #set MAASExpedition2ShakariBasicMelee
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MAASExpedition2ShakariTailSwipe Tail Swipe
 #set MAASExpedition2ShakariTailSwipe
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill GAExpeditionShakariMonsterSlam Slam
 #set GAExpeditionShakariMonsterSlam
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #skill GARathbreakerEnrageSlam Slam
 #set GARathbreakerEnrageSlam
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #skill TCRathbreakerDrivebyCharge Charge
 #set TCRathbreakerDrivebyCharge
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -1258,19 +1258,19 @@ statMap = {
 
 #skill MeleeMudBurrowerLeftCleave Left Cleave
 #set MeleeMudBurrowerLeftCleave
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeMudBurrowerRightCleave Right Cleave
 #set MeleeMudBurrowerRightCleave
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeMudBurrowerBite Bite
 #set MeleeMudBurrowerBite
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -1348,7 +1348,7 @@ statMap = {
 
 #skill MudBurrowerMaggotSummon Summon Maggots
 #set MudBurrowerMaggotSummon
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -1501,13 +1501,13 @@ statMap = {
 
 #skill MeleeAtAnimationSpeed2
 #set MeleeAtAnimationSpeed
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MAASBaronEndgameBasic
 #set MAASBaronEndgameBasic
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 

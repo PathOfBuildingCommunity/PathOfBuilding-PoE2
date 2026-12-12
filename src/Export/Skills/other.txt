@@ -15,7 +15,7 @@ return function(skills, mod, flag, skill)
 #from tree
 #skill AcidicConcoctionPlayer
 #set AcidicConcoctionPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #set AcidicConcoctionCloudPlayer
 #flags attack area duration
@@ -96,10 +96,10 @@ statMap = {
 #from tree
 #skill ApocalypseLightningPlayer
 #set ApocalypseLightningPlayer
-#flags spell area
+#flags auto
 #mods
 #set ApocalypseLightningFinalStrikePlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -159,20 +159,20 @@ statMap = {
 #flags
 #mods
 #set BitterDeadExplosionPlayer
-#flags spell area
+#flags auto
 #mods
 #set BitterDeadChillAuraPlayer
-#flags spell area
+#flags auto
 #mods
 #set BitterDeadRuneAuraPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
 #from tree
 #skill BleedingConcoctionPlayer
 #set BleedingConcoctionPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -186,7 +186,7 @@ statMap = {
 #from item
 #skill MeleeBowPlayer
 #set MeleeBowPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -212,7 +212,7 @@ statMap = {
 #from item
 #skill ExplodingPoisonToadPlayer
 #set ExplodingPoisonToadPlayer
-#flags area nonWeaponAttack
+#flags auto
 #mods
 #skillEnd
 
@@ -250,7 +250,7 @@ statMap = {
 #from item
 #skill ChaosSpearTriggerChaosSurgePlayer
 #set ChaosSpearTriggerChaosSurgePlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -280,10 +280,10 @@ statMap = {
 #from item
 #skill CrushingFearPlayer
 #set CrushingFearPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set CrushingFearNovaPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -314,7 +314,7 @@ statMap = {
 
 #skill DetonateLivingPlayer
 #set DetonateLivingPlayer
-#flags spell
+#flags auto
 #mods
 #set DetonateLivingExplodePlayer
 #flags area hit
@@ -381,13 +381,13 @@ statMap = {
 #from tree
 #skill AmazonTriggerElementalSurgePlayer
 #set AmazonTriggerColdSurgePlayer
-#flags attack area
+#flags auto
 #mods
 #set AmazonTriggerFireSurgePlayer
-#flags attack area
+#flags auto
 #mods
 #set AmazonTriggerLightningSurgePlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -424,19 +424,19 @@ statMap = {
 
 #skill TriggeredExplosiveTransmutationExplosionPlayer
 #set ExplosiveTransmutationPhysicalPlayer
-#flags spell area
+#flags auto
 #mods
 #set ExplosiveTransmutationColdPlayer
-#flags spell area
+#flags auto
 #mods
 #set ExplosiveTransmutationFirePlayer
-#flags spell area
+#flags auto
 #mods
 #set ExplosiveTransmutationLightningPlayer
-#flags spell area
+#flags auto
 #mods
 #set ExplosiveTransmutationChaosPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -473,16 +473,16 @@ statMap = {
 
 #skill FragmentsOfThePastFragmentPlayer
 #set FragmentsOfThePastFragmentPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill FrostflameNovaPlayer
 #set FrostflameNovaPlayer
-#flags spell
+#flags auto
 #mods
 #set FrostflameNovaColdHitPlayer
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -513,7 +513,7 @@ statMap = {
 #from item
 #skill MeleeGrenadeLauncherPlayer
 #set MeleeGrenadeLauncherPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -564,7 +564,7 @@ statMap = {
 #flags duration
 #mods
 #set HollowFocusNovaPlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -592,7 +592,7 @@ statMap = {
 #from tree
 #skill HollowResonancePlayer
 #set HollowResonancePlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -671,21 +671,21 @@ statMap = {
 #from item
 #skill Melee1HMacePlayer
 #set Melee1HMacePlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill Melee2HMacePlayer
 #set Melee2HMacePlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill MeleeMaceMacePlayer
 #set MeleeMaceMacePlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -713,7 +713,7 @@ statMap = {
 #from item
 #skill BearMaulPlayer
 #set BearMaulPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -781,14 +781,14 @@ statMap = {
 #from item
 #skill TriggeredMoltenShowerPlayer
 #set TriggeredMoltenShowerPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
 #from tree
 #skill MomentOfVulnerabilityPlayer
 #set MomentOfVulnerabilityPlayer
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -917,14 +917,14 @@ statMap = {
 #noGem
 #skill MeleeUnarmedPlayer
 #set MeleeUnarmedPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill MeleeQuarterstaffPlayer
 #set MeleeQuarterstaffPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -936,14 +936,14 @@ statMap = {
 
 #skill RainOfBladesTriggeredPlayer
 #set RainOfBladesTriggeredPlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill ShieldBlockPlayer
 #set ShieldBlockPlayer
-#flags attack area shieldAttack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -962,10 +962,10 @@ statMap = {
 
 #skill WyvernRendPlayer
 #set WyvernRendPlayer
-#flags attack area melee
+#flags auto
 #mods
 #set WyvernRendEmpoweredPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -977,17 +977,17 @@ statMap = {
 
 #skill CurseOfRepulsionShockwavePlayer
 #set CurseOfRepulsionShockwavePlayer
-#flags nonWeaponAttack area
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill RighteousDescentPlayer
 #set RighteousDescentPlayer
-#flags attack area
+#flags auto
 #mods
 #set RighteousDescentPlayerBoosted
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -1102,20 +1102,20 @@ statMap = {
 #from item
 #skill WolfShredPlayer
 #set WolfShredPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set WolfShredThirdPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set WolfShredFinalPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill IceFragmentsPlayer
 #set IceFragmentsPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -1131,21 +1131,21 @@ statMap = {
 #from item
 #skill SmashToSmithereensPlayer
 #set SmashToSmithereensPlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill NightfallSoaringMidnightPlayer
 #set NightfallSoaringMidnightPlayer
-#flags attack projectile shieldAttack
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill NightfallEmbraceTheFallPlayer
 #set NightfallEmbraceTheFallPlayer
-#flags attack melee shieldAttack area
+#flags auto
 #mods
 #skillEnd
 
@@ -1165,24 +1165,24 @@ statMap = {
 #from item
 #skill MeleeSpearOffHandPlayer
 #set MeleeSpearOffHandPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill MeleeSpearPlayer
 #set MeleeSpearPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #from item
 #skill SpearThrowPlayer
 #set SpearThrowPlayer
-#flags attack projectile
+#flags auto
 #mods
 #set SpearThrowFrenzyChargePlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -1287,7 +1287,7 @@ statMap = {
 #from tree
 #skill TemperWeaponCombustionPlayer
 #set TemperWeaponCombustionPlayer
-#flags attack area melee
+#flags auto
 #mods
 #skillEnd
 
@@ -1308,11 +1308,11 @@ statMap = {
 #from item
 #skill TheStarsAnswerCometPlayer
 #set TheStarsAnswerCometPlayer
-#flags spell area
+#flags auto
 #baseMod skill("hitTimeOverride", 0.3)
 #mods
 #set TheStarsAnswerEmpoweredCometPlayer
-#flags spell area
+#flags auto
 #baseMod skill("hitTimeOverride", 2)
 #mods
 #skillEnd

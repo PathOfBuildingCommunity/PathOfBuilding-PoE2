@@ -574,7 +574,7 @@ statMap = {
 
 #skill TriggeredCurseZoneHazardExplosionPlayer
 #set TriggeredCurseZoneHazardExplosionPlayer
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -614,7 +614,7 @@ statMap = {
 
 #skill TriggeredElementalDischargePlayer
 #set TriggeredElementalDischargePlayer
-#flags spell area
+#flags auto
 statMap = {
 	["spell_minimum_base_fire_damage_as_%_of_intelligence"] = {
 		mod("FireMin", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "IgniteConsumed" }),
@@ -702,7 +702,7 @@ statMap = {
 #from item
 #skill EnervatingNovaPlayer
 #set EnervatingNovaPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -803,7 +803,7 @@ statMap = {
 
 #skill TriggeredFieryDeathPlayer
 #set TriggeredFieryDeathPlayer
-#flags spell area
+#flags auto
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Fire")
 #mods
@@ -1006,7 +1006,7 @@ statMap = {
 
 #skill DoomBlastPlayer
 #set DoomBlastPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -1197,7 +1197,7 @@ statMap = {
 
 #skill TriggeredManaFlarePlayer
 #set TriggeredManaFlarePlayer
-#flags spell area
+#flags auto
 #baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
@@ -1795,7 +1795,7 @@ statMap = {
 
 #skill TriggeredManaFlareAttackPlayer
 #set TriggeredManaFlareAttackPlayer
-#flags nonWeaponAttack area
+#flags auto
 #baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
