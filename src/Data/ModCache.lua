@@ -7198,8 +7198,7 @@ c["Dance with Death"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",
 c["Darkness Remnants you create also grant 5 Shadowcloak"]={nil,"Darkness Remnants you create also grant 5 Shadowcloak "}
 c["Dazes on Hit"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=0,keywordFlags=0,name="DazeChance",type="BASE",value=100}},nil}
 c["Deal 1 to 1000 Lightning Damage to nearby Enemies when you lose a Power, Frenzy, or Endurance Charge"]={{[1]={flags=0,keywordFlags=0,name="LightningMin",type="BASE",value=1},[2]={flags=0,keywordFlags=0,name="LightningMax",type="BASE",value=1000}}," to nearby Enemies when you lose a Power, Frenzy, or Endurance Charge "}
-c["Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="Damage",type="MORE",value=20}},"   when you are Hit by an Enemy  "}
-c["Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life Hits against you have 50% more Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="Damage",type="MORE",value=20}},"   when you are Hit by an Enemy  Hits against you have 50% more Critical Damage Bonus "}
+c["Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},[2]={type="Condition",var="BeenHitRecently"},flags=0,keywordFlags=0,name="Damage",type="MORE",value=20}},nil}
 c["Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="BASE",value=30}}," Overkill  to enemies within 2 metres of the enemy killed "}
 c["Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%"]={{[1]={[1]={actor="enemy",limit=200,limitTotal=true,type="Multiplier",var="EnemyPresenceSeconds"},[2]={actor="enemy",type="ActorCondition",var="RareOrUnique"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=4}},nil}
 c["Deal Double Damage to Enemies that are on Full Life"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="FullLife"},[2]={globalLimit=100,globalLimitKey="DamageDoubledLimit",type="Multiplier",var="DamageDoubled"},flags=0,keywordFlags=0,name="Damage",type="MORE",value=100},[2]={[1]={actor="enemy",type="ActorCondition",var="FullLife"},flags=0,keywordFlags=0,name="Multiplier:DamageDoubled",type="OVERRIDE",value=1}},"  to Enemies  "}
@@ -10003,8 +10002,8 @@ c["Socketed Gems are Supported by Level 20 Blasphemy"]={{[1]={[1]={slotName="{Sl
 c["Socketed Gems are Supported by Level 20 Concentrated Effect"]={nil,nil}
 c["Socketed Gems are Supported by Level 20 Elemental Proliferation"]={nil,nil}
 c["Socketed Gems are Supported by Level 20 Endurance Charge on Melee Stun"]={nil,nil}
-end)();(function()
 c["Socketed Gems are Supported by Level 20 Increased Area of Effect"]={nil,nil}
+end)();(function()
 c["Socketed Gems are Supported by Level 20 Spell Totem"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=20,skillId="SummonMetaTotemSpellTotemPlayer"}}},nil}
 c["Socketed Gems are Supported by Level 20 Trinity"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=20,skillId="TrinityPlayer"}}},nil}
 c["Socketed Gems are Supported by Level 20 Vile Toxins"]={nil,nil}
