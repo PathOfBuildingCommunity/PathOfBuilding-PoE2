@@ -1340,6 +1340,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 			options.sockets = tonumber(controls.sockets.buf)
 			self.lastSockets = options.sockets
 		end
+		if not context.slotTbl.unique then
+			context.slotTbl.requiredMods = copyTable(selectedMods)
+			context.slotTbl.blockedMods = copyTable(notMods)
+		end
 		if #selectedMods > 0 then
 			options.requiredMods = copyTable(selectedMods)
 		end
@@ -1517,6 +1521,26 @@ Remove: anoints are completely ignored, and removed from items.]]
 	end
 
 	setAllModSelectors()
+	-- Restore only stats available for the current item category.
+	local function restoreMods(savedMods, selectedList, prefix, firstLabel)
+		local available = { }
+		for _, mod in ipairs(getModList(firstLabel)) do
+			if mod.tradeId then
+				available[mod.tradeId] = mod
+			end
+		end
+		for _, saved in ipairs(savedMods or { }) do
+			local mod = available[saved.tradeId]
+			if mod then
+				local restored = copyTable(mod)
+				restored.value = saved.value
+				t_insert(selectedList, restored)
+			end
+		end
+		setModSelectors(controls, nil, prefix, selectedList)
+	end
+	restoreMods(context.slotTbl.requiredMods, selectedMods, "modSelector", "^7+ Add Required Stat")
+	restoreMods(context.slotTbl.blockedMods, notMods, "modNotSelector", "^7+ Add Blocked Stat")
 
 	main:OpenPopup(popupWidth, popupHeight, "Query Options", controls, nil, nil, nil, nil, function()
 		local height = math.min(#selectedMods, maxSelectors - 1) * 23 + math.min(#notMods, maxSelectors - 1) * 23 + 2 * 18
