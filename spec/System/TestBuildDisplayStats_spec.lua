@@ -74,7 +74,7 @@ describe("Build display stats", function()
 
 		local actor = build.calcsTab.mainEnv.player
 		assert.is_true(actor.mainSkill.activeEffect.statSet.skillFlags.bothWeaponAttack)
-		assert.matches("Simultaneous hits from each weapon", table.concat(actor.breakdown.Speed, "\n"), nil, true)
+		assert.matches("Alternating both weapons", table.concat(actor.breakdown.Speed, "\n"), nil, true)
 		assert.matches("Both weapons", table.concat(actor.breakdown.PreEffectiveCritChance, "\n"), nil, true)
 		assert.matches("Both weapons", table.concat(actor.breakdown.CritChance, "\n"), nil, true)
 		assert.not_matches("Crit confirmation roll", table.concat(actor.breakdown.PreEffectiveCritChance, "\n"), nil, true)
