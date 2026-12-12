@@ -1018,6 +1018,37 @@ describe("TestSkills", function()
 		assert.are.equals(build.calcsTab.calcsOutput.BuffList, "Clarity II")
 	end)
 
+	it("does not scale Bone Shrapnel damage with corpse life", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\nBone Shrapnel 1/0  1")
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		group.mainActiveSkill = 2
+		build.calcsTab:BuildOutput()
+		assert.are.equal("TriggeredBoneShrapnelPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+		local damage = build.calcsTab.mainOutput.PhysicalMinBase
+		assert.is_number(damage)
+		build.configTab.input.detonateDeadCorpseLife = 10000
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.are.equal(damage, build.calcsTab.mainOutput.PhysicalMinBase)
+	end)
+
+	it("adds 10% of corpse life as base cold damage with Frozen Spite", function()
+		build.configTab.input.detonateDeadCorpseLife = 10000
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\nFrozen Spite 1/0  1")
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		group.mainActiveSkill = 2
+		build.calcsTab:BuildOutput()
+		assert.are.equal("TriggeredSupportFrozenSpiteIceFragmentPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+		local skillData = build.calcsTab.mainEnv.player.mainSkill.skillData
+		assert.are.equal(1000, skillData.ColdBonusMin)
+		assert.are.equal(1000, skillData.ColdBonusMax)
+	end)
+
 	it("Test corrupted blood config", function()
 		build.skillsTab:PasteSocketGroup("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
 		runCallback("OnFrame")
