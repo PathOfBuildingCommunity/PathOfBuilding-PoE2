@@ -814,10 +814,10 @@ skills["TriggeredCaltropsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_caltrops",
 			baseFlags = {
-				attack = true,
-				projectile = true,
-				duration = true,
 				area = true,
+				attack = true,
+				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 1 },
@@ -2399,8 +2399,8 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 				},
 			},
 			baseFlags = {
-				hit = true,
 				area = true,
+				hit = true,
 				projectile = true,
 			},
 			baseMods = {
@@ -4071,8 +4071,8 @@ skills["TriggeredPoisonSporesPustulePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_spore_support",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "skill_specific_stat_description_mode", 1 },

@@ -823,6 +823,7 @@ directiveTable.mods = function(state, args, out)
 	if not args:match("noBaseFlags") then
 		if not set.isSupport then
 			out:write('\t\t\tbaseFlags = {\n')
+			table.sort(set.baseFlags)
 			for _, flag in ipairs(set.baseFlags) do
 				out:write('\t\t\t\t', flag, ' = true,\n')
 			end

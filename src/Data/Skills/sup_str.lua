@@ -441,8 +441,8 @@ skills["TriggeredArmourExplosionPlayer"] = {
 			label = "Fiery Explosion",
 			statDescriptionScope = "armour_explosion",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -2348,10 +2348,10 @@ skills["TriggeredCraterPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_fissure_on_landing",
 			baseFlags = {
-				attack = true,
 				area = true,
-				melee = true,
+				attack = true,
 				duration = true,
+				melee = true,
 			},
 			constantStats = {
 				{ "support_fissure_on_landing_create_X_fissures_on_impact", 3 },
@@ -3702,8 +3702,8 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				nonWeaponAttack = true,
 				area = true,
+				nonWeaponAttack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -3851,8 +3851,8 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				nonWeaponAttack = true,
 				area = true,
+				nonWeaponAttack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -4405,8 +4405,8 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_haemocrystals",
 			baseFlags = {
-				hit = true,
 				area = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed", 2 },
@@ -7656,8 +7656,8 @@ skills["StompingGroundShockwavePlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				melee = true,
 			},
 			baseMods = {
@@ -8782,8 +8782,8 @@ skills["TriggeredVolcanicEruptionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_volcanic_eruption",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				projectile = true,
 			},
 			constantStats = {
@@ -9591,8 +9591,8 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -9714,8 +9714,8 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },

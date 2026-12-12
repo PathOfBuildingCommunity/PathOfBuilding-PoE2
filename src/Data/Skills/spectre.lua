@@ -97,10 +97,10 @@ skills["AzmeriFabricationDespair"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				curse = true,
 				area = true,
+				curse = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_chaos_damage_resistance_%", -30 },
@@ -144,10 +144,10 @@ skills["AzmeriFabricationEnfeeble"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				curse = true,
 				area = true,
+				curse = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "accuracy_rating_+%", -60 },
@@ -184,10 +184,10 @@ skills["AzmeriFabricationTemporalChains"] = {
 			label = "Temporal Chains",
 			statDescriptionScope = "temporal_chains",
 			baseFlags = {
-				spell = true,
-				curse = true,
 				area = true,
+				curse = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_debuff_action_speed_+%_final_to_inflict", -30 },
@@ -230,10 +230,10 @@ skills["AzmeriPictBowRainOfSpores"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
-				projectile = true,
+				attack = true,
 				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -281,11 +281,11 @@ skills["BloodMageBloodTendrils"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "exsanguinate",
 			baseFlags = {
-				spell = true,
-				hit = true,
-				triggerable = true,
-				duration = true,
 				chaining = true,
+				duration = true,
+				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1000 },
@@ -335,8 +335,8 @@ skills["BoneCultistZealotFirestorm"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -379,8 +379,8 @@ skills["BoneCultistZealotLightningstorm"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			stats = {
@@ -492,10 +492,10 @@ skills["CGEBloodPriestBoilingBlood"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 3000 },
@@ -532,10 +532,10 @@ skills["CGESanctifiedMonstrosityPusGround"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -40 },
@@ -573,11 +573,11 @@ skills["CoffinWretchBabySoulrend1"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				area = true,
 				duration = true,
 				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 500 },
@@ -618,8 +618,8 @@ skills["CultistBeastSunder"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "apply_X_armour_break_on_hit", 10000 },
@@ -766,8 +766,8 @@ skills["DTTMantisRatLeap"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "walk_emerge_extra_distance", -7 },
@@ -804,8 +804,8 @@ skills["EDSAbyssMorayClanFlamethrower"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "monster_penalty_against_minions_damage_+%_final_vs_player_minions", -40 },
@@ -887,9 +887,9 @@ skills["EDSPyramidHandLightningLance"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -65 },
@@ -1070,10 +1070,10 @@ skills["FarudinWarlockBugRend"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
 				duration = true,
 				projectile = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -1114,8 +1114,8 @@ skills["FungalArtilleryMortar"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				projectile = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -1334,9 +1334,9 @@ skills["GACenobiteBloaterSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
 				melee = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 15 },
@@ -1373,8 +1373,8 @@ skills["GADrownedCrawlerSwipe"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			stats = {
 				"base_skill_can_be_blocked",
@@ -1405,9 +1405,9 @@ skills["GAFigureheadSlamGhostFlame"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				attack = true,
 				area = true,
+				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 42 },
@@ -1444,10 +1444,10 @@ skills["GAFirebreatherFireSlam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				area = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 80 },
@@ -1488,9 +1488,9 @@ skills["GAGullGoliathSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				attack = true,
 				area = true,
+				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 20 },
@@ -1524,9 +1524,9 @@ skills["GAKaruiSpiritTurtleSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				attack = true,
 				area = true,
+				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 2 },
@@ -1561,8 +1561,8 @@ skills["GASaltGolemMelee"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			stats = {
 				"is_area_damage",
@@ -1592,8 +1592,8 @@ skills["GATwilightSoldierStab"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 20 },
@@ -1626,8 +1626,8 @@ skills["GATwilightOfficerSmite"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			baseMods = {
 				skill("cooldown", 12),
@@ -1665,8 +1665,8 @@ skills["GATwilightOrderSoldierChargeImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_cold", 80 },
@@ -1711,9 +1711,9 @@ skills["TCTwilghtOrderSoldierCharge"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "base_movement_velocity_+%", 0 },
@@ -1763,9 +1763,9 @@ skills["TCExcavatorOrbCharge"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "base_movement_velocity_+%", 215 },
@@ -1806,10 +1806,10 @@ skills["GSExcavatorOrbExplosion"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
-				triggerable = true,
 				area = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 15 },
@@ -1851,10 +1851,10 @@ skills["GSExcavatorOrbDonutExplosion"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
-				triggerable = true,
 				area = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 15 },
@@ -1965,8 +1965,8 @@ skills["GAMantisRatDualStrike"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			stats = {
 				"is_area_damage",
@@ -1996,8 +1996,8 @@ skills["GAMediumBeetleChargedSunder"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 20 },
@@ -2034,8 +2034,8 @@ skills["GAMediumBeetleSunder"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 14 },
@@ -2068,8 +2068,8 @@ skills["GAMutewindWomanSpearStab1"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			stats = {
 				"is_area_damage",
@@ -2099,8 +2099,8 @@ skills["GATwoHeadedTitanSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 20 },
@@ -2134,8 +2134,8 @@ skills["GATwoHeadedTitanStomp"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", -8 },
@@ -2247,9 +2247,9 @@ skills["GraveyardSpookyGhostExplode"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "hit_damage_freeze_multiplier_+%", 100 },
@@ -2290,9 +2290,9 @@ skills["GSAbyssPaleEliteBeam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -55 },
@@ -2334,10 +2334,10 @@ skills["MPSAbyssPaleEliteSnowBall"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
+				hit = true,
 				projectile = true,
 				spell = true,
-				hit = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -25 },
@@ -2378,10 +2378,10 @@ skills["MPSCrawGullSpit"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
+				hit = true,
 				projectile = true,
 				spell = true,
-				hit = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -45 },
@@ -2428,10 +2428,10 @@ skills["MPSKaruiCasterProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
+				hit = true,
 				projectile = true,
 				spell = true,
-				hit = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -50 },
@@ -2477,10 +2477,10 @@ skills["MPSGoblinMinerRockThrow"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
-				projectile = true,
 				hit = true,
+				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 6 },
@@ -2522,10 +2522,10 @@ skills["MPSSpearfisherSpearThrow"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
-				projectile = true,
 				hit = true,
+				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_cold", 60 },
@@ -2580,9 +2580,9 @@ skills["GPSPaleWalkerWave"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				hit = true,
 				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "knockback_distance_+%", 175 },
@@ -2627,10 +2627,10 @@ skills["GSAbyssPaleEliteSnowBallImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
-				hit = true,
 				area = true,
+				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			stats = {
 				"spell_minimum_base_cold_damage",
@@ -2669,9 +2669,9 @@ skills["GSAbyssPrimordialMonsterScreech"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -80 },
@@ -2713,9 +2713,9 @@ skills["GSDesertBatZap"] = {
 			damageIncrementalEffectiveness = 0.012749999761581,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			baseMods = {
 				skill("cooldown", 6),
@@ -2760,9 +2760,9 @@ skills["GSExpeditionBoneCultistEggExplosion"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			baseMods = {
 				skill("cooldown", 6),
@@ -2809,9 +2809,9 @@ skills["GSHellscapeDemonEliteBeamNuke"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -2852,9 +2852,9 @@ skills["GSHellscapePaleEliteBoltImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "generic_skill_trigger_id", 1 },
@@ -2896,9 +2896,9 @@ skills["GSHellscapePaleEliteOmegaBeam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -55 },
@@ -2940,9 +2940,9 @@ skills["GSProwlingShadeIceBeam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_hit_damage_freeze_multiplier_+%_final", 250 },
@@ -2984,9 +2984,9 @@ skills["GSRagingFireSpiritsVolatileSanctum"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -92 },
@@ -3028,9 +3028,9 @@ skills["GSRagingTimeSpiritsVolatileSanctum"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -92 },
@@ -3072,10 +3072,10 @@ skills["GSShrikeScreech"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
-				hit = true,
 				area = true,
+				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -65 },
@@ -3117,9 +3117,9 @@ skills["GSVaalConstructSkitterbotGrenadeExplode"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			stats = {
 				"spell_minimum_base_fire_damage",
@@ -3191,11 +3191,11 @@ skills["HuhuGrubLarvaeMortar"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
+				area = true,
+				hit = true,
 				projectile = true,
 				spell = true,
-				hit = true,
-				area = true,
+				triggerable = true,
 			},
 			stats = {
 				"spell_minimum_base_physical_damage",
@@ -3236,9 +3236,9 @@ skills["HellscapeDemonFodderFaceLaser"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -60 },
@@ -3586,8 +3586,8 @@ skills["MeleeAtAnimationSpeedBow"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				projectile = true,
 				melee = true,
+				projectile = true,
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -3855,10 +3855,10 @@ skills["MMSBaneSapling"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 5 },
@@ -3907,9 +3907,9 @@ skills["MMSBoneRabbleMortar"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				projectile = true,
 				spell = true,
-				area = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 12 },
@@ -3960,10 +3960,10 @@ skills["MMSHellscapeDemonEliteTripleMortar"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				area = true,
 				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -4016,10 +4016,10 @@ skills["MMSVaalGuardGrenade"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "explosive_grenade",
 			baseFlags = {
-				attack = true,
 				area = true,
-				projectile = true,
+				attack = true,
 				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 1500 },
@@ -4065,10 +4065,10 @@ skills["MMSVaalGuardOilTrap"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "oil_grenade_statset_0",
 			baseFlags = {
-				attack = true,
 				area = true,
-				projectile = true,
+				attack = true,
 				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "ground_oil_art_variation", 2002 },
@@ -4113,10 +4113,10 @@ skills["MPSAbyssPaleEliteFireball"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -25 },
@@ -4163,11 +4163,11 @@ skills["MPSAbyssPitArtillery"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
-				hit = true,
 				area = true,
+				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 5 },
@@ -4215,10 +4215,10 @@ skills["GSAbyssPitArtilleryMortarImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
+				area = true,
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
-				area = true,
 			},
 			stats = {
 				"spell_minimum_base_lightning_damage",
@@ -4259,10 +4259,10 @@ skills["MPSAbyssPaleWalker2Fireball"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			stats = {
 				"spell_minimum_base_fire_damage",
@@ -4304,10 +4304,10 @@ skills["MPSAbyssCocoon3BallSpit"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 25 },
@@ -4359,9 +4359,9 @@ skills["GSAbyssCocoon3BallSpitImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -65 },
@@ -4408,9 +4408,9 @@ skills["CGEAbyssCocoon3FlameGeyser"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -75 },
@@ -4451,10 +4451,10 @@ skills["MPSAbyssCocoon3BallSpitSmall"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -45 },
@@ -4500,9 +4500,9 @@ skills["GSAbyssCocoon3BallSpitSmallImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
 			},
 			stats = {
 				"spell_minimum_base_fire_damage",
@@ -4544,10 +4544,10 @@ skills["MPSArmourCasterBasic"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -4594,10 +4594,10 @@ skills["MPSAzmeriPictStaffProj"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -4643,10 +4643,10 @@ skills["MPSAzmeriPictStaffProj2"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			baseMods = {
 				mod("ProjectileCount", "BASE", 2),
@@ -4695,10 +4695,10 @@ skills["MPSBloodMageBloodProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "number_of_additional_projectiles", 2 },
@@ -4741,10 +4741,10 @@ skills["MPSBoneRabbleBurningArrow"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "ignite_chance_+%", 50 },
@@ -4784,10 +4784,10 @@ skills["MPSBoneCultistNecromancerLightning"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -4833,10 +4833,10 @@ skills["MPSBoneCultistZealotFire"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -50 },
@@ -4880,10 +4880,10 @@ skills["MPSBoneCultistZealotLightning"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -4927,10 +4927,10 @@ skills["MPSBreachEliteBoneProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -4975,11 +4975,11 @@ skills["MPSBreachEliteFallenLunarisMonsterChaosSpark"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				duration = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "number_of_additional_projectiles", 5 },
@@ -5027,10 +5027,10 @@ skills["MPSChaosGodTriHeadLizardBasicProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -5077,10 +5077,10 @@ skills["MPSElectricStingRayProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -36 },
@@ -5129,10 +5129,10 @@ skills["MPSExpeditionBoneCultistProjectiles"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -35 },
@@ -5177,10 +5177,10 @@ skills["MPSHellscapeDemonFodderProj"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -38 },
@@ -5227,10 +5227,10 @@ skills["MPSHellscapeFleshEliteBasicProj"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "projectile_ballistic_gravity_override", -40 },
@@ -5274,10 +5274,10 @@ skills["MPSHellscapePaleHammerhead"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -5321,10 +5321,10 @@ skills["MPSMercurialCasterEnrage"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -5372,10 +5372,10 @@ skills["MPSRedSkeletonCaster"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -35 },
@@ -5416,10 +5416,10 @@ skills["MPSSkeletonMancerBasicProj"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -5468,10 +5468,10 @@ skills["MPSVaalBloodPriestProj"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -35 },
@@ -5516,10 +5516,10 @@ skills["MPSVaalConstructCannon"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 40 },
@@ -5564,10 +5564,10 @@ skills["MPAVaalHumanoidCannon"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 40 },
@@ -5609,10 +5609,10 @@ skills["MPSVaalHumanoidCannonNapalmMiniBlob"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "number_of_additional_projectiles", 2 },
@@ -5657,10 +5657,10 @@ skills["MPSVaalSunApparitionBasicProj"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -5788,8 +5788,8 @@ skills["MPWDrudgeExplosiveGrenade"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				triggerable = true,
 				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -5833,8 +5833,8 @@ skills["MPWExpeditionArbalestProjectile"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				triggerable = true,
 				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_cold", 60 },
@@ -5870,8 +5870,8 @@ skills["MPWExpeditionArbalestSnipe"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				triggerable = true,
 				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_cold", 60 },
@@ -5993,8 +5993,8 @@ skills["MPWKelpDregPuncture"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				triggerable = true,
 				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "chance_to_poison_on_hit_with_attacks_%", 100 },
@@ -6032,8 +6032,8 @@ skills["MPWVaalSavageBlowDart"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				triggerable = true,
 				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 35 },
@@ -6073,8 +6073,8 @@ skills["MutewindBanditWomanLeap"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
 				attack = true,
+				triggerable = true,
 			},
 			baseMods = {
 				skill("cooldown", 10),
@@ -6350,8 +6350,8 @@ skills["SerpentClanCurse"] = {
 			},
 			baseFlags = {
 				area = true,
-				duration = true,
 				curse = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -6431,9 +6431,9 @@ skills["ShellMonsterDeathMortar"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				area = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 6 },
@@ -6482,9 +6482,9 @@ skills["ShellMonsterDeathMortarPoison"] = {
 			damageIncrementalEffectiveness = 0.013000000268221,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				area = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 6 },
@@ -6579,9 +6579,9 @@ skills["ShellMonsterSprayMortar"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				area = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 10 },
@@ -6632,9 +6632,9 @@ skills["ShellMonsterSprayMortarPoison"] = {
 			damageIncrementalEffectiveness = 0.013000000268221,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				area = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 10 },
@@ -6684,9 +6684,9 @@ skills["SkelemancerSkelenado"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				hit = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -6739,9 +6739,9 @@ skills["SpookyGhostLightningBounce"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "ballistic_bounce_behavior_variation", 7 },
@@ -6787,9 +6787,9 @@ skills["SpookyWraithProjectileExplosionCold"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				triggerable = true,
-				spell = true,
 				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			stats = {
 				"spell_minimum_base_cold_damage",
@@ -6830,8 +6830,8 @@ skills["TBAbyssCarrionWingBeam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -6874,8 +6874,8 @@ skills["GSAbyssCarrionWingBeamImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			stats = {
@@ -6913,8 +6913,8 @@ skills["TBBreachElitePaleLightningBoltSpammableLeft"] = {
 			label = "Lightning Bolt",
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -6950,8 +6950,8 @@ skills["TBHellscapePaleLightningBoltSpammableLeft"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -7078,8 +7078,8 @@ skills["UrchinSlingProjectile"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				projectile = true,
 				attack = true,
+				projectile = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -7163,11 +7163,11 @@ skills["VaalBloodPriestExsanguinate"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "exsanguinate",
 			baseFlags = {
-				spell = true,
-				hit = true,
-				triggerable = true,
-				duration = true,
 				chaining = true,
+				duration = true,
+				hit = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1000 },
@@ -7217,10 +7217,10 @@ skills["VaalBloodPriestSoulrend"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
 				duration = true,
 				projectile = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -7260,9 +7260,9 @@ skills["VaalHumanoidShockRifle"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				hit = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_projectile_damage_+%_final", 50 },
@@ -7308,11 +7308,11 @@ skills["VaalZealotLightningSpark"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				duration = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -7361,11 +7361,11 @@ skills["VaalZealotLightningSparkNova"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				duration = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -7413,9 +7413,9 @@ skills["GSVaalZealotLightningBlast"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
 			},
 			baseMods = {
 				skill("cooldown", 10.5),
@@ -7461,9 +7461,9 @@ skills["JellyfishNettlerArc"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "number_of_chains", 50 },
@@ -7545,8 +7545,8 @@ skills["MeleeGiantStarfishTentacle1"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				melee = true,
 				attack = true,
+				melee = true,
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -7582,9 +7582,9 @@ skills["MPSStarfishVomit"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				hit = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "projectile_spread_radius", 5 },
@@ -7633,8 +7633,8 @@ skills["GSStarFishSpitImpact"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 			},
 			stats = {
 				"spell_minimum_base_chaos_damage",
@@ -7673,10 +7673,10 @@ skills["CGEStarFishSpitCausticGround"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				hit = true,
 				duration = true,
+				hit = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -25 },
@@ -7714,9 +7714,9 @@ skills["MPSBrineMaidenIceProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				hit = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -7798,9 +7798,9 @@ skills["GSExcavatorRaptorTriangleSlam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
 			},
 			stats = {
 				"spell_minimum_base_lightning_damage",
@@ -7837,9 +7837,9 @@ skills["TBExcavatorSceptreErraticBeam"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				hit = true,
 				spell = true,
 				triggerable = true,
-				hit = true,
 			},
 			stats = {
 				"spell_minimum_base_lightning_damage",
@@ -7876,10 +7876,10 @@ skills["MASKelpDregCrossbow"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				projectile = true,
-				melee = true,
-				triggerable = true,
 				hit = true,
+				melee = true,
+				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "arrow_projectile_variation", 1001 },
@@ -7921,10 +7921,10 @@ skills["MASKelpDregCrossbowPhys"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				projectile = true,
-				melee = true,
-				triggerable = true,
 				hit = true,
+				melee = true,
+				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "arrow_projectile_variation", 1006 },
@@ -7966,10 +7966,10 @@ skills["MASKelpDregCrossbowIce"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				projectile = true,
-				melee = true,
-				triggerable = true,
 				hit = true,
+				melee = true,
+				projectile = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "arrow_projectile_variation", 1005 },
@@ -8011,9 +8011,9 @@ skills["MPWKelpDregPunctureIce"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
+				hit = true,
 				projectile = true,
 				triggerable = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "active_skill_hit_damage_freeze_multiplier_+%_final", 100 },
@@ -8051,9 +8051,9 @@ skills["MPWKelpDregPuncture"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
+				hit = true,
 				projectile = true,
 				triggerable = true,
-				hit = true,
 			},
 			constantStats = {
 				{ "chance_to_poison_on_hit_with_attacks_%", 100 },
@@ -8092,10 +8092,10 @@ skills["MPSTwilightSorcerorFireball"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -8140,10 +8140,10 @@ skills["MPSTwilightClericProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -37 },
@@ -8187,10 +8187,10 @@ skills["MPSRaptorDefenderExplosiveShot"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -30 },
@@ -8244,8 +8244,8 @@ skills["GSRaptorDefenderRailShot"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
 				hit = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -8289,10 +8289,10 @@ skills["MPSGoblinShamanBasicProj"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -40 },
@@ -8413,8 +8413,8 @@ skills["GAExpeditionShakariMonsterSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 60 },
@@ -8450,8 +8450,8 @@ skills["GARathbreakerEnrageSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "monster_penalty_against_minions_damage_+%_final_vs_player_minions", 100 },
@@ -8500,9 +8500,9 @@ skills["TCRathbreakerDrivebyCharge"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			stats = {
 				"ignores_proximity_shield",
@@ -8538,9 +8538,9 @@ skills["MeleeAtAnimationSpeedBoss"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "monster_penalty_against_minions_damage_+%_final_vs_player_minions", 100 },
@@ -8577,9 +8577,9 @@ skills["GAQuadrillaBossRectSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "voll_slam_damage_+%_final_at_centre", 20 },
@@ -8617,9 +8617,9 @@ skills["GAIcyQuadrillaBossRectSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "voll_slam_damage_+%_final_at_centre", 0 },
@@ -8809,8 +8809,8 @@ skills["GAMudBurrowerBloodProj"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -8890,8 +8890,8 @@ skills["GAMudBurrowerSpraySmallImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -8976,8 +8976,8 @@ skills["GAMudBurrowerGoopSmallImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			stats = {
@@ -9060,8 +9060,8 @@ skills["MudBurrowerGoopExplode"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 				triggerable = true,
 			},
 			stats = {
@@ -9094,9 +9094,9 @@ skills["GAMudBurrowerHeadSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "monster_penalty_against_minions_damage_+%_final_vs_player_minions", 80 },
@@ -9132,9 +9132,9 @@ skills["GAMudBurrowerDivePush"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "knockback_distance_+%", 20 },
@@ -9178,10 +9178,10 @@ skills["CGEMudBurrowerVomit"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -9499,8 +9499,8 @@ skills["GABlackStriderWebMortarImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -9620,10 +9620,10 @@ skills["CGESanctumBlackStriderWeb"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "ground_web_art_variation", 1000 },
@@ -9746,10 +9746,10 @@ skills["CGEQuillCrabFireGround"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -40 },
@@ -9789,10 +9789,10 @@ skills["CGEQuillCrabCausticGround"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -50 },
@@ -9831,8 +9831,8 @@ skills["GSBeetleLightningNova"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 				triggerable = true,
 			},
 			stats = {
@@ -9914,8 +9914,8 @@ skills["GSCaveDwellerSuperProjectile"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
 				projectile = true,
+				spell = true,
 				triggerable = true,
 			},
 			stats = {
@@ -9955,8 +9955,8 @@ skills["GPSCaveDwellerSuperProjectileSanctum"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				projectile = true,
+				spell = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -10044,10 +10044,10 @@ skills["MPSPlagueNymphRailGun"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 60 },
@@ -10135,10 +10135,10 @@ skills["MPSTwilightOrderPlagueNymphRailGun"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				triggerable = true,
 				hit = true,
+				projectile = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 60 },
@@ -10345,9 +10345,9 @@ skills["GAArenaBeastSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "base_skill_area_of_effect_+%", 35 },
@@ -10382,9 +10382,9 @@ skills["GAArenaBeastSlamEmpowered"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			stats = {
 				"is_area_damage",
@@ -10478,9 +10478,9 @@ skills["GAGoblinArenaBeastGroundSlash"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 25 },
@@ -10515,9 +10515,9 @@ skills["GAGoblinArenaBeastGroundSlashLightning"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 50 },
@@ -10552,9 +10552,9 @@ skills["GAArenaBeastBossBigSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 30 },
@@ -10588,8 +10588,8 @@ skills["GAArenaBeastBossShockwave"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			stats = {
@@ -10754,8 +10754,8 @@ skills["GAArenaBeastBossFissureDamage"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -10789,8 +10789,8 @@ skills["GAArenaBeastBossFissureExplosion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 				triggerable = true,
 			},
 			constantStats = {
@@ -10826,10 +10826,10 @@ skills["CGEArenaBeastBossSulpurGas"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				area = true,
-				triggerable = true,
 				duration = true,
+				spell = true,
+				triggerable = true,
 			},
 			constantStats = {
 				{ "active_skill_area_of_effect_radius_+%_final", -80 },
@@ -10865,9 +10865,9 @@ skills["GAArenaBeastLeapSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			stats = {
 				"is_area_damage",
@@ -10898,9 +10898,9 @@ skills["GAArenaBeastLeapSlamEnraged"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 30 },
@@ -10934,9 +10934,9 @@ skills["GAArenaBeastLeapSlamEnragedKick"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true,
 				attack = true,
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 30 },
