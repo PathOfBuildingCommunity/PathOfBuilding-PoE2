@@ -25,7 +25,7 @@ return function(skills, mod, flag, skill)
 
 #skill AncestralWarriorTotemPlayer
 #set AncestralWarriorTotemPlayer
-#flags auto attack
+#flags auto
 #baseMod mod("GloryGeneration", "INC", 40, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
@@ -493,7 +493,7 @@ statMap = {
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags attack area
+#flags auto attack -nonWeaponAttack
 #mods
 #skillEnd
 
@@ -510,7 +510,7 @@ statMap = {
 
 #skill InfernalCryCorpseExplosionPlayer
 #set InfernalCryCorpseExplosionPlayer
-#flags area
+#flags auto -attack
 #mods
 #skillEnd
 
@@ -825,7 +825,7 @@ statMap = {
 
 #skill MetaMortarCannonPlayer
 #set MetaMortarCannonPlayer
-#flags auto attack
+#flags auto
 #baseMod mod("DamageGainAsFire", "BASE", 25, nil, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
@@ -1257,7 +1257,7 @@ statMap = {
 
 #skill WalkingCalamityPlayer
 #set WalkingCalamityPlayer
-#flags duration
+#flags auto -attack
 #mods
 #skillEnd
 

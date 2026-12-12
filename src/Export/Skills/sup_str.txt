@@ -290,7 +290,7 @@ statMap = {
 
 #skill TriggeredBrambleslamPlayer
 #set TriggeredBrambleslamPlayer
-#flags attack
+#flags auto -area -duration
 #mods
 #skillEnd
 

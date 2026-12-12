@@ -25,7 +25,7 @@ return function(skills, mod, flag, skill)
 
 #skill MinionMeleeBow
 #set MinionMeleeBow
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -73,7 +73,7 @@ return function(skills, mod, flag, skill)
 #flags auto
 #mods
 #set FrostBoltSkeletonMageMinionExplosion
-#flags area
+#flags auto -spell -projectile
 #mods
 #skillEnd
 
@@ -100,7 +100,7 @@ return function(skills, mod, flag, skill)
 
 #skill DestructiveLinkSkeletonBombadierMinion
 #set DestructiveLinkSkeletonBombadierMinion
-#flags area spell
+#flags auto spell -attack
 #mods
 #skillEnd
 

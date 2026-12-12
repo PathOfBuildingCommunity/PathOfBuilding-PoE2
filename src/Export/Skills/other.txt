@@ -256,7 +256,7 @@ statMap = {
 
 #skill ConductiveRunesPlayer
 #set ConductiveRunesPlayer
-#flags attack duration
+#flags auto attack -nonWeaponAttack
 #mods
 #set ConductiveRunesExplosionPlayer
 #flags auto -area -duration
@@ -328,10 +328,10 @@ statMap = {
 #flags
 #mods
 #set ElementalExpressionFirePlayer
-#flags spell area
+#flags auto spell -attack
 #mods
 #set ElementalExpressionColdPlayer
-#flags spell projectile
+#flags auto spell -attack
 #mods
 #set ElementalExpressionLightningPlayer
 #flags auto spell -attack
@@ -561,7 +561,7 @@ statMap = {
 #from tree
 #skill HollowFocusPlayer
 #set HollowFocusPlayer
-#flags duration
+#flags auto -attack
 #mods
 #set HollowFocusNovaPlayer
 #flags auto
@@ -1001,7 +1001,7 @@ statMap = {
 #from tree
 #skill RitualSacrificePlayer
 #set RitualSacrificePlayer
-#flags attack area
+#flags auto attack area -duration
 #mods
 #skillEnd
 
@@ -1434,19 +1434,19 @@ statMap = {
 #from tree
 #skill VoidIllusionSpawnPlayer Void Illusion
 #set VoidIllusionSpawnPlayer
-#flags attack
+#flags auto attack -duration
 #mods
 #skillEnd
 
 #skill VoltaicBarrierPlayer
 #set VoltaicBarrierPlayer
-#flags attack
+#flags auto -area -duration
 #mods
 #skillEnd
 
 #skill VoltaicBarrierTriggeredChainLightningPlayer
 #set VoltaicBarrierTriggeredChainLightningPlayer
-#flags attack area duration
+#flags auto area duration -chaining
 #mods
 #skillEnd
 

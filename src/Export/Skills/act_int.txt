@@ -259,7 +259,7 @@ statMap = {
 		mod("ChargedStaffBuffDuration", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
 	},
 },
-#flags attack area duration
+#flags auto attack area duration -spell
 #mods
 #skillEnd
 
@@ -755,7 +755,7 @@ statMap = {
 
 #skill FrozenLocusPlayer
 #set FrozenLocusPlayer
-#flags duration
+#flags auto -attack -melee
 statMap = {
 	["frozen_locus_crystal_display_stat"] = {
 		-- Display Only
@@ -763,7 +763,7 @@ statMap = {
 },
 #mods
 #set FrozenLocusExplodePlayer
-#flags attack area
+#flags auto -melee -duration
 #mods
 #skillEnd
 
@@ -1117,7 +1117,7 @@ statMap = {
 #from Item
 #skill MirrorOfRefractionPlayer
 #set MirrorOfRefractionPlayer
-#flags duration
+#flags auto
 #mods
 #skillEnd
 

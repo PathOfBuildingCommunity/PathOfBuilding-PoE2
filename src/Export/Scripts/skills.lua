@@ -827,8 +827,15 @@ local function inferBaseFlags(state)
 	-- Shield attacks can also have NonWeaponAttack, but need the offhand damage path.
 	local shield = types.Attack and types.ShieldSkill and (stats.replace_off_hand_unarmed_attack_stats_with_shield_wieldable_type
 		or stats.off_hand_weapon_minimum_physical_damage or stats.off_hand_weapon_minimum_fire_damage)
-	local projectile = stats.base_is_projectile and not stats.is_not_projectile_override
-	add("attack", types.Attack and (shield or not types.NonWeaponAttack))
+	-- Basic attacks can support both melee and ranged weapons without base_is_projectile.
+	local rangedProjectile = types.RangedAttack and types.Projectile and
+		(stats.arrow_projectile_variation or stats.maintain_projectile_direction_when_using_contact_position)
+	-- A reservation buff can carry projectile stats for the skill it triggers.
+	local projectile = (types.Hit or types.Projectile) and (stats.base_is_projectile or rangedProjectile)
+		and not stats.is_not_projectile_override
+	-- Attack totems that use socketed skills lack Attack. Some monster beam spells have both types.
+	local attackTotem = types.SummonsTotem and types.Meta and (types.Melee or types.TotemsAreBallistae)
+	add("attack", shield or attackTotem or (types.Attack and not types.Spell and not types.NonWeaponAttack))
 	add("nonWeaponAttack", types.Attack and types.NonWeaponAttack and not shield)
 	add("shieldAttack", shield)
 	-- Concoctions require an empty hand but replace its damage with their own.
