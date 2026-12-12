@@ -274,6 +274,17 @@ function modLib.formatSourceMod(mod)
     return s_format("%s|%s|%s", modLib.formatValue(mod.value), mod.source, modLib.formatModParams(mod))
 end
 
+function modLib.getSourceType(mod, actor, breakdown)
+	local sourceType = mod.source and mod.source:match("[^:]+")
+	-- An explicit empty source can be filtered out, but it cannot label a breakdown row.
+	if sourceType or (mod.source and not breakdown) then
+		return sourceType
+	end
+	local actorName = actor.minionData and "Minion" or actor == actor.player and "Player" or actor.player and "Enemy" or "Unspecified"
+	error(s_format("Modifier is missing its source.\nModifier: %s\nType: %s\nValue: %s\nActor: %s\nBreakdown: %s",
+		mod.name, mod.type, modLib.formatValue(mod.value), actorName, breakdown or mod.name), 2)
+end
+
 function modLib.setSource(mod, source)
 	mod.source = source
 	if type(mod.value) == "table" and mod.value.mod then
