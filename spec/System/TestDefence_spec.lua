@@ -906,7 +906,7 @@ describe("TestDefence", function()
 			local mainSkillCompanionLife = build.calcsTab.calcsOutput.TotalCompanionLife
 
 			newBuild()
-			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+			build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1\nLoyalty 1/0  1")
 			build.mainSocketGroup = 1
 			runCallback("OnFrame")

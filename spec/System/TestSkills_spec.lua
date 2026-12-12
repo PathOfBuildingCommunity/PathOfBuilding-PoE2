@@ -157,13 +157,13 @@ describe("TestSkills", function()
 	end)
 
 	it("applies Fire Mastery level to Apocalypse through the source gem tag", function()
-		build.skillsTab:PasteSocketGroup("Apocalypse 20/0  1\nFire Mastery 1/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ApocalypsePlayer Apocalypse 20/0  1\nFire Mastery 1/0  1")
 		runCallback("OnFrame")
 		assertGemSupportLevel("Apocalypse", 1, 4)
 	end)
 
 	it("evaluates conditional gem levels using the source gem support count", function()
-		build.skillsTab:PasteSocketGroup("Apocalypse 20/0  1\nFire Mastery 1/0  1\nUhtred's Omen 1/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ApocalypsePlayer Apocalypse 20/0  1\nFire Mastery 1/0  1\nUhtred's Omen 1/0  1")
 		runCallback("OnFrame")
 		assertGemSupportLevel("Apocalypse", 3, 4)
 	end)
@@ -557,7 +557,20 @@ describe("TestSkills", function()
 	end)
 
 	it("applies active skill reservation multiplier to linked buff spirit reservation", function()
-		build.skillsTab:PasteSocketGroup("Purity of Fire 20/0  1\nVitality II 1/0  1\n")
+		local gems = "skillId:PurityOfFirePlayer Purity of Fire 20/0  1\nVitality II 1/0  1\n"
+		build.skillsTab:PasteSocketGroup(gems)
+		runCallback("OnFrame")
+		assert.is_true(build.calcsTab.mainOutput.SpiritReserved > 0)
+
+		-- Purity no longer has a built-in reservation multiplier.
+		local level = data.skills.PurityOfFirePlayer.levels[20]
+		local original = level.reservationMultiplier
+		finally(function()
+			level.reservationMultiplier = original
+		end)
+		level.reservationMultiplier = -100
+		newBuild()
+		build.skillsTab:PasteSocketGroup(gems)
 		runCallback("OnFrame")
 
 		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
@@ -566,9 +579,9 @@ describe("TestSkills", function()
 	it("Keeps Virtuous armour scaling during Full DPS loop", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nRazor Quarterstaff\nQuality: 0")
 		build.itemsTab:AddDisplayItem()
-		build.skillsTab:PasteSocketGroup("Virtuous Barrier 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:VirtuousBarrierPlayer Virtuous Barrier 20/0  1")
 		build.skillsTab:PasteSocketGroup("Falling Thunder 20/0  1")
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 		build.mainSocketGroup = 3
 		runCallback("OnFrame")
 
@@ -1999,7 +2012,7 @@ describe("TestSkills", function()
 		local generated = findGrantedGroup("source", "Default Attack")
 		table.insert(generated.gemList, { nameSpec = "Spark", level = 1, quality = 0, enabled = true })
 		build.skillsTab:ProcessSocketGroup(generated)
-		build.skillsTab:PasteSocketGroup("Label: My attack\nBow Shot 20/0  1\nMinion Pact I 1/0  1\nFireball 1/0  1")
+		build.skillsTab:PasteSocketGroup("Label: My attack\nskillId:MeleeBowPlayer Bow Shot 20/0  1\nMinion Pact I 1/0  1\nFireball 1/0  1")
 		local defaultAttack = build.skillsTab.displayGroup
 		defaultAttack.enabled = false
 		defaultAttack.includeInFullDPS = true
@@ -2372,7 +2385,7 @@ describe("TestSkills", function()
 
 		it("Culmination I caps combo damage at 10 stacks", function()
 			equipQuarterstaff()
-			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1\nCulmination I 20/0  1\n")
+			build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1\nCulmination I 20/0  1\n")
 			runCallback("OnFrame")
 
 			applyComboConfig(10)
@@ -2390,7 +2403,7 @@ describe("TestSkills", function()
 
 		it("Culmination II caps combo damage at 20 stacks", function()
 			equipQuarterstaff()
-			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1\nCulmination II 20/0  1\n")
+			build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1\nCulmination II 20/0  1\n")
 			runCallback("OnFrame")
 
 			applyComboConfig(20)
@@ -2419,7 +2432,7 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.calcsOutput.FreezeBuildupAvg == 0)
 		assert.True(build.calcsTab.calcsOutput.ShockEffectMod == nil)
 
-		build.skillsTab:PasteSocketGroup("Pinnacle of Power 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:PinnacleOfPowerPlayer Pinnacle of Power 20/0  1")
 		runCallback("OnFrame")
 		local basePinnacleDamage = build.calcsTab.calcsOutput.TotalDPS
 		assert.True(build.calcsTab.calcsOutput.FreezeBuildupAvg > 0)
@@ -2427,7 +2440,7 @@ describe("TestSkills", function()
 		assert.are.equals(build.calcsTab.calcsOutput.BuffList, "Pinnacle of Power")
 
 
-		build.skillsTab:PasteSocketGroup("Pinnacle of Power 20/0  1\nHeightened Charges 1/0 1")
+		build.skillsTab:PasteSocketGroup("skillId:PinnacleOfPowerPlayer Pinnacle of Power 20/0  1\nHeightened Charges 1/0 1")
 		runCallback("OnFrame")
 		-- Heightened Charges should increased the buff effect, therefore Fireball should have more damage than base Pinnacle of Power
 		assert.True(build.calcsTab.calcsOutput.TotalDPS > basePinnacleDamage)
@@ -2487,7 +2500,7 @@ describe("TestSkills", function()
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
 
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 		build.skillsTab:PasteSocketGroup("Infernal Cry 20/0  1")
 		build.configTab.input.multiplierWarcryPower = 20
 		build.configTab.input.customMods = "Warcries have 15% chance to Empower 3 additional Attacks"
@@ -2545,7 +2558,7 @@ describe("TestSkills", function()
 		]])
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
-		build.skillsTab:PasteSocketGroup("Parry 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ParryPlayer Parry 20/0  1")
 		runCallback("OnFrame")
 		build.configTab:BuildModList()
 		runCallback("OnFrame")

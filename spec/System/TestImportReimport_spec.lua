@@ -362,14 +362,14 @@ Fireball 20/0  1
 		build.importTab:ImportItemsAndSkills(buildImportPayload({
 			makeImportItem("Crude Bow", "Weapon", "test-import-bow"),
 		}, {
-			makeGemEntry(false, "Mirage Archer", 20, {
+			makeGemEntry(false, "Projected Mirage", 20, {
 				makeGemEntry(false, "Ice Shot", 20),
 			}),
 		}))
 
-		local mirageArcher = build.skillsTab.socketGroupList[1]
-		assert.is_true(mirageArcher.set1)
-		assert.is_false(mirageArcher.set2)
+		local projectedMirage = build.skillsTab.socketGroupList[1]
+		assert.is_true(projectedMirage.set1)
+		assert.is_false(projectedMirage.set2)
 	end)
 
 	it("attaches imported item-granted skills to their generated source group", function()

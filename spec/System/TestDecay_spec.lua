@@ -115,7 +115,7 @@ describe("TestDecay", function()
 
 	describe("with a skill that removes Decay", function()
 		local function soulrend()
-			build.skillsTab:PasteSocketGroup("Soulrend 20/0  1")
+			build.skillsTab:PasteSocketGroup("skillId:SoulrendPlayer Soulrend 20/0  1")
 			local groupIndex = #build.skillsTab.socketGroupList
 			selectStatSet(groupIndex, "SoulrendPlayer", 2)
 			setMainGroup(groupIndex)

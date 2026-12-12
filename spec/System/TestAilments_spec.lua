@@ -16,7 +16,7 @@ describe("TestAilments", function()
 	--end)
 
 	it("does not double count chaos damage taken for chaos poison", function()
-		build.skillsTab:PasteSocketGroup("Chaos Bolt 1/0  1\nPoison I 1/0  1\n")
+		build.skillsTab:PasteSocketGroup("skillId:WeaponGrantedChaosboltPlayer Chaos Bolt 1/0  1\nPoison I 1/0  1\n")
 		runCallback("OnFrame")
 
 		local baseEffMult = build.calcsTab.mainOutput.PoisonEffMult

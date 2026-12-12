@@ -38,7 +38,7 @@ describe("TestAilments", function()
 	end)
 
 	it("correctly applies effects dependent on 'Condition:Slowed'", function()
-		build.skillsTab:PasteSocketGroup("Chaos Bolt 1/0  1\n")
+		build.skillsTab:PasteSocketGroup("skillId:WeaponGrantedChaosboltPlayer Chaos Bolt 1/0  1\n")
 		runCallback("OnFrame")
 
 		local defaultDmg = build.calcsTab.mainOutput.TotalDPS
