@@ -188,7 +188,7 @@ statMap = {
 
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
-#flags hit area
+#flags area
 -- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
 -- Do replace this if it returns later
 #baseMod skill("explodeCorpse", true)
@@ -249,7 +249,7 @@ statMap = {
 		mod("IgniteFireHitDamage", "OVERRIDE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percent = 1 }),
 	},
 },
-#flags duration
+#flags auto
 #baseMod mod("EnemyIgniteChance", "BASE", 100)
 #baseMod mod("IgniteStacks", "OVERRIDE", 1)
 #baseMod flag("NeverCrit")
@@ -563,7 +563,7 @@ preDamageFunc = function(activeSkill, output)
 	end
 end,
 #set ChaosFrogExplosionPlayer
-#flags spell area triggered
+#flags auto triggered
 statMap = {
 	["triggered_by_chaos_frog_explosion_chance_%"] = {
 		-- Display Only
@@ -574,7 +574,7 @@ statMap = {
 
 #skill TriggeredCurseZoneHazardExplosionPlayer
 #set TriggeredCurseZoneHazardExplosionPlayer
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -614,7 +614,7 @@ statMap = {
 
 #skill TriggeredElementalDischargePlayer
 #set TriggeredElementalDischargePlayer
-#flags spell area
+#flags auto
 statMap = {
 	["spell_minimum_base_fire_damage_as_%_of_intelligence"] = {
 		mod("FireMin", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "IgniteConsumed" }),
@@ -674,13 +674,13 @@ statMap = {
 
 #skill TriggeredEmpoweredSparkPlayer
 #set TriggeredEmpoweredSparkPlayer
-#flags hit projectile duration
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredEmpoweredSparkPlayerTwo
 #set TriggeredEmpoweredSparkPlayerTwo
-#flags hit projectile duration
+#flags auto
 #mods
 #skillEnd
 
@@ -702,7 +702,7 @@ statMap = {
 #from item
 #skill EnervatingNovaPlayer
 #set EnervatingNovaPlayer
-#flags spell area
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -803,7 +803,7 @@ statMap = {
 
 #skill TriggeredFieryDeathPlayer
 #set TriggeredFieryDeathPlayer
-#flags spell area
+#flags auto
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Fire")
 #mods
@@ -1006,7 +1006,7 @@ statMap = {
 
 #skill DoomBlastPlayer
 #set DoomBlastPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -1098,7 +1098,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningAttackPlayer
 #set TriggeredLivingLightningAttackPlayer
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1113,7 +1113,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningSpellPlayer
 #set TriggeredLivingLightningSpellPlayer
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1133,7 +1133,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningAttackPlayerTwo
 #set TriggeredLivingLightningAttackPlayerTwo
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1148,7 +1148,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningSpellPlayerTwo
 #set TriggeredLivingLightningSpellPlayerTwo
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1197,7 +1197,7 @@ statMap = {
 
 #skill TriggeredManaFlarePlayer
 #set TriggeredManaFlarePlayer
-#flags spell area
+#flags auto
 #baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
@@ -1593,7 +1593,7 @@ statMap = {
 
 #skill TriggeredXibaquasRendingPlayer
 #set TriggeredXibaquasRendingPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1630,7 +1630,7 @@ statMap = {
 
 #skill TriggeredExplosiveGrowthAttackPlayer
 #set TriggeredExplosiveGrowthAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1651,16 +1651,16 @@ statMap = {
 
 #skill TriggeredCatalysingDischargeAttackPlayer
 #set TriggeredCatalysingDischargeAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeFireAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeLightningAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeColdAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1671,7 +1671,7 @@ statMap = {
 
 #skill TriggeredDeadlyCurrentAttackPlayer
 #set TriggeredDeadlyCurrentAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1682,7 +1682,7 @@ statMap = {
 
 #skill TriggeredBoneSpirePlayer
 #set TriggeredBoneSpirePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1693,10 +1693,10 @@ statMap = {
 
 #skill TriggeredShockingRiftAttackPlayer
 #set TriggeredShockingRiftAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredShockingRiftFinalPulseAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1717,7 +1717,7 @@ statMap = {
 
 #skill TriggeredLightningBurstPlayer
 #set TriggeredLightningBurstPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1733,7 +1733,7 @@ statMap = {
 
 #skill DoomBlastPlayerTwo
 #set DoomBlastPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1749,7 +1749,7 @@ statMap = {
 
 #skill TriggeredLunarBombardmentPlayer
 #set TriggeredLunarBombardmentPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1760,7 +1760,7 @@ statMap = {
 
 #skill TriggeredLundarasGalePlayer
 #set TriggeredLundarasGalePlayer
-#flags spell area duration projectile
+#flags auto
 statMap = {
 	["twister_hit_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1772,7 +1772,7 @@ statMap = {
 
 #skill TriggeredExplosiveGrowthAttackPlayerTwo
 #set TriggeredExplosiveGrowthAttackPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1783,19 +1783,19 @@ statMap = {
 
 #skill TriggeredManaFlareTwoPlayer
 #set TriggeredManaFlareTwoPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredManaFlareTwoAttackPlayer
 #set TriggeredManaFlareTwoAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredManaFlareAttackPlayer
 #set TriggeredManaFlareAttackPlayer
-#flags nonWeaponAttack area
+#flags auto
 #baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
@@ -1827,7 +1827,7 @@ statMap = {
 
 #skill TriggeredReprievePlayer
 #set TriggeredReprievePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1858,19 +1858,19 @@ statMap = {
 
 #skill TriggeredSupportSplinteringIceIceFragmentSpellPlayer
 #set TriggeredSupportSplinteringIceIceFragmentSpellPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredSupportSplinteringIceIceFragmentAttackPlayer
 #set TriggeredSupportSplinteringIceIceFragmentAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredStaticShocksAttackPlayer
 #set TriggeredStaticShocksAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1881,7 +1881,7 @@ statMap = {
 
 #skill TriggeredVolatileShadesExplosionPlayer
 #set TriggeredVolatileShadesExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1892,7 +1892,7 @@ statMap = {
 
 #skill TriggeredWastingHexPlayer
 #set TriggeredWastingHexPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 end

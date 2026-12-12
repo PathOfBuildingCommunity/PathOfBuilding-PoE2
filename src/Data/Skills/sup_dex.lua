@@ -814,10 +814,10 @@ skills["TriggeredCaltropsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_caltrops",
 			baseFlags = {
-				attack = true,
-				projectile = true,
-				duration = true,
 				area = true,
+				attack = true,
+				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 1 },
@@ -2399,7 +2399,6 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 				},
 			},
 			baseFlags = {
-				hit = true,
 				area = true,
 				projectile = true,
 			},
@@ -4071,8 +4070,8 @@ skills["TriggeredPoisonSporesPustulePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_spore_support",
 			baseFlags = {
-				attack = true,
 				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "skill_specific_stat_description_mode", 1 },
@@ -6015,6 +6014,10 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_0",
 			baseFlags = {
+				area = true,
+				attack = true,
+				duration = true,
+				melee = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6077,6 +6080,8 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_1",
 			baseFlags = {
+				attack = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6315,6 +6320,8 @@ skills["CloudOfVipersAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				area = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6432,6 +6439,8 @@ skills["CloudOfVipersSpellPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6678,6 +6687,9 @@ skills["TriggeredSupportDismemberPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				area = true,
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -6920,6 +6932,9 @@ skills["TriggeredExplosiveRetreatPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				area = true,
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -7204,6 +7219,9 @@ skills["TriggeredImpalingBladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true,
+				attack = true,
+				melee = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7347,6 +7365,9 @@ skills["TriggeredImpalingBladePlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true,
+				attack = true,
+				melee = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7491,6 +7512,9 @@ skills["TriggeredImpalingBladePlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true,
+				attack = true,
+				melee = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 45 },

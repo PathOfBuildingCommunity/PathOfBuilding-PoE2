@@ -77,7 +77,7 @@ statMap = {
 
 #skill TriggeredArmourExplosionPlayer
 #set TriggeredArmourExplosionPlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -290,7 +290,7 @@ statMap = {
 
 #skill TriggeredBrambleslamPlayer
 #set TriggeredBrambleslamPlayer
-#flags attack
+#flags auto -area -duration
 #mods
 #skillEnd
 
@@ -506,7 +506,7 @@ statMap = {
 
 #skill TriggeredCraterPlayer
 #set TriggeredCraterPlayer
-#flags attack area melee duration
+#flags auto
 #mods
 #skillEnd
 
@@ -535,7 +535,7 @@ statMap = {
 
 #skill TriggeredDeadlyResolvePlayer
 #set TriggeredDeadlyResolvePlayer
-#flags nonWeaponAttack
+#flags auto -area
 statMap = {
 	["dangerous_resolve_attack_damage_+1%_final_per_X_armour"] = {
 		mod("Multiplier:DamagePerArmour", "BASE", nil),
@@ -793,7 +793,7 @@ statMap = {
 
 #skill TriggeredFanTheFlamesPlayer
 #set TriggeredFanTheFlamesPlayer
-#flags nonWeaponAttack area
+#flags auto
 #mods
 #skillEnd
 
@@ -804,7 +804,7 @@ statMap = {
 
 #skill TriggeredFanTheFlamesPlayerTwo
 #set TriggeredFanTheFlamesPlayerTwo
-#flags nonWeaponAttack area
+#flags auto
 #mods
 #skillEnd
 
@@ -856,6 +856,7 @@ statMap = {
 
 #skill TriggeredFlamePillarPlayer
 #set TriggeredFlamePillarPlayer
+#flags auto
 #mods
 #skillEnd
 
@@ -902,7 +903,7 @@ statMap = {
 
 #skill TriggeredHaemocrystalsPlayer
 #set SupportHaemocrystalsPlayer
-#flags hit area
+#flags area
 #mods
 #skillEnd
 
@@ -1288,7 +1289,7 @@ statMap = {
 
 #skill TriggeredQuillburstPlayer
 #set TriggeredQuillburstPlayer
-#flags thorns
+#flags auto -area
 statMap = {
 	["display_skill_deals_thorns_damage"] = {
 		-- display only
@@ -1590,7 +1591,7 @@ statMap = {
 
 #skill StompingGroundShockwavePlayer
 #set StompingGroundShockwavePlayer
-#flags attack area melee
+#flags auto melee
 statMap = {
 	["attack_minimum_added_physical_damage_as_%_of_strength"] = {
 		skill("PhysicalMin", nil, { type = "PercentStat", stat = "Str", percent = 1 }),
@@ -1653,7 +1654,7 @@ statMap = {
 
 #skill TriggeredSplinterExplosionHardyTotems
 #set TriggeredSplinterExplosionHardyTotems
-#flags area
+#flags auto
 #mods
 #skillEnd
 
@@ -1818,7 +1819,7 @@ statMap = {
 
 #skill TriggeredVolcanicEruptionPlayer
 #set TriggeredVolcanicEruptionPlayer
-#flags attack area projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -1867,7 +1868,7 @@ statMap = {
 
 #skill TriggeredArmourImplosionPlayer
 #set TriggeredArmourImplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1903,13 +1904,13 @@ statMap = {
 
 #skill TriggeredFanTheFlamesSpellPlayer
 #set TriggeredFanTheFlamesSpellPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredFanTheFlamesSpellPlayerTwo
 #set TriggeredFanTheFlamesSpellPlayerTwo
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -1935,7 +1936,7 @@ statMap = {
 
 #skill TriggeredSupportGougePlayer
 #set TriggeredSupportGougePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1946,7 +1947,7 @@ statMap = {
 
 #skill TriggeredSevirasWrathBeamPlayer
 #set TriggeredSevirasWrathBeamPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1957,7 +1958,7 @@ statMap = {
 
 #skill TriggeredInfernalEmpowermentExplosionPlayer
 #set TriggeredInfernalEmpowermentExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -2008,10 +2009,10 @@ statMap = {
 
 #skill TriggeredBloodNovaPlayer
 #set TriggeredBloodNovaPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredBloodNovaGroundPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 

@@ -672,6 +672,33 @@ describe("TestAttacks", function()
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end) ]]
 
+	it("scales Charged Slash and its readied projectiles with different damage modifiers", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Shortsword
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Charged Slash 20/0  1")
+		build.mainSocketGroup = 1
+
+		local function averageHit(index, mods)
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { ChargedSlashPlayer = index }
+			build.configTab.input.customMods = mods
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.MainHand.AverageHit
+		end
+
+		for index = 1, 3 do
+			local base = averageHit(index, "")
+			assert.is_true(base > 0)
+			assert.are.equal(index ~= 3, averageHit(index, "100% increased Melee Damage") > base)
+			assert.are.equal(index ~= 3, averageHit(index, "100% increased Area Damage") > base)
+			assert.are.equal(index == 3, averageHit(index, "100% increased Projectile Damage") > base)
+		end
+	end)
+
 	it("builds the accuracy breakdown for long enemy distances", function()
 		build.configTab.input.enemyDistance = 1005
 		build.configTab:BuildModList()

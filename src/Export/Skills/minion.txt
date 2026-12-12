@@ -7,79 +7,79 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill MeleeAtAnimationSpeed
 #set MeleeAtAnimationSpeed
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MinionMelee
 #set MinionMelee
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MinionMeleeStep
 #set MinionMeleeStep
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MinionMeleeBow
 #set MinionMeleeBow
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill GasShotSkeletonSniperMinion
 #set GasShotSkeletonSniperMinion
-#flags attack projectile area
+#flags auto
 #mods
 #set GasShotCloudSkeletonSniperMinion
-#flags attack area duration
+#flags auto -projectile
 #mods
 #set GasShotCloudExplodeSkeletonSniperMinion
-#flags attack area
+#flags auto -projectile
 #mods
 #skillEnd
 
 #skill BoneshatterBruteMinion
 #set BoneshatterBruteMinion
-#flags attack melee area
+#flags auto
 #mods
 #set BoneshatterShockwaveBruteMinion
-#flags attack area
+#flags auto -melee
 #mods
 #skillEnd
 
 #skill ShatteringRoarSkeletalBruteMinion
 #set ShatteringRoarSkeletalBruteMinion
-#flags hit duration warcry
+#flags auto duration
 #mods
 #skillEnd
 
 #skill ArcSkeletonMageMinion
 #set ArcSkeletonMageMinion
-#flags spell chaining
+#flags auto
 #mods
 #skillEnd
 
 #skill DeathStormSkeletonStormMageMinion
 #set DeathStormSkeletonStormMageMinion
-#flags spell area hit
+#flags auto -duration
 #mods
 #skillEnd
 
 #skill FrostBoltSkeletonMageMinion
 #set FrostBoltSkeletonMageMinion
-#flags spell projectile
+#flags auto
 #mods
 #set FrostBoltSkeletonMageMinionExplosion
-#flags area hit
+#flags auto -spell -projectile
 #mods
 #skillEnd
 
 #skill IceArmourSkeletonMageMinion
 #set IceArmourSkeletonMageMinion
-#flags spell duration
+#flags auto duration
 #mods
 #skillEnd
 
@@ -91,7 +91,7 @@ return function(skills, mod, flag, skill)
 
 #skill FireBombSkeletonMinion
 #set FireBombSkeletonMinion
-#flags attack area duration
+#flags auto duration -projectile
 #mods
 #set FireBombBurningGroundSkeletonMinion
 #flags
@@ -100,7 +100,7 @@ return function(skills, mod, flag, skill)
 
 #skill DestructiveLinkSkeletonBombadierMinion
 #set DestructiveLinkSkeletonBombadierMinion
-#flags area spell
+#flags auto spell -attack
 #mods
 #skillEnd
 
@@ -112,19 +112,19 @@ return function(skills, mod, flag, skill)
 
 #skill GAAncestralJadeHulkLeapImpact Leap Slam
 #set GAAncestralJadeHulkLeapImpact
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #skill TCAncestralLeagueKaruiHulk Shield Charge
 #set TCAncestralLeagueKaruiHulk
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill MPSAncestralTotemSpiritSoulCasterProjectile Projectile Spell
 #set MPSAncestralTotemSpiritSoulCasterProjectile
-#flags spell projectile
+#flags auto
 #mods
 #skillEnd
 
@@ -167,68 +167,68 @@ skills["MinionInstability"] = {
 #addSkillTypes Melee MeleeSingleTarget Area
 #skill GAAnimateWeaponMaceSlam Mace Slam
 #set GAAnimateWeaponMaceSlam
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #addSkillTypes Melee MeleeSingleTarget Area
 #skill DTTAnimateWeaponSpearDashStabImpact Spear Dash
 #set DTTAnimateWeaponSpearDashStabImpact
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #addSkillTypes Melee MeleeSingleTarget Area
 #skill GAAnimateWeaponQuarterstaffSweep Quarterstaff Sweep
 #set GAAnimateWeaponQuarterstaffSweep
-#flags attack melee
+#flags auto -area
 #mods
 #skillEnd
 
 #addSkillTypes Melee MeleeSingleTarget Area
 #skill GAManifestWeaponTalismanRake Talisman Rake
 #set GAManifestWeaponTalismanRake
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill RavenousSwarmAttack Attack
 #set RavenousSwarmAttack
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill LivingLightningZapAttack Living Bolt (Attack)
 #set LivingLightningZapAttack
-#flags attack melee chaining
+#flags auto
 #baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
 #mods
 #skillEnd
 
 #skill LivingLightningZapSpell Living Bolt (Spell)
 #set LivingLightningZapSpell
-#flags spell chaining
+#flags auto
 #baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
 #mods
 #skillEnd
 
 #skill LivingLightningZapAttackTwo Living Bolt (Attack)
 #set LivingLightningZapAttackTwo
-#flags attack melee chaining
+#flags auto
 #baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
 #mods
 #skillEnd
 
 #skill LivingLightningZapSpellTwo Living Bolt (Spell)
 #set LivingLightningZapSpellTwo
-#flags spell chaining
+#flags auto
 #baseMod skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" })
 #mods
 #skillEnd
 
 #skill DeathFromAboveDaemonMinion
 #set DeathFromAboveDaemonMinion
-#flags attack projectile area
+#flags auto
 statMap = {
 	["death_from_above_number_of_volleys"] = {
 		skill("dpsMultiplier", nil),
@@ -239,25 +239,25 @@ statMap = {
 
 #skill HyenaCompanionMelee
 #set HyenaCompanionMelee
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedWolfCompanion
 #set MeleeAtAnimationSpeed
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill WolfLeapAttackMinion
 #set WolfLeapAttackMinion
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill CorpseBeetleExplode
 #set CorpseBeetleExplode
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -269,7 +269,7 @@ statMap = {
 
 #skill ChilledGroundBurstWaterDjinn
 #set ChilledGroundBurstWaterDjinn
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -293,73 +293,73 @@ statMap = {
 
 #skill LivingBombFireDjinn
 #set LivingBombFireDjinn
-#flags spell area hit
+#flags auto
 #mods
 #skillEnd
 
 #skill FireRuneFireDjinn
 #set FireRuneFireDjinn
-#flags spell projectile
+#flags auto
 #mods
 #set FireRuneHazardFireDjinn
-#flags spell duration
+#flags auto
 #mods
 #set FireRuneTornadoFireDjinn
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
 #skill MeteorFireDjinn
 #set MeteorFireDjinn
-#flags spell area
+#flags auto
 #mods
 #set MeteorFireDjinnWave
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
 #skill MassFusilladeFireDjinn
 #set MassFusilladeFireDjinn
-#flags spell projectile area
+#flags auto area
 #mods
 #set MassFusilladeExplodeFireDjinn
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill FlameSliceFireDjinn
 #set FlameSliceFireDjinn
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill KnifeThrowSandDjinn
 #set KnifeThrowSandDjinn
-#flags spell projectile
+#flags auto
 #mods
 #set KnifeThrowSandDjinnCascade
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill ExplosiveTeleportSandDjinn
 #set ExplosiveTeleportSandDjinn
-#flags spell area
+#flags auto -duration
 #mods
 #set ExplosiveTeleportCloneSandDjinn
-#flags spell area
+#flags auto -duration
 #mods
 #skillEnd
 
 #skill HandSlamSandDjinn
 #set HandSlamSandDjinn
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
 #skill ApplyTangmazuSwarmAuraPlayer
 #set ApplyTangmazuSwarmAuraPlayer
-#flags spell area
+#flags auto spell
 statMap = {
 	["flock_damage_over_time_+%_final_per_tangmazu_raven_in_owners_flock"] = {
 		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "Multiplier", var = "MistRavenCount", actor = "parent" }),
@@ -373,61 +373,61 @@ statMap = {
 
 #skill TangmazuMadFlightMinion
 #set TangmazuMadFlightMinion
-#flags attack area duration
+#flags auto duration
 #mods
 #skillEnd
 
 #skill AzmerianSwarmAttack
 #set AzmerianSwarmAttack
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedWolfPackleader
 #set WolfPackleaderMeleeAtAnimationSpeed
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill WolfPackleaderDashAttack Dash
 #set WolfPackleaderDashAttack
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill WolfPackleaderLungeBite Bite
 #set WolfPackleaderLungeBite
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill GreatHuntPackleaderMinion
 #set GreatHuntPackleaderMinion
-#flags attack melee
+#flags auto melee
 #mods
 #skillEnd
 
 #skill CompanionBearMaul
 #set CompanionBearMaul
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill CompanionBearSlam
 #set CompanionBearSlam
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill CompanionBearLeapImpact Leap Slam
 #set CompanionBearLeapImpact
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GSWardboundMinionBlast Cold Spell
 #set GSWardboundMinionBlast
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 end

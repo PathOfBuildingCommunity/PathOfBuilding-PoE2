@@ -153,7 +153,7 @@ statMap = {
 
 #skill PlagueBurstPlayer
 #set PlagueBurstPlayer
-#flags area
+#flags auto
 #mods
 #skillEnd
 
@@ -169,7 +169,7 @@ statMap = {
 
 #skill TriggeredCaltropsPlayer
 #set TriggeredCaltropsPlayer
-#flags attack projectile duration area
+#flags auto
 #mods
 #skillEnd
 
@@ -443,7 +443,7 @@ statMap = {
 
 #skill TriggeredLightningDetonateDeadPlayer
 #set TriggeredLightningDetonateDeadPlayer
-#flags area hit
+#flags auto -spell
 statMap = {
 	["skill_specific_stat_description_mode"] = {
 		skill("corpseExplosionLifeMultiplier", nil),
@@ -503,7 +503,7 @@ statMap = {
 
 #skill TriggeredSupportFrozenSpiteIceFragmentPlayer
 #set TriggeredSupportFrozenSpiteIceFragmentPlayer
-#flags hit area projectile
+#flags auto
 statMap = {
 	["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"] = {
 		skill("corpseExplosionLifeMultiplier", nil),
@@ -875,7 +875,7 @@ statMap = {
 
 #skill TriggeredPoisonSporesPustulePlayer
 #set TriggeredPoisonSporesPustulePlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
@@ -1308,10 +1308,10 @@ statMap = {
 
 #skill TriggeredBladePillarOnHitPlayer
 #set TriggeredBladePillarOnHitPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1337,13 +1337,13 @@ statMap = {
 
 #skill CloudOfVipersAttackPlayer
 #set CloudOfVipersAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill CloudOfVipersSpellPlayer
 #set CloudOfVipersSpellPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1369,7 +1369,7 @@ statMap = {
 
 #skill TriggeredSupportDismemberPlayer
 #set TriggeredSupportDismemberPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1395,7 +1395,7 @@ statMap = {
 
 #skill TriggeredExplosiveRetreatPlayer
 #set TriggeredExplosiveRetreatPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1426,7 +1426,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayer
 #set TriggeredImpalingBladePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1437,7 +1437,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayerTwo
 #set TriggeredImpalingBladePlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1448,7 +1448,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayerThree
 #set TriggeredImpalingBladePlayerThree
-#flags
+#flags auto
 #mods
 #skillEnd
 

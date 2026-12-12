@@ -43,7 +43,7 @@ statMap = {
 
 #skill AzmeriFabricationDespair
 #set AzmeriFabricationDespair
-#flags spell curse area duration
+#flags auto duration
 statMap = {
 	["base_chaos_damage_resistance_%"] = {
 		mod("ChaosResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -54,7 +54,7 @@ statMap = {
 
 #skill AzmeriFabricationEnfeeble
 #set AzmeriFabricationEnfeeble
-#flags spell curse area duration
+#flags auto duration
 statMap = {
 	["base_skill_buff_damage_+%_final_to_apply"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
@@ -68,91 +68,91 @@ statMap = {
 
 #skill AzmeriFabricationTemporalChains
 #set AzmeriFabricationTemporalChains
-#flags spell curse area duration
+#flags auto duration
 #mods
 #skillEnd
 
 #skill AzmeriPictBowRainOfSpores
 #set AzmeriPictBowRainOfSpores
-#flags attack area projectile duration
+#flags auto
 #mods
 #skillEnd
 
 #skill BloodMageBloodTendrils
 #set BloodMageBloodTendrils
-#flags spell hit triggerable duration chaining
+#flags auto triggerable duration
 #mods
 #skillEnd
 
 #skill BoneCultistZealotFirestorm Firestorm
 #set BoneCultistZealotFirestorm
-#flags spell hit triggerable
+#flags spell triggerable
 #mods
 #skillEnd
 
 #skill BoneCultistZealotLightningstorm Lightning Storm
 #set BoneCultistZealotLightningstorm
-#flags spell hit triggerable
+#flags spell triggerable
 #mods
 #skillEnd
 
 #skill BurdenedWretchSlam Slam
 #set BurdenedWretchSlam
-#flags attack triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill BurdenedWretchSlamUnique Slam
 #set BurdenedWretchSlamUnique
-#flags attack triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill CGEBloodPriestBoilingBlood Boiling Blood
 #set CGEBloodPriestBoilingBlood
-#flags spell area triggerable duration
+#flags auto area triggerable
 #mods
 #skillEnd
 
 #skill CGESanctifiedMonstrosityPusGround Pus Ground
 #set CGESanctifiedMonstrosityPusGround
-#flags spell area triggerable duration
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill CoffinWretchBabySoulrend1 Soulrend
 #set CoffinWretchBabySoulrend1
-#flags triggerable spell area duration projectile
+#flags auto triggerable area
 #mods
 #skillEnd
 
 #skill CultistBeastSunder Sunder
 #set CultistBeastSunder
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill DeathKnightSlamEAA Slam
 #set DeathKnightSlamEAA
-#flags attack triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill DTTKaruiBloodFeverButcherLeap
 #set DTTKaruiBloodFeverButcherLeap
-#flags attack
+#flags auto
 #mods
 #skillEnd
 
 #skill DTTHellscapeStabbySkyStab
 #set DTTHellscapeStabbySkyStab
-#flags attack melee projectile
+#flags auto projectile
 #mods
 #skillEnd
 
 #skill DTTMantisRatLeap Leap
 #set DTTMantisRatLeap
-#flags triggerable attack
+#flags auto triggerable attack -spell
 #mods
 #skillEnd
 
@@ -164,13 +164,13 @@ statMap = {
 
 #skill EDSGolemancerReapLeft
 #set EDSGolemancerReapLeft
-#flags attack melee
+#flags auto -area
 #mods
 #skillEnd
 
 #skill EDSPyramidHandLightningLance
 #set EDSPyramidHandLightningLance
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
@@ -182,7 +182,7 @@ statMap = {
 
 #skill EDSShellMonsterPoisonSpray Poison Spray
 #set EDSShellMonsterPoisonSpray
-#flags spell triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
@@ -194,19 +194,19 @@ statMap = {
 
 #skill FarudinWarlockBugRend Rend
 #set FarudinWarlockBugRend
-#flags spell area duration projectile triggerable
+#flags auto area triggerable
 #mods
 #skillEnd
 
 #skill FungalArtilleryMortar Mortar
 #set FungalArtilleryMortar
-#flags spell projectile triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GADeathKnightOverheadslamforward Overhead Slam
 #set GADeathKnightOverheadslamforward
-#flags attack triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
@@ -231,269 +231,269 @@ statMap = {
 
 #skill GACenobiteBloaterSlam Slam
 #set GACenobiteBloaterSlam
-#flags triggerable attack melee
+#flags auto triggerable melee -area
 #mods
 #skillEnd
 
 #skill GADrownedCrawlerSwipe Swipe
 #set GADrownedCrawlerSwipe
-#flags triggerable attack
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAFigureheadSlamGhostFlame Slam
 #set GAFigureheadSlamGhostFlame
-#flags triggerable attack area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAFirebreatherFireSlam Slam
 #set GAFirebreatherFireSlam
-#flags triggerable spell area hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAGullGoliathSlam Slam
 #set GAGullGoliathSlam
-#flags triggerable attack area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAKaruiSpiritTurtleSlam Slam
 #set GAKaruiSpiritTurtleSlam
-#flags triggerable attack area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GASaltGolemMelee
 #set GASaltGolemMelee
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GATwilightSoldierStab Stab
 #set GATwilightSoldierStab
-#flags triggerable attack
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GATwilightOfficerSmite Smite
 #set GATwilightOfficerSmite
-#flags triggerable attack
+#flags auto triggerable -area
 #baseMod skill("cooldown", 12)
 #mods
 #skillEnd
 
 #skill GATwilightOrderSoldierChargeImpact Charge Impact
 #set GATwilightOrderSoldierChargeImpact
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill TCTwilghtOrderSoldierCharge Charge
 #set TCTwilghtOrderSoldierCharge
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill TCExcavatorOrbCharge Orb Charge
 #set TCExcavatorOrbCharge
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill GSExcavatorOrbExplosion Orb Explosion
 #set GSExcavatorOrbExplosion
-#flags spell triggerable area hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSExcavatorOrbDonutExplosion Orb Donut Explosion
 #set GSExcavatorOrbDonutExplosion
-#flags spell triggerable area hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAHellscapeFleshLeapImpact Leap Slam
 #set GAHellscapeFleshLeapImpact
-#flags attack triggerable
+#flags auto triggerable -area
 #baseMod skill("cooldown", 5)
 #mods
 #skillEnd
 
 #skill GAHellscapePaleEliteSkyStab Stab Attack
 #set GAHellscapePaleEliteSkyStab
-#flags attack triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GAMantisRatDualStrike Dual Strike
 #set GAMantisRatDualStrike
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GAMediumBeetleChargedSunder Charged Sunder
 #set GAMediumBeetleChargedSunder
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GAMediumBeetleSunder Sunder
 #set GAMediumBeetleSunder
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GAMutewindWomanSpearStab1 Spear Stab
 #set GAMutewindWomanSpearStab1
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GATwoHeadedTitanSlam Slam
 #set GATwoHeadedTitanSlam
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GATwoHeadedTitanStomp Stomp
 #set GATwoHeadedTitanStomp
-#flags triggerable attack
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GoreChargerCharge Charge
 #set GoreChargerCharge
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill GraveyardGhostDashToTarget Dash
 #set GraveyardGhostDashToTarget
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
 #skill GraveyardSpookyGhostExplode Sword Barrage
 #set GraveyardSpookyGhostExplode
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill GSAbyssPaleEliteBeam Beam
 #set GSAbyssPaleEliteBeam
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill MPSAbyssPaleEliteSnowBall Snowball
 #set MPSAbyssPaleEliteSnowBall
-#flags triggerable projectile spell hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSCrawGullSpit Spit
 #set MPSCrawGullSpit
-#flags triggerable projectile spell hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSKaruiCasterProjectile Basic Spell (Cold)
 #set MPSKaruiCasterProjectile
-#flags triggerable projectile spell hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSGoblinMinerRockThrow Rock Throw
 #set MPSGoblinMinerRockThrow
-#flags triggerable attack projectile hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSSpearfisherSpearThrow Spear Throw
 #set MPSSpearfisherSpearThrow
-#flags triggerable attack projectile hit
+#flags auto triggerable attack -spell
 #mods
 #skillEnd
 
 #skill GPSPaleWalkerWave Wave
 #set GPSPaleWalkerWave
-#flags triggerable hit spell
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill GSAbyssPaleEliteSnowBallImpact Snowball Impact
 #set GSAbyssPaleEliteSnowBallImpact
-#flags triggerable spell hit area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSAbyssPrimordialMonsterScreech Screech
 #set GSAbyssPrimordialMonsterScreech
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill GSDesertBatZap Zap
 #set GSDesertBatZap
-#flags triggerable spell hit
+#flags triggerable spell
 #baseMod skill("cooldown", 6)
 #mods
 #skillEnd
 
 #skill GSExpeditionBoneCultistEggExplosion Pustule
 #set GSExpeditionBoneCultistEggExplosion
-#flags triggerable spell hit
+#flags auto triggerable -projectile -area
 #baseMod skill("cooldown", 6)
 #mods
 #skillEnd
 
 #skill GSHellscapeDemonEliteBeamNuke Beam
 #set GSHellscapeDemonEliteBeamNuke
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill GSHellscapePaleEliteBoltImpact Bolt Impact
 #set GSHellscapePaleEliteBoltImpact
-#flags triggerable spell hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSHellscapePaleEliteOmegaBeam Omega Beam
 #set GSHellscapePaleEliteOmegaBeam
-#flags triggerable spell hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSProwlingShadeIceBeam Ice Beam
 #set GSProwlingShadeIceBeam
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill GSRagingFireSpiritsVolatileSanctum Self-Destruct
 #set GSRagingFireSpiritsVolatileSanctum
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill GSRagingTimeSpiritsVolatileSanctum Self-Destruct
 #set GSRagingTimeSpiritsVolatileSanctum
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill GSShrikeScreech Screech
 #set GSShrikeScreech
-#flags triggerable spell hit area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSVaalConstructSkitterbotGrenadeExplode Grenade Explosion
 #set GSVaalConstructSkitterbotGrenadeExplode
-#flags triggerable spell hit
+#flags auto triggerable -projectile -area
 #mods
 #skillEnd
 
@@ -505,437 +505,437 @@ statMap = {
 
 #skill HuhuGrubLarvaeMortar Mortar
 #set HuhuGrubLarvaeMortar
-#flags triggerable projectile spell hit area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill HellscapeDemonFodderFaceLaser Laser
 #set HellscapeDemonFodderFaceLaser
-#flags triggerable spell hit
+#flags triggerable spell
 #mods
 #skillEnd
 
 #skill HyenaCentaurMeleeStab
 #set HyenaCentaurMeleeStab
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill HyenaCentaurMeleeSwipe Swipe
 #set HyenaCentaurMeleeSwipe
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill HyenaCentaurSpearThrow Spear Throw
 #set HyenaCentaurSpearThrow
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MASExtraAttackDistance6
 #set MASExtraAttackDistance6
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MASExtraAttackDistance20
 #set MASExtraAttackDistance20
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MASFireConvertAltArtFireArrow
 #set MASFireConvertAltArtFireArrow
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill MASStatueWretchPush
 #set MASStatueWretchPush
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MASKelpDregCrossbow
 #set MASKelpDregCrossbow
-#flags attack melee projectile
+#flags auto melee
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedBow
 #set MeleeAtAnimationSpeedBow
-#flags attack projectile melee
+#flags auto melee
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedUnique
 #set MeleeAtAnimationSpeedUnique
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedComboTEMP
 #set MeleeAtAnimationSpeedComboTEMP
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedFire Basic Attack (Fire)
 #set MeleeAtAnimationSpeedFire
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedCold Basic Attack (Cold)
 #set MeleeAtAnimationSpeedCold
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedFireCombo35 Basic Attack (Fire)
 #set MeleeAtAnimationSpeedFireCombo35
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedLightning Basic Attack (Lightning)
 #set MeleeAtAnimationSpeedLightning
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MMSBaneSapling Basic Spell
 #set MMSBaneSapling
-#flags spell projectile triggerable hit
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 
 #skill MMSBoneRabbleMortar Mortar
 #set MMSBoneRabbleMortar
-#flags projectile spell area
+#flags auto
 #mods
 #skillEnd
 
 #skill MMSHellscapeDemonEliteTripleMortar Triple Mortar
 #set MMSHellscapeDemonEliteTripleMortar
-#flags triggerable spell area hit
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill MMSVaalGuardGrenade
 #set MMSVaalGuardGrenade
-#flags attack area projectile duration
+#flags auto duration
 #mods
 #skillEnd
 
 #skill MMSVaalGuardOilTrap
 #set MMSVaalGuardOilTrap
-#flags attack area projectile duration
+#flags auto
 #mods
 #skillEnd
 
 #skill MPSAbyssPaleEliteFireball Fireball
 #set MPSAbyssPaleEliteFireball
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSAbyssPitArtillery Artillery
 #set MPSAbyssPitArtillery
-#flags spell projectile triggerable hit area
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSAbyssPitArtilleryMortarImpact Artillery Impact
 #set GSAbyssPitArtilleryMortarImpact
-#flags spell triggerable hit area
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill MPSAbyssPaleWalker2Fireball Fireball
 #set MPSAbyssPaleWalker2Fireball
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSAbyssCocoon3BallSpit Large Ball Spit
 #set MPSAbyssCocoon3BallSpit
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSAbyssCocoon3BallSpitImpact Large Ball Impact
 #set GSAbyssCocoon3BallSpitImpact
-#flags spell triggerable hit
+#flags auto triggerable -projectile -area
 #mods
 #skillEnd
 
 #skill CGEAbyssCocoon3FlameGeyser Large Ball Flame Geyser
 #set CGEAbyssCocoon3FlameGeyser
-#flags spell area duration
+#flags auto
 #mods
 #skillEnd
 
 #skill MPSAbyssCocoon3BallSpitSmall Small Ball Spit
 #set MPSAbyssCocoon3BallSpitSmall
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSAbyssCocoon3BallSpitSmallImpact Small Ball Impact
 #set GSAbyssCocoon3BallSpitSmallImpact
-#flags spell triggerable hit
+#flags auto triggerable -projectile -area
 #mods
 #skillEnd
 
 #skill MPSArmourCasterBasic Fireball
 #set MPSArmourCasterBasic
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSAzmeriPictStaffProj Chaos Bolt
 #set MPSAzmeriPictStaffProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSAzmeriPictStaffProj2 Chaos Bolt
 #set MPSAzmeriPictStaffProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #baseMod mod("ProjectileCount", "BASE", 2)
 #mods
 #skillEnd
 
 #skill MPSBloodMageBloodProjectile Blood Projectile
 #set MPSBloodMageBloodProjectile
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSBoneRabbleBurningArrow Burning Arrow
 #set MPSBoneRabbleBurningArrow
-#flags spell projectile triggerable hit
+#flags auto spell triggerable -attack
 #mods
 #skillEnd
 
 #skill MPSBoneCultistNecromancerLightning Basic Spell (Lightning)
 #set MPSBoneCultistNecromancerLightning
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSBoneCultistZealotFire Basic Spell (Fire)
 #set MPSBoneCultistZealotFire
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSBoneCultistZealotLightning Basic Spell (Lightning)
 #set MPSBoneCultistZealotLightning
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSBreachEliteBoneProjectile Basic Spell (Cold)
 #set MPSBreachEliteBoneProjectile
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSBreachEliteFallenLunarisMonsterChaosSpark Chaos Spark
 #set MPSBreachEliteFallenLunarisMonsterChaosSpark
-#flags spell projectile triggerable duration hit
+#flags auto triggerable duration
 #mods
 #skillEnd
 
 #skill MPSChaosGodTriHeadLizardBasicProjectile Basic Spell (Chaos)
 #set MPSChaosGodTriHeadLizardBasicProjectile
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSElectricStingRayProjectile Basic Spell (Lightning)
 #set MPSElectricStingRayProjectile
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSExpeditionBoneCultistProjectiles Basic Spell (Cold)
 #set MPSExpeditionBoneCultistProjectiles
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSHellscapeDemonFodderProj Fireball
 #set MPSHellscapeDemonFodderProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSHellscapeFleshEliteBasicProj Basic Spell (Physical)
 #set MPSHellscapeFleshEliteBasicProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSHellscapePaleHammerhead Basic Spell (Physical)
 #set MPSHellscapePaleHammerhead
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSMercurialCasterEnrage Basic Spell
 #set MPSMercurialCasterEnrage
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSRedSkeletonCaster Basic Spell (Cold)
 #set MPSRedSkeletonCaster
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSSkeletonMancerBasicProj Basic Spell
 #set MPSSkeletonMancerBasicProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSVaalBloodPriestProj Blood Projectile
 #set MPSVaalBloodPriestProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSVaalConstructCannon Cannon
 #set MPSVaalConstructCannon
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPAVaalHumanoidCannon Cannon
 #set MPAVaalHumanoidCannon
-#flags spell projectile triggerable hit
+#flags auto spell triggerable -attack
 #mods
 #skillEnd
 
 #skill MPSVaalHumanoidCannonNapalmMiniBlob Napalm Cannon
 #set MPSVaalHumanoidCannonNapalmMiniBlob
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSVaalSunApparitionBasicProj Basic Spell
 #set MPSVaalSunApparitionBasicProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWAzmeriPitifulFabricationSkullThrow Skull Throw
 #set MPWAzmeriPitifulFabricationSkullThrow
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWCleansedMonstrosityRailgun Railgun
 #set MPWCleansedMonstrosityRailgun
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWDrudgeExplosiveGrenade Explosive Grenade
 #set MPWDrudgeExplosiveGrenade
-#flags attack triggerable projectile
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWExpeditionArbalestProjectile Basic Attack
 #set MPWExpeditionArbalestProjectile
-#flags attack triggerable projectile
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWExpeditionArbalestSnipe Snipe
 #set MPWExpeditionArbalestSnipe
-#flags attack triggerable projectile
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWFarudinSpearThrow Spear Throw
 #set MPWFarudinSpearThrow
-#flags attack projectile triggerable
+#flags auto triggerable
 #baseMod skill("cooldown", 8)
 #mods
 #skillEnd
 
 #skill MPWGoblinSpearThrow Spear Throw
 #set MPWGoblinSpearThrow
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWKelpDregPuncture Puncture
 #set MPWKelpDregPuncture
-#flags attack triggerable projectile
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWVaalSavageBlowDart Blow Dart
 #set MPWVaalSavageBlowDart
-#flags attack triggerable projectile
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MutewindBanditWomanLeap Leap Slam
 #set MutewindBanditWomanLeap
-#flags triggerable attack
+#flags auto triggerable -area
 #baseMod skill("cooldown", 10)
 #mods
 #skillEnd
 
 #skill QuillCrabSpikeBurst Spike Burst
 #set QuillCrabSpikeBurst
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill QuillCrabSpikeBurstPoison Spike Burst
 #set QuillCrabSpikeBurstPoison
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill QuillCrabSpikeBurstTropical Spike Burst
 #set QuillCrabSpikeBurstTropical
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill RisenArbalestBasicProjectile Basic Attack
 #set RisenArbalestBasicProjectile
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill RisenArbalestSnipe Snipe
 #set RisenArbalestSnipe
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill RisenArbalestRainOfArrows
 #set RisenArbalestRainOfArrows
-#flags attack projectile
+#flags auto -area
 #mods
 #skillEnd
 
 #skill SerpentClanCurse
 #set SerpentClanCurse
-#flags area duration curse
+#flags auto -spell
 statMap = {
 	["physical_damage_taken_+%"] = {
 		mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -949,19 +949,19 @@ statMap = {
 
 #skill SerpentClanTailWhip Tail Whip
 #set SerpentClanTailWhip
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill ShellMonsterDeathMortar Death Mortar
 #set ShellMonsterDeathMortar
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill ShellMonsterDeathMortarPoison Death Mortar
 #set ShellMonsterDeathMortarPoison
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
@@ -973,470 +973,470 @@ statMap = {
 
 #skill ShellMonsterSprayMortar Mortar
 #set ShellMonsterSprayMortar
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill ShellMonsterSprayMortarPoison Mortar
 #set ShellMonsterSprayMortarPoison
-#flags spell projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill SkelemancerSkelenado
 #set SkelemancerSkelenado
-#flags spell projectile hit
+#flags auto -duration
 #mods
 #skillEnd
 
 #skill SpookyGhostLightningBounce Basic Spell
 #set SpookyGhostLightningBounce
-#flags triggerable spell projectile
+#flags auto triggerable
 #mods
 #skillEnd
 
 #addSkillTypes Projectile
 #skill SpookyWraithProjectileExplosionCold Basic Spell
 #set SpookyWraithProjectileExplosionCold
-#flags triggerable spell projectile
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill TBAbyssCarrionWingBeam Beam
 #set TBAbyssCarrionWingBeam
-#flags spell hit triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSAbyssCarrionWingBeamImpact Beam Impact
 #set GSAbyssCarrionWingBeamImpact
-#flags spell hit triggerable
+#flags spell triggerable
 #mods
 #skillEnd
 
 #skill TBBreachElitePaleLightningBoltSpammableLeft Lightning Bolt
 #set TBBreachElitePaleLightningBoltSpammableLeft
-#flags spell hit triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill TBHellscapePaleLightningBoltSpammableLeft Lightning Bolt
 #set TBHellscapePaleLightningBoltSpammableLeft
-#flags spell hit triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill TBVaalPyramidBeam Pyramid Beam
 #set TBVaalPyramidBeam
-#flags spell triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill TCHellscapePaleElite2Charge Charge
 #set TCHellscapePaleElite2Charge
-#flags attack melee
+#flags auto -area
 #mods
 #skillEnd
 
 #skill UrchinSlingProjectile Sling Rock
 #set UrchinSlingProjectile
-#flags projectile attack triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill VaalBloodPriestDetonateDead Detonate Dead
 #set VaalBloodPriestDetonateDead
-#flags area triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill VaalBloodPriestExsanguinate
 #set VaalBloodPriestExsanguinate
-#flags spell hit triggerable duration chaining
+#flags auto triggerable duration
 #mods
 #skillEnd
 
 #skill VaalBloodPriestSoulrend Soulrend
 #set VaalBloodPriestSoulrend
-#flags spell area duration projectile triggerable
+#flags auto area triggerable
 #mods
 #skillEnd
 
 #skill VaalHumanoidShockRifle Shock Rifle
 #set VaalHumanoidShockRifle
-#flags spell projectile hit
+#flags auto -area
 #mods
 #skillEnd
 
 #skill VaalZealotLightningSpark Spark
 #set VaalZealotLightningSpark
-#flags spell projectile triggerable duration hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill VaalZealotLightningSparkNova Spark Nova
 #set VaalZealotLightningSparkNova
-#flags spell projectile triggerable duration hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSVaalZealotLightningBlast Lightning Blast
 #set GSVaalZealotLightningBlast
-#flags spell triggerable hit
+#flags auto triggerable
 #baseMod skill("cooldown", 10.5)
 #mods
 #skillEnd
 
 #skill JellyfishNettlerArc Arc
 #set JellyfishNettlerArc
-#flags spell triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill SSMJellyfishNettlerMinions Summon Minions
 #set SSMJellyfishNettlerMinions
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeGiantStarfishTentacle1
 #set MeleeGiantStarfishTentacle1
-#flags melee attack
+#flags auto
 #mods
 #skillEnd
 
 #skill MPSStarfishVomit Vomit
 #set MPSStarfishVomit
-#flags spell projectile hit
+#flags auto
 #mods
 #skillEnd
 
 #skill GSStarFishSpitImpact Vomit Impact
 #set GSStarFishSpitImpact
-#flags spell hit
+#flags auto -projectile -area
 #mods
 #skillEnd
 
 #skill CGEStarFishSpitCausticGround Vomit Ground
 #set CGEStarFishSpitCausticGround
-#flags spell area hit duration
+#flags auto area
 #mods
 #skillEnd
 
 #skill MPSBrineMaidenIceProjectile Ice Projectile
 #set MPSBrineMaidenIceProjectile
-#flags spell projectile hit
+#flags auto
 #mods
 #skillEnd
 
 #skill GAKaruiTuataraTailSlam Tail Slam
 #set GAKaruiTuataraTailSlam
-#flags attack
+#flags auto -area
 #mods
 #skillEnd
 
 #skill GSExcavatorRaptorTriangleSlam Slam
 #set GSExcavatorRaptorTriangleSlam
-#flags spell triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill TBExcavatorSceptreErraticBeam Beam
 #set TBExcavatorSceptreErraticBeam
-#flags spell triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MASKelpDregCrossbow
 #set MASKelpDregCrossbow
-#flags attack projectile melee triggerable hit
+#flags auto melee triggerable
 #mods
 #skillEnd
 
 #skill MASKelpDregCrossbowPhys
 #set MASKelpDregCrossbowPhys
-#flags attack projectile melee triggerable hit
+#flags auto melee triggerable
 #mods
 #skillEnd
 
 #skill MASKelpDregCrossbowIce
 #set MASKelpDregCrossbowIce
-#flags attack projectile melee triggerable hit
+#flags auto melee triggerable
 #mods
 #skillEnd
 
 #skill MPWKelpDregPunctureIce Puncture
 #set MPWKelpDregPunctureIce
-#flags attack projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPWKelpDregPuncture Puncture
 #set MPWKelpDregPuncture
-#flags attack projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSTwilightSorcerorFireball Fireball
 #set MPSTwilightSorcerorFireball
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSTwilightClericProjectile Basic Spell
 #set MPSTwilightClericProjectile
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MPSRaptorDefenderExplosiveShot Explosive Shot
 #set MPSRaptorDefenderExplosiveShot
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSRaptorDefenderRailShot Rail Shot
 #set GSRaptorDefenderRailShot
-#flags spell hit triggerable
+#flags spell triggerable
 #mods
 #skillEnd
 
 #skill MPSGoblinShamanBasicProj Basic Spell
 #set MPSGoblinShamanBasicProj
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MAASExpedition2ShakariBasicMelee
 #set MAASExpedition2ShakariBasicMelee
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MAASExpedition2ShakariTailSwipe Tail Swipe
 #set MAASExpedition2ShakariTailSwipe
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill GAExpeditionShakariMonsterSlam Slam
 #set GAExpeditionShakariMonsterSlam
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #skill GARathbreakerEnrageSlam Slam
 #set GARathbreakerEnrageSlam
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #skill TCRathbreakerDrivebyCharge Charge
 #set TCRathbreakerDrivebyCharge
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeAtAnimationSpeedBoss
 #set MeleeAtAnimationSpeedComboTEMP
-#flags attack melee area
+#flags auto area
 #mods
 #skillEnd
 
 #skill GAQuadrillaBossRectSlam Pillar Slam
 #set GAQuadrillaBossRectSlam
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAIcyQuadrillaBossRectSlam Pillar Slam
 #set GAIcyQuadrillaBossRectSlam
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 
 #skill MeleeMudBurrowerLeftCleave Left Cleave
 #set MeleeMudBurrowerLeftCleave
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeMudBurrowerRightCleave Right Cleave
 #set MeleeMudBurrowerRightCleave
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MeleeMudBurrowerBite Bite
 #set MeleeMudBurrowerBite
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MPAMudBurrowerBloodProj Blood Spit
 #set MPAMudBurrowerBloodProj
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAMudBurrowerBloodProj Blood Spit Impact
 #set GAMudBurrowerBloodProj
-#flags attack area triggerable
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill MPAMudBurrowerSprayProj Blood Spray
 #set MPAMudBurrowerSprayProj
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAMudBurrowerSpraySmallImpact Blood Spray Impact
 #set GAMudBurrowerSpraySmallImpact
-#flags attack area triggerable
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill MPAMudBurrowerGoopSmallBall Goop Ball
 #set MPAMudBurrowerGoopSmallBall
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAMudBurrowerGoopSmallImpact Goop Ball Impact
 #set GAMudBurrowerGoopSmallImpact
-#flags attack area triggerable
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill MPAMudBurrowerGoopBigBall Large Goop Ball
 #set MPAMudBurrowerGoopBigBall
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MudBurrowerGoopExplode Goop Explosion
 #set MudBurrowerGoopExplode
-#flags spell area triggerable
+#flags auto spell triggerable -attack -projectile
 #mods
 #skillEnd
 
 #skill GAMudBurrowerHeadSlam Head Slam
 #set GAMudBurrowerHeadSlam
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAMudBurrowerDivePush Dive
 #set GAMudBurrowerDivePush
-#flags attack melee area
+#flags auto attack melee -spell
 #mods
 #skillEnd
 
 #skill CGEMudBurrowerVomit Vomit Ground
 #set CGEMudBurrowerVomit
-#flags spell area triggerable duration
+#flags auto area triggerable
 #mods
 #skillEnd
 
 #skill MPAMudBurrowerVomitProj Vomit
 #set MPAMudBurrowerVomitProj
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MudBurrowerMaggotSummon Summon Maggots
 #set MudBurrowerMaggotSummon
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
 
 #skill GPAPorcupineAntSpikeNova Spike Nova
 #set GPAPorcupineAntSpikeNova
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MMAPorcupineAntSpikeball Spike Mortar
 #set MMAPorcupineAntSpikeball
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GPAPorcupineAntSpikeNovaSanctum Spike Nova
 #set GPAPorcupineAntSpikeNovaSanctum
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill MMAPorcupineAntSpikeballSanctum Spike Mortar
 #set MMAPorcupineAntSpikeballSanctum
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 
 #skill MPWBlackStriderWebProjectile Web Projectile
 #set MPWBlackStriderWebProjectile
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GABlackStriderWebMortarImpact Web Impact
 #set GABlackStriderWebMortarImpact
-#flags attack area triggerable
+#flags auto triggerable -projectile
 #mods
 #skillEnd
 
 #skill BlackStriderMassMortar Mass Mortar
 #set BlackStriderMassMortar
-#flags attack projectile triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill MPWBlackStriderWebProjectileSanctum Web Projectile
 #set MPWBlackStriderWebProjectileSanctum
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill CGESanctumBlackStriderWeb Web Ground
 #set CGESanctumBlackStriderWeb
-#flags spell area triggerable duration
+#flags auto area triggerable
 #mods
 #skillEnd
 
 
 #skill QuillCrabSpikeShrapnel Spike Shrapnel
 #set QuillCrabSpikeShrapnel
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill QuillCrabSpikeShrapnelPoison Spike Shrapnel
 #set QuillCrabSpikeShrapnelPoison
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill CGEQuillCrabFireGround Burning Ground
 #set CGEQuillCrabFireGround
-#flags spell area triggerable duration
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill CGEQuillCrabCausticGround Caustic Ground
 #set CGEQuillCrabCausticGround
-#flags spell area triggerable duration
+#flags auto triggerable
 #mods
 #skillEnd
 
 
 #skill GSBeetleLightningNova Lightning Nova
 #set GSBeetleLightningNova
-#flags spell area triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
@@ -1449,38 +1449,38 @@ statMap = {
 
 #skill GSCaveDwellerSuperProjectile Sonic Projectile
 #set GSCaveDwellerSuperProjectile
-#flags spell projectile triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 
 #skill GPSCaveDwellerSuperProjectileSanctum Sonic Projectile
 #set GPSCaveDwellerSuperProjectileSanctum
-#flags spell projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 
 #skill GSPlagueNymphLaser Laser
 #set GSPlagueNymphLaser
-#flags spell triggerable
+#flags auto triggerable -projectile -area
 #mods
 #skillEnd
 
 #skill MPSPlagueNymphRailGun Rail Gun
 #set MPSPlagueNymphRailGun
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GSTwilightOrderPlagueNymphLaser Laser
 #set GSTwilightOrderPlagueNymphLaser
-#flags spell triggerable
+#flags auto triggerable -projectile -area
 #mods
 #skillEnd
 
 #skill MPSTwilightOrderPlagueNymphRailGun Rail Gun
 #set MPSTwilightOrderPlagueNymphRailGun
-#flags spell projectile triggerable hit
+#flags auto triggerable
 #mods
 #skillEnd
 
@@ -1494,148 +1494,148 @@ statMap = {
 
 #skill HyenaCentaurSpearThrowCliff Spear Throw
 #set HyenaCentaurSpearThrowCliff
-#flags attack projectile triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 
 #skill MeleeAtAnimationSpeed2
 #set MeleeAtAnimationSpeed
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 #skill MAASBaronEndgameBasic
 #set MAASBaronEndgameBasic
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
 
 #skill GAArenaBeastSlam Slam
 #set GAArenaBeastSlam
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastSlamEmpowered Empowered Slam
 #set GAArenaBeastSlamEmpowered
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAGoblinArenaBeastHeadbutt Headbutt
 #set GAGoblinArenaBeastHeadbutt
-#flags attack melee
+#flags auto melee -area
 #mods
 #skillEnd
 
 #skill GAGoblinArenaBeastHeadbuttEmpowered Empowered Headbutt
 #set GAGoblinArenaBeastHeadbuttEmpowered
-#flags attack melee
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAGoblinArenaBeastGroundSlash Ground Slash
 #set GAGoblinArenaBeastGroundSlash
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAGoblinArenaBeastGroundSlashLightning Lightning Ground Slash
 #set GAGoblinArenaBeastGroundSlashLightning
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossBigSlam Big Slam
 #set GAArenaBeastBossBigSlam
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossShockwave Shockwave
 #set GAArenaBeastBossShockwave
-#flags attack area triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossPunchLeft Punch
 #set GAArenaBeastBossPunchLeft
-#flags attack melee
+#flags auto melee -area
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossPunchLeftEmpowered Empowered Punch
 #set GAArenaBeastBossPunchLeftEmpowered
-#flags attack melee
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossPunchRight Punch
 #set GAArenaBeastBossPunchRight
-#flags attack melee
+#flags auto melee -area
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossPunchRightEmpowered Empowered Punch
 #set GAArenaBeastBossPunchRightEmpowered
-#flags attack melee
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossFissureDamage Fissure
 #set GAArenaBeastBossFissureDamage
-#flags attack area triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill GAArenaBeastBossFissureExplosion Fissure Explosion
 #set GAArenaBeastBossFissureExplosion
-#flags attack area triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 
 #skill CGEArenaBeastBossSulpurGas Sulphur Gas
 #set CGEArenaBeastBossSulpurGas
-#flags spell area triggerable duration
+#flags auto area triggerable
 #mods
 #skillEnd
 
 #skill GAArenaBeastLeapSlam Leap Slam
 #set GAArenaBeastLeapSlam
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastLeapSlamEnraged Enraged Leap Slam
 #set GAArenaBeastLeapSlamEnraged
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 #skill GAArenaBeastLeapSlamEnragedKick Enraged Kick
 #set GAArenaBeastLeapSlamEnragedKick
-#flags attack melee area
+#flags auto melee
 #mods
 #skillEnd
 
 
 #skill DTTParasiteSwarmLeap Leap
 #set DTTParasiteSwarmLeap
-#flags attack
+#flags auto attack -spell
 #mods
 #skillEnd
 
 #skill DTTParasiteSwarmLeapAttach Leap Attach
 #set DTTParasiteSwarmLeapAttach
-#flags attack
+#flags auto attack -spell
 #mods
 #skillEnd
 
 #skill BlackStriderWebProjectile Web Projectile
 #set BlackStriderWebProjectile
-#flags attack projectile triggerable
+#flags auto triggerable -area
 #mods
 #skillEnd
 end

@@ -796,12 +796,98 @@ directiveTable.minionList = function(state, args, out)
 	end
 end
 
--- #flags <flag>[ <flag>[...]]
--- Sets the base flags for this active set
+local function inferBaseFlags(state)
+	if state.granted.IsSupport then
+		return
+	end
+	local types = { }
+	for _, skillType in ipairs(state.granted.ActiveSkill.SkillTypes) do
+		types[skillType.Id] = true
+	end
+	for _, skillType in ipairs(state.skill.addSkillTypes or { }) do
+		types[skillType] = true
+	end
+
+	-- Skill types cover every part. Use the merged #set stats to distinguish individual hits.
+	local stats = { }
+	for _, stat in ipairs(state.set.stats) do
+		stats[stat.id] = true
+	end
+	for _, stat in ipairs(state.set.constantStats) do
+		if stat[2] ~= 0 then
+			stats[stat[1]] = true
+		end
+	end
+
+	local function add(flag, enabled)
+		if enabled then
+			table.insert(state.set.baseFlags, flag)
+		end
+	end
+	-- Shield attacks can also have NonWeaponAttack, but need the offhand damage path.
+	local shield = types.Attack and types.ShieldSkill and (stats.replace_off_hand_unarmed_attack_stats_with_shield_wieldable_type
+		or stats.off_hand_weapon_minimum_physical_damage or stats.off_hand_weapon_minimum_fire_damage)
+	-- Basic attacks can support both melee and ranged weapons without base_is_projectile.
+	local rangedProjectile = types.RangedAttack and types.Projectile and
+		(stats.arrow_projectile_variation or stats.maintain_projectile_direction_when_using_contact_position)
+	-- A reservation buff can carry projectile stats for the skill it triggers.
+	local projectile = (types.Hit or types.Projectile) and (stats.base_is_projectile or rangedProjectile)
+		and not stats.is_not_projectile_override
+	-- Attack totems that use socketed skills lack Attack. Some monster beam spells have both types.
+	local attackTotem = types.SummonsTotem and types.Meta and (types.Melee or types.TotemsAreBallistae)
+	add("attack", shield or attackTotem or (types.Attack and not types.Spell and not types.NonWeaponAttack))
+	add("nonWeaponAttack", types.Attack and types.NonWeaponAttack and not shield)
+	add("shieldAttack", shield)
+	-- Concoctions require an empty hand but replace its damage with their own.
+	local restrictions = state.granted.ActiveSkill.WeaponRestrictions
+	local weapons = restrictions and restrictions.WeaponClass
+	add("unarmed", types.Attack and not stats.base_deal_no_damage and weapons and #weapons == 1 and weapons[1].ItemClass.Id == "Unarmed"
+		and not stats.replace_main_hand_unarmed_attack_stats_with_nothing_type)
+	add("thorns", stats.display_skill_deals_thorns_damage)
+	add("spell", types.Spell)
+	add("melee", types.Attack and (types.Melee or stats.attack_is_melee_override) and not stats.attack_is_not_melee_override and not projectile)
+	add("projectile", projectile)
+	local warcry = types.Warcry and types.Nova
+	add("area", stats.is_area_damage or (types.Area and (warcry or (types.AppliesCurse and not types.Hit))))
+	-- These burning spells use hit damage to calculate ignites without dealing a direct hit.
+	add("fakeHit", types.Spell and types.DamageOverTime and stats.base_fire_damage_to_deal_per_minute and stats.spell_minimum_base_fire_damage)
+	-- CalcActiveSkill already derives hit from Attack, Hit and Projectile. Some commanded
+	-- spells and delayed explosions deal direct area damage without any of those types.
+	if not (types.Attack or types.Hit or types.Projectile) and types.Area and stats.is_area_damage and not types.DamageOverTime then
+		add("hit", (types.Spell and stats.is_commandable_skill) or stats.explosion_delay_ms or stats.flame_pillar_explosion_delay_ms)
+	end
+	add("curse", types.AppliesCurse)
+	add("totem", types.SummonsTotem or types.UsedByTotem)
+	add("warcry", warcry)
+	add("minion", state.minionList or (types.Minion and types.CreatesMinion and not types.Offering and not types.Hit))
+	-- An empty #minionList selects a monster from the build instead of a fixed summon.
+	if state.minionList and not next(state.minionList) then
+		add("summonBeast", types.CreatesCompanion)
+		add("spectre", types.CreatesUndeadMinion)
+	end
+	-- A sustained channel can hit repeatedly without a release.
+	add("channelRelease", types.Channel and types.Hit and not types.Sustained and
+		(types.GainsStages or types.Travel or stats.base_minimum_channel_time_ms or stats["channel_end_duration_as_%_of_use_time"]))
+	add("chaining", types.Chains and (stats.number_of_chains or stats["active_skill_damage_+%_final_per_time_chained"]))
+	add("duration", types.Duration and not state.minionList and not types.Minion and not types.CreatesMinion and
+		(stats.base_skill_effect_duration or stats.base_secondary_skill_effect_duration or stats.base_tertiary_skill_effect_duration))
+end
+
+-- #flags [auto] [<flag> | -<flag> ...]
+-- Start with inferred flags only when requested, e.g. #flags auto duration -melee.
 directiveTable.flags = function(state, args, out)
-	local set = state.set
-	for flag in args:gmatch("%a+") do
-		table.insert(set.baseFlags, flag)
+	local flags = state.set.baseFlags
+	for remove, flag in args:gmatch("(-?)(%a+)") do
+		local index = isValueInArray(flags, flag)
+		if flag == "auto" then
+			inferBaseFlags(state)
+		elseif remove == "-" then
+			if index then
+				table.remove(flags, index)
+			end
+		elseif not index then
+			table.insert(flags, flag)
+		end
 	end
 end
 
@@ -823,6 +909,7 @@ directiveTable.mods = function(state, args, out)
 	if not args:match("noBaseFlags") then
 		if not set.isSupport then
 			out:write('\t\t\tbaseFlags = {\n')
+			table.sort(set.baseFlags)
 			for _, flag in ipairs(set.baseFlags) do
 				out:write('\t\t\t\t', flag, ' = true,\n')
 			end
