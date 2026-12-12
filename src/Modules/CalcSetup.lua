@@ -1754,7 +1754,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.itemModDB.conditions[item.title:gsub(" ", "")] = item.classRestriction
 				end
 				if item.charmLimit then
-					env.modDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.title)
+					env.modDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
 				end
 				if item.spiritValue and not nodesModsList:Flag(nil, "CannotGainSpiritFromEquipment") then
 					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.title)
@@ -2353,7 +2353,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 					if gemInstance.enabled and (gemInstance.gemData or gemInstance.grantedEffect) then
 						local grantedEffectList = gemInstance.gemData and gemInstance.gemData.grantedEffectList or { gemInstance.grantedEffect }
 						for index, grantedEffect in ipairs(grantedEffectList) do
-							if not grantedEffect.support and not grantedEffect.hideFromSideBar and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
+							-- Some command gems have no stat sets to calculate.
+							if not grantedEffect.support and not grantedEffect.hideFromSideBar and grantedEffect.statSets[1]
+								and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
 								slotHasActiveSkill = true
 								if gemInstance.gemData and not virtuousMoteSkillCounted[gemInstance] and not (group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
 									virtuousMoteSkillCounted[gemInstance] = true

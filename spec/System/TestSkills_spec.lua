@@ -1018,7 +1018,7 @@ describe("TestSkills", function()
 		assert.are.equals(build.calcsTab.calcsOutput.BuffList, "Clarity II")
 	end)
 
-	it("does not scale Bone Shrapnel damage with corpse life", function()
+	it("adds 25% of corpse life as physical damage with Bone Shrapnel in Full DPS", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\nBone Shrapnel 1/0  1")
 		runCallback("OnFrame")
 		local group = build.skillsTab.socketGroupList[1]
@@ -1026,12 +1026,12 @@ describe("TestSkills", function()
 		group.mainActiveSkill = 2
 		build.calcsTab:BuildOutput()
 		assert.are.equal("TriggeredBoneShrapnelPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
-		local damage = build.calcsTab.mainOutput.PhysicalMinBase
-		assert.is_number(damage)
+		assert.is_true(build.calcsTab.mainOutput.PhysicalMinBase > 0)
 		build.configTab.input.detonateDeadCorpseLife = 10000
 		build.configTab:BuildModList()
 		build.calcsTab:BuildOutput()
-		assert.are.equal(damage, build.calcsTab.mainOutput.PhysicalMinBase)
+		assert.are.equal(2500, build.calcsTab.mainOutput.PhysicalMinBase)
+		assert.are.equal(2500, build.calcsTab.mainOutput.PhysicalMaxBase)
 	end)
 
 	it("adds 10% of corpse life as base cold damage with Frozen Spite", function()

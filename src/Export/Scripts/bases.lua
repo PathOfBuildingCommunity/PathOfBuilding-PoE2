@@ -174,14 +174,16 @@ directiveTable.base = function(state, args, out)
 		local _, bOrder = describeMod(b)
 		return (aOrder[1] or 0) < (bOrder[1] or 0)
 	end)
+	local characterSkillMods = dat("characterskilldisplaymods")
 	for _, mod in ipairs(implicitMods) do
 		local modDesc = describeMod(mod)
 		for _, line in ipairs(modDesc) do
 			table.insert(implicitLines, (mod.IsUnscalable and "{unscalable}" or "")..line)
 			table.insert(implicitModTypes, modDesc.modTags)
 		end
-		if mod.Id == "SpearImplicitDisplaySpearThrow1" then
-			table.insert(implicitLines, "Grants Skill: Spear Throw")
+		local skillImplicit = characterSkillMods:GetRow("Mod", mod)
+		if skillImplicit then
+			table.insert(implicitLines, "Grants Skill: " .. skillImplicit.SkillGem.BaseItemType.Name)
 		end
 	end
 	local inherentSkillType = dat("ItemInherentSkills"):GetRow("BaseItemType", baseItemType)
