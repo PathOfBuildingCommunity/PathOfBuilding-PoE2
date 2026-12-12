@@ -1914,6 +1914,87 @@ describe("TestSkills", function()
 		end
 	end)
 
+	it("migrates item-sourced Parry groups from builds saved before weapon variants", function()
+		for _, case in ipairs({
+			{ "Soaring Targe", "Weapon 2", "ParryPlayer" },
+			{ "Parrying Dagger", "Weapon 2", "ParryDaggerPlayer" },
+			{ "Balanced Longsword", "Weapon 1", "ParrySwordTwoHandPlayer" },
+			{ "Shortsword", "Weapon 2", "ParrySwordPlayer", dualWield = true },
+			{ "Soaring Targe", "Weapon 2", "ParryPlayer", custom = true },
+		}) do
+			newBuild()
+			local grant = case.custom and "Implicits: 0\nGrants Skill: Level 5 Parry" or "Implicits: 1\nGrants Skill: Parry"
+			local item = new("Item"):Item("Rarity: Normal\n" .. case[1] .. "\n" .. grant)
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots[case[2]]:SetSelItemId(item.id)
+			if case.dualWield then
+				-- Older builds already had the pair's default Parry alongside the item grant.
+				local main = new("Item"):Item("Rarity: Normal\nShortsword")
+				build.itemsTab:AddItem(main, true)
+				build.itemsTab.slots["Weapon 1"]:SetSelItemId(main.id)
+				recalculate()
+			end
+			-- The old name lookup picked the two-handed skill for every Parry grant.
+			local group = { source = item.modSource, slot = case[2], label = "Saved Parry", enabled = true, gemList = {
+				{ skillId = "ParrySwordTwoHandPlayer", nameSpec = "Parry", level = case.custom and 5 or 1, enabled = true },
+				{ nameSpec = "Minion Pact I", level = 1, quality = 0, enabled = true },
+			} }
+			table.insert(build.skillsTab.socketGroupList, group)
+			build.skillsTab:ProcessSocketGroup(group)
+			loadBuildFromXML(build:SaveDB("test"))
+			group = findGrantedGroup("label", "Saved Parry")
+			assert.is_not_nil(group, case[1])
+			assert.are.equals(case.custom and item.modSource or "Default Attack", group.source)
+			assert.are.equals(case.dualWield and "Weapon 1" or case[2], group.slot)
+			local count = 0
+			for _, other in ipairs(build.skillsTab.socketGroupList) do
+				if other.gemList[1].nameSpec == "Parry" then count = count + 1 end
+			end
+			assert.are.equals(1, count)
+			assert.are.equals(case[3], group.gemList[1].skillId)
+			assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+		end
+	end)
+
+	it("keeps distinct implicit and explicit skills on the same shield", function()
+		local item = new("Item"):Item("Rarity: Rare\nCustom\nSoaring Targe\nImplicits: 1\nGrants Skill: Parry\nGrants Skill: Raise Shield")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(item.id)
+		recalculate()
+		assert.are.equals(2, #build.skillsTab.socketGroupList)
+		assert.are.equals("ParryPlayer", findGrantedGroup("source", "Default Attack").gemList[1].skillId)
+		assert.are.equals("ShieldBlockPlayer", findGrantedGroup("sourceItem", item).gemList[1].skillId)
+	end)
+
+	it("keeps custom grants outside equipment implicits", function()
+		local ring = new("Item"):Item("Rarity: Rare\nCustom\nIron Ring\nImplicits: 0\nGrants Skill: Raise Shield")
+		build.itemsTab:AddItem(ring, true)
+		build.itemsTab.slots["Ring 1"]:SetSelItemId(ring.id)
+		recalculate()
+		local group = findGrantedGroup("sourceItem", ring)
+		assert.is_not_nil(group)
+		assert.are.equals("ShieldBlockPlayer", group.gemList[1].skillId)
+	end)
+
+	it("uses a custom equipment grant once without adding the base fallback", function()
+		for _, case in ipairs({
+			{ "Soaring Targe", "Raise Shield", "ShieldBlockPlayer", 1 },
+			{ "Soaring Targe", "Level 5 Parry", "ParryPlayer", 5 },
+			{ "Basket Trap", "Level 5 Shrapnel Trap", "ShrapnelTrapThrowPlayer", 5 },
+		}) do
+			newBuild()
+			local item = new("Item"):Item("Rarity: Rare\nCustom\n" .. case[1] .. "\nImplicits: 0\nGrants Skill: " .. case[2])
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots[item.type == "Shield" and "Weapon 2" or "Weapon 1"]:SetSelItemId(item.id)
+			recalculate()
+			assert.are.equals(1, #build.skillsTab.socketGroupList, case[2])
+			local group = build.skillsTab.socketGroupList[1]
+			assert.are.equals(case[3], group.gemList[1].skillId)
+			assert.are.equals(case[4], group.gemList[1].sourceLevel)
+			assert.are.equals(item, group.sourceItem)
+		end
+	end)
+
 	it("keeps a legacy targe's saved Raise Shield and supports when it becomes a default attack", function()
 		local item = new("Item"):Item("Rarity: Normal\nSoaring Targe\nImplicits: 1\nGrants Skill: Raise Shield")
 		build.itemsTab:AddItem(item, true)

@@ -1143,9 +1143,11 @@ for _, offHandSkills in pairs(data.characterMeleeSkills) do
 	end
 end
 
-data.characterSkillDisplayMods = LoadModule("Data/CharacterSkillDisplayMods")
-for _, skills in pairs(data.characterSkillDisplayMods) do
-	for _, display in pairs(skills) do
+data.characterSkillDisplayMods = { }
+for itemType, skills in pairs(LoadModule("Data/CharacterSkillDisplayMods")) do
+	data.characterSkillDisplayMods[itemType] = { }
+	for line, display in pairs(skills) do
+		data.characterSkillDisplayMods[itemType][line:lower()] = display
 		display.gem = gemByGameId(display.gameId)
 		display.fromWeaponPair = weaponPairSkills[display.gameId]
 	end

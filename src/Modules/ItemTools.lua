@@ -24,15 +24,28 @@ end
 local function getDisplaySkill(item)
 	local skills = item and item.base and data.characterSkillDisplayMods[item.base.type]
 	if not skills then return end
-	-- An explicit selection (including a disabled line) takes precedence over the base.
+	-- Keep a distinct implicit, but never add the same skill twice or infer a
+	-- missing base grant when a custom item already supplies a replacement.
+	local implicit, disabled
 	for _, modLine in ipairs(item.implicitModLines) do
-		if skills[modLine.line] and item:CheckModLineVariant(modLine) then
-			return skills[modLine.line], modLine.disabled
+		local display = skills[modLine.line:lower()]
+		if display and item:CheckModLineVariant(modLine) then
+			implicit, disabled = display, modLine.disabled
+			break
 		end
 	end
+	for _, skill in ipairs(item.grantedSkills) do
+		local effect = data.skills[skill.skillId]
+		local display = effect and skills["grants skill: " .. effect.name:lower()]
+		if display and (not implicit or display == implicit) then
+			return display, true, true
+		end
+	end
+	if implicit then return implicit, disabled end
 	-- Imports and saved items may omit the built-in skill.
 	for _, line in ipairs(item.base.implicitLines) do
-		if skills[line] then return skills[line] end
+		local display = skills[line:lower()]
+		if display then return display end
 	end
 end
 
@@ -62,9 +75,9 @@ function itemLib.getDefaultSkills(mainItem, offItem)
 	local skills = data.characterMeleeSkills[mainType]
 	local mainSkills = skills and (skills[offType] or skills.Any) or noDefaultSkills
 	local offSkills = data.characterMeleeSkills.Any[offType] or noDefaultSkills
-	local mainDisplay, mainDisabled = getDisplaySkill(mainItem)
+	local mainDisplay, mainDisabled, mainGranted = getDisplaySkill(mainItem)
 	local offDisplay, offDisabled = getDisplaySkill(offItem)
-	if mainDisplay and not mainDisplay.offHandOnly then
+	if mainDisplay and (not mainDisplay.offHandOnly or mainGranted) then
 		mainSkills = applyDisplaySkill(mainSkills, mainDisplay, mainDisabled)
 	end
 	if offItem and offItem.type == "Shield" then
@@ -82,7 +95,7 @@ function itemLib.getDefaultSkills(mainItem, offItem)
 			offSkills = applyDisplaySkill(offSkills, offDisplay, offDisabled)
 		end
 	end
-	return mainSkills, offSkills
+	return mainSkills, offSkills, mainDisplay, offDisplay
 end
 
 local runeforgedPrefixes = { "Runeforged", "Runemastered", "Runefather's" }

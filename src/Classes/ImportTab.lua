@@ -1006,6 +1006,8 @@ local function getSocketGroupReimportKey(socketGroup)
 	end
 	return table.concat({
 		tostring(#socketGroup.gemList),
+		-- Same-name variants can arrive in a different order on reimport.
+		socketGroup.gemList[1] and socketGroup.gemList[1].skillId or "",
 		table.concat(gemNameParts, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR),
 	}, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR)
 end
@@ -1142,7 +1144,8 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 	for set = 1, itemsTab:GetWeaponSetCount() do
 		local mainItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 1", set)].selItemId]
 		local offItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 2", set)].selItemId]
-		for hand, gems in ipairs({ itemLib.getDefaultSkills(mainItem, offItem) }) do
+		local mainSkills, offSkills = itemLib.getDefaultSkills(mainItem, offItem)
+		for hand, gems in ipairs({ mainSkills, offSkills }) do
 			local item = hand == 1 and mainItem or offItem
 			for _, gem in ipairs(gems) do
 				if gem then

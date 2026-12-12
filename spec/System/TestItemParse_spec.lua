@@ -15,8 +15,8 @@ describe("TestItemParse", function()
 		assert.are.equals("UNIQUE", item.rarity)
 	end)
 
-	it("ignores display-only weapon skill grants without affecting levelled item skills", function()
-		for _, line in ipairs({ "Grants Skill: Spear Throw", "grants skill: spear throw", "Grants Skill: Parry", "grants skill: parry", "Grants Skill: Raise Shield", "Grants Skill: Shrapnel Trap" }) do
+	it("ignores display-only Spear Throw grants without affecting levelled item skills", function()
+		for _, line in ipairs({ "Grants Skill: Spear Throw", "grants skill: spear throw" }) do
 			local mods, extra = modLib.parseMod(line)
 			assert.are.same({ }, mods)
 			assert.is_nil(extra)

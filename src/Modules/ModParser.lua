@@ -3667,6 +3667,7 @@ local specialModList = {
 		mod("ScoldsBridleSelfDamage", "LIST", {dmgMult = dmgMult, damageType = dmgType})
 	} end,
 	-- Extra skill/support
+	["grants skill: spear throw"] = { }, -- Display-only; granted by CharacterMeleeSkills.
 	["trigger (.+) on melee critical hit"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) on critical hit with spells"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) skill on .+"] = function(_, skill) return triggeredSkillVariant(skill) end,
@@ -6675,14 +6676,6 @@ end
 -- Unified list of jewel functions
 local jewelFuncList = { }
 
--- Weapon sets resolve these grants, including different gems with the same name.
-local displaySkillLines = { }
-for _, skills in pairs(data.characterSkillDisplayMods) do
-	for line in pairs(skills) do
-		displaySkillLines[line:lower()] = true
-	end
-end
-
 local function parseMod(line, order)
 	-- Check if this is a special modifier
 	local lineLower = line:lower()
@@ -6698,9 +6691,6 @@ local function parseMod(line, order)
 	end
 	if unsupportedModList[lineLower] then
 		return { }, line
-	end
-	if displaySkillLines[lineLower] then
-		return { }
 	end
 	local specialMod, specialLine, cap = scan(line, specialModList)
 	if specialMod and #specialLine == 0 then

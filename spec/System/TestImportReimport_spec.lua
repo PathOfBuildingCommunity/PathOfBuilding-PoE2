@@ -350,6 +350,39 @@ Fireball 20/0  1
 		end
 	end)
 
+	it("keeps settings on the same Parry variant when reimport reverses the skill order", function()
+		local equipment = {
+			makeImportItem("Glass Shank", "Weapon", "dagger"),
+			makeImportItem("Parrying Dagger", "Offhand", "parry"),
+			makeImportItem("Balanced Longsword", "Weapon2", "sword"),
+		}
+		local dagger = makeGemEntry(false, "Parry", 1)
+		dagger.weaponRequirements = { { name = "", values = { { "Dagger", 0 } } } }
+		local sword = makeGemEntry(false, "Parry", 1)
+		sword.weaponRequirements = { { name = "", values = { { "[Sword|Two Hand Sword]", 0 } } } }
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { dagger, sword }))
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[1]
+		assert.are.equals("ParryDaggerPlayer", group.gemList[1].skillId)
+		group.label = "Dagger"
+		group.includeInFullDPS = true
+		build.mainSocketGroup = 1
+
+		build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { sword, dagger }))
+		runCallback("OnFrame")
+		local groups = build.skillsTab.socketGroupList
+		assert.are.equals("ParryDaggerPlayer", groups[build.mainSocketGroup].gemList[1].skillId)
+		assert.are.equals("Dagger", groups[build.mainSocketGroup].label)
+		assert.is_true(groups[build.mainSocketGroup].includeInFullDPS)
+		for _, other in ipairs(groups) do
+			if other.gemList[1].skillId == "ParrySwordTwoHandPlayer" then
+				assert.are.equals("", other.label)
+				assert.is_falsy(other.includeInFullDPS)
+			end
+		end
+	end)
+
 	it("keeps an imported shield equipped with Bringer of Rain and a two-handed mace", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true

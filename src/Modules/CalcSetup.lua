@@ -805,13 +805,16 @@ local function getGrantedSkillGroupKey(source, slot, skillId)
 end
 
 local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "set3", "mainActiveSkill", "mainActiveSkillCalcs" }
-local function cacheGrantedSkillGroupState(build, group)
+local function isGrantedSkillGroupCustomized(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
-	local customized = #group.gemList > 1 or group.label and group.label:match("%S") or group.enabled == false
+	return #group.gemList > 1 or group.label and group.label:match("%S") or group.enabled == false
 		or group.includeInFullDPS or group.groupCount and group.groupCount ~= 1
 		or not (sourceSlot and sourceSlot.weaponSet) and (group.set1 == false or group.set2 == false or group.set3 == false)
 		or group.mainActiveSkill and group.mainActiveSkill ~= 1 or group.mainActiveSkillCalcs and group.mainActiveSkillCalcs ~= 1
-	if not customized then
+end
+
+local function cacheGrantedSkillGroupState(build, group)
+	if not isGrantedSkillGroupCustomized(build, group) then
 		return
 	end
 	local state = { gemList = { } }
@@ -1276,6 +1279,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					grantedSkill.nameSpec = skillData and skillData.name or nil
 					grantedSkill.sourceItem = item
 					grantedSkill.slotName = slotName
+					if skill.legacySkillId then
+						grantedSkill.legacySource = skill.source
+						grantedSkill.legacySlot = slotName
+					end
 					t_insert(env.grantedSkillsItems, grantedSkill)
 				end
 			end
@@ -1901,15 +1908,20 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local slots = defaultAttackSlots[set]
 				local mainItem = build.itemsTab.items[build.itemsTab.slots[slots[1]].selItemId]
 				local offItem = build.itemsTab.items[build.itemsTab.slots[slots[2]].selItemId]
-				local mainSkills, offSkills = itemLib.getDefaultSkills(mainItem, offItem)
+				local mainSkills, offSkills, mainDisplay, offDisplay = itemLib.getDefaultSkills(mainItem, offItem)
 				for hand, slot in ipairs(slots) do
 					local gems = hand == 1 and mainSkills or offSkills
 					for _, gemData in ipairs(gems) do
 						if gemData then
+							-- Dual-wield Parry belonged to the off-hand item, even though the pair grants it in slot 1.
+							local fromOffHand = offDisplay and offDisplay.gem == gemData
+							local legacyItem = fromOffHand and offItem or mainDisplay and mainDisplay.gem == gemData and mainItem
 							t_insert(env.grantedSkills, {
 								skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slot, source = "Default Attack",
-								-- Pre-1.0 shield groups were keyed by the item. Keep their supports and settings.
-								legacySource = hand == 2 and offItem.type == "Shield" and offItem.modSource or nil,
+								-- Older builds keyed implicit grants by item and parsed every Parry as the two-handed variant.
+								legacySource = legacyItem and legacyItem.modSource,
+								legacySlot = fromOffHand and slots[2] or slot,
+								legacySkillId = gemData.name == "Parry" and "ParrySwordTwoHandPlayer" or nil,
 								level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
 							})
 						end
@@ -1942,9 +1954,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local group, legacyGroup
 				for _, socketGroup in pairs(build.skillsTab.socketGroupList) do
 					local gemInstance = socketGroup.gemList[1]
-					if gemInstance and gemInstance.skillId == grantedSkill.skillId then
-						if socketGroup.slot == grantedSkill.slotName and (socketGroup.source == grantedSkill.source
-							or grantedSkill.legacySource and socketGroup.source == grantedSkill.legacySource) then
+					if gemInstance and grantedSkill.legacySource and socketGroup.source == grantedSkill.legacySource and socketGroup.slot == grantedSkill.legacySlot
+						and (grantedSkill.legacySkillId and gemInstance.skillId == grantedSkill.legacySkillId or grantedSkill.source == "Default Attack" and gemInstance.skillId == grantedSkill.skillId) then
+						legacyGroup = legacyGroup or socketGroup
+					elseif gemInstance and gemInstance.skillId == grantedSkill.skillId then
+						if socketGroup.slot == grantedSkill.slotName and socketGroup.source == grantedSkill.source then
 							group = socketGroup
 						elseif not legacyGroup and not markList[socketGroup] and not socketGroup.source
 							and (grantedSkill.source ~= "Default Attack" or build.skillsTab:IsSocketGroupInAllWeaponSets(socketGroup)
@@ -1963,6 +1977,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 				if group and legacyGroup then
+					-- Older dual-wield builds could contain both the item grant and the paired default.
+					if legacyGroup.source and isGrantedSkillGroupCustomized(build, group) then
+						group, legacyGroup = legacyGroup, group
+					end
 					-- Keep the user's group, including its settings and any other active gems.
 					for index = 2, #group.gemList do
 						if not socketGroupHasGem(legacyGroup, group.gemList[index]) then
@@ -1981,7 +1999,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 				if not group then
 					local removedKey = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, grantedSkill.skillId)
 					if grantedSkill.legacySource and not removedSocketGroupList[removedKey] then
-						removedKey = getGrantedSkillGroupKey(grantedSkill.legacySource, grantedSkill.slotName, grantedSkill.skillId)
+						removedKey = getGrantedSkillGroupKey(grantedSkill.legacySource, grantedSkill.legacySlot, grantedSkill.skillId)
+						if grantedSkill.legacySkillId and not removedSocketGroupList[removedKey] then
+							removedKey = getGrantedSkillGroupKey(grantedSkill.legacySource, grantedSkill.legacySlot, grantedSkill.legacySkillId)
+						end
 					end
 					local cachedState = removedSocketGroupList[removedKey]
 					if cachedState then

@@ -2982,8 +2982,12 @@ function ItemClass:BuildModList()
 	for _, modLine in ipairs(self.classRequirementModLines) do
 		processModLine(modLine)
 	end
+	-- Only built-in equipment implicits are resolved by the weapon set.
+	local displaySkills = data.characterSkillDisplayMods[self.base.type]
 	for _, modLine in ipairs(self.implicitModLines) do
-		processModLine(modLine)
+		if not displaySkills or not displaySkills[modLine.line:lower()] then
+			processModLine(modLine)
+		end
 	end
 	for _, modLine in ipairs(self.explicitModLines) do
 		processModLine(modLine)
@@ -3016,8 +3020,13 @@ function ItemClass:BuildModList()
 	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
+			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
+			local effect = displaySkills and data.skills[skill.skillId]
+			local display = effect and displaySkills["grants skill: " .. effect.name:lower()]
+			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
 			t_insert(self.grantedSkills, {
-				skillId = skillVariants[skill.skillId] or skill.skillId,
+				skillId = skillId,
+				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
