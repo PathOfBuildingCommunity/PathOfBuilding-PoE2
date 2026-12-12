@@ -670,6 +670,18 @@ return {
 	{ label = "OH Crit Effect Mod", bgCol = colorCodes.OFFHANDBG, flag = "weapon2Attack", { format = "x {3:output:OffHand.CritEffect}", { breakdown = "OffHand.CritEffect" }, }, },
 } }
 } },
+{ 1, "ImpaleExtraction", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Impale Extraction", data = {
+	flag = "impaleExtract",
+	{ label = "Source Stored Dmg", { format = "{1:output:ImpaleSourceMagnitude}", { breakdown = "ImpaleSourceMagnitude" } } },
+	{ label = "Avg Impales/Hit", { format = "{2:output:ImpalesPerHit}",
+		{ breakdown = "ImpalesPerHit" },
+		{ modName = "SurpassingImpaleExtractionChance", modType = "BASE", cfg = "skill" },
+	} },
+	{ label = "Added Dmg / Hit", { format = "{1:output:ImpaleAddedDamage}", { breakdown = "ImpaleAddedDamage" } } },
+	{ label = "Avg Dmg Gain", flag = "showAverage", { format = "{1:output:ImpaleExtractAverageDamage}", { breakdown = "ImpaleExtractAverageDamage" } } },
+	{ label = "Hit DPS Gain", flag = "notAverage", { format = "{1:output:ImpaleExtractDPS}", { breakdown = "ImpaleExtractDPS" } } },
+} }
+} },
 { 1, "Impale", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Impale", data = {
     flag = "impale",
 	extra = "{0:output:ImpaleChance}%",

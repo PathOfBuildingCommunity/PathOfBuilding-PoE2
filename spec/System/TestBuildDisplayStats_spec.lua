@@ -98,6 +98,53 @@ describe("Build display stats", function()
 		assert.is_true(hasMainHandModifiers)
 	end)
 
+	local function checkStat(label, value)
+		local line = getSidebarLine(label)
+		assert.is_not_nil(line, label)
+		assert.are.equal("^7" .. formatNumSep(string.format("%.1f", value)), line[2], label)
+	end
+
+	local function compareImpale(attack)
+		build.itemsTab:AddItem(new("Item"):Item("New Item\nSlim Mace"))
+		build.skillsTab:PasteSocketGroup("Bonestorm 20/0  1")
+		build.skillsTab:PasteSocketGroup(attack)
+		build.mainSocketGroup = 2
+		build.calcsTab.input.skill_number = 2
+		build.skillsTab.socketGroupList[2].includeInFullDPS = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local base = build.calcsTab.mainOutput
+		local source = build.skillsTab.socketGroupList[1].displaySkillList[1]
+		build.configTab.input.impaleSource = getImpaleSourceId(source, build.calcsTab.mainEnv)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return base, build.calcsTab.mainOutput
+	end
+
+	it("includes Impale once in Rolling Slam's Average Damage", function()
+		local base, out = compareImpale("Rolling Slam 1/0  1")
+		assert.is_true(out.ImpaleExtractAverageDamage > 0)
+		checkStat("Average Damage", base.AverageDamage + out.ImpaleExtractAverageDamage)
+		assert.is_nil(getSidebarLine("Impale Damage"))
+		assert.is_nil(getSidebarLine("Damage inc. Impale"))
+		assert.is_not_nil(build.calcsTab.calcsEnv.player.breakdown.ImpaleExtractAverageDamage)
+	end)
+
+	it("includes Impale once in Hit DPS and adds poison separately for a dual-wield attack", function()
+		build.itemsTab:AddItem(new("Item"):Item("New Item\nSlim Mace\nHits can't be Evaded"))
+		build.configTab.input.enemyEvasion = 1000
+		build.configTab.input.customMods = "100% chance to Poison on Hit"
+		local base, out = compareImpale("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+		assert.are_not.equal(out.MainHand.HitChance, out.OffHand.HitChance)
+		assert.is_true(out.PoisonDPS > base.PoisonDPS)
+		checkStat("Hit DPS", base.TotalDPS + out.ImpaleExtractDPS)
+		checkStat("Total DPS inc. Poison", out.TotalDPS + out.PoisonDPS)
+		assert.near(out.TotalDPS + out.PoisonDPS, out.FullDPS, 0.001)
+		assert.is_nil(getSidebarLine("Impale DPS"))
+		assert.is_nil(getSidebarLine("Total DPS inc. Impale"))
+		assert.is_not_nil(build.calcsTab.calcsEnv.player.breakdown.ImpaleExtractDPS)
+	end)
+
 	it("uses off-hand breakdowns for shield attacks", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword\nQuality: 0")
 		build.itemsTab:AddDisplayItem()

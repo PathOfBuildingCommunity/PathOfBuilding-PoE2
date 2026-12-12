@@ -812,6 +812,9 @@ Huge sets the radius to 11.
 	{ var = "TotalCompanionLife", type = "countAllowZero", label = "Total Companion Life override:", ifMod = { "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected" }, tooltip = "Overrides the automatically calculated total Life of your damageable Companions\nthat can be taken before yours (e.g. Starkonja's Head, Loyalty)", apply = function(val, modList, enemyModList)
 		modList:NewMod("TotalCompanionLife", "OVERRIDE", val, "Config")
 	end },
+	{ section = "Impale", col = 1 },
+	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill that applies Impale." },
+	{ var = "impaleUptime", type = "countAllowZero", label = "Impale uptime %:", defaultState = 100, tooltip = "Set how often eligible hits find Impales (0-100%). PoB calculates additional extractions." },
 	-- Section: Combat options
 	{ section = "When In Combat", col = 1 },
 	{ var = "usePowerCharges", type = "check", label = "Do you use Power Charges?", apply = function(val, modList, enemyModList)

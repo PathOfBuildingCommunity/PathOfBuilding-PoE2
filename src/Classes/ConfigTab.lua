@@ -316,14 +316,20 @@ function ConfigTabClass:ConfigTab(build)
 					if placeholder then
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tonumber(buf)
 					else
-						self.configSets[self.activeConfigSetId].input[varData.var] = tonumber(buf)
+						local value = tonumber(buf)
+						if varData.var == "impaleUptime" and value and (value < 0 or value > 100) then
+							value = m_min(m_max(value, 0), 100)
+							control:SetText(value)
+						end
+						self.configSets[self.activeConfigSetId].input[varData.var] = value
 						self:AddUndoState()
 						self:BuildModList()
 					end
 					self.build.buildFlag = true
 				end)
 			elseif varData.type == "list" then
-				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, varData.list, function(index, value)
+				local list = varData.var == "impaleSource" and copyTable(varData.list) or varData.list
+				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, list, function(index, value)
 					self.configSets[self.activeConfigSetId].input[varData.var] = value.val
 					self:AddUndoState()
 					self:BuildModList()
@@ -1070,7 +1076,41 @@ function ConfigTabClass:Save(xml)
 	end
 end
 
+function ConfigTabClass:UpdateImpaleSourceList(force)
+	local control = self.varControls.impaleSource
+	local env = self.build.calcsTab and self.build.calcsTab.mainEnv
+	if not control or not env or not env.player or not env.player.activeSkillList then
+		return
+	end
+	if not force and self.impaleSourceRevision == self.build.outputRevision then
+		return
+	end
+	self.impaleSourceRevision = self.build.outputRevision
+	local selected = self.configSets[self.activeConfigSetId].input.impaleSource or ""
+	local list = { { val = "", label = "None" } }
+	local selectedFound = selected == ""
+	local cache = GlobalCache.cachedData.MAIN
+	for _, skill in ipairs(env.player.activeSkillList) do
+		local uuid = cacheSkillUUID(skill, env)
+		if not cache[uuid] and skill.socketGroup then
+			self.build.skillsTab:EnsureSocketGroupDisplaySkills(skill.socketGroup)
+		end
+		if cache[uuid] and (cache[uuid].Env.player.output.ImpaleSourceDamage or 0) > 0 then
+			local id = getImpaleSourceId(skill, env, selected)
+			t_insert(list, { val = id, label = skill.activeEffect.grantedEffect.name })
+			selectedFound = selectedFound or id == selected
+		end
+	end
+	if not selectedFound then
+		t_insert(list, { val = selected, label = "Unavailable (reselect)" })
+	end
+	control:SetList(list)
+	control.selIndex = 1
+	control:SelByValue(selected, "val")
+end
+
 function ConfigTabClass:UpdateControls()
+	self:UpdateImpaleSourceList(true)
 	for var, control in pairs(self.varControls) do
 		if control._className == "EditControl" or control._className == "ResizableEditControl" then
 			control:SetText(tostring(self.configSets[self.activeConfigSetId].input[var] or ""))
@@ -1087,6 +1127,7 @@ function ConfigTabClass:UpdateControls()
 end
 
 function ConfigTabClass:Draw(viewPort, inputEvents)
+	self:UpdateImpaleSourceList()
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
