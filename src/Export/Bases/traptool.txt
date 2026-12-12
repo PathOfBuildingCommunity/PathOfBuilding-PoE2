@@ -1,7 +1,7 @@
 -- Item data (c) Grinding Gear Games
 return function(itemBases)
 
-#type TrapTool
+#type Trap
 
 #baseMatch BaseType Metadata/Items/Weapons/TwoHandWeapons/TwoHandTraps/AbstractTrapTool
 end

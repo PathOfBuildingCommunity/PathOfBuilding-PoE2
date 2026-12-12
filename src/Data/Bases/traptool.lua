@@ -5,7 +5,7 @@
 
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap1"] = {
 	name = "Basket Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ezomyte_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap",
@@ -15,7 +15,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap1"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap2"] = {
 	name = "Clay Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ezomyte_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap",
@@ -25,7 +25,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap2"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3"] = {
 	name = "Clamping Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ezomyte_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nPhysical Damage is Pinning",
@@ -35,7 +35,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap4"] = {
 	name = "Urn Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nGrants Skill: Level (1-20) Release Toxins",
@@ -45,7 +45,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap4"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5"] = {
 	name = "Brazier Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nIgnites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
@@ -55,7 +55,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap6"] = {
 	name = "Bladed Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap",
@@ -65,7 +65,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap6"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap7"] = {
 	name = "Spike Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nImpaling Hits with this Weapon Impale +1 time",
@@ -75,7 +75,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap7"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap8"] = {
 	name = "Conduit Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nGrants Skill: Level (1-20) Conduit",
@@ -85,7 +85,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap8"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9"] = {
 	name = "Snare Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSnares targets Hit",
@@ -95,7 +95,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10"] = {
 	name = "Lead Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nTrap Rearm time is 4 seconds\nTraps have 100% Surpassing Chance to Rearm",
@@ -105,7 +105,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap11"] = {
 	name = "Medallion Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap",
@@ -115,7 +115,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap11"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12"] = {
 	name = "Clockwork Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown Use",
@@ -125,7 +125,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13"] = {
 	name = "Refined Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ranged = true, thebeast_basetype = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\n+1 to Trap Limit",
@@ -135,7 +135,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3Endgame"] = {
 	name = "Jaw Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ezomyte_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nPhysical Damage is Pinning",
@@ -145,7 +145,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap3Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap4Endgame"] = {
 	name = "Amphora Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nGrants Skill: Level (1-20) Release Toxins",
@@ -155,7 +155,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap4Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5Endgame"] = {
 	name = "Arsonist's Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nIgnites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
@@ -165,7 +165,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap5Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap6Endgame"] = {
 	name = "Lethal Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, maraketh_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap",
@@ -175,7 +175,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap6Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap8Endgame"] = {
 	name = "Voltaic Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nGrants Skill: Level (1-20) Conduit",
@@ -185,7 +185,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap8Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9Endgame"] = {
 	name = "Hook Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSnares targets Hit",
@@ -195,7 +195,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap9Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10Endgame"] = {
 	name = "Heavy Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, karui_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nTrap Rearm time is 4 seconds\nTraps have 100% Surpassing Chance to Rearm",
@@ -205,7 +205,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap10Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12Endgame"] = {
 	name = "Mechanised Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown Use",
@@ -215,7 +215,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12Endgame"] = {
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13Endgame"] = {
 	name = "Masterwork Trap",
-	type = "TrapTool",
+	type = "Trap",
 	quality = 20,
 	tags = { default = true, ranged = true, thebeast_basetype = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap\n+1 to Trap Limit",
