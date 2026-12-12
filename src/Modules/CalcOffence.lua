@@ -2339,6 +2339,19 @@ function calcs.offence(env, actor, activeSkill)
 				total = s_format("= %.2fs", output.DetonationTime),
 			})
 		end
+		-- Limit on the active patches that each detonate once (e.g. Earthquake's Jagged Ground), "+X to Limit" included
+		if skillData.hitRateLimitedByDetonation then
+			local baseLimit = skillModList:Sum("BASE", skillCfg, "ActiveEarthquakeLimit")
+			local additionalLimit = skillModList:Sum("BASE", skillCfg, "AdditionalCooldownUses")
+			output.ActiveEarthquakeLimit = m_floor(baseLimit + additionalLimit)
+			if breakdown then
+				breakdown.ActiveEarthquakeLimit = {
+					s_format("%g ^8(base limit)", baseLimit),
+					s_format("+ %g ^8(additional limit)", additionalLimit),
+					s_format("= %d", output.ActiveEarthquakeLimit),
+				}
+			end
+		end
 	end
 
 	-- Calculate costs (may be slightly off due to rounding differences)
@@ -3161,7 +3174,7 @@ function calcs.offence(env, actor, activeSkill)
 					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
 				end
 			end
-			if output.Cooldown and skillFlags.selfCast or skillData.maxHitRatePerEnemy or skillData.hitTimeOverride then
+			if output.Cooldown and skillFlags.selfCast or skillData.maxHitRatePerEnemy or skillData.hitTimeOverride or skillData.hitRateLimitedByDetonation then
 				skillFlags.notAverage = true
 				skillFlags.showAverage = false
 				skillData.showAverage = false
@@ -3296,6 +3309,11 @@ function calcs.offence(env, actor, activeSkill)
 			if skillFlags.brand and not skillModList:Flag(nil, "UnlimitedBrandDuration") then
 				output.BrandTicks = m_floor(output.Duration * output.HitSpeed)
 			end
+		elseif skillData.hitRateLimitedByDetonation and output.Time and (globalOutput.DetonationTime or 0) > 0 and (globalOutput.ActiveEarthquakeLimit or 0) > 0 and not skillData.triggeredOnDeath then
+			-- Each use creates a patch that hits once when it detonates, and none while the limit of patches is reached
+			-- (e.g. Earthquake's Aftershock), so the hit rate is capped at limit / detonation time
+			output.HitTime = m_max(output.Time, globalOutput.DetonationTime / globalOutput.ActiveEarthquakeLimit)
+			output.HitSpeed = 1 / output.HitTime
 		elseif skillData.hitTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
 			output.HitTime = output.Time * skillData.hitTimeMultiplier
 			if skillFlags.channelRelease and skillData.minChannelTime then
@@ -3401,6 +3419,10 @@ function calcs.offence(env, actor, activeSkill)
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath then
 			output.HitTime = skillData.hitTimeOverride
 			output.HitSpeed = 1 / output.HitTime
+		elseif skillData.hitRateLimitedByDetonation and output.Time and (output.DetonationTime or 0) > 0 and (output.ActiveEarthquakeLimit or 0) > 0 and not skillData.triggeredOnDeath then
+			-- Recompute from the combined attack time of both weapons when dual wielding
+			output.HitTime = m_max(output.Time, output.DetonationTime / output.ActiveEarthquakeLimit)
+			output.HitSpeed = 1 / output.HitTime
 		elseif skillData.timeOverride and not skillData.triggeredOnDeath then
 			output.Time = skillData.timeOverride
 		elseif skillData.hitTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
@@ -3435,6 +3457,13 @@ function calcs.offence(env, actor, activeSkill)
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath then
 			breakdown.HitSpeed = { }
 			t_insert(breakdown.HitSpeed, s_format("1 / %.2f ^8(hit time override)", output.HitTime))
+			t_insert(breakdown.HitSpeed, s_format("= %.2f", output.HitSpeed))
+		elseif skillData.hitRateLimitedByDetonation and output.HitSpeed and not skillData.triggeredOnDeath then
+			breakdown.HitTime = { }
+			t_insert(breakdown.HitTime, s_format("max(%.3f, %.2fs / %d) ^8max(%s time, detonation time / limit)", output.Time, globalOutput.DetonationTime, globalOutput.ActiveEarthquakeLimit, isAttack and "attack" or "cast"))
+			t_insert(breakdown.HitTime, s_format("= %.3f", output.HitTime))
+			breakdown.HitSpeed = { }
+			t_insert(breakdown.HitSpeed, s_format("1 / %.2f ^8(hit time)", output.HitTime))
 			t_insert(breakdown.HitSpeed, s_format("= %.2f", output.HitSpeed))
 		elseif skillData.hitTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
 			breakdown.HitTime = { }

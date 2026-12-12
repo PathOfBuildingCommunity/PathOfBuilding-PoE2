@@ -4232,6 +4232,7 @@ skills["EarthquakePlayer"] = {
 			},
 			baseMods = {
 				skill("showAverage", true),
+				skill("hitRateLimitedByDetonation", true),
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 4000 },

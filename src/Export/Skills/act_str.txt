@@ -316,6 +316,7 @@ statMap = {
 	},
 },
 #baseMod skill("showAverage", true)
+#baseMod skill("hitRateLimitedByDetonation", true)
 #mods
 #skillEnd
 
