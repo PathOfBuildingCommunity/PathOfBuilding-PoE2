@@ -76,9 +76,12 @@ describe("TestHeavyStun", function()
 
 			setConfig({ enemyHeavyStunUptime = "NONE" }, stunMod)
 			local notStunnedHit = build.calcsTab.mainOutput.AverageDamage
+			assert.is_true(not build.calcsTab.mainEnv.enemy.modDB:Flag(nil, "Condition:HeavyStunned"))
 			setConfig({ enemyHeavyStunUptime = "100" }, stunMod)
 
-			assert.are.equals(round(notStunnedHit * 2, 4), round(build.calcsTab.mainOutput.AverageDamage, 4))
+			assert.is_true(build.calcsTab.mainEnv.enemy.modDB:Flag(nil, "Condition:HeavyStunned"))
+			-- Not exactly 2x: weapon damage is rounded before the more multiplier applies
+			assert.is_true(math.abs(build.calcsTab.mainOutput.AverageDamage / notStunnedHit - 2) < 0.02)
 		end)
 	end)
 
@@ -184,11 +187,11 @@ describe("TestHeavyStun", function()
 	end)
 
 	describe("calculated uptime", function()
-		-- A normal level 20 enemy takes about 27% Heavy Stun buildup per hit from this mace
+		-- A normal level 35 enemy takes about 27% Heavy Stun buildup per hit from this mace
 		local baseMods = "Adds 100 to 100 Physical Damage to Attacks"
 
 		local function calculate(customMods, enemy)
-			local input = { enemyHeavyStunUptime = "CALCULATED", enemyIsBoss = "None", enemyLevel = 20, conditionEnemyRareOrUnique = false }
+			local input = { enemyHeavyStunUptime = "CALCULATED", enemyIsBoss = "None", enemyLevel = 35, conditionEnemyRareOrUnique = false }
 			for var, val in pairs(enemy or { }) do
 				input[var] = val
 			end
