@@ -70,6 +70,12 @@ end
 -- Use manifest files to avoid command line limit and reduce cmd calls
 function GGPKClass:ExtractFilesWithBunFromTable(fileTable, useRegex)
 	local useRegex = useRegex or false
+	if not self.path then
+		-- Data source was created from already-extracted DAT files, so there is no GGPK to extract from.
+		-- Only warn about files that are not already present on disk.
+		self:WarnMissingExtractedFiles(fileTable, useRegex)
+		return
+	end
 	local manifest = self.oozPath .. "extract_list.txt"
 	local f = assert(io.open(manifest, "w"))
 	for _, fname in ipairs(fileTable) do
@@ -80,6 +86,29 @@ function GGPKClass:ExtractFilesWithBunFromTable(fileTable, useRegex)
 	ConPrintf(cmd)
 	os.execute(cmd)
 	os.remove(manifest)
+end
+
+-- Used when there is no GGPK/Steam path to extract from (data source made from extracted DAT files).
+-- Regex entries can't be checked against the disk, so they are skipped.
+function GGPKClass:WarnMissingExtractedFiles(fileTable, useRegex)
+	if useRegex then
+		return
+	end
+	local missing = { }
+	for _, fname in ipairs(fileTable) do
+		local f = io.open(self.oozPath .. fname:gsub("/", "\\"), "rb")
+		if f then
+			f:close()
+		else
+			t_insert(missing, fname)
+		end
+	end
+	if #missing > 0 then
+		printf("No GGPK path set; cannot extract %d file(s). Extract them into %s first:", #missing, self.oozPath)
+		for _, fname in ipairs(missing) do
+			printf("  %s", fname)
+		end
+	end
 end
 
 function GGPKClass:ExtractFiles(reExport)
