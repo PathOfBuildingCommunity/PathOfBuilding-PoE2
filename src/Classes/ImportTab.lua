@@ -1241,6 +1241,7 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 		return nil
 	end
+	local unrecognisedGems = { }
 	for _, skillData in pairs(charData.skills) do
 		local gemInstance = funcGetGemInstance(skillData)
 
@@ -1253,13 +1254,23 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 					local anotherGemInstance = funcGetGemInstance(anotherSkillData)
 					if anotherGemInstance then
 						t_insert(group.gemList, anotherGemInstance )
+					else
+						t_insert(unrecognisedGems, sanitiseText(anotherSkillData.typeLine))
 					end
 				end
 			end
 
 			t_insert(self.build.skillsTab.socketGroupList, group)
 			self.build.skillsTab:ProcessSocketGroup(group)
+		else
+			-- Supports socketed into an unrecognised skill are skipped along with it
+			local supportCount = skillData.socketedItems and #skillData.socketedItems or 0
+			t_insert(unrecognisedGems, sanitiseText(skillData.typeLine) .. (supportCount > 0 and s_format(" (and %d socketed support%s)", supportCount, supportCount == 1 and "" or "s") or ""))
 		end
+	end
+	if unrecognisedGems[1] then
+		self.charImportStatus = colorCodes.WARNING..s_format("Items and skills imported, but %d unrecognised gem%s skipped.", #unrecognisedGems, #unrecognisedGems == 1 and " was" or "s were")
+		main:OpenMessagePopup("Unrecognised Gems", "These gems are not recognised by this version of Path of Building and were not imported:\n"..t_concat(unrecognisedGems, "\n"))
 	end
 
 	if skillOrder then

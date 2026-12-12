@@ -234,6 +234,43 @@ Fireball 20/0  1
 		assert.are_not.equal(oldSocketGroup, build.skillsTab.socketGroupList[1])
 	end)
 
+	it("reports unrecognised skills and supports instead of silently skipping them", function()
+		local initialPopupCount = #main.popups
+		reimportSkillsWithOptions("Linen Wraps", "Gloves", {
+			makeGemEntry(false, "Unknown Test Skill", 20, {
+				makeGemEntry(true, "Controlled Destruction", 20),
+				makeGemEntry(true, "Brutality II", 20),
+			}),
+			makeGemEntry(false, "Fireball", 20, {
+				makeGemEntry(true, "Unknown Test Support", 20),
+			}),
+		}, false)
+
+		assert.are.equal(1, #build.skillsTab.socketGroupList)
+		assert.are.equal(1, #build.skillsTab.socketGroupList[1].gemList)
+		assert.are.equal("Fireball", build.skillsTab.socketGroupList[1].gemList[1].nameSpec)
+		assert.is_truthy(build.importTab.charImportStatus:find("2 unrecognised gems were skipped", 1, true))
+
+		assert.are.equal(initialPopupCount + 1, #main.popups)
+		local popupLines = { }
+		for _, control in ipairs(main.popups[1].controls) do
+			table.insert(popupLines, control.label)
+		end
+		assert.is_truthy(table.concat(popupLines, "\n"):find("Unknown Test Skill (and 2 socketed supports)\nUnknown Test Support", 1, true))
+		while #main.popups > initialPopupCount do
+			main:ClosePopup()
+		end
+	end)
+
+	it("keeps the success status when every imported gem is recognised", function()
+		local initialPopupCount = #main.popups
+		reimportSingleGem("Linen Wraps", "Gloves", "Fireball")
+
+		assert.are.equal(1, #build.skillsTab.socketGroupList)
+		assert.is_truthy(build.importTab.charImportStatus:find("successfully imported", 1, true))
+		assert.are.equal(initialPopupCount, #main.popups)
+	end)
+
 	it("imports item socketed jewels using jewel socket order instead of raw socket index", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true
