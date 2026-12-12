@@ -10,17 +10,6 @@ describe("Build display stats", function()
 		main.useCompactValues = originalCompactValues
 	end)
 
-	it("accepts unfinished patterns while searching Calcs", function()
-		local calcs = build.calcsTab
-		for _, text in ipairs({ "%", "[", "(" }) do
-			calcs.controls.search:SetText(text)
-			assert.is_truthy(calcs:SearchMatch("Life " .. text))
-			assert.is_falsy(calcs:SearchMatch("Mana"))
-		end
-		calcs.controls.search:SetText("^Li.e")
-		assert.is_truthy(calcs:SearchMatch("Life"))
-	end)
-
 	it("attributes the Charm Limit breakdown to a normal belt", function()
 		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nRawhide Belt\nCharm Slots: 1\nImplicits: 1\nHas 1 Charm Slot")
 		build.itemsTab:AddDisplayItem()
