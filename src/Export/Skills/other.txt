@@ -1440,13 +1440,13 @@ statMap = {
 
 #skill VoltaicBarrierPlayer
 #set VoltaicBarrierPlayer
-#flags auto -area -duration
+#flags auto
 #mods
 #skillEnd
 
 #skill VoltaicBarrierTriggeredChainLightningPlayer
 #set VoltaicBarrierTriggeredChainLightningPlayer
-#flags auto area duration -chaining
+#flags auto
 #mods
 #skillEnd
 

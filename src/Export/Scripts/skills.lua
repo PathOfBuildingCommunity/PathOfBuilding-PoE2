@@ -847,7 +847,10 @@ local function inferBaseFlags(state)
 	add("spell", types.Spell)
 	add("melee", types.Attack and (types.Melee or stats.attack_is_melee_override) and not stats.attack_is_not_melee_override and not projectile)
 	add("projectile", projectile)
-	add("area", stats.is_area_damage or (types.AppliesCurse and types.Area and not types.Hit))
+	local warcry = types.Warcry and types.Nova
+	add("area", stats.is_area_damage or (types.Area and (warcry or (types.AppliesCurse and not types.Hit))))
+	-- These burning spells use hit damage to calculate ignites without dealing a direct hit.
+	add("fakeHit", types.Spell and types.DamageOverTime and stats.base_fire_damage_to_deal_per_minute and stats.spell_minimum_base_fire_damage)
 	-- CalcActiveSkill already derives hit from Attack, Hit and Projectile. Some commanded
 	-- spells and delayed explosions deal direct area damage without any of those types.
 	if not (types.Attack or types.Hit or types.Projectile) and types.Area and stats.is_area_damage and not types.DamageOverTime then
@@ -855,7 +858,7 @@ local function inferBaseFlags(state)
 	end
 	add("curse", types.AppliesCurse)
 	add("totem", types.SummonsTotem or types.UsedByTotem)
-	add("warcry", types.Warcry and types.Nova)
+	add("warcry", warcry)
 	add("minion", state.minionList or (types.Minion and types.CreatesMinion and not types.Offering and not types.Hit))
 	-- An empty #minionList selects a monster from the build instead of a fixed summon.
 	if state.minionList and not next(state.minionList) then

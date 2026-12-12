@@ -10840,7 +10840,6 @@ skills["GalvanicFieldBuffPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
-				chaining = true,
 				duration = true,
 			},
 			constantStats = {
@@ -10909,6 +10908,7 @@ skills["GalvanicFieldBuffPlayer"] = {
 				},
 			},
 			baseFlags = {
+				chaining = true,
 				duration = true,
 				spell = true,
 			},

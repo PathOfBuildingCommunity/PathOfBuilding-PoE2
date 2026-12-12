@@ -20688,7 +20688,9 @@ skills["VoltaicBarrierPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "voltaic_barrier",
 			baseFlags = {
+				area = true,
 				attack = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 60 },
@@ -20829,9 +20831,8 @@ skills["VoltaicBarrierTriggeredChainLightningPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "voltaic_barrier_triggered_chain_lightning",
 			baseFlags = {
-				area = true,
 				attack = true,
-				duration = true,
+				chaining = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },

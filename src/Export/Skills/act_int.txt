@@ -623,7 +623,7 @@ statMap = {
 
 #skill FlameWallPlayer
 #set FlameWallPlayer
-#flags auto fakeHit -duration
+#flags auto -duration
 #mods
 #set FlameWallProjectileBuffPlayer
 #flags
@@ -777,7 +777,7 @@ statMap = {
 #from item
 #skill GalvanicFieldBuffPlayer
 #set GalvanicFieldBuffPlayer
-#flags area duration chaining
+#flags area duration
 statMap = {
 	["galvanic_field_shock_chance_+%_final"] = {
 		mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Galvanic Field" }),
@@ -785,7 +785,7 @@ statMap = {
 },
 #mods
 #set GalvanicFieldOrbPlayer
-#flags auto -chaining
+#flags auto
 statMap = {
 	["base_galvanic_field_beam_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -996,7 +996,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
 end,
 #set IncineratePlayer
-#flags auto duration channelRelease fakeHit
+#flags auto duration channelRelease
 statMap = {
 	["incinerate_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
@@ -1011,7 +1011,7 @@ statMap = {
 },
 #mods
 #set IncinerateGroundPlayer
-#flags auto fakeHit
+#flags auto
 #mods
 #skillEnd
 

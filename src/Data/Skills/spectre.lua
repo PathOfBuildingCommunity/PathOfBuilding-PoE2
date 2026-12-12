@@ -7388,6 +7388,7 @@ skills["JellyfishNettlerArc"] = {
 			damageIncrementalEffectiveness = 0.017500000074506,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				chaining = true,
 				spell = true,
 				triggerable = true,
 			},

@@ -7,7 +7,7 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill AncestralCryPlayer
 #set AncestralCryPlayer
-#flags auto area
+#flags auto
 #mods
 #skillEnd
 
@@ -378,7 +378,7 @@ statMap = {
 
 #skill FerociousRoarMetaPlayer
 #set FerociousRoarMetaPlayer
-#flags auto area
+#flags auto
 #mods
 #skillEnd
 
@@ -410,7 +410,7 @@ statMap = {
 
 #skill FortifyingCryPlayer
 #set FortifyingCryPlayer
-#flags auto area
+#flags auto
 #mods
 #skillEnd
 
@@ -499,7 +499,7 @@ statMap = {
 
 #skill InfernalCryPlayer
 #set InfernalCryPlayer
-#flags auto area
+#flags auto
 statMap = {
 	["infernal_cry_exerted_attack_all_damage_%_to_gain_as_fire_%"] = {
 		mod("InfernalExtraFireDamageMultiplier", "BASE", nil),

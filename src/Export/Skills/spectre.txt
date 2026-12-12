@@ -1089,7 +1089,7 @@ statMap = {
 
 #skill JellyfishNettlerArc Arc
 #set JellyfishNettlerArc
-#flags spell triggerable
+#flags auto triggerable
 #mods
 #skillEnd
 

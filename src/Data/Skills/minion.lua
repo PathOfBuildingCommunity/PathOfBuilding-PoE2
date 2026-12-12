@@ -340,6 +340,7 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "brute_warcry",
 			baseFlags = {
+				area = true,
 				duration = true,
 				warcry = true,
 			},
