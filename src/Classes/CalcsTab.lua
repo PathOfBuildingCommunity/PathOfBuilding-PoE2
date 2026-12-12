@@ -484,7 +484,16 @@ end
 
 function CalcsTabClass:SearchMatch(txt)
 	local searchStr = self.controls.search.buf:lower()
-	return string.len(searchStr) > 0 and txt:lower():find(searchStr)
+	if searchStr == "" then
+		return false
+	end
+	local label = txt:lower()
+	local err, match = PCall(string.find, label, searchStr)
+	if err then
+		-- An unfinished pattern can still match literal text while typing.
+		return label:find(searchStr, 1, true)
+	end
+	return match
 end
 
 -- Build the calculation output tables

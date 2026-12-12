@@ -663,9 +663,14 @@ function SkillsTabClass:CopySocketGroup(socketGroup)
 	end
 	skillText = skillText .. "Weapon Set: " .. self:GetSocketGroupWeaponSetLabel(socketGroup) .. "\r\n"
 	for _, gemInstance in ipairs(socketGroup.gemList) do
+		local name = gemInstance.nameSpec
+		if gemInstance.gemData and name == gemInstance.gemData.name and self:FindSkillGem(name) then
+			-- Preserve the selected gem when more than one gem has this name.
+			name = "skillId:" .. gemInstance.gemData.grantedEffectId .. " " .. name
+		end
 		skillText = skillText .. string.format(
 			"%s %d/%d %s %s%s\r\n",
-			gemInstance.nameSpec,
+			name,
 			gemInstance.level,
 			gemInstance.quality,
 			gemInstance.enabled and "" or "DISABLED",
@@ -712,7 +717,7 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 		for line in skillText:gmatch("([^\r\n]+)") do
 			local currentLine = line -- reassignment to local var to avoid modifying iter var
 			
-			-- Check if specific skillId was provided via `testInput`
+			-- A copied group can specify the skill ID for an ambiguous gem name.
 			local skillId = currentLine:match("^skillId:(%w+) ")
 			if skillId then
 				currentLine = currentLine:gsub("^skillId:%w+ ", "")
@@ -721,9 +726,15 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 			local nameSpec, level, quality, state, count, cFlag, cLevel =
 				currentLine:match("^([ %a':]+) (%d+)/(%d+)%s*(%u*)%s+([%d%.]+)%s*(C?)([+%-]?%d*)%s*$")
 
-			-- Ignore invalid or mismatched skillId
-			if skillId and not (self.build.data.skills[skillId] and self.build.data.skills[skillId].baseTypeName == nameSpec) then
-				skillId = nil
+			-- Support gems can have a display name but no base type name.
+			local gemId
+			if skillId then
+				local effect = self.build.data.skills[skillId]
+				gemId = self.build.data.gemForSkill[effect]
+				local gem = self.build.data.gems[gemId]
+				if not (effect and effect.baseTypeName == nameSpec or gem and gem.name == nameSpec) then
+					skillId, gemId = nil, nil
+				end
 			end
 			if nameSpec then
 				local skillMinion = nil
@@ -767,6 +778,7 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 					enableGlobal2 = true,
 					skillMinion = skillMinion,
 					skillMinionCalcs = skillMinionCalcs,
+					gemId = gemId,
 					skillId = skillId
 				})
 			end
@@ -1055,7 +1067,7 @@ function SkillsTabClass:CreateGemSlot(index)
 			slot.count:SetText(gemInstance.count)
 			slot.corruptLevel = self:GetCorruptIndex(gemInstance)
 		end
-		if not gemInstance.gemData.vaalGem then
+		if gemInstance.gemData and not gemInstance.gemData.vaalGem then
 			slot.enableGlobal1.state = true
 			gemInstance.enableGlobal1 = true
 			slot.enableGlobal2.state = true

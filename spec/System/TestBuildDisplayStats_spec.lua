@@ -10,6 +10,31 @@ describe("Build display stats", function()
 		main.useCompactValues = originalCompactValues
 	end)
 
+	it("accepts unfinished patterns while searching Calcs", function()
+		local calcs = build.calcsTab
+		for _, text in ipairs({ "%", "[", "(" }) do
+			calcs.controls.search:SetText(text)
+			assert.is_truthy(calcs:SearchMatch("Life " .. text))
+			assert.is_falsy(calcs:SearchMatch("Mana"))
+		end
+		calcs.controls.search:SetText("^Li.e")
+		assert.is_truthy(calcs:SearchMatch("Life"))
+	end)
+
+	it("attributes the Charm Limit breakdown to a normal belt", function()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nRawhide Belt\nCharm Slots: 1\nImplicits: 1\nHas 1 Charm Slot")
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		build.calcsTab:SetDisplayStat({ { modName = "CharmLimit", modType = "BASE" } }, false)
+		local breakdown = build.calcsTab.controls.breakdown
+		assert.is_true(breakdown.shown)
+		local row = breakdown.sectionList[1].rowList[1]
+		assert.are.equal(1, row.value)
+		assert.matches("Rawhide Belt", row.sourceName, nil, true)
+		assert.is_function(row.sourceNameTooltip)
+	end)
+
 	local function getSidebarLine(label)
 		local suffix = label .. ":"
 		for _, stat in ipairs(build.controls.statBox.list) do
