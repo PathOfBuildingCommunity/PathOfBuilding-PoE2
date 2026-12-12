@@ -3010,7 +3010,7 @@ function calcs.buildDefenceEstimations(env, actor)
 	output["sharedGuardAbsorbRate"] = m_min(modDB:Sum("BASE", nil, "GuardAbsorbRate"), 100)
 	if output["sharedGuardAbsorbRate"] > 0 then
 		output.OnlySharedGuard = true
-		local guardLimit = calcLib.val(modDB, "GuardAbsorbLimit")
+		local guardLimit = modDB:Max(nil, "GuardAbsorbLimit") or 0
 		local guardCapFromEnergyShield = modDB:Flag(nil, "GuardMaximumBasedOnEnergyShield")
 		local guardCap = 2 * (guardCapFromEnergyShield and output.EnergyShield or output.Life)
 		output["sharedGuardAbsorb"] = m_min(guardLimit, guardCap)

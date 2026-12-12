@@ -950,7 +950,7 @@ Huge sets the radius to 11.
 	end },
 	{ var = "guardAmount", type = "count", label = "Guard:", tooltip = "Guard absorbs damage from Hits before your Energy Shield and Life.\nEnter the amount of your current Guard buff.", apply = function(val, modList, enemyModList)
 		modList:NewMod("GuardAbsorbRate", "BASE", 100, "Config", { type = "Condition", var = "Combat" })
-		modList:NewMod("GuardAbsorbLimit", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("GuardAbsorbLimit", "MAX", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "overrideFortification", type = "count", label = "# of Fortification Stacks (if not maximum):", ifFlag = "Condition:Fortified", tooltip = "You have 1% less damage taken from hits per stack of fortification:\nHas a default cap of 20 stacks.", apply = function(val, modList, enemyModList)
 		modList:NewMod("FortificationStacks", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
