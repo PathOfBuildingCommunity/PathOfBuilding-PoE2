@@ -3,6 +3,14 @@ describe("TestAilments", function()
 		newBuild()
 	end)
 
+	local function equipCrossbow()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: Normal\nMakeshift Crossbow")
+		local item = build.itemsTab.displayItem
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		build.itemsTab:PopulateSlots()
+	end
+
 	teardown(function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
@@ -102,8 +110,9 @@ describe("TestAilments", function()
 	end)
 
 	it("treats a sustained ignite as permanently applied", function()
-		-- Flameblast's 10 second cooldown only keeps a 4 second ignite up 40% of the time
-		build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
+		-- Cluster Grenade's 10 second cooldown only keeps a 5 second ignite up half of the time
+		equipCrossbow()
+		build.skillsTab:PasteSocketGroup("Cluster Grenade 20/0  1\n")
 		runCallback("OnFrame")
 
 		local baseIgniteDPS = build.calcsTab.mainOutput.IgniteDPS
@@ -119,7 +128,8 @@ describe("TestAilments", function()
 	end)
 
 	it("scales a sustained ignite with faster ignites but not with ignite duration", function()
-		build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
+		equipCrossbow()
+		build.skillsTab:PasteSocketGroup("Cluster Grenade 20/0  1\n")
 		build.configTab.input.conditionSustainedIgnite = true
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -132,12 +142,12 @@ describe("TestAilments", function()
 		runCallback("OnFrame")
 
 		assert.are.equals(sustainedIgniteDPS, build.calcsTab.mainOutput.IgniteDPS)
-		assert.True(build.calcsTab.mainOutput.IgniteDuration > 4)
+		assert.True(build.calcsTab.mainOutput.IgniteDuration > 5)
 
 		build.configTab.input.customMods = "Ignites you inflict deal damage 50% faster"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.True(math.abs(build.calcsTab.mainOutput.IgniteDPS - sustainedIgniteDPS * 1.5) < 0.0001)
+		assert.True(math.abs(build.calcsTab.mainOutput.IgniteDPS / sustainedIgniteDPS - 1.5) < 0.0001)
 	end)
 end)
