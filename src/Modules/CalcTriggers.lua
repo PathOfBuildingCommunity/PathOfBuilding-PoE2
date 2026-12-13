@@ -697,6 +697,7 @@ end
 ---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
 ---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
 ---@field sourceRate (fun(env: Env, actor: Actor, sourceData: CachedSkillData): number, string[])? Triggering events per second when they aren't the source's uses or hits, with breakdown lines
+---@field fromWeapon boolean? Only attacks with the weapon in the triggered skill's slot can trigger it
 
 -- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
 ---@param skill ActiveSkill
@@ -761,6 +762,21 @@ function calcs.canTriggerLivingBolt(env, skill)
 	return false
 end
 
+-- Whether a skill attacks with the weapon in a slot. Without a slot, either weapon counts
+---@param env Env
+---@param skill ActiveSkill
+---@param slotName string?
+---@return boolean
+local function usesWeaponSlot(env, skill, slotName)
+	local flags = getSkillFlags(env, skill)
+	if slotName == "Weapon 1" then
+		return flags.weapon1Attack == true
+	elseif slotName == "Weapon 2" then
+		return flags.weapon2Attack == true
+	end
+	return flags.weapon1Attack == true or flags.weapon2Attack == true
+end
+
 ---@param env Env
 ---@param actor Actor
 ---@param config TriggerConfig
@@ -782,7 +798,8 @@ local function defaultTriggerHandler(env, actor, config)
 		else
 			isSource = isHitSource(env, candidate, config.sourceCond, nil, config.allowTriggered)
 		end
-		if candidate ~= skill and isSource and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance)) then
+		if candidate ~= skill and isSource and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance))
+			and (not config.fromWeapon or usesWeaponSlot(env, candidate, skill.slotName)) then
 			source, sourceData = findTriggerSkill(env, candidate, source, sourceData, config.comparer or defaultComparer)
 		end
 	end
@@ -893,7 +910,7 @@ local function defaultTriggerHandler(env, actor, config)
 		local triggerChanceBreakdown = {}
 		local chanceToTrigger = skill.activeEffect.srcInstance and skill.activeEffect.srcInstance.triggerChance
 		if config.chanceFromMods then
-			chanceToTrigger = skillModList:Sum("BASE", skillCfg, "TriggerChance")
+			chanceToTrigger = m_min(skillModList:Sum("BASE", skillCfg, "TriggerChance"), 100)
 		end
 
 		-- Accuracy or Critical Hit chance. Unlike PoB1, Critical Hit chance already includes the hit check,
@@ -1151,6 +1168,8 @@ local configTable = {
 	["UniqueBreachLightningBoltPlayer"] = { comparer = critComparer, allowTriggered = true },
 	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
 	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	-- Hits with this Weapon
+	["TriggeredMoltenShowerPlayer"] = { chanceFromMods = true, fromWeapon = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, sourceCond = isSpell, comparer = critComparer },
 	["TriggeredManaFlareAttackPlayer"] = { fromSupport = true, sourceCond = isAttack, comparer = critComparer },
