@@ -180,6 +180,22 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 	-- Some 1.0 skill stats ship with empty baseFlags. Fall back to the skill type so
 	-- these attacks still get their weapon flags and the mods that use them.
 	skillFlags.attack = skillFlags.attack or (not skillFlags.nonWeaponAttack and activeSkill.skillTypes[SkillType.Attack])
+	-- The same applies to the melee, spell, projectile and area flags: without them mods such as
+	-- "increased Melee Damage", "increased Spell Damage" or "increased Area Damage" never apply.
+	if statSet and not next(statSet.baseFlags or { }) then
+		local skillTypes = activeSkill.skillTypes
+		skillFlags.spell = skillFlags.spell or skillTypes[SkillType.Spell]
+		skillFlags.melee = skillFlags.melee or skillTypes[SkillType.Melee]
+		if not skillFlags.melee then
+			skillFlags.projectile = skillFlags.projectile or skillTypes[SkillType.Projectile]
+		end
+		for _, stat in ipairs(statSet.stats or { }) do
+			if stat == "is_area_damage" then
+				skillFlags.area = true
+				break
+			end
+		end
+	end
 
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
