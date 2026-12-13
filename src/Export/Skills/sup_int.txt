@@ -265,11 +265,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportCatharsisPlayer
-#set SupportCatharsisPlayer
-#mods
-#skillEnd
-
 #skill SupportAddedChaosDamagePlayer
 #set SupportAddedChaosDamagePlayer
 #mods

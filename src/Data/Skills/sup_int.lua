@@ -1693,34 +1693,6 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 		},
 	}
 }
-skills["SupportCatharsisPlayer"] = {
-	name = "Catharsis",
-	description = "Disabled, does nothing.",
-	color = 3,
-	support = true,
-	requireSkillTypes = { },
-	addSkillTypes = { SkillType.HasUsageCondition, SkillType.SupportedByCleanse, },
-	excludeSkillTypes = { SkillType.HasUsageCondition, SkillType.SupportedByCleanse, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.CannotHaveUsageCondition, },
-	gemFamily = { "Catharsis",},
-	ignoreMinionTypes = true,
-	levels = {
-		[1] = { levelRequirement = 0, },
-	},
-	statSets = {
-		[1] = {
-			label = "Catharsis",
-			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "gem_stat_descriptions",
-			baseFlags = {
-			},
-			stats = {
-			},
-			levels = {
-				[1] = { actorLevel = 1, },
-			},
-		},
-	}
-}
 skills["SupportAddedChaosDamagePlayer"] = {
 	name = "Chaos Attunement",
 	description = "Supports any Skill that Hits, causing it to Gain Chaos damage but cost more Mana.",
