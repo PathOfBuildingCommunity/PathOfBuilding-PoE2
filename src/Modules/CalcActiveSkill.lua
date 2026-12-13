@@ -967,6 +967,12 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	for _, value in ipairs(skillModList:List(activeSkill.skillCfg, "SkillData")) do
 		activeSkill.skillData[value.key] = value.value
 	end
+	-- Toxic Growth lists the bonuses on both stat sets, but only the explosion benefits.
+	local growth = activeSkill.skillData.pustuleGrowth
+	if growth and activeStatSet == activeGrantedEffect.statSets[2] then
+		skillModList:NewMod("Damage", "MORE", activeSkill.skillData.pustuleMaxDamage * growth, activeGrantedEffect.modSource)
+		skillModList:NewMod("AreaOfEffect", "BASE", activeSkill.skillData.pustuleMaxRadiusBonus * growth, activeGrantedEffect.modSource)
+	end
 
 	-- Create minion
 	local minionList, monsterDamage

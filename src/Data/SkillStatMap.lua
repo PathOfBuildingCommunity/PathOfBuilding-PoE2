@@ -940,6 +940,12 @@ return function(mod, flag, skill)
 ["base_bleed_duration_+%"] = {
 	mod("EnemyBleedDuration", "INC", nil),
 },
+["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = {
+	skill("pustuleMaxDamage", nil),
+},
+["toxic_pustule_max_additional_burst_base_radius_+"] = {
+	skill("pustuleMaxRadiusBonus", nil),
+},
 ["base_skill_detonation_time"] = {
 	mod("DetonationTime", "BASE", nil),
 	div = 1000,

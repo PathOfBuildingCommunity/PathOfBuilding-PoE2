@@ -2950,6 +2950,34 @@ Elemental Weakness 20/0  1]])
 		assert.True(build.calcsTab.calcsOutput.HitSpeed > 0)
 	end)
 
+	it("Toxic Growth scales only the explosion with Pustule Damage Taken", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Toxic Growth 20/0  1")
+		local function calculate(statSet, percent)
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { ToxicGrowthPlayer = statSet }
+			build.configTab.input.pustuleDamageTaken = percent
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local output = build.calcsTab.mainOutput
+			return output.TotalDPS, output.AreaOfEffectRadius, output.PoisonDPS
+		end
+
+		local impact, impactRadius = calculate(1, 0)
+		local chargedImpact, chargedRadius = calculate(1, 100)
+		assert.are.equal(impact, chargedImpact)
+		assert.are.equal(impactRadius, chargedRadius)
+
+		local base, radius, poison = calculate(2, nil)
+		local half, halfRadius, halfPoison = calculate(2, 50)
+		local full, fullRadius, fullPoison = calculate(2, 100)
+		assert.is_true(base > 0 and base < half and half < full)
+		assert.is_true(radius < halfRadius and halfRadius < fullRadius)
+		assert.are.near((poison + fullPoison) / 2, halfPoison, 0.001)
+		assert.are.equal(full, (calculate(2, 150)))
+	end)
+
 	it("Bitter Dead damage stat sets are affected by increased Spell Damage (issue #2567)", function()
 		build.skillsTab:PasteSocketGroup("Bitter Dead 20/0  1")
 		build.mainSocketGroup = 1
