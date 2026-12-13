@@ -2701,7 +2701,7 @@ return function(mod, flag, skill)
 ["companions_are_gigantic"] = {
 	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
 },
-["companion_takes_%_damage_before_you_from_support"] = {
+["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
 	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
 },
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
