@@ -7,6 +7,15 @@ describe("TetsItemMods", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("parses Surpassing chance to Pierce a target", function()
+		local mods, extra = modLib.parseMod("+150% Surpassing chance to Pierce a target")
+		assert.is_nil(extra)
+		assert.are.equals(1, #mods)
+		assert.are.equals("PierceChance", mods[1].name)
+		assert.are.equals("BASE", mods[1].type)
+		assert.are.equals(150, mods[1].value)
+	end)
+
 	it("retains mod tags without generation weight multipliers", function()
 		local mod = data.itemMods.Item.IgniteChanceIncrease1
 
