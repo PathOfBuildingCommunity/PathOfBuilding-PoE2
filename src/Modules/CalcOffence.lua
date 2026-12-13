@@ -5799,14 +5799,15 @@ function calcs.offence(env, actor, activeSkill)
 				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
 				-- Assassin Lethal Venom: single non-Necrotic cap + 50% re-infliction as Necrotic Poison with unscalable 16s duration
-				if ailment == "Poison" and not skillModList:Flag(cfg, "InflictsNecroticPoison") and skillModList:Flag(cfg, "LethalVenomReinflictNecrotic") then
+				-- cspell:ignore Assasin
+				if ailment == "Poison" and not skillModList:Flag(cfg, "InflictsNecroticPoison") and skillModList:Flag(cfg, "LethalVenomReapplyNecrotic") then
 					if skillModList:Flag(cfg, "LethalVenomSingleNonNecrotic") then
 						activeAilments = m_min(activeAilments, 1)
 					end
-					local reinflictChance = skillModList:Sum("BASE", cfg, "LethalVenomReinflictChance") / 100
+					local reapplyChance = skillModList:Sum("BASE", cfg, "LethalVenomReapplyChance") / 100
 					local necroticDur = (data.gameConstants["AssasinNecroticPoisonDurationOverrideMs"] or 16000) / 1000
 					local nonNecroticDur = m_max(globalOutput.PoisonDuration, 0.01)
-					local avgNecroticStacks = activeAilments * reinflictChance * (necroticDur / nonNecroticDur)
+					local avgNecroticStacks = activeAilments * reapplyChance * (necroticDur / nonNecroticDur)
 					globalOutput.LethalVenomNecroticStacks = avgNecroticStacks
 					globalOutput.LethalVenomNecroticDuration = necroticDur
 					activeAilments = activeAilments + avgNecroticStacks

@@ -24,7 +24,7 @@ describe("TestShadowAscendancies", function()
 			[4991] = true,  -- Impale Effect -> #2740
 			[25344] = true, -- Reduced Enemy Detection Range (Stealth -> #2770)
 			[11312] = true, -- Into the Shadows (Stealth -> #2770)
-			[63282] = true, -- Dark Fortune (Darkness/Shadowcloak -> #2770)
+			[63282] = true, -- Dark Fortune (Darkness -> #2770)
 			[10414] = true, -- Darkness Effect -> #2770
 			[30998] = true, -- Ambush Damage -> #2770
 		}
@@ -192,5 +192,41 @@ Implicits: 0]], "Body Armour")
 		local epMods, epExtra = modLib.parseMod("Non-Instant Skills with Cooldowns have +1 Cooldown Use", true)
 		assert.is_nil(epExtra)
 		assert.are.equals("AdditionalCooldownUses", epMods[1].name)
+	end)
+
+	it("handles Cadigan's Forge safely with empty Body Armour and Energy Shield Body Armour", function()
+		-- Empty Body Armour must not crash and adds 0 Ward
+		build.configTab.input.customMods = "+1 to Maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour\n+1 to Maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(0, build.calcsTab.mainOutput.Ward or 0)
+
+		-- Energy Shield Body Armour adds Ward without subtracting Energy Shield
+		equipItem("Rarity: NORMAL\nElementalist Robe", "Body Armour")
+		assert.True((build.calcsTab.mainOutput.EnergyShield or 0) >= 100)
+		assert.True((build.calcsTab.mainOutput.Ward or 0) >= 20)
+	end)
+
+	it("keeps Lethal Venom Necrotic Poison duration unscalable at 16s and guards Killstreak thresholds", function()
+		equipItem("Rarity: NORMAL\nCinquedea", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("Viper Strike 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		build.configTab.input.customMods = [[
+			100% increased Poison Duration
+			Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison
+			Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds
+			Gain 1 Killstreak per Power of slain Enemies
+		]]
+		build.configTab.input.killstreakCount = 249
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.near(16, build.calcsTab.mainOutput.LethalVenomNecroticDuration, 1e-4)
+		local speedAt249 = build.calcsTab.mainOutput.Speed
+
+		-- Crossing 250 Killstreak activates +8% increased Skill Speed
+		build.configTab.input.killstreakCount = 250
+		build.configTab:BuildModList()
+		recalculate()
+		assert.True(build.calcsTab.mainOutput.Speed > speedAt249)
 	end)
 end)

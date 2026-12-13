@@ -150,4 +150,24 @@ describe("TestShades", function()
 		assert.are.near(baseDPS * 2, build.calcsTab.mainOutput.TotalDPS, baseDPS * 0.02)
 		assert.are.near(basePoisonHit, build.calcsTab.mainOutput.PoisonUnmitigatedDamage, 1e-3)
 	end)
+
+	it("caps Perfect Crime Shade Life at ActiveShadeLimit and stays finite without infinite EHP", function()
+		equipItem("Rarity: NORMAL\nCinquedea", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("Shroud 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		build.configTab.input.customMods = "20% of Damage from Hits is taken from your nearest Shade's Life before you"
+		build.configTab.input.multiplierActiveShades = 1
+		build.configTab:BuildModList()
+		recalculate()
+		local singleShadeLife = build.calcsTab.mainOutput.TotalShadeLife
+		assert.True((singleShadeLife or 0) > 0)
+
+		-- Requesting 10 active Shades must cap at base ActiveShadeLimit (3)
+		build.configTab.input.multiplierActiveShades = 10
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(singleShadeLife * 3, build.calcsTab.mainOutput.TotalShadeLife)
+		assert.True(build.calcsTab.mainOutput.PhysicalMaximumHitTaken < math.huge)
+		assert.True((build.calcsTab.mainOutput.TotalEHP or 0) < math.huge)
+	end)
 end)

@@ -3098,6 +3098,7 @@ return function(mod, flag, skill)
 ["always_chain_from_bloodstalker_designated_enemies"] = {
 	flag("AlwaysChainFromBloodstalker"),
 },
+-- cspell:ignore infilitrator izaros cadigans
 ["skill_is_infilitrator_stolen_kalguuran_skill"] = {
 	flag("InfiltratorKalguuranSkill"),
 },

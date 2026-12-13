@@ -4273,7 +4273,7 @@ local specialModList = {
 	["inflict (%d+) critical weakness on enemies within (%d+) metres of shades you create"] = function(num) return { flag("ApplyCriticalWeakness"), mod("CriticalWeaknessOnShadeCreate", "BASE", num) } end,
 	-- Assassin & Infiltrator Ascendancy Notables
 	["cannot inflict non%-necrotic poison on targets already inflicted with non%-necrotic poison"] = { flag("LethalVenomSingleNonNecrotic") },
-	["non%-necrotic poison you inflict has (%d+)%% chance to be re%-inflicted as necrotic poison after expiring, with an unscalable duration of (%d+) seconds"] = function(num) return { flag("LethalVenomReinflictNecrotic"), mod("LethalVenomReinflictChance", "BASE", num) } end,
+	["non%-necrotic poison you inflict has (%d+)%% chance to be re%-inflicted as necrotic poison after expiring, with an unscalable duration of (%d+) seconds"] = function(num) return { flag("LethalVenomReapplyNecrotic"), mod("LethalVenomReapplyChance", "BASE", num) } end,
 	["(%d+)%% chance to wither on hit for (%d+) seconds per necrotic poison on targets"] = function(num) return { flag("Condition:CanWither"), mod("WitherChance", "BASE", num, { type = "Multiplier", var = "NecroticPoisonStacks", actor = "enemy" }) } end,
 	["recover (%d+)%% of maximum mana on kill against enemies affected by necrotic poison"] = function(num) return { mod("ManaOnKillPercent", "BASE", num, { type = "MultiplierThreshold", var = "NecroticPoisonStacks", actor = "enemy", threshold = 1 }) } end,
 	["gain (%d+) killstreak per power of slain enemies"] = { flag("CanGainKillstreak") },
