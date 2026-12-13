@@ -220,6 +220,18 @@ Implicits: 0
 			assert.are.near(output.TotalDPS + output.TotalDotDPS, output.CombinedDPS, 1e-4)
 		end)
 
+		it("supports boolean false and enemyConditions in override.conditions without falling through", function()
+			build.configTab.input.conditionLeeching = true
+			build.configTab.input.conditionEnemyPoisoned = true
+			build.configTab.input.customMods = "100% increased Damage while Leeching\n50% increased Damage against Poisoned Enemies"
+			build.configTab:BuildModList()
+			recalculate()
+			local baseOutput = build.calcsTab.mainOutput
+			local suppressedPlayer = calcFunc({ conditions = { Leeching = false } })
+			assert.True(suppressedPlayer.AverageDamage < baseOutput.AverageDamage)
+			local suppressedEnemy = calcFunc({ enemyConditions = { Poisoned = false } })
+			assert.True(suppressedEnemy.AverageDamage < baseOutput.AverageDamage)
+		end)
 		it("does not clamp campaign character or explicit low enemyLevel up to Lv 82 Pinnacle Boss", function()
 			build.characterLevelAutoMode = false
 			build.characterLevel = 21

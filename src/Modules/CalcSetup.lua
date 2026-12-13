@@ -1062,8 +1062,29 @@ function calcs.initEnv(build, mode, override, specEnv)
 	end
 
 	if override.conditions then
-		for _, flag in ipairs(override.conditions) do
-			modDB.conditions[flag] = true
+		for k, v in pairs(override.conditions) do
+			if type(k) == "number" and type(v) == "string" then
+				modDB.overrideConditions[v] = true
+				modDB.conditions[v] = true
+			elseif type(k) == "string" then
+				modDB.overrideConditions[k] = v and true or false
+				if v then
+					modDB.conditions[k] = true
+				end
+			end
+		end
+	end
+	if override.enemyConditions then
+		for k, v in pairs(override.enemyConditions) do
+			if type(k) == "number" and type(v) == "string" then
+				env.enemyDB.overrideConditions[v] = true
+				env.enemyDB.conditions[v] = true
+			elseif type(k) == "string" then
+				env.enemyDB.overrideConditions[k] = v and true or false
+				if v then
+					env.enemyDB.conditions[k] = true
+				end
+			end
 		end
 	end
 

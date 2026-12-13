@@ -67,6 +67,7 @@ function ModStoreClass:ModStore(parent)
 	self.actor = parent and parent.actor or { }
 	self.multipliers = { }
 	self.conditions = { }
+	self.overrideConditions = { }
 	return self
 end
 
@@ -409,9 +410,18 @@ end
 function ModStoreClass:GetCondition(var, cfg, noMod)
 	if (cfg and cfg.overrideCond and cfg.overrideCond[var] ~= nil) then
 		return cfg.overrideCond[var]
-	else
-		return  self.conditions[var] or (self.parent and self.parent:GetCondition(var, cfg, true)) or (not noMod and self:Flag(cfg, conditionName[var]))
 	end
+	if self.overrideConditions and self.overrideConditions[var] ~= nil then
+		return self.overrideConditions[var]
+	end
+	local p = self.parent
+	while p do
+		if p.overrideConditions and p.overrideConditions[var] ~= nil then
+			return p.overrideConditions[var]
+		end
+		p = p.parent
+	end
+	return self.conditions[var] or (self.parent and self.parent:GetCondition(var, cfg, true)) or (not noMod and self:Flag(cfg, conditionName[var]))
 end
 
 ---@param var string
