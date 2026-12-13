@@ -187,4 +187,52 @@ Implicits: 0
 			assert.True(output.EnergyShield > 0)
 		end)
 	end)
+	describe("Core calc and config harness fixes", function()
+		before_each(function()
+			newBuild()
+		end)
+
+		local function recalculate()
+			build.buildFlag = true
+			runCallback("OnFrame")
+		end
+
+		local function equipInSlot(item, slotName)
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+			recalculate()
+		end
+
+		local function calcFunc(override)
+			local calc = build.calcsTab:GetMiscCalculator()
+			return calc(override)
+		end
+
+		it("computes CombinedDPS including TotalDotDPS on Viper Strike without showAverage suppression", function()
+			local d1 = new("Item"):Item("Rarity: NORMAL\nCinquedea")
+			equipInSlot(d1, "Weapon 1")
+			build.skillsTab:PasteSocketGroup("Viper Strike 20/0  1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
+			recalculate()
+			local output = build.calcsTab.mainOutput
+			assert.True(output.TotalDPS > 0)
+			assert.True(output.TotalDotDPS > 0)
+			assert.are.near(output.TotalDPS + output.TotalDotDPS, output.CombinedDPS, 1e-4)
+		end)
+
+		it("does not clamp campaign character or explicit low enemyLevel up to Lv 82 Pinnacle Boss", function()
+			build.characterLevelAutoMode = false
+			build.characterLevel = 21
+			build.configTab.input.enemyIsBoss = "Pinnacle"
+			build.configTab:BuildModList()
+			recalculate()
+			assert.are.equals(21, build.calcsTab.mainEnv.enemyLevel)
+
+			build.characterLevel = 90
+			build.configTab.input.enemyLevel = 30
+			build.configTab:BuildModList()
+			recalculate()
+			assert.are.equals(30, build.calcsTab.mainEnv.enemyLevel)
+		end)
+	end)
 end)

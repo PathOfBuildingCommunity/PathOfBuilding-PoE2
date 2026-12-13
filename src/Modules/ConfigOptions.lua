@@ -2116,11 +2116,13 @@ Huge sets the radius to 11.
 			build.configTab.varControls['enemyFireResist']:SetPlaceholder(defaultEleResist, true)
 			build.configTab.varControls['enemyChaosResist']:SetPlaceholder(0, true)
 
-			local defaultLevel = 82
+			local isCampaignChar = build.characterLevel > 1 and build.characterLevel < 65
+			local defaultLevel = isCampaignChar and build.characterLevel or 82
 			build.configTab.varControls['enemyLevel']:SetPlaceholder(defaultLevel, true)
 			build.configTab:UpdateLevel()
 			if build.configTab.enemyLevel then
-				defaultLevel = m_max(build.configTab.enemyLevel, defaultLevel)
+				local explicitLevel = build.configTab.input.enemyLevel and build.configTab.input.enemyLevel > 0
+				defaultLevel = (explicitLevel or isCampaignChar) and build.configTab.enemyLevel or m_max(build.configTab.enemyLevel, 82)
 			end
 
 			local defaultDamage = round(data.monsterDamageTable[defaultLevel] * 1.5  * data.misc.pinnacleBossDPSMult)
@@ -2157,11 +2159,13 @@ Huge sets the radius to 11.
 			build.configTab.varControls['enemyFireResist']:SetPlaceholder(defaultEleResist, true)
 			build.configTab.varControls['enemyChaosResist']:SetPlaceholder(0, true)
 
-			local defaultLevel = 82
+			local isCampaignChar = build.characterLevel > 1 and build.characterLevel < 65
+			local defaultLevel = isCampaignChar and build.characterLevel or 82
 			build.configTab.varControls['enemyLevel']:SetPlaceholder(defaultLevel, true)
 			build.configTab:UpdateLevel()
 			if build.configTab.enemyLevel then
-				defaultLevel = m_max(build.configTab.enemyLevel, defaultLevel)
+				local explicitLevel = build.configTab.input.enemyLevel and build.configTab.input.enemyLevel > 0
+				defaultLevel = (explicitLevel or isCampaignChar) and build.configTab.enemyLevel or m_max(build.configTab.enemyLevel, 82)
 			end
 
 			local defaultDamage = round(data.monsterDamageTable[defaultLevel] * 1.5  * data.misc.uberBossDPSMult)
