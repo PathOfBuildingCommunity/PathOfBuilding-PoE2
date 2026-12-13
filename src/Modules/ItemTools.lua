@@ -24,19 +24,22 @@ local function getCharacterMeleeSkillClass(item)
 	return "Unarmed"
 end
 
+-- The weapon set owns one implicit. Additional distinct grants stay on the item.
+function itemLib.getImplicitDisplaySkill(item, skills)
+	for _, modLine in ipairs(item.implicitModLines) do
+		local display = skills[modLine.line:lower()]
+		if display and item:CheckModLineVariant(modLine) then
+			return display, modLine.disabled
+		end
+	end
+end
+
 local function getDisplaySkill(item)
 	local skills = item and item.base and data.characterSkillDisplayMods[item.base.type]
 	if not skills then return end
 	-- Keep a distinct implicit, but never add the same skill twice or infer a
 	-- missing base grant when a custom item already supplies a replacement.
-	local implicit, disabled
-	for _, modLine in ipairs(item.implicitModLines) do
-		local display = skills[modLine.line:lower()]
-		if display and item:CheckModLineVariant(modLine) then
-			implicit, disabled = display, modLine.disabled
-			break
-		end
-	end
+	local implicit, disabled = itemLib.getImplicitDisplaySkill(item, skills)
 	for _, skill in ipairs(item.grantedSkills) do
 		local effect = data.skills[skill.skillId]
 		local display = effect and skills["grants skill: " .. effect.name:lower()]

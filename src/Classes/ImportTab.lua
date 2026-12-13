@@ -1150,7 +1150,7 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			for _, gem in ipairs(gems) do
 				if gem then
 					defaultSkills[gem.name] = defaultSkills[gem.name] or { }
-					t_insert(defaultSkills[gem.name], { id = gem.id, base = item and item.base })
+					t_insert(defaultSkills[gem.name], { id = gem.id, base = item and item.base, weaponSet = set })
 				end
 			end
 		end
@@ -1171,9 +1171,9 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				return base and (base.type == requiredType or base.subType == requiredType or base.tags[requiredType:lower()])
 			end)
 			if index then
-				matchedSkills[skill] = t_remove(variants, index).id
+				matchedSkills[skill] = t_remove(variants, index)
 			elseif name == "Mace Strike" and requiredType == "Two Hand Mace" then
-				matchedSkills[skill] = self.build.data.characterMeleeSkills[requiredType].Any[1].id
+				matchedSkills[skill] = { id = self.build.data.characterMeleeSkills[requiredType].Any[1].id }
 			end
 		end
 	end
@@ -1190,10 +1190,9 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 
 		local variants = defaultSkills[typeLine]
-		if matchedSkills[skillData] then
-			gemId = matchedSkills[skillData]
-		elseif variants and variants[1] then
-			gemId = t_remove(variants, 1).id
+		local variant = matchedSkills[skillData] or variants and variants[1] and t_remove(variants, 1)
+		if variant then
+			gemId = variant.id
 		elseif typeLine == "Mace Strike" then
 			-- Facebreaker uses the one-handed variant when no mace is equipped.
 			gemId = self.build.data.characterMeleeSkills["One Hand Mace"].Any[1].id
@@ -1268,16 +1267,18 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				end
 			end
 
-			return gemInstance
+			return gemInstance, variant and variant.weaponSet
 		end
 		return nil
 	end
 	local unrecognisedGems = { }
+	local defaultWeaponSets = { }
 	for _, skillData in pairs(charData.skills) do
-		local gemInstance = funcGetGemInstance(skillData)
+		local gemInstance, weaponSet = funcGetGemInstance(skillData)
 
 		if gemInstance then
 			local group = { label = "", enabled = true, gemList = { } }
+			defaultWeaponSets[group] = weaponSet
 			t_insert(group.gemList, gemInstance )
 
 			if skillData.socketedItems then
@@ -1346,7 +1347,15 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		for index, socketGroup in ipairs(self.build.skillsTab.socketGroupList) do
 			local stateList = preservedSocketGroupStateByKey[getSocketGroupReimportKey(socketGroup)]
 			if stateList and stateList[1] then
-				local state = t_remove(stateList, 1)
+				-- Two sets can grant the same skill ID with identical supports.
+				local weaponSet = defaultWeaponSets[socketGroup]
+				local match
+				if weaponSet and #stateList > 1 then
+					match = isValueInArrayPred(stateList, function(state)
+						return state["set" .. weaponSet]
+					end)
+				end
+				local state = t_remove(stateList, match or 1)
 				applySocketGroupReimportState(socketGroup, state)
 				if state.isMainGroup then
 					restoredMainSocketGroup = index
@@ -1355,6 +1364,12 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 		if restoredMainSocketGroup then
 			self.build.mainSocketGroup = restoredMainSocketGroup
+		end
+	end
+	-- A default skill follows its current equipment, even if the saved group was disabled or moved.
+	for group, weaponSet in pairs(defaultWeaponSets) do
+		for set = 1, 3 do
+			group["set" .. set] = set == weaponSet
 		end
 	end
 	if mainSkillEmpty then

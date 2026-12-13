@@ -2995,10 +2995,10 @@ function ItemClass:BuildModList()
 	for _, modLine in ipairs(self.classRequirementModLines) do
 		processModLine(modLine)
 	end
-	-- Only built-in equipment implicits are resolved by the weapon set.
 	local displaySkills = data.characterSkillDisplayMods[self.base.type]
+	local implicitSkill = displaySkills and itemLib.getImplicitDisplaySkill(self, displaySkills)
 	for _, modLine in ipairs(self.implicitModLines) do
-		if not displaySkills or not displaySkills[modLine.line:lower()] then
+		if not implicitSkill or displaySkills[modLine.line:lower()] ~= implicitSkill then
 			processModLine(modLine)
 		end
 	end

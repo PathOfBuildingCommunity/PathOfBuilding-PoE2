@@ -1969,6 +1969,23 @@ describe("TestSkills", function()
 		end
 	end)
 
+	it("keeps both implicit skills on a custom shield regardless of line order", function()
+		for _, first in ipairs({ "Parry", "Raise Shield" }) do
+			newBuild()
+			local second = first == "Parry" and "Raise Shield" or "Parry"
+			local item = new("Item"):Item("Rarity: Rare\nCustom\nSoaring Targe\nImplicits: 2\nGrants Skill: " .. first .. "\nGrants Skill: " .. second)
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots["Weapon 2"]:SetSelItemId(item.id)
+			recalculate()
+			local skills = { }
+			for _, group in ipairs(build.skillsTab.socketGroupList) do
+				table.insert(skills, group.gemList[1].skillId)
+			end
+			table.sort(skills)
+			assert.are.same({ "ParryPlayer", "ShieldBlockPlayer" }, skills)
+		end
+	end)
+
 	it("keeps distinct implicit and explicit skills on the same shield", function()
 		local item = new("Item"):Item("Rarity: Rare\nCustom\nSoaring Targe\nImplicits: 1\nGrants Skill: Parry\nGrants Skill: Raise Shield")
 		build.itemsTab:AddItem(item, true)
@@ -2240,6 +2257,46 @@ describe("TestSkills", function()
 		staffGroup.includeInFullDPS = true
 		recalculate()
 		assert.is_not_nil(build.calcsTab.mainEnv.weaponSetEnvs[2])
+	end)
+
+	it("migrates legacy off-hand supports to the matching equipment skill on reload", function()
+		for _, case in ipairs({
+			{ "Soaring Targe", "ParryPlayer", "Weapon 2" },
+			{ "Splintered Tower Shield", "ShieldBlockPlayer", "Weapon 2" },
+			{ "Shortsword", "ParrySwordPlayer", "Weapon 1" },
+		}) do
+			newBuild()
+			for hand, name in ipairs({ "Shortsword", case[1] }) do
+				local item = new("Item"):Item("Rarity: Normal\n" .. name .. "\nImplicits: 1\n" .. data.getItemBase(name).implicit)
+				build.itemsTab:AddItem(item, true)
+				build.itemsTab.slots["Weapon " .. hand]:SetSelItemId(item.id)
+			end
+			recalculate()
+			local xml = build:SaveDB("test"):gsub("<Skills.-</Skills>", [[
+<Skills activeSkillSet="1">
+	<SkillSet id="1">
+		<Skill enabled="true" slot="Weapon 2">
+			<Gem nameSpec="Minion Pact I" level="1" quality="0" enabled="true"/>
+		</Skill>
+	</SkillSet>
+</Skills>]])
+			loadBuildFromXML(xml)
+			loadBuildFromXML(build:SaveDB("test"))
+			local found = false
+			for _, group in ipairs(build.skillsTab.socketGroupList) do
+				if group.gemList[1].skillId == case[2] then
+					assert.are.equals(case[3], group.slot)
+					assert.are.equals(2, #group.gemList)
+					assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+					found = true
+				elseif group.source == "Default Attack" then
+					assert.are.equals(1, #group.gemList)
+				else
+					assert.is_nil(group.slot)
+				end
+			end
+			assert.is_true(found)
+		end
 	end)
 
 	it("migrates legacy slot supports through an XML load/save/reload without changing their effect", function()

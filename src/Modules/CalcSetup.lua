@@ -2048,9 +2048,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 				activeGemInstance.triggered = grantedSkill.triggered
 				activeGemInstance.triggerChance = grantedSkill.triggerChance
 				group.gemList[1] = activeGemInstance
-				if grantedSkill.sourceItem and grantedSkill.slotName and legacySupportGroups and legacySupportGroups[grantedSkill.slotName] then
+				-- Equipment defaults can inherit supports from a different slot, such as off-hand Parry.
+				local supportSlot = grantedSkill.sourceItem and grantedSkill.slotName or grantedSkill.legacySource and grantedSkill.legacySlot
+				if supportSlot and legacySupportGroups and legacySupportGroups[supportSlot] then
 					migratedLegacyGroups = migratedLegacyGroups or { }
-					migrateLegacySlotSupports(group, legacySupportGroups[grantedSkill.slotName], migratedLegacyGroups)
+					migrateLegacySlotSupports(group, legacySupportGroups[supportSlot], migratedLegacyGroups)
 				end
 				build.skillsTab:ProcessSocketGroup(group)
 			end

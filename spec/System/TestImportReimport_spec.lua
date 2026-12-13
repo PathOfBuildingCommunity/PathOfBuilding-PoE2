@@ -387,6 +387,66 @@ Fireball 20/0  1
 		end
 	end)
 
+	it("keeps Parry supports on the required shield when both sets grant the same skill ID", function()
+		local equipment = {
+			makeImportItem("Shortsword", "Weapon", "main"),
+			makeImportItem("Leather Buckler", "Offhand", "buckler"),
+			makeImportItem("Shortsword", "Weapon2", "swap"),
+			makeImportItem("Soaring Targe", "Offhand2", "targe"),
+		}
+		local targe = makeGemEntry(false, "Parry", 1, { makeGemEntry(true, "Minion Pact I", 1) })
+		targe.weaponRequirements = { { name = "", values = { { "Targe", 0 } } } }
+		local buckler = makeGemEntry(false, "Parry", 1)
+		buckler.weaponRequirements = { { name = "", values = { { "Buckler", 0 } } } }
+		build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { targe, buckler }))
+		runCallback("OnFrame")
+		local groups = build.skillsTab.socketGroupList
+		assert.are.equals(4, #groups)
+		assert.are.equals("Weapon 2 Swap", groups[1].slot)
+		assert.are.equals("Minion Pact I", groups[1].gemList[2].nameSpec)
+		assert.are.equals("Weapon 2", groups[2].slot)
+		assert.are.equals(1, #groups[2].gemList)
+
+		-- With identical supports, the weapon set distinguishes the saved settings.
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		buckler.socketedItems = { makeGemEntry(true, "Minion Pact I", 1) }
+		build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { targe, buckler }))
+		runCallback("OnFrame")
+		groups[1].gemList[2].enabled = false
+		build.mainSocketGroup = 1
+		build.importTab:ImportItemsAndSkills(buildImportPayload(equipment, { buckler, targe }))
+		runCallback("OnFrame")
+		assert.are.equals("Weapon 2 Swap", groups[build.mainSocketGroup].slot)
+		assert.is_false(groups[build.mainSocketGroup].gemList[2].enabled)
+		assert.is_true(groups[1].gemList[2].enabled)
+	end)
+
+	it("moves a disabled Parry with its weapon set on reimport without duplicating it", function()
+		local dagger = makeImportItem("Glass Shank", "Weapon", "dagger")
+		local offHand = makeImportItem("Parrying Dagger", "Offhand", "parry")
+		local sword = makeImportItem("Balanced Longsword", "Weapon2", "sword")
+		local parry = makeGemEntry(false, "Parry", 1, { makeGemEntry(true, "Minion Pact I", 1) })
+		parry.weaponRequirements = { { name = "", values = { { "Dagger", 0 } } } }
+		local payload = buildImportPayload({ dagger, offHand, sword }, { parry, makeGemEntry(false, "Parry", 1) })
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		build.importTab.controls.charImportItemsClearItems.state = true
+		build.importTab:ImportItemsAndSkills(payload)
+		runCallback("OnFrame")
+		build.skillsTab.socketGroupList[1].enabled = false
+		build.mainSocketGroup = 1
+
+		dagger.inventoryId, offHand.inventoryId, sword.inventoryId = "Weapon2", "Offhand2", "Weapon"
+		build.importTab:ImportItemsAndSkills(payload)
+		runCallback("OnFrame")
+		local groups = build.skillsTab.socketGroupList
+		assert.are.equals(4, #groups)
+		local group = groups[build.mainSocketGroup]
+		assert.are.equals("ParryDaggerPlayer", group.gemList[1].skillId)
+		assert.are.equals("Weapon 2 Swap", group.slot)
+		assert.is_false(group.enabled)
+		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+	end)
+
 	it("keeps settings on the same Parry variant when reimport reverses the skill order", function()
 		local equipment = {
 			makeImportItem("Glass Shank", "Weapon", "dagger"),
