@@ -3038,11 +3038,13 @@ function calcs.offence(env, actor, activeSkill)
 		else
 			local baseTime
 			if isAttack then
-				if skillData.attackSpeedMultiplier and source.AttackRate then
-					source.AttackRate = source.AttackRate * (1 + skillData.attackSpeedMultiplier / 100)
+				-- The game feeds the gem's attack speed multiplier into active_skill_attack_speed_+%_final, so the two add
+				local attackSpeedMultiplier = (skillData.attackSpeedMultiplier or 0) + (skillData.attackSpeedFinal or 0)
+				if attackSpeedMultiplier ~= 0 and source.AttackRate then
+					source.AttackRate = source.AttackRate * (1 + attackSpeedMultiplier / 100)
 				end
 				-- Some skills add a flat amount to the weapon's base attack time; the skill's attack speed multiplier applies to the total
-				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + (skillData.attackSpeedMultiplier or 0) / 100)
+				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + attackSpeedMultiplier / 100)
 				if skillData.castTimeOverridesAttackTime then
 					-- Skill is overriding weapon attack speed
 					baseTime = activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
