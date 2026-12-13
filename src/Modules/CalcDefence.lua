@@ -496,6 +496,9 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 		if output.TotalCompanionLife then
 			alliesTakenBeforeYou["companion"] = { remaining = output.TotalCompanionLife, percent = output.CompanionAllyDamageMitigation / 100 }
 		end
+		if output.TotalShadeLife and output.ShadeAllyDamageMitigation and output.ShadeAllyDamageMitigation > 0 then
+			alliesTakenBeforeYou["shades"] = { remaining = output.TotalShadeLife, percent = output.ShadeAllyDamageMitigation / 100 }
+		end
 		if output.AlliedEnergyShield then
 			alliesTakenBeforeYou["soulLink"] = { remaining = output.AlliedEnergyShield, percent = output.SoulLinkMitigation / 100 }
 		end
@@ -2066,6 +2069,9 @@ local function numberOfHitsToDie(output, actor, DamageIn)
 	if output.TotalCompanionLife then
 		alliesTakenBeforeYou["companion"] = { remaining = output.TotalCompanionLife, percent = output.CompanionAllyDamageMitigation / 100 }
 	end
+	if output.TotalShadeLife and output.ShadeAllyDamageMitigation and output.ShadeAllyDamageMitigation > 0 then
+		alliesTakenBeforeYou["shades"] = { remaining = output.TotalShadeLife, percent = output.ShadeAllyDamageMitigation / 100 }
+	end
 	if output.AlliedEnergyShield then
 		alliesTakenBeforeYou["soulLink"] = { remaining = output.AlliedEnergyShield, percent = output.SoulLinkMitigation / 100 }
 	end
@@ -3130,6 +3136,18 @@ function calcs.buildDefenceEstimations(env, actor)
 		local companionMitigation = modDB:Sum("BASE", nil, "TakenFromCompanionBeforeYou")
 		local companionMitigationFromDeflected = modDB:Sum("BASE", nil, "TakenFromCompanionBeforeYouFromDeflected")
 		output["CompanionAllyDamageMitigation"] = companionMitigation + companionMitigationFromDeflected * (output.DeflectChance or 0) / 100
+		-- from shades (Infiltrator Perfect Crime)
+		output["ShadeAllyDamageMitigation"] = m_min(modDB:Sum("BASE", nil, "TakenFromShadesBeforeYou"), 100)
+		if output["ShadeAllyDamageMitigation"] > 0 then
+			output["TotalShadeLife"] = modDB:Override(nil, "TotalShadeLife") or modDB:Sum("BASE", nil, "TotalShadeLife")
+			if breakdown then
+				breakdown["TotalShadeLife"] = { }
+				for _, shade in ipairs(actor.shadeLifeList or { }) do
+					t_insert(breakdown["TotalShadeLife"], s_format("%d ^8(%s)", shade.life, shade.name))
+				end
+				t_insert(breakdown["TotalShadeLife"], s_format("= %d ^8(total shade life)", output["TotalShadeLife"]))
+			end
+		end
 		if output["CompanionAllyDamageMitigation"] ~= 0 then
 			output["TotalCompanionLife"] = modDB:Override(nil, "TotalCompanionLife") or modDB:Sum("BASE", nil, "TotalCompanionLife")
 			if breakdown then
@@ -3657,6 +3675,15 @@ function calcs.buildDefenceEstimations(env, actor)
 				else
 					local poolProtected = output["TotalCompanionLife"] / (output["CompanionAllyDamageMitigation"] / 100) * (1 - output["CompanionAllyDamageMitigation"] / 100)
 					output[damageType.."TotalHitPool"] = m_max(output[damageType.."TotalHitPool"] - poolProtected, 0) + m_min(output[damageType.."TotalHitPool"], poolProtected) / (1 - output["CompanionAllyDamageMitigation"] / 100)
+				end
+			end
+			-- shades (Perfect Crime)
+			if output["TotalShadeLife"] and output["TotalShadeLife"] > 0 and (output["ShadeAllyDamageMitigation"] or 0) > 0 then
+				if output["ShadeAllyDamageMitigation"] >= 100 then
+					output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output["TotalShadeLife"]
+				else
+					local poolProtected = output["TotalShadeLife"] / (output["ShadeAllyDamageMitigation"] / 100) * (1 - output["ShadeAllyDamageMitigation"] / 100)
+					output[damageType.."TotalHitPool"] = m_max(output[damageType.."TotalHitPool"] - poolProtected, 0) + m_min(output[damageType.."TotalHitPool"], poolProtected) / (1 - output["ShadeAllyDamageMitigation"] / 100)
 				end
 			end
 			-- soul link

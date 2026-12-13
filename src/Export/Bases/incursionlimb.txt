@@ -5,6 +5,7 @@ return function(itemBases)
 
 #subType Transcendent Arm
 #baseMatch Metadata/Items/Incursion/Arm%d+
+#base Metadata/Items/MaligarosPerfectionArm
 #subType Transcendent Leg
 #baseMatch Metadata/Items/Incursion/Leg%d+
 end

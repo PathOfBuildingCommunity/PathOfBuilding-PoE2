@@ -181,6 +181,17 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 	-- these attacks still get their weapon flags and the mods that use them.
 	skillFlags.attack = skillFlags.attack or (not skillFlags.nonWeaponAttack and activeSkill.skillTypes[SkillType.Attack])
 
+	-- Leave No Trace (Infiltrator): Non-Persistent Area Fire Skills are Detonators
+	if activeSkill.actor.modDB:Flag(nil, "NonPersistentAreaFireAreDetonators")
+		and activeSkill.skillTypes[SkillType.Fire]
+		and activeSkill.skillTypes[SkillType.Area]
+		and not activeSkill.skillTypes[SkillType.OngoingSkill]
+		and not activeSkill.skillTypes[SkillType.ReservationBecomesCost]
+		and not activeSkill.skillTypes[SkillType.Aura]
+		and not activeSkill.skillTypes[SkillType.Herald] then
+		activeSkill.skillTypes[SkillType.Detonator] = true
+	end
+
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
 	local rejectedSupportsIndices = {}
@@ -836,7 +847,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			grantedEffectLevel[k] = v
 		end
 	end
-	if activeEffect.srcInstance and activeEffect.srcInstance.noReservation then
+	if (activeEffect.srcInstance and activeEffect.srcInstance.noReservation) or skillModList:Flag(activeSkill.skillCfg, "NoReservation") then
 		for _, resource in ipairs({ "mana", "life", "spirit" }) do
 			grantedEffectLevel[resource.."ReservationFlat"] = 0
 			grantedEffectLevel[resource.."ReservationPercent"] = 0

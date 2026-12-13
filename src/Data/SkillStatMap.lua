@@ -3013,6 +3013,162 @@ return function(mod, flag, skill)
 	skill("parryDebuffDuration", nil),
 	div = 1000,
 },
+-- Shades System skills & supports
+["skill_shade_base_maximum_life"] = {
+	skill("shadeBaseLife", nil),
+},
+["shade_maximum_life_+%"] = {
+	mod("ShadeLife", "INC", nil),
+},
+["skill_duplicants_ignore_inherent_damage_penalty"] = {
+	flag("ShadesIgnoreDamagePenalty"),
+},
+["apply_modifiers_to_damage_with_shades"] = {
+	flag("ApplyShadeDamageMods"),
+},
+["shade_duration_+%"] = {
+	mod("ShadeDuration", "INC", nil),
+},
+["support_shade_maximum_life_+%_final"] = {
+	mod("ShadeLife", "MORE", nil),
+},
+["support_shade_all_elemental_resistance_%"] = {
+	mod("ShadeElementalResist", "BASE", nil),
+},
+["trigger_volatile_shades_explosion_on_shade_death"] = {
+	flag("VolatileShades"),
+},
+["support_sacrificial_shades_detection_immunity_ms"] = {
+	skill("beguilingShadesImmunity", nil),
+	div = 1000,
+},
+["demon_shade_buff_damage_+%_per_darkness_consumed"] = {
+	mod("Damage", "INC", nil, 0, 0, { type = "Multiplier", var = "DarknessConsumed" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Nightmare" }),
+},
+["demon_shade_infusion_duration_ms"] = {
+	skill("demonShadeInfusionDuration", nil),
+	div = 1000,
+},
+["gain_X_glory_when_a_shade_is_created"] = {
+	skill("gloryOnShadeCreated", nil),
+},
+["summons_demon_shade"] = {
+	flag("SummonsDemonShade"),
+},
+["skill_used_by_demon_shade"] = {
+	flag("ApplyShadeDamageMods"),
+},
+["apply_X_stacks_of_critical_weakness_on_hit"] = {
+	flag("ApplyCriticalWeakness"),
+	mod("CriticalWeaknessOnHit", "BASE", nil),
+},
+["triggered_by_shadow_illusion_death"] = {
+	flag("TriggeredByShadeDeath"),
+},
+["triggered_by_void_illusion_death"] = {
+	flag("TriggeredByShadeDeath"),
+},
+["triggered_by_ascendancy_create_shade_when_hit"] = {
+	flag("TriggeredWhenHit"),
+},
+-- Assassin & Infiltrator Ascendancy Skills
+["apply_X_critical_weakness_when_your_marks_activate"] = {
+	flag("ApplyCriticalWeakness"),
+	mod("CriticalWeaknessOnMarkActivate", "BASE", nil),
+},
+["critical_weakness_effect_+%"] = {
+	mod("SkillCriticalWeaknessEffect", "INC", nil),
+},
+["modifiers_to_mark_effect_also_apply_to_critical_weakness"] = {
+	flag("MarkEffectAppliesToCriticalWeakness"),
+},
+["skill_buff_grants_enemy_immobilisation_buildup_+%"] = {
+	mod("ImmobilisationBuildup", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Assassin's Mark" }),
+},
+["apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"] = {
+	flag("ApplyCriticalWeakness"),
+	mod("CriticalWeaknessOnHitFullLife", "BASE", nil),
+},
+["base_skill_buff_movement_speed_+%_to_apply"] = {
+	mod("MovementSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Bloodstalker" }),
+},
+["bloodstalker_%_maximum_life_recovered_on_marked_kill"] = {
+	mod("LifeOnKillPercent", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Marked" }),
+},
+["always_chain_from_bloodstalker_designated_enemies"] = {
+	flag("AlwaysChainFromBloodstalker"),
+},
+["skill_is_infilitrator_stolen_kalguuran_skill"] = {
+	flag("InfiltratorKalguuranSkill"),
+},
+["skill_leylines_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Leylines" }),
+},
+["skill_leylines_ward_degeneration_per_minute"] = {
+	mod("WardDegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Leylines" }),
+	div = 60,
+},
+["ward_remnants_gain_per_globe"] = {
+	mod("WardGainPerRemnant", "BASE", nil),
+},
+["base_number_of_ice_volcanos_allowed"] = {
+	mod("ActiveIceVolcanoLimit", "BASE", nil),
+},
+["ice_volcano_eruption_additional_ice_fragment_projectiles"] = {
+	mod("ProjectileCount", "BASE", nil),
+},
+["ice_volcano_fires_projectiles_every_x_ms"] = {
+	skill("hitTimeOverride", nil),
+	div = 1000,
+},
+["rune_hazard_arming_time_ms"] = {
+	mod("DetonationTime", "BASE", nil),
+	div = 1000,
+},
+["rune_hazard_detonate_time_ms"] = {
+	skill("runeDetonateTime", nil),
+	div = 1000,
+},
+["rune_hazard_base_number_of_runes_allowed"] = {
+	mod("ActiveRuneHazardLimit", "BASE", nil),
+},
+["rune_hazard_number_of_runes_to_create"] = {
+	skill("runeHazardsCreated", nil),
+},
+["izaros_prototype_triggered_hazards_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["base_skill_summons_generic_totems"] = {
+	flag("SummonsGenericTotems"),
+},
+["skill_summons_charge_detonator"] = {
+	flag("SummonsChargeDetonator"),
+},
+["cooldown_recovery_modifiers_also_apply_to_repeat_interval"] = {
+	flag("CooldownRecoveryAppliesToRepeatInterval"),
+},
+["ascendancy_cadigans_masterwork_chance_%_for_1_mod"] = {
+	skill("cadigansMasterwork1ModChance", nil),
+},
+["ascendancy_cadigans_masterwork_chance_%_for_2_mods"] = {
+	skill("cadigansMasterwork2ModChance", nil),
+},
+["ascendancy_cadigans_masterwork_chance_%_for_3_mods"] = {
+	skill("cadigansMasterwork3ModChance", nil),
+},
+["global_maim_on_hit"] = {
+	mod("MaimChance", "BASE", nil),
+	value = 100,
+},
+["maim_effect_+%"] = {
+	mod("MaimEffect", "INC", nil),
+},
+["skill_is_triggered_when_your_hazard_triggers"] = {
+	flag("TriggeredByHazardDetonation"),
+},
+["skill_is_release_darts"] = {
+	flag("ReleaseDarts"),
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("Damage", "INC", nil),

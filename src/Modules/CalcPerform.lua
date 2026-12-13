@@ -1736,6 +1736,31 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
+	-- Target: Cadigan's Forge (Infiltrator): additive Runic Ward from Body Armour without subtracting Armour/Evasion/ES
+	do
+		local per5AE = modDB:Sum("BASE", nil, "BodyArmourArmourEvasionPer5ToWard")
+		local per5ES = modDB:Sum("BASE", nil, "BodyArmourEnergyShieldPer5ToWard")
+		if per5AE > 0 or per5ES > 0 then
+			local item = env.player.itemList["Body Armour"]
+			if item and item.armourData then
+				if per5AE > 0 then
+					local ae = item:GetArmourDataValue("Armour", env.player.level) + item:GetArmourDataValue("Evasion", env.player.level)
+					local addWard = m_floor(ae / 5) * per5AE
+					if addWard > 0 then
+						modDB:NewMod("Ward", "BASE", addWard, "Target: Cadigan's Forge (Body Armour Armour/Evasion)")
+					end
+				end
+				if per5ES > 0 then
+					local es = item:GetArmourDataValue("EnergyShield", env.player.level)
+					local addWard = m_floor(es / 5) * per5ES
+					if addWard > 0 then
+						modDB:NewMod("Ward", "BASE", addWard, "Target: Cadigan's Forge (Body Armour Energy Shield)")
+					end
+				end
+			end
+		end
+	end
+
 	if modDB:Flag(nil, "MagebloodEquipped") then
 		local legacyCountByName = {}
 		local foundLegacies = false
@@ -2813,6 +2838,13 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
 			modDB:NewMod("ApplyCriticalWeakness", "FLAG", true)
 		end
+		local skillCwEffect = activeSkill.skillModList:Sum("INC", activeSkill.skillCfg, "SkillCriticalWeaknessEffect")
+		if skillCwEffect ~= 0 then
+			modDB:NewMod("CriticalWeaknessEffect", "MAX", skillCwEffect, activeSkill.activeEffect.grantedEffect.modSource)
+		end
+		if activeSkill.skillModList:Flag(activeSkill.skillCfg, "MarkEffectAppliesToCriticalWeakness") then
+			modDB:NewMod("MarkEffectAppliesToCriticalWeakness", "FLAG", true, activeSkill.activeEffect.grantedEffect.modSource)
+		end
 		if activeSkill.skillModList:Flag(nil, "CanParry") then
 			modDB:NewMod("CanParry", "FLAG", true)
 		end
@@ -3666,6 +3698,39 @@ function calcs.perform(env, skipEHP)
 		env.player.companionLifeList = companionLifeList
 	end
 
+	-- Compute Shade Limit and TotalShadeLife before calcs.defence() so Perfect Crime mitigation sees Shade Life
+	do
+		local shadeLimit = m_max(modDB:Sum("BASE", nil, "ActiveShadeLimit"), 0)
+		output.ActiveShadeLimit = shadeLimit
+		local cfgShades = m_min(m_max(modDB:Sum("BASE", nil, "Multiplier:ActiveShades"), 0), shadeLimit)
+		if cfgShades > 0 then
+			modDB.multipliers["ActiveShades"] = cfgShades
+		end
+		local totalShadeLife = 0
+		local maxSingleShadeLife = 0
+		local shadeLifeList = { }
+		for _, activeSkill in ipairs(env.player.activeSkillList) do
+			local geId = activeSkill.activeEffect and activeSkill.activeEffect.grantedEffect and activeSkill.activeEffect.grantedEffect.id
+			local baseLife = activeSkill.skillData and activeSkill.skillData.shadeBaseLife
+			if not baseLife and (geId == "ShadowIllusionPlayer" or geId == "VoidIllusionPlayer") then
+				baseLife = 1
+			end
+			if baseLife and baseLife > 0 then
+				local sLife = m_floor(baseLife * calcLib.mod(activeSkill.skillModList, activeSkill.skillCfg, "ShadeLife"))
+				if sLife > maxSingleShadeLife then
+					maxSingleShadeLife = sLife
+				end
+				t_insert(shadeLifeList, { name = activeSkill.activeEffect.grantedEffect.name, life = sLife })
+			end
+		end
+		if maxSingleShadeLife > 0 then
+			local count = cfgShades > 0 and cfgShades or 1
+			totalShadeLife = maxSingleShadeLife * count
+			modDB:NewMod("TotalShadeLife", "BASE", totalShadeLife, "Shades")
+			env.player.shadeLifeList = shadeLifeList
+		end
+	end
+
 	if enemyDB:Flag(env.player.mainSkill.skillCfg, "AbyssalWasted") then
 		local effect = 1 + modDB:Sum("INC", nil, "AbyssalWastingEffect") / 100
 		local mods = modDB:List(nil, "AbyssalWastingAlsoGrants")
@@ -3681,6 +3746,33 @@ function calcs.perform(env, skipEHP)
 			end
 		end
 	end
+	-- Critical Weakness scaled by CriticalWeaknessEffect (+ MarkEffect when Assassin's Mark is active)
+	if enemyDB:GetCondition("ApplyCriticalWeakness") then
+		local cwStacks = m_max(m_min(enemyDB:Sum("BASE", nil, "Multiplier:EnemyCriticalWeaknessStacks"), 10), 0)
+		if cwStacks > 0 then
+			local cwInc = modDB:Sum("INC", nil, "CriticalWeaknessEffect") + (modDB:Max(nil, "CriticalWeaknessEffect") or 0)
+			if modDB:Flag(nil, "MarkEffectAppliesToCriticalWeakness") then
+				cwInc = cwInc + modDB:Sum("INC", { skillTypes = { [SkillType.Mark] = true } }, "MarkEffect")
+			end
+			local cwBasePerStack = (data.gameConstants["CriticalWeaknessTotalCriticalStrikeChance"] or 100) / 100
+			local cwTotal = cwStacks * cwBasePerStack * (1 + cwInc / 100)
+			enemyDB:NewMod("SelfCritChance", "BASE", cwTotal, "Critical Weakness")
+		end
+	end
+
+	-- Stolen Sight (Infiltrator): while a Blinded enemy is in your Presence, grant Accuracy, Evasion, and Crit scaled by player Blind Effect
+	if modDB:Flag(nil, "HasStolenSight") and modDB:GetCondition("EnemyInPresence") and enemyDB:GetCondition("Blinded")
+		and not (enemyDB:GetCondition("HighAlert") and enemyDB:GetCondition("Unique")) then
+		local blindEffect = calcLib.mod(enemyDB, nil, "BlindEffect")
+		if enemyDB:Override(nil, "BlindEffect") then
+			blindEffect = m_min(enemyDB:Override(nil, "BlindEffect") / 100, blindEffect)
+		end
+		modDB:NewMod("Accuracy", "MORE", data.gameConstants["StolenSightBuffMoreAccuracy"] * blindEffect, "Stolen Sight")
+		modDB:NewMod("Evasion", "MORE", data.gameConstants["StolenSightBuffMoreEvasion"] * blindEffect, "Stolen Sight")
+		modDB:NewMod("CritChance", "INC", data.gameConstants["StolenSightBuffIncreasedCriticalStrikeChance"] * blindEffect, "Stolen Sight")
+		modDB.conditions["StolenSight"] = true
+	end
+
 	-- Defence/offence calculations
 	calcs.defence(env, env.player)
 	local function getSkillExposureEffect(source, element)

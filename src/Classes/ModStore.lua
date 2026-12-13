@@ -925,7 +925,21 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 				return
 			end
 		elseif tag.type == "SkillId" then
-			if not cfg or not cfg.skillGrantedEffect or cfg.skillGrantedEffect.id ~= tag.skillId then
+			if not cfg or not cfg.skillGrantedEffect then
+				return
+			end
+			if tag.skillIdList then
+				local match = false
+				for _, sid in ipairs(tag.skillIdList) do
+					if cfg.skillGrantedEffect.id == sid then
+						match = true
+						break
+					end
+				end
+				if not match then
+					return
+				end
+			elseif cfg.skillGrantedEffect.id ~= tag.skillId then
 				return
 			end
 		elseif tag.type == "SkillPart" then

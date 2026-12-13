@@ -192,6 +192,7 @@ local displayStats = {
 	{ stat = "WardRegenRecovery", label = "Runic Ward Regen", fmt = ".1f", color = colorCodes.WARD, condFunc = function(v,o) return o.WardRecovery <= 0 and o.WardRegenRecovery ~= 0 end },
 	{ stat = "WardRegenRecovery", label = "Runic Ward Recovery", fmt = ".1f", color = colorCodes.WARD, condFunc = function(v,o) return o.WardRecovery > 0 and o.WardRegenRecovery ~= 0 end },
 	{ stat = "sharedGuardAbsorb", label = "Guard", fmt = "d", color = colorCodes.SCOURGE, compPercent = true },
+	{ stat = "ShadeLife", label = "Shade Life", fmt = "d", color = colorCodes.CHAOS, compPercent = true, condFunc = function(v, o) return v > 0 end },
 	{ },
 	{ stat = "Rage", label = "Rage", fmt = "d", color = colorCodes.RAGE, compPercent = true },
 	{ stat = "RageRegenRecovery", label = "Rage Regen", fmt = ".1f", color = colorCodes.RAGE, compPercent = true },

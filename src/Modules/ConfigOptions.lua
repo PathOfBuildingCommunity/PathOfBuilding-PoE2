@@ -1322,6 +1322,16 @@ Huge sets the radius to 11.
 	{ var = "conditionStealthBrokenRecently", type = "check", label = "Has Stealth broken Recently?", ifCond = "StealthBrokenRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:StealthBrokenRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierActiveShades", type = "count", label = "# of Active Shades:", tooltip = "Number of active Shades (capped at your Shade Limit).", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ActiveShades", "BASE", m_max(val, 0), "Config")
+	end },
+	{ var = "conditionShadesEchoing", type = "check", label = "Shades Echoing Ambushing Melee Attack?", ifMult = "ActiveShades", tooltip = "Each active Shade performs an Echo hit at 50% less damage (or 100% if Shades ignore inherent damage penalty).", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ShadesEchoing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionEnemyHaunted", type = "check", label = "Is the enemy Haunted?", tooltip = "Haunted enemies suffer 10% more Damaging Ailment Effect and have reduced Stealth detection radius.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:Haunted", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		enemyModList:NewMod("SelfDamagingAilmentEffect", "MORE", data.gameConstants["HauntedMoreDamagingAilmentEffectOnSelf"], "Haunted", { type = "Condition", var = "Effective" })
+	end },
 	{ var = "conditionReadied", type = "check", label = "Are you Readied?", ifCond = "Readied", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Readied", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1950,8 +1960,45 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyCriticalWeakness", type = "check", label = "Is the enemy Critically Weak", ifFlag = "ApplyCriticalWeakness", tooltip = "Hits against Critically Weak enemies gain up to +10% to Total Critical Hit Chance. Critical Weakness lasts 8 seconds by default.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:ApplyCriticalWeakness", "FLAG", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "enemyCriticalWeaknessStacks", type = "countAllowZero", label = "Critical Weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack adds +1% to Total Critical Hit Chance against the enemy, up to 10 stacks.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
-		enemyModList:NewMod("SelfCritChance", "BASE", m_max(m_min(val, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
+	{ var = "enemyCriticalWeaknessStacks", type = "countAllowZero", label = "Critical Weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack adds +1% to Total Critical Hit Chance against the enemy (scaled by Critical Weakness Effect & Mark Effect with Assassin's Mark), up to 10 stacks.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Multiplier:EnemyCriticalWeaknessStacks", "BASE", m_max(m_min(val, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
+	end },
+	{ var = "killstreakCount", type = "count", label = "Killstreak Count:", ifFlag = "CanGainKillstreak", tooltip = "Killstreak milestones (Soul Collector):\n25: 15% more Eva/ES | 60: 20 Reaper's Touch | 100: +10 Life on Opening Blow\n150: Haunted | 250: 8% Skill Speed | 400: Intimidate\n600: +40% inc Crit | 800: +50% Opening Blow Threshold | 1000: Unique Culling Strike (+100% threshold)", apply = function(val, modList, enemyModList)
+		local ks = m_max(val, 0)
+		modList:NewMod("Multiplier:Killstreak", "BASE", ks, "Killstreak")
+		if ks >= 25 then
+			modList:NewMod("Evasion", "MORE", 15, "Killstreak (25+)")
+			modList:NewMod("EnergyShield", "MORE", 15, "Killstreak (25+)")
+		end
+		if ks >= 100 then
+			modList:NewMod("LifeOnHit", "BASE", 10, "Killstreak (100+)", ModFlag.Hit, 0, { type = "Condition", var = "OpeningBlow" })
+		end
+		if ks >= 150 then
+			enemyModList:NewMod("Condition:Haunted", "FLAG", true, "Killstreak (150+)", { type = "Condition", var = "Effective" })
+			enemyModList:NewMod("SelfDamagingAilmentEffect", "MORE", data.gameConstants["HauntedMoreDamagingAilmentEffectOnSelf"], "Killstreak Haunted (150+)", { type = "Condition", var = "Effective" })
+		end
+		if ks >= 250 then
+			modList:NewMod("Speed", "INC", 8, "Killstreak (250+)")
+		end
+		if ks >= 400 then
+			enemyModList:NewMod("Condition:Intimidated", "FLAG", true, "Killstreak (400+)", { type = "Condition", var = "Effective" })
+		end
+		if ks >= 600 then
+			modList:NewMod("CritChance", "INC", 40, "Killstreak (600+)")
+		end
+		if ks >= 800 then
+			modList:NewMod("OpeningBlowThreshold", "INC", 50, "Killstreak (800+)")
+		end
+		if ks >= 1000 then
+			modList:NewMod("CanCull", "FLAG", true, "Killstreak (1000+)", 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" })
+			modList:NewMod("CullPercent", "INC", 100, "Killstreak (1000+)", 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" })
+		end
+	end },
+	{ var = "reapersTouchStacks", type = "count", label = "# of Reaper's Touch stacks:", ifFlag = "CanGainReapersTouch", tooltip = "0-100 stacks. Consumed to instantly cull Normal/Magic enemies (Bosses/Rares/Uniques are unaffected).", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ReapersTouch", "BASE", m_max(m_min(val, 100), 0), "Reaper's Touch")
+	end },
+	{ var = "conditionDetonatedByDetonator", type = "check", label = "Skill detonated by a Detonator?", ifCond = "DetonatedByDetonator", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:DetonatedByDetonator", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = "Covered in Ash applies the following to the enemy:\n\t20% increased ^xB97123Fire ^7Damage taken\n\t20% less Movement Speed", apply = function(val, modList, enemyModList)
 		modList:NewMod("CoveredInAshEffect", "BASE", 20, "Covered in Ash")

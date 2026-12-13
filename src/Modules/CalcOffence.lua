@@ -1434,6 +1434,54 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList:NewMod("DPS", "MORE", 100, "Hits with both weapons")
 	end
 
+	-- Shades System: Limit, Life, Duration, ShadeDamage scaling, Spectral conversion, and Ambush Melee Echoes
+	do
+		local shadeLimit = m_max(skillModList:Sum("BASE", skillCfg, "ActiveShadeLimit"), 0)
+		output.ActiveShadeLimit = shadeLimit
+		local geId = activeSkill.activeEffect and activeSkill.activeEffect.grantedEffect and activeSkill.activeEffect.grantedEffect.id
+		local baseShadeLife = skillData.shadeBaseLife or ((geId == "ShadowIllusionPlayer" or geId == "VoidIllusionPlayer") and 1 or nil)
+		if baseShadeLife and baseShadeLife > 0 then
+			local shadeLifeMod = calcLib.mod(skillModList, skillCfg, "ShadeLife")
+			output.ShadeLife = m_floor(baseShadeLife * shadeLifeMod)
+			if breakdown then
+				breakdown.ShadeLife = {
+					s_format("%d ^8(base shade life)", baseShadeLife),
+					s_format("x %.2f ^8(shade life modifier)", shadeLifeMod),
+					s_format("= %d", output.ShadeLife),
+				}
+			end
+			if skillModList:Flag(skillCfg, "ShadeDurationInfinite") then
+				output.ShadeDurationString = "Infinite"
+			else
+				local baseDur = skillModList:Sum("BASE", skillCfg, "ShadeDurationBase")
+				local durMod = calcLib.mod(skillModList, skillCfg, "Duration", "ShadeDuration")
+				output.ShadeDuration = baseDur * durMod
+				output.ShadeDurationString = s_format("%.2fs", output.ShadeDuration)
+			end
+		end
+		if skillModList:Flag(skillCfg, "ApplyShadeDamageMods") or skillModList:Flag(skillCfg, "ShadesIgnoreDamagePenalty") then
+			local shadeInc = skillModList:Sum("INC", skillCfg, "ShadeDamage")
+			local shadeMore = skillModList:More(skillCfg, "ShadeDamage")
+			if shadeInc ~= 0 then
+				skillModList:NewMod("Damage", "INC", shadeInc, "Shade Damage")
+			end
+			if shadeMore ~= 1 then
+				skillModList:NewMod("Damage", "MORE", (shadeMore - 1) * 100, "Shade Damage")
+			end
+			if skillModList:Flag(skillCfg, "SpectralShade") then
+				skillModList:NewMod("PhysicalDamageConvertToChaos", "BASE", data.gameConstants["SpectralShadePhysicalDamagePercentToConvertToChaos"], "Spectral Shade")
+			end
+		end
+		-- Shades Echoing Ambushing Melee Attacks: each Shade adds a separate 50% (or 100%) hit to DPS without inflating ailment single-hit base
+		if skillFlags.melee and skillFlags.attack and skillModList:GetCondition("ShadesEchoing") then
+			local activeShades = m_min(m_max(skillModList:Sum("BASE", skillCfg, "Multiplier:ActiveShades"), 0), shadeLimit)
+			if activeShades > 0 then
+				local echoShare = skillModList:Flag(skillCfg, "ShadesIgnoreDamagePenalty") and 1.0 or 0.5
+				skillModList:NewMod("DPS", "MORE", activeShades * echoShare * 100, "Shade Echoes")
+			end
+		end
+	end
+
 	if skillModList:Flag(nil, "HasSeals") and not skillModList:Flag(nil, "NoRepeatBonuses") then
 		-- Applies seal bonuses based on seal count
 		local totalCastSpeed = 1 / activeSkill.activeEffect.grantedEffect.castTime * calcLib.mod(skillModList, skillCfg, "Speed")
@@ -4246,7 +4294,7 @@ function calcs.offence(env, actor, activeSkill)
 			maxCullPercent = m_max(criticalCull, regularCull) * incCullPercent
 		end
 		globalOutput.CullPercent = maxCullPercent
-		globalOutput.CullMultiplier = 100 / (100 - globalOutput.CullPercent)
+		globalOutput.CullMultiplier = (globalOutput.CullPercent < 100) and (100 / (100 - globalOutput.CullPercent)) or 1
 
 		if globalBreakdown and maxCullPercent > 0 then
 			globalBreakdown.CullingStrike = { }
@@ -5747,9 +5795,22 @@ function calcs.offence(env, actor, activeSkill)
 					end
 				end
 
-				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
+				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect") * calcLib.mod(enemyDB, dotCfg, "Self" .. ailment .. "Effect", "SelfDamagingAilmentEffect")
 				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
+				-- Assassin Lethal Venom: single non-Necrotic cap + 50% re-infliction as Necrotic Poison with unscalable 16s duration
+				if ailment == "Poison" and not skillModList:Flag(cfg, "InflictsNecroticPoison") and skillModList:Flag(cfg, "LethalVenomReinflictNecrotic") then
+					if skillModList:Flag(cfg, "LethalVenomSingleNonNecrotic") then
+						activeAilments = m_min(activeAilments, 1)
+					end
+					local reinflictChance = skillModList:Sum("BASE", cfg, "LethalVenomReinflictChance") / 100
+					local necroticDur = (data.gameConstants["AssasinNecroticPoisonDurationOverrideMs"] or 16000) / 1000
+					local nonNecroticDur = m_max(globalOutput.PoisonDuration, 0.01)
+					local avgNecroticStacks = activeAilments * reinflictChance * (necroticDur / nonNecroticDur)
+					globalOutput.LethalVenomNecroticStacks = avgNecroticStacks
+					globalOutput.LethalVenomNecroticDuration = necroticDur
+					activeAilments = activeAilments + avgNecroticStacks
+				end
 				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult
 				local ailmentDPSCapped = m_min(ailmentDPSUncapped, data.misc.DotDpsCap)
 				local minAilmentDPSUncapped = baseMinVal * effectMod * rateMod * activeAilments * effMult

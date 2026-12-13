@@ -57,6 +57,15 @@ itemBases["Metadata/Items/Incursion/Arm6"] = {
 	implicitModTypes = { { "aura" }, },
 	req = { },
 }
+itemBases["Metadata/Items/MaligarosPerfectionArm"] = {
+	name = "Maligaro's Perfection",
+	type = "Transcendent Limb",
+	subType = "Transcendent Arm",
+	tags = { default = true, },
+	implicit = "Extract an additional Impale on Hit\nGrants Skill: Level (1-20) Maligaro's Extraction",
+	implicitModTypes = { {  }, },
+	req = { },
+}
 itemBases["Metadata/Items/Incursion/Leg1"] = {
 	name = "Evasive Leg",
 	type = "Transcendent Limb",
