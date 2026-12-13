@@ -768,6 +768,9 @@ return function(mod, flag, skill)
 ["cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
 	mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
 },
+["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
+	mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
+},
 -- AoE
 ["active_skill_base_area_of_effect_radius"] = {
 	skill("radius", nil),
@@ -1889,6 +1892,10 @@ return function(mod, flag, skill)
 	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
 	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
 },
+["support_apply_exposure_for_X_ms_on_freeze"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+},
 ["inflict_exposure_for_x_ms_on_cold_crit"] = {
 	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
 	flag("InflictExposure", { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
@@ -1937,6 +1944,9 @@ return function(mod, flag, skill)
 },
 ["gain_energy_shield_cost_equal_to_intelligence"] = {
 	mod("ESCostNoMult", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Int", percent = 100 }),
+},
+["base_skill_gain_es_cost_%_of_mana_cost"] = {
+	mod("ManaCostAsEnergyShieldCost", "BASE", nil),
 },
 ["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
 	mod("WardCostAsPercentOfManaCost", "BASE", nil),
@@ -2709,7 +2719,7 @@ return function(mod, flag, skill)
 ["companions_are_gigantic"] = {
 	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
 },
-["companion_takes_%_damage_before_you_from_support"] = {
+["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
 	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
 },
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
