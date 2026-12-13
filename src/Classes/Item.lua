@@ -2582,7 +2582,12 @@ function ItemClass:GetArmourDataValue(name, level)
 	if not armourData then
 		return 0
 	end
-	return (armourData[name] or 0) + round((armourData[name.."PerLevel"] or 0) * (level or 0))
+	local perLevel = armourData[name.."PerLevel"] or 0
+	if perLevel == 0 then
+		return armourData[name] or 0
+	end
+	-- The game rounds the per-level part down and adds it to the flat value before increases and quality apply
+	return round((armourData[name.."Flat"] + m_floor(perLevel * (level or 0))) * armourData[name.."Scale"])
 end
 
 -- Calculate local modifiers, and removes them from the modifier list
@@ -2753,14 +2758,20 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		armourData.ArmourBase = self.base.armour.Armour or 0
 		armourData.Armour = round((armourBase + armourEvasionBase + armourEnergyShieldBase) * (1 + (armourInc + armourEvasionInc + armourEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
 		armourData.EvasionBase = self.base.armour.Evasion or 0
-		armourData.Evasion = round((evasionBase + armourEvasionBase + evasionEnergyShieldBase) * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EvasionFlat = evasionBase + armourEvasionBase + evasionEnergyShieldBase
+		armourData.EvasionScale = (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.Evasion = round(armourData.EvasionFlat * armourData.EvasionScale)
 		armourData.EnergyShieldBase = self.base.armour.EnergyShield or 0
-		armourData.EnergyShield = round((energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase) * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EnergyShieldFlat = energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase
+		armourData.EnergyShieldScale = (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.EnergyShield = round(armourData.EnergyShieldFlat * armourData.EnergyShieldScale)
 		armourData.WardBase = self.base.armour.Ward or 0
-		armourData.Ward = round((wardBase) * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
-		armourData.EvasionPerLevel = evasionPerLevel * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
-		armourData.EnergyShieldPerLevel = energyShieldPerLevel * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
-		armourData.WardPerLevel = wardPerLevel * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.WardFlat = wardBase
+		armourData.WardScale = (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.Ward = round(armourData.WardFlat * armourData.WardScale)
+		armourData.EvasionPerLevel = evasionPerLevel
+		armourData.EnergyShieldPerLevel = energyShieldPerLevel
+		armourData.WardPerLevel = wardPerLevel
 
 		if self.base.armour.BlockChance then
 			armourData.BlockChance = m_floor((self.base.armour.BlockChance + calcLocal(modList, "BlockChance", "BASE", 0)) * (1 + calcLocal(modList, "BlockChance", "INC", 0) / 100))
@@ -2770,6 +2781,8 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		end
 		for _, value in ipairs(modList:List(nil, "ArmourData")) do
 			armourData[value.key] = value.value
+			-- An override such as "Has no Energy Shield" replaces the per-level part too
+			armourData[value.key.."PerLevel"] = nil
 		end
 	elseif self.base.flask then
 		local flaskData = self.flaskData

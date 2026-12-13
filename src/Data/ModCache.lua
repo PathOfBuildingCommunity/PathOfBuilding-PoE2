@@ -8435,14 +8435,14 @@ c["Grenades have 30% chance to activate a second time"]={{[1]={[1]={skillType=15
 c["Half of your Strength is added to your Minions"]={{[1]={flags=0,keywordFlags=0,name="HalfStrengthAddedToMinions",type="FLAG",value=true}},nil}
 c["Hand of Chayula Echoes an additional time for each Curse on you"]={nil,"Echoes an additional time for each Curse on you "}
 c["Has +1 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=1}},nil}
-c["Has +1 to Evasion Rating per 2 player levels"]={nil,"Has +1 to Evasion Rating per 2 player levels "}
-c["Has +1 to maximum Energy Shield per 2 player levels"]={nil,"Has +1 to maximum Energy Shield per 2 player levels "}
-c["Has +1 to maximum Runic Ward per 2 player levels"]={nil,"Has +1 to maximum Runic Ward per 2 player levels "}
+c["Has +1 to Evasion Rating per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EvasionPerLevel",type="BASE",value=0.5}},nil}
+c["Has +1 to maximum Energy Shield per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldPerLevel",type="BASE",value=0.5}},nil}
+c["Has +1 to maximum Runic Ward per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="WardPerLevel",type="BASE",value=0.5}},nil}
 c["Has +2 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=2}},nil}
 c["Has +2 Charm Slots"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=2}},nil}
-c["Has +2 to Evasion Rating per 2 player levels"]={nil,"Has +2 to Evasion Rating per 2 player levels "}
-c["Has +3 to Evasion Rating per 2 player levels"]={nil,"Has +3 to Evasion Rating per 2 player levels "}
-c["Has +3 to maximum Energy Shield per 2 player levels"]={nil,"Has +3 to maximum Energy Shield per 2 player levels "}
+c["Has +2 to Evasion Rating per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EvasionPerLevel",type="BASE",value=1}},nil}
+c["Has +3 to Evasion Rating per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EvasionPerLevel",type="BASE",value=1.5}},nil}
+c["Has +3 to maximum Energy Shield per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldPerLevel",type="BASE",value=1.5}},nil}
 c["Has 1 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=1}},nil}
 c["Has 2 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=2}},nil}
 c["Has 3 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=3}},nil}
