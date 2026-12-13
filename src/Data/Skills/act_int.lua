@@ -24504,6 +24504,9 @@ skills["BladeVortexPlayer"] = {
 			statDescriptionScope = "blade_vortex_statset_0",
 			baseFlags = {
 			},
+			baseMods = {
+				skill("showAverage", false),
+			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -31511,6 +31514,9 @@ skills["ViperStrikePlayer"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 			},
+			baseMods = {
+				skill("showAverage", false),
+			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
 				{ "base_melee_dash_range", 68 },
@@ -31753,6 +31759,9 @@ skills["VipersBitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vipers_bite",
 			baseFlags = {
+			},
+			baseMods = {
+				skill("showAverage", false),
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },

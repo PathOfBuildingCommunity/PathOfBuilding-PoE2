@@ -1663,6 +1663,7 @@ statMap = {
 #skill BladeVortexPlayer
 #set BladeVortexPlayer
 #flags
+#baseMod skill("showAverage", false)
 #mods
 #set BladeVortexStormPlayer
 #flags
@@ -1998,6 +1999,7 @@ statMap = {
 #skill ViperStrikePlayer
 #set ViperStrikePlayer
 #flags
+#baseMod skill("showAverage", false)
 #mods
 #skillEnd
 
@@ -2010,6 +2012,7 @@ statMap = {
 #skill VipersBitePlayer
 #set VipersBitePlayer
 #flags
+#baseMod skill("showAverage", false)
 #mods
 #set VipersBiteSerpentPlayer
 #flags

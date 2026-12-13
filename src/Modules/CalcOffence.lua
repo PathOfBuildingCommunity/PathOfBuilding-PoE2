@@ -6659,7 +6659,8 @@ function calcs.offence(env, actor, activeSkill)
 		if skillFlags[ailment:lower()] then
 			if skillFlags[ailment:lower() .. "CanStack"] then
 				if skillData.showAverage then
-					output.CombinedAvg = output.CombinedDPS + output[ailment .. "Damage"]
+					output["With" .. ailment .. "DPS"] = baseDPS + output[ailment .. "Damage"]
+					output.CombinedAvg = output.CombinedAvg + output[ailment .. "Damage"]
 				else
 					output["With" .. ailment .. "DPS"] = baseDPS + output["Total" .. ailment .. "DPS"]
 				end
