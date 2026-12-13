@@ -608,8 +608,8 @@ function CalcsTabClass:GetPowerCalculator()
 end
 
 function CalcsTabClass:GetBestPointBudget()
-	local remaining = self.build.remainingPassivePoints or 0
-	return math.min(self.nodePowerMaxDepth or remaining, remaining)
+	-- Only All uses the remaining points. Explicit ranges allow planning past the cap.
+	return self.nodePowerMaxDepth or self.build.remainingPassivePoints or 0
 end
 
 -- With All, allocating part of the winning tree shouldn't change which plans

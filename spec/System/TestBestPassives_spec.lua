@@ -445,13 +445,16 @@ describe("Show Best", function()
 		assert.are.equal(0, none)
 	end)
 
-	it("uses remaining points for All and respects the selected depth", function()
-		local tab = setmetatable({ build = { remainingPassivePoints = 105 } }, common.classes.CalcsTab)
-		assert.are.equal(105, tab:GetBestPointBudget())
-		tab.nodePowerMaxDepth = 12
-		assert.are.equal(12, tab:GetBestPointBudget())
-		tab.build.remainingPassivePoints = 3
-		assert.are.equal(3, tab:GetBestPointBudget())
+	it("limits only All to the remaining passive points", function()
+		local tab = setmetatable({ build = { remainingPassivePoints = 4 } }, common.classes.CalcsTab)
+		assert.are.equal(4, tab:GetBestPointBudget())
+		for _, depth in ipairs({ 5, 10, 15, 12 }) do
+			tab.nodePowerMaxDepth = depth
+			assert.are.equal(depth, tab:GetBestPointBudget())
+		end
+		tab.build.remainingPassivePoints = 0
+		tab.nodePowerMaxDepth = nil
+		assert.are.equal(0, tab:GetBestPointBudget())
 	end)
 
 	it("reconstructs the class-start plan without a previous preview and keeps the live tree intact", function()
@@ -500,6 +503,8 @@ describe("Show Best", function()
 		end
 		calcs.best = { nodes = green, count = 10 }
 		active.allocMode = 1
+		build.remainingPassivePoints = 0
+		assert.is_true(button:IsEnabled())
 		button:Click()
 		assert.are.equal(11, active:CountAllocNodes())
 		for node in pairs(green) do

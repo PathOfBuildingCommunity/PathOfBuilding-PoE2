@@ -749,10 +749,12 @@ local function cachedEvaluator(evaluate)
 end
 
 return function(spec, granted, budget, evaluate, checkpoint, previous, reference)
+	local children, parents, total = getBranches(spec, granted, budget)
+	-- A custom range can exceed the number of reachable passives.
+	budget = math.min(budget, total)
 	if budget <= 0 then
 		return { }, 0
 	end
-	local children, parents, total = getBranches(spec, granted, budget)
 	evaluate = cachedEvaluator(evaluate)
 	local shortlist = budget <= 15 and 12 or 4
 	local limit = planLimit(budget)
