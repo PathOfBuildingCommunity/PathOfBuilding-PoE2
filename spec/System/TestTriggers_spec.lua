@@ -1113,6 +1113,35 @@ describe("TestTriggers", function()
 			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
 		end)
+
+		-- Adds or removes Strength with a custom modifier until the player has exactly the target
+		local function setStrength(target)
+			setConfig("customMods", "")
+			local strength = build.calcsTab.mainOutput.Str
+			setConfig("customMods", ("%+d to Strength"):format(target - strength))
+			assert.are.equals(target, build.calcsTab.mainOutput.Str)
+		end
+
+		local function setupSprinkler(attack)
+			equipUnique("mace", "Brutus' Lead Sprinkler")
+			if attack then
+				build.skillsTab:PasteSocketGroup(attack .. " 20/0  1")
+			end
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Molten Shower"), 1)
+		end
+
+		it("Brutus' Lead Sprinkler has 5% chance to trigger Molten Shower per 25 Strength", function()
+			setupSprinkler("Boneshatter")
+			local function chance()
+				local skill = build.calcsTab.mainEnv.player.mainSkill
+				return skill.skillModList:Sum("BASE", skill.skillCfg, "TriggerChance")
+			end
+			setStrength(49)
+			assert.are.equals(5, chance())
+			setStrength(50)
+			assert.are.equals(10, chance())
+		end)
 	end)
 
 	describe("Support gem triggers", function()

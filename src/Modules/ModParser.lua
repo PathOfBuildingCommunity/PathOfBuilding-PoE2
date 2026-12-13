@@ -3790,6 +3790,16 @@ local specialModList = {
 	["trigger (.+) on melee critical hit"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) on critical hit with spells"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) skill on .+"] = function(_, skill) return triggeredSkillVariant(skill) end,
+	-- Brutus' Lead Sprinkler
+	["hits with this weapon have (%d+)%% chance to trigger (.+) per (%d+) (%a+)"] = function(num, _, skill, div, attribute)
+		local stat = ({ strength = "Str", dexterity = "Dex", intelligence = "Int" })[attribute]
+		if not (gemIdLookup[skill] and stat) then
+			return
+		end
+		return {
+			mod("ExtraSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", num, { type = "PerStat", stat = stat, div = tonumber(div) }) }, { type = "SkillId", skillId = gemIdLookup[skill] }),
+		}
+	end,
 	["trigger (.+) every [%d%.]+ metres travelled"] = function(_, skill) return triggeredSkillVariant(skill) end,
 	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill, 1) end,
 	["grants skill: level (%d+) (.+)"] = function(num, _, skill) return grantedExtraSkill(skill, num) end,
