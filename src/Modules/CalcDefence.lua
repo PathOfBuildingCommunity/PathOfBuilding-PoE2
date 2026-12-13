@@ -2620,7 +2620,14 @@ function calcs.buildDefenceEstimations(env, actor)
 			takenMult = (output[damageType.."SpellTakenHitMult"] + output[damageType.."AttackTakenHitMult"]) / 2
 			spellSuppressMult = output.EffectiveSpellSuppressionChance == 100 and (1 - output.SpellSuppressionEffect / 100 / 2) or 1
 		end
-		local deflectMulti = output.DeflectChance == 100 and (1 - output.DeflectEffect / 100) or 1
+		local effectiveDeflectEffect = output.DeflectEffect
+		if output.DeflectedCritEffect and (output.EnemyCritChance or 0) > 0 then
+			local critChance = m_min(m_max(output.EnemyCritChance / 100, 0), 1)
+			local critEffect = output.EnemyCritEffect or 1
+			local critDamageShare = critEffect > 0 and m_min(m_max((critChance + (critEffect - 1)) / critEffect, 0), 1) or critChance
+			effectiveDeflectEffect = output.DeflectEffect * (1 - critDamageShare) + output.DeflectedCritEffect * critDamageShare
+		end
+		local deflectMulti = output.DeflectChance == 100 and (1 - effectiveDeflectEffect / 100) or 1
 		output[damageType.."EffectiveAppliedArmour"] = effectiveAppliedArmour
 		output[damageType.."ResistTakenHitMulti"] = resMult
 		local afterReductionMulti = takenMult * spellSuppressMult * deflectMulti
@@ -3266,9 +3273,11 @@ function calcs.buildDefenceEstimations(env, actor)
 				DamageIn.LifeWhenHit = (DamageIn.LifeWhenHit or 0) + output.LifeOnSuppress * ( damageCategoryConfig == "Average" and 0.5 or 1 )
 			end
 			local avgDeflectEffect = output.DeflectEffect
-			if output.DeflectedCritEffect and (output.EffectiveEnemyCritChance or 0) > 0 then
-				local critShare = m_min(m_max(output.EffectiveEnemyCritChance / 100, 0), 1)
-				avgDeflectEffect = output.DeflectEffect * (1 - critShare) + output.DeflectedCritEffect * critShare
+			if output.DeflectedCritEffect and (output.EnemyCritChance or 0) > 0 then
+				local critChance = m_min(m_max(output.EnemyCritChance / 100, 0), 1)
+				local critEffect = output.EnemyCritEffect or 1
+				local critDamageShare = critEffect > 0 and m_min(m_max((critChance + (critEffect - 1)) / critEffect, 0), 1) or critChance
+				avgDeflectEffect = output.DeflectEffect * (1 - critDamageShare) + output.DeflectedCritEffect * critDamageShare
 			end
 			local effectiveDeflectMulti = output.DeflectChance < 100 and 1 - output.DeflectChance * avgDeflectEffect / 10000 or 1
 			-- extra avoid chance

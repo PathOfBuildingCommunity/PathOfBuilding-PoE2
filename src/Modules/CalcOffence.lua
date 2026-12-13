@@ -1591,6 +1591,11 @@ function calcs.offence(env, actor, activeSkill)
 		if skillModList:Flag(nil, "FarShot") then
 			skillModList:NewMod("Damage", "MORE", 100, "Far Shot", bor(ModFlag.Attack, ModFlag.Projectile), { type = "DistanceRamp", ramp = {{10, -0.2}, {25, 0}, {70, 0.6}} })
 		end
+		-- Sharpened Storm: chance to double number of projectiles fired (must run before ProjectileCount is computed)
+		local doubleProjChance = m_min(m_max(skillModList:Sum("BASE", skillCfg, "DoubleProjectilesChance"), 0), 100)
+		if doubleProjChance > 0 then
+			skillModList:NewMod("ProjectileCount", "MORE", doubleProjChance, "Double Projectiles Chance")
+		end
 		if skillModList:Flag(skillCfg, "NoAdditionalProjectiles") then
 			output.ProjectileCount = 1
 		else
@@ -1701,14 +1706,6 @@ function calcs.offence(env, actor, activeSkill)
 					total = s_format("= %.2fs", output.DetonationTime),
 				})
 			end
-		end
-	end
-
-	-- Sharpened Storm: chance to double number of projectiles fired
-	if skillFlags.projectile then
-		local doubleProjChance = m_min(m_max(skillModList:Sum("BASE", skillCfg, "DoubleProjectilesChance"), 0), 100)
-		if doubleProjChance > 0 then
-			skillModList:NewMod("ProjectileCount", "MORE", doubleProjChance, "Double Projectiles Chance")
 		end
 	end
 

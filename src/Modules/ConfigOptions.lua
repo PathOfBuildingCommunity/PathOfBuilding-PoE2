@@ -2005,6 +2005,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierHazardArmedSeconds", type = "count", label = "Seconds Hazard has been Armed:", ifMult = "HazardArmedSeconds", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:HazardArmedSeconds", "BASE", val, "Config")
 	end },
+	{ var = "multiplierSecondsSinceLastCrit", type = "count", label = "Seconds since last Critical Hit:", ifMult = "SecondsSinceLastCrit", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:SecondsSinceLastCrit", "BASE", val, "Config")
+	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = "Covered in Ash applies the following to the enemy:\n\t20% increased ^xB97123Fire ^7Damage taken\n\t20% less Movement Speed", apply = function(val, modList, enemyModList)
 		modList:NewMod("CoveredInAshEffect", "BASE", 20, "Covered in Ash")
 	end },
