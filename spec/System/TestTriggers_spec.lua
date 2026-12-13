@@ -1143,6 +1143,20 @@ describe("TestTriggers", function()
 			assert.are.equals(10, chance())
 		end)
 
+		it("each Brutus' Lead Sprinkler only gives its own Molten Shower the chance to trigger", function()
+			equipUnique("mace", "Brutus' Lead Sprinkler")
+			setupSprinkler()
+			setStrength(100)
+			local count = 0
+			for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				if skill.activeEffect.grantedEffect.id == "TriggeredMoltenShowerPlayer" then
+					count = count + 1
+					assert.are.equals(20, skill.skillModList:Sum("BASE", skill.skillCfg, "TriggerChance"))
+				end
+			end
+			assert.are.equals(2, count)
+		end)
+
 		it("Brutus' Lead Sprinkler triggers Molten Shower from attacks with it", function()
 			-- The Sprinkler grants Mace Strike, which attacks with it
 			setupSprinkler()
