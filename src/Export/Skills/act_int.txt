@@ -1064,7 +1064,6 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
 #skill LivingBombPlayer
 #set LivingBombPlayer
 #flags spell area duration
