@@ -1058,6 +1058,7 @@ function buildMode:EstimatePlayerProgress()
 			or ""
 
 		local normalPassives = PointsUsed - weaponSetPointsShared
+		self.remainingPassivePoints = m_max(0, usedMax - normalPassives)
 		if normalPassives > usedMax then InsertIfNew(self.controls.warnings.lines, "You have too many passive points allocated") end
 		if AscUsed > ascMax then InsertIfNew(self.controls.warnings.lines, "You have too many ascendancy points allocated") end
 		if SecondaryAscUsed > secondaryAscMax then InsertIfNew(self.controls.warnings.lines, "You have too many secondary ascendancy points allocated") end
