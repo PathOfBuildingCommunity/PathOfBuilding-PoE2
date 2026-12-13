@@ -137,7 +137,58 @@ describe("TestTrapTool", function()
 		recalculate()
 		assert.is_true(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable)
 
+		-- Tower Shield and Focus must remain disabled
+		equipItem("Rarity: NORMAL\nSplintered Tower Shield", "Weapon 2")
+		assert.is_true(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable)
+
+		equipItem("Rarity: NORMAL\nTwig Focus", "Weapon 2")
+		assert.is_true(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable)
+
+		-- Buckler, Targe, and off-hand Dagger must all enable Duplicity
 		equipItem("Rarity: NORMAL\nDesert Buckler", "Weapon 2")
 		assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable)
+
+		equipItem("Rarity: NORMAL\nHardwood Targe", "Weapon 2")
+		assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable)
+
+		equipItem("Rarity: NORMAL\nCinquedea", "Weapon 2")
+		assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable)
+	end)
+
+	it("handles unsigned bit-31 low halves in OR64, AND64, and XOR64 without borrowing from high bits", function()
+		local bit31 = 0x0000000080000000
+		local combined = OR64(bit31, ModFlag.Weapon2H, ModFlag.Trap)
+		assert.are.equals(bit31, AND64(combined, bit31))
+		assert.are.equals(ModFlag.Weapon2H, AND64(combined, ModFlag.Weapon2H))
+		assert.are.equals(ModFlag.Trap, AND64(combined, ModFlag.Trap))
+		assert.are.equals(OR64(ModFlag.Weapon2H, ModFlag.Trap), XOR64(combined, bit31))
+	end)
+
+	it("scales Snared melee damage taken with MaimEffect and does not affect spell damage", function()
+		equipItem("Rarity: NORMAL\nSpiked Club", "Weapon 1")
+		build.configTab.input.enemyIsBoss = "None"
+		build.configTab.input.enemyArmour = 0
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("skillId:MeleeMacePlayer Mace Strike 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		recalculate()
+		local baseMelee = build.calcsTab.mainOutput.AverageDamage
+
+		build.configTab.input.conditionEnemySnared = true
+		build.configTab.input.customMods = "50% increased Maim Effect"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.near(baseMelee * 1.3, build.calcsTab.mainOutput.AverageDamage, baseMelee * 0.02)
+
+		-- Verify Spell damage is unaffected by Snared
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		recalculate()
+		local baseSpell = build.calcsTab.mainOutput.AverageDamage
+		build.configTab.input.conditionEnemySnared = true
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.near(baseSpell, build.calcsTab.mainOutput.AverageDamage, 1e-4)
 	end)
 end)

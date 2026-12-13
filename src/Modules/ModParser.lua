@@ -506,6 +506,8 @@ local modNameList = {
 	["effect of shrine buffs on you"] = "ShrineBuffEffect",
 	["effect of withered"] = "WitherEffect",
 	["withered magnitude"] = "WitherEffect",
+	["maim effect"] = "MaimEffect",
+	["maim magnitude"] = "MaimEffect",
 	["effect of fully broken armour"] = "FullyBrokenArmourEffect",
 	["warcry effect"] = { "BuffEffect", keywordFlags = KeywordFlag.Warcry },
 	["aspect of the avian buff effect"] = { "BuffEffect", tag = { type = "SkillName", skillName = "Aspect of the Avian" } },
