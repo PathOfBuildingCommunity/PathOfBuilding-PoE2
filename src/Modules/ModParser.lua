@@ -3690,7 +3690,8 @@ local specialModList = {
 			return
 		end
 		return {
-			mod("ExtraSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", num, { type = "PerStat", stat = stat, div = tonumber(div) }) }, { type = "SkillId", skillId = gemIdLookup[skill] }),
+			-- Only the Molten Shower granted by this weapon, when two are equipped
+			mod("ExtraSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", num, { type = "PerStat", stat = stat, div = tonumber(div) }) }, { type = "SkillId", skillId = gemIdLookup[skill] }, { type = "SocketedIn", slotName = "{SlotName}" }),
 		}
 	end,
 	["trigger (.+) every [%d%.]+ metres travelled"] = function(_, skill) return triggeredSkillVariant(skill) end,
