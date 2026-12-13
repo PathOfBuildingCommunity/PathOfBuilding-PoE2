@@ -1,0 +1,20 @@
+# Build the image:   docker compose -f mcp/docker-compose.yml build
+# Quick self-test:   docker compose -f mcp/docker-compose.yml run --rm selftest
+#
+# POB_BUILDS_DIR defaults to the standard PoE2 PoB builds folder on Windows.
+# Override it in mcp/.env if your builds live elsewhere.
+services:
+  pob-mcp:
+    build:
+      context: ..
+      dockerfile: mcp/Dockerfile
+    image: pob-mcp:latest
+    stdin_open: true
+    volumes:
+      - "${POB_BUILDS_DIR:-${USERPROFILE}/Documents/Path of Building (PoE2)/Builds}:/builds"
+
+  selftest:
+    image: pob-mcp:latest
+    entrypoint: ["python3", "/app/mcp/selftest.py"]
+    volumes:
+      - "${POB_BUILDS_DIR:-${USERPROFILE}/Documents/Path of Building (PoE2)/Builds}:/builds"

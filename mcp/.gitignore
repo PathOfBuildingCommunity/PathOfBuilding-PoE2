@@ -1,0 +1,4 @@
+# Machine-specific CA certificates (e.g. antivirus TLS scanning roots)
+certs/*.crt
+__pycache__/
+.env

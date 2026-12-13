@@ -1,0 +1,9 @@
+# Used automatically by BuildKit for mcp/Dockerfile (context = repo root).
+# Send only the engine sources, the Lua libs and the MCP server.
+*
+!src
+!runtime/lua
+!mcp
+src/Export
+**/*.zst
+**/__pycache__
