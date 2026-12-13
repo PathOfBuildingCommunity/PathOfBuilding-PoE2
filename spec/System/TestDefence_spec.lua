@@ -44,6 +44,7 @@ describe("TestDefence", function()
 		local output = build.calcsTab.mainOutput
 		assert.are.equal(100 + 10 * build.characterLevel, output.Nightguard)
 		assert.are.equal(output.Nightguard - 30, output.UnreservedNightguard)
+		assert.are.equal(5, build.calcsTab.mainEnv.player.modDB:Sum("BASE", nil, "Darkness"))
 	end)
 
 	it("converts total energy shield modifiers to mana", function()

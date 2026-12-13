@@ -171,8 +171,9 @@ local modNameList = {
 	["all attributes"] = { "Str", "Dex", "Int", "All" },
 	["devotion"] = "Devotion",
 	["tribute"] = "Tribute",
-	-- Life/Mana/Spirit/Runic Ward/Nightguard
+	-- Life/Mana/Spirit/Runic Ward/Nightguard/Darkness
 	["maximum nightguard"] = "Nightguard",
+	["maximum darkness"] = "Darkness",
 	["spirit"] = "Spirit",
 	["maximum spirit"] = "Spirit",
 	["life"] = "Life",
