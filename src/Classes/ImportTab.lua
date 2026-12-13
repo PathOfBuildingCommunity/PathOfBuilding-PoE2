@@ -17,6 +17,18 @@ local realmList = {
 	{ label = "PoE2", id = "PoE2", realmCode = "poe2", hostName = "https://www.pathofexile.com/", profileURL = "account/view-profile/" },
 }
 
+local characterImportErrors = {
+	[400] = "The Path of Exile API rejected the request.",
+	[401] = "Please sign in to Path of Exile again.",
+	[403] = "The Path of Exile API denied access. Account profile may be private.",
+	[404] = "The Path of Exile API could not find the requested data. Account name may be incorrect.",
+	[429] = "Too many requests. Try again later.",
+	[500] = "The Path of Exile server encountered an internal error. Try again later.",
+	[502] = "The Path of Exile gateway received an invalid response. Try again later.",
+	[503] = "The Path of Exile API is temporarily unavailable. Try again later.",
+	[504] = "The Path of Exile gateway timed out. Try again later.",
+}
+
 ---@class ImportTab: ControlHost, Control
 local ImportTabClass = newClass("ImportTab", "ControlHost", "Control")
 
@@ -34,8 +46,16 @@ function ImportTabClass:ImportTab(build)
 	self.charImportStatus = colorCodes.WARNING.."Not authenticated"
 	self.controls.sectionCharImport = new("SectionControl"):SectionControl({ "TOPLEFT", self, "TOPLEFT" }, { 10, 18, 650, 200 }, "Character Import")
 	self.controls.charImportStatusLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.sectionCharImport, "TOPLEFT" }, { 6, 14, 200, 16 }, function()
-		return "^7Character import status: "..(type(self.charImportStatus) == "function" and self.charImportStatus() or self.charImportStatus)
+		local status = type(self.charImportStatus) == "function" and self.charImportStatus() or self.charImportStatus
+		return "^7Character import status: "..(type(status) == "table" and status.message or status)
 	end)
+	self.controls.charImportErrorLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.charImportStatusLabel, "BOTTOMLEFT" }, { 0, 2, 0, 16 }, function()
+		local detail = type(self.charImportStatus) == "table" and self.charImportStatus.detail or ""
+		return colorCodes.NEGATIVE..(type(detail) == "function" and detail() or detail)
+	end)
+	self.controls.charImportErrorLabel.shown = function()
+		return type(self.charImportStatus) == "table"
+	end
 
 	self.controls.logoutApiButton = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.charImportStatusLabel, "TOPRIGHT" }, { 4, 0, 180, 16 }, "^7Logout from Path of Exile API", function()
 		main.lastToken = nil
@@ -53,6 +73,7 @@ function ImportTabClass:ImportTab(build)
 	end
 
 	self.controls.characterImportAnchor = new("Control"):Control({ "TOPLEFT", self.controls.sectionCharImport, "TOPLEFT" }, { 6, 40, 200, 16 })
+	self.controls.characterImportAnchor.y = function() return self.controls.charImportErrorLabel:IsShown() and 56 or 40 end
 	self.controls.sectionCharImport.height = function() return self.charImportMode == "AUTHENTICATION" and 60 or 200 end
 
 	-- Stage: Authenticate
@@ -93,7 +114,7 @@ function ImportTabClass:ImportTab(build)
 	end)
 
 	-- Stage: select character and import data
-	self.controls.charSelectHeader = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.sectionCharImport, "TOPLEFT" }, { 6, 40, 200, 16 }, "^7Choose character to import data from:")
+	self.controls.charSelectHeader = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.characterImportAnchor, "TOPLEFT" }, { 0, 0, 200, 16 }, "^7Choose character to import data from:")
 	self.controls.charSelectHeader.shown = function()
 		return self.charImportMode == "SELECTCHAR" or self.charImportMode == "IMPORTING"
 	end
@@ -604,6 +625,31 @@ function ImportTabClass:Draw(viewPort, inputEvents)
 	self:DrawControls(viewPort)
 end
 
+function ImportTabClass:ShowCharacterImportError(errMsg, body, retryMode)
+	if errMsg == main.api.ERROR_NO_AUTH then
+		self.charImportMode = "AUTHENTICATION"
+		self.charImportStatus = colorCodes.WARNING.."Not authenticated"
+		return
+	end
+
+	self.charImportMode = retryMode
+	local action = retryMode == "SELECTCHAR" and "Import failed" or "Could not load character list"
+	local message = colorCodes.NEGATIVE..action.." ("..errMsg:gsub("\n", " ")..")"
+	local code = tonumber(errMsg:match("^Response code: (%d%d%d)$"))
+	local detail
+	if type(body) == "number" then
+		-- The rate limiter returns the next allowed request time instead of a response body.
+		self.charImportMode = "GETACCOUNTNAME"
+		detail = function()
+			return "Too many requests. Try again in "..m_max(0, body - os.time()).." seconds."
+		end
+	elseif code then
+		detail = characterImportErrors[code] or (code >= 500 and code < 600 and "Path of Exile server error. Try again later."
+			or "The Path of Exile API could not complete the request.")
+	end
+	self.charImportStatus = detail and { message = message, detail = detail } or message
+end
+
 function ImportTabClass:DownloadCharacterList()
 	function FindMatchingStandardLeague(league)
 		-- Find a Standard league name for a given league name
@@ -629,29 +675,8 @@ function ImportTabClass:DownloadCharacterList()
 		if updateSettings then
 			self:SaveApiSettings()
 		end
-		if errMsg == main.api.ERROR_NO_AUTH then
-			self.charImportMode = "AUTHENTICATION"
-			self.charImportStatus = colorCodes.WARNING.."Not authenticated"
-			return
-		elseif errMsg == "Response code: 401" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Sign-in is required."
-			self.charImportMode = "GETSESSIONID"
-			return
-		elseif errMsg == "Response code: 403" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Account profile is private."
-			self.charImportMode = "GETSESSIONID"
-			return
-		elseif errMsg == "Response code: 404" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Account name is incorrect."
-			self.charImportMode = "GETACCOUNTNAME"
-			return
-		elseif errMsg == "Response code: 429" then
-			self.charImportStatus = function() return colorCodes.NEGATIVE.."Requests are being sent too fast, try again in " .. tostring(m_max(0, body - os.time())) .. " seconds." end
-			self.charImportMode = "GETACCOUNTNAME"
-			return
-		elseif errMsg then
-			self.charImportStatus = colorCodes.NEGATIVE.."Error retrieving character list, try again ("..errMsg:gsub("\n"," ")..")"
-			self.charImportMode = "GETACCOUNTNAME"
+		if errMsg then
+			self:ShowCharacterImportError(errMsg, body, "GETACCOUNTNAME")
 			return
 		end
 		local charList, _pos, errDecode = dkjson.decode(body)
@@ -776,18 +801,8 @@ function ImportTabClass:DownloadCharacter(callback)
 			self:SaveApiSettings()
 		end
 		if errMsg then
-			if errMsg == main.api.ERROR_NO_AUTH then
-				self.charImportMode = "AUTHENTICATION"
-				self.charImportStatus = colorCodes.WARNING.."Not authenticated"
-				return
-			elseif errMsg == "Response code: 429" then
-				self.charImportStatus = function() return colorCodes.NEGATIVE.."Requests are being sent too fast, try again in " .. tostring(m_max(0, body - os.time())) .. " seconds." end
-				self.charImportMode = "GETACCOUNTNAME"
-				return
-			else
-				self.charImportStatus = colorCodes.NEGATIVE.."Error importing character data, try again ("..errMsg:gsub("\n"," ")..")"
-				return
-			end
+			self:ShowCharacterImportError(errMsg, body, "SELECTCHAR")
+			return
 		elseif body == "false" then
 			self.charImportStatus = colorCodes.NEGATIVE.."Failed to retrieve character data, try again."
 			return
