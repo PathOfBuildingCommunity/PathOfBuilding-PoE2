@@ -1794,6 +1794,25 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyMaimed", type = "check", label = "Is the enemy Maimed?", tooltip = "In addition to allowing 'against Maimed Enemies' modifiers to apply,\n Maim applies the following effects.\n -30% Reduced Movement Speed \n -15% Reduced ^x33FF77Evasion", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Maimed", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "conditionInflictedDamagingAilmentInPast8Sec", type = "check", label = "Inflicted a Damaging Ailment in past 8s?", ifCond = "InflictedDamagingAilmentInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:InflictedDamagingAilmentInPast8Sec", "FLAG", true, "Config")
+	end },
+	{ var = "conditionExtractedImpaleInPast8Sec", type = "check", label = "Extracted Impale in past 8s?", ifCond = "ExtractedImpaleInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ExtractedImpaleInPast8Sec", "FLAG", true, "Config")
+	end },
+	{ var = "multiplierImpalesExtractedInPast8Sec", type = "count", label = "# of Impales Extracted in past 8s:", ifMult = "ImpalesExtractedInPast8Sec", implyCond = "ExtractedImpaleInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ImpalesExtractedInPast8Sec", "BASE", val, "Config")
+		modList:NewMod("Condition:ExtractedImpaleInPast8Sec", "FLAG", true, "Config")
+	end },
+	{ var = "conditionEnemyEngulfedInDarkness", type = "check", label = "Is the enemy Engulfed in Darkness?", ifEnemyCond = "EngulfedInDarkness", tooltip = "Enemies Engulfed in Darkness are Blinded and interact with Shadow Darkness / Trap / Extraction skills.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:EngulfedInDarkness", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		enemyModList:NewMod("Condition:Blinded", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "conditionVampiricBoost", type = "check", label = "Are your Strikes Vampirically Boosted?", ifFlag = "CanVampiricBoost", tooltip = "Vampiric Boost grants 30% more Physical Damage and 30% of Physical Attack Damage Leeched as Life for Strikes.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:VampiricBoost", "FLAG", true, "Config")
+		modList:NewMod("PhysicalDamage", "MORE", data.gameConstants["VampiricStrikePhysicalDamagePlusPercentFinal"], "Vampiric Boost", 0, 0, { type = "SkillType", skillType = SkillType.Strike })
+		modList:NewMod("PhysicalDamageLifeLeech", "BASE", data.gameConstants["VampiricStrikePhysicalAttackDamageLeechedAsLifePermyriad"] / 100, "Vampiric Boost", ModFlag.Attack, 0, { type = "SkillType", skillType = SkillType.Strike })
+	end },
 	{ var = "conditionEnemyHindered", type = "check", label = "Is the enemy Hindered?", ifEnemyCond = "Hindered", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Hindered", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
@@ -1952,6 +1971,39 @@ Huge sets the radius to 11.
 	end },
 	{ var = "enemyCriticalWeaknessStacks", type = "countAllowZero", label = "Critical Weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack adds +1% to Total Critical Hit Chance against the enemy, up to 10 stacks.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("SelfCritChance", "BASE", m_max(m_min(val, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
+	end },
+	{ var = "trapStealthTriggerOrder", type = "list", label = "Trap Stealth Trigger Order:", ifCond = { "TrapTriggerOrder1", "TrapTriggerOrder2", "TrapTriggerOrder3" }, list = {{val="NONE",label="None"},{val="1",label="First Trap"},{val="2",label="Second Trap"},{val="3",label="Third Trap"}}, apply = function(val, modList, enemyModList)
+		if val == "1" then
+			modList:NewMod("Condition:TrapTriggerOrder1", "FLAG", true, "Config")
+			modList:NewMod("Multiplier:TrapStealthSequenceIndex", "BASE", 1, "Config")
+		elseif val == "2" then
+			modList:NewMod("Condition:TrapTriggerOrder2", "FLAG", true, "Config")
+			modList:NewMod("Multiplier:TrapStealthSequenceIndex", "BASE", 2, "Config")
+		elseif val == "3" then
+			modList:NewMod("Condition:TrapTriggerOrder3", "FLAG", true, "Config")
+			modList:NewMod("Multiplier:TrapStealthSequenceIndex", "BASE", 3, "Config")
+		end
+	end },
+	{ var = "conditionNoFragmentsTriggeredRecently", type = "check", label = "No Fragments triggered Recently?", ifCond = "NoFragmentsTriggeredRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:NoFragmentsTriggeredRecently", "FLAG", true, "Config")
+	end },
+	{ var = "conditionCollectedRemnantRecently", type = "check", label = "Collected a Remnant Recently?", ifCond = "CollectedRemnantRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedRemnantRecently", "FLAG", true, "Config")
+	end },
+	{ var = "conditionDeflectedRecently", type = "check", label = "Have you Deflected a Hit Recently?", ifCond = "DeflectedRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:DeflectedRecently", "FLAG", true, "Config")
+	end },
+	{ var = "conditionParrying", type = "check", label = "Are you Parrying?", ifCond = "Parrying", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Parrying", "FLAG", true, "Config")
+	end },
+	{ var = "conditionParriedRecently", type = "check", label = "Successfully Parried Recently?", ifCond = "ParriedRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ParriedRecently", "FLAG", true, "Config")
+	end },
+	{ var = "multiplierBlindedEnemiesInPresence", type = "count", label = "# of Blinded Enemies in Presence:", ifMult = "BlindedEnemiesInPresence", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:BlindedEnemiesInPresence", "BASE", val, "Config")
+	end },
+	{ var = "multiplierHazardArmedSeconds", type = "count", label = "Seconds Hazard has been Armed:", ifMult = "HazardArmedSeconds", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:HazardArmedSeconds", "BASE", val, "Config")
 	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = "Covered in Ash applies the following to the enemy:\n\t20% increased ^xB97123Fire ^7Damage taken\n\t20% less Movement Speed", apply = function(val, modList, enemyModList)
 		modList:NewMod("CoveredInAshEffect", "BASE", 20, "Covered in Ash")

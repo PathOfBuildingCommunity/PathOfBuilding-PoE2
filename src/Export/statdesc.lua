@@ -407,8 +407,33 @@ function describeStats(stats)
 				end
 			end):gsub("%%%%","%%")
 			local order = descriptor.order
+			local wrapContinuations = {
+				["on"] = true, ["in"] = true, ["to"] = true, ["of"] = true, ["for"] = true,
+				["with"] = true, ["from"] = true, ["by"] = true, ["at"] = true, ["as"] = true,
+				["if"] = true, ["when"] = true, ["while"] = true, ["that"] = true, ["which"] = true,
+				["a"] = true, ["an"] = true, ["the"] = true, ["and"] = true, ["or"] = true,
+				["equal"] = true, ["among"] = true, ["also"] = true, ["between"] = true,
+				["you've"] = true, ["you're"] = true, ["haven't"] = true, ["don't"] = true,
+			}
+			local rawLines = { }
 			for line in (statDesc.."\\n"):gmatch("([^\\]+)\\n") do
-				table.insert(out, sanitiseText(line))
+				local clean = sanitiseText(line)
+				local prev = rawLines[#rawLines]
+				local lastWord = prev and prev:match("([%a']+)%s*$")
+				local isWrap = prev
+					and not clean:match("^[%+%-]")
+					and not clean:match("^%d")
+					and not clean:match("^Passives in radius")
+					and not clean:match("^Grants Skill:")
+					and (clean:match("^%s*[a-z]") or (lastWord and wrapContinuations[lastWord:lower()]))
+				if isWrap then
+					rawLines[#rawLines] = prev:gsub("%s+$", "") .. " " .. clean:gsub("^%s+", "")
+				else
+					table.insert(rawLines, clean)
+				end
+			end
+			for _, line in ipairs(rawLines) do
+				table.insert(out, line)
 				table.insert(orders, order)
 				order = order + 0.1
 			end

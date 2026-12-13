@@ -3013,6 +3013,277 @@ return function(mod, flag, skill)
 	skill("parryDebuffDuration", nil),
 	div = 1000,
 },
+-- Shadow / Dagger / Trap / Stealth / Darkness / Hazard / Vampiric / Parry 1.0 Skills & Supports
+["active_skill_projectile_count_+%_final_while_dual_wielding"] = {
+	mod("ProjectileCount", "MORE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+},
+["projectiles_can_shotgun"] = {
+	flag("ProjectilesCanShotgun"),
+},
+["dual_wielding_distribute_hand_used_for_each_projectiles"] = {
+	flag("DualWieldDistributeProjectiles"),
+},
+["active_skill_damage_+%_final_while_dual_wielding_when_ambushing"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "DualWielding" }, { type = "Condition", var = "Ambushing" }),
+	{
+		skill("doubleHitsWhenDualWielding", true, { type = "Condition", var = "DualWielding" }, { type = "Condition", var = "Ambushing" }),
+		value = true,
+	},
+},
+["display_skill_hits_with_both_weapons_when_dual_wielding"] = {
+	{
+		skill("doubleHitsWhenDualWielding", true),
+		value = true,
+	},
+},
+["display_attack_X_hits_with_both_weapons_while_dual_wielding"] = {
+	skill("dualWieldBothWeaponHitIndex", nil),
+},
+["display_hits_X_additional_times_while_dual_wielding"] = {
+	mod("DPS", "MORE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+	mult = 100,
+},
+["number_of_additional_chains_when_ambushing"] = {
+	mod("ChainCountMax", "BASE", nil, 0, 0, { type = "Condition", var = "Ambushing" }),
+},
+["number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target"] = {
+	mod("ChainCountMax", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+},
+["evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"] = {
+	mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Batwing Brume" }),
+},
+["from_stealth_batswarm_duration_+%_final"] = {
+	mod("Duration", "MORE", nil, 0, 0, { type = "Condition", var = "Ambushing" }),
+},
+["batwing_brume_batstorm_hit_interval_ms"] = {
+	skill("hitTimeOverride", nil),
+	div = 1000,
+},
+["batstorm_maximum_number_of_storms_allowed"] = {
+	mod("ActiveStormLimit", "BASE", nil),
+},
+["skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"] = {
+	mod("DarknessRegen", "BASE", nil, 0, 0, { type = "Condition", var = "CritRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Grim Bargain" }),
+	div = 60,
+},
+["skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "Condition", var = "AtMaximumDarkness", neg = true }, { type = "GlobalEffect", effectType = "Buff", effectName = "Grim Bargain" }),
+},
+["skill_buff_grants_skills_count_as_consuming_darkness_amount_+%"] = {
+	mod("DarknessConsumedEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Grim Bargain" }),
+},
+["skill_shade_base_maximum_life"] = {
+	skill("shadeBaseLife", nil),
+},
+["shade_maximum_life_+%"] = {
+	mod("ShadeLife", "INC", nil),
+},
+["base_remnant_duration_ms"] = {
+	skill("remnantDuration", nil),
+	div = 1000,
+},
+["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+	mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+},
+["active_skill_ground_effect_radius_+%_final_per_second"] = {
+	skill("groundRadiusGrowthPerSec", nil),
+},
+["active_skill_ground_effect_radius_+%_final_per_second_max"] = {
+	skill("groundRadiusGrowthMax", nil),
+},
+["viper_bite_serpent_area_on_kill_+%_final_magnitude"] = {
+	skill("serpentAreaOnKillMore", nil),
+},
+["viper_bite_%_chance_to_summon_additional_snake"] = {
+	skill("additionalSnakeChance", nil),
+},
+["viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova"] = {
+	skill("viperStrikePoisonNovaEmpowers", nil),
+},
+["active_skill_skips_to_final_strike_when_ambushing"] = {
+	flag("SkipsToFinalStrikeWhenAmbushing"),
+},
+["base_consume_engulfed_in_darkness_on_hit"] = {
+	flag("ConsumesEngulfedInDarkness"),
+},
+["skill_duplicants_ignore_inherent_damage_penalty"] = {
+	flag("ShadesIgnoreDamagePenalty"),
+},
+["active_skill_base_all_damage_%_to_gain_as_chaos_vs_engulfed_enemies"] = {
+	mod("DamageGainAsChaos", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "EngulfedInDarkness" }),
+},
+["trap_rearm_surpassing_%_chance"] = {
+	mod("HazardRearmChance", "BASE", nil),
+},
+["hazard_rearm_surpassing_%_chance"] = {
+	mod("HazardRearmChance", "BASE", nil),
+},
+["base_cooldown_count"] = {
+	mod("AdditionalCooldownUses", "BASE", nil),
+},
+["area_of_effect_radius_modifiers_apply_to_projectile_speed"] = {
+	flag("AreaOfEffectAppliesToProjectileSpeed"),
+},
+["freezing_trap_number_of_secondary_explosions"] = {
+	skill("secondaryExplosions", nil),
+},
+["freezing_trap_secondary_explosion_interval_ms"] = {
+	skill("secondaryExplosionInterval", nil),
+	div = 1000,
+},
+["meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills"] = {
+	skill("metaCostPercentOfSocketed", nil),
+},
+["skill_weaver_trap_reset_duration_ms"] = {
+	skill("weaverTrapResetDuration", nil),
+	div = 1000,
+},
+["surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation"] = {
+	skill("scrapRemnantSurpassingChance", nil),
+},
+["contingency_plan_additional_max_number_of_active_traps"] = {
+	mod("ActiveTrapLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Contingency Plan" }),
+},
+["contingency_plan_additional_traps_to_attempt_to_throw"] = {
+	mod("TrapThrowCount", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Contingency Plan" }),
+},
+["contingency_plan_trap_cooldown_speed_granted_+%"] = {
+	mod("CooldownRecovery", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.ThrowsTrap }, { type = "GlobalEffect", effectType = "Buff", effectName = "Contingency Plan" }),
+},
+["machinations_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, 0, KeywordFlag.Trap, { type = "GlobalEffect", effectType = "Buff", effectName = "Detonate" }),
+},
+["machinations_area_of_effect_+%_final"] = {
+	mod("AreaOfEffect", "MORE", nil, 0, KeywordFlag.Trap, { type = "GlobalEffect", effectType = "Buff", effectName = "Detonate" }),
+},
+["base_skill_can_ambush"] = {
+	flag("SkillCanAmbush"),
+},
+["hazard_can_be_detonated_by_detonator_skills"] = {
+	flag("HazardDetonatable"),
+},
+["support_planned_trap_cannot_be_triggered_by_enemies"] = {
+	flag("TrapCannotTriggerFromEnemies"),
+},
+["support_enter_shadow_gain_darkness_on_entering_stealth"] = {
+	mod("DarknessGainedOnStealth", "BASE", nil),
+},
+["support_deatheater_consume_up_to_X_corpses_on_entering_stealth"] = {
+	skill("deatheaterMaxCorpses", nil),
+},
+["support_deatheater_recover_%_maximum_life_per_corpse"] = {
+	skill("deatheaterLifeRecoveryPercent", nil),
+},
+["support_deatheater_recover_%_maximum_mana_per_corpse"] = {
+	skill("deatheaterManaRecoveryPercent", nil),
+},
+["support_trigger_destructive_escape_on_entering_stealth"] = {
+	flag("TriggersExplosiveRetreatOnStealth"),
+},
+["base_number_of_additional_traps_to_attempt_to_throw"] = {
+	mod("TrapThrowCount", "BASE", nil),
+},
+["support_clustertrap_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_chain_reaction_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "TrapStealthSequenceIndex" }),
+},
+["hazards_trigger_at_end_of_duration_instead"] = {
+	flag("HazardsTriggerAtEndOfDuration"),
+},
+["support_delayed_reaction_base_hazard_duration_override"] = {
+	mod("Duration", "OVERRIDE", nil),
+	div = 1000,
+},
+["support_sunblast_hazard_hazard_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["hazards_cant_trigger_x_seconds_after_creation"] = {
+	mod("DetonationTime", "BASE", nil),
+},
+["throw_trap_target_distance_override"] = {
+	skill("trapThrowDistanceOverride", nil),
+},
+["trap_detonation_radius_+%"] = {
+	mod("TrapTriggerAreaOfEffect", "INC", nil),
+},
+["traps_have_legs"] = {
+	flag("TrapsHaveLegs"),
+},
+["skill_count_as_consuming_darkness_amount_+%_final"] = {
+	mod("DarknessConsumedEffect", "MORE", nil),
+},
+["support_dark_torture_darkness_cost"] = {
+	skill("darknessCost", nil),
+},
+["support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"] = {
+	mod("DarknessConsumedAsRagePercent", "BASE", nil),
+	{
+		flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" }),
+		value = true,
+	},
+},
+["support_vampiric_strikes_empower_after_x_ms"] = {
+	skill("vampiricBoostCooldown", nil),
+	div = 1000,
+	{
+		flag("CanVampiricBoost"),
+		value = true,
+	},
+},
+["your_strikes_are_vampirically_boosted"] = {
+	{
+		flag("CanVampiricBoost"),
+		value = true,
+	},
+	{
+		mod("PhysicalDamage", "MORE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Strike }),
+		value = data.gameConstants["VampiricStrikePhysicalDamagePlusPercentFinal"],
+	},
+	{
+		mod("PhysicalDamageLifeLeech", "BASE", nil, ModFlag.Attack, 0, { type = "SkillType", skillType = SkillType.Strike }),
+		value = data.gameConstants["VampiricStrikePhysicalAttackDamageLeechedAsLifePermyriad"] / 100,
+	},
+},
+["gain_corrupted_blood_%_maximum_life_on_hit"] = {
+	mod("SelfCorruptedBloodPercentLifeOnHit", "BASE", nil),
+},
+["consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"] = {
+	mod("CorruptedBloodPercentOnConsumeFreeze", "BASE", nil),
+},
+["hits_cannot_consume_corrupted_blood"] = {
+	flag("HitsCannotConsumeCorruptedBlood"),
+},
+["apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"] = {
+	mod("ParryArmourBreak", "BASE", nil),
+	{
+		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+		value = true,
+	},
+},
+["support_tempered_valour_deflection_rating_%_of_evasion_rating"] = {
+	mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refraction" }),
+},
+["support_tempered_valour_%_armour_to_apply_to_elemental_damage"] = {
+	mod("ArmourAppliesToElementalDamage", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refraction" }),
+},
+["cannot_extract_impale"] = {
+	flag("CannotExtractImpale"),
+},
+["ice_crystal_explosion_cold_damage_can_impale"] = {
+	flag("ColdDamageCanImpale"),
+},
+["ice_crystal_explosion_impales_X_times_on_hit"] = {
+	mod("ImpalesInflictedPerHit", "BASE", nil),
+	{
+		mod("ImpaleChance", "BASE", nil),
+		value = 100,
+	},
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("Damage", "INC", nil),

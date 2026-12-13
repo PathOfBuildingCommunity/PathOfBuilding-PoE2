@@ -1568,6 +1568,10 @@ function calcs.defence(env, actor)
 			output.DeflectChance = (1 - notDeflect * notDeflect) * 100
 		end
 		output.DeflectEffect = m_min(m_max(data.misc.DeflectEffect + modDB:Sum("BASE", nil, "DeflectEffect"), 0), 100)
+		local deflectCritBonus = modDB:Sum("BASE", nil, "DeflectedCritEffect")
+		if deflectCritBonus ~= 0 then
+			output.DeflectedCritEffect = m_min(m_max(output.DeflectEffect + deflectCritBonus, 0), 100)
+		end
 		if breakdown then
 			breakdown.DeflectChance = {
 				s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
@@ -3261,7 +3265,12 @@ function calcs.buildDefenceEstimations(env, actor)
 				DamageIn.EnergyShieldWhenHit = (DamageIn.EnergyShieldWhenHit or 0) + output.EnergyShieldOnSuppress * ( damageCategoryConfig == "Average" and 0.5 or 1 )
 				DamageIn.LifeWhenHit = (DamageIn.LifeWhenHit or 0) + output.LifeOnSuppress * ( damageCategoryConfig == "Average" and 0.5 or 1 )
 			end
-			local effectiveDeflectMulti = output.DeflectChance < 100 and 1 - output.DeflectChance * output.DeflectEffect / 10000 or 1
+			local avgDeflectEffect = output.DeflectEffect
+			if output.DeflectedCritEffect and (output.EffectiveEnemyCritChance or 0) > 0 then
+				local critShare = m_min(m_max(output.EffectiveEnemyCritChance / 100, 0), 1)
+				avgDeflectEffect = output.DeflectEffect * (1 - critShare) + output.DeflectedCritEffect * critShare
+			end
+			local effectiveDeflectMulti = output.DeflectChance < 100 and 1 - output.DeflectChance * avgDeflectEffect / 10000 or 1
 			-- extra avoid chance
 			if damageCategoryConfig == "Projectile" or damageCategoryConfig == "SpellProjectile" then
 				ExtraAvoidChance = ExtraAvoidChance + output.AvoidProjectilesChance

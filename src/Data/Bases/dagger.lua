@@ -92,8 +92,8 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger8"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { dagger = true, default = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
-	implicit = "Ambushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to (21-37)% of Damage dealt",
-	implicitModTypes = { {  }, {  }, },
+	implicit = "Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to (21-37)% of Damage dealt",
+	implicitModTypes = { {  }, },
 	weapon = { PhysicalMin = 13, PhysicalMax = 34, CritChanceBase = 15, AttackRateBase = 1.7, Range = 14, },
 	req = { level = 39, dex = 46, int = 33, },
 }
@@ -211,8 +211,8 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger8Endgame"] = 
 	quality = 20,
 	socketLimit = 3,
 	tags = { dagger = true, default = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
-	implicit = "Ambushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to (21-37)% of Damage dealt",
-	implicitModTypes = { {  }, {  }, },
+	implicit = "Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to (21-37)% of Damage dealt",
+	implicitModTypes = { {  }, },
 	weapon = { PhysicalMin = 20, PhysicalMax = 53, CritChanceBase = 16, AttackRateBase = 1.7, Range = 14, },
 	req = { level = 78, dex = 100, int = 80, },
 }

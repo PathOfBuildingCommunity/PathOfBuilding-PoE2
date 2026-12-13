@@ -1679,6 +1679,9 @@ statMap = {
 #set BladeOfNightStealthPlayer
 #flags
 #mods
+#set BladeOfNightStealthProjectionPlayer
+#flags
+#mods
 #skillEnd
 
 #skill EngulfedInDarknessPlayer
@@ -1900,6 +1903,9 @@ statMap = {
 #set PestilentVolleyPlayer
 #flags
 #mods
+#set PestilentVolleyExplodePlayer
+#flags
+#mods
 #set PestilentVolleyGasDegenPlayer
 #flags
 #mods
@@ -1937,6 +1943,9 @@ statMap = {
 
 #skill ShadowAssaultPlayer
 #set ShadowAssaultPlayer
+#flags
+#mods
+#set ShadowAssaultFinalStrikePlayer
 #flags
 #mods
 #skillEnd
@@ -1998,6 +2007,10 @@ statMap = {
 #skill ViperStrikePlayer
 #set ViperStrikePlayer
 #flags
+#mods
+#set ViperStrikeStealthPlayer
+#flags
+#baseMod skill("showAverage", false)
 #mods
 #skillEnd
 

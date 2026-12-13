@@ -1684,6 +1684,34 @@ function calcs.offence(env, actor, activeSkill)
 			output.StrikeTargets = baseStrikeCount + skillModList:Sum("BASE", skillCfg, "AdditionalStrikeTarget")
 		end
 	end
+	-- Compute DetonationTime before AreaOfEffect so Glaciated (10% inc AoE per second of Detonation Time) can use it
+	if activeSkill.skillTypes[SkillType.DetonatesAfterTime] or activeSkill.skillTypes[SkillType.ThrowsTrap] or activeSkill.skillTypes[SkillType.TriggeredByTrap] or activeSkill.skillTypes[SkillType.Fragment] then
+		local isTrapArming = (activeSkill.skillTypes[SkillType.ThrowsTrap] or activeSkill.skillTypes[SkillType.TriggeredByTrap]) and not activeSkill.skillTypes[SkillType.DetonatesAfterTime]
+		local base = activeSkill.skillModList:Sum("BASE", skillCfg, "DetonationTime") + (isTrapArming and (data.gameConstants["TrapBaseArmingTimeMs"] / 1000) or 0)
+		if base > 0 then
+			local inc, more = calcLib.mods(skillModList, skillCfg, "DetonationTime")
+			output.DetonationTime = base * inc * more
+			skillModList.multipliers["DetonationTimeSeconds"] = output.DetonationTime
+			if breakdown then
+				breakdown.DetonationTime = { }
+				breakdown.multiChain(breakdown.DetonationTime, {
+					base = { "%.2fs ^8(base%s)", base, isTrapArming and " trap arming time" or "" },
+					{ "%.2f ^8(increased/reduced detonation time)", inc },
+					{ "%.2f ^8(more/less detonation time)", more },
+					total = s_format("= %.2fs", output.DetonationTime),
+				})
+			end
+		end
+	end
+
+	-- Sharpened Storm: chance to double number of projectiles fired
+	if skillFlags.projectile then
+		local doubleProjChance = m_min(m_max(skillModList:Sum("BASE", skillCfg, "DoubleProjectilesChance"), 0), 100)
+		if doubleProjChance > 0 then
+			skillModList:NewMod("ProjectileCount", "MORE", doubleProjChance, "Double Projectiles Chance")
+		end
+	end
+
 	if skillFlags.area or skillData.radius or (skillFlags.mine and activeSkill.skillTypes[SkillType.Aura]) then
 		calcAreaOfEffect(skillModList, skillCfg, skillData, skillFlags, output, breakdown)
 	end
@@ -2326,20 +2354,7 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
-	if activeSkill.skillTypes[SkillType.DetonatesAfterTime] then
-		local base = activeSkill.skillModList:Sum("BASE", skillCfg, "DetonationTime")
-		local inc, more = calcLib.mods(skillModList, skillCfg, "DetonationTime")
-		output.DetonationTime = base * inc * more
-		if breakdown then
-			breakdown.DetonationTime = { }
-			breakdown.multiChain(breakdown.DetonationTime, {
-				base = { "%.2fs ^8(base)", base },
-				{ "%.2f ^8(increased/reduced detonation time)", inc },
-				{ "%.2f ^8(more/less detonation time)", more },
-				total = s_format("= %.2fs", output.DetonationTime),
-			})
-		end
-	end
+	-- DetonationTime is computed earlier (before calcAreaOfEffect) so Glaciated can scale AoE from it.
 
 	-- Calculate costs (may be slightly off due to rounding differences)
 	local costs = {
