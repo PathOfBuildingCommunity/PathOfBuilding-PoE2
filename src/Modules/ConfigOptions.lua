@@ -218,6 +218,10 @@ local configSettings = {
 
 	-- Section: Skill-specific options
 	{ section = "Skill Options", col = 2 },
+	{ label = "Adhesive Grenades:", ifSkill = "Adhesive Grenades II" },
+	{ var = "adhesiveGrenadesStationary", type = "count", label = "# of seconds stationary:", ifSkill = "Adhesive Grenades II", tooltip = "The number of seconds grenades have been stationary, which is used to determine the damage bonus from Adhesive Grenades.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:GrenadeStationarySeconds", "BASE", val, "Config")
+	end },
 	{ label = "Arcane Cloak:", ifSkill = "Arcane Cloak"},
 	{ var = "arcaneCloakUsedRecentlyCheck", type = "check", label = "Include in ^x7070FFMana ^7spent Recently?", ifSkill = "Arcane Cloak", tooltip = "When enabled, the mana spent by Arcane Cloak used at full mana \nwill be added to the value provided in # of ^x7070FFMana ^7spent Recently.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArcaneCloakUsedRecently", "FLAG", true, "Config")

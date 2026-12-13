@@ -671,6 +671,10 @@ return function(mod, flag, skill)
 ["global_chance_to_blind_on_hit_%"] = {
 	mod("BlindChance", "BASE", nil),
 },
+["blind_on_hit_vs_enemies_on_full_life"] = {
+	mod("BlindChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "FullLife" }),
+	mult = 100,
+},
 ["global_chance_to_daze_on_hit_%"] = {
 	mod("DazeChance", "BASE", nil),
 },
@@ -1099,6 +1103,10 @@ return function(mod, flag, skill)
 },
 ["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
 	mod("HitsInvertEleResChance", "CHANCE", nil),
+	div = 100,
+},
+["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
+	mod("HitsInvertEleResChance", "CHANCE", nil, 0, 0, { type = "Condition", var = "Empowered" }),
 	div = 100,
 },
 ["global_minimum_added_physical_damage_vs_bleeding_enemies"] = {
@@ -3012,6 +3020,9 @@ return function(mod, flag, skill)
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
+	},
+["base_cannot_apply_parried"] = {
+	flag("CannotParry"),
 },
 -- Other
 ["triggered_skill_damage_+%"] = {
