@@ -709,6 +709,8 @@ local function getCharacterMeleeSkillClass(item)
 	if item and item.base then
 		if item.base.tags.buckler then
 			return "Buckler"
+		elseif item.base.type == "Trap" then
+			return "TrapTool"
 		elseif item.base.weapon then
 			return item.base.subType or item.base.type
 		end
@@ -1002,7 +1004,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("MovementSpeed", "INC", data.characterConstants["movement_velocity_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
 		modDB:NewMod("Speed", "INC", 5, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
 		modDB:NewMod("Speed", "INC", 5, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
-		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"] or data.characterConstants["TrapBaseLimit"] or 0, "Base")
+		modDB:NewMod("ActiveTrapLimit", "BASE", data.gameConstants["TrapBaseLimit"] or 5, "Base")
 		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
 		modDB:NewMod("TrapThrowCount", "BASE", 1, "Base")

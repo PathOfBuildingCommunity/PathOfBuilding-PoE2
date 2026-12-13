@@ -152,6 +152,22 @@ return {
 #setBase Maji Talisman, Physical %s, [ ]
 #setBase Maji Talisman, Elemental %s, [ ]
 
+-- Daggers
+#setBase Cinquedea, Physical %s, [ ]
+#setBase Cinquedea, Elemental %s, [ ]
+#setBase Crescent Dagger, Physical %s, [ ]
+#setBase Crescent Dagger, Elemental %s, [ ]
+#setBase Ornate Knife, Physical %s, [ ]
+#setBase Ornate Knife, Elemental %s, [ ]
+#setBase Ritual Dagger, Physical %s, [ ]
+#setBase Ritual Dagger, Elemental %s, [ ]
+
+-- Trap Tools
+#setBase Masterwork Trap, Physical %s, [ ]
+#setBase Masterwork Trap, Elemental %s, [ ]
+#setBase Mechanised Trap, Physical %s, [ ]
+#setBase Mechanised Trap, Elemental %s, [ ]
+
 -- Not in game yet.
 ---- One Hand Swords
 ---setBase Dark Blade, Physical %s, [ ]

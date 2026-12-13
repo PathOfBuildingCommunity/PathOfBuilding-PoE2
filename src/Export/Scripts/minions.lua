@@ -100,6 +100,7 @@ local itemClassMap = {
 	["Flail"] = "Flail",
 	["Spear"] = "Spear",
 	["Talisman"] = "Talisman",
+	["TrapTool"] = "Trap",
 	["Unarmed"] = "None",
 }
 

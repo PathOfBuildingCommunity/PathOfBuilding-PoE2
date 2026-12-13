@@ -1791,11 +1791,17 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 	end
-	if skillModList:Flag(skillCfg, "CanCreateHazards") then
-		output.HazardRearmChance = m_min(skillModList:Sum("BASE", skillCfg, "HazardRearmChance"), 100)
-		skillModList:NewMod("DPS", "MORE", output.HazardRearmChance, "Chance To Rearm")
+	if skillModList:Flag(skillCfg, "CanCreateHazards") or activeSkill.skillTypes[SkillType.TriggeredByTrap] then
+		output.HazardRearmChance = m_max(skillModList:Sum("BASE", skillCfg, "HazardRearmChance"), 0)
+		if output.HazardRearmChance > 0 then
+			skillModList:NewMod("DPS", "MORE", output.HazardRearmChance, "Chance To Rearm")
+			output.HazardRearmMultiplier = 1 + output.HazardRearmChance / 100
+		end
 		if breakdown then
-			output.HazardRearmChance = skillModList:Sum("BASE", skillCfg, "HazardRearmChance")
+			breakdown.HazardRearmChance = {
+				s_format("%.1f%% ^8(surpassing chance to rearm)", output.HazardRearmChance),
+				s_format("x %.2f ^8(expected activations per hazard)", 1 + output.HazardRearmChance / 100),
+			}
 		end
 	end
 	if activeSkill.skillTypes[SkillType.Link] then
@@ -1884,67 +1890,84 @@ function calcs.offence(env, actor, activeSkill)
 			}
 		end
 	end
-	if (skillFlags.trap or skillFlags.mine) and not (skillData.trapCooldown or skillData.cooldown) then
+	if (skillFlags.trap or skillFlags.mine) and not (skillData.trapCooldown or skillData.cooldown) and not activeSkill.skillTypes[SkillType.TriggeredByTrap] then
 		skillFlags.notAverage = true
 		skillFlags.showAverage = false
 		skillData.showAverage = false
 	end
 	if skillFlags.trap then
-		local baseSpeed = 1 / skillModList:Sum("BASE", skillCfg, "TrapThrowingTime")
-		local timeMod = calcLib.mod(skillModList, skillCfg, "SkillTrapThrowingTime")
-		if timeMod > 0 then
-			baseSpeed = baseSpeed * (1 / timeMod)
+		local isPoe2AttackTrap = skillFlags.attack and (activeSkill.skillTypes[SkillType.ThrowsTrap] or activeSkill.skillTypes[SkillType.TriggeredByTrap]) and actor.weaponData1 and actor.weaponData1.type == "Trap" and actor.weaponData1.AttackRate
+		local baseSpeed
+		if isPoe2AttackTrap then
+			baseSpeed = actor.weaponData1.AttackRate * (skillData.attackSpeedMultiplier and (skillData.attackSpeedMultiplier / 100) or 1)
+			output.TrapThrowingSpeed = baseSpeed * calcLib.mod(skillModList, skillCfg, "Speed", "TrapThrowingSpeed") * output.ActionSpeedMod
+		else
+			baseSpeed = 1 / skillModList:Sum("BASE", skillCfg, "TrapThrowingTime")
+			local timeMod = calcLib.mod(skillModList, skillCfg, "SkillTrapThrowingTime")
+			if timeMod > 0 then
+				baseSpeed = baseSpeed * (1 / timeMod)
+			end
+			output.TrapThrowingSpeed = baseSpeed * calcLib.mod(skillModList, skillCfg, "TrapThrowingSpeed") * output.ActionSpeedMod
 		end
-		output.TrapThrowingSpeed = baseSpeed * calcLib.mod(skillModList, skillCfg, "TrapThrowingSpeed") * output.ActionSpeedMod
 		local trapThrowCount = calcLib.val(skillModList, "TrapThrowCount", skillCfg)
-		if skillData.trapCooldown or skillData.cooldown then
-			trapThrowCount = 1
-		end
 		output.TrapThrowCount = env.modDB:Override(nil, "TrapThrowCount") or trapThrowCount
 		output.TrapThrowingSpeed = m_min(output.TrapThrowingSpeed, data.misc.ServerTickRate)
 		output.TrapThrowingTime = 1 / output.TrapThrowingSpeed
-		skillData.timeOverride = output.TrapThrowingTime / output.TrapThrowCount
+		if not isPoe2AttackTrap then
+			skillData.timeOverride = output.TrapThrowingTime / output.TrapThrowCount
+		end
 		if breakdown then
 			breakdown.TrapThrowingSpeed = { }
 			breakdown.multiChain(breakdown.TrapThrowingSpeed, {
 				label = "Throwing rate:",
 				base = { "%.2f ^8(base throwing rate)", baseSpeed },
-				{ "%.2f ^8(increased/reduced throwing speed)", 1 + skillModList:Sum("INC", skillCfg, "TrapThrowingSpeed") / 100 },
-				{ "%.2f ^8(more/less throwing speed)", skillModList:More(skillCfg, "TrapThrowingSpeed") },
+				{ "%.2f ^8(increased/reduced throwing speed)", 1 + skillModList:Sum("INC", skillCfg, isPoe2AttackTrap and "Speed" or nil, "TrapThrowingSpeed") / 100 },
+				{ "%.2f ^8(more/less throwing speed)", skillModList:More(skillCfg, isPoe2AttackTrap and "Speed" or nil, "TrapThrowingSpeed") },
 				{ "%.2f ^8(action speed modifier)",  output.ActionSpeedMod },
 				total = s_format("= %.2f ^8per second", output.TrapThrowingSpeed),
 			})
 		end
-		if breakdown and timeMod > 0 then
-			breakdown.TrapThrowingTime = { }
-			breakdown.multiChain(breakdown.TrapThrowingTime, {
-				label = "Throwing time:",
-				base = { "%.2f ^8(base throwing time)", 1 / (output.TrapThrowingSpeed * timeMod) },
-				{ "%.2f ^8(total modifier)", timeMod },
-				total = s_format("= %.2f ^8seconds per throw", output.TrapThrowingTime),
-			})
+		if breakdown and not isPoe2AttackTrap then
+			local timeMod = calcLib.mod(skillModList, skillCfg, "SkillTrapThrowingTime")
+			if timeMod > 0 then
+				breakdown.TrapThrowingTime = { }
+				breakdown.multiChain(breakdown.TrapThrowingTime, {
+					label = "Throwing time:",
+					base = { "%.2f ^8(base throwing time)", 1 / (output.TrapThrowingSpeed * timeMod) },
+					{ "%.2f ^8(total modifier)", timeMod },
+					total = s_format("= %.2f ^8seconds per throw", output.TrapThrowingTime),
+				})
+			end
 		end
 
 		local baseCooldown = skillData.trapCooldown or skillData.cooldown
 		if baseCooldown or skillModList:Sum("BASE", skillCfg, "CooldownRecovery") > 0 then
-			if baseCooldown then
-				local temporalisCooldown = skillModList:Sum("BASE", skillCfg, "CooldownRecoveryFromTemporalis")
-				output.TrapCooldown = (baseCooldown + temporalisCooldown) / calcLib.mod(skillModList, skillCfg, "CooldownRecovery")
-				if temporalisCooldown ~= 0 then
-					output.TrapCooldown = m_max(output.TrapCooldown, 0.1)
-				end
-				output.TrapCooldown = m_ceil(output.TrapCooldown * data.misc.ServerTickRate) / data.misc.ServerTickRate
-			else -- Assign Trap Cooldown if the trap/skill does not have cooldown but gain cooldown elsewhere
-				local cooldown, _, _ = calcSkillCooldown(skillModList, skillCfg, skillData)
-				output.TrapCooldown = cooldown;
+			local prevCooldown = skillData.cooldown
+			if not prevCooldown and skillData.trapCooldown then
+				skillData.cooldown = skillData.trapCooldown
 			end
+			local cooldownMode = env.configInput.cooldownMode or "BASE"
+			local cooldown, rounded, _, noCooldownChance = calcSkillCooldown(skillModList, skillCfg, skillData)
+			skillData.cooldown = prevCooldown
+			local effectiveCooldownMultiplier = 1 - noCooldownChance
+			local effectiveCooldown = cooldown * effectiveCooldownMultiplier
+			local averageCooldown = cooldownMode == "AVERAGE" and noCooldownChance > 0
+			output.Cooldown = cooldown
+			output.EffectiveCooldown = averageCooldown and effectiveCooldown or cooldown
+			output.TrapCooldown = output.EffectiveCooldown
 			if breakdown then
 				breakdown.TrapCooldown = {
-					s_format("%.2fs ^8(base)", skillData.trapCooldown or skillData.cooldown or 4),
-					s_format("/ %.2f ^8(increased/reduced cooldown recovery)", 1 + skillModList:Sum("INC", skillCfg, "CooldownRecovery") / 100),
-					"rounded up to nearest server tick",
-					s_format("= %.3fs", output.TrapCooldown)
+					s_format("%.2fs ^8(base)", (baseCooldown or 0) + skillModList:Sum("BASE", skillCfg, "CooldownRecovery")),
+					s_format("/ %.2f ^8(cooldown recovery modifier)", calcLib.mod(skillModList, skillCfg, "CooldownRecovery")),
 				}
+				if averageCooldown then
+					t_insert(breakdown.TrapCooldown, s_format("* %.2f ^8(effect of %d%% chance to not consume cooldown)", effectiveCooldownMultiplier, noCooldownChance * 100))
+				end
+				if rounded then
+					t_insert(breakdown.TrapCooldown, "rounded up to nearest server tick")
+				end
+				t_insert(breakdown.TrapCooldown, s_format("= %.3fs", output.TrapCooldown))
+				breakdown.Cooldown = breakdown.TrapCooldown
 			end
 		end
 		local incArea, moreArea = calcLib.mods(skillModList, skillCfg, "TrapTriggerAreaOfEffect")
@@ -1986,15 +2009,17 @@ function calcs.offence(env, actor, activeSkill)
 			t_insert(breakdown.Cooldown, s_format("= %.3fs", output.Cooldown))
 		end
 	end
-	if skillData.storedUses then
-		local baseUses = skillData.storedUses
+	if skillData.storedUses or skillData.cooldown or skillData.trapCooldown then
+		local baseUses = skillData.storedUses or 1
 		local additionalUses = skillModList:Sum("BASE", skillCfg, "AdditionalCooldownUses")
-		output.StoredUses = baseUses + additionalUses
-		if breakdown then
-			breakdown.StoredUses = { s_format("%d ^8(skill use%s)", baseUses, baseUses == 1 and "" or "s" ) }
-			if additionalUses ~= 0 then
-				t_insert(breakdown.StoredUses, s_format("+ %d ^8(additional use%s)", additionalUses, additionalUses == 1 and "" or "s"))
-				t_insert(breakdown.StoredUses, s_format("= %d ^8(total use%s)", output.StoredUses, output.StoredUses == 1 and "" or "s"))
+		if skillData.storedUses or additionalUses ~= 0 then
+			output.StoredUses = baseUses + additionalUses
+			if breakdown then
+				breakdown.StoredUses = { s_format("%d ^8(skill use%s)", baseUses, baseUses == 1 and "" or "s" ) }
+				if additionalUses ~= 0 then
+					t_insert(breakdown.StoredUses, s_format("+ %d ^8(additional use%s)", additionalUses, additionalUses == 1 and "" or "s"))
+					t_insert(breakdown.StoredUses, s_format("= %d ^8(total use%s)", output.StoredUses, output.StoredUses == 1 and "" or "s"))
+				end
 			end
 		end
 	end
@@ -3609,7 +3634,7 @@ function calcs.offence(env, actor, activeSkill)
 						globalOutput.AncestralCryCastTime = calcWarcryCastTime(value.skillModList, value.skillCfg, value.skillData, actor)
 						globalOutput.AncestralExertsCount = env.modDB:Sum("BASE", nil, "NumAncestralExerts") or 0
 						local baseUptimeRatio = m_min((globalOutput.AncestralExertsCount / globalOutput.Speed) / (globalOutput.AncestralCryCooldown + globalOutput.AncestralCryCastTime), 1) * 100
-						local storedUses = value.skillData.storedUses or 0 + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
+						local storedUses = (value.skillData.storedUses or 0) + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
 						globalOutput.AncestralUpTimeRatio = m_min(100, baseUptimeRatio * storedUses)
 						globalOutput.GlobalWarcryUptimeRatio = globalOutput.GlobalWarcryUptimeRatio + globalOutput.AncestralUpTimeRatio
 						if globalBreakdown then
@@ -3632,7 +3657,7 @@ function calcs.offence(env, actor, activeSkill)
 						globalOutput.InfernalCryCastTime = calcWarcryCastTime(value.skillModList, value.skillCfg, value.skillData, actor)
 						globalOutput.InfernalEmpoweredCount = env.modDB:Sum("BASE", nil, "NumInfernalEmpowers") or 0
 						local baseUptimeRatio = m_min((globalOutput.InfernalEmpoweredCount / globalOutput.Speed) / (globalOutput.InfernalCryCooldown + globalOutput.InfernalCryCastTime), 1) * 100
-						local storedUses = value.skillData.storedUses or 0 + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
+						local storedUses = (value.skillData.storedUses or 0) + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
 						globalOutput.InfernalCryUptimeRatio = m_min(100, baseUptimeRatio * storedUses)
 						globalOutput.GlobalWarcryUptimeRatio = globalOutput.GlobalWarcryUptimeRatio + globalOutput.InfernalCryUptimeRatio
 						if globalBreakdown then
@@ -3660,7 +3685,7 @@ function calcs.offence(env, actor, activeSkill)
 						globalOutput.IntimidatingCryCastTime = calcWarcryCastTime(value.skillModList, value.skillCfg, value.skillData, actor)
 						globalOutput.IntimidatingExertsCount = env.modDB:Sum("BASE", nil, "NumIntimidatingExerts") or 0
 						local baseUptimeRatio = m_min((globalOutput.IntimidatingExertsCount / globalOutput.Speed) / (globalOutput.IntimidatingCryCooldown + globalOutput.IntimidatingCryCastTime), 1) * 100
-						local storedUses = value.skillData.storedUses or 0 + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
+						local storedUses = (value.skillData.storedUses or 0) + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
 						globalOutput.IntimidatingUpTimeRatio = m_min(100, baseUptimeRatio * storedUses)
 						globalOutput.GlobalWarcryUptimeRatio = globalOutput.GlobalWarcryUptimeRatio + globalOutput.IntimidatingUpTimeRatio
 						if globalBreakdown then
@@ -3705,7 +3730,7 @@ function calcs.offence(env, actor, activeSkill)
 						globalOutput.RallyingCryCastTime = calcWarcryCastTime(value.skillModList, value.skillCfg, value.skillData, actor)
 						globalOutput.RallyingExertsCount = env.modDB:Sum("BASE", nil, "NumRallyingExerts") or 0
 						local baseUptimeRatio = m_min((globalOutput.RallyingExertsCount / globalOutput.Speed) / (globalOutput.RallyingCryCooldown + globalOutput.RallyingCryCastTime), 1) * 100
-						local storedUses = value.skillData.storedUses or 0 + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
+						local storedUses = (value.skillData.storedUses or 0) + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
 						globalOutput.RallyingUpTimeRatio = m_min(100, baseUptimeRatio * storedUses)
 						globalOutput.GlobalWarcryUptimeRatio = globalOutput.GlobalWarcryUptimeRatio + globalOutput.RallyingUpTimeRatio
 						if globalBreakdown then
@@ -3751,7 +3776,7 @@ function calcs.offence(env, actor, activeSkill)
 						globalOutput.SeismicCryCastTime = calcWarcryCastTime(value.skillModList, value.skillCfg, value.skillData, actor)
 						globalOutput.SeismicExertsCount = env.modDB:Sum("BASE", nil, "NumSeismicExerts") or 0
 						local baseUptimeRatio = m_min((globalOutput.SeismicExertsCount / globalOutput.Speed) / (globalOutput.SeismicCryCooldown + globalOutput.SeismicCryCastTime), 1) * 100
-						local storedUses = value.skillData.storedUses or 0 + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
+						local storedUses = (value.skillData.storedUses or 0) + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
 						globalOutput.SeismicUpTimeRatio = m_min(100, baseUptimeRatio * storedUses)
 						globalOutput.GlobalWarcryUptimeRatio = globalOutput.GlobalWarcryUptimeRatio + globalOutput.SeismicUpTimeRatio
 						-- account for AoE increase
@@ -3781,7 +3806,7 @@ function calcs.offence(env, actor, activeSkill)
 						if activeSkill.skillTypes[SkillType.Melee] then
 							globalOutput.BattleCryExertsCount = env.modDB:Sum("BASE", nil, "NumBattlemageExerts") or 0
 							local baseUptimeRatio = m_min((globalOutput.BattleCryExertsCount / globalOutput.Speed) / (globalOutput.BattleMageCryCooldown + globalOutput.BattleMageCryCastTime), 1) * 100
-							local storedUses = value.skillData.storedUses or 0 + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
+							local storedUses = (value.skillData.storedUses or 0) + value.skillModList:Sum("BASE", value.skillCfg, "AdditionalCooldownUses")
 							globalOutput.BattlemageUpTimeRatio = m_min(100, baseUptimeRatio * storedUses)
 							globalOutput.GlobalWarcryUptimeRatio = globalOutput.GlobalWarcryUptimeRatio + globalOutput.BattlemageUpTimeRatio
 							if globalBreakdown then
@@ -5643,12 +5668,9 @@ function calcs.offence(env, actor, activeSkill)
 					elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / %.2f) ^8(Duration / Attack Time)", globalOutput[ailment .. "Duration"], (globalOutput.HitTime or output.Time)))
 					end
-					if output.DpsMultiplier ~= 1 then
-						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* %g ^8(DPS multiplier for this skill)", output.DpsMultiplier))
-					end
+					t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("/ %d ^8(max number of stacks)", maxStacks))
+					t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= %.2f", globalOutput[ailment .. "StackPotential"]))
 				end
-				t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("/ %d ^8(max number of stacks)", maxStacks))
-				t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= %.2f", globalOutput[ailment .. "StackPotential"]))
 			end
 
 			-- the amount of damage each application does as % maximum
@@ -5747,7 +5769,7 @@ function calcs.offence(env, actor, activeSkill)
 					end
 				end
 
-				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
+				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect") * calcLib.mod(enemyDB, dotCfg, "Self"..ailment.."Effect", "SelfDamagingAilmentEffect")
 				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
 				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult

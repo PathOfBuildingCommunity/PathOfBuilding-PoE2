@@ -134,6 +134,7 @@ local function or2(a, b)
 	-- Split into high and low 32-bit parts and perform OR operation on both parts
 	local high = bit_bor(m_floor(a / 0x100000000), m_floor(b / 0x100000000))
 	local low = bit_bor(a % 0x100000000, b % 0x100000000)
+	if low < 0 then low = low + 0x100000000 end
 	-- Combine the results
 	return bit_band(high, HIGH_MASK_53) * 0x100000000 + low
 end
@@ -142,6 +143,7 @@ local function and2(a, b)
 	-- Split into high and low 32-bit parts and perform AND operation on both parts
 	local high = bit_band(m_floor(a / 0x100000000), m_floor(b / 0x100000000))
 	local low = bit_band(a % 0x100000000, b % 0x100000000)
+	if low < 0 then low = low + 0x100000000 end
 	-- Combine the results
 	return bit_band(high, HIGH_MASK_53) * 0x100000000 + low
 end
@@ -150,6 +152,7 @@ local function xor2(a, b)
 	-- Split into high and low 32-bit parts and perform XOR operation on both parts
 	local high = bit_bxor(m_floor(a / 0x100000000), m_floor(b / 0x100000000))
 	local low = bit_bxor(a % 0x100000000, b % 0x100000000)
+	if low < 0 then low = low + 0x100000000 end
 	-- Combine the results
 	return bit_band(high, HIGH_MASK_53) * 0x100000000 + low
 end
@@ -264,13 +267,13 @@ ModFlag.Flail =		 0x0000000008000000
 ModFlag.Spear =		 0x0000000010000000
 ModFlag.Warstaff =	 0x0000000020000000
 ModFlag.Talisman =	 0x0000000040000000
-ModFlag.Trap =		 0x0000000080000000
 -- Weapon classes
 ModFlag.WeaponMelee =0x0000000100000000
 ModFlag.WeaponRanged=0x0000000200000000
 ModFlag.Weapon1H =	 0x0000000400000000
 ModFlag.Weapon2H =	 0x0000000800000000
-ModFlag.WeaponMask = 0x0000000F5FFF0000
+ModFlag.Trap =		 0x0000001000000000
+ModFlag.WeaponMask = 0x0000001F5FFF0000
 
 KeywordFlag = { }
 -- Skill keywords

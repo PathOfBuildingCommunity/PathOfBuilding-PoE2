@@ -880,6 +880,130 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],
+-- Daggers
+[[
+Physical Dagger
+Cinquedea
+Crafted: true
+Prefix: LocalIncreasedPhysicalDamagePercent5
+Prefix: LocalIncreasedPhysicalDamagePercentAndAccuracyRating5
+Prefix: LocalAddedPhysicalDamage6
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Elemental Dagger
+Cinquedea
+Crafted: true
+Prefix: LocalAddedFireDamage8
+Prefix: LocalAddedColdDamage8
+Prefix: LocalAddedLightningDamage8
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Physical Dagger
+Crescent Dagger
+Crafted: true
+Prefix: LocalIncreasedPhysicalDamagePercent5
+Prefix: LocalIncreasedPhysicalDamagePercentAndAccuracyRating5
+Prefix: LocalAddedPhysicalDamage6
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Elemental Dagger
+Crescent Dagger
+Crafted: true
+Prefix: LocalAddedFireDamage8
+Prefix: LocalAddedColdDamage8
+Prefix: LocalAddedLightningDamage8
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Physical Dagger
+Ornate Knife
+Crafted: true
+Prefix: LocalIncreasedPhysicalDamagePercent5
+Prefix: LocalIncreasedPhysicalDamagePercentAndAccuracyRating5
+Prefix: LocalAddedPhysicalDamage6
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Elemental Dagger
+Ornate Knife
+Crafted: true
+Prefix: LocalAddedFireDamage8
+Prefix: LocalAddedColdDamage8
+Prefix: LocalAddedLightningDamage8
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Physical Dagger
+Ritual Dagger
+Crafted: true
+Prefix: LocalIncreasedPhysicalDamagePercent5
+Prefix: LocalIncreasedPhysicalDamagePercentAndAccuracyRating5
+Prefix: LocalAddedPhysicalDamage6
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],[[
+Elemental Dagger
+Ritual Dagger
+Crafted: true
+Prefix: LocalAddedFireDamage8
+Prefix: LocalAddedColdDamage8
+Prefix: LocalAddedLightningDamage8
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelWeapon4
+]],
+-- Trap Tools
+[[
+Physical Trap
+Masterwork Trap
+Crafted: true
+Prefix: LocalIncreasedPhysicalDamagePercent5
+Prefix: LocalIncreasedPhysicalDamagePercentAndAccuracyRating5
+Prefix: LocalAddedPhysicalDamageTwoHand6
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
+]],[[
+Elemental Trap
+Masterwork Trap
+Crafted: true
+Prefix: LocalAddedFireDamageTwoHand8_
+Prefix: LocalAddedColdDamageTwoHand8
+Prefix: LocalAddedLightningDamageTwoHand8
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
+]],[[
+Physical Trap
+Mechanised Trap
+Crafted: true
+Prefix: LocalIncreasedPhysicalDamagePercent5
+Prefix: LocalIncreasedPhysicalDamagePercentAndAccuracyRating5
+Prefix: LocalAddedPhysicalDamageTwoHand6
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
+]],[[
+Elemental Trap
+Mechanised Trap
+Crafted: true
+Prefix: LocalAddedFireDamageTwoHand8_
+Prefix: LocalAddedColdDamageTwoHand8
+Prefix: LocalAddedLightningDamageTwoHand8
+Suffix: LocalIncreasedAttackSpeed3
+Suffix: LocalCriticalStrikeChance3
+Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
+]],
 -- Not in game yet.
 ---- One Hand Swords
 ---setBase Dark Blade, Physical %s, [ ]

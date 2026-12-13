@@ -12292,6 +12292,7 @@ skills["HeraldOfIcePlayer"] = {
 		["Spear"] = true,
 		["Staff"] = true,
 		["Talisman"] = true,
+		["Trap"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
 		["Two Hand Sword"] = true,
@@ -24946,6 +24947,7 @@ skills["EngulfedInDarknessPlayer"] = {
 		["Spear"] = true,
 		["Staff"] = true,
 		["Talisman"] = true,
+		["Trap"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
 		["Two Hand Sword"] = true,
@@ -25567,6 +25569,9 @@ skills["ClusterTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that fires a mass of small bomb Projectiles when Triggered. The bombs explode after a delay, or when Detonated. Both the Trap and the bombs Impale enemies with shrapnel when they explode.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -25681,6 +25686,9 @@ skills["ClusterTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowClusterTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.ProjectilesNotFromUser] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.DetonatesAfterTime] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_impale_magnitude_+%_final", 2.5, {  } },
@@ -26003,6 +26011,9 @@ skills["ConcussiveTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.Duration] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "dummy_stat_display_nothing", 0, {  } },
@@ -26120,6 +26131,9 @@ skills["ConcussiveTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowConcussiveTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Wind] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.SkillConsumesFreeze] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "base_skill_area_of_effect_+%", 1, {  } },
@@ -26370,6 +26384,9 @@ skills["ContingencyPlanPlayer"] = {
 	color = 3,
 	description = "Dip into your emergency reserves, gaining a temporary Buff that lets you throw more Traps. Each Trap thrown spends a Cooldown use.",
 	skillTypes = { [SkillType.Cooldown] = true, [SkillType.Buff] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Duration] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 0.5,
 	qualityStats = {
 		{ "base_cooldown_speed_+%", 1, {  } },
@@ -27015,6 +27032,7 @@ skills["EclipsePlayer"] = {
 		["Spear"] = true,
 		["Staff"] = true,
 		["Talisman"] = true,
+		["Trap"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
 		["Two Hand Sword"] = true,
@@ -27144,6 +27162,9 @@ skills["ElectrocutionTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hit is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "dummy_stat_display_nothing", 0, {  } },
@@ -27260,6 +27281,9 @@ skills["ElectrocutionTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowParalysisTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_electrocutes_as_though_dealt_damage_+%_final", 2.5, {  } },
@@ -27589,6 +27613,9 @@ skills["FireTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that deals Fire damage when Triggered and is particularly effective at Igniting targets.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -27703,6 +27730,9 @@ skills["FireTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowFireTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Fire] = true, [SkillType.Detonator] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_ignite_effect_+%_final", 2, {  } },
@@ -27822,6 +27852,9 @@ skills["FreezingTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that emits an icy burst followed by a series of smaller explosions when Triggered, with very high potential to Freeze targets. Extracting Impale from a target Triggers Ice Fragments.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -27936,6 +27969,9 @@ skills["FreezingTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowFreezingTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "freezing_trap_number_of_secondary_explosions", 0.1, { 0 } },
@@ -29170,6 +29206,9 @@ skills["NullTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throws a Trap that rips a hole in space when Triggered, dealing chaos damage and Triggering Grasp of Darkness on each target Hit.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Chaos] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -29284,6 +29323,9 @@ skills["NullTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowNullTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Chaos] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_base_all_damage_%_to_gain_as_chaos", 1, {  } },
@@ -29671,6 +29713,9 @@ skills["PoisonTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that spews Poisonous gas when Triggered. The cloud will explode if hit by a Detonator Skill, creating a fiery blast.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -29785,6 +29830,9 @@ skills["PoisonTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowNoxiousTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Limit] = true, [SkillType.CreatesGasCloud] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_poison_effect_+%_final", 1, { 0 } },
@@ -31884,6 +31932,9 @@ skills["WeaverTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Meta] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -32370,6 +32421,9 @@ skills["DetonatePlayer"] = {
 	color = 3,
 	description = "Trigger all of your placed Traps, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness. ",
 	skillTypes = { [SkillType.Detonator] = true, },
+	weaponTypes = {
+		["Trap"] = true,
+	},
 	castTime = 0.5,
 	qualityStats = {
 		{ "machinations_area_of_effect_+%_final", 0.5, {  } },

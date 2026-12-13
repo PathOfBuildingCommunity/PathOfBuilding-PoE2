@@ -2,6 +2,7 @@
 return function(itemBases)
 
 #type Trap
+#socketLimit 4
 
 #baseMatch BaseType Metadata/Items/Weapons/TwoHandWeapons/TwoHandTraps/AbstractTrapTool
 end

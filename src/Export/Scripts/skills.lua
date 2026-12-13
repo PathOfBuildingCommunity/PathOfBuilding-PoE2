@@ -48,6 +48,7 @@ local weaponClassMap = {
 	["Flail"] = "Flail",
 	["Spear"] = "Spear",
 	["Talisman"] = "Talisman",
+	["TrapTool"] = "Trap",
 }
 
 local gems = { }

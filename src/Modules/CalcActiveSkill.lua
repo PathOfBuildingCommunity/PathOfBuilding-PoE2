@@ -580,6 +580,15 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		if skillFlags.attack then
 			skillFlags.bothWeaponAttack = skillFlags.weapon1Attack and skillFlags.weapon2Attack
 		end
+		-- Handle SkillType.RequiresBothHands (e.g. Duplicity: Dagger main-hand + Dagger/Buckler/Targe off-hand)
+		if skillTypes[SkillType.RequiresBothHands] and activeGrantedEffect.weaponTypes and activeGrantedEffect.weaponTypes["Dagger"] and not activeSkill.summonSkill then
+			local offItem = activeSkill.actor.itemList["Weapon 2"]
+			local hasParryShield = offItem and offItem.base and offItem.base.tags and (offItem.base.tags.buckler or offItem.base.tags.targe)
+			if not skillFlags.weapon2Attack and not hasParryShield then
+				skillFlags.disable = true
+				activeSkill.disableReason = activeSkill.disableReason or "This skill requires an off-hand Dagger, Buckler, or Targe"
+			end
+		end
 	end
 
 	-- Apply stat-map flagged skill flags.

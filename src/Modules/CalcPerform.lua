@@ -946,6 +946,10 @@ local function doActorMisc(env, actor)
 				end
 			end
 		end
+		if modDB:GetCondition("Snared") then
+			local maimEffect = calcLib.mod(actor == env.enemy and env.player.modDB or modDB, nil, "MaimEffect")
+			modDB:NewMod("DamageTaken", "INC", m_floor(data.gameConstants["SnareIncreasedMeleeDamageTaken"] * maimEffect), "Snare", ModFlag.Melee)
+		end
 		if modDB:Flag(nil, "Blind") and not modDB:Flag(nil, "CannotBeBlinded") then
 			if not modDB:Flag(nil, "IgnoreBlindHitChance") then
 				local effect = 1 + modDB:Sum("INC", nil, "BlindEffect", "BuffEffectOnSelf") / 100
