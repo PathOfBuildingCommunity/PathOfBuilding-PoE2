@@ -581,6 +581,9 @@ return {
 } },
 { 1, "Speed", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Attack/Cast Rate", data = {
 	extra = "{2:output:Speed}/s",
+	{ label = "Poison Stored/s", haveOutput = "PlagueBearerStorage", { format = "{2:output:PlagueBearerStorage}", { breakdown = "PlagueBearerStorage" } } },
+	{ label = "Time to Full", haveOutput = "PlagueBearerChargeTime", { format = "{2:output:PlagueBearerChargeTime}s", { breakdown = "PlagueBearerChargeTime" } } },
+	{ label = "Nova Releases/s", haveOutput = "PlagueBearerStored", { format = "{3:output:Speed}", { breakdown = "Speed" } } },
 	{ label = "MH Inc. Att. Speed", bgCol = colorCodes.MAINHANDBG, flag = "weapon1Attack", notFlag = "triggered", { format = "{0:mod:1}%", { modName = "Speed", modType = "INC", cfg = "weapon1", }, }, },
 	{ label = "MH More Att. Speed", bgCol = colorCodes.MAINHANDBG, flag = "weapon1Attack", notFlag = "triggered", { format = "{0:mod:1}%", { modName = "Speed", modType = "MORE", cfg = "weapon1", }, }, },
 	{ label = "MH Att. per second", bgCol = colorCodes.MAINHANDBG, flag = "weapon1Attack", notFlag = "triggered", { format = "{2:output:MainHand.Speed}", { breakdown = "MainHand.Speed" }, }, },

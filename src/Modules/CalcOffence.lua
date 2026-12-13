@@ -191,6 +191,11 @@ end
 
 -- Calculate min/max damage for the given damage type
 local function calcDamage(activeSkill, output, cfg, breakdown, damageType, typeFlags, convDst)
+	-- Unscalable hits use the skill's own damage range before enemy mitigation
+	local skillData = activeSkill.skillData
+	if skillData.unscalableDamage then
+		return skillData[damageType.."Min"] or 0, skillData[damageType.."Max"] or 0
+	end
 	local skillModList = activeSkill.skillModList
 
 	typeFlags = bor(typeFlags, dmgTypeFlags.flags[damageType])
@@ -2796,7 +2801,7 @@ function calcs.offence(env, actor, activeSkill)
 		})
 	end
 
-	local function combineStat(stat, mode, ...)
+	local function combineStat(stat, mode, weightStat)
 		-- Combine stats from Main Hand and Off Hand according to the mode
 		if mode == "OR" or not skillFlags.bothWeaponAttack then
 			output[stat] = output.MainHand[stat] or output.OffHand[stat]
@@ -2818,8 +2823,8 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		elseif mode == "CHANCE" then
 			if output.MainHand[stat] and output.OffHand[stat] then
-				local mainChance = output.MainHand[...] * output.MainHand.HitChance
-				local offChance = output.OffHand[...] * output.OffHand.HitChance
+				local mainChance = output.MainHand[weightStat] * output.MainHand.HitChance
+				local offChance = output.OffHand[weightStat] * output.OffHand.HitChance
 				local mainPortion = mainChance / (mainChance + offChance)
 				local offPortion = offChance / (mainChance + offChance)
 				output[stat] = output.MainHand[stat] * mainPortion + output.OffHand[stat] * offPortion
@@ -2844,14 +2849,9 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		elseif mode == "CHANCE_AILMENT" then
 			if output.MainHand[stat] and output.OffHand[stat] then
-				local mainChance = output.MainHand[...] * output.MainHand.HitChance
-				local offChance = output.OffHand[...] * output.OffHand.HitChance
-				local mainPortion = mainChance / (mainChance + offChance)
-				local offPortion = offChance / (mainChance + offChance)
 				local maxInstance = m_max(output.MainHand[stat], output.OffHand[stat])
 				local minInstance = m_min(output.MainHand[stat], output.OffHand[stat])
-				local stackName = stat:gsub("DPS","") .. "Stacks"
-				local maxInstanceStacks = m_min(1, (globalOutput[stackName] or 1) / (globalOutput[stackName.."Max"] or 1))
+				local maxInstanceStacks = m_min(1, (globalOutput[weightStat] or 1) / (globalOutput[weightStat.."Max"] or 1))
 				output[stat] = maxInstance * maxInstanceStacks + minInstance * (1 - maxInstanceStacks)
 				if breakdown then
 					if not breakdown[stat] then breakdown[stat] = { } end
@@ -3331,6 +3331,19 @@ function calcs.offence(env, actor, activeSkill)
 				})
 			end
 
+		end
+		if output.PlagueBearerStored then
+			local useRate = output.Speed
+			local chargeRate = output.PlagueBearerChargeTime and 1 / output.PlagueBearerChargeTime or 0
+			output.Speed = m_min(useRate, chargeRate)
+			output.Time = output.Speed > 0 and 1 / output.Speed or 0
+			if breakdown then
+				breakdown.Speed = {
+					s_format("%.3f ^8(maximum uses per second)", useRate),
+					s_format("%.3f ^8(full charges per second)", chargeRate),
+					s_format("= %.3f ^8(full releases per second, limited by the lower rate)", output.Speed),
+				}
+			end
 		end
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath or skillData.maxHitRatePerEnemy then
 			--checks if skill has a max hit rate per enemy and adjust hitTimeOverride
@@ -4420,7 +4433,9 @@ function calcs.offence(env, actor, activeSkill)
 				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg, damageTypeLuckyChance, damageTypeHitAvgLucky, damageTypeHitAvgNotLucky = 0, 0, 0, 0, 0
 				if skillFlags.hit and canDeal[damageType] then
 					damageTypeHitMin, damageTypeHitMax = calcDamage(activeSkill, output, cfg, pass == 2 and breakdown and breakdown[damageType], damageType, 0)
-					if pass == 2 and breakdown then
+					if pass == 2 and breakdown and skillData.unscalableDamage then
+						breakdown[damageType] = { damageTypes = { }, s_format("%g to %g ^8(unscalable hit damage)", damageTypeHitMin, damageTypeHitMax) }
+					elseif pass == 2 and breakdown then
 						t_insert(breakdown[damageType], "Hit damage:")
 						t_insert(breakdown[damageType], s_format("%d to %d ^8(total damage)", damageTypeHitMin, damageTypeHitMax))
 						if output.DoubleDamageEffect ~= 0 then
@@ -4461,8 +4476,10 @@ function calcs.offence(env, actor, activeSkill)
 						-- Apply crit multiplier
 						allMult = allMult * output.CritMultiplier
 					end
-					damageTypeHitMin = damageTypeHitMin * allMult
-					damageTypeHitMax = damageTypeHitMax * allMult
+					if not skillData.unscalableDamage then
+						damageTypeHitMin = damageTypeHitMin * allMult
+						damageTypeHitMax = damageTypeHitMax * allMult
+					end
 					if skillModList:Flag(skillCfg, "LuckyHits")
 					or (pass == 2 and damageType == "Lightning" and skillModList:Flag(skillCfg, "LightningNoCritLucky"))
 					or (pass == 1 and skillModList:Flag(skillCfg, "CritLucky"))
@@ -5814,7 +5831,11 @@ function calcs.offence(env, actor, activeSkill)
 				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
 				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
-				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult
+				local unmitigatedDPS = baseVal * effectMod * rateMod * activeAilments
+				if ailment == "Poison" then
+					output.PoisonDPSUnmitigated = unmitigatedDPS
+				end
+				local ailmentDPSUncapped = unmitigatedDPS * effMult
 				local ailmentDPSCapped = m_min(ailmentDPSUncapped, data.misc.DotDpsCap)
 				local minAilmentDPSUncapped = baseMinVal * effectMod * rateMod * activeAilments * effMult
 				local minAilmentDPSCapped = m_min(minAilmentDPSUncapped, data.misc.DotDpsCap)
@@ -6368,9 +6389,10 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- Combine secondary effect stats
 	if isAttack then
+		combineStat("PoisonDPSUnmitigated", "CHANCE_AILMENT", "PoisonStacks")
 		for _, ailment in ipairs({"Bleed", "Poison", "Ignite"}) do
 			combineStat(ailment.."Chance", "AVERAGE")
-			combineStat(ailment.."DPS", "CHANCE_AILMENT", ailment.."Chance")
+			combineStat(ailment.."DPS", "CHANCE_AILMENT", ailment.."Stacks")
 			if skillFlags[ailment:lower() .. "CanStack"] then
 				combineStat(ailment.."Damage", "CHANCE", ailment.."Chance")
 				combineStat("Total"..ailment.."DPS", "DPS")

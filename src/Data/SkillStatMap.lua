@@ -1522,6 +1522,12 @@ return function(mod, flag, skill)
 	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
+["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = {
+	mod("PlagueBearerStorageRate", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
+},
+["plague_bearer_nova_area_+%_final_per_incubation_%"] = {
+	skill("areaPerStoredPercent", nil),
+},
 ["poisons_you_inflict_can_stack_infintely"] = {
 	skillFlag = "necroticPoison",
 },
