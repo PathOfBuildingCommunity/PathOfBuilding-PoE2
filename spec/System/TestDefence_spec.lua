@@ -47,6 +47,36 @@ describe("TestDefence", function()
 		assert.are.equal(5, build.calcsTab.mainEnv.player.modDB:Sum("BASE", nil, "Darkness"))
 	end)
 
+	it("parses flat and percentage Maximum Darkness modifiers and tree nodes without affecting Nightguard", function()
+		build.characterLevelAutoMode = false
+		build.characterLevel = 50
+		local node = build.spec.nodes[14793]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.configTab.input.customMods = "+5 to Maximum Darkness\n20% increased Maximum Darkness"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(100 + 10 * build.characterLevel, output.Nightguard)
+		assert.are.equal(5, build.calcsTab.mainEnv.player.modDB:Sum("BASE", nil, "Darkness"))
+		assert.are.equal(20, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Darkness"))
+
+		-- Verify Shadow passive tree Maximum Darkness nodes parse cleanly with zero remainder
+		for _, nodeId in ipairs({ 50587, 20445, 162, 47569, 61267 }) do
+			local treeNode = build.spec.tree.nodes[nodeId]
+			assert.is_not_nil(treeNode)
+			for _, line in ipairs(treeNode.sd or {}) do
+				if line:find("Maximum Darkness", 1, true) then
+					local mods, extra = modLib.parseMod(line)
+					assert.is_nil(extra, "Unparsed remainder on node " .. nodeId .. ": " .. line)
+					assert.is_true(mods and #mods > 0)
+					assert.are.equal("Darkness", mods[1].name)
+				end
+			end
+		end
+	end)
+
 	it("converts total energy shield modifiers to mana", function()
 		build.configTab.input.customMods = "Convert 100% of maximum Energy Shield to maximum Mana\n100% increased maximum Mana"
 		build.configTab:BuildModList()
