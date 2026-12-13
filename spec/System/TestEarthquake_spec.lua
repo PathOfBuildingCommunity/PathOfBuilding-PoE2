@@ -61,6 +61,33 @@ describe("TestEarthquake", function()
 		assertClose(2, out.HitSpeed)
 	end)
 
+	it("raises the cap with Short Fuse I", function()
+		-- 40% less detonation time: 4 patches over 2.4s
+		local base = setupEarthquake(2, fast)
+
+		newBuild()
+		local out = setupEarthquake(2, fast, nil, "Earthquake 20/0  1\nShort Fuse I 1/0  1")
+		assertClose(2.4, out.DetonationTime)
+		assertClose(4 / 2.4, out.HitSpeed)
+		assertClose(base.AverageDamage, out.AverageDamage)
+		assertClose(base.TotalDPS * 4 / 2.4, out.TotalDPS)
+	end)
+
+	it("raises the cap with Short Fuse II at the cost of damage", function()
+		-- 80% less detonation time: 4 patches over 0.8s, with 30% less damage
+		local base = setupEarthquake(2, fast)
+
+		newBuild()
+		local out = setupEarthquake(2, fast, nil, "Earthquake 20/0  1\nShort Fuse II 1/0  1")
+		assertClose(0.8, out.DetonationTime)
+		assert.is_true(out.Speed > 5, "test assumes more than five attacks per second")
+		assertClose(5, out.HitSpeed)
+		-- Damage rolls are rounded, so the 30% less damage is only approximately x0.7
+		local damageRatio = out.AverageDamage / base.AverageDamage
+		assert.is_true(math.abs(damageRatio - 0.7) < 0.01, string.format("expected about 0.7 times the damage, got %s", tostring(damageRatio)))
+		assertClose(out.AverageDamage * 5 * out.DpsMultiplier, out.TotalDPS)
+	end)
+
 	it("explains the cap in the Calcs tab", function()
 		setupEarthquake(2, fast .. "\nSkills have +1 to Limit")
 		build.calcsTab:BuildOutput()
