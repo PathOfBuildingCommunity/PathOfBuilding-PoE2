@@ -16,6 +16,38 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("drags scrollbars over item slots and the focused item list", function()
+		local tab = build.itemsTab
+		local cursor = stub(_G, "GetCursorPos")
+		local pressed = false
+		local keyDown = stub(_G, "IsKeyDown", function(key) return pressed and key == "LEFTBUTTON" end)
+		finally(function()
+			cursor:revert()
+			keyDown:revert()
+		end)
+
+		local function drag(bar, width, x, y, behind)
+			local viewPort = { x = 0, y = 0, width = width, height = 300 }
+			cursor.returns(x, y)
+			tab:Draw(viewPort, { })
+			assert.is_true(behind:IsMouseOver())
+			pressed = true
+			tab:Draw(viewPort, { { type = "KeyDown", key = "LEFTBUTTON" } })
+			assert.is_true(bar.dragging)
+			cursor.returns(x + 20, y + 20)
+			pressed = false
+			tab:Draw(viewPort, { { type = "KeyUp", key = "LEFTBUTTON" } })
+			assert.is_true(bar.offset > 0)
+			assert.is_false(bar.dragging)
+			bar:SetOffset(0)
+		end
+
+		drag(tab.controls.scrollBarV, 400, 390, 85, tab.slots["Weapon 1"])
+		drag(tab.controls.scrollBarH, 640, 190, 290, tab.slots["Belt"])
+		tab:SelectControl(tab.controls.itemList)
+		drag(tab.controls.scrollBarV, 750, 740, 85, tab.controls.itemList)
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }

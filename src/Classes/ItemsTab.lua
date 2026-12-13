@@ -1487,7 +1487,14 @@ function ItemsTabClass:Draw(viewPort, inputEvents)
 
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
-			if event.key == "v" and IsKeyDown("CTRL") then
+			if event.key == "LEFTBUTTON" and not (self.selControl and self.selControl.dropped) then
+				-- The scrollbars are drawn over the other controls, including the focused list.
+				if self.controls.scrollBarV:IsMouseOver() then
+					self:SelectControl(self.controls.scrollBarV)
+				elseif self.controls.scrollBarH:IsMouseOver() then
+					self:SelectControl(self.controls.scrollBarH)
+				end
+			elseif event.key == "v" and IsKeyDown("CTRL") then
 				local newItem = Paste()
 				if newItem then
 					self:CreateDisplayItemFromRaw(newItem, true)
