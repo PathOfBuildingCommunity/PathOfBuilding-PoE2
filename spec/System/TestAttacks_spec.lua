@@ -512,7 +512,7 @@ describe("TestAttacks", function()
 		return 2 / (1/a + 1/b)
 	end
 	
-	it("correctly calculates dual wield DPS for double hits", function()
+	it("correctly calculates dual wield DPS for alternating hits", function()
 		setupDualWieldTestConditions()
 		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 		runCallback("OnFrame")
@@ -531,9 +531,9 @@ describe("TestAttacks", function()
 		local combinedAvgDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.equals(round((mainHandAvgDmg + offHandAvgDmg) / 2, 4), round(combinedAvgDmg, 4))
 
-		-- DPS (hits twice per attack)
+		-- Mace Strike alternates hands; combinedSpeed is the total hit rate.
 		local combinedDPS = build.calcsTab.mainOutput.TotalDPS
-		assert.are.equals(round(combinedAvgDmg * combinedSpeed * 2,4), round(combinedDPS,4))
+		assert.are.equals(round(combinedAvgDmg * combinedSpeed, 4), round(combinedDPS, 4))
 	end)
 
 	it("correctly calculates dual wield crit chance for double hits", function()
