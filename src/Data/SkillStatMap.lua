@@ -975,6 +975,9 @@ return function(mod, flag, skill)
 ["active_skill_chaos_damage_+%_final"] = {
 	mod("ChaosDamage", "MORE", nil),
 },
+["support_steel_infusion_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil),
+},
 ["elemental_damage_+%"] = {
 	mod("ElementalDamage", "INC", nil),
 },
@@ -1252,6 +1255,9 @@ return function(mod, flag, skill)
 	mod("LightningDamageGainAsChaos", "BASE", nil),
 },
 ["active_skill_base_all_damage_%_to_gain_as_physical"] = {
+	mod("DamageGainAsPhysical", "BASE", nil),
+},
+["non_skill_base_all_damage_%_to_gain_as_physical"] = {
 	mod("DamageGainAsPhysical", "BASE", nil),
 },
 ["active_skill_base_all_damage_%_to_gain_as_lightning"] = {
