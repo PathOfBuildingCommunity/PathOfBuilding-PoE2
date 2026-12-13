@@ -246,5 +246,68 @@ Implicits: 0
 			recalculate()
 			assert.are.equals(30, build.calcsTab.mainEnv.enemyLevel)
 		end)
+
+		it("preserves Lv 1 fixture and Lv 65+ endgame boss clamping while respecting campaign and explicit Uber levels", function()
+			build.characterLevelAutoMode = false
+			build.configTab.input.enemyIsBoss = "Uber"
+			build.configTab.input.enemyLevel = nil
+
+			-- Lv 1 default fixture still clamps to boss floor (>= 82)
+			build.characterLevel = 1
+			build.configTab:BuildModList()
+			recalculate()
+			assert.True(build.calcsTab.mainEnv.enemyLevel >= 82)
+
+			-- Campaign Lv 22 stays at 22
+			build.characterLevel = 22
+			build.configTab:BuildModList()
+			recalculate()
+			assert.are.equals(22, build.calcsTab.mainEnv.enemyLevel)
+
+			-- Endgame Lv 70 clamps to boss floor (>= 82)
+			build.characterLevel = 70
+			build.configTab:BuildModList()
+			recalculate()
+			assert.True(build.calcsTab.mainEnv.enemyLevel >= 82)
+
+			-- Explicit low enemyLevel overrides clamp at endgame
+			build.configTab.input.enemyLevel = 30
+			build.configTab:BuildModList()
+			recalculate()
+			assert.are.equals(30, build.calcsTab.mainEnv.enemyLevel)
+		end)
+
+		it("populates CombinedAvg and WithPoisonDPS for showAverage skills with stacking ailments", function()
+			local mace = new("Item"):Item("Rarity: NORMAL\nSpiked Club")
+			equipInSlot(mace, "Weapon 1")
+			build.configTab.input.customMods = "100% chance to Poison on Hit\nTargets can be affected by +1 of your Poisons at the same time"
+			build.configTab:BuildModList()
+			build.skillsTab:PasteSocketGroup("Earthquake 20/0  1")
+			local sgIdx = #build.skillsTab.socketGroupList
+			build.mainSocketGroup = sgIdx
+			build.skillsTab.socketGroupList[sgIdx].mainActiveSkillCalcs = 1
+			build.skillsTab.socketGroupList[sgIdx].gemList[1].statSet = { EarthquakePlayer = 2 }
+			recalculate()
+			local output = build.calcsTab.mainOutput
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.showAverage)
+			assert.True((output.PoisonDamage or 0) > 0)
+			assert.are.near(output.AverageDamage + output.PoisonDamage, output.CombinedAvg, 1e-3)
+			assert.True((output.WithPoisonDPS or 0) > 0)
+		end)
+
+		it("honors ModStore overrideConditions both true and false across parent ModDB inheritance", function()
+			local parentDB = new("ModDB")
+			parentDB:ModDB()
+			parentDB:NewMod("Condition:Leeching", "FLAG", true, "Test")
+			local childDB = new("ModDB")
+			childDB:ModDB(parentDB)
+			assert.is_true(childDB:GetCondition("Leeching"))
+
+			childDB.overrideConditions["Leeching"] = false
+			assert.is_false(childDB:GetCondition("Leeching"))
+
+			childDB.overrideConditions["OnFullLife"] = true
+			assert.is_true(childDB:GetCondition("OnFullLife"))
+		end)
 	end)
 end)
