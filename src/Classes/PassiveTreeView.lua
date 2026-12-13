@@ -1776,8 +1776,19 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(14)
 	end
 
+	local showedVariantHeader = false
 	local function addModInfoToTooltip(node, i, line, localIncEffect)
-		if node.mods[i] then
+		if node.mods[i] and node.mods[i].isVariantName then
+			tooltip:AddSeparator(14)
+			if not showedVariantHeader then
+				tooltip:AddLine(14, "^7Available node options are:")
+				tooltip:AddLine(6, "")
+				showedVariantHeader = true
+			end
+			if line ~= node.dn then
+				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. line, "FONTIN")
+			end
+		elseif node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
 				-- Modifier debugging info
 				local modStr
