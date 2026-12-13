@@ -1895,11 +1895,13 @@ function calcs.offence(env, actor, activeSkill)
 		skillFlags.showAverage = false
 		skillData.showAverage = false
 	end
-	if skillFlags.trap then
-		local isPoe2AttackTrap = skillFlags.attack and (activeSkill.skillTypes[SkillType.ThrowsTrap] or activeSkill.skillTypes[SkillType.TriggeredByTrap]) and actor.weaponData1 and actor.weaponData1.type == "Trap" and actor.weaponData1.AttackRate
+	local isThrowsTrap = activeSkill.skillTypes[SkillType.ThrowsTrap]
+	local isTriggeredByTrap = activeSkill.skillTypes[SkillType.TriggeredByTrap]
+	if skillFlags.trap or isThrowsTrap then
+		local isPoe2AttackTrap = skillFlags.attack and isThrowsTrap and actor.weaponData1 and actor.weaponData1.type == "Trap" and actor.weaponData1.AttackRate
 		local baseSpeed
 		if isPoe2AttackTrap then
-			baseSpeed = actor.weaponData1.AttackRate * (skillData.attackSpeedMultiplier and (skillData.attackSpeedMultiplier / 100) or 1)
+			baseSpeed = actor.weaponData1.AttackRate * (1 + (skillData.attackSpeedMultiplier or 0) / 100)
 			output.TrapThrowingSpeed = baseSpeed * calcLib.mod(skillModList, skillCfg, "Speed", "TrapThrowingSpeed") * output.ActionSpeedMod
 		else
 			baseSpeed = 1 / skillModList:Sum("BASE", skillCfg, "TrapThrowingTime")
@@ -1970,14 +1972,6 @@ function calcs.offence(env, actor, activeSkill)
 				breakdown.Cooldown = breakdown.TrapCooldown
 			end
 		end
-		local incArea, moreArea = calcLib.mods(skillModList, skillCfg, "TrapTriggerAreaOfEffect")
-		local areaMod = calcAreaMod(incArea, moreArea)
-		output.TrapTriggerRadius = calcRadius(data.misc.TrapTriggerRadiusBase, areaMod)
-		output.TrapTriggerRadiusMetre = output.TrapTriggerRadius / 10
-		if breakdown then
-			local incAreaBreakpoint, moreAreaBreakpoint, redAreaBreakpoint, lessAreaBreakpoint = calcRadiusBreakpoints(data.misc.TrapTriggerRadiusBase, incArea, moreArea)
-			breakdown.TrapTriggerRadius = breakdown.area(data.misc.TrapTriggerRadiusBase, areaMod, output.TrapTriggerRadius, incAreaBreakpoint, moreAreaBreakpoint, redAreaBreakpoint, lessAreaBreakpoint)
-		end
 	elseif skillData.cooldown or skillModList:Sum("BASE", skillCfg, "CooldownRecovery") > 0 then
 		local cooldownMode = env.configInput.cooldownMode or "BASE"
 		local cooldown, rounded, _, noCooldownChance = calcSkillCooldown(skillModList, skillCfg, skillData)
@@ -2007,6 +2001,16 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.Cooldown, s_format("rounded up to nearest server tick"))
 			end
 			t_insert(breakdown.Cooldown, s_format("= %.3fs", output.Cooldown))
+		end
+	end
+	if skillFlags.trap or isThrowsTrap or isTriggeredByTrap then
+		local incArea, moreArea = calcLib.mods(skillModList, skillCfg, "TrapTriggerAreaOfEffect")
+		local areaMod = calcAreaMod(incArea, moreArea)
+		output.TrapTriggerRadius = calcRadius(data.misc.TrapTriggerRadiusBase, areaMod)
+		output.TrapTriggerRadiusMetre = output.TrapTriggerRadius / 10
+		if breakdown then
+			local incAreaBreakpoint, moreAreaBreakpoint, redAreaBreakpoint, lessAreaBreakpoint = calcRadiusBreakpoints(data.misc.TrapTriggerRadiusBase, incArea, moreArea)
+			breakdown.TrapTriggerRadius = breakdown.area(data.misc.TrapTriggerRadiusBase, areaMod, output.TrapTriggerRadius, incAreaBreakpoint, moreAreaBreakpoint, redAreaBreakpoint, lessAreaBreakpoint)
 		end
 	end
 	if skillData.storedUses or skillData.cooldown or skillData.trapCooldown then
@@ -5668,9 +5672,12 @@ function calcs.offence(env, actor, activeSkill)
 					elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / %.2f) ^8(Duration / Attack Time)", globalOutput[ailment .. "Duration"], (globalOutput.HitTime or output.Time)))
 					end
-					t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("/ %d ^8(max number of stacks)", maxStacks))
-					t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= %.2f", globalOutput[ailment .. "StackPotential"]))
+					if output.DpsMultiplier ~= 1 then
+						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* %g ^8(DPS multiplier for this skill)", output.DpsMultiplier))
+					end
 				end
+				t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("/ %d ^8(max number of stacks)", maxStacks))
+				t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= %.2f", globalOutput[ailment .. "StackPotential"]))
 			end
 
 			-- the amount of damage each application does as % maximum
@@ -5769,7 +5776,7 @@ function calcs.offence(env, actor, activeSkill)
 					end
 				end
 
-				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect") * calcLib.mod(enemyDB, dotCfg, "Self"..ailment.."Effect", "SelfDamagingAilmentEffect")
+				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
 				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
 				local activeAilments = m_min(ailmentStacks, maxStacks)
 				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult

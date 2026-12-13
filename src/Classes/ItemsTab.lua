@@ -3376,6 +3376,10 @@ function ItemsTabClass:CorruptDisplayItem() -- todo implement vaal orb new outco
 	main:OpenPopup(620, 103 + enchantNum * 20, "Corrupted Item", controls)
 end
 
+function ItemsTabClass:GetEssenceItemType(item)
+	return (item.type == "Staff" and item.base.subType) or (item.type == "Trap" and "TrapTool") or item.type
+end
+
 -- Opens the custom modifier popup
 function ItemsTabClass:AddCustomModifierToDisplayItem()
 	local controls = { }
@@ -3474,7 +3478,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				return modA.level > modB.level
 			end)
 		elseif sourceId == "ESSENCE" then
-			local itemType = (self.displayItem.type == "Staff" and self.displayItem.base.subType) or (self.displayItem.type == "Trap" and "TrapTool") or self.displayItem.type
+			local itemType = self:GetEssenceItemType(self.displayItem)
 			for _, essence in pairs(self.build.data.essences) do
 				local modId = essence.mods[itemType]
 				if modId then

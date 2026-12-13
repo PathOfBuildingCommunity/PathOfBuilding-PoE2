@@ -56,14 +56,16 @@ describe("TestTrapTool", function()
 		end
 		assert.is_true(foundMechanism, "Expected Ancient Rune of Mechanism in GetValidRunesForItem")
 
-		local foundTrapEssence = false
+		local itemType = build.itemsTab:GetEssenceItemType(item)
+		assert.are.equals("TrapTool", itemType)
+		local resolvedEssenceMods = 0
 		for _, essence in pairs(build.data.essences) do
-			if essence.mods["TrapTool"] then
-				foundTrapEssence = true
-				break
+			local modId = essence.mods[itemType]
+			if modId and (item.affixes[modId] or data.itemMods.Exclusive[modId]) then
+				resolvedEssenceMods = resolvedEssenceMods + 1
 			end
 		end
-		assert.is_true(foundTrapEssence)
+		assert.True(resolvedEssenceMods > 0, "Expected TrapTool Essence lookup to resolve at least one Essence mod")
 	end)
 
 	it("preserves ModFlag.Trap bitmask operations without corrupting Weapon2H", function()
@@ -77,21 +79,11 @@ describe("TestTrapTool", function()
 		assert.are.equals(ModFlag.Trap, AND64(ModFlag.WeaponMask, ModFlag.Trap))
 	end)
 
-	it("initializes ActiveTrapLimit to 5 and TrapTriggerRadiusBase to gameConstants", function()
+	it("calculates TrapThrowingSpeed, TrapCooldown, TrapThrowCount, TrapTriggerRadius, and ActiveTrapLimit on PoE2 Traps", function()
 		assert.are.equals(data.gameConstants["TrapBaseDetectionRadius"], data.misc.TrapTriggerRadiusBase)
 		assert.are.equals(16, data.misc.TrapTriggerRadiusBase)
-		equipItem("Rarity: NORMAL\nMasterwork Trap", "Weapon 1")
-		build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
-		build.mainSocketGroup = #build.skillsTab.socketGroupList
-		recalculate()
-		assert.are.equals(5, build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "ActiveTrapLimit"))
-		assert.are.equals(ModFlag.Trap, AND64(build.calcsTab.mainEnv.player.mainSkill.weapon1Flags, ModFlag.Trap))
-	end)
 
-	it("calculates AdditionalCooldownUses and surpassing HazardRearmChance on Traps", function()
-		equipItem("Rarity: NORMAL\nMasterwork Trap", "Weapon 1")
-		build.configTab.input.customMods = "Skills which Throw Traps have +1 Cooldown Use\nTraps have 150% Surpassing Chance to Rearm"
-		build.configTab:BuildModList()
+		equipItem("Rarity: NORMAL\nBasket Trap", "Weapon 1") -- AttackRateBase = 1.8
 		build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
 		local sgIdx = #build.skillsTab.socketGroupList
 		build.mainSocketGroup = sgIdx
@@ -104,14 +96,155 @@ describe("TestTrapTool", function()
 		end
 		assert.is_not_nil(throwIdx)
 		assert.is_not_nil(detIdx)
+
 		sg.mainActiveSkill = throwIdx
 		recalculate()
-		assert.True((build.calcsTab.mainOutput.StoredUses or 0) >= 2)
-		assert.are.equals(150, build.calcsTab.mainOutput.HazardRearmChance)
+		assert.are.equals(ModFlag.Trap, AND64(build.calcsTab.mainEnv.player.mainSkill.weapon1Flags, ModFlag.Trap))
+		assert.are.equals(5, build.calcsTab.mainOutput.ActiveTrapLimit)
+		assert.are.equals(16, build.calcsTab.mainOutput.TrapTriggerRadius)
+		assert.are.near(1.6, build.calcsTab.mainOutput.TrapTriggerRadiusMetre, 1e-4)
+		assert.are.equals(1, build.calcsTab.mainOutput.TrapThrowCount)
+		assert.are.near(1.8, build.calcsTab.mainOutput.TrapThrowingSpeed, 0.01)
+		assert.are.near(1 / 1.8, build.calcsTab.mainOutput.TrapThrowingTime, 0.01)
+		assert.are.near(6.0, build.calcsTab.mainOutput.TrapCooldown, 0.05)
 
+		-- Swapping to slower Lead Trap (1.5 APS) and adding Cooldown Recovery + extra throw must update calculated outputs
+		equipItem("Rarity: NORMAL\nLead Trap", "Weapon 1")
+		build.configTab.input.customMods = "100% increased Cooldown Recovery Rate\nThrow an additional Trap"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.near(1.5, build.calcsTab.mainOutput.TrapThrowingSpeed, 0.01)
+		assert.are.near(1 / 1.5, build.calcsTab.mainOutput.TrapThrowingTime, 0.01)
+		assert.are.equals(2, build.calcsTab.mainOutput.TrapThrowCount)
+		assert.are.near(3.0, build.calcsTab.mainOutput.TrapCooldown, 0.05)
+
+		-- TriggeredByTrap skill gets trigger radius / limit without inheriting throwing speed
 		sg.mainActiveSkill = detIdx
 		recalculate()
+		assert.are.equals(16, build.calcsTab.mainOutput.TrapTriggerRadius)
+		assert.is_nil(build.calcsTab.mainOutput.TrapThrowingSpeed)
+	end)
+
+	it("calculates exact baseline vs modified StoredUses on Traps and cooldown skills without storedUses", function()
+		equipItem("Rarity: NORMAL\nMasterwork Trap", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
+		local sgIdx = #build.skillsTab.socketGroupList
+		build.mainSocketGroup = sgIdx
+		recalculate()
+		local sg = build.skillsTab.socketGroupList[sgIdx]
+		local throwIdx
+		for idx, disp in ipairs(sg.displaySkillList or {}) do
+			if disp.activeEffect.grantedEffect.id == "FireTrapThrowPlayer" then throwIdx = idx end
+		end
+		assert.is_not_nil(throwIdx)
+		sg.mainActiveSkill = throwIdx
+		recalculate()
+		assert.are.equals(2, build.calcsTab.mainOutput.StoredUses)
+
+		build.configTab.input.customMods = "Skills which Throw Traps have +1 Cooldown Use"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(3, build.calcsTab.mainOutput.StoredUses)
+
+		-- Cooldown skill with no exported storedUses: nil by default, 1 + additionalUses when AdditionalCooldownUses is added
+		local level20 = data.skills["FireTrapThrowPlayer"].levels[20]
+		local origStoredUses = level20.storedUses
+		level20.storedUses = nil
+		local ok, err = pcall(function()
+			build.configTab.input.customMods = ""
+			build.configTab:BuildModList()
+			recalculate()
+			assert.is_nil(build.calcsTab.mainOutput.StoredUses)
+
+			build.configTab.input.customMods = "Skills which Throw Traps have +1 Cooldown Use"
+			build.configTab:BuildModList()
+			recalculate()
+			assert.are.equals(2, build.calcsTab.mainOutput.StoredUses)
+		end)
+		level20.storedUses = origStoredUses
+		assert.is_true(ok, err)
+	end)
+
+	it("isolates Trap-specific rearm from non-Trap Hazards while allowing Hazard rearm on both", function()
+		-- 1. Fire Trap detonation: both Trap-specific and Hazard-specific rearm apply
+		equipItem("Rarity: NORMAL\nMasterwork Trap", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
+		local sgIdx = #build.skillsTab.socketGroupList
+		build.mainSocketGroup = sgIdx
+		recalculate()
+		local sg = build.skillsTab.socketGroupList[sgIdx]
+		local detIdx
+		for idx, disp in ipairs(sg.displaySkillList or {}) do
+			if disp.activeEffect.grantedEffect.id == "FireTrapPlayer" then detIdx = idx end
+		end
+		assert.is_not_nil(detIdx)
+		sg.mainActiveSkill = detIdx
+
+		build.configTab.input.customMods = "Traps have 150% Surpassing Chance to Rearm"
+		build.configTab:BuildModList()
+		recalculate()
 		assert.are.equals(150, build.calcsTab.mainOutput.HazardRearmChance)
+
+		build.configTab.input.customMods = "Hazards have 150% Surpassing Chance to Rearm"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(150, build.calcsTab.mainOutput.HazardRearmChance)
+
+		-- 2. Spearfield (non-Trap Hazard): Trap-specific rearm MUST NOT apply; Hazard-specific rearm MUST apply
+		newBuild()
+		equipItem("Rarity: NORMAL\nWinged Spear", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("Spearfield 20/0  1")
+		sgIdx = #build.skillsTab.socketGroupList
+		build.mainSocketGroup = sgIdx
+		recalculate()
+		sg = build.skillsTab.socketGroupList[sgIdx]
+		local spearSkill = sg.displaySkillList[1]
+		local spearGe = spearSkill and spearSkill.activeEffect and spearSkill.activeEffect.grantedEffect
+		assert.is_not_nil(spearGe)
+		spearSkill.activeEffect.srcInstance.statSet = { [spearGe.id] = 2 }
+		build.configTab.input.customMods = "Traps have 150% Surpassing Chance to Rearm"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(0, build.calcsTab.mainOutput.HazardRearmChance)
+
+		build.configTab.input.customMods = "Hazards have 150% Surpassing Chance to Rearm"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.are.equals(150, build.calcsTab.mainOutput.HazardRearmChance)
+
+		-- 3. Ordinary non-Hazard attack: neither applies
+		newBuild()
+		equipItem("Rarity: NORMAL\nSpiked Club", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeMacePlayer Mace Strike 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		build.configTab.input.customMods = "Traps have 150% Surpassing Chance to Rearm\nHazards have 150% Surpassing Chance to Rearm"
+		build.configTab:BuildModList()
+		recalculate()
+		assert.is_nil(build.calcsTab.mainOutput.HazardRearmChance)
+	end)
+
+	it("exposes Snared config checkbox only when a Snare source is present and implies Maimed", function()
+		local function isSnareOptionShown()
+			local ctrl = build.configTab.varControls and build.configTab.varControls["conditionEnemySnared"]
+			return ctrl and ctrl:IsShown() or false
+		end
+
+		equipItem("Rarity: NORMAL\nBasket Trap", "Weapon 1")
+		build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		recalculate()
+		assert.is_false(isSnareOptionShown())
+
+		-- Snare Trap implicit "Snares targets Hit" -> sets CanSnare flag and shows ConfigTab checkbox
+		equipItem("Rarity: NORMAL\nSnare Trap\nImplicits: 1\nSnares targets Hit", "Weapon 1")
+		assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillModList:Flag(nil, "CanSnare"))
+		assert.is_true(isSnareOptionShown())
+
+		build.configTab.input.conditionEnemySnared = true
+		build.configTab:BuildModList()
+		recalculate()
+		assert.is_true(build.calcsTab.mainEnv.enemyDB:GetCondition("Snared"))
+		assert.is_true(build.calcsTab.mainEnv.enemyDB:GetCondition("Maimed"))
 	end)
 
 	it("applies Snared +20% melee damage taken scaled by MaimEffect", function()

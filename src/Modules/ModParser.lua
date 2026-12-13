@@ -4736,8 +4736,6 @@ local specialModList = {
 	["can have up to (%d+) additional traps? placed at a time"] = function(num) return { mod("ActiveTrapLimit", "BASE", num) } end,
 	["can have (%d+) fewer traps placed at a time"] = function(num) return { mod("ActiveTrapLimit", "BASE", -num) } end,
 	["skills which throw traps have %+(%d+) cooldown uses?"] = function(num) return { mod("AdditionalCooldownUses", "BASE", num, { type = "SkillType", skillType = SkillType.ThrowsTrap }) } end,
-	["(%d+)%% chance per ailment on enemies you kill to gain a cooldown use of your traps"] = function(num) return { mod("TrapCooldownUseOnKillPerAilmentChance", "BASE", num) } end,
-	["trap rearm time is ([%d%.]+) seconds?"] = function(num) return { mod("TrapRearmTime", "OVERRIDE", num) } end,
 	["snares targets hit"] = { flag("CanSnare") },
 	["can have up to (%d+) additional remote mines? placed at a time"] = function(num) return { mod("ActiveMineLimit", "BASE", num) } end,
 	-- Additional trap & mine throw
@@ -4752,7 +4750,7 @@ local specialModList = {
 	-- Hazards
 	["(%d+)%% increased damage for each hazard triggered recently, up to (%d+)%%"] = function(num, _, limit) return { mod("Damage", "INC", tonumber(num), { type = "Multiplier", var = "HazardsTriggeredRecently", globalLimit = tonumber(limit), globalLimitKey = "DmgPerHazardRecently" }) } end,
 	["hazards have (%d+)%% chance to rearm after they are triggered"] = function(num) return { mod("HazardRearmChance", "BASE", tonumber(num), { type = "SkillType", skillTypeList = { SkillType.Hazard, SkillType.TriggeredByTrap } }) } end,
-	["traps have (%d+)%% surpassing chance to rearm"] = function(num) return { mod("HazardRearmChance", "BASE", tonumber(num), { type = "SkillType", skillTypeList = { SkillType.Hazard, SkillType.TriggeredByTrap } }) } end,
+	["traps have (%d+)%% surpassing chance to rearm"] = function(num) return { mod("HazardRearmChance", "BASE", tonumber(num), { type = "SkillType", skillTypeList = { SkillType.ThrowsTrap, SkillType.TriggeredByTrap } }) } end,
 	["hazards have (%d+)%% surpassing chance to rearm"] = function(num) return { mod("HazardRearmChance", "BASE", tonumber(num), { type = "SkillType", skillTypeList = { SkillType.Hazard, SkillType.TriggeredByTrap } }) } end,
 	-- Totems
 	["can have up to (%d+) additional totems? summoned at a time"] = function(num) return { mod("ActiveTotemLimit", "BASE", num) } end,
