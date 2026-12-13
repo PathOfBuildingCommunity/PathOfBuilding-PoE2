@@ -3052,6 +3052,7 @@ return function(mod, flag, skill)
 ["evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"] = {
 	mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Batwing Brume" }),
 },
+-- cspell:ignore batswarm batstorm Detonatable cant
 ["from_stealth_batswarm_duration_+%_final"] = {
 	mod("Duration", "MORE", nil, 0, 0, { type = "Condition", var = "Ambushing" }),
 },
