@@ -342,7 +342,7 @@ function GemTooltip.AddQualityInfo(tooltip, build, gemData, showRange)
 			if lastName then
 				tooltip:AddSeparator(10)
 			end
-			tooltip:AddLine(18, colorCodes.GEM .. entry.name)
+			tooltip:AddLine(fontSizeBig, colorCodes.GEM .. entry.name, "FONTIN SC")
 			if not showRange then
 				tooltip:AddLine(16, colorCodes.NORMAL .. "At +20% Quality:")
 			end
