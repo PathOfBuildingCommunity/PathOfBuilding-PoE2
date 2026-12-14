@@ -1,30 +1,8 @@
 if not table.containsId then
 	dofile("Scripts/mods.lua")
 end
-local catalystTags = {
-	["attack"] = true,
-	["speed"] = true,
-	["life"] = true,
-	["mana"] = true,
-	["caster"] = true,
-	["attribute"] = true,
-	["physical"] = true,
-	["fire"] = true,
-	["cold"] = true,
-	["lightning"] = true,
-	["chaos"] = true,
-	["defences"] = true,
-	["minion"] = true,
-}
-
-local function getCatalystTagPrefix(modTags)
-	local tags = { }
-	for _, tag in ipairs(modTags) do
-		if catalystTags[tag] then
-			table.insert(tags, tag)
-		end
-	end
-	return tags[1] and "{tags:"..table.concat(tags, ",").."}" or ""
+local function getTagPrefix(modTags)
+	return modTags and modTags[1] and "{tags:"..table.concat(modTags, ",").."}" or ""
 end
 
 local itemTypes = {
@@ -107,7 +85,6 @@ local modVeiled = LoadModule("../Data/ModVeiled.lua")
 
 for _, name in ipairs(itemTypes) do
 	local out = io.open("../Data/Uniques/"..name..".lua", "w")
-	local useCatalystTags = name == "amulet" or name == "ring" or name == "jewel"
 	local lines = { }
 	local implicitLines = { }
 	local grantedSkillLines = { }
@@ -135,7 +112,7 @@ for _, name in ipairs(itemTypes) do
 				for baseLine in base.implicit:gmatch("[^\n]+") do
 					implicitIndex = implicitIndex + 1
 					local modTypes = base.implicitModTypes and base.implicitModTypes[implicitIndex] or { }
-					local prefix = useCatalystTags and getCatalystTagPrefix(modTypes) or ""
+					local prefix = getTagPrefix(modTypes)
 					for _, implicitLine in ipairs(variantBaseImplicitLines[stripLineTags(baseLine)] or { prefix..baseLine }) do
 						if isGrantedSkillLine(implicitLine) then
 							table.insert(finalImplicitLines, implicitLine)
@@ -201,9 +178,7 @@ for _, name in ipairs(itemTypes) do
 			if mod then
 				modLines = modLines + 1
 				prefix = prefix..(mod.unscalable and "{unscalable}" or "")
-				if useCatalystTags then
-					prefix = prefix..getCatalystTagPrefix(mod.modTags)
-				end
+				prefix = prefix..getTagPrefix(mod.modTags)
 				prefix = prefix..fractured
 				if mod.modTags then
 					for _, tag in ipairs(mod.modTags) do
