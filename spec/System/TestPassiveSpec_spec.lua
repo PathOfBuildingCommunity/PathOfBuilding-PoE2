@@ -611,7 +611,7 @@ Item Level: 80
 		for _, pathNode in ipairs(node.path) do
 			table.insert(hashList, pathNode.id)
 		end
-		-- Loading a build imports its nodes twice
+		-- Character import passes no choice for the node; importing again must not apply one either
 		for _ = 1, 2 do
 			spec:ImportFromNodeList(nil, acolyte.classId, acolyte.ascendClassId, 0, hashList, { }, { }, { })
 		end
