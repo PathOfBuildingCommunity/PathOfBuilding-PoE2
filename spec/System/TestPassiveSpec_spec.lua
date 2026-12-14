@@ -600,6 +600,33 @@ Item Level: 80
 		return node
 	end
 
+	it("applies none of the options of a choice node saved without a choice", function()
+		local spec = build.spec
+		local acolyte = spec.tree.ascendNameMap["Acolyte of Chayula"]
+		spec:SelectClass(acolyte.classId)
+		spec:SelectAscendClass(acolyte.ascendClassId)
+		local node = spec.nodes[52395]
+		assert.True(node.isMultipleChoiceVariant)
+		local hashList = { }
+		for _, pathNode in ipairs(node.path) do
+			table.insert(hashList, pathNode.id)
+		end
+		-- Loading a build imports its nodes twice
+		for _ = 1, 2 do
+			spec:ImportFromNodeList(nil, acolyte.classId, acolyte.ascendClassId, 0, hashList, { }, { }, { })
+		end
+
+		assert.True(node.alloc)
+		assert.falsy(node.modList:Flag(nil, "BreachFlameOnlyRed"))
+		assert.falsy(node.modList:Flag(nil, "BreachFlameOnlyBlue"))
+		assert.True(#node.sd > #node.stats)
+
+		assert.True(spec:SwitchVariantNode(node.id, 56331))
+		spec:BuildAllDependsAndPaths()
+		assert.True(node.modList:Flag(nil, "BreachFlameOnlyRed"))
+		assert.falsy(node.modList:Flag(nil, "BreachFlameOnlyBlue"))
+	end)
+
 	it("rebuilds an allocated jewel socket's distance from the class start", function()
 		local socket = build.spec.nodes[60735]
 		build.spec:AllocNode(socket)

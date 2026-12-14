@@ -465,8 +465,15 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 	return self
 end
 
+-- sd tables that also list every option of a choice node, for display only
+local choiceListings = setmetatable({ }, { __mode = "k" })
+
 function PassiveTreeClass:ProcessStats(node, startIndex)
 	startIndex = startIndex or 1
+	local listsChoices = startIndex == 1 and node.sd and choiceListings[node.sd]
+	if listsChoices then
+		node.sd = copyTable(node.stats)
+	end
 	if startIndex == 1 then
 		node.modKey = ""
 		node.mods = { }
@@ -542,6 +549,25 @@ function PassiveTreeClass:ProcessStats(node, startIndex)
 	if node.type == "Keystone" then
 		node.keystoneMod = modLib.createMod("Keystone", "LIST", node.dn, "Tree"..node.id)
 	end
+	if listsChoices then
+		self:ListChoices(node)
+	end
+end
+
+-- Cache all choices for display and search without adding their effects to modList.
+function PassiveTreeClass:ListChoices(node)
+	node.sd = copyTable(node.stats)
+	for _, option in ipairs(node.options) do
+		t_insert(node.sd, option.dn)
+		t_insert(node.mods, { isVariantName = true })
+		for i, line in ipairs(option.sd) do
+			if not isValueInArray(node.stats, line) then
+				t_insert(node.sd, line)
+				t_insert(node.mods, option.mods[i])
+			end
+		end
+	end
+	choiceListings[node.sd] = true
 end
 
 -- Common processing code for nodes (used for both real tree nodes and subgraph nodes)
@@ -613,19 +639,8 @@ function PassiveTreeClass:ProcessNode(node)
 		end
 	end
 
-	-- Cache all choices for display and search without adding their effects to modList.
 	if node.isMultipleChoiceVariant then
-		node.sd = copyTable(node.stats)
-		for _, option in ipairs(node.options) do
-			t_insert(node.sd, option.dn)
-			t_insert(node.mods, { isVariantName = true })
-			for i, line in ipairs(option.sd) do
-				if not isValueInArray(node.stats, line) then
-					t_insert(node.sd, line)
-					t_insert(node.mods, option.mods[i])
-				end
-			end
-		end
+		self:ListChoices(node)
 	end
 end
 
