@@ -226,7 +226,7 @@ statMap = {
 #from item
 #skill StaffConsecratePlayer
 #set StaffConsecratePlayer
-#flags spell duration
+#flags area spell duration
 #mods
 #skillEnd
 
@@ -493,7 +493,7 @@ statMap = {
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags attack area
+#flags nonWeaponAttack area
 #mods
 #skillEnd
 
@@ -1215,7 +1215,7 @@ statMap = {
 #from item
 #skill ValakosChargePlayer
 #set ValakosChargePlayer
-#flags area
+#flags buff
 #mods
 #set ValakosChargeArcPlayer
 #flags spell chaining

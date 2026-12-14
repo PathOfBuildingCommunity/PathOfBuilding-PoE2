@@ -7,7 +7,7 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill AlchemistsBoonPlayer
 #set AlchemistsBoonPlayer
-#flags area aura
+#flags aura
 statMap = {
 	["skill_alchemists_boon_generate_x_charges_for_any_flask_per_minute"] = {
 		mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Alchemists Boon" }),
@@ -100,7 +100,7 @@ statMap = {
 #minionList
 #skill SummonBeastPlayer
 #set SummonBeastPlayer
-#flags spell minion summonBeast duration
+#flags minion summonBeast
 #mods
 #skillEnd
 
@@ -281,7 +281,7 @@ statMap = {
 
 #skill IceTippedArrowsPlayer
 #set IceTippedArrowsPlayer
-#flags duration
+#flags duration spell
 #mods
 #skillEnd
 
@@ -296,7 +296,7 @@ statMap = {
 #flags attack projectile
 #mods
 #set LightningArrowArcPlayer
-#flags attack projectile
+#flags attack projectile chaining
 #mods
 #skillEnd
 
@@ -696,7 +696,7 @@ statMap = {
 
 #skill VoltaicMarkPlayer
 #set VoltaicMarkPlayer
-#flags spell
+#flags duration
 statMap = {
 	["thaumaturgist_mark_hit_damage_electrocute_multiplier_+%"] = {
 		mod("ElectrocuteBuildup", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -769,7 +769,7 @@ statMap = {
 
 #skill TriggeredWindDancerPlayer
 #set TriggeredWindDancerPlayer
-#flags attack area melee
+#flags attack area
 statMap = {
 	["wind_dancer_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WindDancerStacks", limitVar = "WindDancerStacksLimit" }),

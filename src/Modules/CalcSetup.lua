@@ -1913,7 +1913,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local mainItem = build.itemsTab.items[build.itemsTab.slots[slots[1]].selItemId]
 				local offItem = build.itemsTab.items[build.itemsTab.slots[slots[2]].selItemId]
 				local skillsForMainHand = data.characterMeleeSkills[getCharacterMeleeSkillClass(mainItem)]
-				local defaultGems = skillsForMainHand and skillsForMainHand[getCharacterMeleeSkillClass(offItem)]
+				local defaultGems = skillsForMainHand and (skillsForMainHand[getCharacterMeleeSkillClass(offItem)] or skillsForMainHand.Any)
 				for _, gemData in ipairs(defaultGems or { }) do
 					if gemData then
 						t_insert(env.grantedSkills, {

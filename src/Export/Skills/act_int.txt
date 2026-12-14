@@ -103,7 +103,7 @@ statMap = {
 
 #skill BlinkReservationPlayer
 #set BlinkReservationPlayer
-#flags spell
+#flags
 #mods
 #skillEnd
 
@@ -259,7 +259,7 @@ statMap = {
 		mod("ChargedStaffBuffDuration", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
 	},
 },
-#flags attack area duration
+#flags duration spell
 #mods
 #skillEnd
 
@@ -305,7 +305,7 @@ statMap = {
 
 #skill ConvalescencePlayer
 #set ConvalescencePlayer
-#flags
+#flags spell
 #mods
 #skillEnd
 
@@ -340,7 +340,7 @@ statMap = {
 
 #skill DarkEffigyPlayer
 #set DarkEffigyPlayer
-#flags area spell totem duration
+#flags totem duration
 #baseMod mod("Damage", "INC", 40, ModFlag.Dot, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"})
 #mods
 #skillEnd
@@ -356,7 +356,7 @@ statMap = {
 #from item
 #skill CorpseCloudPlayer
 #set CorpseCloudPlayer
-#flags area duration
+#flags area duration spell
 #baseMod mod("PoisonChance", "BASE", 100)
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Chaos")
@@ -375,7 +375,7 @@ statMap = {
 #from item
 #skill CorpsewadeCorpseCloudPlayer
 #set CorpsewadeCorpseCloudPlayer
-#flags area duration
+#flags area duration spell
 #baseMod mod("PoisonChance", "BASE", 100)
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Chaos")
@@ -393,7 +393,7 @@ statMap = {
 
 #skill DespairPlayer
 #set DespairPlayer
-#flags spell curse area duration
+#flags spell area duration
 statMap = {
 	["base_skill_buff_chaos_damage_resistance_%_to_apply"] = {
 		mod("ChaosResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -448,7 +448,7 @@ statMap = {
 
 #skill ElementalWeaknessPlayer
 #set ElementalWeaknessPlayer
-#flags area spell duration
+#flags area duration spell
 statMap = {
 	["base_skill_buff_all_elements_resistance_%_to_apply"] = {
 		mod("ElementalResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -510,7 +510,7 @@ statMap = {
 #from item
 #skill ExsanguinatePlayer
 #set ExsanguinatePlayer
-#flags spell duration chaining
+#flags spell chaining
 #mods
 #set ExsanguinateDotPlayer
 #flags spell duration chaining
@@ -695,7 +695,7 @@ statMap = {
 
 #skill FreezingMarkPlayer
 #set FreezingMarkPlayer
-#flags area duration
+#flags duration
 statMap = {
 	["active_skill_show_freeze_range_from_freezing_mark"] = {
 		mod("Dummy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -746,7 +746,7 @@ statMap = {
 
 #skill FrostboltPlayer
 #set FrostboltPlayer
-#flags spell area duration projectile
+#flags projectile spell
 #mods
 #set FrostboltExplosionPlayer
 #flags spell area projectile
@@ -777,7 +777,7 @@ statMap = {
 #from item
 #skill GalvanicFieldBuffPlayer
 #set GalvanicFieldBuffPlayer
-#flags area duration chaining
+#flags area duration
 statMap = {
 	["galvanic_field_shock_chance_+%_final"] = {
 		mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Galvanic Field" }),
@@ -785,7 +785,7 @@ statMap = {
 },
 #mods
 #set GalvanicFieldOrbPlayer
-#flags spell duration
+#flags spell duration chaining
 statMap = {
 	["base_galvanic_field_beam_delay_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -864,7 +864,7 @@ statMap = {
 #from item
 #skill HeartOfIcePlayer
 #set HeartOfIcePlayer
-#flags buff aura
+#flags buff aura spell
 #mods
 #skillEnd
 
@@ -1073,7 +1073,7 @@ statMap = {
 #from item
 #skill MalicePlayer
 #set MalicePlayer
-#flags area
+#flags aura duration
 statMap = {
 	["critical_chance_against_aura_apply_brittle_every_x_ms"] = {
 		flag("ApplyCriticalWeakness"),
@@ -1109,7 +1109,7 @@ statMap = {
 
 #skill MantraOfDestructionPlayer
 #set MantraOfDestructionPlayer
-#flags duration
+#flags duration spell
 #mods
 #skillEnd
 
@@ -1159,7 +1159,7 @@ statMap = {
 #from item
 #skill PurityOfFirePlayer
 #set PurityOfFirePlayer
-#flags spell aura area
+#flags aura
 statMap = {
 	["base_skill_buff_fire_damage_resistance_%_to_apply"] = {
 		mod("FireResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
@@ -1171,7 +1171,7 @@ statMap = {
 #from item
 #skill PurityOfIcePlayer
 #set PurityOfIcePlayer
-#flags spell aura area
+#flags aura
 statMap = {
 	["base_skill_buff_cold_damage_resistance_%_to_apply"] = {
 		mod("ColdResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
@@ -1183,7 +1183,7 @@ statMap = {
 #from item
 #skill PurityOfLightningPlayer
 #set PurityOfLightningPlayer
-#flags spell aura area
+#flags aura
 statMap = {
 	["base_skill_buff_lightning_damage_resistance_%_to_apply"] = {
 		mod("LightningResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
@@ -1195,21 +1195,21 @@ statMap = {
 #minionList SummonedRagingSpirit
 #skill RagingSpiritsPlayer
 #set RagingSpiritsPlayer
-#flags spell minion
+#flags minion duration
 #mods
 #skillEnd
 
 #minionList RaisedZombie
 #skill RaiseZombiePlayer
 #set RaiseZombiePlayer
-#flags spell minion
+#flags minion duration
 #mods
 #skillEnd
 
 #minionList RavenousSwarm
 #skill RavenousSwarmPlayer
 #set RavenousSwarmPlayer
-#flags spell minion
+#flags minion
 #mods
 #skillEnd
 
@@ -1234,7 +1234,7 @@ statMap = {
 
 #skill SacrificePlayer
 #set SacrificePlayer
-#flags minion
+#flags
 statMap = {
 	["harvester_minion_resummon_speed_+%_final"] = {
 		mod("MinionRevivalSpeed", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" } ),
@@ -1291,35 +1291,35 @@ statMap = {
 #minionList RaisedSkeletonArsonist
 #skill SummonSkeletalArsonistsPlayer
 #set SummonSkeletalArsonistsPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonBrute
 #skill SummonSkeletalBrutesPlayer
 #set SummonSkeletalBrutesPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonCleric
 #skill SummonSkeletalClericsPlayer
 #set SummonSkeletalClericsPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonFrostMage
 #skill SummonSkeletalFrostMagesPlayer
 #set SummonSkeletalFrostMagesPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonReaver
 #skill SummonSkeletalReaversPlayer
 #set SummonSkeletalReaversPlayer
-#flags spell minion duration
+#flags minion
 statMap = {
 	["attack_speed_+%_per_rage"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "RageEffect" }) }),
@@ -1334,14 +1334,14 @@ statMap = {
 #minionList RaisedSkeletonSniper
 #skill SummonSkeletalSnipersPlayer
 #set SummonSkeletalSnipersPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
 #minionList RaisedSkeletonStormMage
 #skill SummonSkeletalStormMagesPlayer
 #set SummonSkeletalStormMagesPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
@@ -1349,7 +1349,7 @@ statMap = {
 #minionList RaisedSkeletonWarriors
 #skill SummonSkeletalWarriorsPlayer
 #set SummonSkeletalWarriorsPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
@@ -1430,7 +1430,7 @@ statMap = {
 #minionList
 #skill SummonSpectrePlayer
 #set SummonSpectrePlayer
-#flags spell minion spectre duration
+#flags minion spectre
 #mods
 #skillEnd
 
@@ -1451,7 +1451,7 @@ statMap = {
 #minionList MistRaven
 #skill SummonSpiralingConspiracyPlayer
 #set SummonSpiralingConspiracyPlayer
-#flags spell minion
+#flags minion
 statMap = {
 	["base_skill_area_of_effect_+%"] = {
 		mod("MinionModifier", "LIST", { mod = mod("AreaOfEffect", "INC", nil) }),
@@ -1501,16 +1501,16 @@ statMap = {
 #flags attack area melee
 #mods
 #set TempestFlurryPlayerThirdStrike
-#flags attack melee
+#flags attack area melee
 #mods
 #set TempestFlurryPlayerFinalStrike
-#flags attack melee
+#flags attack area melee
 #mods
 #skillEnd
 
 #skill TemporalChainsPlayer
 #set TemporalChainsPlayer
-#flags area duration
+#flags area duration spell
 statMap = {
 	["base_skill_debuff_action_speed_+%_final_to_inflict"] = {
 		mod("TemporalChainsActionSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" })
@@ -1586,7 +1586,7 @@ statMap = {
 
 #skill VulnerabilityPlayer
 #set VulnerabilityPlayer
-#flags area duration
+#flags area duration spell
 statMap = {
 	["base_skill_buff_total_armour_-_to_grant"] = {
 		mod("IgnoreArmour", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -1638,7 +1638,7 @@ statMap = {
 
 #skill WitheringPresencePlayer
 #set WitheringPresencePlayer
-#flags duration
+#flags duration aura
 statMap = {
 	["skill_withering_presence_frequency_ms"] = {
 		flag("Condition:CanWither"),

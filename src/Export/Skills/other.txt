@@ -44,7 +44,7 @@ statMap = {
 #minionList AncestralSpiritTurtle AncestralSpiritHulk AncestralSpiritCaster AncestralSpiritWarhorn
 #skill AncestralSpiritsPlayer
 #set AncestralSpiritsPlayer
-#flags spell minion
+#flags minion
 statMap = {
 	["minion_1%_damage_+%_per_X_player_strength"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
@@ -82,7 +82,7 @@ statMap = {
 #from tree
 #skill ApocalypseColdPlayer
 #set ApocalypseColdPlayer
-#flags spell area duration
+#flags spell area
 #mods
 #skillEnd
 
@@ -256,17 +256,17 @@ statMap = {
 
 #skill ConductiveRunesPlayer
 #set ConductiveRunesPlayer
-#flags attack duration
+#flags duration nonWeaponAttack
 #mods
 #set ConductiveRunesExplosionPlayer
-#flags nonWeaponAttack
+#flags nonWeaponAttack area duration
 #mods
 #skillEnd
 
 #from item
 #skill MeleeCrossbowPlayer
 #set MeleeCrossbowPlayer
-#flags attack area projectile
+#flags attack projectile
 #mods
 #skillEnd
 
@@ -317,7 +317,7 @@ statMap = {
 #flags spell
 #mods
 #set DetonateLivingExplodePlayer
-#flags area hit
+#flags area spell hit
 #baseMod skill("explodeCorpse", true)
 #mods
 #skillEnd
@@ -328,20 +328,20 @@ statMap = {
 #flags
 #mods
 #set ElementalExpressionFirePlayer
-#flags spell area
+#flags attack area
 #mods
 #set ElementalExpressionColdPlayer
-#flags spell projectile
+#flags attack projectile
 #mods
 #set ElementalExpressionLightningPlayer
-#flags spell chaining
+#flags attack chaining
 #mods
 #skillEnd
 
 #from tree
 #skill ElementalStormPlayer
 #set ElementalStormPlayer
-#flags area duration
+#flags area duration spell
 statMap = {
 	["tornado_base_damage_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -394,7 +394,7 @@ statMap = {
 #from tree
 #skill EncaseInJadePlayer
 #set EncaseInJadePlayer
-#flags duration
+#flags duration spell
 #mods
 #skillEnd
 
@@ -544,7 +544,7 @@ statMap = {
 #flags
 #mods
 #set UniqueAtziriHeraldExplosionPlayer
-#flags hit
+#flags area nonWeaponAttack
 #mods
 #skillEnd
 
@@ -605,7 +605,7 @@ statMap = {
 #from tree
 #skill InevitableAgonyPlayer
 #set InevitableAgonyPlayer
-#flags area duration curse
+#flags area duration spell
 #baseMod skill("debuff", true)
 #mods
 #skillEnd
@@ -628,7 +628,7 @@ statMap = {
 #from tree
 #skill CommandCorpseBeetleExplodePlayer
 #set CommandCorpseBeetleExplodePlayer
-#flags minion
+#flags
 #mods
 #skillEnd
 
@@ -697,7 +697,7 @@ minionUses = {
 	["Weapon 1"] = true,
 },
 #set ManifestWeaponPlayer
-#flags spell minion
+#flags minion
 statMap = {
 	["minion_1%_damage_+%_per_X_player_strength"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
@@ -828,7 +828,7 @@ statMap = {
 #from tree
 #skill CommandWaterDjinnBubblePlayer
 #set CommandWaterDjinnBubblePlayer
-#flags
+#flags spell
 #mods
 #skillEnd
 
@@ -949,7 +949,7 @@ statMap = {
 
 #skill RefutationPlayer
 #set RefutationPlayer
-#flags duration
+#flags duration spell
 #baseMod skill("debuff", true)
 #mods
 #skillEnd
@@ -1001,7 +1001,7 @@ statMap = {
 #from tree
 #skill RitualSacrificePlayer
 #set RitualSacrificePlayer
-#flags attack area
+#flags duration
 #mods
 #skillEnd
 
@@ -1234,7 +1234,7 @@ statMap = {
 #minionList SummonedHellhound
 #skill SummonInfernalHoundPlayer
 #set SummonInfernalHoundPlayer
-#flags spell minion duration
+#flags minion
 #mods
 #skillEnd
 
@@ -1242,7 +1242,7 @@ statMap = {
 #minionList TacticianMinion
 #skill SupportingFirePlayer
 #set SupportingFirePlayer
-#flags minion duration
+#flags minion
 statMap = {
 	["minion_1%_damage_+%_per_X_player_strength"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
@@ -1301,7 +1301,7 @@ statMap = {
 #from item
 #skill TheStarsAnswerPlayer
 #set TheStarsAnswerPlayer
-#flags spell duration
+#flags spell duration area
 #mods
 #skillEnd
 
@@ -1320,7 +1320,7 @@ statMap = {
 #from tree
 #skill TimeFreezePlayer
 #set TimeFreezePlayer
-#flags area duration
+#flags area duration spell
 #mods
 #skillEnd
 
@@ -1434,7 +1434,7 @@ statMap = {
 #from tree
 #skill VoidIllusionSpawnPlayer Void Illusion
 #set VoidIllusionSpawnPlayer
-#flags attack
+#flags duration
 #mods
 #skillEnd
 
@@ -1446,7 +1446,7 @@ statMap = {
 
 #skill VoltaicBarrierTriggeredChainLightningPlayer
 #set VoltaicBarrierTriggeredChainLightningPlayer
-#flags attack area duration
+#flags attack area duration chaining
 #mods
 #skillEnd
 
@@ -1468,7 +1468,7 @@ statMap = {
 #minionList Wardbound
 #skill WardboundMinionsPlayer
 #set WardboundMinionsPlayer
-#flags minion duration
+#flags minion duration spell
 #mods
 #skillEnd
 

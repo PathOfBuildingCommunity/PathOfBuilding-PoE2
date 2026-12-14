@@ -52,7 +52,7 @@ return function(skills, mod, flag, skill)
 
 #skill ShatteringRoarSkeletalBruteMinion
 #set ShatteringRoarSkeletalBruteMinion
-#flags hit duration warcry
+#flags area duration warcry hit
 #mods
 #skillEnd
 
@@ -73,13 +73,13 @@ return function(skills, mod, flag, skill)
 #flags spell projectile
 #mods
 #set FrostBoltSkeletonMageMinionExplosion
-#flags area hit
+#flags area projectile spell
 #mods
 #skillEnd
 
 #skill IceArmourSkeletonMageMinion
 #set IceArmourSkeletonMageMinion
-#flags spell duration
+#flags area spell duration
 #mods
 #skillEnd
 
@@ -91,7 +91,7 @@ return function(skills, mod, flag, skill)
 
 #skill FireBombSkeletonMinion
 #set FireBombSkeletonMinion
-#flags attack area duration
+#flags attack area projectile
 #mods
 #set FireBombBurningGroundSkeletonMinion
 #flags
@@ -100,7 +100,7 @@ return function(skills, mod, flag, skill)
 
 #skill DestructiveLinkSkeletonBombadierMinion
 #set DestructiveLinkSkeletonBombadierMinion
-#flags area spell
+#flags area attack
 #mods
 #skillEnd
 
@@ -181,7 +181,7 @@ skills["MinionInstability"] = {
 #addSkillTypes Melee MeleeSingleTarget Area
 #skill GAAnimateWeaponQuarterstaffSweep Quarterstaff Sweep
 #set GAAnimateWeaponQuarterstaffSweep
-#flags attack melee
+#flags attack melee area
 #mods
 #skillEnd
 
@@ -359,7 +359,7 @@ statMap = {
 
 #skill ApplyTangmazuSwarmAuraPlayer
 #set ApplyTangmazuSwarmAuraPlayer
-#flags spell area
+#flags area aura
 statMap = {
 	["flock_damage_over_time_+%_final_per_tangmazu_raven_in_owners_flock"] = {
 		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "Multiplier", var = "MistRavenCount", actor = "parent" }),

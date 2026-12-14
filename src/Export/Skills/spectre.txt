@@ -43,7 +43,7 @@ statMap = {
 
 #skill AzmeriFabricationDespair
 #set AzmeriFabricationDespair
-#flags spell curse area duration
+#flags spell area duration
 statMap = {
 	["base_chaos_damage_resistance_%"] = {
 		mod("ChaosResist", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -54,7 +54,7 @@ statMap = {
 
 #skill AzmeriFabricationEnfeeble
 #set AzmeriFabricationEnfeeble
-#flags spell curse area duration
+#flags spell area duration
 statMap = {
 	["base_skill_buff_damage_+%_final_to_apply"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
@@ -68,7 +68,7 @@ statMap = {
 
 #skill AzmeriFabricationTemporalChains
 #set AzmeriFabricationTemporalChains
-#flags spell curse area duration
+#flags spell area duration
 #mods
 #skillEnd
 
@@ -935,7 +935,7 @@ statMap = {
 
 #skill SerpentClanCurse
 #set SerpentClanCurse
-#flags area duration curse
+#flags area duration
 statMap = {
 	["physical_damage_taken_+%"] = {
 		mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
