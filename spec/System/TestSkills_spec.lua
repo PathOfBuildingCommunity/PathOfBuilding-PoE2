@@ -491,6 +491,58 @@ describe("TestSkills", function()
 		assert.is_not_nil(mainEnv.minion.mainSkill, "mainSkill should be set")
 	end)
 
+	it("falls back to the first stat set when a saved skill loses a stat set", function()
+		build.skillsTab:PasteSocketGroup("Toxic Domain 16/0  1")
+		runCallback("OnFrame")
+
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		-- Pustule Explosion used to be Toxic Domain's second stat set.
+		gem.statSet = { ToxicDomainPlayer = 2 }
+		gem.statSetCalcs = { ToxicDomainPlayer = 2 }
+		loadBuildFromXML(build:SaveDB("test"))
+
+		assert.is_nil(launch.promptMsg)
+		local main = build.calcsTab.mainEnv.player.mainSkill.activeEffect
+		local calcs = build.calcsTab.calcsEnv.player.mainSkill.activeEffect
+		assert.are.equal("ToxicDomainPlayer", main.grantedEffect.id)
+		assert.are.equal(1, main.srcInstance.statSet.ToxicDomainPlayer)
+		assert.are.equal(1, calcs.srcInstance.statSetCalcs.ToxicDomainPlayer)
+		assert.are.equal(main.grantedEffect.statSets[1], main.statSet.statSet)
+		assert.are.equal(calcs.grantedEffect.statSets[1], calcs.statSetCalcs.statSet)
+	end)
+
+	it("keeps valid stat sets independent of stale support-granted selections", function()
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1\nCharged Sparks 1/0  1")
+		runCallback("OnFrame")
+
+		local gems = build.skillsTab.socketGroupList[1].gemList
+		gems[1].statSet = { SparkPlayer = 2 }
+		gems[2].statSet = { TriggeredEmpoweredSparkPlayer = 2 }
+		loadBuildFromXML(build:SaveDB("test"))
+
+		assert.is_nil(launch.promptMsg)
+		local skills = build.skillsTab.socketGroupList[1].displaySkillList
+		assert.are.equal(2, skills[1].activeEffect.statSet.index)
+		assert.are.equal("TriggeredEmpoweredSparkPlayer", skills[2].activeEffect.grantedEffect.id)
+		assert.are.equal(1, skills[2].activeEffect.statSet.index)
+	end)
+
+	it("falls back for a missing minion stat set without changing the sidebar selection", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Sniper 20/0  1")
+		runCallback("OnFrame")
+
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		gem.skillMinionSkill = 2
+		gem.skillMinionSkillCalcs = 2
+		gem.skillMinionSkillStatSetIndexLookup = { SummonSkeletalSnipersPlayer = { [2] = 3 } }
+		gem.skillMinionSkillStatSetIndexLookupCalcs = { SummonSkeletalSnipersPlayer = { [2] = 4 } }
+		loadBuildFromXML(build:SaveDB("test"))
+
+		assert.is_nil(launch.promptMsg)
+		assert.are.equal("Explosion", build.calcsTab.mainEnv.minion.mainSkill.activeEffect.statSet.statSet.label)
+		assert.are.equal("Impact", build.calcsTab.calcsEnv.minion.mainSkill.activeEffect.statSetCalcs.statSet.label)
+	end)
+
 	it("applies minion skill stat set selections to the selected minion skill only", function()
 
 		build.skillsTab:PasteSocketGroup("Skeletal Sniper 20/0  1")
