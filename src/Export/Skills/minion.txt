@@ -52,7 +52,7 @@ return function(skills, mod, flag, skill)
 
 #skill ShatteringRoarSkeletalBruteMinion
 #set ShatteringRoarSkeletalBruteMinion
-#flags area duration warcry
+#flags area duration warcry hit
 #mods
 #skillEnd
 

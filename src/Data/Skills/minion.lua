@@ -343,6 +343,7 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 				area = true,
 				duration = true,
 				warcry = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },

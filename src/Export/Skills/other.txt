@@ -317,7 +317,7 @@ statMap = {
 #flags spell
 #mods
 #set DetonateLivingExplodePlayer
-#flags area spell
+#flags area spell hit
 #baseMod skill("explodeCorpse", true)
 #mods
 #skillEnd

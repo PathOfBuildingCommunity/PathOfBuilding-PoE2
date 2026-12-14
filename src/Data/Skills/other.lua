@@ -4737,6 +4737,7 @@ skills["DetonateLivingPlayer"] = {
 			baseFlags = {
 				area = true,
 				spell = true,
+				hit = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
