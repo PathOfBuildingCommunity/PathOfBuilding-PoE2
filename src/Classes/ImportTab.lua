@@ -953,7 +953,27 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 		end
 	end
 
-	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, {}, charPassiveData.mastery_effects or {}, latestTreeVersion)
+	local variantOverrides = {}
+	local tree = main:LoadTree(latestTreeVersion)
+	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
+		local id = tonumber(skillId)
+		local node = id and tree.nodes[id]
+		if node and node.isMultipleChoiceVariant then
+			local matched = false
+			for _, option in ipairs(node.options) do
+				if option.dn == nodeInfo.name then
+					variantOverrides[id] = { variantEffectId = option.effectId }
+					matched = true
+					break
+				end
+			end
+			if not matched then
+				ConPrintf("[ImportPassiveTreeAndJewels] Unknown variant '%s' for node %s", tostring(nodeInfo.name), tostring(skillId))
+			end
+		end
+	end
+
+	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, variantOverrides, charPassiveData.mastery_effects or {}, latestTreeVersion)
 
 	-- workaround to update the ui to last option
 	self.build.treeTab.controls.versionSelect.selIndex = #self.build.treeTab.treeVersions
