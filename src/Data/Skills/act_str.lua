@@ -28542,6 +28542,14 @@ skills["WorldcutterPlayer"] = {
 			label = "Strike",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_0",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+				},
+				["sword_slam_maximum_number_of_stages"] = {
+					mod("Multiplier:WorldcutterMaxStages", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -28611,12 +28619,20 @@ skills["WorldcutterPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "worldcutter_statset_1",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
 				hit = false, -- stat set adds damage over time without hit damage
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				mod("Multiplier:WorldcutterMaxStages", "BASE", 3),
 			},
 			constantStats = {
 				{ "melee_range_+", 13 },
@@ -28678,11 +28694,19 @@ skills["WorldcutterPlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_2",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				mod("Multiplier:WorldcutterMaxStages", "BASE", 3),
 			},
 			constantStats = {
 				{ "melee_range_+", 13 },

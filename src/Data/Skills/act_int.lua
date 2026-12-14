@@ -26589,6 +26589,24 @@ skills["CrushingEarthPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "crushing_earth",
+			statMap = {
+				["crushing_earth_damage_+%_final_per_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_area_of_effect_+%_final_per_stage"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_stun_buildup_+%_final_per_stage"] = {
+					mod("EnemyHeavyStunBuildup", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_max_stages"] = {
+					mod("Multiplier:CrushingEarthMaxStages", "BASE", nil),
+				},
+				["crushing_earth_max_stages_per_additional_projectile"] = {
+					flag("NoAdditionalProjectiles"),
+					mod("MaxStagesPerAdditionalProjectile", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				channelRelease = true, -- non-sustained channel with a release hit
@@ -31525,6 +31543,14 @@ skills["TransiencePlayer"] = {
 			label = "Transience",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "transience",
+			statMap = {
+				["base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"] = {
+					mod("CooldownRecovery", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+				["base_skill_aura_buff_skill_speed_+%_to_apply"] = {
+					mod("Speed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+			},
 			baseFlags = {
 				aura = true, -- persistent non-meta Aura
 			},

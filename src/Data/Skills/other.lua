@@ -24724,6 +24724,11 @@ skills["CovenantOfBeidatPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "covenant_of_beidat",
+			statMap = {
+				["skill_buff_grants_spell_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a non-Hit spell, curse or offering
 				duration = true, -- duration stat with Duration type
@@ -24855,6 +24860,11 @@ skills["CovenantOfGhorrPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "covenant_of_ghorr",
+			statMap = {
+				["skill_buff_grants_damage_over_time_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "GlobalEffect", effectType = "Buff" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a non-Hit spell, curse or offering
 				duration = true, -- duration stat with Duration type
@@ -24986,6 +24996,11 @@ skills["CovenantOfKtashPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "covenant_of_ktash",
+			statMap = {
+				["skill_buff_grants_minion_damage_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a non-Hit spell, curse or offering
 				duration = true, -- duration stat with Duration type
@@ -33062,6 +33077,17 @@ skills["PyromanticPactPlayer"] = {
 			label = "Pyromantic Pact",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pyromantic_pact",
+			statMap = {
+				["pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
+					mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }),
+					mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }, { type = "Condition", var = "HighMana" }),
+					div = 100,
+				},
+				["pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"] = {
+					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PerStat", stat = "Mana", div = 100 }),
+					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PerStat", stat = "Mana", div = 100 }, { type = "Condition", var = "HighMana" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

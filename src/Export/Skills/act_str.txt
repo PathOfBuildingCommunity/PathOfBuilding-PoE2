@@ -1620,12 +1620,32 @@ statMap = {
 #skill WorldcutterPlayer
 #set WorldcutterPlayer
 #flags auto
+statMap = {
+	["world_cutter_damage_+%_final_per_additional_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+	},
+	["sword_slam_maximum_number_of_stages"] = {
+		mod("Multiplier:WorldcutterMaxStages", "BASE", nil),
+	},
+},
 #mods
 #set WorldcutterBloodPlayer
 #flags auto -channelRelease
+statMap = {
+	["world_cutter_damage_+%_final_per_additional_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+	},
+},
+#baseMod mod("Multiplier:WorldcutterMaxStages", "BASE", 3)
 #mods
 #set WorldcutterSandPlayer
 #flags auto -channelRelease
+statMap = {
+	["world_cutter_damage_+%_final_per_additional_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+	},
+},
+#baseMod mod("Multiplier:WorldcutterMaxStages", "BASE", 3)
 #mods
 #skillEnd
 

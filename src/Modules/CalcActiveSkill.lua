@@ -917,6 +917,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 	end
 
+	local stagesPerProjectile = skillModList:Sum("BASE", activeSkill.skillCfg, "MaxStagesPerAdditionalProjectile")
+	if stagesPerProjectile ~= 0 then
+		local additionalProjectiles = skillModList:Sum("BASE", activeSkill.skillCfg, "ProjectileCount") * skillModList:More(activeSkill.skillCfg, "ProjectileCount") - 1
+		skillModList:NewMod("Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages", "BASE", m_floor(additionalProjectiles * stagesPerProjectile), "Additional Projectiles")
+	end
 	if skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages") > 0 then
 		skillFlags.multiStage = true
 		activeSkill.activeStageCount = m_max((env.mode == "CALCS" and activeEffect.srcInstance.skillStageCountCalcs) or (env.mode ~= "CALCS" and activeEffect.srcInstance.skillStageCount) or 1, 1 + skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MinimumStage"))

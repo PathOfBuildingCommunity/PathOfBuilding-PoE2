@@ -142,6 +142,9 @@ local configSettings = {
 	{ var = "conditionFullMana", type = "check", label = "Are you always on Full ^x7070FFMana?", ifCond = "FullMana", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:FullMana", "FLAG", true, "Config")
 	end },
+	{ var = "conditionHighMana", type = "check", label = "Are you always on High ^x7070FFMana?", ifCond = "HighMana", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HighMana", "FLAG", true, "Config")
+	end },
 	{ var = "conditionLowMana", type = "check", label = "Are you always on Low ^x7070FFMana?", ifCond = "LowMana", tooltip = "You will automatically be considered to be on Low ^x7070FFMana ^7if you have at least 50% ^x7070FFmana ^7reserved,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:LowMana", "FLAG", true, "Config")
 	end },
