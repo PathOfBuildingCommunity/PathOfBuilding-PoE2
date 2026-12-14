@@ -340,9 +340,10 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "brute_warcry",
 			baseFlags = {
-				hit = true,
+				area = true,
 				duration = true,
 				warcry = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -558,7 +559,8 @@ skills["FrostBoltSkeletonMageMinion"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				area = true,
-				hit = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1064 },
@@ -609,6 +611,7 @@ skills["IceArmourSkeletonMageMinion"] = {
 			damageIncrementalEffectiveness = 0.034499999135733,
 			statDescriptionScope = "apply_rimeshield",
 			baseFlags = {
+				area = true,
 				spell = true,
 				duration = true,
 			},
@@ -761,7 +764,7 @@ skills["FireBombSkeletonMinion"] = {
 			baseFlags = {
 				attack = true,
 				area = true,
-				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 2000 },
@@ -872,7 +875,7 @@ skills["DestructiveLinkSkeletonBombadierMinion"] = {
 			statDescriptionScope = "bombadier_destructive_link",
 			baseFlags = {
 				area = true,
-				spell = true,
+				attack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -1216,6 +1219,7 @@ skills["GAAnimateWeaponQuarterstaffSweep"] = {
 			baseFlags = {
 				attack = true,
 				melee = true,
+				area = true,
 			},
 			stats = {
 				"is_area_damage",
@@ -2988,8 +2992,8 @@ skills["ApplyTangmazuSwarmAuraPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				area = true,
+				aura = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },

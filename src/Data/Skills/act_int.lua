@@ -1251,7 +1251,6 @@ skills["BlinkReservationPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -3340,9 +3339,8 @@ skills["ChargedStaffPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "charged_staff_buff_duration_per_stack_ms", 6000 },
@@ -4142,6 +4140,7 @@ skills["ConvalescencePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true,
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -4792,8 +4791,6 @@ skills["DarkEffigyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				area = true,
-				spell = true,
 				totem = true,
 				duration = true,
 			},
@@ -5066,6 +5063,7 @@ skills["CorpseCloudPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			baseMods = {
 				mod("PoisonChance", "BASE", 100),
@@ -5278,6 +5276,7 @@ skills["CorpsewadeCorpseCloudPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			baseMods = {
 				mod("PoisonChance", "BASE", 100),
@@ -5491,7 +5490,6 @@ skills["DespairPlayer"] = {
 			},
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -6235,8 +6233,8 @@ skills["ElementalWeaknessPlayer"] = {
 			},
 			baseFlags = {
 				area = true,
-				spell = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -7323,7 +7321,6 @@ skills["ExsanguinatePlayer"] = {
 			statDescriptionScope = "exsanguinate",
 			baseFlags = {
 				spell = true,
-				duration = true,
 				chaining = true,
 			},
 			constantStats = {
@@ -9371,7 +9368,6 @@ skills["FreezingMarkPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
 				duration = true,
 			},
 			constantStats = {
@@ -10299,10 +10295,8 @@ skills["FrostboltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "frost_bolt",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
 				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -10839,7 +10833,6 @@ skills["GalvanicFieldBuffPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
-				chaining = true,
 			},
 			constantStats = {
 				{ "galvanic_field_shock_chance_+%_final", 30 },
@@ -10909,6 +10902,7 @@ skills["GalvanicFieldBuffPlayer"] = {
 			baseFlags = {
 				spell = true,
 				duration = true,
+				chaining = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -12213,6 +12207,7 @@ skills["HeartOfIcePlayer"] = {
 			baseFlags = {
 				buff = true,
 				aura = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -15456,7 +15451,8 @@ skills["MalicePlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
+				aura = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -15947,6 +15943,7 @@ skills["MantraOfDestructionPlayer"] = {
 			statDescriptionScope = "mantra_of_destruction",
 			baseFlags = {
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_required_number_of_combo_stacks", 8 },
@@ -16737,9 +16734,7 @@ skills["PurityOfFirePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				aura = true,
-				area = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -16860,9 +16855,7 @@ skills["PurityOfIcePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				aura = true,
-				area = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -16983,9 +16976,7 @@ skills["PurityOfLightningPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				aura = true,
-				area = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -17105,8 +17096,8 @@ skills["RagingSpiritsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "raging_spirits",
 			baseFlags = {
-				spell = true,
 				minion = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_number_of_raging_spirits_allowed", 10 },
@@ -17231,8 +17222,8 @@ skills["RaiseZombiePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "raise_zombie",
 			baseFlags = {
-				spell = true,
 				minion = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 1 },
@@ -17362,7 +17353,6 @@ skills["RavenousSwarmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ravenous_swarm",
 			baseFlags = {
-				spell = true,
 				minion = true,
 			},
 			constantStats = {
@@ -17849,7 +17839,6 @@ skills["SacrificePlayer"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
 			},
 			stats = {
 				"harvester_minion_resummon_speed_+%_final",
@@ -18667,9 +18656,7 @@ skills["SummonSkeletalArsonistsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -18790,9 +18777,7 @@ skills["SummonSkeletalBrutesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -18913,9 +18898,7 @@ skills["SummonSkeletalClericsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19036,9 +19019,7 @@ skills["SummonSkeletalFrostMagesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19168,9 +19149,7 @@ skills["SummonSkeletalReaversPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19291,9 +19270,7 @@ skills["SummonSkeletalSnipersPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19414,9 +19391,7 @@ skills["SummonSkeletalStormMagesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19538,9 +19513,7 @@ skills["SummonSkeletalWarriorsPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -20966,10 +20939,8 @@ skills["SummonSpectrePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
 				spectre = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_hidden_minion_damage_+%_final", 25 },
@@ -21325,7 +21296,6 @@ skills["SummonSpiralingConspiracyPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				minion = true,
 			},
 			constantStats = {
@@ -22293,6 +22263,7 @@ skills["TempestFlurryPlayer"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
+				area = true,
 				melee = true,
 			},
 			constantStats = {
@@ -22357,6 +22328,7 @@ skills["TempestFlurryPlayer"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
+				area = true,
 				melee = true,
 			},
 			constantStats = {
@@ -22495,6 +22467,7 @@ skills["TemporalChainsPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -23456,6 +23429,7 @@ skills["VulnerabilityPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -24114,6 +24088,7 @@ skills["WitheringPresencePlayer"] = {
 			},
 			baseFlags = {
 				duration = true,
+				aura = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },

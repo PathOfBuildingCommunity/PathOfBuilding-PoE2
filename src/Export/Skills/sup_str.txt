@@ -290,7 +290,7 @@ statMap = {
 
 #skill TriggeredBrambleslamPlayer
 #set TriggeredBrambleslamPlayer
-#flags attack
+#flags attack area duration
 #mods
 #skillEnd
 
@@ -535,7 +535,7 @@ statMap = {
 
 #skill TriggeredDeadlyResolvePlayer
 #set TriggeredDeadlyResolvePlayer
-#flags nonWeaponAttack
+#flags nonWeaponAttack area
 statMap = {
 	["dangerous_resolve_attack_damage_+1%_final_per_X_armour"] = {
 		mod("Multiplier:DamagePerArmour", "BASE", nil),
@@ -1288,7 +1288,7 @@ statMap = {
 
 #skill TriggeredQuillburstPlayer
 #set TriggeredQuillburstPlayer
-#flags thorns
+#flags thorns area
 statMap = {
 	["display_skill_deals_thorns_damage"] = {
 		-- display only
@@ -1590,7 +1590,7 @@ statMap = {
 
 #skill StompingGroundShockwavePlayer
 #set StompingGroundShockwavePlayer
-#flags attack area melee
+#flags attack area
 statMap = {
 	["attack_minimum_added_physical_damage_as_%_of_strength"] = {
 		skill("PhysicalMin", nil, { type = "PercentStat", stat = "Str", percent = 1 }),

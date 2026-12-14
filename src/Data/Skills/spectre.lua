@@ -98,7 +98,6 @@ skills["AzmeriFabricationDespair"] = {
 			},
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -145,7 +144,6 @@ skills["AzmeriFabricationEnfeeble"] = {
 			},
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -185,7 +183,6 @@ skills["AzmeriFabricationTemporalChains"] = {
 			statDescriptionScope = "temporal_chains",
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -6351,7 +6348,6 @@ skills["SerpentClanCurse"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
-				curse = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },

@@ -626,7 +626,6 @@ skills["AncestralSpiritsPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				minion = true,
 			},
 			constantStats = {
@@ -1162,7 +1161,6 @@ skills["ApocalypseColdPlayer"] = {
 			baseFlags = {
 				spell = true,
 				area = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -3843,8 +3841,8 @@ skills["ConductiveRunesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "conductive_runes_statset_0",
 			baseFlags = {
-				attack = true,
 				duration = true,
+				nonWeaponAttack = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 85 },
@@ -3915,6 +3913,8 @@ skills["ConductiveRunesPlayer"] = {
 			statDescriptionScope = "conductive_runes_statset_1",
 			baseFlags = {
 				nonWeaponAttack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -4052,7 +4052,6 @@ skills["MeleeCrossbowPlayer"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				area = true,
 				projectile = true,
 			},
 			constantStats = {
@@ -4737,6 +4736,7 @@ skills["DetonateLivingPlayer"] = {
 			statDescriptionScope = "detonate_living_statset_1",
 			baseFlags = {
 				area = true,
+				spell = true,
 				hit = true,
 			},
 			baseMods = {
@@ -4924,7 +4924,7 @@ skills["ElementalExpressionTriggeredPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "elemental_expression_statset_1",
 			baseFlags = {
-				spell = true,
+				attack = true,
 				area = true,
 			},
 			constantStats = {
@@ -4983,7 +4983,7 @@ skills["ElementalExpressionTriggeredPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "elemental_expression_statset_2",
 			baseFlags = {
-				spell = true,
+				attack = true,
 				projectile = true,
 			},
 			constantStats = {
@@ -5045,7 +5045,7 @@ skills["ElementalExpressionTriggeredPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "elemental_expression_statset_3",
 			baseFlags = {
-				spell = true,
+				attack = true,
 				chaining = true,
 			},
 			constantStats = {
@@ -5172,6 +5172,7 @@ skills["ElementalStormPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "tornado_base_damage_interval_ms", 250 },
@@ -5787,6 +5788,7 @@ skills["EncaseInJadePlayer"] = {
 			statDescriptionScope = "encase_in_jade",
 			baseFlags = {
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "maximum_life_%_damage_absorbed_per_jade_consumed", 6 },
@@ -8553,7 +8555,8 @@ skills["UniqueAtziriHeraldPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "atziri_herald",
 			baseFlags = {
-				hit = true,
+				area = true,
+				nonWeaponAttack = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -9474,7 +9477,7 @@ skills["InevitableAgonyPlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
-				curse = true,
+				spell = true,
 			},
 			baseMods = {
 				skill("debuff", true),
@@ -9840,7 +9843,6 @@ skills["CommandCorpseBeetleExplodePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				minion = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
@@ -10842,7 +10844,6 @@ skills["ManifestWeaponPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				minion = true,
 			},
 			constantStats = {
@@ -12566,6 +12567,7 @@ skills["CommandWaterDjinnBubblePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
@@ -13884,6 +13886,7 @@ skills["RefutationPlayer"] = {
 			statDescriptionScope = "refutation",
 			baseFlags = {
 				duration = true,
+				spell = true,
 			},
 			baseMods = {
 				skill("debuff", true),
@@ -14888,8 +14891,7 @@ skills["RitualSacrificePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ritual_sacrifice",
 			baseFlags = {
-				attack = true,
-				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "head_hunt_%_life_to_remove_on_self_stab", 20 },
@@ -18161,9 +18163,7 @@ skills["SummonInfernalHoundPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "summon_infernal_hound",
 			baseFlags = {
-				spell = true,
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 8 },
@@ -18296,7 +18296,6 @@ skills["SupportingFirePlayer"] = {
 			},
 			baseFlags = {
 				minion = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "minion_1%_damage_+%_per_X_player_strength", 1 },
@@ -18847,6 +18846,7 @@ skills["TheStarsAnswerPlayer"] = {
 			baseFlags = {
 				spell = true,
 				duration = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 80 },
@@ -19187,6 +19187,7 @@ skills["TimeFreezePlayer"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 3000 },
@@ -20558,7 +20559,7 @@ skills["VoidIllusionSpawnPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "create_void_illusion",
 			baseFlags = {
-				attack = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -20834,6 +20835,7 @@ skills["VoltaicBarrierTriggeredChainLightningPlayer"] = {
 				attack = true,
 				area = true,
 				duration = true,
+				chaining = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -21031,6 +21033,7 @@ skills["WardboundMinionsPlayer"] = {
 			baseFlags = {
 				minion = true,
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 15000 },
