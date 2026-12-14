@@ -1386,4 +1386,39 @@ Ruby]])
 			assert.are.equals(0, #build.controls.warnings.lines)
 		end)
 	end)
+	it("keeps mod rolls on items with a rune after reloading the build", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+Item Class: Gloves
+Rarity: Unique
+Doedre's Tenure
+Runemastered Stitched Gloves
+--------
+Sockets: S 
+--------
+Item Level: 66
+--------
+50% increased Glory generation (rune)
+--------
+19(25-15)% reduced Cast Speed
+100% increased Spell Damage
++11(10-15) to Intelligence
++26(20-30) to maximum Energy Shield
+]], true)
+		local item = build.itemsTab.displayItem
+		build.itemsTab:AddDisplayItem(true)
+		assert.is_true(#item.runeModLines > 0)
+		local xml = build:SaveDB("test")
+		local ranges = { }
+		for i, modLine in ipairs(item.explicitModLines) do
+			ranges[i] = modLine.range
+		end
+
+		loadBuildFromXML(xml)
+
+		local loaded = build.itemsTab.items[item.id]
+		assert.are.equal(#ranges, #loaded.explicitModLines)
+		for i, modLine in ipairs(loaded.explicitModLines) do
+			assert.are.equal(ranges[i], modLine.range, modLine.line)
+		end
+	end)
 end)
