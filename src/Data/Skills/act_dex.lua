@@ -11507,6 +11507,7 @@ skills["BonespearFieldPlayer"] = {
 	name = "Bonespear Field",
 	baseTypeName = "Bonespear Field",
 	icon = "Art/2DArt/SkillIcons/TheInfinitePursuit.dds",
+	fromItem = true, -- granted by UniqueGrantsBonespearFieldSkill1
 	color = 2,
 	description = "Stomp the ground causing a field of bone spears to burst out of the ground in front of you. The spears remain for a duration, or explode when enemies touch them, damaging, Maiming and Impaling them.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Sustained] = true, [SkillType.Hazard] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, [SkillType.Physical] = true, },
@@ -11718,6 +11719,7 @@ skills["SerpentBearerPlayer"] = {
 	name = "Serpent Bearer",
 	baseTypeName = "Serpent Bearer",
 	icon = "Art/2DArt/SkillIcons/SerpentBearerSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSerpentBearer1
 	color = 2,
 	description = "While active, store Venom while you Sprint. When your sprint ends, this skill is Triggered to unleash the stored Venom to damage and apply Necrotic Poison to enemies around you.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, },
@@ -11833,6 +11835,7 @@ skills["SerpentBearerNovaPlayer"] = {
 	name = "Serpent Bearer",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RangerPlagueBearerSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSerpentBearer1
 	skillTypes = { [SkillType.Area] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.Physical] = true, [SkillType.Chaos] = true, [SkillType.Hit] = true, [SkillType.UsableWhileShapeshifted] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -11955,6 +11958,7 @@ skills["BlazingVortexPlayer"] = {
 	name = "Blazing Vortex",
 	baseTypeName = "Blazing Vortex",
 	icon = "Art/2DArt/SkillIcons/TheFlameofHope.dds",
+	fromItem = true, -- granted by UniqueBlazingVortexSkill1
 	color = 2,
 	description = "Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Area] = true, [SkillType.ProjectileSpeed] = true, [SkillType.ProjectileNumber] = true, [SkillType.Totemable] = true, [SkillType.Triggerable] = true, [SkillType.Rain] = true, [SkillType.Barrageable] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.UsableWhileMoving] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.CannotChain] = true, [SkillType.Bow] = true, [SkillType.ObjectDurability] = true, [SkillType.Wind] = true, [SkillType.Cooldown] = true, },

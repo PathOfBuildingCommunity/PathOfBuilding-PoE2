@@ -3520,6 +3520,7 @@ skills["CoilingBoltsPlayer"] = {
 	name = "Coiling Bolts",
 	baseTypeName = "Coiling Bolts",
 	icon = "Art/2DArt/SkillIcons/CoilOfUndoingSkill.dds",
+	fromItem = true, -- granted by UniqueCoilingBoltsSkill1
 	color = 3,
 	description = "Simultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.",
 	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Chaos] = true, [SkillType.Unleashable] = true, [SkillType.Invokable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Physical] = true, },
@@ -19889,6 +19890,7 @@ skills["SolarOrbPlayer"] = {
 	name = "Solar Orb",
 	baseTypeName = "Solar Orb",
 	icon = "Art/2DArt/SkillIcons/SorceressSolarOrb.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff5
 	color = 3,
 	description = "Create a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Orb] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Unleashable] = true, },
@@ -21374,6 +21376,7 @@ skills["CommandMadFlightPlayer"] = {
 	name = "Command: {0} ",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromItem = true, -- granted by UniqueTangmazuConspiracySkill1
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -25074,6 +25077,7 @@ skills["FlameEffigyPlayer"] = {
 	name = "Burning Effigy",
 	baseTypeName = "Burning Effigy",
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	color = 3,
 	description = "Raise a Totem that bombards Ignited enemies with Molten Effusion.",
 	skillTypes = { [SkillType.SummonsTotem] = true, [SkillType.Multicastable] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Fire] = true, [SkillType.Limit] = true, },
@@ -25197,6 +25201,7 @@ skills["FlameEffigyProjectilePlayer"] = {
 	name = "Molten Effusion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	description = "Fires one Projectile at each nearby Ignited enemy. Number of Projectiles fired cannot be modified.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.UsedByTotem] = true, [SkillType.UsedByProxy] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
@@ -25326,6 +25331,7 @@ skills["CandlemakersIncineratePlayer"] = {
 	name = "Candlemaker's Incinerate",
 	baseTypeName = "Candlemaker's Incinerate",
 	icon = "Art/2DArt/SkillIcons/CandlemakerIncinerate.dds",
+	fromItem = true, -- granted by UniqueGrantsCandlemakersIncinerate1
 	color = 3,
 	description = "Conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure. ",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Fire] = true, [SkillType.Channel] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Sustained] = true, [SkillType.DamageOverTime] = true, [SkillType.ConsumesInfusion] = true, },
@@ -26524,6 +26530,7 @@ skills["CrushingEarthPlayer"] = {
 	name = "Crushing Earth",
 	baseTypeName = "Crushing Earth",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinBoulderToss.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4
 	color = 3,
 	description = "Channel to convene the earth around you into an immense boulder Projectile. Loosing the boulder causes a devastating impact at target location that is larger and more intense based on the length of time you spent Channelling.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Channel] = true, [SkillType.GainsStages] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, },
@@ -28299,6 +28306,7 @@ skills["FungalTerrainPlayer"] = {
 	name = "Fungal Terrain",
 	baseTypeName = "Fungal Terrain",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinMushrooms.dds",
+	fromItem = true, -- granted by UniqueFungalTerrainSkill1
 	color = 3,
 	description = "Rapidly cultivate a field of Hazardous mushrooms around target location. The mushrooms remain for a duration, or explode when enemies touch them. The explosion deals Physical damage and leaves a spore cloud that deals Physical damage over time to enemies that enter the space.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.DamageOverTime] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, },
@@ -28500,6 +28508,7 @@ skills["GeyserPlayer"] = {
 	name = "Geyser",
 	baseTypeName = "Geyser",
 	icon = "Art/2DArt/SkillIcons/Geyser.dds",
+	fromItem = true, -- granted by UniqueGrantsTriggeredGeyserSkill1
 	color = 3,
 	description = "Create a geyser of water out of the ground that rapidly hits enemies with freezing Cold damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -28877,6 +28886,7 @@ skills["EternalManaTempestPlayer"] = {
 	name = "Mana Battery",
 	baseTypeName = "Mana Battery",
 	icon = "Art/2DArt/SkillIcons/SorceressManaTempest.dds",
+	fromItem = true, -- granted by UniqueEternalManaTempestEffectOnManaFlaskUse1
 	color = 3,
 	description = "Using a Mana Flask Triggers a storm of arcane energies around you that Empowers your Mana-costing Spells. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The power of the storm grows every time you use a Mana Flask, until you run out of Mana and can no longer maintain the storm.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Lightning] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.Storm] = true, [SkillType.IndeterminateEmpowermentAmount] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -30058,6 +30068,7 @@ skills["RaiseHuskPlayer"] = {
 	name = "Raise Husk",
 	baseTypeName = "Raise Husk",
 	icon = "Art/2DArt/SkillIcons/RodofEnervation.dds",
+	fromItem = true, -- granted by UniqueGrantsRaiseHuskSkill1
 	color = 3,
 	description = "Raise an Undead Husk Minion which leaves Poisoned Ground when it dies. Husks lose life every second and decay more rapidly as they persist.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.MinionsCanExplode] = true, [SkillType.CreatesMinion] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.CreatesUndeadMinion] = true, },
@@ -30788,6 +30799,7 @@ skills["ShardOfWinterPlayer"] = {
 	name = "Shard of Winter",
 	baseTypeName = "Shard of Winter",
 	icon = "Art/2DArt/SkillIcons/ShardofWinter.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	color = 3,
 	description = "Conjure a Frozen Shard that hovers above you and grows each time you recast this spell. After a short duration, the Shard launches at an enemy, dealing Cold damage in an area on impact and prioritising the last enemy targeted. The area of the impact grows the larger the Shard becomes. Consumes a Cold Infusion if possible to create Chilled Ground and Trigger Ice Fragments. The Frozen Shard does not collide with enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.ConsumesInfusion] = true, },
@@ -30929,6 +30941,7 @@ skills["ShardOfWinterFragmentsPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	description = "Projectiles which explode to deal Spell Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.Spell] = true, },
 	castTime = 1,
@@ -31455,6 +31468,7 @@ skills["TransiencePlayer"] = {
 	name = "Transience",
 	baseTypeName = "Transience",
 	icon = "Art/2DArt/SkillIcons/TemporalScepterAura.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12
 	color = 3,
 	description = "Emit an Aura that boosts the Skill Speed and Cooldown Recovery Rate of you and Allies in your Presence.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
