@@ -453,6 +453,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeStatSet = activeEffect.statSet.statSet
 		skillFlags = activeEffect.statSet.skillFlags
 	end
+	if activeStatSet.infoMessage then
+		activeSkill.infoMessage = activeStatSet.infoMessage
+	end
 	-- Active skills granted by support gems inherit the level of the skill that support applied to.
 	local supportGrantedInheritedLevel
 	if activeEffect.gemData and activeEffect.gemData.grantedEffect.support then

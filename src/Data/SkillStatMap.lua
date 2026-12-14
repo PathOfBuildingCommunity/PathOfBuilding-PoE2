@@ -353,6 +353,11 @@ return function(mod, flag, skill)
 	mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
 	div = 100,
 },
+["support_blood_nova_%_of_current_life_consumed"] = {
+	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "LifeUnreserved", percentVar = "CurrentLifePercentage" }),
+	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "LifeUnreserved", percentVar = "CurrentLifePercentage" }),
+	div = 100,
+},
 ["chance_to_trigger_volcanic_eruption"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 },

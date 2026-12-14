@@ -1313,15 +1313,48 @@ statMap = {
 #mods
 #skillEnd
 
+local function cycloneSandDiskHitTime(activeSkill, output)
+	local skillData = activeSkill.skillData
+	if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
+		skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
+	end
+end
 #skill ArcticCyclonePlayer
+preDamageFunc = cycloneSandDiskHitTime,
 #set ArcticCyclonePlayer
 #flags auto
+statMap = {
+	["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+		mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneCold" }),
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneFire" }),
+		mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneLightning" }),
+	},
+},
 #mods
 #set ArcticCycloneSandPlayer
 #flags auto
+infoMessage = "Damage of every disk hitting",
+statMap = {
+	["cyclone_sand_coating_disk_frequency_ms"] = {
+		skill("sandDiskSpawnInterval", nil),
+		div = 1000,
+	},
+	["sand_disk_hit_frequency_ms"] = {
+		skill("sandDiskHitInterval", nil),
+		div = 1000,
+	},
+},
 #mods
 #set ArcticCycloneBloodPlayer
 #flags auto
+infoMessage = "Damage of every wave hitting",
+#baseMod skill("castTimeOverridesAttackTime", true)
+statMap = {
+	["cyclone_blood_coating_wave_frequency_ms"] = {
+		skill("castTimeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 
@@ -1404,14 +1437,41 @@ statMap = {
 #skillEnd
 
 #skill CyclonePlayer
+preDamageFunc = cycloneSandDiskHitTime,
 #set CyclonePlayer
 #flags auto
+statMap = {
+	["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+		mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneCold" }),
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneFire" }),
+		mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneLightning" }),
+	},
+},
 #mods
 #set CycloneSandPlayer
 #flags auto
+infoMessage = "Damage of every disk hitting",
+statMap = {
+	["cyclone_sand_coating_disk_frequency_ms"] = {
+		skill("sandDiskSpawnInterval", nil),
+		div = 1000,
+	},
+	["sand_disk_hit_frequency_ms"] = {
+		skill("sandDiskHitInterval", nil),
+		div = 1000,
+	},
+},
 #mods
 #set CycloneBloodPlayer
 #flags auto
+infoMessage = "Damage of every wave hitting",
+#baseMod skill("castTimeOverridesAttackTime", true)
+statMap = {
+	["cyclone_blood_coating_wave_frequency_ms"] = {
+		skill("castTimeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 

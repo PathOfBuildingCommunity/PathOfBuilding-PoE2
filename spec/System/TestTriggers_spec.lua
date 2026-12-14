@@ -1103,6 +1103,25 @@ describe("TestTriggers", function()
 			end)
 		end
 
+		it("Sevira's Devotion triggers Blood Nova on Attack Hits, dealing damage from current Life", function()
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nCorroded Longsword")
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Cyclone 20/0  1\nSevira's Devotion 1/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Cyclone"), 2)
+			local skill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("TriggeredBloodNovaPlayer", skill.activeEffect.grantedEffect.id)
+			assert.are.equals("Blood Nova's Trigger: Cyclone", skill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			assert.is_true(output.SkillTriggerRate > 0 and output.SkillTriggerRate <= output.TriggerRateCap)
+			local life = build.calcsTab.mainEnv.player.output.LifeUnreserved
+			local baseMultiplier = skill.activeEffect.grantedEffectLevel.baseMultiplier
+			assertNear(math.ceil(life * 0.25) * baseMultiplier, output.PhysicalMinBase)
+			setConfig("multiplierCurrentLifePercentage", 50)
+			assertNear(math.ceil(life * 0.5 * 0.25) * baseMultiplier, build.calcsTab.mainOutput.PhysicalMinBase)
+		end)
+
 		it("Mana Flare is not triggered by a supported skill that is itself triggered", function()
 			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 			runCallback("OnFrame")

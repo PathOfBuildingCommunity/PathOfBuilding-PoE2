@@ -984,6 +984,8 @@ local configTable = {
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, sourceCond = isSpell, comparer = critComparer },
 	["TriggeredManaFlareAttackPlayer"] = { fromSupport = true, sourceCond = isAttack, comparer = critComparer },
+	-- Sevira's Devotion. Attack Hits
+	["TriggeredBloodNovaPlayer"] = { fromSupport = true, sourceCond = isAttack, allowTriggered = true },
 	-- Impending Doom. Curses you cast yourself trigger it when the Cursed enemy is killed
 	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, assumingEveryHitKills = true },
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy

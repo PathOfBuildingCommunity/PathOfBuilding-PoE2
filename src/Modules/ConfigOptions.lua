@@ -117,6 +117,9 @@ local configSettings = {
 	{ var = "multiplierCurrentManaPercentage", type = "count", label = "Current ^x7070FFMana^7 %:", ifSkillData = "currentManaPercentage", defaultState = 100, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:CurrentManaPercentage", "BASE", m_max(m_min(val,100), 0), "Config")
 	end },
+	{ var = "multiplierCurrentLifePercentage", type = "count", label = "Current ^xE05030Life^7 %:", ifSkillData = "currentLifePercentage", defaultState = 100, tooltip = "Percentage of unreserved ^xE05030Life ^7you have when the skill consumes ^xE05030Life^7.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:CurrentLifePercentage", "BASE", m_max(m_min(val,100), 0), "Config")
+	end },
 	{ var = "conditionStationary", type = "count", label = "Time spent stationary", ifCond = "Stationary",
 		tooltip = "Applies mods that use `while stationary` and `per / every second while stationary`",
 		apply = function(val, modList, enemyModList)
@@ -345,9 +348,11 @@ local configSettings = {
 	{ var = "overrideCruelty", type = "count", label = "Damage % (if not maximum):", ifSkill = "Cruelty", tooltip = "Cruelty is a buff provided by Cruelty Support which grants\nup to 40% more damage over time to the skills it supports.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Cruelty", "OVERRIDE", m_min(val, 40), "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ label = "Cyclone:", ifSkill = "Cyclone", includeTransfigured = true },
-	{ var = "channellingCycloneCheck", type = "check", label = "Are you Channelling Cyclone?", ifSkill = "Cyclone", includeTransfigured = true, apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:ChannellingCyclone", "FLAG", true, "Config")
+	{ label = "Cyclone:", ifSkill = { "Cyclone", "Arctic Cyclone" } },
+	{ var = "cycloneElement", type = "list", label = "Cyclone Elemental Ground:", ifSkill = { "Cyclone", "Arctic Cyclone" }, tooltip = "Cyclone has overlapped an Elemental Ground Surface and taken on its Element.", list = {{val="NONE",label="None"},{val="Cold",label="^x3F6DB3Cold"},{val="Fire",label="^xB97123Fire"},{val="Lightning",label="^xADAA47Lightning"}}, apply = function(val, modList, enemyModList)
+		if val ~= "NONE" then
+			modList:NewMod("Condition:Cyclone"..val, "FLAG", true, "Config")
+		end
 	end },
 	{ label = "Dark Pact:", ifSkill = "Dark Pact" },
 	{ var = "darkPactSkeletonLife", type = "count", label = "Skeleton ^xE05030Life:", ifSkill = "Dark Pact", tooltip = "Sets the maximum ^xE05030Life ^7of the Skeleton that is being targeted.", apply = function(val, modList, enemyModList)

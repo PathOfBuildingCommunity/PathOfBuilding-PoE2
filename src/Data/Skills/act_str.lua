@@ -21808,6 +21808,12 @@ skills["ArcaneParryExplosionPlayer"] = {
 		},
 	}
 }
+local function cycloneSandDiskHitTime(activeSkill, output)
+				local skillData = activeSkill.skillData
+				if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
+					skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
+				end
+			end
 skills["ArcticCyclonePlayer"] = {
 	name = "Arctic Cyclone",
 	baseTypeName = "Arctic Cyclone",
@@ -21867,11 +21873,19 @@ skills["ArcticCyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 	},
+			preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Arctic Cyclone",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_0",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneCold" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneFire" }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneLightning" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -21942,6 +21956,17 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_1",
+			infoMessage = "Damage of every disk hitting",
+			statMap = {
+				["cyclone_sand_coating_disk_frequency_ms"] = {
+					skill("sandDiskSpawnInterval", nil),
+					div = 1000,
+				},
+				["sand_disk_hit_frequency_ms"] = {
+					skill("sandDiskHitInterval", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -22019,10 +22044,20 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Blood-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_2",
+			infoMessage = "Damage of every wave hitting",
+			statMap = {
+				["cyclone_blood_coating_wave_frequency_ms"] = {
+					skill("castTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				skill("castTimeOverridesAttackTime", true),
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -40 },
@@ -23855,11 +23890,19 @@ skills["CyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 10833, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 11528, }, },
 	},
+			preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Cyclone",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_0",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneCold" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneFire" }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneLightning" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -23930,6 +23973,17 @@ skills["CyclonePlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_1",
+			infoMessage = "Damage of every disk hitting",
+			statMap = {
+				["cyclone_sand_coating_disk_frequency_ms"] = {
+					skill("sandDiskSpawnInterval", nil),
+					div = 1000,
+				},
+				["sand_disk_hit_frequency_ms"] = {
+					skill("sandDiskHitInterval", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -24007,10 +24061,20 @@ skills["CyclonePlayer"] = {
 			label = "Blood-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_2",
+			infoMessage = "Damage of every wave hitting",
+			statMap = {
+				["cyclone_blood_coating_wave_frequency_ms"] = {
+					skill("castTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				skill("castTimeOverridesAttackTime", true),
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -40 },

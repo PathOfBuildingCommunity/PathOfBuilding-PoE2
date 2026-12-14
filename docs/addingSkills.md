@@ -123,6 +123,8 @@ statMap = {
 
 A `statMap` belongs to the stat set it is written in, and the global `SkillStatMap.lua` is the fallback when a stat set has no entry for a stat. A modifier written with `nil` as its value takes the stat's value from the stat set's `levels`.
 
+A stat set can also have `infoMessage = "..."`, which shows a note at the top of the sidebar stats while that set is the main skill's set. Use it to explain a modelling assumption that is not clear, for example `infoMessage = "Assumes 1 disk hitting constantly",` on Cyclone's Sand-Enhanced set. Keep it short.
+
 ## Combined data
 Each skill in `src/Data/Skills` has skill-wide data, such as `skillTypes`, `castTime` and the per-gem-level `levels` (`critChance`, `levelRequirement`, `cost`, `cooldown`), and a `statSets` list. Each stat set has its own `stats`, `constantStats` and `levels`. For example, Fireball's first stat set shortened:
 
