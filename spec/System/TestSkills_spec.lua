@@ -57,6 +57,31 @@ describe("TestSkills", function()
 		end
 	end
 
+	it("loads crossbow ammunition as an attack but only deals damage when firing", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Normal
+			Gemini Crossbow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.configTab.input.customMods = "Adds 10 to 20 Fire Damage to Attacks"
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Explosive Shot 20/0  1")
+		recalculate()
+
+		local group = build.skillsTab.socketGroupList[1]
+		assert.is_truthy(selectActiveSkillById(group, "ExplosiveShotAmmoPlayer"))
+		local flags = build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags
+		assert.is_true(flags.attack)
+		assert.is_falsy(flags.hit)
+		assert.are.equal(0, build.calcsTab.mainOutput.TotalDPS)
+
+		assert.is_truthy(selectActiveSkillById(group, "ExplosiveShotPlayer"))
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.TotalDPS > 0)
+		assert.is_true(output.BoltCount > 0)
+		assert.is_true(output.ReloadTime > 0)
+	end)
+
 	it("parses Trarthan Ingenuity as a keystone", function()
 		local mods, extra = modLib.parseMod("Trarthan Ingenuity")
 		assert.is_nil(extra)
@@ -398,6 +423,26 @@ describe("TestSkills", function()
 		assert.is_true(build.controls.mainSkillMinion.shown, "minion dropdown should be visible")
 		assert.is_true(build.controls.mainSkillMinionSkill.shown, "minion skill dropdown should be visible")
 		assert.is_true(#build.controls.mainSkillMinionSkill.list > 0, "minion skill dropdown should have entries")
+	end)
+
+	it("applies temporary minion effects only to minion skills with a duration", function()
+		build.configTab.input.customMods = "Temporary Minion Skills have +2 to Limit of Minions summoned"
+		build.configTab:BuildModList()
+		for _, case in ipairs({ { "Unearth", true }, { "Skeletal Warrior", false } }) do
+			build.skillsTab.socketGroupList = { }
+			build.skillsTab:PasteSocketGroup(case[1] .. " 20/0  1")
+			build.mainSocketGroup = 1
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local env = build.calcsTab.mainEnv
+			local limitMods = env.player.mainSkill.skillModList:Tabulate("BASE", env.player.mainSkill.skillCfg, "ActiveMinionLimit")
+			local temporary = false
+			for _, entry in ipairs(limitMods) do
+				temporary = temporary or entry.mod.source == "Custom"
+			end
+			assert.are.equal(case[2], temporary, case[1])
+			assert.are.equal(case[2], env.player.modDB.conditions["UsedMinionSkillRecently"] == true, case[1])
+		end
 	end)
 
 	it("shows minion skill controls for a skill assigned to the inactive weapon set", function()

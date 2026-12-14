@@ -103,10 +103,9 @@ describe("TestPassiveScaling", function()
 		end)
 
 		it("scales and caps Area of Effect for Sword Skills only", function()
-			build.skillsTab:PasteSocketGroup("Herald of Ice 20/0  1")
-			build.skillsTab.socketGroupList[1].gemList[1].statSet = { HeraldOfIcePlayer = 2 }
+			build.skillsTab:PasteSocketGroup("Bonespear Field 20/0  1")
 			local baseSwordOutput = equipItem("Weapon 1", "Rarity: Normal\nShortsword")
-			assert.are.equals("Explosion", build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.statSet.label)
+			assert.are.equals("Bonespear Field", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
 			local baseSwordArea = baseSwordOutput.AreaOfEffectMod
 			assert.is_true(baseSwordArea > 0)
 
