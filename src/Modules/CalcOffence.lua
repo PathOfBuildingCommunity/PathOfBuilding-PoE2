@@ -3037,6 +3037,7 @@ function calcs.offence(env, actor, activeSkill)
 			skillData.showAverage = false
 		else
 			local baseTime
+			local skillAttackTimeMod = 1
 			if isAttack then
 				if skillData.attackSpeedMultiplier and source.AttackRate then
 					source.AttackRate = source.AttackRate * (1 + skillData.attackSpeedMultiplier / 100)
@@ -3046,10 +3047,9 @@ function calcs.offence(env, actor, activeSkill)
 				if skillData.castTimeOverridesAttackTime then
 					-- Skill is overriding weapon attack speed
 					baseTime = activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
-				elseif calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
-					baseTime = (1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
 				else
-					baseTime = 1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")
+					skillAttackTimeMod = calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
+					baseTime = (1 / (source.AttackRate or 1) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")) * skillAttackTimeMod
 				end
 			else
 				baseTime = (skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime or 1) + skillModList:Sum("BASE", cfg, "Speed")
@@ -3171,6 +3171,12 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = output.Speed * totemActionSpeed
 				output.CastRate = output.Speed
 			end
+			-- The minimum limits each use after action speed, before cooldowns limit sustained speed.
+			local uncappedRate = output.Speed
+			if isAttack and skillData.minAttackTime and skillData.minAttackTime > 0 then
+				output.Speed = m_min(output.Speed, 1 / skillData.minAttackTime)
+				output.CastRate = output.Speed
+			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
 				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
@@ -3221,19 +3227,25 @@ function calcs.offence(env, actor, activeSkill)
 				output.Time = 1 / output.Speed
 			end
 			if breakdown then
+				local rateLabel = isAttack and "attacks per second" or "casts per second"
 				breakdown.Speed = { }
 				breakdown.multiChain(breakdown.Speed, {
 					base = { "%.2f ^8(base)", 1 / baseTime },
 					{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
 					{ "%.2f ^8(more/less)", more },
 					{ "%.2f ^8(action speed modifier)", (skillFlags.totem and output.TotemActionSpeed) or (skillFlags.selfCast and globalOutput.ActionSpeedMod) or 1 },
-					total = s_format("= %.2f ^8casts per second", output.CastRate)
+					total = s_format("= %.2f ^8%s", uncappedRate, rateLabel)
 				})
+				if output.CastRate < uncappedRate then
+					t_insert(breakdown.Speed, s_format("1 / %.2fs ^8(minimum attack time)", skillData.minAttackTime))
+					t_insert(breakdown.Speed, s_format("= %.2f ^8%s", output.CastRate, rateLabel))
+				end
+				local rateBreakdown = breakdown.Speed
 				-- Crossbows: adjust breakdown to account for effect of reload time, bolt count, etc.
 				-- note: if we are ever allowed to dual wield crossbows, this will need to be adjusted
-				-- TODO: properly reflect effects of "SkillAttackTime" mods in the breakdown. (This is also not currently done in the standard breakdown.Speed calculation)
 				if output.ReloadTime and source.ReloadTime then
 					globalBreakdown.FiringRate = { }
+					rateBreakdown = globalBreakdown.FiringRate
 					breakdown.multiChain(globalBreakdown.FiringRate, {
 						base = { "%.2f ^8(base)", 1 / baseTime },
 						{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
@@ -3277,6 +3289,12 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.Speed, s_format(" 1 / %.2fs ^8(eff. attack time)", 1 / output.Speed))
 					t_insert(breakdown.Speed, s_format("= %.2f ^8(eff. attack rate)", output.Speed))
 				end
+				if skillAttackTimeMod ~= 1 then
+					t_insert(rateBreakdown, 1, s_format("%.2fx ^8(attack time multiplier included in base)", skillAttackTimeMod))
+				end
+				if isAttack and skillData.additionalAttackTime and not skillData.castTimeOverridesAttackTime then
+					t_insert(rateBreakdown, 1, s_format("%.2fs ^8(added attack time before speed modifiers)", skillData.additionalAttackTime))
+				end
 				-- Cooldown:
 				if output.Cooldown and (1 / output.Cooldown) < output.CastRate and not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
 					t_insert(breakdown.Speed, s_format("\n"))
@@ -3284,20 +3302,11 @@ function calcs.offence(env, actor, activeSkill)
 					if output.Repeats > 1 then
 						t_insert(breakdown.Speed, s_format("x %d ^8(repeat count)", output.Repeats))
 					end
-					t_insert(breakdown.Speed, s_format("= %.2f ^8(casts per second)", output.Repeats / output.Cooldown))
+					t_insert(breakdown.Speed, s_format("= %.2f ^8(%s)", output.Repeats / output.Cooldown, rateLabel))
 					t_insert(breakdown.Speed, s_format("\n"))
-					t_insert(breakdown.Speed, s_format("= %.2f ^8(lower of cast rates)", output.Speed))
+					t_insert(breakdown.Speed, s_format("= %.2f ^8(lower of the two rates)", output.Speed))
 				end
 			end
-			if breakdown and calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
-				breakdown.Time = { }
-				breakdown.multiChain(breakdown.Time, {
-					base = { "%.2f ^8(base)", 1 / (output.Speed * calcLib.mod(skillModList, skillCfg, "SkillAttackTime") ) },
-					{ "%.2f ^8(total modifier)", calcLib.mod(skillModList, skillCfg, "SkillAttackTime")  },
-					total = s_format("= %.2f ^8seconds per attack", output.Time)
-				})
-			end
-
 		end
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath or skillData.maxHitRatePerEnemy then
 			--checks if skill has a max hit rate per enemy and adjust hitTimeOverride
@@ -3412,6 +3421,12 @@ function calcs.offence(env, actor, activeSkill)
 				local handBreakdown = skillFlags.weapon1Attack and breakdown.MainHand or breakdown.OffHand
 				breakdown.HitChance = handBreakdown.HitChance or handBreakdown.AccuracyHitChance
 				breakdown.Speed = breakdown.Speed or handBreakdown.Speed
+			end
+			if breakdown.Speed and output.Speed > 0 then
+				breakdown.Time = {
+					s_format("1 / %.2f ^8(attacks per second)", output.Speed),
+					s_format("= %.2fs ^8(attack time)", output.Time),
+				}
 			end
 		end
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath then

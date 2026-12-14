@@ -154,6 +154,10 @@ return function(mod, flag, skill)
 ["spell_cast_time_cannot_be_modified"] = {
 	skill("fixedCastTime", true),
 },
+["skill_minimum_use_time_ms"] = {
+	skill("minAttackTime", nil),
+	div = 1000,
+},
 ["base_minimum_channel_time_ms"] = {
 	skill("minChannelTime", true),
 	div = 1000,
