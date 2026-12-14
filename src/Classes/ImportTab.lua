@@ -359,8 +359,8 @@ function ImportTabClass:ImportTab(build)
 		local spec = self.build.treeTab and self.build.treeTab.specList[self.exportSpecIndex]
 		self.controls.poe2ExportPath:SetText(BuildExportPoE2.BuildPath(buildName, spec and spec.treeVersion, self.controls.poe2ExportPath.buf))
 	end
-	self.controls.sectionPoE2Export = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionBuild, "BOTTOMLEFT", true }, { 0, 18, 650, 330 }, "Export to in-game build planner")
-	self.controls.poe2ExportDesc = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.sectionPoE2Export,"TOPLEFT"}, {6, 14, 0, 16}, "^7Save this build as a .build file the in-game build planner can load.")
+	self.controls.sectionPoE2Export = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionBuild, "BOTTOMLEFT", true }, { 0, 18, 650, 384 }, "In-game build planner")
+	self.controls.poe2ExportDesc = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.sectionPoE2Export,"TOPLEFT"}, {6, 14, 0, 16}, "^7Save this build as a .build file the in-game build planner can load, or import a tree from one.")
 	self.controls.poe2ExportDesc2 = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportDesc, "BOTTOMLEFT" }, { 0, 2, 0, 14 }, "^8Each file holds one passive tree, one skill set and one item set.")
 
 	self.controls.buildPlannerBuildName = new("EditControl"):EditControl({ "TOPLEFT", self.controls.poe2ExportDesc2, "BOTTOMLEFT" }, { 0, 8, 200, 20 }, nil, "Build name", nil, nil, function()
@@ -408,7 +408,7 @@ function ImportTabClass:ImportTab(build)
 			main:OpenMessagePopup("Error", "Couldn't open the folder:\n" .. displayPath(directory) .. "\n\n" .. err)
 		end
 	end)
-	self.controls.poe2ExportOpenFolder.tooltipText = "^7Open the BuildPlanner export folder."
+	self.controls.poe2ExportOpenFolder.tooltipText = "^7Open the build planner save folder."
 	self.controls.poe2ExportShowPath = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.poe2ExportOpenFolder, "RIGHT" }, { 120, 1, 18 }, "Show full path", nil, "^7Reveal the editable absolute save path.", false)
 	self.controls.poe2ExportSave = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.buildPlannerDescription, "BOTTOMLEFT" }, { 0, 64, 140, 20 }, "Export Selected Sets", function()
 		local path = self.controls.poe2ExportPath.buf
@@ -422,6 +422,7 @@ function ImportTabClass:ImportTab(build)
 				main:OpenMessagePopup("Error", "Couldn't save the build file to:\n" .. displayPath(path) .. "\n\n" .. err .. "\nMake sure the save folder exists and is writable.")
 			else
 				main:OpenMessagePopup("Success", string.format("Build file exported successfully to:\n%s", displayPath(path)))
+				self:RefreshBuildPlannerFiles()
 			end
 		end
 		-- Confirm overwrite if the file already exists.
@@ -451,6 +452,7 @@ function ImportTabClass:ImportTab(build)
 				msg = msg .. s_format("\n\n%d failed:\n%s", #errors, t_concat(errors, "\n"))
 			end
 			main:OpenMessagePopup("Loadout export", msg)
+			self:RefreshBuildPlannerFiles()
 		end
 		local existingFiles = {}
 		for _, loadout in ipairs(loadouts) do
@@ -475,6 +477,20 @@ function ImportTabClass:ImportTab(build)
 	end
 	self.controls.poe2ExportSaveAll.tooltipText = "^7Exports one file per loadout. The loadout name is appended to each filename."
 
+	self.controls.poe2ImportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportSave, "BOTTOMLEFT" }, { 0, 12, 0, 16 }, "^7Import a passive tree from a .build file in the save folder:")
+	self.controls.poe2ImportFile = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.poe2ImportLabel, "BOTTOMLEFT" }, { 0, 4, 400, 20 }, {}, nil, "^7.build files in the save folder")
+	self.controls.poe2ImportRefresh = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportFile, "RIGHT" }, { 8, 0, 70, 20 }, "Refresh", function()
+		self:RefreshBuildPlannerFiles()
+	end)
+	self.controls.poe2ImportGo = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportRefresh, "RIGHT" }, { 8, 0, 80, 20 }, "Import Tree", function()
+		self:ImportBuildPlannerTree(self.controls.poe2ImportFile:GetSelValue().path)
+	end)
+	self.controls.poe2ImportGo.enabled = function()
+		return self.controls.poe2ImportFile:GetSelValue() ~= nil
+	end
+	self.controls.poe2ImportGo.tooltipText = "^7Adds the file's passive tree to this build as a new tree."
+	self:RefreshBuildPlannerFiles()
+
 	-- validate the status of the api the first time
 	self:RefreshAuthStatus()
 	return self
@@ -488,6 +504,51 @@ function ImportTabClass:GetBuildPlannerMetadata()
 		description = self.controls.buildPlannerDescription.buf,
 		useGeneratedItemText = self.controls.buildPlannerUseGeneratedItemText.state,
 	}
+end
+
+function ImportTabClass:RefreshBuildPlannerFiles()
+	local BuildExportPoE2 = require("Modules.BuildExportPoE2")
+	local dir = self.controls.poe2ExportPath.buf:match("^(.*[/\\])") or BuildExportPoE2.DefaultDir()
+	self.controls.poe2ImportFile:SetList(BuildExportPoE2.ListBuildFiles(dir))
+	self.controls.poe2ImportFile.selIndex = nil
+	self.controls.poe2ImportFile:SetSel(1)
+end
+
+function ImportTabClass:ImportBuildPlannerTree(path)
+	local BuildExportPoE2 = require("Modules.BuildExportPoE2")
+	local buildTable, err = BuildExportPoE2.ReadFile(path)
+	if not buildTable then
+		main:OpenMessagePopup("Import Error", err)
+		return
+	end
+	local treeTab = self.build.treeTab
+	local spec = new("PassiveSpec"):PassiveSpec(self.build, latestTreeVersion)
+	spec.title = type(buildTable.name) == "string" and buildTable.name or nil
+	-- classes sharing a start node can't be told apart, so prefer the build's current class
+	spec:SelectClass(self.build.spec.curClassId)
+	local unknown, disconnected, foundAscendancy = BuildExportPoE2.ImportTree(spec, buildTable)
+	t_insert(treeTab.specList, spec)
+	treeTab:SetActiveSpec(#treeTab.specList)
+	treeTab.modFlag = true
+	spec:AddUndoState()
+	self:RefreshBuildPlannerSets()
+	self.build.viewMode = "TREE"
+
+	local warnings = { }
+	if not buildTable.ascendancy then
+		t_insert(warnings, "The file has no ascendancy, so the class was guessed from the tree as " .. spec.curClassName .. ".")
+	elseif not foundAscendancy then
+		t_insert(warnings, s_format("Unknown ascendancy '%s', so the class was guessed from the tree as %s.", tostring(buildTable.ascendancy), spec.curClassName))
+	end
+	if #unknown > 0 then
+		t_insert(warnings, s_format("%d unknown passive(s) were skipped: %s", #unknown, t_concat(unknown, ", ")))
+	end
+	if disconnected > 0 then
+		t_insert(warnings, s_format("%d passive(s) aren't connected to the class start and were skipped.", disconnected))
+	end
+	if #warnings > 0 then
+		main:OpenMessagePopup("Tree Import", t_concat(warnings, "\n"))
+	end
 end
 
 -- Rebuild the three set dropdowns

@@ -383,4 +383,47 @@ Implicits: 0
 		assert.are.equal(1, #errors)
 		assert.matches("export to the same file", errors[1], nil, true)
 	end)
+
+	it("imports planner passives, weapon sets, attribute choices and the final level interval", function()
+		local planner = {
+			name = "Imported",
+			ascendancy = "Monk3",
+			passives = {
+				"attack_speed25",
+				{ id = "attack_speed27", weapon_set = 1 },
+				{ id = "shadow_monk_notable1", level_interval = { 1, 100 } },
+				{ id = "attack_speed46", level_interval = { 1, 40 } },
+				"attack_speed37",
+				"attack_speed47",
+				{ id = "intelligence10", additional_text = "<b>{Step}\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(134, 189, 163)>{Attribute} is recommended}" },
+				"not_a_passive",
+				123,
+				{ id = "intelligence3", level_interval = { 1, 100 } },
+				{ id = "attack_damage1", level_interval = { "1", "40" }, additional_text = 5 },
+				"AscendancyMonk3Small5",
+			},
+		}
+		local spec = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		local unknown, _, foundAscendancy = BuildExportPoE2.ImportTree(spec, planner)
+		local function node(stringId)
+			return spec.nodes[spec.tree.nodeIdByStringId[stringId]]
+		end
+
+		assert.are.same({ "not_a_passive" }, unknown)
+		assert.is_true(foundAscendancy)
+		assert.are.equal("Acolyte of Chayula", spec.curAscendClassName)
+		assert.is_true(node("intelligence3").alloc)
+		assert.are.equal("Strength", spec.hashOverrides[node("intelligence3").id].dn)
+		assert.is_true(node("AscendancyMonk3Small5").alloc)
+		assert.are.equal(1, node("attack_speed27").allocMode)
+		assert.is_falsy(node("attack_damage1").alloc)
+		assert.are.equal("Dexterity", spec.hashOverrides[node("intelligence10").id].dn)
+		assert.are.equal("Step\nOption:\nAttribute is recommended", spec.nodeNotes[node("intelligence10").id])
+
+		planner.ascendancy = "NotAnAscendancy"
+		spec = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		unknown, _, foundAscendancy = BuildExportPoE2.ImportTree(spec, planner)
+		assert.is_false(foundAscendancy)
+		assert.are.equal(spec.tree.classes[spec.tree.classNameMap["Monk"]].startNodeId, spec.curClass.startNodeId)
+	end)
 end)
