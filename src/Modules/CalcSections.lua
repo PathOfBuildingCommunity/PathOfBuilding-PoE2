@@ -112,6 +112,7 @@ local manaLeechConvert = fillLeechConvert("Mana")
 
 ---@type CalcSection[]
 return {
+require("Modules.Ascendancy").section(),
 { 3, "HitDamage", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Skill Hit Damage", data = {
 	extra = "{output:DisplayDamage}",
 	flag = "hit",

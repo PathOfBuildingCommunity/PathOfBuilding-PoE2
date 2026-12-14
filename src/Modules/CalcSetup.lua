@@ -998,6 +998,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
 		modDB:NewMod("TrapThrowCount", "BASE", 1, "Base")
+		modDB:NewMod("ActiveInfernalHoundLimit", "BASE", 1, "Base")
 		modDB:NewMod("ActiveBrandLimit", "BASE", 3, "Base")
 		modDB:NewMod("EnemyCurseLimit", "BASE", 1, "Base")
 		modDB:NewMod("EnemyMarkLimit", "BASE", 1, "Base")
@@ -1142,6 +1143,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			nodes = copyTable(env.spec.allocNodes, true)
 		end
 		env.allocNodes = nodes
+		require("Modules.Ascendancy").selectMastery(env)
 		for nodeId, node in pairs(env.allocNodes) do
 			if node.isGrantedPassive and node.isFreeAllocate then
 				env.allocNodes[nodeId] = nil
@@ -1244,6 +1246,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 				item = build.itemsTab.items[env.spec.jewels[slot.nodeId]]
 			else
 				item = build.itemsTab.items[slot.selItemId]
+			end
+			if item and slotName == "Body Armour" and item.rarity ~= "NORMAL" and nodesModsList:Flag(nil, "NormalBodyOnly") then
+				env.itemWarnings.smithBodyArmour = true
+				goto continue
 			end
 			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
 			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
@@ -1889,6 +1895,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 				for _, skill in ipairs(node.grantedSkills) do
 					local grantedSkill = copyTable(skill)
 					grantedSkill.sourceNode = node
+					if node.id == 15622 and nodesModsList:Flag(nil, "ForgeRunes") then
+						grantedSkill.noReservation = true
+						grantedSkill.forgeRunes = true
+					end
 					t_insert(env.grantedSkillsNodes, grantedSkill)
 				end
 			end
@@ -2045,6 +2055,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				activeGemInstance.noSupports = grantedSkill.noSupports
 				group.noSupports = grantedSkill.noSupports
 				activeGemInstance.noReservation = grantedSkill.noReservation
+				activeGemInstance.forgeRunes = grantedSkill.forgeRunes
 				activeGemInstance.triggered = grantedSkill.triggered
 				activeGemInstance.triggerChance = grantedSkill.triggerChance
 				group.gemList[1] = activeGemInstance

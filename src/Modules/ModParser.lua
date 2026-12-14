@@ -6687,9 +6687,15 @@ end
 -- Unified list of jewel functions
 local jewelFuncList = { }
 
+local ascendancyRules = require("Modules.Ascendancy").rules(mod, flag)
 local function parseMod(line, order)
 	-- Check if this is a special modifier
 	local lineLower = line:lower()
+	-- Ascendancy notables whose exact wording is matched in Modules/Ascendancy.lua
+	local ascRule = ascendancyRules[lineLower]
+	if ascRule then
+		return copyTable(ascRule)
+	end
 	for pattern, patternVal in pairs(jewelFuncList) do
 		local _, _, cap1, cap2, cap3, cap4, cap5 = lineLower:find(pattern, 1)
 		if cap1 then

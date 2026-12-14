@@ -409,6 +409,7 @@ minions["RaisedSkeletonWarriors"] = {
 }
 
 minions["SummonedHellhound"] = {
+	limit = "ActiveInfernalHoundLimit",
 	name = "Infernal Hound",
 	monsterTags = { "beast", "demon", "medium_movement", "not_int", "red_blood", "Unarmed_onhit_audio", },
 	life = 0.88,
@@ -1377,6 +1378,39 @@ minions["Wardbound"] = {
 		-- set_monster_no_drops_or_experience [set_monster_no_drops_or_experience = 1]
 		-- set_monster_do_not_fracture [set_monster_do_not_fracture = 1]
 		-- set_minion_cannot_be_directed [set_minion_cannot_be_directed = 1]
+	},
+}
+
+-- Demon Magus (Infernalist, Vassal of K'Tash). Monster stats from poe2db
+-- (Metadata/Monsters/Companions/DemonMagusPlayerSummoned). It has no skills of its own:
+-- calcs.createMinionSkills gives it the Spells socketed with the Demon Magus gem.
+minions["DemonMagus"] = {
+	name = "Demon Magus",
+	monsterTags = { "demon", "medium_movement", "not_dex", "not_str", "Sword1H_onhit_audio", },
+	life = 3,
+	energyShield = 0.5,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 1,
+	attackRange = 80,
+	accuracy = 3.4,
+	critChance = 5,
+	spectreReservation = 50,
+	companionReservation = 30,
+	monsterCategory = "Demon",
+	spawnLocation = {
+	},
+	skillList = {
+	},
+	modList = {
 	},
 }
 				return minions

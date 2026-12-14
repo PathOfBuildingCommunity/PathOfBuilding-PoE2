@@ -6,6 +6,32 @@
 return function(mod, flag, skill)
 	return {
 --
+-- Ascendancy buffs use the granted skill's level and quality.
+["skill_buff_grants_spell_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }),
+},
+["skill_buff_grants_damage_over_time_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "GlobalEffect", effectType = "Buff" }),
+},
+["skill_buff_grants_minion_damage_+%_final"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+},
+["skill_buff_grants_recover_%_maximum_mana_on_kill"] = {
+	mod("ManaOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "PercentStat", stat = "Mana", percent = 1 }),
+},
+["skill_buff_grants_recover_%_maximum_life_on_kill"] = {
+	mod("LifeOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "PercentStat", stat = "Life", percent = 1 }),
+},
+["skill_buff_grants_recover_energy_shield_%_on_kill"] = {
+	mod("EnergyShieldOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "PercentStat", stat = "EnergyShield", percent = 1 }),
+},
+["pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
+	mod("PactManaPermyriad", "MAX", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+},
+["pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"] = {
+	mod("PactFirePerHundred", "MAX", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+},
+["active_skill_requires_X_glory"] = { skill("gloryCost", nil) },
 -- Skill data modifiers
 --
 ["base_skill_effect_duration"] = {
@@ -2800,6 +2826,19 @@ return function(mod, flag, skill)
 },
 ["active_skill_minion_life_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Life", "MORE", nil) }),
+},
+-- Demon Magus / meta minion casters: the minion casts the Spells socketed with it
+["number_of_meta_demon_caster_allowed"] = {
+	skill("minionCastsSocketedSpells", true),
+},
+["damage_+%_final_per_skill_socketed_into_minion_gem"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SkillSocketedIntoMinionGem" }) }),
+},
+["active_skill_minion_mana_cost_+%_final"] = {
+	mod("MinionModifier", "LIST", { mod = mod("ManaCost", "MORE", nil) }),
+},
+["parent_pays_for_me"] = {
+	skill("minionCostPaidByParent", true),
 },
 ["minion_maximum_life_%_to_gain_as_maximum_energy_shield"] = {
 	mod("MinionModifier", "LIST", { mod = mod("EnergyShield", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 } ) } ),

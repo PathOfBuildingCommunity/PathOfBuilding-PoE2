@@ -122,5 +122,8 @@ return function(mod, flag)
 #monster Metadata/Monsters/LeagueExpeditionNew/PlayerSummoned/WardboundMinionPlayerSummoned Wardbound
 #limit WardboundLimit
 #emit
+
+#monster Metadata/Monsters/Companions/DemonMagusPlayerSummoned DemonMagus
+#emit
 	return minions
 end

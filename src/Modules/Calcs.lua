@@ -101,6 +101,7 @@ function calcs.getMiscCalculator(build)
 		env.player.output.SkillDPS = fullDPS.skills
 		env.player.output.FullDPS = fullDPS.combinedDPS
 		env.player.output.FullDotDPS = fullDPS.TotalDotDPS
+		env.player.output.MinionManaPaidPerSecond = fullDPS.minionManaPaidPerSecond
 	end
 	local fastEnv
 	return function(override, useFullDPS, fastCalcOptions, skipEHP)
@@ -112,7 +113,7 @@ function calcs.getMiscCalculator(build)
 				-- It only tracks skill inputs, so it is only valid for in-place gem changes without an override
 				local fullDPSCache = not override and { store = fullDPSStore } or nil
 				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, fullDPSCache = fullDPSCache })
-				return { SkillDPS = fullDPS.skills, FullDPS = fullDPS.combinedDPS, FullDotDPS = fullDPS.TotalDotDPS }
+				return { SkillDPS = fullDPS.skills, FullDPS = fullDPS.combinedDPS, FullDotDPS = fullDPS.TotalDotDPS, MinionManaPaidPerSecond = fullDPS.minionManaPaidPerSecond }
 			end
 			-- Accelerated pass for hot loops (e.g. gem dropdown DPS sorting): reuse the cached
 			-- DBs and environment so unchanged state (tree, items, requirements - per the
@@ -128,6 +129,7 @@ function calcs.getMiscCalculator(build)
 				fastEnv.player.output.SkillDPS = fullDPS.skills
 				fastEnv.player.output.FullDPS = fullDPS.combinedDPS
 				fastEnv.player.output.FullDotDPS = fullDPS.TotalDotDPS
+				fastEnv.player.output.MinionManaPaidPerSecond = fullDPS.minionManaPaidPerSecond
 			end
 			return fastEnv.player.output
 		end
@@ -142,6 +144,7 @@ function calcs.getMiscCalculator(build)
 			env.player.output.SkillDPS = fullDPS.skills
 			env.player.output.FullDPS = fullDPS.combinedDPS
 			env.player.output.FullDotDPS = fullDPS.TotalDotDPS
+			env.player.output.MinionManaPaidPerSecond = fullDPS.minionManaPaidPerSecond
 		end
 		return env.player.output
 	end, env.player.output
@@ -268,6 +271,83 @@ local function findActiveSkillInEnv(env, sourceSkill)
 	end
 end
 
+-- Spell-casting minion gems (Demon Magus): the minion casts each socketed Spell in turn.
+-- One calc pass per Spell; a Spell's share of the minion's time is its cast time over the summed cast
+-- times, so the merged DPS is (sum of damage per cast) / (sum of cast times). The mana the player pays
+-- for those casts ("Cost of Spells cast by Minion are paid by you") is weighted the same way.
+-- Returns the env used for the last pass.
+-- Hits scale with how often each Spell is cast; DoTs keep ticking between recasts, so they are not scaled.
+local summedMinionFields = { "TotalDPS", "ImpaleDPS" }
+local function calcSocketedSpellMinionDPS(build, mode, override, fullDPS, sources, skillEnv, sourceSkill, activeSkill, activeSkillCount)
+	local srcInstance = activeSkill.activeEffect.srcInstance
+	local savedIndex = srcInstance.skillMinionSkill
+	local skillName = calcs.getActiveSkillDisplayName(activeSkill)
+	local runs = { }
+	local spellCount, index, env = 1, 1, skillEnv
+	while index <= spellCount do
+		if index > 1 then
+			env = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, sourceSkill.socketGroup))
+			env.triggerSourceCache = skillEnv.triggerSourceCache
+			activeSkill = findActiveSkillInEnv(env, sourceSkill) or activeSkill
+		end
+		srcInstance.skillMinionSkill = index
+		env.player.mainSkill = activeSkill
+		calcs.perform(env, true)
+		local minion = activeSkill.minion
+		if not (minion and minion.activeSkillList and minion.mainSkill and env.minion and env.minion.output)
+			or (minion.modDB.multipliers["SkillSocketedIntoMinionGem"] or 0) == 0 then
+			-- No Spells socketed: the minion casts nothing
+			break
+		end
+		spellCount = #minion.activeSkillList
+		local out = env.minion.output
+		t_insert(runs, {
+			out = captureFields(out),
+			speed = out.Speed or 0,
+			manaPerSecond = out.ManaPerSecondCost or 0,
+			spellName = minion.mainSkill.activeEffect.grantedEffect.name,
+			playerOut = index == 1 and captureFields(env.player.output) or nil,
+		})
+		index = index + 1
+	end
+	srcInstance.skillMinionSkill = savedIndex
+
+	local totalTime = 0
+	for _, run in ipairs(runs) do
+		if run.speed > 0 then
+			totalTime = totalTime + 1 / run.speed
+		end
+	end
+	local pass = { actors = { } }
+	local paidPerSecond = 0
+	local minionName = activeSkill.minion and activeSkill.minion.minionData and activeSkill.minion.minionData.name or "Minion"
+	for _, run in ipairs(runs) do
+		local share = (totalTime > 0 and run.speed > 0) and (1 / run.speed) / totalTime or 0
+		for _, field in ipairs(summedMinionFields) do
+			if run.out[field] then
+				run.out[field] = run.out[field] * share
+			end
+		end
+		paidPerSecond = paidPerSecond + run.manaPerSecond * share
+		t_insert(pass.actors, {
+			out = run.out,
+			name = skillName,
+			count = activeSkillCount,
+			skillPart = s_format("%s: %s (%d%% of cast time)", minionName, run.spellName, round(share * 100)),
+			sourceName = skillName,
+			dotScale = 1,
+		})
+		if run.playerOut then
+			t_insert(pass.actors, { out = run.playerOut, name = skillName, count = activeSkillCount, sourceName = skillName, dotScale = 1 })
+		end
+	end
+	mergeFullDPSPass(fullDPS, sources, pass)
+	if activeSkill.skillData.minionCostPaidByParent then
+		fullDPS.minionManaPaidPerSecond = (fullDPS.minionManaPaidPerSecond or 0) + paidPerSecond * activeSkillCount
+	end
+	return env
+end
+
 function calcs.calcFullDPS(build, mode, override, specEnv)
 	local fullEnv, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, mode, override, specEnv)
 	fullEnv.triggerSourceCache = mode == "CALCULATOR" and (specEnv and specEnv.triggerSourceCache or {}) or nil
@@ -310,6 +390,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	local sources = { }
 	local initialWeaponSet = fullEnv.weaponSet
 	local initialActiveSkillList = fullEnv.player.activeSkillList
+	local countedUniqueBeast = false
 
 	for activeSkillIndex, sourceSkill in ipairs(initialActiveSkillList) do
 		local activeSkill = sourceSkill
@@ -338,6 +419,15 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			if not cachedPasses then
 				activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
 			end
+			if activeSkill.uniqueBeast then
+				if countedUniqueBeast or not activeSkill.minion then
+					fullEnv.itemWarnings.uniqueBeast = true
+					enabled, cachedPasses = false, nil
+				elseif enabled or cachedPasses then
+					countedUniqueBeast = true
+					activeSkillCount = 1
+				end
+			end
 			if cachedPasses then
 				-- This skill's own mod list and the coupling surface are unchanged since the
 				-- capture pass, so its results cannot have changed: merge the cached passes
@@ -345,6 +435,10 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					mergeFullDPSPass(fullDPS, sources, pass)
 				end
 			elseif enabled then
+				if activeSkill.skillData.minionCastsSocketedSpells and activeSkill.minion then
+					-- Demon Magus: one pass per socketed Spell (not cached)
+					usedEnv = calcSocketedSpellMinionDPS(build, mode, override, fullDPS, sources, skillEnv, sourceSkill, activeSkill, activeSkillCount)
+				else
 				local ownRef
 				if canCacheSkill and cacheStore and fullDPSCache.capture and activeSkill.baseSkillModList then
 					-- Reference the skill's pre-perform mod list for later input diffing
@@ -355,6 +449,9 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				end
 				skillEnv.player.mainSkill = activeSkill
 				calcs.perform(skillEnv, true)
+				if activeSkillCount == 1 and activeSkill.activeEffect.grantedEffect.id == "SummonInfernalHoundPlayer" then
+					activeSkillCount = skillEnv.player.output.ActiveMinionLimit or 1
+				end
 				usedEnv = skillEnv
 				-- Capture this pass's results into a plain snapshot, then merge it into the totals;
 				-- the snapshot lets later calls reuse the results when this skill's inputs are unchanged
@@ -397,6 +494,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					cacheStore.snapshots[uuid] = { pass }
 					cacheStore.refs[uuid] = ownRef
 				end
+				end -- socketed-spell minion branch
 
 				local nextSkill
 				for nextIndex = activeSkillIndex + 1, #initialActiveSkillList do
@@ -519,6 +617,7 @@ function calcs.buildOutput(build, mode)
 	env.player.output.SkillDPS = fullDPS.skills
 	env.player.output.FullDPS = fullDPS.combinedDPS
 	env.player.output.FullDotDPS = fullDPS.TotalDotDPS
+	env.player.output.MinionManaPaidPerSecond = fullDPS.minionManaPaidPerSecond
 
 	if mode == "MAIN" then
 		for _, skill in ipairs(env.player.activeSkillList) do

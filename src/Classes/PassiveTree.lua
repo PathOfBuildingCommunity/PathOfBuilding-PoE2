@@ -589,6 +589,16 @@ function PassiveTreeClass:ProcessNode(node)
 
 	self:ProcessStats(node)
 
+	-- The 1.0 export omits the Pathfinder choices listed in the passive exporter.
+	-- Reuse the normal attribute picker and its allocation/save/load safeguards.
+	if self.treeVersion == "1_0" and node.isAttribute and #node.options == 3 and self.nodes[46454] then
+		local function addChoice(id, name, stats)
+			t_insert(node.options, { id = id, name = name, stats = { stats }, icon = self.nodes[46454].icon, unlockedBy = {46454} })
+		end
+		addChoice(46793, "Damage", "5% increased Damage")
+		addChoice(44242, "Defences", "5% increased Armour, Evasion and Energy Shield")
+		addChoice(5375, "Cost Efficiency", "5% increased Cost Efficiency")
+	end
 	-- if this node isSwitchable then parse also subnodes
 	if node.isSwitchable or node.isAttribute or node.isMultipleChoiceVariant then
 		for class, switchNode in pairs(node.options) do
