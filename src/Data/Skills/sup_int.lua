@@ -1010,6 +1010,7 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			baseFlags = {
 				hit = true,
 				spell = true,
+				area = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
