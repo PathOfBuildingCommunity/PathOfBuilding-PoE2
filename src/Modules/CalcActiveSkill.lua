@@ -859,6 +859,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	if level.attackSpeedMultiplier then
 		activeSkill.skillData.attackSpeedMultiplier = level.attackSpeedMultiplier
 	end
+	if level.additionalAttackTime then
+		activeSkill.skillData.additionalAttackTime = level.additionalAttackTime
+	end
 	if level.cooldown then
 		activeSkill.skillData.cooldown = level.cooldown
 	end

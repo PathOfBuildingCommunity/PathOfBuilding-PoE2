@@ -25298,7 +25298,7 @@ return {
 		},
 		[24]={
 			list=false,
-			name="",
+			name="AdditionalAttackTime",
 			refTo="",
 			type="Int",
 			width=150
