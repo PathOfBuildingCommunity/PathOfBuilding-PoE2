@@ -2549,6 +2549,9 @@ describe("TestSkills", function()
 	end)
 
 	it("calculates effects of parry debuff correctly", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWooden Club")
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			Generic EV Shield
 			Desert Buckler
@@ -2559,7 +2562,9 @@ describe("TestSkills", function()
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
 		build.skillsTab:PasteSocketGroup("skillId:ParryPlayer Parry 20/0  1")
+		build.skillsTab:PasteSocketGroup("Rolling Slam 20/0  1")
 		runCallback("OnFrame")
+		assert.is_not_nil(selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "RollingSlamPlayer"))
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()
@@ -2567,12 +2572,13 @@ describe("TestSkills", function()
 
 		-- Test general debuff
 		local preParryDmg = build.calcsTab.mainOutput.AverageDamage
+		assert.is_true(preParryDmg > 0)
 		build.configTab.configSets[1].input.parryActive = true
 		build.configTab:BuildModList()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 		local postParryDmg = build.calcsTab.mainOutput.AverageDamage
-		assert.True(postParryDmg > preParryDmg, "Damage should be higher with Parry active")
+		assert.are.near(preParryDmg * 1.5, postParryDmg, 1e-5)
 		
 		-- Test Magnitude
 		build.configTab.input.customMods = "50% increased parried debuff magnitude"
@@ -2581,7 +2587,7 @@ describe("TestSkills", function()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 		local incMagnitudeDmg = build.calcsTab.mainOutput.AverageDamage
-		assert.True(incMagnitudeDmg > postParryDmg, "Damage should be higher with increased parried debuff magnitude")
+		assert.are.near(preParryDmg * 1.75, incMagnitudeDmg, 1e-5)
 
 		-- Test effect on spells
 		build.skillsTab:PasteSocketGroup("Bone Cage 20/0  1")
@@ -2591,6 +2597,7 @@ describe("TestSkills", function()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 		local withParrySpellDmg = build.calcsTab.mainOutput.AverageDamage
+		assert.is_true(withParrySpellDmg > 0)
 		build.configTab.configSets[1].input.parryActive = false
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
