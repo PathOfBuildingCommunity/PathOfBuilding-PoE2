@@ -20,6 +20,57 @@ describe("TestAttacks", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("ignores attack speed only when the skill fixes its attack time", function()
+		local function attack(skill, weapons, mods, stages)
+			newBuild()
+			for _, weapon in ipairs(weapons) do
+				build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon)
+				build.itemsTab:AddDisplayItem()
+			end
+			build.skillsTab:PasteSocketGroup(skill)
+			build.mainSocketGroup = 1
+			build.skillsTab.displayGroup.gemList[1].skillStageCount = stages
+			build.configTab.input.customMods = mods
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local fastMaul = "Temple Maul\n25% increased Attack Speed"
+		local speedMods = "20% increased Attack Speed\n30% more Attack Speed"
+		local slam = attack("Supercharged Slam 20/0  1", { fastMaul }, speedMods)
+		assert.are.near(0.85, slam.Time, 1e-6)
+		assert.are.equal(1, slam.ChannelTime)
+		assert.are.equal(1, slam.HitTime)
+
+		local gem = build.skillsTab.displayGroup.gemList[1]
+		gem.statSet = { SuperchargedSlamPlayer = 2 }
+		gem.skillStageCount = 3
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local aftershock = build.calcsTab.mainOutput
+		assert.are.near(2.55, aftershock.ChannelTime, 1e-6)
+		assert.are.near(1 / 2.55, aftershock.HitSpeed, 1e-6)
+		assert.are.near(aftershock.AverageDamage * aftershock.DpsMultiplier / 2.55, aftershock.TotalDPS, 1e-6)
+
+		local hourglass = attack("Supercharged Slam 20/0  1\nHourglass 1/0  1", { "Oak Greathammer" }, "20% reduced Action Speed", 3)
+		local channelTime = 3 * 0.85 / 0.8
+		assert.are.near(channelTime, hourglass.ChannelTime, 1e-6)
+		assert.are.near(1 / (channelTime + hourglass.Cooldown), hourglass.HitSpeed, 1e-6)
+
+		local draw = attack("Perfect Draw 20/0  1", { "Shortsword", "Shortsword\n25% increased Attack Speed" }, speedMods)
+		assert.are.near(1 / 1.5, draw.MainHand.CastRate, 1e-6)
+		assert.are.near(1 / 1.5, draw.OffHand.CastRate, 1e-6)
+		assert.are.equal(1.5, build.calcsTab.calcsOutput.Time)
+		assert.are.equal(math.ceil(8 * data.misc.ServerTickRate) / data.misc.ServerTickRate, draw.Cooldown)
+		assert.are.near(1 / draw.Cooldown, draw.Speed, 1e-6)
+
+		local strike = attack("skillId:Melee2HMacePlayer Mace Strike 20/0  1", { fastMaul }, speedMods)
+		assert.are.near(1.2 * 1.25 * 1.2 * 1.3, strike.Speed, 1e-6)
+		local wall = attack("Shield Wall 20/0  1", { "Shortsword", "Splintered Tower Shield" }, "20% increased Attack Speed")
+		assert.are.near(1.2, wall.OffHand.Speed, 1e-6)
+	end)
+
 	it("creates an item and has the correct crit chance", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, data.unarmedWeaponData[0].CritChance * build.calcsTab.mainOutput.HitChance / 100)
 		build.itemsTab:CreateDisplayItemFromRaw([[

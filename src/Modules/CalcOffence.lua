@@ -2855,6 +2855,7 @@ function calcs.offence(env, actor, activeSkill)
 	local storedMainHandAccuracy = nil
 	local storedMainHandAccuracyVsEnemy = nil
 	local storedSustainedTraumaBreakdown = { }
+	local fixedAttackTime, attackSpeedOverride
 	-- Calculate how often you hit (speed, accuracy, block, etc)
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
@@ -3037,7 +3038,11 @@ function calcs.offence(env, actor, activeSkill)
 			skillData.showAverage = false
 		else
 			local baseTime
-			if isAttack then
+			-- Stampede has the restriction but uses movement speed and has no level attack time.
+			if isAttack and skillData.attackSpeedCannotBeModified and skillData.attackTime then
+				fixedAttackTime = skillData.attackTime / 1000
+				baseTime = fixedAttackTime
+			elseif isAttack then
 				if skillData.attackSpeedMultiplier and source.AttackRate then
 					source.AttackRate = source.AttackRate * (1 + skillData.attackSpeedMultiplier / 100)
 				end
@@ -3143,7 +3148,9 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			local inc = skillModList:Sum("INC", cfg, "Speed")
 
-			if skillFlags.warcry then
+			if fixedAttackTime then
+				output.Speed = 1 / baseTime
+			elseif skillFlags.warcry then
 				output.Speed = 1 / output.WarcryCastTime
 			else
 				output.Speed = 1 / (baseTime / round((1 + inc/100) * more, 2) + skillModList:Sum("BASE", cfg, "TotalAttackTime") + skillModList:Sum("BASE", cfg, "TotalCastTime"))
@@ -3215,13 +3222,21 @@ function calcs.offence(env, actor, activeSkill)
 					skillModList:ReplaceMod("Multiplier:BoltsReloadedPastEightSeconds", "BASE", boltsReloadedPastEightSeconds, activeSkill.activeEffect.grantedEffect.name)
 				end
 			end
-			if output.Speed == 0 then
+			if fixedAttackTime then
+				-- Use the attack rate before the cooldown cap for each stage.
+				output.Time = output.CastRate > 0 and 1 / output.CastRate or 0
+			elseif output.Speed == 0 then
 				output.Time = 0
 			else
 				output.Time = 1 / output.Speed
 			end
 			if breakdown then
 				breakdown.Speed = { }
+				if fixedAttackTime and (inc ~= 0 or more ~= 1) then
+					attackSpeedOverride = "0% ^8(attack speed modifier, fixed by skill)"
+					t_insert(breakdown.Speed, attackSpeedOverride)
+					inc, more = 0, 1
+				end
 				breakdown.multiChain(breakdown.Speed, {
 					base = { "%.2f ^8(base)", 1 / baseTime },
 					{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
@@ -3289,7 +3304,12 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.Speed, s_format("= %.2f ^8(lower of cast rates)", output.Speed))
 				end
 			end
-			if breakdown and calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
+			if breakdown and fixedAttackTime then
+				breakdown.Time = {
+					s_format("%.2fs ^8(fixed base attack time)", baseTime),
+					s_format("= %.2fs ^8(after action speed)", output.Time),
+				}
+			elseif breakdown and calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
 				breakdown.Time = { }
 				breakdown.multiChain(breakdown.Time, {
 					base = { "%.2f ^8(base)", 1 / (output.Speed * calcLib.mod(skillModList, skillCfg, "SkillAttackTime") ) },
@@ -3349,7 +3369,9 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("HitSpeed", "OR")
 		combineStat("HitTime", "OR")
 		combineStat("TriggerTime", "OR")
-		if output.Speed == 0 then
+		if fixedAttackTime then
+			combineStat("Time", "OR")
+		elseif output.Speed == 0 then
 			output.Time = 0
 		else
 			output.Time = 1 / output.Speed
@@ -3391,7 +3413,10 @@ function calcs.offence(env, actor, activeSkill)
 				end
 			end
 		end
-		if skillData.channelTimeMultiplier then
+		if fixedAttackTime and skillData.channelTimeMultiplier then
+			combineStat("ChannelTime", "OR")
+			combineStat("ChannelSpeed", "OR")
+		elseif skillData.channelTimeMultiplier then
 			local minTime = skillData.minChannelTime or 0
 			local channelTime = output.Speed
 			if skillData.channelTimeOverride then
@@ -3402,6 +3427,9 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		if breakdown then
 			if skillFlags.bothWeaponAttack then
+				if attackSpeedOverride then
+					t_insert(breakdown.Speed, attackSpeedOverride)
+				end
 				breakdown.HitChance = {
 					"Both weapons:",
 					s_format("%.2f%% ^8(main hand)", output.MainHand.HitChance),
@@ -3434,7 +3462,21 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 	if breakdown then
-		if skillData.channelTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
+		local showChannelTime = skillData.channelTimeMultiplier and output.Time and not skillData.triggeredOnDeath
+		if showChannelTime and fixedAttackTime then
+			local channelTime = skillData.channelTimeMultiplier / output.ChannelSpeed
+			breakdown.ChannelTime = {
+				s_format("%.2fs ^8(fixed base attack time)", fixedAttackTime),
+				s_format("/ %.2f ^8(action speed modifier)", skillFlags.selfCast and output.ActionSpeedMod or 1),
+				s_format("x %g ^8(stage count)", skillData.channelTimeMultiplier),
+			}
+			if channelTime < output.ChannelTime then
+				t_insert(breakdown.ChannelTime, s_format("= %.2fs ^8(before minimum)", channelTime))
+				t_insert(breakdown.ChannelTime, s_format("%.2fs ^8(skill enforced min. channel time)", output.ChannelTime))
+			else
+				t_insert(breakdown.ChannelTime, s_format("= %.2fs ^8(channel time)", output.ChannelTime))
+			end
+		elseif showChannelTime then
 			breakdown.ChannelTime = { }
 			if skillData.minChannelTime then
 				t_insert(breakdown.ChannelTime, s_format("%.2fs ^8(minimum channel time)", skillData.minChannelTime))
