@@ -5,17 +5,19 @@ return {
 [[
 Death's Harp
 Dualstring Bow
-Variant: 0.2.0
-Variant: 0.3.0
-Variant: 0.5.0
-Variant: Current
-{variant:1}UniqueLocalCriticalMultiplier1[50,70]
-{variant:2}UniqueLocalCriticalMultiplier1[30,40]
-{variant:3,4}UniqueLocalCriticalMultiplier1
-{variant:1,2,3}UniqueAdditionalArrow1
+Version: 0.2.0
+Version: 0.3.0
+Version: 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalCriticalMultiplier1[50,70]
+{version:2}UniqueLocalCriticalMultiplier1[30,40]
+{version:3,4,5}UniqueLocalCriticalMultiplier1
+{version:1,2,3}UniqueAdditionalArrow1
 UniqueLifeGainedFromEnemyDeath5
 UniqueManaGainedFromEnemyDeath6
-{variant:4}UniqueAdditionalArrowChance1
+{version:4,5}UniqueAdditionalArrowChance1
+{version:5}UniqueProjectileAttacksAdvanceDeathsChords1
 ]],[[
 Doomfletch
 Composite Bow
@@ -39,8 +41,10 @@ Implicits: 2
 {version:2}Bow Rain Skills fire 50% increased number of Projectiles
 GhostfuseArrowUnique_1
 UniqueLocalAddedFireDamage5
-UniqueIgniteChanceIncrease4
-UniqueIgniteEffect3
+{version:1}UniqueIgniteChanceIncrease4[30,50]
+{version:2}UniqueIgniteChanceIncrease4
+{version:1}UniqueIgniteEffect3[10,20]
+{version:2}UniqueIgniteEffect3
 UniqueLifeRecoveryRate2
 UniqueFlatPhysicalDamageTaken1
 GhostflameOnHitUnique__1
@@ -109,6 +113,16 @@ UniqueLocalIncreasedAccuracy3
 UniqueProjectileSpeed2
 UniqueProjectilesSplitCount1
 ]],[[
+The Flame of Hope
+Tribal Bow
+IgniteSpeedAppliesToProliferationDelay1
+UniqueAvatarOfFire1
+UniqueBlazingVortexSkill1
+UniqueBowAttackIgniteProliferation1
+UniqueFasterIgnite1
+UniqueLocalAddedFireDamage12
+UniqueLocalIncreasedAttackSpeed37
+]],[[
 Voltaxic Rift
 Fanatic Bow
 League: Dawn of the Hunt
@@ -123,5 +137,16 @@ UniqueChaosDamageCanShock1
 Widowhail
 Crude Bow
 UniqueQuiverModifierEffect1
+]],[[
+Windripper
+Greatbow
+UniqueAilmentMagnitude1
+UniqueDamageGainedAsCold3
+UniqueDamageGainedAsLightning2
+UniqueLocalHitsInfinitePenColdRes1
+UniqueLocalHitsInfinitePenLightningRes1
+UniqueLocalIncreasedAttackSpeed34
+UniqueLocalIncreasedPhysicalDamagePercent29
+UniquePerfectSquallSkill1
 ]],
 }

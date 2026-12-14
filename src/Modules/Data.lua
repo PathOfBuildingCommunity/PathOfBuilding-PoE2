@@ -1285,6 +1285,13 @@ data.itemBasesByName["Blessed Claymore"] = data.itemBasesByName["Vampiric Longsw
 data.rares = LoadModule("Data/Rares")
 
 -- Uniques (loaded after version-specific data because reasons)
+data.renamedUniques = {
+	["Aerisvane's Wings"] = "Pledge of Absolution",
+	["Horns of Bynden"] = "Horns of Brynden",
+	["Infernoclasp"] = "Molten Tenet",
+	["Kingsguard"] = "The Biting Gale",
+	["The Dancing Mirage"] = "Vow of Naoma",
+}
 data.uniques = { }
 for _, type in pairs(itemTypes) do
 	data.uniques[type] = LoadModule("Data/Uniques/"..type)

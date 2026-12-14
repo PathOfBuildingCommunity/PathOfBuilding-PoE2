@@ -201,6 +201,8 @@ do
 	table.insert(kulemak, "Selected Alt Variant Three: 4")
 	table.insert(kulemak, "Implicits: 1")
 	table.insert(kulemak, "Inflict Abyssal Wasting on Hit")
+	table.insert(kulemak, uniqueMods.TokenOfPassageReducedPresenceUnique_1[1])
+	table.insert(kulemak, uniqueMods.TokenOfPassageReducedLightUnique_1[1])
 	for index, mod in ipairs(kulemakMods) do
 		for _, line in ipairs(mod.mod) do
 			table.insert(kulemak, "{variant:" .. index .. "}" .. line)
@@ -297,7 +299,9 @@ do
 		end
 	end
 	for index, mod in ipairs(loreweaveMods) do
-		table.insert(loreweave, "{variant:" .. index .. "}" .. mod.mod[1])
+		for _, line in ipairs(mod.mod) do
+			table.insert(loreweave, "{variant:" .. index .. "}" .. line)
+		end
 	end
 	table.insert(data.uniques.generated, table.concat(loreweave, "\n"))
 end

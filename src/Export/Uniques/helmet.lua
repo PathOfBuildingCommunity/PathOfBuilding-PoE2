@@ -3,6 +3,16 @@
 return {
 -- Helmet: Armour
 [[
+Abyssus
+Goliath Greathelm
+UniqueAllAttributes5
+UniqueCriticalStrikeChance7
+UniqueDestroyEnemiesOnKillingBlow1
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent35
+UniqueRageAlsoGrantsAddedPhysicalDamage1
+UniqueRageAlsoGrantsIncreasedDamageTaken1
+UniqueRageAlsoGrantsLifeOnKill1
+]],[[
 Black Sun Crest
 Wrapped Greathelm
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent8
@@ -17,28 +27,29 @@ Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 UniqueEnemiesInPresenceReservesLife1
-UniqueLifeRegeneration18
-UniqueStunThreshold17
-UniquePresenceRadius3
+{version:1}UniqueLifeRegeneration18
+{version:1}UniqueStunThreshold17
+{version:1}UniquePresenceRadius3
 {version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26[80,120]
 {version:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
-{version:2}+(180-220) to maximum Life
-{version:2}Attacks gain added Physical damage equal to (25-33)% of their Life Cost
-{version:2}Blood Magic
+{version:2}ExtraBlood
+{version:2}UniqueAttacksGainAddedPhysicalFromPercentLifeCosts1
+{version:2}UniqueBloodMagic2
+{version:2}UniqueIncreasedLife61
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-{version:1,2}+(100-150) to Accuracy Rating
+{version:1,2}UniqueIncreasedAccuracy5
 UniqueIncreasedLife27
 {version:2,3}UniqueFireResist28
 UniqueLightRadius11
 UniqueLifeLeechToAllies1
-{version:3}(40-60)% increased Armour
-{version:3}Leech (5-15)% of Physical Attack Damage as Life against Ignited Enemies
-{version:3}Life Leech recovers based on Fire damage as well as Physical damage
+{version:3}UniqueLifeLeechAlsoBasedOnFireDamage1
+{version:3}UniqueLifeLeechPhysicalAgainstIgnitedEnemies1
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent37
 ]],[[
 Deidbell
 Elite Greathelm
@@ -60,11 +71,12 @@ UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7
 {version:2,3}UniqueIncreasedLife11
 {version:2,3}UniqueLifeRegeneration13
 {version:1,2}UniqueAreaOfEffect1[10,20]
-UniqueUnwaveringStance1
+{version:1,2}UniqueUnwaveringStance1
 {version:3}UniqueAreaOfEffect1
-+(100-160) to Stun Threshold
+{version:3}UniqueStunThreshold21
+{version:3}UniqueUnwaveringStanceBuffs1
 ]],[[
-Horns of Bynden
+Horns of Brynden
 Rusted Greathelm
 Variant: Pre 0.1.1
 Variant: Current
@@ -94,22 +106,24 @@ Alpha's Howl
 Plumed Cap
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:2}Grants Skill: Werewolf Pack
 UniqueLocalIncreasedEvasionRatingPercent18
 {version:1}UniqueIncreasedSpirit4[100,100]
 UniqueColdResist16
 UniqueDoublePresenceRadius1
 {version:2}UniqueIncreasedSpirit4[60,60]
-{version:2}Packleader
+{version:2}UniquePackleader1
+{version:2}UniqueWerewolfPackSkill1
 ]],[[
 The Black Insignia
 Corsair Cap
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 UniqueLocalIncreasedEvasionRatingPercent24
 UniqueItemFoundRarityIncrease20
 UniqueLightningResist24
 UniqueTailwindOnCriticalStrike1
+{version:1}UniqueLoseTailwindOnHit1
 ]],[[
 Constricting Command
 Viper Cap
@@ -124,16 +138,20 @@ UniqueLifeRegeneration20
 ]],[[
 Elevore
 Hunter Hood
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent21
-{variant:1}UniqueDexterity26[10,20]
-{variant:2,3}UniqueDexterity26
-{variant:1,2}UniqueCharmChargeGeneration1[30,30]
-{variant:3}UniqueCharmChargeGeneration1
-{variant:2}UniqueGlobalAdditionalCharm1[1,1]
-{variant:3}UniqueGlobalAdditionalCharm1
+{version:1}UniqueDexterity26[10,20]
+{version:2,3,4}UniqueDexterity26
+{version:1,2}UniqueCharmChargeGeneration1[30,30]
+{version:3}UniqueCharmChargeGeneration1
+{version:2}UniqueGlobalAdditionalCharm1[1,1]
+{version:3}UniqueGlobalAdditionalCharm1
+{version:4}UniqueLifePerEquippedCharm1
+{version:4}UniqueCharmsNoCharges2
+{version:4}UniqueUseRandomCharmWhenYouDeflect1
 ]],[[
 Goldrim
 Felt Cap
@@ -167,25 +185,24 @@ Version: Current
 UniqueLocalIncreasedEvasionRatingPercent14
 UniqueIncreasedAccuracy6
 UniqueIncreasedMana18
-{version:1}100% increased Culling Strike Threshold
-{version:2}Grants the Executioner Buff
+{version:1}UniqueCullingStrikeThreshold1
+{version:2}UniqueHasExecutioner1
 ]],[[
 Radiant Grief
 Lace Hood
 Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Radiance
 UniqueLocalIncreasedEvasionRatingPercent1
 {version:1,2}UniqueFireResist15[15,25]
 UniqueLightRadius10
 {version:1}UniqueIgniteEnemiesInPresence1[100,100]
 {version:2}UniqueIgniteEnemiesInPresence1[200,200]
 {version:3}UniqueFireResist15
-{version:3}Increases and Reductions to Light Radius also apply to Ignite Magnitude
-{version:3}+(30-50) to maximum Life
 {version:3}Increases to Light Radius also apply to Area of Effect for Radiance
+{version:3}UniqueGrantsRadianceSkill1
+{version:3}UniqueIncreasedLife65
+{version:3}UniqueLightRadiusToIgniteMagnitude1
 ]],[[
 Starkonja's Head
 Leatherbound Hood
@@ -393,6 +410,15 @@ UniqueIncreasedMana25
 UniqueLightningResist15
 UniqueAccuracyUnaffectedDistance1
 ]],[[
+The Honoured Dead
+Closed Helm
+UniqueChaosResist12
+UniqueCriticalHitsBreakArmour1
+UniqueFullyArmourBrokenNonUniqueEnemiesCountAsFullLife1
+UniqueIncreasedLife64
+UniqueLocalIncreasedArmourAndEvasion12
+UniqueMovementVelocity12
+]],[[
 The Smiling Knight
 Cowled Helm
 Variant: Pre 0.1.1
@@ -477,7 +503,16 @@ UniqueLifeRegeneration10
 UniqueManaRegeneration26
 {version:1}UniqueAlternatingDamageTaken1[-30,-30]
 {version:2,3}UniqueAlternatingDamageTaken1[-40,-40]
-{version:4}Grants Runic Influx
+{version:4}UniqueKeeperAlternatingDamageTaken1
+]],[[
+The Hallowed Monarch
+Lavish Crown
+UniqueAllAttributes20
+UniqueAllResistances31
+UniqueHolyflameLink1
+UniqueLightRadius23
+UniqueLinkedMinionsGainRareMonsterModsOnKill1
+UniqueLocalIncreasedArmourAndEnergyShield33
 ]],[[
 Vestige of Darkness
 Tenebrous Crown
@@ -507,6 +542,14 @@ Variant: Current
 UniqueDexterity13
 UniqueIntelligence14
 UniquePoisonOnCrit1
+]],[[
+Fidelio
+Shaded Mask
+UniqueCurtainCall1
+UniqueDexterityAndIntelligence2
+UniqueLocalIncreasedEvasionAndEnergyShield22
+UniqueLuckyDeflectionIfBrokenStealthRecently1
+UniqueSurpriseEnemiesOnStealthLost1
 ]],[[
 Glimpse of Chaos
 Tribal Mask

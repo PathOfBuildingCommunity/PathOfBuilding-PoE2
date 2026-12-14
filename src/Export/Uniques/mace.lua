@@ -53,7 +53,7 @@ UniqueLocalIncreasedPhysicalDamagePercent16
 UniqueIncreasedAccuracy14
 UniqueIncreasedAttackSpeed14
 UniqueLocalStunDamageIncrease3
-Opening Blows Heavy Stun enemies
+LocalAlwaysHeavyStunOnFullLifeUnique__1
 ]],[[
 Mjölner
 Torment Club
@@ -70,21 +70,20 @@ UniqueLocalIncreasedAttackSpeed19
 {variant:2}UniqueGlobalLightningGemLevel2
 ]],[[
 Nebuloch
-Brigand Mace
+Execratus Hammer
 Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
-{version:2}Hits Break (15-25) Armour
+{version:2}MaceImplicitReckoning1
 UniqueLocalAddedPhysicalDamage17
 UniqueLocalCriticalMultiplier2
 UniqueLocalChaosDamage1
-{version:1}Attacks consume an Endurance Charge to Critically Hit
-{version:1}Take 100 Chaos damage per second per Endurance Charge
-{version:2}UniqueChaosDamagePerEnduranceCharge1
-{version:2}Consumes an Endurance Charge to gain 150% of Damage as Extra Chaos Damage
-{version:2}(40-75)% increased Critical Hit Chance
+{version:1}UniqueConsumeEnduranceChargeAlwaysCrit1
+UniqueChaosDamagePerEnduranceCharge1
+{version:2}UniqueConsumeEnduranceChargeChaosDamage1
+{version:2}UniqueLocalCriticalStrikeChance20
 ]],[[
 Olrovasara
 Torment Club
@@ -129,7 +128,7 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 1
-{version:4}(20-25)% chance for Empowered Slams to cause an Aftershock
+{version:4}MaceImplicitEmpoweredAttacksAftershockChance1
 {version:1}UniqueLocalAddedColdDamage7[9,12][18,22]
 {version:2}UniqueLocalAddedColdDamage7[12,16][22,25]
 {version:3,4}UniqueLocalAddedColdDamage7
@@ -263,8 +262,7 @@ Pointed Maul
 Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
-Implicits: 1
-{version:2}Grants Skill: Anchor Drop
+{version:2}UniqueGrantsTriggerAnchorDrop1
 {version:1}(120-150)% increased Physical Damage
 UniqueGlobalIncreaseMeleeSkillGemLevel1
 UniqueIntelligence39

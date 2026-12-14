@@ -10,7 +10,7 @@ League: Fate of the Vaal
 Version: Pre 1.0.0
 Version: Current
 Implicits: 3
-{version:1}Grants Skill: Spear Throw
+Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Shattering Spite
 {version:2}Final Strikes can be performed twice in succession
 (100-120)% increased Physical Damage
@@ -43,6 +43,18 @@ Adds (10-15) to (21-26) Physical Damage
 (10-20)% increased Attack Speed
 (30-60)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds
 (30-60)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds
+]],[[
+Riptide
+Seaglass Spear
+Implicits: 3
+Grants Skill: Spear Throw
+Grants Skill: Level (1-20) Tasalio's Charge
+Strikes are Ancestrally Boosted, no more than once every 6 seconds
+Adds (118-138) to (212-242) Cold Damage
+Gain (15-25)% of Damage as Extra Cold Damage against Frozen targets
++(5-7)% to Critical Hit Chance
++(20-30) to Dexterity
+(200-300)% increased Freeze Buildup inflicted on Parried targets
 ]],[[
 The Ordained
 Grand Spear
@@ -104,7 +116,7 @@ Version: Pre 0.2.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 3
-{version:1,2}Grants Skill: Spear Throw
+Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Chaotic Surge
 {version:3}Physical Damage with Hits is Lucky
 (15-20)% increased Attack Speed
@@ -122,11 +134,12 @@ Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 Implicits: 2
-{version:1,2}Grants Skill: Spear Throw
+Grants Skill: Spear Throw
 {version:3}Final Strikes can be performed twice in succession
 Adds (14-18) to (30-36) Physical Damage
 {version:1}+(10-20)% to Critical Hit Chance
-{version:2,3}+(4-6)% to Critical Hit Chance
+{version:2}+(5-8)% to Critical Hit Chance
+{version:3}+(4-6)% to Critical Hit Chance
 +(15-25) to Intelligence
 Bifurcates Critical Hits
 10% of Skill Mana Costs Converted to Life Costs

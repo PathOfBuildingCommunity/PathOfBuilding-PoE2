@@ -3,6 +3,65 @@
 return {
 -- Amulet
 [[
+Bonemeld
+Gold Amulet
+UniqueAllAttributes21
+UniqueArmourPerUndeadMinion1
+UniqueBlockPerUndeadMinion1
+UniqueGlobalMinionSpellSkillGemLevel4
+UniqueMinionReviveSpeed5
+]],[[
+Dreadroar
+Bloodstone Amulet
+UniqueAddedPhysicalDamage13
+UniqueBearMaul1
+UniqueFeral1
+UniqueIncreasedLife67
+UniqueIncreasedPhysicalDamageReductionRatingPercent4
+UniqueLoseAllRageToEmpowerAdditionalAttacksPerXRageLost1
+UniqueRecoverXPercentMaxLifePerRageWarcryMaxRage1
+UniqueStunDamageIncrease5
+]],[[
+Fellflight
+Stellar Amulet
+UniqueAddedFireDamage2
+UniqueAddedLightningDamage4
+UniqueFeral1
+UniqueGainAPowerChargeEveryXSecondsWhileSprinting1
+UniqueGainXRagePerSecondWhileSprinting1
+UniqueIgniteChanceIncrease5
+UniqueShockChanceIncrease3
+UniqueWyvernRend1
+]],[[
+Hinekora's Will
+Stellar Amulet
+ForesightUnique__1
+UniqueChanceToAvoidCooldown1
+UniqueDamageTakenGainedAsLife3
+UniqueDamageTakenGoesToMana3
+UniqueGlobalSpellGemsLevel3
+UniqueLifeManaRecoupSpeedChance1
+]],[[
+Nighthowl
+Lunar Amulet
+UniqueAddedColdDamage4
+UniqueColdResist38
+UniqueFeral1
+UniqueHitsThatFreezeAlwaysBleed1
+UniqueIncreasedLife66
+UniqueRageAlsoGrantsFreezeBuildup1
+UniqueSprintSpeed2
+UniqueWerewolfShred1
+]],[[
+Reins of the Lord
+Scarlet Pendant
+UniqueBleedEffect2
+UniqueGainCorruptedBloodEqualToLifeLost1
+UniqueGainPetrifiedBloodOnMaxCorruptedBlood1
+UniqueIncreasedLife68
+UniqueIncreasedPhysicalDamageReductionRatingPercent5
+UniquePreventPercentAdditionalLifeLostFromCorruptedBlood1
+]],[[
 The Anvil
 Bloodstone Amulet
 Variant: Pre 0.2.0
@@ -41,10 +100,10 @@ UniqueMaximumLifeIncrease3
 UniqueAllAttributes4
 UniqueAllResistances6
 {version:1}UniqueLifeLeechAmount1[100,100]
-{version:2,3}{tags:life}(100-200)% increased amount of Life Leeched
-{version:3}(25-50)% increased Damage while Leeching
-{version:4}50% increased Damage while Leeching
-{version:4}Leeches 25% of Physical Attack Damage as Life
+{version:2,3}UniqueLifeLeechAmount1
+{version:3}IncreasedDamageWhileLeechingUnique__3[25,50]
+{version:4}IncreasedDamageWhileLeechingUnique__3
+{version:4}UniqueLifeLeech3
 ]],[[
 Choir of the Storm
 Jade Amulet
@@ -75,15 +134,14 @@ Azure Amulet
 Version: Pre 0.2.0
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Blessing of Lunaris
+{version:3}UniqueGrantsBlessingOfLunaris1
 {version:1}UniqueIncreasedMana32[50,50]
 {version:2,3}UniqueIncreasedMana32
 UniqueManaRegeneration22
 {version:1}UniqueGainManaAsExtraEnergyShield1[20,30]
 {version:2,3}UniqueGainManaAsExtraEnergyShield1
-{version:3}Regenerate (4-6) Life per second
-{version:3}Zealot's Oath
+{version:3}UniqueLifeRegeneration25
+{version:3}UniqueZealotsOath2
 ]],[[
 Eventide Petals
 Veridical Chain
@@ -134,7 +192,7 @@ League: Rise of the Abyssal
 BlindImmunityUnique__1
 {version:2}UniqueIncreasedAccuracy13
 {version:2}UniqueIncreasedEvasionRating5
-{version:2}Inevitable Attack Critical Hits
+{version:2}InevitableAttackCriticalHitsUnique__1
 ]],[[
 Idol of Uldurn
 Crimson Amulet
@@ -150,13 +208,12 @@ Igniferis
 Crimson Amulet
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:2}Grants Skill: Warmth
+{version:2}UniqueGrantsWarmthSkill1
 UniqueFireResist23
 UniqueManaRegeneration24
 UniqueLightRadius14
 UniqueLifeRegenerationNotApplied1
-Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration
+UniqueRecoverLifeBasedOnRegen1
 ]],[[
 Immaculate Adherence
 Solar Amulet
@@ -188,13 +245,12 @@ Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Version: Pre 0.4.0
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Heart of Ice
+{version:3}UniqueGrantsHeartOfIce1
 {version:1}UniqueColdResist21[20,30]
 {version:2,3}UniqueColdResist21
-UniqueColdResistancePenetration1
+{version:1,2}UniqueColdResistancePenetration1
 UniqueOnHitBlindChilledEnemies1
-{version:3}Hits against Frozen Enemies treat Monster Elemental Resistance values as inverted
+{version:3}UniqueFrozenInvertRes1
 ]],[[
 Revered Resin
 Amber Amulet
@@ -209,26 +265,37 @@ Rondel of Fragility
 Lunar Amulet
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:2}Grants Skill: Empower Medallion
+{version:2}UniqueGrantsEmpoweredMedallion1
 {version:1}{tags:speed}(15-30)% increased Skill Speed
 {version:1}(20-30)% increased Critical Hit Chance
 {version:1}{tags:fire,cold,lightning}-30% to all Elemental Resistances
 {version:1}(30-50)% increased Damage
-{version:2}{tags:speed}10% increased Skill Speed
-{version:2}(12-15)% increased Critical Hit Chance
-{version:2}{tags:fire,cold,lightning}-10% to all Elemental Resistances
-{version:2}(20-30)% increased Damage
+{version:2}UniqueIncreasedSkillSpeed4
+{version:2}UniqueCriticalStrikeChance10
+{version:2}UniqueAllResistances11
+{version:2}UniqueAllDamage2
 ]],[[
 Serpent's Egg
 Gold Amulet
 Version: Pre 1.0.0
 Version: Current
+Selected Variant Group: 1=1
+Variant: Incubating
+Variant: Hatched (Physical)
+Variant: Hatched (Fire)
+Variant: Hatched (Cold)
+Variant: Hatched (Lightning)
+Variant: Hatched (Chaos)
 UniqueAllAttributes10
 UniqueChaosResist17
 UniqueManaRegeneration23
 UniqueAdditionalChargeGeneration1
-{version:2}Incubating a new Modifier on drop
+{version:2}{variant:1}{group:1}Incubating a new Modifier on drop
+{version:2}{variant:2}{group:1}UniqueHatchedSerpentsEggGlobalPhysicalGemLevel1
+{version:2}{variant:3}{group:1}UniqueHatchedSerpentsEggGlobalFireGemLevel1
+{version:2}{variant:4}{group:1}UniqueHatchedSerpentsEggGlobalColdGemLevel1
+{version:2}{variant:5}{group:1}UniqueHatchedSerpentsEggGlobalLightningGemLevel1
+{version:2}{variant:6}{group:1}UniqueHatchedSerpentsEggGlobalChaosGemLevel1
 ]],[[
 Stone of Lazhwar
 Lapis Amulet
@@ -237,21 +304,24 @@ Version: Current
 League: Dawn of the Hunt
 UniqueIncreasedMana3
 UniqueIncreasedCastSpeed3
-{version:1}+(15-25)% to Block Chance while holding a Focus
-{version:2}(20-30)% increased Mana Cost Efficiency
-{version:2}+5% chance to Block per 10% of maximum Mana you have
-{version:2}Lose 5% of maximum Mana when you Block
+{version:1}UniqueBlockPercentWithFocus1
+{version:2}UniqueManaCostEfficiency2
+{version:2}UniqueBlockPerMaximumMana1
+{version:2}UniqueManaPercentOnBlock1
 ]],[[
 Surefooted Sigil
 Jade Amulet
 Version: Pre 1.0.0
 Version: Current
+Base Implicits: false
+Implicits: 1
+AmuletImplicitDexterity1
 UniqueIncreasedLife36
 {version:1}UniqueDexterity28[5,15]
 UniqueDodgeRollDistance1
 UniqueEvasionRatingDodgeRoll1
-{version:2}{tags:attribute}+(10-15) to Dexterity
-Skills which leap into the air grant Agility when you land
+{version:2}UniqueDexterity28
+{version:2}UniqueGainAgilityOnLanding1
 ]],[[
 Strugglescream
 Stellar Amulet
@@ -271,6 +341,13 @@ UniqueIncreasedMana27
 UniqueStunThreshold14
 UniqueNoCriticalStrikeMultiplier1
 ]],[[
+Vile Communion
+Lapis Amulet
+UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1
+UniqueGlobalChaosSpellGemsLevel1
+UniqueManaFlaskChargeGainFromPowerCharges1
+UniqueManaFlaskChargeGeneration4
+]],[[
 Xoph's Blood
 Amber Amulet
 Version: Pre 0.3.0
@@ -284,8 +361,8 @@ UniqueMaximumLifeIncrease7
 {version:1}UniqueEnemiesInPresenceFireExposure1[1,1]
 {version:2}UniqueEnemiesInPresenceFireExposure1[-10,-10]
 {version:3,4}UniqueEnemiesInPresenceFireExposure1
-{version:4}Avatar of Fire
-{version:4}(10-20)% of Non-Fire Damage is taken as Fire damage
+{version:4}UniqueAvatarOfFire2
+{version:4}UniqueAllDamageTakenAsFire1
 ]],[[
 Yoke of Suffering
 Bloodstone Amulet

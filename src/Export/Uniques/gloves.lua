@@ -20,6 +20,15 @@ Version: Current
 {version:3}PercentOfPhysicalHitDamageAsAdditionalBloodLoss
 {version:3}UniqueVaalPact1
 ]],[[
+Caged Mammoth
+Titan Mitts
+UniqueAddedPhysicalDamage12
+UniqueAftershockChance2
+UniqueGloryGeneration1
+UniqueJaggedGroundOnAftershockChance1
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent36
+UniqueSkillDetonationTime1
+]],[[
 Dreadfist
 Bolstered Mitts
 League: Dawn of the Hunt
@@ -46,6 +55,7 @@ Variant: Current
 {variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent23[50,80]
 {variant:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent23
 {variant:2}UniqueRageOnAnyHit1
+{variant:2}UniqueMaximumRage1
 UniqueGainChargesOnMaximumRage1
 UniqueLoseRageOnMaximumRage1
 ]],[[
@@ -69,7 +79,15 @@ UniqueStrength41
 UniqueLifeGainedFromEnemyDeath11
 {version:1}UniqueIncreasedPhysicalDamagePercent1
 UniqueEnemyKnockbackDirectionReversed1
-{version:2}Sundered Armour on Knocking back enemies with Fully Broken Armour
+{version:2}UniqueSunderOnKnockback1
+]],[[
+The Celestial Brace
+Destroyer Mitts
+UniqueAddedPhysicalDamage11
+UniqueBlockChanceIncrease2
+UniqueCannotBeArmourBroken1
+UniqueGainFortifiedOnBlockWhileShieldRaised1
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent29
 ]],[[
 Treefingers
 Riveted Mitts
@@ -84,7 +102,7 @@ UniqueLocalIncreasedPhysicalDamageReductionRatingPercent5
 {version:3,4}UniqueStrength47
 {version:2,3,4}UniqueStunDamageIncrease2
 UniqueGiantsBlood1
-{version:4}Ignore Strength Requirements of main hand Weapon
+{version:4}UniqueIgnoreRequirementsOfMainHandWeapon1
 ]],
 -- Gloves: Evasion
 [[
@@ -114,12 +132,15 @@ Sectioned Bracers
 Version: Pre 1.0.0
 Version: Current
 {version:2}UniqueGrantsIdleHands1
-UniqueLocalIncreasedEvasionRatingPercent7
-UniqueIncreasedAccuracy4
-UniqueIntelligence19
+{version:1}UniqueLocalIncreasedEvasionRatingPercent7
+{version:1}UniqueIncreasedAccuracy4
+{version:1}UniqueIntelligence19[5,10]
+{version:2}UniqueIntelligence19
 UniqueFullManaThreshold1
 {version:1}UniqueIncreasedAttackSpeedFullMana1
 {version:2}UniqueIncreasedSkillSpeedFullMana1
+{version:2}UniqueLocalIncreasedEnergyShield19
+{version:2}UniqueLocalIncreasedEvasionRating7
 ]],[[
 Maligaro's Virtuosity
 Fine Bracers
@@ -163,8 +184,6 @@ Sombre Gloves
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Candlemaker's Incinerate
 UniqueLocalIncreasedEnergyShieldPercent2
 {version:2}UniqueFireDamagePercent2[20,40]
 {version:2,3}UniqueColdDamagePercent2
@@ -174,6 +193,7 @@ UniqueLocalIncreasedEnergyShieldPercent2
 {version:2,3}UniqueColdResist1
 UniqueDoubleIgniteChance1
 {version:3}UniqueFireDamagePercent2
+{version:3}UniqueGrantsCandlemakersIncinerate1
 ]],[[
 Demon Stitcher
 Intricate Gloves
@@ -191,7 +211,7 @@ Version: Current
 UniqueSpellDamage1
 {version:1,2}UniqueIncreasedCastSpeed6
 UniqueIntelligence18
-{version:3}Spells have +0.1 second to Total Cast Time
+{version:3}UniqueTotalCastTime1
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -223,15 +243,15 @@ Pauascale Gloves
 Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
-Implicits: 1
-{version:2}Grants Skill: Siren's Scales
 UniqueLocalIncreasedEnergyShieldPercent20
 {version:1}UniqueCriticalStrikeChance14[30,50]
 UniqueIntelligence10
 UniqueColdResist30
-{version:1}150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:1}UniqueManaRegenerationRateIfCritRecently1[150,150]
 {version:2}UniqueCriticalStrikeChance14
-{version:2}100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:1}UniqueNoManaRegenIfNotCritRecently1
+{version:2}UniqueGrantsSirensScalesSkill1
+{version:2}UniqueManaRegenerationRateIfCritRecently1
 ]],[[
 Painter's Servant
 Torn Gloves
@@ -253,15 +273,17 @@ Pledge of Absolution
 Burnished Gauntlets
 Version: Pre 1.0.0
 Version: Current
-{version:1}(50-70)% increased Armour and Evasion
-{version:1}(5-10)% increased Attack Speed
-{version:2}(80-120)% increased Armour and Evasion
-{version:2}(8-14)% increased Attack Speed
-Gain Deflection Rating equal to 100% of Missing Armour
-(80-100)% increased Armour Break Duration
-Break your Armour equal to 1% of Physical Damage you deal with Hits
-You have Divine Strikes while your Armour is Fully Broken
-Hits against you Break Armour equal to (40-60)% of Physical Damage
+{version:1}UniqueLocalIncreasedArmourAndEvasion15[50,70]
+{version:1}UniqueIncreasedAttackSpeed4[5,10]
+{version:1}UniqueIntelligence22
+{version:1}UniqueDecimatingStrike1
+{version:2}UniqueArmourBreakDuration1
+{version:2}UniqueBreakOwnArmourFromPhysicalDamageDealt1
+{version:2}UniqueDivineStrikesWhileArmourFullyBroken1
+{version:2}UniqueGainDeflectionFromMissingArmour1
+{version:2}UniqueHitsAgainstYouBreakArmourFromPhysicalDamage1
+{version:2}UniqueIncreasedAttackSpeed4
+{version:2}UniqueLocalIncreasedArmourAndEvasion15
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -289,10 +311,10 @@ UniqueLocalIncreasedArmourAndEvasion7
 UniqueLifeGainedFromEnemyDeath4
 UniqueManaGainedFromEnemyDeath5
 UniqueCullingStrike1
-{version:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
 {version:3}Maximum 100 Reaper's Touch
 {version:3}Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold
 {version:3}Lose all Reaper's Touch after 10 seconds without gaining any
+{version:3}UniqueReapersTouchOnKill1
 ]],[[
 Jarngreipr
 Ringmail Gauntlets
@@ -321,16 +343,16 @@ Goldcast Cuffs
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Frostflame
-UniqueIntelligence12
-{version:1,2}+(5-15)% to Fire Resistance
-{version:1,2}+(5-15)% to Cold Resistance
+{version:1,2}UniqueIntelligence12
+{version:1,2}UniqueFireResist7[5,15]
+{version:1,2}UniqueColdResist9[5,15]
 UniqueFireDamageConvertToCold1
-{version:3}+(20-30)% to Fire Resistance
-{version:3}+(20-30)% to Cold Resistance
-(120-160)% increased Armour and Energy Shield
-Your Cold Damage also Contributes to Flammability and Ignite Magnitudes
+{version:2}UniqueLocalIncreasedEnergyShield11
+{version:3}UniqueColdDamageIgnites1
+{version:3}UniqueColdResist9
+{version:3}UniqueFireResist7
+{version:3}UniqueGrantsFrostflame1
+{version:3}UniqueLocalIncreasedArmourAndEnergyShield31
 ]],[[
 Gravebind
 Rope Cuffs
@@ -341,6 +363,16 @@ UniqueLocalIncreasedArmourAndEnergyShield4
 UniqueLifeGainedFromEnemyDeath3
 UniqueManaGainedFromEnemyDeath4
 UniqueEnemiesKilledCountAsYours1
+]],[[
+The Master's Reach
+Tethering Bands
+UniqueAbyssalLivingBomb1
+UniqueIncreasedLife62
+UniqueIntelligence51
+UniqueLocalIncreasedArmourAndEnergyShield30
+UniqueRecoupLifeOpenWeakness1
+UniqueRevealWeakness1
+UniqueSoulEaterOpenWeakness1
 ]],[[
 The Prisoner's Manacles
 Kalguuran Cuffs
@@ -373,6 +405,15 @@ UniqueColdExposureOnIgnite1
 UniqueFireExposureOnShock1
 UniqueLightningExposureOnCrit1
 ]],[[
+Dreamer's Benediction
+Spiral Wraps
+UniqueChayulasGraspSkill1
+UniqueCurseDuration1
+UniqueIncreasedCastSpeed23
+UniqueLocalBaseEvasionRatingAndEnergyShield3
+UniqueManaCostEfficiencyOfCurses1
+UniqueReducedLocalAttributeRequirements7
+]],[[
 Hand of Wisdom and Action
 Variant: Pre 0.2.0
 Variant: Current
@@ -391,14 +432,14 @@ Killjoy
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-{version:1,2}(30-60)% increased Evasion and Energy Shield
-{version:3}(70-100)% increased Evasion and Energy Shield
-{version:1,2}+(30-50) to maximum Life
-{version:3}+(60-90) to maximum Life
+{version:1,2}UniqueLocalIncreasedEvasionAndEnergyShield2[30,60]
+{version:1,2}UniqueIncreasedLife6[30,50]
 {version:2,3}UniqueCriticalMultiplier3
 UniqueLifeFlaskNoRecovery1
 UniqueDoubleOnKillEffects1
-{version:3}Gain (25-35) Life per enemy killed
+{version:3}UniqueIncreasedLife6
+{version:3}UniqueLifeGainedFromEnemyDeath12
+{version:3}UniqueLocalIncreasedEvasionAndEnergyShield2
 ]],[[
 Plaguefinger
 Gauze Wraps

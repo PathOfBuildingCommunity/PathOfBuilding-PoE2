@@ -3,6 +3,18 @@
 return {
 -- Weapon: Crossbow
 [[
+Ancestral Arbalest
+Piercing Crossbow
+Implicits: 1
+Bolts Pierce 1 additional target
+(75-110)% increased Physical Damage
++(30-50) to Spirit
+(25-50)% increased Totem Life
+Hits with this weapon have (1-2) to (3-4) Added Physical Damage per 10 Spirit
+100% increased Reservation Efficiency of Totem Skills
+Place up to your Totem Limit when placing a Ballista Totem
+Ancestral Bond
+]],[[
 Double Vision
 Dyad Crossbow
 Version: Pre 1.0.0
@@ -67,7 +79,7 @@ Cannot load or fire Ammunition
 Hits with this Weapon have no Critical Damage Bonus
 (20-40)% reduced Cooldown Recovery Rate
 {version:1}Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill
-{version:1} Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
+{version:1}Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
 {version:2}Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill
 {version:2}Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
 ]],

@@ -19,17 +19,16 @@ Stone Greaves
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Flamewalker
 {version:1}UniqueMovementVelocity20[15,15]
 {version:2,3}UniqueMovementVelocity20
 UniqueIncreasedLife34
 {version:1}UniqueFireResist21[10,20]
 {version:2,3}UniqueFireResist21
-{version:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
-{version:3}+(40-60) to Armour
-{version:3}25% of Armour applies to Fire Damage
-{version:3}Flammability cannot be inflicted on you
+{version:1,2}UniqueBurningGroundWhileMovingMaximumLife1
+{version:3}UniqueArmourAppliesToFireDamage2
+{version:3}UniqueCannotGainFlammability1
+{version:3}UniqueGrantsFlamewalker1
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRating7
 ]],[[
 Corpsewade
 Iron Greaves
@@ -38,13 +37,19 @@ UniqueLocalIncreasedPhysicalDamageReductionRatingPercent9
 UniqueStrength11
 UniqueTriggerDecomposeOnStep1
 ]],[[
+Kaom's Roots
+Monument Greaves
+UniqueCannotBeKnockedBack1
+UniqueCannotBeLightStunned2
+UniqueIncreasedLife60
+UniqueMountainsWake1
+UniqueNoSlowPotency2
+]],[[
 The Infinite Pursuit
 Bronze Greaves
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:3}Grants Skill: Bonespear Field
 {version:1,2}10% increased Movement Speed
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent16
 UniqueIncreasedLife23
@@ -52,8 +57,9 @@ UniqueIncreasedLife23
 {version:1}UniqueMovementVelocityWithAilment1[20,20]
 {version:2}UniqueMovementVelocityWithAilment1[25,25]
 {version:3}UniqueMovementVelocity9
-{version:3}(10-20)% increased Hazard Critical Hit Chance
-{version:3}50% increased Hazard Critical Hit Damage Bonus
+{version:3}UniqueGrantsBonespearFieldSkill1
+{version:3}UniqueHazardCriticalDamage1
+{version:3}UniqueHazardCriticalStrikeChance1
 ]],[[
 Legionstride
 Rough Greaves
@@ -66,8 +72,17 @@ Version: Current
 {version:2,3}UniqueStunThreshold5
 UniqueRangedAttackDamageTaken1
 UniqueBlockPercent1
-{version:3}20% increased Movement Speed while Sprinting
-{version:3}100% increased Block chance while Sprinting
+{version:3}UniqueBlockChanceWhileSprinting1
+{version:3}UniqueSprintSpeed1
+]],[[
+Torchoak Step
+Reefsteel Greaves
+UniqueFireResist20
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent22
+UniqueMovementVelocity16
+UniqueSummonTotemCastSpeed1
+UniqueTotemReflectFireDamage1
+UniqueTotemsInfernoAura1
 ]],[[
 Trampletoe
 Trimmed Greaves
@@ -112,6 +127,10 @@ UniqueDexterity20
 {variant:2}UniqueLightningResist11
 UniqueRandomMovementVelocityOnHit1
 ]],[[
+Seven-League Step
+Featherweight Boots
+UniqueMovementVelocity32
+]],[[
 Thunderstep
 Studded Boots
 Version: Pre 0.1.1
@@ -142,7 +161,7 @@ UniqueLocalIncreasedEnergyShieldPercent5
 {variant:1}UniqueIncreasedLife8[25,25]
 {variant:2,3}UniqueIncreasedLife8
 {variant:1}UniqueIncreasedMana6[25,25]
-{variant:2}UniqueIncreasedMana6
+{variant:2,3}UniqueIncreasedMana6
 {variant:1,2}UniqueUndeadMinionReservation1[-20,-20]
 {variant:3}UniqueUndeadMinionReservation1
 ]],[[
@@ -175,7 +194,7 @@ UniqueIntelligence23
 {version:2,3}UniqueCurseCastSpeed1
 UniqueCurseNoActivationDelay1
 {version:3}UniqueMovementVelocity14
-Whispers of Doom
+{version:3}UniqueKeystoneWhispersOfDoom1
 ]],[[
 Wondertrap
 Silk Slippers
@@ -202,32 +221,41 @@ UniqueLightRadius6
 UniqueMovementVelocityPerFrenzyCharge1
 UniqueMaximumFrenzyCharges1
 ]],[[
+Duskblight
+Bold Sabatons
+UniqueArmourAppliesToChaosDamage2
+UniqueImpuritySkill1
+UniqueLightRadius22
+UniqueLocalIncreasedArmourAndEvasion35
+UniqueMovementVelocity31
+UniquePercentEvasionRatingAppliesToChaosDamage1
+]],[[
 The Knight-errant
 Mail Sabatons
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 UniqueMovementVelocity1
-UniqueLocalIncreasedArmourAndEvasion3
+{version:1,2}UniqueLocalIncreasedArmourAndEvasion3
 {version:1,2}UniqueStunThreshold2
 {version:1,2}UniqueIronReflexes1
 {version:2}UniqueAilmentThreshold1
 {version:3}UniqueStunAndAilmentThreshold1
 {version:3}UniqueGainValourPerMetreTravelled1
 {version:3}UniqueAlternatingArmourAndEvasion1
+{version:3}UniqueLocalIncreasedArmourAndEvasion2
 ]],[[
 Obern's Bastion
 Stacked Sabatons
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:2}Grants Skill: Bastion of Light
 UniqueLocalIncreasedArmourAndEvasion18
 UniqueLifeRegeneration8
 UniqueStunRecovery1
 UniqueReducedChillDuration1
 UniqueReducedFreezeDuration1
 UniqueReducedShockDuration1
+{version:2}UniqueGrantsBastionOfLight1
 ]],[[
 Shankgonne
 Covered Sabatons
@@ -264,18 +292,19 @@ UniqueShockedGroundWhileMoving1
 -- Boots: Evasion/Energy Shield
 [[
 Beetlebite
-Threaded Shoes
+{version:1}Velour Shoes
+{version:2}Threaded Shoes
 Version: Pre 1.0.0
 Version: Current
 Source: Drops in Act 2
-Implicits: 1
-{version:2}Grants Skill: Beetle Swarm
 {version:1}(20-30)% increased Movement Speed
 UniqueLocalIncreasedEvasionAndEnergyShield13
 UniqueAggravateBleedOnPresence1
 {version:2}UniqueMovementVelocity21
-50% chance to Knock Back Bleeding Enemies
-Adds (5-7) to (10-14) Physical Damage to Attacks
+{version:1}UniqueThornsDamageIncrease1
+{version:2}UniqueAddedPhysicalDamage10
+{version:2}UniqueGrantsBeetleSwarmSkill1
+{version:2}UniqueKnockbackBleedingEnemiesChance1
 ]],[[
 Ghostmarch
 Threaded Shoes
@@ -287,14 +316,20 @@ UniqueIncreasedMana10
 UniqueChaosResist1
 UniqueDodgeRollPhasing1
 ]],[[
+Nightwalker
+Frayed Shoes
+UniqueAmbushingDamage1
+UniqueLocalBaseEvasionRatingAndEnergyShield4
+UniqueMovementSpeedWhileStealth1
+UniqueMovementVelocity34
+UniqueShadowstepSkill1
+]],[[
 Powertread
 Hunting Shoes
 Version: Pre 0.1.1
 Version: Pre 0.4.0
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-{version:4}Grants Skill: Power Leylines
 {version:1,2}UniqueMovementVelocity17[10,15]
 {version:3,4}UniqueMovementVelocity17
 UniqueLocalIncreasedEvasionAndEnergyShield11
@@ -302,7 +337,8 @@ UniqueIntelligence26
 UniqueMaximumPowerCharges1
 {version:1}UniqueCriticalMultiplierPerPowerCharge1[8,8]
 {version:2,3}12% increased Critical Damage Bonus per Power Charge
-{version:4}20% chance for Remnants to be Power Charge Remnants instead
+{version:4}UniqueGrantsPowerLeylines1
+{version:4}UniquePowerChargeRemnantChance1
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[

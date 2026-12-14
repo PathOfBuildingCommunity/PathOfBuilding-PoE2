@@ -3,16 +3,128 @@
 return {
 -- Weapon: One Handed Sword
 [[
+Benevolence
+Commander Sword
+UniqueGrantsTearThroughReality1
+UniqueHitsWithWeaponIgniteMagnitude1
+UniqueKeeperOfTheFlame1
+UniqueLocalChaosDamage3
+UniqueLocalCriticalStrikeChance19
+]],[[
+Bluetongue
+Shortsword
+UniqueDamageOnLowMana1
+UniqueInsufficientManaDoesNotPreventSwordSkills1
+UniqueLocalAddedPhysicalDamage29
+UniqueLocalCriticalStrikeChance16
+UniqueLocalIncreasedAttackSpeed1
+]],[[
+Elysium
+Sickle Sword
+UniqueAreaOfEffect3
+UniqueGainCoatedInSandOnReadiedSkillUse1
+UniqueGrantsSiegeOfSands1
+UniqueLocalAddedPhysicalDamage30
+UniqueLocalBreakArmourOnHit2
+UniqueLocalIncreasedAccuracy9
+UniqueLocalIncreasedAttackSpeed36
+]],[[
+Greentusk
+Sanctuary Sword
+Base Implicits: false
+Implicits: 2
+Grants Skill: Parry
+UniqueAdditionalParryDebuffDurationSeconds1
+GreentuskUnique
+UniqueDexterity51
+UniqueLocalAddedPhysicalDamage35
+UniqueLocalIncreasedAttackSpeed44
+]],[[
 Redbeak
 Shortsword
-UniqueLocalAddedPhysicalDamage1
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 1
+{version:2}Grants Skill: Parry
+{version:1}UniqueLocalAddedPhysicalDamage1
 UniqueLocalIncreasedAttackSpeed1
-UniqueLifeGainedFromEnemyDeath1
-UniqueAttackDamageOnLowLife1
+{version:1}UniqueLifeGainedFromEnemyDeath1
+{version:1}UniqueAttackDamageOnLowLife1
+{version:2}UniqueCountAsLowLife1
+{version:2}UniqueDamageOnLowLife1
+{version:2}UniqueLocalAddedPhysicalDamage28
+{version:2}UniqueLocalCriticalStrikeChance15
 ]],
 
 -- Weapon: Thrusting Sword
 
 -- Weapon: Two Handed Sword
+[[
+Agnar
+Vampiric Longsword
+UniqueColdDamagePerPlayerLevel1
+UniqueColdPenetrationVsFrozen1
+UniqueFangsOfAgnarSkill1
+UniqueImmobilisationBuildup1
+UniqueLifeLeechAlsoBasedOnColdDamage1
+UniqueLocalCriticalMultiplier4
+UniqueLocalCriticalStrikeChance17
+]],[[
+Edge of Confluence
+Arced Blade
+UniqueAdditionalWindBladeAgainstUniqueEnemies1
+UniqueLocalIncreasedAttackSpeed45
+UniqueLocalIncreasedPhysicalDamagePercent39
+UniqueSandDisksApplyWindBlades1
+UniqueSandIngrainedAfterApplyingWindBlades1
+]],[[
+Hiltless
+Arced Blade
+UniqueAlwaysCoatedInBlood1
+UniqueBloodLossAppliesToBloodiedSkillsDamage1
+UniqueLocalIncreasedAttackSpeed40
+UniqueLocalIncreasedPhysicalDamagePercent34
+UniqueTakeDamageEqualToPercentMaxLifeAsBloodLossOnAttack1
+]],[[
+Makoto
+Cursed Blade
+UniqueEntropicWastingDamageTakenPerSecond1
+UniqueGainEntropicWasting1
+UniqueLocalIncreasedAttackSpeed39
+UniqueLocalIncreasedPhysicalDamagePercent32
+UniqueLoseEntropicWastingOnPerfectTiming1
+UniquePerfectDrawSkill1
+UniqueSwordSkillsConvertPhysicalToChaos1
+]],[[
+Oro's Sacrifice
+Twilight Longsword
+UniqueDamageAsExtraFirePerSacrificialFlame1
+UniqueFrenzyChargePerSecondAtMaximumSacrificialFlame1
+UniqueGrantsInfernalStep1
+UniqueLocalAddedFireDamage10
+UniqueLocalIgniteOnFullLife1
+UniqueLocalIncreasedAttackSpeed35
+UniqueLocalNoWeaponPhysicalDamage2
+]],[[
+Sable Edge
+Covetous Blade
+UniqueAttackSpeedWhileLeeching1
+UniqueBloodHarvest1
+UniqueFasterBleeding1
+UniqueGlobalIncreaseMeleeSkillGemLevel2
+UniqueLifeLeechNotRemovedOnFullLife1
+UniqueLocalIncreasedPhysicalDamagePercent40
+UniqueStrengthAndDexterity4
+]],[[
+Shiversting
+Bastard Sword
+UniqueCannotBeFrozen1
+UniqueFreezeDamageIncrease5
+UniqueGrantsArcticCycloneSkill1
+UniqueLocalAddedColdDamage13
+UniqueLocalIncreasedPhysicalDamagePercent33
+UniqueManaLeechLocal2
+]],
 
 }

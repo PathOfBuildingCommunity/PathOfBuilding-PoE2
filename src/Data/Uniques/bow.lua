@@ -5,19 +5,21 @@ return {
 [[
 Death's Harp
 Dualstring Bow
-Variant: 0.2.0
-Variant: 0.3.0
-Variant: 0.5.0
-Variant: Current
+Version: 0.2.0
+Version: 0.3.0
+Version: 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Bow Attacks have +50% Surpassing chance to fire an additional Projectile
-{variant:1}+(50-70)% to Critical Damage Bonus
-{variant:2}+(30-40)% to Critical Damage Bonus
-{variant:3,4}+(20-25)% to Critical Damage Bonus
-{variant:1,2,3}Bow Attacks fire 3 additional Arrows
+{version:1}+(50-70)% to Critical Damage Bonus
+{version:2}+(30-40)% to Critical Damage Bonus
+{version:3,4,5}+(20-25)% to Critical Damage Bonus
+{version:1,2,3}Bow Attacks fire 3 additional Arrows
 Gain (20-30) Life per enemy killed
 Gain (12-18) Mana per enemy killed
-{variant:4}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile
+{version:4,5}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile
+{version:5}Projectile Attacks with this weapon advance Death's Chords
 ]],[[
 Doomfletch
 Composite Bow
@@ -40,8 +42,10 @@ Grants Skill: Level (1-20) Phantasmal Arrow
 {version:1}50% reduced Projectile Range
 {version:2}Bow Rain Skills fire 50% increased number of Projectiles
 Adds (76-98) to (126-193) Fire Damage
-(200-300)% increased Flammability Magnitude
-(75-100)% increased Ignite Magnitude
+{version:1}(30-50)% increased Flammability Magnitude
+{version:2}(200-300)% increased Flammability Magnitude
+{version:1}(10-20)% increased Ignite Magnitude
+{version:2}(75-100)% increased Ignite Magnitude
 30% reduced Life Recovery rate
 -30 Physical Damage taken from Hits
 Attack Hits inflict Spectral Fire for 8 seconds
@@ -113,6 +117,19 @@ Variant: Current
 (20-30)% increased Projectile Speed
 Projectiles Split towards +2 targets
 ]],[[
+The Flame of Hope
+Tribal Bow
+Implicits: 2
+Grants Skill: Level (1-20) Blazing Vortex
+Targets can be affected by +1 of your Poisons at the same time
+Adds (152-195) to (449-517) Fire Damage
+(13-18)% increased Attack Speed
+Ignites inflicted with this Weapon Spread to other
+Enemies that stay within 2 metres for 0.5 seconds
+Modifiers which make Ignite deal damage faster also affect how quickly it Spreads
+Ignites you inflict deal Damage (50-100)% faster
+Avatar of Fire
+]],[[
 Voltaxic Rift
 Fanatic Bow
 League: Dawn of the Hunt
@@ -127,5 +144,19 @@ Chaos Damage from Hits also Contributes to Shock Chance
 Widowhail
 Crude Bow
 (150-250)% increased bonuses gained from Equipped Quiver
+]],[[
+Windripper
+Greatbow
+Implicits: 3
+Grants Skill: Level (1-20) Perfect Squall
++20% to Maximum Quality
+50% reduced Projectile Range
+(80-120)% increased Physical Damage
+Gain (20-30)% of Damage as Extra Lightning Damage
+Gain (20-30)% of Damage as Extra Cold Damage
+(12-18)% increased Attack Speed
+Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters
+Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters
+(30-50)% increased Magnitude of Non-Damaging Ailments you inflict
 ]],
 }

@@ -20,15 +20,15 @@ Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:3}Grants Skill: Flamewalker
+{version:3}Grants Skill: Level (1-20) Flamewalker
 {version:1}15% increased Movement Speed
 {version:2,3}20% increased Movement Speed
+{version:3}+(40-60) to Armour
 +(40-60) to maximum Life
 {version:1}+(10-20)% to Fire Resistance
 {version:2,3}+(20-30)% to Fire Resistance
 {version:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
-{version:3}+(40-60) to Armour
-{version:3}25% of Armour applies to Fire Damage
+{version:3}+25% of Armour also applies to Fire Damage
 {version:3}Flammability cannot be inflicted on you
 ]],[[
 Corpsewade
@@ -40,22 +40,33 @@ Grants Skill: Level (1-20) Decompose
 +(5-10) to Strength
 Trigger Decompose every 1.2 metres travelled
 ]],[[
+Kaom's Roots
+Monument Greaves
+Implicits: 1
+Grants Skill: Level (1-20) Mountain's Wake
++(200-350) to maximum Life
+Cannot be Knocked Back
+Cannot be Light Stunned
+Your speed is unaffected by Slows
+Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15
+Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.2 seconds while moving
+]],[[
 The Infinite Pursuit
 Bronze Greaves
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:3}Grants Skill: Bonespear Field
+{version:3}Grants Skill: Level (1-20) Bonespear Field
 {version:1,2}10% increased Movement Speed
 {version:3}15% increased Movement Speed
 (100-150)% increased Armour
 +(80-100) to maximum Life
 {version:1,2}(80-100)% increased Chance to be afflicted by Ailments when Hit
+{version:3}(10-20)% increased Hazard Critical Hit Chance
+{version:3}50% increased Hazard Critical Damage Bonus
 {version:1}20% increased Movement Speed while affected by an Ailment
 {version:2}25% increased Movement Speed while affected by an Ailment
-{version:3}(10-20)% increased Hazard Critical Hit Chance
-{version:3}50% increased Hazard Critical Hit Damage Bonus
 ]],[[
 Legionstride
 Rough Greaves
@@ -68,8 +79,17 @@ Version: Current
 {version:2,3}+(50-70) to Stun Threshold
 +10% to Block chance
 -10 Physical damage taken from Projectile Attacks
-{version:3}20% increased Movement Speed while Sprinting
 {version:3}100% increased Block chance while Sprinting
+{version:3}20% increased Movement Speed while Sprinting
+]],[[
+Torchoak Step
+Reefsteel Greaves
+(15-20)% increased Movement Speed
+(60-80)% increased Armour
++(15-25)% to Fire Resistance
+(20-30)% increased Totem Placement speed
+Totems gain Fire Thorns damage equal to (80-100)% of their maximum Life
+Your Totems Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to (160-200)% of their maximum Life
 ]],[[
 Trampletoe
 Trimmed Greaves
@@ -114,6 +134,10 @@ Variant: Current
 {variant:2}+(15-25)% to Lightning Resistance
 Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again
 ]],[[
+Seven-League Step
+Featherweight Boots
+40% increased Movement Speed
+]],[[
 Thunderstep
 Studded Boots
 Version: Pre 0.1.1
@@ -144,7 +168,7 @@ Variant: Current
 {variant:1}+25 to maximum Life
 {variant:2,3}+(20-40) to maximum Life
 {variant:1}+25 to maximum Mana
-{variant:2}+(20-40) to maximum Mana
+{variant:2,3}+(20-40) to maximum Mana
 {variant:1,2}20% reduced Reservation Efficiency of Skills which create Undead Minions
 {variant:3}(20-30)% increased Reservation Efficiency of Skills which create Undead Minions
 ]],[[
@@ -177,7 +201,7 @@ Version: Current
 +(10-20) to Intelligence
 {version:2,3}Curse Skills have (10-20)% increased Cast Speed
 Curses have no Activation Delay
-Whispers of Doom
+{version:3}Whispers of Doom
 ]],[[
 Wondertrap
 Silk Slippers
@@ -204,13 +228,24 @@ Braced Sabatons
 5% increased Movement Speed per Frenzy Charge
 +1 to Maximum Frenzy Charges
 ]],[[
+Duskblight
+Bold Sabatons
+Implicits: 1
+Grants Skill: Level (1-20) Impurity
+(20-25)% increased Movement Speed
+(120-150)% increased Armour and Evasion
+(20-30)% increased Light Radius
++(40-50)% of Armour also applies to Chaos Damage
+(40-50)% of Evasion Rating also grants Chaos Damage reduction
+]],[[
 The Knight-errant
 Mail Sabatons
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 10% increased Movement Speed
-(30-50)% increased Armour and Evasion
+{version:1,2}(30-50)% increased Armour and Evasion
+{version:3}(60-100)% increased Armour and Evasion
 {version:1,2}+(30-50) to Stun Threshold
 {version:2}+(30-50) to Ailment Threshold
 {version:3}Gain 1 Valour for every metre travelled
@@ -225,7 +260,7 @@ Stacked Sabatons
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:2}Grants Skill: Bastion of Light
+{version:2}Grants Skill: Level (1-20) Bastion of Light
 (150-200)% increased Armour and Evasion
 (20-25) Life Regeneration per second
 200% increased Stun Recovery
@@ -269,18 +304,20 @@ Drop Shocked Ground while moving, lasting 8 seconds
 -- Boots: Evasion/Energy Shield
 [[
 Beetlebite
-Threaded Shoes
+{version:1}Velour Shoes
+{version:2}Threaded Shoes
 Version: Pre 1.0.0
 Version: Current
 Source: Drops in Act 2
 Implicits: 1
-{version:2}Grants Skill: Beetle Swarm
+{version:2}Grants Skill: Level (1-20) Beetle Swarm
 {version:1}(20-30)% increased Movement Speed
 {version:2}(15-20)% increased Movement Speed
 (60-120)% increased Evasion and Energy Shield
+{version:2}Adds (5-7) to (10-14) Physical Damage to Attacks
 Aggravate Bleeding on Enemies when they Enter your Presence
-50% chance to Knock Back Bleeding Enemies
-Adds (5-7) to (10-14) Physical Damage to Attacks
+{version:2}50% chance to Knock Back Bleeding Enemies with Hits
+{version:1}100% increased Thorns damage
 ]],[[
 Ghostmarch
 Threaded Shoes
@@ -292,6 +329,16 @@ Variant: Current
 +(17-23)% to Chaos Resistance
 Dodge Roll passes through Enemies
 ]],[[
+Nightwalker
+Frayed Shoes
+Implicits: 1
+Grants Skill: Level (1-20) Shadowstep
+10% increased Movement Speed
++(20-30) to Evasion Rating
++(15-25) to maximum Energy Shield
+(20-30)% increased Damage with Ambushing Skills
+10% increased Movement Speed while in Stealth
+]],[[
 Powertread
 Hunting Shoes
 Version: Pre 0.1.1
@@ -299,15 +346,16 @@ Version: Pre 0.4.0
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:4}Grants Skill: Power Leylines
+{version:4}Grants Skill: Level (1-20) Power Leylines
 {version:1,2}(10-15)% increased Movement Speed
 {version:3,4}(15-20)% increased Movement Speed
 (60-80)% increased Evasion and Energy Shield
 +(10-20) to Intelligence
 +1 to Maximum Power Charges
 {version:1}8% increased Critical Damage Bonus per Power Charge
+{version:4}20% chance when you spawn a Remnant for it to
+{version:4}be a Power Charge Remnant instead
 {version:2,3}12% increased Critical Damage Bonus per Power Charge
-{version:4}20% chance for Remnants to be Power Charge Remnants instead
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[

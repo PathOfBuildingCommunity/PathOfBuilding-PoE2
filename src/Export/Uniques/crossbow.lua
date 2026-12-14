@@ -3,6 +3,16 @@
 return {
 -- Weapon: Crossbow
 [[
+Ancestral Arbalest
+Piercing Crossbow
+UniqueAncestralBond1
+UniqueIncreasedSpirit17
+UniqueLocalAddedPhysicalPerSpirit1
+UniqueLocalIncreasedPhysicalDamagePercent30
+UniquePlaceAllTotems1
+UniqueTotemLife1
+UniqueTotemReservationEfficiency1
+]],[[
 Double Vision
 Dyad Crossbow
 Version: Pre 1.0.0

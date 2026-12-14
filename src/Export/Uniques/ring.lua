@@ -53,7 +53,7 @@ UniqueManaRegeneration2
 {version:2}UniqueIgniteDuration1
 UniqueEnemiesIgniteChaosDamage1
 {version:2}UniqueWitherNeverExpiresOnIgnitedEnemies1
-{version:2}Withered you inflict also increases Fire Hit Damage Taken
+{version:2}UniqueWitherInflictedAlsoIncreasesFireDamageTaken1
 ]],[[
 Blackheart
 Iron Ring
@@ -186,6 +186,7 @@ Version: Current
 League: Dawn of the Hunt
 UniqueAddedPhysicalDamage8
 UniqueDexterity23
+{version:1}UniqueBaseChanceToPoison3
 UniqueChilledWhilePoisoned1
 UniqueNonChilledEnemiesPoisonAndChill1
 {version:1}UniquePoisonEffect1[15,25]
@@ -220,7 +221,7 @@ Version: Current
 {version:2,3}UniqueChaosResist21
 UniqueElementalDamageConvertToChaos1
 {version:1}UniqueChaosResistanceIsZero1
-{version:3}Chaos Resistance of Enemies in your Presence is 0
+{version:3}UniqueEnemiesInPresenceHaveNoChaosResistance1
 ]],[[
 Perandus Seal
 Gold Ring
@@ -287,9 +288,7 @@ LevelReq: 42
 League: Runes of Aldur
 UniqueAllResistances29
 UniqueDamagePerElementalAilment1
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Ignited Ground
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Shocked Ground
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Chilled Ground
+UniqueWindSkillsBoostedByAllElementalGrounds1
 ]],[[
 Thief's Torment
 Emerald Ring
@@ -322,7 +321,7 @@ UniqueChilledWhileBleeding1
 UniqueNonChilledEnemiesBleedAndChill1
 {version:1}UniqueGlobalChanceToBleed2
 UniqueBleedEffect1
-{version:2}Bleeding Enemies you Kill with Hits Shatter
+{version:2}UniqueShatterChilledEnemies1
 ]],[[
 Ventor's Gamble
 Gold Ring

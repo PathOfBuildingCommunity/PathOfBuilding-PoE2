@@ -15,6 +15,34 @@ Grants Skill: Level (1-20) Mirror of Refraction
 +(20-30) to Intelligence
 Spells which cost Life Gain (80-120)% of Damage as Extra Physical Damage
 ]],[[
+Ervig's Cane
+Druidic Staff
+Implicits: 2
+Grants Skill: Level (1-20) Crushing Earth
+Grants Skill: Level (1-20) Fungal Terrain
++20 Strength Requirement
+(49-61)% more Spell Physical Damage
+(5-10)% increased Cast Speed
+(70-100)% increased Stun Buildup
+(10-20)% increased Area of Effect
+Cannot be Light Stunned while Channeling
+Enemies you Heavy Stun are permanently Crushed
+Enemies you Hinder are Dazed
+]],[[
+Screamcatcher
+Roaring Staff
+Implicits: 2
+Grants Skill: Level (1-20) Unleash
+Grants Skill: Level (1-20) Eternal Screams
+(83-97)% more Spell Damage
++30 to Intelligence
++3 to Level of all Physical Spell Skills
+Debuffs you inflict have (20-30)% increased Slow Magnitude
+Deal no Elemental Damage
+Enemies Pinned by you are Pacified
+50% increased Pin Buildup
+Trigger Eternal Screams when you Pin a target
+]],[[
 The Burden of Shadows
 Chiming Staff
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
@@ -27,30 +55,34 @@ Skill Mana Costs Converted to Life Costs
 ]],[[
 Dusk Vigil
 Ashen Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 2
 Grants Skill: Level (1-20) Firebolt
 Grants Skill: Level (1-20) Ember Fusillade
-{variant:2}Gain (30-50)% of Damage as Extra Fire Damage
-{variant:1}(60-80)% increased Spell Damage
-{variant:2}(80-120)% increased Spell Damage
+{version:2,3}Gain (30-50)% of Damage as Extra Fire Damage
+{version:3}(52-59)% more Spell Damage
+{version:1}(60-80)% increased Spell Damage
+{version:2}(80-120)% increased Spell Damage
 Gain (5-10) Life per enemy killed
 25% increased Mana Regeneration Rate
 Trigger Ember Fusillade Skill on casting a Spell
 ]],[[
 Earthbound
 Voltaic Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 2
 Grants Skill: Level (1-20) Lightning Bolt
 Grants Skill: Level (1-20) Spark
-{variant:2}(80-120)% increased Spell Damage
-{variant:1}(80-120)% increased Lightning Damage
+{version:3}(51-62)% more Spell Damage
+{version:2}(80-120)% increased Spell Damage
+{version:1}(80-120)% increased Lightning Damage
 (10-20)% increased Cast Speed
 (20-30)% increased Mana Regeneration Rate
-{variant:2}(20-40)% increased chance to Shock
+{version:2,3}(20-40)% increased chance to Shock
 Trigger Spark Skill on killing a Shocked Enemy
 ]],[[
 The Raven's Flock
@@ -66,23 +98,28 @@ Minions have (10-20)% chance to inflict Gruelling Madness on Hit
 ]],[[
 The Searing Touch
 Pyrophyte Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Solar Orb
-(80-120)% increased Fire Damage
+{version:3}(51-62)% more Spell Fire Damage
+{version:1,2}(80-120)% increased Fire Damage
 (10-20)% increased Cast Speed
 100% increased Flammability Magnitude
 100% increased Ignite Magnitude
-{variant:2}Ignites you inflict spread to other Enemies that
-{variant:2}stay within 1.5 metres for 0.5 seconds
+{version:2,3}Ignites you inflict spread to other Enemies that
+{version:2,3}stay within 1.5 metres for 0.5 seconds
 ]],[[
 Sire of Shards
 Chiming Staff
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Level (1-20) Sigil of Power
-(80-120)% increased Spell Damage
+{version:2}(50-60)% more Spell Damage
+{version:1}(80-120)% increased Spell Damage
 (10-20)% increased Cast Speed
 +(5-10)% to all Elemental Resistances
 20% increased Light Radius
@@ -92,16 +129,48 @@ Spells fire Projectiles in a circle
 Taryn's Shiver
 Gelid Staff
 Version: Pre 0.4.0
+Version: Pre 1.0.0
 Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Freezing Shards
 {version:1}(80-120)% increased Cold Damage
+{version:3}(53-59)% more Spell Damage
 {version:2}(80-120)% increased Spell Damage
 (10-20)% increased Cast Speed
 {version:1}100% increased Freeze Buildup
-{version:2}30% increased Freeze Buildup
+{version:2,3}30% increased Freeze Buildup
 {version:1}Enemies Frozen by you take 50% increased Damage
-{version:2}Enemies Frozen by you take 100% increased Damage
+{version:2,3}Enemies Frozen by you take 100% increased Damage
+]],[[
+The Watcher in the Dark
+Rotwood Oar
+Selected Variant: 1
+Variant: Unrevealed
+Variant: Ally Elemental Resistances
+Variant: Ally Cast Speed
+Variant: Ally Critical Hit Chance
+Variant: Curse Area of Effect
+Variant: Mana Regeneration
+Variant: Minion Life
+Variant: Presence Area of Effect
+Variant: Spirit Reservation Efficiency
+Implicits: 2
+Grants Skill: Level (1-20) Abyssal Pact
+Grants Skill: Level (1-20) Lightless Stalker
++(100-150) to Spirit
+{variant:4}{desecrated}Allies in your Presence have (26-41)% increased Critical Hit Chance
+{variant:3}{desecrated}Allies in your Presence have (8-15)% increased Cast Speed
+{variant:2}{desecrated}Allies in your Presence have +(11-18)% to all Elemental Resistances
++1 to Level of all Minion Skills
+(10-20)% reduced Cast Speed
+{variant:7}{desecrated}Minions have (41-50)% increased maximum Life
+{variant:6}{desecrated}(68-91)% increased Mana Regeneration Rate
+{variant:8}{desecrated}(46-55)% increased Presence Area of Effect
+Minions deal (80-120)% increased Damage
+{variant:5}{desecrated}(11-21)% increased Area of Effect of Curses
+{variant:9}{desecrated}(12-16)% increased Spirit Reservation Efficiency
+Minions explode on death, dealing (8-12)% of their maximum
+life as Physical Damage to enemies within 2 metres
 ]],[[
 The Whispering Ice
 Permafrost Staff
@@ -123,6 +192,18 @@ Grants Skill: Level (1-20) Icestorm
 ]],
 -- Weapon: Warstaff
 [[
+Ako's Answer
+Barrier Quarterstaff
+Implicits: 1
++(12-18)% to Block chance
+(130-180)% increased Physical Damage
++(1-3) to Level of all Melee Skills
+50% increased Stun Buildup
+Strike skills which create Bells are Ancestrally Boosted
+Skills which create Bells have +2 to Limit
+Bells you create are Immune to Elemental Ailments
+Hits with this weapon do not count towards the number of Hits Bells take to destroy
+]],[[
 The Blood Thorn
 Wrapped Quarterstaff
 Variant: Pre 0.1.1
@@ -205,7 +286,8 @@ Version: Current
 {version:3}+(20-30)% to Fire Resistance
 100% increased Flammability Magnitude
 30% increased Light Radius
-{version:3}Your Ignites deal Damage 10% faster per Ignite you have inflicted Recently, up to 200%
+{version:3}Ignites you inflict deal Damage 10% faster per Ignite you
+{version:3}have inflicted Recently, up to a maximum of 200%
 ]],[[
 The Unborn Lich
 Ravenous Staff

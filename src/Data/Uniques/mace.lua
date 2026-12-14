@@ -45,6 +45,7 @@ Marohi Erqi
 Totemic Greatclub
 LevelReq: 60
 League: Rise of the Abyssal
+Requires Level 60
 Implicits: 1
 Crushes Enemies on Hit
 +150 Strength Requirement
@@ -52,7 +53,7 @@ Crushes Enemies on Hit
 -(300-200) to Accuracy Rating
 35% reduced Attack Speed
 Causes (40-60)% increased Stun Buildup
-Opening Blows Heavy Stun enemies
+Heavy Stuns targets with Opening Blows
 ]],[[
 Mjölner
 Torment Club
@@ -70,20 +71,19 @@ Grants Skill: Level (1-20) Thundergod's Wrath
 {variant:2}+(2-4) to Level of all Lightning Skills
 ]],[[
 Nebuloch
-Brigand Mace
+Execratus Hammer
 Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 Implicits: 1
-{version:2}Hits Break (15-25) Armour
+{version:2}Gain 1 Reckoning when Hit by an Enemy
 Adds (39-48) to (69-79) Physical Damage
 +(20-30)% to Critical Damage Bonus
 Adds (25-36) to (44-55) Chaos damage
-{version:2}Take 100 Chaos damage per second per Endurance Charge
-{version:1}Attacks consume an Endurance Charge to Critically Hit
-{version:1}Take 100 Chaos damage per second per Endurance Charge
-{version:2}Consumes an Endurance Charge to gain 150% of Damage as Extra Chaos Damage
 {version:2}(40-75)% increased Critical Hit Chance
+{version:1}Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Critically Hit
+{version:2}Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Gain 150% of damage as Chaos damage
+Take 100 Chaos damage per second per Endurance Charge
 ]],[[
 Olrovasara
 Torment Club
@@ -129,7 +129,7 @@ Version: Pre 0.4.0
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:4}(20-25)% chance for Empowered Slams to cause an Aftershock
+{version:4}(20-25)% Surpassing chance for Empowered Slams to cause an Aftershock
 {version:1}Adds (9-12) to (18-22) Cold Damage
 {version:2}Adds (12-16) to (22-25) Cold Damage
 {version:3,4}Adds (24-31) to (36-46) Cold Damage
@@ -271,13 +271,14 @@ Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 Implicits: 1
-{version:2}Grants Skill: Anchor Drop
-{version:1}(120-150)% increased Physical Damage
+{version:2}Grants Skill: Level (1-20) Anchor Drop
 {version:2}(140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills
 +(20-30) to Intelligence
 Causes (150-200)% increased Stun Buildup
 All Damage from Hits with this Weapon Contributes to Chill Magnitude
+{version:2}Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies
+{version:1}(120-150)% increased Physical Damage
 ]],[[
 Twisted Empyrean
 Aberrant Sledge

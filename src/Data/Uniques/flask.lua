@@ -26,7 +26,8 @@ Version: Current
 {version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
 {version:1}Excess Life Recovery added as Guard for 10 seconds
 {version:2}Excess Life Recovery added as Guard for 20 seconds
-{version:4}Lose 50% of current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds
+{version:4}Lose 50% of current Runic Ward when Effect ends to gain
+{version:4}200% of that amount as Guard for 10 seconds
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -41,6 +42,14 @@ Skills have (80-120)% longer Perfect Timing window during effect
 ]],
 -- Flask: Mana
 [[
+Cradle of Blood
+Anemic Flask
+No Mana Recovery
+Gains (2-5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost
+(200-400)% increased maximum Charges
+Requires no charge to use
+Consumes all charges when used to grant Bloodwell for (8-12) seconds
+]],[[
 Lavianga's Spirits
 Gargantuan Mana Flask
 League: Fate of the Vaal

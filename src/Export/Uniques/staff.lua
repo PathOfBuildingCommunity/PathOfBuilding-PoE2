@@ -13,6 +13,30 @@ UniqueIncreasedCastSpeed20
 UniqueIntelligence46
 UniqueSpellsThatCostLifeGainDamageAsExtraPhys1
 ]],[[
+Ervig's Cane
+Druidic Staff
+UniqueAreaOfEffect2
+UniqueCannotBeLightStunnedWhileChanneling1
+UniqueCrushHeavilyStunnedEnemies1
+UniqueDazeHinderedEnemies1
+UniqueFungalTerrainSkill1
+UniqueIncreasedCastSpeed19
+UniqueMorePhysicalSpellDamageOnWeapon1
+UniqueStrengthRequirements4
+UniqueStunDamageIncrease4
+]],[[
+Screamcatcher
+Roaring Staff
+UniqueDealNoElementalDamage1
+UniqueEnemiesYouPinArePacified1
+UniqueEternalScreamsSkill1
+UniqueGlobalPhysicalSpellGemLevel1
+UniqueIntelligence24
+UniqueMoreSpellDamageOnStaff4
+UniquePinBuildup1
+UniqueSlowEffect2
+UniqueTriggerEternalScreamsOnApplyingPin1
+]],[[
 The Burden of Shadows
 Chiming Staff
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
@@ -22,24 +46,28 @@ UniqueDamageGainedAsChaosPerCost1
 ]],[[
 Dusk Vigil
 Ashen Staff
-Variant: Pre 0.4.0
-Variant: Current
-{variant:2}UniqueDamageGainedAsFire3
-{variant:1}UniqueSpellDamageOnWeapon3[60,80]
-{variant:2}UniqueSpellDamageOnWeapon3
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueDamageGainedAsFire3
+{version:1}UniqueSpellDamageOnWeapon3[60,80]
+{version:2}UniqueSpellDamageOnWeapon3
+{version:3}UniqueMoreSpellDamageOnStaff5
 UniqueLifeGainedFromEnemyDeath9
 UniqueManaRegeneration20
 UniqueTriggerEmberFusilladeOnSpellCast1
 ]],[[
 Earthbound
 Voltaic Staff
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLightningDamageOnWeapon1
-{variant:2}UniqueSpellDamageOnWeapon11
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLightningDamageOnWeapon1
+{version:2}UniqueSpellDamageOnWeapon11
+{version:3}UniqueMoreSpellDamageOnStaff3
 UniqueIncreasedCastSpeed10
 UniqueManaRegeneration25
-{variant:2}UniqueShockChanceIncrease4
+{version:2,3}UniqueShockChanceIncrease4
 UniqueTriggerSparkOnKillingShockedEnemy1
 ]],[[
 The Raven's Flock
@@ -53,18 +81,23 @@ UniqueSpiritReservationEfficiency1
 ]],[[
 The Searing Touch
 Pyrophyte Staff
-Variant: Pre 0.4.0
-Variant: Current
-UniqueFireDamageOnWeapon1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueFireDamageOnWeapon1
+{version:3}UniqueMoreFireSpellDamageOnWeapon1
 UniqueIncreasedCastSpeed4
 UniqueIgniteChanceIncrease1
 UniqueIgniteEffect2
-{variant:2}UniqueStaffIgniteProliferation1
+{version:2,3}UniqueStaffIgniteProliferation1
 ]],[[
 Sire of Shards
 Chiming Staff
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueSpellDamageOnWeapon7
+{version:1}UniqueSpellDamageOnWeapon7
+{version:2}UniqueMoreSpellDamageOnStaff1
 UniqueIncreasedCastSpeed13
 UniqueAllResistances22
 UniqueLightRadius18
@@ -73,14 +106,43 @@ UniqueSpellAdditionalProjectilesInCircle1
 Taryn's Shiver
 Gelid Staff
 Version: Pre 0.4.0
+Version: Pre 1.0.0
 Version: Current
 {version:1}(80-120)% increased Cold Damage
 {version:2}UniqueSpellDamageOnWeapon10
+{version:3}UniqueMoreSpellDamageOnStaff2
 UniqueIncreasedCastSpeed5
 {version:1}UniqueFreezeDamageIncrease1[100,100]
-{version:2}UniqueFreezeDamageIncrease1
+{version:2,3}UniqueFreezeDamageIncrease1
 {version:1}UniqueFrozenMonstersTakeIncreasedDamage1[50,50]
-{version:2}UniqueFrozenMonstersTakeIncreasedDamage1
+{version:2,3}UniqueFrozenMonstersTakeIncreasedDamage1
+]],[[
+The Watcher in the Dark
+Rotwood Oar
+Selected Variant: 1
+Variant: Unrevealed
+Variant: Ally Elemental Resistances
+Variant: Ally Cast Speed
+Variant: Ally Critical Hit Chance
+Variant: Curse Area of Effect
+Variant: Mana Regeneration
+Variant: Minion Life
+Variant: Presence Area of Effect
+Variant: Spirit Reservation Efficiency
+UniqueGlobalMinionSpellSkillGemLevel2
+UniqueIncreasedCastSpeed18
+UniqueIncreasedSpirit13
+UniqueLightlessStalker1
+UniqueMinionDamage2
+UniqueMinionsExplodeAsPercentPhysicalOnDeath1
+{variant:2}UniqueWatcherVeiledAlliesInPresenceAllElementalResistance
+{variant:3}UniqueWatcherVeiledAlliesInPresenceCastSpeed
+{variant:4}UniqueWatcherVeiledAlliesInPresenceCriticalHitChance
+{variant:5}UniqueWatcherVeiledCurseAreaOfEffect
+{variant:6}UniqueWatcherVeiledManaRegeneration
+{variant:7}UniqueWatcherVeiledMinionLife
+{variant:8}UniqueWatcherVeiledPresenceAreaOfEffect
+{variant:9}UniqueWatcherVeiledSpiritReservationEfficiency
 ]],[[
 The Whispering Ice
 Permafrost Staff
@@ -100,6 +162,16 @@ UniqueIncreasedCastSpeed16
 ]],
 -- Weapon: Warstaff
 [[
+Ako's Answer
+Barrier Quarterstaff
+UniqueBellsAreImmuneToElementalAilments1
+UniqueBellSkillLimit1
+UniqueBellSkillsAreAncestrallyBoosted1
+UniqueGlobalMeleeGemLevel2
+UniqueHitsWithThisWeaponDoNotDecreaseBellCount1
+UniqueLocalIncreasedPhysicalDamagePercent31
+UniqueStunDamageIncrease3
+]],[[
 The Blood Thorn
 Wrapped Quarterstaff
 Variant: Pre 0.1.1
@@ -177,7 +249,7 @@ Version: Current
 UniqueIgniteChanceIncrease2
 UniqueLightRadius8
 {version:3}UniqueFireResist13
-{version:3}Your Ignites deal Damage 10% faster per Ignite you have inflicted Recently, up to 200%
+{version:3}UniqueIgnitesFasterBurnPerRecentIgnite1
 ]],[[
 The Unborn Lich
 Ravenous Staff

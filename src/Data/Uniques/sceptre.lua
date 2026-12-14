@@ -3,6 +3,29 @@
 return {
 -- Weapon: Sceptre
 [[
+Death's Hand
+Clasped Sceptre
+Implicits: 1
+Grants Skill: Level (1-20) Heart of Ice
+(30-50)% increased Spirit
+Minions have (15-30)% reduced maximum Life
+Gain Unholy Might for 10 seconds when your Minions Revive
+Your Minions Gain Unholy Might for 10 seconds when they Revive
+All Damage dealt by Minions Contributes to Freeze Buildup
+Minions Revive (15-25)% faster
+]],[[
+Hand of Weeping Black
+Rattling Sceptre
+Requires Level 26
+Implicits: 1
+Grants Skill: Level (1-20) Skeletal Warrior Minion
+Has No Spirit
+Allies in your Presence deal (6-10) to (12-17) added Attack Physical Damage
+Raise Zombie does not Consume a Corpse or Power Charge
+Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie
+Raised Zombies are always empowered
+Raised Zombies have infinite Duration
+]],[[
 The Dark Defiler
 Rattling Sceptre
 Variant: Pre 0.1.1
@@ -56,13 +79,13 @@ League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Ice
+{version:2}50% reduced Spirit
 Gain 25% of Damage as Extra Cold Damage
 Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage
 50% of your Base Life Regeneration is granted to Allies in your Presence
 +(20-30) to Intelligence
 25% increased Light Radius
 Grants effect of Guided Freezing Shrine
-{version:2}50% reduced Spirit
 ]],[[
 Guiding Palm of the Heart
 Shrine Sceptre
@@ -72,13 +95,13 @@ League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Fire
+{version:2}50% reduced Spirit
 Gain 25% of Damage as Extra Fire Damage
 Allies in your Presence deal (15-23) to (28-35) added Attack Fire Damage
 50% of your Base Life Regeneration is granted to Allies in your Presence
 +(20-30) to Strength
 25% increased Light Radius
 Grants effect of Guided Meteoric Shrine
-{version:2}50% reduced Spirit
 ]],[[
 Guiding Palm of the Mind
 Shrine Sceptre
@@ -88,13 +111,13 @@ League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Lightning
+{version:2}50% reduced Spirit
 Gain 25% of Damage as Extra Lightning Damage
 Allies in your Presence deal 1 to (56-70) added Attack Lightning Damage
 50% of your Base Life Regeneration is granted to Allies in your Presence
 +(20-30) to Dexterity
 25% increased Light Radius
 Grants effect of Guided Tempest Shrine
-{version:2}50% reduced Spirit
 ]],[[
 Palm of the Dreamer
 Shrine Sceptre
@@ -120,11 +143,11 @@ Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
 Requires Level 55
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Fire
+{version:2}50% reduced Spirit
 Gain (40-60)% of Damage as Extra Fire Damage
 Allies in your Presence Regenerate (2-3)% of their Maximum Life per second
 Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage
 Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance
-{version:2}50% reduced Spirit
 ]],[[
 Sylvan's Effigy
 Stoic Sceptre
@@ -138,5 +161,16 @@ Allies in your Presence Regenerate (50-100) Life per second
 +(6-12) to all Attributes
 Companions deal (50-100)% increased damage to your Marked targets
 You can have any number of Companions of different types
+]],[[
+The Sands of Time
+Chronal Sceptre
+Implicits: 2
+Grants Skill: Level (1-20) Transience
+Grants Skill: Level (1-20) Suspend in Time
+70% reduced Spirit
+(4-6)% increased Cast Speed for each different Non-Instant Spell you've Cast Recently
+(3-4)% increased Mana Regeneration Rate per 10 Reserved Spirit
+10% increased Spell Damage per 10 Unreserved Spirit
+Trigger Suspend in Time on casting a Spell
 ]],
 }

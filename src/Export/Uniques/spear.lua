@@ -11,7 +11,7 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 2
-{version:1}Grants Skill: Spear Throw
+Grants Skill: Spear Throw
 {version:2}Final Strikes can be performed twice in succession
 UniqueShatteringSpiteSkill1
 UniqueLocalIncreasedPhysicalDamagePercent20
@@ -38,6 +38,15 @@ UniqueIncreasedEvasionRating4
 UniqueLocalIncreasedAttackSpeed20
 UniqueMeleeDamageIfProjectileHitRecently1
 UniqueProjectileDamageIfMeleeHitRecently1
+]],[[
+Riptide
+Seaglass Spear
+UniqueDamageAsExtraColdAgainstFrozenEnemies1
+UniqueDexterity49
+UniqueFreezeBuildupAgainstParriedEnemies1
+UniqueLocalAddedColdDamage10
+UniqueLocalCriticalStrikeChance14
+UniqueTasaliosChargeSkill1
 ]],[[
 The Ordained
 Grand Spear
@@ -90,7 +99,7 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 2
-{version:1,2}Grants Skill: Spear Throw
+Grants Skill: Spear Throw
 {version:3}Physical Damage with Hits is Lucky
 UniqueGrantsChaosInfusion1
 UniqueLocalIncreasedAttackSpeed21
@@ -108,12 +117,13 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 2
-{version:1,2}Grants Skill: Spear Throw
+Grants Skill: Spear Throw
 {version:3}Final Strikes can be performed twice in succession
 League: Dawn of the Hunt
 UniqueLocalAddedPhysicalDamage21
 {version:1}UniqueLocalCriticalStrikeChance8[1000,2000]
-{version:2,3}UniqueLocalCriticalStrikeChance8[400,600]
+{version:2}UniqueLocalCriticalStrikeChance8[500,800]
+{version:3}UniqueLocalCriticalStrikeChance8
 UniqueIntelligence38
 UniqueRollCriticalChanceTwice1
 UniqueLifeCost2

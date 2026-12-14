@@ -23,7 +23,7 @@ UniqueFlaskChargesUsed1
 {version:1}UniqueFlaskOverhealToGuard1[10,10]
 {version:2}UniqueFlaskOverhealToGuard1
 {version:3}UniqueFlaskWardGainedAsGuard1
-{version:4}Lose 50% of current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds
+{version:4}UniqueFlaskWardGainedAsGuard2
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -38,6 +38,14 @@ UniqueFlaskChargesUsed3
 ]],
 -- Flask: Mana
 [[
+Cradle of Blood
+Anemic Flask
+UniqueFlaskChargeGainFromLifeCosts1
+UniqueFlaskConsumesChargesToGrantBloodwell1
+UniqueFlaskExtraCharges3
+UniqueFlaskUsesNoCharges1
+UniqueNoManaRecovery1
+]],[[
 Lavianga's Spirits
 Gargantuan Mana Flask
 League: Fate of the Vaal

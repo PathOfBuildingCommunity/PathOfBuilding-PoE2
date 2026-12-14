@@ -60,6 +60,16 @@ Attack Projectiles Return if they Pierced at least (2-4) times
 Projectiles deal (42-64)% increased Damage with Hits for each time they have Pierced
 Projectiles have (42-64)% increased Critical Hit chance for each time they have Pierced
 ]],[[
+Spinehail
+Penetrating Quiver
+Implicits: 1
++100% Surpassing chance to Pierce a target
+Minions Revive (60-80)% faster
+(40-60)% increased Reservation Efficiency of Minion Skills
+Bow Attacks Sacrifice a random Reviving Minion to fire (2-3) additional Arrows
+Bow Attacks that Sacrifice a Minion are Pinning
+Bow Attacks that Sacrifice a Minion Gain (30-40)% of Damage as Extra Physical Damage
+]],[[
 The Lethal Draw
 Sacral Quiver
 League: Dawn of the Hunt
@@ -75,10 +85,13 @@ Gain 5 Life per Enemy Hit with Attacks
 ]],[[
 Murkshaft
 Toxic Quiver
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-Implicits: 2
+Implicits: 3
 Grants Skill: Level (1-20) Bursting Fen Toad
-(15-25)% increased Magnitude of Poison you inflict
+{version:1}(20-30)% chance to Poison on Hit with Attacks
+{version:2}(15-25)% increased Magnitude of Poison you inflict
 Adds (6-10) to (13-17) Physical Damage to Attacks
 Gain (10-15) Mana per enemy killed
 (10-20)% increased Poison Duration
@@ -97,5 +110,19 @@ Adds (7-11) to (14-20) Physical Damage to Attacks
 +(150-200) to Armour
 (20-30)% increased Projectile Speed
 +(15-25)% to Block chance
+]],[[
+The Thaumic Draw
+Volant Quiver
+Implicits: 3
+Grants Skill: Level (1-20) Archmage
+Grants Skill: Level (1-20) Mana Tempest
+(20-30)% increased Arrow Speed
++(150-250) to maximum Mana
+(10-16)% increased Attack Speed
+Leeches (8-10)% of Physical Damage as Mana
+(80-100)% increased Mana Recovery from Flasks
+Benefits granted by Archmage also apply to Attacks
+Mana Leech recovers based on Lightning Damage as well as Physical Damage
+Benefits granted by Mana Tempest also apply to Attacks
 ]],
 }

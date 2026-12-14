@@ -702,8 +702,12 @@ describe("TestItemParse", function()
 		for _, rawUnique in ipairs(data.uniques.belt) do
 			if rawUnique:match("Goregirdle") then
 				local item = new("Item"):Item(rawUnique)
-				assert.same({ "Pre 0.5.0", "Current" }, item.versionList)
-				for version, armour in ipairs({ "+(100-140) to Armour", "+(140-180) to Armour" }) do
+				assert.same({ "Pre 0.5.0", "Pre 1.0.0", "Current" }, item.versionList)
+				for version, expected in ipairs({
+					{ "+(100-140) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-2) Charm Slot" },
+				}) do
 					item.selectedVersion = version
 					item:BuildAndParseRaw()
 					local active = { }
@@ -712,7 +716,7 @@ describe("TestItemParse", function()
 							table.insert(active, line.line)
 						end
 					end
-					assert.same({ armour, "Has (1-3) Charm Slot" }, active)
+					assert.same(expected, active)
 				end
 				return
 			end
@@ -832,15 +836,14 @@ describe("TestItemParse", function()
 		end
 	end)
 
-	it("keeps fixed and scaling Raise Shield grants in the implicit section", function()
+	it("keeps one shared Raise Shield grant across versions", function()
 		for _, rawUnique in ipairs(data.uniques.shield) do
 			if rawUnique:match("The Surrender") then
 				local item = new("Item"):Item(rawUnique)
-				assert.same({ "Pre 0.4.0", "Pre 1.0.0", "Current" }, item.versionList)
+				assert.same({ "Pre 0.4.0", "Current" }, item.versionList)
 				assert.are.equals(75, item.requirements.level)
-				assert.equals(2, #item.implicitModLines)
+				assert.equals(1, #item.implicitModLines)
 				assert.equals("Grants Skill: Raise Shield", item.implicitModLines[1].line)
-				assert.equals("Grants Skill: Level (1-20) Raise Shield", item.implicitModLines[2].line)
 				return
 			end
 		end
@@ -1250,7 +1253,14 @@ describe("TestItemParse", function()
 	end)
 
 	it("loads Darkness Enthroned with two augment sockets", function()
-		local item = new("Item"):Item(data.uniques.belt[6])
+		local item
+		for _, rawUnique in ipairs(data.uniques.belt) do
+			if rawUnique:match("^Darkness Enthroned") then
+				item = new("Item"):Item(rawUnique)
+				break
+			end
+		end
+		assert.is_not_nil(item)
 
 		assert.are.equals("Darkness Enthroned, Fine Belt", item.name)
 		assert.are.equals(2, item.itemSocketCount)

@@ -21,6 +21,15 @@ Implicits: 1
 {version:3}10% of Physical damage dealt by your Hits causes Blood Loss
 {version:3}Vaal Pact
 ]],[[
+Caged Mammoth
+Titan Mitts
+(80-110)% increased Armour
+Adds 10 to 15 Physical Damage to Attacks
+Aftershocks of Slam skills have (10-20)% chance to create Jagged Ground
+(20-30)% increased Glory generation
+Melee Skills have (25-75)% reduced Detonation Time
+10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock
+]],[[
 Dreadfist
 Bolstered Mitts
 League: Dawn of the Hunt
@@ -45,11 +54,13 @@ Moulded Mitts
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
 Variant: Pre 0.4.0
 Variant: Current
+Requires Level 60
 {variant:1}(50-80)% increased Armour
 {variant:2}(300-400)% increased Armour
 {variant:2}Gain (3-6) Rage on Hit
 Gain a random Charge on reaching Maximum Rage, no more than once every (3-6) seconds
 Lose all Rage on reaching Maximum Rage
+{variant:2}+(-10-10) to Maximum Rage
 ]],[[
 Lochtonial Caress
 Tempered Mitts
@@ -71,7 +82,16 @@ League: Dawn of the Hunt
 Gain (30-50) Life per enemy killed
 {version:1}(10-20)% increased Global Physical Damage
 Knockback direction is reversed
-{version:2}Sundered Armour on Knocking back enemies with Fully Broken Armour
+{version:2}Inflict Sundered Armour on Knocking back enemies with
+{version:2}Fully Broken Armour
+]],[[
+The Celestial Brace
+Destroyer Mitts
+(140-200)% increased Armour
+Adds (12-16) to (24-30) Physical Damage to Attacks
+(10-15)% increased Block chance
+Gain Fortified when you Block a Hit while your Shield is Raised
+Your Armour cannot be Broken
 ]],[[
 Treefingers
 Riveted Mitts
@@ -85,8 +105,8 @@ Version: Current
 {version:2,3,4}5% reduced Attack Speed
 {version:3,4}+(15-20) to Strength
 {version:2,3,4}(20-30)% increased Stun Buildup
-Giant's Blood
 {version:4}Ignore Strength Requirements of main hand Weapon
+Giant's Blood
 ]],
 -- Gloves: Evasion
 [[
@@ -119,9 +139,12 @@ Version: Pre 1.0.0
 Version: Current
 Implicits: 1
 {version:2}Grants Skill: Level (1-20) Idle Hands
-(40-60)% increased Evasion Rating
-+(60-100) to Accuracy Rating
-+(15-25) to Intelligence
+{version:2}+(30-50) to Evasion Rating
+{version:2}+(30-50) to maximum Energy Shield
+{version:1}(40-60)% increased Evasion Rating
+{version:1}+(60-100) to Accuracy Rating
+{version:1}+(5-10) to Intelligence
+{version:2}+(15-25) to Intelligence
 {version:1}25% increased Attack Speed while on Full Mana
 You count as on Full Mana while at 90% of maximum Mana or above
 {version:2}12% increased Skill Speed while on Full Mana
@@ -169,7 +192,7 @@ Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:3}Grants Skill: Candlemaker's Incinerate
+{version:3}Grants Skill: Level (1-20) Candlemaker's Incinerate
 (50-80)% increased Energy Shield
 {version:2}(20-40)% increased Fire Damage
 {version:3}(30-50)% increased Fire Damage
@@ -196,7 +219,7 @@ Version: Current
 100% increased Spell Damage
 {version:1,2}(15-25)% reduced Cast Speed
 +(10-15) to Intelligence
-{version:3}Spells have +0.1 second to Total Cast Time
+{version:3}Spells have +0.1 seconds to Total Cast Time
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -229,7 +252,7 @@ Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 Implicits: 1
-{version:2}Grants Skill: Siren's Scales
+{version:2}Grants Skill: Level (1-20) Siren's Scales
 (60-100)% increased Energy Shield
 {version:1}(30-50)% increased Critical Hit Chance
 {version:2}(30-40)% increased Critical Hit Chance
@@ -237,6 +260,7 @@ Implicits: 1
 +(20-30)% to Cold Resistance
 {version:1}150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
 {version:2}100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:1}Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
 ]],[[
 Painter's Servant
 Torn Gloves
@@ -259,14 +283,16 @@ Burnished Gauntlets
 Version: Pre 1.0.0
 Version: Current
 {version:1}(50-70)% increased Armour and Evasion
-{version:1}(5-10)% increased Attack Speed
 {version:2}(80-120)% increased Armour and Evasion
+{version:1}(5-10)% increased Attack Speed
 {version:2}(8-14)% increased Attack Speed
-Gain Deflection Rating equal to 100% of Missing Armour
-(80-100)% increased Armour Break Duration
-Break your Armour equal to 1% of Physical Damage you deal with Hits
-You have Divine Strikes while your Armour is Fully Broken
-Hits against you Break Armour equal to (40-60)% of Physical Damage
+{version:1}+(20-30) to Intelligence
+{version:2}Gain Deflection Rating equal to 100% of Missing Armour
+{version:2}(80-100)% increased Armour Break Duration
+{version:2}Break your Armour equal to 1% of Physical Damage you deal with Hits
+{version:1}Decimating Strike
+{version:2}You have Divine Strikes while your Armour is Fully Broken
+{version:2}Hits against you Break Armour equal to (40-60)% of Physical Damage
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -293,8 +319,8 @@ Version: Current
 {version:2,3}(5-10)% increased Attack Speed
 Gain (20-30) Life per enemy killed
 Gain (20-30) Mana per enemy killed
-Culling Strike
 {version:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
+Culling Strike
 {version:3}Maximum 100 Reaper's Touch
 {version:3}Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold
 {version:3}Lose all Reaper's Touch after 10 seconds without gaining any
@@ -327,15 +353,16 @@ Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:3}Grants Skill: Frostflame
+{version:3}Grants Skill: Level (1-20) Frostflame
+{version:2}+20 to maximum Energy Shield
+{version:3}(120-160)% increased Armour and Energy Shield
 100% of Fire Damage Converted to Cold Damage
-+(10-20) to Intelligence
+{version:1,2}+(10-20) to Intelligence
 {version:1,2}+(5-15)% to Fire Resistance
-{version:1,2}+(5-15)% to Cold Resistance
 {version:3}+(20-30)% to Fire Resistance
+{version:1,2}+(5-15)% to Cold Resistance
 {version:3}+(20-30)% to Cold Resistance
-(120-160)% increased Armour and Energy Shield
-Your Cold Damage also Contributes to Flammability and Ignite Magnitudes
+{version:3}Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
 ]],[[
 Gravebind
 Rope Cuffs
@@ -348,6 +375,17 @@ Your other Modifiers to Rarity of Items found do not apply
 Gain (7-10) Life per enemy killed
 Gain (4-6) Mana per enemy killed
 Enemies in your Presence killed by anyone count as being killed by you instead
+]],[[
+The Master's Reach
+Tethering Bands
+Implicits: 1
+Grants Skill: Level (1-20) Untether
+(200-300)% increased Armour and Energy Shield
++(75-125) to maximum Life
++(15-25) to Intelligence
+Reveal Weaknesses against Rare and Unique enemies
+Eat a Soul when you Hit an enemy with an Open Weakness
+(80-100)% of damage taken from enemies with an Open Weakness Recouped as Life
 ]],[[
 The Prisoner's Manacles
 Kalguuran Cuffs
@@ -382,6 +420,18 @@ Inflict Cold Exposure on Igniting an Enemy
 Inflict Fire Exposure on Shocking an Enemy
 Inflict Lightning Exposure on Critical Hit
 ]],[[
+Dreamer's Benediction
+Spiral Wraps
+Requires Level 55
+Implicits: 1
+Grants Skill: Level (1-20) Chayula's Grasp
++(40-70) to Evasion Rating
++(30-50) to maximum Energy Shield
+100% increased Attribute Requirements
+(10-15)% increased Cast Speed
+(40-60)% increased Mana Cost Efficiency of Curses
+Curse Skills have (30-50)% increased Skill Effect Duration
+]],[[
 Hand of Wisdom and Action
 Variant: Pre 0.2.0
 Variant: Current
@@ -405,9 +455,9 @@ Version: Current
 {version:1,2}+(30-50) to maximum Life
 {version:3}+(60-90) to maximum Life
 {version:2,3}(20-30)% increased Critical Damage Bonus
+{version:3}Gain (25-35) Life per enemy killed
 Flasks do not recover Life
 On-Kill Effects happen twice
-{version:3}Gain (25-35) Life per enemy killed
 ]],[[
 Plaguefinger
 Gauze Wraps

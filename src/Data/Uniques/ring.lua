@@ -59,8 +59,8 @@ Implicits: 1
 {version:2}{tags:fire}(80-100)% increased Ignite Magnitude
 {version:1}{tags:fire}50% increased Ignite Duration on Enemies
 {version:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
+{version:2}{tags:fire,chaos}Withered you inflict also increases Fire Hit Damage Taken
 {version:2}{tags:fire}Withered does not expire on Enemies Ignited by you
-{version:2}Withered you inflict also increases Fire Hit Damage Taken
 ]],[[
 Blackheart
 Iron Ring
@@ -226,6 +226,7 @@ Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Dexterity
+{version:1}(10-20)% chance to Poison on Hit
 {tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
 {version:1}(15-25)% increased Magnitude of Poison you inflict
@@ -265,8 +266,8 @@ Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
 {tags:chaos}100% of Elemental Damage Converted to Chaos Damage
 {version:2,3}{tags:chaos}+(17-23)% to Chaos Resistance
+{version:3}{tags:chaos}Chaos Resistance of Enemies in your Presence is 0
 {version:1}{tags:chaos}Chaos Resistance is zero
-{version:3}Chaos Resistance of Enemies in your Presence is 0
 ]],[[
 Perandus Seal
 Gold Ring
@@ -343,13 +344,15 @@ The Taming
 Prismatic Ring
 LevelReq: 42
 League: Runes of Aldur
+Requires Level 42
 Implicits: 1
 {tags:fire,cold,lightning}+(7-10)% to all Elemental Resistances
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
 {tags:fire,cold,lightning}(10-20)% increased Damage for each type of Elemental Ailment on Enemy
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Ignited Ground
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Shocked Ground
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Chilled Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have:
+(25-50)% chance to count as being boosted by Ignited Ground,
+(25-50)% chance to count as being boosted by Shocked Ground,
+(25-50)% chance to count as being boosted by Chilled Ground
 ]],[[
 Thief's Torment
 Emerald Ring

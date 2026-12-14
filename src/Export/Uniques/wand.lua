@@ -13,15 +13,27 @@ UniqueIncreasedCastSpeed17
 UniqueElementalResistancesPerPowerCharge1
 UniqueMaximumPowerChargesWand_1
 ]],[[
+Ashcaller
+Searing Wand
+UniqueAncestralBoostEffectPerAncestralSpirit1
+UniqueBoostXFireSpellsOnCollectingFireInfusion1
+UniqueDamageGainedAsFire5
+UniqueMaximumFireInfusions1
+UniqueMoreFireSpellDamageOnWeapon2
+UniqueSummonSpiritOfNgamahu1
+]],[[
 Cursecarver
 Acrid Wand
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Variant: Elemental Weakness
 Variant: Vulnerability
 Variant: Despair
 Variant: Enfeeble
 Variant: Temporal Chains
-UniqueSpellDamageOnWeapon8
+{version:1}UniqueSpellDamageOnWeapon8
+{version:2}UniqueMoreSpellDamageOnWand4
 UniqueIncreasedCastSpeed15
 UniqueManaRegeneration30
 UniqueLifeGainedFromEnemyDeath10
@@ -33,10 +45,22 @@ UniqueLifeGainedFromEnemyDeath10
 ]],[[
 Enezun's Charge
 Volatile Wand
-UniqueSpellDamageOnWeapon4
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon4
+{version:2}UniqueMoreSpellDamageOnWand2
 UniqueSpellCriticalStrikeChance2
 UniqueManaGainedFromEnemyDeath9
 UniqueChanceToNotConsumeCorpse1
+]],[[
+Grasp of Undeath
+Galvanic Wand
+UniqueGlobalSpellGemsLevel4
+UniqueGrantsRaiseHuskSkill1
+UniqueIncreasedCastSpeed24
+UniqueMinionLife5
+UniqueSpellsRemoveLifeFromNearbyMinion1
+UniqueSpellsTriggerRaiseHuskOnKillingNearbyMinion1
 ]],[[
 Lifesprig
 Attuned Wand
@@ -51,8 +75,11 @@ UniqueIncreasedCastSpeed1
 ]],[[
 Liminal Coil
 Twisted Wand
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
-UniqueSpellDamageOnWeapon12
+{version:1}UniqueSpellDamageOnWeapon12
+{version:2}UniqueMoreSpellDamageOnWand5
 UniqueIncreasedCastSpeed21
 UniqueCurseMagnitudeIsZero1
 UniqueCursesIgnoreLimit1
@@ -72,15 +99,29 @@ UniqueOnlySocketRunes1
 ]],[[
 Sanguine Diviner
 Bone Wand
-UniqueSpellDamageOnWeapon2
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon2
+{version:2}UniqueMoreSpellDamageOnWand1
 UniqueLifeGainedFromEnemyDeath7
 UniqueGlobalChanceToBleed3
 UniqueSpellLifeCostPercent1
 ]],[[
+Shattered Moon
+Frigid Wand
+UniqueAggravateBleedOnFreezing1
+UniqueChanceToBleedOnCritWithSpells1
+UniqueColdDamageContributesToBleeding1
+UniqueMoreColdSpellDamageOnWeapon1
+UniqueSkillBloodMoonCrystals1
+]],[[
 The Wicked Quill
 Withered Wand
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueSpellDamageOnWeapon6
+{version:1}UniqueSpellDamageOnWeapon6
+{version:2}UniqueMoreSpellDamageOnWand3
 UniqueIncreasedMana41
 UniqueChaosResist29
 UniqueSpellWitherOnHitChance1
