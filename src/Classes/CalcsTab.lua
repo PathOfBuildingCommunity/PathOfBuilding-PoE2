@@ -658,8 +658,8 @@ function CalcsTabClass:PowerBuilder()
 		if self.nodePowerMaxDepth and self.nodePowerMaxDepth < distance then
 			break
 		end
-		for _, node in pairs(nodes) do
-			if not node.alloc then
+		for nodeId, node in pairs(nodes) do
+			if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] and not (distance == 1000 and node.ascendancyName) then
 				local key = powerCacheKey(self.mainEnv, node)
 				if not cache[key] then
 					cache[key] = calcFunc({ addNodes = { [node] = true } })
@@ -701,7 +701,7 @@ function CalcsTabClass:PowerBuilder()
 						newPowerMax.defence = m_max(newPowerMax.defence, defence)
 					end
 				end
-			else
+			elseif node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
 				local key = powerCacheKey(self.mainEnv, node).."_remove"
 				if not cache[key] then
 					cache[key] = calcFunc({ removeNodes = { [node] = true } }, useFullDPS)

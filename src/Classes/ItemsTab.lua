@@ -1264,7 +1264,7 @@ function ItemsTabClass:Load(xml, dbFileName)
 					-- 'ModRange' elements are legacy though, so is this actually needed? :<
 					-- Maybe it is? Maybe it isn't? Maybe up is down? Maybe good is bad? AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 					-- Sorry, cluster jewels are making me crazy(-ier)
-					for _, list in ipairs{item.buffModLines, item.enchantModLines, item.implicitModLines, item.explicitModLines } do
+					for _, list in ipairs{ item.buffModLines, item.enchantModLines, item.runeModLines, item.implicitModLines, item.explicitModLines } do
 						if id <= #list then
 							list[id].range = range
 							break

@@ -6,19 +6,17 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill SupportAdhesiveGrenadesPlayer
 #set SupportAdhesiveGrenadesPlayer
-statMap = {
-	["support_sticky_grenade_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportAdhesiveGrenadesPlayerTwo
 #set SupportAdhesiveGrenadesPlayerTwo
 statMap = {
-	["support_sticky_grenade_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
+	["grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap"] = {
+		mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "Multiplier", var = "GrenadeStationarySeconds", limitVar = "GrenadeStationaryMaxHitDamage", limitTotal = true } ),
+	},
+	["grenade_hit_damage_+%_final_per_500_ms_stopped_cap"] = {
+		mod("Multiplier:GrenadeStationaryMaxHitDamage", "BASE", nil),
 	},
 },
 #mods
@@ -96,7 +94,7 @@ statMap = {
 	["support_debilitate_hit_damage_+%_final_per_poison_stack"] = {
 		mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks", limitVar = "ArakaaliMaxHitDamage", limitTotal = true } ),
 	},
-	["support_debilitate_hit_damage_max_poison_stacks"] = {
+	["support_debilitate_hit_damage_+%_final_max"] = {
 		mod("Multiplier:ArakaaliMaxHitDamage", "BASE", nil),
 	},
 },
@@ -176,8 +174,8 @@ statMap = {
 #skill SupportChainPlayer
 #set SupportChainPlayer
 statMap = {
-	["support_chain_hit_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Hit),
+	["support_chain_hit_damage_+%_final_after_chaining"] = {
+		mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "StatThreshold", stat = "Chain", threshold = 1 } ),
 	},
 },
 #mods
@@ -186,8 +184,8 @@ statMap = {
 #skill SupportChainPlayerTwo
 #set SupportChainPlayerTwo
 statMap = {
-	["support_chain_hit_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Hit),
+	["support_chain_hit_damage_+%_final_after_chaining"] = {
+		mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "StatThreshold", stat = "Chain", threshold = 1 } ),
 	},
 },
 #mods
@@ -196,8 +194,8 @@ statMap = {
 #skill SupportChainPlayerThree
 #set SupportChainPlayerThree
 statMap = {
-	["support_chain_hit_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Hit),
+	["support_chain_hit_damage_+%_final_after_chaining"] = {
+		mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "StatThreshold", stat = "Chain", threshold = 1 } ),
 	},
 },
 #mods
@@ -320,7 +318,7 @@ statMap = {
 #skill SupportCullingStrikePlayer
 #set SupportCullingStrikePlayer
 statMap = {
-	["support_culling_strike_vs_rare_or_unique_enemy"] = {
+	["culling_strike_vs_rare_or_unique_enemy"] = {
 		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 },
@@ -330,7 +328,7 @@ statMap = {
 #skill SupportCullingStrikePlayerTwo
 #set SupportCullingStrikePlayerTwo
 statMap = {
-	["support_culling_strike_vs_rare_or_unique_enemy"] = {
+	["culling_strike_vs_rare_or_unique_enemy"] = {
 		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 },
@@ -398,9 +396,6 @@ statMap = {
 statMap = {
 	["support_sunblast_hazard_hazard_damage_+%_final"] = {
 		mod("Damage", "MORE", nil),
-	},
-	["support_sunblast_hazard_hazard_duration_+%_final"] = {
-		mod("Duration", "MORE", nil),
 	},
 },
 #mods
@@ -568,10 +563,8 @@ statMap = {
 #skill SupportChargeInhibitionPlayer
 #set SupportChargeInhibitionPlayer
 statMap = {
-	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "FrenzyCharge", threshold = 1 }),
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }),
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "EnduranceCharge", threshold = 1 }),
+	["support_charge_inhibitor_damage_+%_final_if_you_have_charge"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "FrenzyCharge", "PowerCharge", "EnduranceCharge" }, threshold = 1 }),
 	},
 },
 #mods
@@ -585,6 +578,9 @@ statMap = {
 	},
 	["support_innervate_buff_base_duration_ms"] = {
 		-- Display Only
+	},
+	["support_innervate_chance_to_shock_+%_final"] = {
+		mod("EnemyShockChance", "MORE", nil),
 	},
 },
 #mods
@@ -940,6 +936,9 @@ statMap = {
 	["support_slower_projectiles_projectile_speed_+%_final"] = {
 		mod("ProjectileSpeed", "MORE", nil),
 	},
+	["support_deceleration_projectile_damage_+%_final"] = {
+		mod("Damage", "MORE", ModFlag.Projectile),
+	},
 },
 #mods
 #skillEnd
@@ -949,6 +948,9 @@ statMap = {
 statMap = {
 	["support_slower_projectiles_projectile_speed_+%_final"] = {
 		mod("ProjectileSpeed", "MORE", nil),
+	},
+	["support_deceleration_projectile_damage_+%_final"] = {
+		mod("Damage", "MORE", ModFlag.Projectile),
 	},
 },
 #mods
@@ -988,7 +990,7 @@ statMap = {
 #skill SupportPursuitPlayerThree
 #set SupportPursuitPlayerThree
 statMap = {
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"] = {
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"] = {
 		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "HitProjectileRecently" } ),
 	},
 	["support_advancing_assault_projectile_damage_+%_final"] = {
@@ -1067,7 +1069,7 @@ statMap = {
 #skill SupportRetreatPlayerThree
 #set SupportRetreatPlayerThree
 statMap = {
-	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds"] = {
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"] = {
 		mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" } ),
 	},
 	["support_retreating_assault_melee_damage_+%_final"] = {
@@ -1186,6 +1188,9 @@ statMap = {
 	["support_rapid_decay_damage_over_time_+%_final"] = {
 		mod("Damage", "MORE", nil, ModFlag.Dot),
 	},
+	["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+		mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
+	},
 },
 #mods
 #skillEnd
@@ -1195,6 +1200,9 @@ statMap = {
 statMap = {
 	["support_rapid_decay_damage_over_time_+%_final"] = {
 		mod("Damage", "MORE", nil, ModFlag.Dot),
+	},
+	["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+		mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
 	},
 },
 #mods
@@ -1288,9 +1296,6 @@ statMap = {
 statMap = {
 	["support_window_of_opportunity_perfect_timing_damage_+%_final"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "PerfectTiming" }),
-	},
-	["gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds"] = {
-		mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Window of Opportunity II" }),
 	},
 },
 #mods

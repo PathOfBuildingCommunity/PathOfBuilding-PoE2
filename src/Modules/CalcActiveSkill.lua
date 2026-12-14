@@ -139,6 +139,16 @@ function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraS
 	end
 end
 
+-- A saved stat set may have been removed. Keep the selection used by the dropdown and future saves in sync.
+function calcs.resolveStatSetIndex(grantedEffect, selections, key)
+	local index = selections and selections[key]
+	if index and not grantedEffect.statSets[index] then
+		selections[key] = 1
+		return 1
+	end
+	return index or 1
+end
+
 -- Create an active skill using the given active gem and list of support gems
 -- It will determine the base flag set, and check which of the support gems can support this skill
 function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGroup, summonSkill)
@@ -859,6 +869,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	if level.attackSpeedMultiplier then
 		activeSkill.skillData.attackSpeedMultiplier = level.attackSpeedMultiplier
 	end
+	if level.additionalAttackTime then
+		activeSkill.skillData.additionalAttackTime = level.additionalAttackTime
+	end
 	if level.cooldown then
 		activeSkill.skillData.cooldown = level.cooldown
 	end
@@ -1180,12 +1193,11 @@ function calcs.createMinionSkills(env, activeSkill)
 			level = 1,
 			quality = 0,
 		}
-		activeEffect.statSet = {
-			index = minionStatSetLookup and minionStatSetLookup[skillIndex] or 1,
-		}
-		activeEffect.statSetCalcs = {
-			index = minionStatSetLookupCalcs and minionStatSetLookupCalcs[skillIndex] or 1,
-		}
+		if env.mode == "CALCS" then
+			activeEffect.statSetCalcs = { index = calcs.resolveStatSetIndex(activeEffect.grantedEffect, minionStatSetLookupCalcs, skillIndex) }
+		else
+			activeEffect.statSet = { index = calcs.resolveStatSetIndex(activeEffect.grantedEffect, minionStatSetLookup, skillIndex) }
+		end
 		if #activeEffect.grantedEffect.levels > 1 then
 			for level, levelData in ipairs(activeEffect.grantedEffect.levels) do
 				if levelData.levelRequirement > minion.level then

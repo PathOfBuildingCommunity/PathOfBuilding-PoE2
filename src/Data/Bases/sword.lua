@@ -42,7 +42,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword3
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nParried Debuff lasts for an additional +1 second",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 10, PhysicalMax = 17, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 10, str = 11, dex = 15, },
 }
@@ -64,7 +64,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword5
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nIgnites you inflict deal Damage (15-25)% faster",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 15, PhysicalMax = 28, FireMin = 6, FireMax = 12, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 22, str = 20, dex = 28, },
 }
@@ -75,7 +75,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword6
 	socketLimit = 3,
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\n25% increased Melee Strike Range with this weapon",
-	implicitModTypes = { { "attack" }, },
+	implicitModTypes = { {  }, { "attack" }, },
 	weapon = { PhysicalMin = 17, PhysicalMax = 36, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 27, str = 24, dex = 33, },
 }
@@ -97,7 +97,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword8
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Parry\n(15-20)% increased Rarity of Items found",
-	implicitModTypes = { { "drop" }, },
+	implicitModTypes = { {  }, { "drop" }, },
 	weapon = { PhysicalMin = 29, PhysicalMax = 39, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 37, str = 32, dex = 44, },
 }
@@ -108,7 +108,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword9
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nReady Stance has 25% less Movement Speed Penalty",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 45, str = 37, dex = 52, },
 }
@@ -119,7 +119,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\n+1 to maximum Sockets",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 25, PhysicalMax = 51, CritChanceBase = 6, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 48, str = 40, dex = 55, },
 }
@@ -141,7 +141,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, oriath_basetype = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nRallies for (10-12)% of Weapon Damage",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 40, PhysicalMax = 54, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 54, str = 44, dex = 62, },
 }
@@ -163,7 +163,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nYour Strikes are Vampirically Boosted once every 6 seconds",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 35, PhysicalMax = 53, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 61, str = 49, dex = 69, },
 }
@@ -174,7 +174,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, thebeast_basetype = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nGrants (2-3) Rage on Hit\nGains 1 to 2 Added Chaos damage per Rage",
-	implicitModTypes = { {  }, {  }, },
+	implicitModTypes = { {  }, {  }, {  }, },
 	weapon = { PhysicalMin = 33, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 63, str = 51, dex = 72, },
 }
@@ -185,7 +185,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword3
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nParried Debuff lasts for an additional +1 second",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 40, PhysicalMax = 67, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 67, str = 57, dex = 78, },
 }
@@ -207,7 +207,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword5
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nIgnites you inflict deal Damage (15-25)% faster",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 43, PhysicalMax = 79, FireMin = 18, FireMax = 34, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 79, str = 82, dex = 102, },
 }
@@ -218,7 +218,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword9
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nReady Stance has 25% less Movement Speed Penalty",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 52, PhysicalMax = 78, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 77, str = 78, dex = 98, },
 }
@@ -240,7 +240,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\n+1 to maximum Sockets",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 35, PhysicalMax = 74, CritChanceBase = 6, AttackRateBase = 1.5, Range = 13, },
 	req = { level = 73, str = 76, dex = 92, },
 }
@@ -251,7 +251,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nRallies for (10-12)% of Weapon Damage",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 55, PhysicalMax = 74, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 78, str = 80, dex = 100, },
 }
@@ -262,7 +262,7 @@ itemBases["Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword1
 	socketLimit = 3,
 	tags = { default = true, one_hand_weapon = true, onehand = true, sword = true, weapon = true, },
 	implicit = "Grants Skill: Parry\nYour Strikes are Vampirically Boosted once every 6 seconds",
-	implicitModTypes = { {  }, },
+	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 43, PhysicalMax = 64, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 76, str = 84, dex = 96, },
 }

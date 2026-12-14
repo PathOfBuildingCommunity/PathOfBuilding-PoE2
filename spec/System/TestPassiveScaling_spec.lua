@@ -183,12 +183,16 @@ describe("TestPassiveScaling", function()
 			assert.are.near(baseLifeRegen * 1.20, twoHazardsOutput.LifeRegen, 1e-3)
 			assert.are.near(baseManaRegen * 1.20, twoHazardsOutput.ManaRegen, 0.1)
 
+			build.configTab.input.multiplierHazardsTriggeredPast8s = 5
+			local fiveHazardsOutput = recalculate()
+
 			build.configTab.input.multiplierHazardsTriggeredPast8s = 10
 			local cappedOutput = recalculate()
 			assert.are.equals(50, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Damage"))
 			assert.are.equals(30, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "LifeRegen"))
 			assert.are.equals(30, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "ManaRegen"))
-			assert.are.near(baseDamage * 1.50, cappedOutput.AverageDamage, 1e-2)
+			assert.are.near(1.50, cappedOutput.AverageDamage / baseDamage, 1e-3)
+			assert.are.equals(fiveHazardsOutput.AverageDamage, cappedOutput.AverageDamage)
 			assert.are.near(baseLifeRegen * 1.30, cappedOutput.LifeRegen, 1e-3)
 			assert.are.near(baseManaRegen * 1.30, cappedOutput.ManaRegen, 0.1)
 		end)

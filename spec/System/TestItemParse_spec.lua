@@ -1400,9 +1400,49 @@ describe("TestItemParse", function()
 		]])
 
 		assert.are.same({ "Soul Core of Ticaba" }, item.runes)
+		assert.are.equals(-100, item.runeModLines[1].modList[1].value.mod.value)
 		item:BuildAndParseRaw()
 		assert.are.same({ "Soul Core of Ticaba", "None", "None", "None", "None", "None" }, item.runes)
 		assert.are.equals("Hits against you have 100% reduced Critical Damage Bonus", item.runeModLines[1].line)
+		assert.are.equals(-100, item.runeModLines[1].modList[1].value.mod.value)
+
+		build.itemsTab:AddItem(item)
+		build.configTab.input.enemyCritChance = 100
+		build.configTab.input.enemyCritDamage = 50
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.EnemyCritEffect)
+	end)
+
+	it("does not duplicate a Soul Core effect when the additional type is already the item's type", function()
+		local item = new("Item"):Item([[
+			Test Shield
+			Hardwood Targe
+			Sockets: S
+			Rune: Soul Core of Ticaba
+			This item gains bonuses from Socketed Soul Cores as though it was also a Shield
+		]])
+
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
+	end)
+
+	it("updates Atziri's Soul Core bonuses when the variant changes", function()
+		local item = new("Item"):Item(data.uniques.body[1])
+		item.runes = { "Soul Core of Ticaba" }
+		item.variantGroupSelections[1] = 4 -- Shield
+		item:BuildModList()
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 100% reduced Critical Damage Bonus", item.runeModLines[1].line)
+
+		item.variantGroupSelections[1] = 1 -- Helmet
+		item:BuildModList()
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
 	end)
 
 	it("infers pasted Soul Core lines with socketed Soul Core effect", function()

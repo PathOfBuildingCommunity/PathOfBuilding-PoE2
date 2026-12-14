@@ -1266,6 +1266,8 @@ skills["TriggeredBrambleslamPlayer"] = {
 			statDescriptionScope = "triggered_briar_patch",
 			baseFlags = {
 				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -2584,6 +2586,7 @@ skills["TriggeredDeadlyResolvePlayer"] = {
 			},
 			baseFlags = {
 				nonWeaponAttack = true,
+				area = true,
 			},
 			baseMods = {
 				mod("Damage", "MORE", 1, 0, 0, { type = "PerStat", stat = "Armour", divVar = "DamagePerArmour", limit = 200, limitTotal = true }),
@@ -6038,6 +6041,7 @@ skills["TriggeredQuillburstPlayer"] = {
 			},
 			baseFlags = {
 				thorns = true,
+				area = true,
 			},
 			constantStats = {
 				{ "triggered_by_spiked_gauntlets_support_%", 100 },
@@ -7658,7 +7662,6 @@ skills["StompingGroundShockwavePlayer"] = {
 			baseFlags = {
 				attack = true,
 				area = true,
-				melee = true,
 			},
 			baseMods = {
 				skill("showAverage", true),
