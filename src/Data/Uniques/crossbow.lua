@@ -61,5 +61,16 @@ Hits with this Weapon have no Critical Damage Bonus
 (20-40)% reduced Cooldown Recovery Rate
 Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill
 Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
+]],[[
+Penance
+Conscripted Instrument
+Implicits: 1
+Grants Skill: Level (1-20) Graven Stakes
+(250-300)% increased Physical Damage
+(30-50)% increased Projectile Speed
+(20-30)% reduced Attack Speed
+You can apply +(10-15) Maximum Impales on targets
+Inactive Ammunition Skills Overload a bolt every second
+Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres
 ]],
 }
