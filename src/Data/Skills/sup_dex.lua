@@ -673,7 +673,7 @@ skills["PlagueBurstPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "plague_burst",
 			baseFlags = {
-				area = true,
+				area = true, -- is_area_damage stat
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -812,10 +812,10 @@ skills["TriggeredCaltropsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_caltrops",
 			baseFlags = {
-				area = true,
-				attack = true,
-				duration = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 1 },
@@ -1133,7 +1133,7 @@ skills["TriggeredChargedMarkPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_charged_mark",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "chance_to_trigger_shocked_ground_on_mark_activated_%", 100 },
@@ -2166,8 +2166,8 @@ skills["TriggeredLightningDetonateDeadPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				hit = true,
+				area = true, -- is_area_damage stat, Area type on a non-Hit spell, curse or offering
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -2394,9 +2394,8 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				hit = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -4067,8 +4066,8 @@ skills["TriggeredPoisonSporesPustulePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_spore_support",
 			baseFlags = {
-				area = true,
-				attack = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "skill_specific_stat_description_mode", 1 },
@@ -6020,6 +6019,10 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_0",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6082,6 +6085,8 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_1",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6320,6 +6325,8 @@ skills["CloudOfVipersAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6437,6 +6444,8 @@ skills["CloudOfVipersSpellPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6683,6 +6692,9 @@ skills["TriggeredSupportDismemberPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -6925,6 +6937,9 @@ skills["TriggeredExplosiveRetreatPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -7209,6 +7224,9 @@ skills["TriggeredImpalingBladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7352,6 +7370,9 @@ skills["TriggeredImpalingBladePlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7496,6 +7517,9 @@ skills["TriggeredImpalingBladePlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 45 },

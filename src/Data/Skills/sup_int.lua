@@ -126,6 +126,7 @@ skills["TriggeredExplosiveGrowthPlayerTwo"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_explosive_growth",
 			baseFlags = {
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -276,6 +277,7 @@ skills["TriggeredExplosiveGrowthPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_explosive_growth",
 			baseFlags = {
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -1008,9 +1010,8 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 -- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
 -- Do replace this if it returns later
 			baseFlags = {
-				area = true,
-				hit = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -1293,7 +1294,8 @@ skills["TriggeredBurningRunesPlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				spell = true, -- support-granted non-attack with SpellHit context
 			},
 			baseMods = {
 				mod("EnemyIgniteChance", "BASE", 100),
@@ -1441,6 +1443,8 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -1501,6 +1505,8 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -1567,6 +1573,8 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -1633,6 +1641,8 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -2291,6 +2301,9 @@ skills["TriggeredDeadlyCurrentPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "triggered_deadly_current",
 			baseFlags = {
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "number_of_chains", 6 },
@@ -2512,7 +2525,8 @@ skills["TriggeredCreepingChillPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_creeping_chill",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				hit = false, -- stat set adds damage over time without hit damage
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 12 },
@@ -2887,6 +2901,8 @@ skills["TriggeredDecayingHexPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_decaying_hex",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			baseMods = {
 				mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Decaying Hex" }),
@@ -3163,8 +3179,8 @@ skills["ChaosFrogExplosionPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "triggered_by_chaos_frog_explosion_chance_%", 100 },
@@ -3286,7 +3302,7 @@ skills["TriggeredCurseZoneHazardExplosionPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "triggered_curse_zone_hazard_explosion",
 			baseFlags = {
-				spell = true,
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "triggered_by_curse_zones_are_hazards_%", 100 },
@@ -3473,6 +3489,7 @@ skills["TriggeredShockingRiftPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "triggered_shocking_rift",
 			baseFlags = {
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -3545,6 +3562,7 @@ skills["TriggeredShockingRiftPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "triggered_shocking_rift",
 			baseFlags = {
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -3739,8 +3757,8 @@ skills["TriggeredElementalDischargePlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -3998,9 +4016,9 @@ skills["TriggeredEmpoweredSparkPlayer"] = {
 			damageIncrementalEffectiveness = 0.0060999998822808,
 			statDescriptionScope = "triggered_empowered_spark_statset_0",
 			baseFlags = {
-				duration = true,
-				projectile = true,
-				spell = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -4129,9 +4147,9 @@ skills["TriggeredEmpoweredSparkPlayerTwo"] = {
 			damageIncrementalEffectiveness = 0.0060999998822808,
 			statDescriptionScope = "triggered_empowered_spark_statset_0",
 			baseFlags = {
-				duration = true,
-				projectile = true,
-				spell = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -4355,8 +4373,8 @@ skills["EnervatingNovaPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "enervating_nova",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -4831,8 +4849,8 @@ skills["TriggeredFieryDeathPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_fiery_death",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -5482,6 +5500,8 @@ skills["SupportTriggeredAnnihilationPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "annihilation",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 17 },
@@ -5876,8 +5896,8 @@ skills["DoomBlastPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "doom_blast",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -6393,7 +6413,8 @@ skills["TriggeredLivingLightningAttackPlayer"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -6519,7 +6540,8 @@ skills["TriggeredLivingLightningSpellPlayer"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -6674,7 +6696,8 @@ skills["TriggeredLivingLightningAttackPlayerTwo"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -6800,7 +6823,8 @@ skills["TriggeredLivingLightningSpellPlayerTwo"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -7032,8 +7056,8 @@ skills["TriggeredManaFlarePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			baseMods = {
 				skill("currentManaPercentage", true),
@@ -8371,6 +8395,8 @@ skills["TriggeredStaticShocksPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "triggered_grounding_shocks",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -9041,6 +9067,8 @@ skills["TriggeredXibaquasRendingPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_detonate_dead_on_landing",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
 			},
 			constantStats = {
 				{ "detonate_on_landing_maximum_number_of_corpses_to_detonate", 100 },
@@ -9315,6 +9343,7 @@ skills["TriggeredExplosiveGrowthAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_explosive_growth",
 			baseFlags = {
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -9523,6 +9552,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9583,6 +9614,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9645,6 +9678,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9707,6 +9742,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9855,6 +9892,9 @@ skills["TriggeredDeadlyCurrentAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_deadly_current",
 			baseFlags = {
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "number_of_chains", 6 },
@@ -10004,6 +10044,8 @@ skills["TriggeredBoneSpirePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_bone_spire",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -10153,6 +10195,7 @@ skills["TriggeredShockingRiftAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_shocking_rift",
 			baseFlags = {
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10220,6 +10263,7 @@ skills["TriggeredShockingRiftAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_shocking_rift",
 			baseFlags = {
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10430,6 +10474,8 @@ skills["TriggeredLightningBurstPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_lightning_burst",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10611,6 +10657,8 @@ skills["DoomBlastPlayerTwo"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "doom_blast",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10790,6 +10838,8 @@ skills["TriggeredLunarBombardmentPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_empowered_moonbeam",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "wolf_lunar_blessing_beam_attack_delay_ms", 950 },
@@ -10951,10 +11001,10 @@ skills["TriggeredLundarasGalePlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
-				projectile = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -11083,6 +11133,7 @@ skills["TriggeredExplosiveGrowthAttackPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_explosive_growth",
 			baseFlags = {
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -11189,6 +11240,8 @@ skills["TriggeredManaFlareTwoPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
@@ -11222,6 +11275,8 @@ skills["TriggeredManaFlareTwoAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
@@ -11257,8 +11312,8 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
-				area = true,
-				nonWeaponAttack = true,
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			baseMods = {
 				skill("currentManaPercentage", true),
@@ -11447,6 +11502,7 @@ skills["TriggeredReprievePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_slow_reprieve",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -11718,6 +11774,9 @@ skills["TriggeredSupportSplinteringIceIceFragmentSpellPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -11847,6 +11906,9 @@ skills["TriggeredSupportSplinteringIceIceFragmentAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -11973,6 +12035,8 @@ skills["TriggeredStaticShocksAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "triggered_grounding_shocks",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -12123,6 +12187,8 @@ skills["TriggeredVolatileShadesExplosionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_volatile_shades_explosion",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -12267,6 +12333,9 @@ skills["TriggeredWastingHexPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_wasting_hex",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				hit = false, -- stat set adds damage over time without hit damage
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
