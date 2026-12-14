@@ -85,7 +85,6 @@ skills["AlchemistsBoonPlayer"] = {
 				--},
 			},
 			baseFlags = {
-				area = true,
 				aura = true,
 			},
 			baseMods = {
@@ -930,10 +929,8 @@ skills["SummonBeastPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 				minion = true,
 				summonBeast = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "skill_desired_initial_amount", 1 },
@@ -3970,6 +3967,7 @@ skills["IceTippedArrowsPlayer"] = {
 			statDescriptionScope = "ice_tipped_arrows",
 			baseFlags = {
 				duration = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -4294,6 +4292,7 @@ skills["LightningArrowPlayer"] = {
 			baseFlags = {
 				attack = true,
 				projectile = true,
+				chain = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 80 },
@@ -10513,7 +10512,7 @@ skills["VoltaicMarkPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -11240,7 +11239,6 @@ skills["TriggeredWindDancerPlayer"] = {
 			baseFlags = {
 				attack = true,
 				area = true,
-				melee = true,
 			},
 			constantStats = {
 				{ "chance_to_trigger_wind_dancer_on_taken_hit_%", 100 },

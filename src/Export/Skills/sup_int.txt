@@ -188,7 +188,7 @@ statMap = {
 
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
-#flags hit area
+#flags hit spell
 -- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
 -- Do replace this if it returns later
 #baseMod skill("explodeCorpse", true)
@@ -563,7 +563,7 @@ preDamageFunc = function(activeSkill, output)
 	end
 end,
 #set ChaosFrogExplosionPlayer
-#flags spell area triggered
+#flags spell area
 statMap = {
 	["triggered_by_chaos_frog_explosion_chance_%"] = {
 		-- Display Only
@@ -674,13 +674,13 @@ statMap = {
 
 #skill TriggeredEmpoweredSparkPlayer
 #set TriggeredEmpoweredSparkPlayer
-#flags hit projectile duration
+#flags duration projectile spell
 #mods
 #skillEnd
 
 #skill TriggeredEmpoweredSparkPlayerTwo
 #set TriggeredEmpoweredSparkPlayerTwo
-#flags hit projectile duration
+#flags duration projectile spell
 #mods
 #skillEnd
 

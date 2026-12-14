@@ -3195,6 +3195,7 @@ skills["StaffConsecratePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "consecrate",
 			baseFlags = {
+				area = true,
 				spell = true,
 				duration = true,
 			},
@@ -7629,7 +7630,7 @@ skills["HeraldOfBloodPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "herald_of_blood",
 			baseFlags = {
-				attack = true,
+				nonWeaponAttack = true,
 				area = true,
 			},
 			constantStats = {
@@ -19972,7 +19973,7 @@ skills["ValakosChargePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "valakos_charge",
 			baseFlags = {
-				area = true,
+				buff = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 30 },

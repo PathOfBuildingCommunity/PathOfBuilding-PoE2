@@ -1020,7 +1020,7 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 -- Do replace this if it returns later
 			baseFlags = {
 				hit = true,
-				area = true,
+				spell = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -3217,7 +3217,6 @@ skills["ChaosFrogExplosionPlayer"] = {
 			baseFlags = {
 				spell = true,
 				area = true,
-				triggered = true,
 			},
 			constantStats = {
 				{ "triggered_by_chaos_frog_explosion_chance_%", 100 },
@@ -4066,9 +4065,9 @@ skills["TriggeredEmpoweredSparkPlayer"] = {
 			damageIncrementalEffectiveness = 0.0060999998822808,
 			statDescriptionScope = "triggered_empowered_spark_statset_0",
 			baseFlags = {
-				hit = true,
-				projectile = true,
 				duration = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -4197,9 +4196,9 @@ skills["TriggeredEmpoweredSparkPlayerTwo"] = {
 			damageIncrementalEffectiveness = 0.0060999998822808,
 			statDescriptionScope = "triggered_empowered_spark_statset_0",
 			baseFlags = {
-				hit = true,
-				projectile = true,
 				duration = true,
+				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
