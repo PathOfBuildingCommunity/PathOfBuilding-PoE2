@@ -2141,6 +2141,7 @@ skills["HyenaCacklePlayer"] = {
 	name = "Cackling Companions",
 	baseTypeName = "Cackling Companions",
 	icon = "Art/2DArt/SkillIcons/HandoftheClanSkill.dds",
+	fromItem = true, -- granted by UniqueCacklingCompanionSkill1
 	minionList = {
 		"HyenaMinion",
 	},
@@ -21811,6 +21812,7 @@ skills["ArcticCyclonePlayer"] = {
 	name = "Arctic Cyclone",
 	baseTypeName = "Arctic Cyclone",
 	icon = "Art/2DArt/SkillIcons/Shiversting.dds",
+	fromItem = true, -- granted by UniqueGrantsArcticCycloneSkill1
 	color = 1,
 	description = "Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Movement] = true, [SkillType.Channel] = true, [SkillType.RequiresBothHands] = true, [SkillType.Sustained] = true, [SkillType.ConsumesCoating] = true, [SkillType.CreatesSandDisk] = true, [SkillType.UsableWhileMoving] = true, [SkillType.ReadiedSkill] = true, [SkillType.Strike] = true, [SkillType.InteractsWithElementalGround] = true, [SkillType.Wind] = true, [SkillType.Duration] = true, },
@@ -22858,6 +22860,7 @@ skills["BlessingOfLunarisPlayer"] = {
 	name = "Blessing of Lunaris",
 	baseTypeName = "Blessing of Lunaris",
 	icon = "Art/2DArt/SkillIcons/EverlastingGaze.dds",
+	fromItem = true, -- granted by UniqueGrantsBlessingOfLunaris1
 	color = 1,
 	description = "Offer your Energy Shield to Lunaris to receive a blessing, gaining bonus Cold damage for yourself. While the Buff is active, your Cold Spells call down Moonbeams on Hit.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Cold] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, },
@@ -22973,6 +22976,7 @@ skills["BlessingOfLunarisBeamSpellPlayer"] = {
 	name = "Moonbeam",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/EverlastingGaze.dds",
+	fromItem = true, -- granted by UniqueGrantsBlessingOfLunaris1
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Cold] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -24729,6 +24733,7 @@ skills["FangsOfAgnarDividePlayer"] = {
 	name = "Fangs of Agnar",
 	baseTypeName = "Fangs of Agnar",
 	icon = "Art/2DArt/SkillIcons/AgnarSkill.dds",
+	fromItem = true, -- granted by UniqueFangsOfAgnarSkill1
 	color = 1,
 	description = "Swing your Sword once to each side, creating two walls of fang-like Ice Crystals before you. Then coat your blade in ice before Slamming it down, dealing damage and destroying Crystals in the area.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Duration] = true, [SkillType.Slam] = true, [SkillType.IceCrystal] = true, [SkillType.Cold] = true, [SkillType.Wall] = true, },
@@ -25247,6 +25252,7 @@ skills["GuillotineDropPlayer"] = {
 	name = "Guillotine",
 	baseTypeName = "Guillotine",
 	icon = "Art/2DArt/SkillIcons/GuillotineDrop.dds",
+	fromItem = true, -- granted by UniqueGrantsGuillotineDrop1
 	color = 1,
 	description = "Manifest the Executioner's guillotine to Slam your target after a short delay, dealing immense Bleeding damage and Culling enemies if their life is low enough. Enemies around you that can be Culled will be highlighted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Slam] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Cooldown] = true, [SkillType.Physical] = true, },
@@ -28738,6 +28744,7 @@ skills["AnchorDropPlayer"] = {
 	name = "Anchor Drop",
 	baseTypeName = "Anchor Drop",
 	icon = "Art/2DArt/SkillIcons/AnchorDrop.dds",
+	fromItem = true, -- granted by UniqueGrantsTriggerAnchorDrop1
 	color = 1,
 	description = "After Heavy Stunning a Rare or Unique enemy, receive the aid of the Brine King to send a massive Anchor that falls from the sky onto your target, Slamming into the ground after a short delay to deal immense damage and Crush your enemies.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Slam] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Cooldown] = true, },

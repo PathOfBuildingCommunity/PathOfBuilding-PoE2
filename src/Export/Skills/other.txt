@@ -1866,12 +1866,14 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill MeleeDaggerDaggerPlayer
 #set MeleeDaggerDaggerPlayer
 #flags auto
 #mods
 #skillEnd
 
+#from item
 #skill MeleeDaggerPlayer
 #set MeleeDaggerPlayer
 #flags auto
@@ -2454,6 +2456,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill Melee1HSwordPlayer
 #set Melee1HSwordPlayer
 #flags auto
@@ -2469,6 +2472,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill Melee2HSwordPlayer
 #set Melee2HSwordPlayer
 #flags auto
@@ -2484,6 +2488,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill MeleeSwordShieldPlayer
 #set Melee1HSwordPlayer
 #flags auto
@@ -2499,6 +2504,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill MeleeSwordSwordPlayer
 #set MeleeSwordSwordPlayer
 #flags auto
