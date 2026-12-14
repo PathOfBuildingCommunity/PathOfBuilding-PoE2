@@ -1008,9 +1008,9 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 -- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
 -- Do replace this if it returns later
 			baseFlags = {
+				area = true,
 				hit = true,
 				spell = true,
-				area = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -3163,8 +3163,8 @@ skills["ChaosFrogExplosionPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "triggered_by_chaos_frog_explosion_chance_%", 100 },
@@ -3739,8 +3739,8 @@ skills["TriggeredElementalDischargePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -4355,8 +4355,8 @@ skills["EnervatingNovaPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "enervating_nova",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -4831,8 +4831,8 @@ skills["TriggeredFieryDeathPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_fiery_death",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -5876,8 +5876,8 @@ skills["DoomBlastPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "doom_blast",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -7032,8 +7032,8 @@ skills["TriggeredManaFlarePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
-				spell = true,
 				area = true,
+				spell = true,
 			},
 			baseMods = {
 				skill("currentManaPercentage", true),
@@ -10951,10 +10951,10 @@ skills["TriggeredLundarasGalePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
 				area = true,
 				duration = true,
 				projectile = true,
+				spell = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -11257,8 +11257,8 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
-				nonWeaponAttack = true,
 				area = true,
+				nonWeaponAttack = true,
 			},
 			baseMods = {
 				skill("currentManaPercentage", true),
