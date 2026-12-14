@@ -1354,6 +1354,9 @@ statMap = {
 		skill("castTimeOverride", nil),
 		div = 1000,
 	},
+	["cyclone_blood_wave_scale_display_stat"] = {
+		-- Display only, handled by castTimeOverridesAttackTime
+	},
 },
 #mods
 #skillEnd
@@ -1470,6 +1473,9 @@ statMap = {
 	["cyclone_blood_coating_wave_frequency_ms"] = {
 		skill("castTimeOverride", nil),
 		div = 1000,
+	},
+	["cyclone_blood_wave_scale_display_stat"] = {
+		-- Display only, handled by castTimeOverridesAttackTime
 	},
 },
 #mods

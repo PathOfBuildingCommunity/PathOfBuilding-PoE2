@@ -353,6 +353,9 @@ return function(mod, flag, skill)
 	mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
 	div = 100,
 },
+["cold_damage_can_inflict_bleeding"] = {
+	flag("ColdCanBleed"),
+},
 ["support_blood_nova_%_of_current_life_consumed"] = {
 	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "LifeUnreserved", percentVar = "CurrentLifePercentage" }),
 	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "LifeUnreserved", percentVar = "CurrentLifePercentage" }),

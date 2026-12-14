@@ -22050,6 +22050,9 @@ skills["ArcticCyclonePlayer"] = {
 					skill("castTimeOverride", nil),
 					div = 1000,
 				},
+				["cyclone_blood_wave_scale_display_stat"] = {
+					-- Display only, handled by castTimeOverridesAttackTime
+				},
 			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
@@ -24066,6 +24069,9 @@ skills["CyclonePlayer"] = {
 				["cyclone_blood_coating_wave_frequency_ms"] = {
 					skill("castTimeOverride", nil),
 					div = 1000,
+				},
+				["cyclone_blood_wave_scale_display_stat"] = {
+					-- Display only, handled by castTimeOverridesAttackTime
 				},
 			},
 			baseFlags = {
