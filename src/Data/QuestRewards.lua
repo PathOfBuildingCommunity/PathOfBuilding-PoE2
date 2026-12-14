@@ -1,4 +1,8 @@
+-- PoE2 1.0 permanent campaign rewards (Acts 1-6). The Interludes were removed in 1.0:
+-- their 5% maximum Life and +40 Spirit moved to Act 5 and the Seven Pillars choice is gone.
+-- Area levels come from Data/WorldAreas.lua.
 return {
+	-- Act 1
 	{
 		["Act"] = 1,
 		["Description"] = "Act 1",
@@ -46,6 +50,7 @@ return {
 		["AreaLevel"] = 15,
 		["useConfig"] = true
 	},
+	-- Act 2
 	{
 		["Act"] = 2,
 		["Description"] = "Act 2",
@@ -53,19 +58,19 @@ return {
 		["Info"] = "Kabala",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 25,
+		["AreaLevel"] = 21,
 		["useConfig"] = false
 	},
 	{
 		["Act"] = 2,
 		["Description"] = "Act 2",
 		["Area"] = "Valley of the Titans",
-		["Info"] = "Medallion",
+		["Info"] = "Ancient Vows",
 		["Options"] = {
 			"30% increased Charm Charges Gained\n\t+1 Charm Slot",
 			"30% increased Charm Effect Duration\n\t+1 Charm Slot",
 		},
-		["AreaLevel"] = 26,
+		["AreaLevel"] = 21,
 		["useConfig"] = true
 	},
 	{
@@ -87,6 +92,7 @@ return {
 		["AreaLevel"] = 30,
 		["useConfig"] = true
 	},
+	-- Act 3
 	{
 		["Act"] = 3,
 		["Description"] = "Act 3",
@@ -96,15 +102,6 @@ return {
 		["questPoints"] = 2,
 		["AreaLevel"] = 34,
 		["useConfig"] = false
-	},
-	{
-		["Act"] = 3,
-		["Description"] = "Act 3",
-		["Area"] = "Azak Bog",
-		["Info"] = "Ignagduk",
-		["Stat"] = "+30 to Spirit",
-		["AreaLevel"] = 36,
-		["useConfig"] = true
 	},
 	{
 		["Act"] = 3,
@@ -131,6 +128,15 @@ return {
 	{
 		["Act"] = 3,
 		["Description"] = "Act 3",
+		["Area"] = "Azak Bog",
+		["Info"] = "Ignagduk",
+		["Stat"] = "+30 to Spirit",
+		["AreaLevel"] = 40,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 3,
+		["Description"] = "Act 3",
 		["Area"] = "Aggorat",
 		["Info"] = "Blood Sacrifice",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
@@ -138,15 +144,18 @@ return {
 		["AreaLevel"] = 44,
 		["useConfig"] = false
 	},
+	-- Act 4
 	{
 		["Act"] = 4,
 		["Description"] = "Act 4",
-		["Area"] = "Isle Of Kin",
-		["Info"] = "Blind Beast",
-		["Stat"] = "+2 Weapon Set Passive Skill Points",
-		["questPoints"] = 2,
-		["AreaLevel"] = 51,
-		["useConfig"] = false
+		["Area"] = "Whakapanu Island",
+		["Info"] = "Karui Lesson",
+		["Options"] = {
+			"30% increased Global Armour, Evasion and Energy Shield",
+			"+15% of Armour also applies to Elemental Damage\n\tGain Deflection Rating equal to 12% of Evasion Rating\n\t12% faster start of Energy Shield Recharge",
+		},
+		["AreaLevel"] = 46,
+		["useConfig"] = true
 	},
 	{
 		["Act"] = 4,
@@ -154,19 +163,19 @@ return {
 		["Area"] = "Eye of Hinekora",
 		["Info"] = "Silent Hall",
 		["Stat"] = "5% increased Maximum Mana",
-		["AreaLevel"] = 51,
+		["AreaLevel"] = 46,
 		["useConfig"] = true
 	},
 	{
 		["Act"] = 4,
 		["Description"] = "Act 4",
-		["Area"] = "Eye of Hinekora",
-		["Info"] = "Tribal Medicine",
+		["Area"] = "Abandoned Prison",
+		["Info"] = "Goddess of Justice",
 		["Options"] = {
-			"30% increased Global Armour, Evasion and Energy Shield",
-			"+15% of Armour also applies to Elemental Damage\n\tGain Deflection Rating equal to 12% of Evasion Rating\n\t12% faster start of Energy Shield Recharge",
+			"30% increased Life Recovery from Flasks",
+			"30% increased Mana Recovery from Flasks",
 		},
-		["AreaLevel"] = 51,
+		["AreaLevel"] = 46,
 		["useConfig"] = true
 	},
 	{
@@ -178,7 +187,7 @@ return {
 			"+5 to Dexterity",
 			"+5% to Lightning Resistance",
 		},
-		["AreaLevel"] = 52,
+		["AreaLevel"] = 47,
 		["useConfig"] = true
 	},
 	{
@@ -190,7 +199,7 @@ return {
 			"+5 to Intelligence",
 			"+5% to Cold Resistance",
 		},
-		["AreaLevel"] = 52,
+		["AreaLevel"] = 47,
 		["useConfig"] = true
 	},
 	{
@@ -202,104 +211,88 @@ return {
 			"+5 to Strength",
 			"+5% to Fire Resistance",
 		},
-		["AreaLevel"] = 52,
+		["AreaLevel"] = 47,
 		["useConfig"] = true
 	},
 	{
 		["Act"] = 4,
 		["Description"] = "Act 4",
-		["Area"] = "Trial Of The Ancestors",
-		["Info"] = "Hinekora",
+		["Area"] = "Journey's End",
+		["Info"] = "Omniphobia",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 51,
+		["AreaLevel"] = 47,
 		["useConfig"] = false
 	},
 	{
 		["Act"] = 4,
 		["Description"] = "Act 4",
-		["Area"] = "Abandoned Prison",
-		["Info"] = "Goddess of Justice",
-		["Options"] = {
-			"30% increased Life Recovery from Flasks",
-			"30% increased Mana Recovery from Flasks",
-		},
-		["AreaLevel"] = 51,
-		["useConfig"] = true
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 1",
-		["Area"] = "Wolvenhold",
-		["Info"] = "Oswin",
+		["Area"] = "Halls Of The Dead",
+		["Info"] = "Trial of the Ancestors",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 64,
+		["AreaLevel"] = 47,
 		["useConfig"] = false
 	},
+	-- Act 5 (new in 1.0)
 	{
 		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Khari Bazaar",
-		["Info"] = "Clearing The Way",
-		["Stat"] = "+2 Weapon Set Passive Skill Points",
-		["questPoints"] = 2,
-		["AreaLevel"] = 61,
-		["useConfig"] = false
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Khari Crossing",
-		["Info"] = "Molten Shrine",
+		["Description"] = "Act 5",
+		["Area"] = "The Cisterns",
+		["Info"] = "Mysterious Vial",
 		["Stat"] = "5% increased maximum Life",
-		["AreaLevel"] = 61,
+		["AreaLevel"] = 55,
 		["useConfig"] = true
 	},
 	{
 		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Qimah",
-		["Info"] = "Seven Pillars",
-		["Options"] = {
-			"+5% to all Elemental Resistances",
-			"3% increased Movement Speed",
-			"15% increased Global Armour, Evasion and Energy Shield",
-			"20% increased Presence Area Of Effect",
-			"12% increased Cooldown Recovery Rate",
-			"+5 to all Attributes",
-			"5% increased Experience Gain\n\t-5% to all Elemental Resistances\n\t3% reduced Movement Speed\n\t15% reduced Global Armour, Evasion and Energy Shield\n\t20% reduced Presence Area Of Effect\n\t12% reduced Cooldown Recovery Rate\n\t5% reduced Attributes",
-		},
-		["AreaLevel"] = 63,
-		["useConfig"] = true
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 3",
-		["Area"] = "Kriar Village",
-		["Info"] = "Lythara",
-		["Stat"] = "+40 to Spirit",
-		["AreaLevel"] = 61,
-		["useConfig"] = true
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 3",
-		["Area"] = "Howling Caves",
-		["Info"] = "Abominable Yeti",
+		["Description"] = "Act 5",
+		["Area"] = "The Grand Arena",
+		["Info"] = "Dear Veronica",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 62,
+		["AreaLevel"] = 56,
+		["useConfig"] = false
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "Blighted Crypt",
+		["Info"] = "Gemcrust Skull",
+		["Stat"] = "+40 to Spirit",
+		["AreaLevel"] = 58,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "Den of Pleasure",
+		["Info"] = "Armando",
+		["Stat"] = "+2 Weapon Set Passive Skill Points",
+		["questPoints"] = 2,
+		["AreaLevel"] = 59,
+		["useConfig"] = false
+	},
+	-- Act 6 (new in 1.0)
+	{
+		["Act"] = 6,
+		["Description"] = "Act 6",
+		["Area"] = "Oriana's Dream",
+		["Info"] = "Oriana",
+		["Stat"] = "+2 Weapon Set Passive Skill Points",
+		["questPoints"] = 2,
+		["AreaLevel"] = 63,
 		["useConfig"] = false
 	},
 	{
 		["Act"] = 6,
-		["Description"] = "Epilog",
-		["Area"] = "Kingsmarch",
-		["Info"] = "Siege Of Oriath",
+		["Description"] = "Act 6",
+		["Area"] = "The Ziggurat Refuge",
+		["Info"] = "Doryani",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 62,
+		-- The Ziggurat Refuge is not in WorldAreas.lua; 64 is the level of the Act 6 Beast fight (Domain of the Beast)
+		["AreaLevel"] = 64,
 		["useConfig"] = false
 	},
 }
