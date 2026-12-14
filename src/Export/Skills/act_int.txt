@@ -870,6 +870,7 @@ statMap = {
 
 #skill HeraldOfIcePlayer
 #set HeraldOfIcePlayer
+#hideSet
 #flags
 statMap = {
 	["display_herald_of_ice_behaviour"] = {

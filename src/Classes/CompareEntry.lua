@@ -368,15 +368,7 @@ function CompareEntryClass:RefreshSkillSelectControls(controls, mainGroup, suffi
 
 	-- Stat set
 	if activeSkill.activeEffect then
-		wipeTable(controls.statSet.list)
-		for i, statSet in ipairs(activeEffect.grantedEffect.statSets) do
-			t_insert(controls.statSet.list,
-				{ val = i, label = statSet.label, grantedEffectId = activeEffect.grantedEffect.id })
-		end
-		controls.statSet.selIndex = activeEffect.srcInstance["statSet" .. suffix] and
-		activeEffect.srcInstance["statSet" .. suffix][activeEffect.grantedEffect.id] or 1
-		controls.statSet.enabled = #controls.statSet.list > 1
-		controls.statSet.shown = true
+		populateStatSetDropDown(controls.statSet, activeEffect, suffix)
 	end
 	-- Stage count (for multi-stage skills without parts)
 	if activeSkill.activeEffect["statSet"..suffix].skillFlags.multiStage and not (activeEffect.grantedEffect.parts and #activeEffect.grantedEffect.parts > 1) then

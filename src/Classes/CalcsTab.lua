@@ -70,7 +70,7 @@ function CalcsTabClass:CalcsTab(build)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
 				srcInstance.statSetCalcs = srcInstance.statSetCalcs or { }
-				srcInstance.statSetCalcs[value.grantedEffectId] = index
+				srcInstance.statSetCalcs[value.grantedEffectId] = value.val
 				self:AddUndoState()
 				self.build.buildFlag = true
 			end)
