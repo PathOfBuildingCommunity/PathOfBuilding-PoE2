@@ -719,7 +719,7 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 			end
 
 			local nameSpec, level, quality, state, count, cFlag, cLevel =
-				currentLine:match("^([ %a':]+) (%d+)/(%d+)%s*(%u*)%s+([%d%.]+)%s*(C?)([+%-]?%d*)%s*$")
+				currentLine:match("^([ %a':%-]+) (%d+)/(%d+)%s*(%u*)%s+([%d%.]+)%s*(C?)([+%-]?%d*)%s*$")
 
 			-- Ignore invalid or mismatched skillId
 			if skillId and not (self.build.data.skills[skillId] and self.build.data.skills[skillId].baseTypeName == nameSpec) then

@@ -671,6 +671,10 @@ return function(mod, flag, skill)
 ["global_chance_to_blind_on_hit_%"] = {
 	mod("BlindChance", "BASE", nil),
 },
+["blind_on_hit_vs_enemies_on_full_life"] = {
+	mod("BlindChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "FullLife" }),
+	mult = 100,
+},
 ["global_chance_to_daze_on_hit_%"] = {
 	mod("DazeChance", "BASE", nil),
 },
@@ -762,6 +766,9 @@ return function(mod, flag, skill)
 	mod("CooldownRecovery", "INC", nil),
 },
 ["cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
+	mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
+},
+["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
 	mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
 },
 -- AoE
@@ -1099,6 +1106,10 @@ return function(mod, flag, skill)
 },
 ["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
 	mod("HitsInvertEleResChance", "CHANCE", nil),
+	div = 100,
+},
+["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
+	mod("HitsInvertEleResChance", "CHANCE", nil, 0, 0, { type = "Condition", var = "Empowered" }),
 	div = 100,
 },
 ["global_minimum_added_physical_damage_vs_bleeding_enemies"] = {
@@ -1881,6 +1892,10 @@ return function(mod, flag, skill)
 	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
 	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
 },
+["support_apply_exposure_for_X_ms_on_freeze"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+},
 ["inflict_exposure_for_x_ms_on_cold_crit"] = {
 	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
 	flag("InflictExposure", { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
@@ -1929,6 +1944,9 @@ return function(mod, flag, skill)
 },
 ["gain_energy_shield_cost_equal_to_intelligence"] = {
 	mod("ESCostNoMult", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Int", percent = 100 }),
+},
+["base_skill_gain_es_cost_%_of_mana_cost"] = {
+	mod("ManaCostAsEnergyShieldCost", "BASE", nil),
 },
 ["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
 	mod("WardCostAsPercentOfManaCost", "BASE", nil),
@@ -3012,6 +3030,9 @@ return function(mod, flag, skill)
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
+	},
+["base_cannot_apply_parried"] = {
+	flag("CannotParry"),
 },
 -- Other
 ["triggered_skill_damage_+%"] = {
