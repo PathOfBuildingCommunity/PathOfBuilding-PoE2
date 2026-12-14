@@ -294,6 +294,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2340699696",
+				["text"] = "# metres to Melee Strike Range with Daggers",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_4186798932",
 				["text"] = "# to # Added Attack Fire Damage per 25 Strength",
 				["type"] = "explicit",
@@ -349,6 +354,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_763210054",
+				["text"] = "# to Armour and Evasion Rating",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2831903641",
 				["text"] = "# to Armour per Undead Minion",
 				["type"] = "explicit",
@@ -356,6 +366,11 @@ return {
 			{
 				["id"] = "explicit.stat_1823942939",
 				["text"] = "# to Ballista Totem Limit",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2293903600",
+				["text"] = "# to Buried Blade Limit",
 				["type"] = "explicit",
 			},
 			{
@@ -531,6 +546,16 @@ return {
 			{
 				["id"] = "explicit.stat_239953100",
 				["text"] = "# to Level of all Trap Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2148999925",
+				["text"] = "# to Level of all Warcry Skill Gems",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_653358410",
+				["text"] = "# to Level of all Wind Skill Gems",
 				["type"] = "explicit",
 			},
 			{
@@ -824,6 +849,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1356088065",
+				["text"] = "#% chance for Recouped Life or Mana to have #% increased Recoup Speed",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3422093970",
 				["text"] = "#% chance for Remnants you pick up to count as picking up an additional Remnant",
 				["type"] = "explicit",
@@ -999,6 +1029,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2523260499",
+				["text"] = "#% chance to double Projectiles of Merging Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_933355817",
 				["text"] = "#% chance to gain Archon of Undeath when you create an Offering",
 				["type"] = "explicit",
@@ -1106,6 +1141,11 @@ return {
 			{
 				["id"] = "explicit.stat_2760344900",
 				["text"] = "#% chance when you Reload a Crossbow to be immediate",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1355293865",
+				["text"] = "#% chance when you Reload an empty clip for that Crossbow skill to not expend Ammunition for 4 seconds",
 				["type"] = "explicit",
 			},
 			{
@@ -1286,6 +1326,11 @@ return {
 			{
 				["id"] = "explicit.stat_2241560081",
 				["text"] = "#% increased Attack Speed per 25 Dexterity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2055963604",
+				["text"] = "#% increased Attack Speed while Leeching",
 				["type"] = "explicit",
 			},
 			{
@@ -1509,6 +1554,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1397301201",
+				["text"] = "#% increased Cost Efficiency of Skills used by Totems",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2650053239",
 				["text"] = "#% increased Cost of Skills for each 200 total Mana Spent Recently",
 				["type"] = "explicit",
@@ -1644,6 +1694,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1855381243",
+				["text"] = "#% increased Damage over Time per 100 maximum Life",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1019020209",
 				["text"] = "#% increased Damage per Curse on you",
 				["type"] = "explicit",
@@ -1776,6 +1831,11 @@ return {
 			{
 				["id"] = "explicit.stat_3659499601",
 				["text"] = "#% increased Decay inflicted",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1969228249",
+				["text"] = "#% increased Decay inflicted per 100 maximum Life",
 				["type"] = "explicit",
 			},
 			{
@@ -2524,6 +2584,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4191816293",
+				["text"] = "#% increased Mana Regeneration Rate per 10 Reserved Spirit",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1895238057",
 				["text"] = "#% increased Mana Regeneration Rate while Surrounded",
 				["type"] = "explicit",
@@ -2879,6 +2944,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3304468325",
+				["text"] = "#% increased Reservation Efficiency of Totem Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_830161081",
 				["text"] = "#% increased Runic Ward",
 				["type"] = "explicit",
@@ -2929,6 +2999,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1631992509",
+				["text"] = "#% increased Skill Speed while in Storm Skills you use yourself",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2725099819",
 				["text"] = "#% increased Skill Speed while on Full Mana",
 				["type"] = "explicit",
@@ -2956,6 +3031,11 @@ return {
 			{
 				["id"] = "explicit.stat_2412053423",
 				["text"] = "#% increased Spell Damage per 10 Spirit",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2075618365",
+				["text"] = "#% increased Spell Damage per 10 Unreserved Spirit",
 				["type"] = "explicit",
 			},
 			{
@@ -3149,6 +3229,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_482932755",
+				["text"] = "#% increased additional Life Loss from Corrupted Blood",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2112395885",
 				["text"] = "#% increased amount of Life Leeched",
 				["type"] = "explicit",
@@ -3271,6 +3356,11 @@ return {
 			{
 				["id"] = "explicit.stat_1879206848",
 				["text"] = "#% increased effect of Fully Broken Armour",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1292410993",
+				["text"] = "#% increased effect of Small Passive Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -3519,6 +3609,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1471804875",
+				["text"] = "#% more Spell Damage while wielding a Melee Weapon",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2473828449",
 				["text"] = "#% more Spell Damage with Spells that cost Life",
 				["type"] = "explicit",
@@ -3691,6 +3786,11 @@ return {
 			{
 				["id"] = "explicit.stat_2896115339",
 				["text"] = "#% of Elemental Damage taken Recouped as Energy Shield",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3348123876",
+				["text"] = "#% of Elemental Damage taken Recouped as Life",
 				["type"] = "explicit",
 			},
 			{
@@ -3891,6 +3991,11 @@ return {
 			{
 				["id"] = "explicit.stat_4287671144",
 				["text"] = "#% of your Base Life Regeneration is granted to Allies in your Presence",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2712223935",
+				["text"] = "#% reduced Armour Break taken",
 				["type"] = "explicit",
 			},
 			{
@@ -5396,6 +5501,21 @@ return {
 			{
 				["id"] = "explicit.stat_1345486764",
 				["text"] = "+1 to Maximum Spirit per # Maximum Life",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3481131474",
+				["text"] = "+1% to Maximum Cold Resistance per Blue Support Gem Socketed",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3810671395",
+				["text"] = "+1% to Maximum Fire Resistance per Red Support Gem Socketed",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4155166839",
+				["text"] = "+1% to Maximum Lightning Resistance per Green Support Gem Socketed",
 				["type"] = "explicit",
 			},
 			{
@@ -7016,6 +7136,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|9928",
 				["text"] = "Allocates Embracing Frost",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|23685",
+				["text"] = "Allocates Emergency Cork",
 				["type"] = "explicit",
 			},
 			{
@@ -9189,6 +9314,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|10201",
+				["text"] = "Allocates Short Temper",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|55060",
 				["text"] = "Allocates Shrapnel",
 				["type"] = "explicit",
@@ -9516,6 +9646,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|60138",
 				["text"] = "Allocates Stylebender",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|44322",
+				["text"] = "Allocates Substitution",
 				["type"] = "explicit",
 			},
 			{
@@ -10159,6 +10294,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2648570028",
+				["text"] = "Ancestral Bond",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3831171903|1",
 				["text"] = "Ancestral Bond",
 				["type"] = "explicit",
@@ -10176,6 +10316,11 @@ return {
 			{
 				["id"] = "explicit.stat_2280697754",
 				["text"] = "Apply # Critical Weakness to Enemies when Consuming a Mark on them",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3831171903|35",
+				["text"] = "Arcane Archery",
 				["type"] = "explicit",
 			},
 			{
@@ -10584,6 +10729,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3828375170",
+				["text"] = "Bleeding you inflict deals damage #% faster",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_841429130",
 				["text"] = "Bleeding you inflict is Aggravated",
 				["type"] = "explicit",
@@ -10616,6 +10766,26 @@ return {
 			{
 				["id"] = "explicit.stat_3831171903|5",
 				["text"] = "Blood Magic",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|12",
+				["text"] = "Bloodmarked by Eldra",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|11",
+				["text"] = "Bloodmarked by Komaki",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|13",
+				["text"] = "Bloodmarked by Rithva",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|14",
+				["text"] = "Bloodmarked by Sevira (Jewellery)",
 				["type"] = "explicit",
 			},
 			{
@@ -10716,6 +10886,11 @@ return {
 			{
 				["id"] = "explicit.stat_1776411443",
 				["text"] = "Break #% increased Armour",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3419511257",
+				["text"] = "Break #% of Armour on Heavy Stunning an Enemy",
 				["type"] = "explicit",
 			},
 			{
@@ -11199,6 +11374,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3108160764",
+				["text"] = "Consumes all charges when used to grant Bloodwell for # seconds",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1683568809",
 				["text"] = "Convert #% of Fire Damage with Mace Skills to Cold Damage",
 				["type"] = "explicit",
@@ -11284,6 +11464,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2996445420",
+				["text"] = "Critical Strikes have Culling Strike",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2524254339",
 				["text"] = "Culling Strike",
 				["type"] = "explicit",
@@ -11336,6 +11521,16 @@ return {
 			{
 				["id"] = "explicit.stat_986616727",
 				["text"] = "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3614871769",
+				["text"] = "DNT-UNUSED Life Recovery from Flasks applies to Runic Ward instead during Effect",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1441405520",
+				["text"] = "Dagger Skills have #% chance to double number of Projectiles fired",
 				["type"] = "explicit",
 			},
 			{
@@ -11491,6 +11686,11 @@ return {
 			{
 				["id"] = "explicit.stat_1908417550",
 				["text"] = "Deflect all Hits you take while you have Endurance Charges",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1870879728",
+				["text"] = "Deflecting grants a Frenzy Charge if you haven't Deflected Recently",
 				["type"] = "explicit",
 			},
 			{
@@ -11674,6 +11874,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3831171903|36",
+				["text"] = "Embrace the Night",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3831171903|38",
+				["text"] = "Emergency Aid",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1569101201",
 				["text"] = "Empowered Attacks deal #% increased Damage",
 				["type"] = "explicit",
@@ -11821,6 +12031,16 @@ return {
 			{
 				["id"] = "explicit.stat_1576794517",
 				["text"] = "Enemies in your Presence killed by anyone count as being killed by you instead",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1427421137",
+				["text"] = "Enemies in your Storms have #% to all Elemental Resistances",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2256799691",
+				["text"] = "Enemies killed with this Weapon explode, dealing #% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres",
 				["type"] = "explicit",
 			},
 			{
@@ -12069,6 +12289,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4116806996",
+				["text"] = "Extracting Impales causes you to recover #% of Extracted damage as life over 4 seconds",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_28208665",
 				["text"] = "Favours Deferred at Ritual Altars in Area reappear #% sooner",
 				["type"] = "explicit",
@@ -12096,6 +12321,11 @@ return {
 			{
 				["id"] = "explicit.stat_3004635554",
 				["text"] = "Feral",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2880620593",
+				["text"] = "Final Strikes can be performed twice in succession",
 				["type"] = "explicit",
 			},
 			{
@@ -12144,6 +12374,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.forgemarked|10",
+				["text"] = "Forgemark (Jewel)",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.forgemarked|7",
 				["text"] = "Forgemark (Jewellery)",
 				["type"] = "explicit",
@@ -12156,6 +12391,11 @@ return {
 			{
 				["id"] = "explicit.stat_3127297696",
 				["text"] = "Fragment Skills deal #% increased Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1799735797",
+				["text"] = "Freeze you inflict can be Consumed # times before being removed",
 				["type"] = "explicit",
 			},
 			{
@@ -12176,6 +12416,11 @@ return {
 			{
 				["id"] = "explicit.stat_985081054",
 				["text"] = "Gain # Daresso's Dance whenever you Consume a Frenzy Charge",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3834562438",
+				["text"] = "Gain # Darkness on Hit with Chaos Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -12449,6 +12694,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2316395378",
+				["text"] = "Gain 1 Entropic Wasting every # seconds if you haven't Perfectly Timed a Skill Recently",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_4128965096",
 				["text"] = "Gain 1 Explosive Rhythm every # time you use a Grenade Skill Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds",
 				["type"] = "explicit",
@@ -12496,6 +12746,11 @@ return {
 			{
 				["id"] = "explicit.stat_1435496528",
 				["text"] = "Gain Cold Thorns Damage equal to #% of your maximum Mana",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2274473678",
+				["text"] = "Gain Combo from all Attack Hits",
 				["type"] = "explicit",
 			},
 			{
@@ -12619,6 +12874,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3213228749",
+				["text"] = "Gains # Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1702986429",
 				["text"] = "Generate # Glory when you kill an enemy",
 				["type"] = "explicit",
@@ -12679,8 +12939,538 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2541588780|11",
+				["text"] = "Grants Greater Aegis Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|13",
+				["text"] = "Grants Greater Agility Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|8",
+				["text"] = "Grants Greater Anima Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|16",
+				["text"] = "Grants Greater Arcana Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|15",
+				["text"] = "Grants Greater Assault Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|19",
+				["text"] = "Grants Greater Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|17",
+				["text"] = "Grants Greater Defiance Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|10",
+				["text"] = "Grants Greater Elusion Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|4",
+				["text"] = "Grants Greater Entropy Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|3",
+				["text"] = "Grants Greater Fulmination Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|2",
+				["text"] = "Grants Greater Glacial Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|5",
+				["text"] = "Grants Greater Impact Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|14",
+				["text"] = "Grants Greater Influence Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|6",
+				["text"] = "Grants Greater Leadership Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|12",
+				["text"] = "Grants Greater Menace Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|1",
+				["text"] = "Grants Greater Molten Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|9",
+				["text"] = "Grants Greater Resilience Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|7",
+				["text"] = "Grants Greater Vitae Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2541588780|18",
+				["text"] = "Grants Greater Wasting Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|11",
+				["text"] = "Grants Lesser Aegis Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|13",
+				["text"] = "Grants Lesser Agility Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|8",
+				["text"] = "Grants Lesser Anima Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|16",
+				["text"] = "Grants Lesser Arcana Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|15",
+				["text"] = "Grants Lesser Assault Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|19",
+				["text"] = "Grants Lesser Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|17",
+				["text"] = "Grants Lesser Defiance Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|10",
+				["text"] = "Grants Lesser Elusion Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|4",
+				["text"] = "Grants Lesser Entropy Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|3",
+				["text"] = "Grants Lesser Fulmination Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|2",
+				["text"] = "Grants Lesser Glacial Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|5",
+				["text"] = "Grants Lesser Impact Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|14",
+				["text"] = "Grants Lesser Influence Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|6",
+				["text"] = "Grants Lesser Leadership Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|12",
+				["text"] = "Grants Lesser Menace Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|1",
+				["text"] = "Grants Lesser Molten Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|9",
+				["text"] = "Grants Lesser Resilience Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|7",
+				["text"] = "Grants Lesser Vitae Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1867001943|18",
+				["text"] = "Grants Lesser Wasting Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|20",
+				["text"] = "Grants Moderate Adjuration Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|30",
+				["text"] = "Grants Moderate Aegis Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|35",
+				["text"] = "Grants Moderate Agility Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|37",
+				["text"] = "Grants Moderate Alacrity Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|56",
+				["text"] = "Grants Moderate Anemia Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|25",
+				["text"] = "Grants Moderate Anima Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|5",
+				["text"] = "Grants Moderate Arctic Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|42",
+				["text"] = "Grants Moderate Bastion Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|43",
+				["text"] = "Grants Moderate Berserk Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|57",
+				["text"] = "Grants Moderate Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|45",
+				["text"] = "Grants Moderate Boast Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|19",
+				["text"] = "Grants Moderate Bond Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|9",
+				["text"] = "Grants Moderate Charged Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|53",
+				["text"] = "Grants Moderate Conduction Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|14",
+				["text"] = "Grants Moderate Crushing Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|51",
+				["text"] = "Grants Moderate Dispersion Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|29",
+				["text"] = "Grants Moderate Elusion Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|41",
+				["text"] = "Grants Moderate Enhancement Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|10",
+				["text"] = "Grants Moderate Entropy Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|44",
+				["text"] = "Grants Moderate Flow Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|7",
+				["text"] = "Grants Moderate Fulmination Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|6",
+				["text"] = "Grants Moderate Gelid Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|4",
+				["text"] = "Grants Moderate Glacial Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|18",
+				["text"] = "Grants Moderate Horde Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|23",
+				["text"] = "Grants Moderate Hunger Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|49",
+				["text"] = "Grants Moderate Idolatry Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|3",
+				["text"] = "Grants Moderate Infernal Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|38",
+				["text"] = "Grants Moderate Influence Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|31",
+				["text"] = "Grants Moderate Initiative Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|52",
+				["text"] = "Grants Moderate Insulation Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|12",
+				["text"] = "Grants Moderate Lancing Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|17",
+				["text"] = "Grants Moderate Leadership Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|59",
+				["text"] = "Grants Moderate Liturgy Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|32",
+				["text"] = "Grants Moderate Marksman Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|1",
+				["text"] = "Grants Moderate Molten Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|46",
+				["text"] = "Grants Moderate Monument Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|40",
+				["text"] = "Grants Moderate Morale Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|54",
+				["text"] = "Grants Moderate Order Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|15",
+				["text"] = "Grants Moderate Osteomancy Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|50",
+				["text"] = "Grants Moderate Principle Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|33",
+				["text"] = "Grants Moderate Reaper Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|28",
+				["text"] = "Grants Moderate Resilience Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|16",
+				["text"] = "Grants Moderate Root Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|58",
+				["text"] = "Grants Moderate Ruination Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|24",
+				["text"] = "Grants Moderate Sanguimancy Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|27",
+				["text"] = "Grants Moderate Satiety Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|2",
+				["text"] = "Grants Moderate Scorching Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|47",
+				["text"] = "Grants Moderate Siege Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|34",
+				["text"] = "Grants Moderate Skulking Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|48",
+				["text"] = "Grants Moderate Slinger Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|8",
+				["text"] = "Grants Moderate Static Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|13",
+				["text"] = "Grants Moderate Subdual Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|22",
+				["text"] = "Grants Moderate Thirst Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|36",
+				["text"] = "Grants Moderate Tumble Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|39",
+				["text"] = "Grants Moderate Vigour Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|55",
+				["text"] = "Grants Moderate Virulence Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|11",
+				["text"] = "Grants Moderate Viscera Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|21",
+				["text"] = "Grants Moderate Vitae Affinity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3850797892|26",
+				["text"] = "Grants Moderate Welling Affinity",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_618665892",
 				["text"] = "Grants Onslaught during effect",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3945050822",
+				["text"] = "Grants Skill: Decompose",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_309313137",
+				["text"] = "Grants Skill: Heart of Ice",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_969061981",
+				["text"] = "Grants Skill: Impurity",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1523029617",
+				["text"] = "Grants Skill: Purity of Fire",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2759282717",
+				["text"] = "Grants Skill: Purity of Ice",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3215540405",
+				["text"] = "Grants Skill: Purity of Lightning",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1927418181",
+				["text"] = "Grants Skill: Sigil of Power",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1610325947",
+				["text"] = "Grants Skill: Spellslinger",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4154227677",
+				["text"] = "Grants Skill: Unleash",
 				["type"] = "explicit",
 			},
 			{
@@ -12864,6 +13654,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3882978883",
+				["text"] = "Hits treat Frozen Enemy Monster Elemental Resistance values as inverted",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1549929584",
 				["text"] = "Hits which inflict Wind Blades on Unique targets inflict # Wind Blade",
 				["type"] = "explicit",
@@ -12871,6 +13666,11 @@ return {
 			{
 				["id"] = "explicit.stat_2459521163",
 				["text"] = "Hits with Empowered Attacks Impale",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3386654651",
+				["text"] = "Hits with this Weapon Impale",
 				["type"] = "explicit",
 			},
 			{
@@ -12949,6 +13749,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1593330890",
+				["text"] = "Hits with this weapon have # to # Added Physical Damage per 10 Spirit",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3831171903|27",
 				["text"] = "Hollow Palm Technique",
 				["type"] = "explicit",
@@ -13014,6 +13819,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2852392113",
+				["text"] = "Impales # time on Hit with Slam Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1482706356",
+				["text"] = "Inactive Ammunition Skills Overload a bolt every second",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3881997959",
 				["text"] = "Increases Movement Speed by 25%, plus 1% per # Evasion Rating, up to a maximum of 75% Other Modifiers to Movement Speed except for Sprinting do not apply",
 				["type"] = "explicit",
@@ -13066,6 +13881,11 @@ return {
 			{
 				["id"] = "explicit.stat_3811649872",
 				["text"] = "Increases and Reductions to Spell damage also apply to Attacks",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3831171903|34",
+				["text"] = "Indomitable Will",
 				["type"] = "explicit",
 			},
 			{
@@ -13129,6 +13949,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2976823491",
+				["text"] = "Inflict Haunted for # second on Blinding an enemy",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2665488635",
 				["text"] = "Inflict Lightning Exposure on Critical Hit",
 				["type"] = "explicit",
@@ -13141,6 +13966,11 @@ return {
 			{
 				["id"] = "explicit.stat_2091621414",
 				["text"] = "Inflicts Bleeding on Hit",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4272554393",
+				["text"] = "Inflicts Corrupted Blood equal to #% of Physical Hit Damage",
 				["type"] = "explicit",
 			},
 			{
@@ -13181,6 +14011,11 @@ return {
 			{
 				["id"] = "explicit.stat_2880392358",
 				["text"] = "Invocated Spells deal #% increased Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3710790978",
+				["text"] = "Invocated Spells deal #% more Damage",
 				["type"] = "explicit",
 			},
 			{
@@ -13364,6 +14199,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4224337800",
+				["text"] = "Life Leech effects are not removed when Unreserved Life is Filled",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3314050176",
 				["text"] = "Life Leech is Converted to Energy Shield Leech",
 				["type"] = "explicit",
@@ -13514,6 +14354,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_555644318",
+				["text"] = "Lose #% of current Runic Ward when Effect ends to gain #% of that amount as Guard for # seconds",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1661347488",
 				["text"] = "Lose #% of maximum Life per second",
 				["type"] = "explicit",
@@ -13521,6 +14366,11 @@ return {
 			{
 				["id"] = "explicit.stat_1921812304",
 				["text"] = "Lose #% of maximum Life per second while you have a Soul",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2853293879",
+				["text"] = "Lose all Entropic Wasting when you Perfectly Time a Skill",
 				["type"] = "explicit",
 			},
 			{
@@ -13541,6 +14391,16 @@ return {
 			{
 				["id"] = "explicit.stat_367897259",
 				["text"] = "Lose all Tailwind when Hit",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1574835914",
+				["text"] = "Losing Life causes you to gain that much Corrupted Blood",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3471964705",
+				["text"] = "Lunar Blessing remains active in Bear and Wyvern Forms",
 				["type"] = "explicit",
 			},
 			{
@@ -13884,8 +14744,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4055634389",
+				["text"] = "Minions deal #% increased Damage per 100 of your maximum Life",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3742865955",
 				["text"] = "Minions deal #% increased Damage with Command Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4166288804",
+				["text"] = "Minions explode on death, dealing #% of their maximum life as Physical Damage to enemies within 2 metres",
 				["type"] = "explicit",
 			},
 			{
@@ -13931,6 +14801,11 @@ return {
 			{
 				["id"] = "explicit.stat_491450213",
 				["text"] = "Minions have #% increased Critical Hit Chance",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4239475342",
+				["text"] = "Minions have #% increased Critical Hit Chance per 100 of your maximum Life",
 				["type"] = "explicit",
 			},
 			{
@@ -14201,6 +15076,11 @@ return {
 			{
 				["id"] = "explicit.stat_3464644319",
 				["text"] = "No Inherent loss of Rage during effect",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1057926091",
+				["text"] = "No Mana Recovery",
 				["type"] = "explicit",
 			},
 			{
@@ -14914,6 +15794,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2352969338",
+				["text"] = "Opening Blows Leech #% of Physical Attack Damage as Life",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_4174155542",
 				["text"] = "Packleader",
 				["type"] = "explicit",
@@ -14951,6 +15836,11 @@ return {
 			{
 				["id"] = "explicit.stat_2422708892|45202",
 				["text"] = "Passives in Radius of Ancestral Bond can be Allocated without being connected to your tree",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2422708892|55208",
+				["text"] = "Passives in Radius of Arcane Archery can be Allocated without being connected to your tree",
 				["type"] = "explicit",
 			},
 			{
@@ -14999,6 +15889,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2422708892|14793",
+				["text"] = "Passives in Radius of Embrace the Night can be Allocated without being connected to your tree",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2422708892|33255",
+				["text"] = "Passives in Radius of Emergency Aid can be Allocated without being connected to your tree",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2422708892|33404",
 				["text"] = "Passives in Radius of Eternal Youth can be Allocated without being connected to your tree",
 				["type"] = "explicit",
@@ -15021,6 +15921,11 @@ return {
 			{
 				["id"] = "explicit.stat_2422708892|64601",
 				["text"] = "Passives in Radius of Hollow Palm Technique can be Allocated without being connected to your tree",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2422708892|16498",
+				["text"] = "Passives in Radius of Indomitable Will can be Allocated without being connected to your tree",
 				["type"] = "explicit",
 			},
 			{
@@ -15076,6 +15981,11 @@ return {
 			{
 				["id"] = "explicit.stat_2422708892|49547",
 				["text"] = "Passives in Radius of Scarred Faith can be Allocated without being connected to your tree",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2422708892|33420",
+				["text"] = "Passives in Radius of Trarthan Ingenuity can be Allocated without being connected to your tree",
 				["type"] = "explicit",
 			},
 			{
@@ -15144,6 +16054,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_860496443",
+				["text"] = "Physical Spell Hits inflict Bleeding",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_905072977",
 				["text"] = "Physical damage from Hits Contributes to Chill Magnitude and Freeze Buildup",
 				["type"] = "explicit",
@@ -15156,6 +16071,16 @@ return {
 			{
 				["id"] = "explicit.stat_451088309",
 				["text"] = "Pinned enemies cannot perform actions",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3793216008",
+				["text"] = "Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2746605664",
+				["text"] = "Place up to your Totem Limit when placing a Ballista Totem",
 				["type"] = "explicit",
 			},
 			{
@@ -15699,13 +16624,28 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3182919012",
+				["text"] = "Repeatable Attacks have #% chance to Repeat an additional time",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2306588612",
 				["text"] = "Repeatable Attacks with this Bow Repeat # time if no enemies are in your Presence",
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3813829651",
+				["text"] = "Repeatable Spells have #% chance to Repeat an additional time",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2267564181",
 				["text"] = "Require # additional enemies to be Surrounded",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_239702896",
+				["text"] = "Requires no charge to use",
 				["type"] = "explicit",
 			},
 			{
@@ -15969,6 +16909,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2951841104",
+				["text"] = "Shrine Buffs you gain become Vampiric Shrine Buffs",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_4245256219",
 				["text"] = "Skill Gems have no Attribute Requirements",
 				["type"] = "explicit",
@@ -15989,6 +16934,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_650991853",
+				["text"] = "Skills can build and retain Combo regardless of Weapon Set",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3947148752",
 				["text"] = "Skills deal #% increased Damage per Connected Red Support Gem",
 				["type"] = "explicit",
@@ -16004,8 +16954,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4264461288",
+				["text"] = "Skills generate # Glory when you Warcry",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_396200591",
 				["text"] = "Skills have # seconds to Cooldown",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1571939898",
+				["text"] = "Skills have #% chance to not expend their Cooldowns when used",
 				["type"] = "explicit",
 			},
 			{
@@ -16071,6 +17031,11 @@ return {
 			{
 				["id"] = "explicit.stat_4001105802",
 				["text"] = "Skills which Throw Traps have +# Cooldown Use",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1094683419",
+				["text"] = "Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground",
 				["type"] = "explicit",
 			},
 			{
@@ -16679,6 +17644,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_608798325",
+				["text"] = "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3114348029",
+				["text"] = "Spend an Endurance Charge if able when you Slam to Trigger Crater",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_4290456298",
 				["text"] = "Storm Skills have +# to Limit",
 				["type"] = "explicit",
@@ -16709,8 +17684,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1161309333",
+				["text"] = "Sword Skills Convert #% of Physical Damage to Chaos Damage",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1669696904",
 				["text"] = "Sword Skills used from Ready Stance have #% chance to be Echoed",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2684397842",
+				["text"] = "Take # Chaos Damage per second per Entropic Wasting while not on Low Life",
 				["type"] = "explicit",
 			},
 			{
@@ -16784,6 +17769,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1929400924",
+				["text"] = "Targets you have Extracted Impale from cannot ever recover life",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3984146263",
 				["text"] = "Tempest Bells are destroyed after an additional # Hits",
 				["type"] = "explicit",
@@ -16806,6 +17796,11 @@ return {
 			{
 				["id"] = "explicit.stat_2955966707",
 				["text"] = "The Effect of Chill on you is reversed",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3595175826",
+				["text"] = "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
 				["type"] = "explicit",
 			},
 			{
@@ -16889,8 +17884,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3831171903|37",
+				["text"] = "Trarthan Rebellion Technique",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2244366478",
 				["text"] = "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_101185621",
+				["text"] = "Trigger Accelerated Growth when you Drench an enemy",
 				["type"] = "explicit",
 			},
 			{
@@ -16904,6 +17909,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1374233449",
+				["text"] = "Trigger Blood Nova when you use a Life Flask",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4084872391",
+				["text"] = "Trigger Blood Pool when your Sand Disks expire",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2337511657",
 				["text"] = "Trigger Curtain Call when your Marks Activate",
 				["type"] = "explicit",
@@ -16914,8 +17929,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2083919829",
+				["text"] = "Trigger Elemental Discharge when you Consume Ignite",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_826162720",
 				["text"] = "Trigger Ember Fusillade Skill on casting a Spell",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4097332380",
+				["text"] = "Trigger Engulf In Darkness on Hit with Chaos Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -16924,8 +17949,23 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1549421412",
+				["text"] = "Trigger Flesh Chunks on kill",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3031500682",
 				["text"] = "Trigger Geyser Skill when you use a Flask",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_4172329735",
+				["text"] = "Trigger Ice Fragments when you Hit a Frozen enemy",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3566888924",
+				["text"] = "Trigger Impaling Blade when you Heavy Stun an enemy",
 				["type"] = "explicit",
 			},
 			{
@@ -16939,8 +17979,23 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4101210464",
+				["text"] = "Trigger Skittering Stone on Slam",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_811217923",
 				["text"] = "Trigger Spark Skill on killing a Shocked Enemy",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3504276588",
+				["text"] = "Trigger Suspend in Time on casting a Spell",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_784771706",
+				["text"] = "Trigger Toxic Pustule when you Poison an enemy",
 				["type"] = "explicit",
 			},
 			{
@@ -17074,6 +18129,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1516616862",
+				["text"] = "Walking Calamity remains active in Werewolf and Wyvern Forms",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1434716233",
 				["text"] = "Warcries Empower an additional Attack",
 				["type"] = "explicit",
@@ -17084,6 +18144,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1926991362",
+				["text"] = "Warcries inflict Blind",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2567751411",
 				["text"] = "Warcry Skills have #% increased Area of Effect",
 				["type"] = "explicit",
@@ -17091,6 +18156,11 @@ return {
 			{
 				["id"] = "explicit.stat_2796170852",
 				["text"] = "Wayfarer",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_623135279",
+				["text"] = "When Corrupted Blood reaches half your maximum Life, remove it to gain Petrified Blood",
 				["type"] = "explicit",
 			},
 			{
@@ -17446,6 +18516,11 @@ return {
 			{
 				["id"] = "explicit.stat_1265767008",
 				["text"] = "Your Minions are Gigantic if they have Revived Recently",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2092597503",
+				["text"] = "Your Sand Disks are Vampiric",
 				["type"] = "explicit",
 			},
 			{
@@ -17885,6 +18960,11 @@ return {
 				["type"] = "implicit",
 			},
 			{
+				["id"] = "implicit.stat_818877178",
+				["text"] = "#% increased Parried Debuff Magnitude",
+				["type"] = "implicit",
+			},
+			{
 				["id"] = "implicit.stat_3398402065",
 				["text"] = "#% increased Projectile Range",
 				["type"] = "implicit",
@@ -18002,6 +19082,11 @@ return {
 			{
 				["id"] = "implicit.stat_3627052716",
 				["text"] = "#% of Lightning Damage Converted to Cold Damage",
+				["type"] = "implicit",
+			},
+			{
+				["id"] = "implicit.stat_2480498143",
+				["text"] = "#% of Skill Mana Costs Converted to Life Costs",
 				["type"] = "implicit",
 			},
 			{
@@ -18185,6 +19270,11 @@ return {
 				["type"] = "implicit",
 			},
 			{
+				["id"] = "implicit.stat_3722723498",
+				["text"] = "Ammunition Skills load #% increased number of Bolts",
+				["type"] = "implicit",
+			},
+			{
 				["id"] = "implicit.stat_4160330571",
 				["text"] = "Area contains # additional Chest Marker",
 				["type"] = "implicit",
@@ -18315,6 +19405,11 @@ return {
 				["type"] = "implicit",
 			},
 			{
+				["id"] = "implicit.stat_727004782",
+				["text"] = "Cold Damage also Contributes to Bleeding Magnitude",
+				["type"] = "implicit",
+			},
+			{
 				["id"] = "implicit.stat_1503146834",
 				["text"] = "Crushes Enemies on Hit",
 				["type"] = "implicit",
@@ -18357,6 +19452,11 @@ return {
 			{
 				["id"] = "implicit.stat_1540359657",
 				["text"] = "Extracts an additional Impale on Hit",
+				["type"] = "implicit",
+			},
+			{
+				["id"] = "implicit.stat_2515915065",
+				["text"] = "Fangs of Agnar inflicts Bleeding",
 				["type"] = "implicit",
 			},
 			{
@@ -18460,6 +19560,11 @@ return {
 				["type"] = "implicit",
 			},
 			{
+				["id"] = "implicit.stat_2250681686",
+				["text"] = "Grenade Skills have +# Cooldown Use",
+				["type"] = "implicit",
+			},
+			{
 				["id"] = "implicit.stat_1416292992",
 				["text"] = "Has # Charm Slot",
 				["type"] = "implicit",
@@ -18537,6 +19642,11 @@ return {
 			{
 				["id"] = "implicit.stat_1967051901",
 				["text"] = "Loads an additional bolt",
+				["type"] = "implicit",
+			},
+			{
+				["id"] = "implicit.stat_955611304",
+				["text"] = "Maintain Ready Stance when you Parry",
 				["type"] = "implicit",
 			},
 			{
@@ -18805,6 +19915,11 @@ return {
 				["type"] = "implicit",
 			},
 			{
+				["id"] = "implicit.stat_3324146951",
+				["text"] = "Your Sand Disks deal #% more Damage against Frozen enemies",
+				["type"] = "implicit",
+			},
+			{
 				["id"] = "implicit.stat_2415342869",
 				["text"] = "Your Strikes are Holyflame Boosted once every # seconds",
 				["type"] = "implicit",
@@ -18820,6 +19935,11 @@ return {
 	},
 	{
 		["entries"] = {
+			{
+				["id"] = "fractured.stat_554899692",
+				["text"] = "# Charm Slot (Global)",
+				["type"] = "fractured",
+			},
 			{
 				["id"] = "fractured.stat_3325883026",
 				["text"] = "# Life Regeneration per second",
@@ -18951,13 +20071,33 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2148999925",
+				["text"] = "# to Level of all Warcry Skill Gems",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_653358410",
+				["text"] = "# to Level of all Wind Skill Gems",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1713927892",
 				["text"] = "# to Limit for Elemental Skills",
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_1953405407",
+				["text"] = "# to Maximum Darkness",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1181501418",
 				["text"] = "# to Maximum Rage",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4085211790",
+				["text"] = "# to Shade Limit",
 				["type"] = "fractured",
 			},
 			{
@@ -19031,13 +20171,28 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_202130147",
+				["text"] = "#% Surpassing Chance to create an additional Fissure",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2840930496",
 				["text"] = "#% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill",
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2045949233",
+				["text"] = "#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2321178454",
 				["text"] = "#% Surpassing chance to Pierce a target",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2158964500",
+				["text"] = "#% Surpassing chance to extract an additional Impale",
 				["type"] = "fractured",
 			},
 			{
@@ -19071,8 +20226,18 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3954735777",
+				["text"] = "#% chance to Poison on Hit with Attacks",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_4258524206",
 				["text"] = "#% chance to build an additional Combo on Hit",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2523260499",
+				["text"] = "#% chance to double Projectiles of Merging Skills",
 				["type"] = "fractured",
 			},
 			{
@@ -19103,6 +20268,11 @@ return {
 			{
 				["id"] = "fractured.stat_2916861134",
 				["text"] = "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3537994888",
+				["text"] = "#% chance when you gain a Power Charge to gain an additional Power Charge",
 				["type"] = "fractured",
 			},
 			{
@@ -19376,6 +20546,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_4245807640",
+				["text"] = "#% increased Damage with Ambushing Skills",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1241625305",
 				["text"] = "#% increased Damage with Bow Skills",
 				["type"] = "fractured",
@@ -19388,6 +20563,11 @@ return {
 			{
 				["id"] = "fractured.stat_427684353",
 				["text"] = "#% increased Damage with Crossbows",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3586984690",
+				["text"] = "#% increased Damage with Daggers",
 				["type"] = "fractured",
 			},
 			{
@@ -19413,6 +20593,11 @@ return {
 			{
 				["id"] = "fractured.stat_2696027455",
 				["text"] = "#% increased Damage with Spears",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_83050999",
+				["text"] = "#% increased Damage with Swords",
 				["type"] = "fractured",
 			},
 			{
@@ -19671,6 +20856,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_859094198",
+				["text"] = "#% increased Impale Magnitude",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_656461285",
 				["text"] = "#% increased Intelligence",
 				["type"] = "fractured",
@@ -19806,6 +20996,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2590797182",
+				["text"] = "#% increased Movement Speed Penalty from using Skills while moving",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3107707789",
 				["text"] = "#% increased Movement Speed while Sprinting",
 				["type"] = "fractured",
@@ -19881,8 +21076,23 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2587176568",
+				["text"] = "#% increased Reservation Efficiency of Skills",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_830161081",
 				["text"] = "#% increased Runic Ward",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2745872050",
+				["text"] = "#% increased Sand Disk Travel Distance",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2401517567",
+				["text"] = "#% increased Shade duration",
 				["type"] = "fractured",
 			},
 			{
@@ -19898,6 +21108,11 @@ return {
 			{
 				["id"] = "fractured.stat_918325986",
 				["text"] = "#% increased Skill Speed while Shapeshifted",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1631992509",
+				["text"] = "#% increased Skill Speed while in Storm Skills you use yourself",
 				["type"] = "fractured",
 			},
 			{
@@ -19986,6 +21201,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2941585404",
+				["text"] = "#% increased Trap Damage",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_4159248054",
 				["text"] = "#% increased Warcry Cooldown Recovery Rate",
 				["type"] = "fractured",
@@ -20018,6 +21238,21 @@ return {
 			{
 				["id"] = "fractured.stat_1200678966",
 				["text"] = "#% increased bonuses gained from Equipped Quiver",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1745542449",
+				["text"] = "#% increased bonuses gained from Shapeshifting forms",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_513747733",
+				["text"] = "#% increased bonuses gained from left Equipped Ring",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3885501357",
+				["text"] = "#% increased bonuses gained from right Equipped Ring",
 				["type"] = "fractured",
 			},
 			{
@@ -20141,6 +21376,16 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3348123876",
+				["text"] = "#% of Elemental Damage taken Recouped as Life",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2733471571",
+				["text"] = "#% of Evasion Rating also grants Elemental Damage reduction",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1742651309",
 				["text"] = "#% of Fire Damage taken Recouped as Life",
 				["type"] = "fractured",
@@ -20158,6 +21403,11 @@ return {
 			{
 				["id"] = "fractured.stat_2480498143",
 				["text"] = "#% of Skill Mana Costs Converted to Life Costs",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2712223935",
+				["text"] = "#% reduced Armour Break taken",
 				["type"] = "fractured",
 			},
 			{
@@ -23641,6 +24891,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2530234429",
+				["text"] = "Ambushing Hits are Corrupting",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2949706590",
 				["text"] = "Area contains # additional packs of Iron Guards",
 				["type"] = "fractured",
@@ -23691,6 +24946,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.forgemarked|11",
+				["text"] = "Bloodmarked by Komaki",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3885405204",
 				["text"] = "Bow Attacks fire # additional Arrows",
 				["type"] = "fractured",
@@ -23706,6 +24966,16 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3419511257",
+				["text"] = "Break #% of Armour on Heavy Stunning an Enemy",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_876831634",
+				["text"] = "Cannot be Frozen",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_791928121",
 				["text"] = "Causes #% increased Stun Buildup",
 				["type"] = "fractured",
@@ -23718,6 +24988,21 @@ return {
 			{
 				["id"] = "fractured.stat_1805182458",
 				["text"] = "Companions have #% increased maximum Life",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1658498488",
+				["text"] = "Corrupted Blood cannot be inflicted on you",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2996445420",
+				["text"] = "Critical Strikes have Culling Strike",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1435748744",
+				["text"] = "Curse Skills have #% increased Skill Effect Duration",
 				["type"] = "fractured",
 			},
 			{
@@ -23766,8 +25051,28 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_1427421137",
+				["text"] = "Enemies in your Storms have #% to all Elemental Resistances",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_731781020",
 				["text"] = "Flasks gain # charges per Second",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3127297696",
+				["text"] = "Fragment Skills deal #% increased Damage",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1799735797",
+				["text"] = "Freeze you inflict can be Consumed # times before being removed",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3834562438",
+				["text"] = "Gain # Darkness on Hit with Chaos Skills",
 				["type"] = "fractured",
 			},
 			{
@@ -23851,13 +25156,68 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_1228337241",
+				["text"] = "Gain #% of maximum Life as Extra maximum Energy Shield",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3033371881",
 				["text"] = "Gain Deflection Rating equal to #% of Evasion Rating",
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_1702986429",
+				["text"] = "Generate # Glory when you kill an enemy",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_821021828",
 				["text"] = "Grants # Life per Enemy Hit",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3945050822",
+				["text"] = "Grants Skill: Decompose",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_309313137",
+				["text"] = "Grants Skill: Heart of Ice",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_969061981",
+				["text"] = "Grants Skill: Impurity",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1523029617",
+				["text"] = "Grants Skill: Purity of Fire",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2759282717",
+				["text"] = "Grants Skill: Purity of Ice",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3215540405",
+				["text"] = "Grants Skill: Purity of Lightning",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1927418181",
+				["text"] = "Grants Skill: Sigil of Power",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1610325947",
+				["text"] = "Grants Skill: Spellslinger",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4154227677",
+				["text"] = "Grants Skill: Unleash",
 				["type"] = "fractured",
 			},
 			{
@@ -23876,6 +25236,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3459470913",
+				["text"] = "Hazards have #% Surpassing Chance to Rearm",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_21071013",
 				["text"] = "Herald Skills deal #% increased Damage",
 				["type"] = "fractured",
@@ -23891,6 +25256,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2852392113",
+				["text"] = "Impales # time on Hit with Slam Skills",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3368921525",
 				["text"] = "Increases and Reductions to  Fire and Lightning Damage in Radius are transformed to apply to Cold Damage",
 				["type"] = "fractured",
@@ -23903,6 +25273,16 @@ return {
 			{
 				["id"] = "fractured.stat_2951965588",
 				["text"] = "Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2976823491",
+				["text"] = "Inflict Haunted for # second on Blinding an enemy",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4272554393",
+				["text"] = "Inflicts Corrupted Blood equal to #% of Physical Hit Damage",
 				["type"] = "fractured",
 			},
 			{
@@ -23936,8 +25316,28 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_264262054|4",
+				["text"] = "Legacy of Diamond",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|6",
+				["text"] = "Legacy of Granite",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|10",
+				["text"] = "Legacy of Sapphire",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1967051901",
 				["text"] = "Loads an additional bolt",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3471964705",
+				["text"] = "Lunar Blessing remains active in Bear and Wyvern Forms",
 				["type"] = "fractured",
 			},
 			{
@@ -24191,6 +25591,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3121643068",
+				["text"] = "Notable Passive Skills in Radius also grant #% Surpassing chance to extract an additional Impale",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_4225700219",
 				["text"] = "Notable Passive Skills in Radius also grant #% chance to gain Volatility on Kill",
 				["type"] = "fractured",
@@ -24278,6 +25683,11 @@ return {
 			{
 				["id"] = "fractured.stat_2149603090",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Cooldown Recovery Rate",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_93265040",
+				["text"] = "Notable Passive Skills in Radius also grant #% increased Cooldown Recovery Rate for throwing Traps",
 				["type"] = "fractured",
 			},
 			{
@@ -24446,6 +25856,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_4260011184",
+				["text"] = "Notable Passive Skills in Radius also grant #% increased Sand Disk Travel Distance",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3113764475",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Skill Effect Duration",
 				["type"] = "fractured",
@@ -24546,6 +25961,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3326644072",
+				["text"] = "Notable Passive Skills in Radius also grant Hazards have #% Surpassing Chance to Rearm",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2849546516",
 				["text"] = "Notable Passive Skills in Radius also grant Meta Skills gain #% increased Energy",
 				["type"] = "fractured",
@@ -24596,6 +26016,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2087242495",
+				["text"] = "Notable Passive Skills in Radius also grant Sand Disks have #% increased Area of Effect",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3191479793",
 				["text"] = "Offering Skills have #% increased Buff effect",
 				["type"] = "fractured",
@@ -24613,6 +26038,21 @@ return {
 			{
 				["id"] = "fractured.stat_4215035940",
 				["text"] = "On Corruption, Item gains two Enchantments",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2352969338",
+				["text"] = "Opening Blows Leech #% of Physical Attack Damage as Life",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_860496443",
+				["text"] = "Physical Spell Hits inflict Bleeding",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3793216008",
+				["text"] = "Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed",
 				["type"] = "fractured",
 			},
 			{
@@ -24686,13 +26126,48 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3182919012",
+				["text"] = "Repeatable Attacks have #% chance to Repeat an additional time",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1876670776",
+				["text"] = "Sand Disks have #% increased Area of Effect",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_4147510958",
 				["text"] = "Sealed Skills have # to maximum Seals",
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3725547027",
+				["text"] = "Shades have #% increased maximum Life",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2951841104",
+				["text"] = "Shrine Buffs you gain become Vampiric Shrine Buffs",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4264461288",
+				["text"] = "Skills generate # Glory when you Warcry",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2942439603",
 				["text"] = "Skills have #% chance to not remove Charges but still count as consuming them",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1094683419",
+				["text"] = "Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2544540062",
+				["text"] = "Skills which create Fissures have a #% chance to create an additional Fissure",
 				["type"] = "fractured",
 			},
 			{
@@ -24771,6 +26246,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_1202697865",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Ambushing Skills",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_945774314",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Bows",
 				["type"] = "fractured",
@@ -24778,6 +26258,11 @@ return {
 			{
 				["id"] = "fractured.stat_517664839",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Crossbows",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1441232665",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Daggers",
 				["type"] = "fractured",
 			},
 			{
@@ -24861,6 +26346,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_4122481434",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Impale Magnitude",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_980177976",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Life Recovery from Flasks",
 				["type"] = "fractured",
@@ -24911,6 +26401,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_4042144317",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Shade duration",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3513818125",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Shock Duration",
 				["type"] = "fractured",
@@ -24948,6 +26443,11 @@ return {
 			{
 				["id"] = "fractured.stat_1145481685",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Totem Placement speed",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_836472423",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Trap Damage",
 				["type"] = "fractured",
 			},
 			{
@@ -25046,6 +26546,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_787297801",
+				["text"] = "Small Passive Skills in Radius also grant Fragment Skills deal #% increased Damage",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3065378291",
 				["text"] = "Small Passive Skills in Radius also grant Herald Skills deal #% increased Damage",
 				["type"] = "fractured",
@@ -25091,6 +26596,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2952321065",
+				["text"] = "Small Passive Skills in Radius also grant Shades have #% increased maximum Life",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_473917671",
 				["text"] = "Small Passive Skills in Radius also grant Triggered Spells deal #% increased Spell Damage",
 				["type"] = "fractured",
@@ -25111,8 +26621,78 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_608798325",
+				["text"] = "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3114348029",
+				["text"] = "Spend an Endurance Charge if able when you Slam to Trigger Crater",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3675300253",
+				["text"] = "Strikes deal Splash Damage",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1058934731",
 				["text"] = "Temporary Minion Skills have # to Limit of Minions summoned",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3595175826",
+				["text"] = "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_101185621",
+				["text"] = "Trigger Accelerated Growth when you Drench an enemy",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1374233449",
+				["text"] = "Trigger Blood Nova when you use a Life Flask",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4084872391",
+				["text"] = "Trigger Blood Pool when your Sand Disks expire",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2083919829",
+				["text"] = "Trigger Elemental Discharge when you Consume Ignite",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4097332380",
+				["text"] = "Trigger Engulf In Darkness on Hit with Chaos Skills",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1549421412",
+				["text"] = "Trigger Flesh Chunks on kill",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4172329735",
+				["text"] = "Trigger Ice Fragments when you Hit a Frozen enemy",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_3566888924",
+				["text"] = "Trigger Impaling Blade when you Heavy Stun an enemy",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4101210464",
+				["text"] = "Trigger Skittering Stone on Slam",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_784771706",
+				["text"] = "Trigger Toxic Pustule when you Poison an enemy",
 				["type"] = "fractured",
 			},
 			{
@@ -25136,13 +26716,38 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_1516616862",
+				["text"] = "Walking Calamity remains active in Werewolf and Wyvern Forms",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1434716233",
+				["text"] = "Warcries Empower an additional Attack",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1926991362",
+				["text"] = "Warcries inflict Blind",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2567751411",
 				["text"] = "Warcry Skills have #% increased Area of Effect",
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3379340589",
+				["text"] = "You can apply # Maximum Impales on targets",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1265767008",
 				["text"] = "Your Minions are Gigantic if they have Revived Recently",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2092597503",
+				["text"] = "Your Sand Disks are Vampiric",
 				["type"] = "fractured",
 			},
 		},
@@ -25419,6 +27024,11 @@ return {
 			{
 				["id"] = "crafted.stat_1443502073",
 				["text"] = "#% increased Effect of Prefixes",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_1060572482",
+				["text"] = "#% increased Effect of Small Passive Skills in Radius",
 				["type"] = "crafted",
 			},
 			{
@@ -26989,6 +28599,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|9928",
 				["text"] = "Allocates Embracing Frost",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|23685",
+				["text"] = "Allocates Emergency Cork",
 				["type"] = "crafted",
 			},
 			{
@@ -29137,6 +30752,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|10201",
+				["text"] = "Allocates Short Temper",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|55060",
 				["text"] = "Allocates Shrapnel",
 				["type"] = "crafted",
@@ -29459,6 +31079,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|60138",
 				["text"] = "Allocates Stylebender",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|44322",
+				["text"] = "Allocates Substitution",
 				["type"] = "crafted",
 			},
 			{
@@ -30302,8 +31927,18 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_1321104829",
+				["text"] = "Notable Passive Skills in Radius also grant #% increased Magnitude of Ailments you inflict",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_844449513",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Movement Speed",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_3113764475",
+				["text"] = "Notable Passive Skills in Radius also grant #% increased Skill Effect Duration",
 				["type"] = "crafted",
 			},
 			{
@@ -30474,6 +32109,11 @@ return {
 			{
 				["id"] = "crafted.stat_1058934731",
 				["text"] = "Temporary Minion Skills have # to Limit of Minions summoned",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_3891355829|2",
+				["text"] = "Upgrades Radius to Large",
 				["type"] = "crafted",
 			},
 			{
@@ -30973,6 +32613,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|47569",
+				["text"] = "Allocates A Debt to Darkness",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|16330",
 				["text"] = "Allocates A Thirst for More",
 				["type"] = "enchant",
@@ -31093,6 +32738,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|6681",
+				["text"] = "Allocates Ancestral Blockade",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|27049",
 				["text"] = "Allocates Ancestral Boon",
 				["type"] = "enchant",
@@ -31110,6 +32760,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|38398",
 				["text"] = "Allocates Apocalypse",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|2226",
+				["text"] = "Allocates Apostle of Decay",
 				["type"] = "enchant",
 			},
 			{
@@ -31203,6 +32858,16 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|28272",
+				["text"] = "Allocates Autumn Forest",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|31356",
+				["text"] = "Allocates Avalanche",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|50673",
 				["text"] = "Allocates Avoiding Deflection",
 				["type"] = "enchant",
@@ -31245,6 +32910,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|37846",
 				["text"] = "Allocates Bastion of Light",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|3608",
+				["text"] = "Allocates Battle Dance",
 				["type"] = "enchant",
 			},
 			{
@@ -31293,6 +32963,16 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|143",
+				["text"] = "Allocates Blackfire Brew",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|21816",
+				["text"] = "Allocates Blade Capacitor",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|17029",
 				["text"] = "Allocates Blade Catcher",
 				["type"] = "enchant",
@@ -31303,8 +32983,18 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|49770",
+				["text"] = "Allocates Blade Transistor",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|53237",
 				["text"] = "Allocates Bladekeeper",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|32979",
+				["text"] = "Allocates Blademaster",
 				["type"] = "enchant",
 			},
 			{
@@ -31320,6 +33010,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|48925",
 				["text"] = "Allocates Blessing of the Moon",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|57538",
+				["text"] = "Allocates Blighted Barbs",
 				["type"] = "enchant",
 			},
 			{
@@ -31558,6 +33253,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|47994",
+				["text"] = "Allocates Careful Planning",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|44005",
 				["text"] = "Allocates Casting Cascade",
 				["type"] = "enchant",
@@ -31570,6 +33270,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|31433",
 				["text"] = "Allocates Catalysis",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|29726",
+				["text"] = "Allocates Catalytic Trigger",
 				["type"] = "enchant",
 			},
 			{
@@ -31623,6 +33328,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|43370",
+				["text"] = "Allocates Champion of Sarn",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|23537",
 				["text"] = "Allocates Champion of Theopolis",
 				["type"] = "enchant",
@@ -31650,6 +33360,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|21213",
 				["text"] = "Allocates Cirel of Tarth's Light",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|1466",
+				["text"] = "Allocates Clawed Hammer",
 				["type"] = "enchant",
 			},
 			{
@@ -31730,6 +33445,21 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|52257",
 				["text"] = "Allocates Conductive Embrace",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|32094",
+				["text"] = "Allocates Congelation",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|35356",
+				["text"] = "Allocates Conjurer's Catalyst",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|15740",
+				["text"] = "Allocates Conjurer's Cocktail",
 				["type"] = "enchant",
 			},
 			{
@@ -31823,6 +33553,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|7706",
+				["text"] = "Allocates Crypt Acolyte",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|4810",
 				["text"] = "Allocates Crypt Keeper",
 				["type"] = "enchant",
@@ -31860,6 +33595,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|32507",
 				["text"] = "Allocates Cut to the Bone",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|64326",
+				["text"] = "Allocates Danger Close",
 				["type"] = "enchant",
 			},
 			{
@@ -31918,6 +33658,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|4914",
+				["text"] = "Allocates Deep Chalice",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|16142",
 				["text"] = "Allocates Deep Freeze",
 				["type"] = "enchant",
@@ -31940,6 +33685,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|32354",
 				["text"] = "Allocates Defiance",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|24387",
+				["text"] = "Allocates Dekhara Swiftness",
 				["type"] = "enchant",
 			},
 			{
@@ -31973,6 +33723,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|40926",
+				["text"] = "Allocates Despoliation",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|14343",
 				["text"] = "Allocates Deterioration",
 				["type"] = "enchant",
@@ -31980,6 +33735,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|37688",
 				["text"] = "Allocates Devastating Devices",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|1155",
+				["text"] = "Allocates Devastation",
 				["type"] = "enchant",
 			},
 			{
@@ -32228,6 +33988,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|23685",
+				["text"] = "Allocates Emergency Cork",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|8782",
 				["text"] = "Allocates Empowering Infusions",
 				["type"] = "enchant",
@@ -32303,6 +34068,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|53287",
+				["text"] = "Allocates Engineering Enigma",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|44299",
 				["text"] = "Allocates Enhanced Barrier",
 				["type"] = "enchant",
@@ -32368,6 +34138,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|2967",
+				["text"] = "Allocates Eternal Agony",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|16256",
 				["text"] = "Allocates Ether Flow",
 				["type"] = "enchant",
@@ -32390,6 +34165,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|41753",
 				["text"] = "Allocates Evocational Practitioner",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|52977",
+				["text"] = "Allocates Excruciation",
 				["type"] = "enchant",
 			},
 			{
@@ -32495,6 +34275,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|21537",
 				["text"] = "Allocates Fervour",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|41601",
+				["text"] = "Allocates Festering Wounds",
 				["type"] = "enchant",
 			},
 			{
@@ -32608,6 +34393,21 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|47490",
+				["text"] = "Allocates For Honour",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|16981",
+				["text"] = "Allocates For Justice",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|5780",
+				["text"] = "Allocates Forager",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|3985",
 				["text"] = "Allocates Forces of Nature",
 				["type"] = "enchant",
@@ -32625,6 +34425,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|23940",
 				["text"] = "Allocates Fortified Aegis",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|29875",
+				["text"] = "Allocates Fortified Flask",
 				["type"] = "enchant",
 			},
 			{
@@ -32688,6 +34493,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|20827",
+				["text"] = "Allocates Full Counter",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|37543",
 				["text"] = "Allocates Full Recovery",
 				["type"] = "enchant",
@@ -32720,6 +34530,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|17150",
 				["text"] = "Allocates General's Bindings",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|26278",
+				["text"] = "Allocates Giants Bellow",
 				["type"] = "enchant",
 			},
 			{
@@ -32768,6 +34583,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|14865",
+				["text"] = "Allocates Grandstanding",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|41905",
 				["text"] = "Allocates Gravedigger",
 				["type"] = "enchant",
@@ -32775,6 +34595,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|27687",
 				["text"] = "Allocates Greatest Defence",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|10048",
+				["text"] = "Allocates Greatsword",
 				["type"] = "enchant",
 			},
 			{
@@ -32790,6 +34615,16 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|20416",
 				["text"] = "Allocates Grit",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|56959",
+				["text"] = "Allocates Groundbreaking",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|19195",
+				["text"] = "Allocates Grounded Chalice",
 				["type"] = "enchant",
 			},
 			{
@@ -32865,6 +34700,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|35966",
 				["text"] = "Allocates Heart Tissue",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|16820",
+				["text"] = "Allocates Heart of the Brave",
 				["type"] = "enchant",
 			},
 			{
@@ -33253,6 +35093,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|60955",
+				["text"] = "Allocates Kaom's Roar",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|37302",
 				["text"] = "Allocates Kept at Bay",
 				["type"] = "enchant",
@@ -33290,6 +35135,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|2397",
 				["text"] = "Allocates Last Stand",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|63365",
+				["text"] = "Allocates Lasting Anguish",
 				["type"] = "enchant",
 			},
 			{
@@ -33443,6 +35293,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|53835",
+				["text"] = "Allocates Lunaris' Despair",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|1104",
 				["text"] = "Allocates Lust for Power",
 				["type"] = "enchant",
@@ -33533,6 +35388,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|1403",
+				["text"] = "Allocates Mechanical Genius",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|3215",
 				["text"] = "Allocates Melding",
 				["type"] = "enchant",
@@ -33560,6 +35420,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|24120",
 				["text"] = "Allocates Mental Toughness",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|15287",
+				["text"] = "Allocates Might of the Ossuary",
 				["type"] = "enchant",
 			},
 			{
@@ -33655,6 +35520,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|10499",
 				["text"] = "Allocates Necromantic Ward",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|55982",
+				["text"] = "Allocates Necrosectomy",
 				["type"] = "enchant",
 			},
 			{
@@ -33818,6 +35688,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|15435",
+				["text"] = "Allocates Perpetual Motion",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|34308",
 				["text"] = "Allocates Personal Touch",
 				["type"] = "enchant",
@@ -33885,6 +35760,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|19125",
 				["text"] = "Allocates Potent Incantation",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|28195",
+				["text"] = "Allocates Potent Port",
 				["type"] = "enchant",
 			},
 			{
@@ -33995,6 +35875,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|49550",
 				["text"] = "Allocates Prolonged Fury",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|14559",
+				["text"] = "Allocates Prospero's Due",
 				["type"] = "enchant",
 			},
 			{
@@ -34243,6 +36128,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|665",
+				["text"] = "Allocates Rivers of Blood",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|28613",
 				["text"] = "Allocates Roaring Cries",
 				["type"] = "enchant",
@@ -34258,8 +36148,18 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|25823",
+				["text"] = "Allocates Rongokurai's Grace",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|8483",
 				["text"] = "Allocates Ruin",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|35220",
+				["text"] = "Allocates Ruination",
 				["type"] = "enchant",
 			},
 			{
@@ -34285,6 +36185,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|58215",
 				["text"] = "Allocates Sanguimantic Rituals",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|61197",
+				["text"] = "Allocates Sanguine Rite",
 				["type"] = "enchant",
 			},
 			{
@@ -34563,6 +36468,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|55114",
+				["text"] = "Allocates Specialty Sapper",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|34324",
 				["text"] = "Allocates Spectral Ward",
 				["type"] = "enchant",
@@ -34658,6 +36568,16 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|1594",
+				["text"] = "Allocates Spring Forest",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|50362",
+				["text"] = "Allocates Spring Well",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|63759",
 				["text"] = "Allocates Stacking Toxins",
 				["type"] = "enchant",
@@ -34708,6 +36628,16 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|64321",
+				["text"] = "Allocates Stomped",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|55449",
+				["text"] = "Allocates Stopping Power",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|1603",
 				["text"] = "Allocates Storm Driven",
 				["type"] = "enchant",
@@ -34750,6 +36680,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|45777",
 				["text"] = "Allocates Straight Shot",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|63086",
+				["text"] = "Allocates Strike Fast",
 				["type"] = "enchant",
 			},
 			{
@@ -34830,6 +36765,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|42065",
 				["text"] = "Allocates Surging Currents",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|19391",
+				["text"] = "Allocates Sweeping Flame",
 				["type"] = "enchant",
 			},
 			{
@@ -35038,6 +36978,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|53600",
+				["text"] = "Allocates Throne of Blades",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|63585",
 				["text"] = "Allocates Thunderstruck",
 				["type"] = "enchant",
@@ -35060,6 +37005,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|2843",
 				["text"] = "Allocates Tolerant Equipment",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|18357",
+				["text"] = "Allocates Torturer's Thrill",
 				["type"] = "enchant",
 			},
 			{
@@ -35238,6 +37188,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|49467",
+				["text"] = "Allocates Vampiric Embrace",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|52880",
 				["text"] = "Allocates Vampiric Transfusion",
 				["type"] = "enchant",
@@ -35268,6 +37223,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|6475",
+				["text"] = "Allocates Vial of Blood",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|65193",
 				["text"] = "Allocates Viciousness",
 				["type"] = "enchant",
@@ -35290,6 +37250,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|24344",
 				["text"] = "Allocates Viridi's Will",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|31755",
+				["text"] = "Allocates Vivisection",
 				["type"] = "enchant",
 			},
 			{
@@ -35395,6 +37360,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|37514",
 				["text"] = "Allocates Whirling Assault",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|21877",
+				["text"] = "Allocates Whispers from the Dark",
 				["type"] = "enchant",
 			},
 			{
@@ -35593,6 +37563,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_3139889462",
+				["text"] = "When stealing #, instead gain a random Abyss Modifier for 20 seconds",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_1030618737",
 				["text"] = "When stealing #, instead gain a random Rare Monster Modifier for 20 seconds",
 				["type"] = "enchant",
@@ -35600,6 +37575,11 @@ return {
 			{
 				["id"] = "enchant.stat_507999380",
 				["text"] = "When stealing #, instead gain a random Runic Modifier for 20 seconds",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_1263439668",
+				["text"] = "When stealing #, instead gain a random Shrine buff for 20 seconds",
 				["type"] = "enchant",
 			},
 			{
@@ -35871,6 +37851,11 @@ return {
 			{
 				["id"] = "rune.stat_2045949233",
 				["text"] = "#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_2158964500",
+				["text"] = "#% Surpassing chance to extract an additional Impale",
 				["type"] = "augment",
 			},
 			{
@@ -36201,6 +38186,11 @@ return {
 			{
 				["id"] = "rune.stat_2590797182",
 				["text"] = "#% increased Movement Speed Penalty from using Skills while moving",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_227374493",
+				["text"] = "#% increased Movement Speed Penalty while Readied",
 				["type"] = "augment",
 			},
 			{
@@ -37194,6 +39184,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_970154089",
+				["text"] = "Bonded: #% increased Impale Magnitude",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_2122116143",
 				["text"] = "Bonded: #% increased Life Recovery Rate while your Companion is in your Presence",
 				["type"] = "augment",
@@ -37826,6 +39821,11 @@ return {
 			{
 				["id"] = "rune.stat_3286003349",
 				["text"] = "Bonded: Storm Skills have +# to Limit",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_3493515042",
+				["text"] = "Bonded: Sword Skills used from Ready Stance have #% chance to be Echoed",
 				["type"] = "augment",
 			},
 			{
@@ -38534,6 +40534,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_138409382",
+				["text"] = "Traps have #% Surpassing Chance to Rearm",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_1683578560",
 				["text"] = "Unwavering Stance",
 				["type"] = "augment",
@@ -38630,6 +40635,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_2340699696",
+				["text"] = "# metres to Melee Strike Range with Daggers",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_287294012",
 				["text"] = "# to # Fire Thorns damage per 100 maximum Life",
 				["type"] = "desecrated",
@@ -38662,6 +40672,11 @@ return {
 			{
 				["id"] = "desecrated.stat_1823942939",
 				["text"] = "# to Ballista Totem Limit",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_2293903600",
+				["text"] = "# to Buried Blade Limit",
 				["type"] = "desecrated",
 			},
 			{
@@ -38750,8 +40765,18 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_1953405407",
+				["text"] = "# to Maximum Darkness",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_1181501418",
 				["text"] = "# to Maximum Rage",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_4085211790",
+				["text"] = "# to Shade Limit",
 				["type"] = "desecrated",
 			},
 			{
@@ -38957,6 +40982,11 @@ return {
 			{
 				["id"] = "desecrated.stat_3537994888",
 				["text"] = "#% chance when you gain a Power Charge to gain an additional Power Charge",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_1228682002",
+				["text"] = "#% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
 				["type"] = "desecrated",
 			},
 			{
@@ -39335,6 +41365,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_3586984690",
+				["text"] = "#% increased Damage with Daggers",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_1852872083",
 				["text"] = "#% increased Damage with Hits against Rare and Unique Enemies",
 				["type"] = "desecrated",
@@ -39360,8 +41395,18 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_83050999",
+				["text"] = "#% increased Damage with Swords",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_1594812856",
 				["text"] = "#% increased Damage with Warcries",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_3659499601",
+				["text"] = "#% increased Decay inflicted",
 				["type"] = "desecrated",
 			},
 			{
@@ -39945,6 +41990,16 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_2745872050",
+				["text"] = "#% increased Sand Disk Travel Distance",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_2401517567",
+				["text"] = "#% increased Shade duration",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_3668351662",
 				["text"] = "#% increased Shock Duration",
 				["type"] = "desecrated",
@@ -40065,6 +42120,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_909236563",
+				["text"] = "#% increased Surrounded Area of Effect",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_1315743832",
 				["text"] = "#% increased Thorns damage",
 				["type"] = "desecrated",
@@ -40082,6 +42142,11 @@ return {
 			{
 				["id"] = "desecrated.stat_3374165039",
 				["text"] = "#% increased Totem Placement speed",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_2941585404",
+				["text"] = "#% increased Trap Damage",
 				["type"] = "desecrated",
 			},
 			{
@@ -40117,6 +42182,11 @@ return {
 			{
 				["id"] = "desecrated.stat_1200678966",
 				["text"] = "#% increased bonuses gained from Equipped Quiver",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_1745542449",
+				["text"] = "#% increased bonuses gained from Shapeshifting forms",
 				["type"] = "desecrated",
 			},
 			{
@@ -40217,6 +42287,11 @@ return {
 			{
 				["id"] = "desecrated.stat_586295982",
 				["text"] = "#% more Spell Damage",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_1471804875",
+				["text"] = "#% more Spell Damage while wielding a Melee Weapon",
 				["type"] = "desecrated",
 			},
 			{
@@ -40880,6 +42955,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_1441405520",
+				["text"] = "Dagger Skills have #% chance to double number of Projectiles fired",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_3417711605",
 				["text"] = "Damage Penetrates #% Cold Resistance",
 				["type"] = "desecrated",
@@ -40952,6 +43032,11 @@ return {
 			{
 				["id"] = "desecrated.stat_731781020",
 				["text"] = "Flasks gain # charges per Second",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_3127297696",
+				["text"] = "Fragment Skills deal #% increased Damage",
 				["type"] = "desecrated",
 			},
 			{
@@ -41065,6 +43150,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_3459470913",
+				["text"] = "Hazards have #% Surpassing Chance to Rearm",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_21071013",
 				["text"] = "Herald Skills deal #% increased Damage",
 				["type"] = "desecrated",
@@ -41112,6 +43202,11 @@ return {
 			{
 				["id"] = "desecrated.stat_2880392358",
 				["text"] = "Invocated Spells deal #% increased Damage",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_3710790978",
+				["text"] = "Invocated Spells deal #% more Damage",
 				["type"] = "desecrated",
 			},
 			{
@@ -41530,6 +43625,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_93265040",
+				["text"] = "Notable Passive Skills in Radius also grant #% increased Cooldown Recovery Rate for throwing Traps",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_2359002191",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Critical Damage Bonus",
 				["type"] = "desecrated",
@@ -41705,6 +43805,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_4260011184",
+				["text"] = "Notable Passive Skills in Radius also grant #% increased Sand Disk Travel Distance",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_3113764475",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Skill Effect Duration",
 				["type"] = "desecrated",
@@ -41810,6 +43915,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_3326644072",
+				["text"] = "Notable Passive Skills in Radius also grant Hazards have #% Surpassing Chance to Rearm",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_2135541924",
 				["text"] = "Notable Passive Skills in Radius also grant Hits have #% increased Critical Hit Chance against you",
 				["type"] = "desecrated",
@@ -41877,6 +43987,11 @@ return {
 			{
 				["id"] = "desecrated.stat_3566150527",
 				["text"] = "Notable Passive Skills in Radius also grant Regenerate #% of maximum Life per second",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_2087242495",
+				["text"] = "Notable Passive Skills in Radius also grant Sand Disks have #% increased Area of Effect",
 				["type"] = "desecrated",
 			},
 			{
@@ -42040,6 +44155,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_1876670776",
+				["text"] = "Sand Disks have #% increased Area of Effect",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_4147510958",
 				["text"] = "Sealed Skills have # to maximum Seals",
 				["type"] = "desecrated",
@@ -42175,6 +44295,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_1441232665",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Daggers",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_147764878",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Hits against Rare and Unique Enemies",
 				["type"] = "desecrated",
@@ -42255,6 +44380,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_4122481434",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Impale Magnitude",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_980177976",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Life Recovery from Flasks",
 				["type"] = "desecrated",
@@ -42300,6 +44430,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_4042144317",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Shade duration",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_3513818125",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Shock Duration",
 				["type"] = "desecrated",
@@ -42337,6 +44472,11 @@ return {
 			{
 				["id"] = "desecrated.stat_1145481685",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Totem Placement speed",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_836472423",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Trap Damage",
 				["type"] = "desecrated",
 			},
 			{
@@ -42430,6 +44570,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_787297801",
+				["text"] = "Small Passive Skills in Radius also grant Fragment Skills deal #% increased Damage",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_3065378291",
 				["text"] = "Small Passive Skills in Radius also grant Herald Skills deal #% increased Damage",
 				["type"] = "desecrated",
@@ -42472,6 +44617,11 @@ return {
 			{
 				["id"] = "desecrated.stat_2107703111",
 				["text"] = "Small Passive Skills in Radius also grant Offerings have #% increased Maximum Life",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_2952321065",
+				["text"] = "Small Passive Skills in Radius also grant Shades have #% increased maximum Life",
 				["type"] = "desecrated",
 			},
 			{
@@ -43387,6 +45537,16 @@ return {
 	{
 		["entries"] = {
 			{
+				["id"] = "skill.abyssal_pact",
+				["text"] = "Grants Skill: Level # Abyssal Pact",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_explosive_growth_spell_on_drench",
+				["text"] = "Grants Skill: Level # Accelerated Growth",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.alchemists_boon",
 				["text"] = "Grants Skill: Level # Alchemist's Boon",
 				["type"] = "skill",
@@ -43394,6 +45554,11 @@ return {
 			{
 				["id"] = "skill.anchor_drop",
 				["text"] = "Grants Skill: Level # Anchor Drop",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.arcane_parry",
+				["text"] = "Grants Skill: Level # Arcane Parry",
 				["type"] = "skill",
 			},
 			{
@@ -43452,6 +45617,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.batwing_brume",
+				["text"] = "Grants Skill: Level # Batwing Brume",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.beetle_swarm",
 				["text"] = "Grants Skill: Level # Beetle Swarm",
 				["type"] = "skill",
@@ -43489,6 +45659,16 @@ return {
 			{
 				["id"] = "skill.blink_reservation",
 				["text"] = "Grants Skill: Level # Blink",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_blood_nova_from_life_flask",
+				["text"] = "Grants Skill: Level # Blood Nova",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_sand_disk_blood_ground",
+				["text"] = "Grants Skill: Level # Blood Pool",
 				["type"] = "skill",
 			},
 			{
@@ -43592,6 +45772,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.cloak_of_darkness",
+				["text"] = "Grants Skill: Level # Cloak of Darkness",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.coiling_bolts",
 				["text"] = "Grants Skill: Level # Coiling Bolts",
 				["type"] = "skill",
@@ -43624,6 +45809,11 @@ return {
 			{
 				["id"] = "skill.crackling_palm",
 				["text"] = "Grants Skill: Level # Crackling Palm",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_crater_from_endurance_charge",
+				["text"] = "Grants Skill: Level # Crater",
 				["type"] = "skill",
 			},
 			{
@@ -43682,6 +45872,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.triggered_elemental_discharge_on_consume_ignite",
+				["text"] = "Grants Skill: Level # Elemental Discharge",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.elemental_invocation",
 				["text"] = "Grants Skill: Level # Elemental Invocation",
 				["type"] = "skill",
@@ -43727,6 +45922,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.blood_harvest_reservation",
+				["text"] = "Grants Skill: Level # Feasting Blade",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.feral_invocation",
 				["text"] = "Grants Skill: Level # Feral Invocation",
 				["type"] = "skill",
@@ -43744,6 +45944,11 @@ return {
 			{
 				["id"] = "skill.flamewalker",
 				["text"] = "Grants Skill: Level # Flamewalker",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_flesh_chunks_on_kill",
+				["text"] = "Grants Skill: Level # Flesh Chunks",
 				["type"] = "skill",
 			},
 			{
@@ -43789,6 +45994,16 @@ return {
 			{
 				["id"] = "skill.ghost_dance",
 				["text"] = "Grants Skill: Level # Ghost Dance",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.engulfed_in_darkness",
+				["text"] = "Grants Skill: Level # Grasp of Darkness",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.grim_bargain",
+				["text"] = "Grants Skill: Level # Grim Bargain",
 				["type"] = "skill",
 			},
 			{
@@ -43867,6 +46082,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.triggered_ice_fragments_attack_on_hit",
+				["text"] = "Grants Skill: Level # Ice Fragments",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.icestorm",
 				["text"] = "Grants Skill: Level # Icestorm",
 				["type"] = "skill",
@@ -43874,6 +46094,11 @@ return {
 			{
 				["id"] = "skill.idle_hands",
 				["text"] = "Grants Skill: Level # Idle Hands",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_impaling_blade_on_stun",
+				["text"] = "Grants Skill: Level # Impaling Blade",
 				["type"] = "skill",
 			},
 			{
@@ -43892,8 +46117,18 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.jagged_edge",
+				["text"] = "Grants Skill: Level # Jagged Edge",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.life_remnants",
 				["text"] = "Grants Skill: Level # Life Remnants",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.lightless_stalker",
+				["text"] = "Grants Skill: Level # Lightless Stalker",
 				["type"] = "skill",
 			},
 			{
@@ -43914,6 +46149,11 @@ return {
 			{
 				["id"] = "skill.living_bomb_player",
 				["text"] = "Grants Skill: Level # Living Bomb",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.graven_stakes_ammo",
+				["text"] = "Grants Skill: Level # Load Graven Stakes",
 				["type"] = "skill",
 			},
 			{
@@ -43972,6 +46212,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.triggered_empowered_moonbeam_from_power_charge",
+				["text"] = "Grants Skill: Level # Moonbeam",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.triggered_mountains_wake",
 				["text"] = "Grants Skill: Level # Mountain's Wake",
 				["type"] = "skill",
@@ -43992,6 +46237,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.perfect_draw",
+				["text"] = "Grants Skill: Level # Perfect Draw",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.perfect_squall",
 				["text"] = "Grants Skill: Level # Perfect Squall",
 				["type"] = "skill",
@@ -44009,6 +46259,11 @@ return {
 			{
 				["id"] = "skill.plague_bearer",
 				["text"] = "Grants Skill: Level # Plague Bearer",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.triggered_toxic_pustule_on_poison",
+				["text"] = "Grants Skill: Level # Poison Pustule",
 				["type"] = "skill",
 			},
 			{
@@ -44132,6 +46387,16 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.parts_scavenger",
+				["text"] = "Grants Skill: Level # Scrap Collector",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.seething_metal",
+				["text"] = "Grants Skill: Level # Seething Metal",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.self_sacrifice",
 				["text"] = "Grants Skill: Level # Self Sacrifice",
 				["type"] = "skill",
@@ -44197,6 +46462,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.triggered_hatching_elementals_on_slam",
+				["text"] = "Grants Skill: Level # Skittering Stone",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.nightfall_soaring_midnight",
 				["text"] = "Grants Skill: Level # Soaring Midnight",
 				["type"] = "skill",
@@ -44237,6 +46507,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.spirits_of_solerai",
+				["text"] = "Grants Skill: Level # Spirits of Solerai",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.starborn_onslaught",
 				["text"] = "Grants Skill: Level # Starborn Onslaught",
 				["type"] = "skill",
@@ -44254,6 +46529,11 @@ return {
 			{
 				["id"] = "skill.byrnabas_tornado_lightning",
 				["text"] = "Grants Skill: Level # Storm Caster",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.suspend_in_time",
+				["text"] = "Grants Skill: Level # Suspend in Time",
 				["type"] = "skill",
 			},
 			{
