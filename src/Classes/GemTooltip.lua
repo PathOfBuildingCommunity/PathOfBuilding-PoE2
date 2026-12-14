@@ -188,6 +188,9 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 		if levelStats.attackTime then
 			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Time: ^7%s sec", valueOrRange("attackTime", "%.2f", nil, 1000)), "FONTIN SC")
 		end
+		if levelStats.additionalAttackTime then
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Added Attack Time: ^7%s sec", valueOrRange("additionalAttackTime", "%+.2f")), "FONTIN SC")
+		end
 		if levelStats.baseMultiplier then
 			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Damage: ^7%s%% of base", valueOrRange("baseMultiplier", "%g", nil, nil, 100)), "FONTIN SC")
 		end
@@ -275,47 +278,79 @@ local function addEffectStats(tooltip, build, gemInstance, grantedEffect, noLabe
 	end
 end
 
-local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, includeAltQualityStats)
-	-- Quality ranges are tree-only. SkillsTab shows the 20 quality value separately, but tree nodes need the 0-20 range inline.
-	local qualityStats = { }
-	for _, stat in ipairs(grantedEffect.qualityStats or { }) do
-		qualityStats[#qualityStats + 1] = { stat = stat[1], value = stat[2], statSetIndexes = stat[3], color = colorCodes.MAGIC }
-	end
-	if includeAltQualityStats then
-		for _, stat in ipairs(grantedEffect.altQualityStats or { }) do
-			qualityStats[#qualityStats + 1] = { stat = stat[1], value = stat[2], statSetIndexes = stat[3], color = colorCodes.ENCHANTED }
+-- Quality stats can share a description (e.g. Eclipse), so describe each stat set together.
+local function collectQualityLines(lines, build, effect, qualityStats, color, showRange)
+	local bySet = { }
+	for _, stat in ipairs(qualityStats or { }) do
+		local indexes = stat[3]
+		for i = 1, m_max(1, #indexes) do
+			local index = (indexes[i] or 0) + 1
+			if not effect.statSets[index] then
+				index = 1
+			end
+			bySet[index] = bySet[index] or { }
+			bySet[index][stat[1]] = stat[2] * 20
 		end
 	end
-	if #qualityStats == 0 then
-		return addedHeader
-	end
-	local fontSizeBig = getFontSizes()
-	local lineIndex = 1
-	for _, stat in ipairs(qualityStats) do
-		if stat.stat and stat.value then
-			local stats = { [stat.stat] = 20 * stat.value }
-			local statSet = grantedEffect.statSets[(stat.statSetIndexes[1] or 0) + 1] or grantedEffect.statSets[1]
-			local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope, true)
+	for index, statSet in ipairs(effect.statSets) do
+		if bySet[index] then
+			local descriptions, lineMap = build.data.describeStats(bySet[index], statSet.statDescriptionScope, true, showRange)
 			for _, line in ipairs(descriptions) do
-				local statName = lineMap[line] or stat.stat
-				if not addedHeader then
-					tooltip:AddLine(fontSizeBig, "\n^7Additional Effects From Quality:", "FONTIN SC")
-					addedHeader = true
-				end
-				-- Let StatDescriber format the real 20 quality value, then turn only the displayed value into a 0-20 quality range.
-				line = line:gsub("([%+%-]?%d+%.?%d*)", function(value)
-					local sign = value:sub(1, 1)
-					if sign == "+" or sign == "-" then
-						return sign .. "(0-" .. value:sub(2) .. ")"
+				local stat = lineMap[line]
+				local name = effect.name ~= "" and effect.name or statSet.label
+				local previous
+				for _, entry in ipairs(lines) do
+					if entry.stat == stat and entry.line == line and entry.color == color then
+						previous = entry
+						break
 					end
-					return "(0-" .. value .. ")"
-				end, 1)
-				addDescriptionLine(tooltip, build, statSet, line, statName, lineIndex, stat.color)
-				lineIndex = lineIndex + 1
+				end
+				if not previous then
+					lines[#lines + 1] = { name = name, lastName = name, statSet = statSet, line = line, stat = stat, color = color }
+				elseif previous.lastName ~= name then
+					previous.name = previous.name .. ", " .. name
+					previous.lastName = name
+				end
 			end
 		end
 	end
-	return addedHeader
+end
+
+function GemTooltip.AddQualityInfo(tooltip, build, gemData, showRange)
+	local includeAlt = build.calcsTab.mainEnv.modDB:Flag(nil, "GemlingQuality")
+	local lines = { }
+	local function addEffect(effect)
+		collectQualityLines(lines, build, effect, effect.qualityStats, colorCodes.MAGIC, showRange)
+		if includeAlt then
+			collectQualityLines(lines, build, effect, effect.altQualityStats, colorCodes.ENCHANTED, showRange)
+		end
+	end
+	addEffect(gemData.grantedEffect)
+	for _, effect in ipairs(gemData.additionalGrantedEffects or { }) do
+		addEffect(effect)
+	end
+	if #lines == 0 then
+		return false
+	end
+	local fontSizeBig = getFontSizes()
+	if showRange then
+		tooltip:AddLine(fontSizeBig, "\n^7Additional Effects From Quality:", "FONTIN SC")
+	end
+	local lastName
+	for i, entry in ipairs(lines) do
+		if entry.name ~= lastName and (not showRange or gemData.additionalGrantedEffects and #gemData.additionalGrantedEffects > 0) then
+			if lastName then
+				tooltip:AddSeparator(10)
+			end
+			tooltip:AddLine(18, colorCodes.GEM .. entry.name)
+			if not showRange then
+				tooltip:AddLine(16, colorCodes.NORMAL .. "At +20% Quality:")
+			end
+			lastName = entry.name
+		end
+		addDescriptionLine(tooltip, build, entry.statSet, entry.line, entry.stat, i, entry.color)
+	end
+	return true
 end
 
 function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
@@ -380,12 +415,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	end
 
 	if options.includeQualityRange then
-		local addedHeader
-		local includeAltQualityStats = build.calcsTab.mainEnv.modDB:Flag(nil, "GemlingQuality")
-		addedHeader = addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, includeAltQualityStats)
-		for _, effect in ipairs(additionalEffects or { }) do
-			addedHeader = addQualityRangeInfo(tooltip, build, effect, addedHeader, includeAltQualityStats)
-		end
+		GemTooltip.AddQualityInfo(tooltip, build, gemInstance.gemData, true)
 	end
 
 	if grantedEffect.flavourText and main.showFlavourText then

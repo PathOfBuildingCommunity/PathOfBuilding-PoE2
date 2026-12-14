@@ -10,6 +10,8 @@ local t_remove = table.remove
 local m_min = math.min
 local m_max = math.max
 
+local gemTooltip = LoadModule("Classes/GemTooltip")
+
 local defaultGemLevelList = {
 	{
 		label = "Normal Maximum",
@@ -971,72 +973,7 @@ function SkillsTabClass:CreateGemSlot(index)
 		if not gemData then
 			return
 		end
-		local includeAltQualityStats = self.build.calcsTab.mainEnv.modDB:Flag(nil, "GemlingQuality")
-		local hasQualityStats = function(grantedEffect)
-			return grantedEffect and (
-				(grantedEffect.qualityStats and #grantedEffect.qualityStats > 0) or
-				(includeAltQualityStats and grantedEffect.altQualityStats and #grantedEffect.altQualityStats > 0)
-			)
-		end
-		local getQualityStats = function(grantedEffect)
-			local qualityStats = { }
-			for _, stat in ipairs(grantedEffect.qualityStats or { }) do
-				qualityStats[#qualityStats + 1] = { stat = stat[1], value = stat[2], statSetIndexes = stat[3], color = colorCodes.MAGIC }
-			end
-			if includeAltQualityStats then
-				for _, stat in ipairs(grantedEffect.altQualityStats or { }) do
-					qualityStats[#qualityStats + 1] = { stat = stat[1], value = stat[2], statSetIndexes = stat[3], color = colorCodes.ENCHANTED }
-				end
-			end
-			return qualityStats
-		end
-		-- Function for both granted effect and secondary such as vaal
-		local addQualityLines = function(qualityList, grantedEffect)
-			if #qualityList > 0 then
-				if grantedEffect.name == "" then
-					tooltip:AddLine(18, colorCodes.GEM..grantedEffect.statSets[1].label)
-				else
-					tooltip:AddLine(18, colorCodes.GEM..grantedEffect.name)
-				end
-				-- Hardcoded to use 20% quality instead of grabbing from gem, this is for consistency and so we always show something
-				tooltip:AddLine(16, colorCodes.NORMAL.."At +20% Quality:")
-				for _, qual in ipairs(qualityList) do
-					-- Do the stats one at a time because we're not guaranteed to get the descriptions in the same order we look at them here
-					local stats = { }
-					stats[qual.stat] = qual.value * 20
-					local statSet = grantedEffect.statSets[(qual.statSetIndexes[1] or 0) + 1] or grantedEffect.statSets[1]
-					local descriptions, lineMap = self.build.data.describeStats(stats, statSet.statDescriptionScope, true)
-					-- line may be nil if the value results in no line due to not being enough quality
-					for _, line in ipairs(descriptions) do
-						if line then
-							local statName = lineMap[line] or qual.stat
-							-- Check if we have a handler for the mod in the gem's statMap or in the shared stat map for skills
-							if statSet.statMap[statName] or self.build.data.skillStatMap[statName] then
-								tooltip:AddLine(16, qual.color..line)
-							else
-								local line = colorCodes.UNSUPPORTED..line
-								line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
-								tooltip:AddLine(16, line)
-							end
-						end
-					end
-				end
-			end
-		end
-		local qualityStatsShown = false
-		if hasQualityStats(gemData.grantedEffect) then
-			addQualityLines(getQualityStats(gemData.grantedEffect), gemData.grantedEffect)
-			qualityStatsShown = true
-		end
-		for _, effect in ipairs(gemData.additionalGrantedEffects or { }) do
-			if hasQualityStats(effect) then
-				if qualityStatsShown then
-					tooltip:AddSeparator(10)
-				end
-				addQualityLines(getQualityStats(effect), effect)
-				qualityStatsShown = true
-			end
-		end
+		local qualityStatsShown = gemTooltip.AddQualityInfo(tooltip, self.build, gemData, false)
 		-- Add stat comparisons for hovered quality (based on set quality)
 		if qualityStatsShown and self.displayGroup.gemList[index] then
 			local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator(self.build)
