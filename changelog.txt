@@ -1,7 +1,7 @@
 VERSION[0.26.0][2026/12/14]
 
 --- New to Path of Building ---
-* Update new base types, modifiers, and skills by vaisest, Wires77, TPlant
+* Update new base types, modifiers, and skills (vaisest, Wires77, TPlant)
 * Add support for updated 1.0 passive wording (soukipedia)
 * Show only the selected Warband's passives on Master at Arms (AdamZ-8113)
 * Add support for Companion Revival Time (Blitz54)
