@@ -106,7 +106,7 @@ describe("TestAttacks", function()
 		local statSet = build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet
 		assert.are.equals("Explosion", statSet.statSet.label)
 		local skillFlags = statSet.skillFlags
-		assert.is_true(skillFlags.attack)
+		assert.is_true(skillFlags.nonWeaponAttack)
 		assert.is_true(skillFlags.area)
 		local baseAreaMod = build.calcsTab.mainOutput.AreaOfEffectMod
 		local baseRadius = build.calcsTab.mainOutput.AreaOfEffectRadius

@@ -4292,7 +4292,7 @@ skills["LightningArrowPlayer"] = {
 			baseFlags = {
 				attack = true,
 				projectile = true,
-				chain = true,
+				chaining = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 80 },

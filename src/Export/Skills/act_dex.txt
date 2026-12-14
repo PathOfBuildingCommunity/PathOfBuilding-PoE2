@@ -296,7 +296,7 @@ statMap = {
 #flags attack projectile
 #mods
 #set LightningArrowArcPlayer
-#flags attack projectile chain
+#flags attack projectile chaining
 #mods
 #skillEnd
 
