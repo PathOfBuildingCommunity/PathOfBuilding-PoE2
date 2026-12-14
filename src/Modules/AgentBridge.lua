@@ -3,11 +3,21 @@
 -- Module: AgentBridge (main instance)
 -- Opt-in local control channel for agents.
 --
+-- Request flow:
+--   HTTP request -> AgentBridgeServer (subscript thread)
+--                -> AgentBridgeDispatch (blocking proxy)
+--                -> this module, executed on the main thread
+--
+-- There is no single "OpenBuild" entry point in PoB: a build is opened by
+-- queuing a mode switch with main:SetMode("BUILD", fileName, buildName),
+-- which is processed on the next frame. open_build/open_xml do exactly that,
+-- so those calls are asynchronous by design -- poll "status" to confirm.
+--
 -- The HTTP server runs in a subscript thread (see Modules/AgentBridgeServer.lua)
--- so it never blocks the UI. Commands are dispatched back onto the main thread
--- through the blocking proxy global AgentBridgeDispatch.
+-- so it never blocks the UI.
 --
 -- Enable with POB_AGENT_BRIDGE=1 (optional POB_AGENT_BRIDGE_PORT, default 49090).
+-- Run the "help" action for the command list.
 --
 
 local dkjson = require("dkjson")
@@ -19,6 +29,33 @@ local DEFAULT_PORT = 49090
 local VALID_VIEWS = {
 	IMPORT = true, NOTES = true, CONFIG = true, TREE = true, SKILLS = true,
 	ITEMS = true, CALCS = true, PARTY = true, COMPARE = true,
+}
+
+-- Machine-readable command reference, served by the "help" action.
+-- Keeping it next to the handlers is deliberate: agents should discover the
+-- command surface here instead of guessing internal PoB method names.
+local COMMANDS = {
+	{ action = "help", params = {}, description = "List the bridge commands." },
+	{ action = "status", params = {}, description = "GUI mode, view, build, class, level, spec and main skill summary." },
+	{ action = "builds", params = {}, description = "List build XML files under the build directory." },
+	{ action = "open_build", params = { "file", "name?" }, description = "Queue loading a build by absolute file path. Asynchronous: the build loads on the next GUI frame." },
+	{ action = "open_xml", params = { "xml", "name?" }, description = "Queue loading a build from raw PoB2 XML text." },
+	{ action = "open_list", params = {}, description = "Queue a switch to the build list screen." },
+	{ action = "set_view", params = { "view" }, description = "Switch the visible tab (BUILD mode only): TREE, SKILLS, ITEMS, CALCS, CONFIG, NOTES, IMPORT, PARTY, COMPARE." },
+	{ action = "save", params = {}, description = "Save the active build." },
+	{ action = "tree_alloc", params = { "nodes" }, description = "Allocate passive nodes by ID; paths are allocated too. Per-node results are returned." },
+	{ action = "tree_dealloc", params = { "nodes" }, description = "Deallocate passive nodes by ID; dependent nodes are removed too." },
+	{ action = "tree_reset", params = {}, description = "Clear all allocated passives on the active spec (class starts stay)." },
+	{ action = "tree_search", params = { "query" }, description = "Set the passive tree search string." },
+	{ action = "spec_set", params = { "index" }, description = "Switch the active passive spec (1-based)." },
+	{ action = "skill_set_main", params = { "index" }, description = "Select the main skill group (1-based)." },
+	{ action = "config_set", params = { "key", "value" }, description = "Set a Configuration tab option." },
+	{ action = "config_unset", params = { "key" }, description = "Reset a Configuration tab option to its default." },
+	{ action = "item_equip", params = { "text" }, description = "Add an item from copied in-game text and auto-equip it." },
+	{ action = "invoke", params = { "path" }, description = "Click a GUI control by dotted Lua path (calls its Click method)." },
+	{ action = "call", params = { "path", "args?" }, description = "Call a Lua method by dotted path, e.g. modes.BUILD.spec.Undo." },
+	{ action = "get", params = { "path" }, description = "Read a scalar value or table size by dotted path." },
+	{ action = "popup_close", params = {}, description = "Close the currently open popup." },
 }
 
 local function ok(data)
@@ -190,7 +227,9 @@ function agentBridge:Handle(command)
 	local main = self.main
 	local build = self:GetBuildMode()
 	local action = command.action
-	if action == "status" then
+	if action == "help" then
+		return ok({ commands = COMMANDS })
+	elseif action == "status" then
 		return ok(self:GetStatus())
 	elseif action == "builds" then
 		return ok({ builds = self:ListBuilds() })

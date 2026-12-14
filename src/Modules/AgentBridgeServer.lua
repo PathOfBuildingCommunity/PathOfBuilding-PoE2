@@ -5,6 +5,18 @@
 -- blocking socket calls never freeze the UI. Commands are forwarded to the
 -- main instance through the blocking proxy AgentBridgeDispatch.
 --
+-- HTTP conventions:
+--   * One request per connection; the server closes after responding.
+--   * POST body: one line of compact JSON followed by a newline. The newline
+--     is a delimiter and is NOT counted in Content-Length.
+--   * GET query parameters are merged into the command table, but values are
+--     strings: use POST JSON for numbers, booleans and lists.
+--   * Every response is HTTP 200 with a JSON body:
+--       {"ok":true,"data":{...}} or {"ok":false,"error":"..."}
+--   * The action comes from the JSON "action" field, or from the path:
+--       /api/<action> or /<action>   (e.g. GET /status, GET /help)
+--   * The command reference is served by GET /help.
+--
 
 local port = ...
 
