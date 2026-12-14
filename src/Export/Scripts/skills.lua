@@ -956,7 +956,9 @@ local function inferBaseFlags(state)
 	for id in pairs(stats) do
 		ownDot = ownDot or (not baseStats[id] and id:match("^base_%a+_damage_to_deal_per_minute$") ~= nil)
 	end
+	-- spell-checker: disable
 	local hitDamage = hasStatMatching(stats, "m[ia][nx]imum_base_%a+_damage$") or hasStatMatching(stats, "weapon_m[ia][nx]imum_%a+_damage$")
+	-- spell-checker: enable
 	local weaponHit = types.Attack and state.set == state.skill.baseSet
 	local typeHit = types.Attack or types.Hit or types.Damage or types.Projectile
 	add("hit", typeHit and types.CrossbowAmmoSkill, "crossbow ammo skills do not hit themselves", false)
