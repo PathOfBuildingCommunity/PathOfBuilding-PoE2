@@ -275,6 +275,9 @@ directiveTable.skill = function(state, args, out)
 		if levelRow.AttackTime ~= 0 then
 			level.extra.attackTime = levelRow.AttackTime
 		end
+		if levelRow.AdditionalAttackTime and levelRow.AdditionalAttackTime ~= 0 then
+			level.extra.additionalAttackTime = levelRow.AdditionalAttackTime / 1000
+		end
 		if levelRow.Cooldown and levelRow.Cooldown ~= 0 then
 			level.extra.cooldown = levelRow.Cooldown / 1000
 		end
