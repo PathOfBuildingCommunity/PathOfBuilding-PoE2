@@ -55,6 +55,11 @@ function main:Init()
 	self.modes["LIST"] = LoadModule("Modules/BuildList")
 	self.modes["BUILD"] = LoadModule("Modules/Build")
 
+	if os.getenv("POB_AGENT_BRIDGE") and os.getenv("POB_AGENT_BRIDGE") ~= "0" then
+		self.agentBridge = LoadModule("Modules/AgentBridge")
+		self.agentBridge:Init(self)
+	end
+
 	self.popups = { }
 	self.sharedItemList = { }
 	self.sharedItemSetList = { }
