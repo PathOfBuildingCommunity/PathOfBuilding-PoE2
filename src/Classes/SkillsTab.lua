@@ -772,6 +772,21 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 			end
 		end
 		if #newGroup.gemList > 0 then
+			-- Copied groups only store names. Item skills are excluded from normal gem search.
+			local first = newGroup.gemList[1]
+			if not first.skillId then
+				local set = self:GetSocketGroupWeaponSet(newGroup)
+				for _, group in ipairs(self.socketGroupList) do
+					local gem = group.gemList[1]
+					if group.source == "Default Attack" and group["set" .. set] and gem and gem.nameSpec == first.nameSpec then
+						if first.skillId then
+							first.skillId = nil -- Ambiguous within this set.
+							break
+						end
+						first.skillId = gem.skillId
+					end
+				end
+			end
 			t_insert(self.socketGroupList, newGroup)
 			self.controls.groupList.selIndex = #self.socketGroupList
 			self.controls.groupList.selValue = newGroup
