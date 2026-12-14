@@ -7755,6 +7755,7 @@ skills["FallingThunderPlayer"] = {
 				projectile = true,
 			},
 			constantStats = {
+				{ "is_area_damage", 1 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 60 },
 				{ "melee_conditional_step_distance", 21 },
 				{ "lightning_strike_maximum_action_distance_+_when_empowered", 120 },

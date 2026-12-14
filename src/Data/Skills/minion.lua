@@ -2440,7 +2440,7 @@ skills["FireRuneFireDjinn"] = {
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, }, actorLevel = 1, },
+				[1] = { 0, 0, statInterpolation = { 3, 3, }, actorLevel = 1, },
 			},
 		},
 		[3] = {
@@ -2478,7 +2478,7 @@ skills["FireRuneFireDjinn"] = {
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, 0.80000001192093, 1.2000000476837, 700, statInterpolation = { 3, 3, 3, 3, 1, }, actorLevel = 1, },
+				[1] = { 0, 0, 0.80000001192093, 1.2000000476837, 700, statInterpolation = { 3, 3, 3, 3, 1, }, actorLevel = 1, },
 				[2] = { 0.80000001192093, 1.2000000476837, 0, 0, 510, statInterpolation = { 3, 3, 0, 0, 1, }, actorLevel = 100, },
 			},
 		},
@@ -2560,7 +2560,7 @@ skills["MeteorFireDjinn"] = {
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
+				[1] = { 0, 0, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
 			},
 		},
 	}
@@ -2778,7 +2778,7 @@ skills["KnifeThrowSandDjinn"] = {
 				"spell_maximum_base_physical_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
+				[1] = { 0, 0, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
 			},
 		},
 	}

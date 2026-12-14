@@ -592,7 +592,8 @@ directiveTable.set = function(state, args, out)
 		level.statInterpolation = statRow.StatInterpolations
 		level.actorLevel = statRow.ActorLevel
 		local tempRemoveStats = copyTable(set.removeStats, true)
-		for i, removeStat in pairs(set.removeStats) do
+		for i = #set.removeStats, 1, -1 do
+			local removeStat = set.removeStats[i]
 			-- Fixes the case where a removeStat does not exist in the base set but does in future sets
 			-- It should not be removed if this is the case
 			local remove = false
@@ -613,6 +614,7 @@ directiveTable.set = function(state, args, out)
 			for k, v in pairs(tempRemoveStats) do
 				if stat.Id == v then
 					statRow.BaseResolvedValues[i] = 0 -- Set the removed stat value to zero, but would be better if we could remove the value and the corresponding statInterpolation value too
+					statRow.FloatStatsValues[i] = 0
 					table.remove(tempRemoveStats, k) -- Only remove the first stat which will be from the copied base set and not the current set
 					break
 				end
@@ -736,6 +738,7 @@ directiveTable.set = function(state, args, out)
 		table.insert(set.levels, level)
 	end
 	if grantedEffectStatSet and grantedEffectStatSet.ImplicitStats then
+		local seen = { }
 		for i, stat in ipairs(grantedEffectStatSet.ImplicitStats) do
 			local copy = true
 			for k, v in pairs(set.removeStats) do
@@ -745,10 +748,19 @@ directiveTable.set = function(state, args, out)
 					break
 				end
 			end
-			if copy then
-				if not statMap[stat.Id] then
-					statMap[stat.Id] = #set.stats + 1
+			if copy and not seen[stat.Id] then
+				seen[stat.Id] = true
+				local index = statMap[stat.Id]
+				if not index then
 					table.insert(set.stats, { id = stat.Id })
+				else
+					-- An explicit level adjustment would replace the implicit +1.
+					for _, level in ipairs(set.levels) do
+						if level[index] ~= nil then
+							table.insert(set.constantStats, { stat.Id, 1 })
+							break
+						end
+					end
 				end
 			end
 		end
