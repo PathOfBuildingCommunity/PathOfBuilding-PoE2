@@ -4351,7 +4351,6 @@ local specialModList = {
 	["damage of ambushing hits with this weapon is lucky"] = { mod("LuckyHitsChance", "BASE", 100, nil, 0, { type = "Condition", var = "{Hand}Attack" }, { type = "Condition", var = "Ambushing" }, { type = "SkillType", skillType = SkillType.Attack }) },
 	["ambushing hits with this weapon inflict bleeding"] = { mod("BleedChance", "BASE", 100, nil, ModFlag.Hit, { type = "Condition", var = "{Hand}Attack" }, { type = "Condition", var = "Ambushing" }, { type = "SkillType", skillType = SkillType.Attack }) },
 	-- Lunaris Boosted: Strikes convert Physical to Cold, inflict increased Freeze buildup (extra Freeze consumptions are not modelled)
-	-- cspell:ignore Pluspercent
 	["ambushing strikes are lunaris boosted"] = {
 		mod("PhysicalDamageConvertToCold", "BASE", data.gameConstants["LunarisBoostPhysicalDamagePercentToConvertToCold"], nil, 0, 0, { type = "Condition", var = "Ambushing" }, { type = "SkillType", skillType = SkillType.Strike }),
 		mod("EnemyFreezeBuildup", "INC", data.gameConstants["LunarisBoostFreezeBuildupPluspercent"], nil, 0, 0, { type = "Condition", var = "Ambushing" }, { type = "SkillType", skillType = SkillType.Strike }),
