@@ -538,6 +538,22 @@ directiveTable.set = function(state, args, out)
 
 	local statMap = { }
 	local statMapOrder = {}
+	-- A stat that first appears after the first level (as Shock and Awe's buff does from level 3) takes the next value
+	-- position, in set.stats and in every level, ahead of the boolean stats. Positions of this level it comes after get a
+	-- zero, and so do the levels before it (before the stat set is written): the game has no value for it there.
+	local hasLateStats = false
+	local function addLateStat(level, statId, statMapOrderIndex)
+		while statMapOrderIndex <= #statMapOrder do
+			table.insert(level, 0)
+			table.insert(level.statInterpolation, statMapOrderIndex, 1)
+			statMapOrderIndex = statMapOrderIndex + 1
+		end
+		table.insert(statMapOrder, statId)
+		statMap[statId] = #statMapOrder
+		table.insert(set.stats, #statMapOrder, { id = statId })
+		hasLateStats = true
+		return statMapOrderIndex
+	end
 
 	for indx = 1, #statsPerLevel do
 		local statRow = statsPerLevel[indx]
@@ -600,15 +616,16 @@ directiveTable.set = function(state, args, out)
 				end
 			end
 			if not statMap[stat.Id] or indx == 1 then
-				statMap[stat.Id] = #set.stats + 1
-				table.insert(set.stats, { id = stat.Id })
 				if indx == 1 then
+					statMap[stat.Id] = #set.stats + 1
+					table.insert(set.stats, { id = stat.Id })
 					table.insert(statMapOrder, stat.Id)
 					if stat.CannotGrantToMinion and not isValueInTable(set.CannotGrantToMinion, stat.Id) then
 						table.insert(set.CannotGrantToMinion, stat.Id)
 					end
 				else
 					print(label .. ": stat missing from earlier levels: ".. stat.Id)
+					statMapOrderIndex = addLateStat(level, stat.Id, statMapOrderIndex)
 				end
 			elseif statMapOrder[statMapOrderIndex] ~= stat.Id then
 				-- add missing stats
@@ -670,15 +687,16 @@ directiveTable.set = function(state, args, out)
 				end
 			end
 			if not statMap[stat.Id] or indx == 1 then
-				statMap[stat.Id] = #set.stats + 1
-				table.insert(set.stats, { id = stat.Id })
 				if indx == 1 then
+					statMap[stat.Id] = #set.stats + 1
+					table.insert(set.stats, { id = stat.Id })
 					table.insert(statMapOrder, stat.Id)
 					if stat.CannotGrantToMinion and not isValueInTable(set.CannotGrantToMinion, stat.Id) then
 						table.insert(set.CannotGrantToMinion, stat.Id)
 					end
 				else
 					print(label .. ": stat missing from earlier levels: ".. stat.Id)
+					statMapOrderIndex = addLateStat(level, stat.Id, statMapOrderIndex)
 				end
 			elseif statMapOrder[statMapOrderIndex] ~= stat.Id then
 				-- add missing stats
@@ -745,6 +763,16 @@ directiveTable.set = function(state, args, out)
 			end
 			if copy then
 				table.insert(set.constantStats, { stat.Id, grantedEffectStatSet.ConstantStatsValues[i] })
+			end
+		end
+	end
+
+	-- Levels before a stat first appears have no value for it
+	if hasLateStats then
+		for _, level in ipairs(set.levels) do
+			while #level < #statMapOrder do
+				table.insert(level, 0)
+				level.statInterpolation[#level] = 1
 			end
 		end
 	end

@@ -8780,7 +8780,7 @@ skills["MPAMudBurrowerBloodProj"] = {
 				"projectile_ballistic_angle_from_target_distance",
 			},
 			levels = {
-				[1] = { actorLevel = 1, },
+				[1] = { 0, statInterpolation = { 1, }, actorLevel = 1, },
 				[2] = { 2, statInterpolation = { 1, }, actorLevel = 50, },
 			},
 		},
