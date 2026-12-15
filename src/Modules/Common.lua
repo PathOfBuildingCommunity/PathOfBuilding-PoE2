@@ -911,30 +911,15 @@ end
 
 -- Generate a UUID for a skill
 function cacheSkillUUID(skill, env)
-	local strName = skill.activeEffect.grantedEffect.name:gsub("%s+", "") -- strip spaces
-	local strSlotName = (skill.socketGroup and skill.socketGroup.slot and skill.socketGroup.slot:upper() or "NO_SLOT"):gsub("%s+", "") -- strip spaces
-	local slotIndx = 1
-	local groupIdx = 1
-	if skill.socketGroup and skill.socketGroup.gemList and skill.activeEffect.srcInstance then
-		for idx, gem in ipairs(skill.socketGroup.gemList) do
-			-- we compare table addresses rather than names since two of the same gem
-			-- can be socketed in the same slot
-			if gem == skill.activeEffect.srcInstance then
-				slotIndx = idx
-				break
-			end
-		end
-	end
-
-	for i, group in ipairs(env.build.skillsTab.socketGroupList) do
-		if skill.socketGroup == group then
-			groupIdx = i
-			break
-		end
-	end
-
-	local weaponSet = skill.socketGroup and skill.socketGroup.usingSkillSet or env.weaponSet
-	return strName.."_"..strSlotName.."_"..tostring(slotIndx).."_"..tostring(groupIdx).."_WS"..tostring(weaponSet or 0)
+	local effect = skill.activeEffect
+	local group = skill.socketGroup
+	local name = effect.grantedEffect.name:gsub("%s+", "")
+	local slot = (group and group.slot and group.slot:upper() or "NO_SLOT"):gsub("%s+", "")
+	local gemIndex = group and group.gemList and isValueInArray(group.gemList, effect.srcInstance) or 1
+	local groupIndex = isValueInArray(env.build.skillsTab.socketGroupList, group) or 1
+	local weaponSet = group and group.usingSkillSet or env.weaponSet or 0
+	-- One gem can grant multiple effects with the same display name.
+	return name.."_"..slot.."_"..gemIndex.."_"..groupIndex.."_WS"..weaponSet.."|"..(effect.grantedEffect.id or "")
 end
 
 -- Global Cache related
