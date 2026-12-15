@@ -911,7 +911,9 @@ end
 
 -- Generate a UUID for a skill
 function cacheSkillUUID(skill, env)
-	local strName = skill.activeEffect.grantedEffect.name:gsub("%s+", "") -- strip spaces
+	local effect = skill.activeEffect.grantedEffect
+	-- A trap throw shares its name and slot with the hit. Keep the hit's saved source ID.
+	local strName = effect.skillTypes[SkillType.ThrowsTrap] and effect.id or effect.name:gsub("%s+", "")
 	local strSlotName = (skill.socketGroup and skill.socketGroup.slot and skill.socketGroup.slot:upper() or "NO_SLOT"):gsub("%s+", "") -- strip spaces
 	local slotIndx = 1
 	local groupIdx = 1
@@ -941,13 +943,32 @@ local function impaleGemId(gem)
 	return gem and (gem.gemId or gem.skillId or gem.nameSpec) or ""
 end
 
+function getImpaleSourceName(skill, env)
+	local name = skill.activeEffect.grantedEffect.name
+	local group = skill.socketGroup
+	if group then
+		for _, other in ipairs(env.player.activeSkillList) do
+			if other.socketGroup ~= group and other.activeEffect.grantedEffect.name == name then
+				local index = isValueInArray(env.build.skillsTab.socketGroupList, group)
+				local label = group.label and group.label ~= "" and " ("..group.label..")" or ""
+				return "Set "..(group.usingSkillSet or env.weaponSet).." #"..index.." - "..name..label
+			end
+		end
+	end
+	return name
+end
+
 function getImpaleSourceId(skill, env, selected)
 	local group = skill.socketGroup
+	-- The main group stays in the active skill list even when disabled.
+	if group and group.enabled == false then
+		return
+	end
 	local gemId = impaleGemId(skill.activeEffect.srcInstance)
 	local prefix = cacheSkillUUID(skill, env) .. "|" .. (skill.activeEffect.grantedEffect.id or "") .. "|"
 	local suffix = "|" .. gemId
 	local id = prefix .. (group and group.label or "") .. suffix
-	if not selected or selected == id or selected:sub(1, #prefix) ~= prefix or selected:sub(-#suffix) ~= suffix then
+	if type(selected) ~= "string" or selected == id or selected:sub(1, #prefix) ~= prefix or selected:sub(-#suffix) ~= suffix then
 		return id
 	end
 	-- Only the label changed. Keep the saved ID unless another copy could have swapped places.

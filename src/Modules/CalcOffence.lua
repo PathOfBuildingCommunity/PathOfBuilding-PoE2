@@ -479,6 +479,21 @@ local function calcHitResist(resist, minPen, pen, cannotElePenIgnore, ignoreNonN
 	return cannotElePenIgnore and resist or calcPenResist(resist, minPen, pen)
 end
 
+-- Maximum on one successful source hit. This describes supply, not the extraction rate.
+local function recordImpaleApplications(output, skillModList, cfg, modDB)
+	local count = skillModList:Sum("BASE", cfg, "ImpaleApplications")
+	local perPower = skillModList:Sum("BASE", cfg, "ImpaleApplicationsPerPower")
+	if perPower > 0 then
+		output.ImpaleMonsterPower = modDB:Override(nil, "MonsterPower") or modDB:Sum("BASE", nil, "MonsterPower")
+		count = count + perPower * output.ImpaleMonsterPower
+	end
+	count = m_max(count, 1) + skillModList:Sum("BASE", cfg, "AdditionalImpaleApplications")
+	if skillModList:Flag(cfg, "ProjectileCountAppliesToImpale") then
+		count = count + skillModList:Sum("BASE", cfg, "ProjectileCount") - 1
+	end
+	output.ImpaleMaxApplied = m_max(output.ImpaleMaxApplied or 0, count)
+end
+
 local function physicalHitReduction(damage, armour, armourMult, armourEffect, flatReduction, reductionEffect)
 	local reduction = flatReduction + calcs.armourReductionF(armour, damage * armourMult) * armourEffect
 	reduction = m_min(m_max(-data.misc.NegArmourDmgBonusCap, reduction), data.misc.EnemyPhysicalDamageReductionCap)
@@ -702,7 +717,7 @@ function calcs.offence(env, actor, activeSkill)
 		return
 	end
 	skillFlags.impaleExtract = false
-	output.ImpaleSourceMagnitude = env.impaleStoredDamage or 0
+	output.ImpaleSourceMagnitude = actor == env.player and env.impaleStoredDamage or 0
 
 	-- Calculate armour break
 	output.ArmourBreakPerHit = calcLib.val(skillModList, "ArmourBreakPerHit", skillCfg)
@@ -3587,8 +3602,8 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
 	local impaleTakenAdjustment = 0
+	local extraction = breakdown and (env.impaleStoredDamage or 0) > 0 and { base = 0, fixed = 0, chance = 0, maximum = 0, potential = 0 }
 	local impaleUptime = (env.impaleStoredDamage or 0) > 0 and m_min(m_max(tonumber(env.configInput.impaleUptime) or 100, 0), 100) / 100 or 0
-	local impalesAtFullUptime
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
 		local source = pass.source
@@ -4379,8 +4394,8 @@ function calcs.offence(env, actor, activeSkill)
 		output.ImpaleAddedDamage = 0
 		output.ImpalesPerHit = 0
 		-- The source selector reads each skill's cached MAIN result, even before a source is selected.
-		local checkImpaleSource = env.impaleSourceOnly or (env.mode == "MAIN" and actor == env.player and skillModList:HasMod("BASE", cfg, "ImpaleChance"))
-		local checkImpaleExtraction = (env.impaleStoredDamage or 0) > 0 and actor == env.player and skillFlags.attack
+		local checkImpaleSource = actor == env.player and (env.impaleSourceOnly or (env.mode == "MAIN" and skillModList:HasMod("BASE", cfg, "ImpaleChance")))
+		local checkImpaleExtraction = globalOutput.ImpaleSourceMagnitude > 0 and (skillFlags.attack or skillData.canExtractImpale)
 
 		for pass = 1, 2 do
 			-- Pass 1 is critical strike damage, pass 2 is non-critical strike
@@ -4449,23 +4464,40 @@ function calcs.offence(env, actor, activeSkill)
 						local impaleCfg = copyTable(cfg, true)
 						impaleCfg.overrideCond = copyTable(cfg.overrideCond or {}, true)
 						impaleCfg.overrideCond.CriticalStrike = pass == 1
-						local impaleChance = m_min(m_max(skillModList:Sum("BASE", impaleCfg, "ImpaleChance"), 0), 100) / 100
-						if checkImpaleSource and impaleChance > 0 then
+						local passWeight = pass == 1 and output.CritChance / 100 or (1 - output.CritChance / 100)
+						local impaleChance = skillModList:Flag(impaleCfg, "CannotImpale") and 0 or m_min(m_max(skillModList:Sum("BASE", impaleCfg, "ImpaleChance"), 0), 100) / 100
+						if checkImpaleSource and impaleChance > 0 and damageTypeHitAvg > 0 then
 							-- Average only hits that land and inflict Impale, including each hand's accuracy.
-							local weight = impaleChance * (output.HitChance or 100) / 100 * (pass == 1 and output.CritChance / 100 or (1 - output.CritChance / 100))
+							local weight = impaleChance * output.HitChance / 100 * passWeight
+							if env.impaleSourceOnly and weight > 0 then
+								recordImpaleApplications(globalOutput, skillModList, impaleCfg, modDB)
+							end
 							output.ImpaleSourceWeight = output.ImpaleSourceWeight + weight
 							output.ImpaleSourcePhysical = output.ImpaleSourcePhysical + damageTypeHitAvg * weight
 							output.ImpaleSourceDamage = output.ImpaleSourceDamage + damageTypeHitAvg * data.gameConstants.ImpalePercentage * calcLib.mod(skillModList, impaleCfg, "ImpaleEffect") * weight
-						elseif checkImpaleExtraction and impaleChance == 0 and not skillModList:Flag(impaleCfg, "CannotExtractImpale") then
+						elseif checkImpaleExtraction and impaleChance == 0 and output.HitChance > 0 and not skillModList:Flag(impaleCfg, "CannotExtractImpale") then
+							local fixed = skillModList:Sum("BASE", impaleCfg, "AdditionalImpaleExtractions")
 							local additional = m_max(skillModList:Sum("BASE", impaleCfg, "SurpassingImpaleExtractionChance"), 0) / 100
-							-- Each full 100% guarantees another extraction. Assume enough Impales of the source's average magnitude.
-							local guaranteed = m_floor(additional)
-							impaleDamage = env.impaleStoredDamage * (1 + guaranteed)
-							extraImpaleChance = additional - guaranteed
-							local count = 1 + additional
+							-- Cap the two possible whole-hit outcomes before weighting them by uptime.
+							local capacity = m_min(1 + fixed + additional, globalOutput.ImpaleStacksMax)
+							local count = m_min(capacity, globalOutput.ImpaleExtractionLimit)
+							local guaranteed = m_floor(count)
+							impaleDamage = env.impaleStoredDamage * guaranteed
+							extraImpaleChance = count - guaranteed
 							averageImpaleDamage = env.impaleStoredDamage * (impaleUptime * count)
-							output.ImpalesPerHit = output.ImpalesPerHit + count * (pass == 1 and output.CritChance / 100 or (1 - output.CritChance / 100))
-							skillFlags.impaleExtract = true
+							output.ImpalesPerHit = output.ImpalesPerHit + count * passWeight
+							if extraction and passWeight > 0 then
+								-- Show the skill's potential before the configured limit or uptime, even at zero uptime.
+								local weight = passWeight * output.HitChance
+								extraction.maximum = m_max(extraction.maximum, m_ceil(capacity))
+								extraction.potential = extraction.potential + capacity * weight
+								extraction.base = extraction.base + weight
+								extraction.fixed = extraction.fixed + fixed * weight
+								extraction.chance = extraction.chance + additional * weight
+							end
+							if passWeight > 0 then
+								skillFlags.impaleExtract = true
+							end
 						end
 					end
 
@@ -4482,6 +4514,7 @@ function calcs.offence(env, actor, activeSkill)
 						output[damageType.."StoredHitMax"] = damageTypeHitMax + averageImpaleDamage
 					end
 
+					local addedImpaleDamage = averageImpaleDamage
 					if (damageTypeHitMin ~= 0 or damageTypeHitMax ~= 0 or impaleDamage > 0) and env.mode_effective then
 						-- Apply enemy resistances and damage taken modifiers
 						local resist = 0
@@ -4601,25 +4634,25 @@ function calcs.offence(env, actor, activeSkill)
 						if impaleDamage > 0 then
 							-- Armour is nonlinear. Weight the unassisted, guaranteed and extra-extraction hits after mitigation.
 							local taken = (1 + takenInc / 100) * takenMore
-							local guaranteed = impaleUptime * (1 - extraImpaleChance) * taken * (usesResistance and (1 - calcHitResist(impaleResist, 0, 0, false, ignoreNonNegativeEleRes) / 100) or 1)
-							local extra = impaleUptime * extraImpaleChance * taken * (usesResistance and (1 - calcHitResist(extraImpaleResist, 0, 0, false, ignoreNonNegativeEleRes) / 100) or 1)
-							local hitMult = (1 - impaleUptime) * effMult + guaranteed + extra
-							local added = impaleDamage * (guaranteed + extra) + env.impaleStoredDamage * extra
-							local gain = damageTypeHitAvg * (hitMult - effMult) + added
+							local guaranteed = impaleUptime * (1 - extraImpaleChance)
+							local extra = impaleUptime * extraImpaleChance
+							effectiveResist = (1 - impaleUptime) * effectiveResist + guaranteed * impaleResist + extra * extraImpaleResist
+							local hitMult = taken * (usesResistance and (1 - effectiveResist / 100) or 1)
+							guaranteed = guaranteed * taken * (usesResistance and (1 - impaleResist / 100) or 1)
+							extra = extra * taken * (usesResistance and (1 - extraImpaleResist / 100) or 1)
+							addedImpaleDamage = impaleDamage * (guaranteed + extra) + env.impaleStoredDamage * extra
+							local gain = damageTypeHitAvg * (hitMult - effMult) + addedImpaleDamage
+							effMult = hitMult
 							local weight = pass == 1 and output.CritChance / 100 or (1 - output.CritChance / 100)
 							output.ImpaleAddedDamage = output.ImpaleAddedDamage + gain * weight
 							if breakdown then
 								-- Isolate damage taken modifiers so the remaining difference is the effect of physical reduction on the whole hit.
 								impaleTakenAdjustment = impaleTakenAdjustment + averageImpaleDamage * (taken - 1) * weight
 							end
-							damageTypeHitMin = damageTypeHitMin * hitMult + added
-							damageTypeHitMax = damageTypeHitMax * hitMult + added
-							damageTypeHitAvg = damageTypeHitAvg * hitMult + added
-						else
-							damageTypeHitMin = damageTypeHitMin * effMult
-							damageTypeHitMax = damageTypeHitMax * effMult
-							damageTypeHitAvg = damageTypeHitAvg * effMult
 						end
+						damageTypeHitMin = damageTypeHitMin * effMult + addedImpaleDamage
+						damageTypeHitMax = damageTypeHitMax * effMult + addedImpaleDamage
+						damageTypeHitAvg = damageTypeHitAvg * effMult + addedImpaleDamage
 						output[damageType.."EffMult"] = effMult
 						local breakdownResist = invertChance > 0 and resist or normalHitResist
 						if pass == 2 and breakdown and (effMult ~= 1 or sourceRes ~= damageType or invertChance > 0) and cannotElePenIgnore then
@@ -4636,7 +4669,12 @@ function calcs.offence(env, actor, activeSkill)
 						damageTypeHitAvg = damageTypeHitAvg + averageImpaleDamage
 					end
 					if pass == 2 and breakdown then
-						t_insert(breakdown[damageType], s_format("= %d to %d", damageTypeHitMin, damageTypeHitMax))
+						if addedImpaleDamage > 0 then
+							t_insert(breakdown[damageType], s_format("+ %.2f ^8(extracted Impale damage)", addedImpaleDamage))
+							t_insert(breakdown[damageType], s_format("= %.2f to %.2f", damageTypeHitMin, damageTypeHitMax))
+						else
+							t_insert(breakdown[damageType], s_format("= %d to %d", damageTypeHitMin, damageTypeHitMax))
+						end
 					end
 				else
 					if breakdown then
@@ -5058,14 +5096,6 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpalesPerHit = hits > 0 and (main.ImpalesPerHit * main.HitChance + off.ImpalesPerHit * off.HitChance) / hits or 0
 		else
 			combineStat("ImpalesPerHit", "AVERAGE")
-		end
-		if skillFlags.impaleExtract then
-			-- Keep the weighted count for the breakdown even when configured uptime is zero.
-			impalesAtFullUptime = output.ImpalesPerHit
-			output.ImpalesPerHit = impalesAtFullUptime * impaleUptime
-			for _, pass in ipairs(passList) do
-				pass.output.ImpalesPerHit = pass.output.ImpalesPerHit * impaleUptime
-			end
 		end
 		combineStat("ImpaleExtractAverageDamage", "DPS")
 		combineStat("ImpaleExtractDPS", "DPS")
@@ -6746,6 +6776,17 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	local impalesAtFullUptime = output.ImpalesPerHit
+	if skillFlags.impaleExtract then
+		-- Spell passes already write to the global output.
+		if isAttack then
+			for _, pass in ipairs(passList) do
+				pass.output.ImpalesPerHit = pass.output.ImpalesPerHit * impaleUptime
+			end
+		end
+		output.ImpalesPerHit = impalesAtFullUptime * impaleUptime
+	end
+
 	-- The Impale + Hit DPS power report uses the full hit, even for skills that display average damage.
 	if env.mode == "CALCULATOR" then
 		output.WithImpaleDPS = output.TotalDPS
@@ -6754,18 +6795,50 @@ function calcs.offence(env, actor, activeSkill)
 		-- Use the effective multiplier across the hands and critical hits that actually apply Impale.
 		local storedFraction = data.gameConstants.ImpalePercentage
 		local magnitude = output.ImpaleSourceMagnitude / (env.impaleSourceHit * storedFraction)
+		breakdown.ImpaleMaxApplied = {
+			s_format("%d ^8(maximum Impales applied by one successful %s hit)", output.ImpaleMaxApplied, env.impaleSourceName),
+			"^8This count is before the stack limit. Impales can accumulate across hits.",
+			"^8Set uptime separately to reflect how often Impales are available.",
+		}
+		if output.ImpaleMonsterPower then
+			t_insert(breakdown.ImpaleMaxApplied, s_format("^8Assumes %g Monster Power.", output.ImpaleMonsterPower))
+		end
 		breakdown.ImpaleSourceMagnitude = {
 			s_format("%.1f ^8(%s average physical hit before mitigation)", env.impaleSourceHit, env.impaleSourceName),
 			s_format("x %g%% ^8(base damage stored)", storedFraction * 100),
 			s_format("x %.3f ^8(Impale magnitude)", magnitude),
 			s_format("= %.2f ^8(physical damage stored per Impale)", output.ImpaleSourceMagnitude),
 		}
-		breakdown.ImpalesPerHit = {
-			s_format("%.2f ^8(average Impales per landed hit at full uptime)", impalesAtFullUptime),
-			s_format("x %.2f%% ^8(uptime)", impaleUptime * 100),
-			s_format("= %.2f ^8(Impales extracted per hit)", output.ImpalesPerHit),
-			"^8Assumes enough Impales are available during uptime.",
+		if output.ImpaleMaxApplied > 1 then
+			t_insert(breakdown.ImpaleSourceMagnitude, "^8Each successful source hit is weighted once, regardless of how many Impales it applies.")
+		end
+		local hits = skillFlags.bothWeaponAttack and (output.MainHand.HitChance + output.OffHand.HitChance) or output.HitChance
+		output.ImpaleMaxExtracted = extraction.maximum
+		output.ImpaleExtractionPotential = extraction.potential / hits
+		local counts = {
+			s_format("%.2f ^8(base extraction, averaged over landed hits)", extraction.base / hits),
+			s_format("+ %.2f ^8(fixed additional extractions)", extraction.fixed / hits),
+			s_format("+ %.2f ^8(average from Surpassing chance)", extraction.chance / hits),
 		}
+		local stackReduction = (extraction.base + extraction.fixed + extraction.chance - extraction.potential) / hits
+		if stackReduction >= 0.005 then
+			t_insert(counts, s_format("- %.2f ^8(source stack limit)", stackReduction))
+		end
+		local limited = output.ImpaleExtractionPotential - impalesAtFullUptime
+		if limited >= 0.005 then
+			t_insert(counts, s_format("- %.2f ^8(configured extraction limit)", limited))
+		end
+		t_insert(counts, s_format("= %.2f ^8(average extractions per landed hit at full uptime)", impalesAtFullUptime))
+		t_insert(counts, s_format("x %.2f%% ^8(configured uptime)", impaleUptime * 100))
+		t_insert(counts, s_format("= %.2f ^8(average Impales extracted per landed hit)", output.ImpalesPerHit))
+		if tonumber(env.configInput.impaleExtractionLimit) then
+			t_insert(counts, s_format("^8Extraction limit per eligible hit: %d", output.ImpaleExtractionLimit))
+		else
+			t_insert(counts, "^8Assumes enough Impales are available during uptime.")
+		end
+		t_insert(counts, "^8Uptime is the share of eligible hits that find Impales.")
+		t_insert(counts, "^8Source hit rate and application chance are not simulated.")
+		breakdown.ImpalesPerHit = counts
 		local count = output.ImpalesPerHit
 		if skillFlags.bothWeaponAttack then
 			-- Match ImpaleAddedDamage's hand weights before hit chance is applied.
@@ -6776,7 +6849,7 @@ function calcs.offence(env, actor, activeSkill)
 		local raw = output.ImpaleSourceMagnitude * count
 		local reductionAdjustment = output.ImpaleAddedDamage - raw - impaleTakenAdjustment
 		local lines = copyTable(breakdown.ImpaleSourceMagnitude)
-		t_insert(lines, s_format("x %.2f ^8(average Impales extracted, including uptime)", count))
+		t_insert(lines, s_format("x %.2f ^8(average Impales extracted before accuracy, including uptime)", count))
 		t_insert(lines, s_format("= %.2f ^8(added physical damage before mitigation)", raw))
 		if m_abs(impaleTakenAdjustment) >= 0.005 then
 			t_insert(lines, s_format("%+.2f ^8(enemy damage taken modifiers)", impaleTakenAdjustment))
@@ -6787,7 +6860,7 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(lines, "^8Crushed can make damage reduction negative, increasing damage.")
 			end
 		end
-		t_insert(lines, s_format("= %.2f ^8(average gain per hit after mitigation)", output.ImpaleAddedDamage))
+		t_insert(lines, s_format("= %.2f ^8(average gain per hit after mitigation, before accuracy)", output.ImpaleAddedDamage))
 		breakdown.ImpaleAddedDamage = lines
 
 		local gain = copyTable(lines)

@@ -37,6 +37,20 @@ local function FullLifeTooltip(modList, build)
 	return out
 end
 
+local function ImpaleExtractionTooltip(modList, build)
+	local text = "Limits how many Impales each eligible hit can extract.\nLeave blank to allow full extraction. Enter 0 to prevent extraction."
+	local output = build.calcsTab.mainOutput
+	local skill = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.mainSkill
+	if skill and output and output.ImpaleMaxExtracted then
+		local maximum = output.ImpaleMaxExtracted
+		text = text .. s_format("\n\n%s can extract up to %d %s per hit.\nWith this field blank and 100%% uptime, the average is %.2f per landed hit.",
+			skill.activeEffect.grantedEffect.name, maximum, maximum == 1 and "Impale" or "Impales", output.ImpaleExtractionPotential)
+	else
+		text = text .. "\n\nSelect a valid Impale source and an eligible skill to see the extraction limit."
+	end
+	return text .. "\nSee Calcs tab for more detail"
+end
+
 local function questModsRewards(source, line, modList)
 	local strippedLine = StripEscapes(line):gsub("^[%s?]+", ""):gsub("[%s?]+$", "")
 	local mods, extra = modLib.parseMod(strippedLine)
@@ -813,8 +827,9 @@ Huge sets the radius to 11.
 		modList:NewMod("TotalCompanionLife", "OVERRIDE", val, "Config")
 	end },
 	{ section = "Impale", col = 1 },
-	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill that applies Impale." },
-	{ var = "impaleUptime", type = "countAllowZero", label = "Impale uptime %:", defaultState = 100, tooltip = "Set how often eligible hits find Impales (0-100%). PoB calculates additional extractions." },
+	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill that applies Impale.\nGive duplicate skill groups distinct labels before selecting a source. Otherwise, reordering identical groups can change the source." },
+	{ var = "impaleUptime", type = "countAllowZero", label = "Impale uptime %:", defaultState = 100, tooltip = "Set the percentage of eligible hits that find Impales (0-100%).\nAccount for the source's hit rate and application chance. PoB does not simulate stack generation or depletion." },
+	{ var = "impaleExtractionLimit", type = "countAllowZero", label = "Impales Extracted per Hit:", tooltip = ImpaleExtractionTooltip },
 	-- Section: Combat options
 	{ section = "When In Combat", col = 1 },
 	{ var = "usePowerCharges", type = "check", label = "Do you use Power Charges?", apply = function(val, modList, enemyModList)
@@ -1616,9 +1631,7 @@ Huge sets the radius to 11.
 	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
 		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales on enemy (if not maximum):", ifFlag = "impale", apply = function(val, modList, enemyModList)
-		enemyModList:NewMod("Multiplier:ImpaleStacks", "BASE", val, "Config", { type = "Condition", var = "Combat" })
-	end },
+	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "Impales on Enemy:", ifEnemyMult = "ImpaleStacks", tooltip = "Impales on the target for modifiers that count them. This does not limit extractions." },
 	{ var = "multiplierFragileRegrowth", type = "count", label = "# of Fragile Regrowth Stacks:", ifMult = "FragileRegrowthCount", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FragileRegrowthCount", "BASE", m_min(val,10), "Config", { type = "Condition", var = "Combat" })
 	end },

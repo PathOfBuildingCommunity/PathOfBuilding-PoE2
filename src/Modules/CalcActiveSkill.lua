@@ -177,6 +177,10 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 		activeEffect.statSet.skillFlags = skillFlags
 	end
 	skillFlags.hit = skillFlags.hit or activeSkill.skillTypes[SkillType.Attack] or activeSkill.skillTypes[SkillType.Damage] or activeSkill.skillTypes[SkillType.Projectile]
+	-- Throwing a trap is an attack, but only the triggered effect deals the hit.
+	if activeSkill.skillTypes[SkillType.ThrowsTrap] and not activeSkill.skillTypes[SkillType.Hit] then
+		skillFlags.hit = nil
+	end
 	-- Some 1.0 skill stats ship with empty baseFlags. Fall back to the skill type so
 	-- these attacks still get their weapon flags and the mods that use them.
 	skillFlags.attack = skillFlags.attack or activeSkill.skillTypes[SkillType.Attack]

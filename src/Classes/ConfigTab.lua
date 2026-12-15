@@ -317,7 +317,10 @@ function ConfigTabClass:ConfigTab(build)
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tonumber(buf)
 					else
 						local value = tonumber(buf)
-						if varData.var == "impaleUptime" and value and (value < 0 or value > 100) then
+						if varData.var == "impaleExtractionLimit" and value and value < 0 then
+							value = 0
+							control:SetText(value)
+						elseif varData.var == "impaleUptime" and value and (value < 0 or value > 100) then
 							value = m_min(m_max(value, 0), 100)
 							control:SetText(value)
 						end
@@ -1010,6 +1013,10 @@ function ConfigTabClass:Load(xml, fileName)
 end
 
 function ConfigTabClass:GetDefaultState(var, varType)
+	-- Preserve explicit zero separately from a blank Impale input.
+	if var == "impaleExtractionLimit" or var == "multiplierImpalesOnEnemy" then
+		return nil
+	end
 	if self.configSets[self.activeConfigSetId].placeholder[var] ~= nil then
 		return self.configSets[self.activeConfigSetId].placeholder[var]
 	end
@@ -1097,13 +1104,16 @@ function ConfigTabClass:UpdateImpaleSourceList(force)
 		end
 		if cache[uuid] and (cache[uuid].Env.player.output.ImpaleSourceDamage or 0) > 0 then
 			local id = getImpaleSourceId(skill, env, selected)
-			t_insert(list, { val = id, label = skill.activeEffect.grantedEffect.name })
-			selectedFound = selectedFound or id == selected
+			if id then
+				t_insert(list, { val = id, label = getImpaleSourceName(skill, env) })
+				selectedFound = selectedFound or id == selected
+			end
 		end
 	end
 	if not selectedFound then
 		t_insert(list, { val = selected, label = "Unavailable (reselect)" })
 	end
+	control.enableDroppedWidth = true
 	control:SetList(list)
 	control.selIndex = 1
 	control:SelByValue(selected, "val")

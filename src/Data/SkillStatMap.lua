@@ -2399,9 +2399,8 @@ return function(mod, flag, skill)
 	mod("ImpaleEffect", "INC", nil)
 },
 ["inflict_impale_X_times_on_hit"] = {
-	-- This counts applications per hit. Each such hit is guaranteed to Impale.
-	mod("ImpaleChance", "BASE", nil),
-	value = 100,
+	{ mod("ImpaleChance", "BASE", nil), value = 100 },
+	mod("ImpaleApplications", "BASE", nil),
 },
 ["impale_magnitude_+%"] = {
 	mod("ImpaleEffect", "INC", nil)
@@ -2409,10 +2408,23 @@ return function(mod, flag, skill)
 ["active_skill_impale_magnitude_+%_final"] = {
 	mod("ImpaleEffect", "MORE", nil)
 },
-["cannot_extract_impale"] = {
-	flag("CannotExtractImpale")
+["inflict_X_impales_on_hit_per_monster_power"] = {
+	{ mod("ImpaleChance", "BASE", nil), value = 100 },
+	mod("ImpaleApplicationsPerPower", "BASE", nil),
 },
-["cannot_consume_impale"] = {
+["base_modifiers_to_number_of_projectiles_instead_apply_to_number_of_impales_inflicted"] = {
+	flag("ProjectileCountAppliesToImpale"),
+},
+["extract_up_to_X_additional_impale_stacks_on_hit"] = {
+	mod("AdditionalImpaleExtractions", "BASE", nil)
+},
+["cannot_impale"] = {
+	flag("CannotImpale")
+},
+["spells_can_extract_impale"] = {
+	skill("canExtractImpale", true)
+},
+["cannot_extract_impale"] = {
 	flag("CannotExtractImpale")
 },
 ["spell_impale_on_crit_%_chance"] = {

@@ -125,7 +125,9 @@ return function(modDB, output, actor)
 		end
 		effectiveResist = effectiveResist or calcPenResist(resist)
 
-		if sourceRes and sourceRes ~= damageType then
+		if damageType == "Physical" and effectiveResist ~= resist and useRes then
+			t_insert(out, s_format("Enemy %s: %.2f%% ^8(weighted by Impale extractions and uptime)", resistLabel, effectiveResist))
+		elseif sourceRes and sourceRes ~= damageType then
 			t_insert(out, s_format("Enemy %s: %d%% ^8(%s)", resistLabel, resist, sourceRes))
 		elseif resist ~= 0 then
 			t_insert(out, s_format("Enemy %s: %d%%", resistLabel, resist))

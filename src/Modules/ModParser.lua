@@ -2317,6 +2317,13 @@ local function parseLeechRateMod(resStr, numStr, modType, neg)
 	return { mod(combineToUpper(resStr) .. "LeechRate", modType, neg and -num or num) }
 end
 
+local function impaleOnHit(count, flags, ...)
+	return {
+		mod("ImpaleChance", "BASE", 100, nil, flags, 0, ...),
+		mod("ImpaleApplications", "BASE", tonumber(count), nil, flags, 0, ...),
+	}
+end
+
 -- forward declarations
 local dmgTypes
 -- List of special modifiers
@@ -4174,6 +4181,13 @@ local specialModList = {
 	} end,
 	["(%d+)%% chance for blade vortex and blade blast to impale enemies on hit"] = function(num) return {  mod("ImpaleChance", "BASE", num, { type = "SkillName", skillNameList = { "Blade Vortex", "Blade Blast" }, includeTransfigured = true }) } end,
 	["critical hits with spells inflict impale"] = { mod("ImpaleChance", "BASE", 100, nil, ModFlag.Spell, { type = "Condition", var = "CriticalStrike" }) },
+	["you can apply %+(%d+) maximum impales on targets"] = function(num) return { mod("ImpaleMaximumStacks", "BASE", num) } end,
+	["extracts an additional impale on hit"] = { mod("AdditionalImpaleExtractions", "BASE", 1, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }) },
+	["hits with this weapon impale (%d+) times"] = function(num) return impaleOnHit(num, ModFlag.Weapon, { type = "Condition", var = "{Hand}Attack" }) end,
+	["hits with this weapon impale frozen enemies (%d+) times"] = function(num) return impaleOnHit(num, ModFlag.Weapon, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) end,
+	["hits impale frozen enemies (%d+) times"] = function(num) return impaleOnHit(num, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) end,
+	["impaling hits with this weapon impale %+(%d+) times?"] = function(num) return { mod("AdditionalImpaleApplications", "BASE", num, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }) } end,
+	["hits with empowered attacks impale"] = { mod("ImpaleChance", "BASE", 100, nil, ModFlag.Attack, 0, { type = "Condition", var = "Empowered" }) },
 	["%+?(%d+)%% surpassing chance to extract an additional impale"] = function(num) return { mod("SurpassingImpaleExtractionChance", "BASE", num) } end,
 	["critical hits impale"] = { mod("ImpaleChance", "BASE", 100, nil, 0, { type = "Condition", var = "CriticalStrike" }) },
 	["critical hits inflict impale"] = { mod("ImpaleChance", "BASE", 100, nil, 0, { type = "Condition", var = "CriticalStrike" }) },

@@ -40,12 +40,12 @@ end
 
 local function getImpaleStoredDamage(env)
 	local selected = env.configInput.impaleSource
-	if env.impaleSourceOnly or not selected or selected == "" then
+	if env.impaleSourceOnly or type(selected) ~= "string" or selected == "" then
 		return
 	end
 	local effect = env.player.mainSkill.activeEffect
 	local flags = (env.mode == "CALCS" and effect.statSetCalcs or effect.statSet).skillFlags
-	if not flags.attack or flags.disable or flags.fakeHit then
+	if flags.disable or not flags.hit or flags.fakeHit or not (flags.attack or env.player.mainSkill.skillData.canExtractImpale) then
 		return
 	end
 	for _, skill in ipairs(env.player.activeSkillList) do
@@ -59,9 +59,23 @@ local function getImpaleStoredDamage(env)
 				error(sourceEnv, 0)
 			end
 			local output = sourceEnv and sourceEnv.player.output
-			if output and (output.ImpaleSourceWeight or 0) > 0 then
+			if output and (output.ImpaleSourceWeight or 0) > 0 and output.ImpaleSourceDamage > 0 then
 				local weight = output.ImpaleSourceWeight
-				return output.ImpaleSourceDamage / weight, output.ImpaleSourcePhysical / weight, skill.activeEffect.grantedEffect.name
+				env.player.output.ImpaleMaxApplied = output.ImpaleMaxApplied
+				env.player.output.ImpaleMonsterPower = output.ImpaleMonsterPower
+				local sourceName = getImpaleSourceName(skill, env)
+				local maxStacks = sourceEnv.modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
+				if env.player.breakdown then
+					-- The source may use a different weapon set from the extracting skill.
+					local base = data.gameConstants.ImpaleMaximumStacks
+					env.player.breakdown.ImpaleStacksMax = {
+						s_format("%d ^8(base maximum Impales)", base),
+						s_format("%+d ^8(modifiers to maximum Impales)", maxStacks - base),
+						s_format("= %d ^8(maximum Impales on one target with %s)", maxStacks, sourceName),
+						modList = sourceEnv.modDB:Tabulate("BASE", nil, "ImpaleMaximumStacks"),
+					}
+				end
+				return output.ImpaleSourceDamage / weight, output.ImpaleSourcePhysical / weight, sourceName, maxStacks
 			end
 			return
 		end
@@ -3433,16 +3447,6 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
-	-- Fix the configured impale stacks on the enemy
-	-- 		If the config is missing (blank), then use the maximum number of stacks
-	--		If the config is larger than the maximum number of stacks, replace it with the correct maximum
-	local maxImpaleStacks = modDB:Sum("BASE", nil, "ImpaleStacksMax") * (1 + modDB:Sum("BASE", nil, "ImpaleAdditionalDurationChance") / 100)
-	if not enemyDB:HasMod("BASE", nil, "Multiplier:ImpaleStacks") then
-		enemyDB:NewMod("Multiplier:ImpaleStacks", "BASE", maxImpaleStacks, "Config", { type = "Condition", var = "Combat" })
-	elseif enemyDB:Sum("BASE", nil, "Multiplier:ImpaleStacks") > maxImpaleStacks then
-		enemyDB:ReplaceMod("Multiplier:ImpaleStacks", "BASE", maxImpaleStacks, "Config", { type = "Condition", var = "Combat" })
-	end
-
 	-- Check for extra auras
 	buffExports["Aura"]["extraAura"] = { effectMult = 1, modList = new("ModList"):ModList() }
 	for _, value in ipairs(modDB:List(nil, "ExtraAura")) do
@@ -3771,7 +3775,18 @@ function calcs.perform(env, skipEHP)
 	end
 
 	calcs.triggers(env, env.player)
-	env.impaleStoredDamage, env.impaleSourceHit, env.impaleSourceName = getImpaleStoredDamage(env)
+	env.impaleStoredDamage, env.impaleSourceHit, env.impaleSourceName, output.ImpaleStacksMax = getImpaleStoredDamage(env)
+	-- An extraction limit never grants per-Impale bonuses on the enemy.
+	if output.ImpaleStacksMax then
+		local limit = tonumber(env.configInput.impaleExtractionLimit)
+		output.ImpaleExtractionLimit = m_min(m_max(m_floor(limit or output.ImpaleStacksMax), 0), output.ImpaleStacksMax)
+	end
+	local stacks = tonumber(env.configInput.multiplierImpalesOnEnemy)
+	if stacks then
+		local maximum = output.ImpaleStacksMax or modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
+		output.ImpaleStacks = m_min(m_max(m_floor(stacks), 0), maximum)
+		enemyDB:NewMod("Multiplier:ImpaleStacks", "BASE", output.ImpaleStacks, "Config", { type = "Condition", var = "Combat" })
+	end
 	calcs.offence(env, env.player, env.player.mainSkill)
 
 	if env.minion then
