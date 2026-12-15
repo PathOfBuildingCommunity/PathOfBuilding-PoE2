@@ -113,8 +113,7 @@ local lineFlags = {
 	["prefix"] = true,
 	["suffix"] = true,
 }
--- Line flags that are kept on crafted affixes
-const affixFlags = { "fractured", "desecrated", "crafted" }
+const affixFlags = itemLib.affixFlags
 
 local function baseHasImplicitLine(item, line)
 	for _, base in ipairs(item.baseCandidates or { item.base }) do

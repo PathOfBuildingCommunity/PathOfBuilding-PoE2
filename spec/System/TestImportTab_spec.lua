@@ -261,8 +261,24 @@ describe("ImportTab", function()
 		assert.are.equals(2, drop.rollCount)
 		drop.rollSliders[2]:SetVal(1)
 		assert.are.equals("Adds 2 to 40 Lightning damage to Attacks", displayItem.explicitModLines[1].line)
-		drop.slider:SetVal(drop.slider.val)
+		drop.slider.changeFunc(drop.slider.val)
 		assert.are.equals(1, displayItem.prefixes[1].range[2])
+		-- Affixes chosen from the dropdown start with one range for all values
+		displayItem.prefixes[1].range = 0.5
+		drop.slider.changeFunc(drop.slider.val)
+		assert.are.equals(0.5, displayItem.prefixes[1].range[2])
+		assert.are.equals(0.5, drop.rollSliders[2].val)
+
+		-- Choosing another affix keeps the flags of the slot
+		local suffixDrop
+		for i = 1, displayItem.affixLimit do
+			local control = build.itemsTab.controls["displayItemAffix" .. i]
+			if control.outputTable == "suffixes" and control.outputIndex == 1 then
+				suffixDrop = control
+			end
+		end
+		suffixDrop:SetSel(suffixDrop.selIndex == 2 and 3 or 2)
+		assert.True(displayItem.suffixes[1].crafted)
 	end)
 
 	it("names stats that are indexes or hashes into game data", function()

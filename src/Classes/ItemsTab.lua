@@ -119,6 +119,15 @@ local function getSortedModValue(item, listMod, sortOption, calcFunc, slotName, 
 	return value
 end
 
+-- Gives each value of an affix that rolls separately its own range
+local function fillAffixRanges(affix, rollCount)
+	local ranges = type(affix.range) == "table" and affix.range or { }
+	for roll = 1, rollCount do
+		ranges[roll] = ranges[roll] or tonumber(affix.range) or main.defaultItemAffixQuality
+	end
+	affix.range = ranges
+end
+
 local function sortModList(modList, stat, getSortValue)
 	if stat then
 		for _, listMod in ipairs(modList) do
@@ -937,7 +946,11 @@ holding Shift will put it in the second.]])
 			return range
 		end
 		drop = new("DropDownControl"):DropDownControl({ "TOPLEFT", prev, "TOPLEFT" }, { i == 1 and 40 or 0, 0, 418, 20 }, nil, function(index, value)
-			local affix = { modId = "None", fractured = self.displayItem[drop.outputTable][drop.outputIndex].fractured }
+			local oldAffix = self.displayItem[drop.outputTable][drop.outputIndex]
+			local affix = { modId = "None" }
+			for _, flag in ipairs(itemLib.affixFlags) do
+				affix[flag] = oldAffix[flag]
+			end
 			if value.modId then
 				affix.modId = value.modId
 				affix.range = slider.val
@@ -1087,6 +1100,14 @@ holding Shift will put it in the second.]])
 
 			range = verifyRange(range, index, drop)
 			-- The first value's slider also selects the tier, and doesn't change the other values when they roll separately
+			local _, rollCount = itemLib.getModLineRanges(self.displayItem.affixes[affix.modId])
+			drop.rollCount = rollCount > 1 and rollCount or nil
+			if drop.rollCount then
+				fillAffixRanges(affix, rollCount)
+				for k, rollSlider in pairs(drop.rollSliders) do
+					rollSlider.val = m_min(1, m_max(0, affix.range[k] or main.defaultItemAffixQuality))
+				end
+			end
 			if type(affix.range) == "table" then
 				affix.range[1] = range
 			else
@@ -1137,12 +1158,8 @@ holding Shift will put it in the second.]])
 		for k = 2, maxRollCount do
 			local rollSlider = new("SliderControl"):SliderControl({ "TOPLEFT", drop.rollSliders[k - 1] or slider, "BOTTOMLEFT" }, { 0, 2, 100, 16 }, function(val)
 				local affix = self.displayItem[drop.outputTable][drop.outputIndex]
-				local ranges = type(affix.range) == "table" and affix.range or { }
-				for roll = 1, drop.rollCount do
-					ranges[roll] = ranges[roll] or tonumber(affix.range) or main.defaultItemAffixQuality
-				end
-				ranges[k] = val
-				affix.range = ranges
+				fillAffixRanges(affix, drop.rollCount)
+				affix.range[k] = val
 				self.displayItem:Craft()
 				self:UpdateDisplayItemTooltip()
 			end)
