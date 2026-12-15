@@ -57,6 +57,9 @@ local COMMANDS = {
 	{ action = "call", params = { "path", "args?" }, description = "Call a Lua method by dotted path, e.g. modes.BUILD.spec.Undo." },
 	{ action = "get", params = { "path" }, description = "Read a scalar value or table size by dotted path." },
 	{ action = "popup_close", params = {}, description = "Close the currently open popup." },
+	{ action = "import_list", params = {}, description = "Fetch the account's character list using the GUI's live OAuth token." },
+	{ action = "import_state", params = {}, description = "Import tab mode/status (wait for mode SELECTCHAR before importing)." },
+	{ action = "import_character", params = { "name" }, description = "Import a character's passives, jewels, items and skills from the account, then save the build." },
 }
 
 local function ok(data)
@@ -424,6 +427,56 @@ function agentBridge:Handle(command)
 			result.entries = count
 		end
 		return ok(result)
+	elseif action == "import_list" then
+		if not build then
+			return fail("no build loaded")
+		end
+		build.importTab:DownloadCharacterList()
+		return ok({ started = true })
+	elseif action == "import_state" then
+		if not build then
+			return fail("no build loaded")
+		end
+		local status = build.importTab.charImportStatus
+		return ok({
+			mode = build.importTab.charImportMode,
+			status = type(status) == "function" and status() or status,
+		})
+	elseif action == "import_character" then
+		if not build then
+			return fail("no build loaded")
+		end
+		local importTab = build.importTab
+		if importTab.charImportMode ~= "SELECTCHAR" then
+			return fail("character list not ready (mode=" .. tostring(importTab.charImportMode) .. "); run import_list and wait for SELECTCHAR")
+		end
+		local name = tostring(command.name or "")
+		local charSelect = importTab.controls.charSelect
+		local index
+		for i, entry in ipairs(charSelect.list or {}) do
+			local char = entry.char
+			if char and char.name and char.name:lower() == name:lower() then
+				index = i
+				break
+			end
+		end
+		if not index then
+			return fail("character '" .. name .. "' not in the list")
+		end
+		charSelect:SetSel(index)
+		importTab:DownloadCharacter(function(charData)
+			importTab:ImportPassiveTreeAndJewels(charData)
+			importTab:ImportItemsAndSkills(charData)
+			importTab:GuessMainSocketGroup()
+			build.buildFlag = true
+			build.modFlag = true
+			-- A sync from the account is pointless unless it is persisted.
+			if build.dbFileName then
+				build:SaveDBFile()
+			end
+			ConPrintf("AgentBridge: imported character '%s' from the account", tostring(charData.name))
+		end)
+		return ok({ started = true, name = name })
 	elseif action == "popup_close" then
 		main:ClosePopup()
 		return ok({ closed = true })
