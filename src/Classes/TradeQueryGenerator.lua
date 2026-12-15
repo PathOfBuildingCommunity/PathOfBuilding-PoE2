@@ -10,6 +10,8 @@ local m_max = math.max
 local s_format = string.format
 local t_insert = table.insert
 local tradeHelpers = LoadModule("Classes/TradeHelpers")
+local tradeAffixHelpers = LoadModule("Classes/TradeAffixHelpers")
+local tradeQueryOptions = LoadModule("Classes/TradeQueryOptions")
 local utils = LoadModule("Modules/Utils")
 
 -- string are an any type while tables require all fields to be matched with type and subType require both to be matched exactly. [1] type, [2] subType, subType is optional and must be nil if not present.
@@ -132,9 +134,6 @@ function TradeQueryGeneratorClass:TradeQueryGenerator(queryTab)
 	self.queryTab = queryTab
 	self.itemsTab = queryTab.itemsTab
 	self.calcContext = { }
-	self.lastMaxPrice = nil
-	self.lastMaxPriceTypeIndex = nil
-	self.lastMaxLevel = nil
 	return self
 end
 
@@ -797,16 +796,6 @@ local currencyTable = {
 }
 
 function TradeQueryGeneratorClass:StartQuery(slot, options)
-	if self.lastMaxPrice then
-		options.maxPrice = self.lastMaxPrice
-	end
-	if self.lastMaxPriceTypeIndex then
-		options.maxPriceType = currencyTable[self.lastMaxPriceTypeIndex].id
-	end
-	if self.lastMaxLevel then
-		options.maxLevel = self.lastMaxLevel
-	end
-
 	-- Figure out what type of item we're searching for
 	local existingItem = slot and self.itemsTab.items[slot.selItemId]
 	local testItemType = existingItem and existingItem.baseName or "Diamond"
@@ -891,7 +880,8 @@ Implicits: 0]]
 		options = options,
 		slot = slot,
 		requiredMods = options.requiredMods,
-		blockedMods = options.blockedMods
+		blockedMods = options.blockedMods,
+		preservedAffixes = options.preservedAffixes
 	}
 
 	-- OnFrame will pick this up and begin the work
@@ -1080,14 +1070,27 @@ function TradeQueryGeneratorClass:FinishQuery()
 		queryTable[k] = v
 	end
 
-	-- and filters specified by the user
+	-- and filters from preserved affixes, merged with user-specified required stats
+	local preserved = self.calcContext.preservedAffixes or { andFilters = {}, countGroups = {} }
+	local combinedAnd = {}
+	for _, filter in ipairs(preserved.andFilters or {}) do
+		t_insert(combinedAnd, copyTable(filter))
+	end
 	for _, entry in ipairs(requiredMods) do
+		t_insert(combinedAnd, { id = entry.tradeId, value = { min = entry.value } })
+	end
+	combinedAnd = tradeQueryOptions.mergeFilters(combinedAnd)
+	for _, filter in ipairs(combinedAnd) do
 		complexityBudget = complexityBudget - 4
-		t_insert(andGroup.filters, { id = entry.tradeId, value = { min = entry.value } })
+		t_insert(andGroup.filters, filter)
 	end
 	for _, entry in ipairs(blockedMods) do
 		complexityBudget = complexityBudget - 4
 		t_insert(notGroup.filters, { id = entry.tradeId, value = { min = entry.value } })
+	end
+	for _, group in ipairs(preserved.countGroups or {}) do
+		complexityBudget = complexityBudget - 4 - 4 * #(group.filters or {})
+		t_insert(queryTable.stats, copyTable(group))
 	end
 	local options = self.calcContext.options
 	if not options.includeMirrored then
@@ -1172,6 +1175,36 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 
 	local isJewelSlot = slot and slot.slotName:find("Jewel") ~= nil
 
+	local existingItem = slot and slot.selItemId and self.itemsTab.items[slot.selItemId]
+	local queryOptionsStorage
+	if type(self.queryTab) == "table" then
+		if not self.queryTab.lastQueryOptionsBySlot then
+			self.queryTab.lastQueryOptionsBySlot = { }
+		end
+		queryOptionsStorage = self.queryTab.lastQueryOptionsBySlot
+	end
+	local slotKey = tradeQueryOptions.getSlotKey(context.slotTbl)
+	local savedState = queryOptionsStorage and queryOptionsStorage[slotKey]
+	local state = savedState and tradeQueryOptions.normalize(savedState, context.slotTbl) or tradeQueryOptions.getDefaults(context.slotTbl)
+	local defaultState = tradeQueryOptions.getDefaults(context.slotTbl)
+
+	local selectedMods = { }
+	local notMods = { }
+	local affixEntries = { }
+	local selectedAffixKeys = { }
+	local affixCheckboxes = { }
+	local setAllModSelectors
+	local applyStateToControls
+
+	if not context.slotTbl.unique and existingItem and (existingItem.rarity == "MAGIC" or existingItem.rarity == "RARE") then
+		affixEntries = tradeAffixHelpers.collectAffixes(existingItem)
+		for _, entry in ipairs(affixEntries) do
+			if state.preservedAffixKeys[entry.key] then
+				selectedAffixKeys[entry.key] = true
+			end
+		end
+	end
+
 	local lastItemAnchor
 	local function updateLastAnchor(anchor, height)
 		lastItemAnchor = anchor
@@ -1179,7 +1212,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	end
 
 	controls.includeCorrupted = new("CheckBoxControl"):CheckBoxControl({ "TOP", nil, "TOP" }, { -40, 30, 18 }, "Corrupted Mods:", function(state) end, "Includes corruption implicit modifiers in the weighted sum.\nNote that there is a maximum search filter count which means this might cause other weights to not be included.")
-	controls.includeCorrupted.state = not context.slotTbl.alreadyCorrupted and (self.lastIncludeCorrupted == nil or self.lastIncludeCorrupted == true)
+	controls.includeCorrupted.state = not context.slotTbl.alreadyCorrupted and state.includeCorrupted == true
 	controls.includeCorrupted.enabled = not context.slotTbl.alreadyCorrupted
 	updateLastAnchor(controls.includeCorrupted)
 
@@ -1187,7 +1220,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 
 
 	controls.includeMirrored = new("CheckBoxControl"):CheckBoxControl({ "TOPRIGHT", lastItemAnchor, "BOTTOMRIGHT" }, { 0, 5, 18 }, "Mirrored Items:", function(state) end)
-	controls.includeMirrored.state = (self.lastIncludeMirrored == nil or self.lastIncludeMirrored == true)
+	controls.includeMirrored.state = state.includeMirrored == true
 	updateLastAnchor(controls.includeMirrored)
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
@@ -1203,7 +1236,7 @@ Best used when you value an augment greatly, and cannot add it yourself.
 
 Remove: augments are completely ignored, and removed from items.]]
 		controls.augmentBehaviour = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 110, 18 }, { "Copy Current", "Keep", "Remove" }, function(state) end, augmentTooltip)
-		controls.augmentBehaviour:SetSel(self.lastAugmentBehaviourIdx or 1)
+		controls.augmentBehaviour:SetSel(state.augmentBehaviourIdx or 1)
 		controls.augmentBehaviourLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.augmentBehaviour, "LEFT" },
 			{ -4, 0, 80, 16 }, "Rune Behaviour:")
 		updateLastAnchor(controls.augmentBehaviour)
@@ -1221,7 +1254,7 @@ Best used when you cannot add one yourself. Note that weights cannot be generate
 
 Remove: anoints are completely ignored, and removed from items.]]
 		controls.anointBehaviour = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 110, 18 }, { "Copy Current", "Keep", "Remove" }, function(state) end, augmentTooltip)
-		controls.anointBehaviour:SetSel(self.lastAnointBehaviourIdx or 1)
+		controls.anointBehaviour:SetSel(state.anointBehaviourIdx or 1)
 		controls.anointBehaviourLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.anointBehaviour, "LEFT" },
 			{ -4, 0, 80, 16 }, "Anoint Behaviour:")
 		updateLastAnchor(controls.anointBehaviour)
@@ -1243,24 +1276,27 @@ Remove: anoints are completely ignored, and removed from items.]]
 		end)
 		controls.jewelSlot = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, activeSocketList, function(idx, value) end)
 		controls.jewelSlotLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.jewelSlot, "LEFT" }, { -5, 0, 0, 16 }, "Jewel Slot:")
+		local defaultJewelSlotNodeId = context.slotTbl.selectedJewelNodeId
+		if not defaultJewelSlotNodeId and #activeSocketList > 0 then
+			defaultJewelSlotNodeId = activeSocketList[1].nodeId
+		end
+		defaultState.jewelSlotNodeId = defaultJewelSlotNodeId
+		local targetJewelSlotNodeId = state.jewelSlotNodeId or defaultJewelSlotNodeId
 		for index, jewelSlot in ipairs(activeSocketList) do
-			if jewelSlot.nodeId == context.slotTbl.selectedJewelNodeId then
+			if jewelSlot.nodeId == targetJewelSlotNodeId then
 				controls.jewelSlot.selIndex = index
 				break
 			end
 		end
 		updateLastAnchor(controls.jewelSlot)
 	end
-	-- forward declarations for functions interacting with mod filter selectors
-	---@type fun()
-	local setAllModSelectors
 	-- jewel type selector
 	if isJewelSlot and not context.slotTbl.unique then
 		controls.jewelType = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { "Base", "Radius" }, function(index, value)
 			-- update mod list for selectors
 			setAllModSelectors()
 		end)
-		controls.jewelType.selIndex = self.lastJewelType or 1
+		controls.jewelType.selIndex = state.jewelTypeIdx or 1
 		controls.jewelTypeLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.jewelType, "LEFT" }, { -5, 0, 0, 16 }, "Jewel Type:")
 		updateLastAnchor(controls.jewelType)
 	end
@@ -1270,24 +1306,74 @@ Remove: anoints are completely ignored, and removed from items.]]
 		t_insert(currencyDropdownNames, currency.name)
 	end
 	controls.maxPrice = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 70, 18 }, nil, nil, "%D")
-	controls.maxPrice.buf = self.lastMaxPrice and tostring(self.lastMaxPrice) or ""
+	controls.maxPrice.buf = state.maxPrice or ""
 	controls.maxPriceType = new("DropDownControl"):DropDownControl({ "LEFT", controls.maxPrice, "RIGHT" }, { 5, 0, 150, 18 }, currencyDropdownNames, nil, "The trade site will filter out listings with other currencies,\nif anything other than \"Exalted Orb Equivalent\" is chosen and a maximum is specified.")
-	controls.maxPriceType.selIndex = self.lastMaxPriceTypeIndex or 1
+	controls.maxPriceType.selIndex = math.max(1, math.min(state.maxPriceTypeIdx or 1, #currencyDropdownNames))
 	controls.maxPriceLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxPrice, "LEFT" }, { -5, 0, 0, 16 }, "^7Max Price:")
 	updateLastAnchor(controls.maxPrice)
 
 	controls.maxLevel = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
-	controls.maxLevel.buf = self.lastMaxLevel and tostring(self.lastMaxLevel) or ""
+	controls.maxLevel.buf = state.maxLevel or ""
 	controls.maxLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxLevel, "LEFT" }, { -5, 0, 0, 16 }, "Max Level:")
 	updateLastAnchor(controls.maxLevel)
 
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
 		controls.sockets = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 70, 18 }, nil, nil, "%D")
-		controls.sockets.buf = self.lastSockets and tostring(self.lastSockets) or ""
+		controls.sockets.buf = state.sockets or ""
 		controls.socketsLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.sockets, "LEFT" }, { -5, 0, 0, 16 }, "^7# of Empty Sockets:")
 		updateLastAnchor(controls.sockets)
 	end
+
+	local function selectJewelSlot(nodeId)
+		if not controls.jewelSlot then
+			return
+		end
+		local list = controls.jewelSlot.list or { }
+		if nodeId then
+			for index, jewelSlot in ipairs(list) do
+				if jewelSlot.nodeId == nodeId then
+					controls.jewelSlot.selIndex = index
+					return
+				end
+			end
+		end
+		controls.jewelSlot.selIndex = #list > 0 and 1 or nil
+	end
+
+	local function applyScalarState(nextState)
+		controls.includeCorrupted.state = not context.slotTbl.alreadyCorrupted and nextState.includeCorrupted == true
+		controls.includeCorrupted.enabled = not context.slotTbl.alreadyCorrupted
+		controls.includeMirrored.state = nextState.includeMirrored == true
+		if controls.augmentBehaviour then
+			controls.augmentBehaviour:SetSel(nextState.augmentBehaviourIdx or 1)
+		end
+		if controls.anointBehaviour then
+			controls.anointBehaviour:SetSel(nextState.anointBehaviourIdx or 1)
+		end
+		if controls.jewelType then
+			controls.jewelType.selIndex = nextState.jewelTypeIdx or 1
+		end
+		if controls.jewelSlot then
+			selectJewelSlot(nextState.jewelSlotNodeId or defaultState.jewelSlotNodeId)
+		end
+		controls.maxPrice.buf = nextState.maxPrice or ""
+		controls.maxPriceType.selIndex = math.max(1, math.min(nextState.maxPriceTypeIdx or 1, #currencyDropdownNames))
+		controls.maxLevel.buf = nextState.maxLevel or ""
+		if controls.sockets then
+			controls.sockets.buf = nextState.sockets or ""
+		end
+		for key, checkbox in pairs(affixCheckboxes) do
+			checkbox.state = nextState.preservedAffixKeys and nextState.preservedAffixKeys[key] == true
+		end
+		wipeTable(selectedAffixKeys)
+		for key, value in pairs(nextState.preservedAffixKeys or { }) do
+			if value and affixCheckboxes[key] then
+				selectedAffixKeys[key] = true
+			end
+		end
+	end
+	applyStateToControls = applyScalarState
 
 	for i, stat in ipairs(statWeights) do
 		controls["sortStatType" .. tostring(i)] = new("LabelControl"):LabelControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, i == 1 and 5 or 3, 70, 16 }, i < (#statWeights < 6 and 10 or 5) and s_format("^7%.2f: %s", stat.weightMult, stat.label) or ("+ " .. tostring(#statWeights - 4) .. " Additional Stats"))
@@ -1312,9 +1398,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 	end
 	popupHeight = popupHeight + 4
 
-	local selectedMods = {}
-	local notMods = {}
-	controls.generateQuery = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { -45, -10, 80, 20 }, "Execute", function()
+	controls.generateQuery = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { -90, -10, 80, 20 }, "Execute", function()
 		local selectedJewelSlot = controls.jewelSlot and controls.jewelSlot:GetSelValue()
 		if controls.jewelSlot and not selectedJewelSlot then
 			return
@@ -1323,28 +1407,39 @@ Remove: anoints are completely ignored, and removed from items.]]
 
 		self.tradeTypeIndex = context.controls.tradeTypeSelection.selIndex
 
+		local nextState = {
+			includeCorrupted = controls.includeCorrupted.state,
+			includeMirrored = controls.includeMirrored.state,
+			augmentBehaviourIdx = controls.augmentBehaviour and controls.augmentBehaviour.selIndex or nil,
+			augmentBehaviour = controls.augmentBehaviour and controls.augmentBehaviour:GetSelValue() or nil,
+			anointBehaviourIdx = controls.anointBehaviour and controls.anointBehaviour.selIndex or nil,
+			anointBehaviour = controls.anointBehaviour and controls.anointBehaviour:GetSelValue() or nil,
+			jewelTypeIdx = controls.jewelType and controls.jewelType.selIndex or nil,
+			jewelSlotNodeId = selectedJewelSlot and selectedJewelSlot.nodeId or nil,
+			maxPrice = controls.maxPrice.buf or "",
+			maxPriceTypeIdx = controls.maxPriceType.selIndex,
+			maxLevel = controls.maxLevel.buf or "",
+			sockets = controls.sockets and controls.sockets.buf or "",
+			requiredMods = copyTable(selectedMods),
+			blockedMods = copyTable(notMods),
+			preservedAffixKeys = copyTable(selectedAffixKeys),
+		}
+		if queryOptionsStorage then
+			queryOptionsStorage[slotKey] = copyTable(nextState)
+		end
+		context.augmentBehaviour = nextState.augmentBehaviour
+		context.anointBehaviour = nextState.anointBehaviour
+
 		if controls.includeMirrored then
-			self.lastIncludeMirrored, options.includeMirrored = controls.includeMirrored.state, controls.includeMirrored.state
+			options.includeMirrored = controls.includeMirrored.state
 		end
 		if controls.includeCorrupted then
-			self.lastIncludeCorrupted, options.includeCorrupted = controls.includeCorrupted.state, controls.includeCorrupted.state
+			options.includeCorrupted = controls.includeCorrupted.state
 		end
 		if controls.augmentBehaviour then
-			-- remember setting
-			self.lastAugmentBehaviourIdx = controls.augmentBehaviour.selIndex
-			-- used by TradeQuery to change augments accordingly
-			self.lastAugmentBehaviour = controls.augmentBehaviour:GetSelValue()
-			-- whether weights should be generated
 			options.includeRunes = controls.augmentBehaviour:GetSelValue() == "Keep"
 		end
-		if controls.anointBehaviour then
-			-- remember setting
-			self.lastAnointBehaviourIdx = controls.anointBehaviour.selIndex
-			-- used by TradeQuery to change anoints accordingly
-			self.lastAnointBehaviour = controls.anointBehaviour:GetSelValue()
-		end
 		if controls.jewelType then
-			self.lastJewelType = controls.jewelType.selIndex
 			options.jewelType = controls.jewelType:GetSelValue()
 		end
 		if controls.jewelSlot then
@@ -1353,17 +1448,13 @@ Remove: anoints are completely ignored, and removed from items.]]
 		end
 		if controls.maxPrice.buf then
 			options.maxPrice = tonumber(controls.maxPrice.buf)
-			self.lastMaxPrice = options.maxPrice
 			options.maxPriceType = currencyTable[controls.maxPriceType.selIndex].id
-			self.lastMaxPriceTypeIndex = controls.maxPriceType.selIndex
 		end
 		if controls.maxLevel.buf then
 			options.maxLevel = tonumber(controls.maxLevel.buf)
-			self.lastMaxLevel = options.maxLevel
 		end
 		if controls.sockets and controls.sockets.buf then
 			options.sockets = tonumber(controls.sockets.buf)
-			self.lastSockets = options.sockets
 		end
 		if #selectedMods > 0 then
 			options.requiredMods = copyTable(selectedMods)
@@ -1371,6 +1462,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if #notMods > 0 then
 			options.blockedMods = copyTable(notMods)
 		end
+		options.preservedAffixes = tradeAffixHelpers.buildQueryFilters(affixEntries, selectedAffixKeys)
 		options.statWeights = statWeights
 
 		self:StartQuery(slot, options)
@@ -1379,11 +1471,15 @@ Remove: anoints are completely ignored, and removed from items.]]
 		return not controls.jewelSlot or controls.jewelSlot:GetSelValue() ~= nil
 	end
 	controls.generateQuery.tooltipText = controls.jewelSlot and "Requires an active Jewel Socket." or nil
-	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 45, -10, 80, 20 }, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 0, -10, 80, 20 }, "Cancel", function()
 		main:ClosePopup()
+	end)
+	controls.reset = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 90, -10, 80, 20 }, "Reset", function()
+		applyStateToControls(defaultState)
 	end)
 
 	if context.slotTbl.unique then
+		applyStateToControls(state)
 		main:OpenPopup(popupWidth, popupHeight, "Query Options", controls)
 		return
 	end
@@ -1398,6 +1494,100 @@ Remove: anoints are completely ignored, and removed from items.]]
 	-- gap between controls
 	local xSpacing = 4
 	local auxControlWidth = buttonSize + fieldWidth + 2 * xSpacing
+
+	-- Preserve Affixes section
+	if #affixEntries > 0 then
+		local prefixEntries = { }
+		local suffixEntries = { }
+		local explicitEntries = { }
+		for _, entry in ipairs(affixEntries) do
+			if entry.affixType == "Prefix" then
+				t_insert(prefixEntries, entry)
+			elseif entry.affixType == "Suffix" then
+				t_insert(suffixEntries, entry)
+			else
+				t_insert(explicitEntries, entry)
+			end
+		end
+		local colGap = 8
+		local colWidth = (totalWidth - colGap) / 2
+		local rowHeight = 20
+		local rowSpacing = 2
+		local headerHeight = 16
+		local hasColumns = #prefixEntries > 0 or #suffixEntries > 0
+		local colHeaderHeight = hasColumns and 16 or 0
+		local maxRows = math.max(#prefixEntries, #suffixEntries)
+		local explicitHeaderHeight = #explicitEntries > 0 and 18 or 0
+		local sectionHeight = headerHeight + colHeaderHeight + maxRows * (rowHeight + rowSpacing) + explicitHeaderHeight + #explicitEntries * (rowHeight + rowSpacing) + 2
+
+		local _, previousItemY = lastItemAnchor:GetPos()
+		local _, previousItemH = lastItemAnchor:GetSize()
+		controls.affixSectionAnchor = new("Control"):Control({ "TOPLEFT", nil, "TOPLEFT" }, { (popupWidth - totalWidth) / 2, previousItemY + previousItemH + 8, totalWidth, sectionHeight })
+		lastItemAnchor = controls.affixSectionAnchor
+		popupHeight = popupHeight + 8 + sectionHeight
+
+		controls.affixLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.affixSectionAnchor, "TOPLEFT" }, { 0, 0, totalWidth, headerHeight }, "^7Preserve Affixes (current item)")
+
+		local affixCheckboxIndex = 0
+		local function createAffixCheckbox(entry, x, y, width)
+			local displayText = entry.lines[1] or entry.name or entry.key
+			local maxTextWidth = width - 18 - 5
+			if DrawStringWidth(14, "VAR", displayText) > maxTextWidth then
+				local cutIndex = DrawStringCursorIndex(14, "VAR", displayText, maxTextWidth - 16, 7)
+				if cutIndex and cutIndex > 0 then
+					displayText = displayText:sub(1, cutIndex) .. "..."
+				else
+					displayText = "..."
+				end
+			end
+			local checkbox = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.affixSectionAnchor, "TOPLEFT" }, { x, y, 18, 18 }, displayText, function(checked)
+				if checked then
+					selectedAffixKeys[entry.key] = true
+				else
+					selectedAffixKeys[entry.key] = nil
+				end
+			end)
+			checkbox.labelRight = true
+			checkbox.state = selectedAffixKeys[entry.key] == true
+			checkbox.enabled = entry.canSearch
+			checkbox.tooltipFunc = function(tooltip)
+				tooltip:Clear()
+				tooltip.maxWidth = 420
+				for _, line in ipairs(tradeAffixHelpers.getEntryTooltipLines(entry)) do
+					tooltip:AddLine(16, "^7" .. line)
+				end
+			end
+			affixCheckboxes[entry.key] = checkbox
+			affixCheckboxIndex = affixCheckboxIndex + 1
+			controls["affixCheckbox" .. affixCheckboxIndex] = checkbox
+			return checkbox
+		end
+
+		local contentY = headerHeight
+		if colHeaderHeight > 0 then
+			if #prefixEntries > 0 then
+				controls.affixPrefixLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.affixSectionAnchor, "TOPLEFT" }, { 0, contentY, colWidth, colHeaderHeight }, "^8Prefixes")
+			end
+			if #suffixEntries > 0 then
+				controls.affixSuffixLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.affixSectionAnchor, "TOPLEFT" }, { colWidth + colGap, contentY, colWidth, colHeaderHeight }, "^8Suffixes")
+			end
+			contentY = contentY + colHeaderHeight
+		end
+		for index, entry in ipairs(prefixEntries) do
+			createAffixCheckbox(entry, 0, contentY + (index - 1) * (rowHeight + rowSpacing), colWidth)
+		end
+		for index, entry in ipairs(suffixEntries) do
+			createAffixCheckbox(entry, colWidth + colGap, contentY + (index - 1) * (rowHeight + rowSpacing), colWidth)
+		end
+		contentY = contentY + maxRows * (rowHeight + rowSpacing)
+		if #explicitEntries > 0 then
+			controls.affixExplicitLabel = new("LabelControl"):LabelControl({ "TOPLEFT", controls.affixSectionAnchor, "TOPLEFT" }, { 0, contentY, totalWidth, 18 }, "^8Other explicit modifiers")
+			contentY = contentY + 18
+			for index, entry in ipairs(explicitEntries) do
+				createAffixCheckbox(entry, 0, contentY + (index - 1) * (rowHeight + rowSpacing), totalWidth)
+			end
+		end
+	end
 
 	local _, lastItemY = lastItemAnchor:GetPos()
 	local _, lastItemH = lastItemAnchor:GetSize()
@@ -1470,17 +1660,23 @@ Remove: anoints are completely ignored, and removed from items.]]
 				selector:SetList(modList)
 			end
 			if mod then
-				selector:SelByValue(mod.label, "label")
+				selector.selIndex = 1
+				if mod.tradeId then
+					selector:SelByValue(mod.tradeId, "tradeId")
+				else
+					selector:SelByValue(mod.label, "label")
+				end
 				selector.width = totalWidth - auxControlWidth
 				minimumBox.buf = mod.value and tostring(mod.value) or ""
 			else
 				selector.selIndex = 1
 				selector.width = totalWidth
+				minimumBox.buf = ""
 			end
 			selector:CheckDroppedWidth(true)
 		end
 	end
-	function setAllModSelectors()
+	setAllModSelectors = function()
 		setModSelectors(controls, getModList("^7+ Add Required Stat"), "modSelector", selectedMods)
 		setModSelectors(controls, getModList("^7+ Add Blocked Stat"), "modNotSelector", notMods)
 	end
@@ -1542,6 +1738,24 @@ Remove: anoints are completely ignored, and removed from items.]]
 	end
 
 	setAllModSelectors()
+
+	local function applyFullState(nextState)
+		applyScalarState(nextState)
+		local requiredList = getModList("^7+ Add Required Stat")
+		local blockedList = getModList("^7+ Add Blocked Stat")
+		wipeTable(selectedMods)
+		for _, mod in ipairs(tradeQueryOptions.validateModSelections(nextState.requiredMods, requiredList)) do
+			t_insert(selectedMods, copyTable(mod))
+		end
+		wipeTable(notMods)
+		for _, mod in ipairs(tradeQueryOptions.validateModSelections(nextState.blockedMods, blockedList)) do
+			t_insert(notMods, copyTable(mod))
+		end
+		setModSelectors(controls, nil, "modSelector", selectedMods)
+		setModSelectors(controls, nil, "modNotSelector", notMods)
+	end
+	applyStateToControls = applyFullState
+	applyStateToControls(state)
 
 	main:OpenPopup(popupWidth, popupHeight, "Query Options", controls, nil, nil, nil, nil, function()
 		local height = math.min(#selectedMods, maxSelectors - 1) * 23 + math.min(#notMods, maxSelectors - 1) * 23 + 2 * 18
