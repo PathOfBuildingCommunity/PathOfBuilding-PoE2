@@ -203,7 +203,7 @@ function M.rules(mod, flag)
 		},
 		["15% more damage against enemies affected by blood boils"] = { mod("Damage", "MORE", 15, condition("EnemyBloodBoils")) },
 		["20% increased damage with ambushing skills"] = { mod("Damage", "INC", 20, condition("AmbushingSkill")) },
-		["skills detonated by detonators deal 20% more damage"] = { mod("Damage", "MORE", 20, condition("DetonatedByDetonator")) },
+		["skills detonated by detonators deal 20% more damage"] = { mod("Damage", "MORE", 20, skill("DetonatesAfterTime"), condition("DetonatedByDetonator")) },
 		["20% increased effect of arcane surge on you per ten percent missing mana"] = { mod("ArcaneSurgeEffect", "INC", 20, per("AscMissingMana", 10)) },
 		["10% increased life recovery rate per 5% missing unreserved life"] = { mod("LifeRecoveryRate", "INC", 10, per("AscMissingLife", 5)) },
 		["deal up to 40% more damage to enemies based on their missing concentration"] = { mod("Damage", "MORE", 0.4, per("MissingConcentration")) },

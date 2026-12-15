@@ -196,7 +196,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 	for _, activeSkill in ipairs(actor.activeSkillList) do
 		local activeInWeaponSet = activeSkill.actor == actor or activeSkill.skillData.reservesInAllWeaponSets
 		local isTotemAndAncestralBond = activeSkill.skillTypes[SkillType.SummonsTotem] and modDB:Flag(nil, "AncestralBond")
-		if activeInWeaponSet and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
+		if activeInWeaponSet and not activeSkill.uniqueBeastBlocked and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
 			local skillModList = activeSkill.skillModList
 			local skillCfg = activeSkill.skillCfg
 			local freeRune = activeSkill.activeEffect.srcInstance and activeSkill.activeEffect.srcInstance.forgeRunes
@@ -603,6 +603,7 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 			local esDamageTypeMultiplier = damageType == "Chaos" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") and 2 or 1
 			local esBypass = output[damageType.."EnergyShieldBypass"] / 100 or 0
 			local lifeHitPool = calcLifeHitPoolWithLossPrevention(life, output.Life, output.preventedLifeLoss, lifeLossBelowHalfPrevented)
+			-- Harmony Within takes the whole Hit from Mana while current Mana is above current Life; otherwise only the usual Mind over Matter applies
 			local MoMEffect = m_min(output.sharedMindOverMatter + output[damageType.."MindOverMatter"], 100) / 100
 			if manaFirstHit then MoMEffect = 1 end
 			local MoMPool = MoMEffect < 1 and m_min(lifeHitPool / (1 - MoMEffect) - lifeHitPool, mana) or mana
@@ -2975,9 +2976,12 @@ function calcs.buildDefenceEstimations(env, actor)
 		output["sharedManaEffectiveLife"] = output.LifeRecoverable
 		output["sharedMoMHitPool"] = output.LifeHitPool
 	end
+	-- Harmony Within protects a single hit from full pools. The ordinary MoM
+	-- percentages are also used by degeneration and must stay unchanged.
+	local harmonyWithin = modDB:Flag(nil, "ManaFirstHit") and (output.ManaUnreserved or 0) > (output.LifeRecoverable or 0)
 	for _, damageType in ipairs(dmgTypeList) do
 		output[damageType.."MindOverMatter"] = m_min(modDB:Sum("BASE", nil, damageType.."DamageTakenFromManaBeforeLife"), 100 - output["sharedMindOverMatter"])
-		if output[damageType.."MindOverMatter"] > 0 or (output[damageType.."EnergyShieldBypass"] > output.MinimumBypass and output["sharedMindOverMatter"] > 0) then
+		if harmonyWithin or output[damageType.."MindOverMatter"] > 0 or (output[damageType.."EnergyShieldBypass"] > output.MinimumBypass and output["sharedMindOverMatter"] > 0) then
 			local MindOverMatter = output[damageType.."MindOverMatter"] + output["sharedMindOverMatter"]
 			output.ehpSectionAnySpecificTypes = true
 			output.AnySpecificMindOverMatter = true
@@ -2996,9 +3000,11 @@ function calcs.buildDefenceEstimations(env, actor)
 					sourceHitPool = sourcePool
 				end
 			end
-			local poolProtected = sourcePool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
-			local hitPoolProtected = sourceHitPool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
-			if MindOverMatter >= 100 then
+			local poolProtected = MindOverMatter == 0 and 0 or sourcePool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
+			local hitPoolProtected = MindOverMatter == 0 and 0 or sourceHitPool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
+			if MindOverMatter == 0 then
+				output[damageType.."ManaEffectiveLife"] = output.LifeRecoverable
+			elseif MindOverMatter >= 100 then
 				poolProtected = m_huge
 				output[damageType.."ManaEffectiveLife"] = output.LifeRecoverable + sourcePool
 				output[damageType.."MoMHitPool"] = output.LifeHitPool + sourceHitPool
@@ -3006,8 +3012,11 @@ function calcs.buildDefenceEstimations(env, actor)
 				output[damageType.."ManaEffectiveLife"] = m_max(output.LifeRecoverable - poolProtected, 0) + m_min(output.LifeRecoverable, poolProtected) / (1 - MindOverMatter / 100)
 				output[damageType.."MoMHitPool"] = m_max(output.LifeHitPool - hitPoolProtected, 0) + m_min(output.LifeHitPool, hitPoolProtected) / (1 - MindOverMatter / 100)
 			end
+			if harmonyWithin then
+				output[damageType.."MoMHitPool"] = output.LifeHitPool + sourceHitPool
+			end
 			if breakdown then
-				if output[damageType.."MindOverMatter"] then
+				if MindOverMatter > 0 then
 					breakdown[damageType.."MindOverMatter"] = {
 						s_format("Total life protected:"),
 						s_format("%d ^8(%s)", sourcePool, manatext),
