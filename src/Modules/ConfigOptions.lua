@@ -829,7 +829,7 @@ Huge sets the radius to 11.
 	{ section = "Impale", col = 1 },
 	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill that applies Impale.\nGive duplicate skill groups distinct labels before selecting a source. Otherwise, reordering identical groups can change the source." },
 	{ var = "impaleUptime", type = "countAllowZero", label = "Impale uptime %:", defaultState = 100, tooltip = "Set the percentage of eligible hits that find Impales (0-100%).\nAccount for the source's hit rate and application chance. PoB does not simulate stack generation or depletion." },
-	{ var = "impaleExtractionLimit", type = "countAllowZero", label = "Impales Extracted per Hit:", tooltip = ImpaleExtractionTooltip },
+	{ var = "impaleExtractionCount", type = "countAllowZero", label = "Impales Extracted per Hit:", tooltip = ImpaleExtractionTooltip },
 	-- Section: Combat options
 	{ section = "When In Combat", col = 1 },
 	{ var = "usePowerCharges", type = "check", label = "Do you use Power Charges?", apply = function(val, modList, enemyModList)

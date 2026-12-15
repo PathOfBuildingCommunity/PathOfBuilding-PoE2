@@ -8326,7 +8326,7 @@ c["Hit damage is taken from Mana before Life if your current Mana is higher than
 c["Hits Break 30% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=30}},nil}
 c["Hits Break 50% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=50}},nil}
 c["Hits Daze enemies that are on full life"]={nil,"Hits Daze enemies that are on full life "}
-c["Hits Impale Frozen Enemies 5 times"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="ImpaleChance",type="BASE",value=100},[2]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="ImpaleApplications",type="BASE",value=5}},nil}
+c["Hits Impale Frozen Enemies 5 times"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="ImpaleChance",type="BASE",value=100}},nil}
 c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
 c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={nil,"Break Armour equal to 50% of Physical Damage "}
@@ -8366,8 +8366,8 @@ c["Hits that Stun inflict Bleeding"]={nil,"Hits that Stun inflict Bleeding "}
 c["Hits treat Frozen Enemy Monster Elemental Resistance values as inverted"]={nil,"Hits treat Frozen Enemy Monster Elemental Resistance values as inverted "}
 c["Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blade"]={nil,"Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blade "}
 c["Hits with Empowered Attacks Impale"]={{[1]={[1]={type="Condition",var="Empowered"},flags=1,keywordFlags=0,name="ImpaleChance",type="BASE",value=100}},nil}
-c["Hits with this Weapon Impale 5 times"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="ImpaleChance",type="BASE",value=100},[2]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="ImpaleApplications",type="BASE",value=5}},nil}
-c["Hits with this Weapon Impale Frozen Enemies 5 times"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={actor="enemy",type="ActorCondition",var="Frozen"},flags=8192,keywordFlags=0,name="ImpaleChance",type="BASE",value=100},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={actor="enemy",type="ActorCondition",var="Frozen"},flags=8192,keywordFlags=0,name="ImpaleApplications",type="BASE",value=5}},nil}
+c["Hits with this Weapon Impale 5 times"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="ImpaleChance",type="BASE",value=100}},nil}
+c["Hits with this Weapon Impale Frozen Enemies 5 times"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={actor="enemy",type="ActorCondition",var="Frozen"},flags=8192,keywordFlags=0,name="ImpaleChance",type="BASE",value=100}},nil}
 c["Hits with this Weapon Penetrate 20% Cold Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="ColdPenetration",type="BASE",value=20}},"Hits    "}
 c["Hits with this Weapon Penetrate 20% Fire Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="FirePenetration",type="BASE",value=20}},"Hits    "}
 c["Hits with this Weapon Penetrate 20% Lightning Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="LightningPenetration",type="BASE",value=20}},"Hits    "}
@@ -8454,7 +8454,7 @@ c["Impales inflicted are Spectral"]={nil,"Impales inflicted are Spectral "}
 c["Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
 c["Impales inflicted on targets Pinned by you have 50% increased Magnitude"]={nil,"Impales inflicted on targets Pinned by you have 50% increased Magnitude "}
 c["Impales inflicted with this Weapon are Electrified"]={nil,"Impales inflicted with this Weapon are Electrified "}
-c["Impaling Hits with this Weapon Impale +1 time"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="AdditionalImpaleApplications",type="BASE",value=1}},nil}
+c["Impaling Hits with this Weapon Impale +1 time"]={nil,"Impaling Hits with this Weapon Impale +1 time "}
 c["Implicit Modifier magnitudes are doubled"]={{},nil}
 c["Implicit Modifier magnitudes are tripled"]={nil,"Implicit Modifier magnitudes are tripled "}
 c["Inactive Ammunition Skills Overload a bolt every second"]={nil,"Inactive Ammunition Skills Overload a bolt every second "}

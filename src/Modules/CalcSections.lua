@@ -672,8 +672,6 @@ return {
 } },
 { 1, "ImpaleExtraction", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Impale Extraction", data = {
 	flag = "impaleExtract",
-	{ label = "Max Applied/Hit", { format = "{0:output:ImpaleMaxApplied}", { breakdown = "ImpaleMaxApplied" } } },
-	{ label = "Max Stacks", { format = "{0:output:ImpaleStacksMax}", { breakdown = "ImpaleStacksMax" } } },
 	{ label = "Stored Damage", { format = "{1:output:ImpaleSourceMagnitude}", { breakdown = "ImpaleSourceMagnitude" } } },
 	{ label = "Avg Extracted/Hit", { format = "{2:output:ImpalesPerHit}",
 		{ breakdown = "ImpalesPerHit" },

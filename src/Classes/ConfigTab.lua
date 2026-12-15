@@ -317,7 +317,7 @@ function ConfigTabClass:ConfigTab(build)
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tonumber(buf)
 					else
 						local value = tonumber(buf)
-						if varData.var == "impaleExtractionLimit" and value and value < 0 then
+						if varData.var == "impaleExtractionCount" and value and value < 0 then
 							value = 0
 							control:SetText(value)
 						elseif varData.var == "impaleUptime" and value and (value < 0 or value > 100) then
@@ -922,7 +922,13 @@ function ConfigTabClass:Load(xml, fileName)
 				return true
 			end
 			if node.attrib.number then
-				self.configSets[configSetId].input[node.attrib.name] = tonumber(node.attrib.number)
+				local input = self.configSets[configSetId].input
+				if node.attrib.name == "impaleExtractionLimit" then
+					-- Builds saved before the extraction input was renamed.
+					input.impaleExtractionCount = input.impaleExtractionCount or tonumber(node.attrib.number)
+				else
+					input[node.attrib.name] = tonumber(node.attrib.number)
+				end
 			elseif node.attrib.string then
 				if node.attrib.name == "enemyIsBoss" then
 					self.configSets[configSetId].input[node.attrib.name] = node.attrib.string:lower():gsub("(%l)(%w*)", function(a,b) return s_upper(a)..b end)
@@ -1014,7 +1020,7 @@ end
 
 function ConfigTabClass:GetDefaultState(var, varType)
 	-- Preserve explicit zero separately from a blank Impale input.
-	if var == "impaleExtractionLimit" or var == "multiplierImpalesOnEnemy" then
+	if var == "impaleExtractionCount" or var == "multiplierImpalesOnEnemy" then
 		return nil
 	end
 	if self.configSets[self.activeConfigSetId].placeholder[var] ~= nil then

@@ -2399,21 +2399,14 @@ return function(mod, flag, skill)
 	mod("ImpaleEffect", "INC", nil)
 },
 ["inflict_impale_X_times_on_hit"] = {
-	{ mod("ImpaleChance", "BASE", nil), value = 100 },
-	mod("ImpaleApplications", "BASE", nil),
+	mod("ImpaleChance", "BASE", nil),
+	value = 100,
 },
 ["impale_magnitude_+%"] = {
 	mod("ImpaleEffect", "INC", nil)
 },
 ["active_skill_impale_magnitude_+%_final"] = {
 	mod("ImpaleEffect", "MORE", nil)
-},
-["inflict_X_impales_on_hit_per_monster_power"] = {
-	{ mod("ImpaleChance", "BASE", nil), value = 100 },
-	mod("ImpaleApplicationsPerPower", "BASE", nil),
-},
-["base_modifiers_to_number_of_projectiles_instead_apply_to_number_of_impales_inflicted"] = {
-	flag("ProjectileCountAppliesToImpale"),
 },
 ["extract_up_to_X_additional_impale_stacks_on_hit"] = {
 	mod("AdditionalImpaleExtractions", "BASE", nil)

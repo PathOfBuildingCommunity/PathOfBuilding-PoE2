@@ -61,21 +61,8 @@ local function getImpaleStoredDamage(env)
 			local output = sourceEnv and sourceEnv.player.output
 			if output and (output.ImpaleSourceWeight or 0) > 0 and output.ImpaleSourceDamage > 0 then
 				local weight = output.ImpaleSourceWeight
-				env.player.output.ImpaleMaxApplied = output.ImpaleMaxApplied
-				env.player.output.ImpaleMonsterPower = output.ImpaleMonsterPower
-				local sourceName = getImpaleSourceName(skill, env)
 				local maxStacks = sourceEnv.modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
-				if env.player.breakdown then
-					-- The source may use a different weapon set from the extracting skill.
-					local base = data.gameConstants.ImpaleMaximumStacks
-					env.player.breakdown.ImpaleStacksMax = {
-						s_format("%d ^8(base maximum Impales)", base),
-						s_format("%+d ^8(modifiers to maximum Impales)", maxStacks - base),
-						s_format("= %d ^8(maximum Impales on one target with %s)", maxStacks, sourceName),
-						modList = sourceEnv.modDB:Tabulate("BASE", nil, "ImpaleMaximumStacks"),
-					}
-				end
-				return output.ImpaleSourceDamage / weight, output.ImpaleSourcePhysical / weight, sourceName, maxStacks
+				return output.ImpaleSourceDamage / weight, output.ImpaleSourcePhysical / weight, getImpaleSourceName(skill, env), maxStacks
 			end
 			return
 		end
@@ -3778,7 +3765,7 @@ function calcs.perform(env, skipEHP)
 	env.impaleStoredDamage, env.impaleSourceHit, env.impaleSourceName, output.ImpaleStacksMax = getImpaleStoredDamage(env)
 	-- An extraction limit never grants per-Impale bonuses on the enemy.
 	if output.ImpaleStacksMax then
-		local limit = tonumber(env.configInput.impaleExtractionLimit)
+		local limit = tonumber(env.configInput.impaleExtractionCount)
 		output.ImpaleExtractionLimit = m_min(m_max(m_floor(limit or output.ImpaleStacksMax), 0), output.ImpaleStacksMax)
 	end
 	local stacks = tonumber(env.configInput.multiplierImpalesOnEnemy)
