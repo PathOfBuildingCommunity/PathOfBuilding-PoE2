@@ -1013,10 +1013,19 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			minionType = minionList[index]
 			activeEffect.srcInstance.skillMinion = minionType
 		end
-		if activeGrantedEffect.id == "SummonBeastPlayer" and env.data.minions[minionType] and env.data.minions[minionType].uniqueBoss then
+		if activeGrantedEffect.id == "SummonBeastPlayer" and env.data.minions[minionType] and env.data.minions[minionType].extraFlags and env.data.minions[minionType].extraFlags.uniqueBoss then
 			activeSkill.uniqueBeast = true
-			if not env.modDB:Flag(nil, "CanTameUnique") then
+			-- The Natural Order: only Tamed unique beasts up to the limit can be summoned; any others are
+			-- disabled and reserve no Spirit
+			env.uniqueBeastOrder = env.uniqueBeastOrder or { count = 0 }
+			if not env.uniqueBeastOrder[activeEffect.srcInstance] then
+				env.uniqueBeastOrder.count = env.uniqueBeastOrder.count + 1
+				env.uniqueBeastOrder[activeEffect.srcInstance] = env.uniqueBeastOrder.count
+			end
+			if not env.modDB:Flag(nil, "CanTameUnique") or env.uniqueBeastOrder[activeEffect.srcInstance] > env.modDB:Sum("BASE", nil, "UniqueBeastLimit") then
 				skillFlags.disable = true
+				activeSkill.disableReason = "Can't summon more unique beasts"
+				activeSkill.uniqueBeastBlocked = true
 				env.itemWarnings.uniqueBeast = true
 				minionType = nil
 			end
@@ -1212,6 +1221,9 @@ function calcs.createMinionSkills(env, activeSkill)
 
 	-- Spell-casting minion gems (Demon Magus): the minion casts the Spells socketed with the gem,
 	-- at their own gem level, quality and supports, using the minion's modifiers instead of the player's.
+	local srcInstance = activeEffect.srcInstance
+	local minionStatSetLookup = srcInstance.skillMinionSkillStatSetIndexLookup and srcInstance.skillMinionSkillStatSetIndexLookup[activeEffect.grantedEffect.id]
+	local minionStatSetLookupCalcs = srcInstance.skillMinionSkillStatSetIndexLookupCalcs and srcInstance.skillMinionSkillStatSetIndexLookupCalcs[activeEffect.grantedEffect.id]
 	if activeSkill.skillData.minionCastsSocketedSpells and activeSkill.socketGroup then
 		local distinctSkills, distinctCount = { }, 0
 		for _, sourceSkill in ipairs(env.player.activeSkillList) do
@@ -1225,10 +1237,14 @@ function calcs.createMinionSkills(env, activeSkill)
 					qualityId = sourceEffect.qualityId,
 					gemData = sourceEffect.gemData,
 				}
+				-- The stat set picked for this minion skill on the Magus wins; otherwise keep the one picked on the Spell itself
+				local minionSkillIndex = #minion.activeSkillList + 1
 				if env.mode == "CALCS" then
-					spellEffect.statSetCalcs = { index = sourceEffect.statSetCalcs and sourceEffect.statSetCalcs.index or 1 }
+					local index = minionStatSetLookupCalcs and minionStatSetLookupCalcs[minionSkillIndex] and calcs.resolveStatSetIndex(spellEffect.grantedEffect, minionStatSetLookupCalcs, minionSkillIndex)
+					spellEffect.statSetCalcs = { index = index or sourceEffect.statSetCalcs and sourceEffect.statSetCalcs.index or 1 }
 				else
-					spellEffect.statSet = { index = sourceEffect.statSet and sourceEffect.statSet.index or 1 }
+					local index = minionStatSetLookup and minionStatSetLookup[minionSkillIndex] and calcs.resolveStatSetIndex(spellEffect.grantedEffect, minionStatSetLookup, minionSkillIndex)
+					spellEffect.statSet = { index = index or sourceEffect.statSet and sourceEffect.statSet.index or 1 }
 				end
 				-- Created without a summon skill so its supports are matched against the Spell's own skill types
 				-- (a minion skill is otherwise matched against the summoning skill's types), then linked to the Magus.
@@ -1273,7 +1289,7 @@ function calcs.createMinionSkills(env, activeSkill)
 	local skillIdList = { }
 	local commands = require("Modules.Ascendancy").commands
 	for _, skillId in ipairs(minionData.skillList) do
-		if env.data.skills[skillId] and (not commands[skillId] or env.modDB:Flag(nil, "Command:"..skillId)) then
+		if env.data.skills[skillId] then
 			t_insert(skillIdList, skillId)
 		end
 	end
@@ -1286,8 +1302,6 @@ function calcs.createMinionSkills(env, activeSkill)
 		-- Not ideal, but let's avoid horrible crashes if a spectre has no skills for some reason
 		t_insert(skillIdList, "MeleeAtAnimationSpeed")
 	end
-	local minionStatSetLookup = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup[activeSkill.activeEffect.grantedEffect.id]
-	local minionStatSetLookupCalcs = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs[activeSkill.activeEffect.grantedEffect.id]
 	for skillIndex, skillId in ipairs(skillIdList) do
 		local activeEffect = {
 			grantedEffect = env.data.skills[skillId],
@@ -1319,6 +1333,12 @@ function calcs.createMinionSkills(env, activeSkill)
 		skillFlags.minion = true
 		skillFlags.minionSkill = true
 		skillFlags.haveMinion = true
+		-- Djinn commands granted by Ascendancy passives keep their place in the list, so saved minion skill
+		-- choices keep their index, but can't be used until a passive grants them
+		if commands[skillId] and not env.modDB:Flag(nil, "Command:"..skillId) then
+			skillFlags.disable = true
+			minionSkill.disableReason = "Requires an Ascendancy passive that grants "..commands[skillId]
+		end
 		minionSkill.skillData.damageEffectiveness = 1 + (activeSkill.skillData.minionDamageEffectiveness or 0) / 100
 		t_insert(minion.activeSkillList, minionSkill)
 	end

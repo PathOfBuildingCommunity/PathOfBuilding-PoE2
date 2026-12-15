@@ -391,6 +391,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	local initialWeaponSet = fullEnv.weaponSet
 	local initialActiveSkillList = fullEnv.player.activeSkillList
 	local countedUniqueBeast = false
+	local countedHounds = false
 
 	for activeSkillIndex, sourceSkill in ipairs(initialActiveSkillList) do
 		local activeSkill = sourceSkill
@@ -418,6 +419,15 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			local activeSkillCount, enabled
 			if not cachedPasses then
 				activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
+			end
+			local hound = activeSkill.activeEffect.grantedEffect.id == "SummonInfernalHoundPlayer"
+			-- Duplicate saved groups share one pack, including cached Full DPS passes.
+			if hound and (enabled or cachedPasses) then
+				if countedHounds then
+					enabled, cachedPasses = false, nil
+				else
+					countedHounds = true
+				end
 			end
 			if activeSkill.uniqueBeast then
 				if countedUniqueBeast or not activeSkill.minion then
@@ -449,7 +459,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				end
 				skillEnv.player.mainSkill = activeSkill
 				calcs.perform(skillEnv, true)
-				if activeSkillCount == 1 and activeSkill.activeEffect.grantedEffect.id == "SummonInfernalHoundPlayer" then
+				if hound then
+					-- One cast summons every allowed Hound (Loyal Pack), so the count is the limit, not the socket group's count
 					activeSkillCount = skillEnv.player.output.ActiveMinionLimit or 1
 				end
 				usedEnv = skillEnv

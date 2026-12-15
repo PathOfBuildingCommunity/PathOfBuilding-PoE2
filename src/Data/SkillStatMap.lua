@@ -8,19 +8,19 @@ return function(mod, flag, skill)
 --
 -- Ascendancy buffs use the granted skill's level and quality.
 ["skill_buff_grants_spell_damage_+%_final"] = {
-	mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff", applyMinions = true }),
 },
 ["skill_buff_grants_damage_over_time_+%_final"] = {
-	mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "GlobalEffect", effectType = "Buff", applyMinions = true }),
 },
 ["skill_buff_grants_minion_damage_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
 },
 ["skill_buff_grants_recover_%_maximum_mana_on_kill"] = {
-	mod("ManaOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "PercentStat", stat = "Mana", percent = 1 }),
+	mod("ManaOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", applyMinions = true }, { type = "PercentStat", stat = "Mana", percent = 1 }),
 },
 ["skill_buff_grants_recover_%_maximum_life_on_kill"] = {
-	mod("LifeOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "PercentStat", stat = "Life", percent = 1 }),
+	mod("LifeOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", applyMinions = true }, { type = "PercentStat", stat = "Life", percent = 1 }),
 },
 ["skill_buff_grants_recover_energy_shield_%_on_kill"] = {
 	mod("EnergyShieldOnKill", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "PercentStat", stat = "EnergyShield", percent = 1 }),

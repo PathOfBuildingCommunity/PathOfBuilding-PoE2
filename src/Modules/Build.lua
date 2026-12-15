@@ -1670,7 +1670,8 @@ function buildMode:OpenSpectreLibrary(library)
 	local controls = { }
 	local canTameUnique = self.spec.allocNodes[39887]
 	for id in pairs(self.data.spectres) do
-		if library == "beast" and self.data.minions[id].uniqueBoss and not canTameUnique then
+		local uniqueBoss = self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.uniqueBoss
+		if library == "beast" and uniqueBoss and not canTameUnique then
 			-- Captured uniques stay in the saved library when switching builds.
 		elseif self.data.minions[id].monsterCategory == "Beast" then
 			t_insert(beastList, id)
@@ -1688,7 +1689,7 @@ function buildMode:OpenSpectreLibrary(library)
 		if self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.recommendedSpectre then
 			t_insert(recommendedSpectreList, id)
 		end
-		if (canTameUnique or not self.data.minions[id].uniqueBoss) and self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.recommendedBeast then
+		if (canTameUnique or not uniqueBoss) and self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.recommendedBeast then
 			t_insert(recommendedBeastList, id)
 		end
 	end
