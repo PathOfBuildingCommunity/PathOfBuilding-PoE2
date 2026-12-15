@@ -38,6 +38,53 @@ local function getCachedOutputValue(env, activeSkill, ...)
 	return unpack(tempValues)
 end
 
+function calcs.buildImpaleSource(env, skill, statSetIndex)
+	-- Keep the source part out of the sidebar and the normal skill cache.
+	local mode = env.mode == "MAIN" and "CALCULATOR" or env.mode
+	local savedCache = GlobalCache.cachedData[mode]
+	GlobalCache.cachedData[mode] = {}
+	local ok, sourceEnv = pcall(calcs.buildActiveSkill, env, mode, skill, nil, nil, statSetIndex)
+	GlobalCache.cachedData[mode] = savedCache
+	if not ok then
+		error(sourceEnv, 0)
+	end
+	return sourceEnv
+end
+
+local function getImpaleSource(env)
+	local selected = env.configInput.impaleSource
+	if env.impaleSourceOnly or type(selected) ~= "string" or selected == "" then
+		return
+	end
+	local effect = env.player.mainSkill.activeEffect
+	local flags = (env.mode == "CALCS" and effect.statSetCalcs or effect.statSet).skillFlags
+	if flags.disable or not flags.hit or flags.fakeHit or flags.dealNoDamage or not (flags.attack or env.player.mainSkill.skillData.canExtractImpale) then
+		return
+	end
+	local statSetIndex = tonumber(selected:match("|part=(%d+)$")) or 1
+	for _, skill in ipairs(env.player.activeSkillList) do
+		if skill.activeEffect.grantedEffect.statSets[statSetIndex] and getImpaleSourceId(skill, env, statSetIndex) == selected then
+			local sourceEnv = calcs.buildImpaleSource(env, skill, statSetIndex)
+			local output = sourceEnv and sourceEnv.player.output
+			if output and (output.ImpaleStoredDamage or 0) > 0 then
+				local weight = output.ImpalesInflictedPerHit
+				local critWeight = output.ImpaleCritStacks
+				local nonCritWeight = weight - critWeight
+				return {
+					name = getImpaleSourceName(skill, env, statSetIndex),
+					physical = output.ImpaleSourcePhysical / weight,
+					cold = output.ImpaleSourceCold / weight,
+					magnitude = output.ImpaleStoredDamage,
+					critChance = critWeight / weight,
+					crit = critWeight > 0 and output.ImpaleCritDamage / critWeight or 0,
+					nonCrit = nonCritWeight > 0 and (output.ImpaleSourceDamage - output.ImpaleCritDamage) / nonCritWeight or 0,
+				}, sourceEnv.modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
+			end
+			return
+		end
+	end
+end
+
 -- Merge an instance of a buff, taking the highest value of each modifier
 local function mergeBuff(src, destTable, destKey)
 	if not destTable[destKey] then
@@ -3745,9 +3792,15 @@ function calcs.perform(env, skipEHP)
 	end
 
 	calcs.triggers(env, env.player)
+	env.impaleSource, output.ImpaleStacksMax = getImpaleSource(env)
+	-- An extraction limit never grants per-Impale bonuses on the enemy.
+	if output.ImpaleStacksMax then
+		local limit = tonumber(env.configInput.impaleExtractionCount)
+		output.ImpaleExtractionLimit = m_min(m_max(m_floor(limit or output.ImpaleStacksMax), 0), output.ImpaleStacksMax)
+	end
 	local stacks = tonumber(env.configInput.multiplierImpalesOnEnemy)
 	if stacks then
-		local maximum = modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
+		local maximum = output.ImpaleStacksMax or modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
 		stacks = m_min(m_max(m_floor(stacks), 0), maximum)
 		enemyDB:NewMod("Multiplier:ImpaleStacks", "BASE", stacks, "Config", { type = "Condition", var = "Combat" })
 	end

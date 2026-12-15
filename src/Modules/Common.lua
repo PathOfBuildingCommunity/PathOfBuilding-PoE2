@@ -922,6 +922,34 @@ function cacheSkillUUID(skill, env)
 	return name.."_"..slot.."_"..gemIndex.."_"..groupIndex.."_WS"..weaponSet.."|"..(effect.grantedEffect.id or "")
 end
 
+function getImpaleSourceName(skill, env, statSetIndex)
+	local effect = skill.activeEffect
+	local part = effect.grantedEffect.statSets[statSetIndex].label
+	local name = effect.grantedEffect.name
+	local display = part and part ~= name and name.." ("..part..")" or name
+	local group = skill.socketGroup
+	for _, other in ipairs(env.player.activeSkillList) do
+		if group and other.socketGroup ~= group and other.activeEffect.grantedEffect.name == name then
+			local index = isValueInArray(env.build.skillsTab.socketGroupList, group)
+			local label = group.label and group.label ~= "" and " ("..group.label..")" or ""
+			return "Set "..(group.usingSkillSet or env.weaponSet).." #"..index.." - "..display..label
+		end
+	end
+	return display
+end
+
+function getImpaleSourceId(skill, env, statSetIndex)
+	local group = skill.socketGroup
+	-- The main group stays in the active skill list even when disabled.
+	if group and group.enabled == false then
+		return
+	end
+	local gem = skill.activeEffect.srcInstance
+	local gemId = gem and (gem.gemId or gem.skillId or gem.nameSpec) or ""
+	local part = statSetIndex and statSetIndex > 1 and "|part="..statSetIndex or ""
+	return cacheSkillUUID(skill, env) .. "|" .. (group and group.label or "") .. "|" .. gemId .. part
+end
+
 -- Global Cache related
 ---@class CachedSkillData
 ---@field Name string

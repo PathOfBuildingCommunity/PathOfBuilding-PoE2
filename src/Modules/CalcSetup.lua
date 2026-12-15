@@ -2388,10 +2388,14 @@ function calcs.initEnv(build, mode, override, specEnv)
 								if activeEffect.corruptLevel then
 									activeEffect.level = m_max(activeEffect.level + activeEffect.corruptLevel, 1)
 								end
+								-- Only the configured source uses its own part, independent of both skill selectors.
+								local source = override.impaleSource
+								local sourceIndex = source and source.effect.srcInstance == gemInstance
+									and source.effect.grantedEffect == grantedEffect and source.statSetIndex
 								if env.mode == "CALCS" then
-									activeEffect.statSetCalcs = { index = calcs.resolveStatSetIndex(grantedEffect, gemInstance.statSetCalcs, grantedEffect.id) }
+									activeEffect.statSetCalcs = { index = sourceIndex or calcs.resolveStatSetIndex(grantedEffect, gemInstance.statSetCalcs, grantedEffect.id) }
 								else
-									activeEffect.statSet = { index = calcs.resolveStatSetIndex(grantedEffect, gemInstance.statSet, grantedEffect.id) }
+									activeEffect.statSet = { index = sourceIndex or calcs.resolveStatSetIndex(grantedEffect, gemInstance.statSet, grantedEffect.id) }
 								end
 								if gemInstance.gemData then
 									local playerItems = env.player.itemList
@@ -2566,7 +2570,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				elseif not group.displaySkillList then
 					group.displaySkillList = { }
 				end
-			elseif env.mode == "CALCS" and group.usingSkillSet == env.weaponSet then
+			elseif env.mode == "CALCS" and group.usingSkillSet == env.weaponSet and not override.impaleSource then
 				group.displaySkillListCalcs = socketGroupSkillList
 			end
 

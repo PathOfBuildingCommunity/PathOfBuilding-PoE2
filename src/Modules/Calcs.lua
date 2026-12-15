@@ -83,6 +83,7 @@ end
 ---@field weaponSet integer?
 ---@field mainSocketGroup integer?
 ---@field skipWeaponSetContexts boolean?
+---@field impaleSource { effect: table, statSetIndex: integer }?
 
 -- Get calculator for other changes (adding/removing nodes, items, gems, etc)
 ---@param build Build
@@ -324,7 +325,9 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
-			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
+			-- The selected Impale source can change another skill's damage independently of its own mods.
+			local canCacheSkill = not fullEnv.configInput.impaleSource or fullEnv.configInput.impaleSource == ""
+			canCacheSkill = canCacheSkill and not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
@@ -470,11 +473,17 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 end
 
 -- Process active skill
-function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags)
+function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags, impaleStatSetIndex)
 	local socketGroup = skill.socketGroup
 	local skillOverride = socketGroup and getSocketGroupOverride(env.build, env.override, socketGroup) or env.override
+	if impaleStatSetIndex and socketGroup then
+		-- A Full DPS attack can use a secondary set. Rebuild the source with buffs from all sets.
+		skillOverride.skipWeaponSetContexts = nil
+		skillOverride.impaleSource = { effect = skill.activeEffect, statSetIndex = impaleStatSetIndex }
+	end
 	local fullEnv, _, _, _ = calcs.initEnv(env.build, mode, skillOverride)
 	fullEnv.buildBreakdown = false
+	fullEnv.impaleSourceOnly = impaleStatSetIndex ~= nil or env.impaleSourceOnly
 
 	-- env.limitedSkills contains a map of uuids that should be limited in calculation
 	-- this is in order to prevent infinite recursion loops
@@ -492,7 +501,7 @@ function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingF
 		if activeSkillUUID == targetUUID then
 			fullEnv.player.mainSkill = activeSkill
 			calcs.perform(fullEnv, true)
-			return
+			return fullEnv
 		end
 	end
 	ConPrintf("[calcs.buildActiveSkill] Failed to process skill: " .. skill.activeEffect.grantedEffect.name)

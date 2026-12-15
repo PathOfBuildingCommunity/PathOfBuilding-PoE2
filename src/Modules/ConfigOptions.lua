@@ -37,6 +37,22 @@ local function FullLifeTooltip(modList, build)
 	return out
 end
 
+local function ImpaleExtractionTooltip(modList, build)
+	local text = "Limits how many Impales each eligible hit can extract.\nLeave blank to allow full extraction. Enter 0 to prevent extraction."
+	local output = build.calcsTab.mainOutput
+	local skill = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.mainSkill
+	if skill and output and output.ImpaleMaxExtracted then
+		local maximum = output.ImpaleMaxExtracted
+		text = text .. s_format("\n\n"..colorCodes.GEM.."%s^7 can extract up to "..colorCodes.MAGIC.."%d^7 %s per hit.",
+			skill.activeEffect.grantedEffect.name, maximum, maximum == 1 and "Impale" or "Impales")
+		text = text .. s_format("\nWith this field blank and 100%% uptime, the average is "..colorCodes.MAGIC.."%.2f^7 per landed hit.",
+			output.ImpaleExtractionPotential)
+	else
+		text = text .. "\n\nSelect a valid Impale source and an eligible skill to see the extraction limit."
+	end
+	return text
+end
+
 local function questModsRewards(source, line, modList)
 	local strippedLine = StripEscapes(line):gsub("^[%s?]+", ""):gsub("[%s?]+$", "")
 	local mods, extra = modLib.parseMod(strippedLine)
@@ -816,6 +832,16 @@ Huge sets the radius to 11.
 	{ var = "TotalCompanionLife", type = "countAllowZero", label = "Total Companion Life override:", ifMod = { "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected" }, tooltip = "Overrides the automatically calculated total Life of your damageable Companions\nthat can be taken before yours (e.g. Starkonja's Head, Loyalty)", apply = function(val, modList, enemyModList)
 		modList:NewMod("TotalCompanionLife", "OVERRIDE", val, "Config")
 	end },
+	{ section = "Impale", col = 1 },
+	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill and part that apply Impale.\n\nGive duplicate skill groups distinct labels. Otherwise, reordering identical groups can change the source." },
+	{ var = "impaleUptime", type = "countAllowZero", label = "Impale uptime %:", defaultState = 100, tooltip = "Set the percentage of eligible hits that have Impales available to extract (0-100%).\n\nConsider how consistently you inflict Impales compared to how consistently you extract them." },
+	{ var = "impaleExtractionCount", type = "countAllowZero", label = "Impales Extracted per Hit:", tooltip = ImpaleExtractionTooltip },
+	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
+		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales on enemy:", ifEnemyMult = "ImpaleStacks",
+		tooltip = "Impales on the target for modifiers that count them. This does not limit extractions.",
+	},
 	-- Section: Combat options
 	{ section = "When In Combat", col = 1 },
 	{ var = "usePowerCharges", type = "check", label = "Do you use Power Charges?", apply = function(val, modList, enemyModList)
@@ -1614,12 +1640,6 @@ Huge sets the radius to 11.
 	{ var = "multiplierBlockedPast10Sec", type = "count", label = "Number of times you've Blocked in the past 10s", ifMult = "BlockedPast10Sec", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BlockedPast10Sec", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
-		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
-	end },
-	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales on enemy:", ifEnemyMult = "ImpaleStacks",
-		tooltip = "Impales on the target for modifiers that count them. This does not limit extractions.",
-	},
 	{ var = "multiplierFragileRegrowth", type = "count", label = "# of Fragile Regrowth Stacks:", ifMult = "FragileRegrowthCount", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FragileRegrowthCount", "BASE", m_min(val,10), "Config", { type = "Condition", var = "Combat" })
 	end },

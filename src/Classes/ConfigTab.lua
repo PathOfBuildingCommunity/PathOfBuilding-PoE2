@@ -316,14 +316,23 @@ function ConfigTabClass:ConfigTab(build)
 					if placeholder then
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tonumber(buf)
 					else
-						self.configSets[self.activeConfigSetId].input[varData.var] = tonumber(buf)
+						local value = tonumber(buf)
+						if varData.var == "impaleExtractionCount" and value and value < 0 then
+							value = 0
+							control:SetText(value)
+						elseif varData.var == "impaleUptime" and value and (value < 0 or value > 100) then
+							value = m_min(m_max(value, 0), 100)
+							control:SetText(value)
+						end
+						self.configSets[self.activeConfigSetId].input[varData.var] = value
 						self:AddUndoState()
 						self:BuildModList()
 					end
 					self.build.buildFlag = true
 				end)
 			elseif varData.type == "list" then
-				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, varData.list, function(index, value)
+				local list = varData.var == "impaleSource" and copyTable(varData.list) or varData.list
+				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, list, function(index, value)
 					self.configSets[self.activeConfigSetId].input[varData.var] = value.val
 					self:AddUndoState()
 					self:BuildModList()
@@ -1008,6 +1017,10 @@ function ConfigTabClass:Load(xml, fileName)
 end
 
 function ConfigTabClass:GetDefaultState(var, varType)
+	-- Preserve explicit zero separately from a blank Impale input.
+	if var == "impaleExtractionCount" or var == "multiplierImpalesOnEnemy" then
+		return nil
+	end
 	if self.configSets[self.activeConfigSetId].placeholder[var] ~= nil then
 		return self.configSets[self.activeConfigSetId].placeholder[var]
 	end
@@ -1074,7 +1087,49 @@ function ConfigTabClass:Save(xml)
 	end
 end
 
+function ConfigTabClass:UpdateImpaleSourceList(force)
+	local control = self.varControls.impaleSource
+	local env = self.build.calcsTab and self.build.calcsTab.mainEnv
+	if not control or not env or (not force and self.impaleSourceRevision == self.build.outputRevision) then
+		return
+	end
+	self.impaleSourceRevision = self.build.outputRevision
+	local selected = self.configSets[self.activeConfigSetId].input.impaleSource or ""
+	local list = { { val = "", label = "None" } }
+	local selectedFound = selected == ""
+	local cache = GlobalCache.cachedData.MAIN
+	for _, skill in ipairs(env.player.activeSkillList) do
+		local uuid = cacheSkillUUID(skill, env)
+		if not cache[uuid] and skill.socketGroup then
+			self.build.skillsTab:EnsureSocketGroupDisplaySkills(skill.socketGroup)
+		end
+		local cached = cache[uuid] and cache[uuid].Env
+		for index in ipairs(skill.activeEffect.grantedEffect.statSets) do
+			-- The main cache only covers the part selected in the sidebar.
+			local source = cached
+			if index ~= skill.activeEffect.statSet.index then
+				source = self.build.calcsTab.calcs.buildImpaleSource(env, skill, index)
+			end
+			local available = source and (source.player.output.ImpaleStoredDamage or 0) > 0
+			local id = (available or selected ~= "") and getImpaleSourceId(skill, env, index)
+			-- Keep an unavailable part visible only while it is selected.
+			if id and (available or id == selected) then
+				local name = getImpaleSourceName(skill, env, index)
+				t_insert(list, { val = id, label = available and name or colorCodes.NEGATIVE..name })
+				selectedFound = selectedFound or id == selected
+			end
+		end
+	end
+	if not selectedFound then
+		t_insert(list, { val = selected, label = colorCodes.NEGATIVE.."Unavailable (reselect)" })
+	end
+	control.enableDroppedWidth = true
+	control:SetList(list)
+	control:SelByValue(selected, "val")
+end
+
 function ConfigTabClass:UpdateControls()
+	self:UpdateImpaleSourceList(true)
 	for var, control in pairs(self.varControls) do
 		if control._className == "EditControl" or control._className == "ResizableEditControl" then
 			control:SetText(tostring(self.configSets[self.activeConfigSetId].input[var] or ""))
@@ -1091,6 +1146,7 @@ function ConfigTabClass:UpdateControls()
 end
 
 function ConfigTabClass:Draw(viewPort, inputEvents)
+	self:UpdateImpaleSourceList()
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
