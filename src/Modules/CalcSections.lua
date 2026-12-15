@@ -679,6 +679,16 @@ return {
 	{ label = "Avg Inflicted/Hit", haveOutput = "ImpalesInflictedPerHit", { format = "{2:output:ImpalesInflictedPerHit}", { breakdown = "ImpalesInflictedPerHit" }, { modName = "AdditionalImpalesInflicted", modType = "BASE", cfg = "skill" } } },
 	{ label = "Inflicted/sec", flag = "impaleRate", haveOutput = "ImpalesInflictedPerHit", { format = "{2:output:ImpalesInflictedPerSecond}", { breakdown = "ImpalesInflictedPerSecond" } } },
 	{ label = "Damage Stored", haveOutput = "ImpaleStoredDamage", { format = "{1:output:ImpaleStoredDamage}", { breakdown = "ImpaleStoredDamage" }, { modName = "ImpaleEffect", cfg = "skill" } } },
+	{ label = "Stored by Source", flag = "impaleExtract", { format = "{1:output:ImpaleSourceMagnitude}", { breakdown = "ImpaleSourceMagnitude" } } },
+	{ label = "Avg Extracted/Hit", flag = "impaleExtract", { format = "{2:output:ImpalesPerHit}",
+		{ breakdown = "ImpalesPerHit" },
+		{ modName = "AdditionalImpaleExtractions", modType = "BASE", cfg = "skill" },
+		{ modName = "SurpassingImpaleExtractionChance", modType = "BASE", cfg = "skill" },
+	} },
+	{ label = "Extracted/sec", flagList = { "impaleExtract", "impaleRate" }, { format = "{2:output:ImpalesExtractedPerSecond}", { breakdown = "ImpalesExtractedPerSecond" } } },
+	{ label = "Added Dmg / Hit", flag = "impaleExtract", { format = "{1:output:ImpaleAddedDamage}", { breakdown = "ImpaleAddedDamage" } } },
+	{ label = "Avg Dmg Gain", flagList = { "impaleExtract", "showAverage" }, { format = "{1:output:ImpaleExtractAverageDamage}", { breakdown = "ImpaleExtractAverageDamage" } } },
+	{ label = "Hit DPS Gain", flagList = { "impaleExtract", "notAverage" }, { format = "{1:output:ImpaleExtractDPS}", { breakdown = "ImpaleExtractDPS" } } },
 } }
 } },
 { 1, "SkillTypeStats", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Skill type-specific Stats", data = {

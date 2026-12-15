@@ -125,7 +125,9 @@ return function(modDB, output, actor)
 		end
 		effectiveResist = effectiveResist or calcPenResist(resist)
 
-		if sourceRes and sourceRes ~= damageType then
+		if damageType == "Physical" and effectiveResist ~= resist and useRes then
+			t_insert(out, s_format("Enemy %s: %.2f%% ^8(weighted by Impale extractions and uptime)", resistLabel, effectiveResist))
+		elseif sourceRes and sourceRes ~= damageType then
 			t_insert(out, s_format("Enemy %s: %d%% ^8(%s)", resistLabel, resist, sourceRes))
 		elseif resist ~= 0 then
 			t_insert(out, s_format("Enemy %s: %d%%", resistLabel, resist))
@@ -183,7 +185,7 @@ return function(modDB, output, actor)
 		return out
 	end
 
-	function breakdown.impale()
+	function breakdown.impale(source, impaleUptime)
 		if output.ImpalesInflictedPerHit > 0 then
 			local physical = output.ImpaleSourcePhysical / output.ImpalesInflictedPerHit
 			local cold = output.ImpaleSourceCold / output.ImpalesInflictedPerHit
@@ -209,6 +211,22 @@ return function(modDB, output, actor)
 			t_insert(breakdown.ImpalesInflictedPerHit, s_format("= %.2f ^8(average Impales inflicted per landed hit)", output.ImpalesInflictedPerHit))
 			breakdown.ImpalesInflictedPerSecond = { s_format("%.2f ^8(estimated at sustained hit rate, before the stack cap)", output.ImpalesInflictedPerSecond) }
 		end
+		if not output.ImpaleMaxExtracted then
+			return
+		end
+		breakdown.ImpaleSourceMagnitude = storedImpaleDamage(source.name, source.physical, source.cold, source.magnitude)
+		breakdown.ImpalesExtractedPerSecond = { s_format("%.2f ^8(estimated at sustained hit rate and configured uptime)", output.ImpalesExtractedPerSecond) }
+		breakdown.ImpalesPerHit = {
+			s_format("%.2f ^8(per landed hit at full uptime, up to %d per hit)", output.ImpalesAtFullUptime, m_min(output.ImpaleMaxExtracted, output.ImpaleExtractionLimit)),
+			s_format("x %g%% ^8(uptime)", impaleUptime * 100),
+			s_format("= %.2f ^8(average Impales per landed hit)", output.ImpalesPerHit),
+		}
+		breakdown.ImpaleAddedDamage = {
+			"^8Extracted damage is added before armour applies to the combined hit.",
+			s_format("%.2f ^8(average gain per landed hit after mitigation)", output.ImpaleAddedDamage),
+		}
+		breakdown.ImpaleExtractAverageDamage = { s_format("%.2f ^8(included in Average Damage after accuracy)", output.ImpaleExtractAverageDamage) }
+		breakdown.ImpaleExtractDPS = { s_format("%.2f ^8(included in Hit DPS after accuracy and skill rate)", output.ImpaleExtractDPS) }
 	end
 
 	function breakdown.dot(out, baseVal, inc, more, mult, rate, aura, effMult, total)

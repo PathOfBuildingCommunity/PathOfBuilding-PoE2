@@ -519,6 +519,51 @@ local function storeImpales(skillModList, cfg, hand, count, passWeight, handShar
 	end
 end
 
+local function calcImpaleExtractions(skillModList, cfg, hand, passWeight, handShare, uptime)
+	if globalOutput.ImpaleSourceMagnitude == 0 or skillModList:Flag(cfg, "CannotExtractImpale") then
+		return 0
+	end
+	local weight = passWeight * handShare
+	local fixed = skillModList:Sum("BASE", cfg, "AdditionalImpaleExtractions")
+	local extra = m_max(skillModList:Sum("BASE", cfg, "SurpassingImpaleExtractionChance"), 0) / 100
+	local capacity = m_min(1 + fixed + extra, globalOutput.ImpaleStacksMax)
+	local extracted = m_min(capacity, globalOutput.ImpaleExtractionLimit)
+	hand.ImpalesPerHit = hand.ImpalesPerHit + extracted * passWeight * uptime
+	if weight > 0 then
+		globalOutput.ImpaleExtractionPotential = (globalOutput.ImpaleExtractionPotential or 0) + capacity * weight
+		globalOutput.ImpaleMaxExtracted = m_max(globalOutput.ImpaleMaxExtracted or 0, m_ceil(capacity))
+		globalOutput.ImpalesAtFullUptime = globalOutput.ImpalesAtFullUptime + extracted * weight
+	end
+	return extracted
+end
+
+local function physicalHitReduction(damage, armour, armourMult, armourEffect, flatReduction, reductionEffect)
+	local reduction = flatReduction + calcs.armourReductionF(armour, damage * armourMult) * armourEffect
+	reduction = m_min(m_max(-data.misc.NegArmourDmgBonusCap, reduction), data.misc.EnemyPhysicalDamageReductionCap)
+	return reduction > 0 and reduction * reductionEffect or reduction
+end
+
+local function impaleHitReduction(source, count, damage, armour, armourMult, armourEffect, flatReduction, reductionEffect)
+	local averageReduction, addedDamage = 0, 0
+	local critChance = source.critChance
+	-- For each whole extraction count, weight the possible mixes of independently applied crit and non-crit Impales.
+	for stacks = m_floor(count), m_ceil(count) do
+		local countWeight = 1 - m_abs(count - stacks)
+		local combinations = 1
+		local minCrits = critChance == 1 and stacks or 0
+		local maxCrits = critChance == 0 and 0 or stacks
+		for crits = minCrits, maxCrits do
+			local weight = countWeight * combinations * m_pow(critChance, crits) * m_pow(1 - critChance, stacks - crits)
+			local stored = crits * source.crit + (stacks - crits) * source.nonCrit
+			local reduction = physicalHitReduction(damage + stored, armour, armourMult, armourEffect, flatReduction, reductionEffect)
+			averageReduction = averageReduction + weight * reduction
+			addedDamage = addedDamage + weight * stored * (1 - reduction / 100)
+			combinations = combinations * (stacks - crits) / (crits + 1)
+		end
+	end
+	return averageReduction, addedDamage
+end
+
 -- Generic multi-instance effective roll helpers (reusable for leech, ailments, etc.)
 
 --- Calculates the expected effective roll range for effects with limited active instances
@@ -3634,9 +3679,11 @@ function calcs.offence(env, actor, activeSkill)
 		return not skillModList:Flag(cfg, "Ignore"..damageType.."Resistance", isElemental[damageType] and "IgnoreElementalResistances" or nil) and not enemyDB:Flag(nil, "SelfIgnore"..damageType.."Resistance")
 	end
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
+	output.ImpaleSourceMagnitude = actor == env.player and env.impaleSource and env.impaleSource.magnitude or 0
+	local impaleUptime = m_min(m_max(tonumber(env.configInput.impaleUptime) or 100, 0), 100) / 100
 	output.ImpaleChance, output.ImpalesInflictedPerHit = 0, 0
 	output.ImpaleSourcePhysical, output.ImpaleSourceCold, output.ImpaleSourceDamage = 0, 0, 0
-	output.ImpaleCritStacks, output.ImpaleCritDamage = 0, 0
+	output.ImpaleCritStacks, output.ImpaleCritDamage, output.ImpalesAtFullUptime = 0, 0, 0
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
 		local source = pass.source
@@ -4421,10 +4468,11 @@ function calcs.offence(env, actor, activeSkill)
 		-- Calculate hit damage for each damage type
 		local totalHitMin, totalHitMax, totalHitAvg = 0, 0, 0
 		local totalCritMin, totalCritMax, totalCritAvg = 0, 0, 0
+		output.ImpaleAddedDamage, output.ImpalesPerHit = 0, 0
 		output.ImpaleChance, output.ImpalesInflictedPerHit = 0, 0
 		local impaleCfg, handShare = nil, 1
 		if skillFlags.hit and output.HitChance > 0 and not skillFlags.fakeHit and not skillFlags.dealNoDamage
-			and skillModList:HasMod("BASE", cfg, "ImpaleChance", "ImpalesInflicted") then
+			and (globalOutput.ImpaleSourceMagnitude > 0 or skillModList:HasMod("BASE", cfg, "ImpaleChance", "ImpalesInflicted")) then
 			impaleCfg = copyTable(cfg, true)
 			impaleCfg.overrideCond = copyTable(cfg.overrideCond or {}, true)
 		end
@@ -4439,6 +4487,7 @@ function calcs.offence(env, actor, activeSkill)
 			local passWeight = pass == 1 and output.CritChance / 100 or (1 - output.CritChance / 100)
 			local impalesInflicted = 0
 			if impaleCfg then
+				-- Hits that can inflict Impale cannot extract Impale.
 				impaleCfg.overrideCond.CriticalStrike = pass == 1
 				impalesInflicted = impalesOnHit(skillModList, impaleCfg)
 			end
@@ -4501,25 +4550,27 @@ function calcs.offence(env, actor, activeSkill)
 					damageTypeHitAvgNotLucky = (damageTypeHitMin / 2 + damageTypeHitMax / 2)
 					damageTypeHitAvgLucky = (damageTypeHitMin / 3 + 2 * damageTypeHitMax / 3)
 					damageTypeHitAvg = damageTypeHitAvgNotLucky * (1 - damageTypeLuckyChance) + damageTypeHitAvgLucky * damageTypeLuckyChance
-
-					-- Store pre-resist/armour/penetration hit damage for ailment calculations
-					if pass == 1 then
-						output[damageType.."StoredCombinedAvg"] = output[damageType.."StoredCombinedAvg"] + damageTypeHitAvg * (output.CritChance / 100)
-						output[damageType.."StoredCritAvg"] = damageTypeHitAvg
-						output[damageType.."StoredCritMin"] = damageTypeHitMin
-						output[damageType.."StoredCritMax"] = damageTypeHitMax
-					else
-						output[damageType.."StoredCombinedAvg"] = output[damageType.."StoredCombinedAvg"] + damageTypeHitAvg * (1 - output.CritChance / 100)
-						output[damageType.."StoredHitAvg"] = damageTypeHitAvg
-						output[damageType.."StoredHitMin"] = damageTypeHitMin
-						output[damageType.."StoredHitMax"] = damageTypeHitMax
+					local impaleCount, addedImpaleDamage = 0, 0
+					if damageType == "Physical" and impaleCfg and impalesInflicted == 0 then
+						impaleCount = calcImpaleExtractions(skillModList, impaleCfg, output, passWeight, handShare, impaleUptime)
+						addedImpaleDamage = globalOutput.ImpaleSourceMagnitude * impaleCount * impaleUptime
 					end
 
-					if (damageTypeHitMin ~= 0 or damageTypeHitMax ~= 0) and env.mode_effective then
+					-- Store pre-resist/armour/penetration hit damage for ailment calculations
+					local stored = damageTypeHitAvg + addedImpaleDamage
+					local prefix = damageType .. (pass == 1 and "StoredCrit" or "StoredHit")
+					output[damageType.."StoredCombinedAvg"] = output[damageType.."StoredCombinedAvg"] + stored * passWeight
+					output[prefix.."Avg"] = stored
+					output[prefix.."Min"] = damageTypeHitMin + addedImpaleDamage
+					output[prefix.."Max"] = damageTypeHitMax + addedImpaleDamage
+
+					local impaleGain = addedImpaleDamage
+					if (damageTypeHitMin ~= 0 or damageTypeHitMax ~= 0 or addedImpaleDamage > 0) and env.mode_effective then
 						-- Apply enemy resistances and damage taken modifiers
 						local resist = 0
 						local pen = 0
 						local minPen = 0
+						local impaleResist, mitigatedImpaleDamage
 						local sourceRes = damageType
 						local takenInc = enemyDB:Sum("INC", cfg, "DamageTaken", damageType.."DamageTaken")
 						local takenMore = enemyDB:More(cfg, "DamageTaken", damageType.."DamageTaken")
@@ -4537,7 +4588,6 @@ function calcs.offence(env, actor, activeSkill)
 							local chanceIgnoreEnemyArmour = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyArmour") / 100, 1)
 							local ignoreEnemyArmour = skillModList:Flag(cfg, "IgnoreEnemyArmour") and enemyArmour or calcLib.val(enemyDB, "IgnoreArmour") -- check for mods that ignore Armour
 							if ignoreEnemyArmour and (enemyArmour > 0) then enemyArmour = m_max(enemyArmour - ignoreEnemyArmour, 0) end -- subtract ignored value up to zero, if Armour is still positive (to allow future support of negative Armour)
-							local armourReduction = calcs.armourReductionF(enemyArmour, damageTypeHitAvg * skillModList:More(cfg, "CalcArmourAsThoughDealing"))
 							local ChanceToIgnoreEnemyPhysicalDamageReduction = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyPhysicalDamageReduction"), 100)
 							if ChanceToIgnoreEnemyPhysicalDamageReduction > 0 and ChanceToIgnoreEnemyPhysicalDamageReduction < 100 then
 								if env.configInput.ChanceToIgnoreEnemyPhysicalDamageReductionMode == "MAX" then
@@ -4546,11 +4596,15 @@ function calcs.offence(env, actor, activeSkill)
 									ChanceToIgnoreEnemyPhysicalDamageReduction = 0
 								end
 							end
-							if skillModList:Flag(cfg, "IgnoreEnemyPhysicalDamageReduction") or ChanceToIgnoreEnemyPhysicalDamageReduction >= 100 then
-								resist = 0
-							else
-								resist = m_min(m_max(-data.misc.NegArmourDmgBonusCap, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyPhysicalDamageReduction") + armourReduction * (1 - chanceIgnoreEnemyArmour)), data.misc.EnemyPhysicalDamageReductionCap)
-								resist = resist > 0 and resist * (1 - (skillModList:Sum("BASE", nil, "PartialIgnoreEnemyPhysicalDamageReduction") / 100 + ChanceToIgnoreEnemyPhysicalDamageReduction / 100)) or resist
+							if not skillModList:Flag(cfg, "IgnoreEnemyPhysicalDamageReduction") and ChanceToIgnoreEnemyPhysicalDamageReduction < 100 then
+								local armourMult = skillModList:More(cfg, "CalcArmourAsThoughDealing")
+								local armourEffect = 1 - chanceIgnoreEnemyArmour
+								local flatReduction = enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyPhysicalDamageReduction")
+								local reductionEffect = 1 - (skillModList:Sum("BASE", nil, "PartialIgnoreEnemyPhysicalDamageReduction") / 100 + ChanceToIgnoreEnemyPhysicalDamageReduction / 100)
+								resist = physicalHitReduction(damageTypeHitAvg, enemyArmour, armourMult, armourEffect, flatReduction, reductionEffect)
+								if addedImpaleDamage > 0 and enemyArmour ~= 0 and armourEffect ~= 0 then
+									impaleResist, mitigatedImpaleDamage = impaleHitReduction(env.impaleSource, impaleCount, damageTypeHitAvg, enemyArmour, armourMult, armourEffect, flatReduction, reductionEffect)
+								end
 							end
 						else
 							resist = calcResistForType(damageType, cfg)
@@ -4623,6 +4677,18 @@ function calcs.offence(env, actor, activeSkill)
 							end
 							effMult = effMult * (1 - effectiveResist / 100)
 						end
+						if impaleResist and usesResistance then
+							-- Armour applies to the combined hit. Include the change in mitigation of the original hit in the gain.
+							local taken = (1 + takenInc / 100) * takenMore
+							local reductionChange = (effectiveResist - impaleResist) * impaleUptime
+							effectiveResist = effectiveResist - reductionChange
+							effMult = effMult + taken * reductionChange / 100
+							addedImpaleDamage = mitigatedImpaleDamage * taken * impaleUptime
+							impaleGain = damageTypeHitAvg * taken * reductionChange / 100 + addedImpaleDamage
+						elseif addedImpaleDamage > 0 then
+							addedImpaleDamage = addedImpaleDamage * effMult
+							impaleGain = addedImpaleDamage
+						end
 						damageTypeHitMin = damageTypeHitMin * effMult
 						damageTypeHitMax = damageTypeHitMax * effMult
 						damageTypeHitAvg = damageTypeHitAvg * effMult
@@ -4636,8 +4702,19 @@ function calcs.offence(env, actor, activeSkill)
 							breakdown[damageType.."EffMult"] = breakdown.effMult(damageType, breakdownResist, pen, takenInc, effMult, takenMore, sourceRes, usesResistance, invertChance, minPen, effectiveResist, normalHitResist, invertedHitResist)
 						end
 					end
+					if impaleCount > 0 then
+						output.ImpaleAddedDamage = output.ImpaleAddedDamage + impaleGain * passWeight
+						damageTypeHitMin = damageTypeHitMin + addedImpaleDamage
+						damageTypeHitMax = damageTypeHitMax + addedImpaleDamage
+						damageTypeHitAvg = damageTypeHitAvg + addedImpaleDamage
+					end
 					if pass == 2 and breakdown then
-						t_insert(breakdown[damageType], s_format("= %d to %d", damageTypeHitMin, damageTypeHitMax))
+						if addedImpaleDamage > 0 then
+							t_insert(breakdown[damageType], s_format("+ %.2f ^8(extracted Impale damage)", addedImpaleDamage))
+							t_insert(breakdown[damageType], s_format("= %.2f to %.2f", damageTypeHitMin, damageTypeHitMax))
+						else
+							t_insert(breakdown[damageType], s_format("= %d to %d", damageTypeHitMin, damageTypeHitMax))
+						end
 					end
 				else
 					if breakdown then
@@ -4889,6 +4966,10 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		output.AverageDamage = output.AverageHit * output.HitChance / 100
+		-- Informational only: this contribution is already included in the hit and TotalDPS.
+		output.ImpaleExtractAverageDamage = output.ImpaleAddedDamage * output.HitChance / 100
+		output.ImpaleExtractDPS = output.ImpaleAddedDamage * hitRate * quantityMultiplier
+		output.ImpalesExtractedPerSecond = output.ImpalesPerHit * hitRate * quantityMultiplier
 		output.ImpalesInflictedPerSecond = output.ImpalesInflictedPerHit * hitRate * quantityMultiplier
 		globalOutput.AverageBurstHits = output.AverageBurstHits or 1
 		local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
@@ -5050,6 +5131,11 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("PvpAverageDamage", "DPS")
 		combineStat("DpsMultiplier", "DPS")
 		combineStat("TotalDPS", "DPS")
+		combineStat("ImpaleExtractAverageDamage", "DPS")
+		-- Divide the gain per attempt by hit chance so each hand contributes only its share of landed hits.
+		output.ImpaleAddedDamage = output.HitChance > 0 and output.ImpaleExtractAverageDamage * 100 / output.HitChance or 0
+		combineStat("ImpaleExtractDPS", "DPS")
+		combineStat("ImpalesExtractedPerSecond", "DPS")
 		combineStat("ImpalesInflictedPerSecond", "DPS")
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeOnHit", "DPS")
@@ -6669,14 +6755,20 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
-	skillFlags.impale = output.ImpaleChance > 0
+	-- The Impale contribution is already part of Hit DPS.
+	if env.mode == "CALCULATOR" then
+		output.WithImpaleDPS = output.TotalDPS
+	end
+	skillFlags.impaleExtract = output.ImpaleMaxExtracted ~= nil
+	skillFlags.impale = skillFlags.impaleExtract or output.ImpaleChance > 0
 	-- A triggered skill without a calculated trigger time can fall back to weapon speed.
 	skillFlags.impaleRate = skillFlags.notAverage and (not activeSkill.skillTypes[SkillType.Triggered] or output.TriggerTime ~= nil)
+	output.ImpalesPerHit = output.ImpalesAtFullUptime * impaleUptime
 	if output.ImpalesInflictedPerHit > 0 then
 		output.ImpaleStoredDamage = output.ImpaleSourceDamage / output.ImpalesInflictedPerHit
 	end
 	if breakdown and skillFlags.impale then
-		breakdown.impale()
+		breakdown.impale(env.impaleSource, impaleUptime)
 	end
 
 	-- Calculate combined DPS estimate, including DoTs
