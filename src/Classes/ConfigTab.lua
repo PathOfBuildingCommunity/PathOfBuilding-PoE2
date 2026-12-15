@@ -922,13 +922,7 @@ function ConfigTabClass:Load(xml, fileName)
 				return true
 			end
 			if node.attrib.number then
-				local input = self.configSets[configSetId].input
-				if node.attrib.name == "impaleExtractionLimit" then
-					-- Builds saved before the extraction input was renamed.
-					input.impaleExtractionCount = input.impaleExtractionCount or tonumber(node.attrib.number)
-				else
-					input[node.attrib.name] = tonumber(node.attrib.number)
-				end
+				self.configSets[configSetId].input[node.attrib.name] = tonumber(node.attrib.number)
 			elseif node.attrib.string then
 				if node.attrib.name == "enemyIsBoss" then
 					self.configSets[configSetId].input[node.attrib.name] = node.attrib.string:lower():gsub("(%l)(%w*)", function(a,b) return s_upper(a)..b end)
@@ -1092,10 +1086,7 @@ end
 function ConfigTabClass:UpdateImpaleSourceList(force)
 	local control = self.varControls.impaleSource
 	local env = self.build.calcsTab and self.build.calcsTab.mainEnv
-	if not control or not env or not env.player or not env.player.activeSkillList then
-		return
-	end
-	if not force and self.impaleSourceRevision == self.build.outputRevision then
+	if not control or not env or (not force and self.impaleSourceRevision == self.build.outputRevision) then
 		return
 	end
 	self.impaleSourceRevision = self.build.outputRevision
@@ -1108,7 +1099,12 @@ function ConfigTabClass:UpdateImpaleSourceList(force)
 		if not cache[uuid] and skill.socketGroup then
 			self.build.skillsTab:EnsureSocketGroupDisplaySkills(skill.socketGroup)
 		end
-		if cache[uuid] and (cache[uuid].Env.player.output.ImpaleSourceDamage or 0) > 0 then
+		local source = cache[uuid] and cache[uuid].Env
+		-- Two effects on one gem can share a name and cache key.
+		if source and source.player.mainSkill.activeEffect.grantedEffect.id ~= skill.activeEffect.grantedEffect.id then
+			source = self.build.calcsTab.calcs.buildImpaleSource(env, skill)
+		end
+		if source and (source.player.output.ImpaleSourceDamage or 0) > 0 then
 			local id = getImpaleSourceId(skill, env, selected)
 			if id then
 				t_insert(list, { val = id, label = getImpaleSourceName(skill, env) })
@@ -1121,7 +1117,6 @@ function ConfigTabClass:UpdateImpaleSourceList(force)
 	end
 	control.enableDroppedWidth = true
 	control:SetList(list)
-	control.selIndex = 1
 	control:SelByValue(selected, "val")
 end
 

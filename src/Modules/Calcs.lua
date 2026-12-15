@@ -502,7 +502,7 @@ function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingF
 	targetUUID = targetUUID or cacheSkillUUID(skill, env)
 	for _, activeSkill in ipairs(fullEnv.player.activeSkillList) do
 		local activeSkillUUID = cacheSkillUUID(activeSkill, fullEnv)
-		if activeSkillUUID == targetUUID then
+		if activeSkillUUID == targetUUID and (not impaleSourceOnly or activeSkill.activeEffect.grantedEffect.id == skill.activeEffect.grantedEffect.id) then
 			fullEnv.player.mainSkill = activeSkill
 			calcs.perform(fullEnv, true)
 			return fullEnv

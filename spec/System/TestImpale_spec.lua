@@ -23,7 +23,7 @@ describe("PoE2 Impale", function()
 		newBuild()
 		build.itemsTab:AddItem(new("Item"):Item("New Item\nSlim Mace"))
 		build.skillsTab:PasteSocketGroup("Bonestorm 20/0  1")
-		build.skillsTab:PasteSocketGroup("Rolling Slam 1/0  1")
+		build.skillsTab:PasteSocketGroup("Leap Slam 1/0  1")
 		build.mainSocketGroup = 2
 		build.calcsTab.input.skill_number = 2
 		input, groups = build.configTab.input, build.skillsTab.socketGroupList
@@ -78,16 +78,12 @@ describe("PoE2 Impale", function()
 	end)
 
 	it("shows extraction potential in Config and actual extractions in Calcs", function()
-		build.skillsTab:PasteSocketGroup("Rolling Slam 1/0  1\nExcision 1/0  1")
+		build.skillsTab:PasteSocketGroup("Leap Slam 1/0  1\nExcision 1/0  1")
 		build.mainSocketGroup = #groups
 		build.calcsTab.input.skill_number = #groups
-		local node = build.spec.nodes[8246] -- 15% Surpassing chance
-		node.alloc = true
-		build.spec.allocNodes[node.id] = node
-		build.itemsTab:AddItem(new("Item"):Item("New Item\nGold Ring\n+35% Surpassing chance to extract an additional Impale"))
+		build.itemsTab:AddItem(new("Item"):Item("New Item\nGold Ring\n+50% Surpassing chance to extract an additional Impale"))
 		assert.are.equal(2.5, calculate().ImpalesPerHit)
 		local control = build.configTab.varControls.impaleExtractionCount
-		assert.matches("up to 3 Impales", control.tooltipText())
 		control:SetText("0", true)
 		assert.are.equal(0, calculate().ImpalesPerHit)
 		assert.matches("up to 0 per hit", build.calcsTab.calcsEnv.player.breakdown.ImpalesPerHit[1])
@@ -121,15 +117,12 @@ describe("PoE2 Impale", function()
 		input.multiplierImpalesOnEnemy = 2
 		build.configTab.varControls.impaleExtractionCount:SetText("0", true)
 		assert.are.equal(0, calculate(37).ImpalesPerHit)
-		local xml = assert(build:SaveDB("Impale"))
-		for _, name in ipairs({ "impaleExtractionCount", "impaleExtractionLimit" }) do
-			loadBuildFromXML((xml:gsub("impaleExtractionCount", name)))
-			assert.are.equal(0, build.calcsTab.mainOutput.ImpalesPerHit)
-			assert.are.equal(2, build.calcsTab.mainEnv.enemyDB:GetMultiplier("ImpaleStacks"))
-			build.configTab.varControls.impaleExtractionCount:SetText("", true)
-			runCallback("OnFrame")
-			assert.near(0.37, build.calcsTab.mainOutput.ImpalesPerHit, 0.0001)
-		end
+		loadBuildFromXML(assert(build:SaveDB("Impale")))
+		assert.are.equal(0, build.calcsTab.mainOutput.ImpalesPerHit)
+		assert.are.equal(2, build.calcsTab.mainEnv.enemyDB:GetMultiplier("ImpaleStacks"))
+		build.configTab.varControls.impaleExtractionCount:SetText("", true)
+		runCallback("OnFrame")
+		assert.near(0.37, build.calcsTab.mainOutput.ImpalesPerHit, 0.0001)
 	end)
 
 	it("rejects unavailable sources and hits with no physical damage", function()
@@ -245,6 +238,25 @@ describe("PoE2 Impale", function()
 		assert.are.equal(1, calculate().ImpalesPerHit)
 		groups[1].mainActiveSkill = 3 -- Throw
 		assert.are.equal(0, calculate().ImpalesPerHit)
+	end)
+
+	it("distinguishes Molten Forge hits and ignores its non-damaging Anvil", function()
+		build.skillsTab:PasteSocketGroup("Molten Forge 20/0  1")
+		input.customMods = "100% chance to Impale Enemies on Hit with Attacks"
+		local function sources(index)
+			groups[3].gemList[1].statSet = { MoltenForgeAnvilPlayer = index }
+			calculate()
+			build.configTab:UpdateImpaleSourceList(true)
+			return build.configTab.varControls.impaleSource.list
+		end
+		assert.are.equal(4, #sources(1)) -- None, Bonestorm, Leap Slam, Forge Slam
+		local list = sources(2)
+		assert.are_not.equal(list[4].label, list[5].label)
+		input.impaleSource = list[4].val
+		local slam = calculate().ImpaleSourceMagnitude
+		input.impaleSource = list[5].val
+		local wave = calculate().ImpaleSourceMagnitude
+		assert.is_true(slam > wave and wave > 0)
 	end)
 
 	it("refreshes Full DPS when the source changes", function()

@@ -121,8 +121,8 @@ describe("Build display stats", function()
 		return base, build.calcsTab.mainOutput
 	end
 
-	it("includes Impale once in Rolling Slam's Average Damage", function()
-		local base, out = compareImpale("Rolling Slam 1/0  1")
+	it("includes Impale once in Leap Slam's Average Damage", function()
+		local base, out = compareImpale("Leap Slam 1/0  1")
 		assert.is_true(out.ImpaleExtractAverageDamage > 0)
 		checkStat("Average Damage", base.AverageDamage + out.ImpaleExtractAverageDamage)
 		assert.is_nil(getSidebarLine("Impale Damage"))

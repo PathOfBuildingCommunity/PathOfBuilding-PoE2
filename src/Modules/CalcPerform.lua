@@ -38,6 +38,18 @@ local function getCachedOutputValue(env, activeSkill, ...)
 	return unpack(tempValues)
 end
 
+function calcs.buildImpaleSource(env, skill)
+	-- A source and its triggers must not populate the normal skill cache.
+	local savedCache = GlobalCache.cachedData[env.mode]
+	GlobalCache.cachedData[env.mode] = {}
+	local ok, sourceEnv = pcall(calcs.buildActiveSkill, env, env.mode, skill, nil, nil, true)
+	GlobalCache.cachedData[env.mode] = savedCache
+	if not ok then
+		error(sourceEnv, 0)
+	end
+	return sourceEnv
+end
+
 local function getImpaleStoredDamage(env)
 	local selected = env.configInput.impaleSource
 	if env.impaleSourceOnly or type(selected) ~= "string" or selected == "" then
@@ -45,19 +57,12 @@ local function getImpaleStoredDamage(env)
 	end
 	local effect = env.player.mainSkill.activeEffect
 	local flags = (env.mode == "CALCS" and effect.statSetCalcs or effect.statSet).skillFlags
-	if flags.disable or not flags.hit or flags.fakeHit or not (flags.attack or env.player.mainSkill.skillData.canExtractImpale) then
+	if flags.disable or not flags.hit or flags.fakeHit or flags.dealNoDamage or not (flags.attack or env.player.mainSkill.skillData.canExtractImpale) then
 		return
 	end
 	for _, skill in ipairs(env.player.activeSkillList) do
 		if getImpaleSourceId(skill, env, selected) == selected then
-			-- A source and its triggers must not populate the normal skill cache.
-			local savedCache = GlobalCache.cachedData[env.mode]
-			GlobalCache.cachedData[env.mode] = {}
-			local ok, sourceEnv = pcall(calcs.buildActiveSkill, env, env.mode, skill, nil, nil, true)
-			GlobalCache.cachedData[env.mode] = savedCache
-			if not ok then
-				error(sourceEnv, 0)
-			end
+			local sourceEnv = calcs.buildImpaleSource(env, skill)
 			local output = sourceEnv and sourceEnv.player.output
 			if output and (output.ImpaleSourceWeight or 0) > 0 and output.ImpaleSourceDamage > 0 then
 				local weight = output.ImpaleSourceWeight

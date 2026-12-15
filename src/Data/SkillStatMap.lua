@@ -1414,6 +1414,9 @@ return function(mod, flag, skill)
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
+["base_deal_no_damage"] = {
+	skillFlag = "dealNoDamage",
+},
 ["display_statset_no_hit_damage"] = {
 	skillFlag = "fakeHit",
 },

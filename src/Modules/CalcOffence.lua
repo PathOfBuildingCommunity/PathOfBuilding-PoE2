@@ -4442,7 +4442,7 @@ function calcs.offence(env, actor, activeSkill)
 					damageTypeHitAvgLucky = (damageTypeHitMin / 3 + 2 * damageTypeHitMax / 3)
 					damageTypeHitAvg = damageTypeHitAvgNotLucky * (1 - damageTypeLuckyChance) + damageTypeHitAvgLucky * damageTypeLuckyChance
 					local impaleDamage, extraImpaleChance, addedImpaleDamage = 0, 0, 0
-					if damageType == "Physical" and not skillFlags.fakeHit and (checkImpaleSource or checkImpaleExtraction) then
+					if damageType == "Physical" and not skillFlags.fakeHit and not skillFlags.dealNoDamage and (checkImpaleSource or checkImpaleExtraction) then
 						local impaleCfg = copyTable(cfg, true)
 						impaleCfg.overrideCond = copyTable(cfg.overrideCond or {}, true)
 						impaleCfg.overrideCond.CriticalStrike = pass == 1
