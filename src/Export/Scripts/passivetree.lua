@@ -1048,11 +1048,10 @@ for i, group in ipairs(psg.groups) do
 			end
 
 			-- Support for isMultipleChoiceVariant / variantEffects
-			local varianttype = dat("passiveskillvarianttypes"):GetRow("Id", passiveRow.Id)
-			if varianttype and varianttype.hasVariantEffects then
+			if passiveRow.VariantType then
 				node["isMultipleChoiceVariant"] = true
 				node["options"] = {}
-				local variants = dat("passiveskillvariants"):GetRowList("Type", varianttype)
+				local variants = dat("passiveskillvariants"):GetRowList("Type", passiveRow.VariantType)
 				for k, variant in ipairs(variants) do
 					local nodeVariantInfo = {
 						["id"] = variant.Variant.PassiveSkillNodeId,
@@ -1073,7 +1072,7 @@ for i, group in ipairs(psg.groups) do
 						end
 						local out, orders = describeStats(parseStats)
 						for k, line in ipairs(out) do
-				table.insert(nodeVariantInfo["stats"], line)
+							table.insert(nodeVariantInfo["stats"], line)
 						end
 					end
 
@@ -1123,6 +1122,28 @@ for i, group in ipairs(psg.groups) do
 		--("Group " .. i .. " is empty")
 	end
 end
+
+-- validation of missing nodes for unlockConstraints
+local missingNodeInfo = {}
+for _, node in pairs(tree.nodes) do
+	if node.unlockConstraint then
+		for _, nodeId in ipairs(node.unlockConstraint.nodes) do
+			if not tree.nodes[nodeId] then
+				table.insert(missingNodeInfo, "Missing node for unlock constraint: " .. nodeId .. " in node " .. node.skill)
+			end
+		end
+	end
+end
+
+-- write file with missing nodes for unlock constraints
+if #missingNodeInfo > 0 then
+	local file = io.open(basePath .. version .. "/missingNodes.txt", "w")
+	for _, line in ipairs(missingNodeInfo) do
+		file:write(line .. "\n")
+	end
+	file:close()
+end
+
 
 MakeDir(basePath .. version)
 -- write file with missing Stats
