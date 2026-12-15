@@ -1778,6 +1778,20 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
+					-- Affinities count each item once per tag
+					local itemTags = { }
+					for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+						for _, modLine in ipairs(modLines) do
+							if item:CheckModLineVariant(modLine) then
+								for _, tag in ipairs(modLine.modTags or { }) do
+									itemTags[tag] = true
+								end
+							end
+						end
+					end
+					for tag in pairs(itemTags) do
+						env.itemModDB.multipliers["AffinityItem"..tag] = (env.itemModDB.multipliers["AffinityItem"..tag] or 0) + 1
+					end
 					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
 						if itemHasResistModifier(item, resist) then
 							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1

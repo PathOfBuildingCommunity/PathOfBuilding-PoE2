@@ -769,6 +769,7 @@ do
 end
 
 data.essences = LoadModule("Data/Essence")
+data.affinities = LoadModule("Data/Affinities")
 data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
 data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")

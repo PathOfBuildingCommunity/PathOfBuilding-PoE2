@@ -1214,6 +1214,49 @@ describe("TestItemParse", function()
 		assert.are.equals(65, item.requirements.level)
 	end)
 
+	it("Pale Sovereign's Demand affinities grant their stats", function()
+		local item = new("Item"):Item([[
+			Item Class: Jewels
+			Rarity: Unique
+			Pale Sovereign's Demand
+			Diamond
+			--------
+			Limited to: 1
+			--------
+			Item Level: 82
+			--------
+			{ Unique Modifier }
+			Grants Lesser Agility Affinity(...) — Unscalable Value
+			{ Unique Modifier }
+			Grants Moderate Marksman Affinity(...) — Unscalable Value
+			--------
+			Corrupted
+		]])
+		assert.are.equals(2, #item.explicitModLines)
+		for _, modLine in ipairs(item.explicitModLines) do
+			assert.is_nil(modLine.extra)
+		end
+		-- Each bonus needs one more Equipped Item with a matching modifier tag
+		local modDB = new("ModDB"):ModDB()
+		modDB:AddList(item.modList)
+		modDB.multipliers.AffinityItemspeed = 1
+		modDB.multipliers.AffinityItemcritical = 2
+		assert.are.equals(0, modDB:Sum("INC", nil, "MovementSpeed"))
+		assert.are.equals(0, modDB:Sum("INC", nil, "CritMultiplier"))
+		modDB.multipliers.AffinityItemspeed = 2
+		modDB.multipliers.AffinityItemcritical = 3
+		assert.is_true(modDB:Sum("INC", nil, "MovementSpeed") > 0)
+		assert.is_true(modDB:Sum("INC", nil, "CritMultiplier") > 0)
+
+		-- Equipped items count once for each of their mod tags
+		newBuild()
+		local boots = new("Item"):Item("Rarity: Rare\nName\nRough Greaves\n{tags:speed}30% increased Movement Speed")
+		build.itemsTab:AddItem(boots)
+		build.itemsTab:EquipItemInSet(boots, build.itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemspeed"))
+	end)
+
 	it("multi-line rune mod", function()
 		-- Thruldana is Bow-only as well
 		local item = new("Item"):Item([[

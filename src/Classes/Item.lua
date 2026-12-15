@@ -1202,7 +1202,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				-- Advanced copy uses current(base) for fixed-value modifiers,
 				-- in addition to the current(min-max) form handled below.
-				line = line:gsub("(%-?%d+%.?%d*)%((%-?%d+%.?%d*)%)", "%1")
+				line = line:gsub("(%-?%d+%.?%d*)%((%-?%d+%.?%d*)%)", "%1"):gsub("%(%.%.%.%)", "")
 				-- x(y-z)
 				if line:match("%d%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)") then
 					self.advancedCopy = true

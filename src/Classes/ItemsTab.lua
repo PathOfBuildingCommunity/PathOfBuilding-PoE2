@@ -4218,6 +4218,20 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						end
 					end
 
+					local affinity = data.affinities[modLine.line:match("^Grants (.+ Affinity)$")]
+					if affinity then
+						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+						local itemCount = mainEnv and mainEnv.modDB:GetMultiplier("AffinityItem"..affinity.tag) or 0
+						tooltip:AddLine(fontSizeSmall, s_format("^x7F7F7FPer Equipped Item with a %s modifier (%d):", affinity.tag:gsub("_", " "):gsub("^%l", string.upper), itemCount), "FONTIN SC")
+						for i, affinityLine in ipairs(affinity) do
+							if affinityLine ~= "" then
+								local _, extra = modLib.parseMod(affinityLine)
+								local color = (extra and colorCodes.UNSUPPORTED) or (i <= itemCount and colorCodes.MAGIC) or "^x7F7F7F"
+								tooltip:AddLine(fontSizeSmall, color..i..": "..affinityLine, "FONTIN SC")
+							end
+						end
+					end
+
 					-- Show mods from granted passives
 					if modLine.modList[1] and modLine.modList[1].name == "GrantedPassive" then
 						for _, node in ipairs(self.build.spec:ResolveGrantedPassiveNodes(modLine.modList[1].value)) do

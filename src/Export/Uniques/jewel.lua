@@ -88,6 +88,212 @@ Limited to: 1
 {variant:2}UniqueJewelGrantsVoicesJewelSockets2
 {variant:3}UniqueJewelGrantsVoicesJewelSockets3
 Corrupted
+]],[[
+Pale Sovereign's Demand
+Diamond
+Source: Drops from unique{Sevira, Sovereign of Silas}
+Has Alt Variant: true
+Has Alt Variant Two: true
+Selected Variant: 13
+Selected Alt Variant: 51
+Selected Alt Variant Two: 98
+Variant: Lesser Molten Affinity
+Variant: Lesser Glacial Affinity
+Variant: Lesser Fulmination Affinity
+Variant: Lesser Entropy Affinity
+Variant: Lesser Impact Affinity
+Variant: Lesser Leadership Affinity
+Variant: Lesser Vitae Affinity
+Variant: Lesser Anima Affinity
+Variant: Lesser Resilience Affinity
+Variant: Lesser Elusion Affinity
+Variant: Lesser Aegis Affinity
+Variant: Lesser Menace Affinity
+Variant: Lesser Agility Affinity
+Variant: Lesser Influence Affinity
+Variant: Lesser Assault Affinity
+Variant: Lesser Arcana Affinity
+Variant: Lesser Defiance Affinity
+Variant: Lesser Wasting Affinity
+Variant: Lesser Bewitchment Affinity
+Variant: Moderate Molten Affinity
+Variant: Moderate Scorching Affinity
+Variant: Moderate Infernal Affinity
+Variant: Moderate Glacial Affinity
+Variant: Moderate Arctic Affinity
+Variant: Moderate Gelid Affinity
+Variant: Moderate Fulmination Affinity
+Variant: Moderate Static Affinity
+Variant: Moderate Charged Affinity
+Variant: Moderate Entropy Affinity
+Variant: Moderate Viscera Affinity
+Variant: Moderate Lancing Affinity
+Variant: Moderate Subdual Affinity
+Variant: Moderate Crushing Affinity
+Variant: Moderate Osteomancy Affinity
+Variant: Moderate Root Affinity
+Variant: Moderate Leadership Affinity
+Variant: Moderate Horde Affinity
+Variant: Moderate Bond Affinity
+Variant: Moderate Adjuration Affinity
+Variant: Moderate Vitae Affinity
+Variant: Moderate Thirst Affinity
+Variant: Moderate Hunger Affinity
+Variant: Moderate Sanguimancy Affinity
+Variant: Moderate Anima Affinity
+Variant: Moderate Welling Affinity
+Variant: Moderate Satiety Affinity
+Variant: Moderate Resilience Affinity
+Variant: Moderate Elusion Affinity
+Variant: Moderate Aegis Affinity
+Variant: Moderate Initiative Affinity
+Variant: Moderate Marksman Affinity
+Variant: Moderate Reaper Affinity
+Variant: Moderate Skulking Affinity
+Variant: Moderate Agility Affinity
+Variant: Moderate Tumble Affinity
+Variant: Moderate Alacrity Affinity
+Variant: Moderate Influence Affinity
+Variant: Moderate Vigour Affinity
+Variant: Moderate Morale Affinity
+Variant: Moderate Enhancement Affinity
+Variant: Moderate Bastion Affinity
+Variant: Moderate Berserk Affinity
+Variant: Moderate Flow Affinity
+Variant: Moderate Boast Affinity
+Variant: Moderate Monument Affinity
+Variant: Moderate Siege Affinity
+Variant: Moderate Slinger Affinity
+Variant: Moderate Idolatry Affinity
+Variant: Moderate Principle Affinity
+Variant: Moderate Dispersion Affinity
+Variant: Moderate Insulation Affinity
+Variant: Moderate Conduction Affinity
+Variant: Moderate Order Affinity
+Variant: Moderate Virulence Affinity
+Variant: Moderate Anemia Affinity
+Variant: Moderate Bewitchment Affinity
+Variant: Moderate Ruination Affinity
+Variant: Moderate Liturgy Affinity
+Variant: Greater Molten Affinity
+Variant: Greater Glacial Affinity
+Variant: Greater Fulmination Affinity
+Variant: Greater Entropy Affinity
+Variant: Greater Impact Affinity
+Variant: Greater Leadership Affinity
+Variant: Greater Vitae Affinity
+Variant: Greater Anima Affinity
+Variant: Greater Resilience Affinity
+Variant: Greater Elusion Affinity
+Variant: Greater Aegis Affinity
+Variant: Greater Menace Affinity
+Variant: Greater Agility Affinity
+Variant: Greater Influence Affinity
+Variant: Greater Assault Affinity
+Variant: Greater Arcana Affinity
+Variant: Greater Defiance Affinity
+Variant: Greater Wasting Affinity
+Variant: Greater Bewitchment Affinity
+Variant: No Greater Affinity
+Limited to: 1
+{variant:1}UniqueConquerorJewelLesserAffinity1[1,1]
+{variant:2}UniqueConquerorJewelLesserAffinity1[2,2]
+{variant:3}UniqueConquerorJewelLesserAffinity1[3,3]
+{variant:4}UniqueConquerorJewelLesserAffinity1[4,4]
+{variant:5}UniqueConquerorJewelLesserAffinity1[5,5]
+{variant:6}UniqueConquerorJewelLesserAffinity1[6,6]
+{variant:7}UniqueConquerorJewelLesserAffinity1[7,7]
+{variant:8}UniqueConquerorJewelLesserAffinity1[8,8]
+{variant:9}UniqueConquerorJewelLesserAffinity1[9,9]
+{variant:10}UniqueConquerorJewelLesserAffinity1[10,10]
+{variant:11}UniqueConquerorJewelLesserAffinity1[11,11]
+{variant:12}UniqueConquerorJewelLesserAffinity1[12,12]
+{variant:13}UniqueConquerorJewelLesserAffinity1[13,13]
+{variant:14}UniqueConquerorJewelLesserAffinity1[14,14]
+{variant:15}UniqueConquerorJewelLesserAffinity1[15,15]
+{variant:16}UniqueConquerorJewelLesserAffinity1[16,16]
+{variant:17}UniqueConquerorJewelLesserAffinity1[17,17]
+{variant:18}UniqueConquerorJewelLesserAffinity1[18,18]
+{variant:19}UniqueConquerorJewelLesserAffinity1[19,19]
+{variant:20}UniqueConquerorJewelModerateAffinity1[1,1]
+{variant:21}UniqueConquerorJewelModerateAffinity1[2,2]
+{variant:22}UniqueConquerorJewelModerateAffinity1[3,3]
+{variant:23}UniqueConquerorJewelModerateAffinity1[4,4]
+{variant:24}UniqueConquerorJewelModerateAffinity1[5,5]
+{variant:25}UniqueConquerorJewelModerateAffinity1[6,6]
+{variant:26}UniqueConquerorJewelModerateAffinity1[7,7]
+{variant:27}UniqueConquerorJewelModerateAffinity1[8,8]
+{variant:28}UniqueConquerorJewelModerateAffinity1[9,9]
+{variant:29}UniqueConquerorJewelModerateAffinity1[10,10]
+{variant:30}UniqueConquerorJewelModerateAffinity1[11,11]
+{variant:31}UniqueConquerorJewelModerateAffinity1[12,12]
+{variant:32}UniqueConquerorJewelModerateAffinity1[13,13]
+{variant:33}UniqueConquerorJewelModerateAffinity1[14,14]
+{variant:34}UniqueConquerorJewelModerateAffinity1[15,15]
+{variant:35}UniqueConquerorJewelModerateAffinity1[16,16]
+{variant:36}UniqueConquerorJewelModerateAffinity1[17,17]
+{variant:37}UniqueConquerorJewelModerateAffinity1[18,18]
+{variant:38}UniqueConquerorJewelModerateAffinity1[19,19]
+{variant:39}UniqueConquerorJewelModerateAffinity1[20,20]
+{variant:40}UniqueConquerorJewelModerateAffinity1[21,21]
+{variant:41}UniqueConquerorJewelModerateAffinity1[22,22]
+{variant:42}UniqueConquerorJewelModerateAffinity1[23,23]
+{variant:43}UniqueConquerorJewelModerateAffinity1[24,24]
+{variant:44}UniqueConquerorJewelModerateAffinity1[25,25]
+{variant:45}UniqueConquerorJewelModerateAffinity1[26,26]
+{variant:46}UniqueConquerorJewelModerateAffinity1[27,27]
+{variant:47}UniqueConquerorJewelModerateAffinity1[28,28]
+{variant:48}UniqueConquerorJewelModerateAffinity1[29,29]
+{variant:49}UniqueConquerorJewelModerateAffinity1[30,30]
+{variant:50}UniqueConquerorJewelModerateAffinity1[31,31]
+{variant:51}UniqueConquerorJewelModerateAffinity1[32,32]
+{variant:52}UniqueConquerorJewelModerateAffinity1[33,33]
+{variant:53}UniqueConquerorJewelModerateAffinity1[34,34]
+{variant:54}UniqueConquerorJewelModerateAffinity1[35,35]
+{variant:55}UniqueConquerorJewelModerateAffinity1[36,36]
+{variant:56}UniqueConquerorJewelModerateAffinity1[37,37]
+{variant:57}UniqueConquerorJewelModerateAffinity1[38,38]
+{variant:58}UniqueConquerorJewelModerateAffinity1[39,39]
+{variant:59}UniqueConquerorJewelModerateAffinity1[40,40]
+{variant:60}UniqueConquerorJewelModerateAffinity1[41,41]
+{variant:61}UniqueConquerorJewelModerateAffinity1[42,42]
+{variant:62}UniqueConquerorJewelModerateAffinity1[43,43]
+{variant:63}UniqueConquerorJewelModerateAffinity1[44,44]
+{variant:64}UniqueConquerorJewelModerateAffinity1[45,45]
+{variant:65}UniqueConquerorJewelModerateAffinity1[46,46]
+{variant:66}UniqueConquerorJewelModerateAffinity1[47,47]
+{variant:67}UniqueConquerorJewelModerateAffinity1[48,48]
+{variant:68}UniqueConquerorJewelModerateAffinity1[49,49]
+{variant:69}UniqueConquerorJewelModerateAffinity1[50,50]
+{variant:70}UniqueConquerorJewelModerateAffinity1[51,51]
+{variant:71}UniqueConquerorJewelModerateAffinity1[52,52]
+{variant:72}UniqueConquerorJewelModerateAffinity1[53,53]
+{variant:73}UniqueConquerorJewelModerateAffinity1[54,54]
+{variant:74}UniqueConquerorJewelModerateAffinity1[55,55]
+{variant:75}UniqueConquerorJewelModerateAffinity1[56,56]
+{variant:76}UniqueConquerorJewelModerateAffinity1[57,57]
+{variant:77}UniqueConquerorJewelModerateAffinity1[58,58]
+{variant:78}UniqueConquerorJewelModerateAffinity1[59,59]
+{variant:79}UniqueConquerorJewelGreaterAffinity1[1,1]
+{variant:80}UniqueConquerorJewelGreaterAffinity1[2,2]
+{variant:81}UniqueConquerorJewelGreaterAffinity1[3,3]
+{variant:82}UniqueConquerorJewelGreaterAffinity1[4,4]
+{variant:83}UniqueConquerorJewelGreaterAffinity1[5,5]
+{variant:84}UniqueConquerorJewelGreaterAffinity1[6,6]
+{variant:85}UniqueConquerorJewelGreaterAffinity1[7,7]
+{variant:86}UniqueConquerorJewelGreaterAffinity1[8,8]
+{variant:87}UniqueConquerorJewelGreaterAffinity1[9,9]
+{variant:88}UniqueConquerorJewelGreaterAffinity1[10,10]
+{variant:89}UniqueConquerorJewelGreaterAffinity1[11,11]
+{variant:90}UniqueConquerorJewelGreaterAffinity1[12,12]
+{variant:91}UniqueConquerorJewelGreaterAffinity1[13,13]
+{variant:92}UniqueConquerorJewelGreaterAffinity1[14,14]
+{variant:93}UniqueConquerorJewelGreaterAffinity1[15,15]
+{variant:94}UniqueConquerorJewelGreaterAffinity1[16,16]
+{variant:95}UniqueConquerorJewelGreaterAffinity1[17,17]
+{variant:96}UniqueConquerorJewelGreaterAffinity1[18,18]
+{variant:97}UniqueConquerorJewelGreaterAffinity1[19,19]
+Corrupted
 ]],
 -- Jewel: Timeless
 [[

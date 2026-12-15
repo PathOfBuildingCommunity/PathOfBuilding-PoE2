@@ -35,4 +35,22 @@ for statRow in dat("AffinityStats"):Rows() do
 end
 
 utils.saveTableToFile("../Data/StatLookups.lua", lookups, "Names looked up by stat description functions, indexed by the stat's value.")
+
+if not loadStatFile then
+	dofile("statdesc.lua")
+end
+loadStatFile("stat_descriptions.csd")
+local affinities = { }
+for row in dat("Affinities"):Rows() do
+	local affinity = { tag = row.Type.Tag.Id }
+	for i = 1, 7 do
+		local stat = row["Stat"..i]
+		if stat then
+			-- Undescribed stats are kept as empty lines so later bonuses keep their item count
+			table.insert(affinity, table.concat(describeStats({ [stat.Id] = { min = row["Value"..i], max = row["Value"..i] } }), " "))
+		end
+	end
+	affinities[row.Name:lower()] = affinity
+end
+utils.saveTableToFile("../Data/Affinities.lua", affinities, "Affinity bonuses in the order they are granted per Equipped Item with a modifier of the given tag.")
 print("Stat lookups exported.")
