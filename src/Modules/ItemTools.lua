@@ -342,6 +342,8 @@ end
 itemLib.numberPattern = "%-?%d+%.?%d*"
 -- A range such as (5-8) or (-10--5)
 itemLib.rangePattern = "%(" .. itemLib.numberPattern .. "%-" .. itemLib.numberPattern .. "%)"
+-- Line flags that are kept on crafted affixes
+itemLib.affixFlags = { "fractured", "desecrated", "crafted" }
 
 -- Returns where a value rolled within its range, from 0 to 1
 function itemLib.getRollRange(value, min, max)
