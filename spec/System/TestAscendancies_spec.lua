@@ -31,7 +31,9 @@ describe("Ascendancies", function()
 	end
 
 	-- Loads a level 80 build with the node allocated, one main skill and optional items/second skill.
-	-- opts: config, skill, statSet, items = { { slot, raw, active } }, extra (skill id, not in Full DPS)
+	-- opts: config, skill, statSet, items = { { slot, raw, active } }, extra (skill id, not in Full DPS),
+	-- gemXml (extra main gem attributes and children), skillsXml (replaces every skill group),
+	-- buildXml (children of <Build>)
 	local function evaluate(id, opts)
 		opts = opts or {}
 		local tree = build.spec.tree
@@ -44,8 +46,8 @@ describe("Ascendancies", function()
 		end
 		local t = { '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2>\n' }
 		local function w(s) t[#t + 1] = s end
-		w(string.format('<Build level="80" targetVersion="0_1" className="%s" ascendClassName="%s" mainSocketGroup="1" characterLevelAutoMode="false" viewMode="CALCS"/>\n',
-			esc(info.class.name), esc(info.ascendClass.name)))
+		w(string.format('<Build level="80" targetVersion="0_1" className="%s" ascendClassName="%s" mainSocketGroup="1" characterLevelAutoMode="false" viewMode="CALCS">%s</Build>\n',
+			esc(info.class.name), esc(info.ascendClass.name), opts.buildXml or ""))
 		w(string.format('<Tree activeSpec="1"><Spec treeVersion="%s" classId="%d" ascendClassId="%d" secondaryAscendClassId="0" nodes="%s" masteryEffects=""/></Tree>\n',
 			latestTreeVersion, classId, ascendId, table.concat(nodes, ",")))
 		w('<Items activeItemSet="1">\n')
@@ -60,7 +62,9 @@ describe("Ascendancies", function()
 		local skill = opts.skill or "FireballPlayer"
 		local statSet = opts.statSet and string.format('<StatSetIndex grantedEffect="%s" index="%d"/><StatSetCalcsIndex grantedEffect="%s" index="%d"/>',
 			skill, opts.statSet, skill, opts.statSet) or ""
-		w(string.format('<Skill enabled="true" includeInFullDPS="true" mainActiveSkill="1"><Gem skillId="%s" level="18" quality="0" enabled="true" count="1">%s</Gem></Skill>\n', skill, statSet))
+		local gemAttrs, gemChildren = (opts.gemXml or ""):match("^([^<]*)(.*)$")
+		w(opts.skillsXml or string.format('<Skill enabled="true" includeInFullDPS="true" mainActiveSkill="1"><Gem skillId="%s" level="18" quality="0" enabled="true" count="1" %s>%s%s</Gem></Skill>\n',
+			skill, gemAttrs, statSet, gemChildren))
 		if opts.extra then
 			w(string.format('<Skill enabled="true" includeInFullDPS="false" mainActiveSkill="1"><Gem skillId="%s" level="1" quality="0" enabled="true" count="1"/></Skill>\n', opts.extra))
 		end
@@ -91,7 +95,7 @@ describe("Ascendancies", function()
 				count = count + 1
 			end
 		end
-		assert.is_true(count > 400)
+		assert.are.equals(476, count, "Update the selectable node count for new tree versions")
 	end)
 
 	it("Covenants grant 10% more of their damage type at gem level 1", function()
@@ -158,5 +162,159 @@ describe("Ascendancies", function()
 		local with = evaluate(2516, { config = { usePowerCharges = true } })
 		assert.are.equals(3, with.RemovablePowerCharges)
 		assert.is_true(with.AverageHit > without)
+	end)
+
+	it("checks modifier lists and parser coverage for non-choice Ascendancy nodes", function()
+		-- Parents of a choice: the effect comes from the chosen variant, which is checked as its own node.
+		local choice = { [635] = true, [3781] = true, [16433] = true, [18158] = true, [30726] = true, [34566] = true,
+			[36189] = true, [42151] = true, [42416] = true, [57008] = true, [57141] = true, [60287] = true }
+		-- Nothing to calculate: The Unseen Path moves between paths, Colossal Capacity adds inventory space.
+		local noCalcEffect = { [5571] = true, [60634] = true }
+		-- Labels, flavour text and effects outside calculations. Way of the Stonefist is not supported.
+		local unreadLines = { [1053] = true, [11312] = true, [15622] = true, [29322] = true, [38263] = true,
+			[39595] = true, [52121] = true, [52395] = true }
+		local count = 0
+		for id, node in pairs(build.spec.tree.nodes) do
+			local placeholder = node.variantRequirement and not node.variantRequirement.effectId
+			if node.ascendancyName and node.sd and not node.isAscendancyStart and not placeholder then
+				if not choice[id] and not noCalcEffect[id] then
+					assert.is_true(node.modList ~= nil and #node.modList > 0, node.dn.." has no effect")
+					count = count + 1
+				end
+				if not choice[id] and not unreadLines[id] then
+					for i, line in ipairs(node.sd) do
+						local m = node.mods and node.mods[i]
+						assert.is_true(m ~= nil and (m.isVariantName or m.combined or (m.list ~= nil and not m.extra)), node.dn.." does not read: "..line)
+					end
+				end
+			end
+		end
+		assert.is_true(count > 400)
+	end)
+
+	it("Djinn commands keep their saved position and need their passive", function()
+		-- The Sand Djinn knows Knife Throw, Kelari's Deception (23265) and Kelari's Judgement (25653), in that order.
+		local function djinn(node)
+			local _, env = evaluate(node, { skill = "SummonSandDjinnPlayer", gemXml = 'skillMinionSkill="3" skillMinionSkillCalcs="3"' })
+			local minion = env.player.mainSkill.minion
+			assert.are.equals(3, #minion.activeSkillList)
+			assert.are.equals("HandSlamSandDjinn", minion.mainSkill.activeEffect.grantedEffect.id)
+			return minion
+		end
+		local minion = djinn(13289)
+		assert.are.equals(0, build.calcsTab.mainOutput.FullDPS)
+		assert.is_nil(minion.activeSkillList[1].activeEffect.statSet.skillFlags.disable)
+		assert.is_true(minion.activeSkillList[2].activeEffect.statSet.skillFlags.disable)
+		assert.is_true(minion.activeSkillList[3].activeEffect.statSet.skillFlags.disable)
+		minion = djinn(25653)
+		assert.is_true(build.calcsTab.mainOutput.FullDPS > 0)
+		assert.is_nil(minion.activeSkillList[3].activeEffect.statSet.skillFlags.disable)
+	end)
+
+	it("Harmony Within raises the maximum Hit while Mana is above Life", function()
+		local ring = { { slot = "Ring 1", raw = "Rarity: RARE\nTest Ring\nIron Ring\n--------\n+3000 to maximum Mana" } }
+		local harmony = evaluate(30904, { items = ring })
+		assert.is_true(harmony.ManaUnreserved > harmony.LifeRecoverable)
+		assert.are.equals(0, harmony.sharedMindOverMatter)
+		assert.are.equals(harmony.LifeHitPool + harmony.ManaUnreserved, harmony.ChaosMoMHitPool)
+		assert.are.equals(harmony.LifeRecoverable, harmony.ChaosTotalPool)
+		assert.are.near(harmony.LifeRecoverable / harmony.ChaosTakenDotMult, harmony.ChaosDotEHP, 0.01)
+		-- The rest of the path to Harmony Within, without it: Hits are taken from Life only.
+		local nodes = pathTo(build.spec.tree, 30904)
+		local without = evaluate(nodes[#nodes - 1], { items = ring })
+		assert.are.equals(0, without.sharedMindOverMatter)
+		assert.is_true(harmony.ChaosMaximumHitTaken > without.ChaosMaximumHitTaken * 1.5)
+		-- Without enough Mana, Life still takes the Hit.
+		local low = evaluate(30904)
+		assert.is_true(low.ManaUnreserved < low.LifeRecoverable)
+		assert.are.equals(0, low.sharedMindOverMatter)
+	end)
+
+	it("Leave No Trace only raises damage of skills that are detonated", function()
+		local function ratio(skill)
+			local off = evaluate(52001, { skill = skill }).AverageHit
+			local on = evaluate(52001, { skill = skill, config = { ascDetonatedByDetonator = true } }).AverageHit
+			assert.is_true(off > 0, skill)
+			return on / off
+		end
+		assert.are.near(1.2, ratio("FrostBombPlayer"), 0.015)
+		assert.are.near(1, ratio("FireballPlayer"), 0.0001)
+	end)
+
+	it("Demon Magus uses the stat set chosen for its minion skill", function()
+		local function magus(lookup)
+			local skills = string.format('<Skill enabled="true" includeInFullDPS="true" mainActiveSkill="1">'
+				..'<Gem skillId="DemonMagusPlayer" level="18" quality="0" enabled="true" count="1">%s</Gem>'
+				..'<Gem skillId="EssenceDrainPlayer" level="18" quality="0" enabled="true" count="1"/></Skill>\n', lookup or "")
+			local _, env = evaluate(13174, { skillsXml = skills })
+			local minion = env.player.mainSkill.minion
+			assert.are.equals("EssenceDrainPlayer", minion.mainSkill.activeEffect.grantedEffect.id)
+			return minion.mainSkill.activeEffect.statSet.index, env.minion.output, env.player.output.FullDPS
+		end
+		local hitIndex, hit, hitDPS = magus()
+		local dotIndex, dot, dotDPS = magus('<MinionSkillIndexLookup grantedEffect="DemonMagusPlayer"><MinionSkillIndexMap skillIndex="1" statSetIndex="2"/></MinionSkillIndexLookup>')
+		assert.are.equals(1, hitIndex)
+		assert.are.equals(2, dotIndex)
+		assert.is_true(hit.AverageHit > 0 and hit.TotalDot == 0)
+		assert.is_true(dot.TotalDot > 0 and dot.AverageHit == 0)
+		assert.is_true(hitDPS > 0 and dotDPS > 0 and hitDPS ~= dotDPS)
+		local staleIndex = magus('<MinionSkillIndexLookup grantedEffect="DemonMagusPlayer"><MinionSkillIndexMap skillIndex="1" statSetIndex="999"/></MinionSkillIndexLookup>')
+		assert.are.equals(1, staleIndex)
+	end)
+
+	it("Covenants of Beidat and Ghorr also empower Minions", function()
+		local _, env = evaluate(17754, { skill = "SummonInfernalHoundPlayer", extra = "CovenantOfBeidatPlayer" })
+		assert.are.near(1.1, env.minion.modDB:More({ flags = ModFlag.Spell }, "Damage"), 0.0001)
+		_, env = evaluate(17754, { skill = "SummonInfernalHoundPlayer", extra = "CovenantOfGhorrPlayer" })
+		assert.are.near(1.1, env.minion.modDB:More({ flags = ModFlag.Dot }, "Damage"), 0.0001)
+		assert.are.near(1, env.minion.modDB:More({ flags = ModFlag.Spell }, "Damage"), 0.0001)
+	end)
+
+	it("The Natural Order allows a single unique beast", function()
+		local first, second = "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion1", "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion2"
+		local library = string.format('<BeastCompanion id="%s"/><BeastCompanion id="%s"/>', first, second)
+		local function group(id)
+			return string.format('<Skill enabled="true" includeInFullDPS="true" mainActiveSkill="1"><Gem skillId="SummonBeastPlayer" level="18" quality="0" enabled="true" count="1" skillMinion="%s" skillMinionCalcs="%s"/></Skill>\n', id, id)
+		end
+		local one, oneEnv = evaluate(39887, { buildXml = library, skillsXml = group(first) })
+		assert.is_nil(oneEnv.itemWarnings.uniqueBeast)
+		assert.is_true(one.SpiritReserved > 0)
+		local two, twoEnv = evaluate(39887, { buildXml = library, skillsXml = group(first)..group(second) })
+		assert.is_true(twoEnv.itemWarnings.uniqueBeast)
+		assert.are.equals(one.SpiritReserved, two.SpiritReserved)
+		local beasts = { }
+		for _, activeSkill in ipairs(twoEnv.player.activeSkillList) do
+			if activeSkill.uniqueBeast then beasts[#beasts + 1] = activeSkill end
+		end
+		assert.are.equals(2, #beasts)
+		assert.is_nil(beasts[1].uniqueBeastBlocked)
+		assert.is_true(beasts[2].uniqueBeastBlocked)
+		assert.is_true(twoEnv.itemWarnings.uniqueBeast)
+		build:InsertItemWarnings()
+		assert.is_true(table.concat(build.controls.warnings.lines, " "):find("Unique Tamed Beasts", 1, true) ~= nil)
+	end)
+
+	it("Loyal Pack counts its three Hounds whatever the gem count", function()
+		-- The Hound is granted by a passive, so its count is the socket group's count.
+		local function hounds(count, groups)
+			return evaluate(10694, { skillsXml = string.format('<Skill enabled="true" includeInFullDPS="true" mainActiveSkill="1" groupCount="%d">'
+				..'<Gem skillId="SummonInfernalHoundPlayer" level="18" quality="0" enabled="true" count="1"/></Skill>\n', count):rep(groups or 1) }).FullDPS
+		end
+		local base = hounds(1)
+		assert.are.near(base, hounds(1, 2), 0.01)
+		assert.is_true(base > 0)
+		for _, count in ipairs({ 2, 5 }) do
+			assert.are.near(base, hounds(count), 0.01)
+		end
+	end)
+
+	it("Manifold Master shows the options of the mastery it selects", function()
+		evaluate(50042)
+		assert.is_false(build.configTab.varControls["ascBloodLoss"]:IsShown())
+		evaluate(50042, { config = { ascMastery1 = 13437 } })
+		assert.is_true(build.calcsTab.mainEnv.allocNodes[13437] ~= nil)
+		assert.is_true(build.configTab.varControls["ascBloodLoss"]:IsShown())
+		local out = evaluate(50042, { config = { ascMastery1 = 13437, ascBloodLoss = 500 } })
+		assert.are.equals(100, out.AscBloodLeech)
 	end)
 end)
