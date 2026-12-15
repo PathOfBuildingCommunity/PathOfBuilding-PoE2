@@ -42,7 +42,8 @@ local COMMANDS = {
 	{ action = "open_xml", params = { "xml", "name?" }, description = "Queue loading a build from raw PoB2 XML text." },
 	{ action = "open_list", params = {}, description = "Queue a switch to the build list screen." },
 	{ action = "set_view", params = { "view" }, description = "Switch the visible tab (BUILD mode only): TREE, SKILLS, ITEMS, CALCS, CONFIG, NOTES, IMPORT, PARTY, COMPARE." },
-	{ action = "save", params = {}, description = "Save the active build." },
+	{ action = "save", params = {}, description = "Save the active build to its XML file." },
+	{ action = "auto_save", params = { "enabled" }, description = "Automatically save after every mutating command, keeping the build XML in sync with the GUI." },
 	{ action = "tree_alloc", params = { "nodes" }, description = "Allocate passive nodes by ID; paths are allocated too. Per-node results are returned." },
 	{ action = "tree_dealloc", params = { "nodes" }, description = "Deallocate passive nodes by ID; dependent nodes are removed too." },
 	{ action = "tree_reset", params = {}, description = "Clear all allocated passives on the active spec (class starts stay)." },
@@ -108,6 +109,17 @@ function agentBridge:GetBuildMode()
 	return self.main.modes and self.main.modes.BUILD
 end
 
+-- Persist GUI changes so the CLI (pob2) and other tools always read the
+-- current state from the build XML. Only touches real files: an unsaved build
+-- stays in memory so no Save As popup is ever opened behind the user's back.
+function agentBridge:MaybeSave(build)
+	if not self.autoSave or not build or not build.dbFileName then
+		return false
+	end
+	build:SaveDBFile()
+	return true
+end
+
 function agentBridge:GetStatus()
 	local main = self.main
 	local status = {
@@ -130,6 +142,7 @@ function agentBridge:GetStatus()
 		end
 		status.mainSocketGroup = buildMode.mainSocketGroup
 	end
+	status.autoSave = self.autoSave == true
 	return status
 end
 
@@ -220,7 +233,8 @@ function agentBridge:TreeAlloc(nodeIds, dealloc)
 	spec:AddUndoState()
 	build.buildFlag = true
 	build.modFlag = true
-	return ok({ nodes = results, allocatedCount = spec:CountAllocNodes() })
+	local saved = self:MaybeSave(build)
+	return ok({ nodes = results, allocatedCount = spec:CountAllocNodes(), saved = saved })
 end
 
 function agentBridge:Handle(command)
@@ -264,8 +278,14 @@ function agentBridge:Handle(command)
 		if main.mode ~= "BUILD" or not build then
 			return fail("not in BUILD mode")
 		end
-		build:Save()
+		if not build.dbFileName then
+			return fail("build has no file yet; save it in the GUI first")
+		end
+		build:SaveDBFile()
 		return ok({ saved = true, file = build.dbFileName })
+	elseif action == "auto_save" then
+		self.autoSave = command.enabled == true
+		return ok({ autoSave = self.autoSave })
 	elseif action == "tree_alloc" then
 		return self:TreeAlloc(asNodeList(command.nodes or command.node), false)
 	elseif action == "tree_dealloc" then
@@ -279,7 +299,8 @@ function agentBridge:Handle(command)
 		build.spec:AddUndoState()
 		build.buildFlag = true
 		build.modFlag = true
-		return ok({ allocatedCount = build.spec:CountAllocNodes() })
+		local saved = self:MaybeSave(build)
+		return ok({ allocatedCount = build.spec:CountAllocNodes(), saved = saved })
 	elseif action == "tree_search" then
 		if not build or not build.treeTab then
 			return fail("no build loaded")
@@ -323,7 +344,8 @@ function agentBridge:Handle(command)
 		build.configTab.input[key] = command.value
 		build.configTab:BuildModList()
 		build.buildFlag = true
-		return ok({ key = key, value = command.value })
+		local saved = self:MaybeSave(build)
+		return ok({ key = key, value = command.value, saved = saved })
 	elseif action == "config_unset" then
 		if not build then
 			return fail("no build loaded")
@@ -332,7 +354,8 @@ function agentBridge:Handle(command)
 		build.configTab.input[key] = nil
 		build.configTab:BuildModList()
 		build.buildFlag = true
-		return ok({ key = key })
+		local saved = self:MaybeSave(build)
+		return ok({ key = key, saved = saved })
 	elseif action == "item_equip" then
 		if not build then
 			return fail("no build loaded")
@@ -353,7 +376,8 @@ function agentBridge:Handle(command)
 				break
 			end
 		end
-		return ok({ itemId = item.id, name = item.name, slot = slotName })
+		local saved = self:MaybeSave(build)
+		return ok({ itemId = item.id, name = item.name, slot = slotName, saved = saved })
 	elseif action == "invoke" then
 		local target = self:ResolvePath(command.path)
 		if not target then
