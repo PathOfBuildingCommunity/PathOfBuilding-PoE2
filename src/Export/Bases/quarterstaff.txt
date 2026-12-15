@@ -1,0 +1,8 @@
+-- Item data (c) Grinding Gear Games
+return function(itemBases)
+
+#type Quarterstaff
+#socketLimit 4
+#baseMatch BaseType Metadata/Items/Weapons/TwoHandWeapons/Staves/AbstractWarstaff
+
+end

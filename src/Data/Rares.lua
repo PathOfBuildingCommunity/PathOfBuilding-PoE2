@@ -194,28 +194,28 @@ Prefix: MovementVelocity5
 ]],
 -- Shields
 [[
-Armour Shield
+Armour Tower Shield
 Runeforged Tawhoan Tower Shield
 Crafted: true
 Prefix: LocalIncreasedBlockPercentage5
 Prefix: LocalIncreasedPhysicalDamageReductionRatingPercent5
 Prefix: IncreasedLife8
 ]],[[
-Evasion Shield
+Evasion Buckler
 Runeforged Desert Buckler
 Crafted: true
 Prefix: LocalIncreasedBlockPercentage5
 Prefix: LocalIncreasedEvasionRatingPercent5
 Prefix: IncreasedLife8
 ]],[[
-Armour/Evasion Shield
+Armour/Evasion Targe
 Runeforged Golden Targe
 Crafted: true
 Prefix: LocalIncreasedBlockPercentage5
 Prefix: LocalIncreasedArmourAndEvasion5
 Prefix: IncreasedLife8
 ]],[[
-Armour/Energy Shield Shield
+Armour/Energy Shield Crest Shield
 Runeforged Blacksteel Crest Shield
 Crafted: true
 Prefix: LocalIncreasedBlockPercentage5
@@ -704,7 +704,7 @@ Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],
 -- Warstaves
 [[
-Physical Staff
+Physical Quarterstaff
 Razor Quarterstaff
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamagePercent5
@@ -714,7 +714,7 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],[[
-Elemental Staff
+Elemental Quarterstaff
 Razor Quarterstaff
 Crafted: true
 Prefix: LocalAddedFireDamageTwoHand8_
@@ -724,7 +724,7 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],[[
-Physical Staff
+Physical Quarterstaff
 Aegis Quarterstaff
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamagePercent5
@@ -734,7 +734,7 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],[[
-Elemental Staff
+Elemental Quarterstaff
 Aegis Quarterstaff
 Crafted: true
 Prefix: LocalAddedFireDamageTwoHand8_
@@ -744,7 +744,7 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],[[
-Physical Staff
+Physical Quarterstaff
 Striking Quarterstaff
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamagePercent5
@@ -754,7 +754,7 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],[[
-Elemental Staff
+Elemental Quarterstaff
 Striking Quarterstaff
 Crafted: true
 Prefix: LocalAddedFireDamageTwoHand8_
@@ -764,7 +764,7 @@ Suffix: LocalIncreasedAttackSpeed3
 Suffix: LocalCriticalStrikeChance3
 Suffix: GlobalMeleeSkillGemLevelTwoHandWeapon4
 ]],[[
-Elemental Staff
+Elemental Quarterstaff
 Bolting Quarterstaff
 Crafted: true
 Prefix: LocalAddedFireDamageTwoHand8_

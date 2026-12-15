@@ -1002,11 +1002,9 @@ local modFlagList = {
 	["to mace attacks"] = { flags = bor(ModFlag.Mace, ModFlag.Hit) },
 	["with mace attacks"] = { flags = bor(ModFlag.Mace, ModFlag.Hit) },
 	["with staves"] = { flags = bor(ModFlag.Staff, ModFlag.Hit) },
-	["to staff attacks"] = { flags = bor(ModFlag.Staff, ModFlag.Hit) },
-	["with staff attacks"] = { flags = bor(ModFlag.Staff, ModFlag.Hit) },
-	["with quarterstaves"] = { flags = bor(ModFlag.Staff, ModFlag.Hit) },
-	["to quarterstaff attacks"] = { flags = bor(ModFlag.Staff, ModFlag.Hit) },
-	["with quarterstaff attacks"] = { flags = bor(ModFlag.Staff, ModFlag.Hit) },
+	["with quarterstaves"] = { flags = bor(ModFlag.Quarterstaff, ModFlag.Hit) },
+	["to quarterstaff attacks"] = { flags = bor(ModFlag.Quarterstaff, ModFlag.Hit) },
+	["with quarterstaff attacks"] = { flags = bor(ModFlag.Quarterstaff, ModFlag.Hit) },
 	["with swords"] = { flags = bor(ModFlag.Sword, ModFlag.Hit) },
 	["to sword attacks"] = { flags = bor(ModFlag.Sword, ModFlag.Hit) },
 	["with sword attacks"] = { flags = bor(ModFlag.Sword, ModFlag.Hit) },
@@ -1204,7 +1202,6 @@ local preFlagList = {
 	["^claw attacks [hd][ae][va][el] "] = { flags = ModFlag.Claw },
 	["^claw or dagger attacks [hd][ae][va][el] "] = { tag = { type = "ModFlagOr", modFlags = bor(ModFlag.Claw, ModFlag.Dagger) } },
 	["^dagger attacks [hd][ae][va][el] "] = { flags = ModFlag.Dagger },
-	["^staff attacks [hd][ae][va][el] "] = { flags = ModFlag.Staff },
 	["^sword attacks [hd][ae][va][el] "] = { flags = ModFlag.Sword },
 	["^sword skills [hd][ae][va][el] "] = { flags = ModFlag.Sword },
 	["^wand attacks [hd][ae][va][el] "] = { flags = ModFlag.Wand },
@@ -1753,7 +1750,7 @@ local modTagList = {
 	["while wielding a claw or dagger"] = { tag = { type = "Condition", varList = { "UsingClaw", "UsingDagger" } } },
 	["while wielding a mace"] = { tag = { type = "Condition", var = "UsingMace" } },
 	["while wielding a staff"] = { tag = { type = "Condition", var = "UsingStaff" } },
-	["while wielding a quarterstaff"] = { tag = { type = "Condition", var = "UsingStaff" } },
+	["while wielding a quarterstaff"] = { tag = { type = "Condition", var = "UsingQuarterstaff" } },
 	["while wielding a sword"] = { tag = { type = "Condition", var = "UsingSword" } },
 	["while wielding a melee weapon"] = { tag = { type = "Condition", var = "UsingMeleeWeapon" } },
 	["while wielding a one handed weapon"] = { tag = { type = "Condition", var = "UsingOneHandedWeapon" } },
@@ -5487,7 +5484,7 @@ local specialModList = {
 	-- Knockback
 	["cannot knock enemies back"] = { flag("CannotKnockback") },
 	["knocks enemies back on hit"] = { flag("Knockback") },
-	["knocks back enemies if you get a critical hit with a q?u?a?r?t?e?r?staff"] = { mod("EnemyKnockbackChance", "BASE", 100, nil, ModFlag.Staff, { type = "Condition", var = "CriticalStrike" }) },
+	["knocks back enemies if you get a critical hit with a q?u?a?r?t?e?r?staff"] = { mod("EnemyKnockbackChance", "BASE", 100, nil, ModFlag.Quarterstaff, { type = "Condition", var = "CriticalStrike" }) },
 	["knocks back enemies if you get a critical hit with a bow"] = { mod("EnemyKnockbackChance", "BASE", 100, nil, ModFlag.Bow, { type = "Condition", var = "CriticalStrike" }) },
 	["bow knockback at close range"] = { mod("EnemyKnockbackChance", "BASE", 100, nil, ModFlag.Bow, { type = "Condition", var = "AtCloseRange" }) },
 	["adds knockback during f?l?a?s?k? ?effect"] = { mod("EnemyKnockbackChance", "BASE", 100, { type = "Condition", var = "UsingFlask" }) },
@@ -5718,7 +5715,7 @@ local specialModList = {
 	["count as having maximum number of frenzy charges"] = { flag("HaveMaximumFrenzyCharges") },
 	["count as having maximum number of endurance charges"] = { flag("HaveMaximumEnduranceCharges") },
 	["quarterstaff skills that consume power charges count as consuming an additional power charge"] = {
-		mod("Multiplier:ExtraConsumablePowerCharges", "BASE", 1, nil, ModFlag.Attack, 0, { type = "Condition", var = "UsingStaff" })
+		mod("Multiplier:ExtraConsumablePowerCharges", "BASE", 1, nil, ModFlag.Attack, 0, { type = "Condition", var = "UsingQuarterstaff" })
 	},
 	["leftmost (%d+) magic utility flasks constantly apply their flask effects to you"] = function(num) return { mod("ActiveMagicUtilityFlasks", "BASE", num) } end,
 	["marauder: melee skills have (%d+)%% increased area of effect"] = function(num) return { mod("AreaOfEffect", "INC", num, { type = "Condition", var = "ConnectedToMarauderStart" }, { type = "SkillType", skillType = SkillType.Melee }) } end,
@@ -7176,7 +7173,7 @@ local jewelOtherFuncs = {
 	end,
 	["Melee and Melee Weapon Type modifiers in Radius are Transformed to Bow Modifiers"] = function(node, out, data)
 		if node then
-			local mask1 = bor(ModFlag.Axe, ModFlag.Claw, ModFlag.Dagger, ModFlag.Mace, ModFlag.Staff, ModFlag.Sword, ModFlag.Melee)
+			local mask1 = bor(ModFlag.Axe, ModFlag.Claw, ModFlag.Dagger, ModFlag.Mace, ModFlag.Quarterstaff, ModFlag.Sword, ModFlag.Melee)
 			local mask2 = bor(ModFlag.Weapon1H, ModFlag.WeaponMelee)
 			local mask3 = bor(ModFlag.Weapon2H, ModFlag.WeaponMelee)
 			for _, mod in ipairs(node.modList) do
@@ -7184,7 +7181,7 @@ local jewelOtherFuncs = {
 					out:MergeNewMod(mod.name, mod.type, -mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
 					out:MergeNewMod(mod.name, mod.type, mod.value, mod.source, bor(band(mod.flags, bnot(bor(mask1, mask2, mask3))), ModFlag.Bow), mod.keywordFlags, unpack(mod))
 				elseif mod[1] then
-					local using = { UsingAxe = true, UsingClaw = true, UsingDagger = true, UsingMace = true, UsingStaff = true, UsingSword = true, UsingMeleeWeapon = true }
+					local using = { UsingAxe = true, UsingClaw = true, UsingDagger = true, UsingMace = true, UsingQuarterstaff = true, UsingSword = true, UsingMeleeWeapon = true }
 					for _, tag in ipairs(mod) do
 						if tag.type == "Condition" and using[tag.var] then
 							local newTagList = copyTable(mod)

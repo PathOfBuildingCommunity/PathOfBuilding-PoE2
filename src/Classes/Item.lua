@@ -1907,9 +1907,7 @@ function ItemClass:SetBase(base)
 	self.base = base
 	self.charmLimit = base.charmLimit
 	self.spiritValue = base.spirit
-	self.affixes = (base.subType and data.itemMods[base.type .. base.subType])
-		or data.itemMods[base.type]
-		or data.itemMods.Item
+	self.affixes = data.itemMods[base.type] or data.itemMods.Item
 	self.corruptible = not self.sanctified and base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
 	self.requirements.str = base.req.str or 0
 	self.requirements.dex = base.req.dex or 0
@@ -2544,29 +2542,21 @@ function ItemClass:GetModLineVariantCount(modLine)
 end
 
 function ItemClass:GetSocketedAugmentTypes()
-	local subType = self.base.subType and self.base.subType:lower()
 	local itemType = self.base.type:lower()
 	local baseType = self.base.weapon and "weapon" or self.base.armour and "armour" or (self.base.tags.wand or self.base.tags.staff or self.base.tags.sceptre) and "caster"
-	local specificType =
-		(subType == "warstaff" and "quarterstaff") or
-		(itemType == "shield" and subType == "armour" and "tower shield") or
-		(itemType == "shield" and subType == "evasion" and "buckler") or
-		(itemType == "shield" and subType == "armour/evasion" and "targe") or
-		(itemType == "shield" and subType == "armour/energy shield" and "crest shield") or
-		itemType
 
 	if self.socketedAugmentTypeOverride then
 		return "armour", self.socketedAugmentTypeOverride
 	end
 
-	return baseType, specificType
+	return baseType, itemType
 end
 
 -- Return the name of the slot this item is equipped in
 function ItemClass:GetPrimarySlot()
 	if self.base.weapon or self.base.type == "Wand" or self.base.type == "Sceptre" or self.base.type == "Staff" then
 		return "Weapon 1"
-	elseif self.type == "Quiver" or self.type == "Shield" then
+	elseif self.type == "Quiver" or self.type == "Targe" or self.type == "Buckler" or self.type == "Crest Shield" or self.type == "Tower Shield" then
 		return "Weapon 2"
 	elseif self.type == "Ring" then
 		return "Ring 1"

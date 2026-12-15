@@ -13,8 +13,14 @@ itemLib = { }
 
 local function getCharacterMeleeSkillClass(item)
 	local base = item and item.base
-	if base and base.type == "Shield" then
-		return base.tags.buckler and "Buckler" or base.tags.targe and "Targe" or base.tags.crest and "CrestShield" or "TowerShield"
+	if base and base.type == "Buckler" then
+		return "Buckler"
+	elseif base and base.type == "Targe" then
+		return "Targe"
+	elseif base and base.type == "Crest Shield" then
+		return "CrestShield"
+	elseif base and base.type == "Tower Shield" then
+		return "TowerShield"
 	elseif base and base.type == "Trap" then
 		-- CharacterMeleeSkills uses the game's item class ID for traps.
 		return "TrapTool"

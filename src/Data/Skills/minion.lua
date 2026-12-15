@@ -1999,6 +1999,7 @@ skills["WolfLeapAttackMinion"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Staff"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,

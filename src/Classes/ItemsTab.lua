@@ -2732,7 +2732,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		elseif weapon1Base.type == "Staff" and instrumentsOfPower then
 			return item.type == "Focus"
 		elseif weapon1Base == "Unarmed" or weapon1Base.tags.onehand or (giantsBlood and (weapon1Base.tags.axe or weapon1Base.tags.mace or weapon1Base.tags.sword)) then
-			return item.type == "Shield" or item.type == "Focus" or item.type == "Sceptre"
+			return item.type == "Targe" or item.type == "Buckler" or item.type == "Crest Shield" or item.type == "Tower Shield" or item.type == "Focus" or item.type == "Sceptre"
 					or (item.base.tags.one_hand_weapon and weapon1Base.type ~= "Wand" and weapon1Base.type ~= "Sceptre" and item.type ~= "Spear")
 					or (giantsBlood and (item.base.tags.axe or item.base.tags.mace or item.base.tags.sword))
 		end
@@ -3474,7 +3474,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				return modA.level > modB.level
 			end)
 		elseif sourceId == "ESSENCE" then
-			local itemType = (self.displayItem.type == "Staff" and self.displayItem.base.subType) or self.displayItem.type
+			local itemType = self.displayItem.type
 			for _, essence in pairs(self.build.data.essences) do
 				local modId = essence.mods[itemType]
 				if modId then

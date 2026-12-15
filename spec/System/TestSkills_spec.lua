@@ -2067,7 +2067,7 @@ describe("TestSkills", function()
 			newBuild()
 			local item = new("Item"):Item("Rarity: Rare\nCustom\n" .. case[1] .. "\nImplicits: 0\nGrants Skill: " .. case[2])
 			build.itemsTab:AddItem(item, true)
-			build.itemsTab.slots[item.type == "Shield" and "Weapon 2" or "Weapon 1"]:SetSelItemId(item.id)
+			build.itemsTab.slots[item.type == "Targe" and "Weapon 2" or "Weapon 1"]:SetSelItemId(item.id)
 			recalculate()
 			assert.are.equals(1, #build.skillsTab.socketGroupList, case[2])
 			local group = build.skillsTab.socketGroupList[1]
@@ -2856,7 +2856,7 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		local postParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.near(preParryDmg * 1.5, postParryDmg, 1e-5)
-		
+
 		-- Test Magnitude
 		build.configTab.input.customMods = "50% increased parried debuff magnitude"
 		build.configTab:BuildModList()
