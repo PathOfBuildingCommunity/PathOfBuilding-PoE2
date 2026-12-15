@@ -225,9 +225,32 @@ local function applySpecial(val, spec)
 	elseif spec.k == "subtract_one" then
 		val[spec.v].min = val[spec.v].min - 1
 		val[spec.v].max = val[spec.v].max - 1
+	elseif spec.k == "add_one" then
+		val[spec.v].min = val[spec.v].min + 1
+		val[spec.v].max = val[spec.v].max + 1
+	elseif spec.k == "passive_hash" or data.statLookups[spec.k] then
+		-- The value is an index or hash that is shown as a name, which can't be done for a range
+		if val[spec.v].min ~= val[spec.v].max then
+			return
+		end
+		local name
+		if spec.k == "passive_hash" then
+			-- Hashes are stored as signed 16-bit values
+			local node = main.tree[latestTreeVersion].nodes[val[spec.v].min % 65536]
+			name = node and node.dn
+		else
+			name = data.statLookups[spec.k][val[spec.v].min]
+		end
+		if not name then
+			return true
+		end
+		val[spec.v].min = name
+		val[spec.v].max = name
+		val[spec.v].fmt = "s"
 	elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 	elseif spec.k then
 		ConPrintf("Unknown description function: %s", spec.k)
+		return true
 	end
 end
 
@@ -236,7 +259,7 @@ return function(stats, scopeName, quality)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
 	local describeStats = { }
-	-- Whether a stat has no description, e.g. because it was added in a newer patch
+	-- Whether a stat can't be described, e.g. because it was added in a newer patch
 	local undescribed = false
 	for s, v in pairs(stats) do
 		if (type(v) == "number" and v ~= 0) or (type(v) == "table" and (v.min ~= 0 or v.max ~= 0)) then
@@ -284,7 +307,7 @@ return function(stats, scopeName, quality)
 		local desc = matchLimit(descriptor.description[1], val, quality)
 		if desc then
 			for _, spec in ipairs(desc) do
-				applySpecial(val, spec)
+				undescribed = applySpecial(val, spec) or undescribed
 			end
 			local statDesc = desc.text:gsub("{(%d)}", function(n) 
 				local v = val[tonumber(n)+1]

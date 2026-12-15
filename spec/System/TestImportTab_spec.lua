@@ -265,6 +265,32 @@ describe("ImportTab", function()
 		assert.are.equals(1, displayItem.prefixes[1].range[2])
 	end)
 
+	it("names stats that are indexes or hashes into game data", function()
+		local hash, node
+		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
+			if treeNode.isNotable then
+				hash, node = nodeHash, treeNode
+				break
+			end
+		end
+		build.importTab:ImportItem({
+			id = "mageblood-test",
+			frameType = 3,
+			name = "Mageblood",
+			typeLine = "Utility Belt",
+			inventoryId = "Belt",
+			ilvl = 80,
+			mods = {
+				enchant = { { id = "GrantedPassive", stats = { mod_granted_passive_hash = hash } } },
+				explicit = { { id = "UniqueMagesLegacy01", stats = { local_unique_mages_legacy_1 = 1 } } },
+			},
+		})
+		local belt = build.itemsTab.items[build.itemsTab.slots["Belt"].selItemId]
+		assert.are.equals("Allocates " .. node.dn, belt.enchantModLines[1].line)
+		assert.are.equals("Legacy of Amethyst", belt.explicitModLines[1].line)
+		assert.falsy(belt.explicitModLines[1].extra)
+	end)
+
 	it("uses the mod descriptions for stats that PoB doesn't know yet", function()
 		build.importTab:ImportItem({
 			id = "new-stat-ring-test",
