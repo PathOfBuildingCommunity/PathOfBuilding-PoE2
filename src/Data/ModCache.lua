@@ -1887,7 +1887,7 @@ c["10% increased Hazard Area of Effect"]={{[1]={[1]={skillType=203,type="SkillTy
 c["10% increased Ignite Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=10}},nil}
 c["10% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=10}},nil}
 c["10% increased Immobilisation buildup against Constructs"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=10}},"  against Constructs "}
-c["10% increased Impale Magnitude"]={{}," Impale Magnitude "}
+c["10% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=10}},nil}
 c["10% increased Intelligence"]={{[1]={flags=0,keywordFlags=0,name="Int",type="INC",value=10}},nil}
 c["10% increased Jagged Ground Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=10}}," Jagged Ground  "}
 c["10% increased Knockback Distance"]={{[1]={flags=0,keywordFlags=0,name="EnemyKnockbackDistance",type="INC",value=10}},nil}
@@ -2297,7 +2297,7 @@ c["12% increased Grenade Damage"]={{[1]={[1]={skillType=159,type="SkillType"},fl
 c["12% increased Hazard Damage"]={{[1]={[1]={skillType=203,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=12}},nil}
 c["12% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=12}},nil}
-c["12% increased Impale Magnitude"]={{}," Impale Magnitude "}
+c["12% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=12}},nil}
 c["12% increased Life Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="LifeCostEfficiency",type="INC",value=12}},nil}
 c["12% increased Life Flask Charges gained"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskChargesGained",type="INC",value=12}},nil}
 c["12% increased Life Regeneration rate"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=12}},nil}
@@ -2476,7 +2476,7 @@ c["135% increased Armour and Evasion"]={{[1]={flags=0,keywordFlags=0,name="Armou
 c["135% increased Elemental Damage with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="ElementalDamage",type="INC",value=135}},nil}
 c["135% increased Spell Damage if you've dealt a Critical Hit Recently"]={{[1]={[1]={type="Condition",var="CritRecently"},flags=2,keywordFlags=0,name="Damage",type="INC",value=135}},nil}
 c["138% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=138}},nil}
-c["14% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
+c["14% Surpassing chance to extract an additional Impale"]={{[1]={flags=0,keywordFlags=0,name="SurpassingImpaleExtractionChance",type="BASE",value=14}},nil}
 c["14% chance for Charms you use to not consume Charges"]={{[1]={flags=0,keywordFlags=0,name="FlaskCharges",type="BASE",value=14}}," for Charms you use to not consume  "}
 c["14% chance for Flasks you use to not consume Charges"]={{[1]={flags=0,keywordFlags=0,name="FlaskChanceNotConsumeCharges",type="BASE",value=14}},nil}
 c["14% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage"]={{[1]={flags=4,keywordFlags=0,name="MaximumRage",type="BASE",value=14}}," that if you would gain Rage , you instead gain up to your  "}
@@ -2526,7 +2526,7 @@ c["15% Surpassing Chance to create an additional Fissure 10% Surpassing chance f
 c["15% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
 c["15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock"]={{},"% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock "}
 c["15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"]={{},"% Surpassing chance for Slam Skills you use yourself to cause an Aftershock "}
-c["15% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
+c["15% Surpassing chance to extract an additional Impale"]={{[1]={flags=0,keywordFlags=0,name="SurpassingImpaleExtractionChance",type="BASE",value=15}},nil}
 c["15% additional Physical Damage Reduction"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageReduction",type="BASE",value=15}},nil}
 c["15% chance for Remnants you create to grant their effects twice"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="BASE",value=15}}," for Remnants you create to grant their s twice "}
 c["15% chance that if you would gain Endurance Charges, you instead gain up to maximum Endurance Charges"]={{[1]={flags=0,keywordFlags=0,name="FlaskCharges",type="BASE",value=15}}," that if you would gain Endurance , you instead gain up to maximum Endurance Charges "}
@@ -2686,8 +2686,8 @@ c["15% increased Hazard Damage"]={{[1]={[1]={skillType=203,type="SkillType"},fla
 c["15% increased Ignite Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=15}},nil}
 c["15% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=15}},nil}
 c["15% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=15}},nil}
-c["15% increased Impale Magnitude"]={{}," Impale Magnitude "}
-c["15% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of 45%"]={{}," Impale Magnitude per Necrotic Poison on target, up to a maximum of 45% "}
+c["15% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=15}},nil}
+c["15% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of 45%"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=15}},"  per Necrotic Poison on target, up to a maximum of 45% "}
 c["15% increased Intelligence"]={{[1]={flags=0,keywordFlags=0,name="Int",type="INC",value=15}},nil}
 c["15% increased Life Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="LifeCostEfficiency",type="INC",value=15}},nil}
 c["15% increased Life Cost of Skills"]={{[1]={flags=0,keywordFlags=0,name="LifeCost",type="INC",value=15}},nil}
@@ -3133,7 +3133,7 @@ c["20% Life Recovery from Flasks also applies to Runic Ward"]={{[1]={flags=0,key
 c["20% Surpassing Chance to create an additional Fissure"]={{},"% Surpassing Chance to create an additional Fissure "}
 c["20% Surpassing Chance to create an additional Fissure +10 to Strength"]={{[1]={flags=0,keywordFlags=0,name="Str",type="BASE",value=20}},"% Surpassing Chance to create an additional Fissure +10 to  "}
 c["20% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock"]={{},"% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock "}
-c["20% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
+c["20% Surpassing chance to extract an additional Impale"]={{[1]={flags=0,keywordFlags=0,name="SurpassingImpaleExtractionChance",type="BASE",value=20}},nil}
 c["20% chance for Attack Hits to apply Incision"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanInflictIncision",type="FLAG",value=true}},nil}
 c["20% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground"]={{},"  to be Aggravated when Inflicted against Enemies on Jagged Ground "}
 c["20% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground 40% increased Jagged Ground Duration"]={{[1]={flags=0,keywordFlags=4194304,name="Duration",type="BASE",value=20}},"  to be Aggravated when Inflicted against Enemies on Jagged Ground 40% increased Jagged Ground  "}
@@ -3331,7 +3331,7 @@ c["20% increased Ignite Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name
 c["20% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=20}},nil}
 c["20% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=20}},nil}
 c["20% increased Immobilisation Buildup with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=20}},"  with Ambushing Skills "}
-c["20% increased Impale Magnitude"]={{}," Impale Magnitude "}
+c["20% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=20}},nil}
 c["20% increased Knockback Distance"]={{[1]={flags=0,keywordFlags=0,name="EnemyKnockbackDistance",type="INC",value=20}},nil}
 c["20% increased Life Flask Charges gained"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskChargesGained",type="INC",value=20}},nil}
 c["20% increased Life Recovery Rate while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="LifeRecoveryRate",type="INC",value=20}},nil}
@@ -3562,7 +3562,7 @@ c["21 Mana gained when you Block"]={{[1]={flags=0,keywordFlags=0,name="ManaOnBlo
 c["21% increased Attack Speed"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=21}},nil}
 c["21% increased Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosDamage",type="INC",value=21}},nil}
 c["21% increased Elemental Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="INC",value=21}},nil}
-c["21% increased Impale Magnitude"]={{}," Impale Magnitude "}
+c["21% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=21}},nil}
 c["21% increased Reload speed"]={{[1]={flags=1,keywordFlags=0,name="ReloadSpeed",type="INC",value=21}},nil}
 c["21% increased Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=21}},nil}
 c["21% increased Totem Placement speed"]={{[1]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=21}},nil}
@@ -3654,7 +3654,7 @@ c["25% Life Recovery from Flasks also applies to Runic Ward"]={{[1]={flags=0,key
 c["25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
 c["25% Surpassing chance for Empowered Slams to cause an Aftershock"]={{},"% Surpassing chance for Empowered Slams to cause an Aftershock "}
 c["25% Surpassing chance for Empowered Slams to cause an Aftershock Adds 12 to 22 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdDamage",type="BASE",value=25}},"% Surpassing chance for Empowered Slams to cause an Aftershock Adds 12 to 22  "}
-c["25% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
+c["25% Surpassing chance to extract an additional Impale"]={{[1]={flags=0,keywordFlags=0,name="SurpassingImpaleExtractionChance",type="BASE",value=25}},nil}
 c["25% chance for Attacks to Maim on Hit against Poisoned Enemies"]={{},"  to Maim on Hit  "}
 c["25% chance for Attacks to Maim on Hit against Poisoned Enemies 25% increased Magnitude of Poison you inflict"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Poisoned"},flags=1,keywordFlags=2097152,name="AilmentMagnitude",type="BASE",value=25}},"  to Maim on Hit  25% increased  "}
 c["25% chance for Damage of Enemies Hitting you to be Unlucky"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="BASE",value=25}}," for  of Enemies Hitting you to be Unlucky "}
@@ -3806,7 +3806,7 @@ c["25% increased Glory generation"]={{}," Glory generation "}
 c["25% increased Hazard Immobilisation buildup"]={{[1]={[1]={skillType=203,type="SkillType"},flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=25}},nil}
 c["25% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=25}},nil}
 c["25% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=25}},nil}
-c["25% increased Impale Magnitude"]={{}," Impale Magnitude "}
+c["25% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=25}},nil}
 c["25% increased Knockback Distance"]={{[1]={flags=0,keywordFlags=0,name="EnemyKnockbackDistance",type="INC",value=25}},nil}
 c["25% increased Life Flask Charges gained"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskChargesGained",type="INC",value=25}},nil}
 c["25% increased Life Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=25}},nil}
@@ -4621,7 +4621,7 @@ c["4% increased Elemental Damage per 10 Devotion"]={{[1]={[1]={actor="parent",di
 c["4% increased Energy Shield per Power Charge"]={{[1]={[1]={type="Multiplier",var="PowerCharge"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=4}},nil}
 c["4% increased Hazard Area of Effect"]={{[1]={[1]={skillType=203,type="SkillType"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=4}},nil}
 c["4% increased Ignite Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=4}},nil}
-c["4% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40%"]={{}," Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40% "}
+c["4% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40%"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=4}},"  per Impale you have extracted in the past 8 seconds, up to 40% "}
 c["4% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={[1]={effectName="BlackenedHeart",effectType="Aura",type="GlobalEffect",unscalable=true},mod={[1]={actor="parent",div=100,stat="Mana",type="PerStat"},flags=0,keywordFlags=0,name="Multiplier:UnholyMightMagnitude",type="BASE",value=4}}}},nil}
 c["4% increased Mana Regeneration Rate per 10 Reserved Spirit"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=4}},"  per 10 Reserved Spirit "}
 c["4% increased Mana Reservation Efficiency of Skills"]={{[1]={flags=0,keywordFlags=0,name="ManaReservationEfficiency",type="INC",value=4}},nil}
@@ -4658,7 +4658,7 @@ c["4.5 Life Regeneration per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRe
 c["4.6 Life Regeneration per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=4.6}},nil}
 c["40 Mana gained when you Block"]={{[1]={flags=0,keywordFlags=0,name="ManaOnBlock",type="BASE",value=40}},nil}
 c["40% Global chance to Blind Enemies on Hit"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="BlindChance",type="BASE",value=40}},"%  chance  "}
-c["40% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
+c["40% Surpassing chance to extract an additional Impale"]={{[1]={flags=0,keywordFlags=0,name="SurpassingImpaleExtractionChance",type="BASE",value=40}},nil}
 c["40% chance for Spell Skills to fire 2 additional Projectiles"]={{[1]={flags=2,keywordFlags=0,name="TwoAdditionalProjectilesChance",type="BASE",value=40}},nil}
 c["40% chance to Aggravate Bleeding on Hit"]={{}," to Aggravate Bleeding  "}
 c["40% chance to Avoid Chaos Damage from Hits"]={{[1]={flags=0,keywordFlags=0,name="AvoidChaosDamageChance",type="BASE",value=40}},nil}
@@ -5441,8 +5441,7 @@ c["6% increased Flask Effect Duration"]={{[1]={flags=0,keywordFlags=0,name="Flas
 c["6% increased Global Physical Damage"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=6}},nil}
 c["6% increased Hazard Area of Effect"]={{[1]={[1]={skillType=203,type="SkillType"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=6}},nil}
 c["6% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=6}},nil}
-c["6% increased Impale Magnitude"]={{}," Impale Magnitude "}
-c["6% increased Impale Magnitude 6% increased Magnitude of Poison you inflict"]={{[1]={flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=6}}," Impale Magnitude 6% increased  "}
+c["6% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=6}},nil}
 c["6% increased Intelligence"]={{[1]={flags=0,keywordFlags=0,name="Int",type="INC",value=6}},nil}
 c["6% increased Life Recovery rate"]={{[1]={flags=0,keywordFlags=0,name="LifeRecoveryRate",type="INC",value=6}},nil}
 c["6% increased Life Recovery rate per 5% missing Unreserved Life"]={{[1]={flags=0,keywordFlags=0,name="LifeRecoveryRate",type="INC",value=6}},"  per 5% missing Unreserved Life "}
@@ -5713,7 +5712,7 @@ c["8% Global chance to Blind Enemies on Hit"]={{[1]={[1]={type="Global"},flags=0
 c["8% Surpassing Chance to create an additional Fissure"]={{},"% Surpassing Chance to create an additional Fissure "}
 c["8% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock"]={{},"% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock "}
 c["8% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"]={{},"% Surpassing chance for Slam Skills you use yourself to cause an Aftershock "}
-c["8% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
+c["8% Surpassing chance to extract an additional Impale"]={{[1]={flags=0,keywordFlags=0,name="SurpassingImpaleExtractionChance",type="BASE",value=8}},nil}
 c["8% additional Physical Damage Reduction"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageReduction",type="BASE",value=8}},nil}
 c["8% chance for Spell Skills to fire 2 additional Projectiles"]={{[1]={flags=2,keywordFlags=0,name="TwoAdditionalProjectilesChance",type="BASE",value=8}},nil}
 c["8% chance for Spell Skills to fire 8 additional Projectiles in a circle"]={{[1]={flags=2,keywordFlags=0,name="ProjectileCount",type="BASE",value=8}},"  to fire 8 additional  in a circle "}
@@ -7066,8 +7065,7 @@ c["Critical Hits Break 25% increased Armour"]={nil,"Critical Hits Break 25% incr
 c["Critical Hits Break 25% increased Armour 40% increased Critical Damage Bonus against Enemies with Fully Broken Armour"]={nil,"Critical Hits Break 25% increased Armour 40% increased Critical Damage Bonus against Enemies with Fully Broken Armour "}
 c["Critical Hits Break 625 Armour"]={nil,"Critical Hits Break 625 Armour "}
 c["Critical Hits Ignore Enemy Monster Lightning Resistance"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="IgnoreLightningResistance",type="FLAG",value=true}},nil}
-c["Critical Hits Impale"]={nil,"Critical Hits Impale "}
-c["Critical Hits Impale 31 to 49 Physical Thorns damage"]={{[1]={flags=32,keywordFlags=0,name="PhysicalMin",type="BASE",value=31},[2]={flags=32,keywordFlags=0,name="PhysicalMax",type="BASE",value=49}},"Critical Hits Impale  "}
+c["Critical Hits Impale"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="ImpaleChance",type="BASE",value=100}},nil}
 c["Critical Hits Poison the enemy"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="PoisonChance",type="OVERRIDE",value=100}},nil}
 c["Critical Hits deal no Damage"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="Damage",type="MORE",value=-100}},nil}
 c["Critical Hits ignore Enemy Monster Elemental Resistances"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="IgnoreElementalResistances",type="FLAG",value=true}},nil}
@@ -7537,7 +7535,7 @@ c["Exposure you inflict lowers Resistances by an additional 5%"]={{[1]={flags=0,
 c["Extra blood"]={nil,"Extra blood "}
 c["Extra gore"]={{},nil}
 c["Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds"]={nil,"Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds "}
-c["Extracts an additional Impale on Hit"]={nil,"Extracts an additional Impale on Hit "}
+c["Extracts an additional Impale on Hit"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="AdditionalImpaleExtractions",type="BASE",value=1}},nil}
 c["Fangs of Agnar inflicts Bleeding"]={nil,"inflicts Bleeding "}
 c["Far Shot"]={{[1]={flags=0,keywordFlags=0,name="FarShot",type="FLAG",value=true}},nil}
 c["Feral"]={nil,"Feral "}
@@ -8485,7 +8483,7 @@ c["Hit damage is taken from Mana before Life if your current Mana is higher than
 c["Hits Break 30% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=30}},nil}
 c["Hits Break 50% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=50}},nil}
 c["Hits Daze enemies that are on full life"]={nil,"Hits Daze enemies that are on full life "}
-c["Hits Impale Frozen Enemies 5 times"]={nil,"Hits Impale Frozen Enemies 5 times "}
+c["Hits Impale Frozen Enemies 5 times"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="ImpalesInflicted",type="BASE",value=5}},nil}
 c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
 c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={nil,"Break Armour equal to 50% of Physical Damage "}
@@ -8525,11 +8523,9 @@ c["Hits that Heavy Stun Enemies have Culling Strike"]={{[1]={[1]={type="Conditio
 c["Hits that Stun inflict Bleeding"]={nil,"Hits that Stun inflict Bleeding "}
 c["Hits treat Frozen Enemy Monster Elemental Resistance values as inverted"]={nil,"Hits treat Frozen Enemy Monster Elemental Resistance values as inverted "}
 c["Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blade"]={nil,"Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blade "}
-c["Hits with Empowered Attacks Impale"]={nil,"Hits with Empowered Attacks Impale "}
-c["Hits with Empowered Attacks Impale Ambushing Hits inflict Corrupted Blood equal to 30% of Damage"]={nil,"Hits with Empowered Attacks Impale Ambushing Hits inflict Corrupted Blood equal to 30% of Damage "}
-c["Hits with Empowered Attacks Impale Ambushing Hits inflict Corrupted Blood equal to 30% of Damage +5 to Maximum Darkness"]={nil,"Hits with Empowered Attacks Impale Ambushing Hits inflict Corrupted Blood equal to 30% of Damage +5 to Maximum Darkness "}
-c["Hits with this Weapon Impale 5 times"]={nil,"Hits with this Weapon Impale 5 times "}
-c["Hits with this Weapon Impale Frozen Enemies 5 times"]={nil,"Hits with this Weapon Impale Frozen Enemies 5 times "}
+c["Hits with Empowered Attacks Impale"]={{[1]={[1]={type="Condition",var="Empowered"},flags=1,keywordFlags=0,name="ImpaleChance",type="BASE",value=100}},nil}
+c["Hits with this Weapon Impale 5 times"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="ImpalesInflicted",type="BASE",value=5}},nil}
+c["Hits with this Weapon Impale Frozen Enemies 5 times"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={actor="enemy",type="ActorCondition",var="Frozen"},flags=8192,keywordFlags=0,name="ImpalesInflicted",type="BASE",value=5}},nil}
 c["Hits with this Weapon Penetrate 20% Cold Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="ColdPenetration",type="BASE",value=20}},"Hits    "}
 c["Hits with this Weapon Penetrate 20% Fire Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="FirePenetration",type="BASE",value=20}},"Hits    "}
 c["Hits with this Weapon Penetrate 20% Lightning Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="LightningPenetration",type="BASE",value=20}},"Hits    "}
@@ -8616,7 +8612,7 @@ c["Impales inflicted are Spectral"]={nil,"Impales inflicted are Spectral "}
 c["Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
 c["Impales inflicted on targets Pinned by you have 50% increased Magnitude"]={nil,"Impales inflicted on targets Pinned by you have 50% increased Magnitude "}
 c["Impales inflicted with this Weapon are Electrified"]={nil,"Impales inflicted with this Weapon are Electrified "}
-c["Impaling Hits with this Weapon Impale +1 time"]={nil,"Impaling Hits with this Weapon Impale +1 time "}
+c["Impaling Hits with this Weapon Impale +1 time"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="AdditionalImpalesInflicted",type="BASE",value=1}},nil}
 c["Implicit Modifier magnitudes are doubled"]={{},nil}
 c["Implicit Modifier magnitudes are tripled"]={nil,"Implicit Modifier magnitudes are tripled "}
 c["Inactive Ammunition Skills Overload a bolt every second"]={nil,"Inactive Ammunition Skills Overload a bolt every second "}
@@ -10238,7 +10234,7 @@ c["Traps have 20% Surpassing Chance to Rearm"]={nil,"Traps have 20% Surpassing C
 c["Traps have 5% Surpassing Chance to Rearm"]={nil,"Traps have 5% Surpassing Chance to Rearm "}
 c["Trarthan Ingenuity"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Trarthan Ingenuity"},[2]={flags=0,keywordFlags=0,name="Condition:HaveTrarthanIngenuity",type="FLAG",value=true}},nil}
 c["Trarthan Rebellion Technique"]={nil,"Trarthan Rebellion Technique "}
-c["Treat Cold Damage as though it was Physical for determining Impale Magnitude"]={nil,"Treat Cold Damage as though it was Physical for determining Impale Magnitude "}
+c["Treat Cold Damage as though it was Physical for determining Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ColdCanImpale",type="FLAG",value=true}},nil}
 c["Trigger Ancestral Spirits when you Summon a Totem"]={{},nil}
 c["Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies"]={nil,"Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies "}
 c["Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target"]={nil,"Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target "}
@@ -10497,13 +10493,12 @@ c["You are considered on Low Mana while at 50% of maximum Mana or below instead"
 c["You can Break Enemy Armour to below 0"]={{[1]={[1]={effectName="ImplodingImpacts",effectType="Buff",type="GlobalEffect"},flags=0,keywordFlags=0,name="Condition:CanArmourBreakBelowZero",type="FLAG",value=true}},nil}
 c["You can Socket 2 additional copies of each Lineage Support Gem, in different Skills"]={{[1]={flags=0,keywordFlags=0,name="MaxLineageCount",type="BASE",value=2}},nil}
 c["You can Socket an additional copy of each Lineage Support Gem, in different Skills"]={{[1]={flags=0,keywordFlags=0,name="MaxLineageCount",type="BASE",value=1}},nil}
-c["You can apply +13 Maximum Impales on targets"]={nil,"You can apply +13 Maximum Impales on targets "}
-c["You can apply +2 Maximum Impales on targets"]={nil,"You can apply +2 Maximum Impales on targets "}
-c["You can apply +2 Maximum Impales on targets 25% Surpassing chance to extract an additional Impale"]={nil,"You can apply +2 Maximum Impales on targets 25% Surpassing chance to extract an additional Impale "}
-c["You can apply +25 Maximum Impales on targets"]={nil,"You can apply +25 Maximum Impales on targets "}
-c["You can apply +3 Maximum Impales on targets"]={nil,"You can apply +3 Maximum Impales on targets "}
-c["You can apply +4 Maximum Impales on targets"]={nil,"You can apply +4 Maximum Impales on targets "}
-c["You can apply +5 Maximum Impales on targets"]={nil,"You can apply +5 Maximum Impales on targets "}
+c["You can apply +13 Maximum Impales on targets"]={{[1]={flags=0,keywordFlags=0,name="ImpaleMaximumStacks",type="BASE",value=13}},nil}
+c["You can apply +2 Maximum Impales on targets"]={{[1]={flags=0,keywordFlags=0,name="ImpaleMaximumStacks",type="BASE",value=2}},nil}
+c["You can apply +25 Maximum Impales on targets"]={{[1]={flags=0,keywordFlags=0,name="ImpaleMaximumStacks",type="BASE",value=25}},nil}
+c["You can apply +3 Maximum Impales on targets"]={{[1]={flags=0,keywordFlags=0,name="ImpaleMaximumStacks",type="BASE",value=3}},nil}
+c["You can apply +4 Maximum Impales on targets"]={{[1]={flags=0,keywordFlags=0,name="ImpaleMaximumStacks",type="BASE",value=4}},nil}
+c["You can apply +5 Maximum Impales on targets"]={{[1]={flags=0,keywordFlags=0,name="ImpaleMaximumStacks",type="BASE",value=5}},nil}
 c["You can apply an additional Curse"]={{[1]={flags=0,keywordFlags=0,name="EnemyCurseLimit",type="BASE",value=1}},nil}
 c["You can apply an additional Curse while at maximum Power Charges"]={{[1]={[1]={stat="PowerCharges",thresholdStat="PowerChargesMax",type="StatThreshold"},flags=0,keywordFlags=0,name="EnemyCurseLimit",type="BASE",value=1}},nil}
 c["You can apply one fewer Curse"]={{[1]={flags=0,keywordFlags=0,name="EnemyCurseLimit",type="BASE",value=-1}},nil}
