@@ -17,7 +17,7 @@ local catalystDescriptorList = {"Life", "Mana", "Defence", "Physical", "Fire", "
 local catalystTags = {
 	{ "life" },
 	{ "mana" },
-	{ "defences", "armour", "evasion", "energyshield" },
+	{ "defences", "armour", "evasion", "energy_shield" },
 	{ "physical" },
 	{ "fire" },
 	{ "cold" },
@@ -821,7 +821,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 			end
 			if modTags and modTags ~= "" then
-				linePrefix = linePrefix .. "{tags:" .. modTags:lower():gsub("%s+", "") .. "}"
+				linePrefix = linePrefix .. "{tags:" .. modTags:lower():gsub("(%a) (%a)", "%1_%2") .. "}"
 			end
 		else
 			line = linePrefix .. line .. linePostfix

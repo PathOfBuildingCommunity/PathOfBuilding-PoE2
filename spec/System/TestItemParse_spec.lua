@@ -1616,7 +1616,7 @@ describe("TestAdvancedItemParse #item", function()
 			+8(6-10)% to Fire Resistance
 		]]))
 		assert.are.equals(8, item.enchantModLines[1].modList[1].value)
-		assert.are.equals("energyshield", item.enchantModLines[1].modTags[1])
+		assert.are.equals("energy_shield", item.enchantModLines[1].modTags[1])
 	end)
 
 	it("parses junk", function()
