@@ -5328,14 +5328,13 @@ function calcs.offence(env, actor, activeSkill)
 	for _, ailment in ipairs(ailmentTypeList) do
 		skillFlags[string.lower(ailment)] = false
 	end
-	skillFlags.impale = false
 
 	-- Calculate ailment thresholds
 	local enemyThreshold = data.monsterAilmentThresholdTable[env.enemyLevel] * calcLib.mod(enemyDB, nil, "EnemyAilmentThreshold")
 	output['EnemyAilmentThreshold'] = enemyThreshold
 
 
-	-- Calculate ailments and debuffs (poison, bleed, ignite, impale, exposure, etc)
+	-- Calculate ailments and debuffs (poison, bleed, ignite, exposure, etc)
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
 		local source = pass.source
@@ -5345,9 +5344,7 @@ function calcs.offence(env, actor, activeSkill)
 		---@class Breakdown
 		local breakdown = pass.breakdown
 
-		-- Legacy PoE1 ailments (to be removed later): Scorched, Brittle, Sapped, Impale
-		output.ImpaleChance = 0
-		output.ImpaleChanceOnCrit = 0
+		-- Legacy PoE1 ailments (to be removed later): Scorched, Brittle, Sapped
 		output.ScorchChance = 0
 		output.BrittleChance = 0
 		output.SappedChance = 0
@@ -6263,59 +6260,6 @@ function calcs.offence(env, actor, activeSkill)
 				end
 			end
 		end
-
-		-- Calculate impale chance and modifiers
-		if canDeal.Physical and (output.ImpaleChance + output.ImpaleChanceOnCrit) > 0 then
-			skillFlags.impale = true
-			local critChance = output.CritChance / 100
-			local impaleChance =  (m_min(output.ImpaleChance/100, 1) * (1 - critChance) + m_min(output.ImpaleChanceOnCrit/100, 1) * critChance)
-			local maxStacks = skillModList:Sum("BASE", cfg, "ImpaleStacksMax") * (1 + skillModList:Sum("BASE", cfg, "ImpaleAdditionalDurationChance") / 100)
-			local configStacks = enemyDB:Sum("BASE", cfg, "Multiplier:ImpaleStacks")
-			local impaleStacks = m_min(maxStacks, configStacks)
-
-			local baseStoredDamage = data.misc.ImpaleStoredDamageBase
-			local storedExpectedDamageIncOnBleed = skillModList:Sum("INC", cfg, "ImpaleEffectOnBleed")*skillModList:Sum("BASE", cfg, "BleedChance")/100
-			local storedExpectedDamageInc = (skillModList:Sum("INC", cfg, "ImpaleEffect") + storedExpectedDamageIncOnBleed)/100
-			local storedExpectedDamageMore = round(skillModList:More(cfg, "ImpaleEffect"), 2)
-			local storedExpectedDamageModifier = (1 + storedExpectedDamageInc) * storedExpectedDamageMore
-			local impaleStoredDamage = baseStoredDamage * storedExpectedDamageModifier
-			local impaleHitDamageMod = impaleStoredDamage * impaleStacks  -- Source: https://www.reddit.com/r/pathofexile/comments/chgqqt/impale_and_armor_interaction/
-
-			local enemyArmour = m_max(calcLib.val(enemyDB, "Armour"), 0)
-			local impaleArmourReduction = calcs.armourReductionF(enemyArmour, impaleHitDamageMod * output.PhysicalStoredCombinedAvg)
-			local impaleResist = m_min(m_max(0, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyImpalePhysicalDamageReduction") + impaleArmourReduction), data.misc.EnemyPhysicalDamageReductionCap)
-			if skillModList:Flag(cfg, "IgnoreEnemyImpalePhysicalDamageReduction") then
-				impaleResist = 0
-			end
-			local impaleTakenCfg = { flags = ModFlag.Hit }
-			local impaleTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken") / 100)
-								* enemyDB:More(impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken")
-			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken
-
-			globalOutput.ImpaleStacksMax = maxStacks
-			globalOutput.ImpaleStacks = impaleStacks
-			--ImpaleStoredDamage should be named ImpaleEffect or similar
-			--Using the variable name ImpaleEffect breaks the calculations sidebar (?!)
-			output.ImpaleStoredDamage = impaleStoredDamage * 100
-			output.ImpaleModifier = 1 + impaleDMGModifier
-
-			if breakdown then
-				breakdown.ImpaleStoredDamage = {}
-				t_insert(breakdown.ImpaleStoredDamage, "10% ^8(base value)")
-				t_insert(breakdown.ImpaleStoredDamage, s_format("x %.2f ^8(increased effectiveness)", storedExpectedDamageModifier))
-				t_insert(breakdown.ImpaleStoredDamage, s_format("= %.1f%%", output.ImpaleStoredDamage))
-
-				breakdown.ImpaleModifier = {}
-				t_insert(breakdown.ImpaleModifier, s_format("%d ^8(number of stacks, can be overridden in the Configuration tab)", impaleStacks))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.3f ^8(stored damage)", impaleStoredDamage))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale chance)", impaleChance))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
-				if impaleTaken ~= 1 then
-					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy damage taken)", impaleTaken))
-				end
-				t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
-			end
-		end
 	end
 
 	-- Combine secondary effect stats
@@ -6337,9 +6281,6 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ShockEffectMod", "AVERAGE")
 		combineStat("FreezeChance", "AVERAGE")
 		combineStat("FreezeDurationMod", "AVERAGE")
-		combineStat("ImpaleChance", "AVERAGE")
-		combineStat("ImpaleStoredDamage", "AVERAGE")
-		combineStat("ImpaleModifier", "CHANCE", "ImpaleChance")
 	end
 
 	-- Decay debuff (1.0): totals are calculated for the whole build in calcs.perform
@@ -6754,60 +6695,6 @@ function calcs.offence(env, actor, activeSkill)
 					s_format("= %.1f m", output.ParryRangeProj),
 				}
 			end
-		end
-	end
-	if skillFlags.impale then
-		local mainHandImpaleDPS, offHandImpaleDPS
-		if skillFlags.attack and skillData.combinesHitsWhenDualWielding and skillFlags.bothWeaponAttack then
-			-- separately combine
-			mainHandImpaleDPS = output.MainHand.impaleStoredHitAvg * ((output.MainHand.ImpaleModifier or 1) - 1) * output.MainHand.HitChance / 100 * output.DpsMultiplier
-			offHandImpaleDPS = output.OffHand.impaleStoredHitAvg * ((output.OffHand.ImpaleModifier or 1) - 1) * output.OffHand.HitChance / 100 * output.DpsMultiplier
-			output.ImpaleDPS = mainHandImpaleDPS + offHandImpaleDPS
-		else
-			output.ImpaleDPS = output.PhysicalStoredCombinedAvg * ((output.ImpaleModifier or 1) - 1) * output.HitChance / 100 * output.DpsMultiplier
-		end
-		if skillData.showAverage then
-			output.WithImpaleDPS = output.AverageDamage + output.ImpaleDPS
-			output.CombinedAvg = output.CombinedAvg + output.ImpaleDPS
-		else
-			skillFlags.notAverage = true
-			output.ImpaleDPS = output.ImpaleDPS * (output.HitSpeed or output.Speed)
-			output.WithImpaleDPS = output.TotalDPS + output.ImpaleDPS
-		end
-		if quantityMultiplier > 1 then
-			output.ImpaleDPS = output.ImpaleDPS * quantityMultiplier
-		end
-		output.CombinedDPS = output.CombinedDPS + output.ImpaleDPS
-		if breakdown then
-			breakdown.ImpaleDPS = {}
-			if skillFlags.attack and skillData.combinesHitsWhenDualWielding and skillFlags.bothWeaponAttack then
-				t_insert(breakdown.ImpaleDPS, s_format("Main Hand:"))
-				t_insert(breakdown.ImpaleDPS, s_format("%.2f ^8(MH average physical hit before mitigation)", output.MainHand.impaleStoredHitAvg))
-				t_insert(breakdown.ImpaleDPS, s_format("x %.2f ^8(MH chance to hit)", output.MainHand.HitChance / 100))
-				t_insert(breakdown.ImpaleDPS, s_format("x %.2f ^8(MH impale damage multiplier)\n", ((output.MainHand.ImpaleModifier or 1) - 1)))
-				t_insert(breakdown.ImpaleDPS, s_format("= %.2f", mainHandImpaleDPS))
-				t_insert(breakdown.ImpaleDPS, s_format("Off Hand:"))
-				t_insert(breakdown.ImpaleDPS, s_format("%.2f ^8(OH average physical hit before mitigation)", output.OffHand.impaleStoredHitAvg))
-				t_insert(breakdown.ImpaleDPS, s_format("x %.2f ^8(OH chance to hit)", output.OffHand.HitChance / 100))
-				t_insert(breakdown.ImpaleDPS, s_format("x %.2f ^8(OH impale damage multiplier)", ((output.OffHand.ImpaleModifier or 1) - 1)))
-				t_insert(breakdown.ImpaleDPS, s_format("= %.2f", offHandImpaleDPS))
-				t_insert(breakdown.ImpaleDPS, s_format("Combined total:"))
-				t_insert(breakdown.ImpaleDPS, s_format("%.2f + %.2f", mainHandImpaleDPS, offHandImpaleDPS))
-			else
-				t_insert(breakdown.ImpaleDPS, s_format("%.2f ^8(average physical hit before mitigation)", output.PhysicalStoredCombinedAvg))
-				t_insert(breakdown.ImpaleDPS, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
-				t_insert(breakdown.ImpaleDPS, s_format("x %.2f ^8(impale damage multiplier)", ((output.ImpaleModifier or 1) - 1)))
-			end
-		if skillFlags.notAverage then
-			t_insert(breakdown.ImpaleDPS, output.HitSpeed and s_format("x %.2f ^8(hit rate)", output.HitSpeed) or s_format("x %.2f ^8(%s rate)", output.Speed, skillFlags.attack and "attack" or "cast"))
-		end
-		if output.DpsMultiplier ~= 1 then
-			t_insert(breakdown.ImpaleDPS, s_format("x %g ^8(dps multiplier for this skill)", output.DpsMultiplier))
-		end
-		if quantityMultiplier > 1 then
-			t_insert(breakdown.ImpaleDPS, s_format("x %g ^8(quantity multiplier for this skill)", quantityMultiplier))
-		end
-		t_insert(breakdown.ImpaleDPS, s_format("= %.1f", output.ImpaleDPS))
 		end
 	end
 

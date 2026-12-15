@@ -149,7 +149,7 @@ end
 
 -- Output fields harvested from each Full DPS calc pass; captured into plain snapshot
 -- tables so that cached passes can be merged identically to freshly computed ones
-local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
+local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
 local function captureFields(output)
 	local captured = { }
 	for _, field in ipairs(harvestFields) do
@@ -165,7 +165,6 @@ local mergeStatsSpec = {
 	{ key = "BurningGroundDPS", target = "burningGroundDPS", mode = "max" },
 	{ key = "PoisonDPS", target = "poisonDPS", mode = "max" },
 	{ key = "CausticGroundDPS", target = "causticGroundDPS", mode = "max" },
-	{ key = "ImpaleDPS", target = "impaleDPS", mode = "add", scaled = true },
 	{ key = "DecayDPS", target = "decayDPS", mode = "add" },
 	{ key = "CullMultiplier", target = "cullingMulti", mode = "cull" },
 }
@@ -188,7 +187,7 @@ local function mergeFullDPSPass(fullDPS, sources, pass)
 					end
 				elseif stat.mode == "add" then
 					if value > 0 then
-						fullDPS[stat.target] = fullDPS[stat.target] + value * (stat.scaled and actor.count or 1)
+						fullDPS[stat.target] = fullDPS[stat.target] + value
 					end
 				elseif stat.mode == "cull" and value > 1 and value > fullDPS[stat.target] then
 					fullDPS[stat.target] = value
@@ -296,7 +295,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		skills = { },
 		poisonDPS = 0,
 		causticGroundDPS = 0,
-		impaleDPS = 0,
 		igniteDPS = 0,
 		burningGroundDPS = 0,
 		bleedDPS = 0,
@@ -451,10 +449,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	if fullDPS.causticGroundDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Caustic Ground DPS", dps = fullDPS.causticGroundDPS, count = 1, source = sources.causticGroundDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.causticGroundDPS
-	end
-	if fullDPS.impaleDPS > 0 then
-		t_insert(fullDPS.skills, { name = "Full Impale DPS", dps = fullDPS.impaleDPS, count = 1 })
-		fullDPS.combinedDPS = fullDPS.combinedDPS + fullDPS.impaleDPS
 	end
 	if fullDPS.decayDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Full Decay DPS", dps = fullDPS.decayDPS, count = 1 })
