@@ -71,7 +71,10 @@ local function getOTStats(OTFile, modList, visited)
 			elseif inWantedBlock and line:find("=") and not line:find("//") then
 				local key, value = line:gsub("%s+",""):match("^(.-)=(.+)$")
 				if key and value then
-					table.insert(modList, { Id = key, Stat1 = { Id = key }, Stat1Value = { tonumber(value) } })
+					-- CompanionBase.ot also uses boolean stats (e.g. enable_weapon_sets).
+					local amount = value == "true" and 1 or value == "false" and 0 or tonumber(value)
+					assert(amount, "Invalid stat value in "..file..": "..line)
+					table.insert(modList, { Id = key, Stat1 = { Id = key }, Stat1Value = { amount } })
 				end
 			end
 		end
