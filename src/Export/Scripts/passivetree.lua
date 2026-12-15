@@ -121,7 +121,7 @@ local use4kIfPossible = false
 local idPassiveTree = 'Default'
 -- Find a way to get version
 local basePath = GetWorkDir() .. "/../TreeData/"
-local version = "0_5"
+local version = "1_0"
 local path = basePath .. version .. "/"
 local fileTree = path .. "tree.lua"
 
@@ -1015,8 +1015,6 @@ for i, group in ipairs(psg.groups) do
 					}
 				end
 
-
-
 				node["options"] = {
 					[ascedancyReplacements[passiveRow.Ascendancy.Name]] = nodeInfo
 				}
@@ -1047,6 +1045,50 @@ for i, group in ipairs(psg.groups) do
 
 			if passiveRow["ApplyToArmour?"] == true then
 				node["applyToArmour"] = true
+			end
+
+			-- Support for isMultipleChoiceVariant / variantEffects
+			local varianttype = dat("passiveskillvarianttypes"):GetRow("Id", passiveRow.Id)
+			if varianttype and varianttype.hasVariantEffects then
+				node["isMultipleChoiceVariant"] = true
+				node["options"] = {}
+				local variants = dat("passiveskillvariants"):GetRowList("Type", varianttype)
+				for k, variant in ipairs(variants) do
+					local nodeVariantInfo = {
+						["id"] = variant.Variant.PassiveSkillNodeId,
+						["name"] = variant.Variant.Name,
+						["icon"] = variant.Variant.Icon,
+						["stats"] = {},
+					}
+
+					-- add to assets
+					addToSheet(getSheet("skills"), variant.Variant.Icon, "normalActive", commonMetadata(nil))
+					addToSheet(getSheet("skills-disabled"), variant.Variant.Icon, "normalInactive", commonMetadata(nil))
+
+					-- Stats
+					if variant.Variant.Stats ~= nil then
+						local parseStats = {}
+						for k, stat in ipairs(variant.Variant.Stats) do
+							parseStats[stat.Id] = { min = variant.Variant["Stat" .. k], max = variant.Variant["Stat" .. k] }
+						end
+						local out, orders = describeStats(parseStats)
+						for k, line in ipairs(out) do
+				table.insert(nodeVariantInfo["stats"], line)
+						end
+					end
+
+					-- support for granted skills
+					if variant.Variant.GrantedSkill ~= nil then
+						nodeVariantInfo["stats"] = nodeVariantInfo["stats"] or {}
+
+						for _, gemEffect in pairs(variant.Variant.GrantedSkill.GemEffects) do
+							local skillName = variant.Variant.GrantedSkill.BaseItemType.Name
+							table.insert(nodeVariantInfo["stats"], "Grants Skill: " .. skillName)
+						end
+					end
+
+					table.insert(node["options"], nodeVariantInfo)
+				end
 			end
 		end
 
