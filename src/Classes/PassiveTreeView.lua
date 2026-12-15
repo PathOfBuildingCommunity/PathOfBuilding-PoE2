@@ -1527,7 +1527,7 @@ end
 
 ---@param build Build
 function PassiveTreeViewClass:Focus(x, y, viewPort, build)
-	self.zoomLevel = 20
+	self.zoomLevel = 12
 	self.zoom = 1.2 ^ self.zoomLevel
 
 	local tree = build.spec.tree
