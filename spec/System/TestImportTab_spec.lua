@@ -302,7 +302,7 @@ describe("ImportTab quest reward import", function()
 		local tawhoaVar, tawhoa = findQuest("Tawhoa's Test")
 		assert.are.equals(tawhoa.Options[2], input[tawhoaVar])
 
-		assert.is_false(input[(findQuest("Gemcrust Skull"))])
+		assert.is_false(input[(findQuest("Lythara"))])
 	end)
 
 	it("sums duplicate 0.4 per-line Spirit rewards the same as the 0.5 summed total", function()
@@ -313,51 +313,52 @@ describe("ImportTab quest reward import", function()
 		})
 		assert.is_true(input[(findQuest("King In The Mists"))])
 		assert.is_true(input[(findQuest("Ignagduk"))])
-		assert.is_true(input[(findQuest("Gemcrust Skull"))])
+		assert.is_true(input[(findQuest("Lythara"))])
 	end)
 
 	it("ticks exactly one of the interchangeable +30 Spirit quests when only one is claimed", function()
 		local input = importStats({ "+30 to [Spirit|Spirit]" })
 		local king = input[(findQuest("King In The Mists"))]
 		local ignagduk = input[(findQuest("Ignagduk"))]
-		assert.is_false(input[(findQuest("Gemcrust Skull"))])
+		assert.is_false(input[(findQuest("Lythara"))])
 		assert.are.equals(1, (king and 1 or 0) + (ignagduk and 1 or 0))
 	end)
 
-	it("disambiguates Spirit total 70 to one +30 plus Gemcrust Skull, not 30+30", function()
+	it("disambiguates Spirit total 70 to one +30 plus Lythara, not 30+30", function()
 		local input = importStats({ "+70 to [Spirit|Spirit]" })
-		assert.is_true(input[(findQuest("Gemcrust Skull"))])
+		assert.is_true(input[(findQuest("Lythara"))])
 		local king = input[(findQuest("King In The Mists"))]
 		local ignagduk = input[(findQuest("Ignagduk"))]
 		assert.are.equals(1, (king and 1 or 0) + (ignagduk and 1 or 0))
 	end)
 
-	it("disambiguates Spirit total 40 to Gemcrust Skull alone, not a +30", function()
+	it("disambiguates Spirit total 40 to Lythara alone, not a +30", function()
 		local input = importStats({ "+40 to [Spirit|Spirit]" })
-		assert.is_true(input[(findQuest("Gemcrust Skull"))])
+		assert.is_true(input[(findQuest("Lythara"))])
 		assert.is_false(input[(findQuest("King In The Mists"))])
 		assert.is_false(input[(findQuest("Ignagduk"))])
 	end)
 
 	it("selects the correct multi-line option and leaves unclaimed option quests at None", function()
-		local vowsVar, vows = findQuest("Ancient Vows")
+		local medallionVar, medallion = findQuest("Medallion")
 		local input = importStats({
 			"30% increased [Charm] Effect Duration",
 			"+1 [Charm] Slot",
 		})
-		assert.are.equals(vows.Options[2], input[vowsVar])
-		assert.are.equals("None", input[(findQuest("Karui Lesson"))])
+		assert.are.equals(medallion.Options[2], input[medallionVar])
+		assert.are.equals("None", input[(findQuest("Seven Pillars"))])
 		assert.is_false(input[(findQuest("Beira"))])
 	end)
 
-	it("credits Karui Lesson's Kaom option for 30% Global Armour, Evasion and Energy Shield", function()
-		local lessonVar, lesson = findQuest("Karui Lesson")
+	it("credits Tribal Medicine's Kaom option, not Seven Pillars which shares the stat at 15%", function()
+		local tribalVar, tribal = findQuest("Tribal Medicine")
 		local input = importStats({ "30% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]" })
-		assert.are.equals(lesson.Options[1], input[lessonVar])
+		assert.are.equals(tribal.Options[1], input[tribalVar])
+		assert.are.equals("None", input[(findQuest("Seven Pillars"))])
 	end)
 
-	it("selects Karui Lesson's Rakiata multi-stat option", function()
-		local tribalVar, tribal = findQuest("Karui Lesson")
+	it("selects Tribal Medicine's Rakiata multi-stat option", function()
+		local tribalVar, tribal = findQuest("Tribal Medicine")
 		local input = importStats({
 			"+15% of [Armour|Armour] also applies to [ElementalDamage|Elemental Damage]",
 			"Gain [Deflect|Deflection Rating] equal to 12% of [Evasion|Evasion Rating]",
@@ -366,8 +367,16 @@ describe("ImportTab quest reward import", function()
 		assert.are.equals(tribal.Options[2], input[tribalVar])
 	end)
 
+	it("decomposes Global Armour, Evasion and Energy Shield shared by Tribal Medicine (30%) and Seven Pillars (15%)", function()
+		local tribalVar, tribal = findQuest("Tribal Medicine")
+		local sevenVar, seven = findQuest("Seven Pillars")
+		local input = importStats({ "45% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]" })
+		assert.are.equals(tribal.Options[1], input[tribalVar])
+		assert.are.equals(seven.Options[3], input[sevenVar])
+	end)
+
 	it("imports Boss's Faces Broken without affecting quest reward matching", function()
-		local lessonVar, lesson = findQuest("Karui Lesson")
+		local sevenVar, seven = findQuest("Seven Pillars")
 		local input = importStats({
 			"+20 to maximum Life",
 			"5% increased maximum Life",
@@ -378,7 +387,7 @@ describe("ImportTab quest reward import", function()
 			"+15% to [Resistances|Cold Resistance]",
 			"+15% to [Resistances|Lightning Resistance]",
 			"30% increased Life Recovery from [Flask|Flasks]",
-			"30% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]",
+			"45% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]",
 			"25% increased [StunThreshold|Stun Threshold]",
 			"+1 [Charm] Slot",
 			"58 [BrokenFace|Broken Boss Faces]",
@@ -386,7 +395,7 @@ describe("ImportTab quest reward import", function()
 
 		assert.is_nil(input.configBossFaceBroken)
 		assert.are.equals(58, build.configTab.placeholder.configBossFaceBroken)
-		assert.are.equals(lesson.Options[1], input[lessonVar])
+		assert.are.equals(seven.Options[3], input[sevenVar])
 		runCallback("OnFrame")
 		assert.is_false(build.configTab.varControls.configBossFaceBroken.shown())
 	end)
