@@ -236,17 +236,22 @@ return function(stats, scopeName, quality)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
 	local describeStats = { }
+	-- Whether a stat has no description, e.g. because it was added in a newer patch
+	local undescribed = false
 	for s, v in pairs(stats) do
-		if (type(v) == "number" and v ~= 0) or (type(v) == "table" and (v.min ~= 0 or v.max ~= 0)) then	
+		if (type(v) == "number" and v ~= 0) or (type(v) == "table" and (v.min ~= 0 or v.max ~= 0)) then
+			local found = false
 			for depth, scope in ipairs(rootScope.scopeList) do
 				if scope[s] then
 					local descriptor = scope[scope[s]]
 					if descriptor[1] then
 						describeStats[descriptor.stats[1]] = { depth = depth, order = scope[s], description = scope[scope[s]] }
 					end
+					found = true
 					break
 				end
 			end
+			undescribed = undescribed or not found
 		end
 	end
 
@@ -322,5 +327,5 @@ return function(stats, scopeName, quality)
 			end
 		end
 	end
-	return out, lineMap
+	return out, lineMap, undescribed
 end

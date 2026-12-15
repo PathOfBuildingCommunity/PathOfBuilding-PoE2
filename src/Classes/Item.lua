@@ -113,6 +113,8 @@ local lineFlags = {
 	["prefix"] = true,
 	["suffix"] = true,
 }
+-- Line flags that are kept on crafted affixes
+const affixFlags = { "fractured", "desecrated", "crafted" }
 
 local function baseHasImplicitLine(item, line)
 	for _, base in ipairs(item.baseCandidates or { item.base }) do
@@ -458,6 +460,16 @@ function ItemClass:NormaliseVariantSelections()
 	end
 end
 
+-- Sets the catalyst from a "Quality (<type> Modifiers): +X%" property
+function ItemClass:ParseCatalystQuality(name, value)
+	self.catalystQuality = specToNumber(value:match("(%d+)%%"))
+	for i = 1, #catalystDescriptorList do
+		if name:match("Quality %(([%a%s]+) Modifiers%)") == catalystDescriptorList[i] then
+			self.catalyst = i
+		end
+	end
+end
+
 function ItemClass:GetUniqueDBItem()
 	if (self.rarity == "UNIQUE" or self.rarity == "RELIC") and main.uniqueDB then
 		local dbItem = main.uniqueDB.list[self.name]
@@ -706,6 +718,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	local charmBuffLines
 	local deferJewelRadiusIndexAssignment
 	local hasSerializedCraftedAffixes
+	-- Advanced copy affix whose later mod lines add their ranges to it
+	local currentAffix, currentAffixRanges
 	local gameModeStage = "FINDIMPLICIT"
 	local foundExplicit, foundImplicit
 	local inGrantedSkillSection = false
@@ -720,6 +734,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 		elseif line == "--------" then
 			linePrefix = ""
 			linePostfix = ""
+			currentAffix = nil
 			self.checkSection = true
 			inGrantedSkillSection = false
 		elseif line == "Sanctified" then
@@ -753,6 +768,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			linePrefix = ""
 			linePostfix = ""
 			self.crafted = true
+			currentAffix = nil
 			local fullModName, modTags, increasedAmt = line:match("^{ (.-) %- (.-)  %- (%d*).*}$")
 			if not fullModName then
 				fullModName, modTags = line:match("^{ (.-) %- (.-) }$")
@@ -867,12 +883,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				elseif specName == "Spirit" then
 					self.spiritValue = specToNumber(specVal)
 				elseif specName:match("Quality %(%a+ Modifiers%)") then
-					self.catalystQuality = specToNumber(specVal:match("(%d+)%%"))
-					for i=1, #catalystDescriptorList do
-						if specName:match("Quality %(([%a%s]+) Modifiers%)") == catalystDescriptorList[i] then
-							self.catalyst = i
-						end
-					end
+					self:ParseCatalystQuality(specName, specVal)
 				elseif specName == "Quality" then
 					self.quality = specToNumber(specVal)
 				elseif specName == "Sockets" then
@@ -961,8 +972,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				elseif specName == "Prefix" or specName == "Suffix" then
 					hasSerializedCraftedAffixes = true
 					local affixes = specName == "Prefix" and self.prefixes or self.suffixes
-					local fractured = specVal:match("^{fractured}") and true
-					specVal = specVal:gsub("^{fractured}", "")
+					local flags = { }
+					local flag, rest = specVal:match("^{(%a+)}(.*)")
+					while flag and isValueInArray(affixFlags, flag) do
+						flags[flag] = true
+						specVal = rest
+						flag, rest = specVal:match("^{(%a+)}(.*)")
+					end
 					local range, affix = specVal:match("{range:([^}]+)}(.+)")
 					if range and range:find(",", 1, true) then
 						local ranges = { }
@@ -976,11 +992,9 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					if not range and (affix or specVal) ~= "None" then
 						range = main.defaultItemAffixQuality
 					end
-					t_insert(affixes, {
-						modId = affix or specVal,
-						range = range,
-						fractured = fractured,
-					})
+					flags.modId = affix or specVal
+					flags.range = range
+					t_insert(affixes, flags)
 				elseif specName == "Implicits" then
 					implicitLines = specToNumber(specVal) or 0
 					gameModeStage = "EXPLICIT"
@@ -1190,6 +1204,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				-- Advanced copy uses current(base) for fixed-value modifiers,
 				-- in addition to the current(min-max) form handled below.
 				line = line:gsub("(%-?%d+%.?%d*)%((%-?%d+%.?%d*)%)", "%1")
+				-- x(y-z)
+				if line:match("%d%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)") then
+					self.advancedCopy = true
+				end
 				if self.pendingAffixList and #self.pendingAffixList > 0 then
 					if #self.pendingAffixList > 1 then
 						-- Probably a conqueror or Essence mod since the mod name is the same for all of them
@@ -1224,20 +1242,22 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					for value, range in line:gmatch("(%-?%d+%.?%d*)%((%-?%d+%.?%d*%-%-?%d+%.?%d*)%)") do
 						local min, max = range:match("(%-?%d+%.?%d*)%-(%-?%d+%.?%d*)")
 						local delta = tonumber(max) - min
-						t_insert(rollRanges, delta > 0 and round((value - min) / delta, 6) or 0.5)
+						t_insert(rollRanges, itemLib.getRollRange(value, min, max))
 						line = line:gsub(value .. "%(" .. range:gsub("%-", "%%-") .. "%)", value)
 						if delta > bestPrecisionDelta then
 							bestPrecisionRange = round((value - min) / delta, 3)
 							bestPrecisionDelta = delta
 						end
 					end
-					t_insert(self.pendingAffixList[1].table, {
+					currentAffix = {
 						modId = self.pendingAffixList[1].modId,
 						-- Legacy modifiers can roll outside the current data range. Keep the
 						-- extrapolated range so crafting a different affix doesn't normalise it.
 						range = #rollRanges > 1 and rollRanges or bestPrecisionDelta > 0 and bestPrecisionRange or 0.5,
 						fractured = modLine.fractured,
-					})
+					}
+					currentAffixRanges = rollRanges
+					t_insert(self.pendingAffixList[1].table, currentAffix)
 					self.pendingAffixList = {}
 				else
 					-- Use rolling Delta/Range in case one range is 1-3 and another is 1-100 so we get the finest precision possible
@@ -1258,7 +1278,12 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					for value, range in line:gmatch("(%-?%d+%.?%d*)%((%-?%d+%.?%d*%-%-?%d+%.?%d*)%)") do
 						local min, max = range:match("(%-?%d+%.?%d*)%-(%-?%d+%.?%d*)")
 						local delta = tonumber(max) - min
-						local rollRange = delta > 0 and round((value - min) / delta, 6) or 0.5
+						local rollRange = itemLib.getRollRange(value, min, max)
+						if currentAffix then
+							-- Later lines of a mod with several lines, which roll separately from the first line
+							t_insert(currentAffixRanges, rollRange)
+							currentAffix.range = currentAffixRanges[2] and currentAffixRanges or rollRange
+						end
 						if firstRollRange and firstRollRange ~= rollRange then
 							hasIndependentRolls = true
 						end
@@ -1907,9 +1932,7 @@ function ItemClass:SetBase(base)
 	self.base = base
 	self.charmLimit = base.charmLimit
 	self.spiritValue = base.spirit
-	self.affixes = (base.subType and data.itemMods[base.type .. base.subType])
-		or data.itemMods[base.type]
-		or data.itemMods.Item
+	self.affixes = itemLib.getAffixPool(base)
 	self.corruptible = not self.sanctified and base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
 	self.requirements.str = base.req.str or 0
 	self.requirements.dex = base.req.dex or 0
@@ -2048,13 +2071,20 @@ function ItemClass:BuildRaw()
 	end
 	if self.crafted then
 		t_insert(rawLines, "Crafted: true")
-		for _, affix in ipairs(self.prefixes or { }) do
-			local range = affix.range and "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}" or ""
-			t_insert(rawLines, "Prefix: " .. (affix.fractured and "{fractured}" or "") .. range .. affix.modId)
-		end
-		for _, affix in ipairs(self.suffixes or { }) do
-			local range = affix.range and "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}" or ""
-			t_insert(rawLines, "Suffix: " .. (affix.fractured and "{fractured}" or "") .. range .. affix.modId)
+		-- Save the affix ID along with its flags so that recrafting doesn't lose existing information
+		for _, affixType in ipairs({ "Prefix", "Suffix" }) do
+			for _, affix in ipairs(self[affixType:lower() .. "es"] or { }) do
+				local spec = ""
+				for _, flag in ipairs(affixFlags) do
+					if affix[flag] then
+						spec = spec .. "{" .. flag .. "}"
+					end
+				end
+				if affix.range then
+					spec = spec .. "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}"
+				end
+				t_insert(rawLines, affixType .. ": " .. spec .. affix.modId)
+			end
 		end
 	end
 	if self.catalyst and self.catalyst > 0 then
@@ -2447,8 +2477,9 @@ function ItemClass:Craft()
 					self.nameSuffix = self.nameSuffix .. " " .. mod.affix
 				end
 				self.requirements.level = m_max(self.requirements.level, m_floor(mod.level * 0.8))
+				local lineRanges = itemLib.getModLineRanges(mod, affix.range or 0.5)
 				for i, line in ipairs(mod) do
-					line = itemLib.applyRange(line, affix.range or 0.5)
+					line = itemLib.applyRange(line, lineRanges[i])
 					local order = mod.statOrder[i]
 					if statOrder[order] then
 						-- Combine stats
@@ -2459,8 +2490,10 @@ function ItemClass:Craft()
 							return tonumber(num) + tonumber(other)
 						end)
 					else
-						local modLine = { line = line, order = order, type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable, fractured = affix.fractured }
-						modLine[mod.type:lower()] = true
+						local modLine = itemLib.newModLine(mod, i, line)
+						for _, flag in ipairs(affixFlags) do
+							modLine[flag] = affix[flag]
+						end
 						for l = 1, #self.explicitModLines + 1 do
 							if not self.explicitModLines[l] or self.explicitModLines[l].order > order then
 								t_insert(self.explicitModLines, l, modLine)
@@ -2949,7 +2982,8 @@ function ItemClass:BuildModList()
 			end
 		end
 	end
-	local function processModLine(modLine)
+	-- Ranges of affix lines are set with the crafting controls instead of the range list
+	local function processModLine(modLine, isAffixLine)
 		modLine.bondedModList = nil
 		if modLine.disabled then
 			return
@@ -2975,7 +3009,9 @@ function ItemClass:BuildModList()
 				local rangedModList = getRangedModList(self, modLine)
 				if rangedModList then
 					modLine.modList = rangedModList
-					t_insert(self.rangeLineList, modLine)
+					if not isAffixLine then
+						t_insert(self.rangeLineList, modLine)
+					end
 				end
 				for _, mod in ipairs(modLine.modList) do
 					for _ = 1, variantCount do
@@ -3007,7 +3043,7 @@ function ItemClass:BuildModList()
 		end
 	end
 	for _, modLine in ipairs(self.explicitModLines) do
-		processModLine(modLine)
+		processModLine(modLine, self.crafted and not modLine.custom)
 	end
 	self.socketedIdolsUseBondedModifiers = calcLocal(baseList, "SocketedIdolsUseBondedModifiers", "FLAG", 0)
 	self.socketedSoulCoreEffectModifier = calcLocal(baseList, "SocketedSoulCoreEffect", "INC", 0) / 100
