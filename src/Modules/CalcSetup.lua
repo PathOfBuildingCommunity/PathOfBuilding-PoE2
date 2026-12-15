@@ -49,7 +49,9 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("AbsorptionChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("AfflictionChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("BloodChargesMax", "BASE", 5, "Base")
-	modDB:NewMod("ImpaleStacksMax", "BASE", 5, "Base")
+	-- Use a new mod to avoid cleaning up old duration modifier code.
+	-- Use a gameConstant so that if Impale is changed from 20 stacks, we pick it up here
+	modDB:NewMod("ImpaleMaximumStacks", "BASE", data.gameConstants["ImpaleMaximumStacks"], "Base")
 	modDB:NewMod("IgniteStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("BleedStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("PoisonStacksMax", "BASE", 1, "Base")

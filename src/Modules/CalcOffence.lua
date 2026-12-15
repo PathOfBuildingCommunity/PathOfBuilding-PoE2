@@ -479,6 +479,46 @@ local function calcHitResist(resist, minPen, pen, cannotElePenIgnore, ignoreNonN
 	return cannotElePenIgnore and resist or calcPenResist(resist, minPen, pen)
 end
 
+local function impalesOnHit(skillModList, cfg)
+	if skillModList:Flag(cfg, "CannotImpale") then
+		return 0
+	end
+	local count = skillModList:Sum("BASE", cfg, "ImpalesInflicted")
+	if count == 0 and skillModList:Sum("BASE", cfg, "ImpaleChance") >= 100 then
+		count = 1
+	end
+	-- Spike Trap adds an Impale only if the hit already inflicts one.
+	return count > 0 and count + skillModList:Sum("BASE", cfg, "AdditionalImpalesInflicted") or 0
+end
+
+local function storeImpales(skillModList, cfg, hand, count, passWeight, handShare)
+	-- Read both pre-mitigation rolls after all damage types have been calculated for this pass.
+	local suffix = cfg.overrideCond.CriticalStrike and "StoredCritAvg" or "StoredHitAvg"
+	local physical = hand["Physical"..suffix] or 0
+	local cold = skillModList:Flag(cfg, "ColdCanImpale") and hand["Cold"..suffix] or 0
+	local damage = physical + cold
+	local weight = passWeight * handShare
+	if damage <= 0 or weight <= 0 then
+		return
+	end
+	-- The source hit includes its crit multiplier. Average by stacks created, including each hand's share of landed hits.
+	local stacks = count * weight
+	local stored = damage * data.gameConstants.ImpalePercentage * calcLib.mod(skillModList, cfg, "ImpaleEffect")
+	if hand ~= globalOutput then
+		hand.ImpaleChance = hand.ImpaleChance + passWeight * 100
+		hand.ImpalesInflictedPerHit = hand.ImpalesInflictedPerHit + count * passWeight
+	end
+	globalOutput.ImpalesInflictedPerHit = globalOutput.ImpalesInflictedPerHit + stacks
+	globalOutput.ImpaleChance = globalOutput.ImpaleChance + weight * 100
+	globalOutput.ImpaleSourcePhysical = globalOutput.ImpaleSourcePhysical + physical * stacks
+	globalOutput.ImpaleSourceCold = globalOutput.ImpaleSourceCold + cold * stacks
+	globalOutput.ImpaleSourceDamage = globalOutput.ImpaleSourceDamage + stored * stacks
+	if cfg.overrideCond.CriticalStrike then
+		globalOutput.ImpaleCritStacks = globalOutput.ImpaleCritStacks + stacks
+		globalOutput.ImpaleCritDamage = globalOutput.ImpaleCritDamage + stored * stacks
+	end
+end
+
 -- Generic multi-instance effective roll helpers (reusable for leech, ailments, etc.)
 
 --- Calculates the expected effective roll range for effects with limited active instances
@@ -3594,6 +3634,9 @@ function calcs.offence(env, actor, activeSkill)
 		return not skillModList:Flag(cfg, "Ignore"..damageType.."Resistance", isElemental[damageType] and "IgnoreElementalResistances" or nil) and not enemyDB:Flag(nil, "SelfIgnore"..damageType.."Resistance")
 	end
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
+	output.ImpaleChance, output.ImpalesInflictedPerHit = 0, 0
+	output.ImpaleSourcePhysical, output.ImpaleSourceCold, output.ImpaleSourceDamage = 0, 0, 0
+	output.ImpaleCritStacks, output.ImpaleCritDamage = 0, 0
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
 		local source = pass.source
@@ -4378,10 +4421,27 @@ function calcs.offence(env, actor, activeSkill)
 		-- Calculate hit damage for each damage type
 		local totalHitMin, totalHitMax, totalHitAvg = 0, 0, 0
 		local totalCritMin, totalCritMax, totalCritAvg = 0, 0, 0
+		output.ImpaleChance, output.ImpalesInflictedPerHit = 0, 0
+		local impaleCfg, handShare = nil, 1
+		if skillFlags.hit and output.HitChance > 0 and not skillFlags.fakeHit and not skillFlags.dealNoDamage
+			and skillModList:HasMod("BASE", cfg, "ImpaleChance", "ImpalesInflicted") then
+			impaleCfg = copyTable(cfg, true)
+			impaleCfg.overrideCond = copyTable(cfg.overrideCond or {}, true)
+		end
+		if skillFlags.bothWeaponAttack then
+			handShare = output.HitChance > 0 and output.HitChance / (globalOutput.MainHand.HitChance + globalOutput.OffHand.HitChance) or 0
+			output.ImpaleHitShare = handShare
+		end
 
 		for pass = 1, 2 do
 			-- Pass 1 is critical strike damage, pass 2 is non-critical strike
 			cfg.skillCond["CriticalStrike"] = (pass == 1)
+			local passWeight = pass == 1 and output.CritChance / 100 or (1 - output.CritChance / 100)
+			local impalesInflicted = 0
+			if impaleCfg then
+				impaleCfg.overrideCond.CriticalStrike = pass == 1
+				impalesInflicted = impalesOnHit(skillModList, impaleCfg)
+			end
 
 			for _, damageType in ipairs(dmgTypeList) do
 				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg, damageTypeLuckyChance, damageTypeHitAvgLucky, damageTypeHitAvgNotLucky = 0, 0, 0, 0, 0
@@ -4601,6 +4661,9 @@ function calcs.offence(env, actor, activeSkill)
 					totalHitMin = totalHitMin + damageTypeHitMin
 					totalHitMax = totalHitMax + damageTypeHitMax
 				end
+			end
+			if impalesInflicted > 0 then
+				storeImpales(skillModList, impaleCfg, output, impalesInflicted, passWeight, handShare)
 			end
 		end
 
@@ -4826,6 +4889,7 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		output.AverageDamage = output.AverageHit * output.HitChance / 100
+		output.ImpalesInflictedPerSecond = output.ImpalesInflictedPerHit * hitRate * quantityMultiplier
 		globalOutput.AverageBurstHits = output.AverageBurstHits or 1
 		local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
 		globalOutput.AverageBurstDamage = output.AverageDamage + output.AverageDamage * (globalOutput.AverageBurstHits - 1) * repeatPenalty or 0
@@ -4986,6 +5050,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("PvpAverageDamage", "DPS")
 		combineStat("DpsMultiplier", "DPS")
 		combineStat("TotalDPS", "DPS")
+		combineStat("ImpalesInflictedPerSecond", "DPS")
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeOnHit", "DPS")
 		combineStat("LifeOnHitRate", "DPS")
@@ -6602,6 +6667,16 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown and breakdown.SelfHitDamage then
 			breakdown.SelfHitDamage[#breakdown.SelfHitDamage] = nil -- Remove new line at the end
 		end
+	end
+
+	skillFlags.impale = output.ImpaleChance > 0
+	-- A triggered skill without a calculated trigger time can fall back to weapon speed.
+	skillFlags.impaleRate = skillFlags.notAverage and (not activeSkill.skillTypes[SkillType.Triggered] or output.TriggerTime ~= nil)
+	if output.ImpalesInflictedPerHit > 0 then
+		output.ImpaleStoredDamage = output.ImpaleSourceDamage / output.ImpalesInflictedPerHit
+	end
+	if breakdown and skillFlags.impale then
+		breakdown.impale()
 	end
 
 	-- Calculate combined DPS estimate, including DoTs

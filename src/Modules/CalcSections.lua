@@ -670,6 +670,17 @@ return {
 	{ label = "OH Crit Effect Mod", bgCol = colorCodes.OFFHANDBG, flag = "weapon2Attack", { format = "x {3:output:OffHand.CritEffect}", { breakdown = "OffHand.CritEffect" }, }, },
 } }
 } },
+{ 1, "Impale", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Impale", data = {
+	flag = "impale",
+	{ label = "Impale Chance", haveOutput = "ImpaleChance", { format = "{1:output:ImpaleChance}%",
+		{ breakdown = "ImpaleChance" },
+		{ modName = { "ImpaleChance", "ImpalesInflicted" }, modType = "BASE", cfg = "skill" },
+	} },
+	{ label = "Avg Inflicted/Hit", haveOutput = "ImpalesInflictedPerHit", { format = "{2:output:ImpalesInflictedPerHit}", { breakdown = "ImpalesInflictedPerHit" }, { modName = "AdditionalImpalesInflicted", modType = "BASE", cfg = "skill" } } },
+	{ label = "Inflicted/sec", flag = "impaleRate", haveOutput = "ImpalesInflictedPerHit", { format = "{2:output:ImpalesInflictedPerSecond}", { breakdown = "ImpalesInflictedPerSecond" } } },
+	{ label = "Damage Stored", haveOutput = "ImpaleStoredDamage", { format = "{1:output:ImpaleStoredDamage}", { breakdown = "ImpaleStoredDamage" }, { modName = "ImpaleEffect", cfg = "skill" } } },
+} }
+} },
 { 1, "SkillTypeStats", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Skill type-specific Stats", data = {
 	{ label = "Gem Level", notFlag = "thorns", haveOutput = "GemHasLevel", { format = "{0:output:GemLevel}", { breakdown = "GemLevel" }, { modName = { "GemLevel" }, cfg = "skill" }, { modName = { "GemSupportLevel" }, cfg = "skill", notSkillData = "inheritsGemLevel" }, { modName = { "GemGlobalLevel" }, cfg = "skill", notSkillData = "inheritsGemLevel" }, { modName = { "GemCorruptionLevel" }, cfg = "skill", notSkillData = "inheritsGemLevel" } }, },
 	{ label = "Gem Quality", notFlag = "thorns", haveOutput = "GemQuality", { format = "{0:output:GemQuality}%", { breakdown = "GemQuality" }, { modName = { "GemQuality" }, cfg = "skill" }, { modName = { "GemSupportQuality" }, cfg = "skill" }, { modName = { "GemGlobalQuality" }, cfg = "skill" } }, },

@@ -3417,16 +3417,6 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
-	-- Fix the configured impale stacks on the enemy
-	-- 		If the config is missing (blank), then use the maximum number of stacks
-	--		If the config is larger than the maximum number of stacks, replace it with the correct maximum
-	local maxImpaleStacks = modDB:Sum("BASE", nil, "ImpaleStacksMax") * (1 + modDB:Sum("BASE", nil, "ImpaleAdditionalDurationChance") / 100)
-	if not enemyDB:HasMod("BASE", nil, "Multiplier:ImpaleStacks") then
-		enemyDB:NewMod("Multiplier:ImpaleStacks", "BASE", maxImpaleStacks, "Config", { type = "Condition", var = "Combat" })
-	elseif enemyDB:Sum("BASE", nil, "Multiplier:ImpaleStacks") > maxImpaleStacks then
-		enemyDB:ReplaceMod("Multiplier:ImpaleStacks", "BASE", maxImpaleStacks, "Config", { type = "Condition", var = "Combat" })
-	end
-
 	-- Check for extra auras
 	buffExports["Aura"]["extraAura"] = { effectMult = 1, modList = new("ModList"):ModList() }
 	for _, value in ipairs(modDB:List(nil, "ExtraAura")) do
@@ -3755,6 +3745,12 @@ function calcs.perform(env, skipEHP)
 	end
 
 	calcs.triggers(env, env.player)
+	local stacks = tonumber(env.configInput.multiplierImpalesOnEnemy)
+	if stacks then
+		local maximum = modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
+		stacks = m_min(m_max(m_floor(stacks), 0), maximum)
+		enemyDB:NewMod("Multiplier:ImpaleStacks", "BASE", stacks, "Config", { type = "Condition", var = "Combat" })
+	end
 	calcs.offence(env, env.player, env.player.mainSkill)
 
 	if env.minion then

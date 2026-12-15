@@ -171,6 +171,46 @@ return function(modDB, output, actor)
 		return out
 	end
 
+	local function storedImpaleDamage(name, physical, cold, stored)
+		local fraction = data.gameConstants.ImpalePercentage
+		local out = { s_format("%.1f physical ^8(%s hit before mitigation)", physical, name) }
+		if cold > 0 then
+			t_insert(out, s_format("+ %.1f cold", cold))
+		end
+		t_insert(out, s_format("x %g%% ^8(stored)", fraction * 100))
+		t_insert(out, s_format("x %.3f ^8(Impale magnitude)", stored / ((physical + cold) * fraction)))
+		t_insert(out, s_format("= %.2f ^8(physical damage per Impale)", stored))
+		return out
+	end
+
+	function breakdown.impale()
+		if output.ImpalesInflictedPerHit > 0 then
+			local physical = output.ImpaleSourcePhysical / output.ImpalesInflictedPerHit
+			local cold = output.ImpaleSourceCold / output.ImpalesInflictedPerHit
+			breakdown.ImpaleStoredDamage = storedImpaleDamage(actor.mainSkill.activeEffect.grantedEffect.name, physical, cold, output.ImpaleStoredDamage)
+			local main, off = output.MainHand, output.OffHand
+			if main and main.ImpaleHitShare then
+				local mainShare, offShare = main.ImpaleHitShare * 100, off.ImpaleHitShare * 100
+				breakdown.ImpaleChance = {
+					s_format("%.2f%% x %.2f%% ^8(Main Hand chance x share of landed hits)", main.ImpaleChance, mainShare),
+					s_format("+ %.2f%% x %.2f%% ^8(Off Hand chance x share of landed hits)", off.ImpaleChance, offShare),
+					s_format("= %.2f%% ^8(chance to Impale per landed hit)", output.ImpaleChance),
+				}
+				breakdown.ImpalesInflictedPerHit = {
+					s_format("%.2f x %.2f%% ^8(Main Hand)", main.ImpalesInflictedPerHit, mainShare),
+					s_format("+ %.2f x %.2f%% ^8(Off Hand)", off.ImpalesInflictedPerHit, offShare),
+				}
+			else
+				breakdown.ImpalesInflictedPerHit = {
+					s_format("%.2f%% ^8(chance per landed hit)", output.ImpaleChance),
+					s_format("x %.2f ^8(Impales per successful application)", output.ImpalesInflictedPerHit * 100 / output.ImpaleChance),
+				}
+			end
+			t_insert(breakdown.ImpalesInflictedPerHit, s_format("= %.2f ^8(average Impales inflicted per landed hit)", output.ImpalesInflictedPerHit))
+			breakdown.ImpalesInflictedPerSecond = { s_format("%.2f ^8(estimated at sustained hit rate, before the stack cap)", output.ImpalesInflictedPerSecond) }
+		end
+	end
+
 	function breakdown.dot(out, baseVal, inc, more, mult, rate, aura, effMult, total)
 		breakdown.multiChain(out, {
 			base = { "%.1f ^8(base damage per second)", baseVal },
