@@ -4585,7 +4585,8 @@ function calcs.offence(env, actor, activeSkill)
 						if skillFlags.trap or skillFlags.mine then
 							takenInc = takenInc + enemyDB:Sum("INC", nil, "TrapMineDamageTaken")
 						end
-						local effMult = (1 + takenInc / 100) * takenMore
+						local takenMult = (1 + takenInc / 100) * takenMore
+						local effMult = takenMult
 						local useRes = useThisResist(cfg,damageType)
 						local effectiveResist = resist
 						local cannotElePenIgnore = isElemental[damageType] and skillModList:Flag(cfg, "CannotElePenIgnore")
@@ -4603,14 +4604,13 @@ function calcs.offence(env, actor, activeSkill)
 						end
 						if impaleDamage > 0 then
 							-- Armour is nonlinear. Weight the unassisted, guaranteed and extra-extraction hits after mitigation.
-							local taken = (1 + takenInc / 100) * takenMore
-							local guaranteed = impaleUptime * (1 - extraImpaleChance)
-							local extra = impaleUptime * extraImpaleChance
-							effectiveResist = (1 - impaleUptime) * effectiveResist + guaranteed * impaleResist + extra * extraImpaleResist
-							local hitMult = taken * (usesResistance and (1 - effectiveResist / 100) or 1)
-							guaranteed = guaranteed * taken * (usesResistance and (1 - impaleResist / 100) or 1)
-							extra = extra * taken * (usesResistance and (1 - extraImpaleResist / 100) or 1)
-							addedImpaleDamage = impaleDamage * (guaranteed + extra) + env.impaleStoredDamage * extra
+							local guaranteedWeight = impaleUptime * (1 - extraImpaleChance)
+							local extraWeight = impaleUptime * extraImpaleChance
+							effectiveResist = (1 - impaleUptime) * effectiveResist + guaranteedWeight * impaleResist + extraWeight * extraImpaleResist
+							local hitMult = takenMult * (usesResistance and (1 - effectiveResist / 100) or 1)
+							local guaranteedMult = guaranteedWeight * takenMult * (usesResistance and (1 - impaleResist / 100) or 1)
+							local extraMult = extraWeight * takenMult * (usesResistance and (1 - extraImpaleResist / 100) or 1)
+							addedImpaleDamage = impaleDamage * (guaranteedMult + extraMult) + env.impaleStoredDamage * extraMult
 							impaleGain = damageTypeHitAvg * (hitMult - effMult) + addedImpaleDamage
 							effMult = hitMult
 						end
