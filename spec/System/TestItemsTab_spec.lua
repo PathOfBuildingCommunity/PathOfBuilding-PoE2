@@ -1429,3 +1429,47 @@ Item Level: 66
 		end
 	end)
 end)
+
+describe("TestItemsTab DeleteItem with socketed jewels", function()
+	before_each(function()
+		newBuild()
+	end)
+
+	it("removes the socket and the nodes that depend on it from allocNodes in other trees", function()
+		local spec = build.spec
+		local socketNode = spec.nodes[60735]
+		spec:AllocNode(socketNode)
+
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Test Jewel
+			Ruby
+			10% increased Melee Damage
+		]])
+		build.itemsTab:AddDisplayItem(true)
+		local jewel = build.itemsTab.items[build.itemsTab.itemOrderList[#build.itemsTab.itemOrderList]]
+		build.itemsTab.slots["Jewel 60735"]:SetSelItemId(jewel.id)
+		spec.jewels[60735] = jewel.id
+
+		-- A second tree with the same jewel and one more node allocated beyond the socket.
+		local planSpec = build.treeTab:CopyTree(1, "Plan")
+		local beyondNode
+		for _, linked in ipairs(planSpec.nodes[60735].linked) do
+			if not linked.alloc and not linked.ascendancyName and linked.type == "Normal" then
+				beyondNode = linked
+				break
+			end
+		end
+		assert.is_not_nil(beyondNode)
+		planSpec:AllocNode(beyondNode)
+		assert.are.equals(jewel.id, planSpec.jewels[60735])
+		runCallback("OnFrame")
+
+		build.itemsTab:DeleteItem(jewel)
+
+		assert.are.equals(0, planSpec.jewels[60735])
+		assert.is_false(planSpec.nodes[60735].alloc)
+		assert.is_nil(planSpec.allocNodes[60735])
+		assert.is_false(beyondNode.alloc)
+		assert.is_nil(planSpec.allocNodes[beyondNode.id])
+	end)
+end)
