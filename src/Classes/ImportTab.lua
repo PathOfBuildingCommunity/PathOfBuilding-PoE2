@@ -1489,17 +1489,6 @@ local function findItemMod(id)
 	end
 end
 
--- Returns the non-advanced lines of a mod, and whether it has stats that PoB can't describe yet
-local function describeItemMod(spec, itemMod)
-	-- Anoints
-	if itemMod.id == "GrantedPassive" then
-		local node = spec.tree.nodes[itemMod.stats.mod_granted_passive_hash]
-		return { node and "Allocates " .. node.dn }, false
-	end
-	local lines, _, undescribed = data.describeStats(itemMod.stats, "stat_descriptions")
-	return lines, undescribed
-end
-
 -- Rebuilds mod lines from the mod ids and rolled stats, so that they keep their mod tags
 -- When given the item's affix pool, also returns the prefixes and suffixes that can be selected when crafting
 function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
@@ -1514,7 +1503,8 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 		local flag = modLineFlagGroups[group] and group
 		for _, itemMod in ipairs(itemModList) do
 			local mod = findItemMod(itemMod.id)
-			local lines, hasUndescribed = describeItemMod(self.build.spec, itemMod)
+			-- Describe the stats as non-advanced lines
+			local lines, _, hasUndescribed = data.describeStats(itemMod.stats, "stat_descriptions")
 			undescribed[key] = undescribed[key] or hasUndescribed
 			local advancedLines, ranges = getAdvancedModLines(mod, lines)
 			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
