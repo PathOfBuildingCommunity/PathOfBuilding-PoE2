@@ -60,6 +60,8 @@ function TradeQueryClass:TradeQuery(itemsTab)
 	self.backoffFinish = nil
 	-- last query for each row
 	self.lastQueries = {}
+	-- last executed Query Options state per Trader slot row
+	self.lastQueryOptionsBySlot = {}
 
 	self.tradeQueryRequests = new("TradeQueryRequests"):TradeQueryRequests()
 	if not main.api then
@@ -718,6 +720,9 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 					label = stat.label,
 					stat = stat.stat,
 					transform = stat.transform,
+					description = stat.description,
+					requiresEHP = stat.requiresEHP,
+					isMinion = stat.isMinion,
 					weightMult = 0,
 				}
 			})
@@ -1151,8 +1156,10 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 
 					local selectedSlot = getSelectedSlot()
 					local itemsSafe = self:FilterToSafeItems(items, selectedSlot and selectedSlot.slotName)
+					local augmentBehaviour = context.augmentBehaviour or (self.tradeQueryGenerator and self.tradeQueryGenerator.lastAugmentBehaviour)
+					local anointBehaviour = context.anointBehaviour or (self.tradeQueryGenerator and self.tradeQueryGenerator.lastAnointBehaviour)
 
-					if self.tradeQueryGenerator.lastAugmentBehaviour == "Copy Current" or self.tradeQueryGenerator.lastAnointBehaviour == "Copy Current" then
+					if augmentBehaviour == "Copy Current" or anointBehaviour == "Copy Current" then
 						for i, _ in ipairs(itemsSafe) do
 							local item = new("Item"):Item(itemsSafe[i].item_string)
 							-- avoid interacting with badly parsed stuff
@@ -1161,7 +1168,7 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 								itemsSafe[i].item_string = item:BuildRaw()
 							end
 						end
-					elseif self.tradeQueryGenerator.lastAugmentBehaviour == "Remove" then
+					elseif augmentBehaviour == "Remove" then
 						for item_idx, _ in ipairs(itemsSafe) do
 							local item = new("Item"):Item(itemsSafe[item_idx].item_string)
 							-- sockets are kept as-is so the user can see e.g. exceptional or corrupted sockets
@@ -1174,7 +1181,7 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 							item:UpdateRunes()
 							itemsSafe[item_idx].item_string = item:BuildRaw()
 						end
-					elseif self.tradeQueryGenerator.lastAnointBehaviour == "Remove" then
+					elseif anointBehaviour == "Remove" then
 						for i, _ in ipairs(itemsSafe) do
 							local item = new("Item"):Item(itemsSafe[i].item_string)
 							item.enchantModLines = {}

@@ -157,4 +157,121 @@ describe("TradeQueryGenerator", function()
 			assert.is_not_nil(query.filters.equipment_filters.filters.rune_sockets)
 		end)
 	end)
+
+	describe("Preserved affix filters", function()
+		it("merges preserved and required filters and appends count groups", function()
+			local queryGen = new("TradeQueryGenerator"):TradeQueryGenerator({ itemsTab = { items = {} } })
+			queryGen.modWeights = {}
+			local countGroup = {
+				type = "count",
+				value = { min = 1 },
+				filters = {
+					{ id = "explicit.stat_a", value = { min = 3 } },
+					{ id = "explicit.stat_b", value = { min = 3 } },
+				},
+			}
+			queryGen.calcContext = {
+				testItem = new("Item"):Item("Rarity: RARE\nNew Item\nGold Ring\nImplicits: 0"),
+				baseOutput = {},
+				baseStatValue = 0,
+				itemCategoryQueryStr = "accessory.ring",
+				special = {},
+				options = {
+					statWeights = {},
+					includeMirrored = true,
+					sockets = 0,
+				},
+				requiredMods = {
+					{ tradeId = "explicit.stat_life", label = "Life", value = 10 },
+					{ tradeId = "explicit.stat_res", label = "Res" },
+					{ tradeId = "explicit.stat_only", label = "Only" },
+					{ tradeId = "explicit.stat_newval", label = "New", value = 5 },
+				},
+				blockedMods = {
+					{ tradeId = "explicit.stat_blocked", label = "Blocked", value = 1 },
+				},
+				preservedAffixes = {
+					andFilters = {
+						{ id = "explicit.stat_life", value = { min = 25 } },
+						{ id = "explicit.stat_res", value = { min = 7 } },
+						{ id = "explicit.stat_extra", value = { max = -12 } },
+					},
+					countGroups = {
+						countGroup,
+					},
+				},
+			}
+			queryGen.tradeTypeIndex = 1
+			local query
+			queryGen.requesterCallback = function(_, queryTable)
+				query = queryTable
+			end
+			queryGen:FinishQuery()
+
+			assert.are.same({
+				{ id = "explicit.stat_life", value = { min = 25 } },
+				{ id = "explicit.stat_res", value = { min = 7 } },
+				{ id = "explicit.stat_extra", value = { max = -12 } },
+				{ id = "explicit.stat_only" },
+				{ id = "explicit.stat_newval", value = { min = 5 } },
+			}, query.stats[2].filters)
+			assert.are.same({
+				{ id = "explicit.stat_blocked", value = { min = 1 } },
+			}, query.stats[3].filters)
+			assert.are.equal(4, #query.stats)
+			assert.are.same(countGroup, query.stats[4])
+		end)
+
+		it("charges preserved filters and count groups against the complexity budget", function()
+			local queryGen = new("TradeQueryGenerator"):TradeQueryGenerator({ itemsTab = { items = {} } })
+			queryGen.modWeights = {}
+			for index = 1, 40 do
+				table.insert(queryGen.modWeights, {
+					tradeModId = "explicit.stat_" .. index,
+					weight = 1,
+					meanStatDiff = 41 - index,
+				})
+			end
+			queryGen.calcContext = {
+				testItem = new("Item"):Item("Rarity: RARE\nNew Item\nGold Ring\nImplicits: 0"),
+				baseOutput = {},
+				baseStatValue = 0,
+				itemCategoryQueryStr = "accessory.ring",
+				special = {},
+				options = {
+					statWeights = {},
+					includeMirrored = false,
+					sockets = 3,
+				},
+				preservedAffixes = {
+					andFilters = {
+						{ id = "explicit.stat_affix_1", value = { min = 1 } },
+						{ id = "explicit.stat_affix_2", value = { min = 2 } },
+						{ id = "explicit.stat_affix_3", value = { min = 3 } },
+						{ id = "explicit.stat_affix_4", value = { min = 4 } },
+					},
+					countGroups = {
+						{
+							type = "count",
+							value = { min = 1 },
+							filters = {
+								{ id = "explicit.stat_count_1", value = { min = 1 } },
+								{ id = "explicit.stat_count_2", value = { min = 1 } },
+							},
+						},
+					},
+				},
+			}
+			queryGen.tradeTypeIndex = 1
+			local query
+			queryGen.requesterCallback = function(_, queryTable)
+				query = queryTable
+			end
+			queryGen:FinishQuery()
+
+			assert.are.equal(25, #query.stats[1].filters)
+			assert.are.equal(4, #query.stats[2].filters)
+			assert.are.equal(2, #query.stats[4].filters)
+		end)
+	end)
 end)
