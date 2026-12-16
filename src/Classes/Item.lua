@@ -1323,10 +1323,6 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
-				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
-				if modLine.socketedSoulCoreType == "shield" then
-					modLine.socketedSoulCoreType = "targe"
-				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
 				local modMagnitudeTagMap = {
