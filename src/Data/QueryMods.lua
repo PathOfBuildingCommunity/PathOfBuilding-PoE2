@@ -11822,6 +11822,31 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["101185621"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Staff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Wand"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_101185621",
+				["text"] = "Trigger Accelerated Growth when you Drench an enemy",
+				["type"] = "explicit",
+			},
+		},
 		["1014398896"] = {
 			["Belt"] = {
 				["max"] = 55,
@@ -12279,6 +12304,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1094683419"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1094683419",
+				["text"] = "Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground",
+				["type"] = "explicit",
+			},
+		},
 		["1102738251"] = {
 			["Belt"] = {
 				["max"] = 0.2,
@@ -12706,6 +12744,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1202697865",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Ambushing Skills",
+				["type"] = "explicit",
+			},
+		},
+		["1228337241"] = {
+			["Chest"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1228337241",
+				["text"] = "Gain #% of maximum Life as Extra maximum Energy Shield",
 				["type"] = "explicit",
 			},
 		},
@@ -13501,6 +13552,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1374233449"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1374233449",
+				["text"] = "Trigger Blood Nova when you use a Life Flask",
+				["type"] = "explicit",
+			},
+		},
 		["1379411836"] = {
 			["Amulet"] = {
 				["max"] = 24,
@@ -13765,6 +13829,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1427421137"] = {
+			["Chest"] = {
+				["max"] = -25,
+				["min"] = -15,
+			},
+			["Ring"] = {
+				["max"] = -25,
+				["min"] = -15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1427421137",
+				["text"] = "Enemies in your Storms have #% to all Elemental Resistances",
+				["type"] = "explicit",
+			},
+		},
 		["1432756708"] = {
 			["AnyJewel"] = {
 				["max"] = 2,
@@ -13808,6 +13889,20 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1434716233",
 				["text"] = "Warcries Empower an additional Attack",
+				["type"] = "explicit",
+			},
+		},
+		["1435748744"] = {
+			["Helmet"] = {
+				["max"] = 30,
+				["min"] = 50,
+			},
+			["invertOnNegative"] = true,
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1435748744",
+				["text"] = "Curse Skills have #% increased Skill Effect Duration",
 				["type"] = "explicit",
 			},
 		},
@@ -14160,6 +14255,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1516616862"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1516616862",
+				["text"] = "Walking Calamity remains active in Werewolf and Wyvern Forms",
+				["type"] = "explicit",
+			},
+		},
 		["1518586897"] = {
 			["1HWeapon"] = {
 				["max"] = 5,
@@ -14174,6 +14286,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1518586897",
 				["text"] = "#% increased Cast Speed for each different Non-Instant Spell you've Cast Recently",
+				["type"] = "explicit",
+			},
+		},
+		["1523029617"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1523029617",
+				["text"] = "Grants Skill: Purity of Fire",
 				["type"] = "explicit",
 			},
 		},
@@ -14303,6 +14428,35 @@ return {
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
+		},
+		["1549421412"] = {
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1549421412",
+				["text"] = "Trigger Flesh Chunks on kill",
+				["type"] = "explicit",
+			},
 		},
 		["1552666713"] = {
 			["specialCaseData"] = {
@@ -14452,6 +14606,10 @@ return {
 			["BaseJewel"] = {
 				["max"] = 9,
 				["min"] = 6,
+			},
+			["Gloves"] = {
+				["max"] = 50,
+				["min"] = 40,
 			},
 			["specialCaseData"] = {
 			},
@@ -14621,6 +14779,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1610325947"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1610325947",
+				["text"] = "Grants Skill: Spellslinger",
+				["type"] = "explicit",
+			},
+		},
 		["1615901249"] = {
 			["Ring"] = {
 				["max"] = 35,
@@ -14643,8 +14814,29 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1631992509"] = {
+			["Chest"] = {
+				["max"] = 12,
+				["min"] = 10,
+			},
+			["Ring"] = {
+				["max"] = 12,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1631992509",
+				["text"] = "#% increased Skill Speed while in Storm Skills you use yourself",
+				["type"] = "explicit",
+			},
+		},
 		["1658498488"] = {
 			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Chest"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -15349,6 +15541,28 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1799735797"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Trap"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1799735797",
+				["text"] = "Freeze you inflict can be Consumed # times before being removed",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
+		},
 		["1800303440"] = {
 			["AnyJewel"] = {
 				["max"] = 9,
@@ -15851,6 +16065,32 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1914226331",
 				["text"] = "#% increased Cast Speed while on Full Mana",
+				["type"] = "explicit",
+			},
+		},
+		["1926991362"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1926991362",
+				["text"] = "Warcries inflict Blind",
+				["type"] = "explicit",
+			},
+		},
+		["1927418181"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1927418181",
+				["text"] = "Grants Skill: Sigil of Power",
 				["type"] = "explicit",
 			},
 		},
@@ -16418,6 +16658,31 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2083919829"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Staff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Wand"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2083919829",
+				["text"] = "Trigger Elemental Discharge when you Consume Ignite",
+				["type"] = "explicit",
+			},
+		},
 		["2087242495"] = {
 			["AnyJewel"] = {
 				["max"] = 4,
@@ -16432,6 +16697,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2087242495",
 				["text"] = "Notable Passive Skills in Radius also grant Sand Disks have #% increased Area of Effect",
+				["type"] = "explicit",
+			},
+		},
+		["2092597503"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2092597503",
+				["text"] = "Your Sand Disks are Vampiric",
 				["type"] = "explicit",
 			},
 		},
@@ -16752,6 +17034,20 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["2148999925"] = {
+			["Amulet"] = {
+				["max"] = 3,
+				["min"] = 2,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2148999925",
+				["text"] = "# to Level of all Warcry Skill Gems",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
+		},
 		["2149603090"] = {
 			["AnyJewel"] = {
 				["max"] = 3,
@@ -16806,7 +17102,7 @@ return {
 		["2158964500"] = {
 			["2HWeapon"] = {
 				["max"] = 50,
-				["min"] = 30,
+				["min"] = 25,
 			},
 			["AnyJewel"] = {
 				["max"] = 10,
@@ -16818,7 +17114,7 @@ return {
 			},
 			["Trap"] = {
 				["max"] = 50,
-				["min"] = 30,
+				["min"] = 25,
 			},
 			["specialCaseData"] = {
 			},
@@ -17585,6 +17881,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2347036682",
 				["text"] = "Allies in your Presence deal # to # added Attack Cold Damage",
+				["type"] = "explicit",
+			},
+		},
+		["2352969338"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2352969338",
+				["text"] = "Opening Blows Leech #% of Physical Attack Damage as Life",
 				["type"] = "explicit",
 			},
 		},
@@ -18450,6 +18759,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2523260499"] = {
+			["2HWeapon"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Crossbow"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2523260499",
+				["text"] = "#% chance to double Projectiles of Merging Skills",
+				["type"] = "explicit",
+			},
+		},
 		["2523933828"] = {
 			["AnyJewel"] = {
 				["max"] = 30,
@@ -18489,6 +18815,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2527686725",
 				["text"] = "#% increased Magnitude of Shock you inflict",
+				["type"] = "explicit",
+			},
+		},
+		["2530234429"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2530234429",
+				["text"] = "Ambushing Hits are Corrupting",
 				["type"] = "explicit",
 			},
 		},
@@ -18744,6 +19087,14 @@ return {
 			},
 		},
 		["2587176568"] = {
+			["Chest"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
+			["Ring"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -18912,6 +19263,188 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2639966148",
 				["text"] = "Minions Revive #% faster",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|1"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|1",
+				["text"] = "Legacy of Amethyst",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|10"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|10",
+				["text"] = "Legacy of Sapphire",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|11"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|11",
+				["text"] = "Legacy of Silver",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|12"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|12",
+				["text"] = "Legacy of Stibnite",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|13"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|13",
+				["text"] = "Legacy of Sulphur",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|14"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|14",
+				["text"] = "Legacy of Topaz",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|2"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|2",
+				["text"] = "Legacy of Basalt",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|3"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|3",
+				["text"] = "Legacy of Bismuth",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|4"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|4",
+				["text"] = "Legacy of Diamond",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|5"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|5",
+				["text"] = "Legacy of Gold",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|6"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|6",
+				["text"] = "Legacy of Granite",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|7"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|7",
+				["text"] = "Legacy of Jade",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|8"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|8",
+				["text"] = "Legacy of Quicksilver",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|9"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|9",
+				["text"] = "Legacy of Ruby",
 				["type"] = "explicit",
 			},
 		},
@@ -19221,6 +19754,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2712223935"] = {
+			["Chest"] = {
+				["max"] = 100,
+				["min"] = 100,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2712223935",
+				["text"] = "#% reduced Armour Break taken",
+				["type"] = "explicit",
+			},
+		},
 		["2714890129"] = {
 			["specialCaseData"] = {
 			},
@@ -19321,6 +19867,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2733471571"] = {
+			["Chest"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2733471571",
+				["text"] = "#% of Evasion Rating also grants Elemental Damage reduction",
+				["type"] = "explicit",
+			},
+		},
 		["2745872050"] = {
 			["AnyJewel"] = {
 				["max"] = 6,
@@ -19406,6 +19965,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2749595652",
 				["text"] = "#% chance for Skills to retain 40% of Glory on use",
+				["type"] = "explicit",
+			},
+		},
+		["2759282717"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2759282717",
+				["text"] = "Grants Skill: Purity of Ice",
 				["type"] = "explicit",
 			},
 		},
@@ -19653,6 +20225,31 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2849546516",
 				["text"] = "Notable Passive Skills in Radius also grant Meta Skills gain #% increased Energy",
+				["type"] = "explicit",
+			},
+		},
+		["2852392113"] = {
+			["1HMace"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2852392113",
+				["text"] = "Impales # time on Hit with Slam Skills",
 				["type"] = "explicit",
 			},
 		},
@@ -20146,6 +20743,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2951841104"] = {
+			["Helmet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2951841104",
+				["text"] = "Shrine Buffs you gain become Vampiric Shrine Buffs",
+				["type"] = "explicit",
+			},
+		},
 		["2951965588"] = {
 			["specialCaseData"] = {
 			},
@@ -20319,6 +20929,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2976823491"] = {
+			["Gloves"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2976823491",
+				["text"] = "Inflict Haunted for # second on Blinding an enemy",
+				["type"] = "explicit",
+			},
+		},
 		["2991045011"] = {
 			["2HWeapon"] = {
 				["max"] = 6,
@@ -20333,6 +20956,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2991045011",
 				["text"] = "Recover #% of Maximum Mana when you expend at least 10 Combo",
+				["type"] = "explicit",
+			},
+		},
+		["2996445420"] = {
+			["Gloves"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2996445420",
+				["text"] = "Critical Strikes have Culling Strike",
 				["type"] = "explicit",
 			},
 		},
@@ -20785,6 +21421,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["309313137"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_309313137",
+				["text"] = "Grants Skill: Heart of Ice",
+				["type"] = "explicit",
+			},
+		},
 		["310246444"] = {
 			["specialCaseData"] = {
 			},
@@ -20868,6 +21517,35 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3113764475",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Skill Effect Duration",
+				["type"] = "explicit",
+			},
+		},
+		["3114348029"] = {
+			["1HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3114348029",
+				["text"] = "Spend an Endurance Charge if able when you Slam to Trigger Crater",
 				["type"] = "explicit",
 			},
 		},
@@ -21009,6 +21687,14 @@ return {
 			},
 		},
 		["3146310524"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -21194,6 +21880,23 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["3182919012"] = {
+			["2HWeapon"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Bow"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3182919012",
+				["text"] = "Repeatable Attacks have #% chance to Repeat an additional time",
+				["type"] = "explicit",
+			},
+		},
 		["318953428"] = {
 			["specialCaseData"] = {
 			},
@@ -21323,6 +22026,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3201613524"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3201613524",
+				["text"] = "Grants Skill: Withering Presence",
+				["type"] = "explicit",
+			},
+		},
 		["3206904707"] = {
 			["1HAxe"] = {
 				["max"] = 20,
@@ -21397,6 +22113,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3206904707",
 				["text"] = "#% increased Explicit Cold Modifier magnitudes",
+				["type"] = "explicit",
+			},
+		},
+		["3215540405"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3215540405",
+				["text"] = "Grants Skill: Purity of Lightning",
 				["type"] = "explicit",
 			},
 		},
@@ -22201,6 +22930,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3348123876"] = {
+			["Chest"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3348123876",
+				["text"] = "#% of Elemental Damage taken Recouped as Life",
+				["type"] = "explicit",
+			},
+		},
 		["3350279336"] = {
 			["1HAxe"] = {
 				["max"] = 15,
@@ -22847,6 +23589,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3419511257"] = {
+			["Chest"] = {
+				["max"] = 25,
+				["min"] = 10,
+			},
+			["Ring"] = {
+				["max"] = 25,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3419511257",
+				["text"] = "Break #% of Armour on Heavy Stunning an Enemy",
+				["type"] = "explicit",
+			},
+		},
 		["3422093970"] = {
 			["Belt"] = {
 				["max"] = 16,
@@ -22946,6 +23705,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3471443885",
 				["text"] = "#% of Damage taken from Deflected Hits Recouped as Life",
+				["type"] = "explicit",
+			},
+		},
+		["3471964705"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3471964705",
+				["text"] = "Lunar Blessing remains active in Bear and Wyvern Forms",
 				["type"] = "explicit",
 			},
 		},
@@ -23126,6 +23902,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3510243006"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3510243006",
+				["text"] = "Immune to Chill",
+				["type"] = "explicit",
+			},
+		},
 		["3513818125"] = {
 			["AnyJewel"] = {
 				["max"] = 3,
@@ -23221,6 +24010,14 @@ return {
 			},
 		},
 		["3518449420"] = {
+			["2HWeapon"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Bow"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -23411,6 +24208,35 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3566888924"] = {
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3566888924",
+				["text"] = "Trigger Impaling Blade when you Heavy Stun an enemy",
+				["type"] = "explicit",
+			},
+		},
 		["3574578302"] = {
 			["1HAxe"] = {
 				["max"] = 20,
@@ -23575,6 +24401,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_359357545",
 				["text"] = "Enemies Hindered by you take #% increased Physical Damage",
+				["type"] = "explicit",
+			},
+		},
+		["3595175826"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Crossbow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3595175826",
+				["text"] = "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
 				["type"] = "explicit",
 			},
 		},
@@ -23938,6 +24781,51 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3669820740",
 				["text"] = "Notable Passive Skills in Radius also grant #% of Damage taken Recouped as Life",
+				["type"] = "explicit",
+			},
+		},
+		["3675300253"] = {
+			["1HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Spear"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3675300253",
+				["text"] = "Strikes deal Splash Damage",
 				["type"] = "explicit",
 			},
 		},
@@ -24434,6 +25322,20 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3793216008"] = {
+			["Gloves"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3793216008",
+				["text"] = "Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
+		},
 		["3811191316"] = {
 			["AnyJewel"] = {
 				["max"] = 8,
@@ -24499,6 +25401,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3824372849",
 				["text"] = "#% increased Curse Duration",
+				["type"] = "explicit",
+			},
+		},
+		["3834562438"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3834562438",
+				["text"] = "Gain # Darkness on Hit with Chaos Skills",
 				["type"] = "explicit",
 			},
 		},
@@ -24771,6 +25686,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3885501357"] = {
+			["Belt"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3885501357",
+				["text"] = "#% increased bonuses gained from right Equipped Ring",
+				["type"] = "explicit",
+			},
+		},
 		["388617051"] = {
 			["invertOnNegative"] = true,
 			["specialCaseData"] = {
@@ -24950,6 +25878,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3945050822"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3945050822",
+				["text"] = "Grants Skill: Decompose",
+				["type"] = "explicit",
+			},
+		},
 		["3946450303"] = {
 			["specialCaseData"] = {
 			},
@@ -24982,6 +25923,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3950000557",
 				["text"] = "#% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock",
+				["type"] = "explicit",
+			},
+		},
+		["3954735777"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3954735777",
+				["text"] = "#% chance to Poison on Hit with Attacks",
 				["type"] = "explicit",
 			},
 		},
@@ -25580,6 +26530,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["4084872391"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4084872391",
+				["text"] = "Trigger Blood Pool when your Sand Disks expire",
+				["type"] = "explicit",
+			},
+		},
 		["4085211790"] = {
 			["1HWeapon"] = {
 				["max"] = 1,
@@ -25683,6 +26650,56 @@ return {
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
+		},
+		["4097332380"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4097332380",
+				["text"] = "Trigger Engulf In Darkness on Hit with Chaos Skills",
+				["type"] = "explicit",
+			},
+		},
+		["4101210464"] = {
+			["1HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4101210464",
+				["text"] = "Trigger Skittering Stone on Slam",
+				["type"] = "explicit",
+			},
 		},
 		["4101445926"] = {
 			["Focus"] = {
@@ -25885,6 +26902,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["4154227677"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4154227677",
+				["text"] = "Grants Skill: Unleash",
+				["type"] = "explicit",
+			},
+		},
 		["4159248054"] = {
 			["1HMace"] = {
 				["max"] = 25,
@@ -25940,6 +26970,35 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_4162678661",
 				["text"] = "Small Passive Skills in Radius also grant Mark Skills have #% increased Skill Effect Duration",
+				["type"] = "explicit",
+			},
+		},
+		["4172329735"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Crossbow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Spear"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4172329735",
+				["text"] = "Trigger Ice Fragments when you Hit a Frozen enemy",
 				["type"] = "explicit",
 			},
 		},
@@ -26267,6 +27326,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["4264461288"] = {
+			["Helmet"] = {
+				["max"] = 5,
+				["min"] = 3,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4264461288",
+				["text"] = "Skills generate # Glory when you Warcry",
+				["type"] = "explicit",
+			},
+		},
 		["4270096386"] = {
 			["Chest"] = {
 				["max"] = -17,
@@ -26282,6 +27354,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_4270096386",
 				["text"] = "Hits have #% increased Critical Hit Chance against you",
+				["type"] = "explicit",
+			},
+		},
+		["4272554393"] = {
+			["1HWeapon"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Spear"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4272554393",
+				["text"] = "Inflicts Corrupted Blood equal to #% of Physical Hit Damage",
 				["type"] = "explicit",
 			},
 		},
@@ -26644,6 +27733,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["513747733"] = {
+			["Belt"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_513747733",
+				["text"] = "#% increased bonuses gained from left Equipped Ring",
+				["type"] = "explicit",
+			},
+		},
 		["514290151"] = {
 			["Belt"] = {
 				["max"] = 12,
@@ -27000,6 +28102,20 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["554899692"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_554899692",
+				["text"] = "# Charm Slot (Global)",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
+		},
 		["555706343"] = {
 			["Ring"] = {
 				["max"] = 12,
@@ -27211,6 +28327,35 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["608798325"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Spear"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_608798325",
+				["text"] = "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams",
+				["type"] = "explicit",
+			},
+		},
 		["61644361"] = {
 			["AnyJewel"] = {
 				["max"] = 12,
@@ -27296,6 +28441,24 @@ return {
 				["text"] = "Removes #% of Life Recovered from Mana when used",
 				["type"] = "explicit",
 			},
+		},
+		["653358410"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Ring"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_653358410",
+				["text"] = "# to Level of all Wind Skill Gems",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["654207792"] = {
 			["AnyJewel"] = {
@@ -27980,6 +29143,31 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["784771706"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Bow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_784771706",
+				["text"] = "Trigger Toxic Pustule when you Poison an enemy",
+				["type"] = "explicit",
+			},
+		},
 		["787297801"] = {
 			["AnyJewel"] = {
 				["max"] = 3,
@@ -28505,6 +29693,31 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["860496443"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Staff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Wand"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_860496443",
+				["text"] = "Physical Spell Hits inflict Bleeding",
+				["type"] = "explicit",
+			},
+		},
 		["868556494"] = {
 			["AnyJewel"] = {
 				["max"] = 2,
@@ -28536,6 +29749,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_872504239",
 				["text"] = "#% increased Stun Buildup with Maces",
+				["type"] = "explicit",
+			},
+		},
+		["876831634"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_876831634",
+				["text"] = "Cannot be Frozen",
 				["type"] = "explicit",
 			},
 		},
@@ -28860,6 +30086,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_967627487",
 				["text"] = "#% increased Damage over Time",
+				["type"] = "explicit",
+			},
+		},
+		["969061981"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_969061981",
+				["text"] = "Grants Skill: Impurity",
 				["type"] = "explicit",
 			},
 		},
@@ -31248,23 +32487,6 @@ return {
 				["type"] = "implicit",
 			},
 		},
-		["2515915065"] = {
-			["2HSword"] = {
-				["max"] = 1,
-				["min"] = 1,
-			},
-			["2HWeapon"] = {
-				["max"] = 1,
-				["min"] = 1,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_2515915065",
-				["text"] = "Fangs of Agnar inflicts Bleeding",
-				["type"] = "implicit",
-			},
-		},
 		["2523260499"] = {
 			["2HWeapon"] = {
 				["max"] = 20,
@@ -32038,6 +33260,10 @@ return {
 				["max"] = -50,
 				["min"] = -50,
 			},
+			["Ring"] = {
+				["max"] = -50,
+				["min"] = -50,
+			},
 			["invertOnNegative"] = true,
 			["specialCaseData"] = {
 			},
@@ -32103,20 +33329,6 @@ return {
 				["text"] = "Charms applied to you have #% increased Effect",
 				["type"] = "implicit",
 			},
-		},
-		["3489782002"] = {
-			["Amulet"] = {
-				["max"] = 30,
-				["min"] = 20,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_3489782002",
-				["text"] = "# to maximum Energy Shield",
-				["type"] = "implicit",
-			},
-			["usePositiveSign"] = true,
 		},
 		["349309988"] = {
 			["2HWeapon"] = {
@@ -32513,10 +33725,6 @@ return {
 			},
 		},
 		["4220027924"] = {
-			["Amulet"] = {
-				["max"] = 25,
-				["min"] = 10,
-			},
 			["Chest"] = {
 				["max"] = 25,
 				["min"] = 20,
@@ -35668,6 +36876,23 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["1513447578"] = {
+			["1HSword"] = {
+				["max"] = 75,
+				["min"] = 75,
+			},
+			["1HWeapon"] = {
+				["max"] = 75,
+				["min"] = 75,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_1513447578",
+				["text"] = "#% increased Damage while on Low Life",
+				["type"] = "augment",
+			},
+		},
 		["1519474779"] = {
 			["Boots"] = {
 				["max"] = -25,
@@ -37734,6 +38959,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "rune.stat_2231410646",
 				["text"] = "A random Skill that requires Glory generates #% of its maximum Glory when your Marks Activate",
+				["type"] = "augment",
+			},
+		},
+		["2244366478"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_2244366478",
+				["text"] = "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
 				["type"] = "augment",
 			},
 		},
@@ -44549,6 +45791,23 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["876831634"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_876831634",
+				["text"] = "Cannot be Frozen",
+				["type"] = "augment",
+			},
+		},
 		["88817332"] = {
 			["Chest"] = {
 				["max"] = 100,
@@ -44829,6 +46088,19 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["990861711"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_990861711",
+				["text"] = "Every Rage also grants # Life Regeneration per second",
+				["type"] = "augment",
+			},
+		},
 		["995044379"] = {
 			["Helmet"] = {
 				["max"] = 1,
@@ -44842,6 +46114,19 @@ return {
 				["type"] = "augment",
 			},
 			["usePositiveSign"] = true,
+		},
+		["998711981"] = {
+			["Helmet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_998711981",
+				["text"] = "Runic Influx",
+				["type"] = "augment",
+			},
 		},
 	},
 }
