@@ -1280,6 +1280,9 @@ data.itemBaseTypeList = { }
 for type, list in pairs(data.itemBaseLists) do
 	table.insert(data.itemBaseTypeList, type)
 	table.sort(list, function(a, b)
+		if a.name ~= b.name then
+			return a.name < b.name
+		end
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
 				return a.label < b.label
