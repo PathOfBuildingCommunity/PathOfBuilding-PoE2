@@ -736,6 +736,8 @@ data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 -- Stat descriptions
 data.describeStats = LoadModule("Modules/StatDescriber")
 
+data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
+
 -- Load item modifiers
 data.itemMods = {
 	Item = LoadModule("Data/ModItem"),

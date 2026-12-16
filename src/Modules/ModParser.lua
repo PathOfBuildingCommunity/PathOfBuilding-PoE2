@@ -5633,6 +5633,7 @@ local specialModList = {
 	} end,
 	["h?a?s? ?+?(%d+) charm slots?"] = function(num) return { mod("CharmLimit", "BASE", num) } end,
 	["charms use no charges"] = { flag("CharmsUseNoCharges") },
+	["charms cannot be used"] = { flag("CannotUseCharms") },
 	["(%d+)%% of charges used by charms granted to your life flasks"] = function(num) return {
 		mod("FlaskChargesGained", "MORE", num / 100, nil, nil, { type = "Multiplier", var = "AvgCharmChargesUsed"} )
 	} end,
@@ -6388,6 +6389,9 @@ local specialModList = {
 		mod("LifeConvertToArmour", "BASE", tonumber(life), { type = "PerStat", stat = "ChaosResist", div = tonumber(res)}),
 		mod("LifeGainAsArmour", "BASE", tonumber(life), { type = "PerStat", stat = "ChaosResist", div = tonumber(res)})
 	} end,
+	["grants wildwood empowerment bonuses based on your charms"] = {
+		flag("WildwoodEmpowermentsFromCharms")
+	},
 	-- handled in item parsing
 	["%d+%% [ir][ne][cd][ru][ec][ae][sd]e?d? ?[%a%s]* modifier magnitudes"] = {},
 	["%d+%% [ir][ne][cd][ru][ec][ae][sd]e?d? effect of [sp][ur][fe]fixes"] = {},

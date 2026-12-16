@@ -6945,7 +6945,7 @@ c["Charms applied to you have 10% increased Effect"]={{[1]={[1]={actor="player",
 c["Charms applied to you have 100% increased Effect per empty Charm slot"]={nil,"Charms applied to you have 100% increased Effect per empty Charm slot "}
 c["Charms applied to you have 20% increased Effect"]={{[1]={[1]={actor="player",type="ActorCondition"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=20}},nil}
 c["Charms applied to you have 25% increased Effect"]={{[1]={[1]={actor="player",type="ActorCondition"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=25}},nil}
-c["Charms cannot be Used"]={nil,"Charms cannot be Used "}
+c["Charms cannot be Used"]={{[1]={flags=0,keywordFlags=0,name="CannotUseCharms",type="FLAG",value=true}},nil}
 c["Charms gain 0.13 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="CharmChargesGenerated",type="BASE",value=0.13}},nil}
 c["Charms gain 0.15 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="CharmChargesGenerated",type="BASE",value=0.15}},nil}
 c["Charms gain 0.2 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="CharmChargesGenerated",type="BASE",value=0.2}},nil}
@@ -8414,7 +8414,7 @@ c["Grants Summon Harbinger of Time Skill"]={nil,"Grants Summon Harbinger of Time
 c["Grants Summon Harbinger of the Arcane Skill"]={nil,"Grants Summon Harbinger of the Arcane Skill "}
 c["Grants Thaumaturgical Dynamism"]={nil,"Grants Thaumaturgical Dynamism "}
 c["Grants Unravelling"]={{[1]={flags=0,keywordFlags=0,name="Unravelling",type="FLAG",value=true}},nil}
-c["Grants Wildwood Empowerment Bonuses based on your Charms"]={nil,"Grants Wildwood Empowerment Bonuses based on your Charms "}
+c["Grants Wildwood Empowerment Bonuses based on your Charms"]={{[1]={flags=0,keywordFlags=0,name="WildwoodEmpowermentsFromCharms",type="FLAG",value=true}},nil}
 c["Grants a Frenzy Charge on use"]={nil,"Grants a Frenzy Charge on use "}
 c["Grants a Power Charge on use"]={nil,"Grants a Power Charge on use "}
 c["Grants effect of Dreaming Gloom Shrine"]={nil,"Grants effect of Dreaming Gloom Shrine "}

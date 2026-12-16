@@ -193,6 +193,7 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Characters.dat",
 		"Data/Balance/BuffDefinitions.dat",
 		"Data/Balance/BuffTemplates.dat",
+		"Data/Balance/CharmEmpowerments.dat",
 		"Data/Balance/BuffVisuals.dat",
 		"Data/Balance/BuffVisualSetEntries.dat",
 		"Data/Balance/BuffVisualsArtVariations.dat",
