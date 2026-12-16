@@ -778,6 +778,17 @@ local function applyEnemyModifiers(actor, clearCache)
 	end
 end
 
+local function inflictedIntimidate(actor)
+	if actor.modDB:Flag(nil, "InflictedIntimidate") then
+		return true
+	end
+	for mod in pairs(actor.appliedEnemyModifiers or { }) do
+		if mod.name == "Condition:Intimidated" and actor.enemy.modDB:EvalMod(mod, nil) then
+			return true
+		end
+	end
+end
+
 -- Process enemy modifiers and other buffs
 ---@param env Env
 ---@param actor Actor
@@ -3629,6 +3640,29 @@ function calcs.perform(env, skipEHP)
 
 	doActorCharges(env, env.enemy)
 	doActorMisc(env, env.enemy)
+
+	-- Intimidate does not stack. Scale the existing debuff using the strongest
+	-- known application, rather than adding another copy of the base debuff.
+	if env.mode_effective and enemyDB:GetCondition("Intimidated") then
+		local effect
+		if inflictedIntimidate(env.player) then
+			local inc = modDB:Sum("INC", nil, "IntimidateEffect")
+			if modDB:Flag(nil, "InflictedIntimidate") and modDB:Flag(nil, "InflictedBoostedIntimidate") then
+				inc = inc + modDB:Sum("INC", nil, "BoostedIntimidateEffect")
+			end
+			effect = m_max(0, 10 * (1 + inc / 100))
+		end
+		if env.minion and env.minion.enemy == env.enemy and inflictedIntimidate(env.minion) then
+			effect = m_max(effect or 0, 10 * m_max(0, calcLib.mod(env.minion.modDB, nil, "IntimidateEffect")))
+		end
+		if effect then
+			if enemyDB:GetCondition("Party:Intimidated") then
+				effect = m_max(10, effect)
+			end
+			enemyDB:NewMod("DamageTaken", "INC", effect - 10, "Intimidate Effect")
+			enemyDB:NewMod("Damage", "INC", 10 - effect, "Intimidate Effect")
+		end
+	end
 
 	-- Handle consecrated ground effects on enemies
 	if enemyDB:Flag(nil, "Condition:OnConsecratedGround") then
