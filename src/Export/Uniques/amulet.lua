@@ -243,5 +243,52 @@ UniqueElementalDamagePercent1
 {variant:2}UniqueEnemiesTakeIncreasedDamagePerAilmentType1
 {variant:1}UniqueElementalAilmentDuration1[-30,-20]
 {variant:2}UniqueElementalAilmentDuration1
+]],[[
+Bonemeld
+Gold Amulet
+UniqueGlobalMinionSpellSkillGemLevel4
+UniqueAllAttributes20
+UniqueBlockPerUndeadMinion1
+UniqueMinionReviveSpeed5
+UniqueArmourPerUndeadMinion1
+]],[[
+Dreadroar
+Bloodstone Amulet
+UniqueBearMaul1
+UniqueAddedPhysicalDamage13
+UniqueIncreasedPhysicalDamageReductionRatingPercent4
+UniqueStunDamageIncrease5
+UniqueLoseAllRageToEmpowerAdditionalAttacksPerXRageLost1
+UniqueRecoverXPercentMaxLifePerRageWarcryMaxRage1
+UniqueFeral1
+]],[[
+Fellflight
+Stellar Amulet
+UniqueWyvernRend1
+UniqueAddedFireDamage2
+UniqueAddedLightningDamage4
+UniqueIgniteChanceIncrease5
+UniqueShockChanceIncrease3
+UniqueGainAPowerChargeEveryXSecondsWhileSprinting1
+UniqueGainXRagePerSecondWhileSprinting1
+UniqueFeral1
+]],[[
+Nighthowl
+Lunar Amulet
+UniqueWerewolfShred1
+UniqueAddedColdDamage4
+UniqueIncreasedLife66
+UniqueColdResist38
+UniqueHitsThatFreezeAlwaysBleed1
+UniqueRageAlsoGrantsFreezeBuildup1
+UniqueSprintSpeed2
+UniqueFeral1
+]],[[
+Vile Communion
+Lapis Amulet
+UniqueGlobalChaosSpellGemsLevel1
+UniqueManaFlaskChargeGeneration4
+UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1
+UniqueManaFlaskChargeGainFromPowerCharges1
 ]],
 }

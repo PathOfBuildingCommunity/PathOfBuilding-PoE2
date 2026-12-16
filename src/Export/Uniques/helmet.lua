@@ -3,6 +3,16 @@
 return {
 -- Helmet: Armour
 [[
+Abyssus
+Goliath Greathelm
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent35
+UniqueCriticalStrikeChance7
+UniqueAllAttributes5
+UniqueRageAlsoGrantsAddedPhysicalDamage1
+UniqueRageAlsoGrantsIncreasedDamageTaken1
+UniqueRageAlsoGrantsLifeOnKill1
+UniqueDestroyEnemiesOnKillingBlow1
+]],[[
 Black Sun Crest
 Wrapped Greathelm
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent8
@@ -381,6 +391,15 @@ UniqueLocalIncreasedArmourAndEvasion17
 UniqueIncreasedAccuracy8
 UniqueLifeRegeneration7
 UniqueBuildDamageAgainstRareAndUnique1
+]],[[
+The Honoured Dead
+Closed Helm
+UniqueMovementVelocity12
+UniqueLocalIncreasedArmourAndEvasion12
+UniqueIncreasedLife64
+UniqueChaosResist12
+UniqueFullyArmourBrokenNonUniqueEnemiesCountAsFullLife1
+UniqueCriticalHitsBreakArmour1
 ]],
 -- Helmet: Armour/Energy Shield
 [[
@@ -463,6 +482,15 @@ UniqueMaximumLifeIncrease2
 UniqueAllAttributes1
 UniqueLightRadius5
 UniqueSetElementalResistances1
+]],[[
+The Hallowed Monarch
+Lavish Crown
+UniqueHolyflameLink1
+UniqueLocalIncreasedArmourAndEnergyShield33
+UniqueAllAttributes21
+UniqueAllResistances31
+UniqueLightRadius23
+UniqueLinkedMinionsGainRareMonsterModsOnKill1
 ]],
 -- Helmet: Evasion/Energy Shield
 [[
@@ -552,6 +580,14 @@ UniqueChaosResist15
 {variant:1}UniqueGlobalItemAttributeRequirements1
 {variant:2}UniqueGlobalEquipmentAttributeRequirements1
 {variant:3}UniqueGlobalGemAttributeRequirements1
+]],[[
+Fidelio
+Shaded Mask
+UniqueCurtainCall1
+UniqueLocalIncreasedEvasionAndEnergyShield22
+UniqueDexterityAndIntelligence2
+UniqueLuckyDeflectionIfBrokenStealthRecently1
+UniqueSurpriseEnemiesOnStealthLost1
 ]],
 -- Helmet: Armour/Evasion/Energy Shield
 [[

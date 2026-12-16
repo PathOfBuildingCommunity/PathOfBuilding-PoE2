@@ -83,6 +83,23 @@ Variant: Current
 {variant:3}+(15-20) to Strength
 {variant:2,3}(20-30)% increased Stun Buildup
 Giant's Blood
+]],[[
+Caged Mammoth
+Titan Mitts
+(80-110)% increased Armour
+Adds 10 to 15 Physical Damage to Attacks
+Aftershocks of Slam skills have (10-20)% chance to create Jagged Ground
+(20-30)% increased Glory generation
+Melee Skills have (25-75)% reduced Detonation Time
+10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock
+]],[[
+The Celestial Brace
+Destroyer Mitts
+(140-200)% increased Armour
+Adds (12-16) to (24-30) Physical Damage to Attacks
+(10-15)% increased Block chance
+Gain Fortified when you Block a Hit while your Shield is Raised
+Your Armour cannot be Broken
 ]],
 -- Gloves: Evasion
 [[
@@ -343,6 +360,19 @@ Gain (25-35) Mana per enemy killed
 Inflict Cold Exposure on Igniting an Enemy
 Inflict Fire Exposure on Shocking an Enemy
 Inflict Lightning Exposure on Critical Hit
+]],[[
+Dreamer's Benediction
+Spiral Wraps
+Requires Level 55
+Implicits: 1
+Grants Skill: Level (1-20) Chayula's Grasp
++(40-70) to Evasion Rating
++(30-50) to maximum Energy Shield
++(30-50) to maximum Energy Shield
+100% increased Attribute Requirements
+(10-15)% increased Cast Speed
+(40-60)% increased Mana Cost Efficiency of Curses
+Curse Skills have (30-50)% increased Skill Effect Duration
 ]],[[
 Hand of Wisdom and Action
 Variant: Pre 0.2.0

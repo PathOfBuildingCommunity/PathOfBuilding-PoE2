@@ -300,5 +300,30 @@ Has (1-3) Charm Slot
 {variant:3}Skills from Corrupted Gems have (15-25)% increased Cost Efficiency during any Flask Effect
 Corrupted Blood cannot be inflicted on you
 {variant:1,2}(10-30)% increased Charm Charges used
+]],[[
+Siegebreaker
+Ornate Belt
+Requires Level 50
+Implicits: 3
+Grants Skill: Level (1-20) Bunkerbuster
+Has (1-3) Charm Slot
+(10-15)% reduced Charm Charges used
++(60-100) to maximum Life
++(20-30) to Strength
+Minions have (20-30)% increased maximum Life
+Minions Regenerate (1-2)% of maximum Life per second
+-1.5 seconds to Minion Revival timer when you cast Bunkerbuster
+]],[[
+Solerai's Radiance
+Plate Belt
+Requires Level 45
+Implicits: 3
+Grants Skill: Level (1-20) Blazing Glare
++(140-180) to Armour
+Has (1-3) Charm Slot
++(30-50)% to Fire Resistance
+(10-20)% increased Light Radius
+Ignites you inflict on Blinded targets deal Damage (80-100)% faster
+Targets Blinded by you cannot inflict Damaging Ailments
 ]],
 }

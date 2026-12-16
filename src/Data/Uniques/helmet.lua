@@ -3,6 +3,16 @@
 return {
 -- Helmet: Armour
 [[
+Abyssus
+Goliath Greathelm
+(200-300)% increased Armour
+(30-40)% increased Critical Hit Chance
++(10-20) to all Attributes
+Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks
+Every Rage also grants 1% increased physical Damage Taken
+Every Rage also grants 1 Life gained per enemy killed
+Extra gore
+]],[[
 Black Sun Crest
 Wrapped Greathelm
 (50-80)% increased Armour
@@ -383,6 +393,15 @@ Shielded Helm
 +(75-125) to Accuracy Rating
 (10-15) Life Regeneration per second
 Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%
+]],[[
+The Honoured Dead
+Closed Helm
+10% increased Movement Speed
+(100-150)% increased Armour and Evasion
++(115-155) to maximum Life
++(11-17)% to Chaos Resistance
+Targets you Fully Armour Break count as on Full Life
+Critical Hits Break (500-750) Armour
 ]],
 -- Helmet: Armour/Energy Shield
 [[
@@ -470,6 +489,16 @@ Martyr Crown
 +(10-20) to all Attributes
 40% reduced Light Radius
 You have no Elemental Resistances
+]],[[
+The Hallowed Monarch
+Lavish Crown
+Implicits: 1
+Grants Skill: Level (1-20) Holyflame Link
+(150-200)% increased Armour and Energy Shield
++(10-15) to all Attributes
++(10-15)% to all Elemental Resistances
+50% increased Light Radius
+On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds
 ]],
 -- Helmet: Evasion/Energy Shield
 [[
@@ -561,6 +590,16 @@ Has no Attribute Requirements
 {variant:2}Equipment has no Attribute Requirements
 {variant:3}Skill Gems have no Attribute Requirements
 {variant:1}Equipment and Skill Gems have 50% reduced Attribute Requirements
+]],[[
+Fidelio
+Shaded Mask
+Implicits: 1
+Grants Skill: Level (1-20) Curtain Call
+(100-120)% increased Evasion and Energy Shield
++(10-20) to Dexterity and Intelligence
+Chance to Deflect Hits is Lucky if Stealth has broken Recently
+Surprise enemies in your Presence when you break Stealth
+Trigger Curtain Call when your Marks Activate
 ]],
 -- Helmet: Armour/Evasion/Energy Shield
 [[
