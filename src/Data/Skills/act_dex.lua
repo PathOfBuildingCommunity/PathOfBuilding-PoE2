@@ -3588,7 +3588,7 @@ skills["HeraldOfThunderPlayer"] = {
 				},
 			},
 			baseFlags = {
-				nonWeaponAttack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			stats = {
 				"herald_of_thunder_storm_max_hits",
@@ -3642,7 +3642,7 @@ skills["HeraldOfThunderPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_thunder_statset_1",
 			baseFlags = {
-				nonWeaponAttack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },

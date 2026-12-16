@@ -867,7 +867,7 @@ statMap = {
 
 #skill HeraldOfIcePlayer
 #set HeraldOfIcePlayer
-#flags auto nonWeaponAttack -attack
+#flags auto
 statMap = {
 	["display_herald_of_ice_behaviour"] = {
 		flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ice" }),
@@ -878,7 +878,7 @@ statMap = {
 },
 #mods
 #set HeraldOfIceOnKillPlayer
-#flags auto nonWeaponAttack -attack
+#flags auto
 #mods
 #skillEnd
 

@@ -255,7 +255,7 @@ statMap = {
 
 #skill HeraldOfThunderPlayer
 #set HeraldOfThunderPlayer
-#flags auto nonWeaponAttack -attack
+#flags auto
 statMap = {
 	["herald_of_thunder_storm_max_hits"] = {
 		mod("HeraldOfThunderHits", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Thunder" }),
@@ -266,7 +266,7 @@ statMap = {
 },
 #mods
 #set HeraldOfThunderOnKillPlayer
-#flags auto nonWeaponAttack -attack
+#flags auto
 #mods
 #skillEnd
 

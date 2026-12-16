@@ -1318,7 +1318,7 @@ statMap = {
 
 #skill MudBurrowerGoopExplode Goop Explosion
 #set MudBurrowerGoopExplode
-#flags auto spell -attack
+#flags auto
 #mods
 #skillEnd
 

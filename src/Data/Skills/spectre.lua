@@ -8897,8 +8897,8 @@ skills["MudBurrowerGoopExplode"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
-				spell = true,
 			},
 			stats = {
 				"is_area_damage",

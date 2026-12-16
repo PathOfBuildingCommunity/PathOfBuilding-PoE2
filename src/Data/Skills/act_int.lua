@@ -12359,7 +12359,7 @@ skills["HeraldOfIcePlayer"] = {
 				},
 			},
 			baseFlags = {
-				nonWeaponAttack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -12415,7 +12415,7 @@ skills["HeraldOfIcePlayer"] = {
 			statDescriptionScope = "herald_of_ice",
 			baseFlags = {
 				area = true, -- is_area_damage stat
-				nonWeaponAttack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
