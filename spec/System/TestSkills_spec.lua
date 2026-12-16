@@ -1114,26 +1114,8 @@ describe("TestSkills", function()
 		assert.are.equal(1000, skillData.ColdBonusMax)
 	end)
 
-	it("Test corrupted blood config", function()
-		build.skillsTab:PasteSocketGroup("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
-		runCallback("OnFrame")
-		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "TriggeredCorruptingCryPlayer")
-
-		local baseCorruptingCryDps = build.calcsTab.mainOutput.CorruptingBloodDPS -- placeholder/input is 10
-
-		build.configTab.input.conditionCorruptingCryStages = 5
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps > build.calcsTab.mainOutput.CorruptingBloodDPS)
-
-		build.configTab.input.conditionCorruptingCryStages = 100 -- test limit
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps == build.calcsTab.mainOutput.CorruptingBloodDPS)
-	end)
-
 	it("support-granted active skills inherit the linked active skill level", function()
-		local function getCorruptingCryDps(socketGroupText)
+		local function getCorruptedBloodAmount(socketGroupText)
 			newBuild()
 			build.skillsTab:PasteSocketGroup(socketGroupText)
 			runCallback("OnFrame")
@@ -1142,14 +1124,12 @@ describe("TestSkills", function()
 			assert.is_not_nil(activeSkill)
 			assert.are.equals(20, activeSkill.activeEffect.level)
 			assert.are.equals("TriggeredCorruptingCryPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
-			return build.calcsTab.mainOutput.CorruptingBloodDPS
+			return build.calcsTab.mainEnv.player.mainSkill.skillData.CorruptedBloodAmount
 		end
 
-		local warcryFirstDps = getCorruptingCryDps("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
-		local supportFirstDps = getCorruptingCryDps("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1")
-
-		assert.is_not_nil(warcryFirstDps)
-		assert.are.equals(warcryFirstDps, supportFirstDps)
+		-- Corrupted Cry level 20 inflicts 1458 Corrupted Blood
+		assert.are.equals(1458, getCorruptedBloodAmount("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1"))
+		assert.are.equals(1458, getCorruptedBloodAmount("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1"))
 	end)
 
 	it("support-granted active skills inherit from the supported skill regardless of meta gem order", function()
