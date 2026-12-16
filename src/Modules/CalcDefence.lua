@@ -196,10 +196,11 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 	for _, activeSkill in ipairs(actor.activeSkillList) do
 		local activeInWeaponSet = activeSkill.actor == actor or activeSkill.skillData.reservesInAllWeaponSets
 		local isTotemAndAncestralBond = activeSkill.skillTypes[SkillType.SummonsTotem] and modDB:Flag(nil, "AncestralBond")
-		if activeInWeaponSet and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
+		if activeInWeaponSet and not activeSkill.uniqueBeastBlocked and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
 			local skillModList = activeSkill.skillModList
 			local skillCfg = activeSkill.skillCfg
-			local mult = floor(skillModList:More(skillCfg, "ReservationMultiplier"), 4)
+			local freeRune = activeSkill.activeEffect.srcInstance and activeSkill.activeEffect.srcInstance.forgeRunes
+			local mult = freeRune and 0 or floor(skillModList:More(skillCfg, "ReservationMultiplier"), 4)
 			local pool = { ["Mana"] = { }, ["Life"] = { }, ["Spirit"] = { } }
 			if activeSkill.skillCfg.skillName:match("^Companion:") and activeSkill.activeEffect.srcInstance.displayEffect and activeSkill.minion then
 				activeSkill.skillData.spiritReservationPercent = activeSkill.minion.minionData.companionReservation
@@ -469,6 +470,15 @@ end
 ---@param damageTable table damage table after all the relevant reductions
 ---@param actor table actor (with output and modDB) for which to calculate the pools
 ---@return table pools reduced by damage
+local function addAscendancyPools(output, pools)
+	if output.AscBearPool then
+		pools.bearSpirit = { remaining = output.AscBearPool, percent = output.AscBearRatio }
+	end
+	if output.AscShadePool then
+		pools.nearestShade = { remaining = output.AscShadePool, percent = output.AscShadeRatio }
+	end
+end
+
 function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 	---@class Output
 	local output = actor.output
@@ -478,6 +488,7 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 	local alliesTakenBeforeYou = poolTbl.AlliesTakenBeforeYou
 	if not alliesTakenBeforeYou then
 		alliesTakenBeforeYou = {}
+		addAscendancyPools(output, alliesTakenBeforeYou)
 		if output.FrostShieldLife then
 			alliesTakenBeforeYou["frostShield"] = { remaining = output.FrostShieldLife, percent = output.FrostShieldDamageMitigation / 100 }
 		end
@@ -534,6 +545,7 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 	local MoMPoolRemaining = m_huge
 	local esPoolRemaining = m_huge
 
+	local manaFirstHit = mana > life and modDB:Flag(nil, "ManaFirstHit")
 	local damageRemaindersBeforeES = {}
 	for _, damageType in ipairs(dmgTypeList) do
 		local damageRemainder = damageTable[damageType]
@@ -591,7 +603,9 @@ function calcs.reducePoolsByDamage(poolTable, damageTable, actor)
 			local esDamageTypeMultiplier = damageType == "Chaos" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") and 2 or 1
 			local esBypass = output[damageType.."EnergyShieldBypass"] / 100 or 0
 			local lifeHitPool = calcLifeHitPoolWithLossPrevention(life, output.Life, output.preventedLifeLoss, lifeLossBelowHalfPrevented)
+			-- Harmony Within takes the whole Hit from Mana while current Mana is above current Life; otherwise only the usual Mind over Matter applies
 			local MoMEffect = m_min(output.sharedMindOverMatter + output[damageType.."MindOverMatter"], 100) / 100
+			if manaFirstHit then MoMEffect = 1 end
 			local MoMPool = MoMEffect < 1 and m_min(lifeHitPool / (1 - MoMEffect) - lifeHitPool, mana) or mana
 			if energyShield > 0 and modDB:Flag(nil, "EternalLife") then
 				local tempDamage = m_min(damageRemainder, energyShield / (1 - esBypass) / esDamageTypeMultiplier)
@@ -1562,7 +1576,7 @@ function calcs.defence(env, actor)
 		end
 
 		output.DeflectionRating = modDB:Sum("BASE", nil, "DeflectionRating") + (output.Evasion * modDB:Sum("BASE", nil, "EvasionGainAsDeflection") / 100 + output.Armour * modDB:Sum("BASE", nil, "ArmourGainAsDeflection") / 100) * calcLib.mod(modDB, nil, "DeflectionRating")
-		output.DeflectChance = calcs.deflectChance(output.DeflectionRating, enemyAccuracy)
+		output.DeflectChance = modDB:Flag(nil, "AlwaysDeflect") and 100 or calcs.deflectChance(output.DeflectionRating, enemyAccuracy)
 		if modDB:Flag(nil, "DeflectIsLucky") then
 			local notDeflect = 1 - output.DeflectChance / 100
 			output.DeflectChance = (1 - notDeflect * notDeflect) * 100
@@ -2070,6 +2084,7 @@ local function numberOfHitsToDie(output, actor, DamageIn)
 		alliesTakenBeforeYou["soulLink"] = { remaining = output.AlliedEnergyShield, percent = output.SoulLinkMitigation / 100 }
 	end
 
+	addAscendancyPools(output, alliesTakenBeforeYou)
 	local poolTable = {
 		AlliesTakenBeforeYou = alliesTakenBeforeYou,
 		Aegis = aegis,
@@ -2273,8 +2288,14 @@ function calcs.buildDefenceEstimations(env, actor)
 				enemyOverwhelm = tonumber(env.configPlaceholder["enemy"..damageType.."enemyOverwhelm"]) or 0
 			end
 
-			-- Add min-max enemy damage from mods
-			enemyDamage = enemyDamage + (enemyDB:Sum("BASE", enemyCfg, (damageType.."Min")) + enemyDB:Sum("BASE", enemyCfg, (damageType.."Max"))) / 2
+			-- Expected lower of two uniform rolls is the midpoint minus one sixth of the range.
+			local low = enemyDB:Sum("BASE", enemyCfg, damageType.."Min")
+			local high = enemyDB:Sum("BASE", enemyCfg, damageType.."Max")
+			if modDB:Flag(nil, "UnluckyIncomingDamage") and damageCategoryConfig ~= "DamageOverTime" then
+				local range = enemyDamage * modDB:Sum("BASE", nil, "Multiplier:RollSpread") / 50 + m_max(0, high - low)
+				enemyDamage = enemyDamage - range / 6
+			end
+			enemyDamage = enemyDamage + (low + high) / 2
 
 			-- Conversion and Gain As Mods
 			local conversionTotal = 0
@@ -2955,9 +2976,12 @@ function calcs.buildDefenceEstimations(env, actor)
 		output["sharedManaEffectiveLife"] = output.LifeRecoverable
 		output["sharedMoMHitPool"] = output.LifeHitPool
 	end
+	-- Harmony Within protects a single hit from full pools. The ordinary MoM
+	-- percentages are also used by degeneration and must stay unchanged.
+	local harmonyWithin = modDB:Flag(nil, "ManaFirstHit") and (output.ManaUnreserved or 0) > (output.LifeRecoverable or 0)
 	for _, damageType in ipairs(dmgTypeList) do
 		output[damageType.."MindOverMatter"] = m_min(modDB:Sum("BASE", nil, damageType.."DamageTakenFromManaBeforeLife"), 100 - output["sharedMindOverMatter"])
-		if output[damageType.."MindOverMatter"] > 0 or (output[damageType.."EnergyShieldBypass"] > output.MinimumBypass and output["sharedMindOverMatter"] > 0) then
+		if harmonyWithin or output[damageType.."MindOverMatter"] > 0 or (output[damageType.."EnergyShieldBypass"] > output.MinimumBypass and output["sharedMindOverMatter"] > 0) then
 			local MindOverMatter = output[damageType.."MindOverMatter"] + output["sharedMindOverMatter"]
 			output.ehpSectionAnySpecificTypes = true
 			output.AnySpecificMindOverMatter = true
@@ -2976,9 +3000,11 @@ function calcs.buildDefenceEstimations(env, actor)
 					sourceHitPool = sourcePool
 				end
 			end
-			local poolProtected = sourcePool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
-			local hitPoolProtected = sourceHitPool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
-			if MindOverMatter >= 100 then
+			local poolProtected = MindOverMatter == 0 and 0 or sourcePool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
+			local hitPoolProtected = MindOverMatter == 0 and 0 or sourceHitPool / (MindOverMatter / 100) * (1 - MindOverMatter / 100)
+			if MindOverMatter == 0 then
+				output[damageType.."ManaEffectiveLife"] = output.LifeRecoverable
+			elseif MindOverMatter >= 100 then
 				poolProtected = m_huge
 				output[damageType.."ManaEffectiveLife"] = output.LifeRecoverable + sourcePool
 				output[damageType.."MoMHitPool"] = output.LifeHitPool + sourceHitPool
@@ -2986,8 +3012,11 @@ function calcs.buildDefenceEstimations(env, actor)
 				output[damageType.."ManaEffectiveLife"] = m_max(output.LifeRecoverable - poolProtected, 0) + m_min(output.LifeRecoverable, poolProtected) / (1 - MindOverMatter / 100)
 				output[damageType.."MoMHitPool"] = m_max(output.LifeHitPool - hitPoolProtected, 0) + m_min(output.LifeHitPool, hitPoolProtected) / (1 - MindOverMatter / 100)
 			end
+			if harmonyWithin then
+				output[damageType.."MoMHitPool"] = output.LifeHitPool + sourceHitPool
+			end
 			if breakdown then
-				if output[damageType.."MindOverMatter"] then
+				if MindOverMatter > 0 then
 					breakdown[damageType.."MindOverMatter"] = {
 						s_format("Total life protected:"),
 						s_format("%d ^8(%s)", sourcePool, manatext),
@@ -3124,6 +3153,17 @@ function calcs.buildDefenceEstimations(env, actor)
 		output["RadianceSentinelAllyDamageMitigation"] = modDB:Sum("BASE", nil, "takenFromRadianceSentinelBeforeYou")
 		if output["RadianceSentinelAllyDamageMitigation"] ~= 0 then
 			output["TotalRadianceSentinelLife"] = modDB:Sum("BASE", nil, "TotalRadianceSentinelLife")
+		end
+
+		local bearLife = modDB:Sum("BASE", nil, "Multiplier:BearLife")
+		local shadeLife = modDB:Sum("BASE", nil, "Multiplier:ShadeBase") * calcLib.mod(modDB, nil, "ShadeLife")
+		if bearLife > 0 and modDB:Sum("BASE", nil, "BearIntercept") > 0 then
+			output.AscBearPool = bearLife
+			output.AscBearRatio = modDB:Sum("BASE", nil, "BearIntercept") / 100
+		end
+		if shadeLife > 0 and modDB:Sum("BASE", nil, "ShadeAbsorb") > 0 then
+			output.AscShadePool = shadeLife
+			output.AscShadeRatio = modDB:Sum("BASE", nil, "ShadeAbsorb") / 100
 		end
 
 		-- from companions
@@ -3651,6 +3691,14 @@ function calcs.buildDefenceEstimations(env, actor)
 				output[damageType.."TotalHitPool"] = m_max(output[damageType.."TotalHitPool"] - poolProtected, 0) + m_min(output[damageType.."TotalHitPool"], poolProtected) / (1 - output["RadianceSentinelAllyDamageMitigation"] / 100)
 			end
 			-- companions
+			for _, ally in ipairs({"Bear", "Shade"}) do
+				local pool = output["Asc"..ally.."Pool"]
+				if pool then
+					local hp = output[damageType.."TotalHitPool"]
+					local ratio = output["Asc"..ally.."Ratio"]
+					output[damageType.."TotalHitPool"] = hp + m_min(pool, hp * ratio / (1 - ratio))
+				end
+			end
 			if output["TotalCompanionLife"] and output["TotalCompanionLife"] > 0 then
 				if output["CompanionAllyDamageMitigation"] >= 100 then
 					output[damageType.."TotalHitPool"] = output[damageType.."TotalHitPool"] + output["TotalCompanionLife"]

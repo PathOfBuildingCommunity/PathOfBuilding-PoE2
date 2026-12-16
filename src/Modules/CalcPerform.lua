@@ -1808,7 +1808,8 @@ function calcs.perform(env, skipEHP)
 		local out = {}
 		local lType = type:lower()
 
-		if not item.flaskData[lType.."EffectNotRemoved"] and not modDB:Flag(nil, type.."FlaskEffectNotRemoved") then
+		local crossRecovery = modDB:Flag(nil, type == "Life" and "LifeFlaskAppliesToMana" or "ManaFlaskAppliesToLife")
+		if not crossRecovery and not item.flaskData[lType.."EffectNotRemoved"] and not modDB:Flag(nil, type.."FlaskEffectNotRemoved") then
 			return out
 		end
 
@@ -1821,6 +1822,10 @@ function calcs.perform(env, skipEHP)
 		local flaskRateInc = modDB:Sum("INC", nil, "Flask"..type.."RecoveryRate")
 		local flaskTotal = base * (1 - instPerc / 100) * (1 + flaskRecInc / 100) * flaskRecMore * (1 + flaskDurInc / 100)
 		local flaskDur = dur * (1 + flaskDurInc / 100) / (1 + flaskTotalRateInc / 100) / (1 + flaskRateInc / 100)
+
+		if type == "Life" and modDB:Flag(nil, "NoLifeFlaskQueue") and flaskTotal > 0 then
+			env.nonQueuedFlaskDuration = flaskDur
+		end
 
 		-- More life recovery while on low life is not affected by flask effect (verified ingame).
 		-- Since this will be multiplied by the flask effect value below we have to counteract this by removing the flask effect from the value beforehand.
@@ -1838,6 +1843,9 @@ function calcs.perform(env, skipEHP)
 			t_insert(out, modLib.createMod("EnergyShieldRecovery", "BASE", flaskTotal / flaskDur, name))
 		end
 
+		if modDB:Flag(nil, type.."FlaskAppliesToMana") then
+			t_insert(out, modLib.createMod("ManaRecovery", "BASE", flaskTotal / flaskDur, name))
+		end
 		if (modDB:Flag(nil, type.."FlaskAppliesToLife")) then
 			t_insert(out, modLib.createMod("LifeRecovery", "BASE", flaskTotal / flaskDur, name))
 		end
@@ -2096,6 +2104,9 @@ function calcs.perform(env, skipEHP)
 			end
 		else
 			addMinionModifiers(env.player.mainSkill.skillModList, env.player.mainSkill.skillCfg, env.minion)
+			if env.player.mainSkill.uniqueBeast then
+				env.minion.modDB:NewMod("MovementSpeed", "INC", env.modDB:Sum("INC", nil, "UniqueBeastSpeed"), "The Natural Order")
+			end
 			for _, name in ipairs(env.minion.modDB:List(nil, "Keystone")) do
 				if env.spec.tree.keystoneMap[name] then
 					env.minion.modDB:AddList(env.spec.tree.keystoneMap[name].modList)
@@ -2147,7 +2158,7 @@ function calcs.perform(env, skipEHP)
 			end
 			local out = {val = 0, source = nil}
 			for _, reqSource in ipairs(env.requirementsTable) do
-				if reqSource[attr] and reqSource[attr] > 0 then
+				if reqSource[attr] and reqSource[attr] > 0 and not (reqSource.sourceSlot == "Gloves" and modDB:Flag(nil, "IgnoreGloveAttributes")) then
 					local req = 0
 					if reqSource.source == "Item" then
 						if reqSource.sourceItem.base.weapon then
@@ -3696,7 +3707,9 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 	-- Defence/offence calculations
+	require("Modules.Ascendancy").beforeDefence(modDB)
 	calcs.defence(env, env.player)
+	require("Modules.Ascendancy").pact(env)
 	local function getSkillExposureEffect(source, element)
 		local effect = 0
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
@@ -3957,6 +3970,7 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
+	require("Modules.Ascendancy").calculate(env)
 	-- Cache skill data
 	cacheData(cacheSkillUUID(env.player.mainSkill, env), env)
 end

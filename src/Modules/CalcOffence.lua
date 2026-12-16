@@ -931,6 +931,37 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	if activeSkill.activeEffect.grantedEffect.id == "QueensProcessionReservationPlayer" then
+		skillData.timeOverride = 0.3 / m_max(0.01, calcLib.mod(skillModList, skillCfg, "CooldownRecovery"))
+	end
+
+	local thrownSlot = skillModList:Sum("BASE", skillCfg, "Multiplier:ThrownSlot")
+	if thrownSlot == 1 or thrownSlot == 2 then
+		local hand = actor.itemList["Weapon "..thrownSlot]
+		if hand and hand.weaponData then
+			for _, element in ipairs({"Fire", "Cold", "Lightning"}) do
+				local fraction = skillModList:Sum("BASE", skillCfg, "Thrown"..element) / 100
+				if fraction > 0 then
+					for _, suffix in ipairs({"Min", "Max"}) do
+						local stat = element..suffix
+						skillModList:NewMod(stat, "BASE", m_floor((actor["weaponData"..thrownSlot][stat] or 0) * fraction), "Warband", ModFlag.Attack)
+					end
+				end
+			end
+		end
+	end
+	local splash = skillModList:Sum("BASE", skillCfg, "StrikeSplashRadius")
+	if splash > 0 then
+		output.AscStrikeSplash = calcRadius(splash, calcLib.mod(skillModList, skillCfg, "AreaOfEffect"), 1) / 10
+	end
+	if skillModList:Flag(skillCfg, "SpectralImpale") then
+		local stored = skillModList:Sum("BASE", skillCfg, "Multiplier:StoredImpale")
+		if stored > 0 then
+			local taken = calcLib.mod(enemyDB, { flags = ModFlag.Hit }, "DamageTaken", "ChaosDamageTaken")
+			output.AscSpectralHit = stored * (1 - calcResistForType("Chaos", skillCfg) / 100) * taken
+			output.AscSpectralArea = output.AscSpectralHit * data.gameConstants.SpectralImpaleAoEDamagePercentage
+		end
+	end
 	-- account for Battlemage
 	-- Note: we check conditions of Main Hand weapon using actor.itemList as actor.weaponData1 is populated with unarmed values when no weapon slotted.
 	if skillModList:Flag(nil, "Battlemage") and actor.itemList["Weapon 1"] and actor.itemList["Weapon 1"].weaponData and actor.itemList["Weapon 1"].weaponData[1] then
@@ -1282,6 +1313,13 @@ function calcs.offence(env, actor, activeSkill)
 		return not skillModList:Flag(nil, "CannotRepeat") and ((activeSkillTypes[SkillType.Attack] or activeSkillTypes[SkillType.Spell]))
 	end
 	output.Repeats = 1 + (repeatSkillTypesCheck(activeSkill.skillTypes) and skillModList:Sum("BASE", skillCfg, "RepeatCount") or 0)
+	if repeatSkillTypesCheck(activeSkill.skillTypes) then
+		local chance = skillModList:Sum("BASE", skillCfg, "RepeatChance")
+		if chance > 0 then
+			output.AscRepeats = output.Repeats - 1 + math.min(100, chance) / 100
+			output.AscendancyStats = 1
+		end
+	end
 	if output.Repeats > 1 then
 		output.RepeatCount = output.Repeats
 		-- handle all the multipliers from Repeats
@@ -1562,7 +1600,9 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- Calculate skill type stats
 	if skillFlags.minion then
-		if activeSkill.minion and activeSkill.minion.minionData.limit then
+		if activeSkill.uniqueBeast then
+			output.ActiveMinionLimit = env.modDB:Sum("BASE", nil, "UniqueBeastLimit")
+		elseif activeSkill.minion and activeSkill.minion.minionData.limit then
 			output.ActiveMinionLimit = m_floor(env.modDB:Override(nil, activeSkill.minion.minionData.limit) or (calcLib.val(skillModList, activeSkill.minion.minionData.limit, skillCfg) + calcLib.val(skillModList, "ActiveMinionLimit", skillCfg)))
 		end
 		output.SummonedMinionsPerCast = m_floor(calcLib.val(skillModList, "MinionPerCastCount", skillCfg))
@@ -3184,6 +3224,9 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if not activeSkill.skillTypes[SkillType.Channel] then
 				output.Speed = m_min(output.Speed, data.misc.ServerTickRate * output.Repeats)
+			end
+			if skillFlags.totem and env.configInput.ascShotsPerSecond and env.modDB:Flag(nil, "TotemRequiresShot") then
+				output.Speed = m_min(output.Speed, m_max(0, env.configInput.ascShotsPerSecond))
 			end
 			-- Crossbows: Adjust attack speed values for Crossbow skills that need to reload
 			if skillData.reloadTime and skillData.reloadTime > 0 then
@@ -6273,7 +6316,8 @@ function calcs.offence(env, actor, activeSkill)
 			local configStacks = enemyDB:Sum("BASE", cfg, "Multiplier:ImpaleStacks")
 			local impaleStacks = m_min(maxStacks, configStacks)
 
-			local baseStoredDamage = data.misc.ImpaleStoredDamageBase
+			local spectral = skillModList:Flag(cfg, "SpectralImpale")
+			local baseStoredDamage = spectral and data.gameConstants.ImpalePercentage or data.misc.ImpaleStoredDamageBase
 			local storedExpectedDamageIncOnBleed = skillModList:Sum("INC", cfg, "ImpaleEffectOnBleed")*skillModList:Sum("BASE", cfg, "BleedChance")/100
 			local storedExpectedDamageInc = (skillModList:Sum("INC", cfg, "ImpaleEffect") + storedExpectedDamageIncOnBleed)/100
 			local storedExpectedDamageMore = round(skillModList:More(cfg, "ImpaleEffect"), 2)
@@ -6297,23 +6341,28 @@ function calcs.offence(env, actor, activeSkill)
 			--ImpaleStoredDamage should be named ImpaleEffect or similar
 			--Using the variable name ImpaleEffect breaks the calculations sidebar (?!)
 			output.ImpaleStoredDamage = impaleStoredDamage * 100
-			output.ImpaleModifier = 1 + impaleDMGModifier
+			-- Spectral extraction is a separate hit, never add the ordinary physical impale bonus.
+			output.ImpaleModifier = spectral and 1 or 1 + impaleDMGModifier
 
 			if breakdown then
 				breakdown.ImpaleStoredDamage = {}
-				t_insert(breakdown.ImpaleStoredDamage, "10% ^8(base value)")
+				t_insert(breakdown.ImpaleStoredDamage, s_format("%.0f%% ^8(base value)", baseStoredDamage * 100))
 				t_insert(breakdown.ImpaleStoredDamage, s_format("x %.2f ^8(increased effectiveness)", storedExpectedDamageModifier))
 				t_insert(breakdown.ImpaleStoredDamage, s_format("= %.1f%%", output.ImpaleStoredDamage))
 
-				breakdown.ImpaleModifier = {}
-				t_insert(breakdown.ImpaleModifier, s_format("%d ^8(number of stacks, can be overridden in the Configuration tab)", impaleStacks))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.3f ^8(stored damage)", impaleStoredDamage))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale chance)", impaleChance))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
-				if impaleTaken ~= 1 then
-					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy damage taken)", impaleTaken))
+				if spectral then
+					breakdown.ImpaleModifier = { "See Ascendancy mechanics for Spectral extraction." }
+				else
+					breakdown.ImpaleModifier = {}
+					t_insert(breakdown.ImpaleModifier, s_format("%d ^8(number of stacks, can be overridden in the Configuration tab)", impaleStacks))
+					t_insert(breakdown.ImpaleModifier, s_format("x %.3f ^8(stored damage)", impaleStoredDamage))
+					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale chance)", impaleChance))
+					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
+					if impaleTaken ~= 1 then
+						t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy damage taken)", impaleTaken))
+					end
+					t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
 				end
-				t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
 			end
 		end
 	end
@@ -6717,13 +6766,13 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if skillData.parryDebuffDuration and skillData.parryDebuffDuration > 0 then
 		local expirationMult = calcBuffExpirationMult(enemyDB, skillCfg)
-		--skillModList:NewMod("ParryDebuffDuration", "BASE", skillData.parryDebuffDuration, "Base value from skill")
-		output.ParryDebuffDuration = skillData.parryDebuffDuration * calcLib.mod(skillModList, skillCfg, "ParryDebuffDuration") * (expirationMult or 0)
+		local baseParryDuration = skillData.parryDebuffDuration + skillModList:Sum("BASE", skillCfg, "ParryDebuffDuration")
+		output.ParryDebuffDuration = baseParryDuration * calcLib.mod(skillModList, skillCfg, "ParryDebuffDuration") * (expirationMult or 0)
 		if breakdown then
 			breakdown.ParryDebuffDuration = {
 				s_format("Duration of parry debuff on enemy:\n"),
 				s_format(""),
-				s_format("%.2fs ^8(base duration)", skillData.parryDebuffDuration),
+				s_format("%.2fs ^8(base duration)", baseParryDuration),
 				s_format("x %.2f ^8(modifier)", calcLib.mod(skillModList, skillCfg, "ParryDebuffDuration")),
 			}
 			if expirationMult and expirationMult ~= 1 then

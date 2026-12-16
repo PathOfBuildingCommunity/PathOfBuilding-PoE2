@@ -1760,174 +1760,198 @@ return function(mod, flag)
 -- Unique Bosses
 
 #spectre Metadata/Monsters/CrowBell/CrowBellBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/CrowBell/CrowBellBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Bird2/MutantBird2Minion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Bird2/MutantBird2Minion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/HyenaMonster/RathbreakerBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/HyenaMonster/RathbreakerBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Quadrilla/QuadrillaBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Quadrilla/QuadrillaBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/GreatWhiteOne/GreatWhiteOneMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/GreatWhiteOne/GreatWhiteOneMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion1_
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBossMinion
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMinion1
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion1_
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion2
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoMinion
-#flags recommendedBeast
+#flags recommendedBeast uniqueBoss
 #emit
 #spectre Metadata/Monsters/Monkeys/MonkeyJungleTamed
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/QuillCrab/QuillCrabBigElite
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/QuillCrab/QuillCrabBigPoisonElite
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1Spectre
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/DemonSpiders/BlackStrider
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/DemonSpiders/BlackStriderSanctumTrial
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDullSanctumScorpionBoss
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanctumTrial
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/EtchedBeetles/LargeEtchedBeetleBossMinion
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/HyenaMonster/HyenaMonsterHighAggro
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/HyenaMonster/HyenaCentaurSpearBossMinion_
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/PorcupineAnt/PorcupineAntMediumSanctumTrial
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/PorcupineAnt/PorcupineAntLargeSanctumTrial
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/CaveDweller/CaveDwellerSanctumTrial__
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/PlagueNymph/PlagueNymphFoundry
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ChawMongrel/ChawMongrelLeashBoss
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion2
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ParasiteMonsters/ParasiteMonster01
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/ParasiteMonsters/ParasiteMonster02
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MorayClanMonster/MorayClan
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/Baron/BaronWerewolfProwlerSummon
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlandsNoName
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/PlagueNymph/TwilightOrderPlagueNymph
+#flags uniqueBoss
 #emit
 
 #spectre Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion
+#flags uniqueBoss
 #emit
     return minions
 end

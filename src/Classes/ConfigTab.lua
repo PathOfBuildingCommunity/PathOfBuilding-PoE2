@@ -412,6 +412,11 @@ function ConfigTabClass:ConfigTab(build)
 					if self.build.spec.allocNodes[ifOption] then
 						return true
 					end
+					-- Nodes allocated during calculation, e.g. the mastery chosen for Manifold Master
+					local mainEnv = self.build.calcsTab.mainEnv
+					if mainEnv and mainEnv.allocNodes and mainEnv.allocNodes[ifOption] then
+						return true
+					end
 					local node = self.build.spec.nodes[ifOption]
 					if node and node.type == "Keystone" then
 						return self.build.calcsTab.mainEnv.keystonesAdded[node.dn]

@@ -1668,8 +1668,12 @@ function buildMode:OpenSpectreLibrary(library)
 	local destList = { }
 	local sourceList = { }
 	local controls = { }
+	local canTameUnique = self.spec.allocNodes[39887]
 	for id in pairs(self.data.spectres) do
-		if self.data.minions[id].monsterCategory == "Beast" then
+		local uniqueBoss = self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.uniqueBoss
+		if library == "beast" and uniqueBoss and not canTameUnique then
+			-- Captured uniques stay in the saved library when switching builds.
+		elseif self.data.minions[id].monsterCategory == "Beast" then
 			t_insert(beastList, id)
 		elseif self.data.minions[id].monsterCategory == "Humanoid" then
 			t_insert(humanoidList, id)
@@ -1685,7 +1689,7 @@ function buildMode:OpenSpectreLibrary(library)
 		if self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.recommendedSpectre then
 			t_insert(recommendedSpectreList, id)
 		end
-		if self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.recommendedBeast then
+		if (canTameUnique or not uniqueBoss) and self.data.minions[id].extraFlags and self.data.minions[id].extraFlags.recommendedBeast then
 			t_insert(recommendedBeastList, id)
 		end
 	end
@@ -2514,6 +2518,12 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 end
 
 function buildMode:InsertItemWarnings()
+	if self.calcsTab.mainEnv.itemWarnings.uniqueBeast then
+		InsertIfNew(self.controls.warnings.lines, "Unique Tamed Beasts require The Natural Order. You can summon only one.")
+	end
+	if self.calcsTab.mainEnv.itemWarnings.smithBodyArmour then
+		InsertIfNew(self.controls.warnings.lines, "Smith's Masterwork requires Normal Body Armour. Your equipped Body Armour is ignored.")
+	end
 	if self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning) do
 			InsertIfNew(self.controls.warnings.lines, "You are exceeding jewel limit with the jewel "..warning)

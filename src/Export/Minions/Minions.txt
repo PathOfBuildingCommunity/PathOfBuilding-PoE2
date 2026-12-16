@@ -48,6 +48,7 @@ return function(mod, flag)
 #emit
 
 #monster Metadata/Monsters/Hellhound/HellhoundPlayerSummoned SummonedHellhound
+#limit ActiveInfernalHoundLimit
 #emit
 
 #monster Metadata/Monsters/LeagueAncestral/AncestralTurtleTotemSpirit AncestralSpiritTurtle
@@ -121,6 +122,9 @@ return function(mod, flag)
 
 #monster Metadata/Monsters/LeagueExpeditionNew/PlayerSummoned/WardboundMinionPlayerSummoned Wardbound
 #limit WardboundLimit
+#emit
+
+#monster Metadata/Monsters/Companions/DemonMagusPlayerSummoned DemonMagus
 #emit
 	return minions
 end
