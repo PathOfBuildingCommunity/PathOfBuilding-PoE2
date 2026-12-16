@@ -24728,11 +24728,39 @@ skills["EvisceratePlayer"] = {
 		[39] = { attackSpeedMultiplier = 40, baseMultiplier = 10.92, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { attackSpeedMultiplier = 40, baseMultiplier = 11.76, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
+			preDamageFunc = function(activeSkill, output, breakdown)
+				local strikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "EviscerateStrikes")
+				if strikes > 0 then
+					activeSkill.skillData.averageBurstHits = strikes
+					-- The opening animation seems to be a normal speed attack that doesn't hit, followed by the faster Strikes
+					local averageMoreSpeed = strikes / (1 + strikes / (1 + activeSkill.skillData.flickersMoreSpeed / 100))
+					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMoreSpeed - 1) * 100, "Eviscerate Strikes", ModFlag.Attack)
+					-- Each Strike deals more damage per previous Strike, so average it over the whole sequence
+					activeSkill.skillModList:NewMod("Damage", "MORE", (strikes - 1) * activeSkill.skillData.damagePerFlicker / 2, "Eviscerate damage per strike", ModFlag.Attack)
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Eviscerate",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "eviscerate",
+			statMap = {
+				["eviscerate_number_of_flickers_per_frenzy_charges_consumed"] = {
+					mod("EviscerateStrikes", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }),
+				},
+				["cannot_gain_frenzy_charges_during_skill"] = {
+					-- Display Only
+				},
+				["eviscerate_attack_speed_+%_final_while_flickering"] = {
+					skill("flickersMoreSpeed", nil),
+				},
+				["eviscerate_base_zone_radius"] = {
+					skill("radius", nil)
+				},
+				["skill_kill_zone_damage_+%_final_per_flicker"] = {
+					skill("damagePerFlicker", nil)
+				}
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
