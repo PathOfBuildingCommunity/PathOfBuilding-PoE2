@@ -488,7 +488,7 @@ holding Shift will put it in the second.]])
 
 	self.controls.displayItemBuySimilar = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.removeDisplayItem, "RIGHT", true },
 		{ 8, 0, 100, 20 }, "Buy similar", function()
-			local itemSlot = self:GetComparisonSlotNameForItem(self.displayItem)
+			local itemSlot = self:GetComparisonSlotNameForItem(self.displayItem, true)
 			buySimilar.openPopup(self.displayItem, itemSlot, self.build)
 		end)
 	self.controls.displayItemBuySimilar.shown = function()
@@ -1471,6 +1471,9 @@ function ItemsTabClass:Save(xml)
 end
 
 function ItemsTabClass:Draw(viewPort, inputEvents)
+	if self.affixSortRevision ~= self.build.outputRevision and self.controls.craftingSorting:IsShown() and self.controls.craftingSorting:GetSelValue().stat then
+		self:UpdateAffixControls()
+	end
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
@@ -2034,7 +2037,7 @@ function ItemsTabClass:CopyAnointsAndAugments(newItem, copyAugments, overwrite, 
 end
 
 -- Attempt to create a new item from the given item raw text and sets it as the new display item
-function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
+function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise, itemId)
 	local newItem = new("Item"):Item(itemRaw)
 	if newItem.base then
 		self:CopyAnointsAndAugments(newItem, main.migrateAugments, false)
@@ -2042,6 +2045,7 @@ function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
 			newItem:NormaliseQuality()
 			newItem:BuildModList()
 		end
+		newItem.id = itemId
 		self:SetDisplayItem(newItem)
 	end
 end
@@ -2269,6 +2273,7 @@ end
 
 -- Update affix selection controls
 function ItemsTabClass:UpdateAffixControls()
+	self.affixSortRevision = self.build.outputRevision
 	local item = self.displayItem
 	local prefixLimit = item.prefixes.limit or (item.affixLimit / 2)
 	local powerCache = { }
@@ -2583,9 +2588,7 @@ function ItemsTabClass:UpdateCustomControls()
 							t_remove(item.explicitModLines, index)
 						end
 						item:BuildAndParseRaw()
-						local id = item.id
-						self:CreateDisplayItemFromRaw(item:BuildRaw())
-						self.displayItem.id = id
+						self:CreateDisplayItemFromRaw(item:BuildRaw(), false, item.id)
 					end
 					i = i + 1
 				end
@@ -2664,19 +2667,37 @@ function ItemsTabClass:GetEquippedSlotForItem(item)
 	end
 end
 
-function ItemsTabClass:GetComparisonSlotNameForItem(item)
-	local equippedSlot = self:GetEquippedSlotForItem(item)
-	if equippedSlot then
-		return equippedSlot.slotName
-	end
-	if item.type == "Jewel" then
+function ItemsTabClass:GetComparisonSlotNameForItem(item, includeOtherSets)
+	local weaponSet
+	if includeOtherSets then
+		-- Buy Similar can use equipment from any item set.
+		local equippedSlot = self:GetEquippedSlotForItem(item)
+		if equippedSlot then
+			return equippedSlot.slotName
+		end
+	else
+		-- Modifier comparisons replace an item in the main skill's calculated weapon set.
+		local mainEnv = self.build.calcsTab.mainEnv
+		weaponSet = mainEnv and mainEnv.weaponSet or self.activeItemSet.weaponSet
 		for _, slot in ipairs(self.orderedSlots) do
-			if not slot.inactive and slot.selItemId == 0 and slot:IsShown() and self:IsItemValidForSlot(item, slot.slotName) then
+			if item.id and not slot.inactive and slot.selItemId == item.id and (not slot.weaponSet or slot.weaponSet == weaponSet) then
 				return slot.slotName
 			end
 		end
 	end
-	return item:GetPrimarySlot()
+	if item.type == "Jewel" then
+		for _, slot in ipairs(self.orderedSlots) do
+			local shown = slot:IsShown()
+			if weaponSet and slot.weaponSet then
+				shown = slot.weaponSet == weaponSet
+			end
+			if not slot.inactive and slot.selItemId == 0 and shown and self:IsItemValidForSlot(item, slot.slotName) then
+				return slot.slotName
+			end
+		end
+	end
+	local primarySlot = item:GetPrimarySlot()
+	return weaponSet and weaponSetSlotName(primarySlot, weaponSet) or primarySlot
 end
 
 -- Check if the given item could be equipped in the given slot, taking into account possible conflicts with currently equipped items
@@ -2938,9 +2959,7 @@ function ItemsTabClass:EditDisplayItemText(alsoAddItem)
 	controls.edit.font = "FIXED"
 	controls.edit.pasteFilter = sanitiseText
 	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, 470, 80, 20 }, self.displayItem and "Save" or "Create", function()
-		local id = self.displayItem and self.displayItem.id
-		self:CreateDisplayItemFromRaw(buildRaw(), not self.displayItem)
-		self.displayItem.id = id
+		self:CreateDisplayItemFromRaw(buildRaw(), not self.displayItem, self.displayItem and self.displayItem.id)
 		if alsoAddItem then
 			self:AddDisplayItem()
 		end
