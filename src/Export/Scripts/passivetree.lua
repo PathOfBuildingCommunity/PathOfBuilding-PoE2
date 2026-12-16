@@ -799,14 +799,24 @@ for i, group in ipairs(psg.groups) do
 
 			-- Enable Ascendancy Unlock
 			if passiveRow.ConstraintNode ~= nil and #passiveRow.ConstraintNode > 0 then
-				node.unlockConstraint = {
-					ascendancy = passiveRow.AscendancyUnlock and passiveRow.AscendancyUnlock.Name or nil,
-					nodes = {}
-				}
+				if passiveRow.DuelistMultiChoice2 then
+					-- Get the variant node that enable this option
+					local variantEffect = dat("passiveskillvariants"):GetRow("Variant", passiveRow.ConstraintNode[1])
+					local nodeIdForEffect = dat("passiveskills"):GetRow("VariantType", variantEffect.Type)
+					node.variantRequirement = {
+						effectId = passiveRow.ConstraintNode[1].PassiveSkillNodeId,
+						nodeId = nodeIdForEffect.PassiveSkillNodeId
+					}
+				else
+					node.unlockConstraint = {
+						ascendancy = passiveRow.AscendancyUnlock and passiveRow.AscendancyUnlock.Name or nil,
+						nodes = {}
+					}
 
-				for id, refNode in ipairs(passiveRow.ConstraintNode) do
-					--printf(" - adding node " .. refNode.Name .. " to unlock constraint")
-					node.unlockConstraint.nodes[id] = refNode.PassiveSkillNodeId
+					for id, refNode in ipairs(passiveRow.ConstraintNode) do
+						--printf(" - adding node " .. refNode.Name .. " to unlock constraint")
+						node.unlockConstraint.nodes[id] = refNode.PassiveSkillNodeId
+					end
 				end
 
 				-- enable the alternative connectionArt for this node
@@ -1048,13 +1058,13 @@ for i, group in ipairs(psg.groups) do
 			end
 
 			-- Support for isMultipleChoiceVariant / variantEffects
-			if passiveRow.VariantType then
+			if passiveRow.VariantType and not passiveRow.Attribute then
 				node["isMultipleChoiceVariant"] = true
 				node["options"] = {}
 				local variants = dat("passiveskillvariants"):GetRowList("Type", passiveRow.VariantType)
 				for k, variant in ipairs(variants) do
 					local nodeVariantInfo = {
-						["id"] = variant.Variant.PassiveSkillNodeId,
+						["effectId"] = variant.Variant.PassiveSkillNodeId,
 						["name"] = variant.Variant.Name,
 						["icon"] = variant.Variant.Icon,
 						["stats"] = {},
@@ -1123,27 +1133,14 @@ for i, group in ipairs(psg.groups) do
 	end
 end
 
--- validation of missing nodes for unlockConstraints
-local missingNodeInfo = {}
-for _, node in pairs(tree.nodes) do
-	if node.unlockConstraint then
-		for _, nodeId in ipairs(node.unlockConstraint.nodes) do
-			if not tree.nodes[nodeId] then
-				table.insert(missingNodeInfo, "Missing node for unlock constraint: " .. nodeId .. " in node " .. node.skill)
-			end
-		end
+-- TODO: Replace this harcode for something that help to identified this pattern (Lessons in War")
+local passiveLessonsInWar = 635
+for _, conn in ipairs(tree.nodes[passiveLessonsInWar].connections) do
+	local theNode = tree.nodes[conn.id]
+	if theNode.stringId:match("^AscendancyDuelist1BlankNotable%d") then
+		theNode.variantRequirement = { nodeId = passiveLessonsInWar }
 	end
 end
-
--- write file with missing nodes for unlock constraints
-if #missingNodeInfo > 0 then
-	local file = io.open(basePath .. version .. "/missingNodes.txt", "w")
-	for _, line in ipairs(missingNodeInfo) do
-		file:write(line .. "\n")
-	end
-	file:close()
-end
-
 
 MakeDir(basePath .. version)
 -- write file with missing Stats
