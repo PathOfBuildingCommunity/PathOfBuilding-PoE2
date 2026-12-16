@@ -5643,6 +5643,9 @@ skills["WyvernFlameBreathPlayer"] = {
 				area = true,
 				duration = true,
 			},
+			baseMods = {
+				flag("CooldownDoesNotLimitSkillSpeed"),
+			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 70 },
 				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
@@ -27924,7 +27927,7 @@ skills["SkewerPlayer"] = {
 		[1] = {
 			label = "Skewer",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "Skewer",
+			statDescriptionScope = "skewer",
 			baseFlags = {
 			},
 			constantStats = {
