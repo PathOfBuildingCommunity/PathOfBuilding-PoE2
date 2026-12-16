@@ -2299,6 +2299,186 @@ function ItemClass:BuildAndParseRaw()
 	self:ParseRaw(raw)
 end
 
+local function stonefistParseLine(text, meta)
+	local modList, extra = modLib.parseMod(text)
+	local modLine = { line = text, modList = modList or { }, extra = extra }
+	if meta then
+		for k, v in pairs(meta) do
+			modLine[k] = v
+		end
+	end
+	return modLine
+end
+
+local function stonefistTarget(affixes, modId)
+	return affixes["HandWraps" .. modId] or affixes["HandWraps" .. modId:gsub("_+$", "")]
+end
+
+local function stonefistAppendConverted(clone, target, meta, out)
+	for _, stat in ipairs(target) do
+		if stat:find("%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)") then
+			clone.stonefistEstimated = true
+		end
+		t_insert(out, stonefistParseLine(itemLib.applyRange(stat, 0.5), meta))
+	end
+end
+
+local function stonefistLineMatchesStat(itemLine, itemNorm, modStat)
+	if itemNorm ~= normaliseModLine(modStat) then
+		return false
+	end
+	local minRoll = modStat:gsub("%((%-?%d+%.?%d*)%-(%-?%d+%.?%d*)%)", "%1"):gmatch("%-?%d+%.?%d*")
+	local maxRoll = modStat:gsub("%((%-?%d+%.?%d*)%-(%-?%d+%.?%d*)%)", "%2"):gmatch("%-?%d+%.?%d*")
+	for val in itemLine:gmatch("%-?%d+%.?%d*") do
+		local v, lo, hi = tonumber(val), tonumber(minRoll()), tonumber(maxRoll())
+		if not lo or not hi or v < m_min(lo, hi) or v > m_max(lo, hi) then
+			return false
+		end
+	end
+	return minRoll() == nil
+end
+
+local function stonefistMatchMod(mod, lines)
+	local matched, used = { }, { }
+	for i, stat in ipairs(mod) do
+		local foundIdx
+		for idx, info in pairs(lines) do
+			if not used[idx] and stonefistLineMatchesStat(info.line, info.norm, stat) then
+				foundIdx = idx
+				break
+			end
+		end
+		if not foundIdx then
+			return nil
+		end
+		used[foundIdx] = true
+		matched[i] = foundIdx
+	end
+	return matched
+end
+
+local function stonefistConvertCraftedMods(clone, affixes)
+	local disabledLines = { }
+	for _, modLine in ipairs(clone.explicitModLines) do
+		if modLine.disabled then
+			disabledLines[modLine.line] = true
+		end
+	end
+	local out = { }
+	for _, list in ipairs({ clone.prefixes, clone.suffixes }) do
+		for _, affix in ipairs(list) do
+			local srcMod = affix.modId and affixes[affix.modId]
+			if srcMod then
+				local range = affix.range or 0.5
+				local isDisabled = true
+				for _, stat in ipairs(srcMod) do
+					if not disabledLines[itemLib.applyRange(stat, range)] then
+						isDisabled = false
+						break
+					end
+				end
+				local target = not isDisabled and stonefistTarget(affixes, affix.modId)
+				if target then
+					stonefistAppendConverted(clone, target, { fractured = affix.fractured }, out)
+				else
+					clone.stonefistPartial = clone.stonefistPartial or not isDisabled
+					local meta = { disabled = isDisabled or nil, fractured = affix.fractured }
+					for _, stat in ipairs(srcMod) do
+						t_insert(out, stonefistParseLine(itemLib.applyRange(stat, range), meta))
+					end
+				end
+			end
+		end
+	end
+	for _, modLine in ipairs(clone.explicitModLines) do
+		if modLine.custom then
+			t_insert(out, modLine)
+		end
+	end
+	return out
+end
+
+local function stonefistConvertPlainMods(clone, affixes)
+	local lines = { }
+	for idx, modLine in ipairs(clone.explicitModLines) do
+		if modLine.desecrated then
+			clone.stonefistPartial = true
+		elseif not modLine.disabled and not modLine.custom then
+			local stat = modLine.line:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+			if stat ~= "" then
+				lines[idx] = { line = stat, norm = normaliseModLine(stat) }
+			end
+		end
+	end
+	local owner = { }
+	for modId, mod in pairs(affixes) do
+		local target = not modId:match("^HandWraps") and #mod > 0 and stonefistTarget(affixes, modId)
+		local matched = target and stonefistMatchMod(mod, lines)
+		if matched then
+			local group = { target = target, first = m_min(unpack(matched)), ambiguous = false }
+			for _, idx in ipairs(matched) do
+				local prev = owner[idx]
+				if not prev then
+					owner[idx] = group
+				elseif prev.target ~= target then
+					prev.ambiguous = true
+					group.ambiguous = true
+				end
+			end
+		end
+	end
+	local out = { }
+	for idx, modLine in ipairs(clone.explicitModLines) do
+		local group = owner[idx]
+		if group and not group.ambiguous then
+			if idx == group.first then
+				local meta = { fractured = modLine.fractured, variantList = modLine.variantList, versionList = modLine.versionList }
+				stonefistAppendConverted(clone, group.target, meta, out)
+			end
+		else
+			if group then
+				clone.stonefistPartial = true
+			end
+			t_insert(out, modLine)
+		end
+	end
+	return out
+end
+
+function ItemClass:CreateStonefistVariant()
+	if not self.base or self.base.type ~= "Gloves" or self.baseName:find("Fists of Stone", 1, true) then
+		return nil
+	end
+	local runeforged = self.runicItem or (self.base.armour and (self.base.armour.Ward or 0) > 0)
+	local fistsBase = data.getItemBase(runeforged and "Runeforged Fists of Stone" or "Fists of Stone")
+	if not fistsBase then
+		return nil
+	end
+	local sourceRaw = self:BuildRaw()
+	local cacheKey = sourceRaw .. "\0" .. tostring(self.id or "")
+	if self.stonefistCacheKey == cacheKey then
+		return self.stonefistVariant
+	end
+	local clone = new("Item"):Item(sourceRaw)
+	if clone.rarity == "UNIQUE" or clone.rarity == "RELIC" then
+		clone.stonefistPartial = #clone.explicitModLines > 0
+	elseif clone.crafted and clone.affixes then
+		clone.explicitModLines = stonefistConvertCraftedMods(clone, clone.affixes)
+	elseif clone.affixes then
+		clone.explicitModLines = stonefistConvertPlainMods(clone, clone.affixes)
+	end
+	clone:SetBase(fistsBase)
+	clone.baseName = fistsBase.name
+	for i, line in ipairs(fistsBase.implicitLines) do
+		t_insert(clone.implicitModLines, i, stonefistParseLine(line:gsub("{[^}]*}", ""), { implicit = true, unscalable = true }))
+	end
+	clone.id = self.id
+	clone:BuildModList()
+	self.stonefistCacheKey = cacheKey
+	self.stonefistVariant = clone
+	return clone
+end
+
 -- Rebuild rune modifiers using the item's runes
 function ItemClass:UpdateRunes()
 	if self.requirements and self.requirements.naturalLevel then
