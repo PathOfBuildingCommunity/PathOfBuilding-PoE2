@@ -2278,9 +2278,9 @@ describe("TestSkills", function()
 		local bow = new("Item"):Item("New Item\nCrude Bow")
 		local staff = new("Item"):Item("New Item\nWrapped Quarterstaff")
 		build.itemsTab:AddItem(bow, true)
-		build.itemsTab:AddItem(staff, true)
+		build.itemsTab:AddItem(quarterstaff, true)
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
-		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(staff.id)
+		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(quarterstaff.id)
 		local calcs = build.calcsTab.calcs
 		local initEnv = calcs.initEnv
 		local otherSetCalls = 0
