@@ -117,6 +117,7 @@ directiveTable.base = function(state, args, out)
 						modLine = {
 							type = soulCores.Type.Id,
 							canSocketInChakraSlots = soulCores.CanSocketInChakraSlots,
+							canSocketInUniqueItems = soulCores.CanSocketInUniqueItems,
 							canSocketInJewellery = soulCores.CanSocketInJewellery,
 							canSocketInCorruptedSanctified = soulCores.CanSocketInCorruptedSanctified,
 							limit = soulCores.Limit and soulCores.Limit.Limit,
