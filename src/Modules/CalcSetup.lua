@@ -584,7 +584,7 @@ local function addBestSupport(supportEffect, appliedSupportList, mode)
 	local add = true
 	for index, otherSupport in ipairs(appliedSupportList) do
 		-- Check if there's another better support already present
-		if supportEffect.grantedEffect == otherSupport.grantedEffect then
+		if supportEffect.grantedEffect.id == otherSupport.grantedEffect.id then
 			add = false
 			if supportEffect.level > otherSupport.level or (supportEffect.level == otherSupport.level and supportEffect.quality > otherSupport.quality) then
 				if mode == "MAIN" then
@@ -2249,6 +2249,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local supportLists = { }
 		local groupCfgList = { }
 		local processedSockets = {}
+		-- granted effects normally refer to the global tables in data.skills,
+		-- which means that modifying them will do so permanently until the
+		-- client is restarted. this avoids that by mapping from the original
+		-- table to a modified table.
+		---@type table<table, table>
+		local fromItemReplacements = {}
 		-- Process support gems adding them to applicable support lists
 		for index, group in ipairs(build.skillsTab.socketGroupList) do
 			group.usingSkillSet = build.skillsTab:GetSocketGroupWeaponSet(group)
@@ -2295,8 +2301,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 						if grantedEffect and not grantedEffect.support then
 							grantedEffect = env.data.skills["Support"..value.skillId]
 						end
-						grantedEffect.fromItem = true
 						if grantedEffect then
+							if not fromItemReplacements[grantedEffect] then
+								local taggedGrantedEffect = copyTable(grantedEffect, true)
+								taggedGrantedEffect.fromItem = true
+								fromItemReplacements[grantedEffect] = taggedGrantedEffect
+							end
+							grantedEffect = fromItemReplacements[grantedEffect]
 							for _, targetList in ipairs(targetListList) do
 								t_insert(targetList, {
 									grantedEffect = grantedEffect,
