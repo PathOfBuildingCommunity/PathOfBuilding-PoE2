@@ -1047,6 +1047,9 @@ return function(mod, flag, skill)
 ["active_skill_area_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, ModFlag.Area),
 },
+["shield_wall_damage_+%_final_when_slammed"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "ShieldWallSlammed" }),
+},
 ["physical_damage_+%_per_frenzy_charge"] = {
 	mod("PhysicalDamage", "INC", nil, 0, 0, { type = "Multiplier", var = "FrenzyCharge" }),
 },
