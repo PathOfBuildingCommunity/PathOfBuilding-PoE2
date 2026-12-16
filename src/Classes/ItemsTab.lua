@@ -3644,6 +3644,17 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				end
 			end
 			table.sort(modList, desecratedSortFunc)
+		elseif sourceId == "BLOODMARKED" then
+			for _, mod in pairs(self.build.data.itemMods.Bloodmarked) do
+				if self.displayItem:GetModSpawnWeight(mod) > 0 then
+					t_insert(modList, {
+						label = mod.affix .. "   ^8[" .. table.concat(mod, "/") .. "]",
+						mod = mod,
+						type = "custom",
+					})
+				end
+			end
+			table.sort(modList, desecratedSortFunc)
 		end
 		setDefaultSortOrder(modList)
 	end
@@ -3655,6 +3666,8 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	local hasDesecratedMods = #modList > 0
 	buildMods("RUNEINFLUENCED")
 	local hasRuneInfluencedMods = #modList > 0
+	buildMods("BLOODMARKED")
+	local hasBloodmarkedMods = #modList > 0
 	buildMods("ESSENCE") 	-- This is technically a waste if there aren't any essence mods,
 									-- but it makes it so we don't have to maintain a list of applicable essence-able base types
 	if #modList > 0 then
@@ -3665,6 +3678,9 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	if hasRuneInfluencedMods then
 		t_insert(sourceList, { label = "Rune-Influenced", sourceId = "RUNEINFLUENCED" })
+	end
+	if hasBloodmarkedMods then
+		t_insert(sourceList, { label = "Bloodmarked", sourceId = "BLOODMARKED" })
 	end
 	if self.displayItem.base.type == "Jewel" then
 		buildMods("EMOTION")
