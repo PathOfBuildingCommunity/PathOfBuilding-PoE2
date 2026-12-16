@@ -67,5 +67,6 @@ Run tests from the repository root. Substitute the relevant spec filename.
 
 - **One spec** `docker compose run --rm busted-tests busted --lua=luajit ../spec/System/TestItemsTab_spec.lua`
 - **Full suite for shared changes** `docker compose run --rm busted-tests`
+- If applicable, find or generate an exportable build that both the maintainer and the PR author can verify.  If a calculation bug is not reproducible by a human running the UI, it might as well not exist.
 
 Repeat the original steps and check a nearby unaffected case. Verify UI changes in PoB. Review the diff, preserve the contributor's work, and report what passed, failed, or remains unverified.
