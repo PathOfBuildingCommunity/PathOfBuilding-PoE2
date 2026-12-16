@@ -1313,7 +1313,7 @@ describe("TestItemParse", function()
 			Item Level: 86
 			--------
 			+83 to Spirit (rune)
-			Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+			Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 			-1 to Spirit per 2 Levels (rune)
 			Bonded: +8% to Quality of all Skills (rune)
 			--------

@@ -464,14 +464,11 @@ statMap = {
 #skill TriggeredCorruptingCryPlayer
 #set TriggeredCorruptingCryPlayer
 statMap = {
-	["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"] = {
-		mod("CorruptingCryStagesFromWarcry", nil, 0, KeywordFlag.Warcry)
+	["skill_corrupted_blood_amount_to_apply"] = {
+		skill("CorruptedBloodAmount", nil),
 	},
 },
 #baseMod skill("debuff", true)
-#baseMod flag("dotIsCorruptingBlood")
-#baseMod mod("Multiplier:CorruptingCryMaxStages", "BASE", 10)
-#baseMod mod("Damage", "MORE", 100, 0, KeywordFlag.PhysicalDot, { type = "Multiplier", var = "CorruptingCryStageAfterFirst", limit = 9})
 #mods
 #skillEnd
 
@@ -488,14 +485,11 @@ statMap = {
 #skill TriggeredCorruptingCryTwoPlayer
 #set TriggeredCorruptingCryTwoPlayer
 statMap = {
-	["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"] = {
-		mod("CorruptingCryStagesFromWarcry", nil, 0, KeywordFlag.Warcry)
+	["skill_corrupted_blood_amount_to_apply"] = {
+		skill("CorruptedBloodAmount", nil),
 	},
 },
 #baseMod skill("debuff", true)
-#baseMod flag("dotIsCorruptingBlood")
-#baseMod mod("Multiplier:CorruptingCryMaxStages", "BASE", 10)
-#baseMod mod("Damage", "MORE", 100, 0, KeywordFlag.PhysicalDot, { type = "Multiplier", var = "CorruptingCryStageAfterFirst", limit = 9})
 #mods
 #skillEnd
 
@@ -1230,14 +1224,11 @@ statMap = {
 #skill TriggeredCorruptingCryThreePlayer
 #set TriggeredCorruptingCryThreePlayer
 statMap = {
-	["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"] = {
-		mod("CorruptingCryStagesFromWarcry", nil, 0, KeywordFlag.Warcry)
+	["skill_corrupted_blood_amount_to_apply"] = {
+		skill("CorruptedBloodAmount", nil),
 	},
 },
 #baseMod skill("debuff", true)
-#baseMod flag("dotIsCorruptingBlood")
-#baseMod mod("Multiplier:CorruptingCryMaxStages", "BASE", 10)
-#baseMod mod("Damage", "MORE", 100, 0, KeywordFlag.PhysicalDot, { type = "Multiplier", var = "CorruptingCryStageAfterFirst", limit = 9})
 #mods
 #skillEnd
 

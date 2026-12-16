@@ -2308,10 +2308,11 @@ function ItemClass:UpdateRunes()
 	local statOrder = {}
 	-- Normal and Bonded stats share display ordering and stacking, but Bonded is only
 	-- added for display; it is not part of the text sent to the modifier parser.
-	local addModLine = function(mod, line, order, bonded)
+	-- Bonded lines from the Idol that unlocks "Other Idols" are kept apart so the unlock can skip them.
+	local addModLine = function(mod, line, order, bonded, fromIdolUnlockSource)
 		local orderValue = order or 0
 		local displayLine = bonded and "Bonded: " .. line or line
-		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. orderValue
+		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. (fromIdolUnlockSource and "IdolUnlockSource:" or "") .. orderValue
 		if statOrder[orderKey] then
 			-- Combine stats
 			local start = 1
@@ -2329,6 +2330,7 @@ function ItemClass:UpdateRunes()
 			local modLine = { line = displayLine, order = orderValue, modList = modList or { }, extra = extra, rune = true, enchant = true, augmentType = mod.type }
 			if bonded then
 				modLine.bonded = true
+				modLine.fromIdolUnlockSource = fromIdolUnlockSource
 			end
 			for l = 1, #self.runeModLines + 1 do
 				if not self.runeModLines[l] or self.runeModLines[l].order > orderValue then
@@ -2338,6 +2340,7 @@ function ItemClass:UpdateRunes()
 			end
 			statOrder[orderKey] = modLine
 		end
+		return statOrder[orderKey]
 	end
 	local baseType, specificType = self:GetSocketedAugmentTypes()
 	local soulCoreTypes = self.socketedSoulCoreTypes
@@ -2361,12 +2364,18 @@ function ItemClass:UpdateRunes()
 				end
 			end
 			for _, mod in ipairs(gatheredMods) do
+				local unlocksOtherIdols = false
 				for i, modLine in ipairs(mod) do
-					addModLine(mod, modLine, mod.statOrder and mod.statOrder[i], false)
+					local addedLine = addModLine(mod, modLine, mod.statOrder and mod.statOrder[i], false)
+					for _, parsedMod in ipairs(addedLine.modList) do
+						if parsedMod.name == "SocketedIdolsUseBondedModifiers" then
+							unlocksOtherIdols = true
+						end
+					end
 				end
 				if mod.bonded then
 					for i, modLine in ipairs(mod.bonded) do
-						addModLine(mod, modLine, mod.bonded.statOrder and mod.bonded.statOrder[i], true)
+						addModLine(mod, modLine, mod.bonded.statOrder and mod.bonded.statOrder[i], true, unlocksOtherIdols)
 					end
 				end
 			end
@@ -2392,6 +2401,7 @@ end
 
 -- Return the item's calculated modifiers for a slot, including only Bonded modifiers
 -- enabled by the global Rune/Idol unlock or this item's Idol-only unlock.
+-- The Idol-only unlock applies to other Idols, not to the Idol that grants it.
 function ItemClass:GetActiveModListForSlotNum(slotNum, canUseBonded)
 	local bondedState = canUseBonded and "all" or self.socketedIdolsUseBondedModifiers and "idol" or nil
 	if self.activeBondedState ~= bondedState then
@@ -2399,7 +2409,7 @@ function ItemClass:GetActiveModListForSlotNum(slotNum, canUseBonded)
 		local activeBaseList
 		if bondedState then
 			for _, modLine in ipairs(self.runeModLines or { }) do
-				local canUseBondedMod = modLine.bonded and (bondedState == "all" or modLine.augmentType == "Idol")
+				local canUseBondedMod = modLine.bonded and (bondedState == "all" or (modLine.augmentType == "Idol" and not modLine.fromIdolUnlockSource))
 				if canUseBondedMod and modLine.bondedModList and modLine.bondedModList[1] then
 					activeBaseList = activeBaseList or new("ModList"):ModList()
 					activeBaseList:AddList(modLine.bondedModList)
