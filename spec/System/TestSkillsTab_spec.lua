@@ -6,6 +6,40 @@ describe("TestSkillsTab", function()
 	end)
 
 	describe("SkillsTab", function()
+		it("keeps socket group IDs across undo and never reuses a deleted ID after reload", function()
+			local tab = build.skillsTab
+			tab:ResetUndo()
+			tab:PasteSocketGroup("Bonestorm 1/0  1")
+			local id = tab.socketGroupList[1].id
+			assert.is_number(id)
+			tab:Undo()
+			assert.are.equal(0, #tab.socketGroupList)
+			tab:Redo()
+			assert.are.equal(id, tab.socketGroupList[1].id)
+			tab:Undo()
+			local xml = { }
+			tab:Save(xml)
+			tab:Load(xml)
+			tab:PasteSocketGroup("Bonestorm 1/0  1")
+			assert.is_true(tab.socketGroupList[1].id > id)
+		end)
+
+		it("assigns distinct IDs to legacy groups and repairs duplicate IDs across skill sets", function()
+			local tab = build.skillsTab
+			tab:Load({ attrib = { },
+				{ elem = "SkillSet", attrib = { id = "1" },
+					{ elem = "Skill", attrib = { } },
+					{ elem = "Skill", attrib = { id = "1" } },
+				},
+				{ elem = "SkillSet", attrib = { id = "2" },
+					{ elem = "Skill", attrib = { id = "1" } },
+				},
+			})
+			assert.are.equal(1, tab.socketGroupList[2].id)
+			assert.is_true(tab.socketGroupList[1].id > 1)
+			assert.is_true(tab.skillSets[2].socketGroupList[1].id > tab.socketGroupList[1].id)
+		end)
+
 		it("only shows the build-note shortcut when it is available", function()
 			local gemInstance = {
 				gemData = data.gems["Metadata/Items/Gems/SkillGemExplosiveGrenade"],

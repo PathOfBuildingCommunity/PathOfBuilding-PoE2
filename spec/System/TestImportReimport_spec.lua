@@ -119,6 +119,7 @@ Controlled Destruction 1/0 DISABLED 1
 		runCallback("OnFrame")
 
 		local socketGroup = build.skillsTab.socketGroupList[1]
+		local groupId = socketGroup.id
 		socketGroup.includeInFullDPS = true
 		socketGroup.mainActiveSkill = 2
 		runCallback("OnFrame")
@@ -135,6 +136,7 @@ Controlled Destruction 1/0 DISABLED 1
 		runCallback("OnFrame")
 
 		socketGroup = build.skillsTab.socketGroupList[1]
+		assert.are.equal(groupId, socketGroup.id)
 		assert.is_true(socketGroup.includeInFullDPS)
 		assert.are.equal(2, socketGroup.mainActiveSkill)
 		assert.are.equal(2, socketGroup.gemList[1].level)
@@ -164,6 +166,21 @@ Controlled Destruction 1/0 DISABLED 1
 		assert.are.equal(2, socketGroup.mainActiveSkill)
 		assert.are.equal(2, socketGroup.gemList[1].level)
 		assert.is_false(socketGroup.gemList[2].enabled)
+	end)
+
+	it("does not transfer socket group IDs by position when duplicate skills are reimported", function()
+		local tab = build.skillsTab
+		tab:PasteSocketGroup("Bonestorm 20/0  1")
+		tab:PasteSocketGroup("Bonestorm 1/0  1")
+		local oldIds = { [tab.socketGroupList[1].id] = true, [tab.socketGroupList[2].id] = true }
+		reimportSkillsWithOptions("Wrapped Cap", "Helm", {
+			makeGemEntry(false, "Bonestorm", 1),
+			makeGemEntry(false, "Bonestorm", 20),
+		}, false)
+		assert.are.equal(2, #tab.socketGroupList)
+		for _, group in ipairs(tab.socketGroupList) do
+			assert.is_nil(oldIds[group.id])
+		end
 	end)
 
 	it("preserves two socket groups when reimporting items and skills", function()

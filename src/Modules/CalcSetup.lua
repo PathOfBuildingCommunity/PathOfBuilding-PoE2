@@ -804,7 +804,7 @@ local function getGrantedSkillGroupKey(source, slot, skillId)
 	return (source or "") .. "\0" .. (slot or "") .. "\0" .. (skillId or "")
 end
 
-local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "set3", "mainActiveSkill", "mainActiveSkillCalcs" }
+local grantedSkillGroupStateFields = { "id", "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "set3", "mainActiveSkill", "mainActiveSkillCalcs" }
 local function isGrantedSkillGroupCustomized(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
 	return #group.gemList > 1 or group.label and group.label:match("%S") or group.enabled == false
