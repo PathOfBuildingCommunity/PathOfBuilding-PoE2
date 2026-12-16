@@ -231,6 +231,26 @@ describe("PoE2 Impale", function()
 		assert.are.equal(0, calculate().ImpalesPerHit)
 	end)
 
+	it("refreshes duplicate Impale sources after switching loadouts", function()
+		build.skillsTab:PasteSocketGroup("Bonestorm 1/0  1")
+		build.viewMode = "CONFIG"
+		calculate()
+		local source = build.configTab.varControls.impaleSource
+		local label = source:GetSelValueByKey("label")
+		assert.is_truthy(label:find("#1 - Bonestorm", 1, true))
+
+		build:CopyLoadout("Default", "Copy")
+		runCallback("OnFrame")
+		source:SetSel(1)
+		runCallback("OnFrame")
+		assert.are.equal("None", source:GetSelValueByKey("label"))
+
+		build:SetActiveLoadout(build:GetLoadoutByName("Default"))
+		runCallback("OnFrame")
+		assert.are.equal(label, source:GetSelValueByKey("label"))
+		assert.are.equal(input.impaleSource, source:GetSelValueByKey("val"))
+	end)
+
 	it("defers other Impale parts until the source list opens and keeps the closed selection current", function()
 		local tab = build.configTab
 		local control = tab.varControls.impaleSource

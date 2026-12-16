@@ -1145,7 +1145,6 @@ function ConfigTabClass:UpdateImpaleSourceList(full)
 end
 
 function ConfigTabClass:UpdateControls()
-	self:UpdateImpaleSourceList()
 	for var, control in pairs(self.varControls) do
 		if control._className == "EditControl" or control._className == "ResizableEditControl" then
 			control:SetText(tostring(self.configSets[self.activeConfigSetId].input[var] or ""))
@@ -1189,6 +1188,7 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 
+	-- During a loadout switch, UpdateControls runs before mainEnv has the new socket groups.
 	self:UpdateImpaleSourceList(expand)
 	self:ProcessControlsInput(inputEvents, viewPort)
 	for _, event in ipairs(inputEvents) do
