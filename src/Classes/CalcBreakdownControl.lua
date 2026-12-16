@@ -797,9 +797,7 @@ function CalcBreakdownClass:OnKeyDown(key, doubleClick)
 		local node = self.hoverNode
 		if key == "LEFTBUTTON" and node then
 			local build = self.calcsTab.build
-			build.treeTab.jumpToNode = true
-			build.treeTab.jumpToX = node.x
-			build.treeTab.jumpToY = node.y
+			build.treeTab.jumpToNode = node
 			build.viewMode = "TREE"
 			return
 		end
