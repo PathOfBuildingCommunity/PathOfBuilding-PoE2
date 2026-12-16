@@ -140,6 +140,17 @@ local selfHitHandlers = {
 			return dmgBreakdown, totalDmgTaken
 		end
 	end,
+	["Sacrificial Flame"] = function(activeSkill, output, breakdown)
+		local damagePerFlame = activeSkill.skillData.fireDamagePerFlame
+		if damagePerFlame then
+			local flames = m_max(activeSkill.skillModList:Sum("BASE", nil, "Multiplier:SacrificialFlame"), 1)
+			local dmgBreakdown, totalDmgTaken = calcs.applyDmgTakenConversion(activeSkill, output, breakdown, "Fire", damagePerFlame * flames)
+			t_insert(dmgBreakdown, 1, s_format("%d ^8(base Fire damage)^7 * %d ^8(Sacrificial Flames)^7 = %d Fire damage", damagePerFlame, flames, damagePerFlame * flames))
+			t_insert(dmgBreakdown, 2, "")
+			t_insert(dmgBreakdown, s_format("Total Sacrificial Flame damage taken per use: %.2f", totalDmgTaken))
+			return dmgBreakdown, totalDmgTaken
+		end
+	end,
 }
 
 local function calcConvertedDamage(activeSkill, output, cfg, damageType)

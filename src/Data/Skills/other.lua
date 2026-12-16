@@ -28429,13 +28429,43 @@ skills["InfernalStepPlayer"] = {
 		[39] = { attackSpeedMultiplier = -51, baseMultiplier = 10.08, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { attackSpeedMultiplier = -51, baseMultiplier = 10.86, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
+			preDamageFunc = function(activeSkill, output, breakdown)
+				local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
+				activeSkill.skillData.averageBurstHits = strikes
+				local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+				-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
+				if strikes > 1 then
+					local averageMore = strikes / (1 + (strikes - 1) / speedMult)
+					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Infernal Step",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "infernal_step",
+			statMap = {
+				["take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"] = {
+					skill("fireDamagePerFlame")
+				},
+				["passions_rebuke_extra_flickers_per_sacrificial_flame_stack"] = {
+					mod("AdditionalFlickersPerSacrificialFlame", "BASE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" }),
+				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					skill("flickerMoreSpeed", nil)
+				},
+				["damage_+%_final_per_sacrificial_flame_stack"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" })
+				},
+				["passions_rebuke_base_flicker_count"] = {
+					skill("baseFlickers", nil)
+				},
+			},
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use", 400 },
