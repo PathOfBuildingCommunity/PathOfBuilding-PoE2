@@ -861,13 +861,11 @@ statMap = {
 #set ParryPlayer
 #flags attack melee duration shieldAttack area
 statMap = {
-	["base_maximum_active_block_distance_for_non_projectiles"] = {
-		skill("parryRangeNonProj", nil),
-		div = 10,
+	["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+		mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 	},
-	["base_maximum_active_block_distance_for_projectiles"] = {
-		skill("parryRangeProj", nil),
-		div = 10,
+	["off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+		mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 	},
 },
 #baseMod skill("debuff", true)

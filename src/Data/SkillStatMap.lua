@@ -3054,6 +3054,14 @@ return function(mod, flag, skill)
 ["base_cannot_apply_parried"] = {
 	flag("CannotParry"),
 },
+["base_maximum_active_block_distance_for_non_projectiles"] = {
+	skill("parryRangeNonProj", nil),
+	div = 10,
+},
+["base_maximum_active_block_distance_for_projectiles"] = {
+	skill("parryRangeProj", nil),
+	div = 10,
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("Damage", "INC", nil),
