@@ -9053,6 +9053,7 @@ skills["FlameblastPlayer"] = {
 	},
 			preDamageFunc = function(activeSkill, output)
 				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
+				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelTimeMultiplier
 			end,
 	statSets = {
 		[1] = {
