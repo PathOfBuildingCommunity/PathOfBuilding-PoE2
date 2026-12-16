@@ -1216,7 +1216,7 @@ statMap = {
 #from item
 #skill ValakosChargePlayer
 #set ValakosChargePlayer
-#flags auto
+#flags auto hit=false
 #mods
 #set ValakosChargeArcPlayer
 #flags auto

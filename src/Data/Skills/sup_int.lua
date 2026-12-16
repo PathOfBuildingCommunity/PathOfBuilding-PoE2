@@ -1295,6 +1295,7 @@ skills["TriggeredBurningRunesPlayer"] = {
 			},
 			baseFlags = {
 				duration = true, -- duration stat with Duration type
+				fakeHit = true,
 				spell = true, -- support-granted non-attack with SpellHit context
 			},
 			baseMods = {

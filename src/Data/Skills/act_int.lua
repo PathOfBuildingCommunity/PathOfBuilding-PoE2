@@ -10838,6 +10838,7 @@ skills["GalvanicFieldBuffPlayer"] = {
 				},
 			},
 			baseFlags = {
+				hit = false,
 				spell = true, -- Spell type
 			},
 			constantStats = {

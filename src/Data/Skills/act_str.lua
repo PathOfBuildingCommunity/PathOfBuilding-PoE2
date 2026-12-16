@@ -20019,6 +20019,7 @@ skills["ValakosChargePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "valakos_charge",
 			baseFlags = {
+				hit = false,
 				spell = true, -- Spell type
 			},
 			constantStats = {

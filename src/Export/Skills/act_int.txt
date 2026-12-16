@@ -774,7 +774,7 @@ statMap = {
 #from item
 #skill GalvanicFieldBuffPlayer
 #set GalvanicFieldBuffPlayer
-#flags auto
+#flags auto hit=false
 statMap = {
 	["galvanic_field_shock_chance_+%_final"] = {
 		mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Galvanic Field" }),
