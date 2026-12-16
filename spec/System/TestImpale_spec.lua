@@ -113,10 +113,59 @@ describe("PoE2 Impale", function()
 		assert.are.equal(22, calculate().ImpalesPerHit)
 	end)
 
-	it("requires reselecting a renamed source and saves uptime, zero extractions and enemy stacks", function()
-		groups[1].label = "Renamed"
+	it("keeps the same source when unlabeled duplicates move or the active weapon set changes", function()
+		local damage = calculate().ImpaleSourceMagnitude
+		build.skillsTab:PasteSocketGroup("Bonestorm 1/0  1")
+		table.insert(groups, 1, table.remove(groups))
+		build.skillsTab.controls.groupList:OnOrderChange(#groups, 1)
+		assert.are.equal(damage, calculate().ImpaleSourceMagnitude)
+		build.itemsTab.controls.weaponSwap2.onClick()
+		assert.are.equal(damage, calculate().ImpaleSourceMagnitude)
+		loadBuildFromXML(assert(build:SaveDB("Impale")))
+		assert.are.equal(damage, build.calcsTab.mainOutput.ImpaleSourceMagnitude)
+	end)
+
+	it("keeps a selected source when re-equipping a weapon moves its default attack", function()
+		local slot = build.itemsTab.slots["Weapon 1"]
+		local weapon = slot.selItemId
+		table.insert(groups, 1, table.remove(groups))
+		build.skillsTab.controls.groupList:OnOrderChange(#groups, 1)
+		selectSource(2)
+		local damage = calculate().ImpaleSourceMagnitude
+		slot:SetSelItemId(0)
+		calculate()
+		slot:SetSelItemId(weapon)
+		assert.are.equal(damage, calculate().ImpaleSourceMagnitude)
+		assert.are.equal("Bonestorm", groups[1].gemList[1].nameSpec)
+	end)
+
+	it("upgrades a saved positional source before its group moves", function()
+		local skill = groups[1].displaySkillList[1]
+		input.impaleSource = cacheSkillUUID(skill, build.calcsTab.mainEnv).."||"..groups[1].gemList[1].gemId.."|part=2"
+		local xml = assert(build:SaveDB("Impale"))
+		xml = xml:gsub(' lastSocketGroupId="%d+"', ''):gsub('(<Skill [^>]-)id="%d+"', '%1')
+		loadBuildFromXML(xml)
+		local damage = build.calcsTab.mainOutput.ImpaleSourceMagnitude
+		assert.is_true(damage > 0)
+		local list = build.skillsTab.socketGroupList
+		table.insert(list, 2, table.remove(list, 1))
+		build.skillsTab.controls.groupList:OnOrderChange(1, 2)
+		runCallback("OnFrame")
+		assert.are.equal(damage, build.calcsTab.mainOutput.ImpaleSourceMagnitude)
+	end)
+
+	it("does not attach a missing legacy source to a new group", function()
+		input.impaleSource = "Bonestorm_NO_SLOT_1_1_WS1|BonestormPlayer||Metadata/Items/Gems/SkillGemBonestorm"
+		groups[1].label = "Different"
 		assert.are.equal(0, calculate().ImpaleSourceMagnitude)
-		selectSource(1)
+		groups[1].label = ""
+		assert.are.equal(0, calculate().ImpaleSourceMagnitude)
+	end)
+
+	it("keeps a renamed source and saves uptime, zero extractions and enemy stacks", function()
+		local damage = calculate().ImpaleSourceMagnitude
+		groups[1].label = "Renamed"
+		assert.are.equal(damage, calculate().ImpaleSourceMagnitude)
 		input.multiplierImpalesOnEnemy = 2
 		build.configTab.varControls.impaleExtractionCount:SetText("0", true)
 		assert.are.equal(0, calculate(37).ImpalesPerHit)
@@ -225,6 +274,12 @@ describe("PoE2 Impale", function()
 		local second = calculate()
 		assert.is_true(second.ImpaleSourceMagnitude > first.ImpaleSourceMagnitude and first.ImpaleSourceMagnitude > 0)
 		assert.are.equal(2, second.ImpalesPerHit)
+		local slot = build.itemsTab.slots["Weapon 1 Swap"]
+		local weapon = slot.selItemId
+		slot:SetSelItemId(0)
+		assert.are.equal(0, calculate().ImpaleSourceMagnitude)
+		slot:SetSelItemId(weapon)
+		assert.are.equal(second.ImpaleSourceMagnitude, calculate().ImpaleSourceMagnitude)
 		groups[1].gemList[1].statSet = { FreezingTrapPlayer = 2 }
 		assert.are.equal(1, calculate().ImpalesPerHit)
 		groups[1].mainActiveSkill = 3 -- Throw
@@ -241,6 +296,9 @@ describe("PoE2 Impale", function()
 
 		build:CopyLoadout("Default", "Copy")
 		runCallback("OnFrame")
+		assert.are_not.equal(input.impaleSource, build.configTab.input.impaleSource)
+		assert.are.equal(label, source:GetSelValueByKey("label"))
+		assert.is_true(build.calcsTab.mainOutput.ImpaleSourceMagnitude > 0)
 		source:SetSel(1)
 		runCallback("OnFrame")
 		assert.are.equal("None", source:GetSelValueByKey("label"))

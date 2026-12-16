@@ -796,8 +796,8 @@ function buildMode:CopyLoadout(copyLoadoutName, loadoutName)
 
 	local newSpec = self.treeTab:CopyTree(loadout.specId, loadoutName)
 	local newItemSet = self.itemsTab:CopyItemSet(loadout.itemSetId or 1, loadoutName)
-	local newSkillSet = self.skillsTab:CopySkillSet(loadout.skillSetId or 1, loadoutName)
-	local newConfigSet = self.configTab:CopyConfigSet(loadout.configSetId or 1, loadoutName)
+	local newSkillSet, groupIds = self.skillsTab:CopySkillSet(loadout.skillSetId or 1, loadoutName)
+	local newConfigSet = self.configTab:CopyConfigSet(loadout.configSetId or 1, loadoutName, groupIds)
 
 	local copyLoadout = self:GetLoadoutByName(loadoutName)
 	self:SetActiveLoadout(copyLoadout)
@@ -824,11 +824,11 @@ function buildMode:CustomLoadout(specId, itemSetId, skillSetId, configSetId, nam
 		newItemSet = self.itemsTab:CopyItemSet(itemSetId, name)
 	end
 
-	local newSkillSet
+	local newSkillSet, groupIds
 	if skillSetId == -1 then
 		newSkillSet = self.skillsTab:NewSkillSet(#self.skillsTab.skillSets + 1, name)
 	else
-		newSkillSet = self.skillsTab:CopySkillSet(skillSetId, name)
+		newSkillSet, groupIds = self.skillsTab:CopySkillSet(skillSetId, name)
 	end
 	newSkillSet.title = name
 
@@ -836,7 +836,7 @@ function buildMode:CustomLoadout(specId, itemSetId, skillSetId, configSetId, nam
 	if configSetId == -1 then
 		newConfigSet = self.configTab:NewConfigSet(#self.configTab.configSets + 1, name)
 	else
-		newConfigSet = self.configTab:CopyConfigSet(configSetId, name)
+		newConfigSet = self.configTab:CopyConfigSet(configSetId, name, groupIds)
 	end
 
 	local customLoadout = self:GetLoadoutByName(name)

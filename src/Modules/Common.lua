@@ -938,16 +938,20 @@ function getImpaleSourceName(skill, env, statSetIndex)
 	return display
 end
 
-function getImpaleSourceId(skill, env, statSetIndex)
+function getImpaleSourceId(skill, env, statSetIndex, legacy)
 	local group = skill.socketGroup
 	-- The main group stays in the active skill list even when disabled.
-	if group and group.enabled == false then
+	if not group or not group.id or group.enabled == false then
 		return
 	end
 	local gem = skill.activeEffect.srcInstance
 	local gemId = gem and (gem.gemId or gem.skillId or gem.nameSpec) or ""
 	local part = statSetIndex and statSetIndex > 1 and "|part="..statSetIndex or ""
-	return cacheSkillUUID(skill, env) .. "|" .. (group and group.label or "") .. "|" .. gemId .. part
+	if legacy then
+		return cacheSkillUUID(skill, env) .. "|" .. (group.label or "") .. "|" .. gemId .. part
+	end
+	local gemIndex = isValueInArray(group.gemList, gem) or 1
+	return group.id.."|"..gemIndex.."|"..skill.activeEffect.grantedEffect.id.."|"..gemId..part
 end
 
 -- Global Cache related

@@ -514,6 +514,19 @@ end
 function calcs.buildOutput(build, mode)
 	-- Build output for selected main skill
 	local env, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, mode)
+	-- Upgrade an exact match from builds saved before socket groups had persistent IDs.
+	local selected = env.configInput.impaleSource
+	if mode == "MAIN" and type(selected) == "string" and selected:find("^[^|]+_WS%d+|") then
+		-- Do not retry a missing legacy source against a replacement group later.
+		env.configInput.impaleSource = "unavailable|"..selected
+		local part = tonumber(selected:match("|part=(%d+)$")) or 1
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if getImpaleSourceId(skill, env, part, true) == selected then
+				env.configInput.impaleSource = getImpaleSourceId(skill, env, part)
+				break
+			end
+		end
+	end
 	calcs.perform(env)
 
 	local output = env.player.output

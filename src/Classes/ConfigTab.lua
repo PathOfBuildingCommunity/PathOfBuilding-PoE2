@@ -1481,9 +1481,29 @@ function ConfigTabClass:NewConfigSet(configSetId, title)
 	return configSet
 end
 
-function ConfigTabClass:CopyConfigSet(configSetId, newConfigSetName)
+local function splitImpaleSource(source)
+	if type(source) == "string" then
+		local id, suffix = source:match("^(%d+)(|.*)$")
+		return tonumber(id), suffix
+	end
+end
+
+function ConfigTabClass:ReferencesSocketGroup(groupId)
+	for _, configSet in pairs(self.configSets) do
+		if splitImpaleSource(configSet.input.impaleSource) == groupId then
+			return true
+		end
+	end
+	return false
+end
+
+function ConfigTabClass:CopyConfigSet(configSetId, newConfigSetName, groupIds)
 	local configSet = self.configSets[configSetId]
 	local newConfigSet = copyTable(configSet)
+	local id, suffix = splitImpaleSource(newConfigSet.input.impaleSource)
+	if groupIds and groupIds[id] then
+		newConfigSet.input.impaleSource = groupIds[id]..suffix
+	end
 	newConfigSet.id = #self.configSets + 1
 	newConfigSet.title = newConfigSetName or configSet.title .. " (Copy)"
 	t_insert(self.configSets, newConfigSet)

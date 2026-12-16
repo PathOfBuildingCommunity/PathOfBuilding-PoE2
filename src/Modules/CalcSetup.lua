@@ -816,7 +816,7 @@ local function isGrantedSkillGroupCustomized(build, group)
 end
 
 local function cacheGrantedSkillGroupState(build, group)
-	if not isGrantedSkillGroupCustomized(build, group) then
+	if not isGrantedSkillGroupCustomized(build, group) and not build.configTab:ReferencesSocketGroup(group.id) then
 		return
 	end
 	local state = { gemList = { } }

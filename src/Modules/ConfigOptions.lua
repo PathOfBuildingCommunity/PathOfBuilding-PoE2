@@ -833,7 +833,7 @@ Huge sets the radius to 11.
 		modList:NewMod("TotalCompanionLife", "OVERRIDE", val, "Config")
 	end },
 	{ section = "Impale", col = 1 },
-	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill and part that apply Impale.\n\nGive duplicate skill groups distinct labels. Otherwise, reordering identical groups can change the source." },
+	{ var = "impaleSource", type = "list", label = "Impale Source:", list = {{ val = "", label = "None" }}, defaultIndex = 1, tooltip = "Select the skill and part that apply Impale.\n\nLabel duplicate skill groups to tell them apart in this list." },
 	{ var = "impaleUptime", type = "countAllowZero", label = "Impale uptime %:", defaultState = 100, tooltip = "Set the percentage of eligible hits that have Impales available to extract (0-100%).\n\nConsider how consistently you inflict Impales compared to how consistently you extract them." },
 	{ var = "impaleExtractionCount", type = "countAllowZero", label = "Impales Extracted per Hit:", tooltip = ImpaleExtractionTooltip },
 	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
