@@ -4218,7 +4218,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						end
 					end
 
-					local affinity = data.affinities[modLine.line:match("^Grants (.+ Affinity)$")]
+					local affinity = data.affinities[modLine.line:lower():match("^grants (.+ affinity)$")]
 					if affinity then
 						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
 						local itemCount = mainEnv and mainEnv.modDB:GetMultiplier("AffinityItem"..affinity.tag) or 0
