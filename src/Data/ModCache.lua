@@ -7501,8 +7501,8 @@ c["Every 5 seconds, gain a Verisium Infusion 130% increased Armour and Energy Sh
 c["Every 5 seconds, gain a Verisium Infusion 150% increased Armour and Energy Shield"]={nil,"Every 5 seconds, gain a Verisium Infusion 150% increased Armour and Energy Shield "}
 c["Every Rage also Grants 2% increased Freeze Buildup"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=2}},nil}
 c["Every Rage also grants 1 Life Regeneration per second"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=1}},nil}
-c["Every Rage also grants 1 Life gained per enemy killed"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="Life",type="BASE",value=1}},"  gained per enemy killed "}
-c["Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=0,name="PhysicalMin",type="BASE",value=1},[2]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=0,name="PhysicalMax",type="BASE",value=3}}," to  Attacks "}
+c["Every Rage also grants 1 Life gained per enemy killed"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="LifeOnKill",type="BASE",value=1}},nil}
+c["Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=0,name="PhysicalMin",type="BASE",value=1},[2]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=0,name="PhysicalMax",type="BASE",value=3}},nil}
 c["Every Rage also grants 1% increased Armour"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="Armour",type="INC",value=1}},nil}
 c["Every Rage also grants 1% increased Evasion Rating"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=1}},nil}
 c["Every Rage also grants 1% increased Fire Damage"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="FireDamage",type="INC",value=1}},nil}
