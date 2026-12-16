@@ -489,8 +489,8 @@ Fireball 20/0  1
 		local helmet = makeImportItem("Decorated Helm", "Helm", "test-import-bringer-of-rain")
 		helmet.frameType = 3
 		helmet.name = "The Bringer of Rain"
-		helmet.explicitMods = {
-			"You can wield Two-Handed Axes, Maces and Swords in one hand",
+		helmet.mods = {
+			explicit = { { id = "UniqueUseTwoHandedWeaponOneHand1", stats = { can_wield_2h_axe_sword_mace_in_one_hand = 1 } } },
 		}
 		local maceStrike = makeGemEntry(false, "Mace Strike", 20)
 		maceStrike.weaponRequirements = {
@@ -559,7 +559,7 @@ Fireball 20/0  1
 		build.importTab.controls.charImportItemsClearSkills.state = true
 
 		local sceptre = makeImportItem("Stoic Sceptre", "Offhand")
-		sceptre.explicitMods = { "Grants Skill: Level 20 Azmerian Wolf" }
+		sceptre.grantedSkills = { { name = "Grants Skill", values = { { "Level 20 Azmerian Wolf", 0 } } } }
 		build.importTab:ImportItemsAndSkills(buildImportPayload({ sceptre }, {
 			makeGemEntry(false, "Azmerian Wolf", 20, {
 				makeGemEntry(true, "Feeding Frenzy II", 1),
@@ -586,7 +586,7 @@ Fireball 20/0  1
 		build.configTab.modList:NewMod("Str", "BASE", 98 - build.calcsTab.mainOutput.Str, "Test")
 		build.configTab.modList:NewMod("Int", "BASE", 107 - build.calcsTab.mainOutput.Int, "Test")
 		local sceptre = makeImportItem("Stoic Sceptre", "Offhand")
-		sceptre.explicitMods = { "Grants Skill: Level 19 Discipline" }
+		sceptre.grantedSkills = { { name = "Grants Skill", values = { { "Level 19 Discipline", 0 } } } }
 		local payload = buildImportPayload({ sceptre }, {
 			makeGemEntry(false, "Discipline", 19),
 		})
@@ -712,9 +712,11 @@ Fireball 20/0  1
 			"-1 to Spirit per 2 Levels",
 			"Bonded: +8% to Quality of all Skills",
 		}
-		belt.explicitMods = {
-			"This item gains bonuses from Socketed Items as though it was a Body Armour",
-			"66% increased effect of Socketed Augment Items",
+		belt.mods = {
+			explicit = {
+				{ id = "LocalItemBenefitSocketableAsIfBodyArmourUnique__1", stats = { local_item_benefit_socketable_as_if_body_armour = 1 } },
+				{ id = "LocalSocketItemsEffectUnique__1", stats = { ["local_socketed_items_effect_+%"] = 66 } },
+			},
 		}
 
 		build.importTab:ImportItemsAndSkills(buildImportPayload({ belt }, {}))

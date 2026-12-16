@@ -144,6 +144,15 @@ local function getSortedModValue(item, listMod, sortOption, calcFunc, slotName, 
 	return value
 end
 
+-- Gives each value of an affix that rolls separately its own range
+local function fillAffixRanges(affix, rollCount)
+	local ranges = type(affix.range) == "table" and affix.range or { }
+	for roll = 1, rollCount do
+		ranges[roll] = ranges[roll] or tonumber(affix.range) or main.defaultItemAffixQuality
+	end
+	affix.range = ranges
+end
+
 local function sortModList(modList, stat, getSortValue)
 	if stat then
 		for _, listMod in ipairs(modList) do
@@ -902,17 +911,17 @@ holding Shift will put it in the second.]])
 
 	-- Section: Affix Selection
 	local maxModCount = 12
+	-- Values of a mod that roll separately each have a slider
+	local maxRollCount = 4
 	self.controls.displayItemSectionAffix = new("Control"):Control({ "TOPLEFT", self.controls.displayItemSectionCraftingSort, "BOTTOMLEFT" }, { 0, 0, 0, function()
 		if not self.displayItem or not self.displayItem.crafted then
 			return 0
 		end
 		local h = 6
 		for i = 1, maxModCount do
-			if self.controls["displayItemAffix"..i]:IsShown() then
-				h = h + 24
-				if self.controls["displayItemAffixRange"..i]:IsShown() then
-					h = h + 18
-				end
+			local drop = self.controls["displayItemAffix"..i]
+			if drop:IsShown() then
+				h = h + 24 + drop.getSliderHeight()
 			end
 		end
 		return h
@@ -962,7 +971,11 @@ holding Shift will put it in the second.]])
 			return range
 		end
 		drop = new("DropDownControl"):DropDownControl({ "TOPLEFT", prev, "TOPLEFT" }, { i == 1 and 40 or 0, 0, 418, 20 }, nil, function(index, value)
-			local affix = { modId = "None", fractured = self.displayItem[drop.outputTable][drop.outputIndex].fractured }
+			local oldAffix = self.displayItem[drop.outputTable][drop.outputIndex]
+			local affix = { modId = "None" }
+			for _, flag in ipairs(itemLib.affixFlags) do
+				affix[flag] = oldAffix[flag]
+			end
 			if value.modId then
 				affix.modId = value.modId
 				affix.range = slider.val
@@ -978,7 +991,16 @@ holding Shift will put it in the second.]])
 			self:UpdateAffixControls()
 		end)
 		drop.y = function()
-			return i == 1 and 0 or 24 + (prev.slider:IsShown() and 18 or 0)
+			return i == 1 and 0 or 24 + prev.getSliderHeight()
+		end
+		drop.getSliderHeight = function()
+			local h = slider:IsShown() and 18 or 0
+			for _, rollSlider in pairs(drop.rollSliders) do
+				if rollSlider:IsShown() then
+					h = h + 18
+				end
+			end
+			return h
 		end
 		drop.tooltipFunc = function(tooltip, mode, index, value)
 			local modList = value and value.modList
@@ -1101,7 +1123,21 @@ holding Shift will put it in the second.]])
 			local index, range = slider:GetDivVal()
 			affix.modId = drop.list[drop.selIndex].modList[index]
 
-			affix.range = verifyRange(range, index, drop)
+			range = verifyRange(range, index, drop)
+			-- The first value's slider also selects the tier, and doesn't change the other values when they roll separately
+			local _, rollCount = itemLib.getModLineRanges(self.displayItem.affixes[affix.modId])
+			drop.rollCount = rollCount > 1 and rollCount or nil
+			if drop.rollCount then
+				fillAffixRanges(affix, rollCount)
+				for k, rollSlider in pairs(drop.rollSliders) do
+					rollSlider.val = m_min(1, m_max(0, affix.range[k] or main.defaultItemAffixQuality))
+				end
+			end
+			if type(affix.range) == "table" then
+				affix.range[1] = range
+			else
+				affix.range = range
+			end
 			self.displayItem:Craft()
 			self:UpdateDisplayItemTooltip()
 		end)
@@ -1117,8 +1153,16 @@ holding Shift will put it in the second.]])
 				range = verifyRange(range, index, drop)
 				local modId = modList[index]
 				local mod = self.displayItem.affixes[modId]
-				for _, line in ipairs(mod) do
-					tooltip:AddLine(16, itemLib.applyRange(line, range))
+				local affixRange = self.displayItem[drop.outputTable][drop.outputIndex].range
+				if type(affixRange) == "table" then
+					affixRange = copyTable(affixRange)
+					affixRange[1] = range
+				else
+					affixRange = range
+				end
+				local lineRanges = itemLib.getModLineRanges(mod, affixRange)
+				for l, line in ipairs(mod) do
+					tooltip:AddLine(16, itemLib.applyRange(line, lineRanges[l]))
 				end
 				tooltip:AddSeparator(10)
 				if #modList > 1 then
@@ -1135,13 +1179,30 @@ holding Shift will put it in the second.]])
 			end
 		end
 		drop.slider = slider
+		drop.rollSliders = { }
+		for k = 2, maxRollCount do
+			local rollSlider = new("SliderControl"):SliderControl({ "TOPLEFT", drop.rollSliders[k - 1] or slider, "BOTTOMLEFT" }, { 0, 2, 100, 16 }, function(val)
+				local affix = self.displayItem[drop.outputTable][drop.outputIndex]
+				fillAffixRanges(affix, drop.rollCount)
+				affix.range[k] = val
+				self.displayItem:Craft()
+				self:UpdateDisplayItemTooltip()
+			end)
+			rollSlider.shown = function()
+				return slider:IsShown() and (drop.rollCount or 1) >= k
+			end
+			drop.rollSliders[k] = rollSlider
+			self.controls["displayItemAffixRoll" .. i .. "_" .. k] = rollSlider
+			self.controls["displayItemAffixRollLabel" .. i .. "_" .. k] = new("LabelControl"):LabelControl({ "RIGHT", rollSlider, "LEFT" }, { -4, 0, 0, 14 }, "^7Roll " .. k .. ":")
+		end
 		self.controls["displayItemAffix"..i] = drop
 		self.controls["displayItemAffixLabel" .. i] = new("LabelControl"):LabelControl({ "RIGHT", drop, "LEFT" }, { -4, 0, 0, 14 }, function()
 			return drop.outputTable == "prefixes" and "^7Prefix:" or "^7Suffix:"
 		end)
 		self.controls["displayItemAffixRange"..i] = slider
 		self.controls["displayItemAffixRangeLabel" .. i] = new("LabelControl"):LabelControl({ "RIGHT", slider, "LEFT" }, { -4, 0, 0, 14 }, function()
-			return drop.selIndex > 1 and "^7Roll:" or "^x7F7F7FRoll:"
+			local label = drop.rollCount and "Roll 1:" or "Roll:"
+			return drop.selIndex > 1 and "^7" .. label or "^x7F7F7F" .. label
 		end)
 	end
 
@@ -1162,7 +1223,7 @@ holding Shift will put it in the second.]])
 		if not self.displayItem or not self.displayItem.rangeLineList[1] then
 			return 0
 		end
-		if main.showAllItemAffixes and (self.displayItem.rarity == "UNIQUE" or self.displayItem.rarity == "RELIC") then
+		if main.showAllItemAffixes then
 			local count = #self.displayItem.rangeLineList
 			return count * 22 + 4
 		else
@@ -1173,8 +1234,7 @@ holding Shift will put it in the second.]])
 		self.controls.displayItemRangeSlider.val = self.displayItem.rangeLineList[index].range
 	end)
 	self.controls.displayItemRangeLine.shown = function()
-		return self.displayItem and self.displayItem.rangeLineList[1] ~= nil and
-		not (main.showAllItemAffixes and (self.displayItem.rarity == "UNIQUE" or self.displayItem.rarity == "RELIC"))
+		return self.displayItem and self.displayItem.rangeLineList[1] ~= nil and not main.showAllItemAffixes
 	end
 	self.controls.displayItemRangeSlider = new("SliderControl"):SliderControl({ "LEFT", self.controls.displayItemRangeLine, "RIGHT" }, { 8, 0, 100, 18 }, function(val)
 		self.displayItem.rangeLineList[self.controls.displayItemRangeLine.selIndex].range = val
@@ -1203,9 +1263,7 @@ holding Shift will put it in the second.]])
 			return ""
 		end)
 		self.controls["displayItemStackedRangeSlider"..i].shown = function()
-			return main.showAllItemAffixes and self.displayItem and
-			(self.displayItem.rarity == "UNIQUE" or self.displayItem.rarity == "RELIC") and
-			self.displayItem.rangeLineList[i] ~= nil
+			return main.showAllItemAffixes and self.displayItem and self.displayItem.rangeLineList[i] ~= nil
 		end
 
 		self.controls["displayItemStackedRangeLine"..i].shown = function()
@@ -2456,6 +2514,7 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 	control.outputIndex = outputIndex
 	control.slider.shown = false
 	control.slider.val = main.defaultItemAffixQuality or 0.5
+	control.rollCount = nil
 	local selAffix = item[outputTable][outputIndex].modId
 	if (item.type == "Jewel" and item.base.subType ~= "Abyss") then
 		for i, modId in pairs(affixList) do
@@ -2553,6 +2612,18 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 			control.slider.divCount = nil
 		end
 		control.slider.shown = true
+		-- Values after the first that roll separately get their own sliders
+		local _, rollCount = itemLib.getModLineRanges(item.affixes[selAffix])
+		if rollCount > 1 then
+			control.rollCount = rollCount
+			for roll, rollSlider in pairs(control.rollSliders) do
+				local rollRange = affixRange
+				if type(affixRange) == "table" then
+					rollRange = affixRange[roll]
+				end
+				rollSlider.val = m_min(1, m_max(0, rollRange or 0.5))
+			end
+		end
 	end
 end
 
@@ -3603,6 +3674,24 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				end
 			end
 			table.sort(modList, desecratedSortFunc)
+		elseif sourceId == "BLOODMARKED" then
+			for _, mod in pairs(self.build.data.itemMods.Bloodmarked) do
+				if self.displayItem:GetModSpawnWeight(mod) > 0 then
+					-- Mods whose value is shown as a name get one entry for each name
+					local options = itemLib.getLookupOptions(mod[1]) or { { line = mod[1] } }
+					for _, option in ipairs(options) do
+						local optionMod = copyTable(mod, true)
+						optionMod[1] = option.line
+						t_insert(modList, {
+							label = mod.affix .. "   ^8[" .. table.concat(optionMod, "/") .. "]",
+							mod = optionMod,
+							-- Bloodmarked mods are always fractured
+							type = "fractured",
+						})
+					end
+				end
+			end
+			table.sort(modList, desecratedSortFunc)
 		end
 		setDefaultSortOrder(modList)
 	end
@@ -3614,6 +3703,8 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	local hasDesecratedMods = #modList > 0
 	buildMods("RUNEINFLUENCED")
 	local hasRuneInfluencedMods = #modList > 0
+	buildMods("BLOODMARKED")
+	local hasBloodmarkedMods = #modList > 0
 	buildMods("ESSENCE") 	-- This is technically a waste if there aren't any essence mods,
 									-- but it makes it so we don't have to maintain a list of applicable essence-able base types
 	if #modList > 0 then
@@ -3624,6 +3715,9 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	if hasRuneInfluencedMods then
 		t_insert(sourceList, { label = "Rune-Influenced", sourceId = "RUNEINFLUENCED" })
+	end
+	if hasBloodmarkedMods then
+		t_insert(sourceList, { label = "Bloodmarked", sourceId = "BLOODMARKED" })
 	end
 	if self.displayItem.base.type == "Jewel" then
 		buildMods("EMOTION")
@@ -3641,7 +3735,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			if controls.custom.buf:match("%S") then
 				t_insert(item.explicitModLines, { line = controls.custom.buf, custom = true })
 			end
-		elseif sourceId == "DESECRATED" then
+		elseif sourceId == "DESECRATED" or sourceId == "BLOODMARKED" then
 			local listMod = modList[controls.modSelect.selIndex]
 			for _, line in ipairs(listMod.mod) do
 				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true, custom = true })

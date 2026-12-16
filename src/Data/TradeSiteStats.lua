@@ -4279,6 +4279,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|249",
+				["text"] = "+# to Level of all Arcane Parry Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|11",
 				["text"] = "+# to Level of all Archmage Skills",
 				["type"] = "explicit",
@@ -4339,6 +4344,26 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|265",
+				["text"] = "+# to Level of all Blade Conduit Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|248",
+				["text"] = "+# to Level of all Blade Plunge Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|284",
+				["text"] = "+# to Level of all Blade Vortex Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|276",
+				["text"] = "+# to Level of all Blade of Night Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|63",
 				["text"] = "+# to Level of all Blasphemy Skills",
 				["type"] = "explicit",
@@ -4354,8 +4379,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|272",
+				["text"] = "+# to Level of all Blood Rage Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|192",
 				["text"] = "+# to Level of all Bloodhound's Mark Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|250",
+				["text"] = "+# to Level of all Bloodied Blade Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4424,13 +4459,33 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|256",
+				["text"] = "+# to Level of all Charged Slash Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|55",
 				["text"] = "+# to Level of all Charged Staff Skills",
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|289",
+				["text"] = "+# to Level of all Cloak of Darkness Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|26",
 				["text"] = "+# to Level of all Cluster Grenade Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|281",
+				["text"] = "+# to Level of all Cluster Trap Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|286",
+				["text"] = "+# to Level of all Cobra Lash Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4444,6 +4499,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|269",
+				["text"] = "+# to Level of all Concussive Trap Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|82",
 				["text"] = "+# to Level of all Conductivity Skills",
 				["type"] = "explicit",
@@ -4451,6 +4511,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|159",
 				["text"] = "+# to Level of all Contagion Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|283",
+				["text"] = "+# to Level of all Contingency Plan Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4466,6 +4531,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|203",
 				["text"] = "+# to Level of all Cull The Weak Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|252",
+				["text"] = "+# to Level of all Cyclone Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4489,6 +4559,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|273",
+				["text"] = "+# to Level of all Detonate Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|56",
 				["text"] = "+# to Level of all Detonating Arrow Skills",
 				["type"] = "explicit",
@@ -4509,8 +4584,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|293",
+				["text"] = "+# to Level of all Duplicity Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|158",
 				["text"] = "+# to Level of all Earthquake Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|247",
+				["text"] = "+# to Level of all Earthrend Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4519,8 +4604,23 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|258",
+				["text"] = "+# to Level of all Echoing Strikes Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|290",
+				["text"] = "+# to Level of all Eclipse Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|110",
 				["text"] = "+# to Level of all Electrocuting Arrow Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|271",
+				["text"] = "+# to Level of all Electrocution Trap Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4559,6 +4659,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|253",
+				["text"] = "+# to Level of all Engage Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|230",
 				["text"] = "+# to Level of all Entangle Skills",
 				["type"] = "explicit",
@@ -4576,6 +4681,16 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|239",
 				["text"] = "+# to Level of all Eternal Rage Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|274",
+				["text"] = "+# to Level of all Ethereal Knives Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|261",
+				["text"] = "+# to Level of all Eviscerate Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4616,6 +4731,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|225",
 				["text"] = "+# to Level of all Ferocious Roar Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|268",
+				["text"] = "+# to Level of all Fire Trap Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4681,6 +4801,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|118",
 				["text"] = "+# to Level of all Freezing Salvo Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|270",
+				["text"] = "+# to Level of all Freezing Trap Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4759,8 +4884,23 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|294",
+				["text"] = "+# to Level of all Gladiator's Prowess Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|288",
+				["text"] = "+# to Level of all Grim Bargain Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|129",
 				["text"] = "+# to Level of all Grim Feast Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|257",
+				["text"] = "+# to Level of all Haemorrhage Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4864,8 +5004,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|263",
+				["text"] = "+# to Level of all Intimidate Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|205",
 				["text"] = "+# to Level of all Iron Ward Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|291",
+				["text"] = "+# to Level of all Jagged Edge Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4954,8 +5104,23 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|300",
+				["text"] = "+# to Level of all Molten Forge Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|212",
 				["text"] = "+# to Level of all Mortar Cannon Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|292",
+				["text"] = "+# to Level of all Nightmare Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|280",
+				["text"] = "+# to Level of all Null Trap Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -4989,8 +5154,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|255",
+				["text"] = "+# to Level of all Perforate Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|175",
 				["text"] = "+# to Level of all Permafrost Bolts Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|275",
+				["text"] = "+# to Level of all Pestilent Volley Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5001,6 +5176,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|25",
 				["text"] = "+# to Level of all Plasma Blast Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|267",
+				["text"] = "+# to Level of all Poison Trap Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5039,6 +5219,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|262",
+				["text"] = "+# to Level of all Rain of Steel Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|97",
 				["text"] = "+# to Level of all Raise Zombie Skills",
 				["type"] = "explicit",
@@ -5074,8 +5259,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|254",
+				["text"] = "+# to Level of all Rending Dash Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|113",
 				["text"] = "+# to Level of all Resonating Shield Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|299",
+				["text"] = "+# to Level of all Rhoa Mount Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5094,6 +5289,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|251",
+				["text"] = "+# to Level of all Sand Scour Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|297",
+				["text"] = "+# to Level of all Sandblast Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|240",
 				["text"] = "+# to Level of all Savage Fury Skills",
 				["type"] = "explicit",
@@ -5104,8 +5309,28 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|287",
+				["text"] = "+# to Level of all Scrap Collector Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|264",
+				["text"] = "+# to Level of all Seething Metal Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|33",
 				["text"] = "+# to Level of all Seismic Cry Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|277",
+				["text"] = "+# to Level of all Shadow Assault Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|278",
+				["text"] = "+# to Level of all Shadow Extraction Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5129,6 +5354,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|296",
+				["text"] = "+# to Level of all Shock and Awe Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|117",
 				["text"] = "+# to Level of all Shockburst Shards Skills",
 				["type"] = "explicit",
@@ -5141,6 +5371,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|136",
 				["text"] = "+# to Level of all Shockwave Totem Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|266",
+				["text"] = "+# to Level of all Shroud Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5204,6 +5439,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|295",
+				["text"] = "+# to Level of all Skewer Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|260",
+				["text"] = "+# to Level of all Slicing Winds Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|111",
 				["text"] = "+# to Level of all Snap Skills",
 				["type"] = "explicit",
@@ -5221,6 +5466,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|109",
 				["text"] = "+# to Level of all Solar Orb Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|245",
+				["text"] = "+# to Level of all Soul Extraction Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5251,6 +5501,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|20",
 				["text"] = "+# to Level of all Spiral Volley Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|298",
+				["text"] = "+# to Level of all Spirits of Solerai Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5394,6 +5649,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|246",
+				["text"] = "+# to Level of all Viper Strike Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|285",
+				["text"] = "+# to Level of all Viper's Bite Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|52",
 				["text"] = "+# to Level of all Volcanic Fissure Skills",
 				["type"] = "explicit",
@@ -5434,8 +5699,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_448592698|301",
+				["text"] = "+# to Level of all Weaver's Trap Skills",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_448592698|35",
 				["text"] = "+# to Level of all Whirling Assault Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|279",
+				["text"] = "+# to Level of all Whirling Blades Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5446,6 +5721,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|187",
 				["text"] = "+# to Level of all Whirlwind Lance Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|282",
+				["text"] = "+# to Level of all Whispers of the Damned Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -5476,6 +5756,11 @@ return {
 			{
 				["id"] = "explicit.stat_448592698|220",
 				["text"] = "+# to Level of all Wolf Pack Skills",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_448592698|259",
+				["text"] = "+# to Level of all Worldcutter Skills",
 				["type"] = "explicit",
 			},
 			{
@@ -6144,6 +6429,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|28272",
+				["text"] = "Allocates Autumn Forest",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|50673",
 				["text"] = "Allocates Avoiding Deflection",
 				["type"] = "explicit",
@@ -6256,6 +6546,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|48925",
 				["text"] = "Allocates Blessing of the Moon",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|57538",
+				["text"] = "Allocates Blighted Barbs",
 				["type"] = "explicit",
 			},
 			{
@@ -6651,6 +6946,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|52257",
 				["text"] = "Allocates Conductive Embrace",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|35356",
+				["text"] = "Allocates Conjurer's Catalyst",
 				["type"] = "explicit",
 			},
 			{
@@ -7219,6 +7519,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|53287",
+				["text"] = "Allocates Engineering Enigma",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|44299",
 				["text"] = "Allocates Enhanced Barrier",
 				["type"] = "explicit",
@@ -7636,6 +7941,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|46365",
 				["text"] = "Allocates Gigantic Following",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|11645",
+				["text"] = "Allocates Glaciated",
 				["type"] = "explicit",
 			},
 			{
@@ -8879,6 +9189,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|14559",
+				["text"] = "Allocates Prospero's Due",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|27417",
 				["text"] = "Allocates Prospero's Pact",
 				["type"] = "explicit",
@@ -9116,6 +9431,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|59263",
 				["text"] = "Allocates Ripping Blade",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|665",
+				["text"] = "Allocates Rivers of Blood",
 				["type"] = "explicit",
 			},
 			{
@@ -9524,6 +9844,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|50362",
+				["text"] = "Allocates Spring Well",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|63759",
 				["text"] = "Allocates Stacking Toxins",
 				["type"] = "explicit",
@@ -9616,6 +9941,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|45777",
 				["text"] = "Allocates Straight Shot",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|63086",
+				["text"] = "Allocates Strike Fast",
 				["type"] = "explicit",
 			},
 			{
@@ -9741,6 +10071,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|18419",
 				["text"] = "Allocates Tawhoa's Cultivation",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|23557",
+				["text"] = "Allocates Tawhoa's Overgrowth",
 				["type"] = "explicit",
 			},
 			{
@@ -9881,6 +10216,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|56265",
 				["text"] = "Allocates Throatseeker",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|53600",
+				["text"] = "Allocates Throne of Blades",
 				["type"] = "explicit",
 			},
 			{
@@ -10116,6 +10456,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|36507",
 				["text"] = "Allocates Vile Mending",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|24344",
+				["text"] = "Allocates Viridi's Will",
 				["type"] = "explicit",
 			},
 			{
@@ -16021,6 +16366,21 @@ return {
 			{
 				["id"] = "explicit.stat_2422708892|52",
 				["text"] = "Passives in Radius of Zealot's Oath can be Allocated without being connected to your tree",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|6",
+				["text"] = "Perfect Forgemark (Armour)",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|9",
+				["text"] = "Perfect Forgemark (Jewellery)",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.forgemarked|3",
+				["text"] = "Perfect Forgemark (Weapons)",
 				["type"] = "explicit",
 			},
 			{
@@ -24946,8 +25306,23 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.forgemarked|12",
+				["text"] = "Bloodmarked by Eldra",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.forgemarked|11",
 				["text"] = "Bloodmarked by Komaki",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|13",
+				["text"] = "Bloodmarked by Rithva",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|14",
+				["text"] = "Bloodmarked by Sevira (Jewellery)",
 				["type"] = "fractured",
 			},
 			{
@@ -25058,6 +25433,21 @@ return {
 			{
 				["id"] = "fractured.stat_731781020",
 				["text"] = "Flasks gain # charges per Second",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|10",
+				["text"] = "Forgemark (Jewel)",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|7",
+				["text"] = "Forgemark (Jewellery)",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|1",
+				["text"] = "Forgemark (Weapons)",
 				["type"] = "fractured",
 			},
 			{
@@ -25226,6 +25616,21 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.forgemarked|5",
+				["text"] = "Greater Forgemark (Armour)",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|8",
+				["text"] = "Greater Forgemark (Jewellery)",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|2",
+				["text"] = "Greater Forgemark (Weapons)",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1980802737",
 				["text"] = "Grenade Skills Fire an additional Projectile",
 				["type"] = "fractured",
@@ -25316,8 +25721,28 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_264262054|1",
+				["text"] = "Legacy of Amethyst",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|2",
+				["text"] = "Legacy of Basalt",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|3",
+				["text"] = "Legacy of Bismuth",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_264262054|4",
 				["text"] = "Legacy of Diamond",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|5",
+				["text"] = "Legacy of Gold",
 				["type"] = "fractured",
 			},
 			{
@@ -25326,8 +25751,43 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_264262054|7",
+				["text"] = "Legacy of Jade",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|8",
+				["text"] = "Legacy of Quicksilver",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|9",
+				["text"] = "Legacy of Ruby",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_264262054|10",
 				["text"] = "Legacy of Sapphire",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|11",
+				["text"] = "Legacy of Silver",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|12",
+				["text"] = "Legacy of Stibnite",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|13",
+				["text"] = "Legacy of Sulphur",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_264262054|14",
+				["text"] = "Legacy of Topaz",
 				["type"] = "fractured",
 			},
 			{
@@ -25583,6 +26043,11 @@ return {
 			{
 				["id"] = "fractured.stat_1846980580",
 				["text"] = "Notable Passive Skills in Radius also grant # to Maximum Rage",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_4145229342",
+				["text"] = "Notable Passive Skills in Radius also grant #% Surpassing Chance to create an additional Fissure",
 				["type"] = "fractured",
 			},
 			{
@@ -26046,6 +26511,21 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.forgemarked|6",
+				["text"] = "Perfect Forgemark (Armour)",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|9",
+				["text"] = "Perfect Forgemark (Jewellery)",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|3",
+				["text"] = "Perfect Forgemark (Weapons)",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_860496443",
 				["text"] = "Physical Spell Hits inflict Bleeding",
 				["type"] = "fractured",
@@ -26288,6 +26768,11 @@ return {
 			{
 				["id"] = "fractured.stat_2809428780",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Spears",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_1417549986",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Swords",
 				["type"] = "fractured",
 			},
 			{
@@ -27622,6 +28107,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|28272",
+				["text"] = "Allocates Autumn Forest",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|50673",
 				["text"] = "Allocates Avoiding Deflection",
 				["type"] = "crafted",
@@ -27734,6 +28224,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|48925",
 				["text"] = "Allocates Blessing of the Moon",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|57538",
+				["text"] = "Allocates Blighted Barbs",
 				["type"] = "crafted",
 			},
 			{
@@ -28119,6 +28614,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|52257",
 				["text"] = "Allocates Conductive Embrace",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|35356",
+				["text"] = "Allocates Conjurer's Catalyst",
 				["type"] = "crafted",
 			},
 			{
@@ -28682,6 +29182,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|53287",
+				["text"] = "Allocates Engineering Enigma",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|44299",
 				["text"] = "Allocates Enhanced Barrier",
 				["type"] = "crafted",
@@ -29099,6 +29604,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|46365",
 				["text"] = "Allocates Gigantic Following",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|11645",
+				["text"] = "Allocates Glaciated",
 				["type"] = "crafted",
 			},
 			{
@@ -30332,6 +30842,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|14559",
+				["text"] = "Allocates Prospero's Due",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|54998",
 				["text"] = "Allocates Protraction",
 				["type"] = "crafted",
@@ -30559,6 +31074,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|8957",
 				["text"] = "Allocates Right Hand of Darkness",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|665",
+				["text"] = "Allocates Rivers of Blood",
 				["type"] = "crafted",
 			},
 			{
@@ -30912,6 +31432,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|46565",
+				["text"] = "Allocates Spirit of Daresso",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|9328",
 				["text"] = "Allocates Spirit of the Bear",
 				["type"] = "crafted",
@@ -30954,6 +31479,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|11578",
 				["text"] = "Allocates Spreading Shocks",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|50362",
+				["text"] = "Allocates Spring Well",
 				["type"] = "crafted",
 			},
 			{
@@ -31049,6 +31579,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|45777",
 				["text"] = "Allocates Straight Shot",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|63086",
+				["text"] = "Allocates Strike Fast",
 				["type"] = "crafted",
 			},
 			{
@@ -31174,6 +31709,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|18419",
 				["text"] = "Allocates Tawhoa's Cultivation",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|23557",
+				["text"] = "Allocates Tawhoa's Overgrowth",
 				["type"] = "crafted",
 			},
 			{
@@ -31314,6 +31854,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|56265",
 				["text"] = "Allocates Throatseeker",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|53600",
+				["text"] = "Allocates Throne of Blades",
 				["type"] = "crafted",
 			},
 			{
@@ -31549,6 +32094,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|36507",
 				["text"] = "Allocates Vile Mending",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|24344",
+				["text"] = "Allocates Viridi's Will",
 				["type"] = "crafted",
 			},
 			{
@@ -37844,6 +38394,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_4253454700",
+				["text"] = "#% Chance to Block",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_2650263616",
 				["text"] = "#% Life Recovery from Flasks also applies to Runic Ward",
 				["type"] = "augment",
@@ -38021,6 +38576,11 @@ return {
 			{
 				["id"] = "rune.stat_3151560620",
 				["text"] = "#% increased Damage per each different Companion in your Presence",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_1513447578",
+				["text"] = "#% increased Damage while on Low Life",
 				["type"] = "augment",
 			},
 			{
@@ -39119,6 +39679,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_2863421619",
+				["text"] = "Bonded: #% increased Energy Shield Recharge Rate",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_2855182251",
 				["text"] = "Bonded: #% increased Evasion Rating",
 				["type"] = "augment",
@@ -39669,6 +40234,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_4153164936",
+				["text"] = "Bonded: Gain #% of Damage as Extra Cold Damage",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_635535560",
 				["text"] = "Bonded: Gain #% of Damage as Extra Physical Damage",
 				["type"] = "augment",
@@ -39889,6 +40459,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_876831634",
+				["text"] = "Cannot be Frozen",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_331731406",
 				["text"] = "Cannot be Ignited",
 				["type"] = "augment",
@@ -40051,6 +40626,11 @@ return {
 			{
 				["id"] = "rune.stat_1895552497",
 				["text"] = "Every 5 Rage also grants #% of Damage taken Recouped as Life",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_990861711",
+				["text"] = "Every Rage also grants # Life Regeneration per second",
 				["type"] = "augment",
 			},
 			{
@@ -40474,6 +41054,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_998711981",
+				["text"] = "Runic Influx",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_2579974553",
 				["text"] = "Runic Ward Regeneration Rate is doubled",
 				["type"] = "augment",
@@ -40536,6 +41121,11 @@ return {
 			{
 				["id"] = "rune.stat_138409382",
 				["text"] = "Traps have #% Surpassing Chance to Rearm",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_2244366478",
+				["text"] = "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
 				["type"] = "augment",
 			},
 			{
@@ -40852,6 +41442,11 @@ return {
 			{
 				["id"] = "desecrated.stat_102379172",
 				["text"] = "# to maximum number of Summoned Totems which use Melee Attacks",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_202130147",
+				["text"] = "#% Surpassing Chance to create an additional Fissure",
 				["type"] = "desecrated",
 			},
 			{
@@ -43535,8 +44130,18 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_4145229342",
+				["text"] = "Notable Passive Skills in Radius also grant #% Surpassing Chance to create an additional Fissure",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_1800303440",
 				["text"] = "Notable Passive Skills in Radius also grant #% Surpassing chance to Pierce a target",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_3121643068",
+				["text"] = "Notable Passive Skills in Radius also grant #% Surpassing chance to extract an additional Impale",
 				["type"] = "desecrated",
 			},
 			{
@@ -44285,6 +44890,11 @@ return {
 				["type"] = "desecrated",
 			},
 			{
+				["id"] = "desecrated.stat_1202697865",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Ambushing Skills",
+				["type"] = "desecrated",
+			},
+			{
 				["id"] = "desecrated.stat_945774314",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Bows",
 				["type"] = "desecrated",
@@ -44322,6 +44932,11 @@ return {
 			{
 				["id"] = "desecrated.stat_2809428780",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Spears",
+				["type"] = "desecrated",
+			},
+			{
+				["id"] = "desecrated.stat_1417549986",
+				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Swords",
 				["type"] = "desecrated",
 			},
 			{

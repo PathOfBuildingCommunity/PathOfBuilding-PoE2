@@ -701,7 +701,7 @@ describe("TestItemParse", function()
 	it("keeps legacy base implicit variants as implicits", function()
 		for _, rawUnique in ipairs(data.uniques.belt) do
 			if rawUnique:match("Goregirdle") then
-				assert(rawUnique:find("Implicits: 3\n{variant:2}+(140-180) to Armour\n{variant:1}+(100-140) to Armour\nHas (1-3) Charm Slot", 1, true))
+				assert(rawUnique:find("Implicits: 3\n{variant:2}{tags:defences,armour}+(140-180) to Armour\n{variant:1}{tags:defences,armour}+(100-140) to Armour\n{tags:charm}Has (1-3) Charm Slot", 1, true))
 				return
 			end
 		end
@@ -1502,7 +1502,6 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals("Adds 8 to 13 Cold damage to Attacks", item.explicitModLines[1].line)
 	end)
 
-	-- GGG scales each mod line separately here, but PoB scales them both together, so this parsing is a bit wonky
 	it("parses multi-line mod", function()
 		local item = new("Item"):Item(raw([[
 			{ Prefix Modifier "Bishop's" (Tier: 3) — Life, Defences }
@@ -1510,8 +1509,11 @@ describe("TestAdvancedItemParse #item", function()
 			+31(26-32) to maximum Life
 		]], "Ancestral Tiara"))
 		assert.are.equals("LocalIncreasedEnergyShieldAndLife4", item.prefixes[1].modId)
-		assert.are.equals(0, item.prefixes[1].range)
+		-- Each line of the mod rolls separately
+		assert.are.same({ 0, 0.833333 }, item.prefixes[1].range)
 		assert.are.equals(0.833333, item.explicitModLines[2].range)
+		item:Craft()
+		assert.are.equals("+31 to maximum Life", item.explicitModLines[2].line)
 	end)
 
 	it("resets linePrefix", function() 
@@ -1614,7 +1616,7 @@ describe("TestAdvancedItemParse #item", function()
 			+8(6-10)% to Fire Resistance
 		]]))
 		assert.are.equals(8, item.enchantModLines[1].modList[1].value)
-		assert.are.equals("energyshield", item.enchantModLines[1].modTags[1])
+		assert.are.equals("energy_shield", item.enchantModLines[1].modTags[1])
 	end)
 
 	it("parses junk", function()
