@@ -49,5 +49,16 @@ UniqueLocalIncreasedPhysicalDamagePercent24
 UniqueLocalNoCriticalStrikeMultiplier2
 UniqueGlobalCooldownRecovery2
 UniqueGainDisorderlyConductEveryXGrenadeSkills
+]],[[
+Penance
+Conscripted Instrument
+Implicits: 1
+Grants Skill: Level (1-20) Graven Stakes
+UniqueLocalIncreasedPhysicalDamagePercent15
+UniqueProjectileSpeed4
+UniqueLocalIncreasedAttackSpeed43
+UniqueAdditionalMaximumImpaleStacks1
+UniqueInactiveCrossbowAmmoOverload1
+UniqueLocalExplodeOnKillPerImpale1
 ]],
 }
