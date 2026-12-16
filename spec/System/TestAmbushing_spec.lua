@@ -28,8 +28,8 @@ describe("TestAmbushing", function()
 		build.itemsTab.slots[slot]:SetSelItemId(items[#items].id)
 	end
 
-	local function setAmbushing(state)
-		build.configTab.input.conditionAmbushing = state
+	local function setInStealth(state)
+		build.configTab.input.conditionInStealth = state
 	end
 
 	local function dagger(base, implicit)
@@ -55,8 +55,8 @@ describe("TestAmbushing", function()
 		assertCleanParse("Ambushing Strikes are Lunaris Boosted")
 	end)
 
-	it("only applies 'with Ambushing Skills' modifiers while the Ambushing config is enabled", function()
-		local ctrl = build.configTab.varControls.conditionAmbushing
+	it("only applies 'with Ambushing Skills' modifiers while you are in Stealth", function()
+		local ctrl = build.configTab.varControls.conditionInStealth
 		assert.is_not_nil(ctrl)
 		assert.False(ctrl.shown())
 
@@ -70,12 +70,12 @@ describe("TestAmbushing", function()
 		local baseMulti = baseOut.MainHand.CritMultiplier
 		assert.True(baseHit > 0)
 
-		setAmbushing(true)
+		setInStealth(true)
 		local onOut = recalc()
 		assert.True(math.abs(onOut.MainHand.AverageHit / baseHit - 2) < 0.2) -- 100% increased damage, plus the extra crit multiplier
 		assert.True(onOut.MainHand.CritMultiplier > baseMulti)
 
-		setAmbushing(false)
+		setInStealth(false)
 		local offOut = recalc()
 		assert.are.equals(baseHit, offOut.MainHand.AverageHit)
 		assert.are.equals(baseMulti, offOut.MainHand.CritMultiplier)
@@ -86,7 +86,7 @@ describe("TestAmbushing", function()
 		local baseOut = recalc("100% increased Damage with Ambushing Skills")
 		local baseDamage = baseOut.AverageDamage
 		assert.True(baseDamage > 0)
-		setAmbushing(true)
+		setInStealth(true)
 		assert.are.equals(baseDamage, recalc().AverageDamage)
 	end)
 
@@ -95,17 +95,17 @@ describe("TestAmbushing", function()
 		local lucky = dagger("Engraved Knife", "Damage of Ambushing Hits with this weapon is Lucky")
 		setupDaggerStab(lucky)
 		local baseHit = recalc("").MainHand.AverageHit
-		setAmbushing(true)
+		setInStealth(true)
 		assert.True(recalc().MainHand.AverageHit > baseHit)
 
 		-- The lucky dagger in the off hand must not affect Stabs made with the main hand dagger
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(0)
 		build.itemsTab.slots["Weapon 2"]:SetSelItemId(0)
-		setAmbushing(false)
+		setInStealth(false)
 		equip("Weapon 1", "Rarity: Normal\nGlass Shank")
 		equip("Weapon 2", lucky)
 		local plainOut = recalc()
-		setAmbushing(true)
+		setInStealth(true)
 		local ambushOut = recalc()
 		assert.are.equals(plainOut.MainHand.AverageHit, ambushOut.MainHand.AverageHit)
 	end)
@@ -117,7 +117,7 @@ describe("TestAmbushing", function()
 		assert.True(baseOut.MainHand.PhysicalHitAverage > 0)
 		assert.are.equals(0, baseOut.MainHand.ColdHitAverage)
 
-		setAmbushing(true)
+		setInStealth(true)
 		local onOut = recalc()
 		assert.are.equals(0, onOut.MainHand.PhysicalHitAverage)
 		assert.True(onOut.MainHand.ColdHitAverage > 0)
@@ -134,7 +134,7 @@ describe("TestAmbushing", function()
 	it("Ambushing Hits inflict Bleeding from the weapon only while Ambushing", function()
 		setupDaggerStab(dagger("Obsidian Dagger", "Ambushing Hits with this weapon inflict Bleeding"))
 		assert.are.equals(0, recalc("").MainHand.BleedChanceOnHit)
-		setAmbushing(true)
+		setInStealth(true)
 		assert.are.equals(100, recalc().MainHand.BleedChanceOnHit)
 	end)
 end)
