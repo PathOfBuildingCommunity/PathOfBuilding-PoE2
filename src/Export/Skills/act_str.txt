@@ -1609,17 +1609,43 @@ statMap = {
 #skillEnd
 
 #skill PerforatePlayer
+preDamageFunc = function(activeSkill, output, breakdown)
+	local interval = activeSkill.skillData.hitTimeOverride
+	if activeSkill.skillData.perforateDrill and interval and interval > 0 then
+		-- The drill seems to last 0.8 sec
+		activeSkill.skillData.averageBurstHits = math.floor(0.8 / interval) + 1
+	end
+end,
 #set PerforatePlayer
 #flags auto
 #mods
 #set PerforateFinalStrikeDrillPlayer
 #flags auto
+infoMessage = "DPS while the drill is hitting an enemy",
+statMap = {
+	["perforate_drill_hit_frequency_ms"] = {
+		skill("hitTimeOverride", nil),
+		skill("perforateDrill", true),
+		div = 1000,
+	},
+	["perforate_area_of_effect_+%_final_with_two_handed_weapon"] = {
+		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "UsingTwoHandedWeapon" }),
+	},
+},
 #mods
 #set PerforateFinalStrikeBloodSlashPlayer
 #flags auto
+infoMessage = "Damage of every wave hitting",
 #mods
 #set PerforateFinalStrikeMiniSandPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
+statMap = {
+	["sand_disk_hit_frequency_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 

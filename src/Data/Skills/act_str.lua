@@ -26393,6 +26393,13 @@ skills["PerforatePlayer"] = {
 		[39] = { attackSpeedMultiplier = 30, baseMultiplier = 3.55, levelRequirement = 90, cost = { Mana = 107, }, },
 		[40] = { attackSpeedMultiplier = 30, baseMultiplier = 3.72, levelRequirement = 90, cost = { Mana = 114, }, },
 	},
+			preDamageFunc = function(activeSkill, output, breakdown)
+				local interval = activeSkill.skillData.hitTimeOverride
+				if activeSkill.skillData.perforateDrill and interval and interval > 0 then
+					-- The drill seems to last 0.8 sec
+					activeSkill.skillData.averageBurstHits = math.floor(0.8 / interval) + 1
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Strikes",
@@ -26464,6 +26471,17 @@ skills["PerforatePlayer"] = {
 			label = "Drill",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "perforate_statset_1",
+			infoMessage = "DPS while the drill is hitting an enemy",
+			statMap = {
+				["perforate_drill_hit_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					skill("perforateDrill", true),
+					div = 1000,
+				},
+				["perforate_area_of_effect_+%_final_with_two_handed_weapon"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "UsingTwoHandedWeapon" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26536,6 +26554,7 @@ skills["PerforatePlayer"] = {
 			label = "Blood Waves",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "perforate_statset_2",
+			infoMessage = "Damage of every wave hitting",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26607,6 +26626,13 @@ skills["PerforatePlayer"] = {
 			label = "Sand Disks",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "perforate_statset_3",
+			infoMessage = "DPS of a single disk",
+			statMap = {
+				["sand_disk_hit_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
