@@ -44,9 +44,10 @@ local COMMANDS = {
 	{ action = "set_view", params = { "view" }, description = "Switch the visible tab (BUILD mode only): TREE, SKILLS, ITEMS, CALCS, CONFIG, NOTES, IMPORT, PARTY, COMPARE." },
 	{ action = "save", params = {}, description = "Save the active build to its XML file." },
 	{ action = "auto_save", params = { "enabled" }, description = "Automatically save after every mutating command, keeping the build XML in sync with the GUI." },
-	{ action = "tree_alloc", params = { "nodes" }, description = "Allocate passive nodes by ID; paths are allocated too. Per-node results are returned." },
-	{ action = "tree_dealloc", params = { "nodes" }, description = "Deallocate passive nodes by ID; dependent nodes are removed too." },
+	{ action = "tree_alloc", params = { "nodes" }, description = "Allocate passive nodes by ID; paths are allocated too. Per-node results plus changedNodes (every node actually affected, auto-pathed included) are returned." },
+	{ action = "tree_dealloc", params = { "nodes" }, description = "Deallocate passive nodes by ID; dependent nodes are removed too and listed in changedNodes." },
 	{ action = "tree_reset", params = {}, description = "Clear all allocated passives on the active spec (class starts stay)." },
+	{ action = "tree_list", params = {}, description = "List allocated passive node IDs on the active spec (class start included), sorted." },
 	{ action = "tree_search", params = { "query" }, description = "Set the passive tree search string." },
 	{ action = "spec_set", params = { "index" }, description = "Switch the active passive spec (1-based)." },
 	{ action = "skill_set_main", params = { "index" }, description = "Select the main skill group (1-based)." },
@@ -144,6 +145,10 @@ function agentBridge:GetStatus()
 			status.specCount = #buildMode.treeTab.specList
 		end
 		status.mainSocketGroup = buildMode.mainSocketGroup
+		-- True when the GUI has unsaved changes: the build XML on disk (what
+		-- the pob2 CLI reads) then lags behind the GUI. Agents must save
+		-- (or enable auto_save) before trusting CLI-side verification.
+		status.modified = buildMode.modFlag == true
 	end
 	status.autoSave = self.autoSave == true
 	return status
@@ -207,6 +212,12 @@ function agentBridge:TreeAlloc(nodeIds, dealloc)
 	if not spec then
 		return fail("no build loaded")
 	end
+	-- Snapshot allocations so auto-pathed (alloc) and dependent-removed
+	-- (dealloc) nodes show up in the result, not just requested nodes.
+	local before = { }
+	for key, node in pairs(spec.allocNodes or { }) do
+		before[node.id or key] = true
+	end
 	local results = { }
 	for _, id in ipairs(nodeIds) do
 		local node = spec.nodes[id]
@@ -233,11 +244,26 @@ function agentBridge:TreeAlloc(nodeIds, dealloc)
 			table.insert(results, { node = id, ok = node.alloc == true, allocated = node.alloc == true })
 		end
 	end
+	local changed = { }
+	local after = { }
+	for key, node in pairs(spec.allocNodes or { }) do
+		local nid = node.id or key
+		after[nid] = true
+		if not before[nid] then
+			table.insert(changed, { node = nid, allocated = true })
+		end
+	end
+	for nid in pairs(before) do
+		if not after[nid] then
+			table.insert(changed, { node = nid, allocated = false })
+		end
+	end
+	table.sort(changed, function(a, b) return a.node < b.node end)
 	spec:AddUndoState()
 	build.buildFlag = true
 	build.modFlag = true
 	local saved = self:MaybeSave(build)
-	return ok({ nodes = results, allocatedCount = spec:CountAllocNodes(), saved = saved })
+	return ok({ nodes = results, changedNodes = changed, allocatedCount = spec:CountAllocNodes(), saved = saved })
 end
 
 function agentBridge:Handle(command)
@@ -304,6 +330,16 @@ function agentBridge:Handle(command)
 		build.modFlag = true
 		local saved = self:MaybeSave(build)
 		return ok({ allocatedCount = build.spec:CountAllocNodes(), saved = saved })
+	elseif action == "tree_list" then
+		if not build or not build.spec then
+			return fail("no build loaded")
+		end
+		local ids = { }
+		for key, node in pairs(build.spec.allocNodes or { }) do
+			table.insert(ids, node.id or key)
+		end
+		table.sort(ids)
+		return ok({ nodes = ids, allocatedCount = build.spec:CountAllocNodes() })
 	elseif action == "tree_search" then
 		if not build or not build.treeTab then
 			return fail("no build loaded")
