@@ -375,6 +375,29 @@ function itemLib.getAffixPool(base)
 		or data.itemMods.Item
 end
 
+-- Returns the lines that a mod line can roll as when its value is shown as a name, e.g. "Legacy of (1-14)"
+-- Each option has the value as index and the line with the name filled in
+function itemLib.getLookupOptions(line)
+	local key = line:gsub(itemLib.rangePattern, "#"):gsub("%d+", "#")
+	local _, count = key:gsub("#", "")
+	local scalability = count == 1 and data.modScalability[key]
+	local formats = scalability and scalability[1] and scalability[1].formats
+	local lookup = formats and data.statLookups[formats[1]]
+	if not lookup then
+		return
+	end
+	local min, max = line:match("%((%d+)%-(%d+)%)")
+	min = tonumber(min or line:match("%d+"))
+	local options = { }
+	for index = min, tonumber(max) or min do
+		local name = lookup[index]
+		if name then
+			t_insert(options, { index = index, line = key:gsub("#", function() return name end) })
+		end
+	end
+	return options
+end
+
 -- Creates a mod line for line number index of a mod
 function itemLib.newModLine(mod, index, line)
 	local modLine = { line = line, order = mod.statOrder[index], type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable }
