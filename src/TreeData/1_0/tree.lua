@@ -3729,6 +3729,21 @@ return {
 				[5]=68
 			}
 		},
+		["oils_108_108_RGBA.dds.zst"]={
+			Contempt=11,
+			Despair=7,
+			Disgust=8,
+			Envy=9,
+			Fear=1,
+			Ferocity=12,
+			Greed=4,
+			Guilt=5,
+			Ire=6,
+			Isolation=2,
+			Melancholy=13,
+			Paranoia=10,
+			Suffering=3
+		},
 		["skills-disabled_128_128_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachFlameDoubles.dds"]=1,
 			["Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachWalk.dds"]=2,
@@ -3788,394 +3803,407 @@ return {
 			["Art/2DArt/SkillIcons/passives/AzmeriWildBoarNotable.dds"]=56,
 			["Art/2DArt/SkillIcons/passives/AzmeriWildOxNotable.dds"]=57,
 			["Art/2DArt/SkillIcons/passives/BannerAreaNotable.dds"]=58,
-			["Art/2DArt/SkillIcons/passives/Blood2.dds"]=59,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCritDamagePerLife.dds"]=60,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds"]=61,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageDamageLeechedLife.dds"]=62,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageExsanguinate.dds"]=63,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageGainLifeEnergyShield.dds"]=64,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageHigherSpellBaseCritStrike.dds"]=65,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLeaveBloodOrbs.dds"]=66,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLifeLoss.dds"]=67,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageSaguineTides.dds"]=68,
-			["Art/2DArt/SkillIcons/passives/BowDamage.dds"]=69,
-			["Art/2DArt/SkillIcons/passives/BucklersNotable1.dds"]=70,
-			["Art/2DArt/SkillIcons/passives/BulwarkKeystone.dds"]=71,
-			["Art/2DArt/SkillIcons/passives/BuriedBladesNotable.dds"]=72,
-			["Art/2DArt/SkillIcons/passives/ChainingProjectiles.dds"]=73,
-			["Art/2DArt/SkillIcons/passives/ChaosDamage2.dds"]=74,
-			["Art/2DArt/SkillIcons/passives/ChaosDamageOverTimeNotable.dds"]=75,
-			["Art/2DArt/SkillIcons/passives/CharmNotable1.dds"]=76,
-			["Art/2DArt/SkillIcons/passives/ClawsOfTheMagpie.dds"]=77,
-			["Art/2DArt/SkillIcons/passives/ColdAndFireHybridNotable.dds"]=78,
-			["Art/2DArt/SkillIcons/passives/CompanionsNotable1.dds"]=79,
-			["Art/2DArt/SkillIcons/passives/CrimsonAssaultKeystone.dds"]=80,
-			["Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.dds"]=81,
-			["Art/2DArt/SkillIcons/passives/CrossbowNotable.dds"]=82,
-			["Art/2DArt/SkillIcons/passives/CurseEffectNotable.dds"]=83,
-			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNotable.dds"]=84,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.dds"]=85,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.dds"]=86,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesGeneration.dds"]=87,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesHaveMoreEffect.dds"]=88,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeGrantsTwoAdditionalProjectiles.dds"]=89,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeLingeringMirage.dds"]=90,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMarkEnemiesSpread.dds"]=91,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds"]=92,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeProjectileDamageChoose.dds"]=93,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeTailwind.dds"]=94,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNotable.dds"]=95,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNotable.dds"]=96,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable1.dds"]=97,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable2.dds"]=98,
-			["Art/2DArt/SkillIcons/passives/DexterityDazeNotable.dds"]=99,
-			["Art/2DArt/SkillIcons/passives/DexterityImpaleNotable.dds"]=100,
-			["Art/2DArt/SkillIcons/passives/DexterityStealthNotable.dds"]=101,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/ElementalDamageTakenFromMana.dds"]=102,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/EnergyShieldPhyDmgReduction.dds"]=103,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnEmberSlash.dds"]=104,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnFlameRunes.dds"]=105,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnMeteoricSlam.dds"]=106,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FocusStaff.dds"]=107,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/MoreEnergyShieldRechargeRate.dds"]=108,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnCorpseBeetles.dds"]=109,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnDaggerslamSkill.dds"]=110,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnExplosiveTeleport.dds"]=111,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonFireDjinn.dds"]=112,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonSandDjinn.dds"]=113,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonWaterDjinn.dds"]=114,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/TimelostJewelsLargerRadius.dds"]=115,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnChiilldedGroundBurst.dds"]=116,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnCommandOasis.dds"]=117,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnESRechargeCommand.dds"]=118,
-			["Art/2DArt/SkillIcons/passives/DruidAlternateEnergyShield.dds"]=119,
-			["Art/2DArt/SkillIcons/passives/DruidAnimism.dds"]=120,
-			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNotable.dds"]=121,
-			["Art/2DArt/SkillIcons/passives/DruidRageKeystone.dds"]=122,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNotable.dds"]=123,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNotable.dds"]=124,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNotable.dds"]=125,
-			["Art/2DArt/SkillIcons/passives/DruidWildsurgeIncantation.dds"]=126,
-			["Art/2DArt/SkillIcons/passives/ElementalDamagewithAttacks2.dds"]=127,
-			["Art/2DArt/SkillIcons/passives/ElementalDominion2.dds"]=128,
-			["Art/2DArt/SkillIcons/passives/ElementalResistance2.dds"]=129,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldManaThreshold.dds"]=130,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflect.dds"]=131,
-			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=132,
-			["Art/2DArt/SkillIcons/passives/FasterBleeding2.dds"]=133,
-			["Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.dds"]=134,
-			["Art/2DArt/SkillIcons/passives/FlaskNotableCritStrikeRecharge.dds"]=135,
-			["Art/2DArt/SkillIcons/passives/FlaskNotableFlasksLastLonger.dds"]=136,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBarrier.dds"]=137,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBuffSkillsReserveLessSpirit.dds"]=138,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingHighestAttributeSatisfiesGemRequirements.dds"]=139,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingInherentBonusesFromAttributesDouble.dds"]=140,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelAllSkillGems.dds"]=141,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.dds"]=142,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.dds"]=143,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.dds"]=144,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingMaxElementalResistanceSupportColour.dds"]=145,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSameSupportMultipleTimes.dds"]=146,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSkillsAdditionalSupport.dds"]=147,
-			["Art/2DArt/SkillIcons/passives/GiantBloodKeystone.dds"]=148,
-			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=149,
-			["Art/2DArt/SkillIcons/passives/GrenadeNotable.dds"]=150,
-			["Art/2DArt/SkillIcons/passives/Harrier.dds"]=151,
-			["Art/2DArt/SkillIcons/passives/HeartstopperKeystone.dds"]=152,
-			["Art/2DArt/SkillIcons/passives/Hearty.dds"]=153,
-			["Art/2DArt/SkillIcons/passives/HiredKiller2.dds"]=154,
-			["Art/2DArt/SkillIcons/passives/HollowPalmTechniqueKeystone.dds"]=155,
-			["Art/2DArt/SkillIcons/passives/Hunter.dds"]=156,
-			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNotable.dds"]=157,
-			["Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds"]=158,
-			["Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds"]=159,
-			["Art/2DArt/SkillIcons/passives/IncreasedPhysicalDamage.dds"]=160,
-			["Art/2DArt/SkillIcons/passives/Infernalist/ApocalypticVisions.dds"]=161,
-			["Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds"]=162,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds"]=163,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToEnergyShield.dds"]=164,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToMana.dds"]=165,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToSpirit.dds"]=166,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon1.dds"]=167,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon2.dds"]=168,
-			["Art/2DArt/SkillIcons/passives/Infernalist/MoltenFury.dds"]=169,
-			["Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds"]=170,
-			["Art/2DArt/SkillIcons/passives/Infernalist/ViolentEnds.dds"]=171,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.dds"]=172,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorExpertPlanning.dds"]=173,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.dds"]=174,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorLeaveNoTrace.dds"]=175,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.dds"]=176,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorPerfectCrime.dds"]=177,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorStolenSight.dds"]=178,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetLabyrinth.dds"]=179,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds"]=180,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetThaumaturgeLaboratory.dds"]=181,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorUltimateHeist.dds"]=182,
-			["Art/2DArt/SkillIcons/passives/InstillationsNotable1.dds"]=183,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerChillChanceBasedOnDamage.dds"]=184,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerCriticalStrikesIgnoreResistances.dds"]=185,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEnergyDoubled.dds"]=186,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionEnergyShieldGrantsSpirit.dds"]=187,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionGrantsPhysicalDamageReduction.dds"]=188,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds"]=189,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerShockMagnitude.dds"]=190,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerUnboundAvatar.dds"]=191,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerWildStrike.dds"]=192,
-			["Art/2DArt/SkillIcons/passives/KeystoneAvatarOfFire.dds"]=193,
-			["Art/2DArt/SkillIcons/passives/KeystoneBloodMagic.dds"]=194,
-			["Art/2DArt/SkillIcons/passives/KeystoneChaosInoculation.dds"]=195,
-			["Art/2DArt/SkillIcons/passives/KeystoneConduit.dds"]=196,
-			["Art/2DArt/SkillIcons/passives/KeystoneEldritchBattery.dds"]=197,
-			["Art/2DArt/SkillIcons/passives/KeystoneElementalEquilibrium.dds"]=198,
-			["Art/2DArt/SkillIcons/passives/KeystoneIronReflexes.dds"]=199,
-			["Art/2DArt/SkillIcons/passives/KeystonePainAttunement.dds"]=200,
-			["Art/2DArt/SkillIcons/passives/KeystoneResoluteTechnique.dds"]=201,
-			["Art/2DArt/SkillIcons/passives/KeystoneUnwaveringStance.dds"]=202,
-			["Art/2DArt/SkillIcons/passives/KeystoneWhispersOfDoom.dds"]=203,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerBase.dds"]=204,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds"]=205,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.dds"]=206,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds"]=207,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds"]=208,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.dds"]=209,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBlockGuardBuff.dds"]=210,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotCharge.dds"]=211,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.dds"]=212,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.dds"]=213,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMultichoice.dds"]=214,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightHonourableCombatant.dds"]=215,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightMaxHonourShrineBuff.dds"]=216,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightSummonSquire.dds"]=217,
-			["Art/2DArt/SkillIcons/passives/Lich/LichApplyAdditionalCurses.dds"]=218,
-			["Art/2DArt/SkillIcons/passives/Lich/LichCursedEnemiesExplodeChaos.dds"]=219,
-			["Art/2DArt/SkillIcons/passives/Lich/LichImprovedUnholyMight.dds"]=220,
-			["Art/2DArt/SkillIcons/passives/Lich/LichLifeCannotChangeWhileES.dds"]=221,
-			["Art/2DArt/SkillIcons/passives/Lich/LichManaRegenBasedOnMaxLife.dds"]=222,
-			["Art/2DArt/SkillIcons/passives/Lich/LichSpellCostESandMoreDMG.dds"]=223,
-			["Art/2DArt/SkillIcons/passives/Lich/LichSpellsConsumePowerCharges.dds"]=224,
-			["Art/2DArt/SkillIcons/passives/Lich/LichUnholyMight.dds"]=225,
-			["Art/2DArt/SkillIcons/passives/LifeRecoupNotable.dds"]=226,
-			["Art/2DArt/SkillIcons/passives/LifeandMana.dds"]=227,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAdditionalComboHit.dds"]=228,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAllAttacksGenerateCombo.dds"]=229,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCarrySoectralBell.dds"]=230,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCoveredinStone.dds"]=231,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds"]=232,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistHandWraps.dds"]=233,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistMantraofIllusions.dds"]=234,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistSpectralBell.dds"]=235,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds"]=236,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds"]=237,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=238,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=239,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=240,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=241,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=242,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=243,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=244,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=245,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=246,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=247,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=248,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=249,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=250,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=251,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=252,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=253,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=254,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=255,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=256,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=257,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=258,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds"]=259,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=260,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=261,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds"]=262,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds"]=263,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds"]=264,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=265,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=266,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=267,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds"]=268,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds"]=269,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds"]=270,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=271,
-			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=272,
-			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=273,
-			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=274,
-			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=275,
-			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=276,
-			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=277,
-			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=278,
-			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=279,
-			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=280,
-			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=281,
-			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=282,
-			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=283,
-			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=284,
-			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=285,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=286,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=287,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=288,
-			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=289,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=290,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=291,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=292,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=293,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=294,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=295,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=296,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=297,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=298,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=299,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=300,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=301,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=302,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=303,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=304,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=305,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=306,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=307,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=308,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=309,
-			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=310,
-			["Art/2DArt/SkillIcons/passives/Poison.dds"]=311,
-			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=312,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=313,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=314,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=315,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=316,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=317,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=318,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=319,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=320,
-			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=321,
-			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=322,
-			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=323,
-			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=324,
-			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=325,
-			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=326,
-			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=327,
-			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=328,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=329,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=330,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=331,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=332,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=333,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=334,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=335,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=336,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=337,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=338,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=339,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=340,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=341,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=342,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=343,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=344,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=345,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=346,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=347,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=348,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=349,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=350,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=351,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=352,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=353,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=354,
-			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=355,
-			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=356,
-			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=357,
-			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=358,
-			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=359,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=360,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=361,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=362,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=363,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=364,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=365,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=366,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=367,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=368,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=369,
-			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=370,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=371,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=372,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=373,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=374,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=375,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=376,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=377,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=378,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=379,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=380,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=381,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=382,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=383,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=384,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=385,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=386,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=387,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=388,
-			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=389,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=390,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=391,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=392,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=393,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=394,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=395,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=396,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=397,
-			["Art/2DArt/SkillIcons/passives/Trap.dds"]=398,
-			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=399,
-			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=400,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=401,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=402,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=403,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=404,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=405,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=406,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=407,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=408,
-			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=409,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=410,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=411,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=412,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=413,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=414,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=415,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=416,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=417,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=418,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=419,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=420,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=421,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=422,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=423,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=424,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=425,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=426,
-			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=427,
-			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=428,
-			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=429,
-			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=430,
-			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=431,
-			["Art/2DArt/SkillIcons/passives/executioner.dds"]=432,
-			["Art/2DArt/SkillIcons/passives/finesse.dds"]=433,
-			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=434,
-			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=435,
-			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=436,
-			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=437,
-			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=438,
-			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=439,
-			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=440,
-			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=441,
-			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=442,
-			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=443,
-			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=444,
-			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=445,
-			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=446
+			["Art/2DArt/SkillIcons/passives/BattleRouse.dds"]=59,
+			["Art/2DArt/SkillIcons/passives/Blood2.dds"]=60,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCritDamagePerLife.dds"]=61,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds"]=62,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageDamageLeechedLife.dds"]=63,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageExsanguinate.dds"]=64,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageGainLifeEnergyShield.dds"]=65,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageHigherSpellBaseCritStrike.dds"]=66,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLeaveBloodOrbs.dds"]=67,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLifeLoss.dds"]=68,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageSaguineTides.dds"]=69,
+			["Art/2DArt/SkillIcons/passives/BowDamage.dds"]=70,
+			["Art/2DArt/SkillIcons/passives/BucklersNotable1.dds"]=71,
+			["Art/2DArt/SkillIcons/passives/BulwarkKeystone.dds"]=72,
+			["Art/2DArt/SkillIcons/passives/BuriedBladesNotable.dds"]=73,
+			["Art/2DArt/SkillIcons/passives/ChainingProjectiles.dds"]=74,
+			["Art/2DArt/SkillIcons/passives/ChaosDamage2.dds"]=75,
+			["Art/2DArt/SkillIcons/passives/ChaosDamageOverTimeNotable.dds"]=76,
+			["Art/2DArt/SkillIcons/passives/CharmNotable1.dds"]=77,
+			["Art/2DArt/SkillIcons/passives/ClawsOfTheMagpie.dds"]=78,
+			["Art/2DArt/SkillIcons/passives/ColdAndFireHybridNotable.dds"]=79,
+			["Art/2DArt/SkillIcons/passives/CompanionsNotable1.dds"]=80,
+			["Art/2DArt/SkillIcons/passives/CrimsonAssaultKeystone.dds"]=81,
+			["Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.dds"]=82,
+			["Art/2DArt/SkillIcons/passives/CrossbowNotable.dds"]=83,
+			["Art/2DArt/SkillIcons/passives/CurseEffectNotable.dds"]=84,
+			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNotable.dds"]=85,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.dds"]=86,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.dds"]=87,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesGeneration.dds"]=88,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesHaveMoreEffect.dds"]=89,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeGrantsTwoAdditionalProjectiles.dds"]=90,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeLingeringMirage.dds"]=91,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMarkEnemiesSpread.dds"]=92,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds"]=93,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeProjectileDamageChoose.dds"]=94,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeTailwind.dds"]=95,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNotable.dds"]=96,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNotable.dds"]=97,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable1.dds"]=98,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable2.dds"]=99,
+			["Art/2DArt/SkillIcons/passives/DexterityDazeNotable.dds"]=100,
+			["Art/2DArt/SkillIcons/passives/DexterityImpaleNotable.dds"]=101,
+			["Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNotable.dds"]=102,
+			["Art/2DArt/SkillIcons/passives/DexterityStealthNotable.dds"]=103,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/ElementalDamageTakenFromMana.dds"]=104,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/EnergyShieldPhyDmgReduction.dds"]=105,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnEmberSlash.dds"]=106,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnFlameRunes.dds"]=107,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnMeteoricSlam.dds"]=108,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FocusStaff.dds"]=109,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/MoreEnergyShieldRechargeRate.dds"]=110,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnCorpseBeetles.dds"]=111,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnDaggerslamSkill.dds"]=112,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnExplosiveTeleport.dds"]=113,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonFireDjinn.dds"]=114,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonSandDjinn.dds"]=115,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonWaterDjinn.dds"]=116,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/TimelostJewelsLargerRadius.dds"]=117,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnChiilldedGroundBurst.dds"]=118,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnCommandOasis.dds"]=119,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnESRechargeCommand.dds"]=120,
+			["Art/2DArt/SkillIcons/passives/DruidAlternateEnergyShield.dds"]=121,
+			["Art/2DArt/SkillIcons/passives/DruidAnimism.dds"]=122,
+			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNotable.dds"]=123,
+			["Art/2DArt/SkillIcons/passives/DruidRageKeystone.dds"]=124,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNotable.dds"]=125,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNotable.dds"]=126,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNotable.dds"]=127,
+			["Art/2DArt/SkillIcons/passives/DruidWildsurgeIncantation.dds"]=128,
+			["Art/2DArt/SkillIcons/passives/ElementalDamagewithAttacks2.dds"]=129,
+			["Art/2DArt/SkillIcons/passives/ElementalDominion2.dds"]=130,
+			["Art/2DArt/SkillIcons/passives/ElementalResistance2.dds"]=131,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldManaThreshold.dds"]=132,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflect.dds"]=133,
+			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=134,
+			["Art/2DArt/SkillIcons/passives/FasterBleeding2.dds"]=135,
+			["Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.dds"]=136,
+			["Art/2DArt/SkillIcons/passives/FlaskNotableCritStrikeRecharge.dds"]=137,
+			["Art/2DArt/SkillIcons/passives/FlaskNotableFlasksLastLonger.dds"]=138,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBarrier.dds"]=139,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBuffSkillsReserveLessSpirit.dds"]=140,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingHighestAttributeSatisfiesGemRequirements.dds"]=141,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingInherentBonusesFromAttributesDouble.dds"]=142,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelAllSkillGems.dds"]=143,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.dds"]=144,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.dds"]=145,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.dds"]=146,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingMaxElementalResistanceSupportColour.dds"]=147,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSameSupportMultipleTimes.dds"]=148,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSkillsAdditionalSupport.dds"]=149,
+			["Art/2DArt/SkillIcons/passives/GiantBloodKeystone.dds"]=150,
+			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=151,
+			["Art/2DArt/SkillIcons/passives/GrenadeNotable.dds"]=152,
+			["Art/2DArt/SkillIcons/passives/Harrier.dds"]=153,
+			["Art/2DArt/SkillIcons/passives/HeartstopperKeystone.dds"]=154,
+			["Art/2DArt/SkillIcons/passives/Hearty.dds"]=155,
+			["Art/2DArt/SkillIcons/passives/HiredKiller2.dds"]=156,
+			["Art/2DArt/SkillIcons/passives/HollowPalmTechniqueKeystone.dds"]=157,
+			["Art/2DArt/SkillIcons/passives/Hunter.dds"]=158,
+			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNotable.dds"]=159,
+			["Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds"]=160,
+			["Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds"]=161,
+			["Art/2DArt/SkillIcons/passives/IncreasedPhysicalDamage.dds"]=162,
+			["Art/2DArt/SkillIcons/passives/Infernalist/ApocalypticVisions.dds"]=163,
+			["Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds"]=164,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds"]=165,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToEnergyShield.dds"]=166,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToMana.dds"]=167,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToSpirit.dds"]=168,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon1.dds"]=169,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon2.dds"]=170,
+			["Art/2DArt/SkillIcons/passives/Infernalist/MoltenFury.dds"]=171,
+			["Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds"]=172,
+			["Art/2DArt/SkillIcons/passives/Infernalist/ViolentEnds.dds"]=173,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.dds"]=174,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorExpertPlanning.dds"]=175,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.dds"]=176,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorLeaveNoTrace.dds"]=177,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.dds"]=178,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorPerfectCrime.dds"]=179,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorStolenSight.dds"]=180,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetLabyrinth.dds"]=181,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds"]=182,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetThaumaturgeLaboratory.dds"]=183,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorUltimateHeist.dds"]=184,
+			["Art/2DArt/SkillIcons/passives/InstillationsNotable1.dds"]=185,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerChillChanceBasedOnDamage.dds"]=186,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerCriticalStrikesIgnoreResistances.dds"]=187,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEnergyDoubled.dds"]=188,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionEnergyShieldGrantsSpirit.dds"]=189,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionGrantsPhysicalDamageReduction.dds"]=190,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds"]=191,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerShockMagnitude.dds"]=192,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerUnboundAvatar.dds"]=193,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerWildStrike.dds"]=194,
+			["Art/2DArt/SkillIcons/passives/KeystoneAvatarOfFire.dds"]=195,
+			["Art/2DArt/SkillIcons/passives/KeystoneBloodMagic.dds"]=196,
+			["Art/2DArt/SkillIcons/passives/KeystoneChaosInoculation.dds"]=197,
+			["Art/2DArt/SkillIcons/passives/KeystoneConduit.dds"]=198,
+			["Art/2DArt/SkillIcons/passives/KeystoneEldritchBattery.dds"]=199,
+			["Art/2DArt/SkillIcons/passives/KeystoneElementalEquilibrium.dds"]=200,
+			["Art/2DArt/SkillIcons/passives/KeystoneIronReflexes.dds"]=201,
+			["Art/2DArt/SkillIcons/passives/KeystonePainAttunement.dds"]=202,
+			["Art/2DArt/SkillIcons/passives/KeystoneResoluteTechnique.dds"]=203,
+			["Art/2DArt/SkillIcons/passives/KeystoneUnwaveringStance.dds"]=204,
+			["Art/2DArt/SkillIcons/passives/KeystoneWhispersOfDoom.dds"]=205,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerBase.dds"]=206,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds"]=207,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.dds"]=208,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds"]=209,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds"]=210,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.dds"]=211,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBlockGuardBuff.dds"]=212,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotCharge.dds"]=213,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.dds"]=214,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.dds"]=215,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMultichoice.dds"]=216,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightHonourableCombatant.dds"]=217,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightMaxHonourShrineBuff.dds"]=218,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightSummonSquire.dds"]=219,
+			["Art/2DArt/SkillIcons/passives/LethalAssault.dds"]=220,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichAbyssalApparition.dds"]=221,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichBoneGraft.dds"]=222,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichBoneOffering.dds"]=223,
+			["Art/2DArt/SkillIcons/passives/Lich/LichApplyAdditionalCurses.dds"]=224,
+			["Art/2DArt/SkillIcons/passives/Lich/LichCursedEnemiesExplodeChaos.dds"]=225,
+			["Art/2DArt/SkillIcons/passives/Lich/LichImprovedUnholyMight.dds"]=226,
+			["Art/2DArt/SkillIcons/passives/Lich/LichLifeCannotChangeWhileES.dds"]=227,
+			["Art/2DArt/SkillIcons/passives/Lich/LichManaRegenBasedOnMaxLife.dds"]=228,
+			["Art/2DArt/SkillIcons/passives/Lich/LichSpellCostESandMoreDMG.dds"]=229,
+			["Art/2DArt/SkillIcons/passives/Lich/LichSpellsConsumePowerCharges.dds"]=230,
+			["Art/2DArt/SkillIcons/passives/Lich/LichUnholyMight.dds"]=231,
+			["Art/2DArt/SkillIcons/passives/LifeGainOnHitNotable.dds"]=232,
+			["Art/2DArt/SkillIcons/passives/LifeRecoupNotable.dds"]=233,
+			["Art/2DArt/SkillIcons/passives/LifeRegenerationLowlifeBonusNotable.dds"]=234,
+			["Art/2DArt/SkillIcons/passives/LifeandMana.dds"]=235,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAdditionalComboHit.dds"]=236,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAllAttacksGenerateCombo.dds"]=237,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCarrySoectralBell.dds"]=238,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCoveredinStone.dds"]=239,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds"]=240,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistHandWraps.dds"]=241,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistMantraofIllusions.dds"]=242,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistSpectralBell.dds"]=243,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds"]=244,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds"]=245,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=246,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=247,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=248,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=249,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=250,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=251,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=252,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=253,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=254,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=255,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=256,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=257,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=258,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=259,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=260,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=261,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=262,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=263,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=264,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=265,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=266,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds"]=267,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=268,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=269,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds"]=270,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds"]=271,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds"]=272,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=273,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=274,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=275,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds"]=276,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds"]=277,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds"]=278,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=279,
+			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=280,
+			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=281,
+			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=282,
+			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=283,
+			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=284,
+			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=285,
+			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=286,
+			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=287,
+			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=288,
+			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=289,
+			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=290,
+			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=291,
+			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=292,
+			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=293,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=294,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=295,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=296,
+			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=297,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=298,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=299,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=300,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=301,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=302,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=303,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=304,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=305,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=306,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=307,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=308,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=309,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=310,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=311,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=312,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=313,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=314,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=315,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=316,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=317,
+			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=318,
+			["Art/2DArt/SkillIcons/passives/Poison.dds"]=319,
+			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=320,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=321,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=322,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=323,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=324,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=325,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=326,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=327,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=328,
+			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=329,
+			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=330,
+			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=331,
+			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=332,
+			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=333,
+			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=334,
+			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=335,
+			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=336,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=337,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=338,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=339,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=340,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=341,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=342,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=343,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=344,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=345,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=346,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=347,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=348,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=349,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=350,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=351,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=352,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=353,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=354,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=355,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=356,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=357,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=358,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=359,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=360,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=361,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=362,
+			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=363,
+			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=364,
+			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=365,
+			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=366,
+			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=367,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=368,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=369,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=370,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=371,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=372,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=373,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=374,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=375,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=376,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=377,
+			["Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"]=378,
+			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=379,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=380,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=381,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=382,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=383,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=384,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=385,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=386,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=387,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=388,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=389,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=390,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=391,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=392,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=393,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=394,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=395,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=396,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=397,
+			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=398,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=399,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=400,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=401,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=402,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=403,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=404,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=405,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=406,
+			["Art/2DArt/SkillIcons/passives/Trap.dds"]=407,
+			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=408,
+			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=409,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=410,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=411,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=412,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=413,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=414,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=415,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=416,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=417,
+			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=418,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=419,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=420,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=421,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=422,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=423,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=424,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=425,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=426,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=427,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=428,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=429,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=430,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=431,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=432,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=433,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=434,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=435,
+			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=436,
+			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=437,
+			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=438,
+			["Art/2DArt/SkillIcons/passives/bravado.dds"]=439,
+			["Art/2DArt/SkillIcons/passives/bulwark.dds"]=440,
+			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=441,
+			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=442,
+			["Art/2DArt/SkillIcons/passives/executioner.dds"]=443,
+			["Art/2DArt/SkillIcons/passives/fending.dds"]=444,
+			["Art/2DArt/SkillIcons/passives/finesse.dds"]=445,
+			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=446,
+			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=447,
+			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=448,
+			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=449,
+			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=450,
+			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=451,
+			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=452,
+			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=453,
+			["Art/2DArt/SkillIcons/passives/recklessabandon.dds"]=454,
+			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=455,
+			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=456,
+			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=457,
+			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=458,
+			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=459
 		},
 		["skills-disabled_172_172_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/MasteryBlank.dds"]=1
@@ -4216,169 +4244,173 @@ return {
 			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageNode.dds"]=30,
 			["Art/2DArt/SkillIcons/passives/BucklerNode1.dds"]=31,
 			["Art/2DArt/SkillIcons/passives/BuriedBladesNode.dds"]=32,
-			["Art/2DArt/SkillIcons/passives/ChannellingDamage.dds"]=33,
-			["Art/2DArt/SkillIcons/passives/ChannellingSpeed.dds"]=34,
-			["Art/2DArt/SkillIcons/passives/ChaosDamage.dds"]=35,
-			["Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"]=36,
-			["Art/2DArt/SkillIcons/passives/CharmNode1.dds"]=37,
-			["Art/2DArt/SkillIcons/passives/ColdDamagenode.dds"]=38,
-			["Art/2DArt/SkillIcons/passives/ColdFireNode.dds"]=39,
-			["Art/2DArt/SkillIcons/passives/ColdLightningNode.dds"]=40,
-			["Art/2DArt/SkillIcons/passives/ColdResistNode.dds"]=41,
-			["Art/2DArt/SkillIcons/passives/CompanionsNode1.dds"]=42,
-			["Art/2DArt/SkillIcons/passives/CorpseDamage.dds"]=43,
-			["Art/2DArt/SkillIcons/passives/CrossbowNode.dds"]=44,
-			["Art/2DArt/SkillIcons/passives/CurseEffectNode.dds"]=45,
-			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNode.dds"]=46,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds"]=47,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNode.dds"]=48,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"]=49,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode1.dds"]=50,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode2.dds"]=51,
-			["Art/2DArt/SkillIcons/passives/DexterityDazeNode.dds"]=52,
-			["Art/2DArt/SkillIcons/passives/DexterityImpaleNode1.dds"]=53,
-			["Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds"]=54,
-			["Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds"]=55,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/DjinnNode.dds"]=56,
-			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNode.dds"]=57,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNode.dds"]=58,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNode.dds"]=59,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNode.dds"]=60,
-			["Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds"]=61,
-			["Art/2DArt/SkillIcons/passives/EnduranceFrenzyPowerChargeNode.dds"]=62,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds"]=63,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflectNode.dds"]=64,
-			["Art/2DArt/SkillIcons/passives/EvasionNode.dds"]=65,
-			["Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"]=66,
-			["Art/2DArt/SkillIcons/passives/FireDamagenode.dds"]=67,
-			["Art/2DArt/SkillIcons/passives/FireResistNode.dds"]=68,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingNode.dds"]=69,
-			["Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"]=70,
-			["Art/2DArt/SkillIcons/passives/GrenadeNode.dds"]=71,
-			["Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.dds"]=72,
-			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNode.dds"]=73,
-			["Art/2DArt/SkillIcons/passives/IncreasedProjectileSpeedNode.dds"]=74,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds"]=75,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorNode.dds"]=76,
-			["Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"]=77,
-			["Art/2DArt/SkillIcons/passives/InstillationsNode1.dds"]=78,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerNode.dds"]=79,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightMasterNode.dds"]=80,
-			["Art/2DArt/SkillIcons/passives/Lich/LichNode.dds"]=81,
-			["Art/2DArt/SkillIcons/passives/LifeRecoupNode.dds"]=82,
-			["Art/2DArt/SkillIcons/passives/LifeRegenStunProtectionNode.dds"]=83,
-			["Art/2DArt/SkillIcons/passives/LightningDamagenode.dds"]=84,
-			["Art/2DArt/SkillIcons/passives/LightningResistNode.dds"]=85,
-			["Art/2DArt/SkillIcons/passives/ManaLeechThemedNode.dds"]=86,
-			["Art/2DArt/SkillIcons/passives/MarkNode.dds"]=87,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistNode.dds"]=88,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterNode.dds"]=89,
-			["Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"]=90,
-			["Art/2DArt/SkillIcons/passives/MinionAccuracyDamage.dds"]=91,
-			["Art/2DArt/SkillIcons/passives/MinionChaosResistanceNode.dds"]=92,
-			["Art/2DArt/SkillIcons/passives/MinionElementalResistancesNode.dds"]=93,
-			["Art/2DArt/SkillIcons/passives/MinionsandManaNode.dds"]=94,
-			["Art/2DArt/SkillIcons/passives/NodeDualWieldingDamage.dds"]=95,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleNode.dds"]=96,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds"]=97,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"]=98,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageNode.dds"]=99,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNode.dds"]=100,
-			["Art/2DArt/SkillIcons/passives/PlantPassiveNode1.dds"]=101,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds"]=102,
-			["Art/2DArt/SkillIcons/passives/ProjectileDmgNode.dds"]=103,
-			["Art/2DArt/SkillIcons/passives/PuppeteerNode.dds"]=104,
-			["Art/2DArt/SkillIcons/passives/Rage.dds"]=105,
-			["Art/2DArt/SkillIcons/passives/RangedTotemDamage.dds"]=106,
-			["Art/2DArt/SkillIcons/passives/ReadyStanceNode.dds"]=107,
-			["Art/2DArt/SkillIcons/passives/ReducedSkillEffectDurationNode.dds"]=108,
-			["Art/2DArt/SkillIcons/passives/Remnant.dds"]=109,
-			["Art/2DArt/SkillIcons/passives/SandStanceNode.dds"]=110,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanNode.dds"]=111,
-			["Art/2DArt/SkillIcons/passives/ShieldNodeOffensive.dds"]=112,
-			["Art/2DArt/SkillIcons/passives/SkillGemSlotsNode.dds"]=113,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaNode.dds"]=114,
-			["Art/2DArt/SkillIcons/passives/SpearsNode1.dds"]=115,
-			["Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds"]=116,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverNode.dds"]=117,
-			["Art/2DArt/SkillIcons/passives/SwordparryNode.dds"]=118,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds"]=119,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNode.dds"]=120,
-			["Art/2DArt/SkillIcons/passives/ThornsNode1.dds"]=121,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanNode.dds"]=122,
-			["Art/2DArt/SkillIcons/passives/WarCryCooldown.dds"]=123,
-			["Art/2DArt/SkillIcons/passives/WarCryDuration.dds"]=124,
-			["Art/2DArt/SkillIcons/passives/WarCryEffect.dds"]=125,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerNode.dds"]=126,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds"]=127,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterNode.dds"]=128,
-			["Art/2DArt/SkillIcons/passives/accuracydex.dds"]=129,
-			["Art/2DArt/SkillIcons/passives/accuracystr.dds"]=130,
-			["Art/2DArt/SkillIcons/passives/areaofeffect.dds"]=131,
-			["Art/2DArt/SkillIcons/passives/attackspeed.dds"]=132,
-			["Art/2DArt/SkillIcons/passives/attackspeedbow.dds"]=133,
-			["Art/2DArt/SkillIcons/passives/auraareaofeffect.dds"]=134,
-			["Art/2DArt/SkillIcons/passives/auraeffect.dds"]=135,
-			["Art/2DArt/SkillIcons/passives/avoidchilling.dds"]=136,
-			["Art/2DArt/SkillIcons/passives/axedmgspeed.dds"]=137,
-			["Art/2DArt/SkillIcons/passives/blankDex.dds"]=138,
-			["Art/2DArt/SkillIcons/passives/blankInt.dds"]=139,
-			["Art/2DArt/SkillIcons/passives/blankStr.dds"]=140,
-			["Art/2DArt/SkillIcons/passives/blockstr.dds"]=141,
-			["Art/2DArt/SkillIcons/passives/castspeed.dds"]=142,
-			["Art/2DArt/SkillIcons/passives/chargedex.dds"]=143,
-			["Art/2DArt/SkillIcons/passives/chargeint.dds"]=144,
-			["Art/2DArt/SkillIcons/passives/chargestr.dds"]=145,
-			["Art/2DArt/SkillIcons/passives/colddamage.dds"]=146,
-			["Art/2DArt/SkillIcons/passives/coldresist.dds"]=147,
-			["Art/2DArt/SkillIcons/passives/criticaldaggerint.dds"]=148,
-			["Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"]=149,
-			["Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds"]=150,
-			["Art/2DArt/SkillIcons/passives/damage.dds"]=151,
-			["Art/2DArt/SkillIcons/passives/damage_blue.dds"]=152,
-			["Art/2DArt/SkillIcons/passives/damageaxe.dds"]=153,
-			["Art/2DArt/SkillIcons/passives/damagedualwield.dds"]=154,
-			["Art/2DArt/SkillIcons/passives/damagespells.dds"]=155,
-			["Art/2DArt/SkillIcons/passives/damagesword.dds"]=156,
-			["Art/2DArt/SkillIcons/passives/dmgreduction.dds"]=157,
-			["Art/2DArt/SkillIcons/passives/elementaldamage.dds"]=158,
-			["Art/2DArt/SkillIcons/passives/energyshield.dds"]=159,
-			["Art/2DArt/SkillIcons/passives/evade.dds"]=160,
-			["Art/2DArt/SkillIcons/passives/firedamage.dds"]=161,
-			["Art/2DArt/SkillIcons/passives/firedamageint.dds"]=162,
-			["Art/2DArt/SkillIcons/passives/firedamagestr.dds"]=163,
-			["Art/2DArt/SkillIcons/passives/fireresist.dds"]=164,
-			["Art/2DArt/SkillIcons/passives/flaskdex.dds"]=165,
-			["Art/2DArt/SkillIcons/passives/flaskint.dds"]=166,
-			["Art/2DArt/SkillIcons/passives/flaskstr.dds"]=167,
-			["Art/2DArt/SkillIcons/passives/increasedrunspeeddex.dds"]=168,
-			["Art/2DArt/SkillIcons/passives/life1.dds"]=169,
-			["Art/2DArt/SkillIcons/passives/lifepercentage.dds"]=170,
-			["Art/2DArt/SkillIcons/passives/lightningint.dds"]=171,
-			["Art/2DArt/SkillIcons/passives/lightningstr.dds"]=172,
-			["Art/2DArt/SkillIcons/passives/macedmg.dds"]=173,
-			["Art/2DArt/SkillIcons/passives/mana.dds"]=174,
-			["Art/2DArt/SkillIcons/passives/manaregeneration.dds"]=175,
-			["Art/2DArt/SkillIcons/passives/manastr.dds"]=176,
-			["Art/2DArt/SkillIcons/passives/minionattackspeed.dds"]=177,
-			["Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"]=178,
-			["Art/2DArt/SkillIcons/passives/minionlife.dds"]=179,
-			["Art/2DArt/SkillIcons/passives/minionstr.dds"]=180,
-			["Art/2DArt/SkillIcons/passives/onehanddamage.dds"]=181,
-			["Art/2DArt/SkillIcons/passives/plusattribute.dds"]=182,
-			["Art/2DArt/SkillIcons/passives/plusdexterity.dds"]=183,
-			["Art/2DArt/SkillIcons/passives/plusintelligence.dds"]=184,
-			["Art/2DArt/SkillIcons/passives/plusstrength.dds"]=185,
-			["Art/2DArt/SkillIcons/passives/projectilespeed.dds"]=186,
-			["Art/2DArt/SkillIcons/passives/shieldblock.dds"]=187,
-			["Art/2DArt/SkillIcons/passives/spellcritical.dds"]=188,
-			["Art/2DArt/SkillIcons/passives/stun2h.dds"]=189,
-			["Art/2DArt/SkillIcons/passives/stunstr.dds"]=190,
-			["Art/2DArt/SkillIcons/passives/tempint.dds"]=191,
-			["Art/2DArt/SkillIcons/passives/totemandbranddamage.dds"]=192,
-			["Art/2DArt/SkillIcons/passives/totemandbrandlife.dds"]=193,
-			["Art/2DArt/SkillIcons/passives/trapdamage.dds"]=194,
-			["Art/2DArt/SkillIcons/passives/trapsmax.dds"]=195
+			["Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds"]=33,
+			["Art/2DArt/SkillIcons/passives/ChannellingDamage.dds"]=34,
+			["Art/2DArt/SkillIcons/passives/ChannellingSpeed.dds"]=35,
+			["Art/2DArt/SkillIcons/passives/ChaosDamage.dds"]=36,
+			["Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"]=37,
+			["Art/2DArt/SkillIcons/passives/CharmNode1.dds"]=38,
+			["Art/2DArt/SkillIcons/passives/ColdDamagenode.dds"]=39,
+			["Art/2DArt/SkillIcons/passives/ColdFireNode.dds"]=40,
+			["Art/2DArt/SkillIcons/passives/ColdLightningNode.dds"]=41,
+			["Art/2DArt/SkillIcons/passives/ColdResistNode.dds"]=42,
+			["Art/2DArt/SkillIcons/passives/CompanionsNode1.dds"]=43,
+			["Art/2DArt/SkillIcons/passives/CorpseDamage.dds"]=44,
+			["Art/2DArt/SkillIcons/passives/CrossbowNode.dds"]=45,
+			["Art/2DArt/SkillIcons/passives/CurseEffectNode.dds"]=46,
+			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNode.dds"]=47,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds"]=48,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNode.dds"]=49,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"]=50,
+			["Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds"]=51,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode1.dds"]=52,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode2.dds"]=53,
+			["Art/2DArt/SkillIcons/passives/DexterityDazeNode.dds"]=54,
+			["Art/2DArt/SkillIcons/passives/DexterityImpaleNode1.dds"]=55,
+			["Art/2DArt/SkillIcons/passives/DexterityImpaleNode2.dds"]=56,
+			["Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds"]=57,
+			["Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds"]=58,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/DjinnNode.dds"]=59,
+			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNode.dds"]=60,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNode.dds"]=61,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNode.dds"]=62,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNode.dds"]=63,
+			["Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds"]=64,
+			["Art/2DArt/SkillIcons/passives/EnduranceFrenzyPowerChargeNode.dds"]=65,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds"]=66,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflectNode.dds"]=67,
+			["Art/2DArt/SkillIcons/passives/EvasionNode.dds"]=68,
+			["Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"]=69,
+			["Art/2DArt/SkillIcons/passives/FireDamagenode.dds"]=70,
+			["Art/2DArt/SkillIcons/passives/FireResistNode.dds"]=71,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingNode.dds"]=72,
+			["Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"]=73,
+			["Art/2DArt/SkillIcons/passives/GrenadeNode.dds"]=74,
+			["Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.dds"]=75,
+			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNode.dds"]=76,
+			["Art/2DArt/SkillIcons/passives/IncreasedProjectileSpeedNode.dds"]=77,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds"]=78,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorNode.dds"]=79,
+			["Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"]=80,
+			["Art/2DArt/SkillIcons/passives/InstillationsNode1.dds"]=81,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerNode.dds"]=82,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightMasterNode.dds"]=83,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds"]=84,
+			["Art/2DArt/SkillIcons/passives/Lich/LichNode.dds"]=85,
+			["Art/2DArt/SkillIcons/passives/LifeRecoupNode.dds"]=86,
+			["Art/2DArt/SkillIcons/passives/LifeRegenStunProtectionNode.dds"]=87,
+			["Art/2DArt/SkillIcons/passives/LightningDamagenode.dds"]=88,
+			["Art/2DArt/SkillIcons/passives/LightningResistNode.dds"]=89,
+			["Art/2DArt/SkillIcons/passives/ManaLeechThemedNode.dds"]=90,
+			["Art/2DArt/SkillIcons/passives/MarkNode.dds"]=91,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistNode.dds"]=92,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterNode.dds"]=93,
+			["Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"]=94,
+			["Art/2DArt/SkillIcons/passives/MinionAccuracyDamage.dds"]=95,
+			["Art/2DArt/SkillIcons/passives/MinionChaosResistanceNode.dds"]=96,
+			["Art/2DArt/SkillIcons/passives/MinionElementalResistancesNode.dds"]=97,
+			["Art/2DArt/SkillIcons/passives/MinionsandManaNode.dds"]=98,
+			["Art/2DArt/SkillIcons/passives/NodeDualWieldingDamage.dds"]=99,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleNode.dds"]=100,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds"]=101,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"]=102,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageNode.dds"]=103,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNode.dds"]=104,
+			["Art/2DArt/SkillIcons/passives/PlantPassiveNode1.dds"]=105,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds"]=106,
+			["Art/2DArt/SkillIcons/passives/ProjectileDmgNode.dds"]=107,
+			["Art/2DArt/SkillIcons/passives/PuppeteerNode.dds"]=108,
+			["Art/2DArt/SkillIcons/passives/Rage.dds"]=109,
+			["Art/2DArt/SkillIcons/passives/RangedTotemDamage.dds"]=110,
+			["Art/2DArt/SkillIcons/passives/ReadyStanceNode.dds"]=111,
+			["Art/2DArt/SkillIcons/passives/ReducedSkillEffectDurationNode.dds"]=112,
+			["Art/2DArt/SkillIcons/passives/Remnant.dds"]=113,
+			["Art/2DArt/SkillIcons/passives/SandStanceNode.dds"]=114,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanNode.dds"]=115,
+			["Art/2DArt/SkillIcons/passives/ShieldNodeOffensive.dds"]=116,
+			["Art/2DArt/SkillIcons/passives/SkillGemSlotsNode.dds"]=117,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaNode.dds"]=118,
+			["Art/2DArt/SkillIcons/passives/SpearsNode1.dds"]=119,
+			["Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds"]=120,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverNode.dds"]=121,
+			["Art/2DArt/SkillIcons/passives/SwordparryNode.dds"]=122,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds"]=123,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNode.dds"]=124,
+			["Art/2DArt/SkillIcons/passives/ThornsNode1.dds"]=125,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanNode.dds"]=126,
+			["Art/2DArt/SkillIcons/passives/WarCryCooldown.dds"]=127,
+			["Art/2DArt/SkillIcons/passives/WarCryDuration.dds"]=128,
+			["Art/2DArt/SkillIcons/passives/WarCryEffect.dds"]=129,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerNode.dds"]=130,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds"]=131,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterNode.dds"]=132,
+			["Art/2DArt/SkillIcons/passives/accuracydex.dds"]=133,
+			["Art/2DArt/SkillIcons/passives/accuracystr.dds"]=134,
+			["Art/2DArt/SkillIcons/passives/areaofeffect.dds"]=135,
+			["Art/2DArt/SkillIcons/passives/attackspeed.dds"]=136,
+			["Art/2DArt/SkillIcons/passives/attackspeedbow.dds"]=137,
+			["Art/2DArt/SkillIcons/passives/auraareaofeffect.dds"]=138,
+			["Art/2DArt/SkillIcons/passives/auraeffect.dds"]=139,
+			["Art/2DArt/SkillIcons/passives/avoidchilling.dds"]=140,
+			["Art/2DArt/SkillIcons/passives/axedmgspeed.dds"]=141,
+			["Art/2DArt/SkillIcons/passives/blankDex.dds"]=142,
+			["Art/2DArt/SkillIcons/passives/blankInt.dds"]=143,
+			["Art/2DArt/SkillIcons/passives/blankStr.dds"]=144,
+			["Art/2DArt/SkillIcons/passives/blockstr.dds"]=145,
+			["Art/2DArt/SkillIcons/passives/castspeed.dds"]=146,
+			["Art/2DArt/SkillIcons/passives/chargedex.dds"]=147,
+			["Art/2DArt/SkillIcons/passives/chargeint.dds"]=148,
+			["Art/2DArt/SkillIcons/passives/chargestr.dds"]=149,
+			["Art/2DArt/SkillIcons/passives/colddamage.dds"]=150,
+			["Art/2DArt/SkillIcons/passives/coldresist.dds"]=151,
+			["Art/2DArt/SkillIcons/passives/criticaldaggerint.dds"]=152,
+			["Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"]=153,
+			["Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds"]=154,
+			["Art/2DArt/SkillIcons/passives/damage.dds"]=155,
+			["Art/2DArt/SkillIcons/passives/damage_blue.dds"]=156,
+			["Art/2DArt/SkillIcons/passives/damageaxe.dds"]=157,
+			["Art/2DArt/SkillIcons/passives/damagedualwield.dds"]=158,
+			["Art/2DArt/SkillIcons/passives/damagespells.dds"]=159,
+			["Art/2DArt/SkillIcons/passives/damagesword.dds"]=160,
+			["Art/2DArt/SkillIcons/passives/dmgreduction.dds"]=161,
+			["Art/2DArt/SkillIcons/passives/elementaldamage.dds"]=162,
+			["Art/2DArt/SkillIcons/passives/energyshield.dds"]=163,
+			["Art/2DArt/SkillIcons/passives/evade.dds"]=164,
+			["Art/2DArt/SkillIcons/passives/firedamage.dds"]=165,
+			["Art/2DArt/SkillIcons/passives/firedamageint.dds"]=166,
+			["Art/2DArt/SkillIcons/passives/firedamagestr.dds"]=167,
+			["Art/2DArt/SkillIcons/passives/fireresist.dds"]=168,
+			["Art/2DArt/SkillIcons/passives/flaskdex.dds"]=169,
+			["Art/2DArt/SkillIcons/passives/flaskint.dds"]=170,
+			["Art/2DArt/SkillIcons/passives/flaskstr.dds"]=171,
+			["Art/2DArt/SkillIcons/passives/increasedrunspeeddex.dds"]=172,
+			["Art/2DArt/SkillIcons/passives/life1.dds"]=173,
+			["Art/2DArt/SkillIcons/passives/lifepercentage.dds"]=174,
+			["Art/2DArt/SkillIcons/passives/lightningint.dds"]=175,
+			["Art/2DArt/SkillIcons/passives/lightningstr.dds"]=176,
+			["Art/2DArt/SkillIcons/passives/macedmg.dds"]=177,
+			["Art/2DArt/SkillIcons/passives/mana.dds"]=178,
+			["Art/2DArt/SkillIcons/passives/manaregeneration.dds"]=179,
+			["Art/2DArt/SkillIcons/passives/manastr.dds"]=180,
+			["Art/2DArt/SkillIcons/passives/minionattackspeed.dds"]=181,
+			["Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"]=182,
+			["Art/2DArt/SkillIcons/passives/minionlife.dds"]=183,
+			["Art/2DArt/SkillIcons/passives/minionstr.dds"]=184,
+			["Art/2DArt/SkillIcons/passives/onehanddamage.dds"]=185,
+			["Art/2DArt/SkillIcons/passives/plusattribute.dds"]=186,
+			["Art/2DArt/SkillIcons/passives/plusdexterity.dds"]=187,
+			["Art/2DArt/SkillIcons/passives/plusintelligence.dds"]=188,
+			["Art/2DArt/SkillIcons/passives/plusstrength.dds"]=189,
+			["Art/2DArt/SkillIcons/passives/projectilespeed.dds"]=190,
+			["Art/2DArt/SkillIcons/passives/shieldblock.dds"]=191,
+			["Art/2DArt/SkillIcons/passives/spellcritical.dds"]=192,
+			["Art/2DArt/SkillIcons/passives/stun2h.dds"]=193,
+			["Art/2DArt/SkillIcons/passives/stunstr.dds"]=194,
+			["Art/2DArt/SkillIcons/passives/tempint.dds"]=195,
+			["Art/2DArt/SkillIcons/passives/totemandbranddamage.dds"]=196,
+			["Art/2DArt/SkillIcons/passives/totemandbrandlife.dds"]=197,
+			["Art/2DArt/SkillIcons/passives/trapdamage.dds"]=198,
+			["Art/2DArt/SkillIcons/passives/trapsmax.dds"]=199
 		},
 		["skills_128_128_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachFlameDoubles.dds"]=1,
@@ -4439,394 +4471,407 @@ return {
 			["Art/2DArt/SkillIcons/passives/AzmeriWildBoarNotable.dds"]=56,
 			["Art/2DArt/SkillIcons/passives/AzmeriWildOxNotable.dds"]=57,
 			["Art/2DArt/SkillIcons/passives/BannerAreaNotable.dds"]=58,
-			["Art/2DArt/SkillIcons/passives/Blood2.dds"]=59,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCritDamagePerLife.dds"]=60,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds"]=61,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageDamageLeechedLife.dds"]=62,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageExsanguinate.dds"]=63,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageGainLifeEnergyShield.dds"]=64,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageHigherSpellBaseCritStrike.dds"]=65,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLeaveBloodOrbs.dds"]=66,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLifeLoss.dds"]=67,
-			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageSaguineTides.dds"]=68,
-			["Art/2DArt/SkillIcons/passives/BowDamage.dds"]=69,
-			["Art/2DArt/SkillIcons/passives/BucklersNotable1.dds"]=70,
-			["Art/2DArt/SkillIcons/passives/BulwarkKeystone.dds"]=71,
-			["Art/2DArt/SkillIcons/passives/BuriedBladesNotable.dds"]=72,
-			["Art/2DArt/SkillIcons/passives/ChainingProjectiles.dds"]=73,
-			["Art/2DArt/SkillIcons/passives/ChaosDamage2.dds"]=74,
-			["Art/2DArt/SkillIcons/passives/ChaosDamageOverTimeNotable.dds"]=75,
-			["Art/2DArt/SkillIcons/passives/CharmNotable1.dds"]=76,
-			["Art/2DArt/SkillIcons/passives/ClawsOfTheMagpie.dds"]=77,
-			["Art/2DArt/SkillIcons/passives/ColdAndFireHybridNotable.dds"]=78,
-			["Art/2DArt/SkillIcons/passives/CompanionsNotable1.dds"]=79,
-			["Art/2DArt/SkillIcons/passives/CrimsonAssaultKeystone.dds"]=80,
-			["Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.dds"]=81,
-			["Art/2DArt/SkillIcons/passives/CrossbowNotable.dds"]=82,
-			["Art/2DArt/SkillIcons/passives/CurseEffectNotable.dds"]=83,
-			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNotable.dds"]=84,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.dds"]=85,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.dds"]=86,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesGeneration.dds"]=87,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesHaveMoreEffect.dds"]=88,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeGrantsTwoAdditionalProjectiles.dds"]=89,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeLingeringMirage.dds"]=90,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMarkEnemiesSpread.dds"]=91,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds"]=92,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeProjectileDamageChoose.dds"]=93,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeTailwind.dds"]=94,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNotable.dds"]=95,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNotable.dds"]=96,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable1.dds"]=97,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable2.dds"]=98,
-			["Art/2DArt/SkillIcons/passives/DexterityDazeNotable.dds"]=99,
-			["Art/2DArt/SkillIcons/passives/DexterityImpaleNotable.dds"]=100,
-			["Art/2DArt/SkillIcons/passives/DexterityStealthNotable.dds"]=101,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/ElementalDamageTakenFromMana.dds"]=102,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/EnergyShieldPhyDmgReduction.dds"]=103,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnEmberSlash.dds"]=104,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnFlameRunes.dds"]=105,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnMeteoricSlam.dds"]=106,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FocusStaff.dds"]=107,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/MoreEnergyShieldRechargeRate.dds"]=108,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnCorpseBeetles.dds"]=109,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnDaggerslamSkill.dds"]=110,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnExplosiveTeleport.dds"]=111,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonFireDjinn.dds"]=112,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonSandDjinn.dds"]=113,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonWaterDjinn.dds"]=114,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/TimelostJewelsLargerRadius.dds"]=115,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnChiilldedGroundBurst.dds"]=116,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnCommandOasis.dds"]=117,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnESRechargeCommand.dds"]=118,
-			["Art/2DArt/SkillIcons/passives/DruidAlternateEnergyShield.dds"]=119,
-			["Art/2DArt/SkillIcons/passives/DruidAnimism.dds"]=120,
-			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNotable.dds"]=121,
-			["Art/2DArt/SkillIcons/passives/DruidRageKeystone.dds"]=122,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNotable.dds"]=123,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNotable.dds"]=124,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNotable.dds"]=125,
-			["Art/2DArt/SkillIcons/passives/DruidWildsurgeIncantation.dds"]=126,
-			["Art/2DArt/SkillIcons/passives/ElementalDamagewithAttacks2.dds"]=127,
-			["Art/2DArt/SkillIcons/passives/ElementalDominion2.dds"]=128,
-			["Art/2DArt/SkillIcons/passives/ElementalResistance2.dds"]=129,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldManaThreshold.dds"]=130,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflect.dds"]=131,
-			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=132,
-			["Art/2DArt/SkillIcons/passives/FasterBleeding2.dds"]=133,
-			["Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.dds"]=134,
-			["Art/2DArt/SkillIcons/passives/FlaskNotableCritStrikeRecharge.dds"]=135,
-			["Art/2DArt/SkillIcons/passives/FlaskNotableFlasksLastLonger.dds"]=136,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBarrier.dds"]=137,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBuffSkillsReserveLessSpirit.dds"]=138,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingHighestAttributeSatisfiesGemRequirements.dds"]=139,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingInherentBonusesFromAttributesDouble.dds"]=140,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelAllSkillGems.dds"]=141,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.dds"]=142,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.dds"]=143,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.dds"]=144,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingMaxElementalResistanceSupportColour.dds"]=145,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSameSupportMultipleTimes.dds"]=146,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSkillsAdditionalSupport.dds"]=147,
-			["Art/2DArt/SkillIcons/passives/GiantBloodKeystone.dds"]=148,
-			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=149,
-			["Art/2DArt/SkillIcons/passives/GrenadeNotable.dds"]=150,
-			["Art/2DArt/SkillIcons/passives/Harrier.dds"]=151,
-			["Art/2DArt/SkillIcons/passives/HeartstopperKeystone.dds"]=152,
-			["Art/2DArt/SkillIcons/passives/Hearty.dds"]=153,
-			["Art/2DArt/SkillIcons/passives/HiredKiller2.dds"]=154,
-			["Art/2DArt/SkillIcons/passives/HollowPalmTechniqueKeystone.dds"]=155,
-			["Art/2DArt/SkillIcons/passives/Hunter.dds"]=156,
-			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNotable.dds"]=157,
-			["Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds"]=158,
-			["Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds"]=159,
-			["Art/2DArt/SkillIcons/passives/IncreasedPhysicalDamage.dds"]=160,
-			["Art/2DArt/SkillIcons/passives/Infernalist/ApocalypticVisions.dds"]=161,
-			["Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds"]=162,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds"]=163,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToEnergyShield.dds"]=164,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToMana.dds"]=165,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToSpirit.dds"]=166,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon1.dds"]=167,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon2.dds"]=168,
-			["Art/2DArt/SkillIcons/passives/Infernalist/MoltenFury.dds"]=169,
-			["Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds"]=170,
-			["Art/2DArt/SkillIcons/passives/Infernalist/ViolentEnds.dds"]=171,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.dds"]=172,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorExpertPlanning.dds"]=173,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.dds"]=174,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorLeaveNoTrace.dds"]=175,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.dds"]=176,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorPerfectCrime.dds"]=177,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorStolenSight.dds"]=178,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetLabyrinth.dds"]=179,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds"]=180,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetThaumaturgeLaboratory.dds"]=181,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorUltimateHeist.dds"]=182,
-			["Art/2DArt/SkillIcons/passives/InstillationsNotable1.dds"]=183,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerChillChanceBasedOnDamage.dds"]=184,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerCriticalStrikesIgnoreResistances.dds"]=185,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEnergyDoubled.dds"]=186,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionEnergyShieldGrantsSpirit.dds"]=187,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionGrantsPhysicalDamageReduction.dds"]=188,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds"]=189,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerShockMagnitude.dds"]=190,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerUnboundAvatar.dds"]=191,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerWildStrike.dds"]=192,
-			["Art/2DArt/SkillIcons/passives/KeystoneAvatarOfFire.dds"]=193,
-			["Art/2DArt/SkillIcons/passives/KeystoneBloodMagic.dds"]=194,
-			["Art/2DArt/SkillIcons/passives/KeystoneChaosInoculation.dds"]=195,
-			["Art/2DArt/SkillIcons/passives/KeystoneConduit.dds"]=196,
-			["Art/2DArt/SkillIcons/passives/KeystoneEldritchBattery.dds"]=197,
-			["Art/2DArt/SkillIcons/passives/KeystoneElementalEquilibrium.dds"]=198,
-			["Art/2DArt/SkillIcons/passives/KeystoneIronReflexes.dds"]=199,
-			["Art/2DArt/SkillIcons/passives/KeystonePainAttunement.dds"]=200,
-			["Art/2DArt/SkillIcons/passives/KeystoneResoluteTechnique.dds"]=201,
-			["Art/2DArt/SkillIcons/passives/KeystoneUnwaveringStance.dds"]=202,
-			["Art/2DArt/SkillIcons/passives/KeystoneWhispersOfDoom.dds"]=203,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerBase.dds"]=204,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds"]=205,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.dds"]=206,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds"]=207,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds"]=208,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.dds"]=209,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightBlockGuardBuff.dds"]=210,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotCharge.dds"]=211,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.dds"]=212,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.dds"]=213,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMultichoice.dds"]=214,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightHonourableCombatant.dds"]=215,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightMaxHonourShrineBuff.dds"]=216,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightSummonSquire.dds"]=217,
-			["Art/2DArt/SkillIcons/passives/Lich/LichApplyAdditionalCurses.dds"]=218,
-			["Art/2DArt/SkillIcons/passives/Lich/LichCursedEnemiesExplodeChaos.dds"]=219,
-			["Art/2DArt/SkillIcons/passives/Lich/LichImprovedUnholyMight.dds"]=220,
-			["Art/2DArt/SkillIcons/passives/Lich/LichLifeCannotChangeWhileES.dds"]=221,
-			["Art/2DArt/SkillIcons/passives/Lich/LichManaRegenBasedOnMaxLife.dds"]=222,
-			["Art/2DArt/SkillIcons/passives/Lich/LichSpellCostESandMoreDMG.dds"]=223,
-			["Art/2DArt/SkillIcons/passives/Lich/LichSpellsConsumePowerCharges.dds"]=224,
-			["Art/2DArt/SkillIcons/passives/Lich/LichUnholyMight.dds"]=225,
-			["Art/2DArt/SkillIcons/passives/LifeRecoupNotable.dds"]=226,
-			["Art/2DArt/SkillIcons/passives/LifeandMana.dds"]=227,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAdditionalComboHit.dds"]=228,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAllAttacksGenerateCombo.dds"]=229,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCarrySoectralBell.dds"]=230,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCoveredinStone.dds"]=231,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds"]=232,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistHandWraps.dds"]=233,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistMantraofIllusions.dds"]=234,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistSpectralBell.dds"]=235,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds"]=236,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds"]=237,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=238,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=239,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=240,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=241,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=242,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=243,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=244,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=245,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=246,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=247,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=248,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=249,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=250,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=251,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=252,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=253,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=254,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=255,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=256,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=257,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=258,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds"]=259,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=260,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=261,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds"]=262,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds"]=263,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds"]=264,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=265,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=266,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=267,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds"]=268,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds"]=269,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds"]=270,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=271,
-			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=272,
-			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=273,
-			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=274,
-			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=275,
-			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=276,
-			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=277,
-			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=278,
-			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=279,
-			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=280,
-			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=281,
-			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=282,
-			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=283,
-			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=284,
-			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=285,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=286,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=287,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=288,
-			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=289,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=290,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=291,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=292,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=293,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=294,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=295,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=296,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=297,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=298,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=299,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=300,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=301,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=302,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=303,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=304,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=305,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=306,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=307,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=308,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=309,
-			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=310,
-			["Art/2DArt/SkillIcons/passives/Poison.dds"]=311,
-			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=312,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=313,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=314,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=315,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=316,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=317,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=318,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=319,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=320,
-			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=321,
-			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=322,
-			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=323,
-			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=324,
-			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=325,
-			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=326,
-			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=327,
-			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=328,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=329,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=330,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=331,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=332,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=333,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=334,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=335,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=336,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=337,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=338,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=339,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=340,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=341,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=342,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=343,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=344,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=345,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=346,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=347,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=348,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=349,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=350,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=351,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=352,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=353,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=354,
-			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=355,
-			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=356,
-			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=357,
-			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=358,
-			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=359,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=360,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=361,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=362,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=363,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=364,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=365,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=366,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=367,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=368,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=369,
-			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=370,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=371,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=372,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=373,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=374,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=375,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=376,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=377,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=378,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=379,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=380,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=381,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=382,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=383,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=384,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=385,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=386,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=387,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=388,
-			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=389,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=390,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=391,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=392,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=393,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=394,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=395,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=396,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=397,
-			["Art/2DArt/SkillIcons/passives/Trap.dds"]=398,
-			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=399,
-			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=400,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=401,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=402,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=403,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=404,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=405,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=406,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=407,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=408,
-			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=409,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=410,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=411,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=412,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=413,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=414,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=415,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=416,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=417,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=418,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=419,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=420,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=421,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=422,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=423,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=424,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=425,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=426,
-			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=427,
-			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=428,
-			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=429,
-			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=430,
-			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=431,
-			["Art/2DArt/SkillIcons/passives/executioner.dds"]=432,
-			["Art/2DArt/SkillIcons/passives/finesse.dds"]=433,
-			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=434,
-			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=435,
-			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=436,
-			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=437,
-			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=438,
-			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=439,
-			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=440,
-			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=441,
-			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=442,
-			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=443,
-			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=444,
-			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=445,
-			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=446
+			["Art/2DArt/SkillIcons/passives/BattleRouse.dds"]=59,
+			["Art/2DArt/SkillIcons/passives/Blood2.dds"]=60,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCritDamagePerLife.dds"]=61,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds"]=62,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageDamageLeechedLife.dds"]=63,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageExsanguinate.dds"]=64,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageGainLifeEnergyShield.dds"]=65,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageHigherSpellBaseCritStrike.dds"]=66,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLeaveBloodOrbs.dds"]=67,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageLifeLoss.dds"]=68,
+			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageSaguineTides.dds"]=69,
+			["Art/2DArt/SkillIcons/passives/BowDamage.dds"]=70,
+			["Art/2DArt/SkillIcons/passives/BucklersNotable1.dds"]=71,
+			["Art/2DArt/SkillIcons/passives/BulwarkKeystone.dds"]=72,
+			["Art/2DArt/SkillIcons/passives/BuriedBladesNotable.dds"]=73,
+			["Art/2DArt/SkillIcons/passives/ChainingProjectiles.dds"]=74,
+			["Art/2DArt/SkillIcons/passives/ChaosDamage2.dds"]=75,
+			["Art/2DArt/SkillIcons/passives/ChaosDamageOverTimeNotable.dds"]=76,
+			["Art/2DArt/SkillIcons/passives/CharmNotable1.dds"]=77,
+			["Art/2DArt/SkillIcons/passives/ClawsOfTheMagpie.dds"]=78,
+			["Art/2DArt/SkillIcons/passives/ColdAndFireHybridNotable.dds"]=79,
+			["Art/2DArt/SkillIcons/passives/CompanionsNotable1.dds"]=80,
+			["Art/2DArt/SkillIcons/passives/CrimsonAssaultKeystone.dds"]=81,
+			["Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.dds"]=82,
+			["Art/2DArt/SkillIcons/passives/CrossbowNotable.dds"]=83,
+			["Art/2DArt/SkillIcons/passives/CurseEffectNotable.dds"]=84,
+			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNotable.dds"]=85,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.dds"]=86,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.dds"]=87,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesGeneration.dds"]=88,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeFrenzyChargesHaveMoreEffect.dds"]=89,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeGrantsTwoAdditionalProjectiles.dds"]=90,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeLingeringMirage.dds"]=91,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMarkEnemiesSpread.dds"]=92,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds"]=93,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeProjectileDamageChoose.dds"]=94,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeTailwind.dds"]=95,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNotable.dds"]=96,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNotable.dds"]=97,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable1.dds"]=98,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNotable2.dds"]=99,
+			["Art/2DArt/SkillIcons/passives/DexterityDazeNotable.dds"]=100,
+			["Art/2DArt/SkillIcons/passives/DexterityImpaleNotable.dds"]=101,
+			["Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNotable.dds"]=102,
+			["Art/2DArt/SkillIcons/passives/DexterityStealthNotable.dds"]=103,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/ElementalDamageTakenFromMana.dds"]=104,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/EnergyShieldPhyDmgReduction.dds"]=105,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnEmberSlash.dds"]=106,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnFlameRunes.dds"]=107,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnMeteoricSlam.dds"]=108,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FocusStaff.dds"]=109,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/MoreEnergyShieldRechargeRate.dds"]=110,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnCorpseBeetles.dds"]=111,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnDaggerslamSkill.dds"]=112,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnExplosiveTeleport.dds"]=113,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonFireDjinn.dds"]=114,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonSandDjinn.dds"]=115,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SummonWaterDjinn.dds"]=116,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/TimelostJewelsLargerRadius.dds"]=117,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnChiilldedGroundBurst.dds"]=118,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnCommandOasis.dds"]=119,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnESRechargeCommand.dds"]=120,
+			["Art/2DArt/SkillIcons/passives/DruidAlternateEnergyShield.dds"]=121,
+			["Art/2DArt/SkillIcons/passives/DruidAnimism.dds"]=122,
+			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNotable.dds"]=123,
+			["Art/2DArt/SkillIcons/passives/DruidRageKeystone.dds"]=124,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNotable.dds"]=125,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNotable.dds"]=126,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNotable.dds"]=127,
+			["Art/2DArt/SkillIcons/passives/DruidWildsurgeIncantation.dds"]=128,
+			["Art/2DArt/SkillIcons/passives/ElementalDamagewithAttacks2.dds"]=129,
+			["Art/2DArt/SkillIcons/passives/ElementalDominion2.dds"]=130,
+			["Art/2DArt/SkillIcons/passives/ElementalResistance2.dds"]=131,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldManaThreshold.dds"]=132,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflect.dds"]=133,
+			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=134,
+			["Art/2DArt/SkillIcons/passives/FasterBleeding2.dds"]=135,
+			["Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.dds"]=136,
+			["Art/2DArt/SkillIcons/passives/FlaskNotableCritStrikeRecharge.dds"]=137,
+			["Art/2DArt/SkillIcons/passives/FlaskNotableFlasksLastLonger.dds"]=138,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBarrier.dds"]=139,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingBuffSkillsReserveLessSpirit.dds"]=140,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingHighestAttributeSatisfiesGemRequirements.dds"]=141,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingInherentBonusesFromAttributesDouble.dds"]=142,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelAllSkillGems.dds"]=143,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.dds"]=144,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.dds"]=145,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.dds"]=146,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingMaxElementalResistanceSupportColour.dds"]=147,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSameSupportMultipleTimes.dds"]=148,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingSkillsAdditionalSupport.dds"]=149,
+			["Art/2DArt/SkillIcons/passives/GiantBloodKeystone.dds"]=150,
+			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=151,
+			["Art/2DArt/SkillIcons/passives/GrenadeNotable.dds"]=152,
+			["Art/2DArt/SkillIcons/passives/Harrier.dds"]=153,
+			["Art/2DArt/SkillIcons/passives/HeartstopperKeystone.dds"]=154,
+			["Art/2DArt/SkillIcons/passives/Hearty.dds"]=155,
+			["Art/2DArt/SkillIcons/passives/HiredKiller2.dds"]=156,
+			["Art/2DArt/SkillIcons/passives/HollowPalmTechniqueKeystone.dds"]=157,
+			["Art/2DArt/SkillIcons/passives/Hunter.dds"]=158,
+			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNotable.dds"]=159,
+			["Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds"]=160,
+			["Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds"]=161,
+			["Art/2DArt/SkillIcons/passives/IncreasedPhysicalDamage.dds"]=162,
+			["Art/2DArt/SkillIcons/passives/Infernalist/ApocalypticVisions.dds"]=163,
+			["Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds"]=164,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds"]=165,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToEnergyShield.dds"]=166,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToMana.dds"]=167,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistConvertLifeToSpirit.dds"]=168,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon1.dds"]=169,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon2.dds"]=170,
+			["Art/2DArt/SkillIcons/passives/Infernalist/MoltenFury.dds"]=171,
+			["Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds"]=172,
+			["Art/2DArt/SkillIcons/passives/Infernalist/ViolentEnds.dds"]=173,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.dds"]=174,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorExpertPlanning.dds"]=175,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.dds"]=176,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorLeaveNoTrace.dds"]=177,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.dds"]=178,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorPerfectCrime.dds"]=179,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorStolenSight.dds"]=180,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetLabyrinth.dds"]=181,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds"]=182,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetThaumaturgeLaboratory.dds"]=183,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorUltimateHeist.dds"]=184,
+			["Art/2DArt/SkillIcons/passives/InstillationsNotable1.dds"]=185,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerChillChanceBasedOnDamage.dds"]=186,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerCriticalStrikesIgnoreResistances.dds"]=187,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEnergyDoubled.dds"]=188,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionEnergyShieldGrantsSpirit.dds"]=189,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionGrantsPhysicalDamageReduction.dds"]=190,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds"]=191,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerShockMagnitude.dds"]=192,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerUnboundAvatar.dds"]=193,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerWildStrike.dds"]=194,
+			["Art/2DArt/SkillIcons/passives/KeystoneAvatarOfFire.dds"]=195,
+			["Art/2DArt/SkillIcons/passives/KeystoneBloodMagic.dds"]=196,
+			["Art/2DArt/SkillIcons/passives/KeystoneChaosInoculation.dds"]=197,
+			["Art/2DArt/SkillIcons/passives/KeystoneConduit.dds"]=198,
+			["Art/2DArt/SkillIcons/passives/KeystoneEldritchBattery.dds"]=199,
+			["Art/2DArt/SkillIcons/passives/KeystoneElementalEquilibrium.dds"]=200,
+			["Art/2DArt/SkillIcons/passives/KeystoneIronReflexes.dds"]=201,
+			["Art/2DArt/SkillIcons/passives/KeystonePainAttunement.dds"]=202,
+			["Art/2DArt/SkillIcons/passives/KeystoneResoluteTechnique.dds"]=203,
+			["Art/2DArt/SkillIcons/passives/KeystoneUnwaveringStance.dds"]=204,
+			["Art/2DArt/SkillIcons/passives/KeystoneWhispersOfDoom.dds"]=205,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerBase.dds"]=206,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds"]=207,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.dds"]=208,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds"]=209,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds"]=210,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.dds"]=211,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightBlockGuardBuff.dds"]=212,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotCharge.dds"]=213,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.dds"]=214,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.dds"]=215,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMultichoice.dds"]=216,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightHonourableCombatant.dds"]=217,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightMaxHonourShrineBuff.dds"]=218,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightSummonSquire.dds"]=219,
+			["Art/2DArt/SkillIcons/passives/LethalAssault.dds"]=220,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichAbyssalApparition.dds"]=221,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichBoneGraft.dds"]=222,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichBoneOffering.dds"]=223,
+			["Art/2DArt/SkillIcons/passives/Lich/LichApplyAdditionalCurses.dds"]=224,
+			["Art/2DArt/SkillIcons/passives/Lich/LichCursedEnemiesExplodeChaos.dds"]=225,
+			["Art/2DArt/SkillIcons/passives/Lich/LichImprovedUnholyMight.dds"]=226,
+			["Art/2DArt/SkillIcons/passives/Lich/LichLifeCannotChangeWhileES.dds"]=227,
+			["Art/2DArt/SkillIcons/passives/Lich/LichManaRegenBasedOnMaxLife.dds"]=228,
+			["Art/2DArt/SkillIcons/passives/Lich/LichSpellCostESandMoreDMG.dds"]=229,
+			["Art/2DArt/SkillIcons/passives/Lich/LichSpellsConsumePowerCharges.dds"]=230,
+			["Art/2DArt/SkillIcons/passives/Lich/LichUnholyMight.dds"]=231,
+			["Art/2DArt/SkillIcons/passives/LifeGainOnHitNotable.dds"]=232,
+			["Art/2DArt/SkillIcons/passives/LifeRecoupNotable.dds"]=233,
+			["Art/2DArt/SkillIcons/passives/LifeRegenerationLowlifeBonusNotable.dds"]=234,
+			["Art/2DArt/SkillIcons/passives/LifeandMana.dds"]=235,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAdditionalComboHit.dds"]=236,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistAllAttacksGenerateCombo.dds"]=237,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCarrySoectralBell.dds"]=238,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistCoveredinStone.dds"]=239,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds"]=240,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistHandWraps.dds"]=241,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistMantraofIllusions.dds"]=242,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistSpectralBell.dds"]=243,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds"]=244,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds"]=245,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=246,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=247,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=248,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=249,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=250,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=251,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=252,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=253,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=254,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=255,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=256,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=257,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=258,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=259,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=260,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=261,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=262,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=263,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=264,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=265,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=266,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds"]=267,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=268,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=269,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds"]=270,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds"]=271,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds"]=272,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=273,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=274,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=275,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds"]=276,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds"]=277,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds"]=278,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=279,
+			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=280,
+			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=281,
+			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=282,
+			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=283,
+			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=284,
+			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=285,
+			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=286,
+			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=287,
+			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=288,
+			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=289,
+			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=290,
+			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=291,
+			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=292,
+			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=293,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=294,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=295,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=296,
+			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=297,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=298,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=299,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=300,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=301,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=302,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=303,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=304,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=305,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=306,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=307,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=308,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=309,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=310,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=311,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=312,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=313,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=314,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=315,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=316,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=317,
+			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=318,
+			["Art/2DArt/SkillIcons/passives/Poison.dds"]=319,
+			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=320,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=321,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=322,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=323,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=324,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=325,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=326,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=327,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=328,
+			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=329,
+			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=330,
+			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=331,
+			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=332,
+			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=333,
+			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=334,
+			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=335,
+			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=336,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=337,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=338,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=339,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=340,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=341,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=342,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=343,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=344,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=345,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=346,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=347,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=348,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=349,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=350,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=351,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=352,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=353,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=354,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=355,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=356,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=357,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=358,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=359,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=360,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=361,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=362,
+			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=363,
+			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=364,
+			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=365,
+			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=366,
+			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=367,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=368,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=369,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=370,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=371,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=372,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=373,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=374,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=375,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=376,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=377,
+			["Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"]=378,
+			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=379,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=380,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=381,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=382,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=383,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=384,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=385,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=386,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=387,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=388,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=389,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=390,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=391,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=392,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=393,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=394,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=395,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=396,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=397,
+			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=398,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=399,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=400,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=401,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=402,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=403,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=404,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=405,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=406,
+			["Art/2DArt/SkillIcons/passives/Trap.dds"]=407,
+			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=408,
+			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=409,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=410,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=411,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=412,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=413,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=414,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=415,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=416,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=417,
+			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=418,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=419,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=420,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=421,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=422,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=423,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=424,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=425,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=426,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=427,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=428,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=429,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=430,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=431,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=432,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=433,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=434,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=435,
+			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=436,
+			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=437,
+			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=438,
+			["Art/2DArt/SkillIcons/passives/bravado.dds"]=439,
+			["Art/2DArt/SkillIcons/passives/bulwark.dds"]=440,
+			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=441,
+			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=442,
+			["Art/2DArt/SkillIcons/passives/executioner.dds"]=443,
+			["Art/2DArt/SkillIcons/passives/fending.dds"]=444,
+			["Art/2DArt/SkillIcons/passives/finesse.dds"]=445,
+			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=446,
+			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=447,
+			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=448,
+			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=449,
+			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=450,
+			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=451,
+			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=452,
+			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=453,
+			["Art/2DArt/SkillIcons/passives/recklessabandon.dds"]=454,
+			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=455,
+			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=456,
+			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=457,
+			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=458,
+			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=459
 		},
 		["skills_172_172_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/MasteryBlank.dds"]=1
@@ -4867,169 +4912,173 @@ return {
 			["Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageNode.dds"]=30,
 			["Art/2DArt/SkillIcons/passives/BucklerNode1.dds"]=31,
 			["Art/2DArt/SkillIcons/passives/BuriedBladesNode.dds"]=32,
-			["Art/2DArt/SkillIcons/passives/ChannellingDamage.dds"]=33,
-			["Art/2DArt/SkillIcons/passives/ChannellingSpeed.dds"]=34,
-			["Art/2DArt/SkillIcons/passives/ChaosDamage.dds"]=35,
-			["Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"]=36,
-			["Art/2DArt/SkillIcons/passives/CharmNode1.dds"]=37,
-			["Art/2DArt/SkillIcons/passives/ColdDamagenode.dds"]=38,
-			["Art/2DArt/SkillIcons/passives/ColdFireNode.dds"]=39,
-			["Art/2DArt/SkillIcons/passives/ColdLightningNode.dds"]=40,
-			["Art/2DArt/SkillIcons/passives/ColdResistNode.dds"]=41,
-			["Art/2DArt/SkillIcons/passives/CompanionsNode1.dds"]=42,
-			["Art/2DArt/SkillIcons/passives/CorpseDamage.dds"]=43,
-			["Art/2DArt/SkillIcons/passives/CrossbowNode.dds"]=44,
-			["Art/2DArt/SkillIcons/passives/CurseEffectNode.dds"]=45,
-			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNode.dds"]=46,
-			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds"]=47,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNode.dds"]=48,
-			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"]=49,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode1.dds"]=50,
-			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode2.dds"]=51,
-			["Art/2DArt/SkillIcons/passives/DexterityDazeNode.dds"]=52,
-			["Art/2DArt/SkillIcons/passives/DexterityImpaleNode1.dds"]=53,
-			["Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds"]=54,
-			["Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds"]=55,
-			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/DjinnNode.dds"]=56,
-			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNode.dds"]=57,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNode.dds"]=58,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNode.dds"]=59,
-			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNode.dds"]=60,
-			["Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds"]=61,
-			["Art/2DArt/SkillIcons/passives/EnduranceFrenzyPowerChargeNode.dds"]=62,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds"]=63,
-			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflectNode.dds"]=64,
-			["Art/2DArt/SkillIcons/passives/EvasionNode.dds"]=65,
-			["Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"]=66,
-			["Art/2DArt/SkillIcons/passives/FireDamagenode.dds"]=67,
-			["Art/2DArt/SkillIcons/passives/FireResistNode.dds"]=68,
-			["Art/2DArt/SkillIcons/passives/Gemling/GemlingNode.dds"]=69,
-			["Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"]=70,
-			["Art/2DArt/SkillIcons/passives/GrenadeNode.dds"]=71,
-			["Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.dds"]=72,
-			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNode.dds"]=73,
-			["Art/2DArt/SkillIcons/passives/IncreasedProjectileSpeedNode.dds"]=74,
-			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds"]=75,
-			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorNode.dds"]=76,
-			["Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"]=77,
-			["Art/2DArt/SkillIcons/passives/InstillationsNode1.dds"]=78,
-			["Art/2DArt/SkillIcons/passives/Invoker/InvokerNode.dds"]=79,
-			["Art/2DArt/SkillIcons/passives/Knight/KnightMasterNode.dds"]=80,
-			["Art/2DArt/SkillIcons/passives/Lich/LichNode.dds"]=81,
-			["Art/2DArt/SkillIcons/passives/LifeRecoupNode.dds"]=82,
-			["Art/2DArt/SkillIcons/passives/LifeRegenStunProtectionNode.dds"]=83,
-			["Art/2DArt/SkillIcons/passives/LightningDamagenode.dds"]=84,
-			["Art/2DArt/SkillIcons/passives/LightningResistNode.dds"]=85,
-			["Art/2DArt/SkillIcons/passives/ManaLeechThemedNode.dds"]=86,
-			["Art/2DArt/SkillIcons/passives/MarkNode.dds"]=87,
-			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistNode.dds"]=88,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterNode.dds"]=89,
-			["Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"]=90,
-			["Art/2DArt/SkillIcons/passives/MinionAccuracyDamage.dds"]=91,
-			["Art/2DArt/SkillIcons/passives/MinionChaosResistanceNode.dds"]=92,
-			["Art/2DArt/SkillIcons/passives/MinionElementalResistancesNode.dds"]=93,
-			["Art/2DArt/SkillIcons/passives/MinionsandManaNode.dds"]=94,
-			["Art/2DArt/SkillIcons/passives/NodeDualWieldingDamage.dds"]=95,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleNode.dds"]=96,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds"]=97,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"]=98,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageNode.dds"]=99,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNode.dds"]=100,
-			["Art/2DArt/SkillIcons/passives/PlantPassiveNode1.dds"]=101,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds"]=102,
-			["Art/2DArt/SkillIcons/passives/ProjectileDmgNode.dds"]=103,
-			["Art/2DArt/SkillIcons/passives/PuppeteerNode.dds"]=104,
-			["Art/2DArt/SkillIcons/passives/Rage.dds"]=105,
-			["Art/2DArt/SkillIcons/passives/RangedTotemDamage.dds"]=106,
-			["Art/2DArt/SkillIcons/passives/ReadyStanceNode.dds"]=107,
-			["Art/2DArt/SkillIcons/passives/ReducedSkillEffectDurationNode.dds"]=108,
-			["Art/2DArt/SkillIcons/passives/Remnant.dds"]=109,
-			["Art/2DArt/SkillIcons/passives/SandStanceNode.dds"]=110,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanNode.dds"]=111,
-			["Art/2DArt/SkillIcons/passives/ShieldNodeOffensive.dds"]=112,
-			["Art/2DArt/SkillIcons/passives/SkillGemSlotsNode.dds"]=113,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaNode.dds"]=114,
-			["Art/2DArt/SkillIcons/passives/SpearsNode1.dds"]=115,
-			["Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds"]=116,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverNode.dds"]=117,
-			["Art/2DArt/SkillIcons/passives/SwordparryNode.dds"]=118,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds"]=119,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNode.dds"]=120,
-			["Art/2DArt/SkillIcons/passives/ThornsNode1.dds"]=121,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanNode.dds"]=122,
-			["Art/2DArt/SkillIcons/passives/WarCryCooldown.dds"]=123,
-			["Art/2DArt/SkillIcons/passives/WarCryDuration.dds"]=124,
-			["Art/2DArt/SkillIcons/passives/WarCryEffect.dds"]=125,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerNode.dds"]=126,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds"]=127,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterNode.dds"]=128,
-			["Art/2DArt/SkillIcons/passives/accuracydex.dds"]=129,
-			["Art/2DArt/SkillIcons/passives/accuracystr.dds"]=130,
-			["Art/2DArt/SkillIcons/passives/areaofeffect.dds"]=131,
-			["Art/2DArt/SkillIcons/passives/attackspeed.dds"]=132,
-			["Art/2DArt/SkillIcons/passives/attackspeedbow.dds"]=133,
-			["Art/2DArt/SkillIcons/passives/auraareaofeffect.dds"]=134,
-			["Art/2DArt/SkillIcons/passives/auraeffect.dds"]=135,
-			["Art/2DArt/SkillIcons/passives/avoidchilling.dds"]=136,
-			["Art/2DArt/SkillIcons/passives/axedmgspeed.dds"]=137,
-			["Art/2DArt/SkillIcons/passives/blankDex.dds"]=138,
-			["Art/2DArt/SkillIcons/passives/blankInt.dds"]=139,
-			["Art/2DArt/SkillIcons/passives/blankStr.dds"]=140,
-			["Art/2DArt/SkillIcons/passives/blockstr.dds"]=141,
-			["Art/2DArt/SkillIcons/passives/castspeed.dds"]=142,
-			["Art/2DArt/SkillIcons/passives/chargedex.dds"]=143,
-			["Art/2DArt/SkillIcons/passives/chargeint.dds"]=144,
-			["Art/2DArt/SkillIcons/passives/chargestr.dds"]=145,
-			["Art/2DArt/SkillIcons/passives/colddamage.dds"]=146,
-			["Art/2DArt/SkillIcons/passives/coldresist.dds"]=147,
-			["Art/2DArt/SkillIcons/passives/criticaldaggerint.dds"]=148,
-			["Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"]=149,
-			["Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds"]=150,
-			["Art/2DArt/SkillIcons/passives/damage.dds"]=151,
-			["Art/2DArt/SkillIcons/passives/damage_blue.dds"]=152,
-			["Art/2DArt/SkillIcons/passives/damageaxe.dds"]=153,
-			["Art/2DArt/SkillIcons/passives/damagedualwield.dds"]=154,
-			["Art/2DArt/SkillIcons/passives/damagespells.dds"]=155,
-			["Art/2DArt/SkillIcons/passives/damagesword.dds"]=156,
-			["Art/2DArt/SkillIcons/passives/dmgreduction.dds"]=157,
-			["Art/2DArt/SkillIcons/passives/elementaldamage.dds"]=158,
-			["Art/2DArt/SkillIcons/passives/energyshield.dds"]=159,
-			["Art/2DArt/SkillIcons/passives/evade.dds"]=160,
-			["Art/2DArt/SkillIcons/passives/firedamage.dds"]=161,
-			["Art/2DArt/SkillIcons/passives/firedamageint.dds"]=162,
-			["Art/2DArt/SkillIcons/passives/firedamagestr.dds"]=163,
-			["Art/2DArt/SkillIcons/passives/fireresist.dds"]=164,
-			["Art/2DArt/SkillIcons/passives/flaskdex.dds"]=165,
-			["Art/2DArt/SkillIcons/passives/flaskint.dds"]=166,
-			["Art/2DArt/SkillIcons/passives/flaskstr.dds"]=167,
-			["Art/2DArt/SkillIcons/passives/increasedrunspeeddex.dds"]=168,
-			["Art/2DArt/SkillIcons/passives/life1.dds"]=169,
-			["Art/2DArt/SkillIcons/passives/lifepercentage.dds"]=170,
-			["Art/2DArt/SkillIcons/passives/lightningint.dds"]=171,
-			["Art/2DArt/SkillIcons/passives/lightningstr.dds"]=172,
-			["Art/2DArt/SkillIcons/passives/macedmg.dds"]=173,
-			["Art/2DArt/SkillIcons/passives/mana.dds"]=174,
-			["Art/2DArt/SkillIcons/passives/manaregeneration.dds"]=175,
-			["Art/2DArt/SkillIcons/passives/manastr.dds"]=176,
-			["Art/2DArt/SkillIcons/passives/minionattackspeed.dds"]=177,
-			["Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"]=178,
-			["Art/2DArt/SkillIcons/passives/minionlife.dds"]=179,
-			["Art/2DArt/SkillIcons/passives/minionstr.dds"]=180,
-			["Art/2DArt/SkillIcons/passives/onehanddamage.dds"]=181,
-			["Art/2DArt/SkillIcons/passives/plusattribute.dds"]=182,
-			["Art/2DArt/SkillIcons/passives/plusdexterity.dds"]=183,
-			["Art/2DArt/SkillIcons/passives/plusintelligence.dds"]=184,
-			["Art/2DArt/SkillIcons/passives/plusstrength.dds"]=185,
-			["Art/2DArt/SkillIcons/passives/projectilespeed.dds"]=186,
-			["Art/2DArt/SkillIcons/passives/shieldblock.dds"]=187,
-			["Art/2DArt/SkillIcons/passives/spellcritical.dds"]=188,
-			["Art/2DArt/SkillIcons/passives/stun2h.dds"]=189,
-			["Art/2DArt/SkillIcons/passives/stunstr.dds"]=190,
-			["Art/2DArt/SkillIcons/passives/tempint.dds"]=191,
-			["Art/2DArt/SkillIcons/passives/totemandbranddamage.dds"]=192,
-			["Art/2DArt/SkillIcons/passives/totemandbrandlife.dds"]=193,
-			["Art/2DArt/SkillIcons/passives/trapdamage.dds"]=194,
-			["Art/2DArt/SkillIcons/passives/trapsmax.dds"]=195
+			["Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds"]=33,
+			["Art/2DArt/SkillIcons/passives/ChannellingDamage.dds"]=34,
+			["Art/2DArt/SkillIcons/passives/ChannellingSpeed.dds"]=35,
+			["Art/2DArt/SkillIcons/passives/ChaosDamage.dds"]=36,
+			["Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"]=37,
+			["Art/2DArt/SkillIcons/passives/CharmNode1.dds"]=38,
+			["Art/2DArt/SkillIcons/passives/ColdDamagenode.dds"]=39,
+			["Art/2DArt/SkillIcons/passives/ColdFireNode.dds"]=40,
+			["Art/2DArt/SkillIcons/passives/ColdLightningNode.dds"]=41,
+			["Art/2DArt/SkillIcons/passives/ColdResistNode.dds"]=42,
+			["Art/2DArt/SkillIcons/passives/CompanionsNode1.dds"]=43,
+			["Art/2DArt/SkillIcons/passives/CorpseDamage.dds"]=44,
+			["Art/2DArt/SkillIcons/passives/CrossbowNode.dds"]=45,
+			["Art/2DArt/SkillIcons/passives/CurseEffectNode.dds"]=46,
+			["Art/2DArt/SkillIcons/passives/CursemitigationclusterNode.dds"]=47,
+			["Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds"]=48,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackAreaofEffectNode.dds"]=49,
+			["Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"]=50,
+			["Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds"]=51,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode1.dds"]=52,
+			["Art/2DArt/SkillIcons/passives/DexterityDamagestaffNode2.dds"]=53,
+			["Art/2DArt/SkillIcons/passives/DexterityDazeNode.dds"]=54,
+			["Art/2DArt/SkillIcons/passives/DexterityImpaleNode1.dds"]=55,
+			["Art/2DArt/SkillIcons/passives/DexterityImpaleNode2.dds"]=56,
+			["Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds"]=57,
+			["Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds"]=58,
+			["Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/DjinnNode.dds"]=59,
+			["Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNode.dds"]=60,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNode.dds"]=61,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNode.dds"]=62,
+			["Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNode.dds"]=63,
+			["Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds"]=64,
+			["Art/2DArt/SkillIcons/passives/EnduranceFrenzyPowerChargeNode.dds"]=65,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds"]=66,
+			["Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflectNode.dds"]=67,
+			["Art/2DArt/SkillIcons/passives/EvasionNode.dds"]=68,
+			["Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"]=69,
+			["Art/2DArt/SkillIcons/passives/FireDamagenode.dds"]=70,
+			["Art/2DArt/SkillIcons/passives/FireResistNode.dds"]=71,
+			["Art/2DArt/SkillIcons/passives/Gemling/GemlingNode.dds"]=72,
+			["Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"]=73,
+			["Art/2DArt/SkillIcons/passives/GrenadeNode.dds"]=74,
+			["Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.dds"]=75,
+			["Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNode.dds"]=76,
+			["Art/2DArt/SkillIcons/passives/IncreasedProjectileSpeedNode.dds"]=77,
+			["Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds"]=78,
+			["Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorNode.dds"]=79,
+			["Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"]=80,
+			["Art/2DArt/SkillIcons/passives/InstillationsNode1.dds"]=81,
+			["Art/2DArt/SkillIcons/passives/Invoker/InvokerNode.dds"]=82,
+			["Art/2DArt/SkillIcons/passives/Knight/KnightMasterNode.dds"]=83,
+			["Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds"]=84,
+			["Art/2DArt/SkillIcons/passives/Lich/LichNode.dds"]=85,
+			["Art/2DArt/SkillIcons/passives/LifeRecoupNode.dds"]=86,
+			["Art/2DArt/SkillIcons/passives/LifeRegenStunProtectionNode.dds"]=87,
+			["Art/2DArt/SkillIcons/passives/LightningDamagenode.dds"]=88,
+			["Art/2DArt/SkillIcons/passives/LightningResistNode.dds"]=89,
+			["Art/2DArt/SkillIcons/passives/ManaLeechThemedNode.dds"]=90,
+			["Art/2DArt/SkillIcons/passives/MarkNode.dds"]=91,
+			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistNode.dds"]=92,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterNode.dds"]=93,
+			["Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"]=94,
+			["Art/2DArt/SkillIcons/passives/MinionAccuracyDamage.dds"]=95,
+			["Art/2DArt/SkillIcons/passives/MinionChaosResistanceNode.dds"]=96,
+			["Art/2DArt/SkillIcons/passives/MinionElementalResistancesNode.dds"]=97,
+			["Art/2DArt/SkillIcons/passives/MinionsandManaNode.dds"]=98,
+			["Art/2DArt/SkillIcons/passives/NodeDualWieldingDamage.dds"]=99,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleNode.dds"]=100,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds"]=101,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"]=102,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageNode.dds"]=103,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNode.dds"]=104,
+			["Art/2DArt/SkillIcons/passives/PlantPassiveNode1.dds"]=105,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds"]=106,
+			["Art/2DArt/SkillIcons/passives/ProjectileDmgNode.dds"]=107,
+			["Art/2DArt/SkillIcons/passives/PuppeteerNode.dds"]=108,
+			["Art/2DArt/SkillIcons/passives/Rage.dds"]=109,
+			["Art/2DArt/SkillIcons/passives/RangedTotemDamage.dds"]=110,
+			["Art/2DArt/SkillIcons/passives/ReadyStanceNode.dds"]=111,
+			["Art/2DArt/SkillIcons/passives/ReducedSkillEffectDurationNode.dds"]=112,
+			["Art/2DArt/SkillIcons/passives/Remnant.dds"]=113,
+			["Art/2DArt/SkillIcons/passives/SandStanceNode.dds"]=114,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanNode.dds"]=115,
+			["Art/2DArt/SkillIcons/passives/ShieldNodeOffensive.dds"]=116,
+			["Art/2DArt/SkillIcons/passives/SkillGemSlotsNode.dds"]=117,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaNode.dds"]=118,
+			["Art/2DArt/SkillIcons/passives/SpearsNode1.dds"]=119,
+			["Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds"]=120,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverNode.dds"]=121,
+			["Art/2DArt/SkillIcons/passives/SwordparryNode.dds"]=122,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds"]=123,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNode.dds"]=124,
+			["Art/2DArt/SkillIcons/passives/ThornsNode1.dds"]=125,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanNode.dds"]=126,
+			["Art/2DArt/SkillIcons/passives/WarCryCooldown.dds"]=127,
+			["Art/2DArt/SkillIcons/passives/WarCryDuration.dds"]=128,
+			["Art/2DArt/SkillIcons/passives/WarCryEffect.dds"]=129,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerNode.dds"]=130,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds"]=131,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterNode.dds"]=132,
+			["Art/2DArt/SkillIcons/passives/accuracydex.dds"]=133,
+			["Art/2DArt/SkillIcons/passives/accuracystr.dds"]=134,
+			["Art/2DArt/SkillIcons/passives/areaofeffect.dds"]=135,
+			["Art/2DArt/SkillIcons/passives/attackspeed.dds"]=136,
+			["Art/2DArt/SkillIcons/passives/attackspeedbow.dds"]=137,
+			["Art/2DArt/SkillIcons/passives/auraareaofeffect.dds"]=138,
+			["Art/2DArt/SkillIcons/passives/auraeffect.dds"]=139,
+			["Art/2DArt/SkillIcons/passives/avoidchilling.dds"]=140,
+			["Art/2DArt/SkillIcons/passives/axedmgspeed.dds"]=141,
+			["Art/2DArt/SkillIcons/passives/blankDex.dds"]=142,
+			["Art/2DArt/SkillIcons/passives/blankInt.dds"]=143,
+			["Art/2DArt/SkillIcons/passives/blankStr.dds"]=144,
+			["Art/2DArt/SkillIcons/passives/blockstr.dds"]=145,
+			["Art/2DArt/SkillIcons/passives/castspeed.dds"]=146,
+			["Art/2DArt/SkillIcons/passives/chargedex.dds"]=147,
+			["Art/2DArt/SkillIcons/passives/chargeint.dds"]=148,
+			["Art/2DArt/SkillIcons/passives/chargestr.dds"]=149,
+			["Art/2DArt/SkillIcons/passives/colddamage.dds"]=150,
+			["Art/2DArt/SkillIcons/passives/coldresist.dds"]=151,
+			["Art/2DArt/SkillIcons/passives/criticaldaggerint.dds"]=152,
+			["Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"]=153,
+			["Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds"]=154,
+			["Art/2DArt/SkillIcons/passives/damage.dds"]=155,
+			["Art/2DArt/SkillIcons/passives/damage_blue.dds"]=156,
+			["Art/2DArt/SkillIcons/passives/damageaxe.dds"]=157,
+			["Art/2DArt/SkillIcons/passives/damagedualwield.dds"]=158,
+			["Art/2DArt/SkillIcons/passives/damagespells.dds"]=159,
+			["Art/2DArt/SkillIcons/passives/damagesword.dds"]=160,
+			["Art/2DArt/SkillIcons/passives/dmgreduction.dds"]=161,
+			["Art/2DArt/SkillIcons/passives/elementaldamage.dds"]=162,
+			["Art/2DArt/SkillIcons/passives/energyshield.dds"]=163,
+			["Art/2DArt/SkillIcons/passives/evade.dds"]=164,
+			["Art/2DArt/SkillIcons/passives/firedamage.dds"]=165,
+			["Art/2DArt/SkillIcons/passives/firedamageint.dds"]=166,
+			["Art/2DArt/SkillIcons/passives/firedamagestr.dds"]=167,
+			["Art/2DArt/SkillIcons/passives/fireresist.dds"]=168,
+			["Art/2DArt/SkillIcons/passives/flaskdex.dds"]=169,
+			["Art/2DArt/SkillIcons/passives/flaskint.dds"]=170,
+			["Art/2DArt/SkillIcons/passives/flaskstr.dds"]=171,
+			["Art/2DArt/SkillIcons/passives/increasedrunspeeddex.dds"]=172,
+			["Art/2DArt/SkillIcons/passives/life1.dds"]=173,
+			["Art/2DArt/SkillIcons/passives/lifepercentage.dds"]=174,
+			["Art/2DArt/SkillIcons/passives/lightningint.dds"]=175,
+			["Art/2DArt/SkillIcons/passives/lightningstr.dds"]=176,
+			["Art/2DArt/SkillIcons/passives/macedmg.dds"]=177,
+			["Art/2DArt/SkillIcons/passives/mana.dds"]=178,
+			["Art/2DArt/SkillIcons/passives/manaregeneration.dds"]=179,
+			["Art/2DArt/SkillIcons/passives/manastr.dds"]=180,
+			["Art/2DArt/SkillIcons/passives/minionattackspeed.dds"]=181,
+			["Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"]=182,
+			["Art/2DArt/SkillIcons/passives/minionlife.dds"]=183,
+			["Art/2DArt/SkillIcons/passives/minionstr.dds"]=184,
+			["Art/2DArt/SkillIcons/passives/onehanddamage.dds"]=185,
+			["Art/2DArt/SkillIcons/passives/plusattribute.dds"]=186,
+			["Art/2DArt/SkillIcons/passives/plusdexterity.dds"]=187,
+			["Art/2DArt/SkillIcons/passives/plusintelligence.dds"]=188,
+			["Art/2DArt/SkillIcons/passives/plusstrength.dds"]=189,
+			["Art/2DArt/SkillIcons/passives/projectilespeed.dds"]=190,
+			["Art/2DArt/SkillIcons/passives/shieldblock.dds"]=191,
+			["Art/2DArt/SkillIcons/passives/spellcritical.dds"]=192,
+			["Art/2DArt/SkillIcons/passives/stun2h.dds"]=193,
+			["Art/2DArt/SkillIcons/passives/stunstr.dds"]=194,
+			["Art/2DArt/SkillIcons/passives/tempint.dds"]=195,
+			["Art/2DArt/SkillIcons/passives/totemandbranddamage.dds"]=196,
+			["Art/2DArt/SkillIcons/passives/totemandbrandlife.dds"]=197,
+			["Art/2DArt/SkillIcons/passives/trapdamage.dds"]=198,
+			["Art/2DArt/SkillIcons/passives/trapsmax.dds"]=199
 		}
 	},
 	groups={
@@ -30225,6 +30274,11 @@ return {
 			name="Fast Acting Toxins",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=55,
 			stats={
 				[1]="Damaging Ailments deal damage 12% faster"
@@ -30376,6 +30430,11 @@ return {
 			name="Efficient Killing",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=94,
 			stats={
 				[1]="15% increased Mana Regeneration Rate",
@@ -30410,7 +30469,18 @@ return {
 			},
 			group=1040,
 			icon="Art/2DArt/SkillIcons/passives/attackspeed.dds",
+			isSwitchable=true,
 			name="Attack Speed",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/attackspeed.dds",
+					id=15734,
+					name="Attack Speed",
+					stats={
+						[1]="3% increased Attack Speed"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=0,
 			skill=97,
@@ -30454,6 +30524,11 @@ return {
 			name="Insightfulness",
 			orbit=7,
 			orbitIndex=13,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=116,
 			stats={
 				[1]="18% increased maximum Energy Shield",
@@ -30479,6 +30554,11 @@ return {
 			name="Blackfire Brew",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=143,
 			stats={
 				[1]="13% increased Fire Damage",
@@ -30649,6 +30729,11 @@ return {
 			name="Toxic Sludge",
 			orbit=3,
 			orbitIndex=13,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=261,
 			stats={
 				[1]="40% increased Duration of Poisons you inflict against Slowed Enemies"
@@ -30845,6 +30930,11 @@ return {
 			name="Storm Swell",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=336,
 			stats={
 				[1]="Damage Penetrates 15% Cold Resistance",
@@ -30865,6 +30955,11 @@ return {
 			name="Invocated Limit",
 			orbit=1,
 			orbitIndex=6,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=338,
 			stats={
 				[1]="Invocated skills have 30% increased Maximum Energy"
@@ -30953,6 +31048,11 @@ return {
 			name="Heatproof",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=372,
 			stats={
 				[1]="10% increased Armour",
@@ -31373,24 +31473,24 @@ return {
 			},
 			options={
 				[1]={
+					effectId=19007,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds",
-					id=19007,
 					name="Redblade",
 					stats={
 						[1]="Grants Skill: Forge of the Molten One"
 					}
 				},
 				[2]={
+					effectId=19993,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds",
-					id=19993,
 					name="Mutewind",
 					stats={
 						[1]="Grants Skill: Tempest of the Snowy Peaks"
 					}
 				},
 				[3]={
+					effectId=20051,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds",
-					id=20051,
 					name="Brinerot",
 					stats={
 						[1]="Grants Skill: Conduit of the Stormy Seas"
@@ -31438,6 +31538,11 @@ return {
 			name="Rivers of Blood",
 			orbit=4,
 			orbitIndex=42,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=665,
 			stats={
 				[1]="Enemies you kill on Blood Ground have a 10% chance to explode, dealing a tenth of their maximum Life as Physical Damage"
@@ -31513,6 +31618,11 @@ return {
 			name="Bond of the Ape",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=712,
 			stats={
 				[1]="12% increased Area of Effect",
@@ -31538,7 +31648,6 @@ return {
 			group=1879,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -31564,6 +31673,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -31588,6 +31730,11 @@ return {
 			name="Tribal Fury",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=750,
 			stats={
 				[1]="Strikes deal Splash Damage"
@@ -31881,6 +32028,11 @@ return {
 			name="Natural Immunity",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=934,
 			stats={
 				[1]="+2 to Stun Threshold per Strength",
@@ -32079,6 +32231,11 @@ return {
 			name="Shockwaves",
 			orbit=3,
 			orbitIndex=7,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=1087,
 			stats={
 				[1]="25% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
@@ -32121,6 +32278,11 @@ return {
 			name="Lust for Power",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=1104,
 			stats={
 				[1]="20% chance when you gain a Power Charge to gain an additional Power Charge"
@@ -32166,7 +32328,6 @@ return {
 			group=1172,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -32192,6 +32353,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=2,
@@ -32215,7 +32409,18 @@ return {
 			},
 			group=850,
 			icon="Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds",
+			isSwitchable=true,
 			name="Spell Critical Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=57726,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=5,
 			skill=1143,
@@ -32270,6 +32475,11 @@ return {
 			name="Devastation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=1155,
 			stats={
 				[1]="30% Surpassing Chance to create an additional Fissure"
@@ -32289,6 +32499,11 @@ return {
 			name="Urgent Call",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=1169,
 			stats={
 				[1]="Recover 2% of maximum Life and Mana when you use a Warcry",
@@ -32337,7 +32552,6 @@ return {
 			group=129,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -32362,6 +32576,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -32398,7 +32645,6 @@ return {
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -32423,6 +32669,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -32625,6 +32904,11 @@ return {
 			name="Unbending",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=1352,
 			stats={
 				[1]="3% increased maximum Life",
@@ -32645,6 +32929,11 @@ return {
 			name="Mechanical Genius",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=1403,
 			stats={
 				[1]="10% increased Life Regeneration rate per Hazard Triggered in the past 8 seconds, up to 30%",
@@ -32680,6 +32969,11 @@ return {
 			name="Dizzying Sweep",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=1420,
 			stats={
 				[1]="20% increased Attack Area Damage",
@@ -32705,7 +32999,6 @@ return {
 			group=732,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -32730,6 +33023,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -32792,6 +33118,11 @@ return {
 			name="Bond of the Cat",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=1448,
 			stats={
 				[1]="Companions have 20% increased Movement Speed",
@@ -32826,6 +33157,11 @@ return {
 			name="Clawed Hammer",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=1466,
 			stats={
 				[1]="15% Surpassing Chance to create an additional Fissure",
@@ -32916,6 +33252,11 @@ return {
 			name="Draiocht Cleansing",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=1502,
 			stats={
 				[1]="Channelling Skills deal 20% increased Damage",
@@ -32933,6 +33274,11 @@ return {
 			name="Remnant Attraction",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=1506,
 			stats={
 				[1]="10% chance to create an additional Remnant",
@@ -33004,6 +33350,11 @@ return {
 			name="Spiral into Depression",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=1546,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -33097,6 +33448,11 @@ return {
 			name="Spring Forest",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=1594,
 			stats={
 				[1]="Mana Flasks gain 0.25 charges per Second",
@@ -33135,6 +33491,11 @@ return {
 			name="Storm Driven",
 			orbit=2,
 			orbitIndex=18,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=1603,
 			stats={
 				[1]="15% of Elemental Damage taken Recouped as Energy Shield"
@@ -33331,7 +33692,19 @@ return {
 			},
 			group=995,
 			icon="Art/2DArt/SkillIcons/passives/damagespells.dds",
+			isSwitchable=true,
 			name="Spell Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=31707,
+					name="Spell and Minion Damage",
+					stats={
+						[1]="8% increased Spell Damage",
+						[2]="Minions deal 8% increased Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=17,
 			skill=1755,
@@ -33390,6 +33763,11 @@ return {
 			name="Illuminated Crown",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=1823,
 			stats={
 				[1]="20% increased Light Radius",
@@ -33422,7 +33800,6 @@ return {
 			group=1145,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -33447,6 +33824,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -33528,6 +33938,11 @@ return {
 			name="Knight of Tarcus",
 			orbit=4,
 			orbitIndex=52,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=1861,
 			stats={
 				[1]="+20% of Armour also applies to Elemental Damage",
@@ -33662,7 +34077,18 @@ return {
 			},
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+			isSwitchable=true,
 			name="Armour",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+					id=3729,
+					name="Armour",
+					stats={
+						[1]="+20 to Armour"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=3,
 			skill=1913,
@@ -33849,6 +34275,11 @@ return {
 			name="Wellspring",
 			orbit=4,
 			orbitIndex=68,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=2021,
 			stats={
 				[1]="40% increased Mana Recovery from Flasks",
@@ -33978,6 +34409,11 @@ return {
 			name="Martial Artistry",
 			orbit=3,
 			orbitIndex=13,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=2113,
 			stats={
 				[1]="25% increased Accuracy Rating with Quarterstaves",
@@ -34036,6 +34472,11 @@ return {
 			name="Toxic Tolerance",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=2134,
 			stats={
 				[1]="Immune to Poison"
@@ -34055,6 +34496,11 @@ return {
 			name="Spiral into Insanity",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=2138,
 			stats={
 				[1]="29% increased Chaos Damage",
@@ -34133,6 +34579,11 @@ return {
 			name="Apostle of Decay",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=2226,
 			stats={
 				[1]="10% reduced maximum Energy Shield",
@@ -34218,6 +34669,11 @@ return {
 			name="Turn the Clock Forward",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=2335,
 			stats={
 				[1]="20% increased Spell Damage",
@@ -34256,6 +34712,11 @@ return {
 			name="Dimensional Weakspot",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=2344,
 			stats={
 				[1]="Hits have 15% chance to treat Enemy Monster Elemental Resistance values as inverted"
@@ -34289,10 +34750,9 @@ return {
 				[2]="Conduit of the Stormy Seas creates two Conduits"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable1_",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[2350]={
@@ -34346,6 +34806,11 @@ return {
 			name="Blade Flurry",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=2394,
 			stats={
 				[1]="8% increased Attack Speed while Dual Wielding"
@@ -34362,6 +34827,11 @@ return {
 			name="Last Stand",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=2397,
 			stats={
 				[1]="25% increased Attack Damage if you have been Heavy Stunned Recently",
@@ -34385,7 +34855,6 @@ return {
 			group=1764,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -34410,6 +34879,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -34444,7 +34946,18 @@ return {
 			},
 			group=1008,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=59974,
+					name="Attack Damage",
+					stats={
+						[1]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=11,
 			skill=2455,
@@ -34548,6 +35061,11 @@ return {
 			name="Sundering",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=2511,
 			stats={
 				[1]="Critical Hits Break 25% increased Armour",
@@ -34572,10 +35090,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichAbyssalApparition.dds",
+					id=11705,
+					name="Steward of Kulemak",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="Damaging Spells consume a Power Charge if able to trigger Abyssal Apparition"
 					}
 				}
 			},
@@ -34636,6 +35160,11 @@ return {
 			name="Ancestral Alacrity",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=2575,
 			stats={
 				[1]="30% increased Totem Placement speed",
@@ -34661,7 +35190,6 @@ return {
 			group=1898,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -34686,6 +35214,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -34776,6 +35337,11 @@ return {
 			name="Skullcrusher",
 			orbit=4,
 			orbitIndex=69,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=2645,
 			stats={
 				[1]="20% more Damage against Heavy Stunned Enemies with Maces"
@@ -34866,7 +35432,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable2_"
+			stringId="AscendancyDuelist1BlankNotable2_",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[2732]={
 			connections={
@@ -34922,6 +35491,11 @@ return {
 			name="The Noble Wolf",
 			orbit=1,
 			orbitIndex=3,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=2745,
 			stats={
 				[1]="25% increased Magnitude of Ailments you inflict against Marked Enemies",
@@ -34990,6 +35564,11 @@ return {
 			name="Engineered Blaze",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=2814,
 			stats={
 				[1]="4% increased Area of Effect for Attacks per Enemy you've Ignited in the past 8 seconds, up to 40%"
@@ -35040,6 +35619,11 @@ return {
 			name="Tolerant Equipment",
 			orbit=5,
 			orbitIndex=36,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=2843,
 			stats={
 				[1]="15% increased Armour and Evasion Rating",
@@ -35058,7 +35642,6 @@ return {
 			group=1029,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -35083,6 +35666,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -35130,6 +35746,11 @@ return {
 			name="Perpetual Freeze",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=2863,
 			stats={
 				[1]="20% increased Freeze Buildup",
@@ -35148,7 +35769,6 @@ return {
 			group=821,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -35173,6 +35793,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -35201,10 +35854,18 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichBoneOffering.dds",
+					id=36863,
+					name="Unwilling Offering",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="Your Offerings can target Enemies in Culling range",
+						[2]="Your Offerings affect you instead of your Minions",
+						[3]="Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy"
 					}
 				}
 			},
@@ -35300,6 +35961,11 @@ return {
 			name="Eternal Agony",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=2967,
 			stats={
 				[1]="Enemies Pinned by you deal 25% reduced Damage",
@@ -35360,10 +36026,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=12474,
+					name="Energy Shield if Consumed Power Charge",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="30% increased maximum Energy Shield if you've consumed a Power Charge Recently"
 					}
 				}
 			},
@@ -35384,6 +36056,11 @@ return {
 			name="Final Barrage",
 			orbit=6,
 			orbitIndex=22,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=2999,
 			stats={
 				[1]="20% increased Cast Speed when on Low Life",
@@ -35409,7 +36086,6 @@ return {
 			group=1079,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -35434,6 +36110,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -35481,7 +36190,6 @@ return {
 			group=884,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -35506,6 +36214,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -35726,6 +36467,11 @@ return {
 			name="Revenge",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=3188,
 			stats={
 				[1]="Gain Physical Thorns damage equal to 10% of Item Armour on Equipped Body Armour"
@@ -35809,6 +36555,11 @@ return {
 			name="Melding",
 			orbit=7,
 			orbitIndex=9,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=3215,
 			stats={
 				[1]="40% increased maximum Energy Shield",
@@ -35935,7 +36686,6 @@ return {
 			group=1469,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -35960,6 +36710,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -36085,6 +36868,11 @@ return {
 			name="Spirit of the Wolf",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=3348,
 			stats={
 				[1]="Damage Penetrates 12% of Enemy Elemental Resistances while Shapeshifted",
@@ -36343,7 +37131,6 @@ return {
 			group=307,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -36368,6 +37155,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -36415,7 +37235,6 @@ return {
 			group=1598,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -36440,6 +37259,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -36501,6 +37353,11 @@ return {
 			name="Void",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=3492,
 			stats={
 				[1]="29% increased Chaos Damage",
@@ -36591,6 +37448,11 @@ return {
 			name="Raw Mana",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=3567,
 			stats={
 				[1]="8% increased maximum Mana",
@@ -36674,6 +37536,11 @@ return {
 			name="Battle Dance",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=3608,
 			stats={
 				[1]="35% increased Attack Damage while moving",
@@ -36800,6 +37667,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ferocity",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=3663,
 			stats={
 				[1]="The next Fire Spell you cast yourself after using a Warcry is Ancestrally Boosted"
@@ -36890,6 +37762,11 @@ return {
 			name="Dynamism",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=3688,
 			stats={
 				[1]="40% increased Damage if you've Triggered a Skill Recently",
@@ -36910,6 +37787,11 @@ return {
 			name="Spike Pit",
 			orbit=2,
 			orbitIndex=11,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=3698,
 			stats={
 				[1]="Enemies in Jagged Ground you create take 10% increased Damage"
@@ -37103,32 +37985,32 @@ return {
 			},
 			options={
 				[1]={
+					effectId=63530,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingFire.dds",
-					id=63530,
 					name="Weaving Fire",
 					stats={
 						[1]="Chaos Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
 					}
 				},
 				[2]={
+					effectId=48096,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingCold.dds",
-					id=48096,
 					name="Weaving Cold",
 					stats={
 						[1]="Chaos Damage from Hits also Contributes to Freeze Buildup"
 					}
 				},
 				[3]={
+					effectId=53592,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingLightning.dds",
-					id=53592,
 					name="Weaving Lightning",
 					stats={
 						[1]="Chaos Damage from Hits also Contributes to Shock Chance"
 					}
 				},
 				[4]={
+					effectId=42427,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
-					id=42427,
 					name="Unravelling",
 					stats={
 						[1]="Grants Unravelling"
@@ -37152,7 +38034,19 @@ return {
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/elementaldamage.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Elemental Force",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=17324,
+					name="Power of the Dead",
+					stats={
+						[1]="Minions deal 20% increased Damage",
+						[2]="Minions have 4% increased Attack and Cast Speed"
+					}
+				}
+			},
 			orbit=1,
 			orbitIndex=0,
 			skill=3823,
@@ -37251,6 +38145,11 @@ return {
 			name="Eldritch Will",
 			orbit=4,
 			orbitIndex=30,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=3894,
 			stats={
 				[1]="Add 15% of maximum Energy Shield to your Stun Threshold",
@@ -37322,6 +38221,11 @@ return {
 			name="Fate Finding",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=3921,
 			stats={
 				[1]="20% increased Reservation Efficiency of Herald Skills"
@@ -37337,7 +38241,18 @@ return {
 			},
 			group=902,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=12901,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=3936,
@@ -37404,6 +38319,11 @@ return {
 			name="Forces of Nature",
 			orbit=2,
 			orbitIndex=15,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=3985,
 			stats={
 				[1]="Attack Damage Penetrates 15% of Enemy Elemental Resistances"
@@ -37567,6 +38487,11 @@ return {
 			name="Icebreaker",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=4031,
 			stats={
 				[1]="Add 50% of maximum Energy Shield to your Freeze Threshold"
@@ -37621,7 +38546,6 @@ return {
 			group=1472,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -37646,6 +38570,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -37731,6 +38688,11 @@ return {
 			name="Left Ventricle",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=4091,
 			stats={
 				[1]="20% increased speed of Recoup Effects"
@@ -37810,7 +38772,6 @@ return {
 			group=292,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -37836,6 +38797,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -37855,7 +38849,18 @@ return {
 			},
 			group=1274,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds",
+			isSwitchable=true,
 			name="Critical Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds",
+					id=40252,
+					name="Critical Damage",
+					stats={
+						[1]="15% increased Critical Damage Bonus"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=18,
 			skill=4157,
@@ -37911,7 +38916,6 @@ return {
 			group=1191,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -37937,6 +38941,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -37957,6 +38994,11 @@ return {
 			name="Versatile Arms",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=4238,
 			stats={
 				[1]="6% increased Attack Speed with One Handed Melee Weapons",
@@ -38033,6 +39075,11 @@ return {
 			name="Adverse Growth",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=4295,
 			stats={
 				[1]="20% reduced Life Regeneration rate",
@@ -38049,7 +39096,18 @@ return {
 			},
 			group=1218,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+					id=55896,
+					name="Attack Damage",
+					stats={
+						[1]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=6,
 			skill=4313,
@@ -38072,7 +39130,6 @@ return {
 			group=1597,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -38097,6 +39154,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -38125,6 +39215,11 @@ return {
 			name="Guided Hand",
 			orbit=3,
 			orbitIndex=19,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=4331,
 			stats={
 				[1]="The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted",
@@ -38284,6 +39379,11 @@ return {
 			name="Blighted Blade",
 			orbit=2,
 			orbitIndex=7,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=4423,
 			stats={
 				[1]="50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills"
@@ -38318,6 +39418,11 @@ return {
 			name="Pin their Motivation",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=4447,
 			stats={
 				[1]="20% increased Pin Duration",
@@ -38339,7 +39444,6 @@ return {
 			group=948,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -38364,6 +39468,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -38454,7 +39591,6 @@ return {
 			group=310,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -38480,6 +39616,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -38499,6 +39668,11 @@ return {
 			name="Piercing Shot",
 			orbit=3,
 			orbitIndex=13,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=4534,
 			stats={
 				[1]="+50% Surpassing chance to Pierce a target"
@@ -38533,6 +39707,11 @@ return {
 			name="Distilled Power",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=4544,
 			stats={
 				[1]="25% increased Mana Cost Efficiency of Attacks if you've",
@@ -38554,6 +39733,11 @@ return {
 			name="Unnatural Resilience",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=4547,
 			stats={
 				[1]="+3% to all Elemental Resistances",
@@ -38629,6 +39813,11 @@ return {
 			name="Unbothering Cold",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=4579,
 			stats={
 				[1]="+10% to Cold Resistance",
@@ -38720,6 +39909,11 @@ return {
 			name="Climate Change",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=4627,
 			stats={
 				[1]="Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
@@ -38744,6 +39938,11 @@ return {
 			name="Inspiring Leader",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=4661,
 			stats={
 				[1]="Banners also grant +25% to all Elemental Resistances for affected targets"
@@ -38799,7 +39998,18 @@ return {
 			},
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+			isSwitchable=true,
 			name="Life Regeneration",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=41976,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=0,
 			skill=4665,
@@ -38825,6 +40035,11 @@ return {
 			name="Hulking Smash",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=4673,
 			stats={
 				[1]="30% increased Stun Buildup",
@@ -38879,6 +40094,11 @@ return {
 			name="Near Sighted",
 			orbit=2,
 			orbitIndex=19,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=4709,
 			stats={
 				[1]="Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m",
@@ -38896,6 +40116,11 @@ return {
 			name="Afterimage",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=4716,
 			stats={
 				[1]="60% increased Evasion Rating if you have Hit an Enemy Recently",
@@ -38931,7 +40156,19 @@ return {
 			},
 			group=1045,
 			icon="Art/2DArt/SkillIcons/passives/damagespells.dds",
+			isSwitchable=true,
 			name="Spell Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=17306,
+					name="Spell and Minion Damage",
+					stats={
+						[1]="10% increased Spell Damage",
+						[2]="Minions deal 10% increased Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=22,
 			skill=4739,
@@ -38968,7 +40205,18 @@ return {
 			},
 			group=1073,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Energy Shield Delay",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/minionlife.dds",
+					id=48235,
+					name="Minion Life",
+					stats={
+						[1]="Minions have 10% increased maximum Life"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=6,
 			skill=4748,
@@ -39063,6 +40311,11 @@ return {
 			name="Crypt Keeper",
 			orbit=1,
 			orbitIndex=6,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=4810,
 			stats={
 				[1]="Every 3 seconds, Consume a Corpse in your Presence to gain 1 Defiler"
@@ -39284,6 +40537,11 @@ return {
 			name="Deep Chalice",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=4914,
 			stats={
 				[1]="+8% to Cold Resistance",
@@ -39327,6 +40585,11 @@ return {
 			name="Dependable Ward",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=4931,
 			stats={
 				[1]="+8% to Chaos Resistance",
@@ -39376,6 +40639,11 @@ return {
 			name="Heavy Frost",
 			orbit=7,
 			orbitIndex=2,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=4959,
 			stats={
 				[1]="20% increased Freeze Buildup",
@@ -39437,6 +40705,11 @@ return {
 			name="Flip the Script",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=4985,
 			stats={
 				[1]="Recover 50% of maximum Life when you Heavy Stun a Rare or Unique Enemy"
@@ -39480,6 +40753,11 @@ return {
 			name="Seeing Stars",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=5009,
 			stats={
 				[1]="20% increased Stun Buildup",
@@ -39745,6 +41023,11 @@ return {
 			name="Bond of the Wolf",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=5191,
 			stats={
 				[1]="6% increased Attack Speed",
@@ -39761,6 +41044,11 @@ return {
 			name="Dissimulation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=5207,
 			stats={
 				[1]="15% increased Light Radius",
@@ -39782,6 +41070,11 @@ return {
 			name="Escape Strategy",
 			orbit=3,
 			orbitIndex=19,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=5227,
 			stats={
 				[1]="100% increased Evasion Rating if you have been Hit Recently",
@@ -39815,10 +41108,9 @@ return {
 				[1]="Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable2",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[5257]={
@@ -39835,6 +41127,11 @@ return {
 			name="Echoing Frost",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=5257,
 			stats={
 				[1]="30% increased Elemental Damage if you've Chilled an Enemy Recently"
@@ -39854,6 +41151,11 @@ return {
 			name="Shredding Force",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=5284,
 			stats={
 				[1]="10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%"
@@ -39910,7 +41212,6 @@ return {
 			group=1021,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -39935,6 +41236,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -39978,6 +41312,11 @@ return {
 			name="Crystallised Immunities",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=5332,
 			stats={
 				[1]="Gain immunity to an Elemental Ailment if you have more socketed Support Gems of one colour than any other:",
@@ -40000,6 +41339,11 @@ return {
 			name="Shimmering Mirage",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=5335,
 			stats={
 				[1]="Add 30% of maximum Energy Shield to your Ailment Threshold",
@@ -40133,6 +41477,11 @@ return {
 			name="Channelled Heritage",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=5410,
 			stats={
 				[1]="30% increased Area of Effect of Ancestrally Boosted Attacks"
@@ -40287,6 +41636,11 @@ return {
 			name="Kitava's Voracity",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=5580,
 			stats={
 				[1]="Enemies Cannot Leech Life From you while you have a Totem",
@@ -40311,6 +41665,11 @@ return {
 			name="Decrepifying Curse",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=5594,
 			stats={
 				[1]="20% increased duration of Ailments you inflict against Cursed enemies"
@@ -40331,6 +41690,11 @@ return {
 			name="Behemoth",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=5642,
 			stats={
 				[1]="3% increased maximum Life",
@@ -40375,6 +41739,11 @@ return {
 			name="Hinekora's Protection",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=5660,
 			stats={
 				[1]="+10% to Chaos Resistance while you have a Totem",
@@ -40392,6 +41761,11 @@ return {
 			name="Endurance",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=5663,
 			stats={
 				[1]="+1 to Maximum Endurance Charges"
@@ -40423,6 +41797,11 @@ return {
 			name="Chillproof",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=5686,
 			stats={
 				[1]="10% increased Armour",
@@ -40486,7 +41865,6 @@ return {
 			group=1390,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -40512,6 +41890,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -40536,6 +41947,11 @@ return {
 			name="Echoing Thunder",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=5703,
 			stats={
 				[1]="30% increased Elemental Damage if you've Shocked an Enemy Recently"
@@ -40583,7 +41999,20 @@ return {
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/strongarm.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Brutal",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/strongarm.dds",
+					id=2327,
+					name="Brutal",
+					stats={
+						[1]="10% increased Stun Buildup",
+						[2]="16% increased Melee Damage",
+						[3]="+10 to Strength"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=51,
 			skill=5710,
@@ -40626,6 +42055,11 @@ return {
 			name="Ancient Aegis",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=5728,
 			stats={
 				[1]="60% increased Armour from Equipped Body Armour",
@@ -40707,7 +42141,20 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Deadly Swarm",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds",
+					id=54594,
+					name="Natural Essence",
+					stats={
+						[1]="16% increased Armour",
+						[2]="16% increased maximum Energy Shield",
+						[3]="20% increased Elemental Ailment Threshold"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=4,
 			skill=5777,
@@ -40726,6 +42173,11 @@ return {
 			name="Forager",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=5780,
 			stats={
 				[1]="50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds",
@@ -40786,6 +42238,11 @@ return {
 			name="Stand and Deliver",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=5802,
 			stats={
 				[1]="Projectiles have 25% increased Critical Damage Bonus against Enemies within 2m",
@@ -41036,7 +42493,6 @@ return {
 			group=786,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -41061,6 +42517,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -41269,6 +42758,11 @@ return {
 			name="Core of the Guardian",
 			orbit=4,
 			orbitIndex=48,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=6133,
 			stats={
 				[1]="20% reduced maximum Energy Shield",
@@ -41326,6 +42820,11 @@ return {
 			name="Power Shots",
 			orbit=4,
 			orbitIndex=35,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=6178,
 			stats={
 				[1]="15% reduced Attack Speed with Crossbows",
@@ -41365,6 +42864,11 @@ return {
 			name="Rapier",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=6229,
 			stats={
 				[1]="30% increased Critical Damage Bonus with One Handed Melee Weapons",
@@ -41503,6 +43007,11 @@ return {
 			name="Stand Ground",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=6304,
 			stats={
 				[1]="Regenerate 1% of maximum Life per second while affected by any Damaging Ailment",
@@ -41621,6 +43130,11 @@ return {
 			name="Vial of Blood",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=6475,
 			stats={
 				[1]="30% increased amount of Life Leeched if you've used a Life Flask in the past 8 seconds"
@@ -41691,6 +43205,11 @@ return {
 			name="Cacophony",
 			orbit=4,
 			orbitIndex=5,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=6514,
 			stats={
 				[1]="40% increased Damage with Warcries",
@@ -41729,7 +43248,18 @@ return {
 			},
 			group=785,
 			icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+			isSwitchable=true,
 			name="Armour",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+					id=62676,
+					name="Armour",
+					stats={
+						[1]="15% increased Armour"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=0,
 			skill=6529,
@@ -41778,6 +43308,11 @@ return {
 			name="Burning Strikes",
 			orbit=4,
 			orbitIndex=59,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=6544,
 			stats={
 				[1]="Gain 12% of Physical Damage as Extra Fire Damage"
@@ -41882,6 +43417,11 @@ return {
 			name="Aggravation",
 			orbit=3,
 			orbitIndex=17,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=6655,
 			stats={
 				[1]="Attack Hits Aggravate any Bleeding on targets which is older than 4 seconds"
@@ -41916,6 +43456,11 @@ return {
 			name="Ancestral Blockade",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=6681,
 			stats={
 				[1]="8% of Damage from Hits is taken from your nearest Totem's Life before you",
@@ -41932,7 +43477,18 @@ return {
 			},
 			group=995,
 			icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+			isSwitchable=true,
 			name="Mana Regeneration",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/minionlife.dds",
+					id=29472,
+					name="Minion Life",
+					stats={
+						[1]="Minions have 10% increased maximum Life"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=1,
 			skill=6686,
@@ -42054,7 +43610,6 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -42079,6 +43634,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -42144,7 +43732,6 @@ return {
 			group=1314,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -42170,6 +43757,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=4,
@@ -42189,7 +43809,18 @@ return {
 			},
 			group=1218,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+					id=22193,
+					name="Attack Damage",
+					stats={
+						[1]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=1,
 			skill=6789,
@@ -42247,7 +43878,18 @@ return {
 			},
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/stunstr.dds",
+			isSwitchable=true,
 			name="Stun Buildup",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/stunstr.dds",
+					id=9783,
+					name="Stun Buildup",
+					stats={
+						[1]="15% increased Stun Buildup"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=14,
 			skill=6839,
@@ -42370,7 +44012,20 @@ return {
 			group=792,
 			icon="Art/2DArt/SkillIcons/passives/PressurePoints.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Relentless Vindicator",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/stormborn.dds",
+					id=7197,
+					name="Guardian of the Wilds",
+					stats={
+						[1]="Gain 5% of Damage as Extra Damage of a random Element",
+						[2]="10% increased Damage",
+						[3]="+5 to Strength and Intelligence"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=6898,
@@ -42668,6 +44323,11 @@ return {
 			name="Reusable Ammunition",
 			orbit=4,
 			orbitIndex=19,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=7062,
 			stats={
 				[1]="Bolts fired by Crossbow Attacks have 30% chance to not",
@@ -42823,6 +44483,11 @@ return {
 			name="Dangerous Blossom",
 			orbit=6,
 			orbitIndex=63,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=7128,
 			stats={
 				[1]="Gain 10% of Damage as Extra Physical Damage"
@@ -42846,6 +44511,11 @@ return {
 			name="Stimulants",
 			orbit=5,
 			orbitIndex=45,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=7163,
 			stats={
 				[1]="10% increased Attack Speed if you've used a Flask in the past 8 seconds"
@@ -43029,6 +44699,11 @@ return {
 			name="Electrocuting Exposure",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=7275,
 			stats={
 				[1]="Gain 25% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies"
@@ -43075,6 +44750,11 @@ return {
 			name="Echoing Pulse",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=7302,
 			stats={
 				[1]="Echoed Spells have 25% increased Area of Effect"
@@ -43109,6 +44789,11 @@ return {
 			name="Abasement",
 			orbit=7,
 			orbitIndex=23,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=7338,
 			stats={
 				[1]="20% increased Stun Recovery",
@@ -43129,6 +44814,11 @@ return {
 			name="Ignore Pain",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=7341,
 			stats={
 				[1]="Gain 3 Rage when Hit by an Enemy",
@@ -43150,7 +44840,19 @@ return {
 			group=1301,
 			icon="Art/2DArt/SkillIcons/passives/HiredKiller2.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Life from Death",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/LifeGainOnHitNotable.dds",
+					id=11489,
+					name="Reaping",
+					stats={
+						[1]="Recover 1% of maximum Life on Kill",
+						[2]="Gain 10 Life on dealing an Opening Blow"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=4,
 			skill=7344,
@@ -43249,6 +44951,11 @@ return {
 			name="Retaliation",
 			orbit=3,
 			orbitIndex=10,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=7395,
 			stats={
 				[1]="75% increased Thorns damage if you've Blocked Recently"
@@ -43350,6 +45057,11 @@ return {
 			name="Splinters",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Envy",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=7449,
 			stats={
 				[1]="30% increased Stun Buildup",
@@ -43430,7 +45142,6 @@ return {
 			group=1568,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -43455,6 +45166,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -43493,6 +45237,11 @@ return {
 			name="Encompassing Domain",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=7542,
 			stats={
 				[1]="10% increased Area Damage",
@@ -43564,7 +45313,18 @@ return {
 			},
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+			isSwitchable=true,
 			name="Attack Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=35114,
+					name="Attack Damage",
+					stats={
+						[1]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=7576,
@@ -43590,6 +45350,11 @@ return {
 			name="Rapid Strike",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=7604,
 			stats={
 				[1]="+30 to Accuracy Rating",
@@ -43641,7 +45406,6 @@ return {
 			group=886,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -43667,6 +45431,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -43691,6 +45488,11 @@ return {
 			name="Pierce the Heart",
 			orbit=6,
 			orbitIndex=21,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=7651,
 			stats={
 				[1]="Arrows Pierce an additional Target"
@@ -43710,6 +45512,11 @@ return {
 			name="Crushing Fear",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=7668,
 			stats={
 				[1]="10% increased effect of Intimidate",
@@ -43734,6 +45541,11 @@ return {
 			name="Crypt Acolyte",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=7706,
 			stats={
 				[1]="+12% to Chaos Resistance",
@@ -43804,7 +45616,20 @@ return {
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/Warrior.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Relentless",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/Warrior.dds",
+					id=38272,
+					name="Relentless",
+					stats={
+						[1]="15% increased Armour",
+						[2]="Regenerate 0.5% of maximum Life per second",
+						[3]="+10 to Strength"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=45,
 			skill=7721,
@@ -43825,7 +45650,6 @@ return {
 			group=1055,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -43850,6 +45674,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -43893,6 +45750,11 @@ return {
 			name="Breaking Point",
 			orbit=4,
 			orbitIndex=18,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=7777,
 			stats={
 				[1]="10% increased Duration of Elemental Ailments on Enemies",
@@ -43909,6 +45771,11 @@ return {
 			name="Touch of the Grave",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=7782,
 			stats={
 				[1]="Physical Spell Critical Hits build Pin"
@@ -43949,6 +45816,11 @@ return {
 			name="Wild Storm",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=7809,
 			stats={
 				[1]="Gain 4% of Damage as Extra Lightning Damage",
@@ -43967,6 +45839,11 @@ return {
 			name="The Fabled Stag",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=7847,
 			stats={
 				[1]="40% increased Endurance, Frenzy and Power Charge Duration",
@@ -43985,16 +45862,16 @@ return {
 			name="Tattoo of Ngamahu",
 			options={
 				[1]={
+					effectId=28411,
 					icon="",
-					id=28411,
 					name="Strength Tattoo of Ngamahu",
 					stats={
 						[1]="+5 to Strength"
 					}
 				},
 				[2]={
+					effectId=47471,
 					icon="",
-					id=47471,
 					name="Fire Tattoo of Ngamahu",
 					stats={
 						[1]="+5% to Fire Resistance"
@@ -44260,7 +46137,18 @@ return {
 			},
 			group=1048,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=404,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=11,
 			skill=8092,
@@ -44522,6 +46410,11 @@ return {
 			name="Endless Circuit",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=8273,
 			stats={
 				[1]="25% chance on Consuming a Shock on an Enemy to reapply it"
@@ -44666,6 +46559,11 @@ return {
 			name="Empowering Remains",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=8397,
 			stats={
 				[1]="40% increased Spell Damage if a Minion has been killed Recently"
@@ -44686,7 +46584,6 @@ return {
 			group=786,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -44711,6 +46608,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -44904,6 +46834,11 @@ return {
 			name="Ruin",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=8483,
 			stats={
 				[1]="35% increased Spell Area Damage",
@@ -44925,7 +46860,6 @@ return {
 			group=814,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -44950,6 +46884,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -45050,6 +47017,11 @@ return {
 			name="Planned Departure",
 			orbit=3,
 			orbitIndex=11,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=8531,
 			stats={
 				[1]="35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
@@ -45142,6 +47114,11 @@ return {
 			name="Burning Nature",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=8554,
 			stats={
 				[1]="25% increased Fire Damage",
@@ -45204,7 +47181,6 @@ return {
 			group=1242,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -45229,6 +47205,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -45276,7 +47285,6 @@ return {
 			group=474,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -45301,6 +47309,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -45340,6 +47381,11 @@ return {
 			name="Lavianga's Brew",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=8607,
 			stats={
 				[1]="30% increased Mana Cost Efficiency of Attacks if you've",
@@ -45367,10 +47413,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=28740,
+					name="Curse Area",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="15% increased Area of Effect of Curses"
 					}
 				}
 			},
@@ -45400,7 +47452,6 @@ return {
 			group=1023,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -45425,6 +47476,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -45512,6 +47596,11 @@ return {
 			name="Reverberation",
 			orbit=3,
 			orbitIndex=14,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=8660,
 			stats={
 				[1]="Spell Skills have 15% increased Area of Effect"
@@ -45677,6 +47766,11 @@ return {
 			name="Empowering Infusions",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=8782,
 			stats={
 				[1]="35% increased Spell Damage if you have consumed an Elemental Infusion Recently"
@@ -45730,6 +47824,11 @@ return {
 			name="Sturdy Ally",
 			orbit=3,
 			orbitIndex=7,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=8791,
 			stats={
 				[1]="Companions gain your Strength",
@@ -45769,6 +47868,11 @@ return {
 			name="Multitasking",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=8810,
 			stats={
 				[1]="15% increased Skill Effect Duration",
@@ -45815,6 +47919,11 @@ return {
 			name="Readied Recovery",
 			orbit=7,
 			orbitIndex=11,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=8827,
 			stats={
 				[1]="20% increased Damage while Leeching Life",
@@ -45836,6 +47945,11 @@ return {
 			name="Tempered Mind",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=8831,
 			stats={
 				[1]="15% increased effect of Fully Broken Armour",
@@ -45973,6 +48087,11 @@ return {
 			name="Unforgiving",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=8881,
 			stats={
 				[1]="+4 to Maximum Rage",
@@ -45990,6 +48109,11 @@ return {
 			name="Agile Sprinter",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=8896,
 			stats={
 				[1]="100% increased Evasion Rating while Sprinting"
@@ -46006,6 +48130,11 @@ return {
 			name="Death from Afar",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=8904,
 			stats={
 				[1]="Projectiles have 25% increased Critical Damage Bonus against Enemies further than 6m",
@@ -46041,6 +48170,11 @@ return {
 			name="Bashing Beast",
 			orbit=1,
 			orbitIndex=8,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=8916,
 			stats={
 				[1]="Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"
@@ -46078,6 +48212,11 @@ return {
 			name="Right Hand of Darkness",
 			orbit=4,
 			orbitIndex=44,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=8957,
 			stats={
 				[1]="Spells Gain 5% of Damage as extra Chaos Damage",
@@ -46096,7 +48235,6 @@ return {
 			group=1303,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -46121,6 +48259,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -46206,6 +48377,11 @@ return {
 			name="Return to Nature",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=9009,
 			stats={
 				[1]="25% increased Damage if you've Killed Recently",
@@ -46245,6 +48421,11 @@ return {
 			name="Giantslayer",
 			orbit=1,
 			orbitIndex=11,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=9020,
 			stats={
 				[1]="30% increased Damage with Hits against Rare and Unique Enemies",
@@ -46280,10 +48461,9 @@ return {
 				[3]="Targets you Electrocute are Shocked"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable3",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[9037]={
@@ -46584,6 +48764,11 @@ return {
 			name="Escalation",
 			orbit=7,
 			orbitIndex=17,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=9187,
 			stats={
 				[1]="25% increased Warcry Speed",
@@ -46678,6 +48863,11 @@ return {
 			name="Mental Perseverance",
 			orbit=1,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=9226,
 			stats={
 				[1]="10% of Damage is taken from Mana before Life",
@@ -46698,6 +48888,11 @@ return {
 			name="Focused Thrust",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=9227,
 			stats={
 				[1]="75% increased Melee Damage with Spears while Surrounded",
@@ -46774,6 +48969,11 @@ return {
 			name="Coagulation",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=9290,
 			stats={
 				[1]="Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time",
@@ -46820,6 +49020,11 @@ return {
 			name="Craving Slaughter",
 			orbit=2,
 			orbitIndex=23,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=9323,
 			stats={
 				[1]="+15 maximum Rage if you've used a Skill that Requires Glory in the past 20 seconds"
@@ -46853,6 +49058,11 @@ return {
 			name="Spirit of the Bear",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=9328,
 			stats={
 				[1]="50% increased Damage against Immobilised Enemies while Shapeshifted",
@@ -46994,6 +49204,11 @@ return {
 			name="Piercing Ice",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=9421,
 			stats={
 				[1]="Damage Penetrates 15% Cold Resistance",
@@ -47073,6 +49288,11 @@ return {
 			name="One with the Storm",
 			orbit=6,
 			orbitIndex=39,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=9444,
 			stats={
 				[1]="Quarterstaff Skills that consume Power Charges count as consuming an additional Power Charge"
@@ -47111,6 +49331,11 @@ return {
 			name="Catapult",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=9472,
 			stats={
 				[1]="15% increased Projectile Speed",
@@ -47128,7 +49353,6 @@ return {
 			group=1102,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -47153,6 +49377,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -47250,6 +49507,11 @@ return {
 			name="Brinerot Ferocity",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=9535,
 			stats={
 				[1]="4% increased Attack Speed",
@@ -47412,6 +49674,11 @@ return {
 			name="Mending Deflection",
 			orbit=2,
 			orbitIndex=18,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=9652,
 			stats={
 				[1]="20% faster start of Energy Shield Recharge when not on Full Life",
@@ -47535,6 +49802,11 @@ return {
 			name="Insulated Treads",
 			orbit=4,
 			orbitIndex=42,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=9736,
 			stats={
 				[1]="Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots",
@@ -47758,6 +50030,11 @@ return {
 			name="Knight of Izaro",
 			orbit=4,
 			orbitIndex=42,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=9863,
 			stats={
 				[1]="+12% of Armour also applies to Elemental Damage",
@@ -47798,6 +50075,11 @@ return {
 			name="Heartstopping Presence",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=9896,
 			stats={
 				[1]="Enemies in your Presence have 75% reduced Life Regeneration rate"
@@ -47818,6 +50100,11 @@ return {
 			name="Price of Freedom",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=9908,
 			stats={
 				[1]="15% increased Cost Efficiency of Attacks",
@@ -47856,6 +50143,11 @@ return {
 			name="Embracing Frost",
 			orbit=4,
 			orbitIndex=36,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=9928,
 			stats={
 				[1]="+1% to Maximum Cold Resistance",
@@ -47902,6 +50194,11 @@ return {
 			name="Feel the Earth",
 			orbit=4,
 			orbitIndex=69,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=9968,
 			stats={
 				[1]="40% increased Elemental Ailment Threshold",
@@ -48073,6 +50370,11 @@ return {
 			name="Repulsion",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=10029,
 			stats={
 				[1]="Area Skills have 20% chance to Knock Enemies Back on Hit",
@@ -48127,6 +50429,11 @@ return {
 			name="Greatsword",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=10048,
 			stats={
 				[1]="+30% to Critical Damage Bonus with Two Handed Melee Weapons",
@@ -48260,7 +50567,6 @@ return {
 			group=251,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -48285,6 +50591,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48314,7 +50653,6 @@ return {
 			group=1381,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -48339,6 +50677,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48360,7 +50731,6 @@ return {
 			group=884,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -48385,6 +50755,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48443,6 +50846,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=10169,
 			stats={
 				[1]="50% increased Armour while Bleeding",
@@ -48460,7 +50868,18 @@ return {
 			},
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/elementaldamage.dds",
+			isSwitchable=true,
 			name="Elemental Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=61436,
+					name="Minion Damage",
+					stats={
+						[1]="Minions deal 10% increased Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=0,
 			skill=10192,
@@ -48483,6 +50902,11 @@ return {
 			name="Short Temper",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=10201,
 			stats={
 				[1]="Gain 5 Rage on Melee Hit if you've spent a Frenzy Charge Recently"
@@ -48532,7 +50956,6 @@ return {
 			group=1038,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -48557,6 +50980,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48617,6 +51073,11 @@ return {
 			name="Javelin",
 			orbit=6,
 			orbitIndex=48,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=10265,
 			stats={
 				[1]="40% increased Critical Damage Bonus with Spears"
@@ -48728,6 +51189,11 @@ return {
 			name="Overzealous",
 			orbit=5,
 			orbitIndex=30,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=10295,
 			stats={
 				[1]="16% increased Cast Speed",
@@ -48797,6 +51263,11 @@ return {
 			name="Easy Going",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=10315,
 			stats={
 				[1]="25% increased Reservation Efficiency of Companion Skills"
@@ -48882,7 +51353,18 @@ return {
 			},
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+			isSwitchable=true,
 			name="Attack Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=19902,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=48,
 			skill=10364,
@@ -48949,7 +51431,6 @@ return {
 			group=1522,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -48975,6 +51456,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -48999,6 +51513,11 @@ return {
 			name="Sudden Escalation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=10398,
 			stats={
 				[1]="8% increased Cast Speed if you've dealt a Critical Hit Recently",
@@ -49044,6 +51563,11 @@ return {
 			name="Exposed to the Inferno",
 			orbit=1,
 			orbitIndex=7,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=10423,
 			stats={
 				[1]="Damage Penetrates 18% Fire Resistance",
@@ -49209,6 +51733,11 @@ return {
 			name="Necromantic Ward",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=10499,
 			stats={
 				[1]="20% increased Life Regeneration rate",
@@ -49234,6 +51763,11 @@ return {
 			name="Mighty Tower",
 			orbit=4,
 			orbitIndex=12,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=10500,
 			stats={
 				[1]="3% increased Damage with Shield Skills per 2% Chance to Block Attack Damage"
@@ -49417,6 +51951,11 @@ return {
 			name="Reaving",
 			orbit=4,
 			orbitIndex=51,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=10602,
 			stats={
 				[1]="8% increased Attack Speed with One Handed Weapons",
@@ -49437,6 +51976,11 @@ return {
 			name="Embodiment of Frost",
 			orbit=2,
 			orbitIndex=5,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=10612,
 			stats={
 				[1]="Immune to Freeze and Chill while affected by an Archon Buff"
@@ -49593,6 +52137,11 @@ return {
 			name="Defensive Stance",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=10681,
 			stats={
 				[1]="+4% to maximum Block chance"
@@ -49663,6 +52212,11 @@ return {
 			name="Emboldening Casts",
 			orbit=3,
 			orbitIndex=11,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=10727,
 			stats={
 				[1]="12% increased Attack Damage for each different Non-Instant Spell you've used in the past 8 seconds"
@@ -49775,6 +52329,11 @@ return {
 			name="Bloodthirsty",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=10772,
 			stats={
 				[1]="20% increased amount of Life Leeched",
@@ -49797,6 +52356,11 @@ return {
 			name="Unyielding",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=10774,
 			stats={
 				[1]="15% increased Attack Speed if you've been Hit Recently",
@@ -49913,6 +52477,11 @@ return {
 			name="Bestial Rage",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=10873,
 			stats={
 				[1]="Gain 1 Rage on Melee Hit",
@@ -49952,7 +52521,6 @@ return {
 			group=1163,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -49977,6 +52545,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -50064,6 +52665,11 @@ return {
 			name="Strong Chin",
 			orbit=4,
 			orbitIndex=30,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=10998,
 			stats={
 				[1]="Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet",
@@ -50148,7 +52754,20 @@ return {
 			group=1010,
 			icon="Art/2DArt/SkillIcons/ExplosiveGrenade.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Volatile Catalyst",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/bulwark.dds",
+					id=64346,
+					name="Combatant",
+					stats={
+						[1]="Attack Skills deal 20% increased Damage while holding a Shield",
+						[2]="15% increased Parried Debuff Magnitude",
+						[3]="15% increased Parried Debuff Duration"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=6,
 			skill=11037,
@@ -50321,6 +52940,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Melancholy",
+				[2]="Ferocity",
+				[3]="Contempt"
+			},
 			sinister=true,
 			skill=11184,
 			stats={
@@ -50376,7 +53000,6 @@ return {
 			group=403,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -50401,6 +53024,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -50541,7 +53197,19 @@ return {
 			},
 			group=1051,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+			isSwitchable=true,
 			name="Armour and Evasion",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+					id=19666,
+					name="Armour and Evasion",
+					stats={
+						[1]="+10 to Armour",
+						[2]="+8 to Evasion Rating"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=61,
 			skill=11311,
@@ -50568,8 +53236,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=176,
 					icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadowsSubNode2.dds",
-					id=176,
 					name="Veil of Night",
 					stats={
 						[1]="Deflected Hits do not break Stealth",
@@ -50577,8 +53245,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=7897,
 					icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadowsSubNode1.dds",
-					id=7897,
 					name="Elusive Shade",
 					stats={
 						[1]="Deflect all Hits while in Stealth",
@@ -50715,6 +53383,11 @@ return {
 			name="Volcanic Skin",
 			orbit=5,
 			orbitIndex=2,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=11366,
 			stats={
 				[1]="Gain 8% of Damage as Extra Fire Damage",
@@ -50735,6 +53408,11 @@ return {
 			name="Necrotic Touch",
 			orbit=1,
 			orbitIndex=10,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=11376,
 			stats={
 				[1]="Enemies your Undead Minions Critically Hit have 75% reduced Life Regeneration Rate for 4 seconds"
@@ -50754,6 +53432,11 @@ return {
 			name="Molten Being",
 			orbit=5,
 			orbitIndex=8,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=11392,
 			stats={
 				[1]="Gain 5% of Damage as Extra Fire Damage",
@@ -51030,6 +53713,11 @@ return {
 			name="Sniper",
 			orbit=5,
 			orbitIndex=30,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=11526,
 			stats={
 				[1]="Arrows gain Critical Damage Bonus as they travel farther, up to",
@@ -51084,6 +53772,11 @@ return {
 			name="Spreading Shocks",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=11578,
 			stats={
 				[1]="Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius"
@@ -51183,7 +53876,6 @@ return {
 			group=1466,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -51208,6 +53900,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -51261,6 +53986,11 @@ return {
 			name="Glaciated",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=11645,
 			stats={
 				[1]="Fragment Skills have 10% increased Area of Effect per second of Detonation Time"
@@ -51351,7 +54081,6 @@ return {
 			group=1168,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -51376,6 +54105,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -51409,7 +54171,6 @@ return {
 			group=835,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -51434,6 +54195,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -51495,7 +54289,6 @@ return {
 			group=279,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -51520,6 +54313,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -51626,6 +54452,11 @@ return {
 			name="The Spring Hare",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=11774,
 			stats={
 				[1]="20% chance for Damage of Enemies Hitting you to be Unlucky",
@@ -51753,7 +54584,6 @@ return {
 			group=1698,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -51779,6 +54609,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -51802,6 +54665,11 @@ return {
 			name="Heavy Ammunition",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=11826,
 			stats={
 				[1]="5% reduced Attack Speed",
@@ -51842,6 +54710,11 @@ return {
 			name="Dreamcatcher",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=11838,
 			stats={
 				[1]="25% increased Spell Damage while on Full Energy Shield",
@@ -51974,6 +54847,11 @@ return {
 			name="Mauling Stuns",
 			orbit=7,
 			orbitIndex=23,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=11886,
 			stats={
 				[1]="40% increased Stun Buildup against enemies within 2 metres",
@@ -51986,7 +54864,18 @@ return {
 			},
 			group=1049,
 			icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+			isSwitchable=true,
 			name="Life Regeneration",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=9452,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=16,
 			skill=11916,
@@ -52004,7 +54893,18 @@ return {
 			},
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+			isSwitchable=true,
 			name="Mana Regeneration",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+					id=65297,
+					name="Mana Regeneration",
+					stats={
+						[1]="10% increased Mana Regeneration Rate"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=11938,
@@ -52493,6 +55393,11 @@ return {
 			name="Arsonist",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=12245,
 			stats={
 				[1]="Ignites you inflict deal Damage 18% faster"
@@ -52544,7 +55449,6 @@ return {
 			group=1762,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -52569,6 +55473,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -52725,6 +55662,11 @@ return {
 			name="Flash Storm",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=12337,
 			stats={
 				[1]="30% increased chance to Shock",
@@ -52793,6 +55735,11 @@ return {
 			name="Temporal Mastery",
 			orbit=1,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=12412,
 			stats={
 				[1]="16% increased Cooldown Recovery Rate"
@@ -52853,7 +55800,19 @@ return {
 			},
 			group=850,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds",
+					id=36764,
+					name="Spell and Attack Damage",
+					stats={
+						[1]="8% increased Spell Damage",
+						[2]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=13,
 			skill=12430,
@@ -52889,7 +55848,18 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/auraeffect.dds",
+			isSwitchable=true,
 			name="Aura Effect",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/BattleRouse.dds",
+					id=25740,
+					name="Damage",
+					stats={
+						[1]="8% increased Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=20,
 			skill=12462,
@@ -53120,6 +56090,11 @@ return {
 			name="Harness the Elements",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=12611,
 			stats={
 				[1]="20% increased Damage for each type of Elemental Ailment on Enemy"
@@ -53139,6 +56114,11 @@ return {
 			name="Asceticism",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=12661,
 			stats={
 				[1]="Stun Threshold is based on 30% of your Energy Shield instead of Life"
@@ -53190,6 +56170,11 @@ return {
 			name="Vale Shelter",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=12750,
 			stats={
 				[1]="Charms gain 0.2 charges per Second"
@@ -53387,6 +56372,11 @@ return {
 			name="Adaptable Assault",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=12822,
 			stats={
 				[1]="+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
@@ -53499,7 +56489,6 @@ return {
 			group=1643,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -53524,6 +56513,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -53568,6 +56590,11 @@ return {
 			name="Sitting Duck",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=12906,
 			stats={
 				[1]="40% increased Attack Damage against Maimed Enemies",
@@ -53602,7 +56629,18 @@ return {
 			},
 			group=1277,
 			icon="Art/2DArt/SkillIcons/passives/LightningDamagenode.dds",
+			isSwitchable=true,
 			name="Shock Chance",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityImpaleNode2.dds",
+					id=1907,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=2,
 			skill=12925,
@@ -53656,6 +56694,11 @@ return {
 			name="Lone Warrior",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=12964,
 			stats={
 				[1]="Aura Skills have 14% increased Magnitudes",
@@ -53698,6 +56741,11 @@ return {
 			name="Warm the Heart",
 			orbit=4,
 			orbitIndex=21,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=12998,
 			stats={
 				[1]="60% increased Freeze Threshold",
@@ -53774,7 +56822,18 @@ return {
 			},
 			group=1008,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=39350,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=17,
 			skill=13081,
@@ -53952,7 +57011,6 @@ return {
 			group=846,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -53977,6 +57035,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -54026,7 +57117,6 @@ return {
 			group=777,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -54051,6 +57141,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -54333,7 +57456,6 @@ return {
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -54358,6 +57480,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -54379,7 +57534,6 @@ return {
 			group=1341,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -54404,6 +57558,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -54494,6 +57681,11 @@ return {
 			name="Shadow Dancing",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=13457,
 			stats={
 				[1]="40% faster start of Energy Shield Recharge if you've been Stunned Recently",
@@ -54568,6 +57760,11 @@ return {
 			name="Punctured Lung",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=13482,
 			stats={
 				[1]="Enemies you Fully Armour Break cannot Regenerate Life",
@@ -54588,6 +57785,11 @@ return {
 			name="Unbreakable",
 			orbit=3,
 			orbitIndex=5,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=13489,
 			stats={
 				[1]="15% increased Armour",
@@ -54669,6 +57871,11 @@ return {
 			name="Stormwalker",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=13515,
 			stats={
 				[1]="Gain 15% of Damage as Extra Lightning Damage while on Shocked Ground",
@@ -54693,6 +57900,11 @@ return {
 			name="Everlasting Glory",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=13524,
 			stats={
 				[1]="Skills have a 15% chance to not consume Glory"
@@ -54730,6 +57942,11 @@ return {
 			name="Loose Flesh",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=13542,
 			stats={
 				[1]="20% of Elemental Damage taken Recouped as Life"
@@ -54900,6 +58117,11 @@ return {
 			name="Rhythm of Ice",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=13693,
 			stats={
 				[1]="20% increased Cold Damage",
@@ -54965,6 +58187,11 @@ return {
 			name="Curved Weapon",
 			orbit=4,
 			orbitIndex=40,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=13708,
 			stats={
 				[1]="15% increased Accuracy Rating",
@@ -55028,6 +58255,11 @@ return {
 			name="Silent Steps",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=13724,
 			stats={
 				[1]="40% increased Critical Damage Bonus with Ambushing Skills",
@@ -55045,6 +58277,11 @@ return {
 			name="Lightning Quick",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=13738,
 			stats={
 				[1]="14% increased Lightning Damage",
@@ -55141,7 +58378,18 @@ return {
 			},
 			group=1314,
 			icon="Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds",
+			isSwitchable=true,
 			name="Ailment Chance",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/accuracydex.dds",
+					id=53191,
+					name="Accuracy",
+					stats={
+						[1]="8% increased Accuracy Rating"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=19,
 			skill=13783,
@@ -55219,6 +58467,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Melancholy",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=13844,
 			stats={
 				[1]="1% increased Chaos Damage over Time per 1% Capped Chaos Resistance"
@@ -55387,6 +58640,11 @@ return {
 			name="Precise Point",
 			orbit=5,
 			orbitIndex=10,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=13895,
 			stats={
 				[1]="25% increased Damage with Spears",
@@ -55521,6 +58779,11 @@ return {
 			name="Split the Earth",
 			orbit=4,
 			orbitIndex=33,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=13980,
 			stats={
 				[1]="20% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock"
@@ -55865,7 +59128,18 @@ return {
 			},
 			group=1040,
 			icon="Art/2DArt/SkillIcons/passives/attackspeed.dds",
+			isSwitchable=true,
 			name="Attack Speed",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/attackspeed.dds",
+					id=6751,
+					name="Attack Speed",
+					stats={
+						[1]="3% increased Attack Speed"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=4,
 			skill=14254,
@@ -55888,6 +59162,11 @@ return {
 			name="Hidden Hand",
 			orbit=2,
 			orbitIndex=3,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=14258,
 			stats={
 				[1]="35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
@@ -55912,7 +59191,6 @@ return {
 			group=1891,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -55938,6 +59216,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -55957,6 +59268,11 @@ return {
 			name="Pyromancer",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=14265,
 			stats={
 				[1]="20% increased Fire Damage",
@@ -55979,7 +59295,6 @@ return {
 			group=1921,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -56004,6 +59319,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56047,6 +59395,11 @@ return {
 			name="Sacrificial Blood",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=14294,
 			stats={
 				[1]="15% increased Life Cost of Skills",
@@ -56086,6 +59439,11 @@ return {
 			name="Arcane Blossom",
 			orbit=7,
 			orbitIndex=3,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=14324,
 			stats={
 				[1]="15% increased Mana Recovery rate"
@@ -56133,7 +59491,6 @@ return {
 			group=1209,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -56158,6 +59515,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56198,6 +59588,11 @@ return {
 			name="Deterioration",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=14343,
 			stats={
 				[1]="Damaging Ailments Cannot Be inflicted on you while you already have one",
@@ -56270,6 +59665,11 @@ return {
 			name="Fuel the Fight",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=14383,
 			stats={
 				[1]="30% increased amount of Mana Leeched",
@@ -56439,7 +59839,6 @@ return {
 			group=1696,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -56464,6 +59863,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56685,7 +60117,6 @@ return {
 			group=1022,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -56710,6 +60141,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56753,6 +60217,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=14559,
 			stats={
 				[1]="When you create a Shade consume all your Power Charges to create an additional Shade per Power Charge consumed",
@@ -56773,7 +60242,19 @@ return {
 			},
 			group=1010,
 			icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+			isSwitchable=true,
 			name="Cooldown Recovery Rate",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/SwordparryNode.dds",
+					id=10850,
+					name="Block and Parry Debuff Magnitude",
+					stats={
+						[1]="3% increased Block chance",
+						[2]="5% increased Parried Debuff Magnitude"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=8,
 			skill=14572,
@@ -56844,6 +60325,11 @@ return {
 			name="Specialised Shots",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=14602,
 			stats={
 				[1]="15% increased Bolt Speed",
@@ -56881,7 +60367,6 @@ return {
 			group=444,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -56906,6 +60391,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56958,7 +60476,6 @@ return {
 			group=1692,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -56983,6 +60500,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -57120,7 +60670,18 @@ return {
 			},
 			group=1280,
 			icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
+			isSwitchable=true,
 			name="Skill Speed",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
+					id=38083,
+					name="Skill Speed",
+					stats={
+						[1]="3% increased Skill Speed"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=18,
 			skill=14725,
@@ -57164,6 +60725,11 @@ return {
 			name="Warlord Leader",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=14761,
 			stats={
 				[1]="Allies in your Presence deal 40% increased Damage",
@@ -57206,6 +60772,11 @@ return {
 			name="Bravado",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=14777,
 			stats={
 				[1]="100% increased Stun Threshold during Empowered Attacks",
@@ -57268,6 +60839,11 @@ return {
 			name="Necrolyte",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=14799,
 			stats={
 				[1]="Enemies you Kill inflict 20% of their Decay on another enemy within 3 metres"
@@ -57302,6 +60878,11 @@ return {
 			name="Grandstanding",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=14865,
 			stats={
 				[1]="20% increased effect of Intimidate",
@@ -57374,7 +60955,18 @@ return {
 			},
 			group=1049,
 			icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+			isSwitchable=true,
 			name="Life Regeneration",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=18313,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=20,
 			skill=14926,
@@ -57396,6 +60988,11 @@ return {
 			name="Spiral into Mania",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=14934,
 			stats={
 				[1]="10% increased Cast Speed",
@@ -57420,6 +61017,11 @@ return {
 			name="Growing Swarm",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=14945,
 			stats={
 				[1]="Minions have 20% increased Area of Effect",
@@ -57566,6 +61168,11 @@ return {
 			name="Consistent Intake",
 			orbit=7,
 			orbitIndex=5,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=15030,
 			stats={
 				[1]="15% increased Parried Debuff Magnitude",
@@ -57612,6 +61219,11 @@ return {
 			name="Power Conduction",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=15083,
 			stats={
 				[1]="25% increased Shock Duration",
@@ -57640,6 +61252,11 @@ return {
 			name="Boundless Growth",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=15114,
 			stats={
 				[1]="Plants have a 20% chance to immediately Overgrow"
@@ -57704,7 +61321,6 @@ return {
 			group=936,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -57729,6 +61345,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -57803,10 +61452,9 @@ return {
 				[1]="Gain added Fire Attack damage equal to 30% of thrown weapon's Fire damage"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable4_",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[15247]={
@@ -57884,6 +61532,11 @@ return {
 			name="Might of the Ossuary",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=15287,
 			stats={
 				[1]="Hits ignore Physical Damage Reduction of Pinned Enemy Monsters"
@@ -58004,6 +61657,11 @@ return {
 			name="Hale Heart",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=15374,
 			stats={
 				[1]="15% increased Life Recovery rate"
@@ -58106,6 +61764,11 @@ return {
 			name="Perpetual Motion",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=15435,
 			stats={
 				[1]="50% chance to Avoid being Stunned while Channelling",
@@ -58137,6 +61800,11 @@ return {
 			name="Endured Suffering",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=15443,
 			stats={
 				[1]="12% of Physical Damage taken Recouped as Life",
@@ -58170,10 +61838,9 @@ return {
 				[1]="Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable2",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[15484]={
@@ -58222,7 +61889,6 @@ return {
 			group=1172,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -58247,6 +61913,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -58342,6 +62041,11 @@ return {
 			name="Thrill of the Fight",
 			orbit=4,
 			orbitIndex=32,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=15606,
 			stats={
 				[1]="Consuming Glory grants you 3% increased Attack damage per Glory consumed for 6 seconds, up to 60%"
@@ -58358,6 +62062,11 @@ return {
 			name="Heavy Drinker",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=15617,
 			stats={
 				[1]="30% increased Life Recovery from Flasks",
@@ -58408,8 +62117,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=53147,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=53147,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -58419,8 +62128,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=51605,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=51605,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -58430,8 +62139,8 @@ return {
 					}
 				},
 				[3]={
+					effectId=9043,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=9043,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -58441,8 +62150,8 @@ return {
 					}
 				},
 				[4]={
+					effectId=53928,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=53928,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -58520,6 +62229,11 @@ return {
 			name="Shedding Skin",
 			orbit=3,
 			orbitIndex=10,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=15644,
 			stats={
 				[1]="40% increased Elemental Ailment Threshold",
@@ -58541,7 +62255,6 @@ return {
 			group=1933,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -58566,6 +62279,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -58660,6 +62406,11 @@ return {
 			name="Conjurer's Cocktail",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=15740,
 			stats={
 				[1]="30% chance to gain a random Elemental Infusion when you use a Mana Flask"
@@ -58688,7 +62439,6 @@ return {
 			group=1895,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -58713,6 +62463,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -58742,7 +62525,6 @@ return {
 			group=571,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -58767,6 +62549,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -58853,6 +62668,11 @@ return {
 			name="Bhatair's Storm",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=15825,
 			stats={
 				[1]="+12% of Armour also applies to Elemental Damage",
@@ -58876,6 +62696,11 @@ return {
 			name="Siphon",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=15829,
 			stats={
 				[1]="Recover 2% of maximum Mana on Kill",
@@ -59003,7 +62828,6 @@ return {
 			group=899,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -59028,6 +62852,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -59129,7 +62986,19 @@ return {
 			},
 			group=1301,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Evasion and Energy Shield",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=36513,
+					name="Evasion and Energy Shield",
+					stats={
+						[1]="12% increased Evasion Rating",
+						[2]="12% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=13,
 			skill=15975,
@@ -59168,6 +63037,11 @@ return {
 			name="Building Toxins",
 			orbit=2,
 			orbitIndex=5,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=15986,
 			stats={
 				[1]="20% reduced Poison Duration",
@@ -59188,6 +63062,11 @@ return {
 			name="Embodiment of Lightning",
 			orbit=2,
 			orbitIndex=19,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=15991,
 			stats={
 				[1]="Immune to Shock while affected by an Archon Buff"
@@ -59439,6 +63318,11 @@ return {
 			name="Deep Freeze",
 			orbit=3,
 			orbitIndex=10,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=16142,
 			stats={
 				[1]="20% increased Freeze Buildup",
@@ -59459,6 +63343,11 @@ return {
 			name="Inspiring Ally",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=16150,
 			stats={
 				[1]="Increases and Reductions to Companion Damage also apply to you"
@@ -59479,7 +63368,6 @@ return {
 			group=841,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -59504,6 +63392,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -59621,6 +63542,11 @@ return {
 			name="Ether Flow",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=16256,
 			stats={
 				[1]="25% reduced Mana Regeneration Rate while stationary",
@@ -59704,6 +63630,11 @@ return {
 			name="A Thirst for More",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=16330,
 			stats={
 				[1]="Recover 3% of maximum Life on Kill if you have used a Life Flask in the past 8 seconds"
@@ -59826,7 +63757,6 @@ return {
 			group=1630,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -59851,6 +63781,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -59920,16 +63883,16 @@ return {
 			},
 			options={
 				[1]={
+					effectId=12795,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
-					id=12795,
 					name="Path of the Sorceress",
 					stats={
 						[1]="Can Allocate Passive Skills from the Sorceress's starting point"
 					}
 				},
 				[2]={
+					effectId=57253,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
-					id=57253,
 					name="Path of the Warrior",
 					stats={
 						[1]="Can Allocate Passive Skills from the Warrior's starting point"
@@ -59975,7 +63938,6 @@ return {
 			group=1238,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -60000,6 +63962,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60024,6 +64019,11 @@ return {
 			name="Mental Alacrity",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=16466,
 			stats={
 				[1]="5% increased Cast Speed",
@@ -60046,7 +64046,6 @@ return {
 			group=1343,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -60071,6 +64070,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60114,7 +64146,6 @@ return {
 			group=1163,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -60139,6 +64170,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60183,6 +64247,11 @@ return {
 			name="Lingering Whispers",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=16499,
 			stats={
 				[1]="40% increased Curse Duration",
@@ -60338,6 +64407,11 @@ return {
 			name="Jack of all Trades",
 			orbit=5,
 			orbitIndex=24,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=16618,
 			stats={
 				[1]="2% increased Damage per 5 of your lowest Attribute"
@@ -60379,6 +64453,11 @@ return {
 			name="Impact Area",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=16626,
 			stats={
 				[1]="12% increased Area of Effect if you have Stunned an Enemy Recently",
@@ -60473,7 +64552,6 @@ return {
 			group=1630,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -60498,6 +64576,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60557,7 +64668,6 @@ return {
 			group=621,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -60582,6 +64692,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60664,6 +64807,11 @@ return {
 			name="Efficient Casting",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=16790,
 			stats={
 				[1]="15% increased Mana Regeneration Rate",
@@ -60693,6 +64841,11 @@ return {
 			name="Heart of the Brave",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=16820,
 			stats={
 				[1]="30% increased Armour if you have been Hit Recently",
@@ -60714,7 +64867,6 @@ return {
 			group=374,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -60739,6 +64891,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60833,6 +65018,11 @@ return {
 			name="Arcane Nature",
 			orbit=7,
 			orbitIndex=1,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=16940,
 			stats={
 				[1]="12% increased Area of Effect while you have Arcane Surge",
@@ -60885,6 +65075,11 @@ return {
 			name="For Justice",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=16981,
 			stats={
 				[1]="Boosted Skills have a 50% chance to Intimidate on hit",
@@ -60963,6 +65158,11 @@ return {
 			name="Blade Catcher",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=17029,
 			stats={
 				[1]="Defend with 200% of Armour against Critical Hits",
@@ -61107,7 +65307,6 @@ return {
 			group=1630,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -61132,6 +65331,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -61234,7 +65466,6 @@ return {
 			group=1329,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -61259,6 +65490,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -61323,6 +65587,11 @@ return {
 			name="General's Bindings",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=17150,
 			stats={
 				[1]="Gain 8% of Evasion Rating as extra Armour"
@@ -61384,6 +65653,11 @@ return {
 			name="Silent Guardian",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=17229,
 			stats={
 				[1]="20% increased Elemental Ailment Threshold",
@@ -61441,7 +65715,6 @@ return {
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -61466,6 +65739,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -61494,6 +65800,11 @@ return {
 			name="Spell Haste",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=17254,
 			stats={
 				[1]="15% increased Evasion Rating",
@@ -61536,6 +65847,11 @@ return {
 			name="Piercing Claw",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=17260,
 			stats={
 				[1]="Damage Penetrates 15% of Enemy Elemental Resistances while Shapeshifted"
@@ -61630,6 +65946,11 @@ return {
 			name="Utility Ordnance",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=17303,
 			stats={
 				[1]="40% increased Cooldown Recovery Rate for Grenade Skills",
@@ -61672,6 +65993,11 @@ return {
 			name="Perforation",
 			orbit=2,
 			orbitIndex=23,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=17330,
 			stats={
 				[1]="20% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground",
@@ -61693,6 +66019,11 @@ return {
 			name="Adrenaline Rush",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=17340,
 			stats={
 				[1]="4% increased Movement Speed if you've Killed Recently",
@@ -61748,7 +66079,19 @@ return {
 			},
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Evasion and Energy Shield",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=10858,
+					name="Evasion and Energy Shield",
+					stats={
+						[1]="12% increased Evasion Rating",
+						[2]="12% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=10,
 			skill=17366,
@@ -61802,6 +66145,11 @@ return {
 			name="Reaching Strike",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=17372,
 			stats={
 				[1]="25% increased Melee Damage",
@@ -61983,7 +66331,6 @@ return {
 			group=607,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -62008,6 +66355,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -62116,6 +66496,11 @@ return {
 			name="Moment of Truth",
 			orbit=7,
 			orbitIndex=2,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=17548,
 			stats={
 				[1]="40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
@@ -62141,7 +66526,19 @@ return {
 			},
 			group=850,
 			icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+			isSwitchable=true,
 			name="Attack Area",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds",
+					id=53526,
+					name="Spell and Attack Damage",
+					stats={
+						[1]="8% increased Spell Damage",
+						[2]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=17,
 			skill=17584,
@@ -62215,6 +66612,11 @@ return {
 			name="Brother in Arms",
 			orbit=3,
 			orbitIndex=19,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=17600,
 			stats={
 				[1]="Leeching Life from your Hits causes your Companion to also Leech the same amount of Life"
@@ -62288,7 +66690,18 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/auraeffect.dds",
+			isSwitchable=true,
 			name="Aura Effect",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/BattleRouse.dds",
+					id=14942,
+					name="Damage",
+					stats={
+						[1]="8% increased Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=8,
 			skill=17655,
@@ -62315,6 +66728,11 @@ return {
 			name="Decisive Retreat",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=17664,
 			stats={
 				[1]="35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
@@ -62354,7 +66772,6 @@ return {
 			group=1195,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -62379,6 +66796,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -62448,6 +66898,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=17696,
 			stats={
 				[1]="Grants 2 additional Skill Slots"
@@ -62472,7 +66927,6 @@ return {
 			group=1486,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -62497,6 +66951,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -62593,6 +67080,11 @@ return {
 			name="Gelid Fangs",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=17725,
 			stats={
 				[1]="Fragment Skills have 35% increased Freeze Buildup",
@@ -62725,6 +67217,11 @@ return {
 			name="Vengeance",
 			orbit=2,
 			orbitIndex=19,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=17762,
 			stats={
 				[1]="10% of Thorns Damage Leeched as Life"
@@ -62859,6 +67356,11 @@ return {
 			name="Tactical Retreat",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=17825,
 			stats={
 				[1]="+0.5 metres to Dodge Roll distance while Surrounded",
@@ -62880,6 +67382,11 @@ return {
 			name="Escape Velocity",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=17854,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -62942,6 +67449,11 @@ return {
 			name="Volatile Grenades",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=17882,
 			stats={
 				[1]="25% reduced Grenade Detonation Time"
@@ -63090,6 +67602,11 @@ return {
 			name="Careful Consideration",
 			orbit=3,
 			orbitIndex=7,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=17955,
 			stats={
 				[1]="30% reduced Evasion Rating if you have been Hit Recently",
@@ -63111,7 +67628,19 @@ return {
 			group=1073,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Rapid Recharge",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/minionlife.dds",
+					id=48926,
+					name="Living Death",
+					stats={
+						[1]="Minions have 15% increased maximum Life",
+						[2]="Minions Revive 15% faster"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=3,
 			skill=17973,
@@ -63295,6 +67824,11 @@ return {
 			name="Breath of Ice",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=18086,
 			stats={
 				[1]="Damage Penetrates 15% Cold Resistance",
@@ -63399,6 +67933,11 @@ return {
 			name="Tempered Defences",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=18157,
 			stats={
 				[1]="25% increased Armour",
@@ -63422,24 +67961,24 @@ return {
 			},
 			options={
 				[1]={
+					effectId=60556,
 					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
-					id=60556,
 					name="Surrender to Beidat",
 					stats={
 						[1]="Grants Skill: Covenant of Beidat"
 					}
 				},
 				[2]={
+					effectId=14424,
 					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
-					id=14424,
 					name="Surrender to Ghorr",
 					stats={
 						[1]="Grants Skill: Covenant of Ghorr"
 					}
 				},
 				[3]={
+					effectId=10155,
 					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
-					id=10155,
 					name="Surrender to K'Tash",
 					stats={
 						[1]="Grants Skill: Covenant of K'Tash"
@@ -63683,6 +68222,11 @@ return {
 			name="Bleeding Out",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=18308,
 			stats={
 				[1]="Bleeding you inflict deals damage 10% faster",
@@ -63796,6 +68340,11 @@ return {
 			name="Torturer's Thrill",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=18357,
 			stats={
 				[1]="4% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40%"
@@ -63882,6 +68431,11 @@ return {
 			name="Savoured Blood",
 			orbit=3,
 			orbitIndex=5,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=18397,
 			stats={
 				[1]="35% increased amount of Life Leeched",
@@ -63895,7 +68449,6 @@ return {
 			group=961,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -63920,6 +68473,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -63952,6 +68538,11 @@ return {
 			name="Tawhoa's Cultivation",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=18419,
 			stats={
 				[1]="Regenerate 1% of maximum Life per second while you have a Totem",
@@ -64014,7 +68605,6 @@ return {
 			group=199,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -64039,6 +68629,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -64074,7 +68697,19 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Cruel Fate",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/AzmeriWildBearNotable.dds",
+					id=50882,
+					name="Primal Spirit",
+					stats={
+						[1]="15% increased Physical Damage while Shapeshifted",
+						[2]="8% increased Skill Speed while Shapeshifted"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=44,
 			skill=18465,
@@ -64159,6 +68794,11 @@ return {
 			name="Lasting Trauma",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=18496,
 			stats={
 				[1]="5% reduced Attack Speed",
@@ -64184,6 +68824,11 @@ return {
 			name="Crushing Verdict",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=18505,
 			stats={
 				[1]="5% reduced Attack Speed",
@@ -64320,7 +68965,18 @@ return {
 			},
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/blockstr.dds",
+			isSwitchable=true,
 			name="Block",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/blockstr.dds",
+					id=11560,
+					name="Block",
+					stats={
+						[1]="5% increased Block chance"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=0,
 			skill=18629,
@@ -64463,7 +69119,18 @@ return {
 			},
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/life1.dds",
+			isSwitchable=true,
 			name="Stun Threshold",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=2393,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=6,
 			skill=18742,
@@ -64685,7 +69352,19 @@ return {
 			},
 			group=995,
 			icon="Art/2DArt/SkillIcons/passives/damagespells.dds",
+			isSwitchable=true,
 			name="Spell Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=27384,
+					name="Spell and Minion Damage",
+					stats={
+						[1]="10% increased Spell Damage",
+						[2]="Minions deal 10% increased Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=11,
 			skill=18845,
@@ -64787,7 +69466,6 @@ return {
 			group=1257,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -64812,6 +69490,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -64941,7 +69652,6 @@ return {
 			group=1407,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -64967,6 +69677,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -64990,6 +69733,11 @@ return {
 			name="Ruinic Helm",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=18959,
 			stats={
 				[1]="+1 to Maximum Energy Shield per 8 Item Armour on Equipped Helmet"
@@ -65023,7 +69771,19 @@ return {
 			},
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Evasion and Energy Shield",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=44625,
+					name="Evasion and Energy Shield",
+					stats={
+						[1]="+8 to Evasion Rating",
+						[2]="+5 to maximum Energy Shield"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=16,
 			skill=18970,
@@ -65132,7 +69892,18 @@ return {
 			},
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=29747,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=20,
 			skill=19011,
@@ -65176,6 +69947,11 @@ return {
 			name="Arcane Intensity",
 			orbit=1,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=19044,
 			stats={
 				[1]="3% increased Spell Damage per 100 maximum Mana"
@@ -65225,7 +70001,19 @@ return {
 			group=1282,
 			icon="Art/2DArt/SkillIcons/passives/eagleeye.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Eagle Eye",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/BucklersNotable1.dds",
+					id=39628,
+					name="Reflex Action",
+					stats={
+						[1]="30% increased Parry Damage",
+						[2]="30% increased Evasion Rating while Parrying"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=19104,
@@ -65281,6 +70069,11 @@ return {
 			name="Potent Incantation",
 			orbit=1,
 			orbitIndex=8,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=19125,
 			stats={
 				[1]="30% increased Spell Damage",
@@ -65327,6 +70120,11 @@ return {
 			name="Immaterial",
 			orbit=2,
 			orbitIndex=10,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=19156,
 			stats={
 				[1]="50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds",
@@ -65390,6 +70188,11 @@ return {
 			name="Strike True",
 			orbit=6,
 			orbitIndex=40,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=19183,
 			stats={
 				[1]="10% increased Area of Effect for Attacks",
@@ -65410,6 +70213,11 @@ return {
 			name="Grounded Chalice",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=19195,
 			stats={
 				[1]="+8% to Lightning Resistance",
@@ -65477,6 +70285,11 @@ return {
 			name="Deceptive Coin",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=19206,
 			stats={
 				[1]="+1 to Shade Limit",
@@ -65536,6 +70349,11 @@ return {
 			name="Projectile Bulwark",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=19236,
 			stats={
 				[1]="30% increased Armour",
@@ -65557,7 +70375,6 @@ return {
 			group=843,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -65582,6 +70399,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -65632,6 +70482,11 @@ return {
 			name="Valako's Tempest",
 			orbit=6,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=19249,
 			stats={
 				[1]="Gain 10% of Damage as Extra Lightning Damage while you have a Totem",
@@ -65724,6 +70579,11 @@ return {
 			name="Precision Salvo",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=19337,
 			stats={
 				[1]="8% increased Projectile Speed",
@@ -65847,6 +70707,11 @@ return {
 			name="Sweeping Flame",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=19391,
 			stats={
 				[1]="Damage Penetrates 15% Fire Resistance",
@@ -65913,6 +70778,11 @@ return {
 			name="Prolonged Assault",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=19442,
 			stats={
 				[1]="16% increased Attack Damage",
@@ -66032,6 +70902,11 @@ return {
 			name="Favourable Odds",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=19546,
 			stats={
 				[1]="40% increased Ailment and Stun Threshold while Surrounded",
@@ -66119,6 +70994,11 @@ return {
 			name="Left Hand of Darkness",
 			orbit=4,
 			orbitIndex=29,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=19644,
 			stats={
 				[1]="Attacks Gain 5% of Damage as extra Chaos Damage",
@@ -66159,6 +71039,11 @@ return {
 			name="Cremation",
 			orbit=4,
 			orbitIndex=66,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=19715,
 			stats={
 				[1]="Gain 6% of Elemental Damage as Extra Fire Damage",
@@ -66175,6 +71060,11 @@ return {
 			name="Thin Ice",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=19722,
 			stats={
 				[1]="20% increased Freeze Buildup",
@@ -66370,7 +71260,18 @@ return {
 			},
 			group=1347,
 			icon="Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds",
+			isSwitchable=true,
 			name="Ailment Chance",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/accuracydex.dds",
+					id=28615,
+					name="Accuracy",
+					stats={
+						[1]="8% increased Accuracy Rating"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=19808,
@@ -66528,6 +71429,11 @@ return {
 			name="Endless Blizzard",
 			orbit=4,
 			orbitIndex=6,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=19955,
 			stats={
 				[1]="+1 to Level of all Cold Skills"
@@ -66604,6 +71510,11 @@ return {
 			name="Unleash Fire",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=20008,
 			stats={
 				[1]="Projectiles deal 75% increased Damage against Heavy Stunned Enemies"
@@ -66634,7 +71545,18 @@ return {
 			},
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
+			isSwitchable=true,
 			name="Critical Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
+					id=37441,
+					name="Critical Damage",
+					stats={
+						[1]="15% increased Critical Damage Bonus"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=22,
 			skill=20024,
@@ -66660,6 +71582,11 @@ return {
 			name="Erraticism",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=20032,
 			stats={
 				[1]="16% increased Cast Speed if you've dealt a Critical Hit Recently",
@@ -66743,7 +71670,6 @@ return {
 			group=315,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -66768,6 +71694,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -66914,6 +71873,11 @@ return {
 			name="Splitting Ground",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=20251,
 			stats={
 				[1]="20% Surpassing Chance to create an additional Fissure",
@@ -66938,6 +71902,11 @@ return {
 			name="Frozen Claw",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=20289,
 			stats={
 				[1]="Gain 8% of Damage as Extra Cold Damage while Shapeshifted"
@@ -67038,6 +72007,11 @@ return {
 			name="Regenerative Flesh",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=20388,
 			stats={
 				[1]="8% of Damage taken Recouped as Life",
@@ -67115,6 +72089,11 @@ return {
 			name="Authority",
 			orbit=7,
 			orbitIndex=11,
+			recipe={
+				[1]="Greed",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=20397,
 			stats={
 				[1]="10% increased Cooldown Recovery Rate",
@@ -67143,6 +72122,11 @@ return {
 			name="Reprisal",
 			orbit=4,
 			orbitIndex=31,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=20414,
 			stats={
 				[1]="25% increased Parried Debuff Magnitude"
@@ -67159,6 +72143,11 @@ return {
 			name="Grit",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=20416,
 			stats={
 				[1]="20% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
@@ -67263,6 +72252,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ferocity",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=20495,
 			stats={
 				[1]="Withered also causes enemies to deal 1% reduced Damage"
@@ -67356,6 +72350,11 @@ return {
 			name="Cremating Cries",
 			orbit=3,
 			orbitIndex=14,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=20511,
 			stats={
 				[1]="Empowered Attacks Gain 15% of Physical Damage as Extra Fire damage"
@@ -67394,6 +72393,11 @@ return {
 			name="Among the Hordes",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=20558,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -67470,7 +72474,18 @@ return {
 			},
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+			isSwitchable=true,
 			name="Area Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+					id=27288,
+					name="Area Damage",
+					stats={
+						[1]="10% increased Attack Area Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=14,
 			skill=20645,
@@ -67537,6 +72552,11 @@ return {
 			name="Oath of the Brotherhood",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=20677,
 			stats={
 				[1]="Collect all Remnants in your Presence when Stealth breaks",
@@ -67558,6 +72578,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ferocity",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=20686,
 			stats={
 				[1]="+5% to Quality of all Skills",
@@ -67725,10 +72750,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=15028,
+					name="Minion Duration",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="15% increased Minion Duration"
 					}
 				}
 			},
@@ -67882,6 +72913,11 @@ return {
 			name="Full Counter",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=20827,
 			stats={
 				[1]="20% increased Parry Hit Area of Effect",
@@ -68024,7 +73060,6 @@ return {
 			group=120,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -68049,6 +73084,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -68134,6 +73202,11 @@ return {
 			name="Blinding Strike",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=20916,
 			stats={
 				[1]="10% increased Stun Buildup",
@@ -68156,7 +73229,6 @@ return {
 			group=1578,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -68181,6 +73253,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -68495,6 +73600,11 @@ return {
 			name="Fleshcrafting",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=21164,
 			stats={
 				[1]="Minions gain 15% of their maximum Life as Extra maximum Energy Shield",
@@ -68555,6 +73665,11 @@ return {
 			name="Explosive Impact",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=21206,
 			stats={
 				[1]="15% increased Area of Effect",
@@ -68588,6 +73703,11 @@ return {
 			name="Cirel of Tarth's Light",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=21213,
 			stats={
 				[1]="+10% of Armour also applies to Elemental Damage",
@@ -68697,6 +73817,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Melancholy",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=21251,
 			stats={
 				[1]="25% Chance to revive a random Permanent Minion whenever you use a Command Skill",
@@ -68714,7 +73839,6 @@ return {
 			group=1202,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -68739,6 +73863,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -68786,7 +73943,6 @@ return {
 			group=1353,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -68811,6 +73967,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -68952,7 +74141,19 @@ return {
 			},
 			group=1301,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Evasion and Energy Shield",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=27741,
+					name="Evasion and Energy Shield",
+					stats={
+						[1]="12% increased Evasion Rating",
+						[2]="12% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=19,
 			skill=21336,
@@ -68975,6 +74176,11 @@ return {
 			name="The Quick Fox",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=21349,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -69031,6 +74237,11 @@ return {
 			name="Preemptive Strike",
 			orbit=7,
 			orbitIndex=9,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=21380,
 			stats={
 				[1]="Opening Blows have 45% increased Critical Damage Bonus"
@@ -69051,7 +74262,6 @@ return {
 			group=241,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -69076,6 +74286,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -69228,6 +74471,11 @@ return {
 			name="Breakage",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=21453,
 			stats={
 				[1]="Break 60% increased Armour",
@@ -69320,6 +74568,11 @@ return {
 			name="Fervour",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=21537,
 			stats={
 				[1]="+1 to Maximum Frenzy Charges"
@@ -69451,7 +74704,6 @@ return {
 			group=376,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -69476,6 +74728,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -69676,7 +74961,6 @@ return {
 			group=1411,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -69701,6 +74985,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -69729,6 +75046,11 @@ return {
 			name="Impending Doom",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=21748,
 			stats={
 				[1]="40% faster Curse Activation",
@@ -69762,7 +75084,6 @@ return {
 			group=1030,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -69787,6 +75108,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -69808,7 +75162,6 @@ return {
 			group=505,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -69833,6 +75186,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -69861,6 +75247,11 @@ return {
 			name="Pack Encouragement",
 			orbit=7,
 			orbitIndex=11,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=21784,
 			stats={
 				[1]="5% increased Attack Damage for each Minion in your Presence, up to a maximum of 80%"
@@ -69949,6 +75340,11 @@ return {
 			name="Blade Capacitor",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=21816,
 			stats={
 				[1]="35% increased Lightning Damage while at least 5 Buried Blades are in your Presence"
@@ -70008,6 +75404,11 @@ return {
 			name="Whispers from the Dark",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=21877,
 			stats={
 				[1]="Enemies within 2 metres of your Shades are Haunted"
@@ -70144,7 +75545,19 @@ return {
 			},
 			group=1368,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds",
+					id=28255,
+					name="Melee and Projectile Damage",
+					stats={
+						[1]="10% increased Melee Damage",
+						[2]="10% increased Projectile Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=22049,
@@ -70583,7 +75996,19 @@ return {
 			},
 			group=982,
 			icon="Art/2DArt/SkillIcons/passives/elementaldamage.dds",
+			isSwitchable=true,
 			name="Elemental Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=53140,
+					name="Spell and Minion Damage",
+					stats={
+						[1]="8% increased Spell Damage",
+						[2]="Minions deal 8% increased Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=22314,
@@ -70705,7 +76130,6 @@ return {
 			group=986,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -70730,6 +76154,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -70812,6 +76269,11 @@ return {
 			name="Fearful Paralysis",
 			orbit=2,
 			orbitIndex=1,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=22532,
 			stats={
 				[1]="Enemies are Intimidated for 4 seconds when you Immobilise them"
@@ -70919,7 +76381,6 @@ return {
 			group=607,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -70944,6 +76405,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71014,7 +76508,6 @@ return {
 			group=607,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -71039,6 +76532,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71067,6 +76593,11 @@ return {
 			name="Irreparable",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=22626,
 			stats={
 				[1]="100% increased Armour Break Duration"
@@ -71124,7 +76655,18 @@ return {
 			},
 			group=1082,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Energy Shield Delay",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/minionlife.dds",
+					id=19990,
+					name="Minion Life",
+					stats={
+						[1]="Minions have 10% increased maximum Life"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=22691,
@@ -71209,6 +76751,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Melancholy",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=22726,
 			stats={
 				[1]="Fully Broken Armour you inflict also increases Cold and Lightning Damage Taken from Hits"
@@ -71272,7 +76819,19 @@ return {
 			},
 			group=1314,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds",
+					id=29915,
+					name="Melee and Projectile Damage",
+					stats={
+						[1]="10% increased Melee Damage",
+						[2]="10% increased Projectile Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=21,
 			skill=22795,
@@ -71295,6 +76854,11 @@ return {
 			name="The Wild Cat",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=22811,
 			stats={
 				[1]="Gain Deflection Rating equal to 12% of Evasion Rating",
@@ -71320,6 +76884,11 @@ return {
 			name="Barbed Head",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=22817,
 			stats={
 				[1]="Bleeding you inflict deals damage 12% faster"
@@ -71336,8 +76905,8 @@ return {
 			name="Clan Relics",
 			options={
 				[1]={
+					effectId=59392,
 					icon="",
-					id=59392,
 					name="Kabala Clan Relic",
 					stats={
 						[1]="+1 Charm Slot",
@@ -71345,8 +76914,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=53229,
 					icon="",
-					id=53229,
 					name="Sun Clan Relic",
 					stats={
 						[1]="30% increased Charm Effect Duration",
@@ -71374,7 +76943,18 @@ return {
 			},
 			group=982,
 			icon="Art/2DArt/SkillIcons/passives/elementaldamage.dds",
+			isSwitchable=true,
 			name="Elemental Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=183,
+					name="Minion Damage",
+					stats={
+						[1]="Minions deal 10% increased Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=0,
 			skill=22821,
@@ -71415,6 +76995,11 @@ return {
 			name="Tainted Strike",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=22864,
 			stats={
 				[1]="30% increased Critical Damage Bonus against Bleeding Enemies",
@@ -71495,7 +77080,6 @@ return {
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -71520,6 +77104,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71617,6 +77234,11 @@ return {
 			name="Vigilance",
 			orbit=3,
 			orbitIndex=1,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=22967,
 			stats={
 				[1]="12% increased Block chance",
@@ -71643,7 +77265,6 @@ return {
 			group=405,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -71668,6 +77289,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71828,6 +77482,11 @@ return {
 			name="Holy Protector",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=23078,
 			stats={
 				[1]="Minions have 25% increased maximum Life",
@@ -72006,6 +77665,11 @@ return {
 			name="Trick Shot",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=23221,
 			stats={
 				[1]="Projectiles have 15% chance to Chain an additional time from terrain"
@@ -72021,6 +77685,11 @@ return {
 			name="Initiative",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=23227,
 			stats={
 				[1]="Skills used while Readied Gain 5% of Damage as Extra Physical Damage",
@@ -72045,6 +77714,11 @@ return {
 			name="Bounty Hunter",
 			orbit=7,
 			orbitIndex=3,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=23244,
 			stats={
 				[1]="Recover 1% of maximum Life on Kill",
@@ -72163,7 +77837,6 @@ return {
 			group=252,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -72188,6 +77861,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -72256,10 +77962,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/LichCursedEnemiesExplodeChaos.dds",
+					id=390,
+					name="Rupture the Flesh",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="Cursed Enemies Killed by you, or by Allies in your Presence, have a 33% chance to Explode, dealing a quarter of their maximum Life as Physical Damage"
 					}
 				}
 			},
@@ -72307,6 +78019,11 @@ return {
 			name="Slippery Ice",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=23362,
 			stats={
 				[1]="25% reduced Effect of Chill on you",
@@ -72407,7 +78124,6 @@ return {
 			group=429,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -72432,6 +78148,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -72524,6 +78273,11 @@ return {
 			name="Chilled to the Bone",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=23427,
 			stats={
 				[1]="20% increased Chill Duration on Enemies",
@@ -72662,6 +78416,11 @@ return {
 			name="Champion of Theopolis",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=23537,
 			stats={
 				[1]="Gain Champion of Theopolis for 8 seconds when you enter a Blood Stance"
@@ -72677,6 +78436,11 @@ return {
 			name="Tawhoa's Overgrowth",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=23557,
 			stats={
 				[1]="Your Melee Totems can be Overgrown",
@@ -72697,7 +78461,6 @@ return {
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -72722,6 +78485,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -72806,6 +78602,11 @@ return {
 			name="Self Immolation",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=23630,
 			stats={
 				[1]="Ignites you cause are reflected back to you",
@@ -72888,6 +78689,11 @@ return {
 			name="Emergency Cork",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=23685,
 			stats={
 				[1]="Remove Corrupted Blood from you when you use a Life Flask",
@@ -73057,6 +78863,11 @@ return {
 			name="Spray and Pray",
 			orbit=4,
 			orbitIndex=38,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=23736,
 			stats={
 				[1]="20% reduced Accuracy Rating while moving",
@@ -73098,6 +78909,11 @@ return {
 			name="Madness in the Bones",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=23738,
 			stats={
 				[1]="Gain 8% of Physical Damage as extra Chaos Damage"
@@ -73114,6 +78930,11 @@ return {
 			name="Alternating Current",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=23764,
 			stats={
 				[1]="25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently",
@@ -73345,6 +79166,11 @@ return {
 			name="Ice Storm",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=23907,
 			stats={
 				[1]="Gain 6% of Cold damage as Extra Lightning damage",
@@ -73440,6 +79266,11 @@ return {
 			name="Hinekora's Fury",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=23935,
 			stats={
 				[1]="Enemies killed by your Melee Totems have a 10% chance to Explode, dealing 25% of their maximum Life as Fire Damage"
@@ -73459,6 +79290,11 @@ return {
 			name="Glazed Flesh",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=23939,
 			stats={
 				[1]="4% of Damage Taken Recouped as Life, Mana and Energy Shield"
@@ -73482,6 +79318,11 @@ return {
 			name="Fortified Aegis",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=23940,
 			stats={
 				[1]="100% increased Armour, Evasion and Energy Shield from Equipped Shield"
@@ -73684,6 +79525,11 @@ return {
 			name="Immortal Infamy",
 			orbit=5,
 			orbitIndex=21,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=24062,
 			stats={
 				[1]="6% increased Life Recovery rate",
@@ -73723,6 +79569,11 @@ return {
 			name="Everlasting Infusions",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=24087,
 			stats={
 				[1]="Skills have 10% chance to not remove Elemental Infusions but still count as consuming them"
@@ -73742,6 +79593,11 @@ return {
 			name="Mental Toughness",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=24120,
 			stats={
 				[1]="18% increased Mana Regeneration Rate",
@@ -73806,7 +79662,6 @@ return {
 			group=1560,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -73831,6 +79686,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -73946,6 +79834,11 @@ return {
 			name="Time Manipulation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=24240,
 			stats={
 				[1]="Debuffs you inflict have 10% increased Slow Magnitude",
@@ -74023,7 +79916,6 @@ return {
 			group=1833,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -74048,6 +79940,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -74167,6 +80092,11 @@ return {
 			name="Viridi's Will",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=24344,
 			stats={
 				[1]="Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Lightning Damage"
@@ -74230,6 +80160,11 @@ return {
 			name="Dekhara Swiftness",
 			orbit=7,
 			orbitIndex=3,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=24387,
 			stats={
 				[1]="3% increased Attack Speed",
@@ -74317,6 +80252,11 @@ return {
 			name="Ngamahu's Scorching",
 			orbit=7,
 			orbitIndex=22,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=24438,
 			stats={
 				[1]="Totems have 20% additional Physical Damage Reduction",
@@ -74396,6 +80336,11 @@ return {
 			name="Direct Approach",
 			orbit=3,
 			orbitIndex=17,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=24483,
 			stats={
 				[1]="40% increased Critical Damage Bonus against Unique Enemies"
@@ -74415,6 +80360,11 @@ return {
 			name="Invocated Echoes",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=24491,
 			stats={
 				[1]="Invocated Spells have 40% chance to consume half as much Energy"
@@ -74499,6 +80449,11 @@ return {
 			name="Fulmination",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=24630,
 			stats={
 				[1]="80% increased Flammability Magnitude",
@@ -74546,7 +80501,6 @@ return {
 			group=1416,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -74572,6 +80526,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -74595,6 +80582,11 @@ return {
 			name="Breath of Fire",
 			orbit=4,
 			orbitIndex=30,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=24655,
 			stats={
 				[1]="Damage Penetrates 15% Fire Resistance",
@@ -74658,6 +80650,11 @@ return {
 			name="Brain Freeze",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=24721,
 			stats={
 				[1]="20% increased Cold Damage",
@@ -74679,6 +80676,11 @@ return {
 			name="Knight of Chitus",
 			orbit=4,
 			orbitIndex=32,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=24736,
 			stats={
 				[1]="Gain Deflection Rating equal to 12% of Evasion Rating",
@@ -74719,6 +80721,11 @@ return {
 			name="Combat Prowess",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=24753,
 			stats={
 				[1]="12% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"
@@ -74738,6 +80745,11 @@ return {
 			name="Infusing Power",
 			orbit=7,
 			orbitIndex=17,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=24764,
 			stats={
 				[1]="10% chance when collecting an Elemental Infusion to gain an",
@@ -74766,6 +80778,11 @@ return {
 			name="Paranoia",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=24766,
 			stats={
 				[1]="50% increased Surrounded Area of Effect"
@@ -74820,7 +80837,6 @@ return {
 			group=1779,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -74845,6 +80861,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -74950,7 +80999,6 @@ return {
 			group=1326,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -74975,6 +81023,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -75189,7 +81270,6 @@ return {
 			group=1442,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -75214,6 +81294,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -75280,7 +81393,6 @@ return {
 			group=1630,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -75305,6 +81417,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -75686,6 +81831,11 @@ return {
 			name="Waning Hindrances",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=25211,
 			stats={
 				[1]="Debuffs on you expire 25% faster"
@@ -75959,6 +82109,11 @@ return {
 			name="Resolute Reach",
 			orbit=2,
 			orbitIndex=10,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=25361,
 			stats={
 				[1]="3% reduced Movement Speed",
@@ -75979,6 +82134,11 @@ return {
 			name="Chakra of Impact",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=25362,
 			stats={
 				[1]="20% increased Attack Damage",
@@ -76023,7 +82183,6 @@ return {
 			group=875,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -76048,6 +82207,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -76181,6 +82373,11 @@ return {
 			name="Beef",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=25482,
 			stats={
 				[1]="+25 to Strength"
@@ -76218,6 +82415,11 @@ return {
 			name="Overwhelm",
 			orbit=6,
 			orbitIndex=45,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=25513,
 			stats={
 				[1]="15% increased Stun Buildup",
@@ -76276,7 +82478,6 @@ return {
 			group=1348,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -76301,6 +82502,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -76472,6 +82706,11 @@ return {
 			name="Sand in the Eyes",
 			orbit=1,
 			orbitIndex=5,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=25619,
 			stats={
 				[1]="9% increased Attack Speed",
@@ -76492,6 +82731,11 @@ return {
 			name="Meat Recycling",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=25620,
 			stats={
 				[1]="15% chance to not destroy Corpses when Consuming them"
@@ -76641,6 +82885,11 @@ return {
 			name="Thrill of Battle",
 			orbit=2,
 			orbitIndex=5,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=25711,
 			stats={
 				[1]="20% increased Attack Speed while Surrounded"
@@ -76701,6 +82950,11 @@ return {
 			name="Blazing Arms",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=25753,
 			stats={
 				[1]="16% increased Fire Damage",
@@ -76844,6 +83098,11 @@ return {
 			name="Rongokurai's Grace",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=25823,
 			stats={
 				[1]="50% more Armour from Equipped Boots while you have a Totem",
@@ -77088,6 +83347,11 @@ return {
 			name="Tenfold Attacks",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=25971,
 			stats={
 				[1]="4% increased Attack Speed",
@@ -77221,6 +83485,11 @@ return {
 			name="Bolstering Yell",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=26070,
 			stats={
 				[1]="Empowered Attacks deal 30% increased Damage",
@@ -77249,10 +83518,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichBoneGraft.dds",
+					id=41162,
+					name="Umbral Well",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created"
 					}
 				}
 			},
@@ -77334,6 +83609,11 @@ return {
 			name="Spirit of the Wyvern",
 			orbit=4,
 			orbitIndex=51,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=26104,
 			stats={
 				[1]="20% increased Accuracy Rating while Shapeshifted",
@@ -77362,6 +83642,11 @@ return {
 			name="Kite Runner",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=26107,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -77513,6 +83798,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=26214,
 			stats={
 				[1]="66% less effect of Archon Buffs on you",
@@ -77594,6 +83884,11 @@ return {
 			name="Giants Bellow",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=26278,
 			stats={
 				[1]="15% increased Warcry Duration",
@@ -77635,6 +83930,11 @@ return {
 			name="Electrifying Nature",
 			orbit=4,
 			orbitIndex=28,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=26291,
 			stats={
 				[1]="25% increased Lightning Damage",
@@ -77768,6 +84068,11 @@ return {
 			name="Harsh Winter",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=26331,
 			stats={
 				[1]="8% increased Cast Speed with Cold Skills",
@@ -77792,6 +84097,11 @@ return {
 			name="Ancestral Artifice",
 			orbit=1,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=26339,
 			stats={
 				[1]="+1 to maximum number of Summoned Totems which use Melee Attacks",
@@ -77812,6 +84122,11 @@ return {
 			name="Primed to Explode",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=26356,
 			stats={
 				[1]="Detonator skills have 40% increased Area of Effect",
@@ -77836,6 +84151,11 @@ return {
 			name="Weary Traveller",
 			orbit=7,
 			orbitIndex=3,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=26363,
 			stats={
 				[1]="25% increased Life Recovery from Flasks",
@@ -77937,7 +84257,6 @@ return {
 			group=1680,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -77962,6 +84281,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -78008,6 +84360,11 @@ return {
 			name="Refocus",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=26447,
 			stats={
 				[1]="20% increased Mana Regeneration Rate",
@@ -78047,6 +84404,11 @@ return {
 			name="Steadfast Resolve",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=26479,
 			stats={
 				[1]="You cannot be Light Stunned if you've been Stunned Recently"
@@ -78080,6 +84442,11 @@ return {
 			name="Cold Nature",
 			orbit=4,
 			orbitIndex=5,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=26518,
 			stats={
 				[1]="25% increased Cold Damage",
@@ -78167,6 +84534,11 @@ return {
 			name="Bone Spike",
 			orbit=4,
 			orbitIndex=12,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=26563,
 			stats={
 				[1]="Bone Spells remove 1 Defiler if able to gain 30% increased Critical Hit Chance"
@@ -78295,7 +84667,6 @@ return {
 			group=1588,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -78320,6 +84691,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -78589,7 +84993,6 @@ return {
 			group=1257,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -78614,6 +85017,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -78770,6 +85206,11 @@ return {
 			name="Archon of Undeath",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=26926,
 			stats={
 				[1]="15% chance to gain Archon of Undeath when you use a Command skill"
@@ -78785,7 +85226,18 @@ return {
 			},
 			group=1301,
 			icon="Art/2DArt/SkillIcons/passives/HiredKiller2.dds",
+			isSwitchable=true,
 			name="Life on Kill",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/LifeRegenerationLowlifeBonusNotable.dds",
+					id=50815,
+					name="Life on Kill",
+					stats={
+						[1]="Gain 3 Life per enemy killed"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=10,
 			skill=26931,
@@ -78874,10 +85326,9 @@ return {
 				[1]="Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable2",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[26969]={
@@ -78911,6 +85362,11 @@ return {
 			name="Lust for Sacrifice",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=27009,
 			stats={
 				[1]="50% increased Minion Damage while you have at least two different active Offerings"
@@ -78967,6 +85423,11 @@ return {
 			name="Ancestral Boon",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=27049,
 			stats={
 				[1]="+30 to maximum Mana",
@@ -79028,7 +85489,6 @@ return {
 			group=253,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -79053,6 +85513,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -79160,6 +85653,11 @@ return {
 			name="Mass Hysteria",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=27108,
 			stats={
 				[1]="Allies in your Presence have 6% increased Attack Speed",
@@ -79197,6 +85695,11 @@ return {
 			name="The Power Within",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=27176,
 			stats={
 				[1]="40% increased Critical Damage Bonus if you've gained a Power Charge Recently"
@@ -79337,6 +85840,11 @@ return {
 			name="Heavy Blade",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=27290,
 			stats={
 				[1]="Sword Skills have 3% increased Area of Effect per Enemy killed Recently, up to a maximum of 30%"
@@ -79369,7 +85877,6 @@ return {
 			group=180,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -79395,6 +85902,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -79418,6 +85958,11 @@ return {
 			name="Vulgar Methods",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=27303,
 			stats={
 				[1]="10% reduced maximum Mana",
@@ -79455,7 +86000,6 @@ return {
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -79480,6 +86024,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -79508,6 +86085,11 @@ return {
 			name="Aspiring Genius",
 			orbit=7,
 			orbitIndex=23,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=27388,
 			stats={
 				[1]="20% increased Mana Regeneration Rate",
@@ -79562,6 +86144,11 @@ return {
 			name="Prospero's Pact",
 			orbit=6,
 			orbitIndex=54,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=27417,
 			stats={
 				[1]="Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:",
@@ -79626,6 +86213,11 @@ return {
 			name="Archon of the Storm",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=27434,
 			stats={
 				[1]="Gain Elemental Archon after spending 100% of your Maximum Mana"
@@ -79656,7 +86248,6 @@ return {
 			group=432,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -79682,6 +86273,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -79705,6 +86329,11 @@ return {
 			name="Heavy Buffer",
 			orbit=4,
 			orbitIndex=24,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=27491,
 			stats={
 				[1]="40% increased maximum Energy Shield",
@@ -79759,7 +86388,6 @@ return {
 			group=1672,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -79784,6 +86412,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -79842,6 +86503,11 @@ return {
 			name="Material Solidification",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=27513,
 			stats={
 				[1]="Gain 8% of Damage as Extra Physical Damage",
@@ -79966,6 +86632,11 @@ return {
 			name="Touch the Arcane",
 			orbit=5,
 			orbitIndex=54,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=27626,
 			stats={
 				[1]="40% increased effect of Arcane Surge on you"
@@ -80115,6 +86786,11 @@ return {
 			name="Greatest Defence",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=27687,
 			stats={
 				[1]="4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield"
@@ -80135,6 +86811,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Melancholy",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=27704,
 			stats={
 				[1]="10% increased Attack Speed",
@@ -80172,7 +86853,6 @@ return {
 			group=1909,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -80198,6 +86878,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -80217,7 +86930,18 @@ return {
 			},
 			group=785,
 			icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+			isSwitchable=true,
 			name="Armour",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+					id=39769,
+					name="Armour",
+					stats={
+						[1]="15% increased Armour"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=8,
 			skill=27726,
@@ -80280,6 +87004,11 @@ return {
 			name="Counterstancing",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=27761,
 			stats={
 				[1]="Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
@@ -80324,6 +87053,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=27779,
 			stats={
 				[1]="Grant Elemental Archon to your Minions for 5 seconds when they Revive"
@@ -80443,6 +87177,11 @@ return {
 			name="General Electric",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=27875,
 			stats={
 				[1]="40% increased chance to Shock",
@@ -80512,6 +87251,11 @@ return {
 			name="Polished Iron",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=27950,
 			stats={
 				[1]="25% increased Armour",
@@ -80635,7 +87379,6 @@ return {
 			group=537,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -80660,6 +87403,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -80752,6 +87528,11 @@ return {
 			name="Coming Calamity",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=28044,
 			stats={
 				[1]="40% increased Cold Damage while affected by Herald of Ice",
@@ -80774,7 +87555,6 @@ return {
 			group=1356,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -80799,6 +87579,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -81038,7 +87851,6 @@ return {
 			group=615,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -81064,6 +87876,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -81087,6 +87932,11 @@ return {
 			name="Potent Port",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=28195,
 			stats={
 				[1]="40% increased Mana Recovery from Flasks",
@@ -81308,6 +88158,11 @@ return {
 			name="Desensitisation",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=28267,
 			stats={
 				[1]="25% increased Critical Damage Bonus",
@@ -81350,6 +88205,11 @@ return {
 			name="Autumn Forest",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=28272,
 			stats={
 				[1]="Life Flasks gain 0.25 charges per Second",
@@ -81372,7 +88232,6 @@ return {
 			group=529,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -81397,6 +88256,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -81425,6 +88317,11 @@ return {
 			name="Hoarfrost",
 			orbit=3,
 			orbitIndex=22,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=28329,
 			stats={
 				[1]="Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently",
@@ -81450,7 +88347,6 @@ return {
 			group=1038,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -81475,6 +88371,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -81517,6 +88446,11 @@ return {
 			name="Invigorating Hate",
 			orbit=3,
 			orbitIndex=22,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=28408,
 			stats={
 				[1]="Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed"
@@ -81613,6 +88547,11 @@ return {
 			name="Frantic Swings",
 			orbit=7,
 			orbitIndex=15,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=28441,
 			stats={
 				[1]="20% increased Blind Effect",
@@ -81633,7 +88572,19 @@ return {
 			},
 			group=850,
 			icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+			isSwitchable=true,
 			name="Attack Area",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds",
+					id=50612,
+					name="Spell and Attack Damage",
+					stats={
+						[1]="10% increased Spell Damage",
+						[2]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=9,
 			skill=28446,
@@ -81725,6 +88676,11 @@ return {
 			name="Total Incineration",
 			orbit=7,
 			orbitIndex=1,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=28482,
 			stats={
 				[1]="10% increased Ignite Duration on Enemies",
@@ -81800,7 +88756,6 @@ return {
 			group=1004,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -81825,6 +88780,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -81868,6 +88856,11 @@ return {
 			name="The Molten One's Gift",
 			orbit=1,
 			orbitIndex=1,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=28542,
 			stats={
 				[1]="+10% to Fire Resistance",
@@ -81900,7 +88893,6 @@ return {
 			group=1163,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -81925,6 +88917,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -82032,6 +89057,11 @@ return {
 			name="Roaring Cries",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=28613,
 			stats={
 				[1]="Warcries have a minimum of 10 Power"
@@ -82493,6 +89523,11 @@ return {
 			name="Primal Rage",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=28892,
 			stats={
 				[1]="+12 to maximum Rage while Shapeshifted"
@@ -82540,7 +89575,21 @@ return {
 			group=839,
 			icon="Art/2DArt/SkillIcons/passives/bodysoul.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Devoted Protector",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds",
+					id=7130,
+					name="Bastion of the Forest",
+					stats={
+						[1]="15% increased Armour",
+						[2]="+15% of Armour also applies to Elemental Damage",
+						[3]="10% faster start of Energy Shield Recharge",
+						[4]="+5 to Strength and Intelligence"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=28950,
@@ -82569,6 +89618,11 @@ return {
 			name="Chakra of Rhythm",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=28963,
 			stats={
 				[1]="6% increased Attack Speed",
@@ -82590,6 +89644,11 @@ return {
 			name="Pure Power",
 			orbit=6,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=28975,
 			stats={
 				[1]="10% more Maximum Lightning Damage"
@@ -82658,7 +89717,6 @@ return {
 			group=132,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -82683,6 +89741,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -82708,7 +89799,20 @@ return {
 			group=1218,
 			icon="Art/2DArt/SkillIcons/passives/Hunter.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Honed Instincts",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/LethalAssault.dds",
+					id=32062,
+					name="Primal Instinct",
+					stats={
+						[1]="8% increased Attack Speed",
+						[2]="6% increased Area of Effect",
+						[3]="+10 to Dexterity"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=21,
 			skill=28992,
@@ -82729,7 +89833,6 @@ return {
 			group=1020,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -82754,6 +89857,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -82847,10 +89983,9 @@ return {
 				[2]="stay within 1.5 metres for 0.5 seconds"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable3",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[29074]={
@@ -82984,7 +90119,6 @@ return {
 			group=780,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -83009,6 +90143,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -83097,7 +90264,6 @@ return {
 			group=1336,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -83122,6 +90288,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -83187,6 +90386,11 @@ return {
 			name="Strong Brew",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=29274,
 			stats={
 				[1]="30% increased Life Recovery from Flasks",
@@ -83229,6 +90433,11 @@ return {
 			name="Deadly Invocations",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=29288,
 			stats={
 				[1]="Invocation Spells have 50% increased Critical Damage Bonus"
@@ -83249,6 +90458,11 @@ return {
 			name="Chakra of Thought",
 			orbit=1,
 			orbitIndex=1,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=29306,
 			stats={
 				[1]="8% of Damage is taken from Mana before Life",
@@ -83361,7 +90575,18 @@ return {
 			},
 			group=1011,
 			icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+			isSwitchable=true,
 			name="Ailment Chance",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+					id=3834,
+					name="Ailment Chance",
+					stats={
+						[1]="10% increased chance to inflict Ailments"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=61,
 			skill=29328,
@@ -83393,7 +90618,19 @@ return {
 			},
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Evasion and Energy Shield",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=16678,
+					name="Evasion and Energy Shield",
+					stats={
+						[1]="12% increased Evasion Rating",
+						[2]="12% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=7,
 			skill=29361,
@@ -83458,6 +90695,11 @@ return {
 			name="Sudden Infuriation",
 			orbit=5,
 			orbitIndex=60,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=29372,
 			stats={
 				[1]="4% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage"
@@ -83682,7 +90924,6 @@ return {
 			group=1326,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -83707,6 +90948,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -83749,6 +91023,11 @@ return {
 			name="Cluster Bombs",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=29514,
 			stats={
 				[1]="50% increased Grenade Detonation Time",
@@ -83766,7 +91045,6 @@ return {
 			group=1411,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -83791,6 +91069,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -83829,6 +91140,11 @@ return {
 			name="First Approach",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=29527,
 			stats={
 				[1]="Cannot be Blinded while on Full Life",
@@ -83850,6 +91166,11 @@ return {
 			name="Solaris' Wrath",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=29530,
 			stats={
 				[1]="Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage"
@@ -83909,7 +91230,18 @@ return {
 			},
 			group=1264,
 			icon="Art/2DArt/SkillIcons/passives/accuracydex.dds",
+			isSwitchable=true,
 			name="Accuracy",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/BucklerNode1.dds",
+					id=5083,
+					name="Stun Threshold during Parry",
+					stats={
+						[1]="20% increased Stun Threshold while Parrying"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=14,
 			skill=29582,
@@ -83936,7 +91268,6 @@ return {
 			group=174,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -83961,6 +91292,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -84057,7 +91421,18 @@ return {
 			},
 			group=1061,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Energy Shield Delay",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+					id=31204,
+					name="Mana Regeneration",
+					stats={
+						[1]="10% increased Mana Regeneration Rate"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=7,
 			skill=29695,
@@ -84079,6 +91454,11 @@ return {
 			name="Catalytic Trigger",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=29726,
 			stats={
 				[1]="10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps"
@@ -84102,6 +91482,11 @@ return {
 			name="Guttural Roar",
 			orbit=3,
 			orbitIndex=1,
+			recipe={
+				[1]="Paranoia",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=29762,
 			stats={
 				[1]="25% increased Warcry Speed",
@@ -84174,6 +91559,11 @@ return {
 			name="Shocking Limit",
 			orbit=7,
 			orbitIndex=15,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=29800,
 			stats={
 				[1]="+1 to maximum Lightning Infusions"
@@ -84236,6 +91626,11 @@ return {
 			name="Fortified Flask",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=29875,
 			stats={
 				[1]="20% of Damage is taken from Mana before Life if you've",
@@ -84256,6 +91651,11 @@ return {
 			name="Surging Beast",
 			orbit=1,
 			orbitIndex=8,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=29881,
 			stats={
 				[1]="Gain Arcane Surge when you Shapeshift to Human form after",
@@ -84280,6 +91680,11 @@ return {
 			name="Finish Them",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=29899,
 			stats={
 				[1]="40% increased Culling Strike Threshold against Immobilised Enemies"
@@ -84498,7 +91903,6 @@ return {
 			group=1318,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -84523,6 +91927,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -84755,6 +92192,11 @@ return {
 			name="Wrapped Quiver",
 			orbit=7,
 			orbitIndex=15,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=30132,
 			stats={
 				[1]="20% increased bonuses gained from Equipped Quiver"
@@ -84789,7 +92231,6 @@ return {
 			group=157,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -84814,6 +92255,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -85083,6 +92557,11 @@ return {
 			name="Master Fletching",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=30341,
 			stats={
 				[1]="20% increased bonuses gained from Equipped Quiver"
@@ -85186,6 +92665,11 @@ return {
 			name="Succour",
 			orbit=2,
 			orbitIndex=3,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=30392,
 			stats={
 				[1]="40% increased Life Regeneration rate if you've used a Life Flask in the past 8 seconds"
@@ -85228,6 +92712,11 @@ return {
 			name="Shattering Claws",
 			orbit=1,
 			orbitIndex=2,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=30395,
 			stats={
 				[1]="Fragments have a 20% chance to Detonate a second time"
@@ -85247,6 +92736,11 @@ return {
 			name="Efficient Contraptions",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=30408,
 			stats={
 				[1]="Hazards have 15% Surpassing Chance to Rearm"
@@ -85262,6 +92756,11 @@ return {
 			name="High Alert",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=30456,
 			stats={
 				[1]="25% increased Stun Threshold while on Full Life",
@@ -85362,7 +92861,6 @@ return {
 			group=345,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -85388,6 +92886,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -85411,6 +92942,11 @@ return {
 			name="Dead can Dance",
 			orbit=5,
 			orbitIndex=61,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=30523,
 			stats={
 				[1]="Minions have 25% increased maximum Life",
@@ -85449,6 +92985,11 @@ return {
 			name="Electrified Claw",
 			orbit=7,
 			orbitIndex=23,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=30546,
 			stats={
 				[1]="Gain 8% of Damage as Extra Lightning Damage while Shapeshifted"
@@ -85498,7 +93039,6 @@ return {
 			group=1187,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -85524,6 +93064,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -85547,6 +93120,11 @@ return {
 			name="Inner Faith",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=30562,
 			stats={
 				[1]="20% increased Evasion Rating",
@@ -85574,7 +93152,18 @@ return {
 			},
 			group=1316,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Energy Shield Delay",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds",
+					id=2853,
+					name="Evasion",
+					stats={
+						[1]="15% increased Evasion Rating"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=6,
 			skill=30634,
@@ -85645,7 +93234,6 @@ return {
 			group=1715,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -85670,6 +93258,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -85736,7 +93357,19 @@ return {
 			group=1314,
 			icon="Art/2DArt/SkillIcons/passives/ClawsOfTheMagpie.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Vile Wounds",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/eagleeye.dds",
+					id=53849,
+					name="Eagle Eye",
+					stats={
+						[1]="+30 to Accuracy Rating",
+						[2]="10% increased Accuracy Rating"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=14,
 			skill=30695,
@@ -85791,6 +93424,11 @@ return {
 			name="Entropic Incarnation",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=30720,
 			stats={
 				[1]="Minions have +13% to Chaos Resistance",
@@ -85827,24 +93465,24 @@ return {
 			},
 			options={
 				[1]={
+					effectId=19496,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds",
-					id=19496,
 					name="Blackguard Training",
 					stats={
 						[1]="Grants Skill: Blades of the Blackguard"
 					}
 				},
 				[2]={
+					effectId=49529,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds",
-					id=49529,
 					name="Pit Fighter",
 					stats={
 						[1]="Grants Skill: Blood of the Arena"
 					}
 				},
 				[3]={
+					effectId=52303,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds",
-					id=52303,
 					name="Slumborn Cunning",
 					stats={
 						[1]="Grants Skill: Sand of the Dunes"
@@ -85887,16 +93525,16 @@ return {
 			name="Tattoo of Tawhoa",
 			options={
 				[1]={
+					effectId=27836,
 					icon="",
-					id=27836,
 					name="Dexterity Tattoo of Tawhoa",
 					stats={
 						[1]="+5 to Dexterity"
 					}
 				},
 				[2]={
+					effectId=24890,
 					icon="",
-					id=24890,
 					name="Lightning Tattoo of Tawhoa",
 					stats={
 						[1]="+5% to Lightning Resistance"
@@ -85997,7 +93635,6 @@ return {
 			group=1910,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -86022,6 +93659,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -86265,7 +93935,6 @@ return {
 			group=764,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -86290,6 +93959,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -86529,6 +94231,11 @@ return {
 			name="Lifelong Friend",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=31129,
 			stats={
 				[1]="Minions Revive 35% faster if all your Minions are Companions"
@@ -86581,6 +94288,11 @@ return {
 			name="Falcon Technique",
 			orbit=5,
 			orbitIndex=51,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=31172,
 			stats={
 				[1]="1% increased Attack Speed per 20 Dexterity, up to a maximum of 12%"
@@ -86600,6 +94312,11 @@ return {
 			name="Grip of Evil",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=31175,
 			stats={
 				[1]="Minions have 40% increased Critical Damage Bonus"
@@ -86619,6 +94336,11 @@ return {
 			name="Unexpected Finesse",
 			orbit=4,
 			orbitIndex=12,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=31189,
 			stats={
 				[1]="20% increased Attack Damage",
@@ -86669,7 +94391,6 @@ return {
 			group=577,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -86694,6 +94415,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -86878,6 +94632,11 @@ return {
 			name="Slow Burn",
 			orbit=2,
 			orbitIndex=18,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=31326,
 			stats={
 				[1]="20% increased Ignite Magnitude",
@@ -86920,6 +94679,11 @@ return {
 			name="Avalanche",
 			orbit=3,
 			orbitIndex=20,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=31356,
 			stats={
 				[1]="Fragment Skills have 30% reduced Detonation Time",
@@ -86937,6 +94701,11 @@ return {
 			name="Primal Protection",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=31364,
 			stats={
 				[1]="40% increased Charm Effect Duration",
@@ -87002,6 +94771,11 @@ return {
 			name="Vocal Empowerment",
 			orbit=4,
 			orbitIndex=63,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=31373,
 			stats={
 				[1]="Warcries Empower an additional Attack"
@@ -87083,6 +94857,11 @@ return {
 			name="Catalysis",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=31433,
 			stats={
 				[1]="20% increased Elemental Damage with Attacks",
@@ -87398,6 +95177,11 @@ return {
 			name="Iron Slippers",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=31724,
 			stats={
 				[1]="+2 to Armour per 1 Item Energy Shield on Equipped Boots",
@@ -87433,6 +95217,11 @@ return {
 			name="Lockdown",
 			orbit=4,
 			orbitIndex=48,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=31745,
 			stats={
 				[1]="60% increased Damage against Immobilised Enemies"
@@ -87474,6 +95263,11 @@ return {
 			name="Vivisection",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=31755,
 			stats={
 				[1]="You can apply +5 Maximum Impales on targets"
@@ -87542,7 +95336,6 @@ return {
 			group=1867,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -87568,6 +95361,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -87591,6 +95417,11 @@ return {
 			name="Resurging Archon",
 			orbit=7,
 			orbitIndex=1,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=31773,
 			stats={
 				[1]="Archon recovery period expires 25% faster"
@@ -87697,6 +95528,11 @@ return {
 			name="Long Distance Relationship",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=31826,
 			stats={
 				[1]="30% increased Presence Area of Effect",
@@ -87841,7 +95677,6 @@ return {
 			group=644,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -87866,6 +95701,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -87931,6 +95799,11 @@ return {
 			name="Warding Fetish",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=31925,
 			stats={
 				[1]="30% increased Damage per Curse on you",
@@ -88016,7 +95889,6 @@ return {
 			group=1311,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -88042,6 +95914,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -88065,6 +95970,11 @@ return {
 			name="Voll's Protection",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=31955,
 			stats={
 				[1]="+15% of Armour also applies to Elemental Damage",
@@ -88205,6 +96115,11 @@ return {
 			name="Primal Growth",
 			orbit=7,
 			orbitIndex=2,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=32071,
 			stats={
 				[1]="15% increased Area of Effect if you've Killed Recently",
@@ -88240,6 +96155,11 @@ return {
 			name="Congelation",
 			orbit=1,
 			orbitIndex=2,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=32094,
 			stats={
 				[1]="Fragment Skills deal 50% increased Damage",
@@ -88293,6 +96213,11 @@ return {
 			name="Flow of Time",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=32128,
 			stats={
 				[1]="Buffs on you expire 10% slower",
@@ -88347,6 +96272,11 @@ return {
 			name="Crystalline Resistance",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=32151,
 			stats={
 				[1]="+1% to all Maximum Elemental Resistances if you have at",
@@ -88383,7 +96313,6 @@ return {
 			group=1761,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -88408,6 +96337,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -88466,7 +96428,6 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -88491,6 +96452,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -88615,6 +96609,11 @@ return {
 			name="Frazzled",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=32301,
 			stats={
 				[1]="15% increased Mana Regeneration Rate",
@@ -88748,6 +96747,11 @@ return {
 			name="Swift Claw",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=32353,
 			stats={
 				[1]="8% increased Skill Speed while Shapeshifted"
@@ -88768,6 +96772,11 @@ return {
 			name="Defiance",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=32354,
 			stats={
 				[1]="20% increased Armour and Evasion Rating",
@@ -88862,7 +96871,18 @@ return {
 			group=785,
 			icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Sturdy Metal",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+					id=16477,
+					name="Sturdy Metal",
+					stats={
+						[1]="80% increased Armour from Equipped Body Armour"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=16,
 			skill=32416,
@@ -88972,6 +96992,11 @@ return {
 			name="Shockproof",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=32448,
 			stats={
 				[1]="10% increased Armour",
@@ -89010,7 +97035,6 @@ return {
 			group=186,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -89036,6 +97060,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -89055,6 +97112,11 @@ return {
 			name="Cut to the Bone",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=32507,
 			stats={
 				[1]="25% increased Critical Spell Damage Bonus",
@@ -89146,6 +97208,11 @@ return {
 			name="Unhindered",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=32543,
 			stats={
 				[1]="20% reduced Slowing Potency of Debuffs on You",
@@ -89162,7 +97229,18 @@ return {
 			},
 			group=1280,
 			icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
+			isSwitchable=true,
 			name="Skill Speed",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
+					id=53816,
+					name="Skill Speed",
+					stats={
+						[1]="3% increased Skill Speed"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=2,
 			skill=32545,
@@ -89441,6 +97519,11 @@ return {
 			name="Hunting Companion",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=32655,
 			stats={
 				[1]="20% increased Culling Strike Threshold",
@@ -89472,6 +97555,11 @@ return {
 			name="Chakra of Breathing",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=32664,
 			stats={
 				[1]="20% faster start of Energy Shield Recharge when not on Full Life",
@@ -89553,7 +97641,20 @@ return {
 			group=1319,
 			icon="Art/2DArt/SkillIcons/passives/ColdDamagenode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Essence of the Mountain",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNotable.dds",
+					id=53204,
+					name="Paralysed in Fear",
+					stats={
+						[1]="20% increased Blind Duration",
+						[2]="Enemies are Intimidated for 4 seconds when you Immobilise them",
+						[3]="20% increased Immobilisation Buildup"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=30,
 			skill=32683,
@@ -89625,7 +97726,6 @@ return {
 			group=1411,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -89650,6 +97750,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -89700,6 +97833,11 @@ return {
 			name="Distracted Target",
 			orbit=7,
 			orbitIndex=11,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=32721,
 			stats={
 				[1]="20% increased Damage with Hits against Blinded Enemies",
@@ -89873,6 +98011,11 @@ return {
 			name="Captivating Companionship",
 			orbit=3,
 			orbitIndex=1,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=32799,
 			stats={
 				[1]="5% of Damage from Hits is taken from your Damageable Companion's Life before you",
@@ -90042,6 +98185,11 @@ return {
 			name="Dread Engineer's Concoction",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=32858,
 			stats={
 				[1]="35% increased Magnitude of Ignite against Poisoned enemies"
@@ -90207,6 +98355,11 @@ return {
 			name="Ichlotl's Inferno",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=32932,
 			stats={
 				[1]="Every Rage also grants 1% increased Fire Damage"
@@ -90253,6 +98406,11 @@ return {
 			name="Preservation",
 			orbit=3,
 			orbitIndex=17,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=32951,
 			stats={
 				[1]="25% increased Skill Effect Duration"
@@ -90300,6 +98458,11 @@ return {
 			name="Gem Enthusiast",
 			orbit=4,
 			orbitIndex=48,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=32976,
 			stats={
 				[1]="5% increased Maximum Life if you have at least 10 Red Support Gems Socketed",
@@ -90317,6 +98480,11 @@ return {
 			name="Blademaster",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=32979,
 			stats={
 				[1]="+3 to Buried Blade Limit"
@@ -90405,6 +98573,11 @@ return {
 			name="Back in Action",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=33059,
 			stats={
 				[1]="80% increased Stun Recovery"
@@ -90464,6 +98637,11 @@ return {
 			name="Effervescent",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=33093,
 			stats={
 				[1]="4% increased Cast Speed for each different Spell you've Cast in the last eight seconds"
@@ -90483,6 +98661,11 @@ return {
 			name="Hunter's Talisman",
 			orbit=4,
 			orbitIndex=27,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=33099,
 			stats={
 				[1]="+1 Charm Slot"
@@ -90563,10 +98746,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=30732,
+					name="Life",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="3% increased maximum Life"
 					}
 				}
 			},
@@ -90687,6 +98876,11 @@ return {
 			name="Slicing Stance",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=33216,
 			stats={
 				[1]="Skills used while Readied have 40% increased Bleeding Magnitude"
@@ -90752,6 +98946,11 @@ return {
 			name="Bone Armour",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=33229,
 			stats={
 				[1]="Take -150 Physical Damage from Hits while you have Defiler",
@@ -90772,6 +98971,11 @@ return {
 			name="Lord of Horrors",
 			orbit=5,
 			orbitIndex=71,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=33240,
 			stats={
 				[1]="12% increased Reservation Efficiency of Minion Skills"
@@ -91093,6 +99297,11 @@ return {
 			name="Reverberating Parry",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=33400,
 			stats={
 				[1]="15% increased Parried Debuff Magnitude",
@@ -91299,7 +99508,6 @@ return {
 			group=1759,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -91324,6 +99532,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -91378,6 +99619,11 @@ return {
 			name="Quick Fingers",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=33542,
 			stats={
 				[1]="Bow Attacks have +24% Surpassing chance to fire an additional Projectile"
@@ -91393,7 +99639,18 @@ return {
 			},
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=20811,
+					name="Melee Damage",
+					stats={
+						[1]="8% increased Melee Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=2,
 			skill=33556,
@@ -91475,6 +99732,11 @@ return {
 			name="Unspoken Bond",
 			orbit=3,
 			orbitIndex=7,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=33585,
 			stats={
 				[1]="Companions have +30% to Chaos Resistance",
@@ -91683,7 +99945,6 @@ return {
 			group=248,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -91708,6 +99969,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -91751,6 +100045,11 @@ return {
 			name="Focused Channel",
 			orbit=7,
 			orbitIndex=5,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=33730,
 			stats={
 				[1]="50% increased Stun Threshold while Channelling",
@@ -91810,6 +100109,11 @@ return {
 			name="Instilled Venom",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=33755,
 			stats={
 				[1]="15% increased Poison Duration",
@@ -92004,6 +100308,11 @@ return {
 			name="Flurry",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=33852,
 			stats={
 				[1]="20% increased Cold Damage",
@@ -92021,7 +100330,18 @@ return {
 			},
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+			isSwitchable=true,
 			name="Attack Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=50624,
+					name="Attack Damage",
+					stats={
+						[1]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=4,
 			skill=33866,
@@ -92061,6 +100381,11 @@ return {
 			name="Full Salvo",
 			orbit=4,
 			orbitIndex=7,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=33887,
 			stats={
 				[1]="25% increased Damage with Crossbows for each type of Ammunition fired in the past 10 seconds"
@@ -92096,6 +100421,11 @@ return {
 			name="Stripped Defences",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=33922,
 			stats={
 				[1]="Exposure you inflict lowers Resistances by an additional 5%"
@@ -92200,6 +100530,11 @@ return {
 			name="Unstoppable Barrier",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=33978,
 			stats={
 				[1]="10% increased Block chance",
@@ -92292,7 +100627,6 @@ return {
 			group=1868,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -92317,6 +100651,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -92372,7 +100739,6 @@ return {
 			group=911,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -92398,6 +100764,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -92421,7 +100820,18 @@ return {
 			},
 			group=1051,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+			isSwitchable=true,
 			name="Armour and Evasion",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+					id=44281,
+					name="Armour and Evasion",
+					stats={
+						[1]="12% increased Armour and Evasion Rating"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=55,
 			skill=34061,
@@ -92556,7 +100966,6 @@ return {
 			group=1326,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -92581,6 +100990,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -92640,7 +101082,20 @@ return {
 			group=1274,
 			icon="Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Crashing Wave",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds",
+					id=44961,
+					name="Assassinate",
+					stats={
+						[1]="10% increased Critical Hit Chance against targets that are on Low Life",
+						[2]="20% increased Critical Damage Bonus",
+						[3]="Recover 10 Mana when you Kill an Enemy with a Critical Hit"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=22,
 			skill=34168,
@@ -92737,7 +101192,6 @@ return {
 			group=1499,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -92762,6 +101216,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -92849,7 +101336,19 @@ return {
 			group=1280,
 			icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Flow State",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
+					id=363,
+					name="Careful Planning",
+					stats={
+						[1]="5% increased Skill Speed",
+						[2]="15% increased Cooldown Recovery Rate"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=22,
 			skill=34233,
@@ -92949,6 +101448,11 @@ return {
 			name="Conservative Casting",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=34300,
 			stats={
 				[1]="20% increased Mana Regeneration Rate",
@@ -92992,6 +101496,11 @@ return {
 			name="Personal Touch",
 			orbit=3,
 			orbitIndex=19,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=34308,
 			stats={
 				[1]="20% increased Attack Damage",
@@ -93038,6 +101547,11 @@ return {
 			name="One with the River",
 			orbit=6,
 			orbitIndex=3,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=34316,
 			stats={
 				[1]="30% increased Magnitude of Daze",
@@ -93079,6 +101593,11 @@ return {
 			name="Spectral Ward",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=34324,
 			stats={
 				[1]="+1 to Maximum Energy Shield per 12 Item Evasion on Equipped Body Armour"
@@ -93140,6 +101659,11 @@ return {
 			name="Mass Rejuvenation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=34340,
 			stats={
 				[1]="Allies in your Presence Regenerate 1% of your Maximum Life per second",
@@ -93359,6 +101883,11 @@ return {
 			name="Spaghettification",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=34473,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -93385,6 +101914,11 @@ return {
 			name="Bond of the Viper",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=34478,
 			stats={
 				[1]="16% increased Skill Effect Duration",
@@ -93567,6 +102101,11 @@ return {
 			name="Hallowed",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=34531,
 			stats={
 				[1]="Add 20% of maximum Energy Shield to your Stun Threshold",
@@ -93588,6 +102127,11 @@ return {
 			name="Energising Deflection",
 			orbit=1,
 			orbitIndex=3,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=34541,
 			stats={
 				[1]="12% faster start of Energy Shield Recharge",
@@ -93605,6 +102149,11 @@ return {
 			name="The Frenzied Bear",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=34543,
 			stats={
 				[1]="25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds",
@@ -93641,6 +102190,11 @@ return {
 			name="Emboldening Lead",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=34553,
 			stats={
 				[1]="Minions deal 30% increased Damage if you've Hit Recently"
@@ -93741,6 +102295,11 @@ return {
 			name="Conall the Hunted",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=34617,
 			stats={
 				[1]="+15% of Armour also applies to Elemental Damage",
@@ -94116,7 +102675,6 @@ return {
 			group=703,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -94141,6 +102699,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -94299,6 +102890,11 @@ return {
 			name="Staunch Deflection",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=34908,
 			stats={
 				[1]="Gain Deflection Rating equal to 8% of Evasion Rating",
@@ -94481,6 +103077,11 @@ return {
 			name="In the Thick of It",
 			orbit=2,
 			orbitIndex=17,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=35028,
 			stats={
 				[1]="Regenerate 2.5% of maximum Life per second while Surrounded"
@@ -94497,6 +103098,11 @@ return {
 			name="Chakra of Life",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=35031,
 			stats={
 				[1]="3% increased maximum Life",
@@ -94556,6 +103162,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ferocity",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=35046,
 			stats={
 				[1]="Final Echo of Cascadable Spells also Cascades to either side of the targeted Area along a random axis"
@@ -94747,6 +103358,11 @@ return {
 			name="Ruination",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=35220,
 			stats={
 				[1]="30% Surpassing Chance for Fissures to Branch an additional time"
@@ -94810,7 +103426,18 @@ return {
 			},
 			group=1218,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+					id=14623,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=19,
 			skill=35234,
@@ -94837,7 +103464,6 @@ return {
 			group=695,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -94862,6 +103488,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -94966,6 +103625,11 @@ return {
 			name="Burnout",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=35324,
 			stats={
 				[1]="Ignites you inflict deal Damage 15% faster"
@@ -94986,6 +103650,11 @@ return {
 			name="Conjurer's Catalyst",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=35356,
 			stats={
 				[1]="30% increased Spell Damage while wielding a Martial Weapon",
@@ -95024,6 +103693,11 @@ return {
 			name="Investing Energies",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=35369,
 			stats={
 				[1]="35% increased Mana Regeneration Rate while stationary"
@@ -95153,6 +103827,11 @@ return {
 			name="Wyvern's Breath",
 			orbit=3,
 			orbitIndex=13,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=35417,
 			stats={
 				[1]="40% increased Elemental Ailment Application if you have Shapeshifted to an Animal form Recently"
@@ -95169,7 +103848,6 @@ return {
 			group=786,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -95194,6 +103872,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -95246,6 +103957,11 @@ return {
 			name="Far Sighted",
 			orbit=2,
 			orbitIndex=1,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=35477,
 			stats={
 				[1]="30% reduced penalty to Accuracy Rating at range"
@@ -95354,6 +104070,11 @@ return {
 			name="At your Command",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=35560,
 			stats={
 				[1]="Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence"
@@ -95377,6 +104098,11 @@ return {
 			name="Turn the Clock Back",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=35564,
 			stats={
 				[1]="15% increased Spell Damage",
@@ -95397,6 +104123,11 @@ return {
 			name="Near at Hand",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=35581,
 			stats={
 				[1]="16% reduced Skill Effect Duration",
@@ -95464,6 +104195,11 @@ return {
 			name="Cold Coat",
 			orbit=7,
 			orbitIndex=15,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=35618,
 			stats={
 				[1]="25% increased Freeze Buildup",
@@ -95644,7 +104380,6 @@ return {
 			group=1763,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -95669,6 +104404,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -95746,6 +104514,11 @@ return {
 			name="Crushing Judgement",
 			orbit=7,
 			orbitIndex=23,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=35739,
 			stats={
 				[1]="25% increased Armour Break Duration",
@@ -95766,6 +104539,11 @@ return {
 			name="Saqawal's Hide",
 			orbit=4,
 			orbitIndex=36,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=35743,
 			stats={
 				[1]="+5% to Lightning Resistance",
@@ -95887,6 +104665,11 @@ return {
 			name="Blood of Rage",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=35792,
 			stats={
 				[1]="Gain 8 Rage when you use a Life Flask"
@@ -95930,6 +104713,11 @@ return {
 			name="Reinvigoration",
 			orbit=1,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=35809,
 			stats={
 				[1]="5% increased Skill Speed",
@@ -95979,6 +104767,11 @@ return {
 			name="Thickened Arteries",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=35849,
 			stats={
 				[1]="Regenerate 0.5% of maximum Life per second",
@@ -96003,6 +104796,11 @@ return {
 			name="Fortifying Blood",
 			orbit=2,
 			orbitIndex=3,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=35855,
 			stats={
 				[1]="15% increased amount of Life Leeched",
@@ -96064,6 +104862,11 @@ return {
 			name="Admonisher",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=35876,
 			stats={
 				[1]="25% increased Warcry Speed",
@@ -96127,7 +104930,6 @@ return {
 			group=1269,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -96152,6 +104954,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -96185,7 +105020,6 @@ return {
 			group=1643,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -96211,6 +105045,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -96234,6 +105101,11 @@ return {
 			name="One For All",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=35918,
 			stats={
 				[1]="40% increased Presence Area of Effect",
@@ -96324,6 +105196,11 @@ return {
 			name="Heart Tissue",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=35966,
 			stats={
 				[1]="Regenerate 0.5% of maximum Life per second if you have been Hit Recently",
@@ -96542,6 +105419,11 @@ return {
 			name="Infused Edge",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=36085,
 			stats={
 				[1]="15% increased Poison Duration",
@@ -96568,7 +105450,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable4_"
+			stringId="AscendancyDuelist1BlankNotable4_",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[36100]={
 			connections={
@@ -96583,6 +105468,11 @@ return {
 			name="Molten Claw",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=36100,
 			stats={
 				[1]="Gain 8% of Damage as Extra Fire Damage while Shapeshifted"
@@ -96733,40 +105623,40 @@ return {
 			},
 			options={
 				[1]={
+					effectId=20710,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds",
-					id=20710,
 					name="Bannerlord of the Maraketh",
 					stats={
 						[1]="Grants Skill: Maraketh Standard"
 					}
 				},
 				[2]={
+					effectId=21650,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds",
-					id=21650,
 					name="Bannerlord of the Karui",
 					stats={
 						[1]="Grants Skill: Karui Standard"
 					}
 				},
 				[3]={
+					effectId=44073,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.dds",
-					id=44073,
 					name="Bannerlord of the Vaal",
 					stats={
 						[1]="Grants Skill: Vaal Standard"
 					}
 				},
 				[4]={
+					effectId=55212,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds",
-					id=55212,
 					name="Bannerlord of the Ezomyte",
 					stats={
 						[1]="Grants Skill: Ezomyte Standard"
 					}
 				},
 				[5]={
+					effectId=4106,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.dds",
-					id=4106,
 					name="Bannerlord of the Kalguur",
 					stats={
 						[1]="Grants Skill: Kalguuran Standard"
@@ -97074,6 +105964,11 @@ return {
 			name="Explosive Empowerment",
 			orbit=3,
 			orbitIndex=22,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=36333,
 			stats={
 				[1]="Empowered Attacks deal 20% increased Damage",
@@ -97094,6 +105989,11 @@ return {
 			name="Cull the Hordes",
 			orbit=2,
 			orbitIndex=10,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=36341,
 			stats={
 				[1]="40% increased Culling Strike Threshold against Rare or Unique Enemies"
@@ -97146,6 +106046,11 @@ return {
 			name="Electrocution",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=36364,
 			stats={
 				[1]="Enemies you Electrocute have 20% increased Damage taken"
@@ -97400,7 +106305,20 @@ return {
 			group=1277,
 			icon="Art/2DArt/SkillIcons/passives/Storm Weaver.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Essence of the Storm",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityImpaleNotable.dds",
+					id=13829,
+					name="Weak Points",
+					stats={
+						[1]="16% increased Damage if your Hits have Extracted Impale in the past 8 seconds",
+						[2]="16% increased Damage if you've inflicted a Damaging Ailment in the past 8 seconds",
+						[3]="10% increased Duration of Damaging Ailments on Enemies"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=66,
 			skill=36479,
@@ -97456,6 +106374,11 @@ return {
 			name="Vile Mending",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=36507,
 			stats={
 				[1]="Minions have 20% increased maximum Life",
@@ -97615,7 +106538,18 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
+			isSwitchable=true,
 			name="Critical Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/AzmeriWildBear.dds",
+					id=16160,
+					name="Skill Speed while Shapeshifted",
+					stats={
+						[1]="3% increased Skill Speed while Shapeshifted"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=39,
 			skill=36602,
@@ -97641,6 +106575,11 @@ return {
 			name="Convalescence",
 			orbit=2,
 			orbitIndex=21,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=36623,
 			stats={
 				[1]="10% reduced Energy Shield Recharge Rate",
@@ -97658,7 +106597,6 @@ return {
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -97684,6 +106622,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -97708,6 +106679,11 @@ return {
 			name="Non Lethal",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=36630,
 			stats={
 				[1]="10% chance for Attacks to Maim on Hit against Bleeding Enemies",
@@ -97891,10 +106867,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=31398,
+					name="Life",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="3% increased maximum Life"
 					}
 				}
 			},
@@ -97911,7 +106893,18 @@ return {
 			},
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/life1.dds",
+			isSwitchable=true,
 			name="Stun Threshold",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=55798,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=6,
 			skill=36709,
@@ -98039,6 +107032,11 @@ return {
 			name="Veil Beyond Death",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=36776,
 			stats={
 				[1]="Your Shades are Spectral"
@@ -98054,7 +107052,18 @@ return {
 			},
 			group=1277,
 			icon="Art/2DArt/SkillIcons/passives/LightningDamagenode.dds",
+			isSwitchable=true,
 			name="Shock Chance",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityImpaleNode2.dds",
+					id=39740,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=58,
 			skill=36778,
@@ -98123,6 +107132,11 @@ return {
 			name="Spiked Shield",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=36808,
 			stats={
 				[1]="2% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield",
@@ -98260,6 +107274,11 @@ return {
 			name="Concussive Attack",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=36931,
 			stats={
 				[1]="15% increased Stun Buildup",
@@ -98276,6 +107295,11 @@ return {
 			name="Marked for Death",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=36976,
 			stats={
 				[1]="Culling Strike against Enemies you Mark"
@@ -98578,6 +107602,11 @@ return {
 			name="Shield Expertise",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=37244,
 			stats={
 				[1]="12% increased Block chance",
@@ -98617,7 +107646,6 @@ return {
 			group=560,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -98642,6 +107670,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -98688,6 +107749,11 @@ return {
 			name="Nourishing Ally",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=37266,
 			stats={
 				[1]="Companions have 20% increased maximum Life",
@@ -98708,6 +107774,11 @@ return {
 			name="Battle Trance",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=37276,
 			stats={
 				[1]="+8 to Maximum Rage"
@@ -98761,6 +107832,11 @@ return {
 			name="Kept at Bay",
 			orbit=3,
 			orbitIndex=20,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=37302,
 			stats={
 				[1]="Attacks used by Ballistas have 10% increased Attack Speed",
@@ -98909,6 +107985,11 @@ return {
 			name="Staunching",
 			orbit=2,
 			orbitIndex=13,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=37408,
 			stats={
 				[1]="Life Flasks gain 0.25 charges per Second",
@@ -98972,7 +108053,18 @@ return {
 			},
 			group=1011,
 			icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+			isSwitchable=true,
 			name="Ailment Chance",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+					id=18226,
+					name="Ailment Chance",
+					stats={
+						[1]="10% increased chance to inflict Ailments"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=46,
 			skill=37450,
@@ -99042,6 +108134,11 @@ return {
 			name="Whirling Assault",
 			orbit=3,
 			orbitIndex=1,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=37514,
 			stats={
 				[1]="8% increased Attack Speed with Quarterstaves",
@@ -99119,6 +108216,11 @@ return {
 			name="Full Recovery",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=37543,
 			stats={
 				[1]="15% increased Life Regeneration rate",
@@ -99315,7 +108417,6 @@ return {
 			group=724,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -99340,6 +108441,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -99375,6 +108509,11 @@ return {
 			name="Rhythm of Fire",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=37619,
 			stats={
 				[1]="20% increased Fire Damage",
@@ -99400,7 +108539,6 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -99425,6 +108563,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -99501,6 +108672,11 @@ return {
 			name="Devastating Devices",
 			orbit=6,
 			orbitIndex=36,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=37688,
 			stats={
 				[1]="Traps Triggered by breaking Stealth gain bonuses based on order Triggered:",
@@ -99623,6 +108799,11 @@ return {
 			name="Shuriken ",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=37742,
 			stats={
 				[1]="You can apply +2 Maximum Impales on targets",
@@ -99819,6 +109000,11 @@ return {
 			name="Branching Bolts",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=37806,
 			stats={
 				[1]="60% chance for Lightning Skills to Chain an additional time"
@@ -99861,6 +109047,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=37846,
 			stats={
 				[1]="Blind enemies 3 metres in front of you every 0.25 seconds while Blocking",
@@ -99903,6 +109094,11 @@ return {
 			name="Presence Present",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=37872,
 			stats={
 				[1]="Allies in your Presence have +100 to Accuracy Rating",
@@ -100078,6 +109274,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Contempt",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=37967,
 			stats={
 				[1]="Enemies standing on Chilled Ground take 25% increased Fire Damage",
@@ -100287,6 +109488,11 @@ return {
 			name="Deafening Cries",
 			orbit=3,
 			orbitIndex=13,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=38053,
 			stats={
 				[1]="25% increased Warcry Cooldown Recovery Rate",
@@ -100299,7 +109505,18 @@ return {
 			},
 			group=1051,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+			isSwitchable=true,
 			name="Armour and Evasion",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+					id=57470,
+					name="Armour and Evasion",
+					stats={
+						[1]="12% increased Armour and Evasion Rating"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=58,
 			skill=38057,
@@ -100407,6 +109624,11 @@ return {
 			name="Pliable Flesh",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=38111,
 			stats={
 				[1]="8% of Damage taken Recouped as Life",
@@ -100452,7 +109674,6 @@ return {
 			group=1238,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -100477,6 +109698,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -100550,10 +109804,9 @@ return {
 				[1]="Gain added Cold Attack damage equal to 30% of thrown weapon's Cold damage"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable4",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[38215]={
@@ -100736,7 +109989,6 @@ return {
 			group=759,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -100762,6 +110014,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -100782,6 +110067,11 @@ return {
 			name="Biting Frost",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=38329,
 			stats={
 				[1]="20% reduced Freeze Duration on Enemies",
@@ -100817,6 +110107,11 @@ return {
 			name="Stupefy",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=38342,
 			stats={
 				[1]="40% increased Damage against Dazed Enemies"
@@ -100959,6 +110254,11 @@ return {
 			name="Apocalypse",
 			orbit=7,
 			orbitIndex=22,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=38398,
 			stats={
 				[1]="30% reduced Damage",
@@ -101049,6 +110349,11 @@ return {
 			name="Disorientation",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=38459,
 			stats={
 				[1]="25% increased Blind Effect",
@@ -101086,7 +110391,6 @@ return {
 			group=1663,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -101111,6 +110415,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -101157,6 +110494,11 @@ return {
 			name="Close Confines",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=38479,
 			stats={
 				[1]="50% chance for Projectiles to Pierce Enemies within 3m distance of you"
@@ -101226,6 +110568,11 @@ return {
 			name="Thirst for Power",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=38532,
 			stats={
 				[1]="25% chance when you gain a Power Charge to gain an additional Power Charge"
@@ -101249,6 +110596,11 @@ return {
 			name="Stormcharged",
 			orbit=4,
 			orbitIndex=66,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=38535,
 			stats={
 				[1]="Damage Penetrates 8% of Enemy Elemental Resistances",
@@ -101344,6 +110696,11 @@ return {
 			name="Demolitionist",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=38570,
 			stats={
 				[1]="Gain 4% of Damage as Extra Fire Damage for",
@@ -101449,6 +110806,11 @@ return {
 			name="Psychic Fragmentation",
 			orbit=3,
 			orbitIndex=20,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=38614,
 			stats={
 				[1]="12% chance for Spell Skills to fire 2 additional Projectiles"
@@ -101483,6 +110845,11 @@ return {
 			name="Escalating Toxins",
 			orbit=2,
 			orbitIndex=19,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=38628,
 			stats={
 				[1]="10% increased Poison Duration for each Poison you have inflicted Recently, up to a maximum of 100%"
@@ -101498,7 +110865,18 @@ return {
 			},
 			group=913,
 			icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+			isSwitchable=true,
 			name="Armour",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/dmgreduction.dds",
+					id=41377,
+					name="Armour",
+					stats={
+						[1]="+20 to Armour"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=38646,
@@ -101712,7 +111090,6 @@ return {
 			group=278,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -101737,6 +111114,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -101781,7 +111191,6 @@ return {
 			group=1123,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -101806,6 +111215,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -101931,7 +111373,18 @@ return {
 			},
 			group=1041,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+			isSwitchable=true,
 			name="Armour and Evasion",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=64307,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=8,
 			skill=38779,
@@ -101971,7 +111424,6 @@ return {
 			group=1279,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -101996,6 +111448,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -102066,7 +111551,6 @@ return {
 			group=837,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -102091,6 +111575,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -102120,7 +111637,6 @@ return {
 			group=584,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -102145,6 +111661,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -102187,6 +111736,11 @@ return {
 			name="Unerring Impact",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=38888,
 			stats={
 				[1]="20% increased Accuracy Rating with Melee Weapons",
@@ -102211,6 +111765,11 @@ return {
 			name="Crystal Elixir",
 			orbit=2,
 			orbitIndex=7,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=38895,
 			stats={
 				[1]="50% increased Elemental Damage with Attack Skills if you've used a Flask in the past 8 seconds"
@@ -102290,6 +111849,11 @@ return {
 			name="Infused Limits",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=38965,
 			stats={
 				[1]="+1 to maximum number of Elemental Infusions"
@@ -102337,6 +111901,11 @@ return {
 			name="Finesse",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=38969,
 			stats={
 				[1]="10% increased Accuracy Rating",
@@ -102383,6 +111952,11 @@ return {
 			name="Restless Dead",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=38972,
 			stats={
 				[1]="Minions Revive 25% faster"
@@ -102417,7 +111991,6 @@ return {
 			group=1074,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -102442,6 +112015,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -102481,6 +112087,11 @@ return {
 			name="Exploit",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=39050,
 			stats={
 				[1]="25% increased Damage with Hits against Enemies affected by Elemental Ailments",
@@ -102498,6 +112109,11 @@ return {
 			name="Blood Rush",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=39083,
 			stats={
 				[1]="6% increased Skill Speed",
@@ -102641,7 +112257,6 @@ return {
 			group=245,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -102666,6 +112281,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -102823,10 +112471,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=59609,
+					name="Energy Shield",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="20% increased maximum Energy Shield"
 					}
 				}
 			},
@@ -102930,7 +112584,6 @@ return {
 			group=1243,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -102955,6 +112608,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -102993,6 +112679,11 @@ return {
 			name="Breaking Blows",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=39347,
 			stats={
 				[1]="30% increased Stun Buildup",
@@ -103234,7 +112925,18 @@ return {
 			},
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/blockstr.dds",
+			isSwitchable=true,
 			name="Block",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/blockstr.dds",
+					id=49409,
+					name="Block",
+					stats={
+						[1]="5% increased Block chance"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=18,
 			skill=39517,
@@ -103256,7 +112958,18 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
+			isSwitchable=true,
 			name="Critical Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/AzmeriWildBear.dds",
+					id=22652,
+					name="Skill Speed while Shapeshifted",
+					stats={
+						[1]="3% increased Skill Speed while Shapeshifted"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=49,
 			skill=39540,
@@ -103324,6 +113037,11 @@ return {
 			name="Ingenuity",
 			orbit=5,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=39567,
 			stats={
 				[1]="+25 to Intelligence"
@@ -103344,6 +113062,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ferocity",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=39568,
 			stats={
 				[1]="Charms applied to you have 100% increased Effect per empty Charm slot"
@@ -103399,7 +113122,18 @@ return {
 			},
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/stunstr.dds",
+			isSwitchable=true,
 			name="Stun Buildup",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/stunstr.dds",
+					id=33727,
+					name="Stun Buildup",
+					stats={
+						[1]="15% increased Stun Buildup"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=8,
 			skill=39581,
@@ -103619,7 +113353,6 @@ return {
 			group=336,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -103644,6 +113377,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -103827,6 +113593,11 @@ return {
 			name="Staggering Palm",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=39881,
 			stats={
 				[1]="25% increased Knockback Distance",
@@ -103848,6 +113619,11 @@ return {
 			name="Searing Heat",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=39884,
 			stats={
 				[1]="100% increased Flammability Magnitude",
@@ -103865,7 +113641,6 @@ return {
 			group=921,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -103890,6 +113665,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -103938,6 +113746,11 @@ return {
 			name="Frantic Reach",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=39911,
 			stats={
 				[1]="20% reduced Accuracy Rating",
@@ -103974,7 +113787,18 @@ return {
 			},
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+			isSwitchable=true,
 			name="Mana Regeneration",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+					id=64393,
+					name="Mana Regeneration",
+					stats={
+						[1]="10% increased Mana Regeneration Rate"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=4,
 			skill=39964,
@@ -104059,6 +113883,11 @@ return {
 			name="Chronomancy",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=39990,
 			stats={
 				[1]="20% increased Skill Effect Duration",
@@ -104162,7 +113991,18 @@ return {
 			},
 			group=1319,
 			icon="Art/2DArt/SkillIcons/passives/colddamage.dds",
+			isSwitchable=true,
 			name="Freeze Buildup",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds",
+					id=40781,
+					name="Immobilisation Buildup",
+					stats={
+						[1]="15% increased Immobilisation Buildup"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=38,
 			skill=40068,
@@ -104181,6 +114021,11 @@ return {
 			name="Drenched",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=40073,
 			stats={
 				[1]="Gain 5% of Lightning damage as Extra Cold damage",
@@ -104256,6 +114101,11 @@ return {
 			name="Spiked Armour",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=40117,
 			stats={
 				[1]="Thorns Damage has 50% chance to ignore Enemy Armour"
@@ -104293,6 +114143,11 @@ return {
 			name="Deep Trance",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=40166,
 			stats={
 				[1]="8% increased Attack Speed",
@@ -104378,6 +114233,11 @@ return {
 			name="Taste for Blood",
 			orbit=1,
 			orbitIndex=1,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=40213,
 			stats={
 				[1]="Gain 20 Life per enemy killed",
@@ -104413,6 +114273,11 @@ return {
 			name="Frenetic",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=40270,
 			stats={
 				[1]="35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"
@@ -104466,6 +114331,11 @@ return {
 			name="Nimble Strength",
 			orbit=1,
 			orbitIndex=2,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=40292,
 			stats={
 				[1]="10% increased Attack Damage",
@@ -104565,6 +114435,11 @@ return {
 			name="Resolution",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=40325,
 			stats={
 				[1]="25% increased Stun Threshold",
@@ -104665,6 +114540,11 @@ return {
 			name="Master of Hexes",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=40345,
 			stats={
 				[1]="25% reduced Curse Duration",
@@ -104745,6 +114625,11 @@ return {
 			name="Energise",
 			orbit=5,
 			orbitIndex=6,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=40399,
 			stats={
 				[1]="25% chance for Trigger skills to refund half of Energy Spent"
@@ -104837,6 +114722,11 @@ return {
 			name="Harmonic Generator",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=40480,
 			stats={
 				[1]="40% increased Power Charge Duration",
@@ -104938,10 +114828,9 @@ return {
 				[2]="Tempests no longer copy Projectiles"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable1_",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[40597]={
@@ -105005,7 +114894,18 @@ return {
 			},
 			group=1313,
 			icon="Art/2DArt/SkillIcons/passives/flaskdex.dds",
+			isSwitchable=true,
 			name="Flask Charges Gained",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds",
+					id=18391,
+					name="Ailment Threshold",
+					stats={
+						[1]="15% increased Elemental Ailment Threshold"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=40630,
@@ -105045,6 +114945,11 @@ return {
 			name="Lead by Example",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=40687,
 			stats={
 				[1]="30% increased Presence Area of Effect",
@@ -105209,7 +115114,6 @@ return {
 			group=1122,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -105234,6 +115138,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -105262,6 +115199,11 @@ return {
 			name="Sigil of Ice",
 			orbit=4,
 			orbitIndex=21,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=40803,
 			stats={
 				[1]="30% increased Damage with Hits against Chilled Enemies"
@@ -105299,6 +115241,11 @@ return {
 			name="Vastiri Storm",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=40904,
 			stats={
 				[1]="Sand Disks have 20% increased Area of Effect",
@@ -105365,6 +115312,11 @@ return {
 			name="Despoliation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=40926,
 			stats={
 				[1]="Fissures created by Empowered Attacks create Jagged Ground with a radius of 2 metres at the end of the Fissures"
@@ -105421,6 +115373,11 @@ return {
 			name="Empowering Remnants",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=40985,
 			stats={
 				[1]="15% chance for Remnants you create to grant their effects twice"
@@ -105437,6 +115394,11 @@ return {
 			name="Exposed to the Storm",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=40990,
 			stats={
 				[1]="Damage Penetrates 18% Lightning Resistance",
@@ -105536,7 +115498,6 @@ return {
 			group=1850,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -105561,6 +115522,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -105616,7 +115610,6 @@ return {
 			group=1355,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -105641,6 +115634,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -105662,7 +115688,6 @@ return {
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -105687,6 +115712,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -105712,6 +115770,11 @@ return {
 			name="Utmost Offering",
 			orbit=2,
 			orbitIndex=23,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=41033,
 			stats={
 				[1]="Offerings cannot be damaged if they have been created Recently"
@@ -106034,7 +116097,20 @@ return {
 			group=1048,
 			icon="Art/2DArt/SkillIcons/passives/ChainingProjectiles.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Ricochet",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/bravado.dds",
+					id=33858,
+					name="Armed to the Teeth",
+					stats={
+						[1]="15% increased Melee Damage",
+						[2]="15% increased Critical Hit Chance with One Handed Melee Weapons",
+						[3]="15% increased Area of Effect while wielding a Two Handed Melee Weapon"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=21,
 			skill=41210,
@@ -106187,6 +116263,11 @@ return {
 			name="Invigorating Archon",
 			orbit=7,
 			orbitIndex=11,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=41394,
 			stats={
 				[1]="Archon Buffs also grant +20% to all Elemental Resistances",
@@ -106371,6 +116452,11 @@ return {
 			name="Heavy Weaponry",
 			orbit=7,
 			orbitIndex=9,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=41512,
 			stats={
 				[1]="15% increased Melee Damage",
@@ -106469,6 +116555,11 @@ return {
 			name="Maiming Strike",
 			orbit=7,
 			orbitIndex=2,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Ire"
+			},
 			skill=41580,
 			stats={
 				[1]="25% increased Attack Damage",
@@ -106493,6 +116584,11 @@ return {
 			name="Festering Wounds",
 			orbit=3,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=41601,
 			stats={
 				[1]="20% increased Poison Duration",
@@ -106571,6 +116667,11 @@ return {
 			name="Bear's Roar",
 			orbit=3,
 			orbitIndex=5,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=41620,
 			stats={
 				[1]="40% increased Stun buildup if you have Shapeshifted to an Animal form Recently"
@@ -106613,7 +116714,6 @@ return {
 			group=869,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -106638,6 +116738,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -106878,6 +117011,11 @@ return {
 			name="Evocational Practitioner",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=41753,
 			stats={
 				[1]="5% increased Spirit Reservation Efficiency",
@@ -106911,7 +117049,6 @@ return {
 			group=151,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -106936,6 +117073,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -106987,6 +117157,11 @@ return {
 			name="Shatter Palm",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=41811,
 			stats={
 				[1]="30% increased Critical Damage Bonus",
@@ -107074,7 +117249,6 @@ return {
 			group=1706,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -107099,6 +117273,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -107142,6 +117349,11 @@ return {
 			name="Gravedigger",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=41905,
 			stats={
 				[1]="Minions Revive 15% faster",
@@ -107162,6 +117374,11 @@ return {
 			name="Hide of the Bear",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=41935,
 			stats={
 				[1]="25% increased Stun Threshold while Shapeshifted",
@@ -107179,7 +117396,19 @@ return {
 			},
 			group=995,
 			icon="Art/2DArt/SkillIcons/passives/damagespells.dds",
+			isSwitchable=true,
 			name="Spell Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=37463,
+					name="Spell and Minion Damage",
+					stats={
+						[1]="8% increased Spell Damage",
+						[2]="Minions deal 8% increased Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=21,
 			skill=41965,
@@ -107205,6 +117434,11 @@ return {
 			name="Glaciation",
 			orbit=4,
 			orbitIndex=18,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=41972,
 			stats={
 				[1]="Gain 6% of Elemental Damage as Extra Cold Damage",
@@ -107299,6 +117533,11 @@ return {
 			name="Escalating Mayhem",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=42032,
 			stats={
 				[1]="10% increased Damage for each Hazard triggered in the last 8 seconds, up to 50%"
@@ -107339,6 +117578,11 @@ return {
 			name="Off-Balancing Retort",
 			orbit=4,
 			orbitIndex=17,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=42036,
 			stats={
 				[1]="30% increased Parried Debuff Duration"
@@ -107362,6 +117606,11 @@ return {
 			name="Archon of the Blizzard",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=42045,
 			stats={
 				[1]="Gain Elemental Archon when your Energy Shield Recharge begins"
@@ -107417,6 +117666,11 @@ return {
 			name="Surging Currents",
 			orbit=2,
 			orbitIndex=17,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=42065,
 			stats={
 				[1]="Damage Penetrates 15% Lightning Resistance",
@@ -107437,6 +117691,11 @@ return {
 			name="Saqawal's Guidance",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=42070,
 			stats={
 				[1]="20% increased Elemental Damage with Attacks",
@@ -107480,6 +117739,11 @@ return {
 			name="Essence Infusion",
 			orbit=2,
 			orbitIndex=11,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=42077,
 			stats={
 				[1]="12% faster start of Energy Shield Recharge",
@@ -107524,6 +117788,11 @@ return {
 			name="Enduring Deflection",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=42103,
 			stats={
 				[1]="20% increased Evasion Rating",
@@ -107579,7 +117848,6 @@ return {
 			group=1765,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -107604,6 +117872,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -107654,23 +117955,23 @@ return {
 			},
 			options={
 				[1]={
+					effectId=15108,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.dds",
-					id=15108,
 					name="Maligaro's Perfection",
 					stats={
 					}
 				},
 				[2]={
+					effectId=42117,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.dds",
-					id=42117,
 					name="Izaro's Prototype",
 					stats={
 						[1]="Grants Skill: Izaro's Prototype"
 					}
 				},
 				[3]={
+					effectId=54955,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.dds",
-					id=54955,
 					name="Cadigan's Masterwork",
 					stats={
 						[1]="Grants Skill: Cadigan's Masterwork"
@@ -107719,6 +118020,11 @@ return {
 			name="Blurred Motion",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=42177,
 			stats={
 				[1]="5% increased Attack Speed",
@@ -107777,6 +118083,11 @@ return {
 			name="Efficient Inscriptions",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=42245,
 			stats={
 				[1]="Meta Skills have 20% increased Reservation Efficiency"
@@ -107805,7 +118116,6 @@ return {
 			group=1312,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -107830,6 +118140,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -107941,6 +118284,11 @@ return {
 			name="Split Shot",
 			orbit=4,
 			orbitIndex=54,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=42302,
 			stats={
 				[1]="Projectiles have 75% chance for an additional Projectile when Forking"
@@ -107975,6 +118323,11 @@ return {
 			name="Chakra of Sight",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=42347,
 			stats={
 				[1]="30% increased Light Radius",
@@ -107992,7 +118345,6 @@ return {
 			group=1004,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -108018,6 +118370,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -108041,6 +118426,11 @@ return {
 			name="Quick Sand",
 			orbit=1,
 			orbitIndex=11,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=42354,
 			stats={
 				[1]="15% increased Sand Disk Travel Distance",
@@ -108085,7 +118475,6 @@ return {
 			group=1599,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -108110,6 +118499,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -108138,6 +118560,11 @@ return {
 			name="Overheating Blow",
 			orbit=4,
 			orbitIndex=4,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=42390,
 			stats={
 				[1]="Gain 25% of Physical Damage as Extra Fire Damage against Heavy Stunned Enemies"
@@ -108179,16 +118606,16 @@ return {
 			},
 			options={
 				[1]={
+					effectId=59542,
 					icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.dds",
-					id=59542,
 					name="Far Shot",
 					stats={
 						[1]="Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach 20% after 7 metres"
 					}
 				},
 				[2]={
+					effectId=41875,
 					icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.dds",
-					id=41875,
 					name="Point Blank",
 					stats={
 						[1]="Projectiles deal 20% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres"
@@ -108291,7 +118718,6 @@ return {
 			group=1055,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -108316,6 +118742,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -108491,7 +118950,6 @@ return {
 			group=1658,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -108517,6 +118975,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -108540,6 +119031,11 @@ return {
 			name="Commanding Rage",
 			orbit=2,
 			orbitIndex=10,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=42660,
 			stats={
 				[1]="Every five Rage also grants you 2% increased Minion Attack Speed",
@@ -108596,6 +119092,11 @@ return {
 			name="Practised Hunter",
 			orbit=5,
 			orbitIndex=60,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=42714,
 			stats={
 				[1]="30% increased Damage if you've killed a Bleeding Enemy Recently"
@@ -108612,7 +119113,6 @@ return {
 			group=1160,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -108637,6 +119137,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -108721,6 +119254,11 @@ return {
 			name="Chakra of Stability",
 			orbit=1,
 			orbitIndex=4,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=42760,
 			stats={
 				[1]="30% increased Stun Recovery",
@@ -108817,7 +119355,19 @@ return {
 			group=1314,
 			icon="Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Clean Shot",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+					id=42895,
+					name="Stalk and Leap",
+					stats={
+						[1]="30% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds",
+						[2]="30% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=2,
 			skill=42781,
@@ -108892,6 +119442,11 @@ return {
 			name="Tides of Change",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=42813,
 			stats={
 				[1]="25% increased Skill Effect Duration"
@@ -108972,7 +119527,18 @@ return {
 			},
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+			isSwitchable=true,
 			name="Attack Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=32558,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=16,
 			skill=42857,
@@ -109022,6 +119588,11 @@ return {
 			name="Low Tolerance",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=42959,
 			stats={
 				[1]="60% increased Magnitude of Poison you inflict on targets that are not Poisoned"
@@ -109082,6 +119653,11 @@ return {
 			name="Cruel Methods",
 			orbit=4,
 			orbitIndex=40,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=42981,
 			stats={
 				[1]="Break 40% increased Armour",
@@ -109198,7 +119774,6 @@ return {
 			group=1644,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -109223,6 +119798,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -109286,6 +119894,11 @@ return {
 			name="Acceleration",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=43082,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -109314,6 +119927,11 @@ return {
 			name="Agonising Calamity",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=43088,
 			stats={
 				[1]="40% increased Chaos Damage while affected by Herald of Plague",
@@ -109331,6 +119949,11 @@ return {
 			name="Electrotherapy",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=43090,
 			stats={
 				[1]="30% increased Electrocute Buildup",
@@ -109446,6 +120069,11 @@ return {
 			name="Stormbreaker",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=43139,
 			stats={
 				[1]="20% increased Damage for each type of Elemental Ailment on Enemy"
@@ -109517,7 +120145,18 @@ return {
 			},
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=44815,
+					name="Melee Damage",
+					stats={
+						[1]="8% increased Melee Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=20,
 			skill=43164,
@@ -109571,7 +120210,18 @@ return {
 			},
 			group=1011,
 			icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+			isSwitchable=true,
 			name="Ailment Chance",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+					id=33916,
+					name="Ailment Chance",
+					stats={
+						[1]="10% increased chance to inflict Ailments"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=56,
 			skill=43201,
@@ -109633,6 +120283,11 @@ return {
 			name="Adaptive Skin",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=43250,
 			stats={
 				[1]="+1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"
@@ -109828,6 +120483,11 @@ return {
 			name="Champion of Sarn",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=43370,
 			stats={
 				[1]="Gain Champion of Sarn for 8 seconds when you enter a Sand Stance"
@@ -109848,7 +120508,19 @@ return {
 			group=1011,
 			icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Exposed Wounds",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds",
+					id=61700,
+					name="Exposed Wounds",
+					stats={
+						[1]="Hits Break 30% increased Armour on targets with Ailments",
+						[2]="15% increased chance to inflict Ailments"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=51,
 			skill=43383,
@@ -109901,6 +120573,11 @@ return {
 			name="Tasalio's Torrent",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=43396,
 			stats={
 				[1]="50% reduced duration of Chill inflicted on you while you have a Totem",
@@ -109945,6 +120622,11 @@ return {
 			name="Emboldened Avatar",
 			orbit=2,
 			orbitIndex=23,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=43423,
 			stats={
 				[1]="50% increased Flammability Magnitude",
@@ -110276,7 +120958,18 @@ return {
 			},
 			group=1048,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=45174,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=26,
 			skill=43578,
@@ -110314,6 +121007,11 @@ return {
 			name="Flare",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=43584,
 			stats={
 				[1]="Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
@@ -110389,6 +121087,11 @@ return {
 			name="Energising Archon",
 			orbit=7,
 			orbitIndex=15,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=43633,
 			stats={
 				[1]="20% faster start of Energy Shield Recharge while affected by an Archon Buff",
@@ -110470,6 +121173,11 @@ return {
 			name="Crippling Toxins",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=43677,
 			stats={
 				[1]="25% chance for Attacks to Maim on Hit against Poisoned Enemies",
@@ -110491,7 +121199,6 @@ return {
 			group=1411,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -110517,6 +121224,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -110537,6 +121277,11 @@ return {
 			name="Thornhide",
 			orbit=2,
 			orbitIndex=18,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=43711,
 			stats={
 				[1]="+6% to Thorns Critical Hit Chance"
@@ -110624,7 +121369,18 @@ return {
 			},
 			group=1061,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Energy Shield Delay",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+					id=38659,
+					name="Mana Regeneration",
+					stats={
+						[1]="10% increased Mana Regeneration Rate"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=3,
 			skill=43736,
@@ -110647,7 +121403,6 @@ return {
 			group=1238,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -110672,6 +121427,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -110711,6 +121499,11 @@ return {
 			name="Rallying Icon",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=43791,
 			stats={
 				[1]="When a Banner expires, recover 15% of the Glory required for that Banner"
@@ -110749,6 +121542,11 @@ return {
 			name="Advanced Munitions",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=43829,
 			stats={
 				[1]="25% increased chance to inflict Ailments with Projectiles"
@@ -110835,6 +121633,11 @@ return {
 			name="All For One",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=43854,
 			stats={
 				[1]="20% reduced Presence Area of Effect",
@@ -110949,7 +121752,18 @@ return {
 			},
 			group=1264,
 			icon="Art/2DArt/SkillIcons/passives/accuracydex.dds",
+			isSwitchable=true,
 			name="Accuracy",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/BucklerNode1.dds",
+					id=34062,
+					name="Stun Threshold during Parry",
+					stats={
+						[1]="20% increased Stun Threshold while Parrying"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=2,
 			skill=43923,
@@ -110993,6 +121807,11 @@ return {
 			name="Melting Flames",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=43939,
 			stats={
 				[1]="Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10%"
@@ -111067,6 +121886,11 @@ return {
 			name="Casting Cascade",
 			orbit=6,
 			orbitIndex=38,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=44005,
 			stats={
 				[1]="15% reduced Spell Damage",
@@ -111352,7 +122176,18 @@ return {
 			},
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
+			isSwitchable=true,
 			name="Critical Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/criticalstrikechance.dds",
+					id=40364,
+					name="Critical Damage",
+					stats={
+						[1]="15% increased Critical Damage Bonus"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=1,
 			skill=44223,
@@ -111425,6 +122260,11 @@ return {
 			name="Hastening Barrier",
 			orbit=2,
 			orbitIndex=7,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=44293,
 			stats={
 				[1]="5% increased Cast Speed",
@@ -111472,6 +122312,11 @@ return {
 			name="Enhanced Barrier",
 			orbit=4,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=44299,
 			stats={
 				[1]="25% increased maximum Energy Shield",
@@ -111537,6 +122382,11 @@ return {
 			name="Substitution",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=44322,
 			stats={
 				[1]="You Recoup 10% of damage taken by your Shades as Life",
@@ -111554,6 +122404,11 @@ return {
 			name="Coated Arms",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=44330,
 			stats={
 				[1]="25% increased Damage with One Handed Weapons",
@@ -111571,7 +122426,6 @@ return {
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -111596,6 +122450,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -111617,7 +122504,6 @@ return {
 			group=783,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -111642,6 +122528,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -111786,6 +122705,11 @@ return {
 			name="Wither Away",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=44373,
 			stats={
 				[1]="Unwithered enemies are Withered for 8 seconds when they enter your Presence",
@@ -111901,6 +122825,11 @@ return {
 			name="For Battle",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=44424,
 			stats={
 				[1]="Gain Onslaught for 8 seconds on Killing Blow with Boosted Skills"
@@ -112115,7 +123044,6 @@ return {
 			group=483,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -112140,6 +123068,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -112219,7 +123180,19 @@ return {
 			group=1278,
 			icon="Art/2DArt/SkillIcons/passives/FlaskNotableFlasksLastLonger.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Cautious Concoctions",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds",
+					id=55535,
+					name="Attuned with Nature",
+					stats={
+						[1]="25% increased Stun Threshold while on Full Life",
+						[2]="25% increased Elemental Ailment Threshold"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=2,
 			skill=44527,
@@ -112322,6 +123295,11 @@ return {
 			name="Lightning Rod",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=44566,
 			stats={
 				[1]="30% chance for Lightning Damage with Hits to be Lucky"
@@ -112341,6 +123319,11 @@ return {
 			name="Disciplined Training",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=44573,
 			stats={
 				[1]="10% increased Skill Effect Duration",
@@ -112363,7 +123346,20 @@ return {
 			group=1008,
 			icon="Art/2DArt/SkillIcons/passives/newnewattackspeed.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Remorseless",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/recklessabandon.dds",
+					id=63630,
+					name="Guts and Glory",
+					stats={
+						[1]="15% increased Attack Damage",
+						[2]="10% increased Damage if you've Killed Recently",
+						[3]="+5 to Strength and Dexterity"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=21,
 			skill=44605,
@@ -112428,7 +123424,6 @@ return {
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -112453,6 +123448,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -112640,7 +123668,6 @@ return {
 			group=722,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -112665,6 +123692,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -112729,6 +123789,11 @@ return {
 			name="One With Flame",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=44753,
 			stats={
 				[1]="50% reduced Magnitude of Ignite on you"
@@ -112748,6 +123813,11 @@ return {
 			name="Marked Agility",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=44756,
 			stats={
 				[1]="60% increased Mana Cost Efficiency of Marks",
@@ -112768,6 +123838,11 @@ return {
 			name="Momentum",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=44765,
 			stats={
 				[1]="Ignore all Movement Penalties from Armour",
@@ -112852,7 +123927,20 @@ return {
 			group=1041,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Feel no Pain",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/newnewattackspeed.dds",
+					id=49869,
+					name="Effortless Grace",
+					stats={
+						[1]="20% increased Stun Threshold",
+						[2]="10% increased Cost Efficiency of Attacks",
+						[3]="20% increased Evasion Rating if you have Hit an Enemy Recently"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=12,
 			skill=44836,
@@ -112951,7 +124039,6 @@ return {
 			group=462,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -112976,6 +124063,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -113078,6 +124198,11 @@ return {
 			name="Eye for Trouble",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=44914,
 			stats={
 				[1]="30% increased Damage against High Alert Enemies",
@@ -113098,6 +124223,11 @@ return {
 			name="Self Mortification",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=44917,
 			stats={
 				[1]="Add 20% of maximum Energy Shield to your Stun Threshold",
@@ -113147,7 +124277,19 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+			isSwitchable=true,
 			name="Minion Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds",
+					id=48248,
+					name="Armour and Energy Shield",
+					stats={
+						[1]="12% increased Armour",
+						[2]="12% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=9,
 			skill=44951,
@@ -113170,6 +124312,11 @@ return {
 			name="Made to Last",
 			orbit=3,
 			orbitIndex=11,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=44952,
 			stats={
 				[1]="30% increased Armour",
@@ -113187,6 +124334,11 @@ return {
 			name="Hail",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=44974,
 			stats={
 				[1]="Empowered Attacks Gain 16% of Damage as Extra Cold Damage"
@@ -113254,6 +124406,11 @@ return {
 			name="Press the Advantage",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=45013,
 			stats={
 				[1]="20% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
@@ -113443,6 +124600,11 @@ return {
 			name="Strike True",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Paranoia",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=45177,
 			stats={
 				[1]="20% increased Accuracy Rating",
@@ -113639,6 +124801,11 @@ return {
 			name="Refills",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=45244,
 			stats={
 				[1]="Life Flasks gain 0.33 charges per Second"
@@ -113802,6 +124969,11 @@ return {
 			name="Delayed Danger",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=45329,
 			stats={
 				[1]="30% increased Hazard Duration"
@@ -113920,7 +125092,19 @@ return {
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Smash",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds",
+					id=260,
+					name="Smash",
+					stats={
+						[1]="20% increased Melee Damage",
+						[2]="40% increased Melee Damage against Heavy Stunned enemies"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=23,
 			skill=45363,
@@ -113940,6 +125124,11 @@ return {
 			name="The Raging Ox",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=45370,
 			stats={
 				[1]="Hits against you have 30% reduced Critical Damage Bonus",
@@ -114189,6 +125378,11 @@ return {
 			name="Cross Strike",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=45488,
 			stats={
 				[1]="20% increased Accuracy Rating while Dual Wielding",
@@ -114263,7 +125457,18 @@ return {
 			},
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/InstillationsNode1.dds",
+			isSwitchable=true,
 			name="Infused Spell Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds",
+					id=40885,
+					name="Chaos Damage",
+					stats={
+						[1]="10% increased Chaos Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=6,
 			skill=45522,
@@ -114404,6 +125609,11 @@ return {
 			name="Lay Siege",
 			orbit=4,
 			orbitIndex=42,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=45599,
 			stats={
 				[1]="1% increased Damage per 1% Chance to Block"
@@ -114464,6 +125674,11 @@ return {
 			name="Defensive Reflexes",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=45612,
 			stats={
 				[1]="12% increased Block chance",
@@ -114503,6 +125718,11 @@ return {
 			name="Mind Eraser",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=45632,
 			stats={
 				[1]="20% increased Mana Regeneration Rate",
@@ -114601,6 +125821,11 @@ return {
 			name="Savouring",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=45713,
 			stats={
 				[1]="20% increased Flask Effect Duration",
@@ -114636,6 +125861,11 @@ return {
 			name="Colossal Shield",
 			orbit=2,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=45751,
 			stats={
 				[1]="3% reduced Movement Speed",
@@ -114675,6 +125905,11 @@ return {
 			name="Straight Shot",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Envy",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=45777,
 			stats={
 				[1]="Projectiles deal 15% increased Damage with Hits for each time they have Pierced"
@@ -114735,6 +125970,11 @@ return {
 			name="Proliferating Weeds",
 			orbit=5,
 			orbitIndex=48,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=45874,
 			stats={
 				[1]="Fissure Skills have +1 to Limit"
@@ -114781,7 +126021,6 @@ return {
 			group=940,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -114806,6 +126045,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -114907,7 +126179,6 @@ return {
 			group=822,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -114932,6 +126203,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -114971,7 +126275,6 @@ return {
 			group=900,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -114996,6 +126299,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -115126,6 +126462,11 @@ return {
 			name="Sigil of Lightning",
 			orbit=4,
 			orbitIndex=44,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=46024,
 			stats={
 				[1]="30% increased Damage with Hits against Shocked Enemies"
@@ -115146,7 +126487,6 @@ return {
 			group=1331,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -115171,6 +126511,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -115214,6 +126587,11 @@ return {
 			name="Voracious",
 			orbit=7,
 			orbitIndex=2,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Suffering"
+			},
 			skill=46060,
 			stats={
 				[1]="15% increased Attack Speed while Leeching"
@@ -115366,6 +126744,11 @@ return {
 			name="Arcane Remnants",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=46124,
 			stats={
 				[1]="Regenerate 2% of maximum Mana per second if you have collected a Remnant Recently"
@@ -115458,6 +126841,11 @@ return {
 			name="Intense Dose",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=46182,
 			stats={
 				[1]="20% increased chance to inflict Ailments",
@@ -115523,6 +126911,11 @@ return {
 			name="Arcane Alchemy",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=46224,
 			stats={
 				[1]="Mana Flasks gain 0.25 charges per Second",
@@ -115580,6 +126973,11 @@ return {
 			name="Short Shot",
 			orbit=1,
 			orbitIndex=4,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=46296,
 			stats={
 				[1]="10% reduced Projectile Speed",
@@ -115641,7 +127039,18 @@ return {
 			},
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=58391,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=5,
 			skill=46325,
@@ -115695,7 +127104,6 @@ return {
 			group=793,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -115721,6 +127129,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -115741,6 +127182,11 @@ return {
 			name="Gigantic Following",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=46365,
 			stats={
 				[1]="Your Minions are Gigantic",
@@ -115783,6 +127229,11 @@ return {
 			name="Wide Barrier",
 			orbit=4,
 			orbitIndex=24,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=46384,
 			stats={
 				[1]="20% reduced Armour",
@@ -116019,6 +127470,11 @@ return {
 			name="Guts",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=46499,
 			stats={
 				[1]="30% increased Endurance Charge Duration",
@@ -116111,7 +127567,6 @@ return {
 			group=1225,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -116136,6 +127591,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -116175,6 +127663,11 @@ return {
 			name="Spirit of Daresso",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=46565,
 			stats={
 				[1]="Sword Skills used from Ready Stance have 20% chance to be Echoed"
@@ -116253,7 +127746,6 @@ return {
 			group=552,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -116278,6 +127770,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -116435,6 +127960,11 @@ return {
 			name="Inherited Strength ",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=46683,
 			stats={
 				[1]="Warcries have 15% chance to Empower 3 additional Attacks"
@@ -116472,6 +128002,11 @@ return {
 			name="Efficient Alchemy",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=46692,
 			stats={
 				[1]="20% increased Flask and Charm Charges gained",
@@ -116492,6 +128027,11 @@ return {
 			name="Impair",
 			orbit=4,
 			orbitIndex=64,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=46696,
 			stats={
 				[1]="25% increased Damage with One Handed Weapons",
@@ -116622,7 +128162,6 @@ return {
 			group=1016,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -116647,6 +128186,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -116797,6 +128369,11 @@ return {
 			name="Arcane Mixtures",
 			orbit=7,
 			orbitIndex=23,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=46972,
 			stats={
 				[1]="10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
@@ -116939,6 +128516,11 @@ return {
 			name="Sic 'Em",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=47088,
 			stats={
 				[1]="Companions deal 60% increased damage against Immobilised enemies"
@@ -116976,7 +128558,18 @@ return {
 			},
 			group=1041,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+			isSwitchable=true,
 			name="Armour and Evasion",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=52427,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=16,
 			skill=47150,
@@ -117055,7 +128648,6 @@ return {
 			group=755,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -117080,6 +128672,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -117161,7 +128786,6 @@ return {
 			group=1227,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -117186,6 +128810,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -117368,7 +129025,6 @@ return {
 			group=257,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -117394,6 +129050,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -117413,6 +129102,11 @@ return {
 			name="Inescapable Cold",
 			orbit=4,
 			orbitIndex=66,
+			recipe={
+				[1]="Ire",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=47270,
 			stats={
 				[1]="40% increased Freeze Buildup",
@@ -117495,6 +129189,11 @@ return {
 			name="Goring",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=47316,
 			stats={
 				[1]="3% increased maximum Life",
@@ -117553,6 +129252,11 @@ return {
 			name="Colossal Weapon",
 			orbit=4,
 			orbitIndex=50,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=47363,
 			stats={
 				[1]="12% increased Area of Effect for Attacks",
@@ -117628,6 +129332,11 @@ return {
 			name="Stormkeeper",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=47387,
 			stats={
 				[1]="20% increased Lightning Damage",
@@ -117653,6 +129362,11 @@ return {
 			name="Warding Potions",
 			orbit=2,
 			orbitIndex=9,
+			recipe={
+				[1]="Greed",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=47418,
 			stats={
 				[1]="10% reduced Flask Charges used from Mana Flasks",
@@ -117678,6 +129392,11 @@ return {
 			name="Expendable Army",
 			orbit=1,
 			orbitIndex=9,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Isolation"
+			},
 			skill=47420,
 			stats={
 				[1]="Temporary Minion Skills have +2 to Limit of Minions summoned",
@@ -117716,6 +129435,11 @@ return {
 			name="Stigmata",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=47441,
 			stats={
 				[1]="Offerings have 30% increased Maximum Life",
@@ -117779,6 +129503,11 @@ return {
 			name="For Honour",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=47490,
 			stats={
 				[1]="Skills gain 1 Glory when you use a Boosted Skill"
@@ -117795,6 +129524,11 @@ return {
 			name="Dizzying Hits",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=47514,
 			stats={
 				[1]="35% increased Daze Duration",
@@ -117835,7 +129569,6 @@ return {
 			group=884,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -117861,6 +129594,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -117880,6 +129646,11 @@ return {
 			name="Multi Shot",
 			orbit=8,
 			orbitIndex=54,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Disgust"
+			},
 			skill=47560,
 			stats={
 				[1]="+24% Surpassing chance to fire an additional Projectile"
@@ -117895,6 +129666,11 @@ return {
 			name="A Debt to Darkness",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=47569,
 			stats={
 				[1]="+5 to Maximum Darkness",
@@ -118011,6 +129787,11 @@ return {
 			name="Overload",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=47635,
 			stats={
 				[1]="Damage Penetrates 10% Lightning Resistance if on Low Mana",
@@ -118277,6 +130058,11 @@ return {
 			name="Bond of the Mamba",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=47853,
 			stats={
 				[1]="Gain 4% of Physical Damage as extra Chaos Damage",
@@ -118364,7 +130150,6 @@ return {
 			group=204,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -118389,6 +130174,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -118450,7 +130268,6 @@ return {
 			group=1752,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -118475,6 +130292,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -118503,6 +130353,11 @@ return {
 			name="Careful Planning",
 			orbit=3,
 			orbitIndex=20,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=47994,
 			stats={
 				[1]="Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:",
@@ -118525,6 +130380,11 @@ return {
 			name="Devastation",
 			orbit=7,
 			orbitIndex=9,
+			recipe={
+				[1]="Ire",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=48006,
 			stats={
 				[1]="15% increased Attack Area Damage",
@@ -118560,6 +130420,11 @@ return {
 			name="Honourless",
 			orbit=5,
 			orbitIndex=63,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=48014,
 			stats={
 				[1]="25% increased Armour if you've Hit an Enemy with a Melee Attack Recently",
@@ -118664,6 +130529,11 @@ return {
 			name="Forcewave",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=48103,
 			stats={
 				[1]="20% increased Stun Buildup",
@@ -118690,7 +130560,6 @@ return {
 			group=1884,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -118715,6 +130584,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -118851,7 +130753,20 @@ return {
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Step Like Mist",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds",
+					id=3448,
+					name="Shadewalk",
+					stats={
+						[1]="4% increased Movement Speed",
+						[2]="15% increased Mana Regeneration Rate",
+						[3]="+5 to Dexterity and Intelligence"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=12,
 			skill=48198,
@@ -118871,6 +130786,11 @@ return {
 			name="Headshot",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=48215,
 			stats={
 				[1]="30% increased Accuracy Rating",
@@ -118891,6 +130811,11 @@ return {
 			name="Quick Recovery",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=48240,
 			stats={
 				[1]="40% increased Stun Recovery",
@@ -118986,7 +130911,6 @@ return {
 			group=760,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119011,6 +130935,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119099,7 +131056,6 @@ return {
 			group=1172,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119125,6 +131081,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -119148,6 +131137,11 @@ return {
 			name="Hefty Unit",
 			orbit=2,
 			orbitIndex=1,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=48418,
 			stats={
 				[1]="+3 to Stun Threshold per Strength"
@@ -119241,6 +131235,11 @@ return {
 			name="Blood Transfusion",
 			orbit=2,
 			orbitIndex=10,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=48524,
 			stats={
 				[1]="25% increased Life Regeneration rate",
@@ -119415,7 +131414,6 @@ return {
 			group=556,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119440,6 +131438,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119464,6 +131495,11 @@ return {
 			name="Bringer of Order",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Envy",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=48565,
 			stats={
 				[1]="20% increased Damage",
@@ -119481,7 +131517,6 @@ return {
 			group=1235,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119506,6 +131541,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119534,6 +131602,11 @@ return {
 			name="Exploit the Elements",
 			orbit=6,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=48581,
 			stats={
 				[1]="24% increased Damage with Hits against Enemies affected by Elemental Ailments",
@@ -119596,7 +131669,18 @@ return {
 			},
 			group=1008,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=17021,
+					name="Attack Damage",
+					stats={
+						[1]="8% increased Attack Damage"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=14,
 			skill=48588,
@@ -119693,6 +131777,11 @@ return {
 			name="Hunter",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=48617,
 			stats={
 				[1]="50% increased damage against Demons",
@@ -119734,7 +131823,6 @@ return {
 			group=610,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119759,6 +131847,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119780,7 +131901,6 @@ return {
 			group=1017,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119805,6 +131925,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119829,6 +131982,11 @@ return {
 			name="Insulating Hide",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=48649,
 			stats={
 				[1]="20% faster start of Energy Shield Recharge while Shapeshifted",
@@ -119846,6 +132004,11 @@ return {
 			name="Shattering",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=48658,
 			stats={
 				[1]="30% increased Freeze Buildup",
@@ -119887,7 +132050,6 @@ return {
 			group=856,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -119912,6 +132074,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119960,6 +132155,11 @@ return {
 			name="Frostwalker",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=48699,
 			stats={
 				[1]="Gain 15% of Damage as Extra Cold Damage while on Chilled Ground",
@@ -120006,6 +132206,11 @@ return {
 			name="The Howling Primate",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=48734,
 			stats={
 				[1]="15% increased Presence Area of Effect",
@@ -120024,7 +132229,6 @@ return {
 			group=1564,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -120049,6 +132253,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -120144,7 +132381,6 @@ return {
 			group=1917,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -120170,6 +132406,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -120193,6 +132462,11 @@ return {
 			name="Taut Flesh",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=48774,
 			stats={
 				[1]="20% of Physical Damage taken Recouped as Life"
@@ -120405,6 +132679,11 @@ return {
 			name="Blessing of the Moon",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=48925,
 			stats={
 				[1]="8% increased Skill Effect Duration per Enemy you've Frozen in the past 8 seconds, up to 40%"
@@ -120458,6 +132737,11 @@ return {
 			name="Altered Brain Chemistry",
 			orbit=2,
 			orbitIndex=15,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=48974,
 			stats={
 				[1]="40% increased Mana Recovery from Flasks",
@@ -120516,7 +132800,6 @@ return {
 			group=1236,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -120541,6 +132824,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -120586,6 +132902,11 @@ return {
 			name="Armed Force",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=49088,
 			stats={
 				[1]="Minions deal 30% increased Physical Damage"
@@ -120869,6 +133190,11 @@ return {
 			name="Blood of the Wolf",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=49214,
 			stats={
 				[1]="15% increased amount of Life Leeched while Shapeshifted",
@@ -120903,7 +133229,19 @@ return {
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Flow Like Water",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
+					id=30276,
+					name="Nimble Hands",
+					stats={
+						[1]="8% increased Skill Speed",
+						[2]="+5 to Dexterity and Intelligence"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=12,
 			skill=49220,
@@ -121152,6 +133490,11 @@ return {
 			name="First Principle of the Hollow",
 			orbit=3,
 			orbitIndex=4,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=49356,
 			stats={
 				[1]="20% increased Evasion Rating",
@@ -121175,7 +133518,6 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -121200,6 +133542,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -121485,6 +133860,11 @@ return {
 			name="Vampiric Embrace",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=49467,
 			stats={
 				[1]="You have Onslaught while at maximum Satiated"
@@ -121595,7 +133975,6 @@ return {
 			group=969,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -121620,6 +133999,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -121724,6 +134136,11 @@ return {
 			name="Prolonged Fury",
 			orbit=7,
 			orbitIndex=14,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=49550,
 			stats={
 				[1]="Inherent loss of Rage is 25% slower"
@@ -121781,6 +134198,11 @@ return {
 			name="Deadly Flourish",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=49618,
 			stats={
 				[1]="Skills used while Readied have 50% increased Critical Damage Bonus"
@@ -121860,7 +134282,6 @@ return {
 			group=1036,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -121886,6 +134307,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -121906,6 +134360,11 @@ return {
 			name="Perfectly Placed Knife",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=49661,
 			stats={
 				[1]="30% increased Attack Damage against Bleeding Enemies",
@@ -121993,7 +134452,6 @@ return {
 			group=298,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -122019,6 +134477,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -122042,6 +134533,11 @@ return {
 			name="Shattered Crystal",
 			orbit=7,
 			orbitIndex=5,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=49740,
 			stats={
 				[1]="60% reduced Ice Crystal Life"
@@ -122113,6 +134609,11 @@ return {
 			name="Blade Transistor",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Disgust"
+			},
 			skill=49770,
 			stats={
 				[1]="2% increased Magnitude of Shock you inflict per Buried Blade in your Presence"
@@ -122345,7 +134846,6 @@ return {
 			group=452,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -122370,6 +134870,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -122430,6 +134963,11 @@ return {
 			name="Spellblade",
 			orbit=5,
 			orbitIndex=57,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=49984,
 			stats={
 				[1]="40% increased Spell Damage while wielding a Martial Weapon",
@@ -122481,7 +135019,6 @@ return {
 			group=1760,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -122506,6 +135043,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -122601,6 +135171,11 @@ return {
 			name="Barrier of Venarius",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=50062,
 			stats={
 				[1]="20% increased maximum Energy Shield",
@@ -122683,7 +135258,6 @@ return {
 			group=628,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -122708,6 +135282,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -123008,6 +135615,11 @@ return {
 			name="Mutewind Agility",
 			orbit=7,
 			orbitIndex=5,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=50239,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -123026,6 +135638,11 @@ return {
 			name="Aftershocks",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=50253,
 			stats={
 				[1]="Slam Skills you use yourself have 30% increased Aftershock Area of Effect"
@@ -123218,6 +135835,11 @@ return {
 			name="Spring Well",
 			orbit=4,
 			orbitIndex=53,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=50362,
 			stats={
 				[1]="30% increased Life Recovery from Flasks",
@@ -123250,6 +135872,11 @@ return {
 			name="Brute Strength",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=50392,
 			stats={
 				[1]="10% reduced maximum Mana",
@@ -123312,7 +135939,6 @@ return {
 			group=840,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -123337,6 +135963,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -123443,7 +136102,6 @@ return {
 			group=1432,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -123468,6 +136126,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -123510,6 +136201,11 @@ return {
 			name="Zone of Control",
 			orbit=2,
 			orbitIndex=18,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=50485,
 			stats={
 				[1]="20% increased Area of Effect of Curses",
@@ -123527,6 +136223,11 @@ return {
 			name="Brain Storm",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=50498,
 			stats={
 				[1]="20% increased Lightning Damage",
@@ -123639,7 +136340,18 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/auraeffect.dds",
+			isSwitchable=true,
 			name="Aura Effect",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/BattleRouse.dds",
+					id=36908,
+					name="Damage",
+					stats={
+						[1]="8% increased Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=60,
 			skill=50558,
@@ -123679,6 +136391,11 @@ return {
 			name="Barbaric Strength",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=50562,
 			stats={
 				[1]="35% increased Critical Damage Bonus",
@@ -123756,7 +136473,19 @@ return {
 			group=1049,
 			icon="Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Hard to Kill",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds",
+					id=17849,
+					name="Hard to Kill",
+					stats={
+						[1]="40% increased Flask Life Recovery rate",
+						[2]="Regenerate 0.75% of maximum Life per second"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=18,
 			skill=50609,
@@ -123870,6 +136599,11 @@ return {
 			name="Avoiding Deflection",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=50673,
 			stats={
 				[1]="-5% to amount of Damage Prevented by Deflection",
@@ -123887,6 +136621,11 @@ return {
 			name="Coursing Energy",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=50687,
 			stats={
 				[1]="Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup"
@@ -123924,6 +136663,11 @@ return {
 			name="Frozen Limit",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Greed",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=50715,
 			stats={
 				[1]="+1 to maximum Cold Infusions"
@@ -124033,6 +136777,11 @@ return {
 			name="Careful Aim",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=50795,
 			stats={
 				[1]="15% increased Accuracy Rating",
@@ -124207,6 +136956,11 @@ return {
 			name="Primal Sundering",
 			orbit=7,
 			orbitIndex=14,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=50884,
 			stats={
 				[1]="Damage Penetrates 12% Elemental Resistances",
@@ -124252,6 +137006,11 @@ return {
 			name="Imbibed Power",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=50912,
 			stats={
 				[1]="6% increased Attack Speed if you've used a Flask in the past 8 seconds",
@@ -124367,7 +137126,6 @@ return {
 			group=1382,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -124392,6 +137150,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -124421,7 +137212,6 @@ return {
 			group=607,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -124446,6 +137236,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -124474,6 +137297,11 @@ return {
 			name="Ikiaho's Teachings",
 			orbit=1,
 			orbitIndex=5,
+			recipe={
+				[1]="Greed",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=51105,
 			stats={
 				[1]="Meta Skills have 10% increased Reservation Efficiency",
@@ -124498,6 +137326,11 @@ return {
 			name="Pile On",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Isolation",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=51129,
 			stats={
 				[1]="30% increased effect of Fully Broken Armour"
@@ -124524,10 +137357,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=15373,
+					name="Minion Reservation Efficiency",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="6% increased Reservation Efficiency of Minion Skills"
 					}
 				}
 			},
@@ -124549,6 +137388,11 @@ return {
 			name="Soul Bloom",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Isolation"
+			},
 			skill=51169,
 			stats={
 				[1]="15% faster start of Energy Shield Recharge"
@@ -124596,7 +137440,20 @@ return {
 			group=983,
 			icon="Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Raw Power",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds",
+					id=5788,
+					name="Raw Destruction",
+					stats={
+						[1]="16% increased Spell Damage",
+						[2]="Minions deal 16% increased Damage",
+						[3]="+10 to Intelligence"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=51184,
@@ -124679,6 +137536,11 @@ return {
 			name="Wasting",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Despair"
+			},
 			skill=51213,
 			stats={
 				[1]="15% increased Duration of Damaging Ailments on Enemies",
@@ -124792,7 +137654,6 @@ return {
 			group=753,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -124817,6 +137678,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -124878,7 +137772,19 @@ return {
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Affliction Enforcer",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/WitchBoneStorm.dds",
+					id=64801,
+					name="Jagged Shards",
+					stats={
+						[1]="Gain 5% of Damage as Extra Physical Damage",
+						[2]="20% increased Physical Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=21,
 			skill=51335,
@@ -124946,6 +137852,11 @@ return {
 			name="Unimpeded",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=51394,
 			stats={
 				[1]="24% reduced Slowing Potency of Debuffs on You"
@@ -125023,6 +137934,11 @@ return {
 			name="Leather Bound Gauntlets",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=51446,
 			stats={
 				[1]="+1 to Evasion Rating per 1 Item Armour on Equipped Gloves"
@@ -125123,6 +138039,11 @@ return {
 			name="Waters of Life",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=51509,
 			stats={
 				[1]="Recover 3% of maximum Life when you use a Mana Flask",
@@ -125199,7 +138120,6 @@ return {
 			group=427,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -125224,6 +138144,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -125267,6 +138220,11 @@ return {
 			name="Unsight",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=51602,
 			stats={
 				[1]="Enemies near Enemies you Mark are Blinded",
@@ -125288,6 +138246,11 @@ return {
 			name="Freedom of Movement",
 			orbit=4,
 			orbitIndex=48,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=51606,
 			stats={
 				[1]="20% increased Evasion Rating",
@@ -125420,6 +138383,11 @@ return {
 			name="Enhanced Reflexes",
 			orbit=5,
 			orbitIndex=66,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=51707,
 			stats={
 				[1]="20% increased Evasion Rating",
@@ -125583,7 +138551,6 @@ return {
 			group=1630,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -125608,6 +138575,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -125764,6 +138764,11 @@ return {
 			name="Arohongui's Crescent",
 			orbit=6,
 			orbitIndex=30,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=51820,
 			stats={
 				[1]="Totems' Action Speed cannot be modified to below base value",
@@ -125789,7 +138794,6 @@ return {
 			group=326,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -125814,6 +138818,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -125948,6 +138985,11 @@ return {
 			name="Finality",
 			orbit=1,
 			orbitIndex=10,
+			recipe={
+				[1]="Isolation",
+				[2]="Guilt",
+				[3]="Envy"
+			},
 			skill=51867,
 			stats={
 				[1]="60% increased Damage with Hits against Enemies that are on Low Life"
@@ -125971,6 +139013,11 @@ return {
 			name="Molten Carapace",
 			orbit=5,
 			orbitIndex=64,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=51868,
 			stats={
 				[1]="50% increased Armour while Ignited",
@@ -125992,6 +139039,11 @@ return {
 			name="Immortal Thirst",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=51871,
 			stats={
 				[1]="15% increased maximum Energy Shield",
@@ -126012,6 +139064,11 @@ return {
 			name="Lucidity",
 			orbit=7,
 			orbitIndex=17,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Suffering"
+			},
 			skill=51891,
 			stats={
 				[1]="8% of Damage is taken from Mana before Life",
@@ -126078,7 +139135,6 @@ return {
 			group=823,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -126104,6 +139160,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -126123,6 +139212,11 @@ return {
 			name="Invocated Efficiency",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=51934,
 			stats={
 				[1]="10% increased Mana Cost Efficiency",
@@ -126161,7 +139255,18 @@ return {
 			},
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds",
+			isSwitchable=true,
 			name="Elemental Ailment Chance",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/WitchBoneStorm.dds",
+					id=18040,
+					name="Physical Damage",
+					stats={
+						[1]="12% increased Physical Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=18,
 			skill=51968,
@@ -126437,8 +139542,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=48839,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.dds",
-					id=48839,
 					name="Crusade of Justice",
 					stats={
 						[1]="Skills which require Glory generate 3 Glory every 2 seconds",
@@ -126447,8 +139552,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=996,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.dds",
-					id=996,
 					name="Crusade of Faith",
 					stats={
 						[1]="Skills which require Glory generate 3 Glory every 2 seconds",
@@ -126479,7 +139584,6 @@ return {
 			group=1028,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -126504,6 +139608,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -126544,6 +139681,11 @@ return {
 			name="Trained Deflection",
 			orbit=1,
 			orbitIndex=9,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=52180,
 			stats={
 				[1]="Prevent +6% of Damage from Deflected Hits"
@@ -126563,6 +139705,11 @@ return {
 			name="Event Horizon",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=52191,
 			stats={
 				[1]="53% increased Chaos Damage",
@@ -126584,6 +139731,11 @@ return {
 			name="Overexposure",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=52199,
 			stats={
 				[1]="40% increased Exposure Effect"
@@ -126633,6 +139785,11 @@ return {
 			name="Secrets of the Orb",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=52229,
 			stats={
 				[1]="Orb Skills have +1 to Limit"
@@ -126667,6 +139824,11 @@ return {
 			name="Distant Dreamer",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=52245,
 			stats={
 				[1]="Gain 5% of Damage as Extra Chaos Damage",
@@ -126707,6 +139869,11 @@ return {
 			name="Conductive Embrace",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=52257,
 			stats={
 				[1]="+10% to Lightning Resistance",
@@ -126805,7 +139972,6 @@ return {
 			group=337,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -126830,6 +139996,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -126869,6 +140068,11 @@ return {
 			name="Ready to Strike",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=52308,
 			stats={
 				[1]="25% reduced Movement Speed Penalty while Readied"
@@ -126885,7 +140089,6 @@ return {
 			group=822,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -126910,6 +140113,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -126946,6 +140182,11 @@ return {
 			name="Tukohama's Fury",
 			orbit=7,
 			orbitIndex=22,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=52348,
 			stats={
 				[1]="Gain 3 Rage when you summon a Totem",
@@ -127066,6 +140307,11 @@ return {
 			name="Singular Purpose",
 			orbit=3,
 			orbitIndex=17,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=52392,
 			stats={
 				[1]="5% reduced Attack Speed",
@@ -127090,8 +140336,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=664,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachFlameDoubles.dds",
-					id=664,
 					name="Choice of Power",
 					stats={
 						[1]="Remnants you create have 50% increased effect",
@@ -127100,8 +140346,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=26283,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageBlue.dds",
-					id=26283,
 					name="Choice of Mana",
 					stats={
 						[1]="Remnants you create have 50% increased effect",
@@ -127110,8 +140356,8 @@ return {
 					}
 				},
 				[3]={
+					effectId=56331,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageRed.dds",
-					id=56331,
 					name="Choice of Life",
 					stats={
 						[1]="Remnants you create have 50% increased effect",
@@ -127221,7 +140467,18 @@ return {
 			},
 			group=1040,
 			icon="Art/2DArt/SkillIcons/passives/attackspeed.dds",
+			isSwitchable=true,
 			name="Attack Speed",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/attackspeed.dds",
+					id=59576,
+					name="Attack Speed",
+					stats={
+						[1]="3% increased Attack Speed"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=20,
 			skill=52442,
@@ -127293,10 +140550,9 @@ return {
 				[1]="Molten Eruptions grant Redblade-Forged on Hit"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable1",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[52454]={
@@ -127435,6 +140691,11 @@ return {
 			name="Bond of the Owl",
 			orbit=2,
 			orbitIndex=4,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=52568,
 			stats={
 				[1]="Gain 6% of Damage as Extra Cold Damage",
@@ -127522,6 +140783,11 @@ return {
 			name="Boon of the Beast",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=52618,
 			stats={
 				[1]="When you Shapeshift to Human form, gain 10% increased Spell Damage per second you were Shapeshifted, up to a maximum of 80%, for 8 seconds"
@@ -127578,24 +140844,24 @@ return {
 			name="Venom Draught",
 			options={
 				[1]={
+					effectId=51539,
 					icon="",
-					id=51539,
 					name="Venom Draught of Stone",
 					stats={
 						[1]="25% increased Stun Threshold"
 					}
 				},
 				[2]={
+					effectId=1322,
 					icon="",
-					id=1322,
 					name="Venom Draught of the Veil",
 					stats={
 						[1]="30% increased Elemental Ailment Threshold"
 					}
 				},
 				[3]={
+					effectId=23584,
 					icon="",
-					id=23584,
 					name="Venom Draught of Clarity",
 					stats={
 						[1]="25% increased Mana Regeneration Rate"
@@ -127622,6 +140888,11 @@ return {
 			name="Flamekeeper",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=52669,
 			stats={
 				[1]="20% increased Fire Damage",
@@ -127662,6 +140933,11 @@ return {
 			name="Blistering Sandstorm",
 			orbit=4,
 			orbitIndex=32,
+			recipe={
+				[1]="Guilt",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=52684,
 			stats={
 				[1]="5% increased Physical Damage per Blinded Enemy in your Presence"
@@ -127775,6 +141051,11 @@ return {
 			name="Mystical Rage",
 			orbit=1,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=52764,
 			stats={
 				[1]="Every Rage also grants 2% increased Spell Damage"
@@ -127888,6 +141169,11 @@ return {
 			name="Hale Traveller",
 			orbit=7,
 			orbitIndex=21,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=52803,
 			stats={
 				[1]="20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds",
@@ -128013,6 +141299,11 @@ return {
 			name="Vampiric Transfusion",
 			orbit=7,
 			orbitIndex=8,
+			recipe={
+				[1]="Fear",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=52880,
 			stats={
 				[1]="Regenerate 1% of maximum Life per second",
@@ -128037,6 +141328,11 @@ return {
 			name="The Soul Meridian",
 			orbit=4,
 			orbitIndex=45,
+			recipe={
+				[1]="Envy",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=52971,
 			stats={
 				[1]="Gain Deflection Rating equal to 8% of Evasion Rating",
@@ -128085,6 +141381,11 @@ return {
 			name="Excruciation",
 			orbit=5,
 			orbitIndex=3,
+			recipe={
+				[1]="Ire",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=52977,
 			stats={
 				[1]="30% increased Damage with Hits against Pinned Enemies",
@@ -128105,7 +141406,19 @@ return {
 			},
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Evasion and Energy Shield",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=23890,
+					name="Evasion and Energy Shield",
+					stats={
+						[1]="+8 to Evasion Rating",
+						[2]="+5 to maximum Energy Shield"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=48,
 			skill=52980,
@@ -128162,6 +141475,11 @@ return {
 			name="Immolation",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=53030,
 			stats={
 				[1]="25% increased Ignite Magnitude",
@@ -128277,6 +141595,11 @@ return {
 			name="Tukohama's Brew",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=53131,
 			stats={
 				[1]="50% of Skill Mana costs Converted to Life Costs if you've used a Life Flask in the past 8 seconds"
@@ -128292,7 +141615,18 @@ return {
 			},
 			group=1319,
 			icon="Art/2DArt/SkillIcons/passives/colddamage.dds",
+			isSwitchable=true,
 			name="Freeze Buildup",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds",
+					id=18789,
+					name="Immobilisation Buildup",
+					stats={
+						[1]="15% increased Immobilisation Buildup"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=22,
 			skill=53149,
@@ -128318,6 +141652,11 @@ return {
 			name="Honed Blade",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=53150,
 			stats={
 				[1]="15% increased Accuracy Rating",
@@ -128353,6 +141692,11 @@ return {
 			name="The Winter Owl",
 			orbit=3,
 			orbitIndex=19,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=53185,
 			stats={
 				[1]="3% increased Evasion Rating per 10 Intelligence",
@@ -128378,6 +141722,11 @@ return {
 			name="Warlord Berserker",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Fear"
+			},
 			skill=53187,
 			stats={
 				[1]="40% reduced Presence Area of Effect",
@@ -128486,6 +141835,11 @@ return {
 			name="Bladekeeper",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Envy"
+			},
 			skill=53237,
 			stats={
 				[1]="2% increased Rage effect per Buried Blade in your Presence"
@@ -128521,6 +141875,11 @@ return {
 			name="Nature's Bite",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=53265,
 			stats={
 				[1]="20% increased Elemental Damage",
@@ -128617,6 +141976,11 @@ return {
 			name="Engineering Enigma",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=53287,
 			stats={
 				[1]="Skills which Throw Traps have +1 Cooldown Use"
@@ -128637,6 +142001,11 @@ return {
 			name="Burn Away",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=53294,
 			stats={
 				[1]="15% increased Fire Damage",
@@ -128757,6 +142126,11 @@ return {
 			name="Symbol of Defiance",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Greed"
+			},
 			skill=53367,
 			stats={
 				[1]="Recover 8% of maximum Life when you place a Banner",
@@ -128777,7 +142151,18 @@ return {
 			},
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/life1.dds",
+			isSwitchable=true,
 			name="Stun Threshold",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=342,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=45,
 			skill=53373,
@@ -128814,7 +142199,6 @@ return {
 			group=822,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -128839,6 +142223,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -128872,7 +142289,6 @@ return {
 			group=607,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -128897,6 +142313,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -128943,7 +142392,18 @@ return {
 			},
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+			isSwitchable=true,
 			name="Area Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+					id=61342,
+					name="Area Damage",
+					stats={
+						[1]="10% increased Attack Area Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=8,
 			skill=53443,
@@ -129059,6 +142519,11 @@ return {
 			name="Shattering Blow",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Guilt"
+			},
 			skill=53527,
 			stats={
 				[1]="50% increased Melee Damage against Heavy Stunned enemies"
@@ -129134,6 +142599,11 @@ return {
 			name="Run and Gun",
 			orbit=4,
 			orbitIndex=29,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Fear"
+			},
 			skill=53566,
 			stats={
 				[1]="5% reduced Movement Speed Penalty from using Skills while moving",
@@ -129151,7 +142621,6 @@ return {
 			group=849,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -129176,6 +142645,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -129222,6 +142724,11 @@ return {
 			name="Throne of Blades",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=53600,
 			stats={
 				[1]="35% increased Damage while at least 5 Buried Blades are in your Presence"
@@ -129238,6 +142745,11 @@ return {
 			name="Fortified Location",
 			orbit=4,
 			orbitIndex=3,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=53607,
 			stats={
 				[1]="10% increased Armour and Evasion Rating per Summoned Totem in your Presence",
@@ -129334,6 +142846,11 @@ return {
 			name="Efficient Loading",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=53683,
 			stats={
 				[1]="30% chance when you Reload a Crossbow to be immediate"
@@ -129369,7 +142886,6 @@ return {
 			group=884,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -129394,6 +142910,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -129437,7 +142986,6 @@ return {
 			group=212,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -129462,6 +143010,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -129667,6 +143248,11 @@ return {
 			name="Towering Shield",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Ire",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=53823,
 			stats={
 				[1]="25% increased Chance to Block if you've Blocked a Hit with a Blocking Skill Recently",
@@ -129688,6 +143274,11 @@ return {
 			name="Lunaris' Despair",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=53835,
 			stats={
 				[1]="Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage"
@@ -129707,6 +143298,11 @@ return {
 			name="Backup Plan",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=53853,
 			stats={
 				[1]="20% increased Armour and Evasion Rating",
@@ -129825,6 +143421,11 @@ return {
 			name="Briny Carapace",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Guilt",
+				[2]="Ire",
+				[3]="Paranoia"
+			},
 			skill=53935,
 			stats={
 				[1]="100% increased Stun Threshold for each time you've been Stunned Recently"
@@ -129862,6 +143463,11 @@ return {
 			name="Shimmering",
 			orbit=3,
 			orbitIndex=10,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Suffering"
+			},
 			skill=53941,
 			stats={
 				[1]="10% faster start of Energy Shield Recharge",
@@ -129898,7 +143504,6 @@ return {
 			group=1275,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -129923,6 +143528,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -130016,6 +143654,11 @@ return {
 			name="The Great Boar",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=54031,
 			stats={
 				[1]="+1 to Stun Threshold per Dexterity",
@@ -130116,7 +143759,6 @@ return {
 			group=916,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -130141,6 +143783,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -130224,6 +143899,11 @@ return {
 			name="Smoke Inhalation",
 			orbit=7,
 			orbitIndex=3,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=54148,
 			stats={
 				[1]="Ignites you inflict deal Damage 12% faster",
@@ -130378,7 +144058,6 @@ return {
 			group=864,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -130403,6 +144082,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -130468,7 +144180,6 @@ return {
 			group=1032,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -130493,6 +144204,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -130731,7 +144475,6 @@ return {
 			group=1036,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -130757,6 +144500,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -130780,6 +144556,11 @@ return {
 			name="Celestial Concoction",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=54425,
 			stats={
 				[1]="Increases and Reductions to Mana Regeneration Rate also",
@@ -130959,7 +144740,6 @@ return {
 			group=853,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -130984,6 +144764,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -131063,6 +144876,11 @@ return {
 			name="Cataclysm",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=54603,
 			stats={
 				[1]="Your Molten Fissures Aftershock every 4 seconds"
@@ -131115,6 +144933,11 @@ return {
 			name="Constricting",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=54640,
 			stats={
 				[1]="Debuffs you inflict have 5% increased Slow Magnitude",
@@ -131301,6 +145124,11 @@ return {
 			name="Hindered Capabilities",
 			orbit=5,
 			orbitIndex=27,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=54805,
 			stats={
 				[1]="30% increased Damage with Hits against Hindered Enemies",
@@ -131322,7 +145150,6 @@ return {
 			group=512,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -131347,6 +145174,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -131371,6 +145231,11 @@ return {
 			name="Profane Commander",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Guilt",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=54814,
 			stats={
 				[1]="30% increased Presence Area of Effect",
@@ -131392,7 +145257,6 @@ return {
 			group=858,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -131417,6 +145281,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -131576,6 +145473,11 @@ return {
 			name="Firestarter",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=54911,
 			stats={
 				[1]="80% increased Flammability Magnitude",
@@ -131630,6 +145532,11 @@ return {
 			name="Vengeful Fury",
 			orbit=1,
 			orbitIndex=9,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=54937,
 			stats={
 				[1]="Gain 5 Rage when Hit by an Enemy",
@@ -131732,7 +145639,6 @@ return {
 			group=1806,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -131757,6 +145663,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -131816,10 +145755,9 @@ return {
 				[1]="Freeze you inflict can be Consumed +1 times before being removed"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable3",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[54990]={
@@ -131832,6 +145770,11 @@ return {
 			name="Bloodletting",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=54990,
 			stats={
 				[1]="20% increased Attack Damage against Bleeding Enemies",
@@ -131852,6 +145795,11 @@ return {
 			name="Protraction",
 			orbit=2,
 			orbitIndex=5,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=54998,
 			stats={
 				[1]="20% increased Skill Effect Duration",
@@ -131998,6 +145946,11 @@ return {
 			name="Shrapnel",
 			orbit=5,
 			orbitIndex=15,
+			recipe={
+				[1]="Guilt",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=55060,
 			stats={
 				[1]="+30% Surpassing chance to Pierce a target",
@@ -132051,7 +146004,18 @@ return {
 			},
 			group=1274,
 			icon="Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds",
+			isSwitchable=true,
 			name="Critical Damage",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds",
+					id=33738,
+					name="Critical Damage",
+					stats={
+						[1]="15% increased Critical Damage Bonus"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=2,
 			skill=55088,
@@ -132117,6 +146081,11 @@ return {
 			name="Specialty Sapper",
 			orbit=3,
 			orbitIndex=9,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Envy"
+			},
 			skill=55114,
 			stats={
 				[1]="Electrocute you inflict with Hazards can be Consumed an additional time",
@@ -132157,6 +146126,11 @@ return {
 			name="Light on your Feet",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=55131,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -132195,6 +146169,11 @@ return {
 			name="Pure Chaos",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=55149,
 			stats={
 				[1]="Gain 11% of Damage as Extra Chaos Damage"
@@ -132233,6 +146212,11 @@ return {
 			name="Relentless Fallen",
 			orbit=3,
 			orbitIndex=15,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=55180,
 			stats={
 				[1]="3% increased Movement Speed",
@@ -132290,6 +146274,11 @@ return {
 			name="Subterfuge Mask",
 			orbit=1,
 			orbitIndex=4,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=55193,
 			stats={
 				[1]="+1 to Evasion Rating per 1 Item Energy Shield on Equipped Helmet"
@@ -132492,7 +146481,6 @@ return {
 			group=1215,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -132517,6 +146505,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -132564,6 +146585,11 @@ return {
 			name="Sling Shots",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Envy",
+				[2]="Ire",
+				[3]="Suffering"
+			},
 			skill=55308,
 			stats={
 				[1]="20% increased Projectile Damage",
@@ -132599,7 +146625,6 @@ return {
 			group=1201,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -132624,6 +146649,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -132686,6 +146744,11 @@ return {
 			name="Licking Wounds",
 			orbit=2,
 			orbitIndex=21,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=55375,
 			stats={
 				[1]="Minions have 15% increased maximum Life",
@@ -132725,7 +146788,18 @@ return {
 			},
 			group=1278,
 			icon="Art/2DArt/SkillIcons/passives/flaskdex.dds",
+			isSwitchable=true,
 			name="Flask Charges Gained",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds",
+					id=1247,
+					name="Ailment Threshold",
+					stats={
+						[1]="15% increased Elemental Ailment Threshold"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=21,
 			skill=55397,
@@ -132837,7 +146911,19 @@ return {
 			},
 			group=1344,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds",
+					id=24854,
+					name="Melee and Projectile Damage",
+					stats={
+						[1]="10% increased Melee Damage",
+						[2]="10% increased Projectile Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=55429,
@@ -132863,6 +146949,11 @@ return {
 			name="Stopping Power",
 			orbit=3,
 			orbitIndex=11,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Guilt"
+			},
 			skill=55449,
 			stats={
 				[1]="15% increased Bolt Speed",
@@ -132891,6 +146982,11 @@ return {
 			name="Rallying Form",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Greed",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=55450,
 			stats={
 				[1]="Companions in your Presence have Onslaught while you are Shapeshifted"
@@ -132924,7 +147020,18 @@ return {
 			},
 			group=832,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=30582,
+					name="Melee Damage",
+					stats={
+						[1]="8% increased Melee Damage"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=23,
 			skill=55473,
@@ -133086,6 +147193,11 @@ return {
 			name="Forthcoming",
 			orbit=2,
 			orbitIndex=21,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Suffering"
+			},
 			skill=55568,
 			stats={
 				[1]="16% reduced Skill Effect Duration",
@@ -133342,7 +147454,6 @@ return {
 			group=1333,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -133367,6 +147478,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -133438,6 +147582,11 @@ return {
 			name="Electric Amplification",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Disgust"
+			},
 			skill=55708,
 			stats={
 				[1]="Gain 6% of Elemental Damage as Extra Lightning Damage",
@@ -133543,7 +147692,6 @@ return {
 			group=1135,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -133569,6 +147717,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -133588,7 +147769,18 @@ return {
 			},
 			group=995,
 			icon="Art/2DArt/SkillIcons/passives/manaregeneration.dds",
+			isSwitchable=true,
 			name="Mana Regeneration",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/minionlife.dds",
+					id=21429,
+					name="Minion Life",
+					stats={
+						[1]="Minions have 10% increased maximum Life"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=5,
 			skill=55807,
@@ -133610,6 +147802,11 @@ return {
 			name="Alchemical Oil",
 			orbit=7,
 			orbitIndex=7,
+			recipe={
+				[1]="Ire",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=55817,
 			stats={
 				[1]="40% increased Exposure Effect"
@@ -133655,6 +147852,11 @@ return {
 			name="Exposed to the Cosmos",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=55835,
 			stats={
 				[1]="Damage Penetrates 18% Cold Resistance",
@@ -133708,6 +147910,11 @@ return {
 			name="Ice Walls",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Fear",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=55847,
 			stats={
 				[1]="200% increased Ice Crystal Life"
@@ -133844,7 +148051,18 @@ return {
 			},
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/InstillationsNode1.dds",
+			isSwitchable=true,
 			name="Infused Spell Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds",
+					id=10903,
+					name="Chaos Damage",
+					stats={
+						[1]="10% increased Chaos Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=3,
 			skill=55909,
@@ -133921,7 +148139,6 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -133946,6 +148163,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -133992,6 +148242,11 @@ return {
 			name="Sanguinic Corruption",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=55958,
 			stats={
 				[1]="Your Blood Ground applies Blood Fever on enemies, causing them to gain 2% of their maximum Life as Corrupted Blood per second"
@@ -134007,6 +148262,11 @@ return {
 			name="Necrosectomy",
 			orbit=4,
 			orbitIndex=6,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=55982,
 			stats={
 				[1]="15% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of 45%"
@@ -134049,6 +148309,11 @@ return {
 			name="Passthrough Rounds",
 			orbit=2,
 			orbitIndex=2,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=56016,
 			stats={
 				[1]="Projectiles Pierce enemies with Fully Broken Armour",
@@ -134085,7 +148350,6 @@ return {
 			group=1394,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -134110,6 +148374,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -134145,6 +148442,11 @@ return {
 			name="Lingering Horror",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Disgust"
+			},
 			skill=56063,
 			stats={
 				[1]="29% increased Chaos Damage",
@@ -134214,6 +148516,11 @@ return {
 			name="Extinguishing Exhalation",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=56112,
 			stats={
 				[1]="Remove Ignite when you Warcry"
@@ -134239,7 +148546,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable3"
+			stringId="AscendancyDuelist1BlankNotable3",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[56156]={
 			connections={
@@ -134254,6 +148564,11 @@ return {
 			name="Tempered Chalice",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=56156,
 			stats={
 				[1]="+8% to Fire Resistance",
@@ -134367,7 +148682,6 @@ return {
 			group=1071,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -134392,6 +148706,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -134434,6 +148781,11 @@ return {
 			name="Enhancing Attacks",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Envy",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=56237,
 			stats={
 				[1]="12% increased Spell Damage for each different Non-Instant Attack you've used in the past 8 seconds"
@@ -134453,6 +148805,11 @@ return {
 			name="Throatseeker",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Greed",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=56265,
 			stats={
 				[1]="50% increased Critical Damage Bonus",
@@ -134666,6 +149023,11 @@ return {
 			name="Perandus Heirloom",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Fear"
+			},
 			skill=56366,
 			stats={
 				[1]="+0.4 metres to Melee Strike Range with Daggers",
@@ -134701,6 +149063,11 @@ return {
 			name="Reinforced Rallying",
 			orbit=5,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Isolation"
+			},
 			skill=56388,
 			stats={
 				[1]="Banner Skills have 15% increased Aura Magnitudes",
@@ -134773,6 +149140,11 @@ return {
 			name="Killer Instinct",
 			orbit=5,
 			orbitIndex=39,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=56453,
 			stats={
 				[1]="40% increased Attack Damage while on Full Life",
@@ -134833,6 +149205,11 @@ return {
 			name="Glancing Deflection",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=56488,
 			stats={
 				[1]="10% increased Deflection Rating"
@@ -134872,6 +149249,11 @@ return {
 			name="Agile Succession",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Greed",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=56493,
 			stats={
 				[1]="6% increased Attack Speed",
@@ -135027,7 +149409,6 @@ return {
 			group=1031,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -135052,6 +149433,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -135084,6 +149498,11 @@ return {
 			name="Desperate Times",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=56616,
 			stats={
 				[1]="Regenerate 1.5% of maximum Life per second while on Low Life",
@@ -135150,7 +149569,18 @@ return {
 			},
 			group=1164,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Huntress={
+					icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+					id=39263,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=56651,
@@ -135173,6 +149603,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Melancholy",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=56666,
 			stats={
 				[1]="Grants Thaumaturgical Dynamism"
@@ -135229,6 +149664,11 @@ return {
 			name="Swift Flight",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Guilt"
+			},
 			skill=56714,
 			stats={
 				[1]="15% increased Projectile Speed",
@@ -135329,6 +149769,11 @@ return {
 			name="Electrifying Daze",
 			orbit=7,
 			orbitIndex=13,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=56767,
 			stats={
 				[1]="Gain 15% of Physical Damage as Extra Lightning Damage against Dazed Enemies"
@@ -135352,6 +149797,11 @@ return {
 			name="Cooked",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Suffering",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=56776,
 			stats={
 				[1]="50% increased Critical Damage Bonus",
@@ -135389,6 +149839,11 @@ return {
 			name="Swift Blocking",
 			orbit=7,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=56806,
 			stats={
 				[1]="12% increased Block chance",
@@ -135547,6 +150002,11 @@ return {
 			name="Resolute Reprisal",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=56860,
 			stats={
 				[1]="30% increased Parry Range",
@@ -135613,6 +150073,11 @@ return {
 			name="Thicket Warding",
 			orbit=7,
 			orbitIndex=16,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=56893,
 			stats={
 				[1]="20% chance for Charms you use to not consume Charges",
@@ -135652,7 +150117,20 @@ return {
 			group=1051,
 			icon="Art/2DArt/SkillIcons/passives/Meleerange.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Battle-hardened",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/fending.dds",
+					id=33232,
+					name="Untouchable",
+					stats={
+						[1]="15% increased Armour",
+						[2]="10% increased Block chance",
+						[3]="+5 to Strength and Dexterity"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=51,
 			skill=56910,
@@ -135769,7 +150247,6 @@ return {
 			group=985,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -135794,6 +150271,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -135845,6 +150355,11 @@ return {
 			name="Groundbreaking",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Fear",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=56959,
 			stats={
 				[1]="25% increased Magnitude of Jagged Ground you create",
@@ -135862,7 +150377,6 @@ return {
 			group=1127,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -135887,6 +150401,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -135926,6 +150473,11 @@ return {
 			name="Electric Blood",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Isolation",
+				[3]="Guilt"
+			},
 			skill=56988,
 			stats={
 				[1]="+1% to Maximum Lightning Resistance",
@@ -135968,6 +150520,11 @@ return {
 			name="Heavy Contact",
 			orbit=4,
 			orbitIndex=6,
+			recipe={
+				[1]="Ire",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=56997,
 			stats={
 				[1]="Hits that Heavy Stun Enemies have Culling Strike"
@@ -135984,6 +150541,11 @@ return {
 			name="Locked On",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=56999,
 			stats={
 				[1]="15% increased Accuracy Rating",
@@ -136039,8 +150601,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=60964,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds",
-					id=60964,
 					name="Restraint",
 					stats={
 						[1]="Prevent 0.5% of Life Loss from Hits per Rage, up to a maximum of 50%, then lose",
@@ -136049,8 +150611,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=14514,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds",
-					id=14514,
 					name="Abundance",
 					stats={
 						[1]="Life Leech can Overflow maximum Life",
@@ -136058,8 +150620,8 @@ return {
 					}
 				},
 				[3]={
+					effectId=25284,
 					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds",
-					id=25284,
 					name="Bait and Switch",
 					stats={
 						[1]="Deflect Hits you take if you haven't Deflected Recently",
@@ -136105,7 +150667,19 @@ return {
 			},
 			group=1010,
 			icon="Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds",
+			isSwitchable=true,
 			name="Cooldown Recovery Rate",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/SwordparryNode.dds",
+					id=38496,
+					name="Block and Parry Debuff Magnitude",
+					stats={
+						[1]="3% increased Block chance",
+						[2]="5% increased Parried Debuff Magnitude"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=4,
 			skill=57039,
@@ -136131,6 +150705,11 @@ return {
 			name="Polymathy",
 			orbit=5,
 			orbitIndex=48,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Paranoia"
+			},
 			skill=57047,
 			stats={
 				[1]="7% increased Attributes"
@@ -136241,6 +150820,11 @@ return {
 			name="Infused Flesh",
 			orbit=7,
 			orbitIndex=5,
+			recipe={
+				[1]="Greed",
+				[2]="Envy",
+				[3]="Envy"
+			},
 			skill=57110,
 			stats={
 				[1]="+20 to maximum Life",
@@ -136264,40 +150848,40 @@ return {
 			},
 			options={
 				[1]={
+					effectId=38004,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds",
-					id=38004,
 					name="Explosive Concoction",
 					stats={
 						[1]="Grants Skill: Explosive Concoction"
 					}
 				},
 				[2]={
+					effectId=18940,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds",
-					id=18940,
 					name="Shattering Concoction",
 					stats={
 						[1]="Grants Skill: Shattering Concoction"
 					}
 				},
 				[3]={
+					effectId=56618,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds",
-					id=56618,
 					name="Fulminating Concoction",
 					stats={
 						[1]="Grants Skill: Fulminating Concoction"
 					}
 				},
 				[4]={
+					effectId=58379,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds",
-					id=58379,
 					name="Acidic Concoction",
 					stats={
 						[1]="Grants Skill: Acidic Concoction"
 					}
 				},
 				[5]={
+					effectId=9710,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds",
-					id=9710,
 					name="Bleeding Concoction",
 					stats={
 						[1]="Grants Skill: Bleeding Concoction"
@@ -136371,6 +150955,11 @@ return {
 			name="Doomsayer",
 			orbit=1,
 			orbitIndex=5,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=57190,
 			stats={
 				[1]="Herald Skills have 25% increased Area of Effect",
@@ -136584,6 +151173,11 @@ return {
 			name="In Your Face",
 			orbit=7,
 			orbitIndex=10,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Envy"
+			},
 			skill=57379,
 			stats={
 				[1]="40% increased Melee Damage with Hits on targets within 2 metres"
@@ -136633,6 +151227,11 @@ return {
 			name="Overwhelming Strike",
 			orbit=3,
 			orbitIndex=22,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=57388,
 			stats={
 				[1]="25% increased Critical Damage Bonus for Attack Damage",
@@ -136759,6 +151358,11 @@ return {
 			name="Hunker Down",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=57471,
 			stats={
 				[1]="Recover 20 Life when you Block",
@@ -136833,6 +151437,11 @@ return {
 			name="Blighted Barbs",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=57538,
 			stats={
 				[1]="2% increased Magnitude of Curses you inflict on targets per Impale on them up to 20%"
@@ -137009,6 +151618,11 @@ return {
 			name="Shapeshifted Damage",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=57617,
 			stats={
 				[1]="12% increased Damage while Shapeshifted"
@@ -137092,7 +151706,6 @@ return {
 			group=450,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -137117,6 +151730,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -137150,7 +151796,6 @@ return {
 			group=1024,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -137175,6 +151820,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -137255,6 +151933,11 @@ return {
 			name="Trained Turrets",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=57785,
 			stats={
 				[1]="20% increased Totem Duration",
@@ -137358,7 +152041,6 @@ return {
 			group=1740,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -137383,6 +152065,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -137539,6 +152254,11 @@ return {
 			name="Wolf's Claw",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Greed"
+			},
 			skill=57921,
 			stats={
 				[1]="40% increased Attack Damage if you have Shapeshifted to an Animal form Recently"
@@ -137735,6 +152455,11 @@ return {
 			name="All Natural",
 			orbit=4,
 			orbitIndex=42,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=58016,
 			stats={
 				[1]="+5% to all Elemental Resistances",
@@ -137858,6 +152583,11 @@ return {
 			name="Lasting Incantations",
 			orbit=3,
 			orbitIndex=20,
+			recipe={
+				[1]="Isolation",
+				[2]="Greed",
+				[3]="Disgust"
+			},
 			skill=58096,
 			stats={
 				[1]="20% increased Spell Damage",
@@ -137879,7 +152609,6 @@ return {
 			group=1146,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -137904,6 +152633,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -138051,7 +152813,18 @@ return {
 			},
 			group=850,
 			icon="Art/2DArt/SkillIcons/passives/damagespells.dds",
+			isSwitchable=true,
 			name="Spell Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=41568,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=1,
 			skill=58170,
@@ -138069,7 +152842,18 @@ return {
 			},
 			group=1301,
 			icon="Art/2DArt/SkillIcons/passives/HiredKiller2.dds",
+			isSwitchable=true,
 			name="Life on Kill",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/LifeRegenerationLowlifeBonusNotable.dds",
+					id=10980,
+					name="Life on Kill",
+					stats={
+						[1]="Gain 3 Life per enemy killed"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=22,
 			skill=58182,
@@ -138099,6 +152883,11 @@ return {
 			name="Ossification",
 			orbit=2,
 			orbitIndex=11,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=58183,
 			stats={
 				[1]="Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
@@ -138147,6 +152936,11 @@ return {
 			name="Well of Power",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Ire"
+			},
 			skill=58198,
 			stats={
 				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds",
@@ -138167,6 +152961,11 @@ return {
 			name="Sanguimantic Rituals",
 			orbit=4,
 			orbitIndex=8,
+			recipe={
+				[1]="Paranoia",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=58215,
 			stats={
 				[1]="Regenerate 1% of maximum Life per second",
@@ -138180,7 +152979,6 @@ return {
 			group=343,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -138205,6 +153003,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -138275,7 +153106,6 @@ return {
 			group=1321,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -138301,6 +153131,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -138320,7 +153183,18 @@ return {
 			},
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/ElementalDamagenode.dds",
+			isSwitchable=true,
 			name="Elemental Ailment Chance",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/WitchBoneStorm.dds",
+					id=15545,
+					name="Physical Damage",
+					stats={
+						[1]="10% increased Physical Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=69,
 			skill=58362,
@@ -138463,6 +153337,11 @@ return {
 			name="Proficiency",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=58397,
 			stats={
 				[1]="+25 to Dexterity"
@@ -138519,6 +153398,11 @@ return {
 			name="Pocket Sand",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Paranoia",
+				[2]="Guilt",
+				[3]="Paranoia"
+			},
 			skill=58426,
 			stats={
 				[1]="50% increased Blind Effect"
@@ -138593,7 +153477,18 @@ return {
 			},
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=57116,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=2,
 			skill=58528,
@@ -138758,7 +153653,19 @@ return {
 			},
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+			isSwitchable=true,
 			name="Minion Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds",
+					id=63913,
+					name="Armour and Energy Shield",
+					stats={
+						[1]="12% increased Armour",
+						[2]="12% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=71,
 			skill=58651,
@@ -138853,6 +153760,11 @@ return {
 			name="Grenadier",
 			orbit=4,
 			orbitIndex=60,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Isolation"
+			},
 			skill=58714,
 			stats={
 				[1]="Grenade Skills have +1 Cooldown Use"
@@ -138918,10 +153830,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=35941,
+					name="Energy Shield",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="20% increased maximum Energy Shield"
 					}
 				}
 			},
@@ -139032,7 +153950,6 @@ return {
 			group=1262,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -139057,6 +153974,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -139096,6 +154046,11 @@ return {
 			name="Artillery Strike",
 			orbit=3,
 			orbitIndex=5,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=58817,
 			stats={
 				[1]="+1 to Ballista Totem Limit",
@@ -139182,6 +154137,11 @@ return {
 			name="Dominus' Providence",
 			orbit=2,
 			orbitIndex=1,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Envy"
+			},
 			skill=58894,
 			stats={
 				[1]="+8% of Armour also applies to Elemental Damage",
@@ -139296,6 +154256,11 @@ return {
 			name="Dispatch Foes",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Paranoia"
+			},
 			skill=58939,
 			stats={
 				[1]="50% increased Critical Damage Bonus against Enemies that are on Low Life"
@@ -139373,7 +154338,18 @@ return {
 			},
 			group=1048,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=9,
+					name="Melee Damage",
+					stats={
+						[1]="10% increased Melee Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=16,
 			skill=59028,
@@ -139476,6 +154452,11 @@ return {
 			name="Enduring Archon",
 			orbit=7,
 			orbitIndex=13,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Paranoia"
+			},
 			skill=59070,
 			stats={
 				[1]="30% increased Archon Buff duration"
@@ -139526,7 +154507,6 @@ return {
 			group=361,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -139551,6 +154531,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -139606,6 +154619,11 @@ return {
 			name="Frantic Fighter",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=59208,
 			stats={
 				[1]="30% reduced Accuracy Rating while Surrounded",
@@ -139648,6 +154666,11 @@ return {
 			name="Fated End",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Despair"
+			},
 			skill=59214,
 			stats={
 				[1]="30% increased Curse Duration",
@@ -139687,6 +154710,11 @@ return {
 			name="Ripping Blade",
 			orbit=4,
 			orbitIndex=33,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=59263,
 			stats={
 				[1]="2% increased Attack Speed with Swords per Enemy killed Recently, up to a maximum of 20%"
@@ -139754,6 +154782,11 @@ return {
 			name="Lucky Rabbit Foot",
 			orbit=4,
 			orbitIndex=3,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Ire"
+			},
 			skill=59303,
 			stats={
 				[1]="30% increased Damage while you have an active Charm",
@@ -139864,7 +154897,6 @@ return {
 			group=1019,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -139889,6 +154921,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -139972,7 +155037,6 @@ return {
 			group=863,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -139998,6 +155062,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -140018,6 +155115,11 @@ return {
 			name="Infusion of Power",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=59387,
 			stats={
 				[1]="Gain a Power Charge when you consume an Elemental Infusion"
@@ -140106,6 +155208,11 @@ return {
 			name="Thirst for Endurance",
 			orbit=2,
 			orbitIndex=20,
+			recipe={
+				[1]="Despair",
+				[2]="Envy",
+				[3]="Ire"
+			},
 			skill=59433,
 			stats={
 				[1]="25% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
@@ -140125,6 +155232,11 @@ return {
 			name="Flow of Life",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Envy",
+				[3]="Fear"
+			},
 			skill=59438,
 			stats={
 				[1]="10% of Damage taken Recouped as Life",
@@ -140294,7 +155406,6 @@ return {
 			group=1818,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -140319,6 +155430,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -140368,6 +155512,11 @@ return {
 			name="Necrotised Flesh",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Fear"
+			},
 			skill=59541,
 			stats={
 				[1]="Minions have 40% increased maximum Life",
@@ -140389,6 +155538,11 @@ return {
 			name="Heavy Armour",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Despair",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=59589,
 			stats={
 				[1]="Gain Armour equal to 150% of total Strength Requirements of Equipped Boots, Gloves and Helmet"
@@ -140545,6 +155699,11 @@ return {
 			name="First Teachings of the Keeper",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Despair"
+			},
 			skill=59657,
 			stats={
 				[1]="+5% to Fire Resistance",
@@ -140641,6 +155800,11 @@ return {
 			name="Beastial Skin",
 			orbit=5,
 			orbitIndex=42,
+			recipe={
+				[1]="Greed",
+				[2]="Disgust",
+				[3]="Envy"
+			},
 			skill=59720,
 			stats={
 				[1]="100% increased Evasion Rating from Equipped Body Armour"
@@ -140706,7 +155870,19 @@ return {
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Reverberating Impact",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/AreaDmgNode.dds",
+					id=45644,
+					name="Reverberating Impact",
+					stats={
+						[1]="Break 25% increased Armour",
+						[2]="12% increased Area of Effect for Attacks"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=11,
 			skill=59767,
@@ -140756,7 +155932,6 @@ return {
 			group=193,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -140781,6 +155956,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -140813,7 +156021,19 @@ return {
 			},
 			group=1012,
 			icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+			isSwitchable=true,
 			name="Armour and Evasion",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds",
+					id=57676,
+					name="Armour and Evasion",
+					stats={
+						[1]="+10 to Armour",
+						[2]="+8 to Evasion Rating"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=59779,
@@ -140836,6 +156056,11 @@ return {
 			name="Embodiment of Death",
 			orbit=2,
 			orbitIndex=19,
+			recipe={
+				[1]="Despair",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=59781,
 			stats={
 				[1]="Immune to Bleeding while affected by an Archon Buff"
@@ -140864,7 +156089,6 @@ return {
 			group=158,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -140889,6 +156113,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -140910,7 +156167,6 @@ return {
 			group=884,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -140935,6 +156191,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -141020,7 +156309,6 @@ return {
 			group=1055,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -141045,6 +156333,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -141164,7 +156485,18 @@ return {
 			},
 			group=1047,
 			icon="Art/2DArt/SkillIcons/passives/projectilespeed.dds",
+			isSwitchable=true,
 			name="Projectile Damage",
+			options={
+				Duelist={
+					icon="Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds",
+					id=64678,
+					name="Attack Damage",
+					stats={
+						[1]="10% increased Attack Damage"
+					}
+				}
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=59915,
@@ -141186,6 +156518,11 @@ return {
 			name="Against the Elements",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Envy"
+			},
 			skill=59938,
 			stats={
 				[1]="30% increased Elemental Ailment Threshold",
@@ -141211,7 +156548,6 @@ return {
 			group=269,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -141236,6 +156572,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -141331,6 +156700,11 @@ return {
 			name="Thrill of the Hunt",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=60034,
 			stats={
 				[1]="Recover 3% of maximum Life on Killing a Bleeding Enemy",
@@ -141392,6 +156766,11 @@ return {
 			name="Pin and Run",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Despair",
+				[3]="Disgust"
+			},
 			skill=60083,
 			stats={
 				[1]="30% increased Pin Buildup",
@@ -141486,6 +156865,11 @@ return {
 			name="Stylebender",
 			orbit=5,
 			orbitIndex=3,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=60138,
 			stats={
 				[1]="Hits Break 30% increased Armour on targets with Ailments",
@@ -141629,7 +157013,19 @@ return {
 			},
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/elementaldamage.dds",
+			isSwitchable=true,
 			name="Elemental Damage",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/miniondamageBlue.dds",
+					id=19602,
+					name="Spell and Minion Damage",
+					stats={
+						[1]="8% increased Spell Damage",
+						[2]="Minions deal 8% increased Damage"
+					}
+				}
+			},
 			orbit=5,
 			orbitIndex=0,
 			skill=60230,
@@ -141758,6 +157154,11 @@ return {
 			name="Roil",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=60269,
 			stats={
 				[1]="10% reduced Spell Area Damage",
@@ -141782,6 +157183,11 @@ return {
 			name="Hindering Obstacles",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Despair"
+			},
 			skill=60273,
 			stats={
 				[1]="Debuffs inflicted by Hazards have 30% increased Slow Magnitude",
@@ -141827,24 +157233,24 @@ return {
 			},
 			options={
 				[1]={
+					effectId=32952,
 					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.dds",
-					id=32952,
 					name="Bolstering Implants",
 					stats={
 						[1]="+2 to Level of all Skills with a Strength requirement"
 					}
 				},
 				[2]={
+					effectId=63259,
 					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.dds",
-					id=63259,
 					name="Motoric Implants",
 					stats={
 						[1]="+2 to Level of all Skills with a Dexterity requirement"
 					}
 				},
 				[3]={
+					effectId=37397,
 					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.dds",
-					id=37397,
 					name="Neurological Implants",
 					stats={
 						[1]="+2 to Level of all Skills with an Intelligence requirement"
@@ -142011,6 +157417,11 @@ return {
 			name="Perfect Opportunity",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=60404,
 			stats={
 				[1]="30% increased Stun Buildup",
@@ -142035,6 +157446,11 @@ return {
 			name="Fan the Flames",
 			orbit=4,
 			orbitIndex=45,
+			recipe={
+				[1]="Suffering",
+				[2]="Paranoia",
+				[3]="Despair"
+			},
 			skill=60464,
 			stats={
 				[1]="40% increased Elemental Ailment Threshold",
@@ -142115,7 +157531,6 @@ return {
 			group=1398,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -142140,6 +157555,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -142270,6 +157718,11 @@ return {
 			name="Scales of the Wyvern",
 			orbit=4,
 			orbitIndex=15,
+			recipe={
+				[1]="Fear",
+				[2]="Fear",
+				[3]="Suffering"
+			},
 			skill=60619,
 			stats={
 				[1]="20% faster start of Energy Shield Recharge while Shapeshifted",
@@ -142355,7 +157808,6 @@ return {
 			group=1128,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -142381,6 +157833,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -142405,6 +157890,11 @@ return {
 			name="Echoing Flames",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=60692,
 			stats={
 				[1]="30% increased Elemental Damage if you've Ignited an Enemy Recently"
@@ -142531,6 +158021,11 @@ return {
 			name="Feathered Fletching",
 			orbit=5,
 			orbitIndex=12,
+			recipe={
+				[1]="Isolation",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=60764,
 			stats={
 				[1]="Increases and Reductions to Projectile Speed also apply to Damage with Bows"
@@ -142629,6 +158124,11 @@ return {
 			name="Lightning Storm",
 			orbit=7,
 			orbitIndex=12,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=60878,
 			stats={
 				[1]="Gain 6% of Lightning damage as Extra Cold damage",
@@ -142780,6 +158280,11 @@ return {
 			name="Kaom's Roar",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=60955,
 			stats={
 				[1]="Your Warcries cause your Molten Fissures to Aftershock"
@@ -142817,6 +158322,11 @@ return {
 			name="Nurturing Guardian",
 			orbit=1,
 			orbitIndex=1,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Suffering"
+			},
 			skill=60992,
 			stats={
 				[1]="Life Recovery from your Flasks also applies to your Companions"
@@ -142840,6 +158350,11 @@ return {
 			name="Crystalline Flesh",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Suffering"
+			},
 			skill=61026,
 			stats={
 				[1]="Minions have +20% to all Elemental Resistances",
@@ -142895,7 +158410,6 @@ return {
 			group=834,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -142920,6 +158434,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -142968,7 +158515,18 @@ return {
 			},
 			group=850,
 			icon="Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds",
+			isSwitchable=true,
 			name="Spell Critical Damage",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=50065,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=21,
 			skill=61067,
@@ -142987,6 +158545,11 @@ return {
 			name="Staggering Wounds",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Greed",
+				[3]="Guilt"
+			},
 			skill=61104,
 			stats={
 				[1]="15% increased Magnitude of Bleeding you inflict",
@@ -143029,6 +158592,11 @@ return {
 			name="Roll and Strike",
 			orbit=5,
 			orbitIndex=14,
+			recipe={
+				[1]="Guilt",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=61112,
 			stats={
 				[1]="25% increased Damage with Spears",
@@ -143174,7 +158742,6 @@ return {
 			group=1416,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -143200,6 +158767,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -143223,6 +158823,11 @@ return {
 			name="Sanguine Rite",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Disgust",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=61197,
 			stats={
 				[1]="Gain 1 Satiated each second while standing on Blood Ground"
@@ -143358,6 +158963,11 @@ return {
 			name="Redblade Discipline",
 			orbit=7,
 			orbitIndex=15,
+			recipe={
+				[1]="Despair",
+				[2]="Despair",
+				[3]="Greed"
+			},
 			skill=61309,
 			stats={
 				[1]="+8% to Fire Resistance",
@@ -143376,7 +158986,6 @@ return {
 			group=1278,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -143401,6 +159010,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -143443,6 +159085,11 @@ return {
 			name="Breath of Lightning",
 			orbit=4,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Paranoia",
+				[3]="Isolation"
+			},
 			skill=61338,
 			stats={
 				[1]="Damage Penetrates 15% Lightning Resistance",
@@ -143481,6 +159128,11 @@ return {
 			name="Infernal Limit",
 			orbit=3,
 			orbitIndex=18,
+			recipe={
+				[1]="Envy",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=61354,
 			stats={
 				[1]="+1 to maximum Fire Infusions"
@@ -143651,7 +159303,6 @@ return {
 			group=1645,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -143676,6 +159327,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -143704,6 +159388,11 @@ return {
 			name="Equilibrium",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Fear",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=61404,
 			stats={
 				[1]="30% increased Attack Damage if you've Cast a Spell Recently",
@@ -143813,7 +159502,6 @@ return {
 			group=1004,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -143838,6 +159526,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -143884,6 +159605,11 @@ return {
 			name="Wasting Casts",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Fear",
+				[2]="Envy",
+				[3]="Despair"
+			},
 			skill=61444,
 			stats={
 				[1]="25% increased Damage with Hits against Hindered Enemies",
@@ -143996,7 +159722,6 @@ return {
 			group=527,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -144021,6 +159746,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -144086,7 +159844,18 @@ return {
 			},
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+			isSwitchable=true,
 			name="Life Regeneration",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/lifepercentage.dds",
+					id=43611,
+					name="Life Regeneration",
+					stats={
+						[1]="Regenerate 0.2% of maximum Life per second"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=18,
 			skill=61534,
@@ -144105,16 +159874,16 @@ return {
 			name="Tattoo of Tasalio",
 			options={
 				[1]={
+					effectId=29191,
 					icon="",
-					id=29191,
 					name="Intelligence Tattoo of Tasalio",
 					stats={
 						[1]="+5 to Intelligence"
 					}
 				},
 				[2]={
+					effectId=37405,
 					icon="",
-					id=37405,
 					name="Cold Tattoo of Tasalio",
 					stats={
 						[1]="+5% to Cold Resistance"
@@ -144163,6 +159932,11 @@ return {
 			name="Finish the Job",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Ire",
+				[2]="Guilt",
+				[3]="Disgust"
+			},
 			skill=61601,
 			stats={
 				[1]="25% increased Critical Damage Bonus against High Alert Enemies",
@@ -144251,6 +160025,11 @@ return {
 			name="Sharpened Claw",
 			orbit=3,
 			orbitIndex=20,
+			recipe={
+				[1]="Ire",
+				[2]="Greed",
+				[3]="Greed"
+			},
 			skill=61703,
 			stats={
 				[1]="30% increased Physical Damage while Shapeshifted"
@@ -144335,6 +160114,11 @@ return {
 			name="Lasting Toxins",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=61741,
 			stats={
 				[1]="10% increased Skill Effect Duration",
@@ -144628,6 +160412,11 @@ return {
 			name="Storm Surge",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Envy",
+				[2]="Isolation",
+				[3]="Greed"
+			},
 			skill=61921,
 			stats={
 				[1]="Damage Penetrates 8% Cold Resistance",
@@ -144757,16 +160546,16 @@ return {
 			name="Karui Lesson",
 			options={
 				[1]={
+					effectId=53541,
 					icon="",
-					id=53541,
 					name="Kaom's Lesson",
 					stats={
 						[1]="30% increased Armour, Evasion and Energy Shield"
 					}
 				},
 				[2]={
+					effectId=28333,
 					icon="",
-					id=28333,
 					name="Rakiata's Lesson",
 					stats={
 						[1]="+15% of Armour also applies to Elemental Damage",
@@ -144847,7 +160636,6 @@ return {
 			group=1492,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -144872,6 +160660,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -145012,6 +160833,11 @@ return {
 			name="Sharpened Storm",
 			orbit=2,
 			orbitIndex=1,
+			recipe={
+				[1]="Despair",
+				[2]="Suffering",
+				[3]="Isolation"
+			},
 			skill=62001,
 			stats={
 				[1]="Dagger Skills have 20% chance to double number of Projectiles fired"
@@ -145077,6 +160903,11 @@ return {
 			name="Prism Guard",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Ire"
+			},
 			skill=62034,
 			stats={
 				[1]="+30% of Armour also applies to Elemental Damage"
@@ -145252,6 +161083,11 @@ return {
 			name="Rattled",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Greed",
+				[2]="Fear",
+				[3]="Ire"
+			},
 			skill=62185,
 			stats={
 				[1]="+20 to maximum Mana",
@@ -145309,6 +161145,11 @@ return {
 			name="Endless Dance",
 			orbit=3,
 			orbitIndex=5,
+			recipe={
+				[1]="Greed",
+				[2]="Despair",
+				[3]="Fear"
+			},
 			skill=62210,
 			stats={
 				[1]="15% increased Mana Cost Efficiency of Command Skills",
@@ -145352,6 +161193,11 @@ return {
 			name="Patient Barrier",
 			orbit=6,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Isolation",
+				[3]="Fear"
+			},
 			skill=62230,
 			stats={
 				[1]="50% increased maximum Energy Shield",
@@ -145387,6 +161233,11 @@ return {
 			name="Saqawal's Talon",
 			orbit=4,
 			orbitIndex=24,
+			recipe={
+				[1]="Disgust",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=62237,
 			stats={
 				[1]="+5% to Cold Resistance",
@@ -145448,6 +161299,11 @@ return {
 			name="Incendiary",
 			orbit=3,
 			orbitIndex=23,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Guilt"
+			},
 			skill=62310,
 			stats={
 				[1]="60% increased Flammability Magnitude",
@@ -145495,10 +161351,9 @@ return {
 				[1]="Gain added Lightning Attack damage equal to 30% of thrown weapon's Lightning damage"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable4",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[62323]={
@@ -145743,6 +161598,11 @@ return {
 			name="Anticipation",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Disgust",
+				[2]="Ire",
+				[3]="Despair"
+			},
 			skill=62431,
 			stats={
 				[1]="Sealed Skills have 25% increased Seal gain frequency"
@@ -145823,6 +161683,11 @@ return {
 			name="Bannerman",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Greed",
+				[3]="Ire"
+			},
 			skill=62455,
 			stats={
 				[1]="Banner Buffs linger on you for 2 seconds after you leave the Area"
@@ -145891,7 +161756,6 @@ return {
 			group=369,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -145916,6 +161780,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -146102,6 +161999,11 @@ return {
 			name="Ramako's Solstice",
 			orbit=7,
 			orbitIndex=6,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Envy"
+			},
 			skill=62609,
 			stats={
 				[1]="8% increased Attack Speed while you have a Totem",
@@ -146197,7 +162099,6 @@ return {
 			group=1137,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -146222,6 +162123,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -146303,7 +162237,19 @@ return {
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/Hearty.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Titan's Determination",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/Hearty.dds",
+					id=26499,
+					name="Titan's Determination",
+					stats={
+						[1]="25% increased Stun Threshold",
+						[2]="20% increased Life Regeneration Rate while moving"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=9,
 			skill=62732,
@@ -146424,10 +162370,16 @@ return {
 			options={
 				["Abyssal Lich"]={
 					ascendancyName="Abyssal Lich",
+					icon="Art/2DArt/SkillIcons/passives/Lich/AbyssalLichNode.dds",
+					id=11965,
+					name="Curse Area",
 					nodeOverlay={
 						alloc="Abyssal LichFrameSmallAllocated",
 						path="Abyssal LichFrameSmallCanAllocate",
 						unalloc="Abyssal LichFrameSmallNormal"
+					},
+					stats={
+						[1]="15% increased Area of Effect of Curses"
 					}
 				}
 			},
@@ -146452,6 +162404,11 @@ return {
 			name="Woodland Aspect",
 			orbit=4,
 			orbitIndex=51,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=62803,
 			stats={
 				[1]="Charms applied to you have 25% increased Effect"
@@ -146539,6 +162496,11 @@ return {
 			name="Living Death",
 			orbit=2,
 			orbitIndex=16,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=62887,
 			stats={
 				[1]="Minions have +22% to all Elemental Resistances",
@@ -146622,6 +162584,11 @@ return {
 			name="Flamewalker",
 			orbit=7,
 			orbitIndex=18,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=62963,
 			stats={
 				[1]="Gain 15% of Damage as Extra Fire Damage while on Ignited Ground",
@@ -146658,7 +162625,19 @@ return {
 			group=1301,
 			icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Mindful Awareness",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds",
+					id=45285,
+					name="Mindful Awareness",
+					stats={
+						[1]="24% increased Evasion Rating",
+						[2]="24% increased maximum Energy Shield"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=4,
 			skill=62984,
@@ -146777,6 +162756,11 @@ return {
 			name="Glorious Anticipation",
 			orbit=4,
 			orbitIndex=56,
+			recipe={
+				[1]="Paranoia",
+				[2]="Despair",
+				[3]="Despair"
+			},
 			skill=63031,
 			stats={
 				[1]="Skills gain 1 Glory every 2 seconds for each Rare or Unique monster in your Presence"
@@ -146800,6 +162784,11 @@ return {
 			name="Sigil of Fire",
 			orbit=4,
 			orbitIndex=70,
+			recipe={
+				[1]="Suffering",
+				[2]="Guilt",
+				[3]="Ire"
+			},
 			skill=63037,
 			stats={
 				[1]="30% increased Damage with Hits against Ignited Enemies"
@@ -146820,7 +162809,20 @@ return {
 			group=1316,
 			icon="Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Mystic Stance",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityStealthNotable.dds",
+					id=3680,
+					name="From the Shadows",
+					stats={
+						[1]="30% increased Damage with Ambushing Skills",
+						[2]="30% increased Evasion Rating if Stealth has broken Recently",
+						[3]="6% increased Movement Speed while in Stealth"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=10,
 			skill=63064,
@@ -146840,6 +162842,11 @@ return {
 			name="Dark Entries",
 			orbit=1,
 			orbitIndex=2,
+			recipe={
+				[1]="Despair",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=63074,
 			stats={
 				[1]="+1 to Level of all Chaos Skills"
@@ -146907,6 +162914,11 @@ return {
 			name="Strike Fast",
 			orbit=6,
 			orbitIndex=44,
+			recipe={
+				[1]="Envy",
+				[2]="Envy",
+				[3]="Disgust"
+			},
 			skill=63086,
 			stats={
 				[1]="3% increased Attack Speed",
@@ -146944,7 +162956,6 @@ return {
 			group=287,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -146969,6 +162980,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -147211,6 +163255,11 @@ return {
 			name="Savagery",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Fear",
+				[3]="Paranoia"
+			},
 			skill=63255,
 			stats={
 				[1]="20% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
@@ -147304,6 +163353,11 @@ return {
 			name="Lasting Anguish",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Fear",
+				[2]="Disgust",
+				[3]="Greed"
+			},
 			skill=63365,
 			stats={
 				[1]="20% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past 8 seconds",
@@ -147324,7 +163378,18 @@ return {
 			},
 			group=857,
 			icon="Art/2DArt/SkillIcons/passives/life1.dds",
+			isSwitchable=true,
 			name="Stun Threshold",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=38144,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=12,
 			skill=63393,
@@ -147347,6 +163412,11 @@ return {
 			name="Chakra of Elements",
 			orbit=2,
 			orbitIndex=8,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Greed"
+			},
 			skill=63400,
 			stats={
 				[1]="Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
@@ -147405,6 +163475,11 @@ return {
 			name="Leeching Toxins",
 			orbit=1,
 			orbitIndex=3,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Suffering"
+			},
 			skill=63431,
 			stats={
 				[1]="30% increased Magnitude of Poison you inflict",
@@ -147448,6 +163523,11 @@ return {
 			name="Cranial Impact",
 			orbit=6,
 			orbitIndex=6,
+			recipe={
+				[1]="Greed",
+				[2]="Paranoia",
+				[3]="Disgust"
+			},
 			skill=63451,
 			stats={
 				[1]="30% increased Stun Buildup",
@@ -147615,7 +163695,6 @@ return {
 			group=1018,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -147641,6 +163720,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -147665,6 +163777,11 @@ return {
 			name="Brush Off",
 			orbit=2,
 			orbitIndex=9,
+			recipe={
+				[1]="Ire",
+				[2]="Suffering",
+				[3]="Ire"
+			},
 			skill=63541,
 			stats={
 				[1]="15% increased Armour",
@@ -147719,7 +163836,6 @@ return {
 			group=1643,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -147745,6 +163861,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -147765,6 +163914,11 @@ return {
 			name="Thunderstruck",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Paranoia"
+			},
 			skill=63585,
 			stats={
 				[1]="50% increased Electrocute Buildup against Shocked Enemies",
@@ -147859,6 +164013,11 @@ return {
 			name="Clever Construction",
 			orbit=4,
 			orbitIndex=45,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Isolation"
+			},
 			skill=63659,
 			stats={
 				[1]="+1 to Level of all Trap Skills",
@@ -147999,6 +164158,11 @@ return {
 			name="Vigorous Remnants",
 			orbit=7,
 			orbitIndex=14,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=63739,
 			stats={
 				[1]="Regenerate 2% of maximum Life per second if you have collected a Remnant Recently"
@@ -148023,6 +164187,11 @@ return {
 			name="Stacking Toxins",
 			orbit=3,
 			orbitIndex=0,
+			recipe={
+				[1]="Isolation",
+				[2]="Disgust",
+				[3]="Paranoia"
+			},
 			skill=63759,
 			stats={
 				[1]="Targets can be affected by +1 of your Poisons at the same time",
@@ -148163,6 +164332,11 @@ return {
 			name="Marked for Sickness",
 			orbit=3,
 			orbitIndex=3,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Isolation"
+			},
 			skill=63830,
 			stats={
 				[1]="Enemies you Mark have 10% reduced Accuracy Rating",
@@ -148202,7 +164376,6 @@ return {
 			group=1512,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -148227,6 +164400,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -148363,7 +164569,19 @@ return {
 			group=984,
 			icon="Art/2DArt/SkillIcons/passives/InstillationsNotable1.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Principal Infusion",
+			options={
+				Witch={
+					icon="Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds",
+					id=10941,
+					name="Entropy",
+					stats={
+						[1]="20% increased Chaos Damage",
+						[2]="18% increased Skill Effect Duration"
+					}
+				}
+			},
 			orbit=7,
 			orbitIndex=3,
 			skill=64046,
@@ -148383,6 +164601,11 @@ return {
 			name="Marathon Runner",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Paranoia",
+				[2]="Fear",
+				[3]="Guilt"
+			},
 			skill=64050,
 			stats={
 				[1]="12% increased Movement Speed while Sprinting"
@@ -148464,6 +164687,11 @@ return {
 			name="Rapid Reload",
 			orbit=7,
 			orbitIndex=20,
+			recipe={
+				[1]="Fear",
+				[2]="Guilt",
+				[3]="Suffering"
+			},
 			skill=64119,
 			stats={
 				[1]="40% increased Crossbow Reload speed"
@@ -148536,7 +164764,18 @@ return {
 			},
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/life1.dds",
+			isSwitchable=true,
 			name="Stun Threshold",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/life1.dds",
+					id=15728,
+					name="Stun Threshold",
+					stats={
+						[1]="12% increased Stun Threshold"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=12,
 			skill=64192,
@@ -148636,6 +164875,11 @@ return {
 			name="Battle Fever",
 			orbit=2,
 			orbitIndex=6,
+			recipe={
+				[1]="Disgust",
+				[2]="Guilt",
+				[3]="Isolation"
+			},
 			skill=64240,
 			stats={
 				[1]="4% increased Skill Speed",
@@ -148656,7 +164900,18 @@ return {
 			},
 			group=686,
 			icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+			isSwitchable=true,
 			name="Melee Damage",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/MeleeAoENode.dds",
+					id=31705,
+					name="Melee Damage",
+					stats={
+						[1]="8% increased Melee Damage"
+					}
+				}
+			},
 			orbit=4,
 			orbitIndex=51,
 			skill=64284,
@@ -148689,7 +164944,19 @@ return {
 			group=754,
 			icon="Art/2DArt/SkillIcons/passives/auraeffect.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Bolstering Presence",
+			options={
+				Druid={
+					icon="Art/2DArt/SkillIcons/passives/BattleRouse.dds",
+					id=56845,
+					name="Harbinger of Disaster",
+					stats={
+						[1]="10% increased Damage",
+						[2]="10% increased Area Damage"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=20,
 			skill=64299,
@@ -148747,6 +165014,11 @@ return {
 			name="Stomped",
 			orbit=3,
 			orbitIndex=2,
+			recipe={
+				[1]="Greed",
+				[2]="Suffering",
+				[3]="Despair"
+			},
 			skill=64321,
 			stats={
 				[1]="50% increased Critical Damage Bonus against Stunned Enemies"
@@ -148803,6 +165075,11 @@ return {
 			name="Danger Close",
 			orbit=2,
 			orbitIndex=14,
+			recipe={
+				[1]="Guilt",
+				[2]="Despair",
+				[3]="Guilt"
+			},
 			skill=64326,
 			stats={
 				[1]="Skills consuming Heat Gain 15% of Damage as Extra Fire damage",
@@ -148824,7 +165101,19 @@ return {
 			group=772,
 			icon="Art/2DArt/SkillIcons/passives/steelspan.dds",
 			isNotable=true,
+			isSwitchable=true,
 			name="Defender's Resolve",
+			options={
+				Warrior={
+					icon="Art/2DArt/SkillIcons/passives/steelspan.dds",
+					id=57198,
+					name="Defender's Resolve",
+					stats={
+						[1]="12% increased Block chance",
+						[2]="Your Heavy Stun buildup empties 50% faster"
+					}
+				}
+			},
 			orbit=3,
 			orbitIndex=21,
 			skill=64327,
@@ -148925,7 +165214,6 @@ return {
 			group=822,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -148950,6 +165238,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -149034,6 +165355,11 @@ return {
 			name="Shattering Daze",
 			orbit=7,
 			orbitIndex=19,
+			recipe={
+				[1]="Disgust",
+				[2]="Isolation",
+				[3]="Envy"
+			},
 			skill=64415,
 			stats={
 				[1]="Gain 15% of Physical Damage as Extra Cold Damage against Dazed Enemies"
@@ -149090,6 +165416,11 @@ return {
 			name="Impact Force",
 			orbit=3,
 			orbitIndex=8,
+			recipe={
+				[1]="Fear",
+				[2]="Ire",
+				[3]="Fear"
+			},
 			skill=64443,
 			stats={
 				[1]="20% increased Stun Buildup",
@@ -149144,7 +165475,6 @@ return {
 			group=790,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -149169,6 +165499,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -149265,6 +165628,11 @@ return {
 			name="Easy Target",
 			orbit=7,
 			orbitIndex=4,
+			recipe={
+				[1]="Guilt",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=64525,
 			stats={
 				[1]="Your Hits cannot be Evaded by Heavy Stunned Enemies"
@@ -149280,6 +165648,11 @@ return {
 			name="Unbound Forces",
 			orbit=5,
 			orbitIndex=57,
+			recipe={
+				[1]="Disgust",
+				[2]="Envy",
+				[3]="Guilt"
+			},
 			skill=64543,
 			stats={
 				[1]="40% increased Chill Duration on Enemies",
@@ -149421,6 +165794,11 @@ return {
 			name="Wary Dodging",
 			orbit=2,
 			orbitIndex=12,
+			recipe={
+				[1]="Suffering",
+				[2]="Suffering",
+				[3]="Disgust"
+			},
 			skill=64650,
 			stats={
 				[1]="Cannot be Light Stunned if you haven't been Hit Recently"
@@ -149458,6 +165836,11 @@ return {
 			name="Lasting Boons",
 			orbit=3,
 			orbitIndex=21,
+			recipe={
+				[1]="Isolation",
+				[2]="Fear",
+				[3]="Greed"
+			},
 			skill=64659,
 			stats={
 				[1]="20% reduced Slowing Potency of Debuffs on You",
@@ -149670,16 +166053,16 @@ return {
 			name="Goddess of Justice",
 			options={
 				[1]={
+					effectId=37114,
 					icon="",
-					id=37114,
 					name="Goddess of Justice",
 					stats={
 						[1]="30% increased Life Recovery from Flasks"
 					}
 				},
 				[2]={
+					effectId=57480,
 					icon="",
-					id=57480,
 					name="Goddess of Justice",
 					stats={
 						[1]="30% increased Mana Recovery from Flasks"
@@ -149702,6 +166085,11 @@ return {
 			name="Morgana, the Storm Seer",
 			orbit=3,
 			orbitIndex=19,
+			recipe={
+				[1]="Envy",
+				[2]="Despair",
+				[3]="Paranoia"
+			},
 			skill=64770,
 			stats={
 				[1]="+8% of Armour also applies to Elemental Damage",
@@ -149800,6 +166188,11 @@ return {
 			name="Flashy Parrying",
 			orbit=7,
 			orbitIndex=9,
+			recipe={
+				[1]="Greed",
+				[2]="Guilt",
+				[3]="Greed"
+			},
 			skill=64851,
 			stats={
 				[1]="12% increased Block chance",
@@ -150017,7 +166410,6 @@ return {
 			group=1411,
 			icon="Art/2DArt/SkillIcons/passives/plusattribute.dds",
 			isAttribute=true,
-			isMultipleChoiceVariant=true,
 			name="Attribute",
 			options={
 				[1]={
@@ -150043,6 +166435,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -150066,6 +166491,11 @@ return {
 			name="Intense Flames",
 			orbit=3,
 			orbitIndex=16,
+			recipe={
+				[1]="Guilt",
+				[2]="Suffering",
+				[3]="Fear"
+			},
 			skill=65016,
 			stats={
 				[1]="35% increased Damage with Hits against Burning Enemies"
@@ -150082,6 +166512,11 @@ return {
 			name="Impenetrable Shell",
 			orbit=3,
 			orbitIndex=6,
+			recipe={
+				[1]="Paranoia",
+				[2]="Paranoia",
+				[3]="Ire"
+			},
 			skill=65023,
 			stats={
 				[1]="Defend with 150% of Armour against Hits from Enemies that are further than 6m away"
@@ -150186,6 +166621,11 @@ return {
 			name="Titanic",
 			orbit=3,
 			orbitIndex=7,
+			recipe={
+				[1]="Despair",
+				[2]="Paranoia",
+				[3]="Guilt"
+			},
 			skill=65160,
 			stats={
 				[1]="30% increased Stun Buildup",
@@ -150337,6 +166777,11 @@ return {
 			name="Viciousness",
 			orbit=3,
 			orbitIndex=13,
+			recipe={
+				[1]="Disgust",
+				[2]="Greed",
+				[3]="Paranoia"
+			},
 			skill=65193,
 			stats={
 				[1]="3% increased Attack Speed per Enemy within 2 metres",
@@ -150362,6 +166807,11 @@ return {
 			name="Overflowing Power",
 			orbit=2,
 			orbitIndex=7,
+			recipe={
+				[1]="Isolation",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=65204,
 			stats={
 				[1]="+1 to Maximum Power Charges"
@@ -150460,6 +166910,11 @@ return {
 			name="Enveloping Presence",
 			orbit=2,
 			orbitIndex=22,
+			recipe={
+				[1]="Fear",
+				[2]="Greed",
+				[3]="Fear"
+			},
 			skill=65243,
 			stats={
 				[1]="30% increased Presence Area of Effect",
@@ -150498,6 +166953,11 @@ return {
 			name="Pefected Priming",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Disgust",
+				[3]="Despair"
+			},
 			skill=65256,
 			stats={
 				[1]="Hazards gain 25% Critical Damage Bonus per second while armed, up to 100%"
@@ -150522,6 +166982,11 @@ return {
 			name="Swift Interruption",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Guilt",
+				[2]="Envy",
+				[3]="Greed"
+			},
 			skill=65265,
 			stats={
 				[1]="12% increased Attack Speed if you've successfully Parried Recently",
@@ -150671,7 +167136,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable1"
+			stringId="AscendancyDuelist1BlankNotable1",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[65353]={
 			activeEffectImage="Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBannerPattern",
@@ -150761,7 +167229,18 @@ return {
 			},
 			group=1316,
 			icon="Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds",
+			isSwitchable=true,
 			name="Energy Shield Delay",
+			options={
+				Shadow={
+					icon="Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds",
+					id=50744,
+					name="Evasion",
+					stats={
+						[1]="15% increased Evasion Rating"
+					}
+				}
+			},
 			orbit=2,
 			orbitIndex=14,
 			skill=65437,
@@ -150805,6 +167284,11 @@ return {
 			name="Repeating Explosives",
 			orbit=0,
 			orbitIndex=0,
+			recipe={
+				[1]="Suffering",
+				[2]="Despair",
+				[3]="Isolation"
+			},
 			skill=65468,
 			stats={
 				[1]="Grenades have 15% chance to activate a second time"
