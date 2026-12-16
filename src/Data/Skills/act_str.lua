@@ -27927,7 +27927,7 @@ skills["SkewerPlayer"] = {
 		[1] = {
 			label = "Skewer",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "Skewer",
+			statDescriptionScope = "skewer",
 			baseFlags = {
 			},
 			constantStats = {
