@@ -2699,6 +2699,12 @@ local specialModList = {
 		flag("IgniteToChaos", { type = "SkillType", skillType = SkillType.Spell },{ type = "SkillType", skillType = SkillType[firstToUpper(spellType)]}),
 		mod("SkillData", "LIST", { key = "IgniteToChaos", value = true }, { type = "SkillType", skillType = SkillType.Spell },{ type = "SkillType", skillType = SkillType[firstToUpper(spellType)]}),
 	} end,
+	["chaos incarnate"] = {
+		mod("NonChaosDamageConvertToChaos", "BASE", 100, { type = "SkillType", skillType = SkillType.Attack }),
+		flag("ChaosCanIgnite", { type = "SkillType", skillType = SkillType.Attack }),
+		flag("IgniteToChaos", { type = "SkillType", skillType = SkillType.Attack }),
+		mod("SkillData", "LIST", { key = "IgniteToChaos", value = true }, { type = "SkillType", skillType = SkillType.Attack }),
+	},
 	["mana leech recovers based on elemental damage types instead of physical damage"] = {
 		flag("ManaLeechBasedOnElementalDamage"),
 		flag("Condition:NoManaLeechFromPhysicalDamage"),
