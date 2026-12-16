@@ -96,7 +96,7 @@ function calcs.getMiscCalculator(build)
 	-- Capture per-skill Full DPS results and their input references during the base pass,
 	-- so accelerated calls can reuse results for skills whose inputs are unchanged
 	local fullDPSStore = { }
-	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, fullDPSCache = { store = fullDPSStore, capture = true }})
+	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = env.impaleSource, fullDPSCache = { store = fullDPSStore, capture = true }})
 	local usedFullDPS = #fullDPS.skills > 0
 	if usedFullDPS then
 		env.player.output.SkillDPS = fullDPS.skills
@@ -125,7 +125,7 @@ function calcs.getMiscCalculator(build)
 			fastEnv.triggerSourceCache = {}
 			calcs.perform(fastEnv, fastCalcOptions.skipEHP)
 			if useFullDPS ~= false and usedFullDPS then
-				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, triggerSourceCache = fastEnv.triggerSourceCache })
+				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = fastEnv.impaleSource, triggerSourceCache = fastEnv.triggerSourceCache })
 				fastEnv.player.output.SkillDPS = fullDPS.skills
 				fastEnv.player.output.FullDPS = fullDPS.combinedDPS
 				fastEnv.player.output.FullDotDPS = fullDPS.TotalDotDPS
@@ -139,7 +139,7 @@ function calcs.getMiscCalculator(build)
 			-- prevent upcoming calculation from using Cached Data and thus forcing it to re-calculate new FullDPS roll-up
 			-- without this, FullDPS increase/decrease when for node/item/gem comparison would be all 0 as it would be comparing
 			-- A with A (due to cache reuse) instead of A with B
-			local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, triggerSourceCache = env.triggerSourceCache })
+			local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = env.impaleSource, triggerSourceCache = env.triggerSourceCache })
 			env.player.output.SkillDPS = fullDPS.skills
 			env.player.output.FullDPS = fullDPS.combinedDPS
 			env.player.output.FullDotDPS = fullDPS.TotalDotDPS
@@ -307,6 +307,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 
 
 	local sources = { }
+	-- The source is independent of the extracting skill, but changes with each calculator override.
+	local impaleSource = specEnv and specEnv.impaleSource
 	local initialWeaponSet = fullEnv.weaponSet
 	local initialActiveSkillList = fullEnv.player.activeSkillList
 
@@ -355,7 +357,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					end
 				end
 				skillEnv.player.mainSkill = activeSkill
-				calcs.perform(skillEnv, true)
+				calcs.perform(skillEnv, true, impaleSource)
+				impaleSource = impaleSource or skillEnv.impaleSource
 				usedEnv = skillEnv
 				-- Capture this pass's results into a plain snapshot, then merge it into the totals;
 				-- the snapshot lets later calls reuse the results when this skill's inputs are unchanged
@@ -473,7 +476,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 end
 
 -- Process active skill
-function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags, impaleStatSetIndex)
+function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags, impaleStatSetIndex, cachedImpaleSource)
 	local socketGroup = skill.socketGroup
 	local skillOverride = socketGroup and getSocketGroupOverride(env.build, env.override, socketGroup) or env.override
 	if impaleStatSetIndex and socketGroup then
@@ -500,7 +503,7 @@ function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingF
 		local activeSkillUUID = cacheSkillUUID(activeSkill, fullEnv)
 		if activeSkillUUID == targetUUID then
 			fullEnv.player.mainSkill = activeSkill
-			calcs.perform(fullEnv, true)
+			calcs.perform(fullEnv, true, cachedImpaleSource)
 			return fullEnv
 		end
 	end
@@ -516,7 +519,7 @@ function calcs.buildOutput(build, mode)
 	local output = env.player.output
 
 	-- Build output across all skills added to FullDPS skills
-	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil })
+	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = mode == "MAIN" and env.impaleSource })
 
 	-- Add Full DPS data to main `env`
 	env.player.output.SkillDPS = fullDPS.skills
@@ -531,7 +534,7 @@ function calcs.buildOutput(build, mode)
 			local deferred = group and group.source == "Default Attack" and #group.gemList == 1
 				and not group.includeInFullDPS and group.usingSkillSet ~= env.weaponSet
 			if not deferred and not GlobalCache.cachedData[mode][uuid] then
-				calcs.buildActiveSkill(env, mode, skill, uuid)
+				calcs.buildActiveSkill(env, mode, skill, uuid, nil, nil, env.impaleSource)
 			end
 			if GlobalCache.cachedData[mode][uuid] and (not skill.triggeredBy or skill.triggeredBy.grantedEffect.id ~= "SupportBlasphemyPlayer") then
 				output.EnergyShieldProtectsMana = env.modDB:Flag(nil, "EnergyShieldProtectsMana")

@@ -51,7 +51,7 @@ function calcs.buildImpaleSource(env, skill, statSetIndex)
 	return sourceEnv
 end
 
-local function getImpaleSource(env)
+local function getImpaleSource(env, cachedSource)
 	local selected = env.configInput.impaleSource
 	if env.impaleSourceOnly or type(selected) ~= "string" or selected == "" then
 		return
@@ -60,6 +60,9 @@ local function getImpaleSource(env)
 	local flags = (env.mode == "CALCS" and effect.statSetCalcs or effect.statSet).skillFlags
 	if flags.disable or not flags.hit or flags.fakeHit or flags.dealNoDamage or not (flags.attack or env.player.mainSkill.skillData.canExtractImpale) then
 		return
+	end
+	if cachedSource and cachedSource.id == selected then
+		return cachedSource
 	end
 	local statSetIndex = tonumber(selected:match("|part=(%d+)$")) or 1
 	for _, skill in ipairs(env.player.activeSkillList) do
@@ -71,14 +74,16 @@ local function getImpaleSource(env)
 				local critWeight = output.ImpaleCritStacks
 				local nonCritWeight = weight - critWeight
 				return {
+					id = selected,
 					name = getImpaleSourceName(skill, env, statSetIndex),
 					physical = output.ImpaleSourcePhysical / weight,
 					cold = output.ImpaleSourceCold / weight,
 					magnitude = output.ImpaleStoredDamage,
+					maxStacks = sourceEnv.modDB:Sum("BASE", nil, "ImpaleMaximumStacks"),
 					critChance = critWeight / weight,
 					crit = critWeight > 0 and output.ImpaleCritDamage / critWeight or 0,
 					nonCrit = nonCritWeight > 0 and (output.ImpaleSourceDamage - output.ImpaleCritDamage) / nonCritWeight or 0,
-				}, sourceEnv.modDB:Sum("BASE", nil, "ImpaleMaximumStacks")
+				}
 			end
 			return
 		end
@@ -1452,7 +1457,8 @@ end
 -- 8. Calculates defence and offence stats (calcs.defence, calcs.offence)
 ---@param env Env
 ---@param skipEHP? boolean
-function calcs.perform(env, skipEHP)
+---@param cachedImpaleSource? table
+function calcs.perform(env, skipEHP, cachedImpaleSource)
 	---@type ModDB
 	local modDB = env.modDB
 	---@type ModDB
@@ -3792,7 +3798,8 @@ function calcs.perform(env, skipEHP)
 	end
 
 	calcs.triggers(env, env.player)
-	env.impaleSource, output.ImpaleStacksMax = getImpaleSource(env)
+	env.impaleSource = getImpaleSource(env, cachedImpaleSource)
+	output.ImpaleStacksMax = env.impaleSource and env.impaleSource.maxStacks
 	-- An extraction limit never grants per-Impale bonuses on the enemy.
 	if output.ImpaleStacksMax then
 		local limit = tonumber(env.configInput.impaleExtractionCount)

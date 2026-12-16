@@ -1087,36 +1087,52 @@ function ConfigTabClass:Save(xml)
 	end
 end
 
-function ConfigTabClass:UpdateImpaleSourceList(force)
+local function impaleSourceAvailable(build, env, skill, index, id)
+	if env.impaleSource and env.impaleSource.id == id then
+		return true
+	end
+	local source
+	if index == skill.activeEffect.statSet.index then
+		local cache = GlobalCache.cachedData.MAIN
+		local uuid = cacheSkillUUID(skill, env)
+		if not cache[uuid] and skill.socketGroup then
+			build.skillsTab:EnsureSocketGroupDisplaySkills(skill.socketGroup)
+		end
+		source = cache[uuid] and cache[uuid].Env
+	else
+		source = build.calcsTab.calcs.buildImpaleSource(env, skill, index)
+	end
+	return source and (source.player.output.ImpaleStoredDamage or 0) > 0
+end
+
+function ConfigTabClass:UpdateImpaleSourceList(full)
 	local control = self.varControls.impaleSource
 	local env = self.build.calcsTab and self.build.calcsTab.mainEnv
-	if not control or not env or (not force and self.impaleSourceRevision == self.build.outputRevision) then
+	if not control or not env then
+		return
+	end
+	local selected = self.configSets[self.activeConfigSetId].input.impaleSource or ""
+	if self.impaleSourceRevision == self.build.outputRevision and (not full or self.impaleSourceListComplete) and control:GetSelValueByKey("val") == selected then
 		return
 	end
 	self.impaleSourceRevision = self.build.outputRevision
-	local selected = self.configSets[self.activeConfigSetId].input.impaleSource or ""
+	self.impaleSourceListComplete = full
 	local list = { { val = "", label = "None" } }
 	local selectedFound = selected == ""
-	local cache = GlobalCache.cachedData.MAIN
 	for _, skill in ipairs(env.player.activeSkillList) do
-		local uuid = cacheSkillUUID(skill, env)
-		if not cache[uuid] and skill.socketGroup then
-			self.build.skillsTab:EnsureSocketGroupDisplaySkills(skill.socketGroup)
+		-- The closed control only needs the selected part, including its availability.
+		if not full and selectedFound then
+			break
 		end
-		local cached = cache[uuid] and cache[uuid].Env
 		for index in ipairs(skill.activeEffect.grantedEffect.statSets) do
-			-- The main cache only covers the part selected in the sidebar.
-			local source = cached
-			if index ~= skill.activeEffect.statSet.index then
-				source = self.build.calcsTab.calcs.buildImpaleSource(env, skill, index)
-			end
-			local available = source and (source.player.output.ImpaleStoredDamage or 0) > 0
-			local id = (available or selected ~= "") and getImpaleSourceId(skill, env, index)
-			-- Keep an unavailable part visible only while it is selected.
-			if id and (available or id == selected) then
-				local name = getImpaleSourceName(skill, env, index)
-				t_insert(list, { val = id, label = available and name or colorCodes.NEGATIVE..name })
-				selectedFound = selectedFound or id == selected
+			local id = getImpaleSourceId(skill, env, index)
+			if id and (full or id == selected) then
+				local available = impaleSourceAvailable(self.build, env, skill, index, id)
+				if available or id == selected then
+					local name = getImpaleSourceName(skill, env, index)
+					t_insert(list, { val = id, label = available and name or colorCodes.NEGATIVE..name })
+					selectedFound = selectedFound or id == selected
+				end
 			end
 		end
 	end
@@ -1129,7 +1145,7 @@ function ConfigTabClass:UpdateImpaleSourceList(force)
 end
 
 function ConfigTabClass:UpdateControls()
-	self:UpdateImpaleSourceList(true)
+	self:UpdateImpaleSourceList()
 	for var, control in pairs(self.varControls) do
 		if control._className == "EditControl" or control._className == "ResizableEditControl" then
 			control:SetText(tostring(self.configSets[self.activeConfigSetId].input[var] or ""))
@@ -1146,13 +1162,20 @@ function ConfigTabClass:UpdateControls()
 end
 
 function ConfigTabClass:Draw(viewPort, inputEvents)
-	self:UpdateImpaleSourceList()
+	local source = self.varControls.impaleSource
+	local expand = source.dropped
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
 	self.height = viewPort.height
 
 	for _, event in ipairs(inputEvents) do
+		-- Wheel and arrow keys can change the selection without opening the dropdown.
+		local key = event.key
+		if event.type == "KeyDown" and (key == "LEFTBUTTON" or key == "RIGHTBUTTON")
+			or event.type == "KeyUp" and (key == "UP" or key == "DOWN" or self.controls.scrollBar:IsScrollUpKey(key) or self.controls.scrollBar:IsScrollDownKey(key)) then
+			expand = expand or source:IsMouseOver()
+		end
 		if event.type == "KeyDown" then
 			if event.key == "z" and IsKeyDown("CTRL") then
 				self:Undo()
@@ -1166,6 +1189,7 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 
+	self:UpdateImpaleSourceList(expand)
 	self:ProcessControlsInput(inputEvents, viewPort)
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyUp" then

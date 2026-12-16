@@ -231,6 +231,31 @@ describe("PoE2 Impale", function()
 		assert.are.equal(0, calculate().ImpalesPerHit)
 	end)
 
+	it("defers other Impale parts until the source list opens and keeps the closed selection current", function()
+		local tab = build.configTab
+		local control = tab.varControls.impaleSource
+		input.impaleSource = ""
+		calculate()
+		local source = spy.on(build.calcsTab.calcs, "buildImpaleSource")
+		tab:UpdateControls()
+		tab:UpdateImpaleSourceList()
+		assert.spy(source).was_not_called()
+		tab:UpdateImpaleSourceList(true)
+		local list = control.list
+		tab:UpdateImpaleSourceList(true)
+		source:revert()
+		assert.spy(source).was.called()
+		assert.is_true(list == control.list)
+		control:SetSel(3)
+		calculate()
+		tab:UpdateImpaleSourceList()
+		assert.are.equal("Bonestorm (Explosion)", control:GetSelValueByKey("label"))
+		groups[1].enabled = false
+		calculate()
+		tab:UpdateImpaleSourceList()
+		assert.are.equal(colorCodes.NEGATIVE.."Unavailable (reselect)", control:GetSelValueByKey("label"))
+	end)
+
 	it("keeps the selected Bonestorm source independent of the sidebar and Calcs", function()
 		build.configTab:UpdateImpaleSourceList(true)
 		local control = build.configTab.varControls.impaleSource
@@ -278,6 +303,21 @@ describe("PoE2 Impale", function()
 		assert.is_true(calculate().FullDPS > base.FullDPS)
 		groups[1].gemList[1].enabled = false
 		assert.near(base.TotalDPS - base.ImpaleExtractDPS, calculate().FullDPS, 0.001)
+	end)
+
+	it("calculates the Impale source once for all Full DPS skills and refreshes it for each node", function()
+		build.skillsTab:PasteSocketGroup("Leap Slam 1/0  1")
+		groups[2].includeInFullDPS = true
+		groups[#groups].includeInFullDPS = true
+		local base = calculate()
+		local calc = build.calcsTab:GetMiscCalculator()
+		local source = spy.on(build.calcsTab.calcs, "buildImpaleSource")
+		local boosted = calc({ addNodes = { [build.spec.nodes[6008]] = true } }, true, { fullDPSOnly = true })
+		local restored = calc({}, true, { fullDPSOnly = true })
+		source:revert()
+		assert.spy(source).was.called(2)
+		assert.near(2 * base.TotalDPS, restored.FullDPS, 0.001)
+		assert.is_true(boosted.FullDPS > restored.FullDPS)
 	end)
 
 	it("includes source damage and extractions in the hit DPS power report", function()
