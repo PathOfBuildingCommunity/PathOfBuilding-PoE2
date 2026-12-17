@@ -3531,6 +3531,7 @@ local specialModList = {
 	},
 	-- Druid -- Oracle
 	["inevitable critical hits"] = { flag("InevitableCriticalHits") },
+	["inevitable attack critical hits"] = { flag("InevitableCriticalHits", nil, ModFlag.Attack) },
 	["walk the paths not taken"] = { },
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
