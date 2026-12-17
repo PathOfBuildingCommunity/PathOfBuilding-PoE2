@@ -14,11 +14,16 @@ UniquePercentageIntelligence1
 Blood Price
 Fierce Greathelm
 League: Dawn of the Hunt
+Variant: Pre 1.0
+Variant: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
+{variant:2}UniqueIncreasedLife61
+{variant:1}UniqueLifeRegeneration18
+{variant:1}UniqueStunThreshold17
+{variant:1}UniquePresenceRadius3
+{variant:2}UniqueAttacksGainAddedPhysicalFromPercentLifeCosts1
 UniqueEnemiesInPresenceReservesLife1
-UniqueLifeRegeneration18
-UniqueStunThreshold17
-UniquePresenceRadius3
+{variant:2}UniqueBloodMagic2
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
