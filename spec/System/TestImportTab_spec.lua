@@ -217,6 +217,13 @@ describe("ImportTab", function()
 	end)
 
 	it("keeps the affixes of rare items so that they can be recrafted", function()
+		local hash, node
+		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
+			if treeNode.isNotable then
+				hash, node = nodeHash, treeNode
+				break
+			end
+		end
 		build.importTab:ImportItem({
 			id = "rare-ring-test",
 			frameType = 2,
@@ -230,6 +237,8 @@ describe("ImportTab", function()
 				},
 				crafted = {
 					{ id = "ColdResist7", stats = { ["base_cold_damage_resistance_%"] = 39 } },
+					-- Granted passives aren't item mods, but have no values that need their tags
+					{ id = "EssenceGrantedPassive", stats = { mod_granted_passive_hash_essence = hash } },
 				},
 				desecrated = {
 					{ id = "AbyssModArmourJewelleryKurgalSuffixColdChaosResistance", stats = { ["cold_and_chaos_damage_resistance_%"] = 17 } },
@@ -253,6 +262,7 @@ describe("ImportTab", function()
 		assert.truthy(lines["+17% to Cold and Chaos Resistances"])
 		-- Crafted affixes stay crafted when recrafting
 		assert.True(lines["+39% to Cold Resistance"].crafted)
+		assert.truthy(lines["Allocates " .. node.dn])
 
 		-- Each value has its own slider in the crafting controls
 		build.itemsTab:SetDisplayItem(ring)
@@ -298,7 +308,11 @@ describe("ImportTab", function()
 			ilvl = 80,
 			mods = {
 				enchant = { { id = "GrantedPassive", stats = { mod_granted_passive_hash = hash } } },
-				explicit = { { id = "UniqueMagesLegacy01", stats = { local_unique_mages_legacy_1 = 1 } } },
+				explicit = {
+					{ id = "UniqueMagesLegacy01", stats = { local_unique_mages_legacy_1 = 1 } },
+					-- Hidden stats have no lines, but don't need the descriptions to be used instead
+					{ id = "UniquePurpleShockEffect1", stats = { use_unique_purple_shock_effect = 1 } },
+				},
 			},
 		})
 		local belt = build.itemsTab.items[build.itemsTab.slots["Belt"].selItemId]
@@ -307,7 +321,7 @@ describe("ImportTab", function()
 		assert.falsy(belt.explicitModLines[1].extra)
 	end)
 
-	it("uses the mod descriptions for stats that PoB doesn't know yet", function()
+	it("uses only the mod descriptions for items with stats that PoB doesn't know yet", function()
 		build.importTab:ImportItem({
 			id = "new-stat-ring-test",
 			frameType = 2,
@@ -315,12 +329,14 @@ describe("ImportTab", function()
 			typeLine = "Gold Ring",
 			inventoryId = "Ring",
 			ilvl = 80,
-			-- The game can merge lines, so the descriptions can have as many lines as PoB describes
+			implicitMods = { "15% increased Rarity of Items found" },
 			explicitMods = { "+39% to Cold Resistance", "12% increased Stat From The Next Patch" },
 			mods = {
+				implicit = {
+					{ id = "RingImplicitItemFoundRarityIncrease1", stats = { ["base_item_found_rarity_+%"] = 15 } },
+				},
 				explicit = {
 					{ id = "ColdResist7", stats = { ["base_cold_damage_resistance_%"] = 39 } },
-					{ id = "FireResist7", stats = { ["base_fire_damage_resistance_%"] = 38 } },
 					{ id = "NextPatchMod", stats = { stat_from_the_next_patch = 12 } },
 				},
 			},
@@ -328,6 +344,8 @@ describe("ImportTab", function()
 		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
 		assert.falsy(ring.crafted)
 		assert.are.equals("12% increased Stat From The Next Patch", ring.explicitModLines[2].line)
+		-- Descriptions are already scaled, so other lines can't come from the unscaled mod ids
+		assert.are.equals(0, #ring.implicitModLines[1].modTags)
 	end)
 end)
 

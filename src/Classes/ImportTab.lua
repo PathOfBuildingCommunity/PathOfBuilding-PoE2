@@ -1489,12 +1489,35 @@ local function findItemMod(id)
 	end
 end
 
+-- Mod ids can only be used if every mod is known, as the lines would otherwise be missing or
+-- without tags. If we don't have them, we want to fall back to using the GGG given mod
+-- descriptions
+local function canBuildModLinesFromIds(itemData)
+	local lineCounts = { implicit = 0, explicit = 0, enchant = 0 }
+	for group, itemModList in pairs(itemData.mods or {}) do
+		local key = lineCounts[group] and group or "explicit"
+		for _, itemMod in ipairs(itemModList) do
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			-- Lines of unknown mods have no tags, so they can only be kept if they have no values to scale,
+			-- such as granted passives. Stats that can't be described have no lines, which the line count catches
+			if not findItemMod(itemMod.id) and table.concat(lines):match("%d") then
+				return false
+			end
+			lineCounts[key] = lineCounts[key] + #lines
+		end
+	end
+	for key, descriptionKey in pairs(modDescriptionKeys) do
+		-- More descriptions than lines means that some are missing
+		if #(itemData[descriptionKey] or {}) > lineCounts[key] then
+			return false
+		end
+	end
+	return true
+end
 -- Rebuilds mod lines from the mod ids and rolled stats, so that they keep their mod tags
 -- When given the item's affix pool, also returns the prefixes and suffixes that can be selected when crafting
 function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 	local out = { implicit = {}, explicit = {}, enchant = {} }
-	-- Groups with stats that PoB can't describe yet
-	local undescribed = { }
 	local prefixes, suffixes = { }, { }
 	local affixLists = { Prefix = prefixes, Suffix = suffixes }
 	for group, itemModList in pairsSortByKey(itemData.mods or {}) do
@@ -1504,8 +1527,7 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 		for _, itemMod in ipairs(itemModList) do
 			local mod = findItemMod(itemMod.id)
 			-- Describe the stats as non-advanced lines
-			local lines, _, hasUndescribed = data.describeStats(itemMod.stats, "stat_descriptions")
-			undescribed[key] = undescribed[key] or hasUndescribed
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
 			local advancedLines, ranges = getAdvancedModLines(mod, lines)
 			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
 			for i, line in ipairs(advancedLines) do
@@ -1534,7 +1556,7 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 	for _, modLines in pairs(out) do
 		table.sort(modLines, function(a, b) return a.order < b.order or (a.order == b.order and a.index < b.index) end)
 	end
-	return out, prefixes, suffixes, undescribed
+	return out, prefixes, suffixes
 end
 function ImportTabClass:ImportItem(itemData, slotName)
 	if not slotName then
@@ -1671,23 +1693,20 @@ function ImportTabClass:ImportItem(itemData, slotName)
 	end
 	-- Magic and rare items keep their affixes, so that they can be recrafted
 	local base = (item.rarity == "MAGIC" or item.rarity == "RARE") and item.baseName and self.build.data.getItemBase(item.baseName)
-	local modLines, prefixes, suffixes, undescribed = self:BuildModLinesFromIds(itemData, base and itemLib.getAffixPool(base))
-	-- Stats added in a patch that PoB doesn't have data for yet can't be described, so their lines are missing
-	-- The game only merges lines, so fewer lines than in the mod descriptions also means that the descriptions need to be used instead
-	for key, descriptionKey in pairs(modDescriptionKeys) do
-		local descriptionLines = getModDescriptionLines(itemData[descriptionKey], key == "enchant")
-		if descriptionLines[1] and (undescribed[key] or #descriptionLines > #modLines[key]) then
-			modLines[key] = descriptionLines
-			if key == "explicit" then
-				-- Lines from descriptions aren't linked to affixes, so the item can't be crafted
-				base = nil
-			end
+	local modLines = {}
+	-- Sometimes we don't have the mods exported, in which case we use the descriptions GGG gives us
+	if canBuildModLinesFromIds(itemData) then
+		local prefixes, suffixes
+		modLines, prefixes, suffixes = self:BuildModLinesFromIds(itemData, base and itemLib.getAffixPool(base))
+		if base then
+			item.crafted = true
+			item.prefixes = prefixes
+			item.suffixes = suffixes
 		end
-	end
-	if base then
-		item.crafted = true
-		item.prefixes = prefixes
-		item.suffixes = suffixes
+	else
+		for key, descriptionKey in pairs(modDescriptionKeys) do
+			modLines[key] = getModDescriptionLines(itemData[descriptionKey], key == "enchant")
+		end
 	end
 	item.enchantModLines = modLines.enchant
 	item.runeModLines = { }

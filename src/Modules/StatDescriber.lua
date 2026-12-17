@@ -241,16 +241,14 @@ local function applySpecial(val, spec)
 		else
 			name = data.statLookups[spec.k][val[spec.v].min]
 		end
-		if not name then
-			return true
+		if name then
+			val[spec.v].min = name
+			val[spec.v].max = name
+			val[spec.v].fmt = "s"
 		end
-		val[spec.v].min = name
-		val[spec.v].max = name
-		val[spec.v].fmt = "s"
 	elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 	elseif spec.k then
 		ConPrintf("Unknown description function: %s", spec.k)
-		return true
 	end
 end
 
@@ -259,22 +257,17 @@ return function(stats, scopeName, quality)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
 	local describeStats = { }
-	-- Whether a stat can't be described, e.g. because it was added in a newer patch
-	local undescribed = false
 	for s, v in pairs(stats) do
 		if (type(v) == "number" and v ~= 0) or (type(v) == "table" and (v.min ~= 0 or v.max ~= 0)) then
-			local found = false
 			for depth, scope in ipairs(rootScope.scopeList) do
 				if scope[s] then
 					local descriptor = scope[scope[s]]
 					if descriptor[1] then
 						describeStats[descriptor.stats[1]] = { depth = depth, order = scope[s], description = scope[scope[s]] }
 					end
-					found = true
 					break
 				end
 			end
-			undescribed = undescribed or not found
 		end
 	end
 
@@ -307,7 +300,7 @@ return function(stats, scopeName, quality)
 		local desc = matchLimit(descriptor.description[1], val, quality)
 		if desc then
 			for _, spec in ipairs(desc) do
-				undescribed = applySpecial(val, spec) or undescribed
+				applySpecial(val, spec)
 			end
 			local statDesc = desc.text:gsub("{(%d)}", function(n) 
 				local v = val[tonumber(n)+1]
@@ -350,5 +343,5 @@ return function(stats, scopeName, quality)
 			end
 		end
 	end
-	return out, lineMap, undescribed
+	return out, lineMap
 end
