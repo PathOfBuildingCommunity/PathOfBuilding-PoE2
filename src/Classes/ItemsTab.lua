@@ -23,6 +23,8 @@ for itemType, file in pairs({
 	["Weapon"] = "icon_weapon",
 	["Wand"] = "icon_weapon",
 	["Sceptre"] = "icon_weapon",
+	["Staff"] = "icon_weapon",
+	["Quarterstaff"] = "icon_weapon",
 	["Bow"] = "icon_bow",
 	["Quiver"] = "icon_quiver",
 	["Shield"] = "icon_shield",
@@ -2644,7 +2646,7 @@ end
 
 -- Returns the slot icon matching the item's type, if there is one
 function ItemsTabClass:GetItemIcon(item)
-	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"])
+	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"] or (item.base and item.base.tags.shield and itemTypeIcons["Shield"]))
 end
 
 -- Returns the first slot in which the given item is equipped
