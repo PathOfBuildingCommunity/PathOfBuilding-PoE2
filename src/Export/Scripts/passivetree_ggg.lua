@@ -324,6 +324,10 @@ for id, node in pairsSortByKey(data.nodes) do
 		nodeData.stats = { }
 		for _, stat in ipairs(node.stats) do
 			table.insert(nodeData.stats, sanitiseText(escapeGGGString(stat)))
+			for id, display in stat:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+				nodeData.keywords = nodeData.keywords or { }
+				nodeData.keywords[display ~= "" and display or id] = id
+			end
 		end
 	end
 
