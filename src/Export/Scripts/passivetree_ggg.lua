@@ -271,6 +271,18 @@ for id, node in pairsSortByKey(data.nodes) do
 		["stringId"] = node.id
 	}
 
+	-- Anoint recipe. GGG names the emotions by item ("DilutedLiquidIre", "LiquidEnvy"), the anoint popup uses the emotion ("Ire", "Envy")
+	if node.recipe then
+		nodeData["recipe"] = { }
+		for _, itemName in ipairs(node.recipe) do
+			local emotion = itemName:match("^%a-Liquid(%a+)$")
+			if not emotion then
+				printf("Unknown anoint emotion " .. itemName .. " on node " .. nodeId)
+			end
+			table.insert(nodeData["recipe"], emotion or itemName)
+		end
+	end
+
 	-- Fix background for ascendancyStart
 	if node.ascendancyId then
 		if not node.isJewelSocket then
