@@ -4741,7 +4741,7 @@ function calcs.offence(env, actor, activeSkill)
 			-- faster/slower leech clamped to max 99% slower, to avoid div by 0
 			local leechRateMod = m_max(calcLib.mod(skillModList, cfg, res .. "LeechRate"), 0.01)
 			output[res .. "LeechDuration"] = data.misc.LeechBaseDuration * (1 / leechRateMod)
-			output[res .. "LeechInstances"] = output[res .. "LeechDuration"] * handHitRate -- # of simultaneously active leech instances for this hand
+			output[res .. "LeechInstances"] = skillData.showAverage and 1 or (output[res .. "LeechDuration"] * handHitRate) -- # of simultaneously active leech instances for this hand
 			output[res .. "LeechAmountAvg"] = critChance * (output[res .. "LeechAmountCritAvg"] or 0) + (1 - critChance) * (output[res .. "LeechAmountHitAvg"] or 0)
 		end
 
@@ -4777,7 +4777,7 @@ function calcs.offence(env, actor, activeSkill)
 			output[res .. "LeechBaseMax"] = baseMax
 
 			if breakdown and baseMax > 0 then
-				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate, leechPassData, totalCritMax, rollData)
+				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate, leechPassData, totalCritMax, rollData, skillData.showAverage)
 			end
 		end
 
@@ -5201,10 +5201,19 @@ function calcs.offence(env, actor, activeSkill)
 					local pooledAmount = (mhAmount > 0 and ohAmount > 0) and calcPooledDualWieldLeech(output.MainHand, output.OffHand, res, mhInstances, ohInstances) or 0
 					effectiveRaw = m_max(mhAmount, ohAmount, pooledAmount)
 					activeInstances = m_max(mhInstances, ohInstances)
+					if skillData.showAverage then
+						-- Single attack hits with both weapons, so instant leech sums both hands
+						output[res .. "LeechAmountAvg"] = (output.MainHand[res .. "LeechAmountAvg"] or 0) + (output.OffHand[res .. "LeechAmountAvg"] or 0)
+					end
 				else
 					-- Alternating weapons
+					if skillData.showAverage then
+						-- Single attack swings one weapon (50% MH / 50% OH), never both
+						mhInstances = mhInstances * 0.5
+						ohInstances = ohInstances * 0.5
+					end
 					activeInstances = mhInstances + ohInstances
-					if activeInstances > 0 and activeInstances < 1 then
+					if activeInstances > 0 and (activeInstances < 1 or skillData.showAverage) then
 						-- Non-overlapping alternating hits: each hand runs separately during its share of uptime
 						effectiveRaw = (mhAmount * mhInstances + ohAmount * ohInstances) / activeInstances
 						alternatingNonOverlap = true
@@ -5234,7 +5243,7 @@ function calcs.offence(env, actor, activeSkill)
 		-- Hit-based leech (affected by 40k dmg cap & enemy leech resistance)
 		local hitAvgScaled = (output[res .. "LeechAmountAvg"] or 0) * amountMod * enemyLeechResMod
 		local hitInstantPerHit = hitAvgScaled * instantProp
-		local hitInstantRate = hitInstantPerHit * hitRate
+		local hitInstantRate = skillData.showAverage and 0 or (hitInstantPerHit * hitRate)
 		local hitOverTimeScaled = effectiveRaw * amountMod * enemyLeechResMod
 		local hitOverTimeAmount = hitOverTimeScaled * (1 - instantProp)
 		local hitOverTimeRate = duration > 0 and (hitOverTimeAmount / duration) * recoveryRateMod * m_min(activeInstances, 1) or 0
@@ -5244,7 +5253,7 @@ function calcs.offence(env, actor, activeSkill)
 		output[res .. "LeechRateOverTime"] = hitOverTimeRate
 		output[res .. "LeechAmountTotal"] = hitOverTimeAmount + hitInstantPerHit
 		output[res .. "LeechRateTotal"] = hitInstantRate + hitOverTimeRate
-		output[res .. "LeechAmountPerHit"] = hitInstantPerHit + hitAvgScaled * (1 - instantProp) * recoveryRateMod
+		output[res .. "LeechAmountPerHit"] = hitInstantPerHit + (skillData.showAverage and (hitOverTimeAmount * m_min(activeInstances, 1)) or (hitAvgScaled * (1 - instantProp))) * recoveryRateMod
 
 		if leechBreakdownData then
 			leechBreakdownData[res] = {
@@ -5262,6 +5271,8 @@ function calcs.offence(env, actor, activeSkill)
 				alternatingNonOverlap = alternatingNonOverlap,
 				mhAmount = mhAmount,
 				ohAmount = ohAmount,
+				mhAvg = isAttack and (output.MainHand[res .. "LeechAmountAvg"] or 0) or 0,
+				ohAvg = isAttack and (output.OffHand[res .. "LeechAmountAvg"] or 0) or 0,
 				mhInstances = mhInstances,
 				ohInstances = ohInstances,
 			}
