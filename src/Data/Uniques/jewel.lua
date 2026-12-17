@@ -331,12 +331,13 @@ Variant: Kurgal
 Variant: Tecrod
 Variant: Ulaman
 Radius: Very Large
-{variant:1}Glorifying the defilement of (100-8000) souls in tribute to Amanamu
-{variant:2}Glorifying the defilement of (100-8000) souls in tribute to Kulemak
-{variant:3}Glorifying the defilement of (100-8000) souls in tribute to Kurgal
-{variant:4}Glorifying the defilement of (100-8000) souls in tribute to Tecrod
-{variant:5}Glorifying the defilement of (100-8000) souls in tribute to Ulaman
+{variant:1}Glorifying the defilement of (79-30977) souls in tribute to Amanamu
+{variant:2}Glorifying the defilement of (79-30977) souls in tribute to Kulemak
+{variant:3}Glorifying the defilement of (79-30977) souls in tribute to Kurgal
+{variant:4}Glorifying the defilement of (79-30977) souls in tribute to Tecrod
+{variant:5}Glorifying the defilement of (79-30977) souls in tribute to Ulaman
 Passives in radius are Conquered by the Abyssals
+Desecration makes this item unstable
 Historic
 ]],
 }
