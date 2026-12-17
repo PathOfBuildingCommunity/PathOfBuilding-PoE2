@@ -584,7 +584,7 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Movement] then
 				condList["UsedMovementSkillRecently"] = true
 			end
-			if skillFlags.minion and not skillFlags.duration then
+			if skillFlags.minion and skillFlags.duration then
 				condList["UsedMinionSkillRecently"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
@@ -2253,6 +2253,8 @@ function calcs.perform(env, skipEHP)
 	local buffs = { }
 	env.buffs = buffs
 	local guards = { }
+	-- used for a stable iteration order
+	local guardOrder = { }
 	local minionBuffs = { }
 	env.minionBuffs = minionBuffs
 	local debuffs = { }
@@ -2423,6 +2425,9 @@ function calcs.perform(env, skipEHP)
 						local inc = modStore:Sum("INC", skillCfg, "BuffEffect", "BuffEffectOnSelf", "BuffEffectOnPlayer")
 						local more = modStore:More(skillCfg, "BuffEffect", "BuffEffectOnSelf") * calcLib.mod(modStore, skillCfg, "Magnitude")
 						srcList:ScaleAddList(buff.modList, (1 + inc / 100) * more)
+						if not guards[buff.name] then
+							t_insert(guardOrder, buff.name)
+						end
 						mergeBuff(srcList, guards, buff.name)
 					end
 				end
@@ -3354,7 +3359,8 @@ function calcs.perform(env, skipEHP)
 	-- Process guard buffs
 	local guardSlots = { }
 	local nonVaal = false
-	for name, modList in pairs(guards) do
+	for _, name in ipairs(guardOrder) do
+		local modList = guards[name]
 		if name == "Vaal Molten Shell" then
 			wipeTable(guardSlots)
 			nonVaal = false

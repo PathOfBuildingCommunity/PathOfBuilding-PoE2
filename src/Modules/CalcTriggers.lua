@@ -100,11 +100,6 @@ local function calcMaxEnergy(env, metaSkill, breakdown)
 	return maxEnergy, triggeredSkills
 end
 
----@param skill ActiveSkill
-local function canHit(skill)
-	return skill.skillTypes[SkillType.Attack] or skill.skillTypes[SkillType.Damage]
-end
-
 ---@param output Output
 ---@param kind "StoredCritAvg"|"StoredCombinedAvg"
 ---@return number
@@ -290,7 +285,8 @@ end
 ---@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
 ---@param allowTriggered boolean? Also accept skills that are themselves triggered
 local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
-	return canHit(skill) and (allowFakeHit or not getSkillFlags(env, skill).fakeHit) and isUseSource(env, skill, sourceCond, allowTriggered)
+	local flags = getSkillFlags(env, skill)
+	return flags.hit and (allowFakeHit or not flags.fakeHit) and isUseSource(env, skill, sourceCond, allowTriggered)
 end
 
 -- Source skill calculations, shared by one calculator override's passes
