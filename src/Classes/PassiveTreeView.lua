@@ -1966,9 +1966,11 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
+		tooltip.keywords = mNode.keywords
 		for i, line in ipairs(mNode.sd) do
 			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
+		tooltip.keywords = nil
 		-- add child tooltip for skills
 		self.skillTooltip:Clear()
 		self.skillTooltip.maxWidth = 600
