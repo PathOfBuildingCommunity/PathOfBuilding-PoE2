@@ -2338,22 +2338,39 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	local uniqueItem = item.rarity == "UNIQUE" or item.rarity == "RELIC"
 	local jewellery = item.type == "Ring" or item.type == "Amulet" or item.type == "Belt"
+	local itemIsShield = item.base.tags and item.base.tags.shield
+	-- Rune names that already have a direct entry for this item's own type
+	local hasDirectEntry = { }
+	for _, rune in ipairs(runeModLines) do
+		if rune.slot == specificType then
+			hasDirectEntry[rune.name] = true
+		end
+	end
 	for _, rune in ipairs(runeModLines) do
 		if rune.slot == "None" then
 			t_insert(runes, rune)
-		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
-			local addedRune = addedRunes[rune.name]
-			if not addedRune then
-				addedRune = copyTable(rune, true)
-				addedRune.lines = { }
-				addedRune.modLines = { }
-				t_insert(runes, addedRune)
-				addedRunes[rune.name] = addedRune
+		else
+			local isDirectMatch = rune.slot == baseType or rune.slot == specificType
+			local isSoulCoreMatch = not isDirectMatch and rune.type == "SoulCore" and soulCoreTypes[rune.slot]
+			-- A shield base already gets its own shield-type entry (targe, buckler, etc.),
+			-- so the generic shield entry would be listed a second time
+			if isSoulCoreMatch and itemIsShield and rune.slot == "shield" and hasDirectEntry[rune.name] then
+				isSoulCoreMatch = false
 			end
-			addedRune.label = addedRune.label or rune.label
-			for index, line in ipairs(rune.lines) do
-				t_insert(addedRune.lines, line)
-				t_insert(addedRune.modLines, rune.modLines[index])
+			if (isDirectMatch or isSoulCoreMatch) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
+				local addedRune = addedRunes[rune.name]
+				if not addedRune then
+					addedRune = copyTable(rune, true)
+					addedRune.lines = { }
+					addedRune.modLines = { }
+					t_insert(runes, addedRune)
+					addedRunes[rune.name] = addedRune
+				end
+				addedRune.label = addedRune.label or rune.label
+				for index, line in ipairs(rune.lines) do
+					t_insert(addedRune.lines, line)
+					t_insert(addedRune.modLines, rune.modLines[index])
+				end
 			end
 		end
 	end

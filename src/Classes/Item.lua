@@ -1592,9 +1592,16 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 
 			local statGroupedRunes = { }
 			local broadItemType, specificItemType = self:GetSocketedAugmentTypes()
+			local itemIsShield = self.base.tags.shield
 			for runeName, runeMods in pairs(data.itemMods.Runes) do
 				for slotType, slotMod in pairs(runeMods) do
-					if slotType == broadItemType or slotType == specificItemType or (slotMod.type == "SoulCore" and self.socketedSoulCoreTypes[slotType]) then
+					local isDirectMatch = slotType == broadItemType or slotType == specificItemType
+					local isSoulCoreMatch = not isDirectMatch and slotMod.type == "SoulCore" and self.socketedSoulCoreTypes[slotType]
+					-- A shield item already gets its own shield-type entry, so the generic shield soul core entry would double count
+					if isSoulCoreMatch and itemIsShield and slotType == "shield" then
+						isSoulCoreMatch = false
+					end
+					if isDirectMatch or isSoulCoreMatch then
 						local effectModifier = gameSocketedAugmentEffectModifiers.SocketedAugmentItemEffect + (gameSocketedAugmentEffectModifiers["Socketed" .. slotMod.type .. "Effect"] or 0)
 						local valueScalar = effectModifier ~= 0 and 1 + effectModifier
 						local addModToGroupedRunes = function(modLine)
@@ -2338,6 +2345,7 @@ function ItemClass:UpdateRunes()
 	end
 	local baseType, specificType = self:GetSocketedAugmentTypes()
 	local soulCoreTypes = self.socketedSoulCoreTypes
+	local itemIsShield = self.base.tags and self.base.tags.shield
 	for i = 1, self.itemSocketCount do
 		local name = self.runes[i]
 		if name and name ~= "None" then
@@ -2352,7 +2360,10 @@ function ItemClass:UpdateRunes()
 				end
 				for soulCoreType in pairs(soulCoreTypes) do
 					local soulCoreMod = rune[soulCoreType]
-					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" then
+					-- A shield base already gets its own shield-type entry (targe, buckler, etc.),
+					-- so the generic shield entry would be counted a second time
+					local redundantShield = itemIsShield and soulCoreType == "shield" and rune[specificType]
+					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" and not redundantShield then
 						t_insert(gatheredMods, soulCoreMod)
 					end
 				end
