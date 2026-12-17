@@ -239,11 +239,15 @@ UniqueAddedThornsPerRune
 Tidebreaker
 Pointed Maul
 League: Dawn of the Hunt
-UniqueLocalIncreasedPhysicalDamagePercent13
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent13[120,150]
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent13
 UniqueGlobalIncreaseMeleeSkillGemLevel1
 UniqueIntelligence39
 UniqueLocalStunDamageIncrease2
 UniqueLocalAllDamageCanChill1
+{version:2}UniqueGrantsTriggerAnchorDrop1
 ]],[[
 Twisted Empyrean
 Aberrant Sledge

@@ -22,14 +22,17 @@ Enemies in your Presence have at least 10% of Life Reserved
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
-Variant: Pre 0.1.1
-Variant: Current
-+(100-150) to Accuracy Rating
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:3}(40-60)% increased Armour
+{version:1,2}+(100-150) to Accuracy Rating
 +(60-80) to maximum Life
-{variant:2}+(20-25)% to Fire Resistance
+{version:2,3}+(20-25)% to Fire Resistance
 25% increased Light Radius
-Leeching Life from your Hits causes Allies in your Presence to
-also Leech the same amount of Life
+Leeching Life from your Hits causes Allies in your Presence to also Leech the same amount of Life
+{version:3}UniqueLifeLeechAlsoBasedOnFireDamage1
+{version:3}UniqueLifeLeechPhysicalAgainstIgnitedEnemies1
 ]],[[
 Deidbell
 Elite Greathelm
@@ -43,14 +46,18 @@ Warcry Skills have (20-30)% increased Area of Effect
 ]],[[
 Ezomyte Peak
 Soldier Greathelm
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 (50-100)% increased Armour
-{variant:1}+(30-50) to maximum Life
-{variant:2}+(50-80) to maximum Life
-{variant:2}(3-6) Life Regeneration per second
-(15-25)% increased Area of Effect
-Unwavering Stance
+{version:1}+(30-50) to maximum Life
+{version:2,3}+(50-80) to maximum Life
+{version:2,3}(3-6) Life Regeneration per second
+{version:3}+(100-160) to Stun Threshold
+{version:1,2}(10-20)% increased Area of Effect
+{version:3}(15-25)% increased Area of Effect
+{version:1,2}Unwavering Stance
+{version:3}Unwavering Stance
 ]],[[
 Horns of Bynden
 Rusted Greathelm
@@ -107,16 +114,20 @@ Variant: Current
 ]],[[
 Elevore
 Hunter Hood
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 (50-80)% increased Evasion Rating
-{variant:1}+(10-20) to Dexterity
-{variant:2,3}+(20-30) to Dexterity
-{variant:2}+1 Charm Slot
-{variant:3}+(1-2) Charm Slot
-{variant:1,2}Charms gain 0.5 charges per Second
-{variant:3}Charms gain 1 charge per Second
+{version:1}+(10-20) to Dexterity
+{version:2,3,4}+(20-30) to Dexterity
+{version:4}Charms use no Charges
+{version:1,2}Charms gain 0.5 charges per Second
+{version:3}Charms gain 1 charge per Second
+{version:2}+1 Charm Slot
+{version:3}+(1-2) Charm Slot
+{version:4}UniqueLifePerEquippedCharm1
+{version:4}UniqueUseRandomCharmWhenYouDeflect1
 ]],[[
 Goldrim
 Felt Cap
@@ -128,10 +139,10 @@ Heatshiver
 Velvet Cap
 League: Dawn of the Hunt
 (50-70)% increased Evasion Rating
-Gain 1% of Cold damage as Extra Fire damage per 1% Chill Magnitude on enemy
 +(60-100) to maximum Mana
 +(20-30)% to Fire Resistance
 +(20-30)% to Cold Resistance
+Gain 1% of Cold damage as Extra Fire damage per 1% Chill Magnitude on enemy
 ]],[[
 Innsmouth
 Shabby Hood
@@ -148,17 +159,23 @@ Covert Hood
 (40-60)% increased Evasion Rating
 +(100-150) to Accuracy Rating
 +(40-60) to maximum Mana
-100% increased Culling Strike Threshold
+UniqueCullingStrikeThreshold1
 ]],[[
 Radiant Grief
 Lace Hood
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Radiance
 (80-100)% increased Evasion Rating
-+(25-35)% to Fire Resistance
+{version:3}+(30-50) to maximum Life
+{version:1,2}+(15-25)% to Fire Resistance
+{version:3}+(25-35)% to Fire Resistance
 30% increased Light Radius
-{variant:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
-{variant:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage
+{version:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
+{version:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage
+{version:3}UniqueLightRadiusToIgniteMagnitude1
 ]],[[
 Starkonja's Head
 Leatherbound Hood
@@ -439,21 +456,23 @@ Enemies in your Presence count as being on Low Life
 Keeper of the Arc
 Spiritbone Crown
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Requires Level 62
-{variant:1}(100-150)% increased Armour and Energy Shield
-{variant:2}(150-250)% increased Armour and Energy Shield
-{variant:3}(240-340)% increased Armour and Energy Shield
+{version:1}(100-150)% increased Armour and Energy Shield
+{version:2}(150-250)% increased Armour and Energy Shield
+{version:3,4}(240-340)% increased Armour and Energy Shield
 (15-25) Life Regeneration per second
 (15-25)% increased Mana Regeneration Rate
-{variant:1}Alternating every 5 seconds:
-{variant:1}Take 30% less Damage from Hits
-{variant:1}Take 30% less Damage over time
-{variant:2,3}Alternating every 5 seconds:
-{variant:2,3}Take 40% less Damage from Hits
-{variant:2,3}Take 40% less Damage over time
+{version:1}Alternating every 5 seconds:
+{version:1}Take 30% less Damage from Hits
+{version:1}Take 30% less Damage over time
+{version:2,3}Alternating every 5 seconds:
+{version:2,3}Take 40% less Damage from Hits
+{version:2,3}Take 40% less Damage over time
+{version:4}UniqueKeeperAlternatingDamageTaken1
 ]],[[
 Vestige of Darkness
 Tenebrous Crown
@@ -475,14 +494,16 @@ You have no Elemental Resistances
 [[
 Atsak's Sight
 Veiled Mask
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}(100-150)% increased Evasion and Energy Shield
-{variant:1}(20-40)% increased Critical Hit Chance
-{variant:2}(30-40)% increased Critical Hit Chance
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}(100-150)% increased Evasion and Energy Shield
+{version:1}(20-40)% increased Critical Hit Chance
+{version:2,3}(30-40)% increased Critical Hit Chance
 +(10-20) to Dexterity
 +(10-20) to Intelligence
 Critical Hits Poison the enemy
+{version:3}UniqueGrantsPoisonCoating1
 ]],[[
 Glimpse of Chaos
 Tribal Mask

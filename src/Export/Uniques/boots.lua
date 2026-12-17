@@ -16,14 +16,19 @@ UniqueCannotBeLightStunnedByDeflectedHits1
 ]],[[
 Birth of Fury
 Stone Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueMovementVelocity20[15,15]
-{variant:2}UniqueMovementVelocity20
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueMovementVelocity20[15,15]
+{version:2,3}UniqueMovementVelocity20
 UniqueIncreasedLife34
-{variant:1}UniqueFireResist21[10,20]
-{variant:2}UniqueFireResist21
-UniqueBurningGroundWhileMovingMaximumLife1
+{version:1}UniqueFireResist21[10,20]
+{version:2,3}UniqueFireResist21
+{version:1,2}UniqueBurningGroundWhileMovingMaximumLife1
+{version:3}UniqueArmourAppliesToFireDamage2
+{version:3}UniqueCannotGainFlammability1
+{version:3}UniqueGrantsFlamewalker1
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRating7
 ]],[[
 Corpsewade
 Iron Greaves
@@ -34,25 +39,33 @@ UniqueTriggerDecomposeOnStep1
 ]],[[
 The Infinite Pursuit
 Bronze Greaves
-Variant: Pre 0.1.1
-Variant: Current
-UniqueMovementVelocity9
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueMovementVelocity9[10,10]
+{version:3}UniqueMovementVelocity9
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent16
 UniqueIncreasedLife23
-UniqueAilmentChanceRecieved1
-{variant:1}UniqueMovementVelocityWithAilment1[20,20]
-{variant:2}UniqueMovementVelocityWithAilment1
+{version:1,2}UniqueAilmentChanceRecieved1
+{version:1}UniqueMovementVelocityWithAilment1[20,20]
+{version:2}UniqueMovementVelocityWithAilment1
+{version:3}UniqueGrantsBonespearFieldSkill1
+{version:3}UniqueHazardCriticalDamage1
+{version:3}UniqueHazardCriticalStrikeChance1
 ]],[[
 Legionstride
 Rough Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent4
-{variant:2}UniqueLocalIncreasedPhysicalDamageReductionRating4
-{variant:1}UniqueStunThreshold5[30,50]
-{variant:2}UniqueStunThreshold5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent4
+{version:2,3}UniqueLocalIncreasedPhysicalDamageReductionRating4
+{version:1}UniqueStunThreshold5[30,50]
+{version:2,3}UniqueStunThreshold5
 UniqueRangedAttackDamageTaken1
 UniqueBlockPercent1
+{version:3}UniqueBlockChanceWhileSprinting1
+{version:3}UniqueSprintSpeed1
 ]],[[
 Trampletoe
 Trimmed Greaves
@@ -142,14 +155,17 @@ UniqueNoSlowPotency1
 ]],[[
 Windscream
 Feathered Sandals
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueMovementVelocity14[10,15]
-{variant:2}UniqueMovementVelocity14
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueMovementVelocity14[10,15]
+{version:2}UniqueMovementVelocity14[10,20]
+{version:3}UniqueMovementVelocity14
 UniqueLocalIncreasedEnergyShieldPercent15
 UniqueIntelligence23
-{variant:2}UniqueCurseCastSpeed1
+{version:2,3}UniqueCurseCastSpeed1
 UniqueCurseNoActivationDelay1
+{version:3}UniqueKeystoneWhispersOfDoom1
 ]],[[
 Wondertrap
 Silk Slippers
@@ -188,12 +204,15 @@ UniqueIronReflexes1
 ]],[[
 Obern's Bastion
 Stacked Sabatons
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion18
 UniqueLifeRegeneration8
 UniqueStunRecovery1
 UniqueReducedChillDuration1
 UniqueReducedFreezeDuration1
 UniqueReducedShockDuration1
+{version:2}UniqueGrantsBastionOfLight1
 ]],[[
 Shankgonne
 Covered Sabatons
@@ -249,16 +268,19 @@ UniqueDodgeRollPhasing1
 ]],[[
 Powertread
 Hunting Shoes
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1,2}UniqueMovementVelocity17[10,15]
-{variant:3}UniqueMovementVelocity17
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueMovementVelocity17[10,15]
+{version:3,4}UniqueMovementVelocity17
 UniqueLocalIncreasedEvasionAndEnergyShield11
 UniqueIntelligence26
 UniqueMaximumPowerCharges1
-{variant:1}UniqueCriticalMultiplierPerPowerCharge1[8,8]
-{variant:2,3}UniqueCriticalMultiplierPerPowerCharge1
+{version:1}UniqueCriticalMultiplierPerPowerCharge1[8,8]
+{version:2,3}UniqueCriticalMultiplierPerPowerCharge1
+{version:4}UniqueGrantsPowerLeylines1
+{version:4}UniquePowerChargeRemnantChance1
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[

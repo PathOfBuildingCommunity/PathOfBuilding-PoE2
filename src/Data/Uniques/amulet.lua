@@ -39,17 +39,20 @@ Critical Hits ignore Enemy Monster Elemental Resistances
 ]],[[
 Carnage Heart
 Amber Amulet
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}20% reduced maximum Life
 {tags:attribute}+(10-20) to all Attributes
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
-{variant:1}{tags:life}100% increased amount of Life Leeched
-{variant:2,3}{tags:life}(100-200)% increased amount of Life Leeched
-{variant:3}50% increased Damage while Leeching
+{version:4}{tags:life,physical,attack}Leech 25% of Physical Attack Damage as Life
+{version:1}{tags:life}100% increased amount of Life Leeched
+{version:2,3}{tags:life}(100-200)% increased amount of Life Leeched
+{version:3}(25-50)% increased Damage while Leeching
+{version:4}50% increased Damage while Leeching
 ]],[[
 Choir of the Storm
 Jade Amulet
@@ -84,15 +87,19 @@ Implicits: 1
 ]],[[
 The Everlasting Gaze
 Azure Amulet
-Variant: Pre 0.2.0
-Variant: Current
-Implicits: 1
+Version: Pre 0.2.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 2
+{version:3}Grants Skill: Level (1-20) Blessing of Lunaris
 {tags:mana}(20-30)% increased Mana Regeneration Rate
-{variant:1}{tags:mana}+50 to maximum Mana
-{variant:2}{tags:mana}+(40-60) to maximum Mana
+{version:1}{tags:mana}+50 to maximum Mana
+{version:2,3}{tags:mana}+(40-60) to maximum Mana
+{version:3}{tags:life}(4-6) Life Regeneration per second
 {tags:mana}(40-60)% increased Mana Regeneration Rate
-{variant:1}{tags:defences}Gain (20-30)% of maximum Mana as Extra maximum Energy Shield
-{variant:2}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
+{version:1}{tags:defences}Gain (20-30)% of maximum Mana as Extra maximum Energy Shield
+{version:2,3}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
+{version:3}{tags:defences,life}Zealot's Oath
 ]],[[
 Eventide Petals
 Veridical Chain
@@ -173,7 +180,7 @@ Implicits: 1
 {tags:mana}(20-30)% increased Mana Regeneration Rate
 25% increased Light Radius
 Life Recovery from Regeneration is not applied
-Every 4 seconds, Recover 4 Life for every 0.2 Life Recovery per second from Regeneration
+UniqueRecoverLifeBasedOnRegen1
 ]],[[
 Immaculate Adherence
 Solar Amulet
@@ -189,70 +196,103 @@ Implicits: 1
 ]],[[
 Ligurium Talisman
 Lapis Amulet
+Version: Pre 1.0.0
+Version: Current
 Requires Level 35
-Implicits: 1
+Implicits: 2
+{version:2}Grants Skill: Level (1-20) Self Sacrifice
 {tags:attribute}+(10-15) to Intelligence
 {tags:defences}+(30-40) to maximum Energy Shield
-+(30-35) to Spirit
+{version:1}+(25-35) to Spirit
+{version:2}+(30-35) to Spirit
 {tags:attribute}+(20-30) to Intelligence
 Life Regeneration is applied to Energy Shield instead
 ]],[[
 The Pandemonius
 Lapis Amulet
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Requires Level 52
-Implicits: 1
+Implicits: 2
+{version:3}Grants Skill: Level (1-20) Heart of Ice
 {tags:attribute}+(10-15) to Intelligence
-{variant:1}{tags:cold}+(20-30)% to Cold Resistance
-{variant:2}{tags:cold}+(50-100)% to Cold Resistance
-{tags:cold}Damage Penetrates 75% Cold Resistance
+{version:1}{tags:cold}+(20-30)% to Cold Resistance
+{version:2,3}{tags:cold}+(50-100)% to Cold Resistance
+{version:1,2}{tags:cold}Damage Penetrates 75% Cold Resistance
 Blind Chilled enemies on Hit
+{version:3}UniqueFrozenInvertRes1
 ]],[[
 Revered Resin
 Amber Amulet
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}+(40-60) to maximum Life
 {tags:life}(20-30)% increased Flask Life Recovery rate
-Life Flasks gain (0.3-0.5) charges per Second
+{version:1}Life Flasks gain (0.17-0.25) charges per Second
+{version:2}Life Flasks gain (0.3-0.5) charges per Second
 ]],[[
 Rondel of Fragility
 Lunar Amulet
-Implicits: 1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 2
+{version:2}Grants Skill: Level (1-20) Empower Medallion
 {tags:defences}+(20-30) to maximum Energy Shield
-{tags:speed}10% increased Skill Speed
-(12-15)% increased Critical Hit Chance
-{tags:fire,cold,lightning}-10% to all Elemental Resistances
-(20-30)% increased Damage
+{version:1}{tags:speed}(15-30)% increased Skill Speed
+{version:2}{tags:speed}10% increased Skill Speed
+{version:1}(20-30)% increased Critical Hit Chance
+{version:2}(12-15)% increased Critical Hit Chance
+{version:1}{tags:fire,cold,lightning}-30% to all Elemental Resistances
+{version:2}{tags:fire,cold,lightning}-10% to all Elemental Resistances
+{version:1}(30-50)% increased Damage
+{version:2}(20-30)% increased Damage
 ]],[[
 Serpent's Egg
 Gold Amulet
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 (12-20)% increased Rarity of Items found
+{version:2}{tags:fire,caster}+(1-2) to Level of all Fire Spell Skills
+{version:2}{tags:cold,caster}+(1-2) to Level of all Cold Spell Skills
+{version:2}{tags:lightning,caster}+(1-2) to Level of all Lightning Spell Skills
+{version:2}{tags:chaos,caster}+(1-2) to Level of all Chaos Spell Skills
 {tags:attribute}+(10-20) to all Attributes
 {tags:chaos}+(17-23)% to Chaos Resistance
 {tags:mana}(20-30)% increased Mana Regeneration Rate
+{version:2}{tags:physical,caster}+(1-2) to Level of all Physical Spell Skills
 Gain an additional Charge when you gain a Charge
 ]],[[
 Stone of Lazhwar
 Lapis Amulet
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 {tags:attribute}+(10-15) to Intelligence
 {tags:mana}+(50-100) to maximum Mana
 {tags:caster,speed}(15-25)% increased Cast Speed
-+(15-25)% to Block Chance while holding a Focus
+{version:1}+(15-25)% to Block Chance while holding a Focus
+{version:2}{tags:mana}(20-30)% increased Mana Cost Efficiency
+{version:2}{tags:mana}Lose 10% of your maximum Mana when you Block
+{version:2}UniqueBlockPerMaximumMana1
+{version:2}UniqueStoneOfLazhwarBlockEffect
 ]],[[
 Surefooted Sigil
 Jade Amulet
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
-{tags:attribute}+(10-15) to Dexterity
+{version:2}{tags:attribute}+(10-15) to Dexterity
 {tags:life}+(40-60) to maximum Life
-{tags:attribute}+(10-15) to Dexterity
+{version:1}{tags:attribute}+(5-15) to Dexterity
 +1 metre to Dodge Roll distance
 50% increased Evasion Rating if you've Dodge Rolled Recently
+{version:2}UniqueGainAgilityOnLanding1
 ]],[[
 Strugglescream
 Stellar Amulet

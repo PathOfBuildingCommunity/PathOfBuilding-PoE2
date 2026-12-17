@@ -63,7 +63,7 @@ Grants Skill: Spear Throw
 Bleeding you inflict deals damage (10-20)% faster
 Adds (14-26) to (27-32) Physical Damage
 Adds (33-41) to (47-53) Fire Damage
-(15-25)% chance to inflict Bleeding on Hit
+(15-25)% chance to cause Bleeding on Hit
 Aggravating any Bleeding with this Weapon also Aggravates all Ignites on the target
 (25-40)% chance to Aggravate Bleeding on Hit
 ]],[[
@@ -77,7 +77,7 @@ Grants Skill: Spear Throw
 Adds (2-3) to (6-8) Physical Damage
 {variant:2}Deal no Elemental Damage
 20% increased Melee Strike Range with this weapon
-Poison inflicted with this weapon is Necrotic
+Any number of Poisons from this Weapon can affect a target at the same time
 Always Poison on Hit with this weapon
 ]],[[
 Skysliver

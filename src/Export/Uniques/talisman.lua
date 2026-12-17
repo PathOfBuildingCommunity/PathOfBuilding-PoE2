@@ -45,11 +45,14 @@ UniqueDamagePerMinion1
 Spiteful Floret
 Nettle Talisman
 League: Runes of Aldur
+Version: Pre 1.0.0
+Version: Current
 UniqueSanguineRevelrySkill1
 UniqueLocalIncreasedPhysicalDamagePercent23
 UniqueLocalIncreasedAttackSpeed29
 UniqueStrength48
-UniqueLocalChanceToBleed3
+{version:1}UniqueLocalChanceToBleed3[20,30]
+{version:2}UniqueLocalChanceToBleed3
 UniqueLifeRecoupPerRage1
 ]],[[
 Surge of the Tide

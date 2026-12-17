@@ -33,27 +33,37 @@ UniqueLifeGainedFromEnemyDeath10
 ]],[[
 Enezun's Charge
 Volatile Wand
-UniqueSpellDamageOnWeapon4
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon4
 UniqueSpellCriticalStrikeChance2
 UniqueManaGainedFromEnemyDeath9
 UniqueChanceToNotConsumeCorpse1
+{version:2}UniqueMoreSpellDamageOnWand2
 ]],[[
 Lifesprig
 Attuned Wand
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedMana1
 UniqueGlobalSpellGemsLevel1
 UniqueIncreasedCastSpeed1
-UniqueLeechLifeOnSpellCast1
+{version:1}UniqueLeechLifeOnSpellCast1
+{version:2}UniqueLifeRegenOnSpellCast1
+{version:2}UniqueOvergrowPlantAfterSpendingMana1
 ]],[[
 Liminal Coil
 Twisted Wand
 League: Runes of Aldur
-UniqueSpellDamageOnWeapon12
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon12
 UniqueIncreasedCastSpeed21
 UniqueCurseMagnitudeIsZero1
 UniqueCursesIgnoreLimit1
 UniqueSpellDamageAsExtraChaosPerCurse1
 UniqueSpellDamageAsExtraPhysicalPerCurse1
+{version:2}UniqueMoreSpellDamageOnWand5
 ]],[[
 Runeseeker's Call
 Runic Fork
@@ -65,17 +75,23 @@ UniqueLocalIncreasedRuneEffect1
 ]],[[
 Sanguine Diviner
 Bone Wand
-UniqueSpellDamageOnWeapon2
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon2
 UniqueLifeGainedFromEnemyDeath7
 UniqueGlobalChanceToBleed3
 UniqueSpellLifeCostPercent1
+{version:2}UniqueMoreSpellDamageOnWand1
 ]],[[
 The Wicked Quill
 Withered Wand
 League: Dawn of the Hunt
-UniqueSpellDamageOnWeapon6
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon6
 UniqueIncreasedMana41
 UniqueChaosResist29
 UniqueSpellWitherOnHitChance1
+{version:2}UniqueMoreSpellDamageOnWand3
 ]],
 }

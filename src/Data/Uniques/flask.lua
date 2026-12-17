@@ -18,6 +18,7 @@ Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
 Version: Pre 0.4.0
 Version: Pre 0.5.0
+Version: Pre 1.0.0
 Version: Current
 {version:1,2}Instant Recovery
 (100-150)% increased Charges per use
@@ -25,6 +26,7 @@ Version: Current
 {version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
 {version:1}Excess Life Recovery added as Guard for 10 seconds
 {version:2}Excess Life Recovery added as Guard for 20 seconds
+{version:4}UniqueFlaskWardGainedAsGuard2
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -64,7 +66,7 @@ Transcendent Mana Flask
 League: Runes of Aldur
 (200-300)% increased Amount Recovered
 70% reduced Recovery rate
-(50-60)% reduced maximum Charges
+(50-60)% reduced Charges
 Lose 5% Life per second while you have no Runic Ward during Effect
 Mana Recovery from Flasks can Overflow maximum Mana during Effect
 ]],
@@ -73,9 +75,12 @@ Mana Recovery from Flasks can Overflow maximum Mana during Effect
 Arakaali's Gift
 Antidote Charm
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Used when you become Poisoned
-Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used
+{version:1}Recover Life equal to (15-20)% of Mana Flask's Recovery Amount when used
+{version:2}Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used
 Recover Mana equal to (15-20)% of Life Flask's Recovery Amount when used
 ]],[[
 Beira's Anguish
@@ -83,7 +88,7 @@ Dousing Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Ignited
-(20-25)% Chance to gain a charge when you kill an enemy
+(20-25)% Chance to gain a Charge when you kill an enemy
 Creates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life
 ]],[[
 The Black Cat
@@ -128,7 +133,7 @@ Thawing Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Frozen
-(20-25)% Chance to gain a charge when you kill an enemy
+(20-25)% Chance to gain a Charge when you kill an enemy
 Energy Shield Recharge starts on use
 ]],[[
 Ngamahu's Chosen
@@ -136,7 +141,7 @@ Ruby Charm
 League: Dawn of the Hunt
 Implicits: 1
 Used when you take Fire damage from a Hit
-(30-40)% increased maximum Charges
+(30-40)% increased Charges
 Grants up to your maximum Rage on use
 ]],[[
 Rite of Passage

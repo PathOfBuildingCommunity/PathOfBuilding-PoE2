@@ -38,33 +38,43 @@ Lose 10 Life per enemy killed
 ]],[[
 Enezun's Charge
 Volatile Wand
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Volatile Dead
-(80-100)% increased Spell Damage
+{version:1}(80-100)% increased Spell Damage
 (30-50)% increased Critical Hit Chance for Spells
 Gain (10-15) Mana per enemy killed
-25% chance to not destroy Corpses when Consuming them
+25% chance to not destroy Corpses when Consuming Corpses
+{version:2}UniqueMoreSpellDamageOnWand2
 ]],[[
 Lifesprig
 Attuned Wand
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Mana Drain
 +(10-20) to maximum Mana
 +(1-3) to Level of all Spell Skills
 (5-10)% increased Cast Speed
-Leeches 1% of maximum Life when you Cast a Spell
+{version:1}Leeches 1% of maximum Life when you Cast a Spell
+{version:2}UniqueLifeRegenOnSpellCast1
+{version:2}UniqueOvergrowPlantAfterSpendingMana1
 ]],[[
 Liminal Coil
 Twisted Wand
 League: Runes of Aldur
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Coiling Bolts
-Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target
-Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target
-(71-113)% increased Spell Damage
+{version:1}(71-113)% increased Spell Damage
 (7-13)% increased Cast Speed
 Magnitudes of Curses you inflict are zero
 Curses you inflict ignore Curse limit
+Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target
+Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target
+{version:2}UniqueMoreSpellDamageOnWand5
 ]],[[
 Runeseeker's Call
 Runic Fork
@@ -77,21 +87,27 @@ Only Runes can be Socketed in this item
 ]],[[
 Sanguine Diviner
 Bone Wand
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Bone Blast
-(80-100)% increased Spell Damage
+{version:1}(80-100)% increased Spell Damage
 Gain (10-15) Life per enemy killed
-25% chance to inflict Bleeding
+25% chance to inflict Bleeding on Hit
 25% of Spell Mana Cost Converted to Life Cost
+{version:2}UniqueMoreSpellDamageOnWand1
 ]],[[
 The Wicked Quill
 Withered Wand
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Chaos Bolt
-(60-100)% increased Spell Damage
+{version:1}(60-100)% increased Spell Damage
 +(60-100) to maximum Mana
 +(7-13)% to Chaos Resistance
 Spells have a 25% chance to inflict Withered for 4 seconds on Hit
+{version:2}UniqueMoreSpellDamageOnWand3
 ]],
 }
