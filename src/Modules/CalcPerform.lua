@@ -2158,8 +2158,6 @@ function calcs.perform(env, skipEHP)
 						output[attr.."RequirementsOn"..reqSource.sourceSlot] = req;
 					elseif reqSource.source == "Gem" then
 						req = m_floor(reqSource[attr] * reqMultGem)
-					elseif reqSource.source == "Support Gems" then
-						req = m_floor(reqSource[attr])
 					end
 					-- Jarngreipr // if it's a melee weapon or melee skill gem and your Strength is greater than or equal to the Dex/Int requirement
 					local strengthSatisfiesMelee = strengthSatisfiesMeleeFlag
@@ -2184,9 +2182,6 @@ function calcs.perform(env, skipEHP)
 							row.sourceNameTooltip = getSourceNameTooltipFunc(item, reqSource)
 						elseif reqSource.source == "Gem" then
 							row.sourceName = s_format("%s%s ^7%d/%d", reqSource.sourceGem.color, reqSource.sourceGem.nameSpec, reqSource.sourceGem.level, reqSource.sourceGem.quality)
-						elseif reqSource.source == "Support Gems" then
-							local attrName = ({Str="Strength",Dex="Dexterity",Int="Intelligence"})[attr]
-							row.sourceName = (reqSource[attr]/5).." "..colorCodes[string.upper(attrName)]..attrName.." Support Gems"
 						end
 						t_insert(breakdown["Req"..breakdownAttr].rowList, row)
 					end
