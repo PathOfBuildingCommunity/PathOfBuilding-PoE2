@@ -2502,7 +2502,8 @@ function ItemClass:CheckModLineVariant(modLine)
 			return false
 		end
 		if modLine.variantGroupList then
-			if not modLine.variantList then
+			-- A tag-only line makes "None" selectable without displaying a blank modifier.
+			if not modLine.variantList or modLine.line == "" then
 				return false
 			end
 			for groupId in pairs(modLine.variantGroupList) do

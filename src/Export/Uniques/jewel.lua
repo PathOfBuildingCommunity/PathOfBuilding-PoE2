@@ -106,6 +106,7 @@ Variant: Greater Arcana Affinity
 Variant: Greater Defiance Affinity
 Variant: Greater Wasting Affinity
 Variant: Greater Bewitchment Affinity
+Variant: No Greater Affinity
 {variant:1}{group:1}Grants Lesser Molten Affinity
 {variant:2}{group:1}Grants Lesser Glacial Affinity
 {variant:3}{group:1}Grants Lesser Fulmination Affinity
@@ -203,6 +204,7 @@ Variant: Greater Bewitchment Affinity
 {variant:95}{group:3}Grants Greater Defiance Affinity
 {variant:96}{group:3}Grants Greater Wasting Affinity
 {variant:97}{group:3}Grants Greater Bewitchment Affinity
+{variant:98}{group:3}
 ]],[[
 The Adorned
 Diamond

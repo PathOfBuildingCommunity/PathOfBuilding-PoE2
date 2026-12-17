@@ -275,9 +275,6 @@ Version: Current
 {version:1}10% increased Mana Regeneration Rate per Fragile Regrowth
 {version:1}Lose all Fragile Regrowth when Hit
 {version:1}Gain 1 Fragile Regrowth each second
-{version:2}Maximum 10 Fragile Regrowth
-{version:2}When Hit, lose all stacks of Fragile Regrowth to recover 10% of maximum Life and Mana per stack over 4 seconds
-{version:2}Grants the Fragile Regrowth Buff
 ]],[[
 Foxshade
 Quilted Vest
@@ -903,6 +900,7 @@ Withered you inflict has infinite Duration
 ]],[[
 Sorrowshroud
 Ascetic Garb
+Base Type Id: Metadata/Items/Armours/BodyArmours/FourBodyDexInt8
 (180-240)% increased Evasion and Energy Shield
 +(20-30) to Dexterity
 (30-50)% increased Critical Hit chance with Ambushing Skills

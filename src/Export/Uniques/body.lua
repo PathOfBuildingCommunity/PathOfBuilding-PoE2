@@ -270,9 +270,6 @@ UniqueColdResist11
 {version:1}10% increased Mana Regeneration Rate per Fragile Regrowth
 {version:1}Lose all Fragile Regrowth when Hit
 {version:1}Gain 1 Fragile Regrowth each second
-{version:2}Maximum 10 Fragile Regrowth
-{version:2}When Hit, lose all stacks of Fragile Regrowth to recover 10% of maximum Life and Mana per stack over 4 seconds
-{version:2}Grants the Fragile Regrowth Buff
 {version:2}UniqueRecoupSpeed1
 {version:2}UniqueEnergyShieldRechargeRate9
 {version:2}UniqueFragileRegrowthPerSecond1
@@ -888,6 +885,7 @@ UniqueWitherNeverExpires1
 ]],[[
 Sorrowshroud
 Ascetic Garb
+Base Type Id: Metadata/Items/Armours/BodyArmours/FourBodyDexInt8
 UniqueDexterity49
 UniqueIncreasedCriticalStrikeChanceForAmbushingHits1
 UniqueLocalIncreasedEvasionAndEnergyShield23

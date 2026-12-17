@@ -127,13 +127,13 @@ League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Impurity
+{version:2}100% reduced Spirit
 Gain 27% of Damage as Extra Chaos Damage
 Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage
 +(7-13) to all Attributes
 23% reduced Light Radius
 (-13-13)% reduced Skill Effect Duration
 Grants effect of Dreaming Gloom Shrine
-{version:2}100% reduced Spirit
 ]],[[
 Sacred Flame
 Shrine Sceptre

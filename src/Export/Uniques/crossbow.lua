@@ -56,6 +56,16 @@ UniqueFreezeDamageIncrease3
 {variant:1}UniqueAdditionalAttackChain1[1,1]
 {variant:2}UniqueAdditionalAttackChain1
 ]],[[
+Penance
+Conscripted Instrument
+UniqueGrantsGravenStakesSkill1
+UniqueLocalIncreasedPhysicalDamagePercent15
+UniqueProjectileSpeed4
+UniqueLocalIncreasedAttackSpeed43
+UniqueAdditionalMaximumImpaleStacks1
+UniqueInactiveCrossbowAmmoOverload1
+UniqueLocalExplodeOnKillPerImpale1
+]],[[
 Rampart Raptor
 Tense Crossbow
 UniqueLocalIncreasedPhysicalDamagePercent7

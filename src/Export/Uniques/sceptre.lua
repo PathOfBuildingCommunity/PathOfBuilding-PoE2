@@ -123,7 +123,7 @@ UniqueLightRadius20
 SkillEffectDurationUnique__4
 UniqueDamageGainedAsChaos1
 UniqueChaosShrine1
-{version:2}100% reduced Spirit
+{version:2}UniqueLocalIncreasedSpiritPercent9
 ]],[[
 Sacred Flame
 Shrine Sceptre

@@ -144,17 +144,17 @@ Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:3}Grants Skill: Thunderous Impact
+{version:3}Grants Skill: Level (1-20) Thunderous Impact
 {version:1}(10-15)% increased Movement Speed
 {version:2}(10-20)% increased Movement Speed
 {version:3}(15-25)% increased Movement Speed
 {version:1,2}(40-60)% increased Evasion Rating
 {version:3}(80-100)% increased Evasion Rating
-+(3-5)% to Maximum Lightning Resistance
+{version:1,2}+(3-5)% to Maximum Lightning Resistance
 {version:1}+(25-35)% to Lightning Resistance
 {version:2,3}+(30-50)% to Lightning Resistance
-{version:3}+(10-15) to Dexterity
 {version:3}Skills which leap into the air Trigger Thunderous Impact when you land
+{version:3}+(10-15) to Dexterity
 ]],
 -- Boots: Energy Shield
 [[

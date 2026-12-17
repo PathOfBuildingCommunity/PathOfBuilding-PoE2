@@ -146,6 +146,7 @@ UniqueApplyCorruptedBloodOnBlock1
 ]],[[
 Calgyra's Arc
 Ornate Buckler
+Base Type Id: Metadata/Items/Armours/Shields/FourShieldDex11
 League: Dawn of the Hunt
 UniqueLocalIncreasedEvasionRatingPercent30
 UniqueIncreasedMana45

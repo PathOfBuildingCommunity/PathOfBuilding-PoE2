@@ -57,6 +57,17 @@ Gain 5 Mana per enemy killed
 {variant:1}Attacks Chain an additional time
 {variant:2}Attacks Chain 2 additional times
 ]],[[
+Penance
+Conscripted Instrument
+Implicits: 1
+Grants Skill: Level (1-20) Load Graven Stakes
+(250-300)% increased Physical Damage
+(30-50)% increased Projectile Speed
+(20-30)% reduced Attack Speed
+You can apply +(10-15) Maximum Impales on targets
+Inactive Ammunition Skills Overload a bolt every second
+Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres
+]],[[
 Rampart Raptor
 Tense Crossbow
 Implicits: 1

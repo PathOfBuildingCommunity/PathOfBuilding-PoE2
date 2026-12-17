@@ -137,17 +137,17 @@ Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
-{version:3}Grants Skill: Thunderous Impact
+{version:3}UniqueThunderousImpact1
 {version:1}UniqueMovementVelocity2[10,15]
 {version:2}UniqueMovementVelocity2[10,20]
 {version:1,2}UniqueLocalIncreasedEvasionRatingPercent3[40,60]
-UniqueMaximumLightningResist1
+{version:1,2}UniqueMaximumLightningResist1
 {version:1}UniqueLightningResist6[25,35]
 {version:2,3}UniqueLightningResist6
 {version:3}UniqueMovementVelocity2
 {version:3}UniqueLocalIncreasedEvasionRatingPercent3
 {version:3}+(10-15) to Dexterity
-{version:3}Skills which leap into the air Trigger Thunderous Impact when you land
+{version:3}UniqueTriggerThunderousImpactOnLeap1
 ]],
 -- Boots: Energy Shield
 [[

@@ -154,6 +154,9 @@ Variant: Mana Regeneration
 Variant: Minion Life
 Variant: Presence Area of Effect
 Variant: Spirit Reservation Efficiency
+Variant: Mana Cost Efficiency
+Variant: Curse Magnitudes
+Variant: Ally Life Regeneration
 Implicits: 2
 Grants Skill: Level (1-20) Abyssal Pact
 Grants Skill: Level (1-20) Lightless Stalker
@@ -161,6 +164,7 @@ Grants Skill: Level (1-20) Lightless Stalker
 {variant:4}{desecrated}Allies in your Presence have (26-41)% increased Critical Hit Chance
 {variant:3}{desecrated}Allies in your Presence have (8-15)% increased Cast Speed
 {variant:2}{desecrated}Allies in your Presence have +(11-18)% to all Elemental Resistances
+{variant:12}{desecrated}Allies in your Presence Regenerate (29.1-33) Life per second
 +1 to Level of all Minion Skills
 (10-20)% reduced Cast Speed
 {variant:7}{desecrated}Minions have (41-50)% increased maximum Life
@@ -168,6 +172,8 @@ Grants Skill: Level (1-20) Lightless Stalker
 {variant:8}{desecrated}(46-55)% increased Presence Area of Effect
 Minions deal (80-120)% increased Damage
 {variant:5}{desecrated}(11-21)% increased Area of Effect of Curses
+{variant:11}{desecrated}(11-18)% increased Curse Magnitudes
+{variant:10}{desecrated}(12-16)% increased Mana Cost Efficiency
 {variant:9}{desecrated}(12-16)% increased Spirit Reservation Efficiency
 Minions explode on death, dealing (8-12)% of their maximum
 life as Physical Damage to enemies within 2 metres

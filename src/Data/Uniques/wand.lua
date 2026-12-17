@@ -65,7 +65,7 @@ Gain (10-15) Mana per enemy killed
 Grasp of Undeath
 Galvanic Wand
 Implicits: 2
-Grants Skill: Level (1-20) Galvanic Field
+Grants Skill: Level (1-20) Mana Drain
 Grants Skill: Level (1-20) Raise Husk
 +2 to Level of all Spell Skills
 15% increased Cast Speed
@@ -129,7 +129,7 @@ Gain (10-15) Life per enemy killed
 Shattered Moon
 Frigid Wand
 Implicits: 2
-Grants Skill: Level (1-20) Shard of Winter
+Grants Skill: Level (1-20) Arohongui's Bloodmoon
 Grants Skill: Level (1-20) Bloodmoon Crystals
 Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target
 (51-63)% more Spell Cold Damage

@@ -172,6 +172,7 @@ Inflict Corrupted Blood equal to 200% of your maximum Life when you Block
 ]],[[
 Calgyra's Arc
 Ornate Buckler
+Base Type Id: Metadata/Items/Armours/Shields/FourShieldDex11
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Parry

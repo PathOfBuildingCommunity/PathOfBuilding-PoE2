@@ -55,6 +55,9 @@ UniqueChanceToNotConsumeCorpse1
 ]],[[
 Grasp of Undeath
 Galvanic Wand
+Base Implicits: false
+Implicits: 1
+Grants Skill: Level (1-20) Mana Drain
 UniqueGlobalSpellGemsLevel4
 UniqueGrantsRaiseHuskSkill1
 UniqueIncreasedCastSpeed24
@@ -109,6 +112,9 @@ UniqueSpellLifeCostPercent1
 ]],[[
 Shattered Moon
 Frigid Wand
+Base Implicits: false
+Implicits: 1
+Grants Skill: Level (1-20) Arohongui's Bloodmoon
 UniqueAggravateBleedOnFreezing1
 UniqueChanceToBleedOnCritWithSpells1
 UniqueColdDamageContributesToBleeding1

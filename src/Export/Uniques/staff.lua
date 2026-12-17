@@ -129,6 +129,9 @@ Variant: Mana Regeneration
 Variant: Minion Life
 Variant: Presence Area of Effect
 Variant: Spirit Reservation Efficiency
+Variant: Mana Cost Efficiency
+Variant: Curse Magnitudes
+Variant: Ally Life Regeneration
 UniqueGlobalMinionSpellSkillGemLevel2
 UniqueIncreasedCastSpeed18
 UniqueIncreasedSpirit13
@@ -143,6 +146,9 @@ UniqueMinionsExplodeAsPercentPhysicalOnDeath1
 {variant:7}UniqueWatcherVeiledMinionLife
 {variant:8}UniqueWatcherVeiledPresenceAreaOfEffect
 {variant:9}UniqueWatcherVeiledSpiritReservationEfficiency
+{variant:10}UniqueWatcherVeiledManaCostEfficiency
+{variant:11}UniqueWatcherVeiledEffectOfCurses
+{variant:12}UniqueWatcherVeiledAlliesInPresenceFlatLifeRegen
 ]],[[
 The Whispering Ice
 Permafrost Staff
