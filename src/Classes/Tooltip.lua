@@ -165,12 +165,16 @@ function TooltipClass:CheckForUpdate(...)
 	end
 end
 
--- Finds which keywords from self.keywords (displayed word -> keyword id) appear in a line
-function TooltipClass:FindKeywords(text)
+-- Finds which keywords from self.keywords (displayed word -> keyword id) appear in a line.
+-- For one row of a wrapped line, pass the whole line and which part of it the row covers,
+-- so a keyword split over two rows is found on both
+function TooltipClass:FindKeywords(text, rowStart, rowLength)
 	if not self.keywords then
 		return
 	end
 	local plain = StripEscapes(text)
+	rowStart = rowStart or 1
+	local rowEnd = rowStart + (rowLength or #plain) - 1
 	local spans = { }
 	for word, id in pairs(self.keywords) do
 		local popup = data.keywordPopups[id]
@@ -179,7 +183,10 @@ function TooltipClass:FindKeywords(text)
 			while s do
 				-- whole words only, so "Hit" doesn't match inside "White"
 				if not plain:sub(s - 1, s - 1):match("%w") and not plain:sub(e + 1, e + 1):match("%w") then
-					t_insert(spans, { prefix = plain:sub(1, s - 1), text = word, id = id })
+					local from, to = m_max(s, rowStart), math.min(e, rowEnd)
+					if from <= to then
+						t_insert(spans, { prefix = plain:sub(rowStart, from - 1), text = plain:sub(from, to), id = id })
+					end
 				end
 				s, e = plain:find(word, e + 1, true)
 			end
@@ -204,7 +211,9 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 				self.blocks[#self.blocks].height = self.blocks[#self.blocks].height + size + 2
 			end
 			if self.maxWidth then
+				local rowStart = 1
 				for _, wrappedLine in ipairs(main:WrapString(line, size, self.maxWidth - H_PAD)) do
+					local rowLength = #StripEscapes(wrappedLine)
 					if activeColour then wrappedLine = activeColour .. wrappedLine end
 					for pos, code in s_gmatch(wrappedLine, "()%^(.)") do
 						if code == "x" and wrappedLine:sub(pos + 2, pos + 7):match("^%x%x%x%x%x%x$") then
@@ -214,7 +223,8 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 						end
 					end
 					if activeColour then wrappedLine = wrappedLine .. "^7" end
-					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(wrappedLine) })
+					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength) })
+					rowStart = rowStart + rowLength + 1
 				end
 			else
 				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line) })
