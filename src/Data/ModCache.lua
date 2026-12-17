@@ -10166,7 +10166,7 @@ c["Targets can be affected by +3 of your Poisons at the same time"]={{[1]={flags
 c["Targets can be affected by two of your Chills at the same time"]={{[1]={flags=0,keywordFlags=0,name="ChillCanStack",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ChillStacksMax",type="OVERRIDE",value=2}},nil}
 c["Targets can be affected by two of your Shocks at the same time"]={{[1]={flags=0,keywordFlags=0,name="ShockCanStack",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ShockStacksMax",type="OVERRIDE",value=2}},nil}
 c["Targets you Electrocute are Shocked"]={nil,"Targets you Electrocute are Shocked "}
-c["Targets you Fully Armour Break count as on Full Life"]={nil,"Targets you Fully Armour Break count as on Full Life "}
+c["Targets you Fully Armour Break count as on Full Life"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="ArmourFullyBroken"},flags=0,keywordFlags=0,name="Condition:FullLife",type="FLAG",value=true}}}},nil}
 c["Targets you have Extracted Impale from cannot ever recover life"]={nil,"Targets you have Extracted Impale from cannot ever recover life "}
 c["Taunts nearby Enemies on use"]={nil,"Taunts nearby Enemies on use "}
 c["Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"]={nil,"Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius "}
