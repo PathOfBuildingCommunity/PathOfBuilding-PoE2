@@ -1324,6 +1324,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
+				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
+				if modLine.socketedSoulCoreType == "shield" then
+					modLine.socketedSoulCoreType = "targe"
+				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
 				local modMagnitudeTagMap = {
@@ -2360,7 +2364,7 @@ function ItemClass:UpdateRunes()
 				end
 				for soulCoreType in pairs(soulCoreTypes) do
 					local soulCoreMod = rune[soulCoreType]
-					if soulCoreMod and soulCoreMod.type == "SoulCore" then
+					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" then
 						t_insert(gatheredMods, soulCoreMod)
 					end
 				end
@@ -3007,8 +3011,12 @@ function ItemClass:BuildModList()
 	for _, modLine in ipairs(self.classRequirementModLines) do
 		processModLine(modLine)
 	end
+	local displaySkills = data.characterSkillDisplayMods[self.base.type]
+	local implicitSkill = displaySkills and itemLib.getImplicitDisplaySkill(self, displaySkills)
 	for _, modLine in ipairs(self.implicitModLines) do
-		processModLine(modLine)
+		if not implicitSkill or displaySkills[modLine.line:lower()] ~= implicitSkill then
+			processModLine(modLine)
+		end
 	end
 	for _, modLine in ipairs(self.explicitModLines) do
 		processModLine(modLine)
@@ -3053,8 +3061,13 @@ function ItemClass:BuildModList()
 	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
+			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
+			local effect = displaySkills and data.skills[skill.skillId]
+			local display = effect and displaySkills["grants skill: " .. effect.name:lower()]
+			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
 			t_insert(self.grantedSkills, {
-				skillId = skillVariants[skill.skillId] or skill.skillId,
+				skillId = skillId,
+				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,

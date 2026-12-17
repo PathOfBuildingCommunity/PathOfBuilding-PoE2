@@ -705,13 +705,13 @@ describe("Versioned item variants", function()
 			end
 		end)
 
-		it("replaces changed base implicits while preserving unique implicits", function()
+		it("preserves shared base implicits and unique implicits across crafting choices", function()
 			local item = new("Item"):Item([[
 				Rarity: Unique
 				Craft Implicit Test
-				Flowing Raiment
+				Warpick
 				Implicits: 2
-				(40-50)% increased Mana Regeneration Rate
+				+(5-10)% to Critical Damage Bonus
 				+17 to maximum Life
 			]])
 			item.implicitModLines[1].range = 0.2
@@ -725,12 +725,37 @@ describe("Versioned item variants", function()
 					if item:CheckModLineVariant(modLine) then
 						active[modLine.line] = true
 					end
-					if modLine.line == "(40-50)% increased Mana Regeneration Rate" then
+					if modLine.line == "+(5-10)% to Critical Damage Bonus" then
 						assert.equals(0.2, modLine.range)
 					end
 				end
-				assert.equals(baseId == 1 or nil, active["(40-50)% increased Mana Regeneration Rate"])
-				assert.equals(baseId == 2 or nil, active["(30-40)% increased Runic Ward Regeneration Rate"])
+				assert.is_true(active["+(5-10)% to Critical Damage Bonus"])
+				assert.equals(baseId == 2 or nil, active["(30-40)% increased effect of Fully Broken Armour"])
+			end
+		end)
+
+		it("replaces changed base implicits while preserving unique implicits", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Craft Implicit Test
+				Adorned Coat
+				Implicits: 2
+				You are Immune to Bleeding
+				+17 to maximum Life
+			]])
+			itemLib.addRuneforgingBaseVariants(item)
+			for _, baseId in ipairs({ 1, 3, 1 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				assert.equals(17, item.baseModList:Sum("BASE", nil, "Life"))
+				local active = { }
+				for _, modLine in ipairs(item.implicitModLines) do
+					if item:CheckModLineVariant(modLine) then
+						active[modLine.line] = true
+					end
+				end
+				assert.equals(baseId == 1 or nil, active["You are Immune to Bleeding"])
+				assert.equals(baseId == 3 or nil, active["(30-40)% increased Elemental Ailment Threshold"])
 			end
 		end)
 

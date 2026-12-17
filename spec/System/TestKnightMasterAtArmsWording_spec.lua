@@ -69,9 +69,11 @@ describe("TestKnightMasterAtArmsWording", function()
 	it("adds Physical damage to Attacks equal to a percentage of their Life Cost", function()
 		equipMace()
 		build.skillsTab:PasteSocketGroup("Boneshatter 20/0 1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
 		runCallback("OnFrame")
 		setConfig("Skill Mana Costs Converted to Life Costs")
 		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("BoneshatterPlayer", mainSkill.activeEffect.grantedEffect.id)
 		local lifeCost = build.calcsTab.mainOutput.LifeCost
 		assert.is_true(lifeCost > 0)
 		local baseMin = mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "PhysicalMin")

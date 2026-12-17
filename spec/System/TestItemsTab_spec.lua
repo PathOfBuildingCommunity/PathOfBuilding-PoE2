@@ -1380,12 +1380,19 @@ Ruby]])
 		end)
 
 		it("groups runes that share a named augment limit", function()
-			selectRune("Helmet Rune #1", "Legacy of Elevore")
-			selectRune("Body Armour Rune #1", "Legacy of Bramblejack")
+			selectRune("Helmet Rune #1", "Emergent Protection")
+			assert.are.equals("Emergent Protection", build.itemsTab.runeSlots["Helmet Rune #1"]:GetSelValue().name)
+			assert.are.equals(0, #build.controls.warnings.lines)
+
+			selectRune("Body Armour Rune #1", "Emergent Vigour")
+			assert.are.equals("Emergent Vigour", build.itemsTab.runeSlots["Body Armour Rune #1"]:GetSelValue().name)
 
 			local warnings = build.controls.warnings.lines
 			assert.is_not_nil(warnings)
-			assert.equal("You are exceeding augment limit with: Legacy of Bramblejack, Legacy of Elevore", warnings[1])
+			assert.equal("You are exceeding augment limit with: Emergent Protection, Emergent Vigour", warnings[1])
+
+			selectRune("Body Armour Rune #1", "None")
+			assert.are.equals(0, #build.controls.warnings.lines)
 		end)
 
 		it("does not group unrelated individually limited runes", function()
