@@ -10554,7 +10554,7 @@ c["You cannot deal Critical Hits against non-Shocked Enemies"]={nil,"You cannot 
 c["You cannot increase the Quantity of Items found"]={nil,"You cannot increase the Quantity of Items found "}
 c["You cannot increase the Rarity of Items found"]={nil,"You cannot increase the Rarity of Items found "}
 c["You count as on Full Mana while at 90% of maximum Mana or above"]={{[1]={flags=0,keywordFlags=0,name="FullManaPercentage",type="BASE",value=0.9}},nil}
-c["You count as on Low Life"]={nil,"You count as on Low Life "}
+c["You count as on Low Life"]={{[1]={flags=0,keywordFlags=0,name="Condition:LowLife",type="FLAG",value=true}},nil}
 c["You count as on Low Life if you reached Low Life in the past 20 seconds"]={nil,"You count as on Low Life if you reached Low Life in the past 20 seconds "}
 c["You count as on Low Life while at 35% of maximum Mana or below"]={{[1]={flags=0,keywordFlags=0,name="LowLifePercentage",type="BASE",value=0.35}},nil}
 c["You count as on Low Mana while at 35% of maximum Life or below"]={{[1]={flags=0,keywordFlags=0,name="LowManaPercentage",type="BASE",value=0.35}},nil}
