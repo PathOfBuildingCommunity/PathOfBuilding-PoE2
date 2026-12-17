@@ -3163,6 +3163,13 @@ return function(mod, flag, skill)
 ["armour_break_fire_damage_%_dealt_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 },
+["support_increased_armour_break_armour_break_amount_+%_final"] = {
+	mod("ArmourBreakEffect", "MORE", nil),
+},
+["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"] = {
+	flag("Condition:CanApplyUruksSmelting", { type = "GlobalEffect", effectType = "Buff", effectName = "Uruk's Smelting" }),
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Uruk's Smelting" }, { type = "Multiplier", var = "UruksSmeltingStacks", limit = 20, limitTotal = true }),
+},
 --
 -- Spectre or Minion-specific stats
 --

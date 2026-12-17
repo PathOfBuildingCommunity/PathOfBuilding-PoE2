@@ -1730,6 +1730,9 @@ Huge sets the radius to 11.
 		enemyModList:NewMod("Multiplier:ArmourBreakStack", "BASE", val, "ArmourBreak", { type = "Condition", var = "ArmourBroken" })
 		enemyModList:NewMod("Armour", "BASE", -1, "ArmourBreak", { type = "Multiplier", var = "ArmourBreakStack" }, { type = "GlobalEffect", effectType= "Debuff", effectName = "ArmourBreak" })
 	end },
+	{ var = "multiplierUruksSmeltingStacks", type = "count", label = "# of Uruk's Smelting Stacks:", ifFlag = "Condition:CanApplyUruksSmelting", tooltip = "Fully Breaking Armour with a skill supported by Uruk's Smelting permanently increases Physical Damage taken by 5%, up to 20% (4 stacks).", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Multiplier:UruksSmeltingStacks", "BASE", m_max(m_min(val, 4), 0), "Uruk's Smelting", { type = "Condition", var = "Effective" })
+	end },
 	{ var = "conditionEnemyCursed", type = "check", label = "Is the enemy Cursed?", ifEnemyCond = "Cursed", tooltip = "The enemy will automatically be considered to be Cursed if you have at least one curse enabled,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Cursed", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
