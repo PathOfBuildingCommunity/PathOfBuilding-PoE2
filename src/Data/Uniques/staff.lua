@@ -95,8 +95,8 @@ Variant: Pre 0.4.0
 Variant: Current
 Implicits: 1
 Grants Skill: Level (1-20) Freezing Shards
-{variant:1}UniqueColdDamageOnWeapon1
 {variant:2}(80-120)% increased Spell Damage
+{variant:1}(100-140)% increased Cold Damage
 (10-20)% increased Cast Speed
 {variant:1}100% increased Freeze Buildup
 {variant:2}30% increased Freeze Buildup
@@ -120,5 +120,51 @@ Grants Skill: Level (1-20) Icestorm
 {variant:2}2% increased Spell Damage per 10 Intelligence
 {variant:1}Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by (20-30)%
 {variant:2}Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by (50-60)%
+]],[[
+The Unborn Lich
+Ravenous Staff
+League: Rise of the Abyssal
+Has Alt Variant: true
+Has Alt Variant Two: true
+Has Alt Variant Three: true
+Crafted: true
+Selected Variant: 7
+Selected Alt Variant: 8
+Selected Alt Variant Two: 9
+Selected Alt Variant Three: 10
+Variant: His Dark Horizon
+Variant: His Foul Emergence
+Variant: His Grave Command
+Variant: His Scattering Calamity
+Variant: His Vile Intrusion
+Variant: His Winnowing Flame
+Variant: Elemental Damage and Ailment Duration
+Variant: Spirit and Spirit Reservation Efficiency
+Variant: Chaos Damage and Curse
+Variant: Spell Physical Damage and Bleed Chance
+Variant: Chaos Damage and Explode
+Variant: Unholy Might
+Implicits: 8
+Grants Skill: Level (1-20) Feast of Flesh
+Grants Skill: Level (1-20) Feast of Flesh
+{variant:1}Grants Skill: Level (1-20) His Dark Horizon
+{variant:2}Grants Skill: Level (1-20) His Foul Emergence
+{variant:3}Grants Skill: Level (1-20) His Grave Command
+{variant:4}Grants Skill: Level (1-20) His Scattering Calamity
+{variant:5}Grants Skill: Level (1-20) His Vile Intrusion
+{variant:6}Grants Skill: Level (1-20) His Winnowing Flame
+(60-80)% increased Desecrated Modifier magnitudes
+{variant:9}{desecrated}(100-160)% increased Chaos Damage
+{variant:11}{desecrated}(100-160)% increased Chaos Damage
+{variant:10}{desecrated}(100-160)% increased Spell Physical Damage
+{variant:8}{desecrated}+(40-60) to Spirit
+{variant:7}{desecrated}(10-20)% increased Duration of Elemental Ailments on Enemies
+{variant:7}{desecrated}(100-160)% increased Elemental Damage
+{variant:11}{desecrated}Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage
+{variant:9}{desecrated}Enemies you Curse have -(8-5)% to Chaos Resistance
+{variant:8}{desecrated}(6-10)% increased Spirit Reservation Efficiency
+{variant:12}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
+{variant:12}{desecrated}You have Unholy Might
+{variant:10}{desecrated}(40-50)% increased Pin Buildup
 ]],
 }
