@@ -29530,6 +29530,16 @@ return {
 		},
 		[2001]={
 			nodes={
+				[1]=57253
+			},
+			orbits={
+				[1]=0
+			},
+			x=15990.684291857,
+			y=4824.4971694394
+		},
+		[2002]={
+			nodes={
 				[1]=16433
 			},
 			orbits={
@@ -29538,7 +29548,7 @@ return {
 			x=16058.414291857,
 			y=4946.2271694394
 		},
-		[2002]={
+		[2003]={
 			nodes={
 				[1]=12183
 			},
@@ -29548,7 +29558,7 @@ return {
 			x=16058.414291857,
 			y=5228.4771694394
 		},
-		[2003]={
+		[2004]={
 			nodes={
 				[1]=46454
 			},
@@ -29558,7 +29568,7 @@ return {
 			x=16062.174291857,
 			y=4241.3371694394
 		},
-		[2004]={
+		[2005]={
 			nodes={
 				[1]=36676
 			},
@@ -29568,7 +29578,17 @@ return {
 			x=16062.174291857,
 			y=4573.5371694394
 		},
-		[2005]={
+		[2006]={
+			nodes={
+				[1]=12795
+			},
+			orbits={
+				[1]=0
+			},
+			x=16126.964291857,
+			y=4825.3071694394
+		},
+		[2007]={
 			nodes={
 				[1]=40
 			},
@@ -29578,7 +29598,7 @@ return {
 			x=16247.584291857,
 			y=4713.5671694394
 		},
-		[2006]={
+		[2008]={
 			nodes={
 				[1]=39292
 			},
@@ -29588,7 +29608,7 @@ return {
 			x=16312.134291857,
 			y=4953.2271694394
 		},
-		[2007]={
+		[2009]={
 			nodes={
 				[1]=35187
 			},
@@ -29598,7 +29618,7 @@ return {
 			x=12273.850873367,
 			y=7840.8826635581
 		},
-		[2008]={
+		[2010]={
 			nodes={
 				[1]=18826,
 				[2]=34567,
@@ -29631,7 +29651,7 @@ return {
 			x=15602.497775843,
 			y=-1597.3503925972
 		},
-		[2009]={
+		[2011]={
 			nodes={
 				[1]=41008
 			},
@@ -29641,7 +29661,7 @@ return {
 			x=12608.660873367,
 			y=8077.0326635581
 		},
-		[2010]={
+		[2012]={
 			nodes={
 				[1]=42441
 			},
@@ -29651,7 +29671,7 @@ return {
 			x=12678.700873367,
 			y=7806.3126635581
 		},
-		[2011]={
+		[2013]={
 			nodes={
 				[1]=43095
 			},
@@ -29661,7 +29681,7 @@ return {
 			x=12840.850873367,
 			y=7992.7926635581
 		},
-		[2012]={
+		[2014]={
 			nodes={
 				[1]=528
 			},
@@ -29671,7 +29691,7 @@ return {
 			x=13075.280873367,
 			y=8278.2526635581
 		},
-		[2013]={
+		[2015]={
 			nodes={
 				[1]=19233
 			},
@@ -29681,7 +29701,7 @@ return {
 			x=13184.820873367,
 			y=7869.4626635581
 		},
-		[2014]={
+		[2016]={
 			nodes={
 				[1]=41401,
 				[2]=27773,
@@ -29713,7 +29733,7 @@ return {
 			x=11758.548008111,
 			y=10873.396414947
 		},
-		[2015]={
+		[2017]={
 			nodes={
 				[1]=55796
 			},
@@ -29723,7 +29743,7 @@ return {
 			x=13407.840873367,
 			y=8144.7326635581
 		},
-		[2016]={
+		[2018]={
 			nodes={
 				[1]=9294
 			},
@@ -29733,7 +29753,7 @@ return {
 			x=13591.620873367,
 			y=8497.0126635581
 		},
-		[2017]={
+		[2019]={
 			nodes={
 				[1]=7979
 			},
@@ -29743,7 +29763,7 @@ return {
 			x=13742.510873367,
 			y=7931.1526635581
 		},
-		[2018]={
+		[2020]={
 			nodes={
 				[1]=46071
 			},
@@ -29753,7 +29773,7 @@ return {
 			x=13948.620873367,
 			y=8497.0126635581
 		},
-		[2019]={
+		[2021]={
 			nodes={
 				[1]=35033
 			},
@@ -29763,7 +29783,7 @@ return {
 			x=13974.890873367,
 			y=8296.6726635581
 		},
-		[2020]={
+		[2022]={
 			nodes={
 				[1]=60662
 			},
@@ -29773,7 +29793,7 @@ return {
 			x=14052.320873367,
 			y=8110.0126635581
 		},
-		[2021]={
+		[2023]={
 			nodes={
 				[1]=41736
 			},
@@ -29783,7 +29803,7 @@ return {
 			x=14129.360873367,
 			y=7903.7526635581
 		},
-		[2022]={
+		[2024]={
 			nodes={
 				[1]=2702
 			},
@@ -29793,7 +29813,7 @@ return {
 			x=14451.020873367,
 			y=7990.3026635581
 		},
-		[2023]={
+		[2025]={
 			nodes={
 				[1]=7068
 			},
@@ -29803,7 +29823,7 @@ return {
 			x=7964.0694167033,
 			y=12932.333285038
 		},
-		[2024]={
+		[2026]={
 			nodes={
 				[1]=3065
 			},
@@ -29813,7 +29833,7 @@ return {
 			x=14628.700873367,
 			y=7639.8326635581
 		},
-		[2025]={
+		[2027]={
 			nodes={
 				[1]=63254
 			},
@@ -29823,7 +29843,7 @@ return {
 			x=14722.620873367,
 			y=7990.3026635581
 		},
-		[2026]={
+		[2028]={
 			nodes={
 				[1]=6109
 			},
@@ -29833,7 +29853,7 @@ return {
 			x=14722.620873367,
 			y=8220.5326635581
 		},
-		[2027]={
+		[2029]={
 			nodes={
 				[1]=47312
 			},
@@ -29843,7 +29863,7 @@ return {
 			x=14816.500873367,
 			y=7639.9426635581
 		},
-		[2028]={
+		[2030]={
 			nodes={
 				[1]=3223
 			},
@@ -29853,7 +29873,7 @@ return {
 			x=8346.6494167033,
 			y=13267.363285038
 		},
-		[2029]={
+		[2031]={
 			nodes={
 				[1]=5563
 			},
@@ -29863,7 +29883,7 @@ return {
 			x=14984.300873367,
 			y=7990.3026635581
 		},
-		[2030]={
+		[2032]={
 			nodes={
 				[1]=34785
 			},
@@ -29873,7 +29893,7 @@ return {
 			x=8898.9494167033,
 			y=13340.593285038
 		},
-		[2031]={
+		[2033]={
 			nodes={
 				[1]=18280
 			},
@@ -29883,7 +29903,7 @@ return {
 			x=9394.8594167033,
 			y=12443.873285038
 		},
-		[2032]={
+		[2034]={
 			nodes={
 				[1]=62804
 			},
@@ -29893,7 +29913,7 @@ return {
 			x=9614.5094167033,
 			y=12861.723285038
 		},
-		[2033]={
+		[2035]={
 			nodes={
 				[1]=17058
 			},
@@ -29903,7 +29923,7 @@ return {
 			x=9629.9494167033,
 			y=13083.593285038
 		},
-		[2034]={
+		[2036]={
 			nodes={
 				[1]=42017
 			},
@@ -29913,7 +29933,7 @@ return {
 			x=9629.9494167033,
 			y=13340.593285038
 		},
-		[2035]={
+		[2037]={
 			nodes={
 				[1]=58574
 			},
@@ -29923,7 +29943,7 @@ return {
 			x=9629.9494167033,
 			y=13597.593285038
 		},
-		[2036]={
+		[2038]={
 			nodes={
 				[1]=37972
 			},
@@ -29933,7 +29953,7 @@ return {
 			x=9696.6594167033,
 			y=12486.203285038
 		},
-		[2037]={
+		[2039]={
 			nodes={
 				[1]=38813
 			},
@@ -29943,7 +29963,7 @@ return {
 			x=9705.3594167033,
 			y=12147.153285038
 		},
-		[2038]={
+		[2040]={
 			nodes={
 				[1]=36365
 			},
@@ -29953,7 +29973,7 @@ return {
 			x=9768.6294167033,
 			y=12747.333285038
 		},
-		[2039]={
+		[2041]={
 			nodes={
 				[1]=4891
 			},
@@ -29963,7 +29983,7 @@ return {
 			x=9930.7494167033,
 			y=12632.433285038
 		},
-		[2040]={
+		[2042]={
 			nodes={
 				[1]=30100
 			},
@@ -29973,7 +29993,7 @@ return {
 			x=9966.9994167033,
 			y=12272.763285038
 		},
-		[2041]={
+		[2043]={
 			nodes={
 				[1]=58149
 			},
@@ -29983,7 +30003,7 @@ return {
 			x=9974.0494167033,
 			y=12996.353285038
 		},
-		[2042]={
+		[2044]={
 			nodes={
 				[1]=37046
 			},
@@ -29993,7 +30013,7 @@ return {
 			x=10023.009416703,
 			y=11883.353285038
 		},
-		[2043]={
+		[2045]={
 			nodes={
 				[1]=60859
 			},
@@ -30003,7 +30023,7 @@ return {
 			x=10154.699416703,
 			y=12872.303285038
 		},
-		[2044]={
+		[2046]={
 			nodes={
 				[1]=30233
 			},
@@ -30013,7 +30033,7 @@ return {
 			x=10196.169416703,
 			y=12468.283285038
 		},
-		[2045]={
+		[2047]={
 			nodes={
 				[1]=22661
 			},
@@ -30023,7 +30043,7 @@ return {
 			x=10331.529416703,
 			y=12812.263285038
 		},
-		[2046]={
+		[2048]={
 			nodes={
 				[1]=11776
 			},
@@ -30226,7 +30246,7 @@ return {
 			ascendancyName="Pathfinder",
 			connections={
 			},
-			group=2005,
+			group=2007,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds",
 			isNotable=true,
 			name="Sustainable Practices",
@@ -30401,7 +30421,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Acolyte of Chayula",
@@ -31306,7 +31326,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2012,
+			group=2014,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Accuracy",
 			nodeOverlay={
@@ -31818,7 +31838,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds",
 			isNotable=true,
 			name="The Mórrigan's Balance",
@@ -32875,7 +32895,7 @@ return {
 					orbit=7
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -35397,7 +35417,7 @@ return {
 					orbit=7
 				}
 			},
-			group=2022,
+			group=2024,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Life Leech",
 			nodeOverlay={
@@ -36295,7 +36315,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2024,
+			group=2026,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonIncreasedLifeRecoveryRatePerMissingLife.dds",
 			isNotable=true,
 			name="Mystic Harvest",
@@ -36597,7 +36617,7 @@ return {
 					orbit=9
 				}
 			},
-			group=2028,
+			group=2030,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Attributes",
 			nodeOverlay={
@@ -37973,7 +37993,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingUnallocated.dds",
 			isMultipleChoiceVariant=true,
 			isNotable=true,
@@ -39291,7 +39311,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds",
 			isNotable=true,
 			name="The Mhacha's Gift",
@@ -40502,7 +40522,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2039,
+			group=2041,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds",
 			isNotable=true,
 			name="Intricate Sigils",
@@ -41560,7 +41580,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2029,
+			group=2031,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Flask Recovery",
 			nodeOverlay={
@@ -42075,7 +42095,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Spirit",
 			nodeOverlay={
@@ -42703,7 +42723,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2026,
+			group=2028,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Evasion",
 			nodeOverlay={
@@ -44369,7 +44389,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2023,
+			group=2025,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds",
 			isNotable=true,
 			name="Mystic Attunement",
@@ -46058,7 +46078,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2017,
+			group=2019,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonConsumeFrenzyChargeGainElementalInstillation.dds",
 			isNotable=true,
 			name="Elemental Surge",
@@ -46786,6 +46806,7 @@ return {
 			group=1266,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Malice",
 			nodeOverlay={
@@ -48989,7 +49010,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2016,
+			group=2018,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonExcessChancetoHitConvertedtoCritHitChance.dds",
 			isNotable=true,
 			name="Critical Strike",
@@ -54427,7 +54448,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -54472,7 +54493,7 @@ return {
 					orbit=6
 				}
 			},
-			group=2046,
+			group=2048,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Physical Damage",
 			nodeOverlay={
@@ -55278,7 +55299,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2002,
+			group=2003,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Passive Points",
 			nodeOverlay={
@@ -56281,6 +56302,36 @@ return {
 			stats={
 			},
 			stringId="mastery_aura_6312"
+		},
+		[12795]={
+			ascendancyName="Pathfinder",
+			connections={
+				[1]={
+					id=4739,
+					orbit=0
+				},
+				[2]={
+					id=44871,
+					orbit=0
+				}
+			},
+			group=2006,
+			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
+			isNotable=true,
+			name="Path of the Sorceress",
+			nodeOverlay={
+				alloc="PathfinderFrameLargeAllocated",
+				path="PathfinderFrameLargeCanAllocate",
+				unalloc="PathfinderFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			skill=12795,
+			stats={
+				[1]="Can Allocate Passive Skills from the Sorceress's starting point",
+				[2]="Grants 4 Passive Skill Point"
+			},
+			stringId="AscendancyRanger3Notable8_1"
 		},
 		[12799]={
 			ascendancyName="Assassin",
@@ -57647,6 +57698,7 @@ return {
 			group=1249,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Conviction",
 			nodeOverlay={
@@ -63869,9 +63921,17 @@ return {
 				[1]={
 					id=36676,
 					orbit=0
+				},
+				[2]={
+					id=57253,
+					orbit=0
+				},
+				[3]={
+					id=12795,
+					orbit=0
 				}
 			},
-			group=2001,
+			group=2002,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
 			isMultipleChoiceVariant=true,
 			isNotable=true,
@@ -65211,7 +65271,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2033,
+			group=2035,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Reduced Resistances",
 			nodeOverlay={
@@ -67555,7 +67615,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -68138,6 +68198,7 @@ return {
 			group=1266,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Consideration",
 			nodeOverlay={
@@ -68177,7 +68238,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2031,
+			group=2033,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds",
 			isNotable=true,
 			name="Mind Phylacteries",
@@ -68379,6 +68440,7 @@ return {
 			group=1249,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Bombardment",
 			nodeOverlay={
@@ -69308,7 +69370,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaManaLeechInstant.dds",
 			isNotable=true,
 			name="Order of the Keepers",
@@ -70323,7 +70385,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2013,
+			group=2015,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Elemental Damage",
 			nodeOverlay={
@@ -74541,7 +74603,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Shared Companion Damage",
 			nodeOverlay={
@@ -76612,7 +76674,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2045,
+			group=2047,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -80273,7 +80335,7 @@ return {
 					orbit=-9
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Resistance",
 			nodeOverlay={
@@ -82993,7 +83055,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -83013,7 +83075,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamage.dds",
 			isNotable=true,
 			name="Sap of Nightmares",
@@ -83193,7 +83255,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Damage as Chaos",
 			nodeOverlay={
@@ -83950,7 +84012,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -87020,7 +87082,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds",
 			isNotable=true,
 			name="The Catha's Guidance",
@@ -88072,7 +88134,7 @@ return {
 			connectionArt="CharacterPlanned",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds",
 			isFreeAllocate=true,
 			isNotable=true,
@@ -92073,7 +92135,7 @@ return {
 					orbit=6
 				}
 			},
-			group=2040,
+			group=2042,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -92403,7 +92465,7 @@ return {
 					orbit=6
 				}
 			},
-			group=2044,
+			group=2046,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds",
 			isNotable=true,
 			name="As the Whispers Demand",
@@ -94201,7 +94263,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamagePerDarkness.dds",
 			isNotable=true,
 			name="Grasp of the Void",
@@ -97963,7 +98025,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Damage",
 			nodeOverlay={
@@ -98032,6 +98094,7 @@ return {
 			group=1231,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Ruin",
 			nodeOverlay={
@@ -102232,7 +102295,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
 			name="Archon of Chayula",
@@ -102549,7 +102612,7 @@ return {
 					orbit=9
 				}
 			},
-			group=2030,
+			group=2032,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds",
 			isNotable=true,
 			name="Unfurled Finger",
@@ -102622,7 +102685,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaDarknessProtectsLonger.dds",
 			isNotable=true,
 			name="Herald of the Dreamer",
@@ -103118,7 +103181,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2019,
+			group=2021,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -103330,7 +103393,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2007,
+			group=2009,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
 			isNotable=true,
 			name="In for the Kill",
@@ -106089,7 +106152,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2038,
+			group=2040,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Ritualist",
@@ -106809,7 +106872,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2004,
+			group=2005,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Passive Points",
 			nodeOverlay={
@@ -107098,7 +107161,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Leech",
 			nodeOverlay={
@@ -107365,7 +107428,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2042,
+			group=2044,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds",
 			isNotable=true,
 			name="Corrupted Lifeforce",
@@ -107409,10 +107472,6 @@ return {
 		[37084]={
 			connections={
 				[1]={
-					id=58815,
-					orbit=0
-				},
-				[2]={
 					id=10048,
 					orbit=0
 				}
@@ -108863,7 +108922,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Shared Companion Damage",
 			nodeOverlay={
@@ -109313,7 +109372,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2036,
+			group=2038,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Charm Charges",
 			nodeOverlay={
@@ -111397,7 +111456,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2037,
+			group=2039,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds",
 			isNotable=true,
 			name="Devotion to the King",
@@ -112554,7 +112613,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2006,
+			group=2008,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Evasion",
 			nodeOverlay={
@@ -113713,7 +113772,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds",
 			isNotable=true,
 			name="The Natural Order",
@@ -115410,7 +115469,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2009,
+			group=2011,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonGainPhysicalDamageWeaponsAccuracy.dds",
 			isNotable=true,
 			name="Penetrate",
@@ -115818,7 +115877,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaManaLeechEnergyShield.dds",
 			isNotable=true,
 			name="Shared Teachings",
@@ -115848,7 +115907,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Projectile Damage",
 			nodeOverlay={
@@ -116283,7 +116342,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds",
 			isNotable=true,
 			name="Vivid Stampede",
@@ -116919,7 +116978,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2021,
+			group=2023,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Amazon",
@@ -117486,7 +117545,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2034,
+			group=2036,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Reduced Spirit",
 			nodeOverlay={
@@ -118633,7 +118692,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2010,
+			group=2012,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonElementalDamageReductionperElementalInstillation.dds",
 			isNotable=true,
 			name="Surging Avatar",
@@ -119969,7 +120028,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2011,
+			group=2013,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -124749,7 +124808,7 @@ return {
 					orbit=4
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Companion Life and Area",
 			nodeOverlay={
@@ -126636,7 +126695,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds",
 			isNotable=true,
 			name="Primal Bounty",
@@ -126663,7 +126722,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2018,
+			group=2020,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Accuracy",
 			nodeOverlay={
@@ -127398,6 +127457,7 @@ return {
 			group=1231,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Determination",
 			nodeOverlay={
@@ -127419,7 +127479,7 @@ return {
 			ascendancyName="Pathfinder",
 			connections={
 			},
-			group=2003,
+			group=2004,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
 			isNotable=true,
 			name="Traveller's Wisdom",
@@ -129154,7 +129214,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2027,
+			group=2029,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonLifeFlasksRecoverManaViceVersa.dds",
 			isNotable=true,
 			name="Azmeri Brew",
@@ -129209,7 +129269,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Damage",
 			nodeOverlay={
@@ -132974,6 +133034,7 @@ return {
 			group=1249,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
 			name="Weapon Mastery: Pinpoint",
 			nodeOverlay={
@@ -135215,7 +135276,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachWalk.dds",
 			isNotable=true,
 			name="Waking Dream",
@@ -140324,7 +140385,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaFlameSelector.dds",
 			isMultipleChoiceVariant=true,
 			isNotable=true,
@@ -147656,7 +147717,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2015,
+			group=2017,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonRareUniqueBloodlusted.dds",
 			isNotable=true,
 			name="Predatory Instinct",
@@ -149220,7 +149281,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds",
 			isNotable=true,
 			name="Idolatry",
@@ -151069,6 +151130,36 @@ return {
 			},
 			stringId="jewel_slot2016"
 		},
+		[57253]={
+			ascendancyName="Pathfinder",
+			connections={
+				[1]={
+					id=38646,
+					orbit=0
+				},
+				[2]={
+					id=3936,
+					orbit=0
+				}
+			},
+			group=2001,
+			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
+			isNotable=true,
+			name="Path of the Warrior",
+			nodeOverlay={
+				alloc="PathfinderFrameLargeAllocated",
+				path="PathfinderFrameLargeCanAllocate",
+				unalloc="PathfinderFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			skill=57253,
+			stats={
+				[1]="Can Allocate Passive Skills from the Warrior's starting point",
+				[2]="Grants 4 Passive Skill Point"
+			},
+			stringId="AscendancyRanger3Notable8_3"
+		},
 		[57273]={
 			connections={
 				[1]={
@@ -152770,7 +152861,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2041,
+			group=2043,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Life Recovery Rate",
 			nodeOverlay={
@@ -153534,7 +153625,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2035,
+			group=2037,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Reduced Mana",
 			nodeOverlay={
@@ -155837,7 +155928,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosResistance.dds",
 			isNotable=true,
 			name="Chayula's Gift",
@@ -157101,7 +157192,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Damage",
 			nodeOverlay={
@@ -157782,7 +157873,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2020,
+			group=2022,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Elemental Damage",
 			nodeOverlay={
@@ -158091,7 +158182,7 @@ return {
 					orbit=9
 				}
 			},
-			group=2043,
+			group=2045,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Charm Charges",
 			nodeOverlay={
@@ -161558,7 +161649,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Projectile Damage",
 			nodeOverlay={
@@ -162189,7 +162280,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -162267,7 +162358,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds",
 			isNotable=true,
 			name="Wild Protector",
@@ -162419,7 +162510,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2032,
+			group=2034,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds",
 			isNotable=true,
 			name="Wildwood Persistence",
@@ -163227,7 +163318,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2025,
+			group=2027,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonDoubleEvasionfromGlovesBootsHelmsHalvedBodyArmour.dds",
 			isNotable=true,
 			name="Stalking Panther",
@@ -163647,7 +163738,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Spirit Walker",

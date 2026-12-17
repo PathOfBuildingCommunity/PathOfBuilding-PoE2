@@ -1099,6 +1099,11 @@ for i, group in ipairs(psg.groups) do
 					table.insert(node["options"], nodeVariantInfo)
 				end
 			end
+
+			-- Support for isHidenNode from master of arm
+			if passiveRow["DuelistMultiChoice"] == true then
+				node["isHideConnection"] = true
+			end
 		end
 
 		for k, connection in ipairs(passive.connections) do
