@@ -4921,7 +4921,7 @@ c["45% increased chance to inflict Ailments against Enemies affected by Abyssal 
 c["45% increased damage with Shades"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=45}},"  with Shades "}
 c["45% increased effect of Fully Broken Armour"]={{[1]={flags=0,keywordFlags=0,name="FullyBrokenArmourEffect",type="INC",value=45}},nil}
 c["45% less Freeze Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeDuration",type="MORE",value=-45}},nil}
-c["45% of Evasion Rating also grants Chaos Damage reduction"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="BASE",value=45}},"  also grants Chaos Damage reduction "}
+c["45% of Evasion Rating also grants Chaos Damage reduction"]={{[1]={flags=0,keywordFlags=0,name="EvasionAppliesToChaosDamageTaken",type="BASE",value=45}},nil}
 c["45% of Life Recovery from Flasks also applies to Mana"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="BASE",value=45}},"  also applies to Mana "}
 c["45% reduced Mana Cost of Raise Spectre"]={{[1]={[1]={includeTransfigured=true,skillName="Raise Spectre",type="SkillName"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ManaCost",type="INC",value=-45}}}},"  Raise  "}
 c["45% reduced Quantity of Fish Caught"]={{}," Quantity of Fish Caught "}

@@ -3334,6 +3334,7 @@ local specialModList = {
 		mod("EvasionAppliesToColdDamageTaken", "BASE", num),
 		mod("EvasionAppliesToLightningDamageTaken", "BASE", num),
 	 } end,
+	["(%d+)%% of evasion rating also grants chaos damage reduction"] = function(num) return { mod("EvasionAppliesToChaosDamageTaken", "BASE", num) } end,
 	["cannot be heavy stunned while sprinting"] = { flag("StunImmune", { type = "Condition", var = "Sprinting" }) },
 	["attribute passive skills can instead grant (%d+)%% increased damage"] = {},
 	["attribute passive skills can instead grant (%d+)%% increased defences"] = {},
