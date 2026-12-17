@@ -5,17 +5,20 @@ return {
 [[
 Death's Harp
 Dualstring Bow
-Version: 0.2.0
-Version: 0.3.0
-Version: 0.5.0
+Version: Pre 0.2.0
+Version: Pre 0.3.0
+Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
-Implicits: 1
-Bow Attacks have +50% Surpassing chance to fire an additional Projectile
+Version: Pre 0.4.0
+Selected Version: 5
+Implicits: 2
+{version:1,2,6}Bow Attacks fire an additional Arrow
+{version:3,4,5}Bow Attacks have +50% Surpassing chance to fire an additional Projectile
 {version:1}+(50-70)% to Critical Damage Bonus
 {version:2}+(30-40)% to Critical Damage Bonus
-{version:3,4,5}+(20-25)% to Critical Damage Bonus
-{version:1,2,3}Bow Attacks fire 3 additional Arrows
+{version:3,4,5,6}+(20-25)% to Critical Damage Bonus
+{version:1,2,3,6}Bow Attacks fire 3 additional Arrows
 Gain (20-30) Life per enemy killed
 Gain (12-18) Mana per enemy killed
 {version:4,5}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile

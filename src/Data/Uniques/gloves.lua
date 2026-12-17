@@ -60,7 +60,7 @@ Requires Level 60
 {variant:2}Gain (3-6) Rage on Hit
 Gain a random Charge on reaching Maximum Rage, no more than once every (3-6) seconds
 Lose all Rage on reaching Maximum Rage
-{variant:2}+(-10-10) to Maximum Rage
++(-10-10) to Maximum Rage
 ]],[[
 Lochtonial Caress
 Tempered Mitts

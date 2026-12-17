@@ -372,7 +372,7 @@ Variant: Current
 {variant:1}UniqueFireResist11[0,5]
 {variant:1}UniqueColdResist13[0,5]
 {variant:1}UniqueLightningResist9[0,5]
-{variant:1}UniqueLifeRegeneration5[0,3]
+{variant:1}UniqueLifeRegeneration5[0,180]
 {variant:2}UniqueLocalIncreasedPhysicalDamageReductionRating1
 {variant:2}UniqueLocalIncreasedEvasionRating3
 {variant:2}UniqueLocalIncreasedEnergyShield5

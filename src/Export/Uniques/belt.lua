@@ -55,8 +55,9 @@ Version: Current
 Variant: Lightning
 Variant: Cold
 Base Implicits: false
-Implicits: 3
-{version:1,2}Has (1-3) Charm Slot
+Implicits: 4
+{version:1}BeltImplicitCharmSlots1
+{version:2}BeltImplicitCharmSlots3
 {version:3}BeltImplicitCharmSlots2
 BeltImplicitIncreasedFlaskChargesGained1
 UniqueIncreasedMana9
@@ -198,10 +199,11 @@ Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
-Implicits: 4
+Implicits: 5
 {version:1,2}+(100-140) to Armour
 {version:3,4}BeltImplicitPhysicalDamageReductionRating1
-{version:1,2,3}Has (1-3) Charm Slot
+{version:1}BeltImplicitCharmSlots1
+{version:2,3}BeltImplicitCharmSlots3
 {version:4}BeltImplicitCharmSlots2
 {version:1,2,3}UniqueIncreasedPhysicalDamageReductionRating1
 UniqueStrength2
@@ -222,8 +224,9 @@ Version: Pre 0.2.0F
 Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
-Implicits: 3
-{version:1,2,3}Has (1-3) Charm Slot
+Implicits: 4
+{version:1,2}BeltImplicitCharmSlots1
+{version:3}BeltImplicitCharmSlots3
 {version:4}BeltImplicitCharmSlots2
 BeltImplicitInstantFlaskRecoveryPercent1
 {version:2}UniqueAdditionalCharm2
@@ -239,10 +242,11 @@ Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
-Implicits: 4
+Implicits: 5
 {version:1,2}(20-30)% increased Mana Recovery from Flasks
 {version:3}BeltImplicitFlaskManaRecovery1
-{version:1,2}Has (1-3) Charm Slot
+{version:1}BeltImplicitCharmSlots1
+{version:2}BeltImplicitCharmSlots3
 {version:3}BeltImplicitCharmSlots2
 {version:1,2}UniqueFlaskLifeRecoveryRate4[-25,25]
 {version:1,2}UniqueFlaskManaRecoveryRate2[-25,25]
@@ -430,8 +434,9 @@ Version: Pre 1.0.0
 Version: Current
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
 Base Implicits: false
-Implicits: 3
-{version:1,2,3}Has (1-3) Charm Slot
+Implicits: 4
+{version:1}BeltImplicitCharmSlots1
+{version:2,3}BeltImplicitCharmSlots3
 {version:4}BeltImplicitCharmSlots2
 BeltImplicitIncreasedStunThreshold1
 {version:1}UniqueAdditionalCharm1

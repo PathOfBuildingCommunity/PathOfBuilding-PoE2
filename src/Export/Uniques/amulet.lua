@@ -137,7 +137,8 @@ Version: Current
 {version:3}UniqueGrantsBlessingOfLunaris1
 {version:1}UniqueIncreasedMana32[50,50]
 {version:2,3}UniqueIncreasedMana32
-UniqueManaRegeneration22
+{version:1}UniqueManaRegeneration22[50,50]
+{version:2,3}UniqueManaRegeneration22
 {version:1}UniqueGainManaAsExtraEnergyShield1[20,30]
 {version:2,3}UniqueGainManaAsExtraEnergyShield1
 {version:3}UniqueLifeRegeneration25

@@ -57,7 +57,7 @@ Implicits: 1
 {tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
 {version:1}{tags:fire}50% increased Ignite Magnitude
 {version:2}{tags:fire}(80-100)% increased Ignite Magnitude
-{version:1}{tags:fire}50% increased Ignite Duration on Enemies
+{version:1}{tags:fire}50% reduced Ignite Duration on Enemies
 {version:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
 {version:2}{tags:fire,chaos}Withered you inflict also increases Fire Hit Damage Taken
 {version:2}{tags:fire}Withered does not expire on Enemies Ignited by you

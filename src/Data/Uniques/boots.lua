@@ -112,7 +112,7 @@ Variant: Current
 (10-20)% increased Movement Speed
 +(40-60) to maximum Life
 +(60-80) to Stun Threshold
-{variant:1}+0.15% to Thorns Critical Hit Chance
+{variant:1}+15% to Thorns Critical Hit Chance
 {variant:2}+25% to Thorns Critical Hit Chance
 {variant:2}(10-15) to (20-25) Physical Thorns damage
 ]],[[

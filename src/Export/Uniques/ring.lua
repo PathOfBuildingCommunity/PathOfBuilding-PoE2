@@ -49,7 +49,7 @@ Version: Current
 UniqueManaRegeneration2
 {version:1}UniqueIgniteEffect1[50,50]
 {version:2}UniqueIgniteEffect1
-{version:1}UniqueIgniteDuration1[50,50]
+{version:1}UniqueIgniteDuration1[-50,-50]
 {version:2}UniqueIgniteDuration1
 UniqueEnemiesIgniteChaosDamage1
 {version:2}UniqueWitherNeverExpiresOnIgnitedEnemies1

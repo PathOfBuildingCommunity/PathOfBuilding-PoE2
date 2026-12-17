@@ -76,7 +76,7 @@ Implicits: 1
 {version:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[400,500]
 {version:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3[700,800]
 {version:4,5}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3
-{version:1}UniqueMaximumElementalResistance1[5,5]
+{version:1}UniqueMaximumElementalResistance1[-5,-5]
 {version:2,3,4}UniqueMaximumElementalResistance1[-5,-1]
 {version:5}UniqueMaximumElementalResistance1
 UniqueStunThreshold3
@@ -479,8 +479,7 @@ UniqueEnergyShieldDelay2
 UniqueRechargeNotInterruptedRecently1
 ]],[[
 Silks of Veneration
-{version:1,2}Enlightened Robe
-{version:3}Arcane Raiment
+Arcane Raiment
 League: Dawn of the Hunt
 Version: Pre 0.4.0
 Version: Pre 1.0.0
@@ -749,7 +748,7 @@ UniqueNoManaPerIntelligence1
 Reverie
 Shaman Mantle
 Version: Pre 0.1.1
-Version: 0.5.0
+Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
 {version:3,4}UniqueSigilOfLifeSkill1
@@ -833,13 +832,13 @@ UniqueHitDamageBypassesEnergyShieldWhileBelowHalfEnergyShield1
 UniqueRunicBindingOnSpellHit1
 ]],[[
 Voll's Protector
-{variant:1}Ironclad Vestments
-{variant:2,3}Plated Vestments
+{variant:1,2}Ironclad Vestments
+{variant:3}Plated Vestments
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
-{variant:1}UniqueLocalIncreasedArmourAndEnergyShield9[100,150]
-{variant:2,3}UniqueLocalIncreasedArmourAndEnergyShield9
+{variant:1,2}UniqueLocalIncreasedArmourAndEnergyShield9[100,150]
+{variant:3}UniqueLocalIncreasedArmourAndEnergyShield9
 UniqueMaximumManaIncrease4
 {variant:2,3}UniqueChaosResist24
 UniquePowerChargeOnCritChance1
@@ -951,10 +950,13 @@ Marabout Garb
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
+Variant: Pre 0.1.1
+Selected Variant: 3
 UniqueLocalIncreasedEvasionAndEnergyShield5
-UniqueLightningResist5
-UniqueColdResist27
-{variant:1,2}UniqueEnergyShieldDelay1
+{variant:1,2,3}UniqueLightningResist5
+{variant:4}UniqueLightningResist5[15,25]
+{variant:1,2,3}UniqueColdResist27
+{variant:1,2,4}UniqueEnergyShieldDelay1
 {variant:2,3}AllDamageTakenCanChillUnique__2
 {variant:3}UniqueEnergyShieldRechargeRate8
 UniqueReverseChill1

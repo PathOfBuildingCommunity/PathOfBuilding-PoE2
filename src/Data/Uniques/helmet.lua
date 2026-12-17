@@ -391,7 +391,7 @@ Variant: Current
 {variant:2}+(0-10)% to Cold Resistance
 {variant:1}+(0-5)% to Lightning Resistance
 {variant:2}+(0-10)% to Lightning Resistance
-{variant:1}(0-0.05) Life Regeneration per second
+{variant:1}(0-3) Life Regeneration per second
 {variant:2}(0-6) Life Regeneration per second
 ]],[[
 Greymake

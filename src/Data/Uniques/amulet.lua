@@ -172,7 +172,8 @@ Implicits: 2
 {version:1}{tags:mana}+50 to maximum Mana
 {version:2,3}{tags:mana}+(40-60) to maximum Mana
 {version:3}{tags:life}(4-6) Life Regeneration per second
-{tags:mana}(40-60)% increased Mana Regeneration Rate
+{version:1}{tags:mana}50% increased Mana Regeneration Rate
+{version:2,3}{tags:mana}(40-60)% increased Mana Regeneration Rate
 {version:1}{tags:defences}Gain (20-30)% of maximum Mana as Extra maximum Energy Shield
 {version:2,3}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
 {version:3}{tags:defences,life}Zealot's Oath

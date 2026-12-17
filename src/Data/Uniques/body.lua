@@ -77,7 +77,7 @@ Implicits: 1
 {version:2}(400-500)% increased Armour
 {version:3}(700-800)% increased Armour
 {version:4,5}(500-600)% increased Armour
-{version:1}+5% to all Maximum Elemental Resistances
+{version:1}-5% to all Maximum Elemental Resistances
 {version:2,3,4}-(5-1)% to all Maximum Elemental Resistances
 {version:5}-(10-5)% to all Maximum Elemental Resistances
 +(200-300) to Stun Threshold
@@ -483,8 +483,7 @@ Variant: Current
 Energy Shield Recharge is not interrupted by Damage if Recharge began Recently
 ]],[[
 Silks of Veneration
-{version:1,2}Enlightened Robe
-{version:3}Arcane Raiment
+Arcane Raiment
 League: Dawn of the Hunt
 Version: Pre 0.4.0
 Version: Pre 1.0.0
@@ -759,7 +758,7 @@ Gain no inherent bonus from Intelligence
 Reverie
 Shaman Mantle
 Version: Pre 0.1.1
-Version: 0.5.0
+Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
@@ -847,13 +846,13 @@ Gain 1 Runic Binding on Hit with Spells, no more than once every 0.5 seconds
 Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential
 ]],[[
 Voll's Protector
-{variant:1}Ironclad Vestments
-{variant:2,3}Plated Vestments
+{variant:1,2}Ironclad Vestments
+{variant:3}Plated Vestments
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
-{variant:1}(100-150)% increased Armour and Energy Shield
-{variant:2,3}(150-200)% increased Armour and Energy Shield
+{variant:1,2}(100-150)% increased Armour and Energy Shield
+{variant:3}(150-200)% increased Armour and Energy Shield
 25% reduced maximum Mana
 {variant:2,3}+(13-17)% to Chaos Resistance
 25% chance to gain a Power Charge on Critical Hit
@@ -969,11 +968,14 @@ Marabout Garb
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
+Variant: Pre 0.1.1
+Selected Variant: 3
 (50-80)% increased Evasion and Energy Shield
--15% to Cold Resistance
-+(30-40)% to Lightning Resistance
+{variant:1,2,3}-15% to Cold Resistance
+{variant:1,2,3}+(30-40)% to Lightning Resistance
+{variant:4}+(15-25)% to Lightning Resistance
 {variant:3}(15-30)% increased Energy Shield Recharge Rate
-{variant:1,2}(30-50)% faster start of Energy Shield Recharge
+{variant:1,2,4}(30-50)% faster start of Energy Shield Recharge
 {variant:2,3}All Damage taken from Hits Contributes to Magnitude of Chill inflicted on you
 The Effect of Chill on you is reversed
 ]],[[

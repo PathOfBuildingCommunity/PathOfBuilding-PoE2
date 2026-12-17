@@ -120,7 +120,7 @@ Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Chaotic Surge
 {version:3}Physical Damage with Hits is Lucky
 (15-20)% increased Attack Speed
-{version:1}Leeches (0.06-0.1)% of Physical Damage as Life
+{version:1}Leeches (6-10)% of Physical Damage as Life
 {version:2,3}Leeches (10-20)% of Physical Damage as Life
 {version:1}Adds (106-146) to (181-221) Chaos damage
 {version:2,3}Adds (167-201) to (267-333) Chaos damage

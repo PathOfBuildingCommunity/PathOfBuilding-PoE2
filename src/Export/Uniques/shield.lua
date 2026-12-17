@@ -19,7 +19,7 @@ Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent17
 UniqueStrength16
 {version:2}UniqueLifeRegeneration11
-{version:1}UniqueIncreasedStunThreshold1[30,30]
+{version:1}UniqueIncreasedStunThreshold1[-30,-30]
 {version:2}UniqueIncreasedStunThreshold1
 UniqueDoubleStunThresholdWhileActiveBlock1
 ]],[[
@@ -388,7 +388,8 @@ League: Dawn of the Hunt
 Version: Pre 0.2.1
 Version: Pre 0.4.0
 Version: Current
-UniqueLocalIncreasedArmourAndEnergyShield22
+{version:1,2}UniqueLocalIncreasedArmourAndEnergyShield22[80,150]
+{version:3}UniqueLocalIncreasedArmourAndEnergyShield22
 {version:3}UniqueIncreasedSpirit14
 UniqueDexterity37
 UniqueAllResistances23

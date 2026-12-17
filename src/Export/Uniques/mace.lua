@@ -147,10 +147,10 @@ Version: Current
 Base Implicits: false
 Implicits: 1
 {version:4}MaceImplicitWeaponRange1
-{version:1}UniqueLocalAddedPhysicalDamage10[10,12][18,35]
+{version:1}UniqueLocalAddedPhysicalDamage10[10,12][18,22]
 {version:2,3,4}UniqueLocalAddedPhysicalDamage10
 UniqueLocalIncreasedAttackSpeed11
-{version:2}UniqueGlobalMinionSpellSkillGemLevel1[1,3]
+{version:1,2}UniqueGlobalMinionSpellSkillGemLevel1[1,3]
 {version:3,4}UniqueGlobalMinionSpellSkillGemLevel1
 UniqueMinionAttackSpeedAffectsYou1
 ]],[[
@@ -240,7 +240,10 @@ UniqueAftershockChance1
 ]],[[
 Quecholli
 Crumbling Maul
-UniqueLocalIncreasedPhysicalDamagePercent8
+Version: Pre 0.1.1
+Version: Current
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent8[80,120]
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent8
 UniqueAllAttributes8
 UniqueLifeGainedFromEnemyDeath8
 UniqueLocalCritChanceOverride1

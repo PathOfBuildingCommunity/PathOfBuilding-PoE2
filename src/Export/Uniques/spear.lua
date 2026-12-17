@@ -103,7 +103,7 @@ Grants Skill: Spear Throw
 {version:3}SpearImplicitPhysicalDamageLucky1
 UniqueGrantsChaosInfusion1
 UniqueLocalIncreasedAttackSpeed21
-{version:1}UniqueLifeLeechLocal3[6,10]
+{version:1}UniqueLifeLeechLocal3[600,1000]
 {version:2,3}UniqueLifeLeechLocal3
 {version:1}UniqueLocalChaosDamage2[106,146][181,221]
 {version:2,3}UniqueLocalChaosDamage2

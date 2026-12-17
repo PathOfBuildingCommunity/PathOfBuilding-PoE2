@@ -51,10 +51,11 @@ Version: Pre 1.0.0
 Version: Current
 Variant: Lightning
 Variant: Cold
-Implicits: 5
+Implicits: 6
 {version:3}{variant:1}{group:1}Grants Skill: Level (1-20) Storm Caster
 {version:3}{variant:2}{group:1}Grants Skill: Level (1-20) Storm Caster
-{version:1,2}Has (1-3) Charm Slot
+{version:1}Has 1 Charm Slot
+{version:2}Has (1-3) Charm Slot
 {version:3}Has (1-2) Charm Slot
 (20-30)% increased Flask Charges gained
 +(40-60) to maximum Mana
@@ -196,10 +197,11 @@ Version: Pre 0.1.1
 Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
-Implicits: 4
+Implicits: 5
 {version:1,2}+(100-140) to Armour
 {version:3,4}+(140-180) to Armour
-{version:1,2,3}Has (1-3) Charm Slot
+{version:1}Has 1 Charm Slot
+{version:2,3}Has (1-3) Charm Slot
 {version:4}Has (1-2) Charm Slot
 {version:4}Gain 10% of Physical Damage as Extra Fire Damage
 {version:1,2,3}+(100-150) to Armour
@@ -219,8 +221,9 @@ Version: Pre 0.2.0
 Version: Pre 0.2.0F
 Version: Pre 1.0.0
 Version: Current
-Implicits: 3
-{version:1,2,3}Has (1-3) Charm Slot
+Implicits: 4
+{version:1,2}Has 1 Charm Slot
+{version:3}Has (1-3) Charm Slot
 {version:4}Has (1-2) Charm Slot
 20% of Flask Recovery applied Instantly
 {version:2}Has +(1-2) Charm Slot
@@ -235,11 +238,12 @@ Linen Belt
 Version: Pre 0.1.1
 Version: Pre 1.0.0
 Version: Current
-Implicits: 5
+Implicits: 6
 {version:3}Grants Skill: Level (1-20) Geyser
 {version:1,2}(20-30)% increased Mana Recovery from Flasks
 {version:3}(30-40)% increased Mana Recovery from Flasks
-{version:1,2}Has (1-3) Charm Slot
+{version:1}Has 1 Charm Slot
+{version:2}Has (1-3) Charm Slot
 {version:3}Has (1-2) Charm Slot
 {version:1,2}(-25-25)% reduced Flask Life Recovery rate
 {version:3}50% reduced Flask Life Recovery rate
@@ -422,8 +426,9 @@ Version: Pre 1.0.0
 Version: Current
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
 Requires Level 56
-Implicits: 3
-{version:1,2,3}Has (1-3) Charm Slot
+Implicits: 4
+{version:1}Has 1 Charm Slot
+{version:2,3}Has (1-3) Charm Slot
 {version:4}Has (1-2) Charm Slot
 (20-30)% increased Stun Threshold
 {version:3,4}(25-50)% increased Corrupted Charms effect duration

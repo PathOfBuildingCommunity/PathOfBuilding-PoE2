@@ -5,15 +5,21 @@ return {
 [[
 Death's Harp
 Dualstring Bow
-Version: 0.2.0
-Version: 0.3.0
-Version: 0.5.0
+Version: Pre 0.2.0
+Version: Pre 0.3.0
+Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
+Version: Pre 0.4.0
+Selected Version: 5
+Base Implicits: false
+Implicits: 2
+{version:1,2,6}UniqueAdditionalArrow1[1,1]
+{version:3,4,5}BowImplicitAdditionalArrows1
 {version:1}UniqueLocalCriticalMultiplier1[50,70]
 {version:2}UniqueLocalCriticalMultiplier1[30,40]
-{version:3,4,5}UniqueLocalCriticalMultiplier1
-{version:1,2,3}UniqueAdditionalArrow1
+{version:3,4,5,6}UniqueLocalCriticalMultiplier1
+{version:1,2,3,6}UniqueAdditionalArrow1
 UniqueLifeGainedFromEnemyDeath5
 UniqueManaGainedFromEnemyDeath6
 {version:4,5}UniqueAdditionalArrowChance1

@@ -105,7 +105,7 @@ Variant: Current
 UniqueMovementVelocity19
 UniqueIncreasedLife33
 UniqueStunThreshold15
-{variant:1}UniqueThornsCriticalStrikeChance1[15,15]
+{variant:1}UniqueThornsCriticalStrikeChance1[1500,1500]
 {variant:2}UniqueThornsCriticalStrikeChance1
 {variant:2}UniqueAttackerTakesDamage4
 ]],[[

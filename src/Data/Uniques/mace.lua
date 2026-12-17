@@ -147,10 +147,10 @@ Version: Pre 1.0.0
 Version: Current
 Implicits: 1
 {version:4}25% increased Melee Strike Range with this weapon
-{version:1}Adds (10-12) to (18-35) Physical Damage
+{version:1}Adds (10-12) to (18-22) Physical Damage
 {version:2,3,4}Adds (13-15) to (22-25) Physical Damage
 (20-30)% increased Attack Speed
-{version:2}+(1-3) to Level of all Minion Skills
+{version:1,2}+(1-3) to Level of all Minion Skills
 {version:3,4}+(1-2) to Level of all Minion Skills
 Increases and Reductions to Minion Attack Speed also affect you
 ]],[[
@@ -244,9 +244,12 @@ Slam Skills you use yourself cause an additional Aftershock
 ]],[[
 Quecholli
 Crumbling Maul
+Version: Pre 0.1.1
+Version: Current
 Implicits: 1
 Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage
-(100-150)% increased Physical Damage
+{version:1}(80-120)% increased Physical Damage
+{version:2}(100-150)% increased Physical Damage
 +(10-15) to all Attributes
 Gain 30 Life per enemy killed
 Hits with this Weapon have no Critical Damage Bonus

@@ -23,7 +23,7 @@ Grants Skill: Raise Shield
 (60-80)% increased Armour
 +(10-15) to Strength
 {version:2}(3-5) Life Regeneration per second
-{version:1}30% increased Stun Threshold
+{version:1}30% reduced Stun Threshold
 {version:2}20% reduced Stun Threshold
 Stun Threshold is Doubled while Blocking
 ]],[[
@@ -458,7 +458,8 @@ Version: Pre 0.4.0
 Version: Current
 Implicits: 1
 Grants Skill: Raise Shield
-(150-200)% increased Armour and Energy Shield
+{version:1,2}(80-150)% increased Armour and Energy Shield
+{version:3}(150-200)% increased Armour and Energy Shield
 {version:3}+50 to Spirit
 +(20-30) to Dexterity
 +(10-20)% to all Elemental Resistances

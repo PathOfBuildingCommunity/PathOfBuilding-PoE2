@@ -55,7 +55,7 @@ Variant: Current
 {variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent23[50,80]
 {variant:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent23
 {variant:2}UniqueRageOnAnyHit1
-{variant:2}UniqueMaximumRage1
+UniqueMaximumRage1
 UniqueGainChargesOnMaximumRage1
 UniqueLoseRageOnMaximumRage1
 ]],[[
