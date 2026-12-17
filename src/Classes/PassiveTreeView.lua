@@ -328,7 +328,19 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
-
+	-- Hold Alt to keep the node's tooltip open, so the cursor can move into it.
+	-- Hovering another node outside the tooltip switches to that node instead
+	if IsKeyDown("ALT") and self.pinnedNode and hoverNode ~= self.pinnedNode then
+		local bounds = self.tooltip.drawnBounds
+		if (bounds and isMouseInRegion(bounds)) or not (hoverNode or hoverCompareNode) then
+			hoverNode = self.pinnedNode
+			hoverCompareNode = nil
+			treeClick = nil
+		end
+	end
+	self.pinnedNode = IsKeyDown("ALT") and hoverNode or nil
+	-- Set again by Draw, so it never describes a tooltip that is no longer shown
+	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
