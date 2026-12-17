@@ -3778,6 +3778,16 @@ local specialModList = {
 		mod("PhysicalDamageGainAsCold", "BASE", num, nil, { type = "Condition", var = "{Hand}Attack" }, { type = "SkillType", skillType = SkillType.Attack }),
 		mod("PhysicalDamageGainAsFire", "BASE", num, nil, { type = "Condition", var = "{Hand}Attack" }, { type = "SkillType", skillType = SkillType.Attack }),
 	} end,
+	["gain (%d+)%% of physical damage as extra (%a+) damage per (%a+) socketed"] = function(num, _, dmgType, jewel) return {
+		mod("PhysicalDamageGainAs" .. firstToUpper(dmgType), "BASE", num, { type = "Multiplier", var = firstToUpper(jewel) .. "SocketedIn{SlotName}" }),
+	} end,
+	["gain (%d+)%% of physical damage as each damage types per (%a+) socketed"] = function(num, _, jewel)
+		local mods = { }
+		for _, dmgType in ipairs({ "Physical", "Lightning", "Cold", "Fire", "Chaos" }) do
+			t_insert(mods, mod("PhysicalDamageGainAs" .. dmgType, "BASE", num, { type = "Multiplier", var = firstToUpper(jewel) .. "SocketedIn{SlotName}" }))
+		end
+		return mods
+	end,
 	["gain (%d+)%% of physical damage as extra damage of each element per spirit charge"] = function(num) return {
 		mod("PhysicalDamageGainAsLightning", "BASE", num, { type = "Multiplier", var = "SpiritCharge" }),
 		mod("PhysicalDamageGainAsCold", "BASE", num, { type = "Multiplier", var = "SpiritCharge" }),

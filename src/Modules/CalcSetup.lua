@@ -1503,6 +1503,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 					item = nil
 				else
 					scale = parentItem.socketedJewelEffectModifier
+					local socketedVar = item.baseName:gsub(" ", "") .. "SocketedIn" .. slot.parentSlot.slotName
+					env.itemModDB.multipliers[socketedVar] = (env.itemModDB.multipliers[socketedVar] or 0) + 1
 				end
 			end
 			if slot.nodeId and item and item.type == "Jewel" and item.jewelData and item.jewelData.jewelIncEffectFromClassStart and not (node and node.sinister) then
