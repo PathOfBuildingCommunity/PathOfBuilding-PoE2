@@ -265,7 +265,9 @@ describe("TestSkills", function()
 
 		-- Scattering Calamity fires 1.2s apart after a 0.7s hover, so recasting once the first one fires beats waiting for the rest
 		newBuild()
-		build.skillsTab:PasteSocketGroup("His Scattering Calamity 20/0  1")
+		local staff = new("Item"):Item("Rarity: RARE\nTest Staff\nRavenous Staff\nGrants Skill: Level 20 His Scattering Calamity")
+		build.itemsTab:AddItem(staff)
+		build.itemsTab:EquipItemInSet(staff, build.itemsTab.activeItemSetId)
 		build.configTab.input.customMods = "Skills fire 2 additional Projectiles"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -279,7 +281,8 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		output = build.calcsTab.mainOutput
 		assert.are.equals(10, output.EmberFusilladeCasts)
-		assert.are.equals(10, output.EmberFusilladeEmbers)
+		-- 30 projectiles are cast, but Scattering Calamity holds at most 8
+		assert.are.equals(8, output.EmberFusilladeEmbers)
 
 		-- Duration modifiers also shorten the delay between projectiles
 		build.configTab.input.emberFusilladeCasts = nil
