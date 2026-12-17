@@ -262,6 +262,8 @@ Ravenous Staff
 League: Rise of the Abyssal
 Crafted: true
 Version: Pre 0.4.0
+Version: Pre 0.5.3
+Version: Pre 1.0.0
 Version: Current
 Selected Variant Group: 1=2
 Selected Variant Group: 2=9
@@ -293,38 +295,46 @@ Variant: Spell Damage per 100 Maximum Life
 Variant: Magnitude of Damaging Ailments
 Variant: Spell Damage per 100 Maximum Mana
 Variant: Maximum Elemental Infusions
+Variant: Spell Physical Damage and Bleed Chance
+Variant: Increased Spell Damage with Spells that Cost Life
 UniqueDesecratedModEffect1
 {variant:2}{group:1}UniqueKulemakHisFoulEmergence_1
-{variant:3}{group:1}UniqueKulemakHisGraveCommand_1
+{version:2,3,4}{variant:3}{group:1}UniqueKulemakHisGraveCommand_1
 {variant:4}{group:1}UniqueKulemakHisScatteringCalamity_1
 {variant:5}{group:1}UniqueKulemakHisVileIntrusion_1
 {variant:6}{group:1}UniqueKulemakHisWinnowingFlame_1
-{variant:7}{group:2}UniqueKulemakElementalDamageEleAilmentDuration_1
-{variant:8}{group:2}UniqueKulemakSpiritAndSpiritReservationEfficiency_1
-{variant:9}{group:2}UniqueKulemakChaosDamageCurseLowersChaosRes_1
-{variant:10}{group:2}UniqueKulemakSpellPhysicalDamageBleedChance_1
-{variant:11}{group:2}UniqueKulemakChaosDamageAndExplosion_1
-{variant:12}{group:2}UniqueKulemakUnholyMightAndMagnitude_1
-{version:1}{variant:13}{group:3}AbyssModStaffAmanamuSuffixBlockChance
-{version:1}{variant:14}{group:3}AbyssModStaffAmanamuSuffixArchonDuration
-{version:1}{variant:15}{group:3}AbyssModStaffAmanamuSuffixSpellManaCostConvertedToLifeCost
-{version:1}{variant:16}{group:3}AbyssModStaffUlamanSuffixCastSpeedWhileLowLife
-{version:1}{variant:17}{group:3}AbyssModStaffUlamanSuffixChanceForSpellsToFireTwoAdditionalProjectiles
-{version:1}{variant:18}{group:3}AbyssModStaffKurgalSuffixArchonCooldownRecovery
-{version:1}{variant:19}{group:3}AbyssModStaffKurgalSuffixPuppetMasterStacks
-{version:2}{variant:13}{group:3,4}AbyssModStaffAmanamuSuffixBlockChance
-{version:2}{variant:14}{group:3,4}AbyssModStaffAmanamuSuffixArchonDuration
-{version:2}{variant:15}{group:3,4}AbyssModStaffAmanamuSuffixSpellManaCostConvertedToLifeCost
-{version:2}{variant:16}{group:3,4}AbyssModStaffUlamanSuffixCastSpeedWhileLowLife
-{version:2}{variant:17}{group:3,4}AbyssModStaffUlamanSuffixChanceForSpellsToFireTwoAdditionalProjectiles
-{version:2}{variant:18}{group:3,4}AbyssModStaffKurgalSuffixArchonCooldownRecovery
-{version:2}{variant:19}{group:3,4}AbyssModStaffKurgalSuffixPuppetMasterStacks
-{version:2}{variant:20}{group:4}AbyssModStaffAmanamuPrefixFlatSpirit
-{version:2}{variant:21}{group:4}AbyssModStaffAmanamuPrefixDamageAsChaos
-{version:2}{variant:22}{group:4}AbyssModStaffAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife
-{version:2}{variant:23}{group:4}AbyssModStaffUlamanPrefixSpellDamagePer100MaximumLife
-{version:2}{variant:24}{group:4}AbyssModStaffUlamanPrefixMagnitudeOfDamagingAilments
-{version:2}{variant:25}{group:4}AbyssModStaffKurgalPrefixSpellDamagePer100MaximumMana
-{version:2}{variant:26}{group:4}AbyssModStaffKurgalPrefixMaximumInfusions
+{version:1}{variant:7}{group:1}UniqueKulemakElementalDamageEleAilmentDuration_1[80,120][10,20]
+{version:1}{variant:8}{group:1}UniqueKulemakSpiritAndSpiritReservationEfficiency_1
+{version:1}{variant:9}{group:1}UniqueKulemakChaosDamageCurseLowersChaosRes_1[80,120][-8,-5]
+{version:1}{variant:11}{group:1}UniqueKulemakChaosDamageAndExplosion_1[80,120][5,10]
+{version:1}{variant:12}{group:1}UniqueKulemakUnholyMightAndMagnitude_1[1,1][13,31]
+{version:1}{variant:27}{group:1}{desecrated}(80-120)% increased Spell Physical Damage
+{version:1}{variant:27}{group:1}{desecrated}(20-30)% chance to inflict Bleeding
+{version:2,3,4}{variant:7}{group:2}UniqueKulemakElementalDamageEleAilmentDuration_1
+{version:2,3,4}{variant:8}{group:2}UniqueKulemakSpiritAndSpiritReservationEfficiency_1
+{version:2,3,4}{variant:9}{group:2}UniqueKulemakChaosDamageCurseLowersChaosRes_1
+{version:4}{variant:10}{group:2}UniqueKulemakSpellPhysicalDamageBleedChance_1
+{version:2,3,4}{variant:11}{group:2}UniqueKulemakChaosDamageAndExplosion_1
+{version:2,3,4}{variant:12}{group:2}UniqueKulemakUnholyMightAndMagnitude_1
+{version:2,3}{variant:27}{group:2}{desecrated}(100-160)% increased Spell Physical Damage
+{version:2,3}{variant:27}{group:2}{desecrated}(20-30)% chance to inflict Bleeding
+{version:1,2}{variant:13}{group:3,4}AbyssModStaffAmanamuSuffixBlockChance[12,16]
+{version:3,4}{variant:13}{group:3,4}AbyssModStaffAmanamuSuffixBlockChance
+{variant:14}{group:3,4}AbyssModStaffAmanamuSuffixArchonDuration
+{variant:15}{group:3,4}AbyssModStaffAmanamuSuffixSpellManaCostConvertedToLifeCost
+{variant:16}{group:3,4}AbyssModStaffUlamanSuffixCastSpeedWhileLowLife
+{variant:17}{group:3,4}AbyssModStaffUlamanSuffixChanceForSpellsToFireTwoAdditionalProjectiles
+{variant:18}{group:3,4}AbyssModStaffKurgalSuffixArchonCooldownRecovery
+{version:3,4}{variant:19}{group:3,4}AbyssModStaffKurgalSuffixPuppetMasterStacks
+{variant:20}{group:4}AbyssModStaffAmanamuPrefixFlatSpirit
+{version:3,4}{variant:21}{group:4}AbyssModStaffAmanamuPrefixDamageAsChaos
+{version:4}{variant:22}{group:4}AbyssModStaffAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife
+{variant:23}{group:4}AbyssModStaffUlamanPrefixSpellDamagePer100MaximumLife
+{version:1}{variant:24}{group:4}AbyssModStaffUlamanPrefixMagnitudeOfDamagingAilments[31,49]
+{version:2,3,4}{variant:24}{group:4}AbyssModStaffUlamanPrefixMagnitudeOfDamagingAilments
+{variant:25}{group:4}AbyssModStaffKurgalPrefixSpellDamagePer100MaximumMana
+{variant:26}{group:4}AbyssModStaffKurgalPrefixMaximumInfusions
+{version:1}{variant:28}{group:4}AbyssModStaffAmanamuPrefixSpellDamageWithSpellsThatCostLife[91,116]
+{version:2,3}{variant:28}{group:4}AbyssModStaffAmanamuPrefixSpellDamageWithSpellsThatCostLife
 ]],
 }
