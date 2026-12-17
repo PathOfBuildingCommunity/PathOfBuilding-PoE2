@@ -320,6 +320,10 @@ function M.getTradeCategory(slotName, item)
 	if slotName:find("^Weapon %d") then
 		if not itemType then return "weapon.one", "1HWeapon" end
 		if itemType == "Shield" then return "armour.shield", "Shield"
+		elseif itemType == "Targe" then return "armour.focus", "Targe"
+		elseif itemType == "Tower Shield" then return "armour.towershield", "TowerShield"
+		elseif itemType == "Crest Shield" then return "armour.crestshield", "CrestShield"
+		elseif itemType == "Buckler" then return "armour.buckler", "Buckler"
 		elseif itemType == "Focus" then return "armour.focus", "Focus"
 		elseif itemType == "Buckler" then return "armour.buckler", "Buckler"
 		elseif itemType == "Quiver" then return "armour.quiver", "Quiver"
