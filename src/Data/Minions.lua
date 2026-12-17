@@ -865,6 +865,7 @@ minions["TacticianMinion"] = {
 	modList = {
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
+		flag("HiddenMonster"),
 	},
 }
 
