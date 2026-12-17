@@ -2213,6 +2213,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	else
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
+		if node.keywords then
+			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Alt and hover an underlined keyword to see what it means.")
+		end
 	end
 	-- Per-node author note (Shift+Right-Click to set/edit) emitted into the PoE2 .build export.
 	if node.id and build.spec and build.spec.nodeNotes then
