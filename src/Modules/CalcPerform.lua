@@ -3730,8 +3730,11 @@ function calcs.perform(env, skipEHP)
 	end
 	-- Defence/offence calculations
 	calcs.defence(env, env.player)
+	-- Also returns the modDB of the actor whose skill applied the exposure, when that is not the main actor
+	-- (a skill used from another weapon set), so the exposure is scaled by that weapon set's stats.
 	local function getSkillExposureEffect(source, element)
 		local effect = 0
+		local sourceModDB
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
 			if source == "Config" then
 				-- Config exposure is a generic 20% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
@@ -3743,12 +3746,15 @@ function calcs.perform(env, skipEHP)
 				for _, skillEffect in ipairs(activeSkill.effectList or { }) do
 					if skillEffect.grantedEffect.modSource == source then
 						effect = m_max(effect, activeSkill.skillModList:Sum("INC", { source = "Skill" }, element.."ExposureEffect"))
+						if activeSkill.actor and activeSkill.actor ~= env.player and activeSkill.actor.modDB then
+							sourceModDB = activeSkill.actor.modDB
+						end
 						break
 					end
 				end
 			end
 		end
-		return effect
+		return effect, sourceModDB
 	end
 
 	for _, element in ipairs({ "Fire", "Cold", "Lightning" }) do
@@ -3762,10 +3768,15 @@ function calcs.perform(env, skipEHP)
 			local globalExposureEffect = modDB:Sum("INC", nil, element.."ExposureEffect")
 			local exposureEffectOnSelf = enemyDB:More(nil, "ExposureEffectOnSelf")
 			for _, mod in ipairs(enemyDB:Tabulate("BASE", nil, element .. "Exposure")) do
-				local skillExposureEffect = getSkillExposureEffect(mod.mod.source, element)
+				local skillExposureEffect, sourceModDB = getSkillExposureEffect(mod.mod.source, element)
+				local sourceExtraExposure, sourceExposureEffect = extraExposure, globalExposureEffect
+				if sourceModDB then
+					sourceExtraExposure = sourceModDB:Sum("BASE", nil, "ExtraExposure", "Extra"..element.."Exposure")
+					sourceExposureEffect = sourceModDB:Sum("INC", nil, element.."ExposureEffect")
+				end
 				-- Resolve each exposure source independently so skill-specific effect only scales the exposure from that skill.
 				local value = mod.value
-				value = m_floor((value + extraExposure) * ((globalExposureEffect + skillExposureEffect) / 100 + 1) * exposureEffectOnSelf)
+				value = m_floor((value + sourceExtraExposure) * ((sourceExposureEffect + skillExposureEffect) / 100 + 1) * exposureEffectOnSelf)
 				if value > magnitude then
 					magnitude = value
 					source = mod.mod.source
