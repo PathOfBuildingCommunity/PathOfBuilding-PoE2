@@ -714,5 +714,16 @@ itemBases["Metadata/Items/Armours/Shields/FourShieldStrUnique1VerisiumUnique1"] 
 	armour = { BlockChance = 26, Armour = 203, Ward = 53, MovementPenalty = 0.03, },
 	req = { level = 70, str = 99, },
 }
+itemBases["Metadata/Items/Armours/Shields/FourShieldDemigod"] = {
+	name = "Golden Shield",
+	type = "Tower Shield",
+	subType = "Armour",
+	quality = 20,
+	socketLimit = 3,
+	tags = { armour = true, default = true, shield = true, },
+	implicitModTypes = { },
+	armour = { BlockChance = 25, MovementPenalty = 0.03, },
+	req = { },
+}
 
 			end
