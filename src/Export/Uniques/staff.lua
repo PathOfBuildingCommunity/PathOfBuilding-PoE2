@@ -260,14 +260,13 @@ UniqueLightRadius8
 The Unborn Lich
 Ravenous Staff
 League: Rise of the Abyssal
-Has Alt Variant: true
-Has Alt Variant Two: true
-Has Alt Variant Three: true
 Crafted: true
-Selected Variant: 7
-Selected Alt Variant: 8
-Selected Alt Variant Two: 9
-Selected Alt Variant Three: 10
+Version: Pre 0.4.0
+Version: Current
+Selected Variant Group: 1=2
+Selected Variant Group: 2=9
+Selected Variant Group: 3=13
+Selected Variant Group: 4=14
 Variant: His Dark Horizon
 Variant: His Foul Emergence
 Variant: His Grave Command
@@ -280,18 +279,52 @@ Variant: Chaos Damage and Curse
 Variant: Spell Physical Damage and Pin Buildup
 Variant: Chaos Damage and Explode
 Variant: Unholy Might
+Variant: Block Chance
+Variant: Archon Buff Duration
+Variant: Spell Mana Cost Converted to Life Cost
+Variant: Cast Speed on Low Life
+Variant: Additional Spell Projectiles
+Variant: Archon Recovery
+Variant: Maximum Puppet Master Stacks
+Variant: Spirit
+Variant: Damage as Extra Chaos Damage
+Variant: More Spell Damage with Spells that Cost Life
+Variant: Spell Damage per 100 Maximum Life
+Variant: Magnitude of Damaging Ailments
+Variant: Spell Damage per 100 Maximum Mana
+Variant: Maximum Elemental Infusions
 UniqueDesecratedModEffect1
-{variant:1}UniqueKulemakHisDarkHorizon_1
-{variant:2}UniqueKulemakHisFoulEmergence_1
-{variant:3}UniqueKulemakHisGraveCommand_1
-{variant:4}UniqueKulemakHisScatteringCalamity_1
-{variant:5}UniqueKulemakHisVileIntrusion_1
-{variant:6}UniqueKulemakHisWinnowingFlame_1
-{variant:7}UniqueKulemakElementalDamageEleAilmentDuration_1
-{variant:8}UniqueKulemakSpiritAndSpiritReservationEfficiency_1
-{variant:9}UniqueKulemakChaosDamageCurseLowersChaosRes_1
-{variant:10}UniqueKulemakSpellPhysicalDamageBleedChance_1
-{variant:11}UniqueKulemakChaosDamageAndExplosion_1
-{variant:12}UniqueKulemakUnholyMightAndMagnitude_1
+{variant:2}{group:1}UniqueKulemakHisFoulEmergence_1
+{variant:3}{group:1}UniqueKulemakHisGraveCommand_1
+{variant:4}{group:1}UniqueKulemakHisScatteringCalamity_1
+{variant:5}{group:1}UniqueKulemakHisVileIntrusion_1
+{variant:6}{group:1}UniqueKulemakHisWinnowingFlame_1
+{variant:7}{group:2}UniqueKulemakElementalDamageEleAilmentDuration_1
+{variant:8}{group:2}UniqueKulemakSpiritAndSpiritReservationEfficiency_1
+{variant:9}{group:2}UniqueKulemakChaosDamageCurseLowersChaosRes_1
+{variant:10}{group:2}UniqueKulemakSpellPhysicalDamageBleedChance_1
+{variant:11}{group:2}UniqueKulemakChaosDamageAndExplosion_1
+{variant:12}{group:2}UniqueKulemakUnholyMightAndMagnitude_1
+{version:1}{variant:13}{group:3}AbyssModStaffAmanamuSuffixBlockChance
+{version:1}{variant:14}{group:3}AbyssModStaffAmanamuSuffixArchonDuration
+{version:1}{variant:15}{group:3}AbyssModStaffAmanamuSuffixSpellManaCostConvertedToLifeCost
+{version:1}{variant:16}{group:3}AbyssModStaffUlamanSuffixCastSpeedWhileLowLife
+{version:1}{variant:17}{group:3}AbyssModStaffUlamanSuffixChanceForSpellsToFireTwoAdditionalProjectiles
+{version:1}{variant:18}{group:3}AbyssModStaffKurgalSuffixArchonCooldownRecovery
+{version:1}{variant:19}{group:3}AbyssModStaffKurgalSuffixPuppetMasterStacks
+{version:2}{variant:13}{group:3,4}AbyssModStaffAmanamuSuffixBlockChance
+{version:2}{variant:14}{group:3,4}AbyssModStaffAmanamuSuffixArchonDuration
+{version:2}{variant:15}{group:3,4}AbyssModStaffAmanamuSuffixSpellManaCostConvertedToLifeCost
+{version:2}{variant:16}{group:3,4}AbyssModStaffUlamanSuffixCastSpeedWhileLowLife
+{version:2}{variant:17}{group:3,4}AbyssModStaffUlamanSuffixChanceForSpellsToFireTwoAdditionalProjectiles
+{version:2}{variant:18}{group:3,4}AbyssModStaffKurgalSuffixArchonCooldownRecovery
+{version:2}{variant:19}{group:3,4}AbyssModStaffKurgalSuffixPuppetMasterStacks
+{version:2}{variant:20}{group:4}AbyssModStaffAmanamuPrefixFlatSpirit
+{version:2}{variant:21}{group:4}AbyssModStaffAmanamuPrefixDamageAsChaos
+{version:2}{variant:22}{group:4}AbyssModStaffAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife
+{version:2}{variant:23}{group:4}AbyssModStaffUlamanPrefixSpellDamagePer100MaximumLife
+{version:2}{variant:24}{group:4}AbyssModStaffUlamanPrefixMagnitudeOfDamagingAilments
+{version:2}{variant:25}{group:4}AbyssModStaffKurgalPrefixSpellDamagePer100MaximumMana
+{version:2}{variant:26}{group:4}AbyssModStaffKurgalPrefixMaximumInfusions
 ]],
 }

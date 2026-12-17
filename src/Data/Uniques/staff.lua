@@ -298,14 +298,13 @@ Version: Current
 The Unborn Lich
 Ravenous Staff
 League: Rise of the Abyssal
-Has Alt Variant: true
-Has Alt Variant Two: true
-Has Alt Variant Three: true
 Crafted: true
-Selected Variant: 7
-Selected Alt Variant: 8
-Selected Alt Variant Two: 9
-Selected Alt Variant Three: 10
+Version: Pre 0.4.0
+Version: Current
+Selected Variant Group: 1=2
+Selected Variant Group: 2=9
+Selected Variant Group: 3=13
+Selected Variant Group: 4=14
 Variant: His Dark Horizon
 Variant: His Foul Emergence
 Variant: His Grave Command
@@ -318,26 +317,60 @@ Variant: Chaos Damage and Curse
 Variant: Spell Physical Damage and Pin Buildup
 Variant: Chaos Damage and Explode
 Variant: Unholy Might
-Implicits: 7
+Variant: Block Chance
+Variant: Archon Buff Duration
+Variant: Spell Mana Cost Converted to Life Cost
+Variant: Cast Speed on Low Life
+Variant: Additional Spell Projectiles
+Variant: Archon Recovery
+Variant: Maximum Puppet Master Stacks
+Variant: Spirit
+Variant: Damage as Extra Chaos Damage
+Variant: More Spell Damage with Spells that Cost Life
+Variant: Spell Damage per 100 Maximum Life
+Variant: Magnitude of Damaging Ailments
+Variant: Spell Damage per 100 Maximum Mana
+Variant: Maximum Elemental Infusions
+Implicits: 6
 Grants Skill: Level (1-20) Feast of Flesh
-{variant:1}Grants Skill: Level (1-20) His Dark Horizon
-{variant:2}Grants Skill: Level (1-20) His Foul Emergence
-{variant:3}Grants Skill: Level (1-20) His Grave Command
-{variant:4}Grants Skill: Level (1-20) His Scattering Calamity
-{variant:5}Grants Skill: Level (1-20) His Vile Intrusion
-{variant:6}Grants Skill: Level (1-20) His Winnowing Flame
+{variant:2}{group:1}Grants Skill: Level (1-20) His Foul Emergence
+{variant:3}{group:1}Grants Skill: Level (1-20) His Grave Command
+{variant:4}{group:1}Grants Skill: Level (1-20) His Scattering Calamity
+{variant:5}{group:1}Grants Skill: Level (1-20) His Vile Intrusion
+{variant:6}{group:1}Grants Skill: Level (1-20) His Winnowing Flame
 (60-80)% increased Desecrated Modifier magnitudes
-{variant:9}{desecrated}(100-160)% increased Chaos Damage
-{variant:11}{desecrated}(100-160)% increased Chaos Damage
-{variant:10}{desecrated}(100-160)% increased Spell Physical Damage
-{variant:8}{desecrated}+(40-60) to Spirit
-{variant:7}{desecrated}(10-20)% increased Duration of Elemental Ailments on Enemies
-{variant:7}{desecrated}(100-160)% increased Elemental Damage
-{variant:11}{desecrated}Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage
-{variant:9}{desecrated}Enemies you Curse have -(8-5)% to Chaos Resistance
-{variant:8}{desecrated}(6-10)% increased Spirit Reservation Efficiency
-{variant:12}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
-{variant:12}{desecrated}You have Unholy Might
-{variant:10}{desecrated}(40-50)% increased Pin Buildup
+{version:2}{variant:21}{group:4}{desecrated}Gain (40-50)% of Damage as Extra Chaos Damage
+{variant:9}{group:2}{desecrated}(100-160)% increased Chaos Damage
+{variant:11}{group:2}{desecrated}(100-160)% increased Chaos Damage
+{variant:10}{group:2}{desecrated}(100-160)% increased Spell Physical Damage
+{variant:8}{group:2}{desecrated}+(40-60) to Spirit
+{version:2}{variant:20}{group:4}{desecrated}+(35-50) to Spirit
+{version:1}{variant:13}{group:3}{desecrated}+(20-25)% to Block chance
+{version:2}{variant:13}{group:3,4}{desecrated}+(20-25)% to Block chance
+{variant:7}{group:2}{desecrated}(10-20)% increased Duration of Elemental Ailments on Enemies
+{variant:7}{group:2}{desecrated}(100-160)% increased Elemental Damage
+{version:1}{variant:16}{group:3}{desecrated}(30-40)% increased Cast Speed when on Low Life
+{version:2}{variant:16}{group:3,4}{desecrated}(30-40)% increased Cast Speed when on Low Life
+{variant:11}{group:2}{desecrated}Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage
+{variant:9}{group:2}{desecrated}Enemies you Curse have -(8-5)% to Chaos Resistance
+{version:2}{variant:22}{group:4}{desecrated}(71-81)% more Spell Damage with Spells that cost Life
+{version:1}{variant:18}{group:3}{desecrated}Archon recovery period expires (25-35)% faster
+{version:2}{variant:18}{group:3,4}{desecrated}Archon recovery period expires (25-35)% faster
+{version:1}{variant:14}{group:3}{desecrated}(25-35)% increased Archon Buff duration
+{version:2}{variant:14}{group:3,4}{desecrated}(25-35)% increased Archon Buff duration
+{variant:8}{group:2}{desecrated}(6-10)% increased Spirit Reservation Efficiency
+{variant:12}{group:2}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
+{version:2}{variant:24}{group:4}{desecrated}(40-64)% increased Magnitude of Damaging Ailments you inflict
+{variant:12}{group:2}{desecrated}You have Unholy Might
+{variant:10}{group:2}{desecrated}(40-50)% increased Pin Buildup
+{version:1}{variant:19}{group:3}{desecrated}+(3-4) maximum stacks of Puppet Master
+{version:2}{variant:19}{group:3,4}{desecrated}+(3-4) maximum stacks of Puppet Master
+{version:2}{variant:26}{group:4}{desecrated}+(1-2) to maximum number of Elemental Infusions
+{version:2}{variant:23}{group:4}{desecrated}(4-5)% increased Spell Damage per 100 Maximum Life
+{version:2}{variant:25}{group:4}{desecrated}(4-5)% increased Spell Damage per 100 maximum Mana
+{version:1}{variant:17}{group:3}{desecrated}(25-35)% chance for Spell Skills to fire 2 additional Projectiles
+{version:2}{variant:17}{group:3,4}{desecrated}(25-35)% chance for Spell Skills to fire 2 additional Projectiles
+{version:1}{variant:15}{group:3}{desecrated}(25-35)% of Spell Mana Cost Converted to Life Cost
+{version:2}{variant:15}{group:3,4}{desecrated}(25-35)% of Spell Mana Cost Converted to Life Cost
 ]],
 }
