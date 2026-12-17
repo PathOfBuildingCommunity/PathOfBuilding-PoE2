@@ -765,6 +765,40 @@ describe("Versioned item variants", function()
 			return active
 		end
 
+		it("restores Runemastered implicits without duplicating legacy rolls", function()
+			for _, case in ipairs({
+				{ "Cospri's Will, Assassin Garb", "Movement Speed" },
+				{ "Hyrri's Ire, Adorned Coat", "Elemental Ailment Threshold" },
+				{ "Sacrosanctum, Corvus Mantle", "to Spirit" },
+				{ "Silks of Veneration, Arcane Raiment", "Mana Regeneration Rate" },
+				{ "The Coming Calamity, Heroic Armour", "to maximum Life" },
+			}) do
+				local item = dbItem(case[1])
+				local current = #item.versionList
+				item.selectedBase = 3
+				item:BuildAndParseRaw()
+				local expected = { item.base.implicit }
+				assert.same(expected, activeLines(item, item.implicitModLines, case[2]), case[1])
+				item = new("Item"):Item(item.raw)
+				item.selectedVersion = 1
+				item:BuildAndParseRaw()
+				assert.same(expected, activeLines(item, item.implicitModLines, case[2]), case[1])
+				item.selectedVersion, item.selectedBase = current, 1
+				item:BuildAndParseRaw()
+				assert.same({ }, activeLines(item, item.implicitModLines, case[2]), case[1])
+			end
+		end)
+
+		it("keeps Raise Shield on the correct Runemastered Eyes of the Runefather base", function()
+			local item = dbItem("Eyes of the Runefather, Venerable Defender")
+			for _, baseId in ipairs({ 2, 3, 4, 1 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				local skill = baseId == 2 and "Raise Shield" or "Parry"
+				assert.same({ "Grants Skill: " .. skill }, activeLines(item, item.implicitModLines, "^Grants Skill:"))
+			end
+		end)
+
 		it("keeps implicit and explicit Dexterity separate on Surefooted Sigil", function()
 			local item = dbItem("Surefooted Sigil, Jade Amulet")
 			for version, dex in ipairs({ "+(5-15) to Dexterity", "+(10-15) to Dexterity" }) do
