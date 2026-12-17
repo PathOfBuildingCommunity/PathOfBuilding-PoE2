@@ -396,7 +396,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 	local pinnedNode = IsKeyDown("ALT") and hoverNode or nil
-	if pinnedNode ~= self.pinnedNode then
+	if pinnedNode ~= self.pinnedNode or self.dragging then
 		self.keywordTooltips = { }
 	end
 	self.pinnedNode = pinnedNode
@@ -2042,7 +2042,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
-		tooltip.keywords = mNode.keywords
+		tooltip.keywords = tooltip == self.tooltip and mNode.keywords
 		for i, line in ipairs(mNode.sd) do
 			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
@@ -2213,7 +2213,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	else
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
-		if node.keywords then
+		if node.keywords and tooltip == self.tooltip then
 			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Alt and hover an underlined keyword to see what it means.")
 		end
 	end
