@@ -311,9 +311,6 @@ UniqueLocalIncreasedArmourAndEvasion7
 UniqueLifeGainedFromEnemyDeath4
 UniqueManaGainedFromEnemyDeath5
 UniqueCullingStrike1
-{version:3}Maximum 100 Reaper's Touch
-{version:3}Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold
-{version:3}Lose all Reaper's Touch after 10 seconds without gaining any
 {version:3}UniqueReapersTouchOnKill1
 ]],[[
 Jarngreipr

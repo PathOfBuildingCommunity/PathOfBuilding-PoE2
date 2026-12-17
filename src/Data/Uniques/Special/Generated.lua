@@ -200,7 +200,7 @@ do
 	table.insert(kulemak, "Selected Alt Variant Two: 3")
 	table.insert(kulemak, "Selected Alt Variant Three: 4")
 	table.insert(kulemak, "Implicits: 1")
-	table.insert(kulemak, "Inflict Abyssal Wasting on Hit")
+	table.insert(kulemak, uniqueMods.AbyssalWastingOnHit[1])
 	table.insert(kulemak, uniqueMods.TokenOfPassageReducedPresenceUnique_1[1])
 	table.insert(kulemak, uniqueMods.TokenOfPassageReducedLightUnique_1[1])
 	for index, mod in ipairs(kulemakMods) do

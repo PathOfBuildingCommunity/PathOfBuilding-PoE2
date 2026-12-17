@@ -81,7 +81,7 @@ Version: Pre 1.0.0
 Version: Current
 League: Dawn of the Hunt
 {version:1}UniqueCharmRecoverLifeBasedOnManaFlask1[15,20]
-{version:2}UniqueCharmRecoverLifeBasedOnManaFlask1[40,60]
+{version:2}UniqueCharmRecoverLifeBasedOnManaFlask1
 UniqueCharmRecoverManaBasedOnLifeFlask1
 ]],[[
 Beira's Anguish

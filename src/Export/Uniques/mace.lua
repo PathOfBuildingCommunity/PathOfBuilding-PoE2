@@ -10,7 +10,7 @@ Version: Current
 League: Runes of Aldur
 Base Implicits: false
 Implicits: 1
-{version:2}(15-20)% chance to Sunder Fully Broken Armour on hit
+{version:2}MaceImplicitSunderArmourChance1
 UniqueMoltenShowerSkill1
 UniqueLocalIncreasedPhysicalDamagePercent26
 UniqueLocalIncreasedAttackSpeed33
@@ -146,7 +146,7 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 1
-{version:4}25% increased Melee Strike Range with this weapon
+{version:4}MaceImplicitWeaponRange1
 {version:1}UniqueLocalAddedPhysicalDamage10[10,12][18,35]
 {version:2,3,4}UniqueLocalAddedPhysicalDamage10
 UniqueLocalIncreasedAttackSpeed11

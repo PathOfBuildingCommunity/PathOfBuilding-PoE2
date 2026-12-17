@@ -12,7 +12,7 @@ Version: Current
 Base Implicits: false
 Implicits: 2
 Grants Skill: Spear Throw
-{version:2}Final Strikes can be performed twice in succession
+{version:2}SpearImplicitFinalStrikesRepeat1
 UniqueShatteringSpiteSkill1
 UniqueLocalIncreasedPhysicalDamagePercent20
 UniqueLocalAddedFireDamage8
@@ -100,7 +100,7 @@ Version: Current
 Base Implicits: false
 Implicits: 2
 Grants Skill: Spear Throw
-{version:3}Physical Damage with Hits is Lucky
+{version:3}SpearImplicitPhysicalDamageLucky1
 UniqueGrantsChaosInfusion1
 UniqueLocalIncreasedAttackSpeed21
 {version:1}UniqueLifeLeechLocal3[6,10]
@@ -118,7 +118,7 @@ Version: Current
 Base Implicits: false
 Implicits: 2
 Grants Skill: Spear Throw
-{version:3}Final Strikes can be performed twice in succession
+{version:3}SpearImplicitFinalStrikesRepeat1
 League: Dawn of the Hunt
 UniqueLocalAddedPhysicalDamage21
 {version:1}UniqueLocalCriticalStrikeChance8[1000,2000]

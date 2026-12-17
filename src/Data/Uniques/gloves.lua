@@ -321,9 +321,6 @@ Gain (20-30) Life per enemy killed
 Gain (20-30) Mana per enemy killed
 {version:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
 Culling Strike
-{version:3}Maximum 100 Reaper's Touch
-{version:3}Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold
-{version:3}Lose all Reaper's Touch after 10 seconds without gaining any
 ]],[[
 Jarngreipr
 Ringmail Gauntlets

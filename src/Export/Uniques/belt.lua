@@ -117,7 +117,7 @@ Implicits: 4
 {version:1}Has (1-3) Charm Slot
 {version:2}BeltImplicitCharmSlots2
 {version:1}Flasks gain 0.17 charges per Second
-{version:2}Flasks gain (0.25-0.33) charges per Second
+{version:2}BeltImplicitFlaskPassiveChargeGain1
 {variant:1}LocalItemBenefitSocketableAsIfHelmetUnique__1
 {variant:2}LocalItemBenefitSocketableAsIfBodyArmourUnique__1
 {variant:3}LocalItemBenefitSocketableAsIfGlovesUnique__1
@@ -167,7 +167,7 @@ Version: Current
 Base Implicits: false
 Implicits: 4
 {version:1}+(100-140) to Armour
-{version:2,3}+(140-180) to Armour
+{version:2,3}BeltImplicitPhysicalDamageReductionRating1
 {version:1,2}Has (1-3) Charm Slot
 {version:3}BeltImplicitCharmSlots2
 UniqueStrength33
@@ -200,7 +200,7 @@ Version: Current
 Base Implicits: false
 Implicits: 4
 {version:1,2}+(100-140) to Armour
-{version:3,4}+(140-180) to Armour
+{version:3,4}BeltImplicitPhysicalDamageReductionRating1
 {version:1,2,3}Has (1-3) Charm Slot
 {version:4}BeltImplicitCharmSlots2
 {version:1,2,3}UniqueIncreasedPhysicalDamageReductionRating1
@@ -241,7 +241,7 @@ Version: Current
 Base Implicits: false
 Implicits: 4
 {version:1,2}(20-30)% increased Mana Recovery from Flasks
-{version:3}(30-40)% increased Mana Recovery from Flasks
+{version:3}BeltImplicitFlaskManaRecovery1
 {version:1,2}Has (1-3) Charm Slot
 {version:3}BeltImplicitCharmSlots2
 {version:1,2}UniqueFlaskLifeRecoveryRate4[-25,25]
@@ -312,7 +312,7 @@ Version: Current
 Base Implicits: false
 Implicits: 4
 {version:1}(20-30)% increased Life Recovery from Flasks
-{version:2}(30-40)% increased Life Recovery from Flasks
+{version:2}BeltImplicitFlaskLifeRecovery1
 {version:1}Has (1-3) Charm Slot
 {version:2}BeltImplicitCharmSlots2
 UniqueStrength6
@@ -333,7 +333,7 @@ Implicits: 4
 {version:1}(20-30)% increased Life Recovery from Flasks
 {version:1}Has (1-3) Charm Slot
 {version:2}BeltImplicitCharmSlots2
-{version:2}(30-40)% increased Mana Recovery from Flasks
+{version:2}BeltImplicitFlaskManaRecovery1
 UniqueIncreasedMana19
 {version:1}UniqueAllResistances9[5,10]
 UniqueDamageTakenGoesToMana1
@@ -364,7 +364,7 @@ Implicits: 4
 {version:1}Has (1-3) Charm Slot
 {version:2}BeltImplicitCharmSlots2
 {version:1}Flasks gain 0.17 charges per Second
-{version:2}Flasks gain (0.25-0.33) charges per Second
+{version:2}BeltImplicitFlaskPassiveChargeGain1
 UniqueFlaskLifeRecoveryRate3
 UniqueIntelligence20
 UniqueIncreasedFlaskChargesGained2
@@ -395,7 +395,7 @@ Implicits: 4
 {version:1}(20-30)% increased Mana Recovery from Flasks
 {version:1}Has (1-3) Charm Slot
 {version:2}BeltImplicitCharmSlots2
-{version:2}(30-40)% increased Life Recovery from Flasks
+{version:2}BeltImplicitFlaskLifeRecovery1
 {version:1}UniqueBeltFlaskDuration1
 UniqueIntelligence36
 UniqueMinionLife6

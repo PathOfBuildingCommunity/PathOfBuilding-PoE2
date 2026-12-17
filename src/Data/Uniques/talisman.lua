@@ -51,12 +51,15 @@ Minions deal (30-50)% increased Damage
 Spiteful Floret
 Nettle Talisman
 League: Runes of Aldur
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Sanguine Revelry
 (60-90)% increased Physical Damage
 (6-10)% increased Attack Speed
 +(7-14) to Strength
-50% chance to inflict Bleeding on Hit
+{version:1}(20-30)% chance to inflict Bleeding on Hit
+{version:2}50% chance to inflict Bleeding on Hit
 Every 5 Rage also grants 5% of Damage taken Recouped as Life
 ]],[[
 Surge of the Tide

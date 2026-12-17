@@ -259,7 +259,7 @@ Version: Current
 UniqueIncreasedLife41
 UniqueFlaskLifeRecoveryRate5
 {version:1}UniqueLifeFlaskChargeGeneration2[10,15]
-{version:2}UniqueLifeFlaskChargeGeneration2[18,30]
+{version:2}UniqueLifeFlaskChargeGeneration2
 ]],[[
 Rondel of Fragility
 Lunar Amulet

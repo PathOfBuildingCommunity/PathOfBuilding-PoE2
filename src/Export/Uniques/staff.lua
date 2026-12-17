@@ -206,7 +206,7 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 1
-{version:3}Freeze you inflict can be Consumed +1 times before being removed
+{version:3}QuarterstaffImplicitFreezeConsomption1
 {version:2,3}UniqueLocalAddedColdDamage5
 {version:2,3}UniqueLocalAddedLightningDamage5
 UniqueLocalCriticalStrikeChance2

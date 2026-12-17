@@ -21,7 +21,7 @@ League: Rise of the Abyssal
 Base Implicits: false
 Implicits: 2
 {version:1}Loads an additional bolt
-{version:2}Rain Skills fire an additional Projectile
+{version:2}CrossbowImplicitRainSkillAdditionalProjectile1
 UniqueTriggerInfusionOnReload
 UniqueLocalAddedPhysicalDamage24
 UniqueLocalCriticalStrikeChance7
@@ -35,7 +35,7 @@ Version: Current
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
-{version:2}(15-25)% increased Cooldown Recovery Rate
+{version:2}CrossbowImplicitCooldownRecovery1
 UniqueGrantsRequiemSkill
 UniqueLocalIncreasedPhysicalDamagePercent15
 UniqueIncreasedAttackSpeed12
@@ -70,12 +70,12 @@ Version: Current
 League: Runes of Aldur
 Base Implicits: false
 Implicits: 2
-Cannot load or fire Ammunition
-{version:2}(25-35)% increased Cooldown Recovery Rate for Grenade Skills
+CannonBowImplicitCannotUseAmmoSkills1
+{version:2}CannonBowImplicitGrenadeCooldownRecovery1
 UniqueLocalIncreasedPhysicalDamagePercent24
 UniqueLocalNoCriticalStrikeMultiplier2
 UniqueGlobalCooldownRecovery2
 {version:1}UniqueGainDisorderlyConductEveryXGrenadeSkills[2,3]
-{version:2}UniqueGainDisorderlyConductEveryXGrenadeSkills[1,2]
+{version:2}UniqueGainDisorderlyConductEveryXGrenadeSkills
 ]],
 }

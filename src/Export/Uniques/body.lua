@@ -78,7 +78,7 @@ Implicits: 1
 {version:4,5}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent3
 {version:1}UniqueMaximumElementalResistance1[5,5]
 {version:2,3,4}UniqueMaximumElementalResistance1[-5,-1]
-{version:5}UniqueMaximumElementalResistance1[-10,-5]
+{version:5}UniqueMaximumElementalResistance1
 UniqueStunThreshold3
 UniqueTakeNoExtraDamageFromCriticalStrikes1
 ]],[[
@@ -254,7 +254,7 @@ UniqueIncreasedLife4
 {version:1}UniqueGainRageWhenHit1[3,3]
 {version:2,3}UniqueGainRageWhenHit1
 {version:1,2}UniqueGainRageWhenCrit1[10,10]
-{version:3}UniqueGainRageWhenCrit1[30,30]
+{version:3}UniqueGainRageWhenCrit1
 {version:2}UniqueLifeRegeneration15
 {version:3}UniqueLifeRegenPerRage1
 {version:3}UniqueMaximumRage2
@@ -284,10 +284,10 @@ Quilted Vest
 Version: Pre 1.0.0
 Version: Current
 {version:1}UniqueLocalIncreasedEvasionRating2[50,70]
-{version:2}UniqueLocalIncreasedEvasionRating2[80,120]
+{version:2}UniqueLocalIncreasedEvasionRating2
 UniqueDexterity8
 {version:1}UniqueMovementVelocityOnFullLife1[10,10]
-{version:2}UniqueMovementVelocityOnFullLife1[20,20]
+{version:2}UniqueMovementVelocityOnFullLife1
 UniqueGlobalEvasionOnFullLife1
 ]],[[
 Hyrri's Ire
@@ -746,7 +746,7 @@ Version: Current
 UniqueLocalIncreasedArmourAndEnergyShield6
 UniqueIncreasedSpirit1
 {version:1}UniqueAllResistances5[5,15]
-{version:2}UniqueAllResistances5[10,20]
+{version:2}UniqueAllResistances5
 UniqueNoManaPerIntelligence1
 ]],[[
 Reverie
@@ -765,7 +765,7 @@ UniqueFireResist9
 {version:1,2}UniqueFlaskChanceToNotConsume1
 {version:3,4}UniqueLifeRegenerationFromLifeFlaskRecovery1
 {version:3}UniqueLifeFlaskRecoveryAmount1[-60,-40]
-{version:4}UniqueLifeFlaskRecoveryAmount1[-70,-60]
+{version:4}UniqueLifeFlaskRecoveryAmount1
 ]],[[
 Icetomb
 Mail Vestments
@@ -915,7 +915,7 @@ League: Runes of Aldur
 UniqueSpiritVesselSkill1
 UniqueDeflectionRatingPerMissingEnergyShield1
 {version:1}UniqueLocalIncreasedEvasionAndEnergyShield20[200,300]
-{version:2}UniqueLocalIncreasedEvasionAndEnergyShield20[150,200]
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield20
 UniqueDexterity46
 UniqueCompanionLife1
 UniqueDamageFromDeflectedHitsTakenFromCompanion1
@@ -970,8 +970,8 @@ LevelReq: 65
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
-{version:2}Gain 1 Tailwind when you enter Stealth
-{version:1}(60-80)% increased Evasion and Energy Shield
+{version:2}BodyArmourImplictTailwindOnStealth1
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield9[60,80]
 {version:1}UniqueIncreasedMana21
 {version:1}UniqueReducedLocalAttributeRequirements3
 {version:1}UniqueLifeRegenerationRate2

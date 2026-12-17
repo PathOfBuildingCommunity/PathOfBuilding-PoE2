@@ -7578,7 +7578,6 @@ c["Enemies in your Presence are Hindered"]={{[1]={[1]={type="Condition",var="Ene
 c["Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage"]={nil,"Ignited as though dealt 100 Base Fire Damage "}
 c["Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage"]={nil,"Ignited as though dealt 100 Base Fire Damage Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage "}
 c["Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage"]={nil,"Ignited as though dealt 200 Base Fire Damage "}
-c["Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage Increases to Light Radius also apply to Area of Effect for Radiance"]={nil,"Ignited as though dealt 200 Base Fire Damage Increases to Light Radius also apply to Area of Effect for Radiance "}
 c["Enemies in your Presence are Intimidated"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="Condition:Intimidated",type="FLAG",value=true}}}},nil}
 c["Enemies in your Presence are Slowed by 10%"]={{[1]={[1]={type="Condition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ActionSpeed",type="INC",value=-10}}}},nil}
 c["Enemies in your Presence are Slowed by 20%"]={{[1]={[1]={type="Condition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ActionSpeed",type="INC",value=-20}}}},nil}
@@ -9254,7 +9253,6 @@ c["Increases and Reductions to Spell Damage also apply to Attacks at 150% of the
 c["Increases and Reductions to Spell damage also apply to Attacks"]={{[1]={flags=0,keywordFlags=0,name="SpellDamageAppliesToAttacks",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ImprovedSpellDamageAppliesToAttacks",type="MAX",value=100}},nil}
 c["Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time"]={nil,"Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time "}
 c["Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time 20% more Area of Effect of Ground Surfaces you create"]={nil,"Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time 20% more Area of Effect of Ground Surfaces you create "}
-c["Increases to Light Radius also apply to Area of Effect for Radiance"]={nil,"Increases to Light Radius also apply to Area of Effect for Radiance "}
 c["Incubating a new Modifier on drop"]={nil,"Incubating a new Modifier on drop "}
 c["Inevitable Attack Critical Hits"]={nil,"Inevitable Attack Critical Hits "}
 c["Inevitable Critical Hits"]={{[1]={flags=0,keywordFlags=0,name="InevitableCriticalHits",type="FLAG",value=true}},nil}
@@ -9482,8 +9480,6 @@ c["Lose 1 Daresso's Dance when you take damage from a Hit +5% of Armour also app
 c["Lose 1 Defiler when you take Physical Damage from a Hit"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="BASE",value=-1}}," Defiler when you take  from a Hit "}
 c["Lose 1 Endurance Charge when you take Damage from a Deflected Hit"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="BASE",value=-1}}," Endurance Charge when you take  from a Deflected Hit "}
 c["Lose 1 Endurance Charge when you take Damage from a Deflected Hit Recover 5% of maximum Life for each Endurance Charge consumed"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="BASE",value=-1}}," Endurance Charge when you take  from a Deflected Hit Recover 5% of maximum Life for each Endurance Charge consumed "}
-c["Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold"]={{[1]={flags=0,keywordFlags=0,name="CullPercent",type="BASE",value=-1}}," Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite  "}
-c["Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold Lose all Reaper's Touch after 10 seconds without gaining any"]={{[1]={flags=0,keywordFlags=0,name="CullPercent",type="BASE",value=-1}}," Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite  Lose all Reaper's Touch after 10 seconds without gaining any "}
 c["Lose 1% of maximum Energy Shield on Kill"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=-1}},nil}
 c["Lose 1% of maximum Life on Kill"]={{[1]={[1]={percent=1,stat="Life",type="PercentStat"},flags=0,keywordFlags=0,name="LifeOnKill",type="BASE",value=-1}},nil}
 c["Lose 1% of maximum Life per second while you have a Soul"]={{[1]={flags=0,keywordFlags=0,name="LifeDegenPercent",type="BASE",value=1}}," while you have a Soul "}
@@ -9519,7 +9515,6 @@ c["Lose all Rage on reaching Maximum Rage"]={nil,"Lose all Rage on reaching Maxi
 c["Lose all Rage on reaching Maximum Rage +10 to Maximum Rage"]={nil,"Lose all Rage on reaching Maximum Rage +10 to Maximum Rage "}
 c["Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost"]={nil,"Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost "}
 c["Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost Recover 1% of maximum Life per maximum Rage over 4 seconds when you Warcry while at maximum Rage"]={nil,"Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost Recover 1% of maximum Life per maximum Rage over 4 seconds when you Warcry while at maximum Rage "}
-c["Lose all Reaper's Touch after 10 seconds without gaining any"]={nil,"Lose all Reaper's Touch after 10 seconds without gaining any "}
 c["Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential"]={nil,"Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential "}
 c["Lose all Tailwind when Hit"]={nil,"Lose all Tailwind when Hit "}
 c["Losing Life causes you to gain that much Corrupted Blood"]={nil,"Losing Life causes you to gain that much Corrupted Blood "}
@@ -9560,8 +9555,6 @@ c["Martial Weapons have 30% reduced Attribute Requirements"]={{[1]={flags=0,keyw
 c["Maximum 10 Fragile Regrowth"]={nil,"Maximum 10 Fragile Regrowth "}
 c["Maximum 10 Fragile Regrowth 0.5% of maximum Life Regenerated per second per Fragile Regrowth"]={nil,"Maximum 10 Fragile Regrowth 0.5% of maximum Life Regenerated per second per Fragile Regrowth "}
 c["Maximum 10 Fragile Regrowth When Hit, lose all stacks of Fragile Regrowth to recover 10% of maximum Life and Mana per stack over 4 seconds"]={nil,"Maximum 10 Fragile Regrowth When Hit, lose all stacks of Fragile Regrowth to recover 10% of maximum Life and Mana per stack over 4 seconds "}
-c["Maximum 100 Reaper's Touch"]={nil,"Maximum 100 Reaper's Touch "}
-c["Maximum 100 Reaper's Touch Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold"]={nil,"Maximum 100 Reaper's Touch Lose 1 Reaper's Touch if able when hitting a Normal or Magic Target, giving that Hit Culling Strike and infinite Culling Strike Threshold "}
 c["Maximum Block chance is 75%"]={{[1]={flags=0,keywordFlags=0,name="BlockChanceMax",type="OVERRIDE",value=75}},nil}
 c["Maximum Chance to Evade is 50%"]={{[1]={flags=0,keywordFlags=0,name="EvadeChanceMax",type="MAX",value=50}},nil}
 c["Maximum Energy Shield cannot be Converted"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldCannotBeConverted",type="FLAG",value=true}},nil}
@@ -10003,7 +9996,6 @@ c["Possessed by Spirit Of The Serpent for 15 seconds on use"]={nil,"Possessed by
 c["Possessed by Spirit Of The Serpent for 20 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 20 seconds on use "}
 c["Possessed by Spirit Of The Serpent for 20 seconds on use Possessed by Spirit Of The Stag for 20 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 20 seconds on use Possessed by Spirit Of The Stag for 20 seconds on use "}
 c["Possessed by Spirit Of The Stag for 15 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 15 seconds on use "}
-end)();(function()
 c["Possessed by Spirit Of The Stag for 20 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 20 seconds on use "}
 c["Possessed by Spirit Of The Stag for 20 seconds on use Possessed by Spirit Of The Wolf for 20 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 20 seconds on use Possessed by Spirit Of The Wolf for 20 seconds on use "}
 c["Possessed by Spirit Of The Wolf for 15 seconds on use"]={nil,"Possessed by Spirit Of The Wolf for 15 seconds on use "}
@@ -10011,6 +10003,7 @@ c["Possessed by Spirit Of The Wolf for 20 seconds on use"]={nil,"Possessed by Sp
 c["Possessed by a random Spirit for 20 seconds on use"]={nil,"Possessed by a random Spirit for 20 seconds on use "}
 c["Precision has 100% increased Mana Reservation Efficiency"]={nil,"Precision has 100% increased Mana Reservation Efficiency "}
 c["Presence Radius is doubled"]={{[1]={[1]={globalLimit=100,globalLimitKey="PresenceRadiusDoubledLimit",type="Multiplier",var="PresenceRadiusDoubled"},flags=0,keywordFlags=0,name="PresenceRadius",type="MORE",value=100},[2]={flags=0,keywordFlags=0,name="Multiplier:PresenceRadiusDoubled",type="OVERRIDE",value=1}},nil}
+end)();(function()
 c["Prevent +10% of Damage from Deflected Hits while you have a Magic Barrier"]={nil,"Prevent +10% of Damage from Deflected Hits while you have a Magic Barrier "}
 c["Prevent +10% of Damage from Deflected Hits while you have a Magic Barrier Gain 1 Magic Barrier when you inflict Parried"]={nil,"Prevent +10% of Damage from Deflected Hits while you have a Magic Barrier Gain 1 Magic Barrier when you inflict Parried "}
 c["Prevent +15% of Damage from Deflected Critical Hits"]={nil,"Prevent +15% of Damage from Deflected Critical Hits "}

@@ -38,7 +38,7 @@ Version: Current
 Base Implicits: false
 Implicits: 2
 {version:1}50% reduced Projectile Range
-{version:2}Bow Rain Skills fire 50% increased number of Projectiles
+{version:2}BowImplicitRainSkillArrows1
 GhostfuseArrowUnique_1
 UniqueLocalAddedFireDamage5
 {version:1}UniqueIgniteChanceIncrease4[30,50]
@@ -77,7 +77,7 @@ Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
 Implicits: 1
-{version:3}Mark Skills have +1 to Limit
+{version:3}BowImplicitMarkLimit1
 UniqueLocalIncreasedPhysicalDamagePercent14
 UniqueLocalIncreasedAccuracy8
 UniqueLocalIncreasedAttackSpeed22

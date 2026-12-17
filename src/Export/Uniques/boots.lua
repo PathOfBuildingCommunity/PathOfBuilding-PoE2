@@ -350,7 +350,7 @@ Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
 {version:1,2,3}UniqueMovementVelocity22[15,30]
-{version:4}UniqueMovementVelocity22[30,30]
+{version:4}UniqueMovementVelocity22
 {version:1}UniqueLocalArmourAndEvasionAndEnergyShield4[60,80]
 {version:2}UniqueLocalArmourAndEvasionAndEnergyShield4[100,150]
 {version:3,4}UniqueLocalArmourAndEvasionAndEnergyShield4

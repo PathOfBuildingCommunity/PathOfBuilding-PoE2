@@ -110,7 +110,7 @@ UniqueLocalIncreasedEvasionRatingPercent18
 {version:1}UniqueIncreasedSpirit4[100,100]
 UniqueColdResist16
 UniqueDoublePresenceRadius1
-{version:2}UniqueIncreasedSpirit4[60,60]
+{version:2}UniqueIncreasedSpirit4
 {version:2}UniquePackleader1
 {version:2}UniqueWerewolfPackSkill1
 ]],[[
@@ -199,7 +199,6 @@ UniqueLightRadius10
 {version:1}UniqueIgniteEnemiesInPresence1[100,100]
 {version:2}UniqueIgniteEnemiesInPresence1[200,200]
 {version:3}UniqueFireResist15
-{version:3}Increases to Light Radius also apply to Area of Effect for Radiance
 {version:3}UniqueGrantsRadianceSkill1
 {version:3}UniqueIncreasedLife65
 {version:3}UniqueLightRadiusToIgniteMagnitude1
@@ -568,7 +567,7 @@ Variant: Pre 0.1.1
 Variant: Pre 0.5.0
 Variant: Current
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Wildwood's Gifts
+{variant:3}UniqueAncientGiftsSkill1
 UniqueIncreasedLife14
 UniqueAdditionalPhysicalDamageReduction1
 UniqueAllResistances4

@@ -206,7 +206,6 @@ Implicits: 1
 {version:3}apply to Ignite Magnitude
 {version:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
 {version:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage
-{version:3}Increases to Light Radius also apply to Area of Effect for Radiance
 ]],[[
 Starkonja's Head
 Leatherbound Hood

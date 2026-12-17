@@ -168,7 +168,7 @@ Version: Current
 UniqueIncreasedMana35
 UniqueFlaskManaRecoveryRate3
 {version:1,2}UniqueManaFlaskChargeGeneration2[10,15]
-{version:3}UniqueManaFlaskChargeGeneration2[18,30]
+{version:3}UniqueManaFlaskChargeGeneration2
 {version:2,3}UniqueGuardFromManaFlask1
 ]],[[
 Heartbound Loop
@@ -190,7 +190,7 @@ UniqueDexterity23
 UniqueChilledWhilePoisoned1
 UniqueNonChilledEnemiesPoisonAndChill1
 {version:1}UniquePoisonEffect1[15,25]
-{version:2}UniquePoisonEffect1[25,35]
+{version:2}UniquePoisonEffect1
 ]],[[
 Kalandra's Touch
 Ring
@@ -265,7 +265,7 @@ Version: Pre 0.5.0
 Version: Pre 1.0.0
 Version: Current
 {version:1,2}UniqueSpellCriticalStrikeChance3[30,50]
-{version:3}UniqueSpellCriticalStrikeChance3[25,40]
+{version:3}UniqueSpellCriticalStrikeChance3
 {version:1}UniqueSpellCriticalStrikeMultiplier1
 UniqueChaosResist20
 UniqueManaCostReduction2
