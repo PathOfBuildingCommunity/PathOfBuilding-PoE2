@@ -2256,7 +2256,7 @@ describe("TestSkills", function()
 	it("defers alternate-set default attacks until inspected or included in Full DPS", function()
 		build.characterLevel = 90
 		local bow = new("Item"):Item("New Item\nCrude Bow")
-		local staff = new("Item"):Item("New Item\nWrapped Quarterstaff")
+		local quarterstaff = new("Item"):Item("New Item\nWrapped Quarterstaff")
 		build.itemsTab:AddItem(bow, true)
 		build.itemsTab:AddItem(quarterstaff, true)
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)

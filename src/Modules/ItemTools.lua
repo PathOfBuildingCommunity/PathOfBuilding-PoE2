@@ -21,6 +21,8 @@ local function getCharacterMeleeSkillClass(item)
 		return "CrestShield"
 	elseif base and base.type == "Tower Shield" then
 		return "TowerShield"
+	elseif base and base.type == "Quarterstaff" then
+		return "Warstaff"
 	elseif base and base.type == "Trap" then
 		-- CharacterMeleeSkills uses the game's item class ID for traps.
 		return "TrapTool"
@@ -92,7 +94,7 @@ function itemLib.getDefaultSkills(mainItem, offItem)
 	if mainDisplay and (not mainDisplay.offHandOnly or mainGranted) then
 		mainSkills = applyDisplaySkill(mainSkills, mainDisplay, mainDisabled)
 	end
-	if offItem and offItem.type == "Shield" then
+	if offItem and offItem.base.tags.shield then
 		-- Legacy and runemastered shields can override their class's grant.
 		if not offDisplay or offDisabled then
 			offSkills = noDefaultSkills
