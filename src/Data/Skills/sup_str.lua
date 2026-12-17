@@ -4,7 +4,7 @@
 -- Strength support gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["SupportAftershockChancePlayer"] = {
 	name = "Aftershock I",
@@ -636,35 +636,35 @@ skills["SupportBarbsPlayer"] = {
 		},
 	}
 }
-			skills["TriggeredBarbsPlayer"] = {
-				name = "Barbs I",
-				hidden = true,
-				description = "Deal your thorns damage.",
-				skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Barbs I",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-							triggeredOnHitBySupportedSkill = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+skills["TriggeredBarbsPlayer"] = {
+	name = "Barbs I",
+	hidden = true,
+	description = "Deal your thorns damage.",
+	skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Barbs I",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+				triggeredOnHitBySupportedSkill = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
 skills["SupportBarbsPlayerTwo"] = {
 	name = "Barbs II",
@@ -702,35 +702,35 @@ skills["SupportBarbsPlayerTwo"] = {
 		},
 	}
 }
-			skills["TriggeredBarbsPlayerTwo"] = {
-				name = "Barbs II",
-				hidden = true,
-				description = "Deal your thorns damage.",
-				skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Barbs II",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-							triggeredOnHitBySupportedSkill = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+skills["TriggeredBarbsPlayerTwo"] = {
+	name = "Barbs II",
+	hidden = true,
+	description = "Deal your thorns damage.",
+	skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Barbs II",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+				triggeredOnHitBySupportedSkill = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
 skills["SupportBarbsPlayerThree"] = {
 	name = "Barbs III",
@@ -768,36 +768,36 @@ skills["SupportBarbsPlayerThree"] = {
 		},
 	}
 }
-			skills["TriggeredBarbsPlayerThree"] = {
-				name = "Barbs III",
-				hidden = true,
-				description = "Deal twice your thorns damage.",
-				skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Barbs III",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-							triggeredOnHitBySupportedSkill = true,
-						},
-						baseMods = {
-							mod("DoubleDamageChance", "BASE", 100, 0, 0),
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+skills["TriggeredBarbsPlayerThree"] = {
+	name = "Barbs III",
+	hidden = true,
+	description = "Deal twice your thorns damage.",
+	skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Barbs III",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+				triggeredOnHitBySupportedSkill = true,
+			},
+			baseMods = {
+				mod("DoubleDamageChance", "BASE", 100, 0, 0),
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
 skills["SupportBattershoutPlayer"] = {
 	name = "Battershout",
@@ -10838,4 +10838,4 @@ skills["SupportJaggedGroundThreePlayer"] = {
 			},
 		},
 	}
-}			end
+}end

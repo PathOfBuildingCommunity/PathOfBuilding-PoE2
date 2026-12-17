@@ -4,7 +4,7 @@
 -- Active Intelligence skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["ArcPlayer"] = {
 	name = "Arc",
@@ -1869,11 +1869,11 @@ skills["BonestormPlayer"] = {
 		[39] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 20158, }, },
 		[40] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 21924, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -9059,9 +9059,9 @@ skills["FlameblastPlayer"] = {
 		[39] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 19137, }, },
 		[40] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 20814, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Flameblast",
@@ -9214,15 +9214,15 @@ skills["FlickerStrikePlayer"] = {
 		[39] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 13.44, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 14.48, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
-				activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-				-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
-				if additionalStrikes > 0 then
-					local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
+		activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
+		-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
+		if additionalStrikes > 0 then
+			local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Flicker Strike",
@@ -11040,10 +11040,10 @@ skills["GatheringStormPlayer"] = {
 		[39] = { additionalAttackTime = 0.8, baseMultiplier = 14.8, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { additionalAttackTime = 0.8, baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Dash",
@@ -14173,9 +14173,9 @@ skills["IncineratePlayer"] = {
 		[39] = { critChance = 6, levelRequirement = 90, },
 		[40] = { critChance = 6, levelRequirement = 90, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Incinerate",
@@ -32867,4 +32867,4 @@ skills["SpiritsOfSoleraiSpell"] = {
 			},
 		},
 	}
-}			end
+}end

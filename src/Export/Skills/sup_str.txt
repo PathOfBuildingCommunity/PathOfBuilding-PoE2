@@ -274,7 +274,7 @@ statMap = {
 #skillEnd
 
 #skill SupportBloodlustPlayer
-legacy = true
+legacy = true,
 #set SupportBloodlustPlayer
 statMap = {
 	["support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies"] = {
@@ -1069,7 +1069,7 @@ statMap = {
 #skillEnd
 
 #skill SupportInfernalLegionPlayerThree
-legacy = true
+legacy = true,
 #set SupportInfernalLegionPlayerThree
 statMap = {
 	["minion_fire_damage_%_of_maximum_life_taken_per_minute"] = {
@@ -1122,7 +1122,7 @@ statMap = {
 #skillEnd
 
 #skill SupportLastingGroundPlayer
-legacy = true
+legacy = true,
 #set SupportLastingGroundPlayer
 #mods
 #skillEnd
@@ -1716,7 +1716,7 @@ statMap = {
 #skillEnd
 
 #skill SupportUnderminePlayer
-legacy = true
+legacy = true,
 #set SupportUnderminePlayer
 #mods
 #skillEnd

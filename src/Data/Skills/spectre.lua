@@ -4,7 +4,7 @@
 -- Spectre active skills
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 --ABTT = Add Buff to Target Triggered
 --CGE = Monster Cast Ground Effect
@@ -10873,4 +10873,4 @@ skills["BlackStriderWebProjectile"] = {
 			},
 		},
 	}
-}			end
+}end

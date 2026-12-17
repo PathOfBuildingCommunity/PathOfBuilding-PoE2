@@ -132,6 +132,7 @@ directiveTable.skill = function(state, args, out)
 		displayName = args
 	end
 	state.infoGrantedId = grantedId
+	state.indent = 1
 	local granted = dat("GrantedEffects"):GetRow("Id", grantedId)
 	if not granted then
 		error(("Skills/%s.txt: #skill %s is not in GrantedEffects. It was probably renamed or removed in the game data"):format(currentTemplate, grantedId), 0)
@@ -481,6 +482,7 @@ directiveTable.skillEnd = function(state, args, out)
 		out:write('\t}\n')
 	end
 	out:write('}')
+	state.indent = 0
 	state.skill = nil
 	state.fromSpec = nil
 	state.minionList = nil
@@ -500,6 +502,7 @@ directiveTable.set = function(state, args, out)
 	label = sanitiseText(label)
 	local set = { }
 	local skill = state.skill
+	state.indent = 3
 	if next(skill.sets) == nil then
 		out:write('\tstatSets = {\n')
 	end
@@ -1122,6 +1125,7 @@ directiveTable.mods = function(state, args, out)
 		end
 	end
 	state.set = nil
+	state.indent = 1
 end
 
 for _, name in pairs({"act_str","act_dex","act_int","other","minion","spectre","sup_str","sup_dex","sup_int"}) do
