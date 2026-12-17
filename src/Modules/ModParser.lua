@@ -5260,6 +5260,12 @@ local specialModList = {
 	["you have no spirit"] = {
 		mod("Spirit", "OVERRIDE", 0),
 	},
+	["you have no lightning resistance"] = { mod("LightningResist", "OVERRIDE", 0) },
+	["gain 1 leviathan scale every 4 seconds"] = {
+		mod("Armour", "MORE", 4, { type = "Multiplier", var = "LeviathanScale", limit = 10 }),
+		mod("ArmourAppliesToLightningDamageTaken", "BASE", 25, { type = "Multiplier", var = "LeviathanScale", limit = 10 }),
+	},
+	["gain 3 leviathan scales for each endurance charge you consume"] = { },
 	["you have no elemental resistances"] = {
 		mod("FireResist", "OVERRIDE", 0),
 		mod("ColdResist", "OVERRIDE", 0),
