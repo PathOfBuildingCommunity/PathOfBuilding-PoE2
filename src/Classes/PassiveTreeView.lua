@@ -737,6 +737,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local white = "^xFFFFFF"
 	local function renderConnector(connector)
 		local node1, node2 = spec.nodes[connector.nodeId1], spec.nodes[connector.nodeId2]
+
+		-- support for isHiddenConnection
+		if node1.isHideConnection or node2.isHideConnection then
+			return
+		end
+
 		connector.colour = white
 		local state = getState(node1, node2)
 		local baseState = state
