@@ -8608,8 +8608,7 @@ c["Immunity to Freeze, Chill, Curses and Stuns during Effect"]={{[1]={[1]={type=
 c["Immunity to Ignite during Effect Removes Burning on use"]={{},"Ignite  Removes Burning on use "}
 c["Immunity to Poison during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="PoisonImmune",type="FLAG",value=true}},nil}
 c["Immunity to Shock during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="ShockImmune",type="FLAG",value=true}},nil}
-c["Impales inflicted are Spectral"]={nil,"Impales inflicted are Spectral "}
-c["Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
+c["Impales inflicted are Spectral"]={{[1]={flags=0,keywordFlags=0,name="SpectralImpales",type="FLAG",value=true}},nil}
 c["Impales inflicted on targets Pinned by you have 50% increased Magnitude"]={nil,"Impales inflicted on targets Pinned by you have 50% increased Magnitude "}
 c["Impales inflicted with this Weapon are Electrified"]={nil,"Impales inflicted with this Weapon are Electrified "}
 c["Impaling Hits with this Weapon Impale +1 time"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=8192,keywordFlags=0,name="AdditionalImpalesInflicted",type="BASE",value=1}},nil}
@@ -9999,12 +9998,12 @@ c["Socketed Gems are Supported by Level 20 Increased Area of Effect"]={nil,nil}
 c["Socketed Gems are Supported by Level 20 Spell Totem"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=20,skillId="SummonMetaTotemSpellTotemPlayer"}}},nil}
 c["Socketed Gems are Supported by Level 20 Trinity"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=20,skillId="TrinityPlayer"}}},nil}
 c["Socketed Gems are Supported by Level 20 Vile Toxins"]={nil,nil}
-end)();(function()
 c["Socketed Gems are Supported by Level 22 Blasphemy"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=22,skillId="BlasphemyPlayer"}}},nil}
 c["Socketed Gems are Supported by Level 25 Added Chaos Damage"]={nil,nil}
 c["Socketed Gems are Supported by Level 25 Divine Blessing"]={nil,nil}
 c["Socketed Gems are Supported by Level 25 Elemental Penetration"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSupport",type="LIST",value={level=25,skillId="SupportElementalPenetrationPlayer"}}},nil}
 c["Socketed Gems are Supported by Level 29 Added Chaos Damage"]={nil,nil}
+end)();(function()
 c["Socketed Gems are Supported by Level 30 Added Lightning Damage"]={nil,nil}
 c["Socketed Gems are Supported by Level 30 Cold to Fire"]={nil,nil}
 c["Socketed Gems are Supported by Level 30 Faster Attacks"]={nil,nil}

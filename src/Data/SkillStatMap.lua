@@ -2430,7 +2430,11 @@ return function(mod, flag, skill)
 ["impale_debuff_effect_+%"] = {
 	mod("ImpaleEffect", "INC", nil)
 },
+["impales_are_spectral"] = {
+	skillFlag = "spectralImpales",
+},
 ["inflict_impale_X_times_on_hit"] = {
+	skillFlag = "inflictsImpale",
 	mod("ImpalesInflicted", "BASE", nil),
 },
 ["impale_magnitude_+%"] = {

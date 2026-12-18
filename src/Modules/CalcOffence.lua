@@ -3683,6 +3683,17 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
 	output.ImpaleSourceMagnitude = actor == env.player and env.impaleSource and env.impaleSource.magnitude or 0
+	local explosionPerImpale = 0
+	if output.ImpaleSourceMagnitude > 0 and env.impaleSource.spectral then
+		-- The explosion hits the target separately, without the extracting skill's modifiers.
+		explosionPerImpale = output.ImpaleSourceMagnitude * data.gameConstants.SpectralImpaleAoEDamagePercentage
+		if env.mode_effective then
+			local cfg = { flags = bor(ModFlag.Hit, ModFlag.Area), keywordFlags = bor(KeywordFlag.Hit, KeywordFlag.Chaos) }
+			local resist = enemyDB:Flag(nil, "SelfIgnoreChaosResistance") and 0 or calcResistForType("Chaos", cfg)
+			local taken = calcLib.mod(enemyDB, cfg, "DamageTaken", "ChaosDamageTaken")
+			explosionPerImpale = explosionPerImpale * (1 - resist / 100) * taken
+		end
+	end
 	local impaleUptime = m_min(m_max(tonumber(env.configInput.impaleUptime) or 100, 0), 100) / 100
 	output.ImpaleChance, output.ImpalesInflictedPerHit = 0, 0
 	output.ImpaleSourcePhysical, output.ImpaleSourceCold, output.ImpaleSourceDamage = 0, 0, 0
@@ -4474,7 +4485,8 @@ function calcs.offence(env, actor, activeSkill)
 		output.ImpaleAddedDamage, output.ImpalesPerHit = 0, 0
 		output.ImpaleChance, output.ImpalesInflictedPerHit = 0, 0
 		local impaleCfg, handShare = nil, 1
-		if skillFlags.hit and output.HitChance > 0 and not skillFlags.fakeHit and not skillFlags.dealNoDamage
+		-- A simulated hit can store Impales only when the skill part itself inflicts them (Stealth Ethereal Knives).
+		if skillFlags.hit and output.HitChance > 0 and (not skillFlags.fakeHit or skillFlags.inflictsImpale) and not skillFlags.dealNoDamage
 			and (globalOutput.ImpaleSourceMagnitude > 0 or skillModList:HasMod("BASE", cfg, "ImpaleChance", "ImpalesInflicted")) then
 			impaleCfg = copyTable(cfg, true)
 			impaleCfg.overrideCond = copyTable(cfg.overrideCond or {}, true)
@@ -4554,7 +4566,7 @@ function calcs.offence(env, actor, activeSkill)
 					damageTypeHitAvgLucky = (damageTypeHitMin / 3 + 2 * damageTypeHitMax / 3)
 					damageTypeHitAvg = damageTypeHitAvgNotLucky * (1 - damageTypeLuckyChance) + damageTypeHitAvgLucky * damageTypeLuckyChance
 					local impaleCount, addedImpaleDamage = 0, 0
-					if damageType == "Physical" and impaleCfg and impalesInflicted == 0 then
+					if impaleCfg and impalesInflicted == 0 and env.impaleSource and damageType == env.impaleSource.damageType then
 						impaleCount = calcImpaleExtractions(skillModList, impaleCfg, output, passWeight, handShare, impaleUptime)
 						addedImpaleDamage = globalOutput.ImpaleSourceMagnitude * impaleCount * impaleUptime
 					end
@@ -4958,7 +4970,7 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Calculate average damage and final DPS
 		output.AverageHit = totalHitAvg * (1 - output.CritChance / 100) + totalCritAvg * output.CritChance / 100
-		-- Fake hit damage is only used for Ailments
+		-- Fake hits can supply ailments or Impales but deal no direct damage.
 		if skillFlags.fakeHit then
 			output.AverageHit = 0
 		end
@@ -4968,8 +4980,10 @@ function calcs.offence(env, actor, activeSkill)
 				output.HitChance = output.ExplodeChance
 			end
 		end
-		output.AverageDamage = output.AverageHit * output.HitChance / 100
-		-- Informational only: this contribution is already included in the hit and TotalDPS.
+		output.ImpaleExplosionDamage = explosionPerImpale * output.ImpalesPerHit
+		output.AverageDamage = (output.AverageHit + output.ImpaleExplosionDamage) * output.HitChance / 100
+		-- Informational only: both contributions are already included in Average Damage and Total DPS.
+		output.ImpaleAddedDamage = output.ImpaleAddedDamage + output.ImpaleExplosionDamage
 		output.ImpaleExtractAverageDamage = output.ImpaleAddedDamage * output.HitChance / 100
 		output.ImpaleExtractDPS = output.ImpaleAddedDamage * hitRate * quantityMultiplier
 		output.ImpalesExtractedPerSecond = output.ImpalesPerHit * hitRate * quantityMultiplier
@@ -4993,10 +5007,13 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.AverageHit, s_format("+ %.1f x %.4f ^8(damage from crits)", totalCritAvg, output.CritChance / 100))
 				t_insert(breakdown.AverageHit, s_format("= %.1f", output.AverageHit))
 			end
-			if output.HitChance < 100 then
+			if output.HitChance < 100 or output.ImpaleExplosionDamage > 0 then
 				breakdown.AverageDamage = { }
 				t_insert(breakdown.AverageDamage, s_format("%s:", pass.label))
 				t_insert(breakdown.AverageDamage, s_format("%.1f ^8(average hit)", output.AverageHit))
+				if output.ImpaleExplosionDamage > 0 then
+					t_insert(breakdown.AverageDamage, s_format("+ %.1f ^8(Spectral Impale explosion)", output.ImpaleExplosionDamage))
+				end
 				t_insert(breakdown.AverageDamage, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
 				t_insert(breakdown.AverageDamage, s_format("= %.1f", output.AverageDamage))
 			end
@@ -5004,6 +5021,9 @@ function calcs.offence(env, actor, activeSkill)
 		if globalBreakdown and globalOutput.AverageBurstDamage > 0 then
 			globalBreakdown.AverageBurstDamage = { }
 			t_insert(globalBreakdown.AverageBurstDamage, s_format("%.1f ^8(average hit)", output.AverageHit))
+			if output.ImpaleExplosionDamage > 0 then
+				t_insert(globalBreakdown.AverageBurstDamage, s_format("+ %.1f ^8(Spectral Impale explosion)", output.ImpaleExplosionDamage))
+			end
 			if output.HitChance < 100 then
 				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
 			end
@@ -6767,7 +6787,10 @@ function calcs.offence(env, actor, activeSkill)
 	-- A triggered skill without a calculated trigger time can fall back to weapon speed.
 	skillFlags.impaleRate = skillFlags.notAverage and (not activeSkill.skillTypes[SkillType.Triggered] or output.TriggerTime ~= nil)
 	output.ImpalesPerHit = output.ImpalesAtFullUptime * impaleUptime
+	output.ImpaleExplosionDamage = explosionPerImpale * output.ImpalesPerHit
 	if output.ImpalesInflictedPerHit > 0 then
+		output.SpectralImpales = skillFlags.spectralImpales or skillModList:Flag(skillCfg, "SpectralImpales")
+		output.ImpaleDamageType = output.SpectralImpales and "Chaos" or "Physical"
 		output.ImpaleStoredDamage = output.ImpaleSourceDamage / output.ImpalesInflictedPerHit
 	end
 	if breakdown and skillFlags.impale then

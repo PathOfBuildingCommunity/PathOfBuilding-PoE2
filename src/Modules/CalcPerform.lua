@@ -79,6 +79,8 @@ local function getImpaleSource(env, cachedSource)
 					physical = output.ImpaleSourcePhysical / weight,
 					cold = output.ImpaleSourceCold / weight,
 					magnitude = output.ImpaleStoredDamage,
+					damageType = output.ImpaleDamageType,
+					spectral = output.SpectralImpales,
 					maxStacks = sourceEnv.modDB:Sum("BASE", nil, "ImpaleMaximumStacks"),
 					critChance = critWeight / weight,
 					crit = critWeight > 0 and output.ImpaleCritDamage / critWeight or 0,

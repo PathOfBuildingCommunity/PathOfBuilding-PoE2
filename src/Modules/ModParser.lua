@@ -4190,6 +4190,7 @@ local specialModList = {
 	["hits with this weapon impale (%d+) times"] = function(num) return { mod("ImpalesInflicted", "BASE", num, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }) } end,
 	["hits with this weapon impale frozen enemies (%d+) times"] = function(num) return { mod("ImpalesInflicted", "BASE", num, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) } end,
 	["hits impale frozen enemies (%d+) times"] = function(num) return { mod("ImpalesInflicted", "BASE", num, nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) } end,
+	["impales inflicted are spectral"] = { flag("SpectralImpales") },
 	["treat cold damage as though it was physical for determining impale magnitude"] = { flag("ColdCanImpale") },
 	["hits with empowered attacks impale"] = { mod("ImpaleChance", "BASE", 100, nil, ModFlag.Attack, 0, { type = "Condition", var = "Empowered" }) },
 	["%+?(%d+)%% surpassing chance to extract an additional impale"] = function(num) return { mod("SurpassingImpaleExtractionChance", "BASE", num) } end,

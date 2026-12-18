@@ -173,7 +173,7 @@ return function(modDB, output, actor)
 		return out
 	end
 
-	local function storedImpaleDamage(name, physical, cold, stored)
+	local function storedImpaleDamage(name, physical, cold, stored, damageType)
 		local fraction = data.gameConstants.ImpalePercentage
 		local out = { s_format("%.1f physical ^8(%s hit before mitigation)", physical, name) }
 		if cold > 0 then
@@ -181,7 +181,7 @@ return function(modDB, output, actor)
 		end
 		t_insert(out, s_format("x %g%% ^8(stored)", fraction * 100))
 		t_insert(out, s_format("x %.3f ^8(Impale magnitude)", stored / ((physical + cold) * fraction)))
-		t_insert(out, s_format("= %.2f ^8(physical damage per Impale)", stored))
+		t_insert(out, s_format("= %.2f ^8(%s damage per Impale)", stored, damageType:lower()))
 		return out
 	end
 
@@ -210,7 +210,7 @@ return function(modDB, output, actor)
 		if output.ImpalesInflictedPerHit > 0 then
 			local physical = output.ImpaleSourcePhysical / output.ImpalesInflictedPerHit
 			local cold = output.ImpaleSourceCold / output.ImpalesInflictedPerHit
-			breakdown.ImpaleStoredDamage = storedImpaleDamage(actor.mainSkill.activeEffect.grantedEffect.name, physical, cold, output.ImpaleStoredDamage)
+			breakdown.ImpaleStoredDamage = storedImpaleDamage(actor.mainSkill.activeEffect.grantedEffect.name, physical, cold, output.ImpaleStoredDamage, output.ImpaleDamageType)
 			local main, off = output.MainHand, output.OffHand
 			if main and main.ImpaleHitShare then
 				local mainShare = s_format("x %.2f%% ^8(Main Hand share of landed hits)", main.ImpaleHitShare * 100)
@@ -248,7 +248,7 @@ return function(modDB, output, actor)
 		if not output.ImpaleMaxExtracted then
 			return
 		end
-		breakdown.ImpaleSourceMagnitude = storedImpaleDamage(source.name, source.physical, source.cold, source.magnitude)
+		breakdown.ImpaleSourceMagnitude = storedImpaleDamage(source.name, source.physical, source.cold, source.magnitude, source.damageType)
 		breakdown.ImpalesExtractedPerSecond = { s_format("%.2f ^8(estimated at sustained hit rate and configured uptime)", output.ImpalesExtractedPerSecond) }
 		local lines = { }
 		local limit = m_min(output.ImpaleMaxExtracted, output.ImpaleExtractionLimit)
@@ -287,10 +287,21 @@ return function(modDB, output, actor)
 		end
 		t_insert(lines, s_format("= %.2f ^8(average Impales per landed hit, up to %d per hit)", output.ImpalesPerHit, limit))
 		breakdown.ImpalesPerHit = lines
-		breakdown.ImpaleAddedDamage = {
-			"^8Extracted damage is added before armour applies to the combined hit.",
-			s_format("%.2f ^8(average gain per landed hit after mitigation)", output.ImpaleAddedDamage),
-		}
+		local gain = s_format("%.2f ^8(average gain per landed hit after mitigation)", output.ImpaleAddedDamage)
+		if source.spectral then
+			breakdown.ImpaleAddedDamage = {
+				s_format("%.2f ^8(%s damage added to the hit)", output.ImpaleAddedDamage - output.ImpaleExplosionDamage, source.damageType),
+				s_format("+ %.2f ^8(Spectral Impale explosion, %g%% of stored damage before mitigation)", output.ImpaleExplosionDamage, data.gameConstants.SpectralImpaleAoEDamagePercentage * 100),
+				"= "..gain,
+			}
+		elseif source.damageType == "Physical" then
+			breakdown.ImpaleAddedDamage = {
+				"^8Extracted damage is added before armour applies to the combined hit.",
+				gain,
+			}
+		else
+			breakdown.ImpaleAddedDamage = { gain }
+		end
 		breakdown.ImpaleExtractAverageDamage = { s_format("%.2f ^8(included in Average Damage after accuracy)", output.ImpaleExtractAverageDamage) }
 		breakdown.ImpaleExtractDPS = { s_format("%.2f ^8(included in Hit DPS after accuracy and skill rate)", output.ImpaleExtractDPS) }
 	end

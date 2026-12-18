@@ -69,6 +69,63 @@ describe("PoE2 Impale", function()
 		check(150, 100, 0, base.TotalDPS)
 	end)
 
+	it("extracts Maligaro's Workshop Impales as chaos and counts the separate explosion once", function()
+		local spec = build.spec
+		local infiltrator = spec.tree.ascendNameMap.Infiltrator
+		spec:SelectClass(infiltrator.classId)
+		spec:SelectAscendClass(infiltrator.ascendClassId)
+		spec:AllocNode(spec.nodes[29322])
+		assert.is_true(spec.nodes[29322].alloc)
+		groups[2].includeInFullDPS = true
+		input.enemyArmour = 10000
+		input.enemyChaosResist = 25
+		input.customMods = "Never deal Critical Hits\n100% increased Chaos Damage\n50% Surpassing chance to extract an additional Impale"
+		local base = calculate(0)
+		local out = calculate(50)
+		assert.are.equal(0.75, out.ImpalesPerHit)
+		local stored = out.ImpaleSourceMagnitude * out.ImpalesPerHit
+		assert.is_true(stored > 0)
+		assert.near(stored, out.MainHand.ChaosStoredHitAvg, 0.001)
+		assert.are.equal(base.MainHand.PhysicalHitAverage, out.MainHand.PhysicalHitAverage)
+		assert.near(stored * 0.75, out.MainHand.ChaosHitAverage, 0.001)
+		assert.near(stored * 0.75 * 0.6, out.ImpaleExplosionDamage, 0.001)
+		assert.near(stored * 0.75 * 1.6 * out.HitChance / 100, out.AverageDamage - base.AverageDamage, 0.001)
+		assert.near(out.TotalDPS - base.TotalDPS, out.ImpaleExtractDPS, 0.001)
+		assert.near(out.TotalDPS, out.FullDPS, 0.001)
+		assert.matches("Spectral Impale explosion", build.calcsTab.calcsEnv.player.breakdown.ImpaleAddedDamage[2])
+		input.customMods = input.customMods .. "\nDeal no Chaos Damage"
+		assert.are.equal(0, calculate().ImpaleExtractDPS)
+	end)
+
+	it("only the Stealth part of Ethereal Knives stores Spectral Impales without dealing a hit", function()
+		equip("Weapon 1", "New Item\nGlass Shank")
+		calculate()
+		build.skillsTab:PasteSocketGroup("Ethereal Knives 20/0  1")
+		local knives = #groups
+		build.skillsTab:PasteSocketGroup("Dart Traps 20/0  1")
+		local traps = #groups
+		build.mainSocketGroup = knives
+		groups[knives].gemList[1].statSet = { EtherealKnivesPlayer = 2 }
+		input.customMods = "Never deal Critical Hits"
+		local source = calculate()
+		assert.are.equal(0, source.TotalDPS)
+		assert.is_true(source.MainHand.PhysicalStoredHitAvg > 0)
+		assert.near(source.MainHand.PhysicalStoredHitAvg * 0.3, source.ImpaleStoredDamage, 0.001)
+		build.mainSocketGroup = traps
+		local skill = groups[knives].displaySkillList[1]
+		input.impaleSource = getImpaleSourceId(skill, build.calcsTab.mainEnv, 2)
+		local darts = calculate()
+		assert.are.equal("Dart Traps", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
+		assert.near(source.ImpaleStoredDamage, darts.ImpaleSourceMagnitude, 0.001)
+		assert.near(source.ImpaleStoredDamage * 1.6, darts.ImpaleAddedDamage, 0.001)
+		selectSource(knives)
+		input.enemyArmour = 0
+		local normal = calculate()
+		assert.is_true(normal.ImpaleSourceMagnitude > 0)
+		assert.near(normal.ImpaleSourceMagnitude, normal.ImpaleAddedDamage, 0.001)
+		assert.are.equal(0, normal.MainHand.ChaosStoredHitAvg)
+	end)
+
 	it("applies negative physical reduction and damage taken once", function()
 		input.enemyArmour = 0
 		input.conditionEnemyCrushed = true
@@ -291,6 +348,14 @@ describe("PoE2 Impale", function()
 		assert.are.equal(2, oh.ImpalesPerHit)
 		assert.near(2 * oh.HitChance / (mh.HitChance + oh.HitChance), out.ImpalesPerHit, 0.0001)
 		assert.near(out.TotalDPS - base.TotalDPS, out.ImpaleExtractDPS, 0.001)
+
+		input.customMods = input.customMods .. "\nImpales inflicted are Spectral"
+		input.enemyChaosResist = 25
+		local spectral = calculate(100)
+		local chaos = out.ImpaleSourceMagnitude * out.ImpalesPerHit * 0.75
+		assert.near(chaos * 0.6, spectral.ImpaleExplosionDamage, 0.001)
+		assert.near(chaos * 1.6, spectral.ImpaleAddedDamage, 0.001)
+		assert.near(spectral.TotalDPS - base.TotalDPS, spectral.ImpaleExtractDPS, 0.001)
 	end)
 
 	it("only permits spells with explicit extraction permission", function()
