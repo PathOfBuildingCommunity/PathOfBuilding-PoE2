@@ -232,9 +232,14 @@ for _, name in ipairs(itemTypes) do
 					legacyMod = describeStats(stats)
 				end 
 				for i, line in ipairs(legacyMod or mod) do
+					-- Wrapped descriptions can contain spaces on either side of the line break.
+					line = line:match("^%s*(.-)%s*$")
 					local order = math.floor(mod.statOrder[i])
-					local variantImplicitLines = (versionString or variantString) and variantBaseImplicitLines[modName]
-					if (versionString or variantString) and not variantImplicitLines and base.implicit then
+					-- Older templates omit the count and rely on text matching. Once a count
+					-- is declared, an explicit with identical text must remain a separate line.
+					local replacesBase = includeBaseImplicits and (sourceImplicitLines == nil or isSourceImplicit) and (versionString or variantString)
+					local variantImplicitLines = replacesBase and variantBaseImplicitLines[modName]
+					if replacesBase and not variantImplicitLines and base.implicit then
 						for baseLine in base.implicit:gmatch("[^\n]+") do
 							if stripLineTags(baseLine) == stripLineTags(line) then
 								variantImplicitLines = { }
@@ -267,14 +272,14 @@ for _, name in ipairs(itemTypes) do
 				modLines = modLines + 1
 				table.insert(grantedSkillLines, prefix..grantedSkillLine)
 			else
-				if modLines > 0 then -- treat as post line e.g. mirrored
-					table.insert(postModLines, line)
-				elseif isSourceImplicit then
+				if isSourceImplicit then
 					if isGrantedSkillLine(line) then
 						table.insert(grantedSkillLines, line)
 					else
 						table.insert(implicitLines, line)
 					end
+				elseif modLines > 0 then -- treat as post line e.g. mirrored
+					table.insert(postModLines, line)
 				elseif line:match("^Requires:? Level") then
 					-- Requirement levels are derived from the base type and unique mod levels.
 				elseif base and not itemBases[stripLineTags(line)] then

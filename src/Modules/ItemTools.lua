@@ -152,9 +152,25 @@ local function addRuneforgingImplicits(item, bases)
 	for line in (item.base.implicit or ""):gmatch("[^\n]+") do
 		originalBaseImplicits[line] = true
 	end
-	local existingItemImplicits = { }
+	-- A legacy implicit can match a craft that still needs the line on newer versions.
+	-- An empty set means the item already supplies it on every version.
+	local missingVersions = { }
 	for _, modLine in ipairs(item.implicitModLines) do
-		existingItemImplicits[modLine.line] = true
+		local missing = missingVersions[modLine.line]
+		if not modLine.versionList then
+			missingVersions[modLine.line] = { }
+		else
+			if not missing then
+				missing = { }
+				for version in ipairs(item.versionList) do
+					missing[version] = true
+				end
+				missingVersions[modLine.line] = missing
+			end
+			for version in pairs(modLine.versionList) do
+				missing[version] = nil
+			end
+		end
 	end
 	-- Only update original lines below, not the crafted implicits appended here.
 	local originalImplicitCount = #item.implicitModLines
@@ -166,9 +182,11 @@ local function addRuneforgingImplicits(item, bases)
 			implicitIndex += 1
 			craftImplicits[line] = true
 			-- Add only new base implicits; keep existing unique overrides intact.
-			if not originalBaseImplicits[line] and not existingItemImplicits[line] then
+			local versions = missingVersions[line]
+			if not originalBaseImplicits[line] and (not versions or next(versions)) then
 				t_insert(item.implicitModLines, {
 					line = line,
+					versionList = versions,
 					range = 1,
 					modTags = baseData.implicitModTypes and baseData.implicitModTypes[implicitIndex],
 					baseVariantList = { [baseId] = true },
