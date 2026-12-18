@@ -19892,11 +19892,11 @@ skills["SupportUhtredsRitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+				["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", varList = { "UsingLifeFlask", "UsedLifeFlaskInPast8Sec" } }),
 				},
-				["base_mana_cost_efficiency_+%_during_mana_flask"] = {
-					mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+				["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
+					mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", varList = { "UsingManaFlask", "UsedManaFlaskInPast8Sec" } }),
 				},
 			},
 			baseFlags = {
