@@ -1059,6 +1059,7 @@ local function snapshotSocketGroupReimportState(socketGroup, isMainGroup)
 		}
 	end
 	return {
+		id = socketGroup.id,
 		enabled = socketGroup.enabled,
 		includeInFullDPS = socketGroup.includeInFullDPS,
 		groupCount = socketGroup.groupCount,
@@ -1325,10 +1326,13 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		main:OpenMessagePopup("Unrecognised Gems", "These gems are not recognised by this version of Path of Building and were not imported:\n"..t_concat(unrecognisedGems, "\n"))
 	end
 
+	local importedCounts = { }
 	if skillOrder then
 		local groupOrder = { }
 		for index, socketGroup in ipairs(self.build.skillsTab.socketGroupList) do
 			groupOrder[socketGroup] = index
+			local key = getSocketGroupReimportKey(socketGroup)
+			importedCounts[key] = (importedCounts[key] or 0) + 1
 		end
 		table.sort(self.build.skillsTab.socketGroupList, function(a, b)
 			local orderA
@@ -1365,8 +1369,13 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 	if preservedSocketGroupStateByKey then
 		local restoredMainSocketGroup
 		for index, socketGroup in ipairs(self.build.skillsTab.socketGroupList) do
-			local stateList = preservedSocketGroupStateByKey[getSocketGroupReimportKey(socketGroup)]
+			local key = getSocketGroupReimportKey(socketGroup)
+			local stateList = preservedSocketGroupStateByKey[key]
 			if stateList and stateList[1] then
+				-- Order is sufficient for restoring settings, but cannot identify a duplicate source.
+				if importedCounts[key] == 1 and #stateList == 1 then
+					socketGroup.id = stateList[1].id or socketGroup.id
+				end
 				-- Two sets can grant the same skill ID with identical supports.
 				local weaponSet = defaultWeaponSets[socketGroup]
 				local match

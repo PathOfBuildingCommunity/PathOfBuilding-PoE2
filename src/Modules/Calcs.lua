@@ -83,6 +83,7 @@ end
 ---@field weaponSet integer?
 ---@field mainSocketGroup integer?
 ---@field skipWeaponSetContexts boolean?
+---@field impaleSource { effect: table, statSetIndex: integer }?
 
 -- Get calculator for other changes (adding/removing nodes, items, gems, etc)
 ---@param build Build
@@ -95,7 +96,7 @@ function calcs.getMiscCalculator(build)
 	-- Capture per-skill Full DPS results and their input references during the base pass,
 	-- so accelerated calls can reuse results for skills whose inputs are unchanged
 	local fullDPSStore = { }
-	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, fullDPSCache = { store = fullDPSStore, capture = true }})
+	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = env.impaleSource, fullDPSCache = { store = fullDPSStore, capture = true }})
 	local usedFullDPS = #fullDPS.skills > 0
 	if usedFullDPS then
 		env.player.output.SkillDPS = fullDPS.skills
@@ -124,7 +125,7 @@ function calcs.getMiscCalculator(build)
 			fastEnv.triggerSourceCache = {}
 			calcs.perform(fastEnv, fastCalcOptions.skipEHP)
 			if useFullDPS ~= false and usedFullDPS then
-				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, triggerSourceCache = fastEnv.triggerSourceCache })
+				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = fastEnv.impaleSource, triggerSourceCache = fastEnv.triggerSourceCache })
 				fastEnv.player.output.SkillDPS = fullDPS.skills
 				fastEnv.player.output.FullDPS = fullDPS.combinedDPS
 				fastEnv.player.output.FullDotDPS = fullDPS.TotalDotDPS
@@ -138,7 +139,7 @@ function calcs.getMiscCalculator(build)
 			-- prevent upcoming calculation from using Cached Data and thus forcing it to re-calculate new FullDPS roll-up
 			-- without this, FullDPS increase/decrease when for node/item/gem comparison would be all 0 as it would be comparing
 			-- A with A (due to cache reuse) instead of A with B
-			local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, triggerSourceCache = env.triggerSourceCache })
+			local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = env.impaleSource, triggerSourceCache = env.triggerSourceCache })
 			env.player.output.SkillDPS = fullDPS.skills
 			env.player.output.FullDPS = fullDPS.combinedDPS
 			env.player.output.FullDotDPS = fullDPS.TotalDotDPS
@@ -149,7 +150,7 @@ end
 
 -- Output fields harvested from each Full DPS calc pass; captured into plain snapshot
 -- tables so that cached passes can be merged identically to freshly computed ones
-local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
+local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
 local function captureFields(output)
 	local captured = { }
 	for _, field in ipairs(harvestFields) do
@@ -165,7 +166,6 @@ local mergeStatsSpec = {
 	{ key = "BurningGroundDPS", target = "burningGroundDPS", mode = "max" },
 	{ key = "PoisonDPS", target = "poisonDPS", mode = "max" },
 	{ key = "CausticGroundDPS", target = "causticGroundDPS", mode = "max" },
-	{ key = "ImpaleDPS", target = "impaleDPS", mode = "add", scaled = true },
 	{ key = "DecayDPS", target = "decayDPS", mode = "add" },
 	{ key = "CullMultiplier", target = "cullingMulti", mode = "cull" },
 }
@@ -188,7 +188,7 @@ local function mergeFullDPSPass(fullDPS, sources, pass)
 					end
 				elseif stat.mode == "add" then
 					if value > 0 then
-						fullDPS[stat.target] = fullDPS[stat.target] + value * (stat.scaled and actor.count or 1)
+						fullDPS[stat.target] = fullDPS[stat.target] + value
 					end
 				elseif stat.mode == "cull" and value > 1 and value > fullDPS[stat.target] then
 					fullDPS[stat.target] = value
@@ -296,7 +296,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		skills = { },
 		poisonDPS = 0,
 		causticGroundDPS = 0,
-		impaleDPS = 0,
 		igniteDPS = 0,
 		burningGroundDPS = 0,
 		bleedDPS = 0,
@@ -308,6 +307,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 
 
 	local sources = { }
+	-- The source is independent of the extracting skill, but changes with each calculator override.
+	local impaleSource = specEnv and specEnv.impaleSource
 	local initialWeaponSet = fullEnv.weaponSet
 	local initialActiveSkillList = fullEnv.player.activeSkillList
 
@@ -326,7 +327,9 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
-			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
+			-- The selected Impale source can change another skill's damage independently of its own mods.
+			local canCacheSkill = not fullEnv.configInput.impaleSource or fullEnv.configInput.impaleSource == ""
+			canCacheSkill = canCacheSkill and not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
@@ -354,7 +357,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					end
 				end
 				skillEnv.player.mainSkill = activeSkill
-				calcs.perform(skillEnv, true)
+				calcs.perform(skillEnv, true, impaleSource)
+				impaleSource = impaleSource or skillEnv.impaleSource
 				usedEnv = skillEnv
 				-- Capture this pass's results into a plain snapshot, then merge it into the totals;
 				-- the snapshot lets later calls reuse the results when this skill's inputs are unchanged
@@ -452,10 +456,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		t_insert(fullDPS.skills, { name = "Best Caustic Ground DPS", dps = fullDPS.causticGroundDPS, count = 1, source = sources.causticGroundDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.causticGroundDPS
 	end
-	if fullDPS.impaleDPS > 0 then
-		t_insert(fullDPS.skills, { name = "Full Impale DPS", dps = fullDPS.impaleDPS, count = 1 })
-		fullDPS.combinedDPS = fullDPS.combinedDPS + fullDPS.impaleDPS
-	end
 	if fullDPS.decayDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Full Decay DPS", dps = fullDPS.decayDPS, count = 1 })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.decayDPS
@@ -476,11 +476,17 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 end
 
 -- Process active skill
-function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags)
+function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags, impaleStatSetIndex, cachedImpaleSource)
 	local socketGroup = skill.socketGroup
 	local skillOverride = socketGroup and getSocketGroupOverride(env.build, env.override, socketGroup) or env.override
+	if impaleStatSetIndex and socketGroup then
+		-- A Full DPS attack can use a secondary set. Rebuild the source with buffs from all sets.
+		skillOverride.skipWeaponSetContexts = nil
+		skillOverride.impaleSource = { effect = skill.activeEffect, statSetIndex = impaleStatSetIndex }
+	end
 	local fullEnv, _, _, _ = calcs.initEnv(env.build, mode, skillOverride)
 	fullEnv.buildBreakdown = false
+	fullEnv.impaleSourceOnly = impaleStatSetIndex ~= nil or env.impaleSourceOnly
 
 	-- env.limitedSkills contains a map of uuids that should be limited in calculation
 	-- this is in order to prevent infinite recursion loops
@@ -497,8 +503,8 @@ function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingF
 		local activeSkillUUID = cacheSkillUUID(activeSkill, fullEnv)
 		if activeSkillUUID == targetUUID then
 			fullEnv.player.mainSkill = activeSkill
-			calcs.perform(fullEnv, true)
-			return
+			calcs.perform(fullEnv, true, cachedImpaleSource)
+			return fullEnv
 		end
 	end
 	ConPrintf("[calcs.buildActiveSkill] Failed to process skill: " .. skill.activeEffect.grantedEffect.name)
@@ -508,12 +514,25 @@ end
 function calcs.buildOutput(build, mode)
 	-- Build output for selected main skill
 	local env, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, mode)
+	-- Upgrade an exact match from builds saved before socket groups had persistent IDs.
+	local selected = env.configInput.impaleSource
+	if mode == "MAIN" and type(selected) == "string" and selected:find("^[^|]+_WS%d+|") then
+		-- Do not retry a missing legacy source against a replacement group later.
+		env.configInput.impaleSource = "unavailable|"..selected
+		local part = tonumber(selected:match("|part=(%d+)$")) or 1
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if getImpaleSourceId(skill, env, part, true) == selected then
+				env.configInput.impaleSource = getImpaleSourceId(skill, env, part)
+				break
+			end
+		end
+	end
 	calcs.perform(env)
 
 	local output = env.player.output
 
 	-- Build output across all skills added to FullDPS skills
-	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil })
+	local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", {}, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, impaleSource = mode == "MAIN" and env.impaleSource })
 
 	-- Add Full DPS data to main `env`
 	env.player.output.SkillDPS = fullDPS.skills
@@ -528,7 +547,7 @@ function calcs.buildOutput(build, mode)
 			local deferred = group and group.source == "Default Attack" and #group.gemList == 1
 				and not group.includeInFullDPS and group.usingSkillSet ~= env.weaponSet
 			if not deferred and not GlobalCache.cachedData[mode][uuid] then
-				calcs.buildActiveSkill(env, mode, skill, uuid)
+				calcs.buildActiveSkill(env, mode, skill, uuid, nil, nil, env.impaleSource)
 			end
 			if GlobalCache.cachedData[mode][uuid] and (not skill.triggeredBy or skill.triggeredBy.grantedEffect.id ~= "SupportBlasphemyPlayer") then
 				output.EnergyShieldProtectsMana = env.modDB:Flag(nil, "EnergyShieldProtectsMana")

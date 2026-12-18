@@ -1436,6 +1436,9 @@ return function(mod, flag, skill)
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
+["base_deal_no_damage"] = {
+	skillFlag = "dealNoDamage",
+},
 ["display_statset_no_hit_damage"] = {
 	skillFlag = "fakeHit",
 },
@@ -2429,6 +2432,27 @@ return function(mod, flag, skill)
 },
 ["impale_debuff_effect_+%"] = {
 	mod("ImpaleEffect", "INC", nil)
+},
+["inflict_impale_X_times_on_hit"] = {
+	mod("ImpalesInflicted", "BASE", nil),
+},
+["impale_magnitude_+%"] = {
+	mod("ImpaleEffect", "INC", nil)
+},
+["active_skill_impale_magnitude_+%_final"] = {
+	mod("ImpaleEffect", "MORE", nil)
+},
+["extract_up_to_X_additional_impale_stacks_on_hit"] = {
+	mod("AdditionalImpaleExtractions", "BASE", nil)
+},
+["cannot_impale"] = {
+	flag("CannotImpale")
+},
+["spells_can_extract_impale"] = {
+	skill("canExtractImpale", true)
+},
+["cannot_extract_impale"] = {
+	flag("CannotExtractImpale")
 },
 ["spell_impale_on_crit_%_chance"] = {
 	mod("ImpaleChance", "BASE", nil, ModFlag.Spell, 0, { type = "Condition", var = "CriticalStrike" })

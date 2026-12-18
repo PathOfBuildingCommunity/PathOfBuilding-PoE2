@@ -316,14 +316,23 @@ function ConfigTabClass:ConfigTab(build)
 					if placeholder then
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tonumber(buf)
 					else
-						self.configSets[self.activeConfigSetId].input[varData.var] = tonumber(buf)
+						local value = tonumber(buf)
+						if varData.var == "impaleExtractionCount" and value and value < 0 then
+							value = 0
+							control:SetText(value)
+						elseif varData.var == "impaleUptime" and value and (value < 0 or value > 100) then
+							value = m_min(m_max(value, 0), 100)
+							control:SetText(value)
+						end
+						self.configSets[self.activeConfigSetId].input[varData.var] = value
 						self:AddUndoState()
 						self:BuildModList()
 					end
 					self.build.buildFlag = true
 				end)
 			elseif varData.type == "list" then
-				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, varData.list, function(index, value)
+				local list = varData.var == "impaleSource" and copyTable(varData.list) or varData.list
+				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, list, function(index, value)
 					self.configSets[self.activeConfigSetId].input[varData.var] = value.val
 					self:AddUndoState()
 					self:BuildModList()
@@ -1008,6 +1017,10 @@ function ConfigTabClass:Load(xml, fileName)
 end
 
 function ConfigTabClass:GetDefaultState(var, varType)
+	-- Preserve explicit zero separately from a blank Impale input.
+	if var == "impaleExtractionCount" or var == "multiplierImpalesOnEnemy" then
+		return nil
+	end
 	if self.configSets[self.activeConfigSetId].placeholder[var] ~= nil then
 		return self.configSets[self.activeConfigSetId].placeholder[var]
 	end
@@ -1074,6 +1087,72 @@ function ConfigTabClass:Save(xml)
 	end
 end
 
+local function impaleSourceAvailable(build, env, skill, index, id)
+	if env.impaleSource and env.impaleSource.id == id then
+		return true
+	end
+	local source
+	if index == skill.activeEffect.statSet.index then
+		local cache = GlobalCache.cachedData.MAIN
+		local uuid = cacheSkillUUID(skill, env)
+		if not cache[uuid] and skill.socketGroup then
+			build.skillsTab:EnsureSocketGroupDisplaySkills(skill.socketGroup)
+		end
+		source = cache[uuid] and cache[uuid].Env
+	else
+		source = build.calcsTab.calcs.buildImpaleSource(env, skill, index)
+	end
+	return source and (source.player.output.ImpaleStoredDamage or 0) > 0
+end
+
+function ConfigTabClass:UpdateImpaleSourceList(full)
+	local control = self.varControls.impaleSource
+	local env = self.build.calcsTab and self.build.calcsTab.mainEnv
+	if not control or not env then
+		return
+	end
+	local selected = self.configSets[self.activeConfigSetId].input.impaleSource or ""
+	if self.impaleSourceRevision == self.build.outputRevision and (not full or self.impaleSourceListComplete) and control:GetSelValueByKey("val") == selected then
+		return
+	end
+	self.impaleSourceRevision = self.build.outputRevision
+	self.impaleSourceListComplete = full
+	local list = { { val = "", label = "None" } }
+	local selectedFound = selected == ""
+	local nameCounts = { }
+	for _, skill in ipairs(env.player.activeSkillList) do
+		-- The closed control only needs the selected part, including its availability.
+		if not full and selectedFound then
+			break
+		end
+		for index in ipairs(skill.activeEffect.grantedEffect.statSets) do
+			local id = getImpaleSourceId(skill, env, index)
+			if id and (full or id == selected) then
+				local available = impaleSourceAvailable(self.build, env, skill, index, id)
+				if available or id == selected then
+					local name, effect = getImpaleSourceName(skill, env, index)
+					local label = available and name or colorCodes.NEGATIVE..name
+					nameCounts[label] = (nameCounts[label] or 0) + 1
+					t_insert(list, { val = id, label = label, effect = effect })
+					selectedFound = selectedFound or id == selected
+				end
+			end
+		end
+	end
+	-- Only show the granted effect when the parent name alone is ambiguous.
+	for _, entry in ipairs(list) do
+		if entry.effect and nameCounts[entry.label] > 1 then
+			entry.label = entry.label.." - "..entry.effect
+		end
+	end
+	if not selectedFound then
+		t_insert(list, { val = selected, label = colorCodes.NEGATIVE.."Unavailable (reselect)" })
+	end
+	control.enableDroppedWidth = true
+	control:SetList(list)
+	control:SelByValue(selected, "val")
+end
+
 function ConfigTabClass:UpdateControls()
 	for var, control in pairs(self.varControls) do
 		if control._className == "EditControl" or control._className == "ResizableEditControl" then
@@ -1091,12 +1170,20 @@ function ConfigTabClass:UpdateControls()
 end
 
 function ConfigTabClass:Draw(viewPort, inputEvents)
+	local source = self.varControls.impaleSource
+	local expand = source.dropped
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
 	self.height = viewPort.height
 
 	for _, event in ipairs(inputEvents) do
+		-- Wheel and arrow keys can change the selection without opening the dropdown.
+		local key = event.key
+		if event.type == "KeyDown" and (key == "LEFTBUTTON" or key == "RIGHTBUTTON")
+			or event.type == "KeyUp" and (key == "UP" or key == "DOWN" or self.controls.scrollBar:IsScrollUpKey(key) or self.controls.scrollBar:IsScrollDownKey(key)) then
+			expand = expand or source:IsMouseOver()
+		end
 		if event.type == "KeyDown" then
 			if event.key == "z" and IsKeyDown("CTRL") then
 				self:Undo()
@@ -1110,6 +1197,8 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 
+	-- During a loadout switch, UpdateControls runs before mainEnv has the new socket groups.
+	self:UpdateImpaleSourceList(expand)
 	self:ProcessControlsInput(inputEvents, viewPort)
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyUp" then
@@ -1401,9 +1490,29 @@ function ConfigTabClass:NewConfigSet(configSetId, title)
 	return configSet
 end
 
-function ConfigTabClass:CopyConfigSet(configSetId, newConfigSetName)
+local function splitImpaleSource(source)
+	if type(source) == "string" then
+		local id, suffix = source:match("^(%d+)(|.*)$")
+		return tonumber(id), suffix
+	end
+end
+
+function ConfigTabClass:ReferencesSocketGroup(groupId)
+	for _, configSet in pairs(self.configSets) do
+		if splitImpaleSource(configSet.input.impaleSource) == groupId then
+			return true
+		end
+	end
+	return false
+end
+
+function ConfigTabClass:CopyConfigSet(configSetId, newConfigSetName, groupIds)
 	local configSet = self.configSets[configSetId]
 	local newConfigSet = copyTable(configSet)
+	local id, suffix = splitImpaleSource(newConfigSet.input.impaleSource)
+	if groupIds and groupIds[id] then
+		newConfigSet.input.impaleSource = groupIds[id]..suffix
+	end
 	newConfigSet.id = #self.configSets + 1
 	newConfigSet.title = newConfigSetName or configSet.title .. " (Copy)"
 	t_insert(self.configSets, newConfigSet)

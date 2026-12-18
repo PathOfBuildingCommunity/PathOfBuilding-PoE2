@@ -581,10 +581,12 @@ local modNameList = {
 	["to impale enemies on hit"] = "ImpaleChance",
 	["to impale on spell hit"] = { "ImpaleChance", flags = ModFlag.Spell },
 	["impale effect"] = "ImpaleEffect",
+	["impale magnitude"] = "ImpaleEffect",
 	["effect of impales you inflict"] = "ImpaleEffect",
 	["effects of impale inflicted"] = "ImpaleEffect", -- typo / old wording change
 	["effect of impales inflicted"] = "ImpaleEffect",
 	["magnitude of impales inflicted"] = "ImpaleEffect",
+	["magnitude of impales you inflict"] = "ImpaleEffect",
 	-- Projectile modifiers
 	["projectile"] = "ProjectileCount",
 	["projectiles"] = "ProjectileCount",
@@ -1576,6 +1578,7 @@ local modTagList = {
 	["to you and allies"] = { },
 	["for each impale on enemy"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
 	["per impale on enemy"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
+	["per impale on target"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
 	["per animated weapon"] = { tag = { type = "Multiplier", var = "AnimatedWeapon", actor = "parent" } },
 	["per grasping vine"] = { tag =  { type = "Multiplier", var = "GraspingVinesCount" } },
 	["per fragile regrowth"] = { tag =  { type = "Multiplier", var = "FragileRegrowthCount" } },
@@ -4184,6 +4187,17 @@ local specialModList = {
 	} end,
 	["(%d+)%% chance for blade vortex and blade blast to impale enemies on hit"] = function(num) return {  mod("ImpaleChance", "BASE", num, { type = "SkillName", skillNameList = { "Blade Vortex", "Blade Blast" }, includeTransfigured = true }) } end,
 	["critical hits with spells inflict impale"] = { mod("ImpaleChance", "BASE", 100, nil, ModFlag.Spell, { type = "Condition", var = "CriticalStrike" }) },
+	["you can apply %+(%d+) maximum impales on targets"] = function(num) return { mod("ImpaleMaximumStacks", "BASE", num) } end,
+	["extracts an additional impale on hit"] = { mod("AdditionalImpaleExtractions", "BASE", 1, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }) },
+	["impaling hits with this weapon impale %+(%d+) times?"] = function(num) return { mod("AdditionalImpalesInflicted", "BASE", num, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }) } end,
+	["hits with this weapon impale (%d+) times"] = function(num) return { mod("ImpalesInflicted", "BASE", num, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }) } end,
+	["hits with this weapon impale frozen enemies (%d+) times"] = function(num) return { mod("ImpalesInflicted", "BASE", num, nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) } end,
+	["hits impale frozen enemies (%d+) times"] = function(num) return { mod("ImpalesInflicted", "BASE", num, nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) } end,
+	["treat cold damage as though it was physical for determining impale magnitude"] = { flag("ColdCanImpale") },
+	["hits with empowered attacks impale"] = { mod("ImpaleChance", "BASE", 100, nil, ModFlag.Attack, 0, { type = "Condition", var = "Empowered" }) },
+	["%+?(%d+)%% surpassing chance to extract an additional impale"] = function(num) return { mod("SurpassingImpaleExtractionChance", "BASE", num) } end,
+	["critical hits impale"] = { mod("ImpaleChance", "BASE", 100, nil, 0, { type = "Condition", var = "CriticalStrike" }) },
+	["critical hits inflict impale"] = { mod("ImpaleChance", "BASE", 100, nil, 0, { type = "Condition", var = "CriticalStrike" }) }, -- Dreadfist before 1.0
 	["(%d+)%% chance on hitting an enemy for all impales on that enemy to last for an additional hit"] = function(num) return {
 		mod("ImpaleAdditionalDurationChance", "BASE", num)
 	} end,
