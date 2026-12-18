@@ -11,6 +11,7 @@ local m_floor = math.floor
 
 -- Milliseconds of power calculations per frame before yielding back to the UI
 local powerBuilderFrameBudget = 16
+local findBestPassives = LoadModule("Modules/BestPassives")
 
 local buffModeDropList = {
 	{ label = "Unbuffed", buffMode = "UNBUFFED" },
@@ -534,6 +535,9 @@ end
 function CalcsTabClass:BuildPower()
 	if self.powerBuildFlag then
 		self.powerBuildFlag = false
+		-- Hide stale results and cancel the search. The last completed selection
+		-- can still compete after its cost, connectivity and score are checked again.
+		self.best = self.best and { previous = self.best.nodes or self.best.previous }
 		self.powerMax = nil
 		self.pathPowerQueue = nil
 		self.powerBuilder = coroutine.create(self.PowerBuilder)
@@ -551,6 +555,26 @@ function CalcsTabClass:BuildPower()
 				self.build.powerBuilderCallback()
 			end
 		end
+	elseif self.best and not self.best.nodes then
+		local best = self.best
+		best.builder = best.builder or coroutine.create(self.BuildBestPassives)
+		local ok, result = coroutine.resume(best.builder, self, best)
+		-- SimpleGraphic must launch subscripts on the main Lua stack. A
+		-- normal frame-budget yield returns nothing and ends this frame.
+		while ok and type(result) == "function" do
+			if not coroutine.running() then
+				-- The planner falls back to local work if dispatch fails.
+				pcall(result)
+			end
+			ok, result = coroutine.resume(best.builder)
+		end
+		if not ok then
+			self.best = nil
+			if launch.devMode then
+				error(result)
+			end
+			t_insert(main.toastMessages, "Unable to calculate best passives.")
+		end
 	end
 end
 
@@ -566,9 +590,7 @@ local function powerCacheKey(env, node)
 	return key
 end
 
--- Estimate the offensive and defensive power of all unallocated nodes
-function CalcsTabClass:PowerBuilder()
-	-- local timer_start = GetTime()
+function CalcsTabClass:GetPowerCalculator()
 	local useFullDPS = self.powerStat and self.powerStat.stat == "FullDPS"
 	local calcFunc, calcBase = self:GetMiscCalculator()
 	if useFullDPS and calcBase.FullDPS then
@@ -582,6 +604,121 @@ function CalcsTabClass:PowerBuilder()
 		local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
 		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
 	end
+	return calcFunc, calcBase, useFullDPS
+end
+
+function CalcsTabClass:GetBestPointBudget()
+	-- Only All uses the remaining points. Explicit ranges allow planning past the cap.
+	return self.nodePowerMaxDepth or self.build.remainingPassivePoints or 0
+end
+
+-- With All, allocating part of the winning tree shouldn't change which plans
+-- reach the shortlist. Reproduce the class-start search on a separate spec.
+-- Never change the live tree, even while the coroutine is suspended.
+function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint)
+	local spec = self.build.spec
+	local spent, remove = 0, { }
+	for id, node in pairs(spec.allocNodes) do
+		if node.type ~= "ClassStart" and not node.ascendancyName and not node.isFreeAllocate then
+			-- A weapon set, chosen variant or socketed jewel changes the starting conditions.
+			if node.allocMode ~= 0 or spec.hashOverrides[id] or spec.jewels[id] then
+				return
+			end
+			spent = spent + 1
+			remove[node] = true
+		end
+	end
+	if spent == 0 then
+		return
+	end
+
+	-- The reference search scores a full tree and its individual passives.
+	-- Reserve the rest of the progress range for the current-tree search.
+	local share = (budget + spent) / (budget + spent + 0.8 * budget)
+	local fresh = new("PassiveSpec")
+	fresh.build = self.build
+	fresh:Init(spec.treeVersion)
+	checkpoint(0)
+	fresh:SelectClass(spec.curClassId)
+	local base = calcFunc({ removeNodes = remove })
+	local function evaluate(nodes)
+		local add = { }
+		for node in pairs(nodes) do
+			add[spec.nodes[node.id]] = true
+		end
+		return score(calcFunc({ removeNodes = remove, addNodes = add }), base)
+	end
+	local cache, candidates = { }, { }
+	local granted = self.mainEnv.grantedPassives
+	for id, node in pairs(fresh.nodes) do
+		if node.path and #node.path > 0 and not node.ascendancyName and not node.isFreeAllocate
+			and not granted[id] and node.modKey ~= "" then
+			t_insert(candidates, node)
+		end
+	end
+	for i, node in ipairs(candidates) do
+		local key = powerCacheKey(self.mainEnv, node)
+		if not cache[key] then
+			local stat, defence = evaluate({ [node] = true })
+			cache[key] = { singleStat = stat, defence = defence }
+		end
+		node.power = cache[key]
+		checkpoint(share * 0.20 * i / #candidates)
+	end
+	local plan = findBestPassives(fresh, granted, budget + spent, evaluate, function(progress)
+		checkpoint(share * (0.20 + 0.80 * progress))
+	end)
+	-- A different branch is already committed. Let the normal search respect it.
+	for node in pairs(remove) do
+		if not plan[fresh.nodes[node.id]] then
+			return nil, share
+		end
+	end
+	local remaining = { }
+	for node in pairs(plan) do
+		local live = spec.nodes[node.id]
+		if not live.alloc then
+			remaining[live] = true
+		end
+	end
+	return remaining, share
+end
+
+function CalcsTabClass:BuildBestPassives(best)
+	local calcFunc, calcBase = self:GetPowerCalculator()
+	local function score(output, base)
+		if self.powerStat and self.powerStat.stat then
+			return self:CalculatePowerStat(self.powerStat, output, base), 0
+		end
+		return self:CalculateCombinedOffDefStat(output, base)
+	end
+	local function evaluate(nodes)
+		return score(calcFunc({ addNodes = nodes }), calcBase)
+	end
+	local start = GetTime()
+	local function checkpoint(progress)
+		if GetTime() - start >= powerBuilderFrameBudget then
+			best.progress = math.min(99, m_floor(progress * 100))
+			coroutine.yield()
+			start = GetTime()
+		end
+	end
+	local budget = self:GetBestPointBudget()
+	local reference, share
+	if not self.nodePowerMaxDepth and budget > 0 then
+		reference, share = self:BestFromClassStart(budget, calcFunc, score, checkpoint)
+	end
+	local function report(progress)
+		checkpoint(share and share + (1 - share) * progress or progress)
+	end
+	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference)
+	best.previous = nil
+	best.builder = nil
+end
+
+-- Estimate the offensive and defensive power of all unallocated nodes
+function CalcsTabClass:PowerBuilder()
+	local calcFunc, calcBase, useFullDPS = self:GetPowerCalculator()
 	local cache = { }
 	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder
 	local pathQueue = { }
@@ -783,7 +920,7 @@ function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 					(original.EnergyShieldRegenRecovery - modified.EnergyShieldRegenRecovery) / 1000
 	local modifiedDps = modified.CombinedDPS + (modified.Minion and modified.Minion.CombinedDPS or 0)
 	local dpsIncr = original.CombinedDPS + (original.Minion and original.Minion.CombinedDPS or 0) - modifiedDps
-	return dpsIncr / modifiedDps, defence
+	return dpsIncr / (modifiedDps ~= 0 and modifiedDps or 1), defence
 end
 
 function CalcsTabClass:GetMiscCalculator()

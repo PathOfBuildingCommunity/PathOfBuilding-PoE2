@@ -194,6 +194,14 @@ function TreeTabClass:TreeTab(build)
 		--self:FindTimelessJewel()
 	--end)
 
+	local function setNodePowerMaxDepth(value)
+		local depth = value == "" and 0 or tonumber(value)
+		if self.build.calcsTab.nodePowerMaxDepth ~= depth then
+			self.build.calcsTab.nodePowerMaxDepth = depth
+			self.build.calcsTab.powerBuildFlag = true
+		end
+	end
+
 	-- Show Node Power Checkbox
 	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
@@ -212,6 +220,7 @@ function TreeTabClass:TreeTab(build)
 			self.controls.nodePowerMaxDepthSelect.width = 70
 			self.controls.nodePowerMaxDepthCustom.shown = true
 			self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthCustom, "RIGHT", nil, nil, nil)
+			setNodePowerMaxDepth(self.controls.nodePowerMaxDepthCustom.buf)
 			return
 		end
 
@@ -219,34 +228,13 @@ function TreeTabClass:TreeTab(build)
 		self.controls.nodePowerMaxDepthCustom.shown = false
 		self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT", nil, nil, nil)
 
-		local oldMax = self.build.calcsTab.nodePowerMaxDepth
-
-		if type(value) == "number" then
-			self.build.calcsTab.nodePowerMaxDepth = value
-		else
-			self.build.calcsTab.nodePowerMaxDepth = nil
-		end
-
-		-- If the heat map is shown, tell it to recalculate
-		-- if the new value is larger than the old
-		if oldMax ~= value and self.viewer.showHeatMap then
-			if oldMax ~= nil and (self.build.calcsTab.nodePowerMaxDepth == nil or self.build.calcsTab.nodePowerMaxDepth > oldMax) then
-				self:SetPowerCalc(self.build.calcsTab.powerStat)
-			end
-		end
+		setNodePowerMaxDepth(value)
 	end)
 	self.controls.nodePowerMaxDepthSelect:SelByValue(5)
 	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
 
 	-- Control for setting max node depth by custom value
-	self.controls.nodePowerMaxDepthCustom = new("EditControl"):EditControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, function(value)
-		self.build.calcsTab.nodePowerMaxDepth = tonumber(value)
-
-		-- If the heat map is shown, recalculate it with new value
-		if self.viewer.showHeatMap then
-			self:SetPowerCalc(self.build.calcsTab.powerStat)
-		end
-	end)
+	self.controls.nodePowerMaxDepthCustom = new("EditControl"):EditControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, setNodePowerMaxDepth)
 	self.controls.nodePowerMaxDepthCustom.shown = false
 
 	-- Control for selecting the power stat to sort by (Defense, DPS, etc)
@@ -270,6 +258,64 @@ function TreeTabClass:TreeTab(build)
 		function() return self.controls.powerReportList.shown and "Hide Power Report" or "Show Power Report" end, function()
 		self.controls.powerReportList.shown = not self.controls.powerReportList.shown
 	end)
+
+	self.controls.showBest = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.powerReport, "RIGHT" }, { 8, 0, 104, 20 }, function()
+		local best = self.build.calcsTab.best
+		if not best then
+			return "Show Best"
+		elseif not best.nodes then
+			return best.progress and s_format("Cancel %d%%", best.progress) or "Cancel"
+		end
+		return best.count > 0 and "Hide Best" or "No Gain"
+	end, function()
+		local calcs = self.build.calcsTab
+		calcs.best = not calcs.best and { } or nil
+	end)
+	self.controls.showBest.enabled = function()
+		return self.build.calcsTab.best ~= nil or self.build.calcsTab:GetBestPointBudget() > 0
+	end
+	self.controls.showBest.tooltipText = function()
+		local calcs = self.build.calcsTab
+		local budget = calcs:GetBestPointBudget()
+		local best = calcs.best
+		if budget == 0 then
+			return "No passive points available in this range."
+		elseif best and not best.nodes then
+			return "Click to cancel the search. You can keep using the tree."
+		end
+		local target = calcs.powerStat and calcs.powerStat.stat and "Optimise " .. calcs.powerStat.label .. "."
+			or "Prioritise Combined DPS. Defence breaks ties."
+		local detail = best and s_format("%d of %d points highlighted in green.", best.count, budget)
+			or s_format("Preview up to %d points in green, including travel nodes.", budget)
+		return detail .. "\n" .. target .. "\nCompares promising combinations without allocating any passives."
+	end
+
+	self.controls.allocateBest = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.showBest, "RIGHT" }, { 8, 0, 108, 20 }, "Allocate Best", function()
+		local spec, calcs = self.build.spec, self.build.calcsTab
+		local nodes = { }
+		for node in pairs(calcs.best.nodes) do
+			if spec.nodes[node.id] ~= node or node.alloc or not node.path then
+				return
+			end
+			t_insert(nodes, node)
+		end
+		if not spec.undo[1] then
+			spec:ResetUndo()
+		end
+		-- The preview can use shared routes that differ from each node's default path.
+		spec:AllocNodes(nodes)
+		spec:AddUndoState()
+		calcs.best = nil
+		self.build.buildFlag = true
+	end)
+	self.controls.allocateBest.enabled = function()
+		local calcs = self.build.calcsTab
+		local best = calcs.best
+		return not self.build.buildFlag and not calcs.powerBuildFlag and best ~= nil and best.nodes ~= nil
+			and best.count > 0 and best.count <= calcs:GetBestPointBudget()
+	end
+	self.controls.allocateBest.tooltipText = "Allocate the green Show Best nodes with normal passive points.\n"
+		.. "Attribute nodes use your last choice, or Strength by default.\nPress Ctrl+Z to undo the whole allocation."
 
 	-- Power Report List
 	local yPos = self.controls.treeHeatMap.y == 0 and self.controls.specSelect.height + 4 or self.controls.specSelect.height * 2 + 8
@@ -395,14 +441,25 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 								+ self.controls.versionSelect.width + self.controls.versionSelect.x
 								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
 	
-	local widthSecondLineControls = self.controls.treeSearch.width + 8
+	self.controls.powerReport:SetAnchor("LEFT", self.controls.treeHeatMapStatSelect, "RIGHT", 8, 0)
+	local searchWidth = main.portraitMode and 200 or 300
+	local widthSecondLineControls = searchWidth + 8
 									--+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
 									+ self.controls.treeHeatMap.width + 130
 									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
 									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
 									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x 
-																	+ self.controls.powerReport.width + self.controls.powerReport.x) or 0)
+																	+ self.controls.powerReport.width + self.controls.powerReport.x
+																	+ self.controls.showBest.width + self.controls.showBest.x
+																	+ self.controls.allocateBest.width + self.controls.allocateBest.x) or 0)
 	
+	-- Let the search field shrink a little before wrapping the power controls.
+	local overflow = widthFirstLineControls + widthSecondLineControls + rightMargin - viewPort.width
+	if overflow > 0 and overflow <= searchWidth - 100 then
+		searchWidth = searchWidth - overflow
+		widthSecondLineControls = widthSecondLineControls - overflow
+	end
+	self.controls.treeSearch.width = searchWidth
 	-- Check first line
 	if viewPort.width >= widthFirstLineControls + widthSecondLineControls + rightMargin then
 		linesHeight = 0
@@ -421,6 +478,12 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		linesHeight = linesHeight * 2
 		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 124, 4)
 		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, self.controls.treeHeatMap.height + 6)
+		-- Keep the three action buttons together on narrow windows.
+		if self.viewer.showHeatMap and widthSecondLineControls - searchWidth - 8 + rightMargin > viewPort.width then
+			linesHeight = linesHeight + 24
+			self.controls.powerReport:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, 4)
+			self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.powerReport, "BOTTOMLEFT", 0, self.controls.powerReport.height + 6)
+		end
 	end
 
 	-- determine positions for convert line of controls

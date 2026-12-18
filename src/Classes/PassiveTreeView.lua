@@ -878,6 +878,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		-- Build the power numbers if needed
 		build.calcsTab:BuildPower()
 		self.heatMapStat = build.calcsTab.powerStat
+	else
+		build.calcsTab.best = nil
 	end
 
 	-- Update cached node data
@@ -950,6 +952,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 
 	-- Draw the nodes
+	local bestNodes = build.calcsTab.best and build.calcsTab.best.nodes
 	local halfGray = "^x808080"
 	for nodeId, node in pairs(spec.nodes) do
 		if node.variantRequirement and not spec:IsNodeVariantVisible(node) then
@@ -1029,7 +1032,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		-- Determine color for the base artwork
 		if self.showHeatMap then
 			if not isAlloc and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
-				if self.heatMapStat and self.heatMapStat.stat then
+				if bestNodes and bestNodes[node] then
+					SetDrawColor(0, 1, 0)
+				elseif self.heatMapStat and self.heatMapStat.stat then
 					-- Calculate color based on a single stat
 					local stat = m_max(node.power.singleStat or 0, 0)
 					local statCol = (stat / build.calcsTab.powerMax.singleStat * 1.5) ^ 0.5
