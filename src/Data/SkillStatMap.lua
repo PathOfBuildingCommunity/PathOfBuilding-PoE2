@@ -498,7 +498,7 @@ return function(mod, flag, skill)
 ["skill_cannot_gain_repeat_bonuses"] = {
 	flag("NoRepeatBonuses"),
 },
-["hazard_rearm_%_chance"] = {
+["hazard_rearm_surpassing_%_chance"] = {
 	mod("HazardRearmChance", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Hazard } ),
 },
 ["movement_speed_+%_final_while_performing_action"] = {
@@ -1977,6 +1977,9 @@ return function(mod, flag, skill)
 ["base_skill_gain_es_cost_%_of_mana_cost"] = {
 	mod("ManaCostAsEnergyShieldCost", "BASE", nil),
 },
+["base_ward_cost_+"] = {
+	mod("WardCost", "BASE", nil)
+},
 ["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
 	mod("WardCostAsPercentOfManaCost", "BASE", nil),
 	mod("WardCostAsPercentOfLifeCost", "BASE", nil),
@@ -3124,7 +3127,7 @@ return function(mod, flag, skill)
 ["discharge_damage_+%_if_3_charge_types_removed"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "Multiplier", var = "RemovableEnduranceCharge", limit = 1 }, { type = "Multiplier", var = "RemovableFrenzyCharge", limit = 1 }, { type = "Multiplier", var = "RemovablePowerCharge", limit = 1 }),
 },
-["support_added_cooldown_count_if_not_instant"] = {
+["added_cooldown_count_if_not_instant"] = {
 	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Instant, neg = true })
 },
 ["base_added_cooldown_count"] = {

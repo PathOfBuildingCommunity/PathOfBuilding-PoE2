@@ -1026,6 +1026,12 @@ Huge sets the radius to 11.
 		modList:NewMod("Condition:UsingManaFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionUsedLifeFlaskInPast8Sec", type = "check", label = "Used a ^xE05030Life ^7Flask in past 8 Seconds?", ifCond = "UsedLifeFlaskInPast8Sec", tooltip = "Having a Life flask active also counts as having used one in the past 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsedLifeFlaskInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionUsedManaFlaskInPast8Sec", type = "check", label = "Used a ^x7070FFMana ^7Flask in past 8 Seconds?", ifCond = "UsedManaFlaskInPast8Sec", tooltip = "Having a Mana flask active also counts as having used one in the past 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsedManaFlaskInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionNoLifeFlaskUsesLeft", type = "check", label = "Are you out of Life Flask uses?", ifCond = "NoLifeFlaskUsesLeft", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:NoLifeFlaskUsesLeft", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1689,10 +1695,10 @@ Huge sets the radius to 11.
 	{ var = "skillPierceCount", type = "count", label = "# of times Skill has Pierced:", ifStat = "PiercedCount", ifFlag = "piercing", apply = function(val, modList, enemyModList)
 		modList:NewMod("PiercedCount", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "multiplierBoltsReloadedPer4Seconds", type = "countAllowZero", label = "# bolts reloaded past 4 seconds", tooltip = "Override number of bolts reloaded in the past 4 seconds.\nUsed to calculate damage bonus from Fresh Clip II support.\nAssumes calculated average if no value is specified.", ifSkill = "Rapid Clip", apply = function(val, modList, enemyModList)
+	{ var = "multiplierBoltsReloadedPer4Seconds", type = "countAllowZero", label = "# bolts reloaded past 4 seconds", tooltip = "Override number of bolts reloaded in the past 4 seconds.\nUsed to calculate damage bonus from Rapid Clip support.\nAssumes calculated average if no value is specified.", ifSkill = "Rapid Clip", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BoltsReloadedPastFourSeconds", "OVERRIDE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "multiplierBoltsReloadedPer8Seconds", type = "countAllowZero", label = "# bolts reloaded past 8 seconds", tooltip = "Override number of bolts reloaded in the past 8 seconds.\nUsed to calculate damage bonus from Fresh Clip I support.\nAssumes calculated average if no value is specified.", ifSkill = "Fresh Clip", apply = function(val, modList, enemyModList)
+	{ var = "multiplierBoltsReloadedPer8Seconds", type = "countAllowZero", label = "# bolts reloaded past 8 seconds", tooltip = "Override number of bolts reloaded in the past 8 seconds.\nUsed to calculate damage bonus from Fresh Clip support.\nAssumes calculated average if no value is specified.", ifSkill = "Fresh Clip", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BoltsReloadedPastEightSeconds", "OVERRIDE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "multiplierDifferentAmmoFired", type = "count", label = "# different Ammo Types Shot past 10s", tooltip = "Number of different Ammunition types used in tha past 10s", ifMult = "DifferentAmmoFired", defaultPlaceholderState = 1, apply = function(val, modList, enemyModList)

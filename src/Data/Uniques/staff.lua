@@ -95,8 +95,8 @@ Variant: Pre 0.4.0
 Variant: Current
 Implicits: 1
 Grants Skill: Level (1-20) Freezing Shards
-{variant:1}UniqueColdDamageOnWeapon1
 {variant:2}(80-120)% increased Spell Damage
+{variant:1}(100-140)% increased Cold Damage
 (10-20)% increased Cast Speed
 {variant:1}100% increased Freeze Buildup
 {variant:2}30% increased Freeze Buildup

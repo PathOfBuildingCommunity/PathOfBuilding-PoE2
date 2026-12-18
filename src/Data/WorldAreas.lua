@@ -3977,18 +3977,20 @@ worldAreas["MapBloomingField"] = {
 }
 
 worldAreas["MapKingdomsEdge"] = {
-	name = "Kingdom's Edge (Map)",
-	baseName = "Kingdom's Edge",
-	description = "The slums are a scab the Kingdom dare not scratch.",
+	name = "Deserted (Map)",
+	baseName = "Deserted",
+	description = "A city ravaged by time and sands.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Desiccated Lich",
+		"Living Sand",
 	},
 	bossVarieties = {
-		"Raynor, the Subjugator",
+		"Lord of the Pit",
 	},
 }
 
@@ -5290,19 +5292,18 @@ worldAreas["MapChasm"] = {
 }
 
 worldAreas["MapGhetto"] = {
-	name = "Blooming Field (Map)",
-	baseName = "Blooming Field",
-	description = "Bright colours hide the rot beneath.",
-	tags = { "map", "has_grass_biome_monsters" },
+	name = "Ghetto (Map)",
+	baseName = "Ghetto",
+	description = "Dreary ruins born of imposed suffering.",
+	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Bloom Serpent",
 	},
 	bossVarieties = {
-		"The Black Crow",
+		"Margot, the Castrator",
 	},
 }
 
@@ -5424,20 +5425,20 @@ worldAreas["MapSwarm"] = {
 }
 
 worldAreas["MapDivineHeights"] = {
-	name = "Divine Heights (Map)",
-	baseName = "Divine Heights",
-	description = "From here, one cannot help but look down upon humanity.",
+	name = "Lofty Summit (Map)",
+	baseName = "Lofty Summit",
+	description = "The last vestiges of earth, lost beyond the sky.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Forgotten Satyr",
-		"Forgotten Stalker",
+		"Frost Wraith",
+		"Risen Rattler",
 	},
 	bossVarieties = {
-		"Mortin, the Sworn Guardian",
+		"Oloton, the Remorseless",
 	},
 }
 
@@ -5690,18 +5691,19 @@ worldAreas["MapSanctuary"] = {
 }
 
 worldAreas["MapPrecipice"] = {
-	name = "Precipice (Map)",
-	baseName = "Precipice",
-	description = "This cavern burns hot and deadly.",
-	tags = { "map", "has_mountain_biome_monsters" },
+	name = "Forge (Map)",
+	baseName = "Forge",
+	description = "No living hands ever stoked these flames.",
+	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Goliath",
 	},
 	bossVarieties = {
-		"Morvak, the Infernal",
+		"Vastweld, the Colossal Guardian",
 	},
 }
 
@@ -5846,21 +5848,19 @@ worldAreas["MapDocks"] = {
 }
 
 worldAreas["MapMezzanine"] = {
-	name = "Decay (Map)",
-	baseName = "Decay",
-	description = "Spores dance through the air in search of new hosts.",
+	name = "Mezzanine (Map)",
+	baseName = "Mezzanine",
+	description = "They march to their death, urged ever onward.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Fungal Artillery",
-		"Fungal Proliferator",
-		"Fungal Zombie",
+		"Faithful Warrior",
 	},
 	bossVarieties = {
-		"The Fungus Behemoth",
+		"Acheron, Priest of the Damned",
 	},
 }
 
@@ -5904,43 +5904,35 @@ worldAreas["MapSnowfall"] = {
 }
 
 worldAreas["MapSeptic"] = {
-	name = "Epitaph (Map)",
-	baseName = "Epitaph",
-	description = "We know the minds of generations past only by the works they left behind.",
-	tags = { "map" },
+	name = "Septic (Map)",
+	baseName = "Septic",
+	description = "Sprawling infrastructure of waste and water.",
+	tags = { "map", "area_with_water" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Dread Servant",
-		"Eternal Knight",
-		"Risen Rattler",
 	},
 	bossVarieties = {
-		"Saphira, The Dread Consort",
+		"The Rabid King",
 	},
 }
 
 worldAreas["MapTrail"] = {
-	name = "Trail (Map)",
-	baseName = "Trail",
-	description = "The cult of Kamasa exploited Utzaal long before its fall.",
+	name = "Creek (Map)",
+	baseName = "Creek",
+	description = "Dark energies congeal the lifeblood of the forest.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Ancestral Archer",
-		"Ancestral Channeler",
-		"Ancestral Guardian",
-		"Ancestral Headtaker",
-		"Ancestral Hornbearer",
-		"Ancestral Warrior",
+		"River Drake",
 	},
 	bossVarieties = {
-		"Yama The White",
+		"Tierney, the Hateful",
 	},
 }
 
@@ -6000,19 +5992,20 @@ worldAreas["MapCrossing"] = {
 }
 
 worldAreas["MapUrbanPark"] = {
-	name = "Urban Park (Map)",
-	baseName = "Urban Park",
-	description = "Man-made nature built to amuse the city folk.",
-	tags = { "map" },
+	name = "Riverhold (Map)",
+	baseName = "Riverhold",
+	description = "Only the shadow of death lives here now.",
+	tags = { "map", "has_forest_biome_monsters" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Twilight Order Oathsworn",
+		"Mangy Dog",
+		"Rabid Dog",
 	},
 	bossVarieties = {
-		"The Heinous Violation",
+		"Thariel, the Umbral Wraith",
 	},
 }
 
@@ -6032,20 +6025,20 @@ worldAreas["MapFetid"] = {
 }
 
 worldAreas["MapMarooned"] = {
-	name = "Marooned (Map)",
-	baseName = "Marooned",
-	description = "The hungry isle waits for its next meal to wash ashore.",
-	tags = { "map", "area_with_water" },
+	name = "Sandspit (Map)",
+	baseName = "Sandspit",
+	description = "A haven for seabirds. A hazard for sailors.",
+	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Drowned Explorer",
-		"Rotting Demolitionist",
+		"Venomous Crab",
+		"Venomous Crab Matriarch",
 	},
 	bossVarieties = {
-		"Serath, the Scaled One",
+		"The Sandstrider",
 	},
 }
 
@@ -6113,39 +6106,35 @@ worldAreas["MapDomes"] = {
 }
 
 worldAreas["MapCabaret"] = {
-	name = "Seepage (Map)",
-	baseName = "Seepage",
-	description = "The fetid home of foul generations.",
+	name = "Cabaret (Map)",
+	baseName = "Cabaret",
+	description = "An audience long gone, yet the show must go on.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Fungal Artillery",
-		"Fungal Proliferator",
-		"Fungal Rattler",
 	},
 	bossVarieties = {
-		"The Fungus Behemoth",
+		"Valentino, the Bohemian",
 	},
 }
 
 worldAreas["MapCloister"] = {
-	name = "Hidden Grotto (Map)",
-	baseName = "Hidden Grotto",
-	description = "Shafts of light raise life where they fall.",
+	name = "Cloister (Map)",
+	baseName = "Cloister",
+	description = "Corruption carpets the once-loved promenade.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Quake Golem",
-		"Skitter Golem",
+		"Forgotten Stalker",
 	},
 	bossVarieties = {
-		"Zar Wali, the Bone Tyrant",
+		"Remius, Auria's Chosen Son",
 	},
 }
 
@@ -6182,9 +6171,27 @@ worldAreas["MapCircuit"] = {
 }
 
 worldAreas["MapSuburb"] = {
-	name = "Suburb (Map)",
-	baseName = "Suburb",
-	description = "[DNT] FIll me in!",
+	name = "Necropolis (Map)",
+	baseName = "Necropolis",
+	description = "Silent stones mark ancient graves and forgotten sorrows.",
+	tags = { "map" },
+	act = 10,
+	level = 65,
+	isMap = true,
+	isHideout = false,
+	monsterVarieties = {
+		"Death Knight",
+		"Risen Rattler",
+	},
+	bossVarieties = {
+		"Tycho, the Black Praetor",
+	},
+}
+
+worldAreas["MapDomicile"] = {
+	name = "Domicile (Map)",
+	baseName = "Domicile",
+	description = "Decadence built upon the backs of pious fools.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
@@ -6197,109 +6204,87 @@ worldAreas["MapSuburb"] = {
 	},
 }
 
-worldAreas["MapDomicile"] = {
-	name = "Bastille (Map)",
-	baseName = "Bastille",
-	description = "The final court for aristocrats no longer deemed fit to rule.",
-	tags = { "map" },
-	act = 10,
-	level = 65,
-	isMap = true,
-	isHideout = false,
-	monsterVarieties = {
-		"Decrepit Mercenary",
-		"Iron Guard",
-	},
-	bossVarieties = {
-		"Veynar, the Frostbane",
-	},
-}
-
 worldAreas["MapMausoleum"] = {
-	name = "Steaming Springs (Map)",
-	baseName = "Steaming Springs",
-	description = "The tears of a ravaged earth.",
+	name = "Mausoleum (Map)",
+	baseName = "Mausoleum",
+	description = "A foul plague spreads among noble bones.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Bramble Rhoa",
 	},
 	bossVarieties = {
-		"Manassa, the Serpent Queen",
+		"Core of the Blight",
 	},
 }
 
 worldAreas["MapWharf"] = {
-	name = "Port (Map)",
-	baseName = "Port",
-	description = "The sea returns everything eventually. Even the dead.",
-	tags = { "map", "area_with_water", "has_grass_biome_monsters", "has_water_biome_monsters" },
+	name = "Wharf (Map)",
+	baseName = "Wharf",
+	description = "Skies as black as the wrathful water below.",
+	tags = { "map", "area_with_water" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Drowned Explorer",
-		"Rotting Cannoneer",
 	},
 	bossVarieties = {
-		"Malgor, the Nautilord",
+		"Raynor, the Subjugator",
 	},
 }
 
 worldAreas["MapOverlook"] = {
-	name = "Overlook (Map)",
-	baseName = "Overlook",
-	description = "A breathtaking view of what Wraeclast once was.",
+	name = "Vaal City (Map)",
+	baseName = "Vaal City",
+	description = "Hubris convinces men they can survive the mistakes of their forebears.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Viper Legionnaire",
 	},
 	bossVarieties = {
-		"Ultor, Reckoning's Hammer",
+		"Viper Napuatzi",
 	},
 }
 
 worldAreas["MapPlaza"] = {
-	name = "Decay (Map)",
-	baseName = "Decay",
-	description = "Spores dance through the air in search of new hosts.",
+	name = "Plaza (Map)",
+	baseName = "Plaza",
+	description = "Shadow oozes from the cracks of gilded glory.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Fungal Artillery",
-		"Fungal Proliferator",
-		"Fungal Zombie",
 	},
 	bossVarieties = {
-		"The Fungus Behemoth",
+		"The Heinous Violation",
 	},
 }
 
 worldAreas["MapAcademy"] = {
-	name = "Academy (Map)",
-	baseName = "Academy",
-	description = "Curated lives shaped within an extravagant cage.",
+	name = "Epitaph (Map)",
+	baseName = "Epitaph",
+	description = "We know the minds of generations past only by the works they left behind.",
 	tags = { "map" },
 	act = 10,
 	level = 65,
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
-		"Twilight Order Officer",
-		"Twilight Order Soldier",
+		"Dread Servant",
+		"Eternal Knight",
+		"Risen Rattler",
 	},
 	bossVarieties = {
-		"Mortin, the Sworn Guardian",
+		"Saphira, The Dread Consort",
 	},
 }
 

@@ -726,6 +726,14 @@ statMap = {
 
 #skill SupportMedvedsFelling
 #set SupportMedvedsFelling
+statMap = {
+	["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
+		flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+	},
+	["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1368,11 +1376,11 @@ statMap = {
 #skill SupportUhtredsRitePlayer
 #set SupportUhtredsRitePlayer
 statMap = {
-	["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+	["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", varList = { "UsingLifeFlask", "UsedLifeFlaskInPast8Sec" } }),
 	},
-	["base_mana_cost_efficiency_+%_during_mana_flask"] = {
-		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+	["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
+		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", varList = { "UsingManaFlask", "UsedManaFlaskInPast8Sec" } }),
 	},
 },
 #mods
