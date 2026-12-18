@@ -484,7 +484,6 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 	if breakdown.slots and #breakdown.slots > 0 then
 		-- Slots table, used for armour/evasion/ES total breakdowns
 		local colList
-		local rowList
 		if (sectionData.gearOnly) then
 			-- Only show basic table for gear and base ES/Armour/Evasion value
 			colList = {
@@ -492,13 +491,6 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 				{ label = "Source", key = "source" },
 				{ label = "Name", key = "sourceLabel" },
 			}
-
-			rowList = {}
-			for _, row in pairs(breakdown.slots) do
-				if (row.item and row.item.armourData) then
-					table.insert(rowList, row)
-				end
-			end
 		else
 			colList = {
 				{ label = "Base", key = "base", right = true },
@@ -508,10 +500,15 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 				{ label = "Source", key = "source" },
 				{ label = "Name", key = "sourceLabel" },
 			}
-
-			rowList = breakdown.slots
 		end
 
+		-- Deep Search builds a second table. Keep its sort order and tooltips local to that view.
+		local rowList = { }
+		for _, row in ipairs(breakdown.slots) do
+			if not sectionData.gearOnly or (row.item and row.item.armourData) then
+				t_insert(rowList, copyTable(row, true))
+			end
+		end
 		table.sort(rowList, function(a, b)
 			return a['base'] > b['base']
 		end)

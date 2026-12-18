@@ -24,6 +24,26 @@ describe("Build display stats", function()
 		assert.is_function(row.sourceNameTooltip)
 	end)
 
+	it("keeps pinned armour names paired with their items when Deep Search indexes equal values", function()
+		local tab = build.calcsTab
+		local slots = { }
+		for i = 1, 5 do
+			slots[i] = { base = 100, item = { rarity = "NORMAL", name = "Item "..i } }
+		end
+		tab.calcsEnv.player.breakdown.Armour = { slots = slots }
+		local cell = { format = "{0:output:Armour}", { breakdown = "Armour" } }
+		tab:SetDisplayStat(cell, true)
+		local section = tab.controls.breakdown.sectionList[1]
+		local names = section.colList[#section.colList].cells
+
+		tab.searchStr = "item"
+		tab.breakdownText = { }
+		assert.are.equal(colorCodes.WARNING, tab:SearchMatch("Total", { cell }))
+		for i, row in ipairs(section.rowList) do
+			assert.are.equal(StripEscapes(names[i][1]), row.item.name)
+		end
+	end)
+
 	local function getSidebarLine(label)
 		local suffix = label .. ":"
 		for _, stat in ipairs(build.controls.statBox.list) do
