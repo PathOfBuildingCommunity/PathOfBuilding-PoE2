@@ -46808,6 +46808,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Malice",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -56317,12 +56318,12 @@ return {
 			},
 			group=2006,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
-			isNotable=true,
+			isMultipleChoiceOption=true,
 			name="Path of the Sorceress",
 			nodeOverlay={
-				alloc="PathfinderFrameLargeAllocated",
-				path="PathfinderFrameLargeCanAllocate",
-				unalloc="PathfinderFrameLargeNormal"
+				alloc="PathfinderFrameSmallAllocated",
+				path="PathfinderFrameSmallCanAllocate",
+				unalloc="PathfinderFrameSmallNormal"
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -57700,6 +57701,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Conviction",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -63933,31 +63935,13 @@ return {
 			},
 			group=2002,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
-			isMultipleChoiceVariant=true,
+			isMultipleChoice=true,
 			isNotable=true,
 			name="Path Seeker",
 			nodeOverlay={
 				alloc="PathfinderFrameLargeAllocated",
 				path="PathfinderFrameLargeCanAllocate",
 				unalloc="PathfinderFrameLargeNormal"
-			},
-			options={
-				[1]={
-					effectId=12795,
-					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
-					name="Path of the Sorceress",
-					stats={
-						[1]="Can Allocate Passive Skills from the Sorceress's starting point"
-					}
-				},
-				[2]={
-					effectId=57253,
-					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
-					name="Path of the Warrior",
-					stats={
-						[1]="Can Allocate Passive Skills from the Warrior's starting point"
-					}
-				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -68200,6 +68184,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Consideration",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -68442,6 +68427,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Bombardment",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -98096,6 +98082,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Ruin",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -127459,6 +127446,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Determination",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -133036,6 +133024,7 @@ return {
 			isFreeAllocate=true,
 			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Pinpoint",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -151144,12 +151133,12 @@ return {
 			},
 			group=2001,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
-			isNotable=true,
+			isMultipleChoiceOption=true,
 			name="Path of the Warrior",
 			nodeOverlay={
-				alloc="PathfinderFrameLargeAllocated",
-				path="PathfinderFrameLargeCanAllocate",
-				unalloc="PathfinderFrameLargeNormal"
+				alloc="PathfinderFrameSmallAllocated",
+				path="PathfinderFrameSmallCanAllocate",
+				unalloc="PathfinderFrameSmallNormal"
 			},
 			orbit=0,
 			orbitIndex=0,

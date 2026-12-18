@@ -48788,7 +48788,7 @@ return {
 		},
 		[74]={
 			list=false,
-			name="",
+			name="onlyWeaponSet",
 			refTo="",
 			type="Bool",
 			width=150

@@ -1104,6 +1104,11 @@ for i, group in ipairs(psg.groups) do
 			if passiveRow["DuelistMultiChoice"] == true then
 				node["isHideConnection"] = true
 			end
+
+			-- Support for onlyWeaponSet enable option
+			if passiveRow["onlyWeaponSet"] == true then
+				node["isOnlyWeaponSet"] = true
+			end
 		end
 
 		for k, connection in ipairs(passive.connections) do
