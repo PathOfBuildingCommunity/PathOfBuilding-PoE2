@@ -21870,6 +21870,14 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Arctic Cyclone",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_0",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "ChilledGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "IgnitedGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "ShockedGroundBoostChance", limit = 100 }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -21940,6 +21948,14 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_1",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "ChilledGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "IgnitedGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "ShockedGroundBoostChance", limit = 100 }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -22017,6 +22033,14 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Blood-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_2",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "ChilledGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "IgnitedGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "ShockedGroundBoostChance", limit = 100 }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -23856,6 +23880,14 @@ skills["CyclonePlayer"] = {
 			label = "Cyclone",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_0",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "ChilledGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "IgnitedGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "ShockedGroundBoostChance", limit = 100 }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -23926,6 +23958,14 @@ skills["CyclonePlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_1",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "ChilledGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "IgnitedGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "ShockedGroundBoostChance", limit = 100 }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -24003,6 +24043,14 @@ skills["CyclonePlayer"] = {
 			label = "Blood-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_2",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "ChilledGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "IgnitedGroundBoostChance", limit = 100 }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "ShockedGroundBoostChance", limit = 100 }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack

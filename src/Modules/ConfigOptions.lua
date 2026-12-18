@@ -342,9 +342,18 @@ local configSettings = {
 	{ var = "overrideCruelty", type = "count", label = "Damage % (if not maximum):", ifSkill = "Cruelty", tooltip = "Cruelty is a buff provided by Cruelty Support which grants\nup to 40% more damage over time to the skills it supports.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Cruelty", "OVERRIDE", m_min(val, 40), "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ label = "Cyclone:", ifSkill = "Cyclone", includeTransfigured = true },
+	{ label = "Cyclone:", ifSkill = { "Cyclone", "Arctic Cyclone" }, includeTransfigured = true },
 	{ var = "channellingCycloneCheck", type = "check", label = "Are you Channelling Cyclone?", ifSkill = "Cyclone", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ChannellingCyclone", "FLAG", true, "Config")
+	end },
+	{ var = "cycloneIgnitedGround", type = "check", label = "Over ^xB97123Ignited^7 Ground?", ifSkill = { "Cyclone", "Arctic Cyclone" }, tooltip = "Cyclone gains damage as ^xB97123Fire^7 while over Ignited Ground.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:IgnitedGroundBoostChance", "BASE", 100, "Config")
+	end },
+	{ var = "cycloneShockedGround", type = "check", label = "Over ^xADAA47Shocked^7 Ground?", ifSkill = { "Cyclone", "Arctic Cyclone" }, tooltip = "Cyclone gains damage as ^xADAA47Lightning^7 while over Shocked Ground.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ShockedGroundBoostChance", "BASE", 100, "Config")
+	end },
+	{ var = "cycloneChilledGround", type = "check", label = "Over ^x3F6DB3Chilled^7 Ground?", ifSkill = { "Cyclone", "Arctic Cyclone" }, tooltip = "Cyclone gains damage as ^x3F6DB3Cold^7 while over Chilled Ground.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ChilledGroundBoostChance", "BASE", 100, "Config")
 	end },
 	{ label = "Dark Pact:", ifSkill = "Dark Pact" },
 	{ var = "darkPactSkeletonLife", type = "count", label = "Skeleton ^xE05030Life:", ifSkill = "Dark Pact", tooltip = "Sets the maximum ^xE05030Life ^7of the Skeleton that is being targeted.", apply = function(val, modList, enemyModList)
