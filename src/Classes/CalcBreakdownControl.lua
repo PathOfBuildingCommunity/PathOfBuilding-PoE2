@@ -529,6 +529,30 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 	end
 end
 
+local function compareModRows(a, b)
+	if a.sortSource ~= b.sortSource then
+		return a.sortSource < b.sortSource
+	end
+
+	local aNumeric, bNumeric = type(a.value) == "number", type(b.value) == "number"
+	if aNumeric ~= bNumeric then
+		return aNumeric
+	elseif aNumeric and a.value ~= b.value then
+		return a.value > b.value
+	elseif not aNumeric and a.displayValue ~= b.displayValue then
+		return tostring(a.displayValue) < tostring(b.displayValue)
+	elseif a.sortSourceName ~= b.sortSourceName then
+		return a.sortSourceName < b.sortSourceName
+	elseif a.sortFlags ~= b.sortFlags then
+		return a.sortFlags < b.sortFlags
+	elseif a.sortNotes ~= b.sortNotes then
+		return a.sortNotes < b.sortNotes
+	elseif a.mod.name ~= b.mod.name then
+		return a.mod.name < b.mod.name
+	end
+	return a.mod.type < b.mod.type
+end
+
 -- Add a table section showing a list of modifiers
 function CalcBreakdownClass:AddModSection(sectionData, modList)
 	local actor = self:GetActor()
@@ -576,21 +600,6 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 	}
 	t_insert(self.sectionList, section)
 
-	if not modList and not sectionData.modType then
-		-- Sort modifiers by type
-		table.sort(rowList, function(a, b)
-			if a.mod.type == b.mod.type then
-				return a.mod.name > b.mod.name or (a.mod.name == b.mod.name and type(a.value) == "number" and type(b.value) == "number") and a.value > b.value
-			else
-				return a.mod.type < b.mod.type
-			end
-		end)
-	else -- Sort modifiers by value
-		table.sort(rowList, function(a, b)
-			return a.mod.name > b.mod.name or (a.mod.name == b.mod.name and type(a.value) == "number" and type(b.value) == "number") and a.value > b.value
-		end)
-	end
-
 	local modActor = sectionData.enemy and actor.enemy or actor
 	local breakdown = sectionData.breakdown or (self.sourceData and self.sourceData[1] and self.sourceData[1].breakdown)
 	local sourceTotals = { }
@@ -609,6 +618,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 				sourceTotals[sourceType] = { }
 			end
 		end
+		table.sort(typeList)
 		for sourceType, lines in pairs(sourceTotals) do
 			cfg.source = sourceType
 			for _, modType in ipairs(typeList) do
@@ -776,7 +786,14 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 				end
 			end
 		end
+
+		-- Pin the Base source first and ignore item rarity colours when sorting by name.
+		row.sortSource = sourceType == "Base" and "" or sourceType:lower()
+		row.sortSourceName = row.sourceName and StripEscapes(row.sourceName):lower() or ""
+		row.sortFlags = (row.flags or ""):lower()
+		row.sortNotes = (row.tags or ""):lower()
 	end
+	table.sort(rowList, compareModRows)
 end
 
 function CalcBreakdownClass:FormatModName(modName)
