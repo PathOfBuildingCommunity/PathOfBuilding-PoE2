@@ -18,7 +18,7 @@ A template file is a list of skills. Each skill starts with `#skill`, has one `#
 #skillEnd
 ```
 
-Directives start with `#`. Any other line is copied into the output as is, so Lua such as a `statMap` table or a `preDamageFunc` can be written straight into the template. Where the line goes decides what it belongs to: after `#skill` it is part of the skill, and after `#set` it is part of that stat set. Comments, blank lines and `local` lines are copied without indentation.
+Directives start with `#`. Any other line is copied into the output with indentation based on the current skill or stat-set block. Lua such as a `statMap` table or a `preDamageFunc` can be written straight into the template. Where the line goes decides what it belongs to: after `#skill` it is part of the skill, and after `#set` it is part of that stat set. Top-level Lua, comments, and blank lines retain their template indentation.
 
 `SkillGemsExport.txt` contains a generated stub for every granted effect of every playable gem, with the right `#skill` and `#set` ids. It is not read by the export. Copy a stub from it when adding a skill. `SkillGems.txt` lists which gem each granted effect belongs to.
 

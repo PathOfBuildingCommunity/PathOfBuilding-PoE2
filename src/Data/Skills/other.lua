@@ -4,7 +4,7 @@
 -- Other active skills
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["TriggeredAbyssalApparitionPlayer"] = {
 	name = "Abyssal Apparition",
@@ -10851,10 +10851,10 @@ skills["ManifestWeaponPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
-			minionHasItemSet = true,
-			minionUses = {
-				["Weapon 1"] = true,
-			},
+	minionHasItemSet = true,
+	minionUses = {
+		["Weapon 1"] = true,
+	},
 	statSets = {
 		[1] = {
 			label = "Manifest Weapon",
@@ -12269,7 +12269,7 @@ skills["SupportMorrigansInsight"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Morrigan's Insight",
@@ -18510,9 +18510,9 @@ skills["TemperWeaponPlayer"] = {
 		[39] = { cooldown = 1, levelRequirement = 90, storedUses = 1, cost = { ManaPerMinute = 4319, }, },
 		[40] = { cooldown = 1, levelRequirement = 90, storedUses = 1, cost = { ManaPerMinute = 4596, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:TemperWeaponStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:TemperWeaponStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Temper Weapon",
@@ -21389,203 +21389,203 @@ skills["AncientGiftsPlayer"] = {
 		},
 	}
 }
-			skills["BloodbarrierPlayer"] = {
-				name = "Bloodbarrier",
-				baseTypeName = "Bloodbarrier",
-				fromItem = true,
-				skillTypes = { [SkillType.Duration] = true,	[SkillType.AttackInPlace] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true },
-				cannotBeSupported = true,
-				castTime = 0,
-				levels = {
-					[1] = { levelRequirement = 0, },
+skills["BloodbarrierPlayer"] = {
+	name = "Bloodbarrier",
+	baseTypeName = "Bloodbarrier",
+	fromItem = true,
+	skillTypes = { [SkillType.Duration] = true,	[SkillType.AttackInPlace] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true },
+	cannotBeSupported = true,
+	castTime = 0,
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Corrupted Blood",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["base_physical_damage_%_of_maximum_life_to_deal_per_minute"] = {
+					skill("PhysicalDot", nil, { type = "PercentStat", stat = "Life", percent = 1 }),
 				},
-				statSets = {
-					[1] = {
-						label = "Corrupted Blood",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						statMap = {
-							["base_physical_damage_%_of_maximum_life_to_deal_per_minute"] = {
-								skill("PhysicalDot", nil, { type = "PercentStat", stat = "Life", percent = 1 }),
-							},
-						},
-						baseFlags = {
-							duration = true,
-						},
-						baseMods = {
-							skill("debuff", true),
-							flag("dotIsCorruptingBlood"),
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+			},
+			baseFlags = {
+				duration = true,
+			},
+			baseMods = {
+				skill("debuff", true),
+				flag("dotIsCorruptingBlood"),
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
-			skills["EnemyExplode"] = {
-				name = "On Kill Monster Explosion",
-				hidden = true,
-				color = 4,
-				skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
-				castTime = 0,
-				levels = {
-					[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
-				},
-				preDamageFunc = function(activeSkill, output)
-					output.ExplodeChance = 0
-					local statSet = activeSkill.activeEffect.statSet or activeSkill.activeEffect.statSetCalcs
-					if statSet.index ~= 3 then
-						local allExplodeMods = activeSkill.skillModList:Tabulate("LIST", activeSkill.skillCfg, "ExplodeMod")
-						for _, explodeMod in ipairs(allExplodeMods) do
-							local activeEffectSource = activeSkill.activeEffect.srcInstance.explodeSource.modSource or "Tree:"..activeSkill.activeEffect.srcInstance.explodeSource.id
-							if explodeMod.mod.source == activeEffectSource then
-								local explodeMod = explodeMod.value
-								if explodeMod.type == "RandomElement" then
-									activeSkill.skillData["FireEffectiveExplodePercentage"] = explodeMod.amount / 3
-									activeSkill.skillData["ColdEffectiveExplodePercentage"] = explodeMod.amount / 3
-									activeSkill.skillData["LightningEffectiveExplodePercentage"] = explodeMod.amount / 3
-								else
-									activeSkill.skillData[explodeMod.type.."EffectiveExplodePercentage"] = explodeMod.amount
-								end
-								output.ExplodeChance = statSet.index == 2 and 1 or explodeMod.value / 100
-							end
-						end
+skills["EnemyExplode"] = {
+	name = "On Kill Monster Explosion",
+	hidden = true,
+	color = 4,
+	skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
+	castTime = 0,
+	levels = {
+		[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
+	},
+	preDamageFunc = function(activeSkill, output)
+		output.ExplodeChance = 0
+		local statSet = activeSkill.activeEffect.statSet or activeSkill.activeEffect.statSetCalcs
+		if statSet.index ~= 3 then
+			local allExplodeMods = activeSkill.skillModList:Tabulate("LIST", activeSkill.skillCfg, "ExplodeMod")
+			for _, explodeMod in ipairs(allExplodeMods) do
+				local activeEffectSource = activeSkill.activeEffect.srcInstance.explodeSource.modSource or "Tree:"..activeSkill.activeEffect.srcInstance.explodeSource.id
+				if explodeMod.mod.source == activeEffectSource then
+					local explodeMod = explodeMod.value
+					if explodeMod.type == "RandomElement" then
+						activeSkill.skillData["FireEffectiveExplodePercentage"] = explodeMod.amount / 3
+						activeSkill.skillData["ColdEffectiveExplodePercentage"] = explodeMod.amount / 3
+						activeSkill.skillData["LightningEffectiveExplodePercentage"] = explodeMod.amount / 3
 					else
-						local typeAmountChances = { }
-						local explodeModList = activeSkill.skillModList:List(activeSkill.skillCfg, "ExplodeMod")
-						for _, explodeMod in ipairs(explodeModList) do
-							local amountChance = typeAmountChances[explodeMod.type] or { }
-							amountChance[explodeMod.amount] = (amountChance[explodeMod.amount] or 0) + explodeMod.value / 100
-							typeAmountChances[explodeMod.type] = amountChance
-						end
-						for type, amountChance in pairs(typeAmountChances) do
-							local physExplodeChance = 0
-							for amount, chance in pairs(amountChance) do
-								local amountXChance = amount * chance
-								if type == "RandomElement" then
-									activeSkill.skillData["FireEffectiveExplodePercentage"] = (activeSkill.skillData["FireEffectiveExplodePercentage"] or 0) + amountXChance / 3
-									activeSkill.skillData["ColdEffectiveExplodePercentage"] = (activeSkill.skillData["ColdEffectiveExplodePercentage"] or 0) + amountXChance / 3
-									activeSkill.skillData["LightningEffectiveExplodePercentage"] = (activeSkill.skillData["LightningEffectiveExplodePercentage"] or 0) + amountXChance / 3
-								else
-									activeSkill.skillData[type.."EffectiveExplodePercentage"] = (activeSkill.skillData[type.."EffectiveExplodePercentage"] or 0) + amountXChance
-								end
-								if type == "Physical" then
-									physExplodeChance = 1 - ((1 - physExplodeChance) * (1 - chance))
-								end
-								output.ExplodeChance = 1 - ((1 - output.ExplodeChance) * (1 - chance))
-							end
-							if type == "Physical" and physExplodeChance ~= 0 then
-								activeSkill.skillModList:NewMod("CalcArmourAsThoughDealing", "MORE", 100 / math.min(physExplodeChance, 1) - 100)
-							end
-						end
+						activeSkill.skillData[explodeMod.type.."EffectiveExplodePercentage"] = explodeMod.amount
 					end
-					output.ExplodeChance = math.min(output.ExplodeChance * 100, 100)
-				end,
-				statSets = {
-					[1] = {
-						label = "This Source Only",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-							skill("hitChanceIsExplodeChance", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-					[2] = {
-						label = "This Source Only, Ignoring Chance",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-					[3] = {
-						label = "Average of All Sources",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-				}
-			}
+					output.ExplodeChance = statSet.index == 2 and 1 or explodeMod.value / 100
+				end
+			end
+		else
+			local typeAmountChances = { }
+			local explodeModList = activeSkill.skillModList:List(activeSkill.skillCfg, "ExplodeMod")
+			for _, explodeMod in ipairs(explodeModList) do
+				local amountChance = typeAmountChances[explodeMod.type] or { }
+				amountChance[explodeMod.amount] = (amountChance[explodeMod.amount] or 0) + explodeMod.value / 100
+				typeAmountChances[explodeMod.type] = amountChance
+			end
+			for type, amountChance in pairs(typeAmountChances) do
+				local physExplodeChance = 0
+				for amount, chance in pairs(amountChance) do
+					local amountXChance = amount * chance
+					if type == "RandomElement" then
+						activeSkill.skillData["FireEffectiveExplodePercentage"] = (activeSkill.skillData["FireEffectiveExplodePercentage"] or 0) + amountXChance / 3
+						activeSkill.skillData["ColdEffectiveExplodePercentage"] = (activeSkill.skillData["ColdEffectiveExplodePercentage"] or 0) + amountXChance / 3
+						activeSkill.skillData["LightningEffectiveExplodePercentage"] = (activeSkill.skillData["LightningEffectiveExplodePercentage"] or 0) + amountXChance / 3
+					else
+						activeSkill.skillData[type.."EffectiveExplodePercentage"] = (activeSkill.skillData[type.."EffectiveExplodePercentage"] or 0) + amountXChance
+					end
+					if type == "Physical" then
+						physExplodeChance = 1 - ((1 - physExplodeChance) * (1 - chance))
+					end
+					output.ExplodeChance = 1 - ((1 - output.ExplodeChance) * (1 - chance))
+				end
+				if type == "Physical" and physExplodeChance ~= 0 then
+					activeSkill.skillModList:NewMod("CalcArmourAsThoughDealing", "MORE", 100 / math.min(physExplodeChance, 1) - 100)
+				end
+			end
+		end
+		output.ExplodeChance = math.min(output.ExplodeChance * 100, 100)
+	end,
+	statSets = {
+		[1] = {
+			label = "This Source Only",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+				skill("hitChanceIsExplodeChance", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+		[2] = {
+			label = "This Source Only, Ignoring Chance",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+		[3] = {
+			label = "Average of All Sources",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+	}
+}
 
-			skills["ThornsPlayer"] = {
-				name = "Thorns",
-				hidden = true,
-				fromItem = true,
-				skillTypes = { [SkillType.Damage] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Thorns",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				}
-			}
+skills["ThornsPlayer"] = {
+	name = "Thorns",
+	hidden = true,
+	fromItem = true,
+	skillTypes = { [SkillType.Damage] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Thorns",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	}
+}
 
 skills["TriggeredAcceleratedGrowthOnDrenchPlayer"] = {
 	name = "Accelerated Growth",
@@ -43465,4 +43465,4 @@ skills["WerewolfPackPlayer"] = {
 			},
 		},
 	}
-}			end
+}end

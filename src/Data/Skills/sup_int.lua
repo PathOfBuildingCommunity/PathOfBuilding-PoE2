@@ -4,7 +4,7 @@
 -- Intelligence support gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["SupportAbidingHexPlayer"] = {
 	name = "Abiding Hex",
@@ -1007,8 +1007,8 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
--- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
--- Do replace this if it returns later
+			-- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
+			-- Do replace this if it returns later
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				spell = true, -- Spell type, support-granted non-attack with SpellHit context
@@ -2379,7 +2379,7 @@ skills["SupportCracklingBarrierPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Crackling Barrier",
@@ -3157,16 +3157,16 @@ skills["ChaosFrogExplosionPlayer"] = {
 		[39] = { critChance = 7, levelRequirement = 0, },
 		[40] = { critChance = 7, levelRequirement = 0, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
-				if interval == 0 then
-					-- An inactive support cannot spawn toads or deal damage, including ailments.
-					activeSkill.skillData.hitTimeMultiplier = math.huge
-					activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
-				else
-					activeSkill.skillData.hitTimeMultiplier = interval / 1000
-				end
-			end,
+	preDamageFunc = function(activeSkill, output)
+		local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
+		if interval == 0 then
+			-- An inactive support cannot spawn toads or deal damage, including ailments.
+			activeSkill.skillData.hitTimeMultiplier = math.huge
+			activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
+		else
+			activeSkill.skillData.hitTimeMultiplier = interval / 1000
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Dark Consequences",
@@ -12390,4 +12390,4 @@ skills["TriggeredWastingHexPlayer"] = {
 			},
 		},
 	}
-}			end
+}end

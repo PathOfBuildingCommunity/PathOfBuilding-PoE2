@@ -4,7 +4,7 @@
 -- Active Strength skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["AncestralCryPlayer"] = {
 	name = "Ancestral Cry",
@@ -578,9 +578,9 @@ skills["SupportAncestralWarriorTotemPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportAncestralWarriorTotemPlayer",
@@ -11700,9 +11700,9 @@ skills["PlasmaBlastPlayer"] = {
 		[39] = { additionalAttackTime = 2, baseMultiplier = 139.44, levelRequirement = 0, cost = { Mana = 449, }, },
 		[40] = { additionalAttackTime = 2, baseMultiplier = 150.22, levelRequirement = 0, cost = { Mana = 477, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = 1
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = 1
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -14371,9 +14371,9 @@ skills["SupportMortarCannonPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportMortarCannonPlayer",
@@ -15153,10 +15153,10 @@ skills["PerfectStrikePlayer"] = {
 		[39] = { attackSpeedMultiplier = -70, baseMultiplier = 8.67, levelRequirement = 90, cost = { ManaPerMinute = 9215, }, },
 		[40] = { attackSpeedMultiplier = -70, baseMultiplier = 9.1, levelRequirement = 90, cost = { ManaPerMinute = 9806, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Strikes",
@@ -16770,7 +16770,7 @@ skills["ScavengedPlatingPlayer"] = {
 		[39] = { levelRequirement = 90, spiritReservationFlat = 30, },
 		[40] = { levelRequirement = 90, spiritReservationFlat = 30, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Scavenged Plating",
@@ -17163,10 +17163,10 @@ skills["ShieldChargePlayer"] = {
 		[39] = { attackTime = 600, baseMultiplier = 2.36, critChance = 5, levelRequirement = 90, cost = { ManaPerMinute = 10702, }, },
 		[40] = { attackTime = 600, baseMultiplier = 2.48, critChance = 5, levelRequirement = 90, cost = { ManaPerMinute = 11389, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = 1
-				activeSkill.skillData.channelTimeMultiplier = 1
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = 1
+		activeSkill.skillData.channelTimeMultiplier = 1
+	end,
 	statSets = {
 		[1] = {
 			label = "Area of Effect",
@@ -18369,9 +18369,9 @@ skills["SupportMetaTotemSpellTotemPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportMetaTotemSpellTotemPlayer",
@@ -18986,10 +18986,10 @@ skills["SuperchargedSlamPlayer"] = {
 		[39] = { attackTime = 850, baseMultiplier = 8.63, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { attackTime = 850, baseMultiplier = 9.21, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Impact",
@@ -29165,4 +29165,4 @@ skills["SulphiteGrenadePlayer"] = {
 			},
 		},
 	}
-}			end
+}end
