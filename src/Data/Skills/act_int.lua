@@ -4927,7 +4927,7 @@ skills["DarkEffigyProjectilePlayer"] = {
 				totem = true, -- UsedByTotem type
 			},
 			baseMods = {
-				mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "ChaosDebuff", actor = "enemy" }),
+				mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "ChaosDebuff", actor = "enemy", base = -100 }),
 				mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Poison" }, { type = "Condition", var = "Poisoned" }),
 			},
 			constantStats = {
