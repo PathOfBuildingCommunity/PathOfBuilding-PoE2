@@ -583,6 +583,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	self.sockets = { }
 	self.runes = { }
 	self.itemSocketCount = 0
+	self.inferredSocketCount = nil
 	self.jewelSocketCount = 0
 	self.classRequirementModLines = { }
 	self.buffModLines = { }
@@ -2233,7 +2234,8 @@ function ItemClass:BuildRaw()
 	if self.quality then
 		t_insert(rawLines, "Quality: " .. self.quality)
 	end
-	if self.itemSocketCount and self.itemSocketCount > 0 then
+	-- Leave empty, inferred sockets variant-dependent when rebuilding the item.
+	if self.itemSocketCount and self.itemSocketCount > 0 and (self.itemSocketCount ~= self.inferredSocketCount or #self.runes > 0) then
 		local socketString = ""
 		for _ = 1, self.itemSocketCount do
 			socketString = socketString .. "S "
@@ -3099,8 +3101,14 @@ function ItemClass:BuildModList()
 		self.requirements.dexMod = m_floor((self.requirements.dex + calcLocal(baseList, "DexRequirement", "BASE", 0)) * (1 + calcLocal(baseList, "DexRequirement", "INC", 0) / 100))
 		self.requirements.intMod = m_floor((self.requirements.int + calcLocal(baseList, "IntRequirement", "BASE", 0)) * (1 + calcLocal(baseList, "IntRequirement", "INC", 0) / 100))
 	end
+	-- Some variants grant sockets without a Sockets line. Preserve actual counts on imports.
+	local socketCount = calcLocal(baseList, "SocketCount", "BASE", 0)
+	if self.itemSocketCount == 0 and socketCount > 0 then
+		self.inferredSocketCount = m_min(socketCount, 6)
+		self.itemSocketCount = self.inferredSocketCount
+	end
 	if self.itemSocketCount > 0 then
-		-- Ensure that there are the correct number of abyssal sockets present
+		-- Ensure that there are the correct number of augment sockets present
 		local newSockets = { }
 		local group = 0
 		for i = 1, self.itemSocketCount do
