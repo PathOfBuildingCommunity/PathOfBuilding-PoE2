@@ -8,6 +8,31 @@
 --   {p:mod:indices}                           -> combined mod total (INC/MORE/...)
 --
 local t_insert = table.insert
+local utf8 = require("lua-utf8")
+
+-- Prefer whole list entries, falling back to spaces when a single entry is too long.
+function wrapCalcText(text, limit, textSize, maxWidth)
+	local lines = { }
+	while utf8.len(text) > limit or (maxWidth and DrawStringWidth(textSize, "VAR", text) > maxWidth) do
+		local prefix = utf8.sub(text, 1, limit + 1)
+		local space
+		repeat
+			space = prefix:match("^.*[,/]() ") or prefix:match("^.*() ")
+			if not space then
+				break
+			end
+			prefix = text:sub(1, space - 1)
+		until not maxWidth or DrawStringWidth(textSize, "VAR", prefix) <= maxWidth
+		space = space or text:find(" ", 1, true)
+		if not space then
+			break -- A single long word must stay intact.
+		end
+		t_insert(lines, text:sub(1, space - 1))
+		text = text:sub(space + 1)
+	end
+	t_insert(lines, text)
+	return lines
+end
 
 function formatCalcVal(val, p)
 	return formatNumSep(tostring(round(val, p)))

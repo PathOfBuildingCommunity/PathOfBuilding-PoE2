@@ -479,6 +479,13 @@ local function calcHitResist(resist, minPen, pen, cannotElePenIgnore, ignoreNonN
 	return cannotElePenIgnore and resist or calcPenResist(resist, minPen, pen)
 end
 
+local function addAilmentRollBreakdown(lines, minimum, maximum, roll, average)
+	t_insert(lines, s_format("%.2f ^8(damage range width, %.2f - %.2f)", maximum - minimum, maximum, minimum))
+	t_insert(lines, s_format("x %.2f%% ^8(average roll)", roll))
+	t_insert(lines, s_format("+ %.2f ^8(minimum combined damage)", minimum))
+	t_insert(lines, s_format("= %.2f", average))
+end
+
 -- Generic multi-instance effective roll helpers (reusable for leech, ailments, etc.)
 
 --- Calculates the expected effective roll range for effects with limited active instances
@@ -2549,7 +2556,7 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown[costName], s_format("/ %.2f ^8("..val.text.." cost efficiency)", costEfficiency))
 				end
 				if val.totalCost ~= 0 then
-					t_insert(breakdown[costName], s_format("%+d ^8(total "..val.text.." cost)", val.totalCost))
+					t_insert(breakdown[costName], s_format("%s %d ^8(total "..val.text.." cost)", val.totalCost < 0 and "-" or "+", m_abs(val.totalCost)))
 				end
 				if val.type == "Mana" and hybridLifeCost > 0 then
 					t_insert(breakdown[costName], s_format("x %.2f ^8(%d%% paid for with life)", (1-hybridLifeCost), hybridLifeCost*100))
@@ -2944,7 +2951,7 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if breakdown then
 				breakdown.AccuracyHitChance = {
-					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab" or " ^8(can be overridden in the Configuration tab)"),
+					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab)" or " ^8(can be overridden in the Configuration tab)"),
 					"Enemy evasion: " .. enemyEvasion,
 					"",
 					"Approximate hit chance at:",
@@ -2977,7 +2984,8 @@ function calcs.offence(env, actor, activeSkill)
 				-- Add note for uncapped hit chance / "Chance to hit with Attacks can exceed 100%"
 				if exceedsHitChance then
 					t_insert(breakdown.AccuracyHitChance, "") -- empty line for better readability
-					t_insert(breakdown.AccuracyHitChance, "^8Note: Your hit chance can exceed 100%.\nExcess values are shown as (+x%)")
+					t_insert(breakdown.AccuracyHitChance, "^8Note: Your hit chance can exceed 100%.")
+					t_insert(breakdown.AccuracyHitChance, "^8Excess values are shown as (+x%)")
 					t_insert(breakdown.AccuracyHitChance, "") -- empty line for better readability
 				end
 			end
@@ -3497,8 +3505,8 @@ function calcs.offence(env, actor, activeSkill)
 				"^8subject to acceleration and deceleration)",
 				"",
 				s_format("%d%% ^8(movement speed penalty from using skill)", 100 - base * 100),
-				s_format("x %.2f) ^8(increased/reduced penalty)", 1 + inc / 100),
-				s_format("x %.2f) ^8(more/less penalty)", more),
+				s_format("x %.2f ^8(increased/reduced penalty)", 1 + inc / 100),
+				s_format("x %.2f ^8(more/less penalty)", more),
 				s_format("= %.1f%% ^8(movement speed penalty)", 100 - output.MovementSpeedWhileUsingSkillPercent),
 				s_format(""),
 				s_format("100%% - %.1f%% ^8(100 - movement speed penalty)", 100 - output.MovementSpeedWhileUsingSkillPercent),
@@ -4204,7 +4212,7 @@ function calcs.offence(env, actor, activeSkill)
 			if breakdown and output.CritEffect ~= 1 then
 				breakdown.CritEffect = {
 					s_format("(1 - %.4f) ^8(portion of damage from non-crits)", critChancePercentage),
-					s_format("+ [ (%.4f x %g) ^8(portion of damage from crits)", critChancePercentage, output.CritMultiplier),
+					s_format("+ (%.4f x %g) ^8(portion of damage from crits)", critChancePercentage, output.CritMultiplier),
 					s_format("= %.3f", output.CritEffect),
 				}
 			end
@@ -4814,7 +4822,9 @@ function calcs.offence(env, actor, activeSkill)
 		output.EnemyEnergyShieldRegen = enemyDB:Sum("INC", cfg, "EnergyShieldRegen")
 
 		-- Calculate average damage and final DPS
-		output.AverageHit = totalHitAvg * (1 - output.CritChance / 100) + totalCritAvg * output.CritChance / 100
+		local nonCritContribution = totalHitAvg * (1 - output.CritChance / 100)
+		local critContribution = totalCritAvg * output.CritChance / 100
+		output.AverageHit = nonCritContribution + critContribution
 		-- Fake hit damage is only used for Ailments
 		if skillFlags.fakeHit then
 			output.AverageHit = 0
@@ -4841,9 +4851,15 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.AverageHit, s_format("(1/3) x %d + (2/3) x %d = %.1f ^8(average from crits)", totalCritMin, totalCritMax, totalCritAvg))
 					t_insert(breakdown.AverageHit, "")
 				end
-				t_insert(breakdown.AverageHit, s_format("%.1f x (1 - %.4f) ^8(damage from non-crits)", totalHitAvg, output.CritChance / 100))
-				t_insert(breakdown.AverageHit, s_format("+ %.1f x %.4f ^8(damage from crits)", totalCritAvg, output.CritChance / 100))
-				t_insert(breakdown.AverageHit, s_format("= %.1f", output.AverageHit))
+				t_insert(breakdown.AverageHit, s_format("%.1f ^8(average non-critical hit)", totalHitAvg))
+				t_insert(breakdown.AverageHit, s_format("x %.2f%% ^8(non-crit chance)", 100 - output.CritChance))
+				t_insert(breakdown.AverageHit, s_format("= %.1f ^8(damage from non-crits)", nonCritContribution))
+				t_insert(breakdown.AverageHit, "")
+				t_insert(breakdown.AverageHit, s_format("%.1f ^8(average critical hit)", totalCritAvg))
+				t_insert(breakdown.AverageHit, s_format("x %.2f%% ^8(crit chance)", output.CritChance))
+				t_insert(breakdown.AverageHit, s_format("= %.1f ^8(damage from crits)", critContribution))
+				t_insert(breakdown.AverageHit, s_format("+ %.1f ^8(damage from non-crits)", nonCritContribution))
+				t_insert(breakdown.AverageHit, s_format("= %.1f ^8(average hit)", output.AverageHit))
 			end
 			if output.HitChance < 100 then
 				breakdown.AverageDamage = { }
@@ -5655,7 +5671,7 @@ function calcs.offence(env, actor, activeSkill)
 					if skillData.triggeredOnDeath then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* 1 ^8Cast on Death override"))
 					elseif output.Cooldown then
-						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / max(%.2f, %.2f) ^8(Duration / max(Cooldown, Cast Time))", globalOutput[ailment .. "Duration"], output.Cooldown, (output.HitTime or output.Time)))
+						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / max(%.2f, %.2f)) ^8(Duration / max(Cooldown, Cast Time))", globalOutput[ailment .. "Duration"], output.Cooldown, (output.HitTime or output.Time)))
 					elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / %.2f) ^8(Duration / Attack Time)", globalOutput[ailment .. "Duration"], (globalOutput.HitTime or output.Time)))
 					end
@@ -5668,10 +5684,11 @@ function calcs.offence(env, actor, activeSkill)
 			end
 
 			-- the amount of damage each application does as % maximum
-			local ailmentRollAverage
+			local ailmentRollAverage, stackAdjustment
 			if globalOutput[ailment .. "StackPotential"] > 1 then
 				-- shift damage towards top of range as only top applications apply
-				ailmentRollAverage = (ailmentStacks - (maxStacks - 1)/2) / (ailmentStacks + 1) * 100
+				stackAdjustment = (maxStacks - 1) / 2
+				ailmentRollAverage = (ailmentStacks - stackAdjustment) / (ailmentStacks + 1) * 100
 			else
 				-- assume middle of range for hit damage
 				ailmentRollAverage = 50
@@ -5679,39 +5696,39 @@ function calcs.offence(env, actor, activeSkill)
 			globalOutput[ailment .. "RollAverage"] = ailmentRollAverage
 
 			if globalBreakdown then
-				globalBreakdown[ailment .. "RollAverage"] = {
-					s_format(colorCodes.CUSTOM.."This is the average roll of an ailment affecting the enemy if you are constantly attacking"),
-					s_format(colorCodes.CUSTOM.."Uses a weighted average formula when stack potential is over 100%%"),
+				local rollBreakdown = {
+					colorCodes.CUSTOM.."This is the average roll of an ailment affecting the enemy if you are constantly attacking",
+					colorCodes.CUSTOM.."Uses a weighted average formula when stack potential is over 100%",
 					s_format(colorCodes.CUSTOM.."If hitting constantly, your average strongest ailment currently achieves ^7%.2f%%"..colorCodes.CUSTOM.." of its max damage", ailmentRollAverage),
-					s_format(""),
-					s_format("Average Roll:"),
+					"",
+					"Average Roll:",
 				}
-				if ailmentStacks >= maxStacks then
-					t_insert(globalBreakdown[ailment .. "RollAverage"], s_format("%.2f - (%.2f - 1)/2", ailmentStacks, maxStacks))
-					t_insert(globalBreakdown[ailment .. "RollAverage"], s_format("/ (%.2f + 1)", ailmentStacks))
-					t_insert(globalBreakdown[ailment .. "RollAverage"], s_format("= %.2f%%", ailmentRollAverage))
+				if stackAdjustment ~= nil then
+					t_insert(rollBreakdown, s_format("%.2f ^8(average applications)", ailmentStacks))
+					if stackAdjustment ~= 0 then
+						t_insert(rollBreakdown, s_format("- %.2f ^8(stack limit adjustment, (%g - 1) / 2)", stackAdjustment, maxStacks))
+						t_insert(rollBreakdown, s_format("= %.2f ^8(adjusted applications)", ailmentStacks - stackAdjustment))
+					end
+					t_insert(rollBreakdown, s_format("/ %.2f ^8(average applications + 1)", ailmentStacks + 1))
+					t_insert(rollBreakdown, s_format("= %.2f%%", ailmentRollAverage))
 				else
-					t_insert(globalBreakdown[ailment .. "RollAverage"], s_format("50%% (averaging <= %d applications)", maxStacks))
+					t_insert(rollBreakdown, s_format("50%% ^8(average applications <= %d)", maxStacks))
 				end
+				globalBreakdown[ailment .. "RollAverage"] = rollBreakdown
 			end
 
 			local hitMin, hitMax, critMin, critMax = calcMinMaxUnmitigatedAilmentSourceDamage(ailment, defaultDamageTypes)
 			local hitAvg = hitMin + ((hitMax - hitMin) * ailmentRollAverage / 100)
 			local critAvg = critMin + ((critMax - critMin) * ailmentRollAverage / 100)
 			if globalBreakdown then
-				globalBreakdown[ailment .. "DPS"] = {
-					s_format("Non-Crit Dmg Derivation:"),
-					s_format("%.0f + (%.0f - %.0f) * %.2f%%", hitMin, hitMax, hitMin, ailmentRollAverage),
-					s_format("^8min combined sources + (max combined sources - min combined sources) * average roll"),
-					s_format("= %.2f", hitAvg),
-				}
+				local lines = { "Non-Crit Dmg Derivation:" }
+				addAilmentRollBreakdown(lines, hitMin, hitMax, ailmentRollAverage, hitAvg)
 				if hitAvg ~= critAvg or output.CritChance > 0 then
-					t_insert(globalBreakdown[ailment .. "DPS"], "")
-					t_insert(globalBreakdown[ailment .. "DPS"], "Crit Dmg Derivation:")
-					t_insert(globalBreakdown[ailment .. "DPS"], s_format("%.0f + (%.0f - %.0f) * %.2f%%", critMin, critMax, critMin, ailmentRollAverage))
-					t_insert(globalBreakdown[ailment .. "DPS"], "^8min combined sources + (max combined sources - min combined sources) * average roll")
-					t_insert(globalBreakdown[ailment .. "DPS"], s_format("= %.2f", critAvg))
+					t_insert(lines, "")
+					t_insert(lines, "Crit Dmg Derivation:")
+					addAilmentRollBreakdown(lines, critMin, critMax, ailmentRollAverage, critAvg)
 				end
+				globalBreakdown[ailment .. "DPS"] = lines
 			end
 
 			-- Over-stacking stacks increases the chance a critical is present
@@ -5958,7 +5975,7 @@ function calcs.offence(env, actor, activeSkill)
 
 			if breakdown then
 				globalBreakdown[ailment .. "Buildup"] = {
-					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab" or " ^8(can be overridden in the Configuration tab)"),
+					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab)" or " ^8(can be overridden in the Configuration tab)"),
 					"Enemy poise: " .. enemyPoiseThreshold,
 					"",
 				}
