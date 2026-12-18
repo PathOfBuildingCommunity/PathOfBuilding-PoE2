@@ -213,6 +213,105 @@ describe("ImportTab", function()
 		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
 		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
 	end)
+
+	describe("passive tree import with Delete jewels", function()
+		local SOCKET_ID = 60735
+		local JEWEL_UNIQUE_ID = "delete-jewels-test-jewel"
+
+		local function jewelImportData()
+			local slotIndex
+			for index, nodeId in ipairs(build.latestTree.jewelSlots) do
+				if nodeId == SOCKET_ID then
+					slotIndex = index
+				end
+			end
+			return {
+				id = JEWEL_UNIQUE_ID,
+				frameType = 2,
+				name = "Test Bliss",
+				typeLine = "Ruby",
+				inventoryId = "PassiveJewels",
+				x = slotIndex - 1,
+				ilvl = 50,
+				properties = { },
+				explicitMods = { "10% increased Melee Damage" },
+			}
+		end
+
+		-- Allocate the socket in the active tree and fill it with a jewel, the way an earlier import would.
+		local function setUpSocketedJewel()
+			local spec = build.spec
+			local socketNode = spec.nodes[SOCKET_ID]
+			local hashes = { SOCKET_ID }
+			for _, pathNode in ipairs(socketNode.path or { }) do
+				table.insert(hashes, pathNode.id)
+			end
+			spec:AllocNode(socketNode)
+			build.importTab:ImportItem(jewelImportData())
+			runCallback("OnFrame")
+			return hashes
+		end
+
+		local function importTree(hashes, jewels)
+			build.importTab.controls.charImportTreeClearJewels.state = true
+			build.importTab:ImportPassiveTreeAndJewels({
+				name = "Delete Jewels Test",
+				class = "Duelist1",
+				league = "Test",
+				level = 50,
+				jewels = jewels,
+				passives = {
+					hashes = hashes,
+					specialisations = { },
+					skill_overrides = { },
+					jewel_data = { },
+					quest_stats = { },
+				},
+			})
+			runCallback("OnFrame")
+		end
+
+		it("keeps jewels and sockets in other passive trees", function()
+			local hashes = setUpSocketedJewel()
+			local treeTab = build.treeTab
+			local jewelId = build.itemsTab.slots["Jewel "..SOCKET_ID].selItemId
+			assert.is_true(jewelId > 0)
+
+			-- A planning tree that also uses the socket, with one more node allocated beyond it.
+			local planSpec = treeTab:CopyTree(1, "Plan")
+			local beyondNode
+			for _, linked in ipairs(planSpec.nodes[SOCKET_ID].linked) do
+				if not linked.alloc and not linked.ascendancyName and linked.type == "Normal" then
+					beyondNode = linked
+					break
+				end
+			end
+			assert.is_not_nil(beyondNode)
+			planSpec:AllocNode(beyondNode)
+			assert.is_true(planSpec.allocNodes[beyondNode.id] ~= nil)
+			treeTab:SetActiveSpec(1)
+
+			importTree(hashes, { jewelImportData() })
+
+			assert.are.equals(jewelId, planSpec.jewels[SOCKET_ID])
+			assert.is_not_nil(build.itemsTab.items[jewelId])
+			assert.is_true(planSpec.allocNodes[SOCKET_ID] ~= nil)
+			assert.is_true(planSpec.allocNodes[beyondNode.id] ~= nil)
+			-- The imported tree reuses the same jewel item instead of adding a duplicate.
+			assert.are.equals(jewelId, build.spec.jewels[SOCKET_ID] or build.itemsTab.slots["Jewel "..SOCKET_ID].selItemId)
+		end)
+
+		it("still deletes jewels that no other passive tree uses", function()
+			local hashes = setUpSocketedJewel()
+			local jewelId = build.itemsTab.slots["Jewel "..SOCKET_ID].selItemId
+			assert.is_true(jewelId > 0)
+
+			importTree(hashes, { })
+
+			assert.is_nil(build.itemsTab.items[jewelId])
+			assert.are.equals(0, build.itemsTab.slots["Jewel "..SOCKET_ID].selItemId)
+		end)
+	end)
 end)
 
 describe("ImportTab BuildPlanner export option", function()

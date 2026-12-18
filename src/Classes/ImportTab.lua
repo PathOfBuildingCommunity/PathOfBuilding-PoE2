@@ -930,10 +930,32 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build.spec.jewel_data = copyTable(charPassiveData.jewel_data)
 	--ConPrintTable(charPassiveData)
 	if self.controls.charImportTreeClearJewels.state then
-		for _, slot in pairs(self.build.itemsTab.slots) do
+		local itemsTab = self.build.itemsTab
+		local importSpec = self.build.spec
+		-- Other passive trees in the build may have the same jewels socketed. Deleting those items would
+		-- empty the sockets in every tree, so only unsocket them from the tree being imported.
+		local function isUsedByOtherSpec(itemId)
+			for _, spec in ipairs(self.build.treeTab.specList) do
+				if spec ~= importSpec then
+					for _, jewelId in pairs(spec.jewels) do
+						if jewelId == itemId then
+							return true
+						end
+					end
+				end
+			end
+			return false
+		end
+		for _, slot in pairs(itemsTab.slots) do
 			if slot.selItemId ~= 0 and slot.nodeId then
-				self.build.itemsTab.build.spec.ignoreAllocatingSubgraph = true -- ignore allocated cluster nodes on Import when Delete Jewel is true, clean slate
-				self.build.itemsTab:DeleteItem(self.build.itemsTab.items[slot.selItemId])
+				importSpec.ignoreAllocatingSubgraph = true -- ignore allocated cluster nodes on Import when Delete Jewel is true, clean slate
+				local item = itemsTab.items[slot.selItemId]
+				if item and isUsedByOtherSpec(item.id) then
+					slot:SetSelItemId(0)
+					importSpec.jewels[slot.nodeId] = 0
+				elseif item then
+					itemsTab:DeleteItem(item)
+				end
 			end
 		end
 	end
