@@ -11188,6 +11188,14 @@ skills["SupportMedvedsFelling"] = {
 			label = "Medved's Felling",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
+					flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+				},
+				["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+					mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
