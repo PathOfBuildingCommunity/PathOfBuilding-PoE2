@@ -836,7 +836,7 @@ Huge sets the radius to 11.
 	{ var = "overrideSiphoningCharges", type = "count", label = "# of Siphoning Charges (if not maximum):", ifOption = "useSiphoningCharges", apply = function(val, modList, enemyModList)
 		modList:NewMod("SiphoningCharges", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "multiplierSacrificialFlame", type = "count", label = "# of Sacrificial Flames:", ifMult = "SacrificialFlame", tooltip = "Infernal Step grants a Sacrificial Flame each time it is used.", apply = function(val, modList, enemyModList)
+	{ var = "multiplierSacrificialFlame", type = "count", label = "# of Sacrificial Flames:", ifMult = "SacrificialFlame", tooltip = "Infernal Step grants a Sacrificial Flame each time it is used.", defaultPlaceholderState = 3, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:SacrificialFlame", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "multiplierLeviathanScale", type = "countAllowZero", label = "# of Leviathan Scales:", ifMult = "LeviathanScale", defaultPlaceholderState = 10, tooltip = "Each Leviathan Scale grants:\n\t4% more Armour\n\t+25% of Armour also applies to Lightning Damage\nScales never expire, but one is lost each time you are Stunned. Maximum 10.", apply = function(val, modList, enemyModList)
