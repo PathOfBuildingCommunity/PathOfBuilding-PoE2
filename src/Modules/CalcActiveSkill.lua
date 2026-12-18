@@ -467,6 +467,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 						supportGrantedInheritedLevel = m_max(effect.level - (effect.corruptLevel or 0), 1)
 						activeEffect.level = supportGrantedInheritedLevel
 						activeSkill.skillData.inheritsGemLevel = true
+						activeSkill.supportedSkill = skill
 						break
 					end
 				end

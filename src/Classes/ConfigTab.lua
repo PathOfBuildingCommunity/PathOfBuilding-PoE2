@@ -1119,6 +1119,7 @@ function ConfigTabClass:UpdateImpaleSourceList(full)
 	self.impaleSourceListComplete = full
 	local list = { { val = "", label = "None" } }
 	local selectedFound = selected == ""
+	local nameCounts = { }
 	for _, skill in ipairs(env.player.activeSkillList) do
 		-- The closed control only needs the selected part, including its availability.
 		if not full and selectedFound then
@@ -1129,11 +1130,19 @@ function ConfigTabClass:UpdateImpaleSourceList(full)
 			if id and (full or id == selected) then
 				local available = impaleSourceAvailable(self.build, env, skill, index, id)
 				if available or id == selected then
-					local name = getImpaleSourceName(skill, env, index)
-					t_insert(list, { val = id, label = available and name or colorCodes.NEGATIVE..name })
+					local name, effect = getImpaleSourceName(skill, env, index)
+					local label = available and name or colorCodes.NEGATIVE..name
+					nameCounts[label] = (nameCounts[label] or 0) + 1
+					t_insert(list, { val = id, label = label, effect = effect })
 					selectedFound = selectedFound or id == selected
 				end
 			end
+		end
+	end
+	-- Only show the granted effect when the parent name alone is ambiguous.
+	for _, entry in ipairs(list) do
+		if entry.effect and nameCounts[entry.label] > 1 then
+			entry.label = entry.label.." - "..entry.effect
 		end
 	end
 	if not selectedFound then

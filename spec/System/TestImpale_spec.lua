@@ -100,6 +100,34 @@ describe("PoE2 Impale", function()
 		end
 	end)
 
+	it("shows each hand's contribution to Impale chance, application and extraction", function()
+		equip("Weapon 1", "New Item\nSlim Mace")
+		equip("Weapon 2", "New Item\nSlim Mace\nHits with this Weapon Impale 5 times")
+		build.skillsTab:PasteSocketGroup("Leap Slam 1/0  1\nExcision 1/0  1")
+		build.mainSocketGroup = #groups
+		build.calcsTab.input.skill_number = #groups
+		input.customMods = "70% Surpassing chance to extract an additional Impale"
+		calculate()
+		local player = build.calcsTab.calcsEnv.player
+		assert.near(1.35, player.output.ImpalesPerHit, 0.001)
+		for stat, values in pairs({
+			ImpaleChance = { "0.00%", "50.00%", "0.00%", "100.00%", "50.00%", "50.00%", "50.00%" },
+			ImpalesInflictedPerHit = { "0.00", "50.00%", "0.00", "5.00", "50.00%", "2.50", "2.50" },
+		}) do
+			local actual = { }
+			for _, line in ipairs(player.breakdown[stat]) do
+				if line ~= "" then
+					table.insert(actual, StripEscapes(line):match("^[=x+ ]*([%d.%%]+) %("))
+				end
+			end
+			assert.are.same(values, actual)
+		end
+		local lines = StripEscapes(table.concat(player.breakdown.ImpalesPerHit, "\n"))
+		for _, step in ipairs({ "1.00 (base", "+ 1.00 (Excision)", "+ 0.70 (Surpassing", "= 2.70 (Main Hand", "x 50.00% (Main Hand", "= 1.35 (average" }) do
+			assert.matches(step, lines, nil, true)
+		end
+	end)
+
 	it("caps extractions at the source maximum without granting additional hits", function()
 		input.impaleExtractionCount = 99
 		assert.are.equal(1, calculate().ImpalesPerHit)
@@ -111,6 +139,32 @@ describe("PoE2 Impale", function()
 		node.alloc = true
 		build.spec.allocNodes[node.id] = node
 		assert.are.equal(22, calculate().ImpalesPerHit)
+	end)
+
+	it("identifies support-granted Impale sources by their parent skill", function()
+		newBuild()
+		input = build.configTab.input
+		input.customMods = "Gain 10% of Damage as Extra Physical Damage"
+		equip("Weapon 1", "New Item\nSlim Mace\nAdds 100 to 200 Physical Damage\nHits with this Weapon Impale 5 times")
+		build.skillsTab:PasteSocketGroup("Leap Slam 10/0  1\nLiving Lightning II 20/0  1")
+		build.skillsTab:PasteSocketGroup("Living Lightning II 20/0  1\nEarthquake 10/0  1")
+		calculate()
+		build.configTab:UpdateImpaleSourceList(true)
+		local sources = { }
+		for _, entry in ipairs(build.configTab.varControls.impaleSource.list) do
+			sources[entry.label] = entry.val
+		end
+		local slam = sources["Leap Slam - Living Bolt (Attack)"]
+		local quake = sources["Earthquake"]
+		assert.is_truthy(sources["Leap Slam"])
+		assert.is_truthy(slam)
+		assert.is_truthy(quake)
+		assert.are_not.equal(slam, quake)
+		input.impaleSource = slam
+		calculate()
+		build.configTab:UpdateImpaleSourceList(false)
+		assert.are.equal("Leap Slam - Living Bolt (Attack)", build.configTab.varControls.impaleSource:GetSelValueByKey("label"))
+		assert.are.equal("Leap Slam - Living Bolt (Attack)", build.calcsTab.calcsEnv.impaleSource.name)
 	end)
 
 	it("keeps the same source when unlabeled duplicates move or the active weapon set changes", function()

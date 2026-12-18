@@ -185,6 +185,27 @@ return function(modDB, output, actor)
 		return out
 	end
 
+	local extractions
+	function breakdown.impaleExtraction(hand, cfg, fixed, extra, extracted, passWeight)
+		local bonus
+		if fixed > 0 then
+			local mods = actor.mainSkill.skillModList:Tabulate("BASE", cfg, "AdditionalImpaleExtractions")
+			local id = #mods == 1 and (mods[1].mod.source or ""):match("^Skill:(.+)")
+			bonus = id and data.skills[id] and data.skills[id].name or "additional extractions"
+		end
+		-- Merge critical and non-critical hits only when their extraction rules agree.
+		extractions = extractions or { }
+		local last = extractions[#extractions]
+		if last and last.hand == hand and last.fixed == fixed and last.extra == extra and last.bonus == bonus then
+			last.weight = last.weight + passWeight
+		else
+			t_insert(extractions, {
+				hand = hand, fixed = fixed, bonus = bonus, extra = extra,
+				extracted = extracted, weight = passWeight, crit = cfg.overrideCond.CriticalStrike,
+			})
+		end
+	end
+
 	function breakdown.impale(source, impaleUptime)
 		if output.ImpalesInflictedPerHit > 0 then
 			local physical = output.ImpaleSourcePhysical / output.ImpalesInflictedPerHit
@@ -192,15 +213,28 @@ return function(modDB, output, actor)
 			breakdown.ImpaleStoredDamage = storedImpaleDamage(actor.mainSkill.activeEffect.grantedEffect.name, physical, cold, output.ImpaleStoredDamage)
 			local main, off = output.MainHand, output.OffHand
 			if main and main.ImpaleHitShare then
-				local mainShare, offShare = main.ImpaleHitShare * 100, off.ImpaleHitShare * 100
+				local mainShare = s_format("x %.2f%% ^8(Main Hand share of landed hits)", main.ImpaleHitShare * 100)
+				local offShare = s_format("x %.2f%% ^8(Off Hand share of landed hits)", off.ImpaleHitShare * 100)
 				breakdown.ImpaleChance = {
-					s_format("%.2f%% x %.2f%% ^8(Main Hand chance x share of landed hits)", main.ImpaleChance, mainShare),
-					s_format("+ %.2f%% x %.2f%% ^8(Off Hand chance x share of landed hits)", off.ImpaleChance, offShare),
+					s_format("%.2f%% ^8(Main Hand chance to Impale)", main.ImpaleChance),
+					mainShare,
+					s_format("= %.2f%% ^8(Main Hand contribution)", main.ImpaleChance * main.ImpaleHitShare),
+					"",
+					s_format("%.2f%% ^8(Off Hand chance to Impale)", off.ImpaleChance),
+					offShare,
+					s_format("= %.2f%% ^8(Off Hand contribution)", off.ImpaleChance * off.ImpaleHitShare),
+					"",
 					s_format("= %.2f%% ^8(chance to Impale per landed hit)", output.ImpaleChance),
 				}
 				breakdown.ImpalesInflictedPerHit = {
-					s_format("%.2f x %.2f%% ^8(Main Hand)", main.ImpalesInflictedPerHit, mainShare),
-					s_format("+ %.2f x %.2f%% ^8(Off Hand)", off.ImpalesInflictedPerHit, offShare),
+					s_format("%.2f ^8(Impales per Main Hand hit)", main.ImpalesInflictedPerHit),
+					mainShare,
+					s_format("= %.2f ^8(Main Hand contribution)", main.ImpalesInflictedPerHit * main.ImpaleHitShare),
+					"",
+					s_format("%.2f ^8(Impales per Off Hand hit)", off.ImpalesInflictedPerHit),
+					offShare,
+					s_format("= %.2f ^8(Off Hand contribution)", off.ImpalesInflictedPerHit * off.ImpaleHitShare),
+					"",
 				}
 			else
 				breakdown.ImpalesInflictedPerHit = {
@@ -216,11 +250,43 @@ return function(modDB, output, actor)
 		end
 		breakdown.ImpaleSourceMagnitude = storedImpaleDamage(source.name, source.physical, source.cold, source.magnitude)
 		breakdown.ImpalesExtractedPerSecond = { s_format("%.2f ^8(estimated at sustained hit rate and configured uptime)", output.ImpalesExtractedPerSecond) }
-		breakdown.ImpalesPerHit = {
-			s_format("%.2f ^8(per landed hit at full uptime, up to %d per hit)", output.ImpalesAtFullUptime, m_min(output.ImpaleMaxExtracted, output.ImpaleExtractionLimit)),
-			s_format("x %g%% ^8(uptime)", impaleUptime * 100),
-			s_format("= %.2f ^8(average Impales per landed hit)", output.ImpalesPerHit),
-		}
+		local lines = { }
+		local limit = m_min(output.ImpaleMaxExtracted, output.ImpaleExtractionLimit)
+		if limit > 0 then
+			for _, row in ipairs(extractions) do
+				local share = row.hand.ImpaleHitShare
+				local hand = share and (row.hand == output.MainHand and "Main Hand" or "Off Hand")
+				t_insert(lines, "1.00 ^8(base extraction)")
+				if row.bonus then
+					t_insert(lines, s_format("+ %.2f ^8(%s)", row.fixed, row.bonus))
+				end
+				if row.extra > 0 then
+					t_insert(lines, s_format("+ %.2f ^8(Surpassing chance)", row.extra))
+				end
+				if row.extracted < 1 + row.fixed + row.extra then
+					t_insert(lines, s_format("= %.2f ^8(before extraction limit)", 1 + row.fixed + row.extra))
+					t_insert(lines, s_format("= %.2f ^8(capped at %d per hit)", row.extracted, limit))
+				elseif hand or row.weight < 1 then
+					t_insert(lines, s_format("= %.2f ^8(%s)", row.extracted, hand and hand.." extractions" or "extractions per eligible hit"))
+				end
+				if row.weight < 1 then
+					t_insert(lines, s_format("x %.2f%% ^8(%s hits)", row.weight * 100, row.crit and "critical" or "non-critical"))
+				end
+				if share then
+					t_insert(lines, s_format("x %.2f%% ^8(%s share of landed hits)", share * 100, hand))
+				end
+				if #extractions > 1 then
+					t_insert(lines, s_format("= %.2f ^8(contribution per landed hit)", row.extracted * row.weight * (share or 1)))
+					t_insert(lines, "")
+				end
+			end
+		end
+		if impaleUptime < 1 and limit > 0 then
+			t_insert(lines, s_format("= %.2f ^8(per landed hit at full uptime)", output.ImpalesAtFullUptime))
+			t_insert(lines, s_format("x %g%% ^8(uptime)", impaleUptime * 100))
+		end
+		t_insert(lines, s_format("= %.2f ^8(average Impales per landed hit, up to %d per hit)", output.ImpalesPerHit, limit))
+		breakdown.ImpalesPerHit = lines
 		breakdown.ImpaleAddedDamage = {
 			"^8Extracted damage is added before armour applies to the combined hit.",
 			s_format("%.2f ^8(average gain per landed hit after mitigation)", output.ImpaleAddedDamage),

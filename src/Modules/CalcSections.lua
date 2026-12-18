@@ -687,8 +687,8 @@ return {
 	} },
 	{ label = "Extracted/sec", flagList = { "impaleExtract", "impaleRate" }, { format = "{2:output:ImpalesExtractedPerSecond}", { breakdown = "ImpalesExtractedPerSecond" } } },
 	{ label = "Added Dmg / Hit", flag = "impaleExtract", { format = "{1:output:ImpaleAddedDamage}", { breakdown = "ImpaleAddedDamage" } } },
-	{ label = "Avg Dmg Gain", flagList = { "impaleExtract", "showAverage" }, { format = "{1:output:ImpaleExtractAverageDamage}", { breakdown = "ImpaleExtractAverageDamage" } } },
-	{ label = "Hit DPS Gain", flagList = { "impaleExtract", "notAverage" }, { format = "{1:output:ImpaleExtractDPS}", { breakdown = "ImpaleExtractDPS" } } },
+	{ label = "Avg Dmg Gain", flag = "impaleExtract", notFlag = "impaleRate", { format = "{1:output:ImpaleExtractAverageDamage}", { breakdown = "ImpaleExtractAverageDamage" } } },
+	{ label = "Hit DPS Gain", flagList = { "impaleExtract", "impaleRate" }, { format = "{1:output:ImpaleExtractDPS}", { breakdown = "ImpaleExtractDPS" } } },
 } }
 } },
 { 1, "SkillTypeStats", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Skill type-specific Stats", data = {
