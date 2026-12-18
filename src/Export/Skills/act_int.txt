@@ -668,9 +668,10 @@ statMap = {
 preDamageFunc = function(activeSkill, output, breakdown)
 	local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
 	activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-	-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
+	-- Only the additional strikes have more Attack Speed, so average it over the whole sequence
 	if additionalStrikes > 0 then
-		local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
+		local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+		local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / speedMult)
 		activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
 	end
 end,
@@ -682,6 +683,9 @@ statMap = {
 	},
 	["cannot_gain_power_charges_during_skill"] = {
 		-- Display Only
+	},
+	["flicker_strike_repeat_attack_speed_+%_final"] = {
+		skill("flickerMoreSpeed", nil)
 	},
 	["base_skill_show_average_damage_instead_of_dps"] = {
 		-- Override

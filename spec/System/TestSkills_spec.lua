@@ -1433,8 +1433,8 @@ describe("TestSkills", function()
 		-- Strikes 2 times per charge
 		assert.True(avgNoCharges * 4 <= avgBurstCharges)
 		assert.True(avgBurstCharges <= avgNoCharges * 6)
-		-- Only the 4 additional strikes have 285% more Attack Speed
-		assert.are.near(5 / (1 + 4 / 3.85), build.calcsTab.mainOutput.Speed / speedNoCharges, 0.01)
+		-- Only the 4 additional strikes have 185% more Attack Speed
+		assert.are.near(5 / (1 + 4 / 2.85), build.calcsTab.mainOutput.Speed / speedNoCharges, 0.01)
 
 
 		-- One with the Storm strikes 2 additional times

@@ -4129,6 +4129,24 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
 					end
 
+					if modLine.modList[1] and modLine.modList[1].name == "WildwoodEmpowermentsFromCharms" then
+						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+						local charmNames = { }
+						for key, name in pairs(mainEnv and mainEnv.charmEmpowerments or { }) do
+							if data.charmEmpowerments[key] then
+								t_insert(charmNames, name)
+							end
+						end
+						table.sort(charmNames)
+						tooltip:AddLine(fontSizeSmall, "^x7F7F7F" .. (charmNames[1] and "From your Charms:" or "No equipped Charms grant Empowerment"), "FONTIN SC")
+						for _, name in ipairs(charmNames) do
+							for _, line in ipairs(data.charmEmpowerments[name:lower()]) do
+								local _, extra = modLib.parseMod(line)
+								tooltip:AddLine(fontSizeSmall, (extra and colorCodes.UNSUPPORTED or colorCodes.MAGIC) .. name .. ": " .. line, "FONTIN SC")
+							end
+						end
+					end
+
 					-- Show mods from granted passives
 					if modLine.modList[1] and modLine.modList[1].name == "GrantedPassive" then
 						for _, node in ipairs(self.build.spec:ResolveGrantedPassiveNodes(modLine.modList[1].value)) do
