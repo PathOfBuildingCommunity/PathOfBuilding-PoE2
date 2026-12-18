@@ -1229,6 +1229,55 @@ describe("TestTriggers", function()
 			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
 		end)
+
+		it("Imminent Doom triggers Doom Blast when the supported Curse expires or is replaced", function()
+			setupSupport("Despair", "Imminent Doom")
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local cached = triggerSourceData()
+			assertNear(1 / cached.Env.player.output.Duration, build.calcsTab.mainOutput.SkillTriggerRate)
+			-- Imminent Doom shortens the supported Curse's duration
+			assert.is_true(cached.Env.player.output.DurationMod < 1)
+			setConfig("doomBlastSource", "replacement")
+			assertNear(triggerSourceData().Speed, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("curseOverlaps", 3)
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Imminent Doom triggers Doom Blast once per cast of a Cursed Ground Curse", function()
+			build.skillsTab:PasteSocketGroup("Despair 20/0  1\nDoedre's Undoing 1/0  1\nImminent Doom 20/0  1\nSpell Cascade 20/0  1")
+			runCallback("OnFrame")
+			local index = groupIndex("Despair")
+			for i, skill in ipairs(build.skillsTab.socketGroupList[index].displaySkillList) do
+				if skill.activeEffect.grantedEffect.id == "DoomBlastPlayerTwo" then
+					selectSkill(index, i)
+				end
+			end
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			-- Spell Cascade's side areas replace the Cursed enemy's area, and don't remove the Curse again themselves
+			setConfig("curseOverlaps", 3)
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Imminent Doom triggers Doom Blast when Hexblast detonates the Curse", function()
+			build.skillsTab:PasteSocketGroup("Hexblast 20/0  1")
+			runCallback("OnFrame")
+			setupSupport("Despair", "Imminent Doom")
+			setConfig("doomBlastSource", "hexblast")
+			local cached = triggerSourceData()
+			local curseOutput = cached.Env.player.output
+			local hexblastSpeed
+			for _, data in pairs(GlobalCache.cachedData[build.calcsTab.mainEnv.mode]) do
+				if data.ActiveSkill and data.ActiveSkill.activeEffect.grantedEffect.id == "HexblastPlayer" then
+					hexblastSpeed = data.Speed
+				end
+			end
+			local wait = math.max(1 / hexblastSpeed, curseOutput.CurseDelay)
+			assertNear(1 / (1 / cached.Speed + wait), build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
 	end)
 
 	describe("Fake hits", function()

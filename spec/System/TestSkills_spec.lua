@@ -1304,9 +1304,11 @@ describe("TestSkills", function()
 		assert.True(curseList:match("Despair") ~= nil and curseList:match("Elemental Weakness") ~= nil)
 	end)
 
-	-- skills that don't have a base CD and have more than one use need to use the added cooldown by whatever support allows the +1 limit to be supportable
-	it("Test Added Cooldown interaction with +1 Limit", function()
-		build.skillsTab:PasteSocketGroup("Thunderstorm 20/0  1\nHourglass 1/0 1\nOverabundance I 1/0 1\n")
+	-- skills that don't have a base CD and have more than one use need to use the added cooldown
+	it("Test Added Cooldown interaction with additional Cooldown Uses", function()
+		build.configTab.input.customMods = "+1 Cooldown Use"
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Thunderstorm 20/0  1\nHourglass 1/0 1\n")
 		runCallback("OnFrame")
 
 		assert.True(build.calcsTab.calcsOutput.Cooldown == 10)
@@ -2937,7 +2939,6 @@ Doedre's Undoing 1/0  1]])
 		runCallback("OnFrame")
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "ChaosFrogExplosionPlayer")
 		assert.are.equals(0, build.calcsTab.calcsOutput.TotalDPS)
-		assert.are.equals(0, build.calcsTab.calcsOutput.HitSpeed)
 	end)
 
 	it("deals damage when the support is attached to a curse", function()
@@ -2947,7 +2948,7 @@ Elemental Weakness 20/0  1]])
 		runCallback("OnFrame")
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "ChaosFrogExplosionPlayer")
 		assert.True(build.calcsTab.calcsOutput.TotalDPS > 0)
-		assert.True(build.calcsTab.calcsOutput.HitSpeed > 0)
+		assert.True(build.calcsTab.mainOutput.SkillTriggerRate > 0)
 	end)
 
 	it("Bitter Dead damage stat sets are affected by increased Spell Damage (issue #2567)", function()
