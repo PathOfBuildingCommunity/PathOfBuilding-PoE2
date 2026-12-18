@@ -1957,6 +1957,9 @@ return function(mod, flag, skill)
 ["base_skill_gain_es_cost_%_of_mana_cost"] = {
 	mod("ManaCostAsEnergyShieldCost", "BASE", nil),
 },
+["base_ward_cost_+"] = {
+	mod("WardCost", "BASE", nil)
+},
 ["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
 	mod("WardCostAsPercentOfManaCost", "BASE", nil),
 	mod("WardCostAsPercentOfLifeCost", "BASE", nil),
