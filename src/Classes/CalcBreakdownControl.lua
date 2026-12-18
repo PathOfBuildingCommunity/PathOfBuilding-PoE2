@@ -54,6 +54,127 @@ function CalcBreakdownClass:GetActor()
 	return actor, env
 end
 
+-- Measure each side of the decimal separately so whole numbers and ranges share the same anchors.
+local function measureNumber(column, size, integer, fraction)
+	integer = formatNumSep(integer)
+	local text = integer..fraction:gsub("%.", main.decimalSeparator)
+	local width = DrawStringWidth(size, "VAR", integer)
+	column.integer = m_max(column.integer, width)
+	column.fraction = m_max(column.fraction, DrawStringWidth(size, "VAR", text) - width)
+	return text, width
+end
+
+-- Write one step per line, e.g. "x 1.25 ^8(multiplier)" or "= 25 to 50".
+-- Space operators ("- 3"), attach signs ("-3%"), and end headings with a colon.
+-- Use an empty line between groups. The layout supplies all column padding.
+local function parseBreakdownLine(line, previous, size, first, last)
+	local operator, space, integer, fraction, unit, description = string.match(line, "^%s*([x*/+=%-]?)( *)([+-]?%d+)(%.?%d*)([%%ms]?) *(.*)$")
+	if not integer then
+		return
+	end
+	local upper, upperFraction
+	if unit == "" and description:match("^to ") then
+		upper, upperFraction, description = description:match("^to +([+-]?%d+)(%.?%d*) *(.*)$")
+		if not upper then
+			return
+		end
+	end
+	-- Older breakdowns also write adjustments as signed amounts after a subtotal.
+	local adjustment = previous and previous.operator == "=" and unit == "" and not upper
+	if (operator == "-" or operator == "+") and space == "" and not adjustment then
+		integer, operator = operator..integer, ""
+	end
+	if unit == "" and (description == "m" or description:match("^m +%^8")) then
+		unit, description = " m", description:gsub("^m *", "")
+	end
+	if description ~= "" and not description:match("^%^[%dx]") and not description:match("^%(") then
+		-- Some steps use plain labels such as "per second" or "incoming damage".
+		if not description:match("^%a%a+ ") or description:match("^to ") then
+			return
+		end
+	end
+	if unit == "%" and #fraction < 3 then
+		fraction = fraction == "" and ".00" or fraction.."0"
+	end
+	local row = { }
+	row.value, row.integerWidth = measureNumber(first, size, integer, fraction..unit)
+	if upper then
+		row.upper, row.upperIntegerWidth = measureNumber(last, size, upper, upperFraction)
+	end
+	if operator ~= "" then
+		row.operator = operator
+	end
+	if description ~= "" then
+		row.description = formatNumSep(description)
+	end
+	return row
+end
+
+-- Align simple arithmetic without changing the breakdown strings shared with other views.
+local function layoutTextSection(section)
+	local size = section.textSize
+	local first = { integer = 0, fraction = 0 }
+	local last = { integer = 0, fraction = 0 }
+	local operatorWidth, descriptionWidth, width, height = 0, 0, 0, 0
+	local gap = false
+	section.rows = { }
+	local function addLine(line)
+		if string.match(line, "^%s*$") then
+			gap = true
+			return
+		end
+		local previous = section.rows[#section.rows]
+		local heading = string.match(line, ":%s*$")
+		-- A heading after arithmetic starts a new group. Keep consecutive headings together.
+		if previous and (gap or previous.value and heading) then
+			height = height + size
+			previous = nil
+		end
+		gap = false
+		local row = parseBreakdownLine(line, previous, size, first, last)
+		if not row then
+			row = { text = (heading and colorCodes.CUSTOM or "")..formatNumSep(line) }
+			width = m_max(width, DrawStringWidth(size, "VAR", row.text))
+		end
+		if row.operator then
+			operatorWidth = m_max(operatorWidth, DrawStringWidth(size, "VAR", row.operator))
+		end
+		if row.operator == "=" and previous then
+			row.separator = true
+			height = height + 4
+		end
+		if row.description then
+			descriptionWidth = m_max(descriptionWidth, DrawStringWidth(size, "VAR", row.description))
+		end
+		row.offset = height
+		t_insert(section.rows, row)
+		height = height + size
+	end
+	for _, line in ipairs(section.lines) do
+		if string.match(line, "^\n") then
+			gap = true
+			line = line:gsub("^\n+", "")
+		end
+		-- Only split a standalone sum. A product inside a sum must keep its grouping.
+		local left, right = string.match(line, "^([+-]?%d+%.?%d*) (%+ [+-]?%d+%.?%d*)$")
+		if left then
+			addLine(left)
+		end
+		addLine(right or line)
+	end
+	section.operatorX = operatorWidth / 2
+	section.decimalX = (operatorWidth > 0 and operatorWidth + 6 or 0) + first.integer
+	section.valueWidth = section.decimalX + first.fraction
+	if last.integer > 0 then
+		section.toX = section.valueWidth + 4
+		section.upperDecimalX = section.toX + DrawStringWidth(size, "VAR", "to") + 4 + last.integer
+		section.valueWidth = section.upperDecimalX + last.fraction
+	end
+	section.descriptionX = section.valueWidth + 8
+	section.width = m_max(width, section.valueWidth, descriptionWidth > 0 and section.descriptionX + descriptionWidth or 0) + 8
+	section.height = height
+end
+
 ---@param displayData any
 ---@param pinned any
 ---@param forceActor "player"|"minion"|nil
@@ -91,26 +212,26 @@ function CalcBreakdownClass:SetBreakdownData(displayData, pinned, forceActor)
 	end
 
 	self.shown = true
+	self:LayoutSections()
+end
 
-	-- Determine the size of each section, and the combined content size of the breakdown
+function CalcBreakdownClass:LayoutSections()
+	self.showThousandsSeparators = main.showThousandsSeparators
+	self.thousandsSeparator = main.thousandsSeparator
+	self.decimalSeparator = main.decimalSeparator
 	self.contentWidth = 0
-	local offset = 2
+	local offset = self.sectionList[1].type == "TEXT" and 4 or 2
 	for i, section in ipairs(self.sectionList) do
+		if i > 1 then
+			offset = offset + 16 -- One empty text row between sections
+		end
 		if section.type == "TEXT" then
-			section.width = 0
-			for _, line in ipairs(section.lines) do
-				local _, num = string.gsub(line, "%d%d%d%d", "") -- count how many commas will be added
-				if main.showThousandsSeparators and num > 0 then
-					section.width = m_max(section.width, DrawStringWidth(section.textSize, "VAR", line) + 8 + (4 * num))
-				else
-					section.width = m_max(section.width, DrawStringWidth(section.textSize, "VAR", line) + 8)
-				end
-			end
-			section.height = #section.lines * section.textSize + 4
+			layoutTextSection(section)
 		elseif section.type == "TABLE" then
 			-- This also calculates the width of each column in the table
 			section.width = 4
 			for _, col in pairs(section.colList) do
+				col.width = nil
 				for _, row in pairs(section.rowList) do
 					if row[col.key] then
 						local _, num = string.gsub(row[col.key], "%d%d%d%d", "") -- count how many commas will be added
@@ -138,9 +259,9 @@ function CalcBreakdownClass:SetBreakdownData(displayData, pinned, forceActor)
 		end
 		self.contentWidth = m_max(self.contentWidth, section.width)
 		section.offset = offset
-		offset = offset + section.height + 8
+		offset = offset + section.height
 	end
-	self.contentHeight = offset - 6
+	self.contentHeight = offset + (self.sectionList[#self.sectionList].type == "TEXT" and 4 or 2)
 end
 
 -- Add sections based on the breakdown data generated by the Calcs module
@@ -195,7 +316,7 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 			label = breakdown.label,
 			footer = breakdown.footer,
 			rowList = rowList,
-			colList = breakdown.colList,
+			colList = copyTable(breakdown.colList),
 		}
 		t_insert(self.sectionList, section)
 	end
@@ -588,11 +709,37 @@ function CalcBreakdownClass:FormatModValue(value, modType)
 	end
 end
 
+local function drawBreakdownText(x, y, section)
+	for _, row in ipairs(section.rows) do
+		local rowY = y + row.offset
+		if row.separator then
+			SetDrawColor(0.5, 0.5, 0.5)
+			DrawImage(nil, x, rowY - 2, section.valueWidth, 1)
+		end
+		SetDrawColor(1, 1, 1)
+		if row.text then
+			DrawString(x, rowY, "LEFT", section.textSize, "VAR", row.text)
+		else
+			if row.operator then
+				DrawString(x + section.operatorX, rowY, "CENTER_X", section.textSize, "VAR", row.operator)
+			end
+			DrawString(x + section.decimalX - row.integerWidth, rowY, "LEFT", section.textSize, "VAR", row.value)
+			if row.upper then
+				DrawString(x + section.toX, rowY, "LEFT", section.textSize, "VAR", "to")
+				DrawString(x + section.upperDecimalX - row.upperIntegerWidth, rowY, "LEFT", section.textSize, "VAR", row.upper)
+			end
+			if row.description then
+				DrawString(x + section.descriptionX, rowY, "LEFT", section.textSize, "VAR", row.description)
+			end
+		end
+	end
+end
+
 function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 	local cursorX, cursorY = GetCursorPos()
 	if section.label then
 		-- Draw table label if able
-		DrawString(x + 2, y, "LEFT", 16, "VAR", "^7"..section.label..":")
+		DrawString(x + 2, y, "LEFT", 16, "VAR", colorCodes.CUSTOM..section.label..":")
 		y = y + 16
 	end
 	local colX = x + 4
@@ -708,6 +855,10 @@ function CalcBreakdownClass:DrawRadiusVisual(x, y, width, height, radius)
 end
 
 function CalcBreakdownClass:Draw(viewPort)
+	-- A pinned breakdown can stay open while number formatting changes.
+	if self.showThousandsSeparators ~= main.showThousandsSeparators or self.thousandsSeparator ~= main.thousandsSeparator or self.decimalSeparator ~= main.decimalSeparator then
+		self:LayoutSections()
+	end
 	local sourceData = self.sourceData
 	local scrollBar = self.controls.scrollBar
 	local width = self.contentWidth
@@ -754,13 +905,7 @@ function CalcBreakdownClass:Draw(viewPort)
 	for i, section in ipairs(self.sectionList) do
 		local sectionY = y + section.offset
 		if section.type == "TEXT" then
-			local lineY = sectionY + 2
-			for i, line in ipairs(section.lines) do
-				SetDrawColor(1, 1, 1)
-				local _, dec = string.gsub(line, "%.%d%d.", " ") -- counts decimals with 2 or more digits
-				DrawString(x + 4, lineY, "LEFT", section.textSize, "VAR", formatNumSep(line))
-				lineY = lineY + section.textSize
-			end
+			drawBreakdownText(x + 4, sectionY, section)
 		elseif section.type == "TABLE" then
 			self:DrawBreakdownTable(viewPort, x, sectionY, section)
 		elseif section.type == "RADIUS" then
