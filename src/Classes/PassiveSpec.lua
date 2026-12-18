@@ -1595,13 +1595,32 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 	end
 end
 
+-- Returns the radius scale multiplier for a jewel in this spec, accounting for arbitrary
+-- "% increased radius" modifiers on non-unique Time-Lost jewels from passives, config, and gear.
+function PassiveSpecClass:GetNonUniqueTimeLostJewelRadiusScale(item)
+	if not item or not item.jewelRadiusIndex or not item.base or item.base.subType ~= "Radius"
+		or item.rarity == "UNIQUE" or item.rarity == "RELIC" then
+		return 1
+	end
+	if self.build and self == self.build.spec and self.build.calcsTab and self.build.calcsTab.mainEnv
+		and self.build.calcsTab.mainEnv.nonUniqueTimeLostRadiusScale then
+		return self.build.calcsTab.mainEnv.nonUniqueTimeLostRadiusScale
+	end
+	local upgradePct = self.timeLostJewelRadiusIncrease or 0
+	if self.build and self == self.build.spec and self.build.configTab and self.build.configTab.modList then
+		upgradePct = upgradePct + self.build.configTab.modList:Sum("INC", nil, "NonUniqueTimeLostJewelRadius")
+	end
+	return 1 + upgradePct / 100
+end
+
 -- Returns the radius index a jewel uses in this spec, accounting for Time-Lost
--- radius upgrades from allocated passives (e.g. Baryanic Leylines)
+-- radius upgrades from allocated passives (e.g. Baryanic Leylines) and config/custom modifiers
 function PassiveSpecClass:GetJewelRadiusIndex(item)
 	local radiusIndex = item.jewelRadiusIndex
 	if radiusIndex and item.base and item.base.subType == "Radius"
 		and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
-		return data.resolveTimeLostRadiusIndex(radiusIndex, self.timeLostJewelRadiusIncrease)
+		local upgradePct = m_floor((self:GetNonUniqueTimeLostJewelRadiusScale(item) - 1) * 100 + 0.5)
+		return data.resolveTimeLostRadiusIndex(radiusIndex, upgradePct)
 	end
 	return radiusIndex
 end
