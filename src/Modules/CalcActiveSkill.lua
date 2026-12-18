@@ -1010,7 +1010,12 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			else
 				minion.lifeTable = env.data.monsterAllyLifeTable
 			end
+			-- Monsters whose attacks use their animation length (MeleeAtAnimationSpeed) have no attack
+			-- duration in the game data; fall back to the common 1.5s instead of an infinite attack rate
 			local attackTime = minion.minionData.attackTime
+			if not attackTime or attackTime <= 0 then
+				attackTime = 1.5
+			end
 			local damageTable = (monsterDamage or minion.minionData.hostile) and env.data.monsterDamageTable or env.data.monsterAllyDamageTable
 			minion.hiddenDamageFixup = monsterDamage and (round(env.data.monsterAllyDamageTable[minion.level] / damageTable[minion.level] * data.misc.SpectreBeastDamageFixup, 2) - 1) or 0
 			local damage = floor(damageTable[minion.level]) * minion.minionData.damage
