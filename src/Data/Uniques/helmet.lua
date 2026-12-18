@@ -14,11 +14,16 @@ Wrapped Greathelm
 Blood Price
 Fierce Greathelm
 League: Dawn of the Hunt
+Variant: Pre 1.0
+Variant: Current
 (80-100)% increased Armour
-(10-15) Life Regeneration per second
-+(100-150) to Stun Threshold
-(30-60)% increased Presence Area of Effect
+{variant:2}+(180-220) to maximum Life
+{variant:1}(10-15) Life Regeneration per second
+{variant:1}+(100-150) to Stun Threshold
+{variant:1}(30-60)% increased Presence Area of Effect
+{variant:2}Attacks gain added Physical damage equal to (15-20)% of their Life Cost
 Enemies in your Presence have at least 10% of Life Reserved
+{variant:2}Blood Magic
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
