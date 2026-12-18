@@ -419,6 +419,15 @@ local configSettings = {
 	{ var = "frostShieldStages", type = "count", label = "Stages:", ifSkill = "Frost Shield", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FrostShieldStage", "BASE", val, "Config")
 	end },
+	{ label = "Geyser:", ifSkill = "Geyser" },
+	{ var = "geyserFixedOverlap", type = "check", label = "Fixed Geysers on one target:", ifSkill = "Geyser", tooltip = "Estimated: one Geyser hits the target.\nEnemy radius is not a DPS input. There is no proven count from hitbox size, placement, or how many Geysers are present.\nFixed: the count below is how many Geysers hit that target at once. It overrides the estimate and is capped by the skill limit." },
+	{ var = "geyserSimultaneousHits", type = "count", label = "Geysers hitting at once:", ifSkill = "Geyser", ifOption = "geyserFixedOverlap", tooltip = "Scales this skill's hit rate. Average Hit stays one pulse.\nFull DPS Count is not multiplied on top of this number.", apply = function(val, modList, enemyModList, build)
+		local input = build.configTab.configSets[build.configTab.activeConfigSetId].input
+		if not input.geyserFixedOverlap then
+			return
+		end
+		modList:NewMod("Multiplier:GeyserSimultaneousHits", "BASE", val, "Config", { type = "SkillName", skillName = "Geyser" })
+	end },
 	{ label = "Greater Harbinger of Time:", ifSkill =  "Summon Greater Harbinger of Time" },
 	{ var = "greaterHarbingerOfTimeSlipstream", type = "check", label = "Is Slipstream active?:", ifSkill =  "Summon Greater Harbinger of Time", tooltip = "Greater Harbinger of Time Slipstream buff grants:\n10% increased Action Speed\nBuff affects the player and allies\nBuff has a base duration of 8s with a 10s Cooldown", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:GreaterHarbingerOfTime", "FLAG", true, "Config")

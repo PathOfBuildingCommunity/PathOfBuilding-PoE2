@@ -3683,6 +3683,7 @@ local specialModList = {
 	["trigger (.+) on melee critical hit"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) on critical hit with spells"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) skill on .+"] = function(_, skill) return triggeredSkillVariant(skill) end,
+	["trigger geyser skill when you use a flask"] = function() return triggerExtraSkill("geyser") end,
 	["trigger (.+) every [%d%.]+ metres travelled"] = function(_, skill) return triggeredSkillVariant(skill) end,
 	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill, 1) end,
 	["grants skill: level (%d+) (.+)"] = function(num, _, skill) return grantedExtraSkill(skill, num) end,

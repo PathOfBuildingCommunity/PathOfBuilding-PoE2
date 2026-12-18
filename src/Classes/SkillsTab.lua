@@ -247,6 +247,20 @@ function SkillsTabClass:SkillsTab(build)
 	self.controls.groupCount.shown = function()
 		return self.displayGroup.source ~= nil
 	end
+	self.controls.groupCount.tooltipFunc = function(tooltip)
+		local group = self.displayGroup
+		if not group or not tooltip:CheckForUpdate(self.build.outputRevision, group) then
+			return
+		end
+		for _, gemInstance in ipairs(group.gemList or { }) do
+			local name = gemInstance.gemData and gemInstance.gemData.name or gemInstance.nameSpec
+			if name == "Geyser" then
+				tooltip:AddLine(16, "Full DPS Count is not stacked on Geysers hitting one target.")
+				tooltip:AddLine(16, "That number is set in Configuration. When both are above 1, Count is divided back out of the hit rate.")
+				return
+			end
+		end
+	end
 	self.controls.sourceNote = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.groupLabel, "TOPLEFT" }, { 0, 58, 0, 16 })
 	self.controls.sourceNote.shown = function()
 		return self.displayGroup.explodeSources ~= nil
@@ -1139,6 +1153,11 @@ function SkillsTabClass:CreateGemSlot(index)
 			tooltip:AddLine(16, "^8Note: `count` numeric value scales the DPS of associated skill by a scalar.")
 			tooltip:AddLine(16, "^8To be used with totems, minions, shot-gunning of projectiles (e.g., VD, magma-orbs),")
 			tooltip:AddLine(16, "^8multi-hit projectiles (e.g. ball-lightning), traps, mines.")
+			local gemInstance = self.displayGroup and self.displayGroup.gemList[index]
+			local name = gemInstance and ((gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec)
+			if name == "Geyser" then
+				tooltip:AddLine(16, "For Geyser this Count is the Full DPS rollup. It is not multiplied again on top of Configuration geysers hitting one target.")
+			end
 		end
 	end
 	slot.count.enabled = function()

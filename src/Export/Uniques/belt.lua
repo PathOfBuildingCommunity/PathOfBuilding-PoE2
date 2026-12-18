@@ -127,6 +127,7 @@ UniqueFlaskManaRecoveryRate2
 {variant:2}UniqueLifeFlaskChargeGeneration1
 {variant:1}UniqueManaFlaskChargeGeneration1[0,15]
 {variant:2}UniqueManaFlaskChargeGeneration1
+{variant:2}UniqueGrantsTriggeredGeyserSkill1
 ]],[[
 Mageblood
 Utility Belt

@@ -71,6 +71,49 @@ local globalOutput = nil
 ---@type Breakdown?
 local globalBreakdown = nil
 
+local function constantStat(activeSkill, statId)
+	local effect = activeSkill.activeEffect
+	local wrapper = effect and (effect.statSet or effect.statSetCalcs)
+	local statSet = wrapper and (wrapper.statSet or wrapper)
+	if not statSet or not statSet.constantStats then
+		return nil
+	end
+	for _, stat in ipairs(statSet.constantStats) do
+		if stat[1] == statId then
+			return stat[2]
+		end
+	end
+end
+
+local function isGeyser(activeSkill)
+	local granted = activeSkill.activeEffect and activeSkill.activeEffect.grantedEffect
+	return granted and granted.name == "Geyser"
+end
+
+local function geyserSimultaneousScale(activeSkill, skillModList, skillCfg)
+	if not isGeyser(activeSkill) then
+		return nil
+	end
+	local limit = constantStat(activeSkill, "geyser_base_limit") or 1
+	if limit < 1 then
+		limit = 1
+	end
+	local configured = skillModList:Sum("BASE", skillCfg, "Multiplier:GeyserSimultaneousHits")
+	local hits = 1
+	if configured > 0 then
+		hits = m_min(m_max(m_floor(configured), 1), limit)
+	end
+	local fullCount = 1
+	local group = activeSkill.socketGroup
+	if configured > 0 and group and group.includeInFullDPS then
+		local count = calcs.getActiveSkillCount(activeSkill)
+		if count > 1 then
+			fullCount = count
+		end
+	end
+	return hits, limit, hits / fullCount
+end
+
 local function processDamageConversion(skillModList, skillCfg, fromType, skill)
 	local total = 0
 	local totalConv = wipeTable(tempTable1)
@@ -4235,7 +4278,7 @@ function calcs.offence(env, actor, activeSkill)
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS")
 		-- Triggered skills that keep hitting for their duration overlap instead of replacing each other
-		if skillData.triggerOverlapsDuration and skillData.triggerRate and globalOutput.Duration then
+		if skillData.triggerOverlapsDuration and skillData.triggerRate and globalOutput.Duration and not isGeyser(activeSkill) then
 			globalOutput.TriggerOverlaps = skillData.triggerRate * globalOutput.Duration
 			output.DpsMultiplier = output.DpsMultiplier * globalOutput.TriggerOverlaps
 			if globalBreakdown then
@@ -4243,6 +4286,21 @@ function calcs.offence(env, actor, activeSkill)
 					s_format("%.2f ^8(trigger rate)", skillData.triggerRate),
 					s_format("x %.2fs ^8(duration)", globalOutput.Duration),
 					s_format("= %.2f ^8(average active at once)", globalOutput.TriggerOverlaps),
+				}
+			end
+		end
+		local geyserHits, geyserLimit, geyserScale = geyserSimultaneousScale(activeSkill, skillModList, skillCfg)
+		if geyserHits then
+			output.GeyserSimultaneousHits = geyserHits
+			output.GeyserSimultaneousHitLimit = geyserLimit
+			if geyserScale ~= 1 then
+				output.DpsMultiplier = output.DpsMultiplier * geyserScale
+			end
+			if breakdown and geyserHits > 1 then
+				breakdown.GeyserSimultaneousHits = {
+					s_format("%d ^8(geysers hitting one target)", geyserHits),
+					s_format("%d ^8(skill limit)", geyserLimit),
+					s_format("x %g ^8(hit rate scale)", geyserScale),
 				}
 			end
 		end

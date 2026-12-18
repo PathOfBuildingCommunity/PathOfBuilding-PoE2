@@ -158,6 +158,10 @@ return function(mod, flag, skill)
 	skill("minChannelTime", true),
 	div = 1000,
 },
+["solar_orb_base_pulse_frequency_ms"] = {
+	skill("hitTimeOverride", nil),
+	div = 1000,
+},
 ["global_always_hit"] = {
 	skill("cannotBeEvaded", true),
 },

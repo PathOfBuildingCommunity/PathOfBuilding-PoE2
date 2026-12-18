@@ -153,7 +153,8 @@ Keelhaul
 Linen Belt
 Variant: Pre 0.1.1
 Variant: Current
-Implicits: 2
+Implicits: 3
+{variant:2}Grants Skill: Level (1-20) Geyser
 Has (1-3) Charm Slot
 (30-40)% increased Mana Recovery from Flasks
 50% reduced Flask Life Recovery rate
@@ -162,6 +163,7 @@ Has (1-3) Charm Slot
 {variant:2}Life Flasks gain (1-2) charges per Second
 {variant:1}Mana Flasks gain (0-0.25) charges per Second
 {variant:2}Mana Flasks gain (1-2) charges per Second
+{variant:2}Trigger Geyser Skill when you use a Flask
 ]],[[
 Mageblood
 Utility Belt
