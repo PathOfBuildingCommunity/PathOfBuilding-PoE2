@@ -3064,7 +3064,7 @@ return function(mod, flag, skill)
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),
 },
-["channel_end_duration_as_%_of_attack_time"] = {
+["channel_end_duration_as_%_of_use_time"] = {
 	skill("channelPercentOfAttackTime", nil),
 	div = 100,
 },
