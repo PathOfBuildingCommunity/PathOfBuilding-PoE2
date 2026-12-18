@@ -15,6 +15,13 @@ local band = AND64  -- bit.band
 
 local tableRowHeight = 16
 local tableTextSize = 14
+local sourceColours = {
+	Base = "^xD6D6D6",
+	Config = "^xB5B1A8",
+	Item = "^xC8AE9B",
+	Skill = "^xC2B3D4",
+	Tree = "^xA1C6C8",
+}
 
 ---@class CalcBreakdownControl: Control, ControlHost
 local CalcBreakdownClass = newClass("CalcBreakdownControl", "Control", "ControlHost")
@@ -325,12 +332,16 @@ function CalcBreakdownClass:LayoutSections()
 			for _, col in pairs(section.colList) do
 				col.width = nil
 				col.cells = { }
+				local isSource = col.key == "source" and col.label == "Source"
 				for i, row in ipairs(section.rowList) do
 					if row[col.key] then
 						local value = tostring(row[col.key])
 						local numeric = not value:find("%a") or value:find(" to ") or value:find("%b()")
 						if numeric then
 							value = formatNumSep(value)
+						end
+						if isSource then
+							value = (sourceColours[value] or "^xB9B9B9")..value
 						end
 						local cell
 						if col.wrap and #value > col.wrap then
@@ -1010,7 +1021,7 @@ function CalcBreakdownClass:Draw(viewPort)
 	self.y = y
 	-- Draw background
 	SetDrawLayer(nil, 10)
-	SetDrawColor(0, 0, 0, 0.9)
+	SetDrawColor(0, 0, 0, 0.95)
 	DrawImage(nil, x + borderThickness, y + borderThickness, width - borderThickness * 2, height - borderThickness * 2)
 	-- Draw border (this is put in sub layer 11 so it draws over the contents, in case they don't fit the screen)
 	SetDrawLayer(nil, 11)
