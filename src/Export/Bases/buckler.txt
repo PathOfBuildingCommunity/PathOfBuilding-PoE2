@@ -1,0 +1,12 @@
+-- Item data (c) Grinding Gear Games
+return function(itemBases)
+
+#type Buckler
+#socketLimit 3
+
+#subType Evasion
+#baseMatch Metadata/Items/Armours/Shields/FourShieldDex%d+
+#baseMatch Metadata/Items/Armours/Shields/FourShieldDexUnique
+#baseMatch Metadata/Items/Armours/Shields/FourShieldDexVerisiumUnique
+
+end

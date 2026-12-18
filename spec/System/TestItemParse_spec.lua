@@ -258,7 +258,7 @@ describe("TestItemParse", function()
 
 		assert.are.equals(1, item.baseModList:Sum("BASE", nil, "LegacyOfAmethyst"))
 	end)
-	
+
 	--TODO: Alt variants for POB2
 	--it("Alt Variant", function()
 	--end)
@@ -821,7 +821,7 @@ describe("TestItemParse", function()
 	end)
 
 	it("inherits implicits from variant base types", function()
-		for _, rawUnique in ipairs(data.uniques.shield) do
+		for _, rawUnique in ipairs(data.uniques.towershield) do
 			if rawUnique:match("The Surrender") then
 				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
 				local item = new("Item"):Item(rawUnique)
@@ -873,7 +873,7 @@ describe("TestItemParse", function()
 		assert.truthy(item.canHaveThreeEnchants)
 		assert.truthy(item.canHaveFourEnchants)
 	end)
-	
+
 	it("tags", function()
 		local item = new("Item"):Item(raw("{tags:life,physical_damage}+8 to Strength"))
 		assert.are.same({ "life", "physical_damage" }, item.explicitModLines[1].modTags)
@@ -909,7 +909,7 @@ describe("TestItemParse", function()
 		assert.truthy(item.enchantModLines[1].enchant)
 		assert.truthy(item.enchantModLines[1].implicit)
 	end)
-	
+
 	it("fractured", function()
 		local item = new("Item"):Item(raw("{fractured}+8 to Strength"))
 		assert.truthy(item.explicitModLines[1].fractured)
@@ -974,7 +974,7 @@ describe("TestItemParse", function()
 		assert.are.equals(70, item.requirements.strMod)
 		assert.are.equals(45, item.requirements.dexMod)
 		assert.are.equals(60, item.requirements.intMod)
-		
+
 	end)
 
 
@@ -1228,10 +1228,10 @@ describe("TestItemParse", function()
 			{enchant}{rune}Targets can be affected by +2 of your Poisons at the same time
 		]])
 		item:BuildAndParseRaw()
-		
+
 		assert.are.equals(2, #item.sockets)
 		assert.are.equals(2, #item.runeModLines)
-		
+
 	end)
 
 	it("loads Darkness Enthroned with two augment sockets", function()
@@ -1514,7 +1514,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals(0.833333, item.explicitModLines[2].range)
 	end)
 
-	it("resets linePrefix", function() 
+	it("resets linePrefix", function()
 		local item = new("Item"):Item(raw([[
 			{ Prefix Modifier "Warlock's" (Tier: 4) — Mana, Damage, Caster }
 			32(30-37)% increased Spell Damage
@@ -1525,7 +1525,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are_not.equals("mana", item.explicitModLines[3].modTags[1])
 	end)
 
-	it("resets linePostfix", function() 
+	it("resets linePostfix", function()
 		local item = new("Item"):Item(raw([[
 			{ Corruption Enhancement — Mana }
 			24(20-30)% increased Mana Regeneration Rate
@@ -1535,7 +1535,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.falsy(item.explicitModLines[1].enchant)
 	end)
 
-	it("parses vaaled catalyst", function() 
+	it("parses vaaled catalyst", function()
 		local item = new("Item"):Item(raw([[
 			Quality (Attribute Modifiers): +19% (augmented)
 			{ Unique Modifier — Attribute  — 19% Increased }
@@ -1548,7 +1548,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals(19, item.catalystQuality)
 	end)
 
-	it("parses vaaled catalyst within range", function() 
+	it("parses vaaled catalyst within range", function()
 		local item = new("Item"):Item(raw([[
 			Quality (Attribute Modifiers): +19% (augmented)
 			{ Unique Modifier — Attribute  — 19% Increased }

@@ -320,6 +320,10 @@ function M.getTradeCategory(slotName, item)
 	if slotName:find("^Weapon %d") then
 		if not itemType then return "weapon.one", "1HWeapon" end
 		if itemType == "Shield" then return "armour.shield", "Shield"
+		elseif itemType == "Targe" then return "armour.focus", "Targe"
+		elseif itemType == "Tower Shield" then return "armour.towershield", "TowerShield"
+		elseif itemType == "Crest Shield" then return "armour.crestshield", "CrestShield"
+		elseif itemType == "Buckler" then return "armour.buckler", "Buckler"
 		elseif itemType == "Focus" then return "armour.focus", "Focus"
 		elseif itemType == "Buckler" then return "armour.buckler", "Buckler"
 		elseif itemType == "Quiver" then return "armour.quiver", "Quiver"
@@ -327,7 +331,7 @@ function M.getTradeCategory(slotName, item)
 		elseif itemType == "Crossbow" then return "weapon.crossbow", "Crossbow"
 		elseif itemType == "Trap" then return "weapon.trap", "Trap"
 		elseif itemType == "Talisman" then return "weapon.talisman", "Talisman"
-		elseif itemType == "Staff" and item.base.subType == "Warstaff" then return "weapon.warstaff", "Quarterstaff"
+		elseif itemType == "Quarterstaff" then return "weapon.warstaff", "Quarterstaff"
 		elseif itemType == "Staff" then return "weapon.staff", "Staff"
 		elseif itemType == "Two Hand Sword" then return "weapon.twosword", "2HSword"
 		elseif itemType == "Two Hand Axe" then return "weapon.twoaxe", "2HAxe"

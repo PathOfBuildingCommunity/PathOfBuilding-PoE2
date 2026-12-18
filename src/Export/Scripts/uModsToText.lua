@@ -40,15 +40,18 @@ local itemTypes = {
 	"sceptre",
 	"spear",
 	"staff",
+	"quarterstaff",
 	"sword",
-	"talisman",
 	"wand",
 	"helmet",
 	"body",
 	"focus",
 	"gloves",
 	"boots",
-	"shield",
+	"buckler",
+	"targe",
+	"crestshield",
+	"towershield",
 	"quiver",
 	"traptool",
 	"amulet",
@@ -56,9 +59,10 @@ local itemTypes = {
 	"belt",
 	"jewel",
 	"flask",
-	"soulcore",
+	"talisman",
 	"incursionlimb",
 }
+
 local function appendMods(lines, statOrder)
 	local orders = { }
 	for order, _ in pairs(statOrder) do
@@ -230,7 +234,7 @@ for _, name in ipairs(itemTypes) do
 						stats.Type = mod.Type
 					end
 					legacyMod = describeStats(stats)
-				end 
+				end
 				for i, line in ipairs(legacyMod or mod) do
 					local order = math.floor(mod.statOrder[i])
 					local variantImplicitLines = (versionString or variantString) and variantBaseImplicitLines[modName]

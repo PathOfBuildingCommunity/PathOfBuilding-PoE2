@@ -470,7 +470,7 @@ local function doActorAttribsConditions(env, actor)
 	local condList = modDB.conditions
 
 	-- Set conditions
-	if (actor.itemList["Weapon 2"] and actor.itemList["Weapon 2"].type == "Shield") then
+	if actor.itemList["Weapon 2"] and (actor.itemList["Weapon 2"].type == "Targe" or actor.itemList["Weapon 2"].type == "Buckler" or actor.itemList["Weapon 2"].type == "Crest Shield" or actor.itemList["Weapon 2"].type == "Tower Shield") then
 		condList["UsingShield"] = true
 	elseif (actor.itemList["Weapon 2"] and actor.itemList["Weapon 2"].type == "Focus") then
 		condList["UsingFocus"] = true
@@ -1949,7 +1949,7 @@ function calcs.perform(env, skipEHP)
 					addFlaskGuard("Mana", item)
 				end
 			end
-			
+
 			if onlyRecovery then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 					calcFlaskMods(item, "LifeFlask", calcFlaskRecovery("Life", item), {}, nil, flaskBuffs, flaskBuffsPerBase, onlyRecovery, checkNonRecoveryFlasksForMinions, flaskBuffsNonPlayer, flaskBuffsPerBaseNonPlayer)

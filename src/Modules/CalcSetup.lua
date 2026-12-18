@@ -1872,7 +1872,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			modDB:ScaleAddMod(modCopy, quiverEffectMod)
 		end
 	end
-	
+
 	if env.player.itemList["Amulet"] and env.player.itemList["Amulet"].type == "Amulet" then
 		local amuletEffectMod = env.modDB:Sum("INC", nil, "EffectOfBonusesFromAmulet") / 100
 		local modList = env.player.itemList["Amulet"]:GetActiveModListForSlotNum(nil, canUseBonded)
@@ -2216,7 +2216,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						env.player.weaponData2 = copyTable(env.data.unarmedWeaponData[env.classId])
 						for i = 1, 2 do
 							env.player["weaponData" .. tostring(i)].asThoughUsing = env.player["weaponData" .. tostring(i)].asThoughUsing or { }
-							env.player["weaponData" .. tostring(i)].asThoughUsing["Staff"] = true
+							env.player["weaponData" .. tostring(i)].asThoughUsing["Quarterstaff"] = true
 						end
 						env.player.modDB.conditions["HollowPalm"] = true -- Had to add condition here because it was otherwise not recognized correctly when "DisableSkill" is processed
 						break
