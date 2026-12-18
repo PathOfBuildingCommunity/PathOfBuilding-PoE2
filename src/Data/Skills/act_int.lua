@@ -3950,7 +3950,7 @@ skills["ContagionPlayer"] = {
 	baseTypeName = "Contagion",
 	icon = "Art/2DArt/SkillIcons/WitchContagion.dds",
 	color = 3,
-	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each PoisonSpread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
+	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.DamageOverTime] = true, [SkillType.Chaos] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.DegenOnlySpellDamage] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.AppliesDecay] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -7261,7 +7261,7 @@ skills["ExsanguinatePlayer"] = {
 	baseTypeName = "Exsanguinate",
 	icon = "Art/2DArt/SkillIcons/BloodTendrilsSkill.dds",
 	fromItem = true,
-	color = 3,
+	color = 4,
 	description = "Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Corrupted Blood.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, },
 	castTime = 1,
@@ -15262,7 +15262,7 @@ skills["LivingBombPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/LivingBombWeaponSkill.dds",
 	color = 3,
 	description = "Plant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, [SkillType.Cascadable] = true, },
 	castTime = 0.6,
 	qualityStats = {
 		{ "active_skill_ignite_chance_+%_final", 1, {  } },
@@ -15328,6 +15328,7 @@ skills["LivingBombPlayer"] = {
 			constantStats = {
 				{ "base_skill_effect_duration", 15000 },
 				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "living_bomb_base_number_of_bombs_allowed", 1 },
 				{ "movement_speed_+%_final_while_performing_action", -70 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -17049,7 +17050,7 @@ skills["RagingSpiritsPlayer"] = {
 		"SummonedRagingSpirit",
 	},
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
+	description = "While active, Fire Spells you or your Meta Minions use will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Minion] = true, [SkillType.Fire] = true, [SkillType.CreatesMinion] = true, [SkillType.CreatesUndeadMinion] = true, [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Duration] = true, [SkillType.Persistent] = true, [SkillType.Limit] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, [SkillType.Fire] = true, },
 	castTime = 1,
@@ -32375,7 +32376,7 @@ skills["WhispersOfTheDamnedPlayer"] = {
 	baseTypeName = "Whispers of the Damned",
 	icon = "Art/2DArt/SkillIcons/ShadowDarkWhispers.dds",
 	color = 3,
-	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers your subsequent Attacks to deal extra Chaos damage. Does not break Stealth.",
+	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers subsequent Attacks you use or Trigger to deal extra Chaos damage. Does not break Stealth.",
 	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, },
 	castTime = 0.8,
 	qualityStats = {
@@ -32628,7 +32629,7 @@ skills["SpiritsOfSoleraiPlayer"] = {
 	baseTypeName = "Spirits of Solerai",
 	icon = "Art/2DArt/SkillIcons/SpiritsofSolerai.dds",
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
+	description = "While active, Fire Spells you or your Meta Minions use will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Fire] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -32818,6 +32819,7 @@ skills["SpiritsOfSoleraiSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
