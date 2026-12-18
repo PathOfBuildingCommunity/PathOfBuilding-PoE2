@@ -27,10 +27,13 @@ Minions' Resistances are equal to yours
 ]],[[
 Deathrattle
 Twig Focus
+Version: Pre 1.0.0
+Version: Current
 +(10-20) to maximum Energy Shield
-(20-40)% increased Spell Damage
+{version:1}(20-40)% increased Spell Damage
 +(5-10) to Intelligence
 20% chance for Energy Shield Recharge to start when you Kill an Enemy
+{version:2}UniqueMoreSpellDamageOnFoci1
 ]],[[
 Effigy of Cruelty
 Antler Focus
@@ -48,27 +51,33 @@ League: Dawn of the Hunt
 ]],[[
 The Eternal Spark
 Crystal Focus
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 (50-70)% increased Energy Shield
 +5% to Maximum Lightning Resistance
 +(20-30)% to Lightning Resistance
-{variant:2}40% increased Mana Regeneration Rate
-{variant:1}50% increased Mana Regeneration Rate while stationary
-{variant:2}40% increased Mana Regeneration Rate while stationary
+{version:2,3}40% increased Mana Regeneration Rate
+{version:1}50% increased Mana Regeneration Rate while stationary
+{version:2}40% increased Mana Regeneration Rate while stationary
+{version:3}UniqueMoreManaFlaskRecovery1
 ]],[[
 Rathpith Globe
 Sacred Focus
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 (60-100)% increased Energy Shield
 +(60-100) to maximum Life
-Non-Channelling Spells cost an additional 6% of your maximum Life
-{variant:1}Non-Channelling Skills have 5% increased Spell Critical Hit Chance per 100 maximum Life
-{variant:2}Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Life
-{variant:1}Non-Channelling Skills deal 10% increased Spell Damage per 100 maximum Life
-{variant:2}Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Life
+{version:1,2}Non-Channelling Spells cost an additional 6% of your maximum Life
+{version:3}Non-Channelling Spells cost an additional 6% of your maximum Life
+{version:1}Non-Channelling Spells have 5% increased Critical Hit Chance per 100 maximum Life
+{version:2}Non-Channelling Spells have 3% increased Critical Hit Chance per 100 maximum Life
+{version:3}Non-Channelling Spells have 1% increased Critical Hit Chance per 100 maximum Life
+{version:1}Non-Channelling Spells deal 10% increased Damage per 100 maximum Life
+{version:2}Non-Channelling Spells deal 6% increased Damage per 100 maximum Life
+{version:3}Non-Channelling Spells deal 7% increased Damage per 100 maximum Life
 ]],[[
 Serpent's Lesson
 Tonal Focus

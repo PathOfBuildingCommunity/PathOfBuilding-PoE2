@@ -21,37 +21,41 @@ Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
 Requires Level 56
 Implicits: 1
 Grants Skill: Level (1-20) Sigil of Power
-Skills Gain 1% of Damage as Chaos Damage per 3 Life Cost
 (20-30)% increased Cast Speed
 Skill Mana Costs Converted to Life Costs
+Skills gain 1% of Damage as Chaos Damage per 3 Life Cost
 ]],[[
 Dusk Vigil
 Ashen Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 2
 Grants Skill: Level (1-20) Firebolt
 Grants Skill: Level (1-20) Ember Fusillade
-{variant:2}Gain (30-50)% of Damage as Extra Fire Damage
-{variant:1}(60-80)% increased Spell Damage
-{variant:2}(80-120)% increased Spell Damage
+{version:2,3}Gain (30-50)% of Damage as Extra Fire Damage
+{version:1}(60-80)% increased Spell Damage
+{version:2}(80-120)% increased Spell Damage
 Gain (5-10) Life per enemy killed
 25% increased Mana Regeneration Rate
 Trigger Ember Fusillade Skill on casting a Spell
+{version:3}UniqueMoreSpellDamageOnStaff5
 ]],[[
 Earthbound
 Voltaic Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 2
 Grants Skill: Level (1-20) Lightning Bolt
 Grants Skill: Level (1-20) Spark
-{variant:2}(80-120)% increased Spell Damage
-{variant:1}(80-120)% increased Lightning Damage
+{version:2}(80-120)% increased Spell Damage
+{version:1}(80-120)% increased Lightning Damage
 (10-20)% increased Cast Speed
 (20-30)% increased Mana Regeneration Rate
-{variant:2}(20-40)% increased chance to Shock
+{version:2,3}(20-40)% increased chance to Shock
 Trigger Spark Skill on killing a Shocked Enemy
+{version:3}UniqueMoreSpellDamageOnStaff3
 ]],[[
 The Raven's Flock
 Perching Staff
@@ -66,42 +70,48 @@ Minions have (10-20)% chance to inflict Gruelling Madness on Hit
 ]],[[
 The Searing Touch
 Pyrophyte Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Solar Orb
-(80-120)% increased Fire Damage
+{version:1,2}(80-120)% increased Fire Damage
 (10-20)% increased Cast Speed
 100% increased Flammability Magnitude
 100% increased Ignite Magnitude
-{variant:2}Ignites you inflict spread to other Enemies that
-{variant:2}stay within 1.5 metres for 0.5 seconds
+{version:2,3}Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+{version:3}UniqueMoreFireSpellDamageOnWeapon1
 ]],[[
 Sire of Shards
 Chiming Staff
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Sigil of Power
-(80-120)% increased Spell Damage
+{version:1}(80-120)% increased Spell Damage
 (10-20)% increased Cast Speed
 +(5-10)% to all Elemental Resistances
 20% increased Light Radius
 Spells fire 4 additional Projectiles
 Spells fire Projectiles in a circle
+{version:2}UniqueMoreSpellDamageOnStaff1
 ]],[[
 Taryn's Shiver
 Gelid Staff
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Freezing Shards
-{variant:1}UniqueColdDamageOnWeapon1
-{variant:2}(80-120)% increased Spell Damage
+{version:1}UniqueColdDamageOnWeapon1
+{version:2}(80-120)% increased Spell Damage
 (10-20)% increased Cast Speed
-{variant:1}100% increased Freeze Buildup
-{variant:2}30% increased Freeze Buildup
-{variant:1}Enemies Frozen by you take 50% increased Damage
-{variant:2}Enemies Frozen by you take 100% increased Damage
+{version:1}100% increased Freeze Buildup
+{version:2,3}30% increased Freeze Buildup
+{version:1}Enemies Frozen by you take 50% increased Damage
+{version:2,3}Enemies Frozen by you take 100% increased Damage
+{version:3}UniqueMoreSpellDamageOnStaff2
 ]],[[
 The Whispering Ice
 Permafrost Staff
@@ -130,7 +140,7 @@ Variant: Current
 {variant:1}Adds (3-5) to (9-11) Physical Damage
 {variant:2}Adds (8-12) to (16-18) Physical Damage
 +(10-15) to Strength
-Inflicts Bleeding on Hit
+Causes Bleeding on Hit
 (4-5) to (8-10) Physical Thorns damage
 ]],[[
 Collapsing Horizon
@@ -193,15 +203,18 @@ Implicits: 1
 ]],[[
 The Sentry
 Gothic Quarterstaff
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}No Physical Damage
-{variant:1}Adds (8-12) to (16-20) Fire Damage
-{variant:2}Adds (25-32) to (40-50) Fire Damage
-{variant:2}+(30-50) to Accuracy Rating
-+(20-30)% to Fire Resistance
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}No Physical Damage
+{version:1}Adds (8-12) to (16-20) Fire Damage
+{version:2,3}Adds (25-32) to (40-50) Fire Damage
+{version:2}+(30-50) to Accuracy Rating
+{version:1,2}+20% to Fire Resistance
+{version:3}+(20-30)% to Fire Resistance
 100% increased Flammability Magnitude
 30% increased Light Radius
+{version:3}UniqueIgnitesFasterBurnPerRecentIgnite1
 ]],[[
 The Unborn Lich
 Ravenous Staff

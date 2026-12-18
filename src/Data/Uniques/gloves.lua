@@ -26,8 +26,8 @@ Bolstered Mitts
 League: Dawn of the Hunt
 (60-100)% increased Armour
 (20-30)% increased Critical Damage Bonus
-Critical Hits Impale
 (20-31) to (32-49) Physical Thorns damage
+UniqueImpaleOnCriticalHit1
 UniqueCriticalsCannotConsumeImpale1
 ]],[[
 Facebreaker
@@ -65,24 +65,29 @@ Share Charges with Allies in your Presence
 Empire's Grasp
 Titan Mitts
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
 (150-200)% increased Armour
 +(20-30) to Strength
 Gain (30-50) Life per enemy killed
-(10-20)% increased Global Physical Damage
+{version:1}(10-20)% increased Global Physical Damage
 Knockback direction is reversed
+{version:2}UniqueSunderOnKnockback1
 ]],[[
 Treefingers
 Riveted Mitts
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 (30-60)% increased Armour
-{variant:1}Adds (3-5) to (6-8) Physical Damage to Attacks
-{variant:2,3}Adds (6-10) to (12-16) Physical Damage to Attacks
-{variant:2,3}5% reduced Attack Speed
-{variant:3}+(15-20) to Strength
-{variant:2,3}(20-30)% increased Stun Buildup
+{version:1}Adds (3-5) to (6-8) Physical Damage to Attacks
+{version:2,3,4}Adds (6-10) to (12-16) Physical Damage to Attacks
+{version:2,3,4}5% reduced Attack Speed
+{version:3,4}+(15-20) to Strength
+{version:2,3,4}(20-30)% increased Stun Buildup
 Giant's Blood
+{version:4}UniqueIgnoreRequirementsOfMainHandWeapon1
 ]],
 -- Gloves: Evasion
 [[
@@ -111,11 +116,19 @@ Raven-Touched
 ]],[[
 Idle Hands
 Sectioned Bracers
-(40-60)% increased Evasion Rating
-+(60-100) to Accuracy Rating
-+(15-25) to Intelligence
-25% increased Attack Speed while on Full Mana
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Idle Hands
+{version:2}+(30-50) to Evasion Rating
+{version:2}+(30-50) to maximum Energy Shield
+{version:1}(40-60)% increased Evasion Rating
+{version:1}+(60-100) to Accuracy Rating
+{version:1}+(5-10) to Intelligence
+{version:2}+(15-25) to Intelligence
+{version:1}25% increased Attack Speed while on Full Mana
 You count as on Full Mana while at 90% of maximum Mana or above
+{version:2}UniqueIncreasedSkillSpeedFullMana1
 ]],[[
 Maligaro's Virtuosity
 Fine Bracers
@@ -156,15 +169,19 @@ Targets can be affected by +1 of your Poisons at the same time
 [[
 Candlemaker
 Sombre Gloves
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Candlemaker's Incinerate
 (50-80)% increased Energy Shield
-{variant:2}(30-50)% increased Fire Damage
-{variant:2}(10-20)% reduced Cold Damage
-{variant:1}+(15-30)% to Fire Resistance
-{variant:2}+(20-40)% to Fire Resistance
-{variant:1}-(30-15)% to Cold Resistance
-{variant:2}-(20-10)% to Cold Resistance
+{version:2}(20-40)% increased Fire Damage
+{version:3}(30-50)% increased Fire Damage
+{version:2,3}(10-20)% reduced Cold Damage
+{version:1}+(15-30)% to Fire Resistance
+{version:2,3}+(20-40)% to Fire Resistance
+{version:1}-(30-15)% to Cold Resistance
+{version:2,3}-(20-10)% to Cold Resistance
 Flammability Magnitude is doubled
 ]],[[
 Demon Stitcher
@@ -176,12 +193,14 @@ Sacrifice (5-15)% of maximum Life to gain that much Energy Shield when you Cast 
 ]],[[
 Doedre's Tenure
 Stitched Gloves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}+(20-30) to maximum Energy Shield
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}+(20-30) to maximum Energy Shield
 100% increased Spell Damage
-(15-25)% reduced Cast Speed
+{version:1,2}(15-25)% reduced Cast Speed
 +(10-15) to Intelligence
+{version:3}UniqueTotalCastTime1
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -211,26 +230,32 @@ Your Hits can Penetrate Elemental Resistances down to a minimum of -50%
 Nightscale
 Pauascale Gloves
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Siren's Scales
 (60-100)% increased Energy Shield
-(30-40)% increased Critical Hit Chance
+{version:1}(30-50)% increased Critical Hit Chance
+{version:2}(30-40)% increased Critical Hit Chance
 +(10-20) to Intelligence
 +(20-30)% to Cold Resistance
-100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
-Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
+{version:1}150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:2}100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:1}Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
 ]],[[
 Painter's Servant
 Torn Gloves
 Variant: Pre 0.1.1
 Variant: Current
-{variant:2}Gain (5-10)% of Elemental Damage as Extra Fire Damage
-{variant:2}Gain (5-10)% of Elemental Damage as Extra Lightning Damage
-{variant:2}Gain (5-10)% of Elemental Damage as Extra Cold Damage
-33% of Elemental Damage Converted to Fire Damage
-33% of Elemental Damage Converted to Lightning Damage
-33% of Elemental Damage Converted to Cold Damage
 {variant:1}+(5-10)% to Fire Resistance
 {variant:1}+(5-10)% to Cold Resistance
 {variant:1}+(5-10)% to Lightning Resistance
+{variant:2}Gain (5-10)% of Elemental Damage as Extra Cold Damage
+{variant:2}Gain (5-10)% of Elemental Damage as Extra Fire Damage
+{variant:2}Gain (5-10)% of Elemental Damage as Extra Lightning Damage
+33% of Elemental Damage Converted to Cold Damage
+33% of Elemental Damage Converted to Fire Damage
+33% of Elemental Damage Converted to Lightning Damage
 ]],
 -- Gloves: Armour/Evasion
 [[
@@ -259,13 +284,15 @@ No Inherent loss of Rage
 ]],[[
 Deathblow
 Doubled Gauntlets
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 (100-150)% increased Armour and Evasion
-{variant:2}(5-10)% increased Attack Speed
+{version:2,3}(5-10)% increased Attack Speed
 Gain (20-30) Life per enemy killed
 Gain (20-30) Mana per enemy killed
 Culling Strike
+{version:3}UniqueReapersTouchOnKill1
 ]],[[
 Jarngreipr
 Ringmail Gauntlets
@@ -281,23 +308,30 @@ Valako's Vice
 Plate Gauntlets
 League: Dawn of the Hunt
 (50-100)% increased Armour and Evasion
-100% of Fire damage Converted to Lightning damage
 (5-10)% increased Attack Speed
 +(20-30) to Strength
 +(20-30) to Dexterity
 +(30-50)% to Lightning Resistance
+100% of Fire damage Converted to Lightning damage
 ]],
 -- Gloves: Armour/Energy Shield
 [[
 Blueflame Bracers
 Goldcast Cuffs
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}+20 to maximum Energy Shield
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Frostflame
+{version:2}+20 to maximum Energy Shield
+{version:3}(120-160)% increased Armour and Energy Shield
+{version:1,2}+(10-20) to Intelligence
+{version:1,2}+(5-15)% to Fire Resistance
+{version:3}+(20-30)% to Fire Resistance
+{version:1,2}+(5-15)% to Cold Resistance
+{version:3}+(20-30)% to Cold Resistance
+{version:3}Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
 100% of Fire Damage Converted to Cold Damage
-+(10-20) to Intelligence
-+(20-30)% to Fire Resistance
-+(20-30)% to Cold Resistance
 ]],[[
 Gravebind
 Rope Cuffs
@@ -374,9 +408,9 @@ Variant: Current
 (30-50)% increased Evasion and Energy Shield
 (4-6)% increased Attack Speed
 {variant:3}Cannot inflict Elemental Ailments
-All Damage from Hits Contributes to Poison Magnitude
 {variant:1}(5-10)% chance to Poison on Hit
 {variant:2,3}(20-30)% chance to Poison on Hit
+All Damage from Hits Contributes to Poison Magnitude
 ]],[[
 Thunderfist
 Utility Wraps

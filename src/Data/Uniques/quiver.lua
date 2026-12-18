@@ -20,8 +20,8 @@ Visceral Quiver
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Implicits: 1
 (20-30)% increased Critical Hit Chance for Attacks
-Attacks Gain (10-20)% of Physical Damage as extra Chaos Damage
 (10-15)% reduced Attack Speed
+Attacks Gain (10-20)% of Physical Damage as extra Chaos Damage
 Chaos Damage from Hits also Contributes to Freeze Buildup
 Chaos Damage from Hits also Contributes to Electrocute Buildup
 ]],[[
@@ -67,7 +67,7 @@ Implicits: 1
 Gain (2-3) Life per Enemy Hit with Attacks
 (5-10)% increased Attack Speed
 Gain 5 Life per Enemy Hit with Attacks
-+(15-25)% Surpassing chance to Pierce a target
+(15-25)% chance to Pierce an Enemy
 {variant:1}Bow Attacks consume 10% of your maximum Life Flask Charges if possible to deal added Physical damage equal to 5% of Flask's Life Recovery amount
 {variant:2}Bow Attacks consume 10% of your maximum Life Flask Charges if possible to deal added Physical damage equal to (5-10)% of Flask's Life Recovery amount
 ]],[[

@@ -22,25 +22,29 @@ UniqueDamageGainedAsChaosPerCost1
 ]],[[
 Dusk Vigil
 Ashen Staff
-Variant: Pre 0.4.0
-Variant: Current
-{variant:2}UniqueDamageGainedAsFire3
-{variant:1}UniqueSpellDamageOnWeapon3[60,80]
-{variant:2}UniqueSpellDamageOnWeapon3
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueDamageGainedAsFire3
+{version:1}UniqueSpellDamageOnWeapon3[60,80]
+{version:2}UniqueSpellDamageOnWeapon3
 UniqueLifeGainedFromEnemyDeath9
 UniqueManaRegeneration20
 UniqueTriggerEmberFusilladeOnSpellCast1
+{version:3}UniqueMoreSpellDamageOnStaff5
 ]],[[
 Earthbound
 Voltaic Staff
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLightningDamageOnWeapon1
-{variant:2}UniqueSpellDamageOnWeapon11
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLightningDamageOnWeapon1
+{version:2}UniqueSpellDamageOnWeapon11
 UniqueIncreasedCastSpeed10
 UniqueManaRegeneration25
-{variant:2}UniqueShockChanceIncrease4
+{version:2,3}UniqueShockChanceIncrease4
 UniqueTriggerSparkOnKillingShockedEnemy1
+{version:3}UniqueMoreSpellDamageOnStaff3
 ]],[[
 The Raven's Flock
 Perching Staff
@@ -53,34 +57,41 @@ UniqueSpiritReservationEfficiency1
 ]],[[
 The Searing Touch
 Pyrophyte Staff
-Variant: Pre 0.4.0
-Variant: Current
-UniqueFireDamageOnWeapon1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueFireDamageOnWeapon1
 UniqueIncreasedCastSpeed4
 UniqueIgniteChanceIncrease1
 UniqueIgniteEffect2
-{variant:2}UniqueStaffIgniteProliferation1
+{version:2,3}UniqueStaffIgniteProliferation1
+{version:3}UniqueMoreFireSpellDamageOnWeapon1
 ]],[[
 Sire of Shards
 Chiming Staff
 League: Dawn of the Hunt
-UniqueSpellDamageOnWeapon7
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueSpellDamageOnWeapon7
 UniqueIncreasedCastSpeed13
 UniqueAllResistances22
 UniqueLightRadius18
 UniqueSpellAdditionalProjectilesInCircle1
+{version:2}UniqueMoreSpellDamageOnStaff1
 ]],[[
 Taryn's Shiver
 Gelid Staff
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueColdDamageOnWeapon1
-{variant:2}UniqueSpellDamageOnWeapon10
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueColdDamageOnWeapon1
+{version:2}UniqueSpellDamageOnWeapon10
 UniqueIncreasedCastSpeed5
-{variant:1}UniqueFreezeDamageIncrease1[100,100]
-{variant:2}UniqueFreezeDamageIncrease1
-{variant:1}UniqueFrozenMonstersTakeIncreasedDamage1[50,50]
-{variant:2}UniqueFrozenMonstersTakeIncreasedDamage1
+{version:1}UniqueFreezeDamageIncrease1[100,100]
+{version:2,3}UniqueFreezeDamageIncrease1
+{version:1}UniqueFrozenMonstersTakeIncreasedDamage1[50,50]
+{version:2,3}UniqueFrozenMonstersTakeIncreasedDamage1
+{version:3}UniqueMoreSpellDamageOnStaff2
 ]],[[
 The Whispering Ice
 Permafrost Staff
@@ -162,15 +173,18 @@ UniqueWeaponDamagePerStrength1
 ]],[[
 The Sentry
 Gothic Quarterstaff
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueLocalNoWeaponPhysicalDamage3
-{variant:1}UniqueLocalAddedFireDamage3[8,12][16,20]
-{variant:2}UniqueLocalAddedFireDamage3
-{variant:2}UniqueLocalIncreasedAccuracy6
-UniqueFireResist13
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueLocalNoWeaponPhysicalDamage3
+{version:1}UniqueLocalAddedFireDamage3[8,12][16,20]
+{version:2,3}UniqueLocalAddedFireDamage3
+{version:2}UniqueLocalIncreasedAccuracy6
+{version:1,2}UniqueFireResist13[20,20]
+{version:3}UniqueFireResist13
 UniqueIgniteChanceIncrease2
 UniqueLightRadius8
+{version:3}UniqueIgnitesFasterBurnPerRecentIgnite1
 ]],[[
 The Unborn Lich
 Ravenous Staff

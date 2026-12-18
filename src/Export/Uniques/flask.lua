@@ -16,12 +16,14 @@ Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
 Version: Pre 0.4.0
 Version: Pre 0.5.0
+Version: Pre 1.0.0
 Version: Current
 {version:1,2}UniqueFlaskFullInstantRecovery1
 UniqueFlaskChargesUsed1
 {version:1}UniqueFlaskOverhealToGuard1[10,10]
 {version:2}UniqueFlaskOverhealToGuard1
 {version:3}UniqueFlaskWardGainedAsGuard1
+{version:4}UniqueFlaskWardGainedAsGuard2
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -68,7 +70,10 @@ UniqueManaFlaskRecoveryCanOverflowManaDuringEffect1
 Arakaali's Gift
 Antidote Charm
 League: Dawn of the Hunt
-UniqueCharmRecoverLifeBasedOnManaFlask1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueCharmRecoverLifeBasedOnManaFlask1[15,20]
+{version:2}UniqueCharmRecoverLifeBasedOnManaFlask1
 UniqueCharmRecoverManaBasedOnLifeFlask1
 ]],[[
 Beira's Anguish

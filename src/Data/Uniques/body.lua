@@ -83,13 +83,16 @@ Take no Extra Damage from Critical Hits
 ]],[[
 Edyrn's Tusks
 Iron Cuirass
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 (120-160)% increased Armour
-{variant:1}10% chance to inflict Bleeding
-{variant:2}50% chance to inflict Bleeding
-50% reduced Slowing Potency of Debuffs on You
+{version:1}10% chance to inflict Bleeding on Hit
+{version:2}50% chance to inflict Bleeding on Hit
+{version:1,2}50% reduced Slowing Potency of Debuffs on You
+{version:3}Cannot be Heavy Stunned while Sprinting
 (15-20) to (25-30) Physical Thorns damage
+{version:3}UniqueSpiritOfTheBoar1
 ]],[[
 Geofri's Sanctuary
 Revered Vestments
@@ -169,12 +172,15 @@ Variant: Current
 [[
 Ashrend
 Pathfinder Coat
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Oaksworn Flame
 +(40-60) to maximum Life
-{variant:2}+(10-20) to Strength
-{variant:1}+(20-30)% to Fire Resistance
-{variant:2}+(30-40)% to Fire Resistance
+{version:2,3}+(10-20) to Strength
+{version:1}+(20-30)% to Fire Resistance
+{version:2,3}+(30-40)% to Fire Resistance
 Cannot be Ignited
 -10 Physical Damage taken from Attack Hits
 ]],[[
@@ -193,27 +199,37 @@ Raven-Touched
 ]],[[
 Briskwrap
 Rhoahide Coat
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:2,3}(60-100)% increased Evasion Rating
-(40-60)% increased Flask Life Recovery rate
-(40-60)% increased Flask Mana Recovery rate
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+{version:2,3,4}(60-100)% increased Evasion Rating
+{version:1,2,3}(40-60)% increased Flask Life Recovery rate
+{version:1,2,3}(40-60)% increased Flask Mana Recovery rate
 +(20-30) to Dexterity
 +(20-30)% to Cold Resistance
-{variant:3}Gain Deflection Rating equal to (20-30)% of Evasion Rating
+{version:3,4}Gain Deflection Rating equal to (20-30)% of Evasion Rating
+{version:4}UniqueConsumeNearbyCorpse1
+{version:4}UniqueFrenzyChargeBloodCoatedArtVariation1
+{version:4}UniqueFrenzyChargeOnCorpseConsume1
+{version:4}UniqueLifeFlaskChargeOnCorpseConsume1
+{version:4}UniqueManaFlaskChargeOnCorpseConsume1
 ]],[[
 Bristleboar
 Leather Vest
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}(40-80)% increased Evasion Rating
-{variant:2}50% reduced Evasion Rating
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}(40-80)% increased Evasion Rating
+{version:2,3}50% reduced Evasion Rating
 +(40-60) to maximum Life
-{variant:2}(3-5) Life Regeneration per second
-{variant:1}Gain 3 Rage when Hit by an Enemy
-{variant:2}Gain 5 Rage when Hit by an Enemy
-Gain 30 Rage when Critically Hit by an Enemy
+{version:2}(3-5) Life Regeneration per second
+{version:1}Gain 3 Rage when Hit by an Enemy
+{version:2,3}Gain 5 Rage when Hit by an Enemy
+{version:1,2}Gain 10 Rage when Critically Hit by an Enemy
+{version:3}Gain 30 Rage when Critically Hit by an Enemy
+{version:3}+(15-20) to Maximum Rage
+{version:3}UniqueLifeRegenPerRage1
 ]],[[
 Dustbloom
 Studded Vest
@@ -224,9 +240,13 @@ Gain 1 Fragile Regrowth each second
 ]],[[
 Foxshade
 Quilted Vest
-+(80-120) to Evasion Rating
+Version: Pre 1.0.0
+Version: Current
+{version:1}+(50-70) to Evasion Rating
+{version:2}+(80-120) to Evasion Rating
 +(20-30) to Dexterity
-20% increased Movement Speed when on Full Life
+{version:1}10% increased Movement Speed when on Full Life
+{version:2}20% increased Movement Speed when on Full Life
 100% increased Evasion Rating when on Full Life
 ]],[[
 Hyrri's Ire
@@ -250,14 +270,18 @@ Evasion Rating is doubled if you have not been Hit Recently
 ]],[[
 Quatl's Molt
 Serpentscale Coat
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:2,3}(60-80)% increased Evasion Rating
-{variant:1}+(30-50) to maximum Life
-{variant:2,3}+(60-80) to maximum Life
-+(17-31)% to Chaos Resistance
-{variant:3}Gain Deflection Rating equal to (40-60)% of Evasion Rating
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:4}Grants Skill: Level (1-20) Serpent Bearer
+{version:2,3,4}(60-80)% increased Evasion Rating
+{version:1}+(30-50) to maximum Life
+{version:2,3,4}+(60-80) to maximum Life
+{version:1,2,3}+(17-23)% to Chaos Resistance
+{version:4}+(17-31)% to Chaos Resistance
+{version:3,4}Gain Deflection Rating equal to (40-60)% of Evasion Rating
 (10-20) Life Regeneration per second
 Cannot be Poisoned
 ]],[[
@@ -304,8 +328,8 @@ Implicits: 1
 (100-150)% increased Evasion Rating
 +(80-120) to maximum Life
 +(10-30) to Spirit
-(40-60)% reduced Duration of Bleeding on You
 (40-60)% reduced Poison Duration on you
+(40-60)% reduced Duration of Bleeding on You
 You can have two Companions of different types
 ]],
 
@@ -465,13 +489,15 @@ Variant: Current
 ]],[[
 Belly of the Beast
 Explorer Armour
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 (100-150)% increased Armour and Evasion
 +(100-150) to maximum Life
 +(100-150) to Stun Threshold
+{version:3}Life Recovery from Flasks can Overflow Maximum Life
 Life Recovery from Flasks is instant
-{variant:2}(25-30) to (35-40) Physical Thorns damage
+{version:2,3}(25-30) to (35-40) Physical Thorns damage
 ]],[[
 Coat of Red
 Chain Mail
@@ -496,8 +522,11 @@ Enemies in your Presence have no Elemental Resistances
 ]],[[
 Doryani's Prototype
 Scale Mail
+Version: Pre 1.0.0
+Version: Current
 (50-100)% increased Armour and Evasion
 +(60-80) to maximum Life
+{version:2}-(40-20)% to Lightning Resistance
 +100% of Armour also applies to Lightning Damage
 Enemies in your Presence have Lightning Resistance equal to yours
 Lightning Resistance does not affect Lightning damage taken
@@ -609,8 +638,8 @@ Variant: Current
 (50-100)% increased Armour and Energy Shield
 {variant:1}25% reduced maximum Life
 {variant:2}(10-15)% increased maximum Life
+Life Leech can Overflow Maximum Life
 (40-60)% reduced Duration of Bleeding on You
-Life Leech can Overflow maximum Life
 ]],[[
 Decree of Loyalty
 Ancient Mail
@@ -624,9 +653,12 @@ Damage over Time cannot bypass your Energy Shield
 ]],[[
 Enfolding Dawn
 Pilgrim Vestments
+Version: Pre 1.0.0
+Version: Current
 (50-100)% increased Armour and Energy Shield
 +100 to Spirit
-+(10-20)% to all Elemental Resistances
+{version:1}+(5-15)% to all Elemental Resistances
+{version:2}+(10-20)% to all Elemental Resistances
 Gain no inherent bonus from Intelligence
 ]],[[
 Reverie
@@ -651,10 +683,17 @@ Implicits: 1
 ]],[[
 Icetomb
 Mail Vestments
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Arctic Tomb
+{version:2}(120-160)% increased Armour and Energy Shield
+{version:2}+(60-100) to maximum Mana
 +(20-30) to Strength
 +(20-30) to Intelligence
-+75% to Cold Resistance
-Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
+{version:1}+(30-40)% to Cold Resistance
+{version:2}+75% to Cold Resistance
+{version:1}Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
 ]],[[
 The Mutable Star
 Cleric Vestments
@@ -662,9 +701,9 @@ League: Dawn of the Hunt
 (100-150)% increased Armour and Energy Shield
 (50-100)% increased Energy Shield Recharge Rate
 (25-35) Life Regeneration per second
-(30-50)% reduced Duration of Bleeding on You
 (30-50)% reduced Ignite Duration on you
 Defend against Hits as though you had 1% more Armour per 1% current Energy Shield
+(30-50)% reduced Duration of Bleeding on You
 ]],[[
 Sacrosanctum
 Corvus Mantle
@@ -732,10 +771,16 @@ Gain (30-50)% of Maximum Mana as Armour
 [[
 Apron of Emiran
 Hermit Garb
-(100-150)% increased Evasion and Energy Shield
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Guillotine
+{version:1}(30-50)% increased Evasion and Energy Shield
+{version:2}(100-150)% increased Evasion and Energy Shield
+{version:2}+(50-60) to maximum Life
 +(10-20) to Dexterity
-(40-60)% reduced Duration of Bleeding on You
 Bleeding you inflict is Aggravated
+{version:1}(40-60)% reduced Duration of Bleeding on You
 ]],[[
 Cospri's Will
 Assassin Garb
@@ -761,11 +806,14 @@ Variant: Current
 Forgotten Warden
 Primal Markings
 League: Runes of Aldur
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Spirit Vessel
-(150-200)% increased Evasion and Energy Shield
-+(20-30) to Dexterity
 +(70-100) to Deflection Rating per 50 missing Energy Shield
+{version:1}(200-300)% increased Evasion and Energy Shield
+{version:2}(150-200)% increased Evasion and Energy Shield
++(20-30) to Dexterity
 Companions have (30-50)% increased maximum Life
 (10-15)% of Damage from Deflected Hits is taken from Damageable Companion's Life before you
 ]],[[
@@ -781,14 +829,18 @@ You have a Smoke Cloud around you while stationary
 ]],[[
 Redflare Conduit
 Anchorite Garb
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:3}(80-100)% increased Evasion and Energy Shield
 +(50-70) to maximum Mana
-{variant:1}+(20-30)% to Lightning Resistance
-{variant:2}+(20-30)% to Lightning Resistance
+{version:1}+(20-30)% to Lightning Resistance
+{version:2,3}+(20-30)% to Lightning Resistance
+{version:3}+3 to Maximum Power Charges
 20% chance to gain a Power Charge on Hit
 Lose all Power Charges on reaching maximum Power Charges
 Shocks you when you reach maximum Power Charges
+{version:3}UniquePowerChargeRedflareConduitArtVariation1
 ]],[[
 Sierran Inheritance
 Marabout Garb
@@ -857,9 +909,6 @@ Variant: Current
 Sockets: S S S S
 {variant:28}(200-300)% increased Armour, Evasion and Energy Shield
 {variant:29}(300-400)% increased Armour, Evasion and Energy Shield
-{variant:1}+10 to Spirit per Socket filled
-{variant:2}+(6-10) to Spirit per Socket filled
-{variant:3}+(10-14) to Spirit per Socket filled
 {variant:18}+(4-6) to all Attributes per Socket filled
 {variant:19}+(5-7) to all Attributes per Socket filled
 {variant:17}5% increased Attributes per Socket filled
@@ -882,6 +931,9 @@ Sockets: S S S S
 {variant:14}+10% to all Elemental Resistances per Socket filled
 {variant:15}+(5-7)% to all Elemental Resistances per Socket filled
 {variant:16}+(8-10)% to all Elemental Resistances per Socket filled
+{variant:1}+10 to Spirit per Socket filled
+{variant:2}+(6-10) to Spirit per Socket filled
+{variant:3}+(10-14) to Spirit per Socket filled
 {variant:22}+(40-60) to Stun Threshold per Socket filled
 {variant:23}+(70-90) to Stun Threshold per Socket filled
 ]],[[

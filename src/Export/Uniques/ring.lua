@@ -162,12 +162,14 @@ UniqueConsecratedGroundStationaryRing1
 ]],[[
 Glowswarm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedMana35
 UniqueFlaskManaRecoveryRate3
-UniqueManaFlaskChargeGeneration2
-{variant:2}UniqueGuardFromManaFlask1
+{version:1,2}UniqueManaFlaskChargeGeneration2[10,15]
+{version:3}UniqueManaFlaskChargeGeneration2
+{version:2,3}UniqueGuardFromManaFlask1
 ]],[[
 Heartbound Loop
 Pearl Ring
@@ -210,11 +212,13 @@ UniqueAllDefences1
 ]],[[
 Original Sin
 Amethyst Ring
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueChaosResist21
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueChaosResist21
 UniqueElementalDamageConvertToChaos1
-{variant:1}UniqueChaosResistanceIsZero1
+{version:1}UniqueChaosResistanceIsZero1
+{version:3}UniqueEnemiesInPresenceHaveNoChaosResistance1
 ]],[[
 Perandus Seal
 Gold Ring
@@ -254,14 +258,16 @@ UniqueAllAttributes9
 ]],[[
 Seed of Cataclysm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
-UniqueSpellCriticalStrikeChance3
-{variant:1}UniqueSpellCriticalStrikeMultiplier1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueSpellCriticalStrikeChance3[30,50]
+{version:3}UniqueSpellCriticalStrikeChance3
+{version:1}UniqueSpellCriticalStrikeMultiplier1
 UniqueChaosResist20
 UniqueManaCostReduction2
-{variant:2}UniqueSpellCriticalStrikeMultiplierPerSpellCritRecently1
-{variant:2}UniqueChanceForSpellCriticalHitsToBeLucky1
+{version:2,3}UniqueSpellCriticalStrikeMultiplierPerSpellCritRecently1
+{version:2,3}UniqueChanceForSpellCriticalHitsToBeLucky1
 ]],[[
 Snakepit
 Pearl Ring
@@ -302,12 +308,15 @@ UniqueHitDamageAgainstEnemiesInPresence1
 Venopuncture
 Iron Ring
 League: Dawn of the Hunt
+Version: Pre 1.0.0
+Version: Current
 UniqueAddedPhysicalDamage7
 UniqueStrength20
 UniqueChilledWhileBleeding1
 UniqueNonChilledEnemiesBleedAndChill1
-UniqueGlobalChanceToBleed2
+{version:1}UniqueGlobalChanceToBleed2
 UniqueBleedEffect1
+{version:2}UniqueShatterChilledEnemies1
 ]],[[
 Ventor's Gamble
 Gold Ring

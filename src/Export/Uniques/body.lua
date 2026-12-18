@@ -79,13 +79,16 @@ UniqueTakeNoExtraDamageFromCriticalStrikes1
 ]],[[
 Edyrn's Tusks
 Iron Cuirass
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent19
-{variant:1}UniqueGlobalChanceToBleed1[10,10]
-{variant:2}UniqueGlobalChanceToBleed1
-UniqueSlowPotency1
+{version:1}UniqueGlobalChanceToBleed1[10,10]
+{version:2}UniqueGlobalChanceToBleed1
+{version:1,2}UniqueSlowPotency1
 UniqueAttackerTakesDamage3
+{version:3}UniqueCannotBeStunnedWhileSprinting1
+{version:3}UniqueSpiritOfTheBoar1
 ]],[[
 Geofri's Sanctuary
 Revered Vestments
@@ -161,14 +164,16 @@ UniquePhysicalDamagePreventedRecoup1
 [[
 Ashrend
 Pathfinder Coat
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedLife16
-{variant:2}UniqueStrength31
-{variant:1}UniqueFireResist8[20,30]
-{variant:2}UniqueFireResist8
+{version:2,3}UniqueStrength31
+{version:1}UniqueFireResist8[20,30]
+{version:2,3}UniqueFireResist8
 UniqueCannotBeIgnited1
 UniquePhysicalAttackDamageTaken1
+{version:3}UniqueGrantsSkillFlameOaksworn1
 ]],[[
 The Auspex
 Exquisite Vest
@@ -183,27 +188,37 @@ UniqueCanBeInstilled
 ]],[[
 Briskwrap
 Rhoahide Coat
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent22
-UniqueFlaskLifeRecoveryRate2
-UniqueFlaskManaRecoveryRate1
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+{version:2,3,4}UniqueLocalIncreasedEvasionRatingPercent22
+{version:1,2,3}UniqueFlaskLifeRecoveryRate2
+{version:1,2,3}UniqueFlaskManaRecoveryRate1
 UniqueDexterity11
 UniqueColdResist10
-{variant:3}UniqueEvasionAppliesToDeflection1
+{version:3,4}UniqueEvasionAppliesToDeflection1
+{version:4}UniqueConsumeNearbyCorpse1
+{version:4}UniqueFrenzyChargeBloodCoatedArtVariation1
+{version:4}UniqueFrenzyChargeOnCorpseConsume1
+{version:4}UniqueLifeFlaskChargeOnCorpseConsume1
+{version:4}UniqueManaFlaskChargeOnCorpseConsume1
 ]],[[
 Bristleboar
 Leather Vest
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}UniqueLocalIncreasedEvasionRatingPercent5[40,80]
-{variant:2}UniqueLocalIncreasedEvasionRatingPercent5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionRatingPercent5[40,80]
+{version:2,3}UniqueLocalIncreasedEvasionRatingPercent5
 UniqueIncreasedLife4
-{variant:2}UniqueLifeRegeneration15
-{variant:1}UniqueGainRageWhenHit1[3,3]
-{variant:2}UniqueGainRageWhenHit1
-UniqueGainRageWhenCrit1
+{version:2}UniqueLifeRegeneration15
+{version:1}UniqueGainRageWhenHit1[3,3]
+{version:2,3}UniqueGainRageWhenHit1
+{version:1,2}UniqueGainRageWhenCrit1[10,10]
+{version:3}UniqueGainRageWhenCrit1
+{version:3}UniqueLifeRegenPerRage1
+{version:3}UniqueMaximumRage2
 ]],[[
 Dustbloom
 Studded Vest
@@ -213,9 +228,13 @@ UniqueFragileRegrowth1
 ]],[[
 Foxshade
 Quilted Vest
-UniqueLocalIncreasedEvasionRating2
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionRating2[50,70]
+{version:2}UniqueLocalIncreasedEvasionRating2
 UniqueDexterity8
-UniqueMovementVelocityOnFullLife1
+{version:1}UniqueMovementVelocityOnFullLife1[10,10]
+{version:2}UniqueMovementVelocityOnFullLife1
 UniqueGlobalEvasionOnFullLife1
 ]],[[
 Hyrri's Ire
@@ -237,16 +256,19 @@ UniqueCanEvadeAllDamageNotHitRecently1
 ]],[[
 Quatl's Molt
 Serpentscale Coat
-Variant: Pre 0.1.1
-Variant: Pre 0.3.0
-Variant: Current
-{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent23
-{variant:1}UniqueIncreasedLife1[30,50]
-{variant:2,3}UniqueIncreasedLife1
-UniqueChaosResist8
+Version: Pre 0.1.1
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+{version:2,3,4}UniqueLocalIncreasedEvasionRatingPercent23
+{version:1}UniqueIncreasedLife1[30,50]
+{version:2,3,4}UniqueIncreasedLife1
+{version:1,2,3}UniqueChaosResist8[17,23]
+{version:4}UniqueChaosResist8
 UniqueLifeRegeneration1
 UniqueCannotBePoisoned1
-{variant:3}UniqueEvasionAppliesToDeflection2
+{version:3,4}UniqueEvasionAppliesToDeflection2
+{version:4}UniqueGrantsSerpentBearer1
 ]],[[
 Queen of the Forest
 Smuggler Coat
@@ -439,13 +461,15 @@ UniqueChanceToAvoidDeath1
 ]],[[
 Belly of the Beast
 Explorer Armour
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion16
 UniqueIncreasedLife31
 UniqueStunThreshold11
 UniqueInstantLifeFlaskRecovery1
-{variant:2}UniqueAttackerTakesDamage6
+{version:2,3}UniqueAttackerTakesDamage6
+{version:3}UniqueLifeFlasksOvercapLife2
 ]],[[
 Coat of Red
 Chain Mail
@@ -468,11 +492,14 @@ UniqueEnemiesInPresenceNoElementalResist1
 ]],[[
 Doryani's Prototype
 Scale Mail
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEvasion13
 UniqueIncreasedLife29
 UniqueArmourAppliesToLightningDamage1
 UniqueNearbyEnemyLightningResistanceEqual1
 UniqueLightningResistNoReduction1
+{version:2}UniqueLightningResist30
 ]],[[
 The Fallen Formation
 Lamellar Mail
@@ -590,9 +617,12 @@ UniqueDamageOvertimeDoesNotBypassEnergyShield1
 ]],[[
 Enfolding Dawn
 Pilgrim Vestments
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedArmourAndEnergyShield6
 UniqueIncreasedSpirit1
-UniqueAllResistances5
+{version:1}UniqueAllResistances5[5,15]
+{version:2}UniqueAllResistances5
 UniqueNoManaPerIntelligence1
 ]],[[
 Reverie
@@ -613,10 +643,16 @@ UniqueFireResist9
 ]],[[
 Icetomb
 Mail Vestments
+Version: Pre 1.0.0
+Version: Current
 UniqueStrength10
 UniqueIntelligence9
-UniqueColdResist7
-UniqueFreezeDamageMaximumMana1
+{version:1}UniqueColdResist7[30,40]
+{version:2}UniqueColdResist7
+{version:1}UniqueFreezeDamageMaximumMana1
+{version:2}UniqueArcticTombSkill1
+{version:2}UniqueIncreasedMana55
+{version:2}UniqueLocalIncreasedArmourAndEnergyShield32
 ]],[[
 The Mutable Star
 Cleric Vestments
@@ -688,10 +724,15 @@ UniqueGainManaAsExtraArmour1
 [[
 Apron of Emiran
 Hermit Garb
-UniqueLocalIncreasedEvasionAndEnergyShield6
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield6[30,50]
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield6
 UniqueDexterity12
-UniqueReducedBleedDuration1
+{version:1}UniqueReducedBleedDuration1
 UniqueBleedsAlwaysAggravated1
+{version:2}UniqueGrantsGuillotineDrop1
+{version:2}UniqueIncreasedLife63
 ]],[[
 Cospri's Will
 Assassin Garb
@@ -716,9 +757,12 @@ UniqueIncreasedEvasionIfHitRecently1
 Forgotten Warden
 Primal Markings
 League: Runes of Aldur
+Version: Pre 1.0.0
+Version: Current
 UniqueSpiritVesselSkill1
 UniqueDeflectionRatingPerMissingEnergyShield1
-UniqueLocalIncreasedEvasionAndEnergyShield20
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield20[200,300]
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield20
 UniqueDexterity46
 UniqueCompanionLife1
 UniqueDamageFromDeflectedHitsTakenFromCompanion1
@@ -735,14 +779,18 @@ UniqueSmokeCloudWhenStationary1
 ]],[[
 Redflare Conduit
 Anchorite Garb
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedMana16
-{variant:1}UniqueLightningResist12[20,30]
-{variant:2}UniqueLightningResist12
+{version:1}UniqueLightningResist12[20,30]
+{version:2,3}UniqueLightningResist12
 UniquePowerChargeOnHit1
 UniqueLosePowerChargesOnMaxCharges1
 UniqueShockOnMaxPowerCharges1
+{version:3}UniqueLocalIncreasedEvasionAndEnergyShield21
+{version:3}UniqueMaximumPowerCharges2
+{version:3}UniquePowerChargeRedflareConduitArtVariation1
 ]],[[
 Sierran Inheritance
 Marabout Garb

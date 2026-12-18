@@ -11,8 +11,8 @@ Grants Skill: Level (1-20) Gemini Surge
 Rain Skills fire an additional Projectile
 Adds (14-21) to (25-37) Physical Damage
 +5% to Critical Hit Chance
-(15-25)% increased Reload speed
-When you Reload, triggers Gemini Surge to alternately
+(15-25)% increased Reload Speed
+When you reload, triggers Gemini Surge to alternately
 gain (2-6) Cold Surges or (2-6) Fire Surges
 ]],[[
 The Last Lament
@@ -23,7 +23,7 @@ Grants Skill: Level (1-20) Compose Requiem
 (15-25)% increased Cooldown Recovery Rate
 (250-300)% increased Physical Damage
 (10-20)% increased Attack Speed
-(40-60)% reduced Reload speed
+(40-60)% reduced Reload Speed
 Leeches (5-10)% of Physical Damage as Life
 (10-20)% chance to load a bolt into all Crossbow skills on Kill
 Sacrifice 300 Life to not consume the last bolt when firing
@@ -46,7 +46,7 @@ Implicits: 1
 (20-30)% increased Bolt Speed
 (40-60)% increased Physical Damage
 (30-40)% increased Attack Speed
-30% reduced Reload speed
+30% reduced Reload Speed
 Bolts fired by Crossbow Attacks have 100% chance to not
 expend Ammunition if you've Reloaded Recently
 ]],[[

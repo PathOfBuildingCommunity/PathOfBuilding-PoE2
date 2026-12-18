@@ -17,7 +17,7 @@ Bow Attacks have +50% Surpassing chance to fire an additional Projectile
 {variant:1,2,3}Bow Attacks fire 3 additional Arrows
 Gain (20-30) Life per enemy killed
 Gain (12-18) Mana per enemy killed
-{variant:4}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile
+{variant:4}+(250-330)% Surpassing chance to fire an additional Arrow
 ]],[[
 Doomfletch
 Composite Bow
@@ -27,8 +27,8 @@ Variant: Current
 Adds (5-7) to (10-12) Physical Damage
 +10 to Dexterity
 (30-50)% increased Mana Regeneration Rate
-{variant:1}Attacks with this Weapon Gain 50% of Physical damage as extra damage of each Element
-{variant:2}Attacks with this Weapon Gain 100% of Physical damage as extra damage of each Element
+{variant:1}Attacks with this Weapon gain 50% of Physical damage as Extra damage of each Element
+{variant:2}Attacks with this Weapon gain 100% of Physical damage as Extra damage of each Element
 ]],[[
 Fairgraves' Curse
 Artillery Bow
@@ -116,8 +116,8 @@ Variant: Pre 0.4.0
 Variant: Current
 {variant:1}Adds 1 to (200-300) Lightning Damage
 {variant:2}Adds 1 to (300-500) Lightning Damage
-100% of Lightning Damage Converted to Chaos Damage
 (10-15)% increased Attack Speed
+100% of Lightning Damage Converted to Chaos Damage
 Chaos Damage from Hits also Contributes to Shock Chance
 ]],[[
 Widowhail

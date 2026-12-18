@@ -22,13 +22,17 @@ UniquePresenceRadius3
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
-Variant: Pre 0.1.1
-Variant: Current
-UniqueIncreasedAccuracy5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueIncreasedAccuracy5
 UniqueIncreasedLife27
-{variant:2}UniqueFireResist28
+{version:2,3}UniqueFireResist28
 UniqueLightRadius11
 UniqueLifeLeechToAllies1
+{version:3}UniqueLifeLeechAlsoBasedOnFireDamage1
+{version:3}UniqueLifeLeechPhysicalAgainstIgnitedEnemies1
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent37
 ]],[[
 Deidbell
 Elite Greathelm
@@ -42,14 +46,18 @@ UniqueWarcryAreaOfEffect1
 ]],[[
 Ezomyte Peak
 Soldier Greathelm
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7
-{variant:1}UniqueIncreasedLife11[30,50]
-{variant:2}UniqueIncreasedLife11
-{variant:2}UniqueLifeRegeneration13
-UniqueAreaOfEffect1
-UniqueUnwaveringStance1
+{version:1}UniqueIncreasedLife11[30,50]
+{version:2,3}UniqueIncreasedLife11
+{version:2,3}UniqueLifeRegeneration13
+{version:1,2}UniqueAreaOfEffect1[10,20]
+{version:3}UniqueAreaOfEffect1
+{version:1,2}UniqueUnwaveringStance1
+{version:3}UniqueStunThreshold21
+{version:3}UniqueUnwaveringStanceBuffs1
 ]],[[
 Horns of Bynden
 Rusted Greathelm
@@ -106,16 +114,20 @@ UniqueLifeRegeneration20
 ]],[[
 Elevore
 Hunter Hood
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent21
-{variant:1}UniqueDexterity26[10,20]
-{variant:2,3}UniqueDexterity26
-{variant:1,2}UniqueCharmChargeGeneration1[30,30]
-{variant:3}UniqueCharmChargeGeneration1
-{variant:2}UniqueGlobalAdditionalCharm1[1,1]
-{variant:3}UniqueGlobalAdditionalCharm1
+{version:1}UniqueDexterity26[10,20]
+{version:2,3,4}UniqueDexterity26
+{version:1,2}UniqueCharmChargeGeneration1[30,30]
+{version:3}UniqueCharmChargeGeneration1
+{version:2}UniqueGlobalAdditionalCharm1[1,1]
+{version:3}UniqueGlobalAdditionalCharm1
+{version:4}UniqueCharmsNoCharges2
+{version:4}UniqueLifePerEquippedCharm1
+{version:4}UniqueUseRandomCharmWhenYouDeflect1
 ]],[[
 Goldrim
 Felt Cap
@@ -151,13 +163,18 @@ UniqueCullingStrikeThreshold1
 ]],[[
 Radiant Grief
 Lace Hood
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent1
-UniqueFireResist15
+{version:1,2}UniqueFireResist15[15,25]
+{version:3}UniqueFireResist15
 UniqueLightRadius10
-{variant:1}UniqueIgniteEnemiesInPresence1[100,100]
-{variant:2}UniqueIgniteEnemiesInPresence1
+{version:1}UniqueIgniteEnemiesInPresence1[100,100]
+{version:2}UniqueIgniteEnemiesInPresence1
+{version:3}UniqueGrantsRadianceSkill1
+{version:3}UniqueIncreasedLife65
+{version:3}UniqueLightRadiusToIgniteMagnitude1
 ]],[[
 Starkonja's Head
 Leatherbound Hood
@@ -437,16 +454,18 @@ UniqueEnemiesInPresenceLowLife1
 Keeper of the Arc
 Spiritbone Crown
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
-{variant:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
-{variant:3}UniqueLocalIncreasedArmourAndEnergyShield17
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
+{version:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
+{version:3,4}UniqueLocalIncreasedArmourAndEnergyShield17
 UniqueLifeRegeneration10
 UniqueManaRegeneration26
-{variant:1}UniqueAlternatingDamageTaken1[-30,-30]
-{variant:2,3}UniqueAlternatingDamageTaken1
+{version:1}UniqueAlternatingDamageTaken1[-30,-30]
+{version:2,3}UniqueAlternatingDamageTaken1
+{version:4}UniqueKeeperAlternatingDamageTaken1
 ]],[[
 Vestige of Darkness
 Tenebrous Crown
@@ -468,14 +487,16 @@ UniqueSetElementalResistances1
 [[
 Atsak's Sight
 Veiled Mask
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueLocalIncreasedEvasionAndEnergyShield14
-{variant:1}UniqueCriticalStrikeChance3[20,40]
-{variant:2}UniqueCriticalStrikeChance3
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueLocalIncreasedEvasionAndEnergyShield14
+{version:1}UniqueCriticalStrikeChance3[20,40]
+{version:2,3}UniqueCriticalStrikeChance3
 UniqueDexterity13
 UniqueIntelligence14
 UniquePoisonOnCrit1
+{version:3}UniqueGrantsPoisonCoating1
 ]],[[
 Glimpse of Chaos
 Tribal Mask

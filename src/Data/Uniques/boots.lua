@@ -16,14 +16,20 @@ Cannot be Light Stunned by Deflected Hits
 ]],[[
 Birth of Fury
 Stone Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}15% increased Movement Speed
-{variant:2}20% increased Movement Speed
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Flamewalker
+{version:1}15% increased Movement Speed
+{version:2,3}20% increased Movement Speed
+{version:3}+(40-60) to Armour
 +(40-60) to maximum Life
-{variant:1}+(10-20)% to Fire Resistance
-{variant:2}+(20-30)% to Fire Resistance
-Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+{version:1}+(10-20)% to Fire Resistance
+{version:2,3}+(20-30)% to Fire Resistance
+{version:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+{version:3}+25% of Armour also applies to Fire Damage
+{version:3}UniqueCannotGainFlammability1
 ]],[[
 Corpsewade
 Iron Greaves
@@ -36,25 +42,34 @@ Trigger Decompose every 1.2 metres travelled
 ]],[[
 The Infinite Pursuit
 Bronze Greaves
-Variant: Pre 0.1.1
-Variant: Current
-15% increased Movement Speed
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Bonespear Field
+{version:1,2}10% increased Movement Speed
+{version:3}15% increased Movement Speed
 (100-150)% increased Armour
 +(80-100) to maximum Life
-(80-100)% increased Chance to be afflicted by Ailments when Hit
-{variant:1}20% increased Movement Speed while affected by an Ailment
-{variant:2}25% increased Movement Speed while affected by an Ailment
+{version:1,2}(80-100)% increased Chance to be afflicted by Ailments when Hit
+{version:1}20% increased Movement Speed while affected by an Ailment
+{version:2}25% increased Movement Speed while affected by an Ailment
+{version:3}UniqueHazardCriticalDamage1
+{version:3}UniqueHazardCriticalStrikeChance1
 ]],[[
 Legionstride
 Rough Greaves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}+(50-70) to Armour
-{variant:1}(50-80)% increased Armour
-{variant:1}+(30-50) to Stun Threshold
-{variant:2}+(50-70) to Stun Threshold
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}+(50-70) to Armour
+{version:1}(50-80)% increased Armour
+{version:1}+(30-50) to Stun Threshold
+{version:2,3}+(50-70) to Stun Threshold
 +10% to Block chance
 -10 Physical damage taken from Projectile Attacks
+{version:3}20% increased Movement Speed while Sprinting
+{version:3}UniqueBlockChanceWhileSprinting1
 ]],[[
 Trampletoe
 Trimmed Greaves
@@ -64,7 +79,7 @@ Variant: Current
 {variant:2}20% increased Movement Speed
 (50-100)% increased Armour
 50% increased Attribute Requirements
-Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed
+UniqueOverkillDamagePhysical1
 ]],
 -- Boots: Evasion
 [[
@@ -144,14 +159,17 @@ Your speed is unaffected by Slows
 ]],[[
 Windscream
 Feathered Sandals
-Variant: Pre 0.1.1
-Variant: Current
-{variant:1}(10-15)% increased Movement Speed
-{variant:2}(15-20)% increased Movement Speed
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1}(10-15)% increased Movement Speed
+{version:2}(10-20)% increased Movement Speed
+{version:3}(15-20)% increased Movement Speed
 (50-100)% increased Energy Shield
 +(10-20) to Intelligence
-{variant:2}Curse Skills have (10-20)% increased Cast Speed
+{version:2,3}Curse Skills have (10-20)% increased Cast Speed
 Curses have no Activation Delay
+{version:3}Hex Master
 ]],[[
 Wondertrap
 Silk Slippers
@@ -190,6 +208,10 @@ Iron Reflexes
 ]],[[
 Obern's Bastion
 Stacked Sabatons
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Bastion of Light
 (150-200)% increased Armour and Evasion
 (20-25) Life Regeneration per second
 200% increased Stun Recovery
@@ -252,16 +274,20 @@ Dodge Roll passes through Enemies
 ]],[[
 Powertread
 Hunting Shoes
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1,2}(10-15)% increased Movement Speed
-{variant:3}(15-20)% increased Movement Speed
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:4}Grants Skill: Level (1-20) Power Leylines
+{version:1,2}(10-15)% increased Movement Speed
+{version:3,4}(15-20)% increased Movement Speed
 (60-80)% increased Evasion and Energy Shield
 +(10-20) to Intelligence
 +1 to Maximum Power Charges
-{variant:1}8% increased Critical Damage Bonus per Power Charge
-{variant:2,3}12% increased Critical Damage Bonus per Power Charge
+{version:1}8% increased Critical Damage Bonus per Power Charge
+{version:2,3}12% increased Critical Damage Bonus per Power Charge
+{version:4}UniquePowerChargeRemnantChance1
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[
@@ -277,7 +303,7 @@ Variant: Current
 {variant:3}(200-250)% increased Armour, Evasion and Energy Shield
 Dodge Roll avoids all Hits
 {variant:3}Gain Overencumbrance for 4 seconds when you Dodge Roll
-{variant:3}Your speed is unaffected by Slows while Sprinting
+{variant:3}Your speed is Unaffected by Slows while Sprinting
 {variant:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
 ]],
 }

@@ -50,7 +50,7 @@ Crushes Enemies on Hit
 -(300-200) to Accuracy Rating
 35% reduced Attack Speed
 Causes (40-60)% increased Stun Buildup
-Heavy Stuns targets with Opening Blows
+LocalAlwaysHeavyStunOnFullLifeUnique__1
 ]],[[
 Mjölner
 Torment Club
@@ -75,7 +75,7 @@ Breaks (15-25) Armour on Hit
 Adds (39-48) to (69-79) Physical Damage
 +(20-30)% to Critical Damage Bonus
 Adds (25-36) to (44-55) Chaos damage
-Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Critically Hit
+Attacks consume an Endurance Charge to Critically Hit
 Take 100 Chaos damage per second per Endurance Charge
 ]],[[
 Olrovasara
@@ -156,7 +156,7 @@ Variant: Current
 {variant:2}Adds (4-6) to (8-10) Fire Damage
 {variant:2}+(10-20) to Strength
 {variant:2}+(20-30)% to Fire Resistance
-Breaks (30-50) Armour on Hit
+Hits Break (30-50) Armour
 Inflicts Elemental Exposure when this Weapon Fully Breaks Armour
 ]],
 -- Weapon: Two Handed Mace
@@ -192,7 +192,7 @@ Implicits: 1
 Strikes deal Splash Damage
 Adds (25-35) to (40-50) Physical Damage
 Leeches 10% of Physical Damage as Life
-(10-20)% chance to inflict Bleeding on Hit
+(10-20)% chance to cause Bleeding on Hit
 All Attacks count as Empowered Attacks
 Cannot use Warcries
 ]],[[
@@ -231,7 +231,7 @@ Causes (20-40)% increased Stun Buildup
 {variant:2}(80-120)% increased Physical Damage
 +(10-15) to Strength
 Gain (10-20) Life per enemy killed
-Slam Skills you use yourself cause an additional Aftershock
+UniqueAftershockChance1
 ]],[[
 Quecholli
 Crumbling Maul
@@ -259,7 +259,12 @@ Skills which Empower an Attack have (10-20)% chance to not count that Attack
 Tidebreaker
 Pointed Maul
 League: Dawn of the Hunt
-(140-180)% increased Physical Damage
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Anchor Drop
+{version:1}(120-150)% increased Physical Damage
+{version:2}(140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills
 +(20-30) to Intelligence
 Causes (150-200)% increased Stun Buildup
