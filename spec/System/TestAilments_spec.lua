@@ -100,4 +100,73 @@ describe("TestAilments", function()
 		runCallback("OnFrame")
 		assert.are.equals(1.21, build.calcsTab.mainOutput.ShockEffectMod)
 	end)
+
+	-- Equips a quarterstaff that inflicts Bleeding and Poison, plus one extra line
+	local function equipStaffWith(line)
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: RARE
+			Test Staff
+			Long Quarterstaff
+			100% chance to inflict Bleeding on Hit
+			100% chance to Poison on Hit
+			]] .. line .. [[
+
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
+
+	it("weapon without magnitude lines has base ailment magnitude", function()
+		local output = equipStaffWith("")
+		assert.are.equals(1, output.BleedMagnitudeEffect)
+		assert.are.equals(1, output.PoisonMagnitudeEffect)
+	end)
+
+	it("applies bleeding magnitude inflicted with this weapon", function()
+		local output = equipStaffWith("100% increased Magnitude of Bleeding inflicted with this Weapon")
+		assert.are.equals(2, output.BleedMagnitudeEffect)
+		assert.are.equals(1, output.PoisonMagnitudeEffect)
+	end)
+
+	it("applies poison magnitude inflicted with this weapon", function()
+		local output = equipStaffWith("100% increased Magnitude of Poison inflicted with this Weapon")
+		assert.are.equals(1, output.BleedMagnitudeEffect)
+		assert.are.equals(2, output.PoisonMagnitudeEffect)
+	end)
+
+	-- Equips a one-handed sword that inflicts Bleeding, plus one extra line, into the next empty weapon slot
+	local function equipSwordWith(line)
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: RARE
+			Test Sword
+			Shortsword
+			100% chance to inflict Bleeding on Hit
+			]] .. line .. [[
+
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
+
+	it("applies magnitude inflicted with this weapon only to that weapon when dual wielding", function()
+		equipSwordWith("")
+		local output = equipSwordWith("")
+		local baseBleedDPS = output.MainHand.BleedDPS
+		assert.is_true(baseBleedDPS > 0)
+		assert.are.equals(baseBleedDPS, output.OffHand.BleedDPS)
+
+		newBuild()
+		equipSwordWith("100% increased Magnitude of Bleeding inflicted with this Weapon")
+		output = equipSwordWith("")
+		assert.is.near(baseBleedDPS * 2, output.MainHand.BleedDPS, 0.0001)
+		assert.is.near(baseBleedDPS, output.OffHand.BleedDPS, 0.0001)
+
+		newBuild()
+		equipSwordWith("")
+		output = equipSwordWith("100% increased Magnitude of Bleeding inflicted with this Weapon")
+		assert.is.near(baseBleedDPS, output.MainHand.BleedDPS, 0.0001)
+		assert.is.near(baseBleedDPS * 2, output.OffHand.BleedDPS, 0.0001)
+	end)
 end)
