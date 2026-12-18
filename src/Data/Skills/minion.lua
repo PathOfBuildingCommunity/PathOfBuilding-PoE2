@@ -2319,7 +2319,7 @@ skills["LivingBombFireDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSummonFireDjinn.dds",
 	description = "Command Ruzhan to place a fiery brand on an enemy. After a delay or when Detonated, the brand explodes, dealing Spell damage to enemies caught in the blast.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Limit] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Limit] = true, [SkillType.Cascadable] = true, },
 	castTime = 0.6,
 	qualityStats = {
 		{ "active_skill_damage_+%_final_vs_burning_enemies", 1, {  } },
@@ -2343,6 +2343,7 @@ skills["LivingBombFireDjinn"] = {
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "base_skill_detonation_time", 3000 },
 				{ "living_bomb_base_number_of_bombs_allowed", 3 },
 				{ "active_skill_damage_+%_final_vs_burning_enemies", 50 },

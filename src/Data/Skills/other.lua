@@ -22337,53 +22337,53 @@ skills["BlazingGlarePlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 1, critChance = 5, levelRequirement = 0, storedUses = 1, },
-		[2] = { cooldown = 1, critChance = 5, levelRequirement = 3, storedUses = 1, },
-		[3] = { cooldown = 1, critChance = 5, levelRequirement = 6, storedUses = 1, },
-		[4] = { cooldown = 1, critChance = 5, levelRequirement = 10, storedUses = 1, },
-		[5] = { cooldown = 1, critChance = 5, levelRequirement = 14, storedUses = 1, },
-		[6] = { cooldown = 1, critChance = 5, levelRequirement = 18, storedUses = 1, },
-		[7] = { cooldown = 1, critChance = 5, levelRequirement = 22, storedUses = 1, },
-		[8] = { cooldown = 1, critChance = 5, levelRequirement = 26, storedUses = 1, },
-		[9] = { cooldown = 1, critChance = 5, levelRequirement = 31, storedUses = 1, },
-		[10] = { cooldown = 1, critChance = 5, levelRequirement = 36, storedUses = 1, },
-		[11] = { cooldown = 1, critChance = 5, levelRequirement = 41, storedUses = 1, },
-		[12] = { cooldown = 1, critChance = 5, levelRequirement = 46, storedUses = 1, },
-		[13] = { cooldown = 1, critChance = 5, levelRequirement = 52, storedUses = 1, },
-		[14] = { cooldown = 1, critChance = 5, levelRequirement = 58, storedUses = 1, },
-		[15] = { cooldown = 1, critChance = 5, levelRequirement = 64, storedUses = 1, },
-		[16] = { cooldown = 1, critChance = 5, levelRequirement = 66, storedUses = 1, },
-		[17] = { cooldown = 1, critChance = 5, levelRequirement = 72, storedUses = 1, },
-		[18] = { cooldown = 1, critChance = 5, levelRequirement = 78, storedUses = 1, },
-		[19] = { cooldown = 1, critChance = 5, levelRequirement = 84, storedUses = 1, },
-		[20] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[21] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[22] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[23] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[24] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[25] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[26] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[27] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[28] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[29] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[30] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[31] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[32] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[33] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[34] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[35] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[36] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[37] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[38] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[39] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[40] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
+		[1] = { cooldown = 1, critChance = 7, levelRequirement = 0, storedUses = 1, },
+		[2] = { cooldown = 1, critChance = 7, levelRequirement = 3, storedUses = 1, },
+		[3] = { cooldown = 1, critChance = 7, levelRequirement = 6, storedUses = 1, },
+		[4] = { cooldown = 1, critChance = 7, levelRequirement = 10, storedUses = 1, },
+		[5] = { cooldown = 1, critChance = 7, levelRequirement = 14, storedUses = 1, },
+		[6] = { cooldown = 1, critChance = 7, levelRequirement = 18, storedUses = 1, },
+		[7] = { cooldown = 1, critChance = 7, levelRequirement = 22, storedUses = 1, },
+		[8] = { cooldown = 1, critChance = 7, levelRequirement = 26, storedUses = 1, },
+		[9] = { cooldown = 1, critChance = 7, levelRequirement = 31, storedUses = 1, },
+		[10] = { cooldown = 1, critChance = 7, levelRequirement = 36, storedUses = 1, },
+		[11] = { cooldown = 1, critChance = 7, levelRequirement = 41, storedUses = 1, },
+		[12] = { cooldown = 1, critChance = 7, levelRequirement = 46, storedUses = 1, },
+		[13] = { cooldown = 1, critChance = 7, levelRequirement = 52, storedUses = 1, },
+		[14] = { cooldown = 1, critChance = 7, levelRequirement = 58, storedUses = 1, },
+		[15] = { cooldown = 1, critChance = 7, levelRequirement = 64, storedUses = 1, },
+		[16] = { cooldown = 1, critChance = 7, levelRequirement = 66, storedUses = 1, },
+		[17] = { cooldown = 1, critChance = 7, levelRequirement = 72, storedUses = 1, },
+		[18] = { cooldown = 1, critChance = 7, levelRequirement = 78, storedUses = 1, },
+		[19] = { cooldown = 1, critChance = 7, levelRequirement = 84, storedUses = 1, },
+		[20] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[21] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[22] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[23] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[24] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[25] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[26] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[27] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[28] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[29] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[30] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[31] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[32] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[33] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[34] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[35] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[36] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[37] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[38] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[39] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[40] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
 			label = "Blazing Glare",
-			baseEffectiveness = 2.2599999904633,
+			baseEffectiveness = 3.4400000572205,
 			incrementalEffectiveness = 0.12999999523163,
-			damageIncrementalEffectiveness = 0.0082000000402331,
+			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				area = true, -- is_area_damage stat
@@ -22398,52 +22398,54 @@ skills["BlazingGlarePlayer"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 11, 16, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 14, 22, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 20, 30, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 26, 39, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 33, 49, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 41, 61, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 49, 74, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 59, 89, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 71, 106, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 84, 126, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 98, 148, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 115, 173, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 134, 201, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 156, 233, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 180, 270, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 208, 312, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 240, 360, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 276, 415, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 318, 477, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 366, 548, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 420, 630, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 482, 724, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 554, 831, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 636, 954, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 731, 1096, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 840, 1260, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 965, 1448, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 1110, 1666, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 1278, 1917, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 1472, 2208, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 1696, 2545, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 1957, 2936, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 2260, 3390, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 2612, 3918, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 3023, 4534, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 3501, 5252, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 4061, 6091, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 4715, 7073, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 5482, 8223, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 6382, 9572, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -23177,6 +23179,7 @@ skills["BloodstalkerPlayer"] = {
 				{ "skill_stealth_art_variation", 1 },
 				{ "base_skill_buff_movement_speed_+%_to_apply", 10 },
 				{ "bloodstalker_%_maximum_life_recovered_on_marked_kill", 15 },
+				{ "active_skill_unscalable_area_of_effect_radius", 50 },
 			},
 			stats = {
 				"skill_shade_base_maximum_life",
@@ -27817,46 +27820,46 @@ skills["HeraldOfChayulaActivePlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { levelRequirement = 0, },
-		[2] = { levelRequirement = 0, },
-		[3] = { levelRequirement = 0, },
-		[4] = { levelRequirement = 0, },
-		[5] = { levelRequirement = 0, },
-		[6] = { levelRequirement = 0, },
-		[7] = { levelRequirement = 0, },
-		[8] = { levelRequirement = 0, },
-		[9] = { levelRequirement = 0, },
-		[10] = { levelRequirement = 0, },
-		[11] = { levelRequirement = 0, },
-		[12] = { levelRequirement = 0, },
-		[13] = { levelRequirement = 0, },
-		[14] = { levelRequirement = 0, },
-		[15] = { levelRequirement = 0, },
-		[16] = { levelRequirement = 0, },
-		[17] = { levelRequirement = 0, },
-		[18] = { levelRequirement = 0, },
-		[19] = { levelRequirement = 0, },
-		[20] = { levelRequirement = 0, },
-		[21] = { levelRequirement = 0, },
-		[22] = { levelRequirement = 0, },
-		[23] = { levelRequirement = 0, },
-		[24] = { levelRequirement = 0, },
-		[25] = { levelRequirement = 0, },
-		[26] = { levelRequirement = 0, },
-		[27] = { levelRequirement = 0, },
-		[28] = { levelRequirement = 0, },
-		[29] = { levelRequirement = 0, },
-		[30] = { levelRequirement = 0, },
-		[31] = { levelRequirement = 0, },
-		[32] = { levelRequirement = 0, },
-		[33] = { levelRequirement = 0, },
-		[34] = { levelRequirement = 0, },
-		[35] = { levelRequirement = 0, },
-		[36] = { levelRequirement = 0, },
-		[37] = { levelRequirement = 0, },
-		[38] = { levelRequirement = 0, },
-		[39] = { levelRequirement = 0, },
-		[40] = { levelRequirement = 0, },
+		[1] = { attackTime = 600, levelRequirement = 0, },
+		[2] = { attackTime = 600, levelRequirement = 0, },
+		[3] = { attackTime = 600, levelRequirement = 0, },
+		[4] = { attackTime = 600, levelRequirement = 0, },
+		[5] = { attackTime = 600, levelRequirement = 0, },
+		[6] = { attackTime = 600, levelRequirement = 0, },
+		[7] = { attackTime = 600, levelRequirement = 0, },
+		[8] = { attackTime = 600, levelRequirement = 0, },
+		[9] = { attackTime = 600, levelRequirement = 0, },
+		[10] = { attackTime = 600, levelRequirement = 0, },
+		[11] = { attackTime = 600, levelRequirement = 0, },
+		[12] = { attackTime = 600, levelRequirement = 0, },
+		[13] = { attackTime = 600, levelRequirement = 0, },
+		[14] = { attackTime = 600, levelRequirement = 0, },
+		[15] = { attackTime = 600, levelRequirement = 0, },
+		[16] = { attackTime = 600, levelRequirement = 0, },
+		[17] = { attackTime = 600, levelRequirement = 0, },
+		[18] = { attackTime = 600, levelRequirement = 0, },
+		[19] = { attackTime = 600, levelRequirement = 0, },
+		[20] = { attackTime = 600, levelRequirement = 0, },
+		[21] = { attackTime = 600, levelRequirement = 0, },
+		[22] = { attackTime = 600, levelRequirement = 0, },
+		[23] = { attackTime = 600, levelRequirement = 0, },
+		[24] = { attackTime = 600, levelRequirement = 0, },
+		[25] = { attackTime = 600, levelRequirement = 0, },
+		[26] = { attackTime = 600, levelRequirement = 0, },
+		[27] = { attackTime = 600, levelRequirement = 0, },
+		[28] = { attackTime = 600, levelRequirement = 0, },
+		[29] = { attackTime = 600, levelRequirement = 0, },
+		[30] = { attackTime = 600, levelRequirement = 0, },
+		[31] = { attackTime = 600, levelRequirement = 0, },
+		[32] = { attackTime = 600, levelRequirement = 0, },
+		[33] = { attackTime = 600, levelRequirement = 0, },
+		[34] = { attackTime = 600, levelRequirement = 0, },
+		[35] = { attackTime = 600, levelRequirement = 0, },
+		[36] = { attackTime = 600, levelRequirement = 0, },
+		[37] = { attackTime = 600, levelRequirement = 0, },
+		[38] = { attackTime = 600, levelRequirement = 0, },
+		[39] = { attackTime = 600, levelRequirement = 0, },
+		[40] = { attackTime = 600, levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -29800,8 +29803,8 @@ skills["KineticOverloadPlayer"] = {
 	baseTypeName = "Kinetic Overload",
 	icon = "Art/2DArt/SkillIcons/Hammerhead.dds",
 	color = 4,
-	description = "Raise your Crossbow to Block all incoming Blockable hits. Releasing creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup. While your Crossbow is raised Blocking too much damage may Heavy Stun you. ",
-	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, },
+	description = "Raise your Crossbow to Block all incoming Blockable hits. While your Crossbow is raised Blocked Hits build up Heavy Stun on you. Releasing shortly after you Block a Hit creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup.",
+	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, [SkillType.ActiveBlock] = true, [SkillType.DoesNotBreakStealth] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
 	},
@@ -30064,7 +30067,7 @@ skills["MountedChargePlayer"] = {
 	baseTypeName = "Liberator's Chariot",
 	icon = "Art/2DArt/SkillIcons/KnightChariotChargeSkill.dds",
 	color = 4,
-	description = "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup, pushing through enemies and exploding when crashing into obstacles that cannot be pushed. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed insteaf of Attack speed.",
+	description = "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup and exploding when crashing into obstacles. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed instead of Attack speed.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Travel] = true, [SkillType.HasUsageCondition] = true, [SkillType.CanGainGlory] = true, [SkillType.Banner] = true, [SkillType.Duration] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -32181,6 +32184,7 @@ skills["PerfectDrawPlayer"] = {
 	},
 	castTime = 1,
 	qualityStats = {
+		{ "base_cooldown_speed_+%", 1, {  } },
 	},
 	altQualityStats = {
 	},
@@ -32241,7 +32245,7 @@ skills["PerfectDrawPlayer"] = {
 				{ "perfect_strike_timing_window_base_ms", 300 },
 				{ "base_melee_dash_range", 60 },
 				{ "perfect_draw_minimum_dash_range", 20 },
-				{ "active_skill_base_area_of_effect_radius", 26 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "channel_end_duration_as_%_of_use_time", 61 },
 				{ "base_maximum_channel_time_ms", 2500 },
 			},
@@ -32307,10 +32311,11 @@ skills["PerfectDrawPlayer"] = {
 				{ "perfect_strike_timing_window_base_ms", 300 },
 				{ "base_melee_dash_range", 60 },
 				{ "perfect_draw_minimum_dash_range", 20 },
-				{ "active_skill_base_area_of_effect_radius", 26 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "channel_end_duration_as_%_of_use_time", 61 },
 				{ "base_maximum_channel_time_ms", 2500 },
 				{ "base_melee_dash_range", 40 },
+				{ "melee_range_+", 10 },
 			},
 			stats = {
 				"attack_speed_cannot_be_modified",
@@ -35477,7 +35482,7 @@ skills["SummonSpiritOfNgamahuPlayer"] = {
 	baseTypeName = "Spirits of Ngamahu",
 	icon = "Art/2DArt/SkillIcons/AshcallerAncestralSpirits.dds",
 	color = 4,
-	description = "Summons a Spirit of Ngamahu when you Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
+	description = "While active, manifest a Spirit of Ngamahu when you or your Meta Minions Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.AreaSpell] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -35665,6 +35670,7 @@ skills["SpiritOfNgamahuSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
@@ -39478,7 +39484,7 @@ skills["WarmthPlayer"] = {
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 0,
 	qualityStats = {
-		{ "base_skill_buff_life_regeneration_rate_per_minute_to_apply", 1, {  } },
+		{ "base_skill_buff_recoup_speed_%_to_apply", 0.5, {  } },
 	},
 	altQualityStats = {
 	},
@@ -39971,7 +39977,7 @@ skills["WeaponmasterTriggeredBladePillarPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/BladesoftheBlackguardTriggeredSkill.dds",
 	color = 4,
 	description = "Your Blackguard training showed you the power of shocking brutality. Your Slams Trigger Blades of the Blackguard to erupt at their target location, dealing damage to nearby targets. These blades can be charged with Chaining Lightning beams, causing them to fire their own periodic Chain Lightning.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.Cooldown] = true, [SkillType.Area] = true, },
 	weaponTypes = {
 		["Bow"] = true,
 		["Claw"] = true,
@@ -40578,7 +40584,7 @@ skills["BrinerotConduitPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/ConduitofBrinerot.dds",
 	color = 4,
 	description = "Charge your weapon and hurl it at the target location, creating an electrified Conduit. Striking the Conduit Triggers Living Conduits to emerge and fire lightning bolts at enemies. Projectiles that pass through the Conduit cause it to Trigger deadly Brinerot Arcs. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -40648,6 +40654,7 @@ skills["BrinerotConduitPlayer"] = {
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -40656,7 +40663,7 @@ skills["BrinerotConduitPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "active_skill_base_secondary_area_of_effect_radius", 50 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 26 },
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -40718,6 +40725,7 @@ skills["BrinerotConduitPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -40725,7 +40733,7 @@ skills["BrinerotConduitPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "active_skill_base_secondary_area_of_effect_radius", 50 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 26 },
 				{ "active_skill_base_area_of_effect_radius", 30 },
 			},
 			stats = {
@@ -41411,7 +41419,7 @@ skills["RedbladeForgePlayer"] = {
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	color = 4,
 	description = "Superheat your weapon and hurl it at the target location, encapsulating it in a molten sphere. Standing near the sphere periodically grants you Redblade-Forged, which is Consumed by your Strikes to unleash a fiery flare. Slams that hit the sphere cause an eruption of lava. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41482,6 +41490,7 @@ skills["RedbladeForgePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -41556,6 +41565,7 @@ skills["RedbladeForgePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -41627,7 +41637,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 	name = "Redblade Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41696,6 +41706,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 50 },
@@ -41763,7 +41774,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 	name = "Molten Eruption",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41832,6 +41843,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -42543,7 +42555,7 @@ skills["SandDiskPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/SandEncrustedReservationSkill.dds",
 	color = 4,
 	description = "Barely scraping a living surrounded by the sands of a harsh desert has taught you many tricks. Trigger a Sand Disk when you Heavy Stun a target.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.CreatesSandDisk] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "base_skill_effect_duration", 20, {  } },
@@ -42667,8 +42679,8 @@ skills["MutewindTempestPlayer"] = {
 	baseTypeName = "Tempest of the Snowy Peaks",
 	icon = "Art/2DArt/SkillIcons/TempestoftheMutewind.dds",
 	color = 4,
-	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, },
+	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Non-Returning Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -42739,6 +42751,7 @@ skills["MutewindTempestPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -42814,6 +42827,7 @@ skills["MutewindTempestPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },

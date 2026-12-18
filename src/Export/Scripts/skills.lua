@@ -818,9 +818,26 @@ directiveTable.set = function(state, args, out)
 			state.statDescriptionScope = "gem_stat_descriptions"
 		end
 	else
+		-- The stat description file is numbered by the stat set's position in the
+		-- granted effect's full list (primary = 0, then AdditionalStatSets in order),
+		-- not by the order of the sets we export. Sets we skip must not shift it.
+		local statDescriptionIndex
+		if statSetId == state.granted.Id then
+			statDescriptionIndex = 0
+		else
+			for i, additionalStatSet in ipairs(state.granted.AdditionalStatSets or { }) do
+				if additionalStatSet.Id == statSetId then
+					statDescriptionIndex = i
+					break
+				end
+			end
+		end
+		if not statDescriptionIndex then
+			-- Not listed on the granted effect, fall back to the old behaviour
+			statDescriptionIndex = skill.setIndex - 1
+		end
 		state.statDescriptionScope = state.granted.ActiveSkill.StatDescription:gsub("^Data/StatDescriptions/", ""):
-		-- Need to subtract 1 from setIndex because GGG indexes from 0
-		gsub("specific_skill_stat_descriptions/", ""):gsub("statset_0", "statset_"..(skill.setIndex - 1)):gsub("/$", ""):gsub("/", "_"):gsub(".csd", ""), '",\n'
+		gsub("specific_skill_stat_descriptions/", ""):gsub("statset_0", "statset_"..statDescriptionIndex):gsub("/$", ""):gsub("/", "_"):gsub(".csd", ""), '",\n'
 	end
 	out:write('\t\t\tstatDescriptionScope = "' .. state.statDescriptionScope .. '",\n')
 	skill.setIndex = skill.setIndex + 1
