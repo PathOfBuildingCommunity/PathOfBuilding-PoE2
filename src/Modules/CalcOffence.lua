@@ -530,6 +530,9 @@ local function calcImpaleExtractions(skillModList, cfg, hand, passWeight, handSh
 	local extracted = m_min(capacity, globalOutput.ImpaleExtractionLimit)
 	hand.ImpalesPerHit = hand.ImpalesPerHit + extracted * passWeight * uptime
 	if weight > 0 then
+		if globalBreakdown then
+			globalBreakdown.impaleExtraction(hand, cfg, fixed, extra, extracted, passWeight)
+		end
 		globalOutput.ImpaleExtractionPotential = (globalOutput.ImpaleExtractionPotential or 0) + capacity * weight
 		globalOutput.ImpaleMaxExtracted = m_max(globalOutput.ImpaleMaxExtracted or 0, m_ceil(capacity))
 		globalOutput.ImpalesAtFullUptime = globalOutput.ImpalesAtFullUptime + extracted * weight

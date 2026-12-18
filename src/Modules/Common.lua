@@ -922,20 +922,46 @@ function cacheSkillUUID(skill, env)
 	return name.."_"..slot.."_"..gemIndex.."_"..groupIndex.."_WS"..weaponSet.."|"..(effect.grantedEffect.id or "")
 end
 
+local function impaleParentName(skill)
+	local gem = skill.activeEffect.gemData
+	local group = skill.socketGroup
+	if gem and gem.grantedEffect.support and group then
+		local parent = group.gemList[1]
+		if parent and parent.gemData and not parent.gemData.grantedEffect.support then
+			return parent.gemData.name
+		end
+	end
+end
+
 function getImpaleSourceName(skill, env, statSetIndex)
 	local effect = skill.activeEffect
 	local part = effect.grantedEffect.statSets[statSetIndex].label
 	local name = effect.grantedEffect.name
-	local display = part and part ~= name and name.." ("..part..")" or name
+	local suffix = part and part ~= name and " ("..part..")" or ""
 	local group = skill.socketGroup
+	local parent = impaleParentName(skill)
+	local display, parentCanHit
 	for _, other in ipairs(env.player.activeSkillList) do
-		if group and other.socketGroup ~= group and other.activeEffect.grantedEffect.name == name then
-			local index = isValueInArray(env.build.skillsTab.socketGroupList, group)
+		local otherEffect = other.activeEffect
+		if parent and other.socketGroup == group and otherEffect.grantedEffect.name == parent then
+			-- The collapsed dropdown and Calcs only evaluate the selected source.
+			-- Distinguish it from a parent hit even when the full list isn't available.
+			local flags = (env.mode == "CALCS" and otherEffect.statSetCalcs or otherEffect.statSet).skillFlags
+			local partName = otherEffect.grantedEffect.statSets[1].label
+			parentCanHit = (not partName or partName == parent) and flags.hit and not flags.dealNoDamage and not other.skillModList:Flag(other.skillCfg, "CannotImpale")
+		elseif group and other.socketGroup ~= group and otherEffect.grantedEffect.name == name then
 			local label = group.label and group.label ~= "" and " ("..group.label..")" or ""
-			return "Set "..(group.usingSkillSet or env.weaponSet).." #"..index.." - "..display..label
+			if not parent or parent == impaleParentName(other) then
+				local index = isValueInArray(env.build.skillsTab.socketGroupList, group)
+				return "Set "..(group.usingSkillSet or env.weaponSet).." #"..index.." - "..name..suffix..label
+			end
+			display = parent..label
 		end
 	end
-	return display
+	if display and parentCanHit then
+		return display.." - "..name..suffix
+	end
+	return (display or name)..suffix, display and name
 end
 
 function getImpaleSourceId(skill, env, statSetIndex, legacy)
