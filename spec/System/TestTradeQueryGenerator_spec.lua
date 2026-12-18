@@ -123,6 +123,96 @@ describe("TradeQueryGenerator", function()
 		end)
 	end)
 
+	describe("Query Options stat filters", function()
+		local queryGen, context, slot, sentOptions
+
+		before_each(function()
+			newBuild()
+			queryGen = build.itemsTab.tradeQuery.tradeQueryGenerator
+			queryGen.modData = {
+				Explicit = { { Ring = true, tradeMod = { id = "explicit.test_life", text = "+# to maximum Life" } } },
+				Implicit = {}, Corrupted = {},
+			}
+			slot = build.itemsTab.slots["Ring 1"]
+			context = { slotTbl = { slotName = "Ring 1" }, controls = { tradeTypeSelection = { selIndex = 1 } } }
+			queryGen.StartQuery = function(_, _, options) sentOptions = options end
+		end)
+
+		after_each(function()
+			main:ClosePopup()
+		end)
+
+		local function openOptions()
+			queryGen:RequestQuery(slot, context, {}, function() end)
+			return main.popups[1].controls
+		end
+
+		local function selectLife(selector, minimum, value)
+			local index
+			for i, mod in ipairs(selector.list) do
+				if mod.tradeId == "explicit.test_life" then index = i break end
+			end
+			assert.is_not_nil(index)
+			selector.selFunc(index, selector.list[index])
+			minimum.changeFunc(tostring(value))
+		end
+
+		it("restores required and blocked stats and their minimums after Execute", function()
+			local controls = openOptions()
+			selectLife(controls.modSelector1, controls.modSelectorMin1, 50)
+			selectLife(controls.modNotSelector1, controls.modNotSelectorMin1, 20)
+			controls.generateQuery.onClick()
+			assert.equal(50, sentOptions.requiredMods[1].value)
+			assert.equal(20, sentOptions.blockedMods[1].value)
+
+			controls = openOptions()
+			assert.equal("explicit.test_life", controls.modSelector1:GetSelValue().tradeId)
+			assert.equal("50", controls.modSelectorMin1.buf)
+			assert.equal("explicit.test_life", controls.modNotSelector1:GetSelValue().tradeId)
+			assert.equal("20", controls.modNotSelectorMin1.buf)
+		end)
+
+		it("remembers removal and isolates other slots", function()
+			local controls = openOptions()
+			selectLife(controls.modSelector1, controls.modSelectorMin1, 50)
+			controls.generateQuery.onClick()
+			local firstSlot = context.slotTbl
+			context.slotTbl = { slotName = "Ring 2" }
+			slot = build.itemsTab.slots["Ring 2"]
+			controls = openOptions()
+			assert.is_nil(controls.modSelector1:GetSelValue().tradeId)
+			main:ClosePopup()
+			context.slotTbl = firstSlot
+			slot = build.itemsTab.slots["Ring 1"]
+			controls = openOptions()
+			controls.modSelectorClear1.onClick()
+			controls.generateQuery.onClick()
+			controls = openOptions()
+			assert.is_nil(controls.modSelector1:GetSelValue().tradeId)
+		end)
+
+		it("does not restore stats unavailable for the current category", function()
+			local controls = openOptions()
+			selectLife(controls.modSelector1, controls.modSelectorMin1, 50)
+			controls.generateQuery.onClick()
+			queryGen.modData.Explicit = {}
+			controls = openOptions()
+			assert.is_nil(controls.modSelector1:GetSelValue().tradeId)
+		end)
+
+		it("does not save changes cancelled after a search", function()
+			local controls = openOptions()
+			selectLife(controls.modSelector1, controls.modSelectorMin1, 50)
+			controls.generateQuery.onClick()
+			controls = openOptions()
+			controls.modSelectorClear1.onClick()
+			controls.cancel.onClick()
+			controls = openOptions()
+			assert.equal("explicit.test_life", controls.modSelector1:GetSelValue().tradeId)
+			assert.equal("50", controls.modSelectorMin1.buf)
+		end)
+	end)
+
 	describe("Filter prioritization", function()
 		it("counts socket constraints against MAX_FILTERS", function()
 			local queryGen = new("TradeQueryGenerator"):TradeQueryGenerator({ itemsTab = { items = {} } })
