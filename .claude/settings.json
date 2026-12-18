@@ -6,8 +6,13 @@
 			"Bash(gh pr create *)",
 			"Bash(gh pr edit *)",
 			"PowerShell(gh pr create *)",
-			"PowerShell(gh pr edit *)",
-			"Edit(/src/Data/ModCache.lua)"
+			"PowerShell(gh pr edit *)"
+		],
+		"deny": [
+			"Edit(/src/Data/ModCache.lua)",
+			"Edit(/src/Data/Bases/**)",
+			"Edit(/src/Data/Skills/**)",
+			"Edit(/src/Data/StatDescriptions/**)"
 		]
 	}
 }
