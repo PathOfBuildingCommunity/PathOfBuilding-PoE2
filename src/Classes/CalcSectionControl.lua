@@ -131,16 +131,29 @@ function CalcSectionClass:UpdateSize()
 			if rowData.enabled then
 				self.enabled = true
 				local xOffset = 134
+				local cellWidth = subSec.data.colWidth or width - 136
+				rowData.height = 18
+				if rowData.wrap and not self.isOverlay then
+					-- Only single-value rows opt into wrapping. Reuse the lines until the list or width changes.
+					local cell = rowData[1]
+					local actor = self.calcsTab.input.showMinion and self.calcsTab.calcsEnv.minion or self.calcsTab.calcsEnv.player
+					local text = formatCalcStr(cell.format, actor, cell)
+					if text ~= cell.wrapText or cellWidth ~= cell.width then
+						cell.wrapText = text
+						cell.lines = wrapCalcText(text, rowData.wrap, rowData.textSize or 14, cellWidth - 6)
+					end
+					rowData.height = 18 * #cell.lines
+				end
 				for colour, colData in ipairs(rowData) do
 					colData.xOffset = xOffset
 					colData.yOffset = yOffset
-					colData.width = subSec.data.colWidth or width - 136
-					colData.height = 18
+					colData.width = cellWidth
+					colData.height = rowData.height
 					xOffset = xOffset + colData.width
 				end
-				yOffset = yOffset + 18
-				self.height = self.height + 18
-				tempHeight = tempHeight + 18
+				yOffset = yOffset + rowData.height
+				self.height = self.height + rowData.height
+				tempHeight = tempHeight + rowData.height
 			end
 			if subSec.collapsed then
 				rowData.enabled = false
@@ -572,10 +585,11 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 			for _, rowData in ipairs(subSec.data) do
 				if (isOverlay and actor and self.calcsTab:CheckFlag(rowData)) or (not isOverlay and rowData.enabled) then
 					rows = rows + 1
+					local cellH = isOverlay and 18 or rowData.height
 					if not isOverlay then
 						if rowData.label then
 							SetDrawColor(rowData.bgCol or "^0")
-							DrawImage(nil, drawX + 2, lineY + 2, 130, 18)
+							DrawImage(nil, drawX + 2, lineY + 2, 130, cellH)
 							local textColor = self.calcsTab:SearchMatch(rowData.label, rowData) or rowData.color or "^7"
 							DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")
 						end
@@ -586,7 +600,6 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 						local cellX = isOverlay and (drawX + (colData.xOffset or 134)) or colData.x
 						local cellW = isOverlay and (colData.width or (drawWidth - 136)) or colData.width
 						local cellY = isOverlay and lineY + 2 or colData.y
-						local cellH = colData.height or 18
 
 						SetDrawColor(self.colour)
 						DrawImage(nil, cellX, lineY + 2, 2, cellH)
@@ -608,17 +621,23 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 									DrawImage(nil, cellX + 3, cellY + 1, cellW - 4, cellH - 2)
 								else
 									SetDrawColor(rowData.bgCol or "^0")
-									DrawImage(nil, cellX + 2, lineY + 2, cellW - 2, 18)
+									DrawImage(nil, cellX + 2, lineY + 2, cellW - 2, cellH)
 								end
 
 								local textSize = rowData.textSize or 14
-								SetViewport(cellX + 3, isOverlay and lineY + 2 or cellY, cellW - 4, 18)
-								DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..formatCalcStr(colData.format, actor, colData))
+								SetViewport(cellX + 3, cellY, cellW - 4, cellH)
+								if colData.lines and not isOverlay then
+									for index, line in ipairs(colData.lines) do
+										DrawString(1, (index - 1) * 18 + 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..line)
+									end
+								else
+									DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..formatCalcStr(colData.format, actor, colData))
+								end
 								SetViewport()
 							end
 						end
 					end
-					lineY = lineY + 18
+					lineY = lineY + cellH
 				end
 			end
 			if rows > 0 then

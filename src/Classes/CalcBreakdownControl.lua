@@ -321,6 +321,7 @@ function CalcBreakdownClass:LayoutSections()
 		elseif section.type == "TABLE" then
 			-- This also calculates the width of each column in the table
 			section.width = 4
+			section.rowHeights = { }
 			for _, col in pairs(section.colList) do
 				col.width = nil
 				col.cells = { }
@@ -331,8 +332,19 @@ function CalcBreakdownClass:LayoutSections()
 						if numeric then
 							value = formatNumSep(value)
 						end
-						col.cells[i] = { text = searchLine(self, value), right = numeric and col.right }
-						col.width = m_max(col.width or 0, DrawStringWidth(tableTextSize, "VAR", value) + 6)
+						local cell
+						if col.wrap and #value > col.wrap then
+							-- Search the lines together so a phrase can span a wrap.
+							cell = { searchLine(self, unpack(wrapCalcText(value, col.wrap))) }
+							section.rowHeights[i] = #cell * tableRowHeight
+						else
+							cell = { searchLine(self, value) }
+						end
+						cell.right = numeric and col.right
+						col.cells[i] = cell
+						for _, line in ipairs(cell) do
+							col.width = m_max(col.width or 0, DrawStringWidth(tableTextSize, "VAR", line) + 6)
+						end
 					end
 				end
 				if col.width then
@@ -341,7 +353,10 @@ function CalcBreakdownClass:LayoutSections()
 					section.width = section.width + col.width
 				end
 			end
-			section.height = #section.rowList * tableRowHeight + 20
+			section.height = 20
+			for i = 1, #section.rowList do
+				section.height = section.height + (section.rowHeights[i] or tableRowHeight)
+			end
 			if section.label then
 				section.title = searchLine(self, colorCodes.CUSTOM..section.label..":")
 				self.contentWidth = m_max(self.contentWidth, 6 + DrawStringWidth(16, "VAR", section.label..":"))
@@ -554,7 +569,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			{ label = "Value", key = "displayValue" },
 			{ label = "Stat", key = "name" },
 			{ label = "Skill types", key = "flags" },
-			{ label = "Notes", key = "tags" },
+			{ label = "Notes", key = "tags", wrap = 80 },
 			{ label = "Source", key = "source" },
 			{ label = "Source Name", key = "sourceName" },
 		},
@@ -856,6 +871,7 @@ function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 	end
 	local rowY = y + 20
 	for i, row in ipairs(section.rowList) do
+		local rowHeight = section.rowHeights[i] or tableRowHeight
 		-- Draw row separator
 		SetDrawColor(0.5, 0.5, 0.5)
 		DrawImage(nil, x + 2, rowY - 1, section.width - 4, 1)
@@ -863,19 +879,22 @@ function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 			local cell = col.cells[i]
 			if cell then
 				-- This row has an entry for this column, draw it
-				DrawString(cell.right and col.x + col.width - 4 or col.x, rowY + 1, cell.right and "RIGHT_X" or "LEFT", tableTextSize, "VAR", "^7"..cell.text)
+				for lineIndex, line in ipairs(cell) do
+					local lineY = rowY + (lineIndex - 1) * tableRowHeight + 1
+					DrawString(cell.right and col.x + col.width - 4 or col.x, lineY, cell.right and "RIGHT_X" or "LEFT", tableTextSize, "VAR", "^7"..line)
+				end
 				local ttFunc = row[col.key.."Tooltip"]
 				local ttNode = row[col.key.."Node"]
-				if (ttFunc or ttNode) and cursorY >= viewPort.y + 2 and cursorY < viewPort.y + viewPort.height - 2 and cursorX >= col.x and cursorY >= rowY and cursorX < col.x + col.width and cursorY < rowY + tableRowHeight then
+				if (ttFunc or ttNode) and cursorY >= viewPort.y + 2 and cursorY < viewPort.y + viewPort.height - 2 and cursorX >= col.x and cursorY >= rowY and cursorX < col.x + col.width and cursorY < rowY + rowHeight then
 					-- Mouse is over the cell, draw highlighting lines and show the tooltip/node location
 					SetDrawLayer(nil, 15)
 					SetDrawColor(0, 1, 0)
 					DrawImage(nil, col.x - 2, rowY - 1, col.width, 1)
-					DrawImage(nil, col.x - 2, rowY + tableRowHeight - 1, col.width, 1)
+					DrawImage(nil, col.x - 2, rowY + rowHeight - 1, col.width, 1)
 					if ttFunc then
 						self.tooltip:Clear()
 						ttFunc(self.tooltip)
-						self.tooltip:Draw(col.x, rowY, col.width, tableRowHeight, viewPort)
+						self.tooltip:Draw(col.x, rowY, col.width, rowHeight, viewPort)
 					elseif ttNode and ttNode.x and ttNode.y then -- The source "node" from cluster jewels don't know their location because it's the abstract node in tree.lua rather than the generated node from the cluster jewel.
 						local viewerX = col.x + col.width + 5
 						if viewPort.x + viewPort.width < viewerX + 304 then
@@ -900,7 +919,7 @@ function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 				end
 			end
 		end
-		rowY = rowY + tableRowHeight
+		rowY = rowY + rowHeight
 	end
 	if section.footer then
 		-- Draw table footer if able
