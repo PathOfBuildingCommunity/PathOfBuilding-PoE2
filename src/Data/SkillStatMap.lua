@@ -481,7 +481,7 @@ return function(mod, flag, skill)
 ["skill_cannot_gain_repeat_bonuses"] = {
 	flag("NoRepeatBonuses"),
 },
-["hazard_rearm_%_chance"] = {
+["hazard_rearm_surpassing_%_chance"] = {
 	mod("HazardRearmChance", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Hazard } ),
 },
 ["movement_speed_+%_final_while_performing_action"] = {
