@@ -592,6 +592,10 @@ local configSettings = {
 	{ var = "scavengedPlatingStacks", type = "count", label = "# of Scavenged Plating Stacks:", ifSkill = "Scavenged Plating", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:ScavengedPlatingStacks", "BASE", val, "Config")
 	end },
+	{ label = "Shield Wall:", ifSkill = "Shield Wall" },
+	{ var = "conditionShieldWallSlammed", type = "check", label = "Shattered by a Slam, Warcry, or Shield Charge?", ifSkill = "Shield Wall", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ShieldWallSlammed", "FLAG", true, "Config")
+	end },
 	{ label = "Shrapnel Ballista:", ifSkill = "Shrapnel Ballista", includeTransfigured = true },
 	{ var = "ShrapnelBallistaProjectileOverlap", type = "count", label = "# of Shotgunning Projectiles:", tooltip = "Maximum is limited by the number of Projectiles., default of 1, if Arrow nova then default of maximum projectiles", ifSkill = "Shrapnel Ballista", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "ShrapnelBallistaProjectileOverlap", value = val }, "Config", { type = "SkillName", skillName = "Shrapnel Ballista", includeTransfigured = true })
