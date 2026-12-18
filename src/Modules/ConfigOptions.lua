@@ -842,6 +842,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierLeviathanScale", type = "countAllowZero", label = "# of Leviathan Scales:", ifMult = "LeviathanScale", defaultPlaceholderState = 10, tooltip = "Each Leviathan Scale grants:\n\t4% more Armour\n\t+25% of Armour also applies to Lightning Damage\nScales never expire, but one is lost each time you are Stunned. Maximum 10.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:LeviathanScale", "BASE", val, "Config")
 	end },
+	{ var = "multiplierDarkWhisper", type = "countAllowZero", label = "# of Dark Whispers:", ifFlag = "Condition:CanGainDarkWhispers", defaultPlaceholderState = 10, tooltip = "Curses you inflict have 4% increased Magnitudes for each Dark Whisper you have. Maximum 10.\nDark Whispers last for 8 seconds, and are refreshed whenever you gain more.", apply = function(val, modList, enemyModList)
+		modList:NewMod("CurseEffect", "INC", 4 * m_min(val, 10), "Dark Whispers", { type = "Condition", var = "CanGainDarkWhispers" })
+	end },
 	{ var = "useChallengerCharges", type = "check", label = "Do you use Challenger Charges?", ifMult = "ChallengerCharge", apply = function(val, modList, enemyModList)
 		modList:NewMod("UseChallengerCharges", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
