@@ -2510,7 +2510,7 @@ return function(mod, flag, skill)
 	mod("ChaosMax", "BASE", nil, 0, KeywordFlag.Spell),
 },
 ["support_spell_damage_+%_final_while_above_90%_maximum_mana"] = {
-	mod("Damage", "MORE", nil, 0, KeywordFlag.Spell, { type = "Condition", var = "FullMana"}),
+	mod("Damage", "MORE", nil, 0, KeywordFlag.Spell, { type = "Condition", varList = { "FullMana", "Above90Mana" } }),
 },
 ["support_anticipation_rapid_fire_count"] = {
 	mod("SealCount", "BASE", nil),
