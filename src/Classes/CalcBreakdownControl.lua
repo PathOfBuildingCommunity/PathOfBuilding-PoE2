@@ -65,9 +65,18 @@ function CalcBreakdownClass:GetActor()
 end
 
 -- Measure each side of the decimal separately so whole numbers and ranges share the same anchors.
-local function measureNumber(column, size, integer, fraction)
+local function measureNumber(column, size, integer, fraction, unit)
+	if #fraction > 3 then
+		-- Round before measuring since the whole number can gain a digit.
+		local value = round(tonumber(integer..fraction), 2)
+		local format = integer:sub(1, 1) == "+" and "%+.2f" or "%.2f"
+		integer, fraction = string.format(format, value):match("^([+-]?%d+)%.(%d+)$")
+	else
+		fraction = (fraction:sub(2).."00"):sub(1, 2)
+	end
 	integer = formatNumSep(integer)
-	local text = integer..fraction:gsub("%.", main.decimalSeparator)
+	local separator = main.decimalSeparator ~= "" and main.decimalSeparator or "."
+	local text = integer..separator..fraction..(unit or "")
 	local width = DrawStringWidth(size, "VAR", integer)
 	column.integer = m_max(column.integer, width)
 	column.fraction = m_max(column.fraction, DrawStringWidth(size, "VAR", text) - width)
@@ -92,6 +101,9 @@ local function parseBreakdownLine(line, previous, size, first, last)
 	-- Older breakdowns also write adjustments as signed amounts after a subtotal.
 	local adjustment = previous and previous.operator == "=" and unit == "" and not upper
 	if (operator == "-" or operator == "+") and space == "" and not adjustment then
+		if integer:match("^[+-]") then
+			return
+		end
 		integer, operator = operator..integer, ""
 	end
 	if unit == "" and (description == "m" or description:match("^m +%^8")) then
@@ -103,11 +115,8 @@ local function parseBreakdownLine(line, previous, size, first, last)
 			return
 		end
 	end
-	if unit == "%" and #fraction < 3 then
-		fraction = fraction == "" and ".00" or fraction.."0"
-	end
 	local row = { }
-	row.value, row.integerWidth = measureNumber(first, size, integer, fraction..unit)
+	row.value, row.integerWidth = measureNumber(first, size, integer, fraction, unit)
 	if upper then
 		row.to = "to"
 		row.upper, row.upperIntegerWidth = measureNumber(last, size, upper, upperFraction)
