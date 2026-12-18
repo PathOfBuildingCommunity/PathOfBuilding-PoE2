@@ -2951,7 +2951,7 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if breakdown then
 				breakdown.AccuracyHitChance = {
-					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab" or " ^8(can be overridden in the Configuration tab)"),
+					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab)" or " ^8(can be overridden in the Configuration tab)"),
 					"Enemy evasion: " .. enemyEvasion,
 					"",
 					"Approximate hit chance at:",
@@ -2984,7 +2984,8 @@ function calcs.offence(env, actor, activeSkill)
 				-- Add note for uncapped hit chance / "Chance to hit with Attacks can exceed 100%"
 				if exceedsHitChance then
 					t_insert(breakdown.AccuracyHitChance, "") -- empty line for better readability
-					t_insert(breakdown.AccuracyHitChance, "^8Note: Your hit chance can exceed 100%.\nExcess values are shown as (+x%)")
+					t_insert(breakdown.AccuracyHitChance, "^8Note: Your hit chance can exceed 100%.")
+					t_insert(breakdown.AccuracyHitChance, "^8Excess values are shown as (+x%)")
 					t_insert(breakdown.AccuracyHitChance, "") -- empty line for better readability
 				end
 			end
@@ -4211,7 +4212,7 @@ function calcs.offence(env, actor, activeSkill)
 			if breakdown and output.CritEffect ~= 1 then
 				breakdown.CritEffect = {
 					s_format("(1 - %.4f) ^8(portion of damage from non-crits)", critChancePercentage),
-					s_format("+ [ (%.4f x %g) ^8(portion of damage from crits)", critChancePercentage, output.CritMultiplier),
+					s_format("+ (%.4f x %g) ^8(portion of damage from crits)", critChancePercentage, output.CritMultiplier),
 					s_format("= %.3f", output.CritEffect),
 				}
 			end
@@ -5670,7 +5671,7 @@ function calcs.offence(env, actor, activeSkill)
 					if skillData.triggeredOnDeath then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* 1 ^8Cast on Death override"))
 					elseif output.Cooldown then
-						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / max(%.2f, %.2f) ^8(Duration / max(Cooldown, Cast Time))", globalOutput[ailment .. "Duration"], output.Cooldown, (output.HitTime or output.Time)))
+						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / max(%.2f, %.2f)) ^8(Duration / max(Cooldown, Cast Time))", globalOutput[ailment .. "Duration"], output.Cooldown, (output.HitTime or output.Time)))
 					elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / %.2f) ^8(Duration / Attack Time)", globalOutput[ailment .. "Duration"], (globalOutput.HitTime or output.Time)))
 					end
@@ -5974,7 +5975,7 @@ function calcs.offence(env, actor, activeSkill)
 
 			if breakdown then
 				globalBreakdown[ailment .. "Buildup"] = {
-					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab" or " ^8(can be overridden in the Configuration tab)"),
+					"Enemy level: " .. env.enemyLevel .. (env.configInput.enemyLevel and " ^8(overridden from the Configuration tab)" or " ^8(can be overridden in the Configuration tab)"),
 					"Enemy poise: " .. enemyPoiseThreshold,
 					"",
 				}
