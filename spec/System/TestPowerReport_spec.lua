@@ -91,6 +91,58 @@ describe("PowerBuilder", function()
 		assert.are.equal(30, visible.power.pathPower)
 		assert.are.equal(0, allocated.power.singleStat)
 		assert.are.equal(-10, allocated.power.pathPower)
+
+		-- A useful path must not colour a node with no gain of its own.
+		calcsTab.nodePowerPerPoint = true
+		runBuilder(calcsTab.PowerBuilder)
+		assert.are.equal(0, hidden.power.heatMapStat)
+		assert.are.equal(10, adjacent.power.heatMapStat)
+		assert.are.equal(15, calcsTab.powerMax.singleStat)
+		assert.are.equal(10, visible.power.singleStat)
+		assert.are.equal(30, visible.power.pathPower)
+		assert.is_nil(visible.power.pathPowerPending)
+	end)
+
+	it("colours each stat by the path per point only when the passive itself improves that stat", function()
+		newBuild()
+		local damage, life = { }, { }
+		local left = { type = "Normal", modKey = "same", pathDist = 2, power = { } }
+		local right = { type = "Normal", modKey = "same", pathDist = 2, power = { } }
+		local defensive = { type = "Normal", modKey = "defensive", pathDist = 2, power = { } }
+		local neutral = { type = "Normal", modKey = "ailment", pathDist = 3, power = { } }
+		left.path = { left, damage }
+		right.path = { right, life }
+		defensive.path = { defensive, damage }
+		neutral.path = { neutral, damage, life }
+		local base = {
+			CombinedDPS = 100, Life = 3000, LifeUnreserved = 3000, Armour = 0, Evasion = 0,
+			EnergyShield = 0, LifeRegenRecovery = 0, EnergyShieldRegenRecovery = 0,
+		}
+		local tab = setmetatable({
+			nodePowerPerPoint = true,
+			mainEnv = { grantedPassives = { }, radiusJewelList = { } },
+			build = { spec = { nodes = { left, right, defensive, neutral }, tree = { clusterNodeMap = { } } } },
+			miscCalculator = { function(override)
+				local nodes = override.addNodes
+				local output = copyTable(base)
+				output.CombinedDPS = 100 + ((nodes[left] or nodes[right]) and 10 or 0) + (nodes[damage] and 30 or 0)
+				output.LifeUnreserved = 3000 + (nodes[defensive] and 300 or 0) + (nodes[life] and 600 or 0)
+				return output
+			end, base },
+		}, common.classes.CalcsTab)
+		tab:PowerBuilder()
+		assert.are.equal(0.10, left.power.offence)
+		assert.are.equal(0.10, right.power.offence)
+		assert.are.equal(0.20, left.power.heatMapOffence)
+		assert.are.equal(0, left.power.heatMapDefence)
+		assert.are.equal(0.05, right.power.heatMapOffence)
+		assert.are.equal(0, right.power.heatMapDefence)
+		assert.are.equal(0, defensive.power.heatMapOffence)
+		assert.are.equal(0.05, defensive.power.heatMapDefence)
+		assert.are.equal(0, neutral.power.heatMapOffence)
+		assert.are.equal(0, neutral.power.heatMapDefence)
+		assert.are.equal(0.20, tab.powerMax.offence)
+		assert.are.equal(0.05, tab.powerMax.defence)
 	end)
 
 	it("marks power stats that only the EHP pass sets as requiresEHP", function()

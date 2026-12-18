@@ -194,6 +194,14 @@ function TreeTabClass:TreeTab(build)
 		--self:FindTimelessJewel()
 	--end)
 
+	local function setNodePowerMaxDepth(value)
+		local depth = value == "" and 0 or tonumber(value)
+		if self.build.calcsTab.nodePowerMaxDepth ~= depth then
+			self.build.calcsTab.nodePowerMaxDepth = depth
+			self.build.calcsTab.powerBuildFlag = true
+		end
+	end
+
 	-- Show Node Power Checkbox
 	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
@@ -204,14 +212,22 @@ function TreeTabClass:TreeTab(build)
 		end
 	end)
 
+	self.controls.nodePowerPerPoint = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 0, 0, 20 }, "Per Point:", function(state)
+		self.build.calcsTab.nodePowerPerPoint = state
+		self:SetPowerCalc(self.build.calcsTab.powerStat)
+	end, "Colour each passive by the average gain per point spent,\nincluding all passives on the path to it.")
+	self.controls.nodePowerPerPoint.x = self.controls.nodePowerPerPoint.labelWidth + 8
+	self.controls.nodePowerPerPoint.enabled = function() return self.viewer.showHeatMap end
+
 	-- Control for setting max node depth to limit calculation time of the heat map
-	self.controls.nodePowerMaxDepthSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 8, 0, 55, 20 }, { "All", 5, 10, 15, "Custom" }, function(index, value)
+	self.controls.nodePowerMaxDepthSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.nodePowerPerPoint, "RIGHT" }, { 8, 0, 55, 20 }, { "All", 5, 10, 15, "Custom" }, function(index, value)
 		-- Show custom value control and resize/move elements
 		self.isCustomMaxDepth = value == "Custom"
 		if self.isCustomMaxDepth then
 			self.controls.nodePowerMaxDepthSelect.width = 70
 			self.controls.nodePowerMaxDepthCustom.shown = true
 			self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthCustom, "RIGHT", nil, nil, nil)
+			setNodePowerMaxDepth(self.controls.nodePowerMaxDepthCustom.buf)
 			return
 		end
 
@@ -219,34 +235,13 @@ function TreeTabClass:TreeTab(build)
 		self.controls.nodePowerMaxDepthCustom.shown = false
 		self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT", nil, nil, nil)
 
-		local oldMax = self.build.calcsTab.nodePowerMaxDepth
-
-		if type(value) == "number" then
-			self.build.calcsTab.nodePowerMaxDepth = value
-		else
-			self.build.calcsTab.nodePowerMaxDepth = nil
-		end
-
-		-- If the heat map is shown, tell it to recalculate
-		-- if the new value is larger than the old
-		if oldMax ~= value and self.viewer.showHeatMap then
-			if oldMax ~= nil and (self.build.calcsTab.nodePowerMaxDepth == nil or self.build.calcsTab.nodePowerMaxDepth > oldMax) then
-				self:SetPowerCalc(self.build.calcsTab.powerStat)
-			end
-		end
+		setNodePowerMaxDepth(value)
 	end)
 	self.controls.nodePowerMaxDepthSelect:SelByValue(5)
 	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
 
 	-- Control for setting max node depth by custom value
-	self.controls.nodePowerMaxDepthCustom = new("EditControl"):EditControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, function(value)
-		self.build.calcsTab.nodePowerMaxDepth = tonumber(value)
-
-		-- If the heat map is shown, recalculate it with new value
-		if self.viewer.showHeatMap then
-			self:SetPowerCalc(self.build.calcsTab.powerStat)
-		end
-	end)
+	self.controls.nodePowerMaxDepthCustom = new("EditControl"):EditControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, setNodePowerMaxDepth)
 	self.controls.nodePowerMaxDepthCustom.shown = false
 
 	-- Control for selecting the power stat to sort by (Defense, DPS, etc)
@@ -398,6 +393,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	local widthSecondLineControls = self.controls.treeSearch.width + 8
 									--+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
 									+ self.controls.treeHeatMap.width + 130
+									+ self.controls.nodePowerPerPoint.width + self.controls.nodePowerPerPoint.x
 									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
 									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
 									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x 
