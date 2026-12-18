@@ -584,7 +584,7 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Movement] then
 				condList["UsedMovementSkillRecently"] = true
 			end
-			if skillFlags.minion and not skillFlags.duration then
+			if skillFlags.minion and skillFlags.duration then
 				condList["UsedMinionSkillRecently"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
@@ -1617,7 +1617,6 @@ function calcs.perform(env, skipEHP)
 		end
 		env.modDB.multipliers["PersistentMinionTypes"] = minionTypeCount
 		env.modDB.multipliers["PersistentUndeadMinionTypes"] = undeadMinionTypeCount
-		ConPrintf("minionTypes: %d, undeadMinionTypes %d", minionTypeCount, undeadMinionTypeCount)
 		if activeSkill.skillTypes[SkillType.CrossbowAmmoSkill] and not ammoType[activeSkill.activeEffect.grantedEffect.id] then
 			ammoTypeCount = ammoTypeCount + 1
 			ammoType[activeSkill.activeEffect.grantedEffect.id] = true

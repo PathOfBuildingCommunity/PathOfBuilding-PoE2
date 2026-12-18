@@ -48762,10 +48762,10 @@ return {
 		},
 		[66]={
 			list=false,
-			name="",
-			refTo="",
+			name="VariantType",
+			refTo="PassiveSkillVariantTypes",
 			type="Key",
-			width=150
+			width=230
 		},
 		[67]={
 			list=false,
@@ -48818,7 +48818,7 @@ return {
 		},
 		[74]={
 			list=false,
-			name="",
+			name="onlyWeaponSet",
 			refTo="",
 			type="Bool",
 			width=150
