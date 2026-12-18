@@ -365,6 +365,10 @@ local configSettings = {
 	{ var = "demonFormStacks", type = "count", label = "Demonflame Stacks", ifSkill = "Demon Form", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:DemonFlameStacks", "BASE", val, "Config", { type = "Condition", var = "DemonForm" } )
 	end },
+	{ label = "Fusillade:", ifSkill = { "Ember Fusillade", "His Scattering Calamity" } },
+	{ var = "emberFusilladeCasts", type = "count", label = "# of Casts per Fusillade:", ifSkill = { "Ember Fusillade", "His Scattering Calamity" }, tooltip = "Number of casts before waiting for the accumulated projectiles to fire.\nRecasting resets the hover duration of all projectiles, so casting continuously faster than the hover duration never fires them.\nLeave blank to use the number of casts with the highest DPS.", apply = function(val, modList, enemyModList)
+		modList:NewMod("SkillData", "LIST", { key = "emberFusilladeCasts", value = val }, "Config", { type = "SkillName", skillNameList = { "Ember Fusillade", "His Scattering Calamity" } })
+	end },
 	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
 	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")
