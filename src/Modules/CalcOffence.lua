@@ -5641,12 +5641,17 @@ function calcs.offence(env, actor, activeSkill)
 			-- The average number of ailment that will be active on the enemy at once
 			local ailmentStacks = output.HitChance / 100 * ailmentChance * output.DpsMultiplier
 			local configStacks = enemyDB:Sum("BASE", nil, "Multiplier:" .. ailment .. "Stacks")
+			local chanRelTime = (skillFlags.channelRelease and (globalOutput.ChannelTime or output.ChannelTime) and (globalOutput.ChannelTime or output.ChannelTime) > 0)
+				and (globalOutput.ChannelTime or output.ChannelTime)
+				or nil
+			local effAilmentHitTime = chanRelTime or (globalOutput.HitTime or output.HitTime or output.Time)
+			local effAilmentHitSpeed = chanRelTime and (1 / chanRelTime) or (globalOutput.HitSpeed or globalOutput.Speed)
 			if not skillData.triggeredOnDeath then
 				if output.Cooldown then
-					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] / m_max(output.Cooldown, (output.HitTime or output.Time))
-				elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
+					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] / m_max(output.Cooldown, effAilmentHitTime)
+				elseif (effAilmentHitSpeed or 0) > 0 then
 					-- assume skills with no cast, attack, or cooldown time are single cast
-					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] * (globalOutput.HitSpeed or globalOutput.Speed)
+					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] * effAilmentHitSpeed
 				end
 
 				local activeTotems = env.modDB:Override(nil, "TotemsSummoned") or (skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") * calcLib.mod(skillModList, skillCfg, "ActiveTotemLimit"))
@@ -5677,9 +5682,9 @@ function calcs.offence(env, actor, activeSkill)
 					if skillData.triggeredOnDeath then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* 1 ^8Cast on Death override"))
 					elseif output.Cooldown then
-						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / max(%.2f, %.2f) ^8(Duration / max(Cooldown, Cast Time))", globalOutput[ailment .. "Duration"], output.Cooldown, (output.HitTime or output.Time)))
-					elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
-						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / %.2f) ^8(Duration / Attack Time)", globalOutput[ailment .. "Duration"], (globalOutput.HitTime or output.Time)))
+						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / max(%.2f, %.2f) ^8(Duration / max(Cooldown, Cast Time))", globalOutput[ailment .. "Duration"], output.Cooldown, effAilmentHitTime))
+					elseif (effAilmentHitSpeed or 0) > 0 then
+						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* (%.2f / %.2f) ^8(Duration / Attack Time)", globalOutput[ailment .. "Duration"], effAilmentHitTime))
 					end
 					if output.DpsMultiplier ~= 1 then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("* %g ^8(DPS multiplier for this skill)", output.DpsMultiplier))
@@ -6018,7 +6023,10 @@ function calcs.offence(env, actor, activeSkill)
 			if ailment == "Ignite" then
 				-- Each hit inflicts Flammability of this magnitude, and the chance to Ignite is the total Flammability
 				-- on the target, including stacks from other hits in the last 8 seconds
-				local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
+				local effFlamSpeed = (skillFlags.channelRelease and (globalOutput.ChannelTime or output.ChannelTime) and (globalOutput.ChannelTime or output.ChannelTime) > 0)
+					and (1 / (globalOutput.ChannelTime or output.ChannelTime))
+					or (globalOutput.HitSpeed or globalOutput.Speed)
+				local hitRate = output.HitChance / 100 * effFlamSpeed * output.DpsMultiplier
 				local averageFlammability = hitElementalAilmentChance * (1 - output.CritChance / 100) + critElementalAilmentChance * output.CritChance / 100
 				local otherFlammability = averageFlammability * m_max(hitRate * data.gameConstants.BaseFlammabilityDuration - 1, 0)
 				hitElementalAilmentChance = hitElementalAilmentChance + otherFlammability
