@@ -2041,9 +2041,11 @@ return function(mod, flag, skill)
 },
 ["number_of_projectiles_cannot_be_modified"] = {
 	flag("NoAdditionalProjectiles"),
+	skill("fixedProjectileCount", true),
 },
 ["base_modifiers_to_projectile_count_do_not_apply"] = {
 	flag("NoAdditionalProjectiles"),
+	skill("fixedProjectileCount", true),
 },
 ["base_number_of_arrows"] = {
 	mod("ProjectileCount", "BASE", nil, 0, KeywordFlag.Arrow),
@@ -2054,6 +2056,7 @@ return function(mod, flag, skill)
 },
 ["base_number_of_projectiles"] = {
 	mod("ProjectileCount", "BASE", nil),
+	skill("extraBaseProjectiles", nil),
 	base = -1,
 },
 ["number_of_additional_projectiles"] = {
