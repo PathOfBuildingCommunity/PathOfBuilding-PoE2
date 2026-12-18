@@ -40,6 +40,13 @@ function CalcsTabClass:CalcsTab(build)
 
 	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", nil, 100, nil, nil, nil, true)
 	t_insert(self.controls, self.controls.search)
+	-- Match the search prompt's text size independently of the smaller checkbox.
+	local deepSearchLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.search, "RIGHT" }, { 14, 0, 0, 16 }, self.controls.search.textCol.."Deep Search:")
+	t_insert(self.controls, deepSearchLabel)
+	self.controls.deepSearch = new("CheckBoxControl"):CheckBoxControl({ "LEFT", deepSearchLabel, "RIGHT" }, { 5, 0, 18 }, "", nil,
+		"When deep search is enabled, matching strings inside of a detailed calcs panel will be\nhighlighted in orange, and the field containing that string will also be highlighted.", true)
+	self.controls.deepSearch.labelWidth = deepSearchLabel:GetSize() + 5
+	t_insert(self.controls, self.controls.deepSearch)
 
 	-- Special section for skill/mode selection
 	self.socketGroupRow = { label = "Socket Group: Both", { controlName = "mainSocketGroup",
@@ -389,7 +396,15 @@ function CalcsTabClass:Draw(viewPort, inputEvents)
 		self.displayData = nil
 	end
 
+	self.searchStr = self.controls.search.buf:lower()
 	local breakdown = self.controls.breakdown
+	breakdown.searchStr = self.controls.deepSearch.state and self.searchStr ~= "" and self.searchStr or nil
+	local cache = self.breakdownText
+	local separator = main.showThousandsSeparators and main.thousandsSeparator or ""
+	if breakdown.searchStr and (not cache or cache.minion ~= self.input.showMinion or cache.separator ~= separator or cache.decimal ~= main.decimalSeparator) then
+		self.breakdownText = { minion = self.input.showMinion, separator = separator, decimal = main.decimalSeparator }
+	end
+
 	local overlayBreakdown = breakdown.sourceData and breakdown.sourceData.calcSection and breakdown.sourceData.calcSection.isOverlay
 	if overlayBreakdown then
 		breakdown.shown = false
@@ -482,9 +497,36 @@ function CalcsTabClass:CheckFlag(obj, actor, player)
 	return true
 end
 
-function CalcsTabClass:SearchMatch(txt)
-	local searchStr = self.controls.search.buf:lower()
-	return string.len(searchStr) > 0 and txt:lower():find(searchStr)
+function CalcsTabClass:SearchMatch(txt, rowData)
+	if self.searchStr == "" then
+		return
+	end
+	if txt:lower():find(self.searchStr, 1, true) then
+		return colorCodes.HIGHLIGHT
+	end
+	if not rowData or not self.controls.deepSearch.state then
+		return
+	end
+	if not self.breakdownText[rowData] then
+		-- Reuse the hover breakdown without disturbing the displayed or pinned cell.
+		if not self.searchBreakdown then
+			self.searchBreakdown = new("CalcBreakdownControl"):CalcBreakdownControl(self)
+			self.searchBreakdown.clearDisplayFunc = function() end
+		end
+		self.searchBreakdown.searchText = { }
+		for _, colData in ipairs(rowData) do
+			if colData.format and colData[1] and self:CheckFlag(colData) then
+				self.searchBreakdown:SetBreakdownData(colData)
+			end
+		end
+		self.searchBreakdown:SetBreakdownData()
+		self.searchBreakdown.sectionList = nil
+		self.breakdownText[rowData] = table.concat(self.searchBreakdown.searchText, "\n")
+		self.searchBreakdown.searchText = nil
+	end
+	if self.breakdownText[rowData]:find(self.searchStr, 1, true) then
+		return colorCodes.WARNING
+	end
 end
 
 -- Build the calculation output tables
@@ -513,6 +555,7 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 		self.build.skillsTab:CacheSocketGroupWeaponSetValidity(self.mainEnv)
 	end
 	self.mainOutput = self.mainEnv.player.output
+	self.breakdownText = nil
 	self.calcsEnv = self.calcs.buildOutput(self.build, "CALCS")
 	self.calcsOutput = self.calcsEnv.player.output
 	if self.build.controls.mainSkillLabel then -- Comparison builds have no sidebar.

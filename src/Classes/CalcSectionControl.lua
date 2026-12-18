@@ -498,13 +498,31 @@ function CalcSectionClass:SetOverlayDisplayStat(colData)
 	self.overlayBreakdownCell = self.calcsTab.displayData == colData
 end
 
+function CalcSectionClass:HasCollapsedSearchMatch(index)
+	local match
+	for i = index, index == 1 and #self.subSection or index do
+		local subSec = self.subSection[i]
+		if i ~= index and self.calcsTab:SearchMatch(subSec.label) then
+			return colorCodes.HIGHLIGHT
+		end
+		for _, rowData in ipairs(subSec.data) do
+			if rowData.label and self.calcsTab:CheckFlag(rowData) then
+				match = self.calcsTab:SearchMatch(rowData.label, rowData) or match
+				if match == colorCodes.HIGHLIGHT then
+					return match
+				end
+			end
+		end
+	end
+	return match
+end
 function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewPort, isOverlay, noTooltip)
 	local cursorX, cursorY = GetCursorPos()
 	local lineY = startLineY
 	local primary = true
 	local enabled = isOverlay and (actor and self.calcsTab:CheckFlag(self)) or self.enabled
 
-	for _, subSec in ipairs(self.subSection) do
+	for i, subSec in ipairs(self.subSection) do
 		-- Top border
 		SetDrawColor(self.colour)
 		DrawImage(nil, drawX + 2, lineY, drawWidth - 4, 2)
@@ -516,8 +534,8 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 		else
 			local lx = isOverlay and drawX + 4 or drawX + 3
 			local textColor = "^7"
-			if not isOverlay and self.calcsTab:SearchMatch(subSec.label) then
-				textColor = colorCodes.HIGHLIGHT
+			if not isOverlay and self.calcsTab.searchStr ~= "" then
+				textColor = self.calcsTab:SearchMatch(subSec.label) or subSec.collapsed and self:HasCollapsedSearchMatch(i) or textColor
 			end
 			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", textColor..(subSec.label or "")..":")
 			if subSec.data.extra then
@@ -555,13 +573,10 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 				if (isOverlay and actor and self.calcsTab:CheckFlag(rowData)) or (not isOverlay and rowData.enabled) then
 					rows = rows + 1
 					if not isOverlay then
-						local textColor = rowData.color or "^7"
 						if rowData.label then
 							SetDrawColor(rowData.bgCol or "^0")
 							DrawImage(nil, drawX + 2, lineY + 2, 130, 18)
-							if self.calcsTab:SearchMatch(rowData.label) then
-								textColor = colorCodes.HIGHLIGHT
-							end
+							local textColor = self.calcsTab:SearchMatch(rowData.label, rowData) or rowData.color or "^7"
 							DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")
 						end
 					elseif rowData.label then
