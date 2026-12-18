@@ -909,12 +909,14 @@ function TradeQueryClass:GetResultEvaluation(row_idx, result_index, calcFunc, ba
 		local addedNodes = {}
 		for nodeName in (result.item_string.."\r\n"):gmatch("Allocates (.-)\r?\n") do
 			local node = self.itemsTab.build.spec.tree.notableMap[nodeName:lower()]
-			if node and node.recipes ~= nil then
+			if node then
 				addedNodes[node] = true
 			end
 		end
 
-		local fullNewOutput = calcFunc({ addNodes = addedNodes })
+		-- The Megalomaniac takes the place of the jewel in the chosen socket
+		local emptyJewel = jewelNodeId and new("Item"):Item("Rarity: RARE\nEmpty Socket\nTime-Lost Sapphire\nRadius: Small\nImplicits: 0")
+		local fullNewOutput = calcFunc({ addNodes = addedNodes, repSlotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId), repItem = emptyJewel })
 		local output = self:ReduceOutput(fullNewOutput)
 		local weight = self.tradeQueryGenerator.WeightedRatioOutputs(baseOutput, output, self.statSortSelectionList)
 		local statDetails = self:ComputeStatDetails(baseOutput, fullNewOutput)
