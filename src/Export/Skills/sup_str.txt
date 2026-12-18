@@ -274,7 +274,7 @@ statMap = {
 #skillEnd
 
 #skill SupportBloodlustPlayer
-legacy = true
+legacy = true,
 #set SupportBloodlustPlayer
 statMap = {
 	["support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies"] = {
@@ -317,31 +317,16 @@ statMap = {
 
 #skill SupportBrutalityPlayer
 #set SupportBrutalityPlayer
-statMap = {
-	["support_brutality_physical_damage_+%_final"] = {
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportBrutalityPlayerTwo
 #set SupportBrutalityPlayerTwo
-statMap = {
-	["support_brutality_physical_damage_+%_final"] = {
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportBrutalityPlayerThree
 #set SupportBrutalityPlayerThree
-statMap = {
-	["support_brutality_physical_damage_+%_final"] = {
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -465,11 +450,17 @@ statMap = {
 #skill TriggeredCorruptingCryPlayer
 #set TriggeredCorruptingCryPlayer
 statMap = {
+	["corrupted_blood_is_multiplied_by_monster_power"] = {
+		flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
+		flag("CorruptedBloodMultiplyByMonsterPower"),
+	},
 	["skill_corrupted_blood_amount_to_apply"] = {
-		skill("CorruptedBloodAmount", nil),
+		mod("CorruptedBlood", "BASE", nil),
+	},
+	["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"] = {
+		mod("CorruptedBlood", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
 	},
 },
-#baseMod skill("debuff", true)
 #mods
 #skillEnd
 
@@ -486,11 +477,17 @@ statMap = {
 #skill TriggeredCorruptingCryTwoPlayer
 #set TriggeredCorruptingCryTwoPlayer
 statMap = {
+	["corrupted_blood_is_multiplied_by_monster_power"] = {
+		flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
+		flag("CorruptedBloodMultiplyByMonsterPower"),
+	},
 	["skill_corrupted_blood_amount_to_apply"] = {
-		skill("CorruptedBloodAmount", nil),
+		mod("CorruptedBlood", "BASE", nil),
+	},
+	["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"] = {
+		mod("CorruptedBlood", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
 	},
 },
-#baseMod skill("debuff", true)
 #mods
 #skillEnd
 
@@ -690,6 +687,11 @@ statMap = {
 
 #skill SupportElementalArmamentPlayerThree
 #set SupportElementalArmamentPlayerThree
+statMap = {
+	["support_attack_skills_elemental_damage_+%_final"] = {
+		mod("ElementalDamage", "MORE", nil, 0, KeywordFlag.Attack),
+	},
+},
 #mods
 #skillEnd
 
@@ -715,11 +717,6 @@ statMap = {
 
 #skill SupportIgniteDurationPlayer
 #set SupportIgniteDurationPlayer
-statMap = {
-	["support_eternal_flame_chance_to_ignite_+%_final"] = {
-		mod("EnemyIgniteChance", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -857,6 +854,17 @@ statMap = {
 
 #skill SupportFlamepiercePlayer
 #set SupportFlamepiercePlayer
+statMap = {
+	["flamepierce_minimum_added_fire_damage_if_pierced_ignited_enemy"] = {
+		mod("FireMin", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+	},
+	["flamepierce_maximum_added_fire_damage_if_pierced_ignited_enemy"] = {
+		mod("FireMax", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+	},
+	["flamepierce_pierce_one_ignited_enemy"] = {
+		mod("PierceCount", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1009,9 +1017,6 @@ statMap = {
 	["support_ignition_chance_to_ignite_+%_final"] = {
 		mod("EnemyIgniteChance", "MORE", nil),
 	},
-	["faster_burn_%"] = {
-		mod("IgniteFaster", "INC", nil)
-	},
 },
 #mods
 #skillEnd
@@ -1043,10 +1048,12 @@ statMap = {
 		mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 		div = 6000,
 	},
-	["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
+	["support_minions_ignite_for_%_max_life"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-		div = 60,
 		mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+	},
+	["infernal_legion_minion_burning_effect_radius"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionRadius", "BASE", nil) }),
 	},
 },
 #mods
@@ -1059,27 +1066,31 @@ statMap = {
 		mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 		div = 6000,
 	},
-	["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
+	["support_minions_ignite_for_%_max_life"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-		div = 60,
 		mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+	},
+	["infernal_legion_minion_burning_effect_radius"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionRadius", "BASE", nil) }),
 	},
 },
 #mods
 #skillEnd
 
 #skill SupportInfernalLegionPlayerThree
-legacy = true
+legacy = true,
 #set SupportInfernalLegionPlayerThree
 statMap = {
 	["minion_fire_damage_%_of_maximum_life_taken_per_minute"] = {
 		mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 		div = 6000,
 	},
-	["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
+	["support_minions_ignite_for_%_max_life"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-		div = 60,
 		mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+	},
+	["infernal_legion_minion_burning_effect_radius"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionRadius", "BASE", nil) }),
 	},
 },
 #mods
@@ -1122,7 +1133,7 @@ statMap = {
 #skillEnd
 
 #skill SupportLastingGroundPlayer
-legacy = true
+legacy = true,
 #set SupportLastingGroundPlayer
 #mods
 #skillEnd
@@ -1160,7 +1171,7 @@ legacy = true
 #skill SupportMarkForDeathPlayer
 #set SupportMarkForDeathPlayer
 statMap = {
-	["marked_target_%_physical_damage_taken_as_armour_break"] = {
+	["marked_enemy_armour_break_taken_+%"] = {
 		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
 	},
 },
@@ -1169,6 +1180,11 @@ statMap = {
 
 #skill SupportMarkForDeathPlayerTwo
 #set SupportMarkForDeathPlayerTwo
+statMap = {
+	["marked_enemy_armour_break_taken_+%"] = {
+		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
+	},
+},
 #mods
 #skillEnd
 
@@ -1226,8 +1242,15 @@ statMap = {
 #skill TriggeredCorruptingCryThreePlayer
 #set TriggeredCorruptingCryThreePlayer
 statMap = {
+	["corrupted_blood_is_multiplied_by_monster_power"] = {
+		flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
+		flag("CorruptedBloodMultiplyByMonsterPower"),
+	},
 	["skill_corrupted_blood_amount_to_apply"] = {
-		skill("CorruptedBloodAmount", nil),
+		mod("CorruptedBlood", "BASE", nil),
+	},
+	["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"] = {
+		mod("CorruptedBlood", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
 	},
 },
 #baseMod skill("debuff", true)
@@ -1584,14 +1607,6 @@ statMap = {
 #skill StompingGroundShockwavePlayer
 #set StompingGroundShockwavePlayer
 #flags auto
-statMap = {
-	["attack_minimum_added_physical_damage_as_%_of_strength"] = {
-		skill("PhysicalMin", nil, { type = "PercentStat", stat = "Str", percent = 1 }),
-	},
-	["attack_maximum_added_physical_damage_as_%_of_strength"] = {
-		skill("PhysicalMax", nil, { type = "PercentStat", stat = "Str", percent = 1 }),
-	},
-},
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
@@ -1716,7 +1731,7 @@ statMap = {
 #skillEnd
 
 #skill SupportUnderminePlayer
-legacy = true
+legacy = true,
 #set SupportUnderminePlayer
 #mods
 #skillEnd
@@ -2002,6 +2017,7 @@ statMap = {
 #skill TriggeredBloodNovaPlayer
 #set TriggeredBloodNovaPlayer
 #flags auto
+#baseMod skill("currentLifePercentage", true)
 #mods
 #set TriggeredBloodNovaGroundPlayer
 #flags auto

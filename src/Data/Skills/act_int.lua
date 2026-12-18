@@ -4,7 +4,7 @@
 -- Active Intelligence skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["ArcPlayer"] = {
 	name = "Arc",
@@ -1869,11 +1869,11 @@ skills["BonestormPlayer"] = {
 		[39] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 20158, }, },
 		[40] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 21924, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -3520,6 +3520,7 @@ skills["CoilingBoltsPlayer"] = {
 	name = "Coiling Bolts",
 	baseTypeName = "Coiling Bolts",
 	icon = "Art/2DArt/SkillIcons/CoilOfUndoingSkill.dds",
+	fromItem = true, -- granted by UniqueCoilingBoltsSkill1
 	color = 3,
 	description = "Simultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.",
 	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Chaos] = true, [SkillType.Unleashable] = true, [SkillType.Invokable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Physical] = true, },
@@ -9059,9 +9060,9 @@ skills["FlameblastPlayer"] = {
 		[39] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 19137, }, },
 		[40] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 20814, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Flameblast",
@@ -9214,15 +9215,15 @@ skills["FlickerStrikePlayer"] = {
 		[39] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 13.44, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 14.48, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
-				activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-				-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
-				if additionalStrikes > 0 then
-					local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
+		activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
+		-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
+		if additionalStrikes > 0 then
+			local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Flicker Strike",
@@ -11040,10 +11041,10 @@ skills["GatheringStormPlayer"] = {
 		[39] = { additionalAttackTime = 0.8, baseMultiplier = 14.8, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { additionalAttackTime = 0.8, baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Dash",
@@ -13491,7 +13492,7 @@ skills["IceNovaPlayer"] = {
 			baseEffectiveness = 4.8200001716614,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
-			statDescriptionScope = "ice_nova_statset_1",
+			statDescriptionScope = "ice_nova_statset_2",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				spell = true, -- Spell type
@@ -14173,9 +14174,9 @@ skills["IncineratePlayer"] = {
 		[39] = { critChance = 6, levelRequirement = 90, },
 		[40] = { critChance = 6, levelRequirement = 90, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Incinerate",
@@ -19890,6 +19891,7 @@ skills["SolarOrbPlayer"] = {
 	name = "Solar Orb",
 	baseTypeName = "Solar Orb",
 	icon = "Art/2DArt/SkillIcons/SorceressSolarOrb.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff5
 	color = 3,
 	description = "Create a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Orb] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Unleashable] = true, },
@@ -21375,6 +21377,7 @@ skills["CommandMadFlightPlayer"] = {
 	name = "Command: {0} ",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromItem = true, -- granted by UniqueTangmazuConspiracySkill1
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -25075,6 +25078,7 @@ skills["FlameEffigyPlayer"] = {
 	name = "Burning Effigy",
 	baseTypeName = "Burning Effigy",
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	color = 3,
 	description = "Raise a Totem that bombards Ignited enemies with Molten Effusion.",
 	skillTypes = { [SkillType.SummonsTotem] = true, [SkillType.Multicastable] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Fire] = true, [SkillType.Limit] = true, },
@@ -25198,6 +25202,7 @@ skills["FlameEffigyProjectilePlayer"] = {
 	name = "Molten Effusion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	description = "Fires one Projectile at each nearby Ignited enemy. Number of Projectiles fired cannot be modified.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.UsedByTotem] = true, [SkillType.UsedByProxy] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
@@ -25327,6 +25332,7 @@ skills["CandlemakersIncineratePlayer"] = {
 	name = "Candlemaker's Incinerate",
 	baseTypeName = "Candlemaker's Incinerate",
 	icon = "Art/2DArt/SkillIcons/CandlemakerIncinerate.dds",
+	fromItem = true, -- granted by UniqueGrantsCandlemakersIncinerate1
 	color = 3,
 	description = "Conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure. ",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Fire] = true, [SkillType.Channel] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Sustained] = true, [SkillType.DamageOverTime] = true, [SkillType.ConsumesInfusion] = true, },
@@ -26525,6 +26531,7 @@ skills["CrushingEarthPlayer"] = {
 	name = "Crushing Earth",
 	baseTypeName = "Crushing Earth",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinBoulderToss.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4
 	color = 3,
 	description = "Channel to convene the earth around you into an immense boulder Projectile. Loosing the boulder causes a devastating impact at target location that is larger and more intense based on the length of time you spent Channelling.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Channel] = true, [SkillType.GainsStages] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, },
@@ -26583,6 +26590,24 @@ skills["CrushingEarthPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "crushing_earth",
+			statMap = {
+				["crushing_earth_damage_+%_final_per_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_area_of_effect_+%_final_per_stage"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_stun_buildup_+%_final_per_stage"] = {
+					mod("EnemyHeavyStunBuildup", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_max_stages"] = {
+					mod("Multiplier:CrushingEarthMaxStages", "BASE", nil),
+				},
+				["crushing_earth_max_stages_per_additional_projectile"] = {
+					flag("NoAdditionalProjectiles"),
+					mod("MaxStagesPerAdditionalProjectile", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				channelRelease = true, -- non-sustained channel with a release hit
@@ -28300,6 +28325,7 @@ skills["FungalTerrainPlayer"] = {
 	name = "Fungal Terrain",
 	baseTypeName = "Fungal Terrain",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinMushrooms.dds",
+	fromItem = true, -- granted by UniqueFungalTerrainSkill1
 	color = 3,
 	description = "Rapidly cultivate a field of Hazardous mushrooms around target location. The mushrooms remain for a duration, or explode when enemies touch them. The explosion deals Physical damage and leaves a spore cloud that deals Physical damage over time to enemies that enter the space.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.DamageOverTime] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, },
@@ -28501,6 +28527,7 @@ skills["GeyserPlayer"] = {
 	name = "Geyser",
 	baseTypeName = "Geyser",
 	icon = "Art/2DArt/SkillIcons/Geyser.dds",
+	fromItem = true, -- granted by UniqueGrantsTriggeredGeyserSkill1
 	color = 3,
 	description = "Create a geyser of water out of the ground that rapidly hits enemies with freezing Cold damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -28878,6 +28905,7 @@ skills["EternalManaTempestPlayer"] = {
 	name = "Mana Battery",
 	baseTypeName = "Mana Battery",
 	icon = "Art/2DArt/SkillIcons/SorceressManaTempest.dds",
+	fromItem = true, -- granted by UniqueEternalManaTempestEffectOnManaFlaskUse1
 	color = 3,
 	description = "Using a Mana Flask Triggers a storm of arcane energies around you that Empowers your Mana-costing Spells. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The power of the storm grows every time you use a Mana Flask, until you run out of Mana and can no longer maintain the storm.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Lightning] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.Storm] = true, [SkillType.IndeterminateEmpowermentAmount] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -29606,7 +29634,7 @@ skills["PestilentVolleyPlayer"] = {
 		[2] = {
 			label = "Gas Cloud",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_1",
+			statDescriptionScope = "pestilent_volley_statset_2",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -29683,7 +29711,7 @@ skills["PestilentVolleyPlayer"] = {
 		[3] = {
 			label = "Gas Explosion",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_2",
+			statDescriptionScope = "pestilent_volley_statset_3",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -30059,6 +30087,7 @@ skills["RaiseHuskPlayer"] = {
 	name = "Raise Husk",
 	baseTypeName = "Raise Husk",
 	icon = "Art/2DArt/SkillIcons/RodofEnervation.dds",
+	fromItem = true, -- granted by UniqueGrantsRaiseHuskSkill1
 	color = 3,
 	description = "Raise an Undead Husk Minion which leaves Poisoned Ground when it dies. Husks lose life every second and decay more rapidly as they persist.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.MinionsCanExplode] = true, [SkillType.CreatesMinion] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.CreatesUndeadMinion] = true, },
@@ -30789,6 +30818,7 @@ skills["ShardOfWinterPlayer"] = {
 	name = "Shard of Winter",
 	baseTypeName = "Shard of Winter",
 	icon = "Art/2DArt/SkillIcons/ShardofWinter.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	color = 3,
 	description = "Conjure a Frozen Shard that hovers above you and grows each time you recast this spell. After a short duration, the Shard launches at an enemy, dealing Cold damage in an area on impact and prioritising the last enemy targeted. The area of the impact grows the larger the Shard becomes. Consumes a Cold Infusion if possible to create Chilled Ground and Trigger Ice Fragments. The Frozen Shard does not collide with enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.ConsumesInfusion] = true, },
@@ -30930,6 +30960,7 @@ skills["ShardOfWinterFragmentsPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	description = "Projectiles which explode to deal Spell Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.Spell] = true, },
 	castTime = 1,
@@ -31456,6 +31487,7 @@ skills["TransiencePlayer"] = {
 	name = "Transience",
 	baseTypeName = "Transience",
 	icon = "Art/2DArt/SkillIcons/TemporalScepterAura.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12
 	color = 3,
 	description = "Emit an Aura that boosts the Skill Speed and Cooldown Recovery Rate of you and Allies in your Presence.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
@@ -31512,6 +31544,14 @@ skills["TransiencePlayer"] = {
 			label = "Transience",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "transience",
+			statMap = {
+				["base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"] = {
+					mod("CooldownRecovery", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+				["base_skill_aura_buff_skill_speed_+%_to_apply"] = {
+					mod("Speed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+			},
 			baseFlags = {
 				aura = true, -- persistent non-meta Aura
 			},
@@ -32869,4 +32909,4 @@ skills["SpiritsOfSoleraiSpell"] = {
 			},
 		},
 	}
-}			end
+}end

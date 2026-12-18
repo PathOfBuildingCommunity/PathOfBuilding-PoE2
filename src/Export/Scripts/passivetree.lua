@@ -121,7 +121,7 @@ local use4kIfPossible = false
 local idPassiveTree = 'Default'
 -- Find a way to get version
 local basePath = GetWorkDir() .. "/../TreeData/"
-local version = "0_5"
+local version = "1_0"
 local path = basePath .. version .. "/"
 local fileTree = path .. "tree.lua"
 
@@ -799,14 +799,24 @@ for i, group in ipairs(psg.groups) do
 
 			-- Enable Ascendancy Unlock
 			if passiveRow.ConstraintNode ~= nil and #passiveRow.ConstraintNode > 0 then
-				node.unlockConstraint = {
-					ascendancy = passiveRow.AscendancyUnlock and passiveRow.AscendancyUnlock.Name or nil,
-					nodes = {}
-				}
+				if passiveRow.DuelistMultiChoice2 then
+					-- Get the variant node that enable this option
+					local variantEffect = dat("passiveskillvariants"):GetRow("Variant", passiveRow.ConstraintNode[1])
+					local nodeIdForEffect = dat("passiveskills"):GetRow("VariantType", variantEffect.Type)
+					node.variantRequirement = {
+						effectId = passiveRow.ConstraintNode[1].PassiveSkillNodeId,
+						nodeId = nodeIdForEffect.PassiveSkillNodeId
+					}
+				else
+					node.unlockConstraint = {
+						ascendancy = passiveRow.AscendancyUnlock and passiveRow.AscendancyUnlock.Name or nil,
+						nodes = {}
+					}
 
-				for id, refNode in ipairs(passiveRow.ConstraintNode) do
-					--printf(" - adding node " .. refNode.Name .. " to unlock constraint")
-					node.unlockConstraint.nodes[id] = refNode.PassiveSkillNodeId
+					for id, refNode in ipairs(passiveRow.ConstraintNode) do
+						--printf(" - adding node " .. refNode.Name .. " to unlock constraint")
+						node.unlockConstraint.nodes[id] = refNode.PassiveSkillNodeId
+					end
 				end
 
 				-- enable the alternative connectionArt for this node
@@ -1015,8 +1025,6 @@ for i, group in ipairs(psg.groups) do
 					}
 				end
 
-
-
 				node["options"] = {
 					[ascedancyReplacements[passiveRow.Ascendancy.Name]] = nodeInfo
 				}
@@ -1047,6 +1055,59 @@ for i, group in ipairs(psg.groups) do
 
 			if passiveRow["ApplyToArmour?"] == true then
 				node["applyToArmour"] = true
+			end
+
+			-- Support for isMultipleChoiceVariant / variantEffects
+			if passiveRow.VariantType and not passiveRow.Attribute then
+				node["isMultipleChoiceVariant"] = true
+				node["options"] = {}
+				local variants = dat("passiveskillvariants"):GetRowList("Type", passiveRow.VariantType)
+				for k, variant in ipairs(variants) do
+					local nodeVariantInfo = {
+						["effectId"] = variant.Variant.PassiveSkillNodeId,
+						["name"] = variant.Variant.Name,
+						["icon"] = variant.Variant.Icon,
+						["stats"] = {},
+					}
+
+					-- add to assets
+					addToSheet(getSheet("skills"), variant.Variant.Icon, "normalActive", commonMetadata(nil))
+					addToSheet(getSheet("skills-disabled"), variant.Variant.Icon, "normalInactive", commonMetadata(nil))
+
+					-- Stats
+					if variant.Variant.Stats ~= nil then
+						local parseStats = {}
+						for k, stat in ipairs(variant.Variant.Stats) do
+							parseStats[stat.Id] = { min = variant.Variant["Stat" .. k], max = variant.Variant["Stat" .. k] }
+						end
+						local out, orders = describeStats(parseStats)
+						for k, line in ipairs(out) do
+							table.insert(nodeVariantInfo["stats"], line)
+						end
+					end
+
+					-- support for granted skills
+					if variant.Variant.GrantedSkill ~= nil then
+						nodeVariantInfo["stats"] = nodeVariantInfo["stats"] or {}
+
+						for _, gemEffect in pairs(variant.Variant.GrantedSkill.GemEffects) do
+							local skillName = variant.Variant.GrantedSkill.BaseItemType.Name
+							table.insert(nodeVariantInfo["stats"], "Grants Skill: " .. skillName)
+						end
+					end
+
+					table.insert(node["options"], nodeVariantInfo)
+				end
+			end
+
+			-- Support for isHidenNode from master of arm
+			if passiveRow["DuelistMultiChoice"] == true then
+				node["isHideConnection"] = true
+			end
+
+			-- Support for onlyWeaponSet enable option
+			if passiveRow["onlyWeaponSet"] == true then
+				node["isOnlyWeaponSet"] = true
 			end
 		end
 
@@ -1079,6 +1140,15 @@ for i, group in ipairs(psg.groups) do
 		end
 	else
 		--("Group " .. i .. " is empty")
+	end
+end
+
+-- TODO: Replace this harcode for something that help to identified this pattern (Lessons in War")
+local passiveLessonsInWar = 635
+for _, conn in ipairs(tree.nodes[passiveLessonsInWar].connections) do
+	local theNode = tree.nodes[conn.id]
+	if theNode.stringId:match("^AscendancyDuelist1BlankNotable%d") then
+		theNode.variantRequirement = { nodeId = passiveLessonsInWar }
 	end
 end
 

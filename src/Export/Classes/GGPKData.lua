@@ -161,6 +161,8 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Flasks.dat",
 		"Data/Balance/ComponentCharges.dat",
 		"Data/Balance/PassiveSkills.dat",
+		"Data/Balance/PassiveSkillVariants.dat",
+		"Data/Balance/PassiveSkillVariantTypes.dat",
 		"Data/Balance/PassiveSkillStatCategories.dat",
 		"Data/Balance/PassiveSkillMasteryGroups.dat",
 		"Data/Balance/PassiveSkillMasteryEffects.dat",

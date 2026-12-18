@@ -453,6 +453,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeStatSet = activeEffect.statSet.statSet
 		skillFlags = activeEffect.statSet.skillFlags
 	end
+	if activeStatSet.infoMessage then
+		activeSkill.infoMessage = activeStatSet.infoMessage
+	end
 	-- Active skills granted by support gems inherit the level of the skill that support applied to.
 	local supportGrantedInheritedLevel
 	if activeEffect.gemData and activeEffect.gemData.grantedEffect.support then
@@ -917,6 +920,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 	end
 
+	local stagesPerProjectile = skillModList:Sum("BASE", activeSkill.skillCfg, "MaxStagesPerAdditionalProjectile")
+	if stagesPerProjectile ~= 0 then
+		local additionalProjectiles = skillModList:Sum("BASE", activeSkill.skillCfg, "ProjectileCount") * skillModList:More(activeSkill.skillCfg, "ProjectileCount") - 1
+		skillModList:NewMod("Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages", "BASE", m_floor(additionalProjectiles * stagesPerProjectile), "Additional Projectiles")
+	end
 	if skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages") > 0 then
 		skillFlags.multiStage = true
 		activeSkill.activeStageCount = m_max((env.mode == "CALCS" and activeEffect.srcInstance.skillStageCountCalcs) or (env.mode ~= "CALCS" and activeEffect.srcInstance.skillStageCount) or 1, 1 + skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MinimumStage"))

@@ -2341,6 +2341,28 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	if skillModList:Sum("BASE", skillCfg, "CorruptedBlood") > 0 then
+		const base = skillModList:Sum("BASE", skillCfg, "CorruptedBlood")
+		const inc, more = calcLib.mods(skillModList, skillCfg, "CorruptedBlood")
+		output.CorruptedBlood = base * inc * more
+		const multiplyByPower = skillModList:Flag(skillCfg, "CorruptedBloodMultiplyByMonsterPower")
+		local monsterPower
+		if multiplyByPower then
+			monsterPower = skillModList:Override(skillCfg, "MonsterPower") or skillModList:Sum("BASE", skillCfg, "MonsterPower")
+			output.CorruptedBlood *= monsterPower
+		end
+		if breakdown then
+			breakdown.CorruptedBlood = { }
+			breakdown.multiChain(breakdown.CorruptedBlood, {
+				base = { "%.2f ^8(base)", base },
+				{ "%.2f ^8(increased/reduced corrupted blood)", inc },
+				{ "%.2f ^8(more/less corrupted blood)", more },
+				{ "%d ^8(multiplied by monster power)", monsterPower },
+				total = s_format("= %.2f", output.CorruptedBlood),
+			})
+		end
+	end
+
 	-- Calculate costs (may be slightly off due to rounding differences)
 	local costs = {
 		order = { "Mana","Life","ES","Ward","Soul","Rage","ManaPercent","ESPercent","LifePercent","WardPercent","ManaPerMinute","ESPerMinute","LifePerMinute","WardPerMinute","ManaPercentPerMinute","ESPercentPerMinute","LifePercentPerMinute" },
@@ -3045,7 +3067,7 @@ function calcs.offence(env, actor, activeSkill)
 				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + (skillData.attackSpeedMultiplier or 0) / 100)
 				if skillData.castTimeOverridesAttackTime then
 					-- Skill is overriding weapon attack speed
-					baseTime = activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
+					baseTime = skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
 				elseif calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
 					baseTime = (1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
 				else
@@ -6568,12 +6590,6 @@ function calcs.offence(env, actor, activeSkill)
 			output.CausticGroundDPS = m_max(output.CausticGroundDPS or 0, output.TotalDotInstance)
 			output.CausticGroundFromPoison = false
 		end
-	elseif skillModList:Flag(nil, "dotIsCorruptingBlood") then
-		output.TotalDot = 0
-		output.TotalDotCalcSection = output.TotalDotInstance
-		if not output.CorruptingBloodDPS or output.CorruptingBloodDPS < output.TotalDotInstance then
-			output.CorruptingBloodDPS = m_max(output.CorruptingBloodDPS or 0, output.TotalDotInstance)
-		end
 	else
 		if skillModList:Flag(nil, "DotCanStackAsTotems") and skillFlags.totem then
 			skillFlags.DotCanStack = true
@@ -6818,7 +6834,6 @@ function calcs.offence(env, actor, activeSkill)
 		+ (output.TotalIgniteDPS or output.IgniteDPS or 0)
 		+ (output.BurningGroundDPS or 0)
 		+ (output.TotalBleedDPS or output.BleedDPS or 0)
-		+ (output.CorruptingBloodDPS or 0)
 		+ (output.DecayDPS or 0)
 
 	output.TotalDotDPS = m_min(TotalDotDPS, data.misc.DotDpsCap)
