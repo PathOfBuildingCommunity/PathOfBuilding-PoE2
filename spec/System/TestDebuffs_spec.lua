@@ -211,6 +211,55 @@ describe("TestAilments", function()
 		assert.are.equal(baseChaosHit, capped.ChaosTakenHit)
 	end)
 
+	it("scales both sides of Intimidate without stacking applications", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.configTab.input.enemyPhysicalDamage = 1000
+		local function calculate(intimidated, boosted, mods)
+			build.configTab.input.conditionEnemyIntimidated = intimidated
+			build.configTab.input.conditionIntimidatedByBoostedSkill = boosted
+			build.configTab.input.customMods = mods or ""
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			local enemyDB = build.calcsTab.mainEnv.enemy.modDB
+			return build.calcsTab.mainOutput.AverageHit, enemyDB:Sum("INC", nil, "DamageTaken"), enemyDB:Sum("INC", nil, "Damage"), build.calcsTab.mainOutput.PhysicalEnemyDamage
+		end
+		local base, taken, dealt, enemyDamage = calculate(false, false)
+		assert.is_true(base > 0 and enemyDamage > 0)
+		local hit, inc, red, incoming = calculate(true, false)
+		assert.near(base * 1.1, hit, 0.0001)
+		assert.are.equal(taken + 10, inc)
+		assert.are.equal(dealt - 10, red)
+		assert.near(enemyDamage * 0.9, incoming, 0.0001)
+		local mods = "20% increased effect of Intimidate\nBoosted Skills have a 50% chance to Intimidate on hit\n30% increased effect of Intimidate inflicted by Boosted Skills"
+		hit, inc, red = calculate(false, false, mods)
+		assert.near(base, hit, 0.0001)
+		assert.are.equal(taken, inc)
+		assert.are.equal(dealt, red)
+		hit, inc, red = calculate(true, false, mods)
+		assert.near(base * 1.12, hit, 0.0001)
+		assert.are.equal(taken + 12, inc)
+		assert.are.equal(dealt - 12, red)
+		hit, inc, red, incoming = calculate(true, true, mods)
+		assert.near(base * 1.15, hit, 0.0001)
+		assert.are.equal(taken + 15, inc)
+		assert.are.equal(dealt - 15, red)
+		assert.near(enemyDamage * 0.85, incoming, 0.0001)
+
+		local stun = "20% increased effect of Intimidate\nEnemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"
+		build.configTab.input.conditionEnemyHeavyStunned = true
+		assert.near(base, calculate(false, false, stun), 0.0001)
+		build.configTab.input.conditionShapeshifted = true
+		assert.near(base * 1.12, calculate(false, false, stun), 0.0001)
+		local immobilise = "\nEnemies are Intimidated for 4 seconds when you Immobilise them"
+		assert.near(base * 1.12, calculate(false, false, stun .. immobilise), 0.0001)
+		assert.near(base * 1.12, calculate(true, false, stun .. immobilise), 0.0001)
+		build.configTab.input.conditionShapeshifted = false
+		build.configTab.input.conditionEnemyHeavyStunned = false
+		assert.near(base, calculate(false, false, stun .. immobilise), 0.0001)
+		build.configTab.input.conditionEnemyImmobilised = true
+		assert.near(base * 1.12, calculate(false, false, stun .. immobilise), 0.0001)
+	end)
+
 	it("adds Critical Weakness after percentage crit scaling and caps the stack count", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		build.itemsTab:AddItem(new("Item"):Item([[

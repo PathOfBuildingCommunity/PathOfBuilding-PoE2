@@ -5559,6 +5559,11 @@ local specialModList = {
 	["hits that stun enemies have culling strike"] = { mod("CanCull", "FLAG", 1, { type = "Condition", var = "AlwaysStunning" }) },
 	["hits that heavy stun enemies have culling strike"] = { mod("CanCull", "FLAG", 1, { type = "Condition", var = "AlwaysHeavyStunning" }) },
 	-- Intimidate
+	["(%d+)%% increased effect of intimidate"] = function(num) return { mod("IntimidateEffect", "INC", num) } end,
+	["(%d+)%% increased effect of intimidate inflicted by boosted skills"] = function(num) return { mod("BoostedIntimidateEffect", "INC", num) } end,
+	["boosted skills have a (%d+)%% chance to intimidate on hit"] = function(num) return { mod("BoostedIntimidateChance", "BASE", num) } end,
+	["enemies you heavy stun while shapeshifted are intimidated for %d+ seconds"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated") }, { type = "Condition", var = "Shapeshifted" }, { type = "ActorCondition", actor = "enemy", var = "HeavyStunned" }) },
+	["enemies are intimidated for %d+ seconds when you immobilise them"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated") }, { type = "ActorCondition", actor = "enemy", var = "Immobilised" }) },
 	["permanently intimidate enemies on block"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated") }, { type = "Condition", var = "BlockedRecently" }) },
 	["with a murderous eye jewel socketed, intimidate enemies for (%d) seconds on hit with attacks"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated") }, { type = "Condition", var = "HaveMurderousEyeJewelIn{SlotName}" }) },
 	["enemies taunted by your warcries are intimidated"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated", { type = "Condition", var = "Taunted" }) }, { type = "Condition", var = "UsedWarcryRecently" }) },
