@@ -941,10 +941,12 @@ return function(mod, flag, skill)
 	mod("EnemyBleedDuration", "INC", nil),
 },
 ["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = {
-	skill("pustuleMaxDamage", nil),
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "PustuleGrowth" }),
+	div = 100,
 },
 ["toxic_pustule_max_additional_burst_base_radius_+"] = {
-	skill("pustuleMaxRadiusBonus", nil),
+	mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "Multiplier", var = "PustuleGrowth" }),
+	div = 100,
 },
 ["base_skill_detonation_time"] = {
 	mod("DetonationTime", "BASE", nil),
@@ -1521,9 +1523,6 @@ return function(mod, flag, skill)
 	skillFlag = "necroticPoison",
 	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
-},
-["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = {
-	mod("PlagueBearerStorageRate", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
 },
 ["plague_bearer_nova_area_+%_final_per_incubation_%"] = {
 	skill("areaPerStoredPercent", nil),

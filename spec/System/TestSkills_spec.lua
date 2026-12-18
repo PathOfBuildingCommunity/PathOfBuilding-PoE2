@@ -2950,6 +2950,30 @@ Elemental Weakness 20/0  1]])
 		assert.True(build.calcsTab.calcsOutput.HitSpeed > 0)
 	end)
 
+	it("Pestilent Volley alternate quality increases the radius bonus against poisoned targets", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nSimple Dagger")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Pestilent Volley 20/0  1")
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		local function radius(poisoned, quality)
+			gem.quality = quality
+			build.configTab.input.conditionEnemyPoisoned = poisoned
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.AreaOfEffectRadius
+		end
+		local base = radius(false, 0)
+		assert.are.equal(base, radius(false, 20))
+		local poisoned = radius(true, 0)
+		assert.is_true(poisoned > base)
+		assert.are.equal(poisoned, radius(true, 20))
+		local advancedThaumaturgy = build.spec.nodes[14429]
+		advancedThaumaturgy.alloc = true
+		build.spec.allocNodes[advancedThaumaturgy.id] = advancedThaumaturgy
+		assert.is_true(radius(true, 20) > poisoned)
+	end)
+
 	it("Toxic Growth scales only the explosion with Pustule Damage Taken", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
 		build.itemsTab:AddDisplayItem()
@@ -2976,6 +3000,29 @@ Elemental Weakness 20/0  1]])
 		assert.is_true(radius < halfRadius and halfRadius < fullRadius)
 		assert.are.near((poison + fullPoison) / 2, halfPoison, 0.001)
 		assert.are.equal(full, (calculate(2, 150)))
+	end)
+
+	it("Pustule Damage Taken scales triggered pustule poison and radius", function()
+		local function check(gems, index, id)
+			newBuild()
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+			build.itemsTab:AddDisplayItem()
+			build.skillsTab:PasteSocketGroup(gems)
+			build.skillsTab.socketGroupList[1].mainActiveSkill = index
+			runCallback("OnFrame")
+			assert.are.equal(id, build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+			local base = build.calcsTab.mainOutput
+			build.configTab.input.pustuleDamageTaken = 100
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local full = build.calcsTab.mainOutput
+			assert.is_true(full.PoisonDPS > base.PoisonDPS)
+			assert.is_true(full.AreaOfEffectRadius > base.AreaOfEffectRadius)
+		end
+		check("Toxic Domain 20/0  1", 2, "ToxicDomainPustulePlayer")
+		check("Toxic Growth 20/0  1\nPoison Spores 1/0  1", 2, "TriggeredPoisonSporesPustulePlayer")
+		check("skillId:TriggeredToxicPustuleOnPoisonPlayer Poison Pustule 20/0  1", 1, "TriggeredToxicPustuleOnPoisonPlayer")
 	end)
 
 	it("Bitter Dead damage stat sets are affected by increased Spell Damage (issue #2567)", function()

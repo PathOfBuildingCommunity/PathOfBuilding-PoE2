@@ -63,6 +63,18 @@ describe("TestAilments", function()
 		assert.are.equal(0, output.PoisonDPS or 0)
 	end)
 
+	it("Viper Strike gains an extra poison stack only while dual wielding", function()
+		build.skillsTab:PasteSocketGroup("Viper Strike 20/0  1")
+		for hand = 1, 2 do
+			local dagger = new("Item"):Item("New Item\nSimple Dagger")
+			build.itemsTab:AddItem(dagger)
+			build.itemsTab.slots["Weapon "..hand].selItemId = dagger.id
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equal(hand, build.calcsTab.mainOutput.PoisonStacksMax)
+		end
+	end)
+
 	it("adds uncapped Necrotic Poison from each skill instance", function()
 		build.skillsTab:PasteSocketGroup("skillId:AcidicConcoctionPlayer Acidic Concoction 20/0  1")
 		local group = build.skillsTab.socketGroupList[1]
