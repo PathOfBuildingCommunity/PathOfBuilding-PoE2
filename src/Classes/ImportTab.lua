@@ -854,10 +854,10 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 	local disambiguation = {
 		["+# to spirit"] = {
 			[30] = { "King In The Mists" },
-			[40] = { "Lythara" },
+			[40] = { "Blighted Revulsion" },
 			[60] = { "King In The Mists", "Ignagduk" },
-			[70] = { "King In The Mists", "Lythara" },
-			[100] = { "King In The Mists", "Ignagduk", "Lythara" },
+			[70] = { "King In The Mists", "Blighted Revulsion" },
+			[100] = { "King In The Mists", "Ignagduk", "Blighted Revulsion" },
 		},
 	}
 	local resolved = {}
