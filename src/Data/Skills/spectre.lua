@@ -1336,9 +1336,6 @@ skills["GACenobiteBloaterSlam"] = {
 			stats = {
 				"is_area_damage",
 				"action_attack_or_cast_time_uses_animation_length",
-				"base_cannot_be_blocked",
-				"base_cannot_be_parried",
-				"cannot_be_light_stunned_during_action",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -3305,6 +3302,7 @@ skills["HyenaCentaurSpearThrow"] = {
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
+				{ "monster_projectile_variation", 1020 },
 				{ "spell_maximum_action_distance_+%", -25 },
 				{ "projectile_spread_radius", 3 },
 				{ "main_hand_local_maim_on_hit_%", 30 },
@@ -6244,9 +6242,15 @@ skills["SerpentClanCurse"] = {
 				{ "active_skill_area_of_effect_radius_+%_final", 9 },
 			},
 			stats = {
+				"base_skill_effect_duration",
+				"base_skill_buff_total_armour_-_to_grant",
+			},
+			notMinionStat = {
+				"base_skill_effect_duration",
 			},
 			levels = {
-				[1] = { actorLevel = 1, },
+				[1] = { 6000, 10, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 8000, 10000, statInterpolation = { 1, 1, }, actorLevel = 82, },
 			},
 		},
 	}
