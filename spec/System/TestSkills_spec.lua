@@ -1159,8 +1159,28 @@ describe("TestSkills", function()
 		assert.are.equal(1000, skillData.ColdBonusMax)
 	end)
 
+	it("Test monster power config", function()
+		build.skillsTab:PasteSocketGroup("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
+		runCallback("OnFrame")
+		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "TriggeredCorruptingCryPlayer")
+
+		const corruptedBlood = build.calcsTab.mainOutput.CorruptedBlood
+		assert.is_not_nil(corruptedBlood)
+
+		build.configTab.input.monsterPower = 10
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		const corruptedBloodWithMonsterPower = build.calcsTab.mainOutput.CorruptedBlood
+		assert.is_not_nil(corruptedBloodWithMonsterPower)
+
+		build.configTab.input.monsterPower = 20
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.True(build.calcsTab.mainOutput.CorruptedBlood == 2 * corruptedBloodWithMonsterPower)
+	end)
+
 	it("support-granted active skills inherit the linked active skill level", function()
-		local function getCorruptedBloodAmount(socketGroupText)
+		local function getCorruptedBlood(socketGroupText)
 			newBuild()
 			build.skillsTab:PasteSocketGroup(socketGroupText)
 			runCallback("OnFrame")
@@ -1169,12 +1189,14 @@ describe("TestSkills", function()
 			assert.is_not_nil(activeSkill)
 			assert.are.equals(20, activeSkill.activeEffect.level)
 			assert.are.equals("TriggeredCorruptingCryPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
-			return build.calcsTab.mainEnv.player.mainSkill.skillData.CorruptedBloodAmount
+			return build.calcsTab.mainOutput.CorruptedBlood
 		end
 
-		-- Corrupted Cry level 20 inflicts 1458 Corrupted Blood
-		assert.are.equals(1458, getCorruptedBloodAmount("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1"))
-		assert.are.equals(1458, getCorruptedBloodAmount("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1"))
+		local warcryFirstBlood = getCorruptedBlood("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
+		local supportFirstBlood = getCorruptedBlood("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1")
+
+		assert.is_not_nil(warcryFirstBlood)
+		assert.are.equals(warcryFirstBlood, supportFirstBlood)
 	end)
 
 	it("support-granted active skills inherit from the supported skill regardless of meta gem order", function()
@@ -1411,8 +1433,8 @@ describe("TestSkills", function()
 		-- Strikes 2 times per charge
 		assert.True(avgNoCharges * 4 <= avgBurstCharges)
 		assert.True(avgBurstCharges <= avgNoCharges * 6)
-		-- Only the 4 additional strikes have 285% more Attack Speed
-		assert.are.near(5 / (1 + 4 / 3.85), build.calcsTab.mainOutput.Speed / speedNoCharges, 0.01)
+		-- Only the 4 additional strikes have 185% more Attack Speed
+		assert.are.near(5 / (1 + 4 / 2.85), build.calcsTab.mainOutput.Speed / speedNoCharges, 0.01)
 
 
 		-- One with the Storm strikes 2 additional times

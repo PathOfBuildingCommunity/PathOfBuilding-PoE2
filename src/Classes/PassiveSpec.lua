@@ -1560,7 +1560,7 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 			local canPath = true
 			if other.unlockConstraint then
 				for _, nodeId in ipairs(other.unlockConstraint.nodes) do
-					if not self.nodes[nodeId].alloc then
+					if not self.nodes[nodeId]?.alloc then
 						canPath = false
 						break
 					end

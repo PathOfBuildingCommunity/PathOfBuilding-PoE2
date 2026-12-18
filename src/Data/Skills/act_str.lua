@@ -4,7 +4,7 @@
 -- Active Strength skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["AncestralCryPlayer"] = {
 	name = "Ancestral Cry",
@@ -578,9 +578,9 @@ skills["SupportAncestralWarriorTotemPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportAncestralWarriorTotemPlayer",
@@ -2141,6 +2141,7 @@ skills["HyenaCacklePlayer"] = {
 	name = "Cackling Companions",
 	baseTypeName = "Cackling Companions",
 	icon = "Art/2DArt/SkillIcons/HandoftheClanSkill.dds",
+	fromItem = true, -- granted by UniqueCacklingCompanionSkill1
 	minionList = {
 		"HyenaMinion",
 	},
@@ -8609,7 +8610,7 @@ skills["ExplosiveShotAmmoPlayer"] = {
 	},
 	castTime = 1.5,
 	qualityStats = {
-		{ "dummy_stat_display_nothing", 0.001, {  } },
+		{ "active_skill_reload_speed_+%_final", 1, {  } },
 	},
 	altQualityStats = {
 		{ "base_number_of_crossbow_bolts", 0.1, {  } },
@@ -8733,7 +8734,6 @@ skills["ExplosiveShotPlayer"] = {
 	},
 	castTime = 1,
 	qualityStats = {
-		{ "active_skill_ignite_effect_+%_final", 1.5, {  } },
 	},
 	altQualityStats = {
 	},
@@ -11700,9 +11700,9 @@ skills["PlasmaBlastPlayer"] = {
 		[39] = { additionalAttackTime = 2, baseMultiplier = 139.44, levelRequirement = 0, cost = { Mana = 449, }, },
 		[40] = { additionalAttackTime = 2, baseMultiplier = 150.22, levelRequirement = 0, cost = { Mana = 477, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = 1
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = 1
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -14371,9 +14371,9 @@ skills["SupportMortarCannonPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportMortarCannonPlayer",
@@ -15153,10 +15153,10 @@ skills["PerfectStrikePlayer"] = {
 		[39] = { attackSpeedMultiplier = -70, baseMultiplier = 8.67, levelRequirement = 90, cost = { ManaPerMinute = 9215, }, },
 		[40] = { attackSpeedMultiplier = -70, baseMultiplier = 9.1, levelRequirement = 90, cost = { ManaPerMinute = 9806, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Strikes",
@@ -16770,7 +16770,7 @@ skills["ScavengedPlatingPlayer"] = {
 		[39] = { levelRequirement = 90, spiritReservationFlat = 30, },
 		[40] = { levelRequirement = 90, spiritReservationFlat = 30, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Scavenged Plating",
@@ -17163,10 +17163,10 @@ skills["ShieldChargePlayer"] = {
 		[39] = { attackTime = 600, baseMultiplier = 2.36, critChance = 5, levelRequirement = 90, cost = { ManaPerMinute = 10702, }, },
 		[40] = { attackTime = 600, baseMultiplier = 2.48, critChance = 5, levelRequirement = 90, cost = { ManaPerMinute = 11389, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = 1
-				activeSkill.skillData.channelTimeMultiplier = 1
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = 1
+		activeSkill.skillData.channelTimeMultiplier = 1
+	end,
 	statSets = {
 		[1] = {
 			label = "Area of Effect",
@@ -18369,9 +18369,9 @@ skills["SupportMetaTotemSpellTotemPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportMetaTotemSpellTotemPlayer",
@@ -18986,10 +18986,10 @@ skills["SuperchargedSlamPlayer"] = {
 		[39] = { attackTime = 850, baseMultiplier = 8.63, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { attackTime = 850, baseMultiplier = 9.21, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Impact",
@@ -21807,10 +21807,17 @@ skills["ArcaneParryExplosionPlayer"] = {
 		},
 	}
 }
+local function cycloneSandDiskHitTime(activeSkill, output)
+				local skillData = activeSkill.skillData
+				if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
+					skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
+				end
+			end
 skills["ArcticCyclonePlayer"] = {
 	name = "Arctic Cyclone",
 	baseTypeName = "Arctic Cyclone",
 	icon = "Art/2DArt/SkillIcons/Shiversting.dds",
+	fromItem = true, -- granted by UniqueGrantsArcticCycloneSkill1
 	color = 1,
 	description = "Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Movement] = true, [SkillType.Channel] = true, [SkillType.RequiresBothHands] = true, [SkillType.Sustained] = true, [SkillType.ConsumesCoating] = true, [SkillType.CreatesSandDisk] = true, [SkillType.UsableWhileMoving] = true, [SkillType.ReadiedSkill] = true, [SkillType.Strike] = true, [SkillType.InteractsWithElementalGround] = true, [SkillType.Wind] = true, [SkillType.Duration] = true, },
@@ -21865,11 +21872,19 @@ skills["ArcticCyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 	},
+			preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Arctic Cyclone",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_0",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneCold" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneFire" }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneLightning" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -21940,6 +21955,17 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_1",
+			infoMessage = "Damage of every disk hitting",
+			statMap = {
+				["cyclone_sand_coating_disk_frequency_ms"] = {
+					skill("sandDiskSpawnInterval", nil),
+					div = 1000,
+				},
+				["sand_disk_hit_frequency_ms"] = {
+					skill("sandDiskHitInterval", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -22017,10 +22043,23 @@ skills["ArcticCyclonePlayer"] = {
 			label = "Blood-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_2",
+			infoMessage = "Damage of every wave hitting",
+			statMap = {
+				["cyclone_blood_coating_wave_frequency_ms"] = {
+					skill("castTimeOverride", nil),
+					div = 1000,
+				},
+				["cyclone_blood_wave_scale_display_stat"] = {
+					-- Display only, handled by castTimeOverridesAttackTime
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				skill("castTimeOverridesAttackTime", true),
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -40 },
@@ -22858,6 +22897,7 @@ skills["BlessingOfLunarisPlayer"] = {
 	name = "Blessing of Lunaris",
 	baseTypeName = "Blessing of Lunaris",
 	icon = "Art/2DArt/SkillIcons/EverlastingGaze.dds",
+	fromItem = true, -- granted by UniqueGrantsBlessingOfLunaris1
 	color = 1,
 	description = "Offer your Energy Shield to Lunaris to receive a blessing, gaining bonus Cold damage for yourself. While the Buff is active, your Cold Spells call down Moonbeams on Hit.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Cold] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, },
@@ -22973,6 +23013,7 @@ skills["BlessingOfLunarisBeamSpellPlayer"] = {
 	name = "Moonbeam",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/EverlastingGaze.dds",
+	fromItem = true, -- granted by UniqueGrantsBlessingOfLunaris1
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Cold] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -23851,11 +23892,19 @@ skills["CyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 10833, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 11528, }, },
 	},
+			preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Cyclone",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_0",
+			statMap = {
+				["twister_gain_%_elemental_damage_of_corresponding_type"] = {
+					mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneCold" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneFire" }),
+					mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "CycloneLightning" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -23926,6 +23975,17 @@ skills["CyclonePlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_1",
+			infoMessage = "Damage of every disk hitting",
+			statMap = {
+				["cyclone_sand_coating_disk_frequency_ms"] = {
+					skill("sandDiskSpawnInterval", nil),
+					div = 1000,
+				},
+				["sand_disk_hit_frequency_ms"] = {
+					skill("sandDiskHitInterval", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -24003,10 +24063,23 @@ skills["CyclonePlayer"] = {
 			label = "Blood-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cyclone_statset_2",
+			infoMessage = "Damage of every wave hitting",
+			statMap = {
+				["cyclone_blood_coating_wave_frequency_ms"] = {
+					skill("castTimeOverride", nil),
+					div = 1000,
+				},
+				["cyclone_blood_wave_scale_display_stat"] = {
+					-- Display only, handled by castTimeOverridesAttackTime
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				skill("castTimeOverridesAttackTime", true),
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -40 },
@@ -24599,7 +24672,7 @@ skills["EvisceratePlayer"] = {
 	baseTypeName = "Eviscerate",
 	icon = "Art/2DArt/SkillIcons/DuelistKillZone.dds",
 	color = 1,
-	description = "Consumes your Frenzy Charges to teleport to enemies around you and Strike them. Killing blows Dismember enemies and increase the rest of the Skill use's effectiveness.",
+	description = "Consumes your Frenzy Charges to teleport to enemies around you and Strike them. Killing blows Dismember enemies and prolong the Skill use, causing you to teleport and Strike even more times in a larger area.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, [SkillType.ConsumesCharges] = true, [SkillType.KillingBlowsSliceEnemies] = true, [SkillType.RequiresCharges] = true, [SkillType.HasUsageCondition] = true, [SkillType.SkillConsumesFrenzyChargesOnUse] = true, },
 	weaponTypes = {
 		["One Hand Sword"] = true,
@@ -24654,11 +24727,39 @@ skills["EvisceratePlayer"] = {
 		[39] = { attackSpeedMultiplier = 40, baseMultiplier = 10.92, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { attackSpeedMultiplier = 40, baseMultiplier = 11.76, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
+			preDamageFunc = function(activeSkill, output, breakdown)
+				local strikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "EviscerateStrikes")
+				if strikes > 0 then
+					activeSkill.skillData.averageBurstHits = strikes
+					-- The opening animation seems to be a normal speed attack that doesn't hit, followed by the faster Strikes
+					local averageMoreSpeed = strikes / (1 + strikes / (1 + activeSkill.skillData.flickersMoreSpeed / 100))
+					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMoreSpeed - 1) * 100, "Eviscerate Strikes", ModFlag.Attack)
+					-- Each Strike deals more damage per previous Strike, so average it over the whole sequence
+					activeSkill.skillModList:NewMod("Damage", "MORE", (strikes - 1) * activeSkill.skillData.damagePerFlicker / 2, "Eviscerate damage per strike", ModFlag.Attack)
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Eviscerate",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "eviscerate",
+			statMap = {
+				["eviscerate_number_of_flickers_per_frenzy_charges_consumed"] = {
+					mod("EviscerateStrikes", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }),
+				},
+				["cannot_gain_frenzy_charges_during_skill"] = {
+					-- Display Only
+				},
+				["eviscerate_attack_speed_+%_final_while_flickering"] = {
+					skill("flickersMoreSpeed", nil),
+				},
+				["eviscerate_base_zone_radius"] = {
+					skill("radius", nil)
+				},
+				["skill_kill_zone_damage_+%_final_per_flicker"] = {
+					skill("damagePerFlicker", nil)
+				}
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
@@ -24679,6 +24780,7 @@ skills["EvisceratePlayer"] = {
 			stats = {
 				"cannot_gain_frenzy_charges_during_skill",
 				"killing_blows_will_slice_enemies",
+				"display_skill_hits_with_both_weapons_when_dual_wielding",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -24729,6 +24831,7 @@ skills["FangsOfAgnarDividePlayer"] = {
 	name = "Fangs of Agnar",
 	baseTypeName = "Fangs of Agnar",
 	icon = "Art/2DArt/SkillIcons/AgnarSkill.dds",
+	fromItem = true, -- granted by UniqueFangsOfAgnarSkill1
 	color = 1,
 	description = "Swing your Sword once to each side, creating two walls of fang-like Ice Crystals before you. Then coat your blade in ice before Slamming it down, dealing damage and destroying Crystals in the area.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Duration] = true, [SkillType.Slam] = true, [SkillType.IceCrystal] = true, [SkillType.Cold] = true, [SkillType.Wall] = true, },
@@ -25247,6 +25350,7 @@ skills["GuillotineDropPlayer"] = {
 	name = "Guillotine",
 	baseTypeName = "Guillotine",
 	icon = "Art/2DArt/SkillIcons/GuillotineDrop.dds",
+	fromItem = true, -- granted by UniqueGrantsGuillotineDrop1
 	color = 1,
 	description = "Manifest the Executioner's guillotine to Slam your target after a short delay, dealing immense Bleeding damage and Culling enemies if their life is low enough. Enemies around you that can be Culled will be highlighted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Slam] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Cooldown] = true, [SkillType.Physical] = true, },
@@ -26289,6 +26393,13 @@ skills["PerforatePlayer"] = {
 		[39] = { attackSpeedMultiplier = 30, baseMultiplier = 3.55, levelRequirement = 90, cost = { Mana = 107, }, },
 		[40] = { attackSpeedMultiplier = 30, baseMultiplier = 3.72, levelRequirement = 90, cost = { Mana = 114, }, },
 	},
+			preDamageFunc = function(activeSkill, output, breakdown)
+				local interval = activeSkill.skillData.hitTimeOverride
+				if activeSkill.skillData.perforateDrill and interval and interval > 0 then
+					-- The drill seems to last 0.8 sec
+					activeSkill.skillData.averageBurstHits = math.floor(0.8 / interval) + 1
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Strikes",
@@ -26359,7 +26470,18 @@ skills["PerforatePlayer"] = {
 		[2] = {
 			label = "Drill",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "perforate_statset_1",
+			statDescriptionScope = "perforate_statset_3",
+			infoMessage = "DPS while the drill is hitting an enemy",
+			statMap = {
+				["perforate_drill_hit_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					skill("perforateDrill", true),
+					div = 1000,
+				},
+				["perforate_area_of_effect_+%_final_with_two_handed_weapon"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "UsingTwoHandedWeapon" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26431,7 +26553,8 @@ skills["PerforatePlayer"] = {
 		[3] = {
 			label = "Blood Waves",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "perforate_statset_2",
+			statDescriptionScope = "perforate_statset_4",
+			infoMessage = "Damage of every wave hitting",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26502,7 +26625,14 @@ skills["PerforatePlayer"] = {
 		[4] = {
 			label = "Sand Disks",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "perforate_statset_3",
+			statDescriptionScope = "perforate_statset_5",
+			infoMessage = "DPS of a single disk",
+			statMap = {
+				["sand_disk_hit_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -28536,6 +28666,14 @@ skills["WorldcutterPlayer"] = {
 			label = "Strike",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_0",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+				},
+				["sword_slam_maximum_number_of_stages"] = {
+					mod("Multiplier:WorldcutterMaxStages", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -28605,12 +28743,20 @@ skills["WorldcutterPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "worldcutter_statset_1",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
 				hit = false, -- stat set adds damage over time without hit damage
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				mod("Multiplier:WorldcutterMaxStages", "BASE", 3),
 			},
 			constantStats = {
 				{ "melee_range_+", 13 },
@@ -28672,11 +28818,19 @@ skills["WorldcutterPlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_2",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				mod("Multiplier:WorldcutterMaxStages", "BASE", 3),
 			},
 			constantStats = {
 				{ "melee_range_+", 13 },
@@ -28738,6 +28892,7 @@ skills["AnchorDropPlayer"] = {
 	name = "Anchor Drop",
 	baseTypeName = "Anchor Drop",
 	icon = "Art/2DArt/SkillIcons/AnchorDrop.dds",
+	fromItem = true, -- granted by UniqueGrantsTriggerAnchorDrop1
 	color = 1,
 	description = "After Heavy Stunning a Rare or Unique enemy, receive the aid of the Brine King to send a massive Anchor that falls from the sky onto your target, Slamming into the ground after a short delay to deal immense damage and Crush your enemies.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Slam] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Cooldown] = true, },
@@ -29010,4 +29165,4 @@ skills["SulphiteGrenadePlayer"] = {
 			},
 		},
 	}
-}			end
+}end

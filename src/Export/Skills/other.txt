@@ -726,6 +726,14 @@ statMap = {
 
 #skill SupportMedvedsFelling
 #set SupportMedvedsFelling
+statMap = {
+	["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
+		flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+	},
+	["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1368,11 +1376,11 @@ statMap = {
 #skill SupportUhtredsRitePlayer
 #set SupportUhtredsRitePlayer
 statMap = {
-	["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+	["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", varList = { "UsingLifeFlask", "UsedLifeFlaskInPast8Sec" } }),
 	},
-	["base_mana_cost_efficiency_+%_during_mana_flask"] = {
-		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+	["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
+		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", varList = { "UsingManaFlask", "UsedManaFlaskInPast8Sec" } }),
 	},
 },
 #mods
@@ -1838,18 +1846,33 @@ skills["ThornsPlayer"] = {
 #skill CovenantOfBeidatPlayer
 #set CovenantOfBeidatPlayer
 #flags auto
+statMap = {
+	["skill_buff_grants_spell_damage_+%_final"] = {
+		mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+},
 #mods
 #skillEnd
 
 #skill CovenantOfGhorrPlayer
 #set CovenantOfGhorrPlayer
 #flags auto
+statMap = {
+	["skill_buff_grants_damage_over_time_+%_final"] = {
+		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+},
 #mods
 #skillEnd
 
 #skill CovenantOfKtashPlayer
 #set CovenantOfKtashPlayer
 #flags auto
+statMap = {
+	["skill_buff_grants_minion_damage_+%_final"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1866,12 +1889,14 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill MeleeDaggerDaggerPlayer
 #set MeleeDaggerDaggerPlayer
 #flags auto
 #mods
 #skillEnd
 
+#from item
 #skill MeleeDaggerPlayer
 #set MeleeDaggerPlayer
 #flags auto
@@ -2027,8 +2052,35 @@ skills["ThornsPlayer"] = {
 #skillEnd
 
 #skill InfernalStepPlayer
+preDamageFunc = function(activeSkill, output, breakdown)
+	local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
+	activeSkill.skillData.averageBurstHits = strikes
+	local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+	-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
+	if strikes > 1 then
+		local averageMore = strikes / (1 + (strikes - 1) / speedMult)
+		activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
+	end
+end,
 #set InfernalStepPlayer
 #flags auto
+statMap = {
+	["take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"] = {
+		skill("fireDamagePerFlame")
+	},
+	["passions_rebuke_extra_flickers_per_sacrificial_flame_stack"] = {
+		mod("AdditionalFlickersPerSacrificialFlame", "BASE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" }),
+	},
+	["flicker_strike_repeat_attack_speed_+%_final"] = {
+		skill("flickerMoreSpeed", nil)
+	},
+	["damage_+%_final_per_sacrificial_flame_stack"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" })
+	},
+	["passions_rebuke_base_flicker_count"] = {
+		skill("baseFlickers", nil)
+	},
+},
 #mods
 #skillEnd
 
@@ -2233,6 +2285,17 @@ skills["ThornsPlayer"] = {
 #skill PyromanticPactPlayer
 #set PyromanticPactPlayer
 #flags auto
+statMap = {
+	["pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
+		mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }),
+		mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }, { type = "Condition", var = "HighMana" }),
+		div = 100,
+	},
+	["pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"] = {
+		mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PerStat", stat = "Mana", div = 100 }),
+		mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PerStat", stat = "Mana", div = 100 }, { type = "Condition", var = "HighMana" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -2454,6 +2517,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill Melee1HSwordPlayer
 #set Melee1HSwordPlayer
 #flags auto
@@ -2469,6 +2533,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill Melee2HSwordPlayer
 #set Melee2HSwordPlayer
 #flags auto
@@ -2484,6 +2549,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill MeleeSwordShieldPlayer
 #set Melee1HSwordPlayer
 #flags auto
@@ -2499,6 +2565,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill MeleeSwordSwordPlayer
 #set MeleeSwordSwordPlayer
 #flags auto

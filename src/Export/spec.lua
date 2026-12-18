@@ -11592,6 +11592,36 @@ return {
 			width=150
 		}
 	},
+	charmempowerments={
+		[1]={
+			list=false,
+			name="Id",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="BaseItemType",
+			refTo="BaseItemTypes",
+			type="Key",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="Word",
+			refTo="Words",
+			type="Key",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="BuffTemplate",
+			refTo="BuffTemplates",
+			type="Key",
+			width=150
+		}
+	},
 	chaticons={
 		[1]={
 			list=false,
@@ -48732,10 +48762,10 @@ return {
 		},
 		[66]={
 			list=false,
-			name="",
-			refTo="",
+			name="VariantType",
+			refTo="PassiveSkillVariantTypes",
 			type="Key",
-			width=150
+			width=230
 		},
 		[67]={
 			list=false,
@@ -48788,7 +48818,7 @@ return {
 		},
 		[74]={
 			list=false,
-			name="",
+			name="onlyWeaponSet",
 			refTo="",
 			type="Bool",
 			width=150

@@ -668,9 +668,10 @@ statMap = {
 preDamageFunc = function(activeSkill, output, breakdown)
 	local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
 	activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-	-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
+	-- Only the additional strikes have more Attack Speed, so average it over the whole sequence
 	if additionalStrikes > 0 then
-		local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
+		local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+		local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / speedMult)
 		activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
 	end
 end,
@@ -682,6 +683,9 @@ statMap = {
 	},
 	["cannot_gain_power_charges_during_skill"] = {
 		-- Display Only
+	},
+	["flicker_strike_repeat_attack_speed_+%_final"] = {
+		skill("flickerMoreSpeed", nil)
 	},
 	["base_skill_show_average_damage_instead_of_dps"] = {
 		-- Override
@@ -1755,6 +1759,24 @@ statMap = {
 #skill CrushingEarthPlayer
 #set CrushingEarthPlayer
 #flags auto
+statMap = {
+	["crushing_earth_damage_+%_final_per_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+	},
+	["crushing_earth_area_of_effect_+%_final_per_stage"] = {
+		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+	},
+	["crushing_earth_stun_buildup_+%_final_per_stage"] = {
+		mod("EnemyHeavyStunBuildup", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+	},
+	["crushing_earth_max_stages"] = {
+		mod("Multiplier:CrushingEarthMaxStages", "BASE", nil),
+	},
+	["crushing_earth_max_stages_per_additional_projectile"] = {
+		flag("NoAdditionalProjectiles"),
+		mod("MaxStagesPerAdditionalProjectile", "BASE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -1988,6 +2010,14 @@ statMap = {
 #skill TransiencePlayer
 #set TransiencePlayer
 #flags auto
+statMap = {
+	["base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"] = {
+		mod("CooldownRecovery", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+	},
+	["base_skill_aura_buff_skill_speed_+%_to_apply"] = {
+		mod("Speed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+	},
+},
 #mods
 #skillEnd
 
