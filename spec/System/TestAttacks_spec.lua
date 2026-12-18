@@ -20,6 +20,72 @@ describe("TestAttacks", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	describe("minimum attack time", function()
+		local function setupAttack(weapon, skillName)
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon)
+			build.itemsTab:AddDisplayItem()
+			build.skillsTab:PasteSocketGroup(skillName .. " 1/0  1")
+			runCallback("OnFrame")
+			assert.are.equals(skillName, build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
+		end
+
+		it("limits Leap Slam after action speed and uses the capped rate for DPS", function()
+			setupAttack("Giant Maul", "Leap Slam")
+			build.configTab.modList:NewMod("Speed", "INC", 100, "Test", ModFlag.Attack)
+			build.calcsTab:BuildOutput()
+			local uncapped = build.calcsTab.mainOutput
+			assert.are.near(0.825, uncapped.Time, 0.00001)
+
+			build.configTab.modList:NewMod("ActionSpeed", "INC", 100, "Test")
+			build.calcsTab:BuildOutput()
+			local capped = build.calcsTab.mainOutput
+			assert.are.near(0.65, capped.Time, 0.00001)
+			assert.are.near(1 / 0.65, capped.Speed, 0.00001)
+			assert.are.near(uncapped.TotalDPS * 0.825 / 0.65, capped.TotalDPS, 0.00001)
+		end)
+
+		it("applies Leap Slam's minimum to the faster hand before averaging attack times", function()
+			setupAttack("Wooden Club", "Leap Slam")
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nWooden Club\n20% increased Attack Speed")
+			local offHand = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem(true)
+			build.itemsTab.slots["Weapon 2"]:SetSelItemId(offHand.id)
+			runCallback("OnFrame")
+
+			build.configTab.modList:NewMod("Speed", "INC", 100, "Test", ModFlag.Attack)
+			build.calcsTab:BuildOutput()
+			local output = build.calcsTab.mainOutput
+			local mainTime = (1 / 1.45 + 0.65) / 2
+			assert.are.near(mainTime, output.MainHand.Time, 0.00001)
+			assert.are.near(0.65, output.OffHand.Time, 0.00001)
+			assert.are.near((mainTime + 0.65) / 2, output.Time, 0.00001)
+		end)
+
+		it("uses Escape Shot's 0.5s minimum independently of its 0.4s added time", function()
+			setupAttack("Heavy Bow", "Escape Shot")
+			build.configTab.modList:NewMod("Speed", "INC", 300, "Test", ModFlag.Attack)
+			build.calcsTab:BuildOutput()
+			assert.are.equals(0.5, build.calcsTab.mainOutput.Time)
+		end)
+
+		it("keeps Pounce's longer cooldown as the limit on sustained attacks", function()
+			setupAttack("Changeling Talisman", "Pounce")
+			build.configTab.modList:NewMod("Speed", "INC", 300, "Test", ModFlag.Attack)
+			build.calcsTab:BuildOutput()
+			local output = build.calcsTab.mainOutput
+			assert.are.equals(2, output.MainHand.CastRate)
+			assert.True(output.Cooldown > 0.5)
+			assert.are.near(output.Cooldown, output.Time, 0.00001)
+		end)
+
+		it("allows Sunder to scale below its added attack time", function()
+			setupAttack("Giant Maul", "Sunder")
+			build.configTab.modList:NewMod("Speed", "INC", 300, "Test", ModFlag.Attack)
+			build.calcsTab:BuildOutput()
+			assert.are.near(0.425, build.calcsTab.mainOutput.Time, 0.00001)
+		end)
+	end)
+
 	it("creates an item and has the correct crit chance", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, data.unarmedWeaponData[0].CritChance * build.calcsTab.mainOutput.HitChance / 100)
 		build.itemsTab:CreateDisplayItemFromRaw([[
