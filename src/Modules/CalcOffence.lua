@@ -903,6 +903,11 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList:NewMod("CritMultiplier", "BASE", m_floor(nightbladeMulti * elusiveEffect), "Nightblade")
 	end
 
+	if skillModList:Flag(skillCfg, "VampiricallyBoosted") then
+		skillModList:NewMod("PhysicalDamage", "MORE", data.gameConstants.VampiricStrikePhysicalDamagePlusPercentFinal, "Vampiric Boost")
+		skillModList:NewMod("PhysicalDamageLifeLeech", "BASE", data.gameConstants.VampiricStrikePhysicalAttackDamageLeechedAsLifePermyriad / 100, "Vampiric Boost", ModFlag.Attack)
+	end
+
 	-- set other limits
 	output.ActiveTrapLimit = skillModList:Sum("BASE", skillCfg, "ActiveTrapLimit")
 	output.ActiveMineLimit = skillModList:Sum("BASE", skillCfg, "ActiveMineLimit")
