@@ -90,6 +90,28 @@ describe("TestLeech", function()
 	end
 
 	describe("basic functionality", function()
+		it("applies Vampirism's damage and leech only to a boosted supported Strike", function()
+			equipItem("Rarity: Normal\nWooden Club", "Weapon 1")
+			local fire = "Adds 10 to 10 Fire Damage to Attacks"
+			setCustomMods(fire)
+			local normal = addSkill("Armour Breaker 20/0  1\nVampirism 1/0  1\nUnerring Power 1/0  1")
+			assert.are.equals(0, normal.MainHand.LifeLeechFromPhysical)
+			assert.is_table(build.calcsTab.mainEnv.conditionsUsed.VampiricBoost)
+
+			build.configTab.input.conditionVampiricBoost = true
+			local boosted = setCustomMods(fire)
+			assert.are.near(normal.MainHand.PhysicalHitAverage * 1.3, boosted.MainHand.PhysicalHitAverage, 0.5)
+			assert.are.equals(normal.MainHand.FireHitAverage, boosted.MainHand.FireHitAverage)
+			assert.are.equals(30, boosted.MainHand.LifeLeechFromPhysical)
+			assert.are.equals(0, boosted.MainHand.LifeLeechFromFire)
+			assert.are.equals(100, boosted.ExertedAttackUptimeRatio)
+			assertLess(boosted.ManaCost, normal.ManaCost, "Unerring Power")
+
+			local other = addSkill("Armour Breaker 20/0  1")
+			assert.are.equals(normal.MainHand.PhysicalHitAverage, other.MainHand.PhysicalHitAverage)
+			assert.are.equals(0, other.MainHand.LifeLeechFromPhysical)
+		end)
+
 		it("calculates leech for Life, Mana, and Energy Shield on attacks", function()
 			equipItem([[
 				Test Mace
