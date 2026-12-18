@@ -10688,6 +10688,9 @@ skills["TriggeredBloodNovaPlayer"] = {
 				area = true, -- is_area_damage stat
 				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
+			baseMods = {
+				skill("currentLifePercentage", true),
+			},
 			constantStats = {
 				{ "support_blood_nova_%_of_current_life_consumed", 25 },
 				{ "active_skill_base_area_of_effect_radius", 20 },

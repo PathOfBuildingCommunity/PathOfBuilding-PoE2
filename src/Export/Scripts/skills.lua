@@ -55,6 +55,36 @@ local trueGemNames = { }
 local exportedSkills = { }
 local currentTemplate
 
+-- Granted effects of gems that never drop (Tier 0), keyed by what grants the gem: item mods and bases, or passives.
+local grantSources = { item = { }, tree = { } }
+do
+	local function addGem(kind, gem, source)
+		if not gem or gem.Tier ~= 0 then
+			return
+		end
+		for _, gemEffect in ipairs(gem.GemEffects) do
+			grantSources[kind][gemEffect.GrantedEffect.Id] = grantSources[kind][gemEffect.GrantedEffect.Id] or source
+			for _, additional in ipairs(gemEffect.AdditionalGrantedEffects) do
+				grantSources[kind][additional.Id] = grantSources[kind][additional.Id] or source
+			end
+		end
+	end
+	for row in dat("ModGrantedSkills"):Rows() do
+		addGem("item", row.SkillGem, row.Mod.Id)
+	end
+	for row in dat("CharacterSkillDisplayMods"):Rows() do
+		addGem("item", row.SkillGem, row.Mod.Id)
+	end
+	for row in dat("ItemInherentSkills"):Rows() do
+		for _, gem in ipairs(row.Skill) do
+			addGem("item", gem, row.BaseItemType.Id)
+		end
+	end
+	for row in dat("PassiveSkills"):Rows() do
+		addGem("tree", row.GrantedSkill, row.Id)
+	end
+end
+
 local directiveTable = { }
 
 local whiteListStat = {
@@ -205,6 +235,14 @@ directiveTable.skill = function(state, args, out)
 	end
 	if state.fromSpec then
 		out:write('\tfrom' .. state.fromSpec:gsub("^%l", string.upper) .. ' = true,\n')
+	else
+		-- Skills granted by both items and passives need an explicit #from.
+		local item, tree = grantSources.item[grantedId], grantSources.tree[grantedId]
+		if item and not tree then
+			out:write('\tfromItem = true, -- granted by ', item, '\n')
+		elseif tree and not item then
+			out:write('\tfromTree = true, -- granted by ', tree, '\n')
+		end
 	end
 	if state.minionList then
 		out:write('\tminionList = {\n')
@@ -844,7 +882,8 @@ directiveTable.set = function(state, args, out)
 end
 
 -- #from <tree | item>
--- Sets an optional from specifier if skill is granted by tree or item
+-- Sets an optional from specifier if skill is granted by tree or item.
+-- Without it, the specifier is inferred for skills of non-dropping gems that only items or only passives grant.
 directiveTable.from = function(state, args, out)
 	state.fromSpec = args
 end

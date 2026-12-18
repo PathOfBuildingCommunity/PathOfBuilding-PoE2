@@ -2002,6 +2002,7 @@ statMap = {
 #skill TriggeredBloodNovaPlayer
 #set TriggeredBloodNovaPlayer
 #flags auto
+#baseMod skill("currentLifePercentage", true)
 #mods
 #set TriggeredBloodNovaGroundPlayer
 #flags auto
