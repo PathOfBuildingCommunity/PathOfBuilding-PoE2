@@ -1428,4 +1428,39 @@ Item Level: 66
 			assert.are.equal(ranges[i], modLine.range, modLine.line)
 		end
 	end)
+
+	it("keeps off-hand shield enabled when Giant's Blood is granted by a non-weapon item", function()
+		newBuild()
+		local mace = new("Item", [[
+Rarity: Rare
+Test Maul
+Felled Greatclub
+]])
+		build.itemsTab:AddItem(mace, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(mace.id)
+
+		local shield = new("Item", [[
+Rarity: Rare
+Test Shield
+Splintered Tower Shield
++100 to Armour
+]])
+		build.itemsTab:AddItem(shield, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(shield.id)
+
+		local gloves = new("Item", [[
+Rarity: Unique
+Treefingers
+Riveted Mitts
+Giant's Blood
+]])
+		build.itemsTab:AddItem(gloves, true)
+		build.itemsTab.slots["Gloves"]:SetSelItemId(gloves.id)
+
+		build.itemsTab:PopulateSlots()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.is_true((build.calcsTab.mainOutput.BlockChance or 0) > 0)
+	end)
 end)

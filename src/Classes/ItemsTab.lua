@@ -2680,6 +2680,36 @@ function ItemsTabClass:GetComparisonSlotNameForItem(item)
 end
 
 -- Check if the given item could be equipped in the given slot, taking into account possible conflicts with currently equipped items
+-- Collect weapon-rule flags (e.g. Giant's Blood) from equipped non-weapon items before slot validation.
+function ItemsTabClass:CollectItemWeaponFlags(flagState, itemSet, override)
+	itemSet = itemSet or self.activeItemSet
+	local function checkMods(ml)
+		if not ml then return end
+		for _, m in ipairs(ml) do
+			if m.type == "FLAG" and m.value then
+				if m.name == "GiantsBlood" then flagState.giantsBlood = true end
+				if m.name == "InstrumentsOfPower" then flagState.instrumentsOfPower = true end
+				if m.name == "LordOfTheWilds" then flagState.lordOfTheWilds = true end
+				if m.name == "ArcaneArchery" then flagState.arcaneArchery = true end
+			elseif m.type == "LIST" and m.name == "Keystone" then
+				if m.value == "Giant's Blood" then flagState.giantsBlood = true end
+			end
+		end
+	end
+	for _, wsSlot in pairs(self.orderedSlots) do
+		if not wsSlot.weaponSet and not wsSlot.nodeId then
+			local itemId = (itemSet and itemSet[wsSlot.slotName] and itemSet[wsSlot.slotName].selItemId) or wsSlot.selItemId
+			local wsItem = (override and wsSlot.slotName == override.repSlotName) and override.repItem or self.items[itemId]
+			if wsItem then
+				checkMods(wsItem.baseModList)
+				checkMods(wsItem.slotModList and wsItem.slotModList[wsSlot.slotNum])
+				checkMods(wsItem.modList)
+			end
+		end
+	end
+end
+
+-- Check if the given item is valid for the given slot
 -- For example, a shield is not valid for Weapon 2 if Weapon 1 is a staff, and a wand is not valid for Weapon 2 if Weapon 1 is a dagger
 function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 	itemSet = itemSet or self.activeItemSet
@@ -2750,10 +2780,17 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 			lordOfTheWilds = flagState.lordOfTheWilds
 			arcaneArchery = flagState.arcaneArchery
 		elseif self.build.calcsTab and self.build.calcsTab.mainEnv then
-			giantsBlood = self.build.calcsTab.mainEnv.modDB:Flag(nil, "GiantsBlood")
-			instrumentsOfPower = self.build.calcsTab.mainEnv.modDB:Flag(nil, "InstrumentsOfPower")
-			lordOfTheWilds = self.build.calcsTab.mainEnv.modDB:Flag(nil, "LordOfTheWilds")
-			arcaneArchery = self.build.calcsTab.mainEnv.modDB:Flag(nil, "ArcaneArchery")
+			local liveFlags = {
+				giantsBlood = self.build.calcsTab.mainEnv.modDB:Flag(nil, "GiantsBlood") or false,
+				instrumentsOfPower = self.build.calcsTab.mainEnv.modDB:Flag(nil, "InstrumentsOfPower") or false,
+				lordOfTheWilds = self.build.calcsTab.mainEnv.modDB:Flag(nil, "LordOfTheWilds") or false,
+				arcaneArchery = self.build.calcsTab.mainEnv.modDB:Flag(nil, "ArcaneArchery") or false,
+			}
+			self:CollectItemWeaponFlags(liveFlags, itemSet)
+			giantsBlood = liveFlags.giantsBlood
+			instrumentsOfPower = liveFlags.instrumentsOfPower
+			lordOfTheWilds = liveFlags.lordOfTheWilds
+			arcaneArchery = liveFlags.arcaneArchery
 		end
 		if weapon1Base.type == "Bow" then
 			return item.type == "Quiver" or (arcaneArchery and item.type == "Wand")
