@@ -88,8 +88,8 @@ describe("ImportTab", function()
 					x = 4,
 					ilvl = 84,
 					properties = { },
-					explicitMods = {
-						"Can Allocate Passive Skills from the Templar's starting point",
+					mods = {
+						explicit = { { id = "UniqueJewelSplitPersonalityClassStart5", stats = { local_jewel_can_allocate_passives_from_strint_start = 1 } } },
 					},
 				},
 			},
@@ -208,10 +208,144 @@ describe("ImportTab", function()
 			typeLine = "Two-Stone Ring",
 			inventoryId = "Ring",
 			ilvl = 60,
-			implicitMods = { "+14% to Cold and Lightning Resistances" },
+			mods = {
+				implicit = { { id = "RingImplicitColdLightningResistance", stats = { ["cold_and_lightning_damage_resistance_%"] = 14 } } },
+			},
 		})
 		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
 		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
+	end)
+
+	it("keeps the affixes of rare items so that they can be recrafted", function()
+		local hash, node
+		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
+			if treeNode.isNotable then
+				hash, node = nodeHash, treeNode
+				break
+			end
+		end
+		build.importTab:ImportItem({
+			id = "rare-ring-test",
+			frameType = 2,
+			name = "Beast Spiral",
+			typeLine = "Gold Ring",
+			inventoryId = "Ring",
+			ilvl = 80,
+			mods = {
+				explicit = {
+					{ id = "AddedLightningDamage6", stats = { attack_minimum_added_lightning_damage = 2, attack_maximum_added_lightning_damage = 35 } },
+				},
+				crafted = {
+					{ id = "ColdResist7", stats = { ["base_cold_damage_resistance_%"] = 39 } },
+					-- Granted passives aren't item mods, but have no values that need their tags
+					{ id = "EssenceGrantedPassive", stats = { mod_granted_passive_hash_essence = hash } },
+				},
+				desecrated = {
+					{ id = "AbyssModArmourJewelleryKurgalSuffixColdChaosResistance", stats = { ["cold_and_chaos_damage_resistance_%"] = 17 } },
+				},
+			},
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.True(ring.crafted)
+		assert.are.equals("AddedLightningDamage6", ring.prefixes[1].modId)
+		assert.are.equals("ColdResist7", ring.suffixes[1].modId)
+		-- The minimum and maximum damage roll separately
+		assert.are.equals(2, #ring.prefixes[1].range)
+		assert.are_not.equals(ring.prefixes[1].range[1], ring.prefixes[1].range[2])
+
+		ring:Craft()
+		local lines = { }
+		for _, modLine in ipairs(ring.explicitModLines) do
+			lines[itemLib.formatModLine(modLine):gsub("%^x%x%x%x%x%x%x", "")] = modLine
+		end
+		assert.truthy(lines["Adds 2 to 35 Lightning damage to Attacks"])
+		assert.truthy(lines["+17% to Cold and Chaos Resistances"])
+		-- Crafted affixes stay crafted when recrafting
+		assert.True(lines["+39% to Cold Resistance"].crafted)
+		assert.truthy(lines["Allocates " .. node.dn])
+
+		-- Each value has its own slider in the crafting controls
+		build.itemsTab:SetDisplayItem(ring)
+		local displayItem = build.itemsTab.displayItem
+		local drop = build.itemsTab.controls.displayItemAffix1
+		assert.are.equals(2, drop.rollCount)
+		drop.rollSliders[2]:SetVal(1)
+		assert.are.equals("Adds 2 to 40 Lightning damage to Attacks", displayItem.explicitModLines[1].line)
+		drop.slider.changeFunc(drop.slider.val)
+		assert.are.equals(1, displayItem.prefixes[1].range[2])
+		-- Affixes chosen from the dropdown start with one range for all values
+		displayItem.prefixes[1].range = 0.5
+		drop.slider.changeFunc(drop.slider.val)
+		assert.are.equals(0.5, displayItem.prefixes[1].range[2])
+		assert.are.equals(0.5, drop.rollSliders[2].val)
+
+		-- Choosing another affix keeps the flags of the slot
+		local suffixDrop
+		for i = 1, displayItem.affixLimit do
+			local control = build.itemsTab.controls["displayItemAffix" .. i]
+			if control.outputTable == "suffixes" and control.outputIndex == 1 then
+				suffixDrop = control
+			end
+		end
+		suffixDrop:SetSel(suffixDrop.selIndex == 2 and 3 or 2)
+		assert.True(displayItem.suffixes[1].crafted)
+	end)
+
+	it("names stats that are indexes or hashes into game data", function()
+		local hash, node
+		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
+			if treeNode.isNotable then
+				hash, node = nodeHash, treeNode
+				break
+			end
+		end
+		build.importTab:ImportItem({
+			id = "mageblood-test",
+			frameType = 3,
+			name = "Mageblood",
+			typeLine = "Utility Belt",
+			inventoryId = "Belt",
+			ilvl = 80,
+			mods = {
+				enchant = { { id = "GrantedPassive", stats = { mod_granted_passive_hash = hash } } },
+				explicit = {
+					{ id = "UniqueMagesLegacy01", stats = { local_unique_mages_legacy_1 = 1 } },
+					-- Hidden stats have no lines, but don't need the descriptions to be used instead
+					{ id = "UniquePurpleShockEffect1", stats = { use_unique_purple_shock_effect = 1 } },
+				},
+			},
+		})
+		local belt = build.itemsTab.items[build.itemsTab.slots["Belt"].selItemId]
+		assert.are.equals("Allocates " .. node.dn, belt.enchantModLines[1].line)
+		assert.are.equals("Legacy of Amethyst", belt.explicitModLines[1].line)
+		assert.falsy(belt.explicitModLines[1].extra)
+	end)
+
+	it("uses only the mod descriptions for items with stats that PoB doesn't know yet", function()
+		build.importTab:ImportItem({
+			id = "new-stat-ring-test",
+			frameType = 2,
+			name = "Patch Loop",
+			typeLine = "Gold Ring",
+			inventoryId = "Ring",
+			ilvl = 80,
+			implicitMods = { "15% increased Rarity of Items found" },
+			explicitMods = { "+39% to Cold Resistance", "12% increased Stat From The Next Patch" },
+			mods = {
+				implicit = {
+					{ id = "RingImplicitItemFoundRarityIncrease1", stats = { ["base_item_found_rarity_+%"] = 15 } },
+				},
+				explicit = {
+					{ id = "ColdResist7", stats = { ["base_cold_damage_resistance_%"] = 39 } },
+					{ id = "NextPatchMod", stats = { stat_from_the_next_patch = 12 } },
+				},
+			},
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.falsy(ring.crafted)
+		assert.are.equals("12% increased Stat From The Next Patch", ring.explicitModLines[2].line)
+		-- Descriptions are already scaled, so other lines can't come from the unscaled mod ids
+		assert.are.equals(0, #ring.implicitModLines[1].modTags)
 	end)
 end)
 
