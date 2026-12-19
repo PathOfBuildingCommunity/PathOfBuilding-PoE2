@@ -1334,23 +1334,17 @@ local function initMinionModDB(env, activeSkill)
 			end
 		end
 	end
-	if minion.itemSet or minion.uses then
-		for slotName, slot in pairs(env.build.itemsTab.slots) do
-			if minion.uses[slotName] then
-				local item
-				if minion.itemSet then
-					if slot.weaponSet then
-						slotName = weaponSetSlotName(slotName, minion.itemSet.weaponSet)
-					end
-					item = env.build.itemsTab.items[minion.itemSet[slotName].selItemId]
-				else
-					item = env.player.itemList[slotName]
-				end
-				if item then
-					minion.itemList[slotName] = item
-					minion.modDB:AddList(item.modList or item.slotModList[slot.slotNum])
-				end
-			end
+	for slotName, item in pairs(minion.itemList) do
+		minion.modDB:AddList(item.modList or item.slotModList[env.build.itemsTab.slots[slotName].slotNum])
+	end
+	local group = activeSkill.minionSkillGroup
+	if group then
+		minion.modDB.multipliers.SocketedMinionSkills = group.distinctCount
+	end
+	if group and activeSkill.skillData.squireAttributesPerGem then
+		for attr, count in pairs(group.gemCounts) do
+			minion.modDB:NewMod(attr, "BASE", activeSkill.skillData.squireAttributes, "Summon Squire")
+			minion.modDB:NewMod(attr, "BASE", count * activeSkill.skillData.squireAttributesPerGem, "Summon Squire Gem Attributes")
 		end
 	end
 	if modDB:Flag(nil, "StrengthAddedToMinions") then
@@ -3022,7 +3016,10 @@ function calcs.perform(env, skipEHP)
 								isMark = activeMinionSkill.skillTypes[SkillType.Mark],
 							}
 							local inc = skillModList:Sum("INC", skillCfg, "CurseEffect") + enemyDB:Sum("INC", nil, "CurseEffectOnSelf")
-							local more = skillModList:More(skillCfg, "CurseEffect") * enemyDB:More(nil, "CurseEffectOnSelf") * calcLib.mod(skillModList, skillCfg, "Magnitude")
+							local more = skillModList:More(skillCfg, "CurseEffect") * calcLib.mod(skillModList, skillCfg, "Magnitude")
+							if not curse.isMark then
+								more = more * enemyDB:More(nil, "CurseEffectOnSelf")
+							end
 							curse.modList = new("ModList"):ModList()
 							curse.modList:ScaleAddList(buff.modList, (1 + inc / 100) * more)
 							t_insert(minionCurses, curse)
@@ -3799,6 +3796,19 @@ function calcs.perform(env, skipEHP)
 		end
 		calcs.triggers(env, env.minion)
 		calcs.offence(env, env.minion, env.minion.mainSkill)
+		if env.player.mainSkill.skillData.playerPaysMinionCosts then
+			for _, cost in ipairs(env.data.costs) do
+				local resource = cost.Resource:gsub("Minute", "Second")
+				if env.minion.output[resource.."HasCost"] then
+					local key = resource.."Cost"
+					output[resource.."HasCost"] = true
+					output[key] = env.minion.output[key]
+					if env.player.breakdown and env.minion.breakdown then
+						env.player.breakdown[key] = env.minion.breakdown[key]
+					end
+				end
+			end
+		end
 	end
 
 	 -- Export modifiers to enemy conditions and stats for party tab

@@ -70,8 +70,9 @@ local function getOTStats(OTFile, modList, visited)
 				inWantedBlock = false
 			elseif inWantedBlock and line:find("=") and not line:find("//") then
 				local key, value = line:gsub("%s+",""):match("^(.-)=(.+)$")
+				value = value == "true" and 1 or value == "false" and 0 or tonumber(value)
 				if key and value then
-					table.insert(modList, { Id = key, Stat1 = { Id = key }, Stat1Value = { tonumber(value) } })
+					table.insert(modList, { Id = key, Stat1 = { Id = key }, Stat1Value = { value } })
 				end
 			end
 		end

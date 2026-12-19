@@ -4,9 +4,9 @@
 -- Spectre Data
 -- Monster data (c) Grinding Gear Games
 --
-			return function(mod, flag)
-				---@class SpectreData
-				local minions = {}
+return function(mod, flag)
+	---@class SpectreData
+	local minions = {}
 -- Abyssal
 minions["Metadata/Monsters/LeagueAbyss/Lightless/Cocoon3Spectre"] = {
 	name = "Lightless Abomination",
@@ -5068,7 +5068,7 @@ minions["Metadata/Monsters/Wolves/Wolf1"] = {
 		"MeleeAtAnimationSpeed",
 	},
 	modList = {
-		mod("Speed", "MORE", -10, 1, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
 		mod("StunDuration", "OVERRIDE", 2, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2000]
 	},
 }
@@ -5660,7 +5660,7 @@ minions["Metadata/Monsters/Urchins/SlingUrchin1"] = {
 	modList = {
 		-- MonsterNecromancerRaisable [undead_description = 1]
 		-- MonsterSpellActionDistanceVariation20 [spell_maximum_action_distance_+% = -20]
-		mod("Speed", "MORE", -10, 1, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
 		mod("StunDuration", "OVERRIDE", 2.333, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2333]
 	},
 }
@@ -6630,7 +6630,7 @@ minions["Metadata/Monsters/Wolves/RottenWolf1_"] = {
 		"TauntWolfRespond",
 	},
 	modList = {
-		mod("Speed", "MORE", -10, 1, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
 		mod("StunDuration", "OVERRIDE", 2, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2000]
 	},
 }
@@ -25525,5 +25525,5 @@ minions["Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion"] =
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
 	},
 }
-			    return minions
-			end
+    return minions
+end

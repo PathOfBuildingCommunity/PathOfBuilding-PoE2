@@ -1192,8 +1192,10 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList SpiritVessel
 #from item
 #skill SpiritVesselPlayer
+minionSkillSupport = "SpiritVesselSupport",
 #set SpiritVesselPlayer
 #flags auto
 #mods
@@ -2127,9 +2129,19 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList ChayulaClone
 #skill ChayulaClonePlayer
+minionSkillSupport = "ChayulaCloneSupport",
+minionUnarmedClass = "Warrior",
+minionHollowPalm = true,
 #set ChayulaClonePlayer
 #flags auto
+statMap = {
+	["attacks_do_not_cost_mana"] = {
+		mod("MinionModifier", "LIST", { mod = mod("ManaCost", "MORE", nil, ModFlag.Attack) }),
+		value = -100,
+	},
+},
 #mods
 #skillEnd
 
@@ -2481,9 +2493,19 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList DemonMagus
 #skill DemonMagusPlayer
+minionSkillSupport = "SupportDemonMagusPlayer",
 #set DemonMagusPlayer
 #flags auto
+statMap = {
+	["parent_pays_for_me"] = {
+		skill("playerPaysMinionCosts", true),
+	},
+	["active_skill_minion_mana_cost_+%_final"] = {
+		mod("MinionModifier", "LIST", { mod = mod("ManaCost", "MORE", nil) }),
+	},
+},
 #mods
 #skillEnd
 
@@ -2498,9 +2520,44 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList Squire
 #skill SquireCompanionPlayer
+minionSkillSupport = "SquireCompanionSupport",
+minionUnarmedClass = "Duelist",
+minionChecksWeapons = true,
+minionHasItemSet = true,
+minionUses = {
+	["Weapon 1"] = true,
+	["Weapon 2"] = true,
+	["Helmet"] = true,
+	["Body Armour"] = true,
+	["Gloves"] = true,
+	["Boots"] = true,
+},
 #set SquireCompanionPlayer
 #flags auto
+statMap = {
+	["mercenary_companion_level_equals_player_level_minus_1"] = {
+		skill("minionPlayerLevelOffset", nil),
+		value = -1,
+	},
+	["additional_all_attributes"] = {
+		skill("squireAttributes", nil),
+	},
+	["mercenary_companion_attributes_per_socketed_gem_of_attribute"] = {
+		skill("squireAttributesPerGem", nil),
+	},
+	["dynamic_minion_skills_used_in_8_seconds_damage_+%_final"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SquireSkillsUsed", actor = "parent" }) }),
+	},
+	["active_skill_minion_damage_taken_+%_final"] = {
+		mod("MinionModifier", "LIST", { mod = mod("DamageTaken", "MORE", nil) }),
+	},
+	["minion_elemental_resistance_30%"] = {
+		mod("MinionModifier", "LIST", { mod = mod("ElementalResist", "BASE", nil) }),
+		value = 30,
+	},
+},
 #mods
 #skillEnd
 

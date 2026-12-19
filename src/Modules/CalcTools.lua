@@ -118,8 +118,9 @@ function calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill)
 		return false
 	end
 	
-	local effectiveSkillTypes = activeSkill.summonSkill and activeSkill.summonSkill.skillTypes or activeSkill.skillTypes
-	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (activeSkill.summonSkill and activeSkill.summonSkill.minionSkillTypes or activeSkill.minionSkillTypes)
+	local summon = activeSkill.summonSkill and not activeSkill.socketGroup and activeSkill.summonSkill
+	local effectiveSkillTypes = summon and summon.skillTypes or activeSkill.skillTypes
+	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (summon and summon.minionSkillTypes or activeSkill.minionSkillTypes)
 	
 	-- if the activeSkill is a Minion's skill like "Default Attack", use minion's skillTypes instead for exclusions
 	-- otherwise compare support to activeSkill directly

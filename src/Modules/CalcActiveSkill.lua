@@ -306,6 +306,7 @@ function calcs.copyActiveSkill(env, mode, skill)
 		gemData = skill.activeEffect.srcInstance.gemData,
 	}
 	local newSkill = calcs.createActiveSkill(activeEffect, skill.supportList, env, env.player, skill.socketGroup, skill.summonSkill)
+	newSkill.minionSkillGroup = skill.minionSkillGroup
 	local newEnv, _, _, _ = calcs.initEnv(env.build, mode, env.override)
 	calcs.buildActiveSkillModList(newEnv, newSkill)
 	newSkill.skillModList = new("ModList"):ModList(newSkill.baseSkillModList)
@@ -521,7 +522,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeEffect.srcInstance.skillPartCalcs = nil
 	end
 
-	if (skillTypes[SkillType.RequiresShield] or skillFlags.shieldAttack) and not activeSkill.summonSkill and (not activeSkill.actor.itemList["Weapon 2"] or activeSkill.actor.itemList["Weapon 2"].type ~= "Shield") then
+	local ignoreWeaponRequirements = activeSkill.summonSkill and not activeSkill.summonSkill.activeEffect.grantedEffect.minionChecksWeapons
+	if (skillTypes[SkillType.RequiresShield] or skillFlags.shieldAttack) and not ignoreWeaponRequirements and (not activeSkill.actor.itemList["Weapon 2"] or activeSkill.actor.itemList["Weapon 2"].type ~= "Shield") then
 		-- Skill requires a shield to be equipped
 		skillFlags.disable = true
 		activeSkill.disableReason = "This skill requires a Shield"
@@ -552,7 +554,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			end
 		end
 		local weapon1Flags, weapon1Info = getWeaponFlags(env, activeSkill.actor.weaponData1, weaponTypes, gemTags)
-		if not weapon1Flags and activeSkill.summonSkill then
+		if not weapon1Flags and ignoreWeaponRequirements then
 			-- Minion skills seem to ignore weapon types
 			weapon1Flags, weapon1Info = ModFlag[env.data.weaponTypeInfo["None"].flag], env.data.weaponTypeInfo["None"]
 		end
@@ -569,7 +571,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					skillFlags.melee = nil
 				end
 			end
-		elseif (missingMartialWeapon or skillTypes[SkillType.DualWieldOnly] or skillTypes[SkillType.MainHandOnly] or skillFlags.forceMainHand or weapon1Info) and not activeSkill.summonSkill then
+		elseif (missingMartialWeapon or skillTypes[SkillType.DualWieldOnly] or skillTypes[SkillType.MainHandOnly] or skillFlags.forceMainHand or weapon1Info) and not ignoreWeaponRequirements then
 			-- Skill requires a compatible main hand weapon
 			skillFlags.disable = true
 			activeSkill.disableReason = "Main Hand weapon is not usable with this skill"
@@ -585,7 +587,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					activeSkill.weapon2Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon2Flags
 					skillFlags.weapon2Attack = true
 				end
-			elseif (skillTypes[SkillType.DualWieldOnly] or weapon2Info) and not activeSkill.summonSkill then
+			elseif (skillTypes[SkillType.DualWieldOnly] or weapon2Info) and not ignoreWeaponRequirements then
 				-- Skill requires a compatible off hand weapon
 				skillFlags.disable = true
 				activeSkill.disableReason = activeSkill.disableReason or "Off Hand weapon is not usable with this skill"
@@ -758,7 +760,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		if activeSkill.actor.minionData.damageFixup then
 			skillModList:NewMod("Damage", "MORE", -100 * activeSkill.actor.minionData.damageFixup, "Damage Fixup", ModFlag.Attack)
 			skillModList:NewMod("Speed", "MORE", 100 * activeSkill.actor.minionData.damageFixup, "Damage Fixup", ModFlag.Attack)
-		elseif activeSkill.actor.minionData.damage ~= 1 then
+		elseif activeSkill.actor.minionData.damage ~= 1 and not activeSkill.summonSkill.activeEffect.grantedEffect.minionUnarmedClass then
 			skillModList:NewMod("AddedDamage", "MORE", (activeSkill.actor.minionData.damage - 1) * 100, activeSkill.actor.minionData.name .." Damage Multiplier", ModFlag.Attack, { type = "SkillName", skillNameList = { "Spectre", "Companion" }, partialMatch = true, summonSkill = true, neg = true })
 		end
 	end
@@ -1018,7 +1020,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				minion.parent = env.player
 				minion.enemy = env.enemy
 			end
-			minion.level = activeSkill.skillData.minionLevelIsEnemyLevel and env.enemyLevel or
+			minion.level = activeSkill.skillData.minionPlayerLevelOffset and env.build.characterLevel + activeSkill.skillData.minionPlayerLevelOffset or
+								activeSkill.skillData.minionLevelIsEnemyLevel and env.enemyLevel or
 								activeSkill.skillData.minionLevelIsTriggeredSkillLevel and activeEffect.srcInstance.supportEffect and activeEffect.srcInstance.supportEffect.activeSkillLevel and data.minionLevelTable[activeEffect.srcInstance.supportEffect.activeSkillLevel] or
 								activeSkill.skillData.minionLevelIsPlayerLevel and (m_min(env.build and env.build.characterLevel or activeSkill.skillData.minionLevel or activeEffect.grantedEffectLevel.levelRequirement, activeSkill.skillData.minionLevelIsPlayerLevel)) or
 								activeSkill.skillData.minionLevel or data.minionLevelTable[activeSkill.activeEffect.level] or 1
@@ -1059,6 +1062,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				minion.weaponData1 = env.player.weaponData1
 			elseif env.theIronMass and minionType == "RaisedSkeleton" then
 				minion.weaponData1 = env.player.weaponData1
+			elseif activeGrantedEffect.minionUnarmedClass then
+				minion.weaponData1 = copyTable(env.data.unarmedWeaponData[env.spec.tree.classNameMap[activeGrantedEffect.minionUnarmedClass]])
 			else
 				minion.weaponData1 = {
 					type = minion.minionData.weaponType1 or "None",
@@ -1071,24 +1076,25 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			end
 			minion.weaponData2 = { }
 			if minion.uses then
-				if minion.uses["Weapon 1"] then
+				for slotName in pairs(minion.uses) do
+					local item
 					if minion.itemSet then
-						local item = env.build.itemsTab.items[minion.itemSet[weaponSetSlotName("Weapon 1", minion.itemSet.weaponSet)].selItemId]
-						if item and item.weaponData then
-							minion.weaponData1 = item.weaponData[1]
-						end
+						local slot = minion.itemSet[weaponSetSlotName(slotName, minion.itemSet.weaponSet)]
+						item = env.build.itemsTab.items[slot.selItemId]
 					else
-						minion.weaponData1 = env.player.weaponData1
+						item = env.player.itemList[slotName]
 					end
-				end
-				if minion.uses["Weapon 2"] then
-					if minion.itemSet then
-						local item = env.build.itemsTab.items[minion.itemSet[weaponSetSlotName("Weapon 2", minion.itemSet.weaponSet)].selItemId]
-						if item and item.weaponData then
-							minion.weaponData2 = item.weaponData[2]
+					-- Squires can only equip non-talisman martial weapons
+					if item and minionType == "Squire" and env.build.itemsTab.slots[slotName].weaponSet and item.type ~= "Shield" then
+						local info = env.data.weaponTypeInfo[item.type]
+						if not item.base.weapon or not info or not info.melee or item.type == "Talisman" then
+							item = nil
 						end
-					else
-						minion.weaponData2 = env.player.weaponData2
+					end
+					minion.itemList[slotName] = item
+					if item and item.weaponData then
+						local hand = env.build.itemsTab.slots[slotName].slotNum
+						minion["weaponData"..hand] = item.weaponData[hand]
 					end
 				end
 			end
@@ -1191,6 +1197,9 @@ function calcs.createMinionSkills(env, activeSkill)
 	local minion = activeSkill.minion
 	local minionData = minion.minionData
 
+	if activeEffect.grantedEffect.minionHollowPalm then
+		calcs.applyHollowPalm(minion)
+	end
 	minion.activeSkillList = { }
 	local skillIdList = { }
 	for _, skillId in ipairs(minionData.skillList) do
@@ -1203,15 +1212,19 @@ function calcs.createMinionSkills(env, activeSkill)
 			t_insert(skillIdList, skill.skillId)
 		end
 	end
-	if #skillIdList == 0 then
+	local socketedSkills = activeSkill.minionSkillGroup and activeSkill.minionSkillGroup.skills
+	local socketedCount = socketedSkills and #socketedSkills or 0
+	local needsFallback = #skillIdList == 0 and socketedCount == 0
+	if needsFallback then
 		-- Not ideal, but let's avoid horrible crashes if a spectre has no skills for some reason
 		t_insert(skillIdList, "MeleeAtAnimationSpeed")
 	end
 	local minionStatSetLookup = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup[activeSkill.activeEffect.grantedEffect.id]
 	local minionStatSetLookupCalcs = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs[activeSkill.activeEffect.grantedEffect.id]
-	for skillIndex, skillId in ipairs(skillIdList) do
-		local activeEffect = {
-			grantedEffect = env.data.skills[skillId],
+	for skillIndex = 1, socketedCount + #skillIdList do
+		local socketed = socketedSkills and socketedSkills[skillIndex]
+		local activeEffect = socketed and copyTable(socketed, true) or {
+			grantedEffect = env.data.skills[skillIdList[skillIndex - socketedCount]],
 			level = 1,
 			quality = 0,
 		}
@@ -1220,7 +1233,7 @@ function calcs.createMinionSkills(env, activeSkill)
 		else
 			activeEffect.statSet = { index = calcs.resolveStatSetIndex(activeEffect.grantedEffect, minionStatSetLookup, skillIndex) }
 		end
-		if #activeEffect.grantedEffect.levels > 1 then
+		if not socketed and #activeEffect.grantedEffect.levels > 1 then
 			for level, levelData in ipairs(activeEffect.grantedEffect.levels) do
 				if levelData.levelRequirement > minion.level then
 					break
@@ -1229,7 +1242,7 @@ function calcs.createMinionSkills(env, activeSkill)
 				end
 			end
 		end
-		local minionSkill = calcs.createActiveSkill(activeEffect, activeSkill.supportList, env, minion, nil, activeSkill)
+		local minionSkill = calcs.createActiveSkill(activeEffect, activeSkill.supportList, env, minion, socketed and activeSkill.socketGroup, activeSkill)
 		calcs.buildActiveSkillModList(env, minionSkill)
 		local skillFlags
 		if env.mode == "CALCS" then
@@ -1240,7 +1253,14 @@ function calcs.createMinionSkills(env, activeSkill)
 		skillFlags.minion = true
 		skillFlags.minionSkill = true
 		skillFlags.haveMinion = true
-		minionSkill.skillData.damageEffectiveness = 1 + (activeSkill.skillData.minionDamageEffectiveness or 0) / 100
+		if needsFallback and socketedSkills then
+			skillFlags.disable = true
+			minionSkill.disableReason = "No compatible socketed skills"
+		elseif socketed then
+			minionSkill.skillData.enable = not skillFlags.disable
+		else
+			minionSkill.skillData.damageEffectiveness = 1 + (activeSkill.skillData.minionDamageEffectiveness or 0) / 100
+		end
 		t_insert(minion.activeSkillList, minionSkill)
 	end
 	local skillIndex

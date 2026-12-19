@@ -72,6 +72,18 @@ return function(mod, flag)
 #monster Metadata/Monsters/AnimatedItem/AnimatedWeaponPlayerSummoned ManifestWeapon
 #emit
 
+#monster Metadata/Monsters/Companions/SquirePlayerSummoned Squire
+#emit
+
+#monster Metadata/Monsters/SummonedChayulaClone ChayulaClone
+#emit
+
+#monster Metadata/Monsters/Companions/DemonMagusPlayerSummoned DemonMagus
+#emit
+
+#monster Metadata/Monsters/Companions/SpiritVessel SpiritVessel
+#emit
+
 #monster Metadata/Monsters/Daemon/RavenousSwarmPlayer/RavenousSwarmPlayerSummoned RavenousSwarm
 #emit
 
