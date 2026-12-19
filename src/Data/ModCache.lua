@@ -1913,7 +1913,7 @@ c["10% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,
 c["10% increased Magnitudes of Non-Curse Auras from your Skills"]={{[1]={flags=0,keywordFlags=0,name="Magnitude",type="INC",value=10}},"  of Non-Curse Auras from your Skills "}
 c["10% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=10}},nil}
 c["10% increased Mana Cost Efficiency if you have Dodge Rolled Recently"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=10}},"  if you have Dodge Rolled Recently "}
-c["10% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=10}},"  used by s "}
+c["10% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=10}},nil}
 c["10% increased Mana Cost of Skills"]={{[1]={flags=0,keywordFlags=0,name="ManaCost",type="INC",value=10}},nil}
 c["10% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="ManaRecoveryRate",type="INC",value=10}},nil}
 c["10% increased Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=10}},nil}
@@ -2308,7 +2308,7 @@ c["12% increased Magnitude of Chill you inflict"]={{[1]={flags=0,keywordFlags=0,
 c["12% increased Magnitude of Poison you inflict"]={{[1]={flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=12}},nil}
 c["12% increased Magnitudes of Non-Curse Auras from your Skills"]={{[1]={flags=0,keywordFlags=0,name="Magnitude",type="INC",value=12}},"  of Non-Curse Auras from your Skills "}
 c["12% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=12}},nil}
-c["12% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=12}},"  used by s "}
+c["12% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=12}},nil}
 c["12% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=12}},nil}
 c["12% increased Melee Critical Hit Chance"]={{[1]={flags=256,keywordFlags=0,name="CritChance",type="INC",value=12}},nil}
 c["12% increased Melee Damage"]={{[1]={flags=256,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
@@ -4267,7 +4267,7 @@ c["30% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,
 c["30% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},nil}
 c["30% increased Mana Cost Efficiency of Attacks if you've"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},"  if you've "}
 c["30% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={skillType=1,type="SkillType"},[2]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},nil}
-c["30% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=30}},"  used by s "}
+c["30% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=30}},nil}
 c["30% increased Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=30}},nil}
 c["30% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=30}},nil}
 c["30% increased Mana Regeneration Rate while Shocked"]={{[1]={[1]={type="Condition",var="Shocked"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=30}},nil}
@@ -4474,7 +4474,7 @@ c["35% increased Charges gained"]={{[1]={flags=0,keywordFlags=0,name="FlaskCharg
 c["35% increased Chill Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyChillDuration",type="INC",value=35}},nil}
 c["35% increased Cold Damage with Attack Skills"]={{[1]={flags=0,keywordFlags=65536,name="ColdDamage",type="INC",value=35}},nil}
 c["35% increased Cooldown Recovery Rate for Grenade Skills"]={{[1]={[1]={skillType=159,type="SkillType"},flags=0,keywordFlags=0,name="CooldownRecovery",type="INC",value=35}},nil}
-c["35% increased Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="CostEfficiency",type="INC",value=35}},"  used by s "}
+c["35% increased Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="CostEfficiency",type="INC",value=35}},nil}
 c["35% increased Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=35}},nil}
 c["35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="ExitedPresenceRecently"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=35}},nil}
 c["35% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=35}},nil}
@@ -5141,7 +5141,7 @@ c["50% increased Cold Damage while affected by Herald of Ice"]={{[1]={[1]={type=
 c["50% increased Cooldown Recovery Rate"]={{[1]={flags=0,keywordFlags=0,name="CooldownRecovery",type="INC",value=50}},nil}
 c["50% increased Corrupted Charms effect duration"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=50}}," Corrupted Charms  duration "}
 c["50% increased Corrupted Charms effect duration 50% of Charges consumed by used Charms are granted to your Life Flasks"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=50}}," Corrupted Charms  duration 50% of Charges consumed by used Charms are granted to your Life Flasks "}
-c["50% increased Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="CostEfficiency",type="INC",value=50}},"  used by s "}
+c["50% increased Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="CostEfficiency",type="INC",value=50}},nil}
 c["50% increased Cost of Skills for each 200 total Mana Spent Recently"]={{[1]={[1]={div=200,type="Multiplier",var="ManaSpentRecently"},flags=0,keywordFlags=0,name="Cost",type="INC",value=50}},nil}
 c["50% increased Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["50% increased Critical Damage Bonus against Enemies that are on Low Life"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="LowLife"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
@@ -5686,7 +5686,7 @@ c["75% increased Energy Shield Recovery rate"]={{[1]={flags=0,keywordFlags=0,nam
 c["75% increased Energy Shield from Equipped Focus"]={{[1]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingFocus"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=75}},nil}
 c["75% increased Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=75}},nil}
 c["75% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=75}},nil}
-c["75% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=75}},"  used by s "}
+c["75% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=75}},nil}
 c["75% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=75}},nil}
 c["75% increased Melee Damage with Spears while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=268435716,keywordFlags=0,name="Damage",type="INC",value=75}},nil}
 c["75% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=75}},nil}
@@ -5805,7 +5805,7 @@ c["8% increased Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="Lightning
 c["8% increased Magnitude of Bleeding you inflict"]={{[1]={flags=0,keywordFlags=4194304,name="AilmentMagnitude",type="INC",value=8}},nil}
 c["8% increased Magnitude of Poison you inflict"]={{[1]={flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=8}},nil}
 c["8% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=8}},nil}
-c["8% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=8}},"  used by s "}
+c["8% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=8}},nil}
 c["8% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=8}},nil}
 c["8% increased Melee Attack Speed"]={{[1]={flags=257,keywordFlags=0,name="Speed",type="INC",value=8}},nil}
 c["8% increased Melee Damage"]={{[1]={flags=256,keywordFlags=0,name="Damage",type="INC",value=8}},nil}
@@ -10297,8 +10297,7 @@ c["Triggers Level 20 Physical Aegis when Equipped"]={nil,"Triggers Level 20 Phys
 c["Triggers Level 7 Abberath's Fury when Equipped"]={nil,"Triggers Level 7 Abberath's Fury when Equipped "}
 c["Triple Attribute requirements of Martial Weapons"]={{[1]={flags=0,keywordFlags=0,name="GlobalWeaponAttributeRequirements",type="MORE",value=200}},nil}
 c["Trusted Kinship"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Trusted Kinship"},[2]={flags=0,keywordFlags=0,name="Condition:HaveTrustedKinship",type="FLAG",value=true}},nil}
-c["Unaffected by Bleeding"]={nil,"Unaffected by Bleeding "}
-c["Unaffected by Bleeding 10% increased Movement Speed while Sprinting"]={nil,"Unaffected by Bleeding 10% increased Movement Speed while Sprinting "}
+c["Unaffected by Bleeding"]={{[1]={flags=0,keywordFlags=0,name="SelfBleedEffect",type="MORE",value=-100}},nil}
 c["Unarmed Attacks that would use an Equipped One Hand Mace's damage use this Item's damage"]={{[1]={flags=0,keywordFlags=0,name="UseFacebreakerItemDamage",type="FLAG",value=true}},nil}
 c["Unblockable"]={nil,"Unblockable "}
 c["Undead Minions cannot be killed"]={nil,"Undead Minions cannot be killed "}
