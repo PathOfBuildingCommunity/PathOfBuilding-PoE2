@@ -4,6 +4,13 @@
 -- Calculation breakdown generators
 --
 
+-- Breakdown formatting conventions
+-- Prefer one arithmetic step per line, e.g. "x 1.25 ^8(multiplier)".
+-- Separate operators from values ("- 3"), but attach signs ("-3%").
+-- End headings with a colon and separate groups with an empty line.
+-- CalcBreakdownControl handles alignment and spacing automatically.
+-- Keep compound expressions together when needed to preserve mathematical meaning.
+
 local unpack = unpack
 local ipairs = ipairs
 local t_insert = table.insert
