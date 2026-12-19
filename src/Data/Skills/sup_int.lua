@@ -3161,10 +3161,7 @@ skills["ChaosFrogExplosionPlayer"] = {
 		local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
 		if interval == 0 then
 			-- An inactive support cannot spawn toads or deal damage, including ailments.
-			activeSkill.skillData.hitTimeMultiplier = math.huge
 			activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
-		else
-			activeSkill.skillData.hitTimeMultiplier = interval / 1000
 		end
 	end,
 	statSets = {

@@ -365,6 +365,11 @@ local configSettings = {
 	{ var = "demonFormStacks", type = "count", label = "Demonflame Stacks", ifSkill = "Demon Form", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:DemonFlameStacks", "BASE", val, "Config", { type = "Condition", var = "DemonForm" } )
 	end },
+	{ label = "Imminent Doom:", ifSkillData = "doomBlastOnCurseRemoved", ifFlag = "ChoosesDoomBlastSource" },
+	{ var = "doomBlastSource", type = "list", label = "Doom Blast Trigger Source:", ifSkillData = "doomBlastOnCurseRemoved", ifFlag = "ChoosesDoomBlastSource", list = {{val="expiration",label="Curse Expiration"},{val="replacement",label="Curse Replacement"},{val="hexblast",label="Hexblast Replacement"}} },
+	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkillData = "doomBlastOnCurseRemoved", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:CurseOverlaps", "BASE", val, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
 	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")
