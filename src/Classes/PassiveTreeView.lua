@@ -961,7 +961,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		local base, overlay, effect
 		local isAlloc = node.alloc or build.calcsTab.mainEnv.grantedPassives[nodeId] or (compareNode and compareNode.alloc)
 		local allocMode = nodeWillAllocateWithAllocMode(node) and spec.allocMode or node.allocMode
-		local allocModeColor = not self.showHeatMap and not launch.devModeAlt and not compareNode and allocMode and allocMode > 0 and not nodeWillChangeAllocMode(node)
+		local allocModeColor = not self.showHeatMap and not launch.devModeAlt and not compareNode and isAlloc and allocMode and allocMode > 0 and not nodeWillChangeAllocMode(node)
 		SetDrawLayer(nil, 25)
 		if node.type == "ClassStart" then
 			overlay = nil
