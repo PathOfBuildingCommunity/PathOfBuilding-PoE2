@@ -21808,11 +21808,11 @@ skills["ArcaneParryExplosionPlayer"] = {
 	}
 }
 local function cycloneSandDiskHitTime(activeSkill, output)
-				local skillData = activeSkill.skillData
-				if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
-					skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
-				end
-			end
+	local skillData = activeSkill.skillData
+	if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
+		skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
+	end
+end
 skills["ArcticCyclonePlayer"] = {
 	name = "Arctic Cyclone",
 	baseTypeName = "Arctic Cyclone",
@@ -21872,7 +21872,7 @@ skills["ArcticCyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 	},
-			preDamageFunc = cycloneSandDiskHitTime,
+	preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Arctic Cyclone",
@@ -23892,7 +23892,7 @@ skills["CyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 10833, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 11528, }, },
 	},
-			preDamageFunc = cycloneSandDiskHitTime,
+	preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Cyclone",
@@ -24727,17 +24727,17 @@ skills["EvisceratePlayer"] = {
 		[39] = { attackSpeedMultiplier = 40, baseMultiplier = 10.92, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { attackSpeedMultiplier = 40, baseMultiplier = 11.76, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local strikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "EviscerateStrikes")
-				if strikes > 0 then
-					activeSkill.skillData.averageBurstHits = strikes
-					-- The opening animation seems to be a normal speed attack that doesn't hit, followed by the faster Strikes
-					local averageMoreSpeed = strikes / (1 + strikes / (1 + activeSkill.skillData.flickersMoreSpeed / 100))
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMoreSpeed - 1) * 100, "Eviscerate Strikes", ModFlag.Attack)
-					-- Each Strike deals more damage per previous Strike, so average it over the whole sequence
-					activeSkill.skillModList:NewMod("Damage", "MORE", (strikes - 1) * activeSkill.skillData.damagePerFlicker / 2, "Eviscerate damage per strike", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local strikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "EviscerateStrikes")
+		if strikes > 0 then
+			activeSkill.skillData.averageBurstHits = strikes
+			-- The opening animation seems to be a normal speed attack that doesn't hit, followed by the faster Strikes
+			local averageMoreSpeed = strikes / (1 + strikes / (1 + activeSkill.skillData.flickersMoreSpeed / 100))
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMoreSpeed - 1) * 100, "Eviscerate Strikes", ModFlag.Attack)
+			-- Each Strike deals more damage per previous Strike, so average it over the whole sequence
+			activeSkill.skillModList:NewMod("Damage", "MORE", (strikes - 1) * activeSkill.skillData.damagePerFlicker / 2, "Eviscerate damage per strike", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Eviscerate",
@@ -26393,13 +26393,13 @@ skills["PerforatePlayer"] = {
 		[39] = { attackSpeedMultiplier = 30, baseMultiplier = 3.55, levelRequirement = 90, cost = { Mana = 107, }, },
 		[40] = { attackSpeedMultiplier = 30, baseMultiplier = 3.72, levelRequirement = 90, cost = { Mana = 114, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local interval = activeSkill.skillData.hitTimeOverride
-				if activeSkill.skillData.perforateDrill and interval and interval > 0 then
-					-- The drill seems to last 0.8 sec
-					activeSkill.skillData.averageBurstHits = math.floor(0.8 / interval) + 1
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local interval = activeSkill.skillData.hitTimeOverride
+		if activeSkill.skillData.perforateDrill and interval and interval > 0 then
+			-- The drill seems to last 0.8 sec
+			activeSkill.skillData.averageBurstHits = math.floor(0.8 / interval) + 1
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Strikes",
