@@ -541,7 +541,7 @@ function ImportTabClass:ImportBuildPlannerTree(path)
 		t_insert(warnings, s_format("Unknown ascendancy '%s', so the class was guessed from the tree as %s.", tostring(buildTable.ascendancy), spec.curClassName))
 	end
 	if #unknown > 0 then
-		t_insert(warnings, s_format("%d unknown passive(s) were skipped: %s", #unknown, t_concat(unknown, ", ")))
+		t_insert(warnings, s_format("%d unknown passive(s) were skipped.", #unknown))
 	end
 	if disconnected > 0 then
 		t_insert(warnings, s_format("%d passive(s) aren't connected to the class start and were skipped.", disconnected))
