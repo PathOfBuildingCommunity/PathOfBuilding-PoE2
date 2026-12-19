@@ -39,13 +39,13 @@ Radius: Variable
 {variant:7}Only affects Passives in Very Large Ring
 {variant:8}Only affects Passives in Massive Ring
 Passives in Radius can be Allocated without being connected to your tree
-{tags:fire,cold,lightning}-(20-5)% to all Elemental Resistances
-{version:1}{tags:chaos}-(23-3)% to Chaos Resistance
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}-(20-5)% to all Elemental Resistances
+{version:1}{tags:chaos_resistance,chaos,resistance}-(23-3)% to Chaos Resistance
 ]],[[
 Grand Spectrum
 Ruby
 Limited to: 3
-{tags:life}2% increased Maximum Life per socketed Grand Spectrum
+{tags:resource,life}2% increased Maximum Life per socketed Grand Spectrum
 ]],
 [[
 Grand Spectrum
@@ -58,8 +58,8 @@ Sapphire
 Variant: Pre 0.4.0
 Variant: Current
 Limited to: 3
-{variant:1}{tags:fire,cold,lightning}+4% to all Elemental Resistances per socketed Grand Spectrum
-{variant:2}{tags:fire,cold,lightning}+6% to all Elemental Resistances per socketed Grand Spectrum
+{variant:1}{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}+4% to all Elemental Resistances per socketed Grand Spectrum
+{variant:2}{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}+6% to all Elemental Resistances per socketed Grand Spectrum
 ]],[[
 Split Personality
 Ruby

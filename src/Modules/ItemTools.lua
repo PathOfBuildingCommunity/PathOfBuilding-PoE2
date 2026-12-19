@@ -338,6 +338,52 @@ local function checkSubstitutionCombinations(i, numSubstitutions, indices, line,
 	end
 end
 
+-- A number such as 5, -5 or 1.5
+itemLib.numberPattern = "%-?%d+%.?%d*"
+-- A range such as (5-8) or (-10--5)
+itemLib.rangePattern = "%(" .. itemLib.numberPattern .. "%-" .. itemLib.numberPattern .. "%)"
+-- Line flags that are kept on crafted affixes
+itemLib.affixFlags = { "fractured", "desecrated", "crafted" }
+
+-- Returns where a value rolled within its range, from 0 to 1
+function itemLib.getRollRange(value, min, max)
+	value, min, max = tonumber(value), tonumber(min), tonumber(max)
+	return max > min and round((value - min) / (max - min), 6) or 0.5
+end
+
+-- Returns the range of each line of a mod, and the number of values that roll in the mod
+-- A single range applies to every value, while a list of ranges has one range for each value, continuing across the lines
+function itemLib.getModLineRanges(mod, range)
+	local lineRanges = { }
+	local rollCount = 0
+	for i, line in ipairs(mod) do
+		local _, lineRollCount = line:gsub(itemLib.rangePattern, "")
+		if type(range) == "table" then
+			lineRanges[i] = { unpack(range, rollCount + 1, rollCount + lineRollCount) }
+		else
+			lineRanges[i] = range
+		end
+		rollCount = rollCount + lineRollCount
+	end
+	return lineRanges, rollCount
+end
+
+-- Returns the mods that can be crafted on items of a base
+function itemLib.getAffixPool(base)
+	return (base.subType and data.itemMods[base.type .. base.subType])
+		or data.itemMods[base.type]
+		or data.itemMods.Item
+end
+
+-- Creates a mod line for line number index of a mod
+function itemLib.newModLine(mod, index, line)
+	local modLine = { line = line, order = mod.statOrder[index], type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable }
+	if mod.type == "Prefix" or mod.type == "Suffix" then
+		modLine[mod.type:lower()] = true
+	end
+	return modLine
+end
+
 -- Apply range value (0 to 1) to a modifier that has a range: "(x-x)" or "(x-x) to (x-x)"
 ---@param line string
 ---@param range number|number[]
