@@ -1492,12 +1492,16 @@ function calcs.perform(env, skipEHP)
 
 	local minionTypeCount, undeadMinionTypeCount, ammoTypeCount, grenadeTypeCount = 0, 0, 0, 0
 	local minionCount, minionType, undeadMinionType, ammoType, grenadeType = { }, { }, { }, { }, { }
+	local loyaltyRedirect
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		local skillFlags
 		if env.mode == "CALCS" then
 			skillFlags = activeSkill.activeEffect.statSetCalcs.skillFlags
 		else
 			skillFlags = activeSkill.activeEffect.statSet.skillFlags
+		end
+		if not loyaltyRedirect and activeSkill.skillData.loyaltyRedirect and activeSkill.minion and not skillFlags.disable then
+			loyaltyRedirect = activeSkill.skillData.loyaltyRedirect
 		end
 		if skillFlags.brand then
 			local attachLimit = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "BrandsAttachedLimit")
@@ -3665,7 +3669,11 @@ function calcs.perform(env, skipEHP)
 				end
 				calcs.doActorLifeManaSpirit(minion, true)
 				totalLife = totalLife + minion.output.Life
-				t_insert(lifeList, { name = minion.minionData and minion.minionData.name or activeSkill.activeEffect.grantedEffect.name, life = minion.output.Life })
+				t_insert(lifeList, {
+					name = minion.minionData and minion.minionData.name or activeSkill.activeEffect.grantedEffect.name,
+					life = minion.output.Life,
+					loyaltyRedirect = activeSkill.skillData.loyaltyRedirect,
+				})
 			end
 		end
 		return totalLife, lifeList
@@ -3682,12 +3690,18 @@ function calcs.perform(env, skipEHP)
 	end
 
 	-- Total life of damageable companions, for "% of Damage from Hits is taken from your Companion's Life before you"
-	if not skipEHP and modDB:HasMod("BASE", nil, "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected") and not modDB:Override(nil, "TotalCompanionLife") then
+	local globalCompanionRedirect = modDB:HasMod("BASE", nil, "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected")
+	if not skipEHP and (globalCompanionRedirect or loyaltyRedirect) and not modDB:Override(nil, "TotalCompanionLife") then
 		local totalCompanionLife, companionLifeList = calcMinionLifePool(env, buffs, function(activeSkill)
 			return activeSkill.skillTypes[SkillType.Companion] and not activeSkill.skillTypes[SkillType.MinionsAreUndamagable]
+				and (globalCompanionRedirect or activeSkill.skillData.loyaltyRedirect)
 		end)
 		modDB:NewMod("TotalCompanionLife", "BASE", totalCompanionLife, "Companions")
 		env.player.companionLifeList = companionLifeList
+	end
+	-- Loyalty and Romira's Requital share damage across all supported companions
+	if loyaltyRedirect then
+		modDB:NewMod("TakenFromCompanionBeforeYou", "BASE", loyaltyRedirect, "Supported Companions")
 	end
 
 	if enemyDB:Flag(env.player.mainSkill.skillCfg, "AbyssalWasted") then

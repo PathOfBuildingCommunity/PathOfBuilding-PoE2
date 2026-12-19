@@ -3131,14 +3131,31 @@ function calcs.buildDefenceEstimations(env, actor)
 		local companionMitigationFromDeflected = modDB:Sum("BASE", nil, "TakenFromCompanionBeforeYouFromDeflected")
 		output["CompanionAllyDamageMitigation"] = companionMitigation + companionMitigationFromDeflected * (output.DeflectChance or 0) / 100
 		if output["CompanionAllyDamageMitigation"] ~= 0 then
-			output["TotalCompanionLife"] = modDB:Override(nil, "TotalCompanionLife") or modDB:Sum("BASE", nil, "TotalCompanionLife")
+			local lifeOverride = modDB:Override(nil, "TotalCompanionLife")
+			output.TotalCompanionLife = lifeOverride or modDB:Sum("BASE", nil, "TotalCompanionLife")
+			local globalWeight = 1
+			if actor.companionLifeList and not lifeOverride then
+				-- Life contribution is weighted according to how much of redirection stat actually applies to each companion
+				local supportedLife = 0
+				for _, companion in ipairs(actor.companionLifeList) do
+					if companion.loyaltyRedirect then
+						supportedLife = supportedLife + companion.life
+						globalWeight = 1 - companion.loyaltyRedirect / output.CompanionAllyDamageMitigation
+					end
+				end
+				output.TotalCompanionLife = supportedLife + (output.TotalCompanionLife - supportedLife) * globalWeight
+			end
 			if breakdown then
 				breakdown["TotalCompanionLife"] = { }
-				if modDB:Override(nil, "TotalCompanionLife") then
+				if lifeOverride then
 					t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(from config)", output["TotalCompanionLife"]))
 				else
 					for _, companion in ipairs(actor.companionLifeList or { }) do
-						t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(%s)", companion.life, companion.name))
+						if not companion.loyaltyRedirect and globalWeight < 1 then
+							t_insert(breakdown["TotalCompanionLife"], s_format("%d x %.1f%% = %.1f ^8(%s)", companion.life, globalWeight * 100, companion.life * globalWeight, companion.name))
+						else
+							t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(%s)", companion.life, companion.name))
+						end
 					end
 				end
 				if companionMitigationFromDeflected ~= 0 then
