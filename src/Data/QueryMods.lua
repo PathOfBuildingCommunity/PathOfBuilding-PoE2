@@ -33091,6 +33091,1269 @@ return {
 			},
 		},
 	},
+	["PaleSovereignsDemand"] = {
+		["explicit.stat_1867001943|1"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|1",
+				["text"] = "Grants Lesser Molten Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|10"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|10",
+				["text"] = "Grants Lesser Elusion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|11"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|11",
+				["text"] = "Grants Lesser Aegis Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|12"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|12",
+				["text"] = "Grants Lesser Menace Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|13"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|13",
+				["text"] = "Grants Lesser Agility Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|14"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|14",
+				["text"] = "Grants Lesser Influence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|15"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|15",
+				["text"] = "Grants Lesser Assault Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|16"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|16",
+				["text"] = "Grants Lesser Arcana Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|17"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|17",
+				["text"] = "Grants Lesser Defiance Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|18"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|18",
+				["text"] = "Grants Lesser Wasting Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|19"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|19",
+				["text"] = "Grants Lesser Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|2"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|2",
+				["text"] = "Grants Lesser Glacial Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|3"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|3",
+				["text"] = "Grants Lesser Fulmination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|4"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|4",
+				["text"] = "Grants Lesser Entropy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|5"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|5",
+				["text"] = "Grants Lesser Impact Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|6"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|6",
+				["text"] = "Grants Lesser Leadership Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|7"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|7",
+				["text"] = "Grants Lesser Vitae Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|8"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|8",
+				["text"] = "Grants Lesser Anima Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|9"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|9",
+				["text"] = "Grants Lesser Resilience Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|1"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|1",
+				["text"] = "Grants Greater Molten Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|10"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|10",
+				["text"] = "Grants Greater Elusion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|11"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|11",
+				["text"] = "Grants Greater Aegis Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|12"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|12",
+				["text"] = "Grants Greater Menace Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|13"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|13",
+				["text"] = "Grants Greater Agility Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|14"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|14",
+				["text"] = "Grants Greater Influence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|15"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|15",
+				["text"] = "Grants Greater Assault Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|16"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|16",
+				["text"] = "Grants Greater Arcana Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|17"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|17",
+				["text"] = "Grants Greater Defiance Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|18"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|18",
+				["text"] = "Grants Greater Wasting Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|19"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|19",
+				["text"] = "Grants Greater Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|2"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|2",
+				["text"] = "Grants Greater Glacial Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|3"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|3",
+				["text"] = "Grants Greater Fulmination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|4"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|4",
+				["text"] = "Grants Greater Entropy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|5"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|5",
+				["text"] = "Grants Greater Impact Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|6"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|6",
+				["text"] = "Grants Greater Leadership Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|7"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|7",
+				["text"] = "Grants Greater Vitae Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|8"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|8",
+				["text"] = "Grants Greater Anima Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|9"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|9",
+				["text"] = "Grants Greater Resilience Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|1"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|1",
+				["text"] = "Grants Moderate Molten Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|10"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|10",
+				["text"] = "Grants Moderate Entropy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|11"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|11",
+				["text"] = "Grants Moderate Viscera Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|12"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|12",
+				["text"] = "Grants Moderate Lancing Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|13"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|13",
+				["text"] = "Grants Moderate Subdual Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|14"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|14",
+				["text"] = "Grants Moderate Crushing Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|15"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|15",
+				["text"] = "Grants Moderate Osteomancy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|16"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|16",
+				["text"] = "Grants Moderate Root Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|17"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|17",
+				["text"] = "Grants Moderate Leadership Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|18"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|18",
+				["text"] = "Grants Moderate Horde Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|19"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|19",
+				["text"] = "Grants Moderate Bond Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|2"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|2",
+				["text"] = "Grants Moderate Scorching Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|20"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|20",
+				["text"] = "Grants Moderate Adjuration Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|21"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|21",
+				["text"] = "Grants Moderate Vitae Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|22"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|22",
+				["text"] = "Grants Moderate Thirst Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|23"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|23",
+				["text"] = "Grants Moderate Hunger Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|24"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|24",
+				["text"] = "Grants Moderate Sanguimancy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|25"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|25",
+				["text"] = "Grants Moderate Anima Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|26"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|26",
+				["text"] = "Grants Moderate Welling Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|27"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|27",
+				["text"] = "Grants Moderate Satiety Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|28"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|28",
+				["text"] = "Grants Moderate Resilience Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|29"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|29",
+				["text"] = "Grants Moderate Elusion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|3"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|3",
+				["text"] = "Grants Moderate Infernal Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|30"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|30",
+				["text"] = "Grants Moderate Aegis Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|31"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|31",
+				["text"] = "Grants Moderate Initiative Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|32"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|32",
+				["text"] = "Grants Moderate Marksman Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|33"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|33",
+				["text"] = "Grants Moderate Reaper Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|34"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|34",
+				["text"] = "Grants Moderate Skulking Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|35"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|35",
+				["text"] = "Grants Moderate Agility Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|36"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|36",
+				["text"] = "Grants Moderate Tumble Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|37"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|37",
+				["text"] = "Grants Moderate Alacrity Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|38"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|38",
+				["text"] = "Grants Moderate Influence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|39"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|39",
+				["text"] = "Grants Moderate Vigour Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|4"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|4",
+				["text"] = "Grants Moderate Glacial Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|40"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|40",
+				["text"] = "Grants Moderate Morale Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|41"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|41",
+				["text"] = "Grants Moderate Enhancement Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|42"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|42",
+				["text"] = "Grants Moderate Bastion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|43"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|43",
+				["text"] = "Grants Moderate Berserk Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|44"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|44",
+				["text"] = "Grants Moderate Flow Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|45"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|45",
+				["text"] = "Grants Moderate Boast Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|46"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|46",
+				["text"] = "Grants Moderate Monument Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|47"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|47",
+				["text"] = "Grants Moderate Siege Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|48"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|48",
+				["text"] = "Grants Moderate Slinger Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|49"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|49",
+				["text"] = "Grants Moderate Idolatry Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|5"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|5",
+				["text"] = "Grants Moderate Arctic Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|50"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|50",
+				["text"] = "Grants Moderate Principle Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|51"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|51",
+				["text"] = "Grants Moderate Dispersion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|52"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|52",
+				["text"] = "Grants Moderate Insulation Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|53"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|53",
+				["text"] = "Grants Moderate Conduction Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|54"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|54",
+				["text"] = "Grants Moderate Order Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|55"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|55",
+				["text"] = "Grants Moderate Virulence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|56"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|56",
+				["text"] = "Grants Moderate Anemia Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|57"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|57",
+				["text"] = "Grants Moderate Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|58"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|58",
+				["text"] = "Grants Moderate Ruination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|59"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|59",
+				["text"] = "Grants Moderate Liturgy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|6"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|6",
+				["text"] = "Grants Moderate Gelid Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|7"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|7",
+				["text"] = "Grants Moderate Fulmination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|8"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|8",
+				["text"] = "Grants Moderate Static Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|9"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|9",
+				["text"] = "Grants Moderate Charged Affinity",
+				["type"] = "explicit",
+			},
+		},
+	},
 	["Rune"] = {
 		["1004011302"] = {
 			["Focus"] = {
