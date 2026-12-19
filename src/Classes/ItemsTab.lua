@@ -3693,6 +3693,24 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				end
 			end
 			table.sort(modList, desecratedSortFunc)
+		elseif sourceId == "BLOODMARKED" then
+			for _, mod in pairs(self.build.data.itemMods.Bloodmarked) do
+				if self.displayItem:GetModSpawnWeight(mod) > 0 then
+					-- Mods whose value is shown as a name get one entry for each name
+					local options = itemLib.getLookupOptions(mod[1]) or { { line = mod[1] } }
+					for _, option in ipairs(options) do
+						local optionMod = copyTable(mod, true)
+						optionMod[1] = option.line
+						t_insert(modList, {
+							label = mod.affix .. "   ^8[" .. table.concat(optionMod, "/") .. "]",
+							mod = optionMod,
+							-- Bloodmarked mods are always fractured
+							type = "fractured",
+						})
+					end
+				end
+			end
+			table.sort(modList, desecratedSortFunc)
 		end
 		setDefaultSortOrder(modList)
 	end
@@ -3704,6 +3722,8 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	local hasDesecratedMods = #modList > 0
 	buildMods("RUNEINFLUENCED")
 	local hasRuneInfluencedMods = #modList > 0
+	buildMods("BLOODMARKED")
+	local hasBloodmarkedMods = #modList > 0
 	buildMods("ESSENCE") 	-- This is technically a waste if there aren't any essence mods,
 									-- but it makes it so we don't have to maintain a list of applicable essence-able base types
 	if #modList > 0 then
@@ -3714,6 +3734,9 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	if hasRuneInfluencedMods then
 		t_insert(sourceList, { label = "Rune-Influenced", sourceId = "RUNEINFLUENCED" })
+	end
+	if hasBloodmarkedMods then
+		t_insert(sourceList, { label = "Bloodmarked", sourceId = "BLOODMARKED" })
 	end
 	if self.displayItem.base.type == "Jewel" then
 		buildMods("EMOTION")
@@ -3731,7 +3754,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			if controls.custom.buf:match("%S") then
 				t_insert(item.explicitModLines, { line = controls.custom.buf, custom = true })
 			end
-		elseif sourceId == "DESECRATED" then
+		elseif sourceId == "DESECRATED" or sourceId == "BLOODMARKED" then
 			local listMod = modList[controls.modSelect.selIndex]
 			for _, line in ipairs(listMod.mod) do
 				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true, custom = true })

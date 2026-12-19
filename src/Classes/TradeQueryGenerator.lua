@@ -230,6 +230,14 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 		-- still get parsed correctly if we combine them, and that makes it
 		-- simpler to process them
 		local modLine = table.concat(modLines, " ")
+		-- Mods whose value is shown as a name have a trade stat for each name, e.g. explicit.stat_264262054|1 for "Legacy of Amethyst"
+		local lookupOptions = itemLib.getLookupOptions(modLine)
+		if lookupOptions then
+			for _, option in ipairs(lookupOptions) do
+				self:ProcessMod({ type = mod.type, weightKey = mod.weightKey, weightVal = mod.weightVal, tradeHashes = { [tradeHash .. "|" .. option.index] = { option.line } } }, itemCategoriesMask, itemCategoriesOverride)
+			end
+			goto nextModLine
+		end
 		if modLine:find("Grants Level") or modLine:find("inflict Decay") then -- skip mods that grant skills / decay, as they will often be overwhelmingly powerful but don't actually fit into the build
 			goto nextModLine
 		end
@@ -261,11 +269,19 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 			for _, v in ipairs(getStatEntries(modType) or {}) do
 				-- prefix removed
 				local ids = v.id:gsub(".+..stat_", "").."|"
-				-- split by non-integer
-				for id in ids:gmatch("%d+") do
-					if tradeHashStr == id then
+				if tradeHashStr:find("|", 1, true) then
+					-- an option of a stat must match exactly
+					if ids == tradeHashStr .. "|" then
 						entry = v
 						goto finish
+					end
+				else
+					-- split by non-integer
+					for id in ids:gmatch("%d+") do
+						if tradeHashStr == id then
+							entry = v
+							goto finish
+						end
 					end
 				end
 			end
@@ -452,6 +468,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 
 	self:GenerateModData(data.itemMods.Item, regularItemMask)
 	self:GenerateModData(data.itemMods.Desecrated, regularItemMask)
+	self:GenerateModData(data.itemMods.Bloodmarked, regularItemMask)
 	self:GenerateModData(data.itemMods.Corruption, regularItemMask)
 	self:GenerateModData(data.itemMods.Jewel, { ["BaseJewel"] = true, ["AnyJewel"] = true, ["RadiusJewel"] = true })
 	self:GenerateModData(data.itemMods.Flask, { ["LifeFlask"] = true, ["ManaFlask"] = true })
