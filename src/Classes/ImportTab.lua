@@ -537,7 +537,6 @@ function ImportTabClass:ImportBuildPlannerTree(path)
 	treeTab.modFlag = true
 	spec:AddUndoState()
 	self:RefreshBuildPlannerSets()
-	self.build.viewMode = "TREE"
 
 	local warnings = { }
 	if not buildTable.ascendancy then
@@ -569,7 +568,6 @@ function ImportTabClass:ImportBuildPlannerSkills(path)
 	skillsTab:SetActiveSkillSet(skillSet.id)
 	skillsTab:AddUndoState()
 	self:RefreshBuildPlannerSets()
-	self.build.viewMode = "SKILLS"
 
 	if #unknown > 0 then
 		main:OpenMessagePopup("Skill Import", s_format("%d unknown gem(s) were skipped:\n%s", #unknown, t_concat(unknown, "\n")))
