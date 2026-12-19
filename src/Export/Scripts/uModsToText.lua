@@ -184,11 +184,11 @@ for _, name in ipairs(itemTypes) do
 			local modName, legacy = stripLineTags(line):match("^([%a%d_]+)([%[%]-,%d]*)$")
 			local mod = base and (uniqueMods[modName] or modVeiled[modName])
 			local rawMod = base and modName and dat("Mods"):GetRow("Id", modName)
+			local grantedSkill = rawMod and dat("ModGrantedSkills"):GetRow("Mod", rawMod)
 			local modLevel = rawMod and rawMod.Level or mod and mod.level
-			if modLevel then
+			if modLevel and (mod or grantedSkill) then
 				uniqueReqLevel = math.max(uniqueReqLevel, math.floor(modLevel * 0.8))
 			end
-			local grantedSkill = rawMod and dat("ModGrantedSkills"):GetRow("Mod", rawMod)
 			local grantedSkillLine
 			if grantedSkill then
 				local skillName = grantedSkill.SkillGem.GemEffects[1].GrantedEffect.ActiveSkill.DisplayName
@@ -271,6 +271,9 @@ for _, name in ipairs(itemTypes) do
 			elseif grantedSkillLine then
 				modLines = modLines + 1
 				table.insert(grantedSkillLines, prefix..grantedSkillLine)
+			elseif rawMod then
+				local uniqueName = lines[(isValueInArray(lines, "[[") or 0) + 1]
+				print(("Warning: Uniques/%s.lua: %s: skipping %s (no exported stats or granted skill)"):format(name, uniqueName, modName))
 			else
 				if isSourceImplicit then
 					if isGrantedSkillLine(line) then
