@@ -1179,6 +1179,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 		lordOfTheWilds = nodesModsList:Flag(nil, "LordOfTheWilds") or modDB:Flag(nil, "LordOfTheWilds") or false,
 		arcaneArchery = nodesModsList:Flag(nil, "ArcaneArchery") or modDB:Flag(nil, "ArcaneArchery") or false,
 	}
+	-- Include weapon-rule flags and granted Keystones from equipped non-weapon items (e.g. Treefingers -> Giant's Blood)
+	-- BEFORE ValidateWeaponSlots / lastWeaponFlagState so item-granted rules keep off-hands equipped.
+	build.itemsTab:CollectItemWeaponFlags(weaponFlagState, nil, override)
 	-- Only mutate equipped items in the real build pass; calculator overrides (e.g. node power) are transient.
 	if mode == "MAIN" then
 		local cache = build.itemsTab.lastWeaponFlagState
