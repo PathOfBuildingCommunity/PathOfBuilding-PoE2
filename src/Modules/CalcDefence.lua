@@ -339,6 +339,10 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		local lowPerc = modDB:Sum("BASE", nil, "Low" .. pool .. "Percentage")
 		local reserved = (actor["reserved_"..pool.."Base"] or 0) + m_ceil(max * (actor["reserved_"..pool.."Percent"] or 0) / 100)
 		local uncancellableReservation = actor["uncancellable_"..pool.."Reservation"] or 0
+		-- With Chaos Inoculation (max Life == 1), reserving 1 Life cannot put the player on Low Life.
+		if pool == "Life" and output.ChaosInoculation and max <= 1 then
+			reserved = 0
+		end
 		output[pool.."Reserved"] = m_min(reserved, max)
 		output[pool.."Unreserved"] = max - reserved
 		output[pool.."UncancellableReservation"] = m_min(uncancellableReservation, 0)
