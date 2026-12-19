@@ -401,14 +401,12 @@ local function stripMarkup(text)
 	return (text:gsub("\r", ""):gsub("<[^<>{}]*>{", ""):gsub("[{}]", ""))
 end
 
--- Planner notes from guide sites (e.g. maxroll) recommend an attribute in the note's "Option:" line,
--- either by name or by the attribute's colour.
+-- Notes recommend an attribute by name, or on some sites (e.g. maxroll) by the attribute's colour.
 local attributeColours = { ["200, 103, 110"] = "Strength", ["134, 189, 163"] = "Dexterity", ["162, 207, 251"] = "Intelligence" }
 local function recommendedAttribute(text)
-	local option = text and text:match("Option:(.*)")
-	if not option then return end
-	local rgb = option:match("<rgb%(([%d, ]+)%)>")
-	return rgb and attributeColours[rgb] or option:match("Strength") or option:match("Dexterity") or option:match("Intelligence")
+	local textLower = text:lower()
+	local rgb = text:match("<rgb%(([%d, ]+)%)>")
+	return rgb and attributeColours[rgb] or textLower:match("strength") or textLower:match("dexterity") or textLower:match("intelligence")
 end
 
 -- Normalises a list of ids or { id = ... } entries. If any entries have level intervals, only the
@@ -492,7 +490,10 @@ function M.ImportTree(spec, buildTable)
 		if attributeIndex > 0 then
 			spec:SwitchAttributeNode(id, attributeIndex)
 		end
-		spec.nodeNotes[id] = stripMarkup(note)
+		-- Avoid putting our own allocation hint in the note
+		if note ~= "Allocate " .. tostring(attribute) then
+			spec.nodeNotes[id] = stripMarkup(note)
+		end
 	end
 	local disconnected = 0
 	for id in pairs(weaponSets) do
