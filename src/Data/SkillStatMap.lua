@@ -151,6 +151,9 @@ return function(mod, flag, skill)
 ["cast_time_overrides_attack_duration"] = {
 	skill("castTimeOverridesAttackTime", true),
 },
+["attack_speed_cannot_be_modified"] = {
+	skill("attackSpeedCannotBeModified", true),
+},
 ["spell_cast_time_cannot_be_modified"] = {
 	skill("fixedCastTime", true),
 },
