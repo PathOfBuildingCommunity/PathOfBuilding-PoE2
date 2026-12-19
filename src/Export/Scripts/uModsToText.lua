@@ -1,36 +1,15 @@
 if not table.containsId then
 	dofile("Scripts/mods.lua")
 end
-local catalystTags = {
-	["attack"] = true,
-	["speed"] = true,
-	["life"] = true,
-	["mana"] = true,
-	["caster"] = true,
-	["attribute"] = true,
-	["physical"] = true,
-	["fire"] = true,
-	["cold"] = true,
-	["lightning"] = true,
-	["chaos"] = true,
-	["defences"] = true,
-	["minion"] = true,
-}
-
-local function getCatalystTagPrefix(modTags)
-	local tags = { }
-	for _, tag in ipairs(modTags) do
-		if catalystTags[tag] then
-			table.insert(tags, tag)
-		end
-	end
-	return tags[1] and "{tags:"..table.concat(tags, ",").."}" or ""
+local function getTagPrefix(modTags)
+	return modTags and modTags[1] and "{tags:"..table.concat(modTags, ",").."}" or ""
 end
 
 local itemTypes = {
 	"axe",
 	"bow",
 	"claw",
+	"coin",
 	"crossbow",
 	"dagger",
 	"fishing",
@@ -85,13 +64,19 @@ local function writeLines(out, lines)
 	end
 end
 
-local itemBases = { }
+local itemBasesById = { }
 for _, name in ipairs(itemTypes) do
 	local baseFileName = "../Data/Bases/"..name..".lua"
 	local baseFile = io.open(baseFileName, "r")
 	if baseFile then
 		baseFile:close()
-		LoadModule(baseFileName, itemBases)
+		LoadModule(baseFileName)(itemBasesById)
+	end
+end
+local itemBases = { }
+for _, base in pairs(itemBasesById) do
+	if not itemBases[base.name] or itemBases[base.name].hidden then
+		itemBases[base.name] = base
 	end
 end
 
@@ -100,7 +85,6 @@ local modVeiled = LoadModule("../Data/ModVeiled.lua")
 
 for _, name in ipairs(itemTypes) do
 	local out = io.open("../Data/Uniques/"..name..".lua", "w")
-	local useCatalystTags = name == "amulet" or name == "ring"
 	local lines = { }
 	local implicitLines = { }
 	local grantedSkillLines = { }
@@ -128,7 +112,7 @@ for _, name in ipairs(itemTypes) do
 				for baseLine in base.implicit:gmatch("[^\n]+") do
 					implicitIndex = implicitIndex + 1
 					local modTypes = base.implicitModTypes and base.implicitModTypes[implicitIndex] or { }
-					local prefix = useCatalystTags and getCatalystTagPrefix(modTypes) or ""
+					local prefix = getTagPrefix(modTypes)
 					for _, implicitLine in ipairs(variantBaseImplicitLines[stripLineTags(baseLine)] or { prefix..baseLine }) do
 						if isGrantedSkillLine(implicitLine) then
 							table.insert(finalImplicitLines, implicitLine)
@@ -170,16 +154,18 @@ for _, name in ipairs(itemTypes) do
 			uniqueReqLevel = 0
 		elseif not specName or (sourceImplicitLines and sourceImplicitLines > 0) then
 			local prefix = ""
+			local versionString = line:match("({version:[%d,]+})")
 			local variantString = line:match("({variant:[%d,]+})")
+			local groupString = line:match("({group:[%d,]+})")
 			local fractured = line:match("({fractured})") or ""
 			local modName, legacy = stripLineTags(line):match("^([%a%d_]+)([%[%]-,%d]*)$")
 			local mod = base and (uniqueMods[modName] or modVeiled[modName])
 			local rawMod = base and modName and dat("Mods"):GetRow("Id", modName)
+			local grantedSkill = rawMod and dat("ModGrantedSkills"):GetRow("Mod", rawMod)
 			local modLevel = rawMod and rawMod.Level or mod and mod.level
-			if modLevel then
+			if modLevel and (mod or grantedSkill) then
 				uniqueReqLevel = math.max(uniqueReqLevel, math.floor(modLevel * 0.8))
 			end
-			local grantedSkill = rawMod and dat("ModGrantedSkills"):GetRow("Mod", rawMod)
 			local grantedSkillLine
 			if grantedSkill then
 				local skillName = grantedSkill.SkillGem.GemEffects[1].GrantedEffect.ActiveSkill.DisplayName
@@ -188,15 +174,19 @@ for _, name in ipairs(itemTypes) do
 				grantedSkillLine = "Grants Skill: "..(naturalMaxLevel == 1 and "" or "Level (1-"..naturalMaxLevel..") ")..skillName
 			end
 			local isSourceImplicit = sourceImplicitLines and sourceImplicitLines > 0
-			if variantString then
-				prefix = prefix ..variantString
-			end
+			prefix = prefix .. (versionString or "") .. (variantString or "") .. (groupString or "")
 			if mod then
 				modLines = modLines + 1
-				if useCatalystTags then
-					prefix = prefix..getCatalystTagPrefix(mod.modTags)
-				end
+				prefix = prefix..(mod.unscalable and "{unscalable}" or "")
+				prefix = prefix..getTagPrefix(mod.modTags)
 				prefix = prefix..fractured
+				if mod.modTags then
+					for _, tag in ipairs(mod.modTags) do
+						if tag == "unveiled_mod" then
+							prefix ..= "{desecrated}"
+						end
+					end
+				end
 				local legacyMod
 				if legacy ~= "" then
 					local values = { }
@@ -217,9 +207,14 @@ for _, name in ipairs(itemTypes) do
 					legacyMod = describeStats(stats)
 				end 
 				for i, line in ipairs(legacyMod or mod) do
+					-- Wrapped descriptions can contain spaces on either side of the line break.
+					line = line:match("^%s*(.-)%s*$")
 					local order = math.floor(mod.statOrder[i])
-					local variantImplicitLines = variantString and variantBaseImplicitLines[modName]
-					if variantString and not variantImplicitLines and base.implicit then
+					-- Older templates omit the count and rely on text matching. Once a count
+					-- is declared, an explicit with identical text must remain a separate line.
+					local replacesBase = includeBaseImplicits and (sourceImplicitLines == nil or isSourceImplicit) and (versionString or variantString)
+					local variantImplicitLines = replacesBase and variantBaseImplicitLines[modName]
+					if replacesBase and not variantImplicitLines and base.implicit then
 						for baseLine in base.implicit:gmatch("[^\n]+") do
 							if stripLineTags(baseLine) == stripLineTags(line) then
 								variantImplicitLines = { }
@@ -251,16 +246,25 @@ for _, name in ipairs(itemTypes) do
 			elseif grantedSkillLine then
 				modLines = modLines + 1
 				table.insert(grantedSkillLines, prefix..grantedSkillLine)
+			elseif rawMod then
+				local uniqueName = lines[(isValueInArray(lines, "[[") or 0) + 1]
+				print(("Warning: Uniques/%s.lua: %s: skipping %s (no exported stats or granted skill)"):format(name, uniqueName, modName))
 			else
-				if modLines > 0 then -- treat as post line e.g. mirrored
-					table.insert(postModLines, line)
-				elseif isSourceImplicit then
+				if isSourceImplicit then
 					if isGrantedSkillLine(line) then
 						table.insert(grantedSkillLines, line)
 					else
 						table.insert(implicitLines, line)
 					end
-				elseif not line:match("^Requires:? Level") then
+				elseif modLines > 0 then -- treat as post line e.g. mirrored
+					table.insert(postModLines, line)
+				elseif line:match("^Requires:? Level") then
+					-- Requirement levels are derived from the base type and unique mod levels.
+				elseif base and not itemBases[stripLineTags(line)] then
+					-- Order 0 keeps leading literal mods after implicits but before translated mods.
+					statOrder[0] = statOrder[0] or { }
+					table.insert(statOrder[0], line)
+				else
 					table.insert(lines, line)
 					if line:match("%[%[") then
 						headerLineCount = 0

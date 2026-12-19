@@ -77,6 +77,35 @@ return {
 	},
 	[4]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="{0}% more Freeze Duration on Enemies"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="{0}% less Freeze Duration on Enemies"
+			}
+		},
+		stats={
+			[1]="active_skill_freeze_duration_+%_final"
+		}
+	},
+	[5]={
+		[1]={
 		},
 		stats={
 			[1]="active_skill_secondary_area_of_effect_radius"
@@ -85,6 +114,7 @@ return {
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["active_skill_base_secondary_area_of_effect_radius"]=3,
-	["active_skill_secondary_area_of_effect_radius"]=4,
+	["active_skill_freeze_duration_+%_final"]=4,
+	["active_skill_secondary_area_of_effect_radius"]=5,
 	parent="skill_stat_descriptions"
 }

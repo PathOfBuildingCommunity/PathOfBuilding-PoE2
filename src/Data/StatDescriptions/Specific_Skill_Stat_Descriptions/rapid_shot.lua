@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot fire or reload for {0} seconds on\nreaching maximum Heat"
+				text="Cannot fire or Reload for {0} seconds on\nreaching maximum Heat"
 			}
 		},
 		stats={

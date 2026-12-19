@@ -3,8 +3,9 @@
 -- Spectre Data
 -- Monster data (c) Grinding Gear Games
 --
-local minions, mod, flag = ...
-
+return function(mod, flag)
+	---@class SpectreData
+	local minions = {}
 -- Abyssal
 #spectre Metadata/Monsters/LeagueAbyss/Lightless/Cocoon3Spectre
 #emit
@@ -1522,22 +1523,13 @@ local minions, mod, flag = ...
 #spectre Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/MedicineWoman/TawhoaMedicineWomanStandalone__
 #emit
 
-#spectre Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionAxeThrowerIncursion
-#emit
-
 #spectre Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncursion
-#emit
-
-#spectre Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionCasterIncursion
 #emit
 
 #spectre Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidCannonFireIncursion
 #emit
 
 #spectre Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidCannonLightningIncursion
-#emit
-
-#spectre Metadata/Monsters/LeagueIncursionNew/Constructs/VaalBowlingPinIncursion
 #emit
 
 #spectre Metadata/Monsters/LeagueIncursionNew/Thaumaturge/MonkeyExperiment
@@ -1603,9 +1595,6 @@ local minions, mod, flag = ...
 #spectre Metadata/Monsters/LeagueExpeditionNew/Expedition2/ParasiteFaction/ParasiteHostMonsterExpedition
 #emit
 
-#spectre Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/Cocoon3Expedition
-#emit
-
 #spectre Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueBringerExpedition
 #emit
 
@@ -1643,9 +1632,6 @@ local minions, mod, flag = ...
 #emit
 
 #spectre Metadata/Monsters/BloodClan/BloodClanVaulter
-#emit
-
-#spectre Metadata/Monsters/BloodClan/BloodClanDagger
 #emit
 
 #spectre Metadata/Monsters/BloodClan/BloodClanKina
@@ -1723,9 +1709,6 @@ local minions, mod, flag = ...
 #spectre Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionSpite
 #emit
 
-#spectre Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionBannerIncursion
-#emit
-
 #spectre Metadata/Monsters/LeagueIncursionNew/Smithy/VaalForgemanIncursion
 #emit
 
@@ -1739,9 +1722,6 @@ local minions, mod, flag = ...
 #emit
 
 #spectre Metadata/Monsters/LeagueIncursionNew/CommanderOld/UndeadVaalGuardSpearIncursion
-#emit
-
-#spectre Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursion
 #emit
 
 #spectre Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursionRare
@@ -1835,10 +1815,6 @@ local minions, mod, flag = ...
 #flags recommendedBeast
 #emit
 
-#spectre Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion1
-#flags recommendedBeast
-#emit
-
 #spectre Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion2
 #flags recommendedBeast
 #emit
@@ -1872,10 +1848,6 @@ local minions, mod, flag = ...
 #emit
 
 #spectre Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion2
-#flags recommendedBeast
-#emit
-
-#spectre Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1
 #flags recommendedBeast
 #emit
 
@@ -1957,3 +1929,5 @@ local minions, mod, flag = ...
 
 #spectre Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion
 #emit
+    return minions
+end

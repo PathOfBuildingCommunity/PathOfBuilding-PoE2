@@ -14,12 +14,16 @@ UniqueFlaskDuration__1
 Olroth's Resolve
 Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Current
-UniqueFlaskFullInstantRecovery1
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueFlaskFullInstantRecovery1
 UniqueFlaskChargesUsed1
-{variant:1}UniqueFlaskOverhealToGuard1[10,10]
-{variant:2}UniqueFlaskOverhealToGuard1
+{version:1}UniqueFlaskOverhealToGuard1[10,10]
+{version:2}UniqueFlaskOverhealToGuard1
+{version:3}UniqueFlaskWardGainedAsGuard1
+{version:4}UniqueFlaskWardGainedAsGuard2
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -34,6 +38,14 @@ UniqueFlaskChargesUsed3
 ]],
 -- Flask: Mana
 [[
+Cradle of Blood
+Anemic Flask
+UniqueFlaskChargeGainFromLifeCosts1
+UniqueFlaskConsumesChargesToGrantBloodwell1
+UniqueFlaskExtraCharges3
+UniqueFlaskUsesNoCharges1
+UniqueNoManaRecovery1
+]],[[
 Lavianga's Spirits
 Gargantuan Mana Flask
 League: Fate of the Vaal
@@ -43,13 +55,13 @@ UniqueFlaskRecoveryAmount1
 Melting Maelstrom
 Ultimate Mana Flask
 Source: Drops from unique{Kosis, The Revelation}
-Variant: Pre 0.2.0
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.2.0
+Version: Pre 0.4.0
+Version: Current
 UniqueFlaskEffectNotRemovedOnFullMana1
-{variant:1,2}UniqueFlaskDealChaosDamageNova1[50,50]
-{variant:3}UniqueFlaskDealChaosDamageNova1
-{variant:1}UniqueFlaskRecoverAllMana1
+{version:1,2}UniqueFlaskDealChaosDamageNova1[50,50]
+{version:3}UniqueFlaskDealChaosDamageNova1
+{version:1}UniqueFlaskRecoverAllMana1
 UniqueFlaskTakeDamageWhenEnds1
 ]],[[
 Uhtred's Chalice
@@ -65,14 +77,17 @@ UniqueManaFlaskRecoveryCanOverflowManaDuringEffect1
 [[
 Arakaali's Gift
 Antidote Charm
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueCharmRecoverLifeBasedOnManaFlask1
+{version:1}UniqueCharmRecoverLifeBasedOnManaFlask1[15,20]
+{version:2}UniqueCharmRecoverLifeBasedOnManaFlask1
 UniqueCharmRecoverManaBasedOnLifeFlask1
 ]],[[
 Beira's Anguish
 Dousing Charm
 League: Dawn of the Hunt
-UniqueFlaskChanceRechargeOnKill2
+UniqueFlaskChanceRechargeOnKill1
 UniqueCharmIgniteEnemiesInPresence1
 ]],[[
 The Black Cat
@@ -105,7 +120,7 @@ UniqueCharmRecoupChaosDamagePrevented1
 Nascent Hope
 Thawing Charm
 League: Dawn of the Hunt
-UniqueFlaskChanceRechargeOnKill1
+UniqueFlaskChanceRechargeOnKill2
 UniqueCharmStartEnergyShieldRecharge1
 ]],[[
 Ngamahu's Chosen

@@ -77,28 +77,12 @@ return {
 	},
 	[4]={
 		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Twister Hits at {0}% of Attack speed"
-			}
-		},
-		stats={
-			[1]="sandstorm_swipe_hit_frequency_attack_speed_%"
-		}
-	},
-	[5]={
-		[1]={
 		},
 		stats={
 			[1]="skill_effect_duration"
 		}
 	},
-	[6]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -114,7 +98,7 @@ return {
 			[1]="twister_damage_+%_final_per_whirling_slash_stage"
 		}
 	},
-	[7]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -130,7 +114,7 @@ return {
 			[1]="twister_gain_%_elemental_damage_of_corresponding_type"
 		}
 	},
-	[8]={
+	[7]={
 		[1]={
 			[1]={
 				[1]={
@@ -163,7 +147,7 @@ return {
 			[1]="twister_hit_interval_ms"
 		}
 	},
-	[9]={
+	[8]={
 		[1]={
 			[1]={
 				limit={
@@ -179,35 +163,13 @@ return {
 			[1]="twister_%_chance_for_additional_twister"
 		}
 	},
-	[10]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Twister Hit interval@{0}s"
-			}
-		},
-		stats={
-			[1]="virtual_sandstorm_swipe_hit_interval"
-		}
-	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
-	["sandstorm_swipe_hit_frequency_attack_speed_%"]=4,
-	["skill_effect_duration"]=5,
-	["twister_%_chance_for_additional_twister"]=9,
-	["twister_damage_+%_final_per_whirling_slash_stage"]=6,
-	["twister_gain_%_elemental_damage_of_corresponding_type"]=7,
-	["twister_hit_interval_ms"]=8,
-	["virtual_sandstorm_swipe_hit_interval"]=10
+	["skill_effect_duration"]=4,
+	["twister_%_chance_for_additional_twister"]=8,
+	["twister_damage_+%_final_per_whirling_slash_stage"]=5,
+	["twister_gain_%_elemental_damage_of_corresponding_type"]=6,
+	["twister_hit_interval_ms"]=7
 }

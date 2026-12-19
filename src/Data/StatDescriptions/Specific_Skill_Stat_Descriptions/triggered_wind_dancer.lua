@@ -87,7 +87,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more area of effect per stage"
+				text="{0}% more area of effect per stage lost"
 			},
 			[2]={
 				[1]={
@@ -100,7 +100,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less area of effect per stage"
+				text="{0}% less area of effect per stage lost"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage per stage"
+				text="{0}% more damage per stage lost"
 			},
 			[2]={
 				[1]={
@@ -129,7 +129,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage per stage"
+				text="{0}% less damage per stage lost"
 			}
 		},
 		stats={
@@ -145,7 +145,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Knockback distance per stage"
+				text="{0}% more Knockback distance per stage lost"
 			},
 			[2]={
 				[1]={
@@ -158,7 +158,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Knockback distance per stage"
+				text="{0}% less Knockback distance per stage lost"
 			}
 		},
 		stats={

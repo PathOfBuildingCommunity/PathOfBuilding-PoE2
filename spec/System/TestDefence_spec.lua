@@ -9,10 +9,7 @@ describe("TestDefence", function()
 	
 	local function pob1and2Compat()
 		build.configTab.input.customMods = build.configTab.input.customMods.."\n\z
-		5% reduced maximum life\n\z
-		5% reduced maximum mana\n\z
-		-2 to life\n\z
-		-10% to elemental resistances\n\z
+		+18 to life\n\z
 		-60% to chaos resistance\n\z
 		+2 to mana\n\z
 		"
@@ -29,6 +26,22 @@ describe("TestDefence", function()
 		local _, takenDamages = takenHitFromTypeMaxHit(type, enemyDamageMulti)
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
+
+	it("reserves Nightguard from Embrace the Night independently of Darkness", function()
+		build.characterLevelAutoMode = false
+		build.characterLevel = 50
+		local node = build.spec.nodes[14793]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.configTab.input.customMods = "+5 to Maximum Darkness"
+		build.configTab.input.reservedNightguard = 30
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(100 + 10 * build.characterLevel, output.Nightguard)
+		assert.are.equal(output.Nightguard - 30, output.UnreservedNightguard)
+	end)
 
 	it("converts total energy shield modifiers to mana", function()
 		build.configTab.input.customMods = "Convert 100% of maximum Energy Shield to maximum Mana\n100% increased maximum Mana"
@@ -47,6 +60,176 @@ describe("TestDefence", function()
 		assert.are.equals(0, player.modDB:Sum("BASE", nil, "ExtraMana"))
 		assert.are.equals(100, player.modDB:Sum("BASE", nil, "ManaTotal"))
 		assert.are.equals(manaWithoutTotalEnergyShield + 100, player.output.Mana)
+	end)
+
+	it("Geofri's Sanctuary mods work", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+		Geofri's Sanctuary
+		Revered Vestments
+		League: Runes of Aldur
+		Implicits: 1
+		+1% to all Maximum Elemental Resistances
+		(150-200)% increased Armour
+		+(10-20)% to all Elemental Resistances
+		Your maximum Energy Shield is equal to (200-300)% of your Strength
+		Maximum Energy Shield cannot be Converted
+		Regenerate 2 Life per second for every 10 Intelligence
+		Zealot's Oath]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(round(output.Str * 2.5), output.EnergyShield)
+
+		local manaWithoutEldritchBattery = output.Mana
+		build.configTab.input.customMods = "Converts all Energy Shield to Mana"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		output = build.calcsTab.mainOutput
+		assert.are.equals(round(output.Str * 2.5), output.EnergyShield)
+		assert.are.equals(manaWithoutEldritchBattery, output.Mana)
+	end)
+	it("applies energy shield modifiers to runic ward when redirected", function()
+		build.configTab.input.customMods = [[
+			+100 to maximum Runic Ward
+			100% increased maximum Runic Ward
+			100% increased maximum Energy Shield
+			Increases and Reductions to maximum Energy Shield instead apply to Ward
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equals(300, build.calcsTab.mainOutput.Ward)
+	end)
+
+	it("does not apply energy shield more modifiers to redirected runic ward", function()
+		build.configTab.input.customMods = [[
+			+100 to maximum Runic Ward
+			100% more maximum Energy Shield
+			Increases and Reductions to maximum Energy Shield instead apply to Ward
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equals(100, build.calcsTab.mainOutput.Ward)
+	end)
+
+	it("applies mana regeneration to runic ward before mana degeneration", function()
+		build.configTab.input.customMods = "+100 to maximum Runic Ward\nLose 5% of maximum Mana per Second"
+		build.configTab:BuildModList()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Test Wand
+			Runic Fork
+			Sockets: S
+			Rune: Warding Rune of Equinox
+			Implicits: 3
+			{enchant}{rune}40% less Mana Regeneration Rate
+			{enchant}{rune}Mana Recovery from Regeneration is also applied to Runic Ward
+			{enchant}{rune}Bonded: 20% increased Runic Ward Regeneration Rate if you've dealt a Critical Hit Recently
+		]])
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.ManaDegen > 0)
+		assert.are.near(output.ManaRegen, output.WardRecovery, 0.1)
+		assert.are.near(output.ManaRegen - output.ManaDegen, output.ManaRegenRecovery, 0.1)
+	end)
+
+	it("applies life flask recovery to runic ward through Warding Rune of Nourishment", function()
+		build.skillsTab:PasteSocketGroup("Ball Lightning 1/0  1")
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Test Gloves
+			Runeforged Stocky Mitts
+			Sockets: S
+			Rune: Warding Rune of Nourishment
+			Implicits: 2
+			{enchant}{rune}15% Life Recovery from Flasks also applies to Runic Ward
+			{enchant}{rune}Bonded: 15% increased Life Recovery from Flasks
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Test Flask
+			Ultimate Life Flask
+			Life Flask Effects are not removed when Unreserved Life is Filled
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:EquipItemInSet(build.itemsTab.items[2], build.itemsTab.activeItemSetId)
+		build.itemsTab.slots["Flask 1"].active = true
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equals(15, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "LifeFlaskRecoveryAppliesToWard"))
+		assert.is_true(output.LifeRecovery > 0)
+		assert.is_true(output.WardRecovery > 0)
+		assert.are.near(output.LifeRecovery * 0.15, output.WardRecovery, 0.01)
+	end)
+
+	it("includes runic ward in comprehensive net recovery", function()
+		build.configTab.input.customMods = "+100 to maximum Runic Ward"
+		build.configTab.input.enemyDamageType = "DamageOverTime"
+		build.configTab.input.enemyFireDamage = 100
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equals(output.ComprehensiveNetLifeRegen + output.ComprehensiveNetManaRegen + output.ComprehensiveNetWardRegen + output.ComprehensiveNetEnergyShieldRegen, output.ComprehensiveTotalNetRegen)
+	end)
+
+	it("does not count fully bypassed runic ward as a hit pool", function()
+		build.configTab.input.customMods = "All damage taken bypasses Runic Ward"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local withoutWard = build.calcsTab.calcsOutput.FireTotalHitPool
+
+		build.configTab.input.customMods = "+100 to maximum Runic Ward\nAll damage taken bypasses Runic Ward"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equals(withoutWard, output.FireTotalHitPool)
+		assert.is_true(output.NumberOfDamagingHits < data.misc.ehpCalcMaxIterationsToCalc)
+	end)
+
+	it("adds non-bypassed runic ward to damage over time pool", function()
+		build.configTab.input.customMods = ""
+		build.configTab.input.enemyDamageType = "DamageOverTime"
+		build.configTab.input.enemyFireDamage = 100
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local withoutWard = build.calcsTab.calcsOutput.FireTotalPool
+
+		build.configTab.input.customMods = "+100 to maximum Runic Ward"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equals(withoutWard + 100, build.calcsTab.calcsOutput.FireTotalPool)
+
+		build.configTab.input.customMods = "+100 to maximum Runic Ward\nAll damage taken bypasses Runic Ward"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equals(withoutWard, build.calcsTab.calcsOutput.FireTotalPool)
+	end)
+
+	it("includes remaining runic ward in hit pool tracking", function()
+		build.configTab.input.customMods = "+100 to maximum Runic Ward"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.calcsOutput
+		local poolsRemaining = build.calcsTab.calcs.reducePoolsByDamage(nil, { Physical = 1 }, build.calcsTab.calcsEnv.player)
+
+		assert.are.near(output.PhysicalTotalHitPool - 1, poolsRemaining.hitPoolRemaining, 0.01)
+
+		build.configTab.input.customMods = "+100 to maximum Runic Ward\nAll damage taken bypasses Runic Ward"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		output = build.calcsTab.calcsOutput
+		poolsRemaining = build.calcsTab.calcs.reducePoolsByDamage(nil, { Physical = 1 }, build.calcsTab.calcsEnv.player)
+		assert.are.near(output.PhysicalTotalHitPool - 1, poolsRemaining.hitPoolRemaining, 0.01)
 	end)
 
 	it("no armour max hits", function()
@@ -547,7 +730,7 @@ describe("TestDefence", function()
 		assert.are.equals(0, floor(poolsRemaining.OverkillDamage))
 	end)
 	
-	it("uses block chance against projectile spells", function()
+	it("uses ordinary block chance against blockable spell hits", function()
 		build.configTab.input.enemyIsBoss = "None"
 		build.configTab.input.enemyDamageType = "SpellProjectile"
 		build.configTab.input.customMods = [[
@@ -560,13 +743,47 @@ describe("TestDefence", function()
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveProjectileBlockChance)
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellProjectileBlockChance)
 		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		build.configTab.input.enemyDamageType = "Spell"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
+		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+
+		build.configTab.input.customMods = [[
+			20% chance to block
+			+10% chance to block spells
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(30, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
+		assert.are.equals(70, build.calcsTab.calcsOutput.ConfiguredDamageChance)
 
 		build.configTab.input.enemyDamageType = "Average"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(15, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
-		assert.are.equals(85, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		assert.are.equals(25, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
+		assert.are.equals(75, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+	end)
+
+	it("uses the ordinary block cap and respects unblockable spell hits", function()
+		build.configTab.input.enemyDamageType = "Spell"
+		build.configTab.input.customMods = "+70% to Block chance\n+10% to maximum Block chance"
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equals(60, output.EffectiveSpellBlockChance)
+		assert.are.equals(60, output.SpellBlockChanceMax)
+		assert.are.equals(0, output.SpellBlockChanceOverCap)
+		assert.are.equals(40, output.ConfiguredDamageChance)
+
+		build.configTab.enemyModList:NewMod("CannotBeBlocked", "FLAG", true, "Test")
+		build.calcsTab:BuildOutput()
+
+		output = build.calcsTab.calcsOutput
+		assert.are.equals(0, output.EffectiveSpellBlockChance)
+		assert.are.equals(100, output.ConfiguredDamageChance)
 	end)
 
 	it("limits EHP speedup when hit damage is delayed", function()
@@ -603,7 +820,7 @@ describe("TestDefence", function()
 		newBuild()
 
 		assertClose(base.TotalEHP, 17582.417582418)
-		assertClose(block.TotalEHP, 19008.019008019)
+		assertClose(block.TotalEHP, 19536.01953602)
 		assertClose(block.EffectiveBlockChance, 10)
 		assert.is_true(block.TotalEHP > base.TotalEHP)
 	end)
@@ -702,7 +919,7 @@ describe("TestDefence", function()
 			local mainSkillCompanionLife = build.calcsTab.calcsOutput.TotalCompanionLife
 
 			newBuild()
-			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+			build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1\nLoyalty 1/0  1")
 			build.mainSocketGroup = 1
 			runCallback("OnFrame")
@@ -712,12 +929,30 @@ describe("TestDefence", function()
 			assert.are.near(mainSkillCompanionLife, output.TotalCompanionLife, 1)
 		end)
 
-		it("stacks Loyalty's redirect from multiple companion skills", function()
+		it("shares Loyalty's redirect across supported companions", function()
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1\nLoyalty 1/0  1")
+			runCallback("OnFrame")
+			local firstLife = build.calcsTab.calcsOutput.TotalCompanionLife
+
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Moray 20/0  1\nLoyalty 1/0  1")
 			runCallback("OnFrame")
 
-			assert.are.equals(20, build.calcsTab.calcsOutput.CompanionAllyDamageMitigation)
+			local output = build.calcsTab.calcsOutput
+			assert.are.equals(10, output.CompanionAllyDamageMitigation)
+			assert.is_true(output.TotalCompanionLife > firstLife)
+
+			build.skillsTab.socketGroupList[2].gemList[2].enabled = false
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equals(firstLife, build.calcsTab.calcsOutput.TotalCompanionLife)
+
+			build.configTab.input.customMods = "5% of Damage from Hits is taken from your Damageable Companion's Life before you"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			output = build.calcsTab.calcsOutput
+			assert.are.equals(15, output.CompanionAllyDamageMitigation)
+			local secondLife = build.calcsTab.calcsEnv.player.companionLifeList[2].life
+			assert.are.near(firstLife + secondLife / 3, output.TotalCompanionLife, 0.001)
 		end)
 
 		it("does not count global companion redirect once per companion skill", function()
@@ -740,6 +975,86 @@ describe("TestDefence", function()
 
 			assert.are.equals(0, build.calcsTab.calcsOutput.TotalCompanionLife)
 			assert.are.equals(baseMaxHit, build.calcsTab.calcsOutput.PhysicalMaximumHitTaken)
+		end)
+	end)
+
+	it("counts equipped items with a resistance modifier", function()
+		local function equip(slotName, raw)
+			build.itemsTab:CreateDisplayItemFromRaw(raw)
+			local item = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem()
+			build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+		end
+		equip("Ring 1", "Rarity: Rare\nLightning Ring\nTopaz Ring\nImplicits: 0\n+30% to Lightning Resistance")
+		equip("Amulet", "Rarity: Rare\nAll Res Amulet\nJade Amulet\nImplicits: 0\n+10% to all Elemental Resistances")
+		equip("Body Armour", "Rarity: Rare\nChaos Body\nRusted Cuirass\nImplicits: 0\n+13% to Chaos Resistance")
+		runCallback("OnFrame")
+		local baseFire = build.calcsTab.mainOutput.FireResist
+		local baseCold = build.calcsTab.mainOutput.ColdResist
+
+		equip("Ring 2", "Rarity: Rare\nFire Cold Ring\nGold Ring\nImplicits: 0\n+7% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier")
+		runCallback("OnFrame")
+		-- The lightning ring and the all-res amulet count; the chaos body armour and the ring itself do not
+		assert.are.equals(baseFire + 14, build.calcsTab.mainOutput.FireResist)
+		assert.are.equals(baseCold + 14, build.calcsTab.mainOutput.ColdResist)
+	end)
+
+	describe("energy shield added to defensive thresholds", function()
+		it("parses adding a percentage of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
+			local cases = {
+				{ "Add 8% of maximum Energy Shield to your Stun Threshold", "StunThreshold", 8 },
+				{ "Add 12% of maximum Energy Shield to your Ailment Threshold", "AilmentThreshold", 12 },
+				{ "Add 50% of maximum Energy Shield to your Freeze Threshold", "FreezeThreshold", 50 },
+			}
+			for _, case in ipairs(cases) do
+				local mods, extra = modLib.parseMod(case[1])
+				assert.is_nil(extra)
+				assert.are.equals(1, #mods)
+				assert.are.equals(case[2], mods[1].name)
+				assert.are.equals("BASE", mods[1].type)
+				assert.are.equals(1, mods[1].value)
+				assert.are.same({ type = "PercentStat", stat = "EnergyShield", percent = case[3] }, mods[1][1])
+			end
+		end)
+
+		it("adds percentages of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
+			build.configTab.input.customMods = "+1000 to maximum Energy Shield"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local baseOutput = build.calcsTab.calcsOutput
+			local baseStun = baseOutput.StunThreshold
+			local baseAilment = baseOutput.AilmentThreshold
+			assert.are.equals(1000, baseOutput.EnergyShield)
+			assert.are.equals(0, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "FreezeThreshold"))
+
+			build.configTab.input.customMods = "\z
+				+1000 to maximum Energy Shield\n\z
+				Add 8% of maximum Energy Shield to your Stun Threshold\n\z
+				Add 12% of maximum Energy Shield to your Stun Threshold\n\z
+				Add 8% of maximum Energy Shield to your Ailment Threshold\n\z
+				Add 12% of maximum Energy Shield to your Ailment Threshold\n\z
+				Add 15% of maximum Energy Shield to your Freeze Threshold\n\z
+				Add 50% of maximum Energy Shield to your Freeze Threshold\n\z
+			"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local output = build.calcsTab.calcsOutput
+			assert.are.equals(baseStun + 200, output.StunThreshold)
+			assert.are.equals(baseAilment + 200, output.AilmentThreshold)
+			assert.are.equals(650, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "FreezeThreshold"))
+
+			build.configTab.input.customMods = build.configTab.input.customMods .. "\z
+				100% increased Stun Threshold\n\z
+				100% increased Ailment Threshold\n\z
+			"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			output = build.calcsTab.calcsOutput
+			assert.are.equals((baseStun + 200) * 2, output.StunThreshold)
+			assert.are.equals((baseAilment + 200) * 2, output.AilmentThreshold)
 		end)
 	end)
 end)

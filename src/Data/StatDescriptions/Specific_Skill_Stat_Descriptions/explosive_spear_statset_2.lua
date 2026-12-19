@@ -220,7 +220,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground Ignites enemies as though dealing the explosion's damage"
+				text="Ignited Ground Ignites targets as though dealing the explosion's damage"
 			}
 		},
 		stats={

@@ -3,7 +3,8 @@
 -- Module: Calc Active Skill
 -- Active skill setup.
 --
-local calcs = ...
+---@class Calcs
+local calcs = require("Modules.CalcBase")
 
 local pairs = pairs
 local ipairs = ipairs
@@ -76,18 +77,7 @@ local function isGlobalEffect(modOrGroup)
 	end
 	return false
 end
-
--- Merge skill effect modifiers with given mod list
--- If a stat set is provided, merge it and global effects from the other stat sets
-function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraStats)
-	calcLib.validateGemLevel(skillEffect)
-	-- Verify that statSet provided is from skillEffect
-	if statSet and not isValueInArray(skillEffect.grantedEffect.statSets, statSet) then
-		return
-	end
-	local grantedEffect = skillEffect.grantedEffect
-	local selectedGlobalStats = { }
-	local function mergeStatSet(set, onlyGlobals)
+local function mergeStatSet(set, onlyGlobals, skillEffect, grantedEffect, env, extraStats, modList, selectedGlobalStats)
 		local stats = calcLib.buildSkillInstanceStats(skillEffect, grantedEffect, set, env.useAltGemQualityStats)
 		if extraStats and extraStats[1] then
 			for _, stat in pairs(extraStats) do
@@ -121,14 +111,24 @@ function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraS
 			end
 		end
 	end
+-- Merge skill effect modifiers with given mod list
+-- If a stat set is provided, merge it and global effects from the other stat sets
+function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraStats)
+	calcLib.validateGemLevel(skillEffect)
+	-- Verify that statSet provided is from skillEffect
+	if statSet and not isValueInArray(skillEffect.grantedEffect.statSets, statSet) then
+		return
+	end
+	local selectedGlobalStats = {}
+	local grantedEffect = skillEffect.grantedEffect
 	for _, set in ipairs(statSet and {statSet} or grantedEffect.statSets) do
-		mergeStatSet(set)
+		mergeStatSet(set, nil, skillEffect, grantedEffect, env, extraStats, modList, selectedGlobalStats)
 		modList:AddList(set.baseMods)
 	end
 	if statSet then
 		for _, set in ipairs(grantedEffect.statSets) do
 			if set ~= statSet then
-				mergeStatSet(set, true)
+				mergeStatSet(set, true, skillEffect, grantedEffect, env, extraStats, modList, selectedGlobalStats)
 				for _, baseMod in ipairs(set.baseMods or { }) do
 					if isGlobalEffect(baseMod) then
 						modList:AddMod(baseMod)
@@ -139,9 +139,20 @@ function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraS
 	end
 end
 
+-- A saved stat set may have been removed. Keep the selection used by the dropdown and future saves in sync.
+function calcs.resolveStatSetIndex(grantedEffect, selections, key)
+	local index = selections and selections[key]
+	if index and not grantedEffect.statSets[index] then
+		selections[key] = 1
+		return 1
+	end
+	return index or 1
+end
+
 -- Create an active skill using the given active gem and list of support gems
 -- It will determine the base flag set, and check which of the support gems can support this skill
 function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGroup, summonSkill)
+	---@type ActiveSkill
 	local activeSkill = {
 		activeEffect = activeEffect,
 		supportList = supportList,
@@ -161,7 +172,9 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 	end
 
 	-- Initialise skill flag set ('attack', 'projectile', etc)
-	local statSet, skillFlags
+	---@class SkillFlags
+	local skillFlags
+	local statSet
 	if env.mode == "CALCS" then
 		statSet = activeEffect.grantedEffect.statSets[activeEffect.statSetCalcs.index]
 		skillFlags = statSet and copyTable(statSet.baseFlags) or { }
@@ -173,7 +186,14 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 		activeEffect.statSet.statSet = statSet
 		activeEffect.statSet.skillFlags = skillFlags
 	end
-	skillFlags.hit = skillFlags.hit or activeSkill.skillTypes[SkillType.Attack] or activeSkill.skillTypes[SkillType.Damage] or activeSkill.skillTypes[SkillType.Projectile]
+	-- An exported hit = false marks a part that deals no hit despite its skill types.
+	if skillFlags.hit == nil then
+		skillFlags.hit = activeSkill.skillTypes[SkillType.Attack] or activeSkill.skillTypes[SkillType.Damage] or activeSkill.skillTypes[SkillType.Projectile]
+	end
+	-- Burning ground and other ignite spells set fakeHit directly in their base flags.
+	if skillFlags.fakeHit then
+		activeSkill.fakeHitAilment = "Ignite"
+	end
 
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
@@ -239,7 +259,7 @@ local function getSourceGemPropertyInfo(env, activeSkill)
 
 	env.sourceGemPropertyInfo = env.sourceGemPropertyInfo or { }
 	if not env.sourceGemPropertyInfo[sourceGem] then
-		local modList = new("ModList", activeSkill.actor.modDB)
+		local modList = new("ModList"):ModList(activeSkill.actor.modDB)
 		local supportCount = 0
 		for _, supportEffect in ipairs(activeSkill.supportList) do
 			if supportEffect.isSupporting and supportEffect.isSupporting[sourceGem] then
@@ -269,6 +289,10 @@ function calcs.getActiveSkillDisplayName(activeSkill)
 			return "Spectre: "..skillMinion.minionData.name
 		end
 	end
+	local context = activeSkill.activeEffect.grantedEffect.supportContext
+	if context then
+		return skillName .. " (" .. context:sub(1, 1):upper() .. context:sub(2) .. ")"
+	end
 	return skillName
 end
 
@@ -284,9 +308,9 @@ function calcs.copyActiveSkill(env, mode, skill)
 	local newSkill = calcs.createActiveSkill(activeEffect, skill.supportList, env, env.player, skill.socketGroup, skill.summonSkill)
 	local newEnv, _, _, _ = calcs.initEnv(env.build, mode, env.override)
 	calcs.buildActiveSkillModList(newEnv, newSkill)
-	newSkill.skillModList = new("ModList", newSkill.baseSkillModList)
+	newSkill.skillModList = new("ModList"):ModList(newSkill.baseSkillModList)
 	if newSkill.minion then
-		newSkill.minion.modDB = new("ModDB")
+		newSkill.minion.modDB = new("ModDB"):ModDB()
 		newSkill.minion.modDB.actor = newSkill.minion
 		calcs.createMinionSkills(env, newSkill)
 		newSkill.skillPartName = newSkill.minion.mainSkill.activeEffect.grantedEffect.name
@@ -433,12 +457,29 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeStatSet = activeEffect.statSet.statSet
 		skillFlags = activeEffect.statSet.skillFlags
 	end
+	if activeStatSet.infoMessage then
+		activeSkill.infoMessage = activeStatSet.infoMessage
+	end
 	-- Active skills granted by support gems inherit the level of the skill that support applied to.
+	local supportGrantedInheritedLevel
 	if activeEffect.gemData and activeEffect.gemData.grantedEffect.support then
-		for _, supportEffect in ipairs(activeSkill.supportList) do
-			if supportEffect.srcInstance == activeEffect.srcInstance and supportEffect.activeSkillLevel then
-				activeEffect.level = supportEffect.activeSkillLevel
-				break
+		for _, skill in ipairs(env.player.activeSkillList) do
+			local effect = skill.activeEffect
+			if effect ~= activeEffect and effect.level and skill.socketGroup == activeSkill.socketGroup
+				and not (effect.gemData and effect.gemData.grantedEffect.support) then
+				-- A meta group can contain unrelated active skills. Only inherit from
+				-- a skill to which this specific support instance was applied.
+				for _, supportEffect in ipairs(skill.effectList) do
+					if supportEffect.grantedEffect.support and supportEffect.srcInstance == activeEffect.srcInstance then
+						supportGrantedInheritedLevel = m_max(effect.level - (effect.corruptLevel or 0), 1)
+						activeEffect.level = supportGrantedInheritedLevel
+						activeSkill.skillData.inheritsGemLevel = true
+						break
+					end
+				end
+				if supportGrantedInheritedLevel then
+					break
+				end
 			end
 		end
 	end
@@ -490,9 +531,12 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	activeSkill.weapon1Flags = 0
 	activeSkill.weapon2Flags = 0
 	-- Initialise skill modifier list
-	local skillModList = new("ModList", activeSkill.actor.modDB)
+	local skillModList = new("ModList"):ModList(activeSkill.actor.modDB)
 	activeSkill.skillModList = skillModList
 	activeSkill.baseSkillModList = skillModList
+
+	local useMainHandMartialWeapon = activeSkill.actor.grenadesUseMainHandMartialWeapon
+		and skillTypes[SkillType.Grenade] and skillTypes[SkillType.Attack] and not activeSkill.summonSkill
 
 	-- Handle Spectral Shield Throw
 	if skillFlags.shieldAttack then
@@ -501,7 +545,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeSkill.weapon2Flags = 0
 	else
 		-- Set weapon flags
-		local weaponTypes = { activeGrantedEffect.weaponTypes }
+		local weaponTypes = { not useMainHandMartialWeapon and activeGrantedEffect.weaponTypes or nil }
 		for _, skillEffect in pairs(activeSkill.effectList) do
 			if skillEffect.grantedEffect.support and skillEffect.grantedEffect.weaponTypes then
 				t_insert(weaponTypes, skillEffect.grantedEffect.weaponTypes)
@@ -512,7 +556,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			-- Minion skills seem to ignore weapon types
 			weapon1Flags, weapon1Info = ModFlag[env.data.weaponTypeInfo["None"].flag], env.data.weaponTypeInfo["None"]
 		end
-		if weapon1Flags then
+		local mainHand = useMainHandMartialWeapon and activeSkill.actor.itemList["Weapon 1"]
+		local missingMartialWeapon = useMainHandMartialWeapon and not (mainHand and mainHand.base.weapon)
+		if weapon1Flags and not missingMartialWeapon then
 			if skillFlags.attack or skillFlags.dotFromAttack then
 				-- Concoction skills ignore weapon flags
 				activeSkill.weapon1Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon1Flags
@@ -523,12 +569,12 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					skillFlags.melee = nil
 				end
 			end
-		elseif (skillTypes[SkillType.DualWieldOnly] or skillTypes[SkillType.MainHandOnly] or skillFlags.forceMainHand or weapon1Info) and not activeSkill.summonSkill then
+		elseif (missingMartialWeapon or skillTypes[SkillType.DualWieldOnly] or skillTypes[SkillType.MainHandOnly] or skillFlags.forceMainHand or weapon1Info) and not activeSkill.summonSkill then
 			-- Skill requires a compatible main hand weapon
 			skillFlags.disable = true
 			activeSkill.disableReason = "Main Hand weapon is not usable with this skill"
 		end
-		if not skillTypes[SkillType.MainHandOnly] and not skillFlags.forceMainHand then
+		if not useMainHandMartialWeapon and not skillTypes[SkillType.MainHandOnly] and not skillFlags.forceMainHand then
 			local weapon2Flags, weapon2Info = getWeaponFlags(env, activeSkill.actor.weaponData2, weaponTypes, gemTags)
 			if weapon2Flags then
 				if skillTypes[SkillType.DualWieldRequiresDifferentTypes] and (activeSkill.actor.weaponData1.type == activeSkill.actor.weaponData2.type) then
@@ -553,11 +599,17 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 	end
 
-	-- Apply stat-map flagged skill flags.
+	-- Apply skill flags from the selected stat set.
 	for stat, statValue in pairs(calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)) do
 		local map = activeGrantedEffect.statMap[stat]
-		if statValue ~= 0 and map and map.skillFlag then
-			skillFlags[map.skillFlag] = true
+		if statValue ~= 0 and map then
+			if map.skillFlag then
+				skillFlags[map.skillFlag] = true
+			end
+			if map.fakeHitAilment then
+				skillFlags.fakeHit = true
+				activeSkill.fakeHitAilment = map.fakeHitAilment
+			end
 		end
 	end
 	-- Build skill mod flag set
@@ -671,6 +723,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	effectiveRange = env.configInput.enemyDistance or env.configPlaceholder.enemyDistance
 
 	-- Build config structure for modifier searches
+	---@class ModCfg
 	activeSkill.skillCfg = {
 		flags = bor(skillModFlags, activeSkill.weapon1Flags or activeSkill.weapon2Flags or 0),
 		keywordFlags = skillKeywordFlags,
@@ -696,7 +749,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 
 	-- The damage fixup stat applies x% less base Attack Damage and x% more base Attack Speed as confirmed by Openarl Jan 4th 2024
-	-- Implemented in this manner as the stat exists on the minion not the skills 
+	-- Implemented in this manner as the stat exists on the minion not the skills
 	if activeSkill.actor and activeSkill.actor.minionData then
 		if activeSkill.actor.minionData.damageFixup then
 			skillModList:NewMod("Damage", "MORE", -100 * activeSkill.actor.minionData.damageFixup, "Damage Fixup", ModFlag.Attack)
@@ -727,6 +780,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	for _, skillEffect in pairs(activeSkill.effectList) do
 		if skillEffect.grantedEffect.support then
 			calcs.mergeSkillInstanceMods(env, skillModList, skillEffect)
+			if skillEffect.grantedEffect.id == "SupportMetaTotemSpellTotemPlayer" then
+				local totemEffect = skillEffect.gemData.grantedEffect
+				local stats = calcLib.buildSkillInstanceStats(skillEffect, totemEffect, totemEffect.statSets[1], env.useAltGemQualityStats)
+				skillModList:NewMod("ActiveTotemLimit", "BASE", stats.base_number_of_totems_allowed, "Skill:" .. totemEffect.id)
+			end
 			local level = skillEffect.grantedEffect.levels[skillEffect.level]
 			if level.manaMultiplier then
 				skillModList:NewMod("SupportManaMultiplier", "MORE", level.manaMultiplier, skillEffect.grantedEffect.modSource)
@@ -766,7 +824,13 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 
 	-- Apply gem/quality modifiers from support gems
-	skillModList:NewMod("GemLevel", "BASE", activeSkill.activeEffect.srcInstance and activeSkill.activeEffect.srcInstance.level or activeSkill.activeEffect.level, "Max Level")
+	local gemMaxLevel = supportGrantedInheritedLevel or (activeSkill.activeEffect.srcInstance and activeSkill.activeEffect.srcInstance.level) or activeSkill.activeEffect.level
+	local gemMaxLevelSource = supportGrantedInheritedLevel and "Inherited Max Level" or "Max Level"
+	skillModList:NewMod("GemLevel", "BASE", gemMaxLevel, gemMaxLevelSource)
+	local gemBaseQuality = (activeSkill.activeEffect.srcInstance and activeSkill.activeEffect.srcInstance.quality) or activeSkill.activeEffect.quality
+	if gemBaseQuality then
+		skillModList:NewMod("GemQuality", "BASE", gemBaseQuality, "Gem Quality")
+	end
 	if activeSkill.activeEffect.srcInstance and activeSkill.activeEffect.srcInstance.corrupted and not (activeSkill.activeEffect.srcInstance.fromItem or activeSkill.activeEffect.srcInstance.fromTree or activeSkill.activeEffect.grantedEffect.fromItem or activeSkill.activeEffect.grantedEffect.fromTree) then
 		skillModList:NewMod("GemCorruptionLevel", "BASE", activeSkill.activeEffect.srcInstance.corruptLevel, "Corruption")
 		activeSkill.skillCfg.skillCond["GemCorrupted"] = true
@@ -783,7 +847,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 
 	for _, gemProperty  in ipairs((activeSkill.activeEffect.gemPropertyInfo or {})) do
 		local value =  gemProperty.value
-		skillModList:NewMod("GemItem".. value.key:gsub("^%l", string.upper), "BASE", value.value, gemProperty.mod.source, #gemProperty.mod > 0 and gemProperty.mod[1] or nil)
+		skillModList:NewMod("GemGlobal" .. value.key:gsub("^%l", string.upper), "BASE", value.value, gemProperty.mod.source, #gemProperty.mod > 0 and gemProperty.mod[1] or nil)
 	end
 
 	-- Add active gem modifiers
@@ -817,6 +881,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 	if level.attackSpeedMultiplier then
 		activeSkill.skillData.attackSpeedMultiplier = level.attackSpeedMultiplier
+	end
+	if level.additionalAttackTime then
+		activeSkill.skillData.additionalAttackTime = level.additionalAttackTime
 	end
 	if level.cooldown then
 		activeSkill.skillData.cooldown = level.cooldown
@@ -863,6 +930,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 	end
 
+	local stagesPerProjectile = skillModList:Sum("BASE", activeSkill.skillCfg, "MaxStagesPerAdditionalProjectile")
+	if stagesPerProjectile ~= 0 then
+		local additionalProjectiles = skillModList:Sum("BASE", activeSkill.skillCfg, "ProjectileCount") * skillModList:More(activeSkill.skillCfg, "ProjectileCount") - 1
+		skillModList:NewMod("Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages", "BASE", m_floor(additionalProjectiles * stagesPerProjectile), "Additional Projectiles")
+	end
 	if skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages") > 0 then
 		skillFlags.multiStage = true
 		activeSkill.activeStageCount = m_max((env.mode == "CALCS" and activeEffect.srcInstance.skillStageCountCalcs) or (env.mode ~= "CALCS" and activeEffect.srcInstance.skillStageCount) or 1, 1 + skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MinimumStage"))
@@ -997,7 +1069,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			if minion.uses then
 				if minion.uses["Weapon 1"] then
 					if minion.itemSet then
-						local item = env.build.itemsTab.items[minion.itemSet[minion.itemSet.useSecondWeaponSet and "Weapon 1 Swap" or "Weapon 1"].selItemId]
+						local item = env.build.itemsTab.items[minion.itemSet[weaponSetSlotName("Weapon 1", minion.itemSet.weaponSet)].selItemId]
 						if item and item.weaponData then
 							minion.weaponData1 = item.weaponData[1]
 						end
@@ -1007,7 +1079,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				end
 				if minion.uses["Weapon 2"] then
 					if minion.itemSet then
-						local item = env.build.itemsTab.items[minion.itemSet[minion.itemSet.useSecondWeaponSet and "Weapon 2 Swap" or "Weapon 2"].selItemId]
+						local item = env.build.itemsTab.items[minion.itemSet[weaponSetSlotName("Weapon 2", minion.itemSet.weaponSet)].selItemId]
 						if item and item.weaponData then
 							minion.weaponData2 = item.weaponData[2]
 						end
@@ -1069,6 +1141,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					stackLimitVar = effectTag.effectStackLimitVar,
 					applyNotPlayer = effectTag.applyNotPlayer,
 					applyMinions = effectTag.applyMinions,
+					remnantsAffectAllies = effectTag.remnant and skillModList:Flag(activeSkill.skillCfg, "RemnantsAffectAllies"),
 					modList = { },
 				}
 				if skillModList[i].source == activeGrantedEffect.modSource then
@@ -1138,12 +1211,11 @@ function calcs.createMinionSkills(env, activeSkill)
 			level = 1,
 			quality = 0,
 		}
-		activeEffect.statSet = {
-			index = minionStatSetLookup and minionStatSetLookup[skillIndex] or 1,
-		}
-		activeEffect.statSetCalcs = {
-			index = minionStatSetLookupCalcs and minionStatSetLookupCalcs[skillIndex] or 1,
-		}
+		if env.mode == "CALCS" then
+			activeEffect.statSetCalcs = { index = calcs.resolveStatSetIndex(activeEffect.grantedEffect, minionStatSetLookupCalcs, skillIndex) }
+		else
+			activeEffect.statSet = { index = calcs.resolveStatSetIndex(activeEffect.grantedEffect, minionStatSetLookup, skillIndex) }
+		end
 		if #activeEffect.grantedEffect.levels > 1 then
 			for level, levelData in ipairs(activeEffect.grantedEffect.levels) do
 				if levelData.levelRequirement > minion.level then

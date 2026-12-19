@@ -1,4 +1,6 @@
 local nk = { }
+-- Exported by Scripts/statLookups.lua
+local statLookups = LoadModule("../Data/StatLookups")
 
 local statDescriptor
 local statDescriptors = { }
@@ -370,6 +372,13 @@ function describeStats(stats)
 				elseif spec.k == "plus_two_hundred" then
 					val[spec.v].min = val[spec.v].min + 200
 					val[spec.v].max = val[spec.v].max + 200
+				elseif statLookups[spec.k] then
+					local name = val[spec.v].min == val[spec.v].max and statLookups[spec.k][val[spec.v].min]
+					if name then
+						val[spec.v].min = name
+						val[spec.v].max = name
+						val[spec.v].fmt = "s"
+					end
 				elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 				elseif spec.k then
 					print("Unknown description function: %s", spec.k)
@@ -389,14 +398,14 @@ function describeStats(stats)
 				else
 					return string.format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
 				end
-			end):gsub("{(%d?):(%+?)d?}", function(n, fmt)
+			end):gsub("{(%d?):([%+%-]?)d?}", function(n, fmt)
 				-- Most forms are {0:1}, however Chain Hook enchantment is {0:}
 				-- the above pattern supports both cases.
 				n = n ~= "" and n or "0"
 				local v = val[tonumber(n)+1]
 				if v.min == v.max then
 					return string.format("%"..fmt..v.fmt, v.min)
-				elseif fmt == "+" then
+				elseif fmt == "+" or fmt == "-" then
 					if v.max < 0 then
 						return string.format("-(%" .. v.fmt .. "-%" .. v.fmt .. ")", -v.min, -v.max)
 					else

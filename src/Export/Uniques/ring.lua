@@ -44,16 +44,16 @@ UniqueWindSkillsBoostedByIgnitedGround1
 ]],[[
 Blackflame
 Amethyst Ring
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Current
 UniqueManaRegeneration2
-{variant:1}UniqueIgniteEffect1[50,50]
-{variant:2}UniqueIgniteEffect1
-{variant:1}UniqueIgniteDuration1[50,50]
-{variant:2}UniqueIgniteDuration1
+{version:1}UniqueIgniteEffect1[50,50]
+{version:2}UniqueIgniteEffect1
+{version:1}UniqueIgniteDuration1[-50,-50]
+{version:2}UniqueIgniteDuration1
 UniqueEnemiesIgniteChaosDamage1
-{variant:2}UniqueWitherNeverExpiresOnIgnitedEnemies1
-{variant:2}UniqueWitherInflictedAlsoIncreasesFireDamageTaken1
+{version:2}UniqueWitherNeverExpiresOnIgnitedEnemies1
+{version:2}UniqueWitherInflictedAlsoIncreasesFireDamageTaken1
 ]],[[
 Blackheart
 Iron Ring
@@ -63,13 +63,14 @@ UniqueLifeRegeneration4
 {variant:1}UniqueAddedChaosDamage1[2,3][4,5]
 {variant:2}UniqueAddedChaosDamage1
 UniqueChanceToIntimidateOnHit1
+{variant:2}UniqueArmourAppliesToChaosDamage1
 ]],[[
 Blistering Bond
 Ruby Ring
 Variant: Pre 0.5.0
 Variant: Current
-UniqueIncreasedLife3
-UniqueFireResist18
+UniqueIncreasedLife40
+UniqueFireResist26
 UniqueColdResist22
 UniqueSelfBleedFireDamage1
 {variant:2}UniqueFireDamageAlsoContributesToBleed1
@@ -81,7 +82,7 @@ Variant: Pre 0.1.1
 Variant: Current
 {variant:1}UniqueColdResist23[-15,-10]
 {variant:2}UniqueColdResist23
-UniqueLightningResist4
+UniqueLightningResist20
 {variant:1}UniqueManaRegeneration27[25,35]
 {variant:2}UniqueManaRegeneration27
 UniqueEnemyExtraDamageRollsWithLightningDamage1
@@ -91,13 +92,13 @@ Unset Ring
 League: Dawn of the Hunt
 UniqueItemFoundRarityIncrease22
 UniqueChaosResist34
-UniqueLifeDegenerationPercentGracePeriod3
+UniqueLifeDegenerationPercentGracePeriod2
 UniquePhysicalDamageMaximumLife1
 ]],[[
 Call of the Brotherhood
 Topaz Ring
-UniqueIntelligence6
-UniqueManaRegeneration18
+UniqueIntelligence29
+UniqueManaRegeneration19
 UniqueFreezeDamageIncrease4
 UniqueLightningDamageConvertToCold1
 ]],[[
@@ -105,7 +106,7 @@ Cracklecreep
 Ruby Ring
 UniqueFireDamagePercent1
 UniqueLifeRegeneration9
-UniqueManaRegeneration6
+UniqueManaRegeneration16
 UniqueRingIgniteProliferation1
 ]],[[
 Death Rush
@@ -147,7 +148,7 @@ UniqueAllAttributes9
 Evergrasping Ring
 Pearl Ring
 League: Dawn of the Hunt
-UniqueIncreasedMana12
+UniqueIncreasedMana39
 UniqueAlliesInPresenceGainedAsChaos1
 UniqueEnemiesInPresenceGainedAsChaos1
 ]],[[
@@ -161,30 +162,35 @@ UniqueConsecratedGroundStationaryRing1
 ]],[[
 Glowswarm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
-UniqueIncreasedMana7
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+UniqueIncreasedMana35
 UniqueFlaskManaRecoveryRate3
-UniqueManaFlaskChargeGeneration2
-{variant:2}UniqueGuardFromManaFlask1
+{version:1,2}UniqueManaFlaskChargeGeneration2[10,15]
+{version:3}UniqueManaFlaskChargeGeneration2
+{version:2,3}UniqueGuardFromManaFlask1
 ]],[[
 Heartbound Loop
 Pearl Ring
 UniqueMinionLife3
-UniqueLifeRegeneration3
+UniqueLifeRegeneration6
 UniqueManaRegeneration11
 UniqueSelfPhysicalDamageOnMinionDeath1
 UniqueMinionReviveSpeed2
 ]],[[
 Icefang Orbit
 Iron Ring
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueAddedPhysicalDamage7
-UniqueDexterity37
-UniqueBaseChanceToPoison3
+UniqueAddedPhysicalDamage8
+UniqueDexterity23
+{version:1}UniqueBaseChanceToPoison3
 UniqueChilledWhilePoisoned1
 UniqueNonChilledEnemiesPoisonAndChill1
-UniquePoisonEffect1
+{version:1}UniquePoisonEffect1[15,25]
+{version:2}UniquePoisonEffect1
 ]],[[
 Kalandra's Touch
 Ring
@@ -195,7 +201,7 @@ Levinstone
 Topaz Ring
 Variant: Pre 0.5.0
 Variant: Current
-UniqueIncreasedMana7
+UniqueIncreasedMana30
 UniqueShockChanceIncrease2
 {variant:1}UniqueGlobalLightningGemLevel1
 {variant:2}UniqueLightningSpellsChain1
@@ -203,29 +209,31 @@ UniqueShockChanceIncrease2
 ]],[[
 Ming's Heart
 Amethyst Ring
-UniqueMaximumLifeIncrease3
+UniqueMaximumLifeIncrease5
 UniqueDamageAddedAsChaos1
 UniqueAllDefences1
 ]],[[
 Original Sin
 Amethyst Ring
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}UniqueChaosResist21
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}UniqueChaosResist21
 UniqueElementalDamageConvertToChaos1
-{variant:1}UniqueChaosResistanceIsZero1
+{version:1}UniqueChaosResistanceIsZero1
+{version:3}UniqueEnemiesInPresenceHaveNoChaosResistance1
 ]],[[
 Perandus Seal
 Gold Ring
-UniqueIncreasedMana5
-UniqueAllAttributes2
+UniqueIncreasedMana24
+UniqueAllAttributes6
 UniqueGoldFoundIncrease1
 ]],[[
 Polcirkeln
 Sapphire Ring
 UniqueColdDamagePercent1
-UniqueIncreasedMana7
-UniqueStrength3
+UniqueIncreasedMana29
+UniqueStrength27
 UniqueChillHitsCauseShattering1
 ]],[[
 Prized Pain
@@ -233,7 +241,7 @@ Iron Ring
 Variant: Pre 0.5.0
 Variant: Current
 League: Dawn of the Hunt
-UniqueStrength41
+UniqueStrength36
 UniqueLifeCostAsManaCost2
 {variant:1}UniqueThornsDamageOnStun1
 UniqueAttackerTakesDamage7
@@ -253,14 +261,16 @@ UniqueAllAttributes9
 ]],[[
 Seed of Cataclysm
 Lazuli Ring
-Variant: Pre 0.5.0
-Variant: Current
-UniqueSpellCriticalStrikeChance2
-{variant:1}UniqueSpellCriticalStrikeMultiplier1
-UniqueChaosResist2
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueSpellCriticalStrikeChance3[30,50]
+{version:3}UniqueSpellCriticalStrikeChance3
+{version:1}UniqueSpellCriticalStrikeMultiplier1
+UniqueChaosResist20
 UniqueManaCostReduction2
-{variant:2}UniqueSpellCriticalStrikeMultiplierPerSpellCritRecently1
-{variant:2}UniqueChanceForSpellCriticalHitsToBeLucky1
+{version:2,3}UniqueSpellCriticalStrikeMultiplierPerSpellCritRecently1
+{version:2,3}UniqueChanceForSpellCriticalHitsToBeLucky1
 ]],[[
 Snakepit
 Pearl Ring
@@ -274,6 +284,7 @@ UniqueSpellsCannotPierce1
 ]],[[
 The Taming
 Prismatic Ring
+LevelReq: 42
 League: Runes of Aldur
 UniqueAllResistances29
 UniqueDamagePerElementalAilment1
@@ -300,13 +311,17 @@ UniqueHitDamageAgainstEnemiesInPresence1
 ]],[[
 Venopuncture
 Iron Ring
+LevelReq: 36
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueAddedPhysicalDamage8
-UniqueStrength41
+UniqueAddedPhysicalDamage7
+UniqueStrength20
 UniqueChilledWhileBleeding1
 UniqueNonChilledEnemiesBleedAndChill1
-UniqueGlobalChanceToBleed2
+{version:1}UniqueGlobalChanceToBleed2
 UniqueBleedEffect1
+{version:2}UniqueShatterChilledEnemies1
 ]],[[
 Ventor's Gamble
 Gold Ring

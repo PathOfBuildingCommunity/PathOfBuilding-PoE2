@@ -120,9 +120,35 @@ return {
 	},
 	[4]={
 		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Hammerfall delay is {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Hammerfall delay is {0} seconds"
+			}
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="skill_unscalable_fall_time_ms"
 		}
 	},
 	["active_skill_area_of_effect_radius"]=1,
@@ -130,5 +156,5 @@ return {
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
 	["quality_display_active_skill_base_area_of_effect_radius_is_gem"]=2,
-	["skill_effect_duration"]=4
+	["skill_unscalable_fall_time_ms"]=4
 }

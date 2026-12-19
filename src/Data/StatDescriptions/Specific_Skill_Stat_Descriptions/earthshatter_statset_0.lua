@@ -42,7 +42,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Spike duration is {0} second"
+				text="Earthen Pillar duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spike duration is {0} seconds"
+				text="Earthen Pillar duration is {0} seconds"
 			}
 		},
 		stats={
@@ -82,7 +82,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} Limit to Spikes"
+				text="{0:+d} Limit to Earthen Pillars"
 			},
 			[2]={
 				limit={
@@ -95,7 +95,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} Limit to Spikes"
+				text="{0:+d} Limit to Earthen Pillars"
 			},
 			[3]={
 				limit={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Spike"
+				text="Limit {0} Earthen Pillar"
 			},
 			[4]={
 				limit={
@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Spikes"
+				text="Limit {0} Earthen Pillars"
 			}
 		},
 		stats={

@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sundered Armour has {0} second duration, or until Fully Broken Armour is removed"
+				text="Sundered Armour lasts until Fully Broken Armour is removed"
 			}
 		},
 		stats={

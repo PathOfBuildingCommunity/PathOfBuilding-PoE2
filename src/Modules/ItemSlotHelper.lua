@@ -11,13 +11,23 @@ function M.DrawViewer(itemsTab, nodeId, x, y, w, h)
 	local node = itemsTab.build.spec.nodes[nodeId]
 	if not node then return end
 	SetDrawLayer(nil, 15)
-	SetDrawColor(1, 1, 1)
 
 	local borderWidth = 1
+	-- draw white border
+	SetDrawColor(1, 1, 1)
 	DrawImage(nil, x, y, w + 2 * borderWidth, h + 2 * borderWidth)
 
 	local viewer = itemsTab.socketViewer
 	viewer.zoom = 17
+	-- Zoom out if needed so the socketed jewel's radius ring (including Time-Lost radius
+	-- upgrades such as Baryanic Leylines) fits inside the preview: the ring's diameter
+	-- must fit min(w,h), with ~5% margin so the ring stroke isn't clipped
+	local _, jewel = itemsTab:GetSocketAndJewelForNodeID(nodeId)
+	if jewel and jewel.jewelRadiusIndex then
+		local radData = data.jewelRadius[itemsTab.build.spec:GetJewelRadiusIndex(jewel)]
+		local ringSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
+		viewer.zoom = math.min(viewer.zoom, itemsTab.build.spec.tree.size / (2 * ringSize) / 1.05)
+	end
 
 	local viewPortSize = math.min(w, h)
 	local scale = itemsTab.build.spec.tree.size / (viewPortSize * viewer.zoom)
@@ -25,6 +35,9 @@ function M.DrawViewer(itemsTab, nodeId, x, y, w, h)
 	viewer.zoomY = -node.y / scale
 	-- offset viewport to be inside borders
 	SetViewport(x + borderWidth, y + borderWidth, w, h)
+	-- draw background
+	SetDrawColor(8 / 255, 12 / 255, 17 / 255, 1)
+	DrawImage(nil, 0, 0, w, h)
 	-- draw the actual image
 	viewer:Draw(itemsTab.build, { x = 0, y = 0, width = w, height = h }, {})
 	SetDrawLayer(nil, 30)

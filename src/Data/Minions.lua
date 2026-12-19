@@ -4,8 +4,9 @@
 -- Minion Data
 -- Monster data (c) Grinding Gear Games
 --
-local minions, mod = ...
-
+			return function(mod, flag)
+				---@class MinionData
+				local minions = {}
 minions["RaisedZombie"] = {
 	name = "Raised Zombie",
 	monsterTags = { "animal_claw_weapon", "flesh_armour", "is_unarmed", "medium_height", "melee", "physical_affinity", "Unarmed_onhit_audio", "undead", "very_slow_movement", "zombie", },
@@ -81,7 +82,7 @@ minions["SummonedRagingSpirit"] = {
 
 minions["RaisedSkeletonSniper"] = {
 	name = "Skeletal Sniper",
-	monsterTags = { "bone_armour", "bones", "has_bow", "medium_movement", "physical_affinity", "puncturing_weapon", "ranged", "skeleton", "Stab_onhit_audio", "undead", },
+	monsterTags = { "bone_armour", "bones", "has_bow", "medium_movement", "physical_affinity", "puncturing_weapon", "ranged", "skeleton", "Stab1HMetal_onhit_audio", "undead", },
 	life = 0.55,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -115,12 +116,13 @@ minions["RaisedSkeletonSniper"] = {
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 		-- is_skeleton_minion [is_skeleton_minion = 1]
+		-- arrow_projectile_variation [arrow_projectile_variation = 1002]
 	},
 }
 
 minions["RaisedSkeletonBrute"] = {
 	name = "Skeletal Brute",
-	monsterTags = { "2HBluntMetal_onhit_audio", "bone_armour", "bones", "fast_movement", "has_one_hand_sword", "has_one_handed_melee", "medium_height", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "undead", },
+	monsterTags = { "bone_armour", "bones", "fast_movement", "has_one_hand_sword", "has_one_handed_melee", "Mace2HMetal_onhit_audio", "medium_height", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "undead", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -132,7 +134,7 @@ minions["RaisedSkeletonBrute"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 2,
+	damage = 2.4,
 	damageSpread = 0.3,
 	attackTime = 1.75,
 	attackRange = 16,
@@ -325,7 +327,7 @@ minions["RaisedSkeletonArsonist"] = {
 
 minions["RaisedSkeletonReaver"] = {
 	name = "Skeletal Reaver",
-	monsterTags = { "1HAxe_onhit_audio", "bone_armour", "bones", "fast_movement", "has_one_hand_sword", "has_one_handed_melee", "medium_height", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "undead", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "bone_armour", "bones", "fast_movement", "has_one_hand_sword", "has_one_handed_melee", "medium_height", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "undead", },
 	life = 0.7,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.2,
@@ -361,12 +363,13 @@ minions["RaisedSkeletonReaver"] = {
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 		-- is_skeleton_minion [is_skeleton_minion = 1]
+		mod("Condition:CanGainRage", "FLAG", true),
 	},
 }
 
 minions["RaisedSkeletonWarriors"] = {
 	name = "Skeletal Warrior",
-	monsterTags = { "1HSword_onhit_audio", "bone_armour", "bones", "fast_movement", "has_one_hand_sword", "has_one_handed_melee", "medium_height", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "undead", },
+	monsterTags = { "bone_armour", "bones", "fast_movement", "has_one_hand_sword", "has_one_handed_melee", "medium_height", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "Sword1H_onhit_audio", "undead", },
 	life = 0.88,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -385,7 +388,6 @@ minions["RaisedSkeletonWarriors"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	limit = "ActiveSkeletonLimit",
 	baseMovementSpeed = 42,
 	spectreReservation = 50,
@@ -435,6 +437,7 @@ minions["SummonedHellhound"] = {
 	},
 	skillList = {
 		"MinionMelee",
+		"GSPlayerHellHoundSuicideExplode",
 	},
 	modList = {
 		-- MonsterNoDropsOrExperience [monster_no_drops_or_experience = 1]
@@ -471,7 +474,7 @@ minions["AncestralSpiritTurtle"] = {
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
-		"ABTTTortoiseTotemBubble",
+		"ABTTTortoiseTotemBubbleAncestral",
 	},
 	modList = {
 		-- MonsterCannotBeSlowed [action_speed_cannot_be_reduced_below_base = 1]
@@ -565,7 +568,7 @@ minions["AncestralSpiritCaster"] = {
 
 minions["AncestralSpiritWarhorn"] = {
 	name = "Ancestral Warhorn",
-	monsterTags = { "2HBluntWood_onhit_audio", "bludgeoning_weapon", "has_one_hand_mace", "has_one_handed_melee", "human", "humanoid", "karui", "light_armour", "medium_height", "melee", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "bludgeoning_weapon", "has_one_hand_mace", "has_one_handed_melee", "human", "humanoid", "karui", "light_armour", "Mace2HWood_onhit_audio", "medium_height", "melee", "not_int", "physical_affinity", "very_slow_movement", },
 	life = 0.75,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.35,
@@ -684,7 +687,7 @@ minions["SummonedRhoa"] = {
 minions["ManifestWeapon"] = {
 	name = "Animated Weapon",
 	monsterTags = { "construct", "fast_movement", },
-	life = 1,
+	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
 	coldResist = 0,
@@ -694,15 +697,15 @@ minions["ManifestWeapon"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1,
+	damage = 1.5,
 	damageSpread = 0,
 	attackTime = 1,
 	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 42,
-	spectreReservation = 50,
-	companionReservation = 30,
+	spectreReservation = 67,
+	companionReservation = 36.6,
 	monsterCategory = "Construct",
 	spawnLocation = {
 	},
@@ -713,6 +716,11 @@ minions["ManifestWeapon"] = {
 		"DTTAnimateWeaponSpearDashStabImpact",
 		"GAAnimateWeaponQuarterstaffSweep",
 		"GAManifestWeaponTalismanRake",
+		"GTManifestWeaponSwordEchoSwipe1H",
+		"GTManifestWeaponSwordEchoSwipe2H",
+		"EDAManifestWeaponSwordSwing1H",
+		"EDAManifestWeaponSwordSwing2H",
+		"GAManifestWeaponDaggerCorruptionStab",
 	},
 	modList = {
 		-- set_item_drop_slots [set_item_drop_slots = 0]
@@ -730,6 +738,9 @@ minions["ManifestWeapon"] = {
 		-- hide_buff_visuals [hide_buff_visuals = 1]
 		-- base_hide_mini_life_bar [base_hide_mini_life_bar = 1]
 		-- set_use_melee_pattern_range [set_use_melee_pattern_range = 0]
+		-- set_usable_while_shapeshifted [set_usable_while_shapeshifted = 1]
+		mod("MeleeWeaponRange", "BASE", -4, 0, 0), -- melee_range_+ [melee_range_+ = -4]
+		-- melee_range_+_with_dagger [melee_range_+_with_dagger = -4]
 	},
 }
 
@@ -748,7 +759,7 @@ minions["RavenousSwarm"] = {
 	companionChaosResist = 0,
 	damage = 0.84,
 	damageSpread = 0.3,
-	attackTime = 1,
+	attackTime = 0.7,
 	attackRange = 1,
 	accuracy = 1,
 	critChance = 5,
@@ -794,7 +805,9 @@ minions["LivingLightning"] = {
 	spawnLocation = {
 	},
 	skillList = {
-		"LivingLightningZap",
+		"MinionMeleeStep",
+		"LivingLightningZapAttack",
+		"LivingLightningZapSpell",
 	},
 	modList = {
 		-- MonsterNoDropsOrExperience [monster_no_drops_or_experience = 1]
@@ -850,22 +863,8 @@ minions["TacticianMinion"] = {
 		"DeathFromAboveDaemonMinion",
 	},
 	modList = {
-		mod("CurseImmune", "FLAG", 1, 0, 0), -- immune_to_curses [immune_to_curses = 1]
-		-- immune_to_auras_from_other_entities [immune_to_auras_from_other_entities = 1]
 		-- set_item_drop_slots [set_item_drop_slots = 0]
-		-- mana_regeneration_rate_per_minute_% [mana_regeneration_rate_per_minute_% = 100]
-		-- base_maximum_mana [base_maximum_mana = 100000]
-		-- set_monster_no_drops_or_experience [set_monster_no_drops_or_experience = 1]
-		-- set_monster_do_not_fracture [set_monster_do_not_fracture = 1]
-		mod("FrenzyChargesMax", "OVERRIDE", 0, 0, 0), -- set_max_frenzy_charges [set_max_frenzy_charges = 0]
-		mod("EnduranceChargesMax", "OVERRIDE", 0, 0, 0), -- set_max_endurance_charges [set_max_endurance_charges = 0]
-		mod("PowerChargesMax", "OVERRIDE", 0, 0, 0), -- set_max_power_charges [set_max_power_charges = 0]
-		mod("HiddenMonster", "FLAG", 1, 0, 0), -- is_hidden_monster [is_hidden_monster = 1]
-		mod("Condition:CannotBeDamaged", "FLAG", 1, 0, 0), -- base_cannot_be_damaged [base_cannot_be_damaged = 1]
-		mod("StunImmune", "FLAG", 1, 0, 0), -- base_cannot_be_stunned [base_cannot_be_stunned = 1]
-		mod("KnockbackImmune", "FLAG", 1, 0, 0), -- cannot_be_knocked_back [cannot_be_knocked_back = 1]
-		-- is_daemon [is_daemon = 1]
-		-- set_skill_can_be_active_blocked_from_all_directions [set_skill_can_be_active_blocked_from_all_directions = 1]
+		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 	},
 }
 
@@ -948,7 +947,7 @@ minions["WolfMinion"] = {
 
 minions["BeetleMinion"] = {
 	name = "Corpse Beetle",
-	monsterTags = { "allows_inc_aoe", "beast", "Claw_onhit_audio", "insect", "sand_blood", "very_fast_movement", },
+	monsterTags = { "allows_inc_aoe", "beast", "insect", "sand_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 0.4,
 	fireResist = 0,
 	coldResist = 0,
@@ -1186,6 +1185,7 @@ minions["MistRaven"] = {
 		mod("KnockbackImmune", "FLAG", 1, 0, 0), -- cannot_be_knocked_back [cannot_be_knocked_back = 1]
 		-- is_daemon [is_daemon = 1]
 		-- set_skill_can_be_active_blocked_from_all_directions [set_skill_can_be_active_blocked_from_all_directions = 1]
+		flag("CanReceiveRemnantBuffs"),
 	},
 }
 
@@ -1244,7 +1244,7 @@ minions["AzmerianSwarm"] = {
 
 minions["AzmerianWolf"] = {
 	name = "Azmerian Wolf",
-	monsterTags = { "1HSword_onhit_audio", "beast", "mammal_beast", "medium_movement", "not_int", "not_str", "red_blood", },
+	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_int", "not_str", "red_blood", "Sword1H_onhit_audio", },
 	life = 2.7,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -1292,7 +1292,7 @@ minions["AzmerianWolf"] = {
 
 minions["BearCompanion"] = {
 	name = "Wild Bear Spirit",
-	monsterTags = { "beast", "Claw_onhit_audio", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", },
+	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -1379,3 +1379,5 @@ minions["Wardbound"] = {
 		-- set_minion_cannot_be_directed [set_minion_cannot_be_directed = 1]
 	},
 }
+				return minions
+			end

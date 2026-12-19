@@ -6,7 +6,10 @@
 --
 
 ---@class TradeQueryRateLimiter
-local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter", function(self)
+---@class TradeQueryRateLimiter
+local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter")
+
+function TradeQueryRateLimiterClass:TradeQueryRateLimiter()
 	-- policies_sample = {
 	-- --	label: policy
 	-- 	["trade-search-request-limit"] = {
@@ -56,7 +59,8 @@ local TradeQueryRateLimiterClass = newClass("TradeQueryRateLimiter", function(se
 		["character-list-request-limit-poe2"] = {},
 		["character-request-limit-poe2"] = {}
 	}
-end)
+	return self
+end
 
 function TradeQueryRateLimiterClass:GetPolicyName(key)
 	return self.policyNames[key]
@@ -153,9 +157,11 @@ function TradeQueryRateLimiterClass:NextRequestTime(policy, time)
 	local now = time or os.time()
 	local nextTime = now
 	if self.policies[policy] == nil then
-		if self.requestHistory[policy] and #self.requestHistory[policy].timestamps > 0 then
-			-- a request has been made and we are waiting for the response to parse limits, block requests using a long cooldown (PoE2 release date)
+		local pending = self.pendingRequests[policy]
+		if pending and #pending > 0 then
+			-- a request is in flight and we are waiting for its response to parse limits, block requests using a long cooldown (PoE2 release date)
 			-- practically blocking indefinitely until rate limits are initialized
+			-- a request that finished without updating the limits (e.g. no response) doesn't block
 			return 1956528000
 		else
 			-- first request, don't block to acquire rate limits from first response

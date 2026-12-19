@@ -47,8 +47,59 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Causes Secondary Explosion on hitting an Ignited target"
+			}
+		},
+		stats={
+			[1]="explosive_shot_do_secondary_explode_on_hitting_ignited_enemy"
+		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Deals {0}% of Ignite Magnitude as unscalable Fire damage"
+			}
+		},
+		stats={
+			[1]="explosive_shot_secondary_explosion_ignite_damage_per_second_%_as_unscaled_fire_damage"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Only one secondary explosion from each Projectile explosion can Hit each target"
+			}
+		},
+		stats={
+			[1]="skill_specific_stat_description_mode"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=2,
 	["active_skill_base_area_of_effect_radius"]=3,
 	["base_knockback_distance"]=1,
-	parent="skill_stat_descriptions"
+	["explosive_shot_do_secondary_explode_on_hitting_ignited_enemy"]=4,
+	["explosive_shot_secondary_explosion_ignite_damage_per_second_%_as_unscaled_fire_damage"]=5,
+	parent="skill_stat_descriptions",
+	["skill_specific_stat_description_mode"]=6
 }

@@ -13,13 +13,28 @@ return {
 		}
 	},
 	[3]={
+		stats={
+			[1]="display_skill_hits_with_both_weapons_when_dual_wielding"
+		}
+	},
+	[4]={
+		stats={
+			[1]="active_skill_damage_+%_final_while_dual_wielding"
+		}
+	},
+	[5]={
+		stats={
+			[1]="active_skill_attack_speed_+%_final_while_dual_wielding"
+		}
+	},
+	[6]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[4]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -48,7 +63,7 @@ return {
 			[1]="active_skill_attack_speed_+%_final_while_dual_wielding"
 		}
 	},
-	[5]={
+	[8]={
 		[1]={
 			[1]={
 				[1]={
@@ -81,10 +96,12 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=3,
-	["active_skill_attack_speed_+%_final_while_dual_wielding"]=4,
-	["active_skill_base_area_of_effect_radius"]=5,
+	["active_skill_area_of_effect_radius"]=6,
+	["active_skill_attack_speed_+%_final_while_dual_wielding"]=7,
+	["active_skill_base_area_of_effect_radius"]=8,
+	["active_skill_damage_+%_final_while_dual_wielding"]=4,
 	["active_skill_requires_X_glory"]=2,
 	["base_skill_effect_duration"]=1,
+	["display_skill_hits_with_both_weapons_when_dual_wielding"]=3,
 	parent="skill_stat_descriptions"
 }

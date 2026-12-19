@@ -31,7 +31,10 @@ end
 
 -- Path can be in any format recognized by the extractor at oozPath, ie,
 -- a .ggpk file or a Steam Path of Exile directory
-local GGPKClass = newClass("GGPKData", function(self, path, datPath, reExport)
+---@class GGPKData
+local GGPKClass = newClass("GGPKData")
+
+function GGPKClass:GGPKData(path, datPath, reExport)
 	if datPath then
 		self.oozPath = datPath:match("\\$") and datPath or (datPath .. "\\")
 	else
@@ -46,7 +49,8 @@ local GGPKClass = newClass("GGPKData", function(self, path, datPath, reExport)
 	self.ot = { }
 
 	self:AddDat64Files()
-end)
+	return self
+end
 
 function GGPKClass:CleanDir(reExport)
 	if reExport then
@@ -157,6 +161,8 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Flasks.dat",
 		"Data/Balance/ComponentCharges.dat",
 		"Data/Balance/PassiveSkills.dat",
+		"Data/Balance/PassiveSkillVariants.dat",
+		"Data/Balance/PassiveSkillVariantTypes.dat",
 		"Data/Balance/PassiveSkillStatCategories.dat",
 		"Data/Balance/PassiveSkillMasteryGroups.dat",
 		"Data/Balance/PassiveSkillMasteryEffects.dat",
@@ -189,6 +195,7 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Characters.dat",
 		"Data/Balance/BuffDefinitions.dat",
 		"Data/Balance/BuffTemplates.dat",
+		"Data/Balance/CharmEmpowerments.dat",
 		"Data/Balance/BuffVisuals.dat",
 		"Data/Balance/BuffVisualSetEntries.dat",
 		"Data/Balance/BuffVisualsArtVariations.dat",
@@ -226,6 +233,10 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/AlternateTreeVersions.dat",
 		"Data/Balance/GrantedEffectQualityStats.dat",
 		"Data/Balance/AegisVariations.dat",
+		"Data/Balance/Affinities.dat",
+		"Data/Balance/AffinityStats.dat",
+		"Data/Balance/AffinityTiers.dat",
+		"Data/Balance/AffinityTypes.dat",
 		"Data/Balance/CostTypes.dat",
 		"Data/Balance/PassiveJewelRadii.dat",
 		"Data/Balance/SoundEffects.dat",
@@ -249,6 +260,7 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/GemEffects.dat",
 		"Data/Balance/ActionTypes.dat",
 		"Data/Balance/IndexableSupportGems.dat",
+		"Data/Balance/UniqueMagesLegacy.dat",
 		"Data/Balance/ItemClassCategories.dat",
 		"Data/Balance/MinionType.dat",
 		"Data/Balance/SummonedSpecificMonsters.dat",
@@ -368,6 +380,10 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/UniqueOrigins.dat",
 		"Data/Balance/Origin.dat",
 		"Data/Balance/LiquidEmotionOutcomes.dat",
+		"Data/Balance/BuildPlannerInventories.dat",
+		"Data/Balance/Inventories.dat",
+		"Data/Balance/Expedition2VerisiumCrafts.dat",
+		"Data/Balance/CharacterSkillDisplayMods.dat",
 	}
 	local csdFiles = {
 		"^Data/StatDescriptions/specific_skill_stat_descriptions/\\w+.csd$",
@@ -404,7 +420,7 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Weapons/OneHandWeapons/Daggers/AbstractDagger.it",
 		"Metadata/Items/Weapons/OneHandWeapons/Claws/AbstractClaw.it",
 		"Metadata/Items/Wands/AbstractWand.it",
-		"Metadata/Items/TrapTools/AbstractTrapTool.it",
+		"Metadata/Items/Weapons/TwoHandWeapons/TwoHandTraps/AbstractTrapTool.it",
 		"Metadata/Items/Staves/AbstractStaff.it",
 		"Metadata/Items/SoulCores/AbstractSoulCore.it",
 		"Metadata/Items/Sceptres/AbstractSceptre.it",
@@ -419,12 +435,16 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Armours/AbstractArmour.it",
 		"Metadata/Items/Armours/Shields/AbstractShield.it",
 		"Metadata/Items/Armours/Shields/AbstractBuckler.it",
+		"Metadata/Items/Armours/Shields/AbstractTarge.it",
+		"Metadata/Items/Armours/Shields/AbstractCrestShield.it",
 		"Metadata/Items/Armours/Helmets/AbstractHelmet.it",
 		"Metadata/Items/Armours/Gloves/AbstractGloves.it",
 		"Metadata/Items/Armours/Focus/AbstractFocus.it",
 		"Metadata/Items/Armours/Boots/AbstractBoots.it",
 		"Metadata/Items/Armours/BodyArmours/AbstractBodyArmour.it",
 		"Metadata/Items/Amulets/AbstractAmulet.it",
+		"metadata/items/assassincoins/coin.it",
+		"metadata/items/weapons/twohandweapons/twohandtraps/abstracttraptool.it",
 	}
 
 	return datFiles, csdFiles, otFiles, itFiles

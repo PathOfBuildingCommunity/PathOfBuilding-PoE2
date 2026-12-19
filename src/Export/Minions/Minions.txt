@@ -3,8 +3,9 @@
 -- Minion Data
 -- Monster data (c) Grinding Gear Games
 --
-local minions, mod = ...
-
+return function(mod, flag)
+	---@class MinionData
+	local minions = {}
 #monster Metadata/Monsters/Zombies/PlayerSummoned/PlayerSummonedZombie_ RaisedZombie
 #limit ActiveZombieLimit
 #emit
@@ -39,6 +40,7 @@ local minions, mod = ...
 
 #monster Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonReaverPlayerSummoned RaisedSkeletonReaver
 #limit ActiveSkeletonLimit
+#mod mod("Condition:CanGainRage", "FLAG", true)
 #emit
 
 #monster Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned RaisedSkeletonWarriors
@@ -75,6 +77,8 @@ local minions, mod = ...
 
 #monster Metadata/Monsters/Monsters/LivingLightningPlayerSummoned LivingLightning
 #limit ActiveLivingLightningLimit
+#skill LivingLightningZapAttack
+#skill LivingLightningZapSpell
 #emit
 
 #monster Metadata/Monsters/Daemon/ArtilleryPlayer/SummonArtilleryDaemon TacticianMinion
@@ -102,6 +106,7 @@ local minions, mod = ...
 #emit
 
 #monster Metadata/Monsters/Daemon/TangmazuRavensDaemon/TangmazuRavensDaemon MistRaven
+#mod flag("CanReceiveRemnantBuffs")
 #emit
 
 #monster Metadata/Monsters/UniqueItemMonsters/AzmerianSwarmMinion/AzmerianSwarmMinion AzmerianSwarm
@@ -117,3 +122,5 @@ local minions, mod = ...
 #monster Metadata/Monsters/LeagueExpeditionNew/PlayerSummoned/WardboundMinionPlayerSummoned Wardbound
 #limit WardboundLimit
 #emit
+	return minions
+end

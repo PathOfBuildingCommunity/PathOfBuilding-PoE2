@@ -93,7 +93,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Indimidation duration is {0} second"
+				text="Intimidation duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Indimidation duration is {0} seconds"
+				text="Intimidation duration is {0} seconds"
 			}
 		},
 		stats={

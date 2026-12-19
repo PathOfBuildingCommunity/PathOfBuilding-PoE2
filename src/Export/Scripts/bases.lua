@@ -5,8 +5,13 @@ loadStatFile("stat_descriptions.csd")
 
 local s_format = string.format
 
+local displaySkills = { }
+
 local directiveTable = { }
 local bases = { All = { } }
+-- Each base Id is written once. Explicit #base directives take precedence over #baseMatch
+local emittedIds = {}
+local explicitIds = {}
 
 directiveTable.type = function(state, args, out)
 	state.type = args
@@ -94,8 +99,14 @@ directiveTable.base = function(state, args, out)
 	if displayName:find("DNT") then
 		return
 	end
+	if emittedIds[baseTypeId] then
+		printf("Duplicate base Id %s", baseTypeId)
+		return
+	end
+	emittedIds[baseTypeId] = true
 	local hidden = (state.forceHide and not baseTypeId:match("Talisman") and not state.forceShow) or baseTypeId:find("Unique", 1, true) or displayName:find("Runemastered", 1, true)
-	out:write('itemBases["', displayName, '"] = {\n')
+	out:write('itemBases["', baseTypeId, '"] = {\n')
+	out:write('\tname = "', displayName, '",\n')
 	out:write('\ttype = "', state.type, '",\n')
 	if state.subType and #state.subType > 0 then
 		out:write('\tsubType = "', state.subType, '",\n')
@@ -123,6 +134,12 @@ directiveTable.base = function(state, args, out)
 	end
 	for _, tag in ipairs(baseItemType.Tags) do
 		combinedTags[tag.Id] = true
+	end
+	-- Some mods seem to add tags to the item, e.g. Grasping Mail's "Can roll Ring Modifiers"
+	for _, mod in ipairs(baseItemType.ImplicitMods) do
+		for _, tag in ipairs(mod.Tags) do
+			combinedTags[tag.Id] = true
+		end
 	end
 	-- Genesis Tree tags are granted at runtime and omitted from BaseItemTypes,
 	-- so the genesis_tree_* mods (belt/ring caster and minion affixes) match nothing.
@@ -159,14 +176,27 @@ directiveTable.base = function(state, args, out)
 		local _, bOrder = describeMod(b)
 		return (aOrder[1] or 0) < (bOrder[1] or 0)
 	end)
+	local characterSkillMods = dat("characterskilldisplaymods")
 	for _, mod in ipairs(implicitMods) do
 		local modDesc = describeMod(mod)
 		for _, line in ipairs(modDesc) do
-			table.insert(implicitLines, line)
+			-- Keep tags on their stat when a skill line precedes it.
+			while #implicitModTypes < #implicitLines do
+				table.insert(implicitModTypes, "")
+			end
+			table.insert(implicitLines, (mod.IsUnscalable and "{unscalable}" or "")..line)
 			table.insert(implicitModTypes, modDesc.modTags)
 		end
-		if mod.Id == "SpearImplicitDisplaySpearThrow1" then
-			table.insert(implicitLines, "Grants Skill: Spear Throw")
+		local skillImplicit = characterSkillMods:GetRow("Mod", mod)
+		if skillImplicit then
+			-- Different weapon types can display the same skill name with different gems.
+			local gem = skillImplicit.SkillGem.BaseItemType
+			local line = "Grants Skill: " .. gem.Name
+			table.insert(implicitLines, line)
+			displaySkills[state.type] = displaySkills[state.type] or { }
+			local previous = displaySkills[state.type][line]
+			assert(not previous or previous.gameId == gem.Id, "Ambiguous display skill for " .. state.type .. ": " .. line)
+			displaySkills[state.type][line] = { gameId = gem.Id, offHandOnly = skillImplicit.OffHandOnly }
 		end
 	end
 	local inherentSkillType = dat("ItemInherentSkills"):GetRow("BaseItemType", baseItemType)
@@ -412,7 +442,9 @@ directiveTable.baseMatch = function(state, argstr, out)
 		value = args[2]
 	end
 	for i, baseItemType in ipairs(dat("BaseItemTypes"):GetRowList(key, value, true)) do
-		directiveTable.base(state, baseItemType.Id, out)
+		if not explicitIds[baseItemType.Id] then
+			directiveTable.base(state, baseItemType.Id, out)
+		end
 	end
 end
 
@@ -491,6 +523,7 @@ local itemTypes = {
 	"axe",
 	"bow",
 	"claw",
+	"coin",
 	"crossbow",
 	"dagger",
 	"fishing",
@@ -518,9 +551,17 @@ local itemTypes = {
 	"incursionlimb",
 }
 for _, name in pairs(itemTypes) do
+	for line in io.lines("Bases/" .. name .. ".txt") do
+		local baseTypeId = line:match("^#base ([%w/_]+)")
+		if baseTypeId then
+			explicitIds[baseTypeId] = true
+		end
+	end
 	processTemplateFile(name, "Bases/", "../Data/Bases/", directiveTable)
 end
 
+local utils = LoadModule("../Modules/Utils")
+utils.saveTableToFile("../Data/CharacterSkillDisplayMods.lua", displaySkills, "Equipment skills keyed by item type and implicit text.")
 print("Item bases exported.")
 
 processTemplateFile("Rares", "Bases/", "../Data/", directiveTable)

@@ -17,6 +17,43 @@ local bor = OR64 -- bit.bor
 
 modLib = { }
 
+--- "Flag" is only used with CanNotUseItem
+---@alias NumericModTypes "INC"|"MORE"|"BASE"|"OVERRIDE"|"MAX"|"CHANCE"|"DUMMY"|"Flag"|"MIN"
+
+---@alias OtherModTagType "ActorCondition"|"BaseFlag"|"DisablesItem"|"DistanceRamp"|"GemTag"|"Global"|"GlobalEffect"|"IgnoreCond"|"InSlot"|"ItemCondition"|"KeywordFlagAnd"|"Limit"|"ModFlagOr"|"MonsterTag"|"Multiplier"|"MultiplierThreshold"|"PercentStat"|"SkillId"|"SkillName"|"SkillPart"|"SkillType"|"SlotName"|"SlotNumber"|"SocketedIn"|"StatThreshold"
+
+---@class ConditionModTag
+---@field type "Condition"
+---@field var? string
+---@field varList? string[]
+---@field neg? boolean
+
+---@class PerStatModTag
+---@field type "PerStat"
+---@field stat? string
+---@field statList? string[]
+---@field actor? string
+---@field div? number
+---@field divVar? string
+---@field limit? number
+---@field limitVar? string
+---@field limitTotal? boolean
+---@field base? number
+---@field globalLimit? number
+---@field globalLimitKey? string
+
+---@class OtherModTag
+---@field type OtherModTagType
+---@field [string] any
+
+---@alias ModTag ConditionModTag|PerStatModTag|OtherModTag
+---@alias SkillModFunction fun(modName: string, modType: NumericModTypes|"FLAG"|"LIST", modVal?: any, flags?: number, keywordFlags?: number, ...: ModTag): Mod
+---@alias CreateModFunction fun(modName: string, modType: NumericModTypes|"FLAG"|"LIST", modVal?: any, sourceOrTag?: string|number|ModTag, flagsOrModTag?: number|ModTag, keywordFlagsOrModTag?: number|ModTag, ...: ModTag): Mod
+
+---@overload fun(modName: string, modType: NumericModTypes, modVal?: number, sourceOrTag: string|number|ModTag?, flagsOrModTag: number|ModTag?, keywordFlagsOrModTag: number|ModTag?, ...: ModTag)
+---@overload fun(modName: string, modType: "FLAG", modVal: boolean|number, sourceOrModTag: string|number|ModTag?, flagsOrModTag: number|ModTag?, keywordFlagsOrModTag: number|ModTag?, ...: ModTag)
+---@overload fun(modName: string, modType: "LIST", modVal: any[]|any, sourceOrModTag: string|number|ModTag?, flagsOrModTag: number|ModTag?, keywordFlagsOrModTag: number|ModTag?, ...: ModTag)
+---@return Mod
 function modLib.createMod(modName, modType, modVal, ...)
 	local flags = 0
 	local keywordFlags = 0
@@ -34,6 +71,14 @@ function modLib.createMod(modName, modType, modVal, ...)
 		keywordFlags = select(3, ...)
 		tagStart = 4
 	end
+	---@class Mod
+	---@field name string
+	---@field type NumericModTypes|"FLAG"|"LIST"
+	---@field value number|boolean|any Number for numeric mod types, boolean for FLAG, any for LIST
+	---@field flags number
+	---@field keywordFlags number
+	---@field source? string
+	---@field [integer] ModTag
 	return {
 		name = modName,
 		type = modType,
@@ -45,7 +90,7 @@ function modLib.createMod(modName, modType, modVal, ...)
 	}
 end
 
-modLib.parseMod, modLib.parseModCache = LoadModule("Modules/ModParser", launch)
+modLib.parseMod, modLib.parseModCache = LoadModule("Modules/ModParser")
 
 function modLib.parseTags(line)
 	if not line or line == "-" then
@@ -171,6 +216,19 @@ function modLib.formatTags(tagList)
 	return ret or "-"
 end
 
+local function paramNameSort(a, b)
+	if type(a) == "number" and type(b) == "number" then
+		return a < b
+	end
+	if type(a) == "number" then
+		return true
+	end
+	if type(b) == "number" then
+		return false
+	end
+	return a < b
+end
+
 function modLib.formatValue(value)
 	if type(value) ~= "table" then
 		return tostring(value)
@@ -185,18 +243,7 @@ function modLib.formatValue(value)
 		end
 	end
 
-	t_sort(paramNames, function (a, b)
-		if type(a) == "number" and type(b) == "number" then
-			return a < b
-		end
-		if type(a) == "number" then
-			return true
-		end
-		if type(b) == "number" then
-			return false
-		end
-		return a < b
-	end)
+	t_sort(paramNames, paramNameSort)
 
 	if haveType then
 		t_insert(paramNames, 1, "type")
@@ -227,6 +274,22 @@ function modLib.formatSourceMod(mod)
     return s_format("%s|%s|%s", modLib.formatValue(mod.value), mod.source, modLib.formatModParams(mod))
 end
 
+function modLib.getSourceType(mod, actor, breakdown)
+	local sourceType = mod.source and mod.source:match("[^:]+")
+	-- An explicit empty source can be filtered out, but it cannot label a breakdown row.
+	if sourceType or (mod.source and not breakdown) then
+		return sourceType
+	end
+	local actorName = actor.minionData and "Minion" or actor == actor.player and "Player" or actor.player and "Enemy" or "Unspecified"
+	error(s_format("Modifier is missing its source.\nModifier: %s\nType: %s\nValue: %s\nActor: %s\nBreakdown: %s",
+		mod.name, mod.type, modLib.formatValue(mod.value), actorName, breakdown or mod.name), 2)
+end
+
+---Sets the source of a mod, including the inner mod of a LIST mod
+---@generic T: Mod
+---@param mod T
+---@param source string
+---@return T
 function modLib.setSource(mod, source)
 	mod.source = source
 	if type(mod.value) == "table" and mod.value.mod then

@@ -7,6 +7,12 @@ Atziri's Contempt
 Pronged Spear
 Source: Drops from unique{Atziri's Vault} in normal{Vaal Temple}
 League: Fate of the Vaal
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+Grants Skill: Spear Throw
+{version:2}SpearImplicitFinalStrikesRepeat1
 UniqueShatteringSpiteSkill1
 UniqueLocalIncreasedPhysicalDamagePercent20
 UniqueLocalAddedFireDamage8
@@ -20,7 +26,7 @@ Hunting Spear
 League: Dawn of the Hunt
 UniqueLocalAddedPhysicalDamage19
 UniqueLocalIncreasedAccuracy7
-UniqueLocalIncreasedAttackSpeed1
+UniqueLocalIncreasedAttackSpeed18
 UniqueLocalAllDamageCanPin1
 UniqueLocalIncreasedProjectileSpeed1
 ]],[[
@@ -33,13 +39,26 @@ UniqueLocalIncreasedAttackSpeed20
 UniqueMeleeDamageIfProjectileHitRecently1
 UniqueProjectileDamageIfMeleeHitRecently1
 ]],[[
+Riptide
+Seaglass Spear
+UniqueDamageAsExtraColdAgainstFrozenEnemies1
+UniqueDexterity49
+UniqueFreezeBuildupAgainstParriedEnemies1
+UniqueLocalAddedColdDamage10
+UniqueLocalCriticalStrikeChance14
+UniqueTasaliosChargeSkill1
+]],[[
 The Ordained
 Grand Spear
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 UniqueRighteousDescentSkill1
-UniqueLocalIncreasedPhysicalDamagePercent21
+{version:1}UniqueLocalIncreasedPhysicalDamagePercent21[150,250]
+{version:2}UniqueLocalIncreasedPhysicalDamagePercent21
 UniqueLocalAddedLightningDamage11
-UniqueLocalCriticalStrikeChance10
+{version:1}UniqueLocalCriticalStrikeChance10[500,800]
+{version:2}UniqueLocalCriticalStrikeChance10
 UniqueLifeLeechAlsoBasedOnLightningDamage1
 UniqueDivineFragments1
 ]],[[
@@ -55,18 +74,18 @@ UniqueLocalChanceToAggravateBleed1
 Splinter of Lorrata
 Hardwood Spear
 League: Dawn of the Hunt
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Current
 UniqueLocalAddedPhysicalDamage3
-{variant:2}DealNoElementalDamageUnique__3
+{version:2}DealNoElementalDamageUnique__3
 UniqueLocalWeaponRangeIncrease1
-UniqueLocalInfinitePoisonStackCount1
 UniqueLocalPoisonOnHit1
+UniqueLocalInfinitePoisonStackCount1
 ]],[[
 Skysliver
 Winged Spear
 League: Dawn of the Hunt
-UniqueLocalNoWeaponPhysicalDamage1
+UniqueLocalNoWeaponPhysicalDamage4
 UniqueLocalAddedLightningDamage1
 UniqueLocalIncreasedAttackSpeed3
 UniqueShockChanceIncrease1
@@ -75,26 +94,37 @@ UniqueLocalAlwaysMinimumOrMaximum1
 Spire of Ire
 Helix Spear
 League: Dawn of the Hunt
-Variant: Pre 0.2.1
-Variant: Current
+Version: Pre 0.2.1
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+Grants Skill: Spear Throw
+{version:3}SpearImplicitPhysicalDamageLucky1
 UniqueGrantsChaosInfusion1
 UniqueLocalIncreasedAttackSpeed21
-{variant:1}UniqueLifeLeechLocal3[6,10]
-{variant:2}UniqueLifeLeechLocal3
-{variant:1}UniqueLocalChaosDamage2[106,146][181,221]
-{variant:2}UniqueLocalChaosDamage2
+{version:1}UniqueLifeLeechLocal3[600,1000]
+{version:2,3}UniqueLifeLeechLocal3
+{version:1}UniqueLocalChaosDamage2[106,146][181,221]
+{version:2,3}UniqueLocalChaosDamage2
 UniqueChaosInfusionFromCharge1
 UniqueLifeLeechChaosDamage1
 ]],[[
 Tangletongue
 Forked Spear
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 2
+Grants Skill: Spear Throw
+{version:3}SpearImplicitFinalStrikesRepeat1
 League: Dawn of the Hunt
 UniqueLocalAddedPhysicalDamage21
-{variant:1}UniqueLocalCriticalStrikeChance8[1000,2000]
-{variant:2}UniqueLocalCriticalStrikeChance8
-UniqueIntelligence34
+{version:1}UniqueLocalCriticalStrikeChance8[1000,2000]
+{version:2}UniqueLocalCriticalStrikeChance8[500,800]
+{version:3}UniqueLocalCriticalStrikeChance8
+UniqueIntelligence38
 UniqueRollCriticalChanceTwice1
 UniqueLifeCost2
 ]],[[
