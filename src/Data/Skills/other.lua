@@ -12808,13 +12808,11 @@ skills["ParryPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "parry",
 			statMap = {
-				["base_maximum_active_block_distance_for_non_projectiles"] = {
-					skill("parryRangeNonProj", nil),
-					div = 10,
+				["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+					mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 				},
-				["base_maximum_active_block_distance_for_projectiles"] = {
-					skill("parryRangeProj", nil),
-					div = 10,
+				["off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+					mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 				},
 			},
 			baseFlags = {
@@ -28671,16 +28669,16 @@ skills["InfernalStepPlayer"] = {
 		[39] = { attackSpeedMultiplier = -51, baseMultiplier = 10.08, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { attackSpeedMultiplier = -51, baseMultiplier = 10.86, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
-				activeSkill.skillData.averageBurstHits = strikes
-				local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
-				-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
-				if strikes > 1 then
-					local averageMore = strikes / (1 + (strikes - 1) / speedMult)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
+		activeSkill.skillData.averageBurstHits = strikes
+		local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+		-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
+		if strikes > 1 then
+			local averageMore = strikes / (1 + (strikes - 1) / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Infernal Step",
@@ -41846,7 +41844,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, [SkillType.Melee] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41984,7 +41982,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, [SkillType.Melee] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,

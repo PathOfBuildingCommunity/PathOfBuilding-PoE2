@@ -2782,6 +2782,13 @@ local specialModList = {
 		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }),
 		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }),
 	},
+	-- Aftershocks (Surpassing: every full 100% is a guaranteed Aftershock)
+	["(%d+)%% surpassing chance for slam skills to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }) } end,
+	["(%d+)%% surpassing chance for slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }) } end, -- Earthbreaker (Titan Ascendancy)
+	["(%d+)%% surpassing chance for mace slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, nil, ModFlag.Mace, 0, { type = "SkillType", skillType = SkillType.Slam }) } end,
+	["(%d+)%% surpassing chance for shapeshift slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Shapeshift }) } end,
+	["(%d+)%% surpassing chance for empowered slams to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Empowered" }) } end,
+	["slam skills you use yourself cause an additional aftershock"] = { mod("AftershockChance", "BASE", 100, { type = "SkillType", skillType = SkillType.Slam }) }, -- Hrimnor's Hymn
 	-- Leech Related
 	["life leech is instant"] = { mod("InstantLifeLeech", "BASE", 100), },
 	["mana leech is instant"] = { mod("InstantManaLeech", "BASE", 100), },
@@ -2809,6 +2816,9 @@ local specialModList = {
 	} end,
 	["leeche?s? ([%d%.]+)%% of (%a+) attack damage as life"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num, nil, ModFlag.Attack, 0),
+	} end,
+	["opening blows leech ([%d%.]+)%% of (%a+) attack damage as life"] = function(num, _, dmgType) return {
+		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num, nil, ModFlag.Attack, KeywordFlag.Hit, { type = "Condition", var = "OpeningBlow" }),
 	} end,
 	["leeche?s? ([%d%.]+)%% of (%a+) attack damage as energy shield"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageEnergyShieldLeech", "BASE", num, nil, ModFlag.Attack, 0),
@@ -3498,7 +3508,7 @@ local specialModList = {
 	["targets can be affected by two of your chills at the same time"] = { flag("ChillCanStack"), mod("ChillStacksMax", "OVERRIDE", 2) },
 	["your chills can slow targets by up to a maximum of (%d+)%%"] = function(num) return { mod("ChillMax", "OVERRIDE", num)} end,
 	["%+(%d+) to limit for elemental skills"] = function(num) return {
-		mod("AdditionalCooldownUses", "BASE", num, { type = "SkillType", skillTypeList = { SkillType.Cold, SkillType.Fire, SkillType.Lightning }})
+		mod("SkillLimit", "BASE", num, { type = "SkillType", skillTypeList = { SkillType.Cold, SkillType.Fire, SkillType.Lightning }})
 	} end,
 	-- Monk - Chayula
 	["base maximum nightguard is (%d+)"] = function(num) return { flag("PlayerHasNightguard"), mod("Nightguard", "BASE", num) } end,
@@ -4273,7 +4283,8 @@ local specialModList = {
 	["critical hits with daggers have a (%d+)%% chance to poison the enemy"] = function(num) return { mod("PoisonChance", "BASE", num, nil, ModFlag.Dagger, { type = "Condition", var = "CriticalStrike" }) } end,
 	["critical hits with daggers poison the enemy"] = { mod("PoisonChance", "BASE", 100, nil, ModFlag.Dagger, { type = "Condition", var = "CriticalStrike" }) },
 	["poison cursed enemies on hit"] = { mod("PoisonChance", "BASE", 100, { type = "ActorCondition", actor = "enemy", var = "Cursed" }) },
-	["always poison on hit against cursed enemies"] = { mod("PoisonChance", "BASE", 100, { type = "ActorCondition", actor = "enemy", var = "Cursed" }) },
+	["always poison on hit with attacks"] = { mod("PoisonChance", "BASE", 100, nil, 0, KeywordFlag.Attack) },
+	["physical spell hits inflict bleeding"] = { mod("BleedChance", "BASE", 100, nil, bor(ModFlag.Spell, ModFlag.Hit), 0, { type = "SkillType", skillType = SkillType.Physical }) },	["always poison on hit against cursed enemies"] = { mod("PoisonChance", "BASE", 100, { type = "ActorCondition", actor = "enemy", var = "Cursed" }) },
 	["wh[ie][ln]e? at maximum frenzy charges, attacks poison enemies"] = { mod("PoisonChance", "BASE", 100, nil, ModFlag.Attack, { type = "StatThreshold", stat = "FrenzyCharges", thresholdStat = "FrenzyChargesMax" }) },
 	["traps and mines have a (%d+)%% chance to poison on hit"] = function(num) return { mod("PoisonChance", "BASE", num, nil, 0, bor(KeywordFlag.Trap, KeywordFlag.Mine)) } end,
 	["poisons you inflict deal damage (%d+)%% faster"] = function(num) return { mod("PoisonFaster", "INC", num) } end,
@@ -5557,6 +5568,7 @@ local specialModList = {
 	["hits with this weapon have culling strike against bleeding enemies"] = { mod("CanCull", "FLAG", 1, { type = "ActorCondition", actor = "enemy", var = "Bleeding" }) },
 	["you have culling strike against cursed enemies"] = { flag("CanCull", { type = "ActorCondition", actor = "enemy", var = "Cursed" }) },
 	["critical hits have culling strike"] = { flag("CritCanCull") },
+	["critical strikes have culling strike"] = { flag("CritCanCull", { type = "SkillType", skillType = SkillType.Strike }) },
 	["your critical hits have culling strike"] = { flag("CritCanCull") },
 	["your spells have culling strike"] = { mod("CanCull", "FLAG", 1, nil, ModFlag.Spell) },
 	["bow attacks have culling strike"] = { mod("CanCull", "FLAG", 1, nil, bor(ModFlag.Attack, ModFlag.Bow)) },
@@ -6247,7 +6259,7 @@ local specialModList = {
 	["(%d+)%% more frozen legion and general's cry cooldown recovery rate"] = function(num) return { mod("CooldownRecovery", "MORE", num, { type = "SkillName", skillNameList = { "Frozen Legion", "General's Cry" }, includeTransfigured = true }) } end,
 	["flamethrower, seismic and lightning spire trap have (%d+)%% increased cooldown recovery rate"] = function(num) return { mod("CooldownRecovery", "INC", num, { type = "SkillName", skillNameList = { "Flamethrower Trap", "Seismic Trap", "Lightning Spire Trap" }, includeTransfigured = true }) } end,
 	["flamethrower, seismic and lightning spire trap have %-(%d+) cooldown uses?"] = function(num) return { mod("AdditionalCooldownUses", "BASE", -num, { type = "SkillName", skillNameList = { "Flamethrower Trap", "Seismic Trap",  "Lightning Spire Trap" }, includeTransfigured = true }) } end,
-	["skills have %+(%d+) to limit"] = function(num) return { mod("AdditionalCooldownUses", "BASE", num) } end,
+	["skills have %+(%d+) to limit"] = function(num) return { mod("SkillLimit", "BASE", num) } end,
 	["(%a+) skills have %+(%d+) to limit"] = function(_, skillTypeMaybe, num)
 		local skillTypeMap = {
 			storm = "Storm",
@@ -6256,7 +6268,7 @@ local specialModList = {
 		}
 		local skillType = SkillType?.[skillTypeMap[skillTypeMaybe]]
 		if skillType then
-			return { mod("AdditionalCooldownUses", "BASE", num, { type = "SkillType", skillType = skillType }) }
+			return { mod("SkillLimit", "BASE", num, { type = "SkillType", skillType = skillType }) }
 		else return nil end
 	end,
 	["flameblast starts with (%d+) additional stages"] = function(num) return { mod("Multiplier:FlameblastMinimumStage", "BASE", num, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }) } end,
@@ -6442,6 +6454,25 @@ local specialModList = {
 		mod("LifeConvertToArmour", "BASE", tonumber(life), { type = "PerStat", stat = "ChaosResist", div = tonumber(res)}),
 		mod("LifeGainAsArmour", "BASE", tonumber(life), { type = "PerStat", stat = "ChaosResist", div = tonumber(res)})
 	} end,
+	["grants (.+ affinity)"] = function (_, match)
+		local affinity = data.affinities[match]
+		if affinity then
+			-- Bonus i needs i Equipped Items with a modifier of the affinity's tag
+			-- Unsupported affinity lines are shown separately in the item tooltip
+			local modList = { }
+			local var = "AffinityItem"..affinity.tag
+			for i, affinityLine in ipairs(affinity) do
+				local affinityMods, extra = modLib.parseMod(affinityLine)
+				if affinityLine ~= "" and affinityMods and not extra then
+					for _, affinityMod in ipairs(affinityMods) do
+						t_insert(affinityMod, { type = "MultiplierThreshold", var = var, threshold = i })
+						t_insert(modList, affinityMod)
+					end
+				end
+			end
+			return modList
+		end
+	end,
 	["grants wildwood empowerment bonuses based on your charms"] = {
 		flag("WildwoodEmpowermentsFromCharms")
 	},

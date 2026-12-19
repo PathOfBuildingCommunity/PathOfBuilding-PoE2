@@ -5539,6 +5539,9 @@ skills["PlagueBearerPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			statMap = {
+				["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = {
+					mod("PlagueBearerStorageRate", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
+				},
 				["plague_bearer_maximum_stored_poison_damage"] = {
 					mod("PlagueBearerMaxDamage", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
 				},
@@ -9673,6 +9676,10 @@ skills["ToxicGrowthPlayer"] = {
 			label = "Pustules",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "toxic_growth_statset_0",
+			statMap = {
+				["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = { },
+				["toxic_pustule_max_additional_burst_base_radius_+"] = { },
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack

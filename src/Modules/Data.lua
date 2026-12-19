@@ -739,6 +739,7 @@ end
 data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
 -- Stat descriptions
+data.statLookups = LoadModule("Data/StatLookups")
 data.describeStats = LoadModule("Modules/StatDescriber")
 
 data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
@@ -754,7 +755,8 @@ data.itemMods = {
 	Corruption = LoadModule("Data/ModCorrupted"),
 	Runes = LoadModule("Data/ModRunes"),
 	Exclusive = LoadModule("Data/ModItemExclusive"),
-	Desecrated = LoadModule("Data/ModVeiled")
+	Desecrated = LoadModule("Data/ModVeiled"),
+	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
 -- update JewelRadius affixes for Time-Lost jewels
@@ -773,6 +775,7 @@ do
 end
 
 data.essences = LoadModule("Data/Essence")
+data.affinities = LoadModule("Data/Affinities")
 data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
 data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")
@@ -1321,8 +1324,6 @@ end
 data.uniques['race'] = LoadModule("Data/Uniques/Special/race")
 LoadModule("Data/Uniques/Special/Generated")
 LoadModule("Data/Uniques/Special/New")
-
-data.questRewards = LoadModule("Data/QuestRewards")
 
 data.flavourText = LoadModule("Data/FlavourText")
 data.worldAreas = {}
