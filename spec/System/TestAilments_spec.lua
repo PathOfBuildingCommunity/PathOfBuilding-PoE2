@@ -15,6 +15,32 @@ describe("TestAilments", function()
 	--it("bleed is buffed by bleed chance", function()
 	--end)
 
+	it("counts each elemental ailment once for Elemental Confluence", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Charged Slash 20/0  1\nElemental Confluence 1/0  1\n")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local function damageMultiplier()
+			local skill = build.calcsTab.mainEnv.player.mainSkill
+			return skill.skillModList:More(skill.skillCfg, "Damage")
+		end
+		local base = damageMultiplier()
+
+		build.configTab.input.conditionEnemyIgnited = true
+		build.configTab.input.conditionEnemyChilled = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.near(base * 1.10, damageMultiplier(), 0.0001)
+
+		build.configTab.input.conditionEnemyFrozen = true
+		build.configTab.input.conditionEnemyShocked = true
+		build.configTab.input.conditionEnemyElectrocuted = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.near(base * 1.25, damageMultiplier(), 0.0001)
+	end)
+
 	it("does not double count chaos damage taken for chaos poison", function()
 		build.skillsTab:PasteSocketGroup("skillId:WeaponGrantedChaosboltPlayer Chaos Bolt 1/0  1\nPoison I 1/0  1\n")
 		runCallback("OnFrame")

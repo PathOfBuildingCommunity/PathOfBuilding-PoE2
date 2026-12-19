@@ -2790,15 +2790,16 @@ return function(mod, flag, skill)
 ["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
 	skill("loyaltyRedirect", nil),
 },
-["support_attack_skills_elemental_damage_+%_final"] = {
-	mod("ElementalDamage", "MORE", nil, ModFlag.Attack),
-},
 ["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"] = {
-	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
-	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
-	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Chilled" }),
-	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
-	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "ElementalAilmentsOnEnemy" }),
+	{
+		value = 1,
+		mod("Multiplier:ElementalAilmentsOnEnemy", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Chilled" }),
+		mod("Multiplier:ElementalAilmentsOnEnemy", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+		mod("Multiplier:ElementalAilmentsOnEnemy", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+		mod("Multiplier:ElementalAilmentsOnEnemy", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+		mod("Multiplier:ElementalAilmentsOnEnemy", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
+	},
 },
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
