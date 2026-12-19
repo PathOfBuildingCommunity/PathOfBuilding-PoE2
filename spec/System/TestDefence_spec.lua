@@ -46,6 +46,27 @@ describe("TestDefence", function()
 		assert.are.equal(output.Nightguard - 30, output.UnreservedNightguard)
 	end)
 
+	it("requires both Low Life and a recent hit for Pain Attunement's damage buff", function()
+		local input = build.configTab.input
+		input.enemyCritChance = 100
+		input.enemyCritDamage = 100
+		input.customMods = "Pain Attunement\nHits against you have 20% reduced Critical Damage Bonus"
+
+		local function check(lowLife, beenHit, damage)
+			input.conditionLowLife = lowLife
+			input.conditionBeenHitRecently = beenHit
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			assert.are.equal(damage, build.calcsTab.mainEnv.player.modDB:More(nil, "Damage"))
+			assert.are.equal(2.2, build.calcsTab.mainOutput.EnemyCritEffect)
+		end
+
+		check(false, false, 1)
+		check(true, false, 1)
+		check(false, true, 1)
+		check(true, true, 1.2)
+	end)
+
 	it("converts total energy shield modifiers to mana", function()
 		build.configTab.input.customMods = "Convert 100% of maximum Energy Shield to maximum Mana\n100% increased maximum Mana"
 		build.configTab:BuildModList()
