@@ -426,4 +426,36 @@ Implicits: 0
 		assert.is_false(foundAscendancy)
 		assert.are.equal(spec.tree.classes[spec.tree.classNameMap["Monk"]].startNodeId, spec.curClass.startNodeId)
 	end)
+
+	it("imports planner skills with their supports, default gem levels and the final level interval", function()
+		local planner = {
+			skills = {
+				{ id = "Metadata/Items/Gems/SkillGemSpellTotem", support_skills = {
+					"Metadata/Items/Gems/SkillGemArc",
+					{ id = "Metadata/Items/Gems/SupportGemFork", level_interval = { 1, 100 } },
+					{ id = "Metadata/Items/Gems/SupportGemSpellEcho", level_interval = { 1, 40 } },
+					"Metadata/Items/Gems/NotAGem",
+				} },
+				{ id = "Metadata/Items/Gems/SkillGemIceNova", level_interval = { 1, 30 } },
+				{ id = "Metadata/Items/Gems/SkillGemFrostBomb", level_interval = { 10, 100 } },
+			},
+		}
+		build.skillsTab.defaultGemLevel = "characterLevel"
+		build.skillsTab.defaultGemQuality = 20
+		build.characterLevel = 30
+		local skillSet = build.skillsTab:NewSkillSet(nil, "Imported")
+		local unknown = BuildExportPoE2.ImportSkills(build.skillsTab, skillSet, planner)
+
+		assert.are.same({ "Metadata/Items/Gems/NotAGem" }, unknown)
+		assert.are.equal(2, #skillSet.socketGroupList)
+		local gemList = skillSet.socketGroupList[1].gemList
+		assert.are.equal(3, #gemList)
+		assert.are.equal("Metadata/Items/Gems/SkillGemSpellTotem", gemList[1].gemData.gameId)
+		assert.are.equal(build.skillsTab:ProcessGemLevel(gemList[1].gemData), gemList[1].level)
+		assert.is_true(gemList[1].level < gemList[1].gemData.naturalMaxLevel)
+		assert.are.equal(20, gemList[1].quality)
+		assert.are.equal(data.gems["Metadata/Items/Gems/SkillGemArc"], gemList[2].gemData)
+		assert.are.equal("Metadata/Items/Gems/SupportGemFork", gemList[3].gemData.gameId)
+		assert.are.equal(data.gems["Metadata/Items/Gems/SkillGemFrostBomb"], skillSet.socketGroupList[2].gemList[1].gemData)
+	end)
 end)

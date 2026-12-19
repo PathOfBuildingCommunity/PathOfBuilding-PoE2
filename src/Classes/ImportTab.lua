@@ -477,8 +477,8 @@ function ImportTabClass:ImportTab(build)
 	end
 	self.controls.poe2ExportSaveAll.tooltipText = "^7Exports one file per loadout. The loadout name is appended to each filename."
 
-	self.controls.poe2ImportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportSave, "BOTTOMLEFT" }, { 0, 12, 0, 16 }, "^7Import a passive tree from a .build file in the save folder:")
-	self.controls.poe2ImportFile = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.poe2ImportLabel, "BOTTOMLEFT" }, { 0, 4, 400, 20 }, {}, nil, "^7.build files in the save folder")
+	self.controls.poe2ImportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportSave, "BOTTOMLEFT" }, { 0, 12, 0, 16 }, "^7Import a passive tree or skills from a .build file in the save folder:")
+	self.controls.poe2ImportFile = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.poe2ImportLabel, "BOTTOMLEFT" }, { 0, 4, 360, 20 }, {}, nil, "^7.build files in the save folder")
 	self.controls.poe2ImportRefresh = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportFile, "RIGHT" }, { 8, 0, 70, 20 }, "Refresh", function()
 		self:RefreshBuildPlannerFiles()
 	end)
@@ -489,6 +489,11 @@ function ImportTabClass:ImportTab(build)
 		return self.controls.poe2ImportFile:GetSelValue() ~= nil
 	end
 	self.controls.poe2ImportGo.tooltipText = "^7Adds the file's passive tree to this build as a new tree."
+	self.controls.poe2ImportSkills = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportGo, "RIGHT" }, { 8, 0, 90, 20 }, "Import Skills", function()
+		self:ImportBuildPlannerSkills(self.controls.poe2ImportFile:GetSelValue().path)
+	end)
+	self.controls.poe2ImportSkills.enabled = self.controls.poe2ImportGo.enabled
+	self.controls.poe2ImportSkills.tooltipText = "^7Adds the file's skills to this build as a new skill set."
 	self:RefreshBuildPlannerFiles()
 
 	-- validate the status of the api the first time
@@ -548,6 +553,26 @@ function ImportTabClass:ImportBuildPlannerTree(path)
 	end
 	if #warnings > 0 then
 		main:OpenMessagePopup("Tree Import", t_concat(warnings, "\n"))
+	end
+end
+
+function ImportTabClass:ImportBuildPlannerSkills(path)
+	local BuildExportPoE2 = require("Modules.BuildExportPoE2")
+	local buildTable, err = BuildExportPoE2.ReadFile(path)
+	if not buildTable then
+		main:OpenMessagePopup("Import Error", err)
+		return
+	end
+	local skillsTab = self.build.skillsTab
+	local skillSet = skillsTab:NewSkillSet(nil, type(buildTable.name) == "string" and buildTable.name or nil)
+	local unknown = BuildExportPoE2.ImportSkills(skillsTab, skillSet, buildTable)
+	skillsTab:SetActiveSkillSet(skillSet.id)
+	skillsTab:AddUndoState()
+	self:RefreshBuildPlannerSets()
+	self.build.viewMode = "SKILLS"
+
+	if #unknown > 0 then
+		main:OpenMessagePopup("Skill Import", s_format("%d unknown gem(s) were skipped:\n%s", #unknown, t_concat(unknown, "\n")))
 	end
 end
 
