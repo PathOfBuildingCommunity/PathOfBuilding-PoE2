@@ -477,6 +477,10 @@ describe("TestConfig", function()
 
 				assert.are.equals("test", newConfigSet.placeholder.testPlaceholder)
 			end)
+
+			it("Defaults Sigil of Power placeholder stages to 0", function()
+				assert.are.equals(0, build.configTab.placeholder.sigilOfPowerStages)
+			end)
 		end)
 	end)
 end)
