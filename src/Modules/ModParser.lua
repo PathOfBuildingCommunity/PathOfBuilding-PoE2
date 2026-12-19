@@ -26,6 +26,29 @@ local function combineToUpper(str, sepPattern)
 	return outStr
 end
 
+-- Table to map "status" like "Bleeding" to correct effect like "BleedImmune"
+local statusToEffectMap = {
+	["bleeding"] = "Bleed",
+	["blinded"] = "Blind",
+	["chilled"] = "Chill",
+	["cursed"] = "Curse",
+	["curses"] = "Curse",
+	["elemental ailments"] = "ElementalAilment",
+	["frozen"] = "Freeze",
+	["hindered"] = "Hinder",
+	["ignited"] = "Ignite",
+	["light stunned"] = "Stun",
+	["maimed"] = "Maim",
+	["poisoned"] = "Poison",
+	["shocked"] = "Shock",
+	-- NOTE: the following are possible, but not yet processed as of 2026-06-09
+	--["armour broken"] = "ArmourBreak",
+	--["critically hit"] = "Crit",
+	--["electrocuted"] = "Electrocute",
+	--["heavy stunned"] = "HeavyStun",
+	--["pinned"] = "Pin",
+}
+
 -- Convert condition verb forms to their proper condition variable names
 -- TODO better name? somehow combine with statusToEffectMap
 local function getConditionVar(verb)
@@ -33,6 +56,7 @@ local function getConditionVar(verb)
 		["curse"] = "Cursed",
 		["mark"] = "Marked",
 		["electrocute"] = "Electrocuted",
+		["shock"] = "Shocked",
 	}
 	return conditionMap[verb] or firstToUpper(verb)
 end
@@ -6667,29 +6691,6 @@ local flagTypes = {
 	["hindered"] = "Condition:Hindered",
 	["unnerved"] = "Condition:Unnerved",
 	["malediction"] = "HasMalediction",
-}
-
--- Table to map "status" like "Bleeding" to correct effect like "BleedImmune"
-local statusToEffectMap = {
-	["bleeding"] = "Bleed",
-	["blinded"] = "Blind",
-	["chilled"] = "Chill",
-	["cursed"] = "Curse",
-	["curses"] = "Curse",
-	["elemental ailments"] = "ElementalAilment",
-	["frozen"] = "Freeze",
-	["hindered"] = "Hinder",
-	["ignited"] = "Ignite",
-	["light stunned"] = "Stun",
-	["maimed"] = "Maim",
-	["poisoned"] = "Poison",
-	["shocked"] = "Shock",
-	-- NOTE: the following are possible, but not yet processed as of 2026-06-09
-	--["armour broken"] = "ArmourBreak",
-	--["critically hit"] = "Crit",
-	--["electrocuted"] = "Electrocute",
-	--["heavy stunned"] = "HeavyStun",
-	--["pinned"] = "Pin",
 }
 
 -- Build active skill name lookup
