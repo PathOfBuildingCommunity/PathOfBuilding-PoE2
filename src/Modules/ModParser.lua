@@ -1577,6 +1577,8 @@ local modTagList = {
 	["per enemy in close range"] = { tagList = { { type = "Condition", var = "AtCloseRange" }, { type = "Multiplier", var = "NearbyEnemies" } } },
 	["per enemy within (%d+) ?me?t?r?e?s?"] = function(num) return { tagList = { { type = "MultiplierThreshold", var = "enemyDistance", threshold = num * 10, upper = true }, { type = "Multiplier", var = "NearbyEnemies" } } } end,
 	["to you and allies"] = { },
+	["for affected targets"] = { },
+	["to affected targets"] = { },
 	["for each impale on enemy"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
 	["per impale on enemy"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
 	["per animated weapon"] = { tag = { type = "Multiplier", var = "AnimatedWeapon", actor = "parent" } },
@@ -7114,7 +7116,7 @@ local function parseMod(line, order)
 		if misc.addToAura then
 			if misc.onlyAddToBanners then
 				for i, effectMod in ipairs(modList) do
-					modList[i] = mod("ExtraAuraEffect", "LIST", { mod = effectMod }, { type = "SkillType", skillType = SkillType.Banner })
+					modList[i] = mod("ExtraAuraEffect", "LIST", { mod = effectMod }, { type = "Condition", var = "BannerPlanted" }, { type = "SkillType", skillType = SkillType.Banner })
 				end
 			else
 				-- Modifiers that add effects to your auras
