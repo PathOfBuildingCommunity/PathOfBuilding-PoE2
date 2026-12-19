@@ -2,8 +2,6 @@
 -- Game data (c) Grinding Gear Games
 
 -- Affinity bonuses in the order they are granted per Equipped Item with a modifier of the given tag.
-
--- spell-checker: disable
 return {
 	["greater aegis affinity"] = {
 		"15% of Elemental Damage taken Recouped as Energy Shield",
