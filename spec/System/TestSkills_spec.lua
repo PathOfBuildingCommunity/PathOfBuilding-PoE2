@@ -2919,20 +2919,80 @@ describe("TestSkills", function()
 		assert.are.equals("Flame Wall", build.calcsTab.calcsOutput.BuffList)
 	end)
 
-	it("Test Ancestral Call - Ancestral Boost calcs", function()
-		build.itemsTab:CreateDisplayItemFromRaw([[
-			New Item
-			Fanatic Greathammer
-			Quality: 0
-		]])
+	local function boostedStrike(weapon, skill, support)
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon .. "\nQuality: 0")
 		build.itemsTab:AddDisplayItem()
-
-		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1\nAncestral Call I 1/0  1")
+		build.skillsTab:PasteSocketGroup(skill .. " 20/0  1\n" .. support .. " 1/0  1")
+		build.configTab.input.enemyArmour = 0
+		build.configTab:BuildModList()
 		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
 
-		assert.True(build.calcsTab.calcsOutput.AvgAncestralCallDamageEffect ~= nil)
-		assert.True(build.calcsTab.calcsOutput.AncestralCallUptimeRatio ~= nil)
-		assert.are.equal(3, build.calcsTab.calcsOutput.StrikeTargets)
+	it("Ancestral Call averages two half-damage hits without changing the player's hit", function()
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ancestral Call I")
+		local hit, speed = out.AverageDamage, out.Speed
+		assert.are.equal(3, out.StrikeTargets)
+		assert.are.equal(2, out.AncestralSpiritCount)
+		assert.are.equal(hit / 2, out.AncestralSpiritDamage)
+		assert.near(hit * speed + hit / 5, out.TotalDPS, 0.0001)
+		assert.are.equal(2, out.MaxAncestralCallDamageEffect)
+
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		out = build.calcsTab.mainOutput
+		assert.are.equal(hit, out.AverageDamage)
+		assert.near(hit * speed * 2, out.TotalDPS, 0.0001)
+	end)
+
+	it("Ancestral Call copies the full boosted damage on each proc in Average mode", function()
+		build.configTab.input.customMods = "Ancestrally Boosted Attacks deal 100% increased Damage\nEmpowered Attacks deal 30% increased Damage\n40% of Physical Damage Converted to Fire Damage"
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ancestral Call II")
+		assert.True(out.MainHand.FireHitAverage > 0)
+		local spirit = out.AncestralSpiritDamage
+		assert.True(spirit > out.AverageDamage / 2)
+		assert.near(2, out.MaxAncestralCallDamageEffect, 0.0001)
+		assert.near(out.AverageDamage * out.Speed + 2 * spirit / 3, out.TotalDPS, 0.0001)
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.near(build.calcsTab.mainOutput.AverageDamage / 2, spirit, 0.0001)
+	end)
+
+	it("Ancestral Call cannot copy skills with usage conditions", function()
+		local out = boostedStrike("Greatsword", "Sandblast", "Ancestral Call II")
+		assert.True(out.TotalDPS > 0)
+		assert.are.equal(1, out.StrikeTargets)
+		assert.is_nil(out.AncestralCallUptimeRatio)
+		assert.is_nil(out.AncestralSpiritCount)
+
+		-- Unlike Glory-gated Strikes, Tempest Bell can still receive the boost.
+		newBuild()
+		out = boostedStrike("Wrapped Quarterstaff", "Tempest Bell", "Ancestral Call II")
+		assert.near(100 / (out.Speed * 3), out.BoostedAttackUptimeRatio, 0.0001)
+		assert.is_nil(out.AncestralSpiritCount)
+	end)
+
+	it("Ancestral Crescendo only copies the final Strike", function()
+		local out = boostedStrike("Wrapped Quarterstaff", "Ice Strike", "Ancestral Crescendo")
+		assert.is_nil(out.AncestralSpiritCount)
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { IceStrikePlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(2, build.calcsTab.mainOutput.AvgAncestralCallDamageEffect)
+
+		-- Crescendo still grants its boost, but Combo Finisher prevents the Ancestors using the skill.
+		build.skillsTab:PasteSocketGroup("Ice Strike 20/0  1\nAncestral Crescendo 1/0  1\nCombo Finisher I 1/0  1")
+		local comboGroupIndex = #build.skillsTab.socketGroupList
+		build.skillsTab.socketGroupList[comboGroupIndex].gemList[1].statSet = { IceStrikePlayer = 2 }
+		build.mainSocketGroup = comboGroupIndex
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(100, build.calcsTab.mainOutput.BoostedAttackUptimeRatio)
+		assert.is_nil(build.calcsTab.mainOutput.AncestralSpiritCount)
 	end)
 
 	it("Test chance to empower additional attacks contributes to average count", function()

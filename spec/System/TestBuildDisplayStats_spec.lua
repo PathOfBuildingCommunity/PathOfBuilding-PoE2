@@ -33,6 +33,23 @@ describe("Build display stats", function()
 		end
 	end
 
+	it("shows combined damage for Ancestral Call in Max Hit mode without ailments", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nFanatic Greathammer\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("skillId:Melee2HMacePlayer Mace Strike 20/0  1\nAncestral Call II 1/0  1")
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local out = build.calcsTab.mainOutput
+		assert.near(out.AverageDamage + 2 * out.AncestralSpiritDamage, out.CombinedAvg, 0.0001)
+		assert.is_not_nil(getSidebarLine("Combined Total Damage"))
+		build.skillsTab.socketGroupList[1].gemList[2].enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_nil(getSidebarLine("Combined Total Damage"))
+	end)
+
 	it("only underlines sidebar stats with a visible breakdown", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		runCallback("OnFrame")
