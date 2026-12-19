@@ -51,6 +51,52 @@ describe("TestTriggers", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("charges Plague Bearer from only the strongest poison source and releases a fixed physical hit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Plague Bearer 20/20  1")
+		local nova = build.skillsTab.socketGroupList[1]
+		nova.includeInFullDPS = true
+		selectSkill(1, 2)
+		assert.are.equal("PlagueBearerNovaPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+		assert.are.equal(0, build.calcsTab.mainOutput.TotalDPS)
+		assert.are.equal(0, build.calcsTab.mainOutput.Speed)
+
+		local function addCloud(name, id)
+			build.skillsTab:PasteSocketGroup(name .. " 20/0  1")
+			local index = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[index]
+			group.gemList[1].statSet = { [id] = 2 }
+			group.gemList[1].statSetCalcs = { [id] = 2 }
+			group.includeInFullDPS = true
+			selectSkill(index, 1)
+			return build.calcsTab.mainOutput.PoisonDPSUnmitigated
+		end
+		local gas = addCloud("Gas Arrow", "GasArrowPlayer")
+		local regular = addCloud("Poisonburst Arrow", "PoisonBurstArrowPlayer")
+		assert.is_true(gas > 0 and regular > 0)
+		selectSkill(1, 2)
+		local output = build.calcsTab.mainOutput
+		local capacity = build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "PlagueBearerMaxDamage")
+		assertNear(math.max(gas, regular) * 0.08, output.PlagueBearerStorage)
+		assertNear(output.PlagueBearerStorage / capacity, output.Speed)
+		assertNear(capacity, output.PhysicalStoredHitMin)
+		assert.is_true(output.NecroticPoison and output.PoisonDPS > 0)
+		assert.is_true(output.FullDPS > output.TotalDPS + output.PoisonDPS)
+		local storage = output.PlagueBearerStorage
+		setConfig("customMods", "100% more Damage\nAdds 5000000 to 5000000 Physical Damage to Attacks")
+		output = build.calcsTab.mainOutput
+		assert.is_true(output.PlagueBearerStorage > storage)
+		assert.is_true(output.PlagueBearerChargeTime < output.Time)
+		assertNear(1 / data.skills.PlagueBearerNovaPlayer.castTime, output.Speed)
+		assertNear(capacity, output.PhysicalStoredHitMax)
+		assertNear(capacity, output.PhysicalStoredCritMax)
+		setConfig("enemyArmour", 100000)
+		output = build.calcsTab.mainOutput
+		assertNear(capacity, output.PhysicalStoredHitMax)
+		assert.is_true(output.PhysicalHitAverage < capacity)
+	end)
+
 	describe("Meta gem Energy", function()
 		it("Maximum Energy is 100 per second of base cast time of the socketed skill", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")

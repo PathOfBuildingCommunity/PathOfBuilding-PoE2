@@ -686,6 +686,7 @@ local function calcCooldownAlignmentImpact(sourceRate, cooldown, chance, noConsu
 end
 
 ---@class TriggerConfig
+---@field triggerHandler (fun(env: Env, actor: Actor, config: TriggerConfig))? Defaults to defaultTriggerHandler
 ---@field comparer (fun(cachedData: CachedSkillData, sourceData: CachedSkillData?): any)? Picks the best source, defaults to the fastest
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? Which of the player's hits can trigger
 ---@field triggerOnUse boolean? Triggers when the source is used, so its hit and Critical Hit chance don't matter
@@ -1027,8 +1028,54 @@ local elementalExpressionAttributes = {
 	["Arcing Bolt"] = "Dex",
 }
 
+-- Assume full releases against a single target sustained by one skill at a time.
+local function plagueBearer(env, actor)
+	local nova, output = actor.mainSkill, actor.output
+	local capacity = actor.modDB:Sum("BASE", nil, "PlagueBearerMaxDamage")
+	local percent = actor.modDB:Sum("BASE", nil, "PlagueBearerStorageRate")
+	local bestDPS, source = 0, nil
+	if capacity > 0 and percent > 0 then
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id ~= "PlagueBearerNovaPlayer" and isHitSource(env, skill, nil, true) then
+				local cached = getSourceData(env, skill)
+				local dps = cached and cached.Env.player.output.PoisonDPSUnmitigated or 0
+				if dps > bestDPS then
+					bestDPS, source = dps, skill
+				end
+			end
+		end
+	end
+	output.PlagueBearerStored = source and capacity or 0
+	output.PlagueBearerStorage = bestDPS * percent / 100
+	nova.skillData.unscalableDamage = true
+	nova.skillData.PhysicalMin = output.PlagueBearerStored
+	nova.skillData.PhysicalMax = output.PlagueBearerStored
+	if not source then
+		nova.infoMessage = "No active poison source for Plague Bearer"
+		return
+	end
+	local name = calcs.getActiveSkillDisplayName(source)
+	nova.infoMessage = "Plague Bearer source: " .. name
+	output.PlagueBearerChargeTime = capacity / output.PlagueBearerStorage
+	nova.skillModList:NewMod("AreaOfEffect", "MORE", nova.skillData.areaPerStoredPercent * 100, nova.activeEffect.grantedEffect.modSource)
+	if actor.breakdown then
+		actor.breakdown.PlagueBearerStorage = {
+			"Strongest poison source on one target: " .. name,
+			s_format("%.2f ^8(poison DPS before mitigation)", bestDPS),
+			s_format("x %g%% ^8(stored per second)", percent),
+			s_format("= %.2f", output.PlagueBearerStorage),
+		}
+		actor.breakdown.PlagueBearerChargeTime = {
+			s_format("%d ^8(maximum stored damage)", capacity),
+			s_format("/ %.2f ^8(damage stored per second)", output.PlagueBearerStorage),
+			s_format("= %.2fs ^8(time to fully charge)", output.PlagueBearerChargeTime),
+		}
+	end
+end
+
 ---@type table<string, TriggerConfig>
 local configTable = {
+	["PlagueBearerNovaPlayer"] = { triggerHandler = plagueBearer },
 	-- Unless the wording excludes them, triggered skills can trigger these. Energy can't be gained from triggered skills
 	-- Invoker
 	["ElementalExpressionTriggeredPlayer"] = {
@@ -1102,7 +1149,8 @@ function calcs.triggers(env, actor)
 	end
 	local triggerConfig = configTable[actor.mainSkill.activeEffect.grantedEffect.id]
 	if triggerConfig then
-		defaultTriggerHandler(env, actor, triggerConfig)
+		local handler = triggerConfig.triggerHandler or defaultTriggerHandler
+		handler(env, actor, triggerConfig)
 		return
 	end
 	-- Only Energy based meta gems are handled here. Other triggers such as Blasphemy keep their own flags
