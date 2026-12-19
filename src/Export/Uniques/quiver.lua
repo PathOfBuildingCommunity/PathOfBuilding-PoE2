@@ -47,6 +47,14 @@ UniqueArrowsReturnAfterPiercingXTimes1
 UniqueProjectileIncreasedCriticalHitChancePerPierce1
 UniqueProjectileIncreasedDamagePerPierce1
 ]],[[
+Spinehail
+Penetrating Quiver
+UniqueMinionReservationEfficiency1
+UniqueMinionReviveSpeed6
+UniqueSacrificedMinionBowAttacksArePinning1
+UniqueSacrificedMinionBowAttacksGainPhysical1
+UniqueSacrificeMinionToFireAdditionalArrows1
+]],[[
 The Lethal Draw
 Sacral Quiver
 League: Dawn of the Hunt
@@ -60,7 +68,13 @@ UniqueArrowPierceChance1
 ]],[[
 Murkshaft
 Toxic Quiver
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
+Base Implicits: false
+Implicits: 2
+{version:1}QuiverImplicitChanceToPoison1
+{version:2}QuiverImplicitPoisonMagnitude1
 UniqueTriggerPoisonToadOnKill
 UniqueAddedPhysicalDamage6
 UniqueManaGainedFromEnemyDeath11
@@ -80,5 +94,17 @@ UniqueAddedPhysicalDamage5
 UniqueIncreasedPhysicalDamageReductionRating4
 UniqueProjectileSpeed3
 UniqueBlockPercent2
+]],[[
+The Thaumic Draw
+Volant Quiver
+UniqueArchmageAffectsAttacks1
+UniqueGrantsArchmageSkill1
+UniqueGrantsManaTempestSkill1
+UniqueIncreasedAttackSpeed18
+UniqueIncreasedMana56
+UniqueManaFlaskRecovery1
+UniqueManaLeechAlsoBasedOnLightningDamage1
+UniqueManaLeechLocal3
+UniqueManaTempestAffectsAttacks1
 ]],
 }

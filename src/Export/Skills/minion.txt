@@ -430,4 +430,40 @@ statMap = {
 #flags auto
 #mods
 #skillEnd
+
+skills["InfernalLegion"] = {
+	name = "Infernal Legion",
+	hidden = true,
+	skillTypes = { [SkillType.Damage] = true, },
+	qualityStats = {
+	},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Infernal Legion",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				fakeHit = true,
+			},
+			baseMods = {
+				mod("IgniteStacks", "OVERRIDE", 1),
+				mod("EnemyIgniteChance", "BASE", 100),
+				flag("NeverCrit"),
+				mod("IgniteFireHitDamage", "OVERRIDE", 1, 0, 0, { type = "Multiplier", var = "InfernalLegionBaseDamage" }),
+				skill("radius", 1, { type = "Multiplier", var = "InfernalLegionRadius" }),
+			},
+			constantStats = {
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+	}
+}
+
 end

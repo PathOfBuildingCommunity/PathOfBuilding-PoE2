@@ -152,9 +152,25 @@ local function addRuneforgingImplicits(item, bases)
 	for line in (item.base.implicit or ""):gmatch("[^\n]+") do
 		originalBaseImplicits[line] = true
 	end
-	local existingItemImplicits = { }
+	-- A legacy implicit can match a craft that still needs the line on newer versions.
+	-- An empty set means the item already supplies it on every version.
+	local missingVersions = { }
 	for _, modLine in ipairs(item.implicitModLines) do
-		existingItemImplicits[modLine.line] = true
+		local missing = missingVersions[modLine.line]
+		if not modLine.versionList then
+			missingVersions[modLine.line] = { }
+		else
+			if not missing then
+				missing = { }
+				for version in ipairs(item.versionList) do
+					missing[version] = true
+				end
+				missingVersions[modLine.line] = missing
+			end
+			for version in pairs(modLine.versionList) do
+				missing[version] = nil
+			end
+		end
 	end
 	-- Only update original lines below, not the crafted implicits appended here.
 	local originalImplicitCount = #item.implicitModLines
@@ -166,9 +182,11 @@ local function addRuneforgingImplicits(item, bases)
 			implicitIndex += 1
 			craftImplicits[line] = true
 			-- Add only new base implicits; keep existing unique overrides intact.
-			if not originalBaseImplicits[line] and not existingItemImplicits[line] then
+			local versions = missingVersions[line]
+			if not originalBaseImplicits[line] and (not versions or next(versions)) then
 				t_insert(item.implicitModLines, {
 					line = line,
+					versionList = versions,
 					range = 1,
 					modTags = baseData.implicitModTypes and baseData.implicitModTypes[implicitIndex],
 					baseVariantList = { [baseId] = true },
@@ -336,6 +354,75 @@ local function checkSubstitutionCombinations(i, numSubstitutions, indices, line,
 		end
 		table.remove(indices)
 	end
+end
+
+-- A number such as 5, -5 or 1.5
+itemLib.numberPattern = "%-?%d+%.?%d*"
+-- A range such as (5-8) or (-10--5)
+itemLib.rangePattern = "%(" .. itemLib.numberPattern .. "%-" .. itemLib.numberPattern .. "%)"
+-- Line flags that are kept on crafted affixes
+itemLib.affixFlags = { "fractured", "desecrated", "crafted" }
+
+-- Returns where a value rolled within its range, from 0 to 1
+function itemLib.getRollRange(value, min, max)
+	value, min, max = tonumber(value), tonumber(min), tonumber(max)
+	return max > min and round((value - min) / (max - min), 6) or 0.5
+end
+
+-- Returns the range of each line of a mod, and the number of values that roll in the mod
+-- A single range applies to every value, while a list of ranges has one range for each value, continuing across the lines
+function itemLib.getModLineRanges(mod, range)
+	local lineRanges = { }
+	local rollCount = 0
+	for i, line in ipairs(mod) do
+		local _, lineRollCount = line:gsub(itemLib.rangePattern, "")
+		if type(range) == "table" then
+			lineRanges[i] = { unpack(range, rollCount + 1, rollCount + lineRollCount) }
+		else
+			lineRanges[i] = range
+		end
+		rollCount = rollCount + lineRollCount
+	end
+	return lineRanges, rollCount
+end
+
+-- Returns the mods that can be crafted on items of a base
+function itemLib.getAffixPool(base)
+	return (base.subType and data.itemMods[base.type .. base.subType])
+		or data.itemMods[base.type]
+		or data.itemMods.Item
+end
+
+-- Returns the lines that a mod line can roll as when its value is shown as a name, e.g. "Legacy of (1-14)"
+-- Each option has the value as index and the line with the name filled in
+function itemLib.getLookupOptions(line)
+	local key = line:gsub(itemLib.rangePattern, "#"):gsub("%d+", "#")
+	local _, count = key:gsub("#", "")
+	local scalability = count == 1 and data.modScalability[key]
+	local formats = scalability and scalability[1] and scalability[1].formats
+	local lookup = formats and data.statLookups[formats[1]]
+	if not lookup then
+		return
+	end
+	local min, max = line:match("%((%d+)%-(%d+)%)")
+	min = tonumber(min or line:match("%d+"))
+	local options = { }
+	for index = min, tonumber(max) or min do
+		local name = lookup[index]
+		if name then
+			t_insert(options, { index = index, line = key:gsub("#", function() return name end) })
+		end
+	end
+	return options
+end
+
+-- Creates a mod line for line number index of a mod
+function itemLib.newModLine(mod, index, line)
+	local modLine = { line = line, order = mod.statOrder[index], type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable }
+	if mod.type == "Prefix" or mod.type == "Suffix" then
+		modLine[mod.type:lower()] = true
+	end
+	return modLine
 end
 
 -- Apply range value (0 to 1) to a modifier that has a range: "(x-x)" or "(x-x) to (x-x)"

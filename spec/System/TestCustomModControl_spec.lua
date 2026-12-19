@@ -207,10 +207,9 @@ describe("Custom modifier controls", function()
 
 		configTab.customModsBlockControls[1].controls.titleEdit:SetText("Bossing", true)
 
-		-- mod 1 is interlude quest reward life
 		local customMods = configTab.modList:Tabulate("BASE", nil, "Life")
-		assert.are.equal(2, #customMods)
-		assert.are.equal("Custom:Bossing", customMods[2].mod.source)
+		assert.are.equal(1, #customMods)
+		assert.are.equal("Custom:Bossing", customMods[1].mod.source)
 
 		build.buildFlag = true
 		runCallback("OnFrame")

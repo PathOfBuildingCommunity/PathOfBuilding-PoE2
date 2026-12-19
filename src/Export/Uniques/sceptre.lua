@@ -3,6 +3,24 @@
 return {
 -- Weapon: Sceptre
 [[
+Death's Hand
+Clasped Sceptre
+UniqueAllMinionDamageCanFreeze1
+UniqueGainUnholyMightWhenYourMinionsRevive1
+UniqueLocalIncreasedSpiritPercent5
+UniqueMinionLife7
+UniqueMinionReviveSpeed4
+UniqueMinionsGainUnholyMightOnRevive1
+]],[[
+Hand of Weeping Black
+Rattling Sceptre
+UniqueNearbyAlliesAddedPhysicalDamage1
+UniqueNoLocalSpirit1
+UniqueRaisedZombiesAlwaysEmpowered1
+UniqueRaisedZombiesInfiniteDuration1
+UniqueRaisedZombiesUseNoCorpsesOrCharges1
+UniqueTakePhysicalDamageOnRaisingZombies1
+]],[[
 The Dark Defiler
 Rattling Sceptre
 Variant: Pre 0.1.1
@@ -45,6 +63,8 @@ UniqueBaseLifeRegenToAllies1
 ]],[[
 Guiding Palm of the Eye
 Shrine Sceptre
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
@@ -55,9 +75,12 @@ UniqueBaseLifeRegenToAllies1
 UniqueIntelligence42
 UniqueLightRadius9
 UniqueColdShrine1
+{version:2}UniqueLocalIncreasedSpiritPercent7
 ]],[[
 Guiding Palm of the Heart
 Shrine Sceptre
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
@@ -68,9 +91,12 @@ UniqueBaseLifeRegenToAllies1
 UniqueStrength43
 UniqueLightRadius9
 UniqueFireShrine1
+{version:2}UniqueLocalIncreasedSpiritPercent6
 ]],[[
 Guiding Palm of the Mind
 Shrine Sceptre
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
@@ -81,9 +107,12 @@ UniqueBaseLifeRegenToAllies1
 UniqueDexterity44
 UniqueLightRadius9
 UniqueLightningShrine1
+{version:2}UniqueLocalIncreasedSpiritPercent8
 ]],[[
 Palm of the Dreamer
 Shrine Sceptre
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Base Implicits: false
 Implicits: 1
@@ -94,9 +123,12 @@ UniqueLightRadius20
 SkillEffectDurationUnique__4
 UniqueDamageGainedAsChaos1
 UniqueChaosShrine1
+{version:2}UniqueLocalIncreasedSpiritPercent9
 ]],[[
 Sacred Flame
 Shrine Sceptre
+Version: Pre 1.0.0
+Version: Current
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
 Base Implicits: false
 Implicits: 1
@@ -105,6 +137,7 @@ UniqueDamageGainedAsFire1
 UniqueNearbyAlliesDamageAsFire1
 UniqueNearbyAlliesPercentLifeRegeneration1
 UniqueEnemiesInPresenceLowestResistance1
+{version:2}UniqueLocalIncreasedSpiritPercent10
 ]],[[
 Sylvan's Effigy
 Stoic Sceptre
@@ -115,5 +148,13 @@ UniqueNearbyAlliesLifeRegeneration1
 UniqueAllAttributes19
 UniqueCompanionDamageAgainstMarkedTargets1
 UniqueUnlimitedCompanionsOfDifferentTypes1
+]],[[
+The Sands of Time
+Chronal Sceptre
+UniqueLocalIncreasedSpiritPercent11
+UniqueSandsOfTimeCastSpeedPerUniqueSpell1
+UniqueSandsOfTimeManaRegenPerReservedSpirit1
+UniqueSandsOfTimeSpellDamagePerUnreservedSpirit1
+UniqueTriggerSuspendInTimeOnSpellCast1
 ]],
 }

@@ -78,9 +78,14 @@ local function buildPassives(spec)
 		-- vanilla PassiveSkills table the loader looks up.
 		if idStr and type(nodeId) == "number" and nodeId < 65536 then
 			local note = notes[nodeId]
+			local override = spec.hashOverrides and spec.hashOverrides[nodeId]
 			local obj = { id = idStr, weapon_set = node.allocMode }
 			if note and note ~= "" then
 				obj.additional_text = note
+			elseif override and override.isAttribute and override.dn then
+				-- The game id identifies the node, not its selected attribute.
+				-- BuildPassive exposes only hover text for this choice.
+				obj.additional_text = "Allocate " .. override.dn
 			end
 			t_insert(out, obj)
 		end
