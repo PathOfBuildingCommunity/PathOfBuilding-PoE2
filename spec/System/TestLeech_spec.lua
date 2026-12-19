@@ -147,6 +147,45 @@ describe("TestLeech", function()
 			assert.are.near(expectedAmt, output.EnergyShieldLeechAmountTotal, 1e-4, "EnergyShieldLeechAmountTotal")
 		end)
 
+		it("does not grant leech on fakeHit skills such as Gas Arrow's Gas Cloud", function()
+			equipItem([[
+				Rarity: Rare
+				Test Bow
+				Shortbow
+				Quality: 0
+				Adds 100 to 100 Physical Damage
+			]], "Weapon 1")
+			setEnemyLevel(1)
+			setCustomMods([[
+				Leech 5% of Physical Damage as Life
+				Leech 4% of Physical Damage as Mana
+				Leech 3% of Physical Damage as Energy Shield
+			]])
+
+			-- Positive control: statSet 1 (Arrow) is a real hit and leeches normally
+			local arrowOut = addSkill("Gas Arrow 20/0  1")
+			local gem = build.skillsTab.socketGroupList[build.mainSocketGroup].gemList[1]
+			assert.is_falsy(build.calcsTab.mainEnv.player.mainSkill.skillFlags.fakeHit)
+			assertGreater(arrowOut.LifeLeechRateTotal, 0, "Arrow LifeLeechRateTotal")
+			assertGreater(arrowOut.ManaLeechRateTotal, 0, "Arrow ManaLeechRateTotal")
+			assertGreater(arrowOut.EnergyShieldLeechRateTotal, 0, "Arrow EnergyShieldLeechRateTotal")
+
+			-- Negative control: statSet 2 (Gas Cloud) has fakeHit = true and must not leech
+			local grantedEffect = gem.grantedEffect or gem.gemData.grantedEffect
+			gem.statSet = gem.statSet or { }
+			gem.statSetCalcs = gem.statSetCalcs or { }
+			gem.statSet[grantedEffect.id] = 2
+			gem.statSetCalcs[grantedEffect.id] = 2
+			local cloudOut = recalculate()
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillFlags.fakeHit)
+			assert.are.equals(0, cloudOut.LifeLeechAmountTotal, "Gas Cloud LifeLeechAmountTotal")
+			assert.are.equals(0, cloudOut.ManaLeechAmountTotal, "Gas Cloud ManaLeechAmountTotal")
+			assert.are.equals(0, cloudOut.EnergyShieldLeechAmountTotal, "Gas Cloud EnergyShieldLeechAmountTotal")
+			assert.are.equals(0, cloudOut.LifeLeechRateTotal, "Gas Cloud LifeLeechRateTotal")
+			assert.are.equals(0, cloudOut.ManaLeechRateTotal, "Gas Cloud ManaLeechRateTotal")
+			assert.are.equals(0, cloudOut.EnergyShieldLeechRateTotal, "Gas Cloud EnergyShieldLeechRateTotal")
+		end)
+
 		it("treats 'Leeches X% of Physical Damage' on a weapon as local to that weapon", function()
 			equipItem([[
 				Leech Mace

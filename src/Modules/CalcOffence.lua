@@ -4696,7 +4696,7 @@ function calcs.offence(env, actor, activeSkill)
 			-- For simplicity's sake, I am assuming all other damage types roll their average, rather than e.g.
 			-- calculating the chance that one type rolls "max" and all others "min" and everything in between, as the chances for that are not evenly distributed
 			for _, dmgType in ipairs(dmgTypeList) do
-				if skillFlags.hit and canDeal[dmgType] then
+				if skillFlags.hit and not skillFlags.fakeHit and canDeal[dmgType] then
 					output["LifeLeechFrom" .. dmgType] = 0
 					output["ManaLeechFrom" .. dmgType] = 0
 					output["EnergyShieldLeechFrom" .. dmgType] = 0
