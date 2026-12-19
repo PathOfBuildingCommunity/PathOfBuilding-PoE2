@@ -100,4 +100,30 @@ describe("TestAilments", function()
 		runCallback("OnFrame")
 		assert.are.equals(1.21, build.calcsTab.mainOutput.ShockEffectMod)
 	end)
+
+	it("grants additional poison stack for Viper Strike while dual wielding", function()
+		local d1 = new("Item"):Item([[
+Rarity: Rare
+Main Dagger
+Glass Shank
+]])
+		build.itemsTab:AddItem(d1, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(d1.id)
+		build.skillsTab:PasteSocketGroup("Viper Strike 20/0  1\n")
+		build.itemsTab:PopulateSlots()
+		runCallback("OnFrame")
+		local oneHandStacks = build.calcsTab.mainOutput.PoisonStacksMax
+
+		local d2 = new("Item"):Item([[
+Rarity: Rare
+Off Dagger
+Glass Shank
+]])
+		build.itemsTab:AddItem(d2, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(d2.id)
+		build.itemsTab:PopulateSlots()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(oneHandStacks + 1, build.calcsTab.mainOutput.PoisonStacksMax)
+	end)
 end)

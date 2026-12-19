@@ -1498,6 +1498,10 @@ return function(mod, flag, skill)
 	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
+["number_of_additional_poison_stacks_while_dual_wielding"] = {
+	flag("PoisonCanStack", { type = "Condition", var = "DualWielding" }),
+	mod("PoisonStacks", "BASE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+},
 ["base_chance_to_ignite_%"] = {
 	mod("EnemyIgniteChance", "BASE", nil),
 },
