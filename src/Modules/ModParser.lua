@@ -1933,6 +1933,7 @@ local modTagList = {
 	["while there is only one nearby enemy"] = { tagList = { { type = "Multiplier", var = "NearbyEnemies", limit = 1 }, { type = "Condition", var = "OnlyOneNearbyEnemy" } } },
 	["while t?h?e?r?e? ?i?s? ?a rare or unique enemy i?s? ?nearby"] = { tag = { type = "ActorCondition", actor = "enemy", varList = { "NearbyRareOrUniqueEnemy", "RareOrUnique" } } },
 	["while a rare or unique enemy is in your presence"] = { tag = { type = "ActorCondition", actor = "enemy", varList = { "NearbyRareOrUniqueEnemy", "RareOrUnique" } } },
+	["while a single rare or unique enemy is in your presence"] = { tagList = { { type = "MultiplierThreshold", var = "NearbyRareOrUniqueEnemies", threshold = 1 }, { type = "Condition", var = "AtMostOneNearbyRareOrUniqueEnemy" } } },
 	["against enemies that have exited your presence recently"] = { tag = { type = "ActorCondition", actor = "enemy", var = "ExitedPresenceRecently" } },
 	["against enemies that have entered your presence recently"] = { tag = { type = "ActorCondition", actor = "enemy", var = "EnteredPresenceRecently" } },
 	["if you[' ]h?a?ve been stunned recently"] = { tag = { type = "Condition", var = "StunnedRecently" } },
@@ -2651,6 +2652,7 @@ local specialModList = {
 	["(%d+)%% life recovery from flasks also applies to runic ward"] = function(num) return { mod("LifeFlaskRecoveryAppliesToWard", "BASE", num) } end,
 	["using a mana flask grants guard equal to (%d+)%% of flask's recovery amount for 4 seconds"] = function(num) return { mod("GuardFromManaFlaskRecovery", "BASE", num) } end,
 	["life flasks applied to you grant guard for 4 seconds equal to (%d+)%% of the life recovery they apply"] = function(num) return { mod("GuardFromLifeFlaskRecovery", "BASE", num) } end,
+	["also grants (%d+) guard"] = function(num) return { mod("GuardAbsorbRate", "BASE", 100), mod("GuardAbsorbLimit", "MAX", num) } end,
 	["non%-instant mana recovery from flasks is also recovered as life"] = { flag("ManaFlaskAppliesToLife") },
 	["life leech effects recover energy shield instead while on full life"] = { flag("ImmortalAmbition", { type = "Condition", var = "FullLife" }, { type = "Condition", var = "LeechingLife" }) },
 	["shepherd of souls"] = { mod("Damage", "MORE", -30, { type = "SkillType", skillType = SkillType.Vaal, neg = true }) },
@@ -3441,6 +3443,10 @@ local specialModList = {
 		mod("PhysicalMin", "BASE", 1, { type = "PercentStat", stat = "LifeCost", percent = num, floor = true }, { type = "StatThreshold", stat = "LifeUnreserved", thresholdStat = "LifeCost" }),
 		mod("PhysicalMax", "BASE", 1, { type = "PercentStat", stat = "LifeCost", percent = num, floor = true }, { type = "StatThreshold", stat = "LifeUnreserved", thresholdStat = "LifeCost" }),
 	} end,
+	["attacks gain added physical damage equal to (%d+)%% of their life cost"] = function(num) return {
+		mod("PhysicalMin", "BASE", 1, nil, ModFlag.Attack, { type = "PercentStat", stat = "LifeCost", percent = num, floor = true }),
+		mod("PhysicalMax", "BASE", 1, nil, ModFlag.Attack, { type = "PercentStat", stat = "LifeCost", percent = num, floor = true }),
+	} end,
 	["gain maximum life instead of maximum energy shield from equipped armour items"] = { flag("ConvertArmourESToLife") },
 	-- Mercenary - Gemling
 	["attribute requirements of gems can be satisi?fied by your highest attribute"] = { flag("GemAttributeRequirementsSatisfiedByHighestAttribute") },
@@ -3517,6 +3523,9 @@ local specialModList = {
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
 	},
+	["other idols socketed in this item gain the benefits of their bonded modifiers"] = {
+		flag("SocketedIdolsUseBondedModifiers"),
+	},
 	["idols socketed in this item gain the benefits of their bonded modifiers"] = {
 		flag("SocketedIdolsUseBondedModifiers"),
 	},
@@ -3525,6 +3534,9 @@ local specialModList = {
 	["has ([%+%-]%d+) to evasion rating per player level"] = function(num) return { mod("EvasionPerLevel", "BASE", num) } end,
 	["has ([%+%-]%d+) to maximum energy shield per player level"] = function(num) return { mod("EnergyShieldPerLevel", "BASE", num) } end,
 	["has ([%+%-]%d+) to maximum runic ward per player level"] = function(num) return { mod("WardPerLevel", "BASE", num) } end,
+	["has ([%+%-]%d+) to evasion rating per 2 player levels"] = function(num) return { mod("EvasionPerLevel", "BASE", num / 2) } end,
+	["has ([%+%-]%d+) to maximum energy shield per 2 player levels"] = function(num) return { mod("EnergyShieldPerLevel", "BASE", num / 2) } end,
+	["has ([%+%-]%d+) to maximum runic ward per 2 player levels"] = function(num) return { mod("WardPerLevel", "BASE", num / 2) } end,
 	["reflects your other ring"] = {
 		-- Display only. For Kalandra's Touch.
 	},
@@ -4926,7 +4938,7 @@ local specialModList = {
 	["skeleton warriors are permanent minions and follow you"] = { flag("RaisedSkeletonPermanentDuration", { type = "SkillName", skillName = "Summon Skeletons" }) }, -- typo never existed except in some items generated by PoB
 	["summoned skeleton warriors are permanent and follow you"] = { flag("RaisedSkeletonPermanentDuration", { type = "SkillName", skillName = "Summon Skeletons" }) },
 	["minions recoup (%d+)%% of damage taken as life"] = function(num) return { mod("MinionModifier", "LIST", { mod = mod("LifeRecoup", "BASE", num) }) } end,
-	["temporary minion skills have %+(%d+) to limit of minions summoned"] = function(num) return { mod("ActiveMinionLimit", "BASE", num, { type = "BaseFlag", baseFlag = "duration", neg = true }) } end,
+	["temporary minion skills have %+(%d+) to limit of minions summoned"] = function(num) return { mod("ActiveMinionLimit", "BASE", num, { type = "BaseFlag", baseFlag = "duration" }) } end,
 	["every five rage also grants you (%d+)%% increased movement speed"] = function(num) return {mod("MovementSpeed", "INC", num, { type = "PerStat", stat = "Rage", div = 5 })} end,
 	["every rage also grants you (%d+)%% increased minion damage"] = function(num) return {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", num, { type = "Multiplier", var = "RageEffect", actor = "player" }) }),
@@ -5784,6 +5796,8 @@ local specialModList = {
 	["skill gems have (%d+)%% more attribute requirements"] = function(num) return { mod("GlobalGemAttributeRequirements", "MORE", num) } end,
 	["skill gems have no attribute requirements"] = function(num) return { mod("GlobalGemAttributeRequirements", "MORE", -100) } end,
 	["triple attribute requirements of martial weapons"] = function() return { mod("GlobalWeaponAttributeRequirements", "MORE", 200) } end,
+	["martial weapons have (%d+)%% reduced attribute requirements"] = function(num) return { mod("GlobalWeaponAttributeRequirements", "INC", -num) } end,
+	["martial weapons have (%d+)%% increased attribute requirements"] = function(num) return { mod("GlobalWeaponAttributeRequirements", "INC", num) } end,
 	["strength can satisfy other attribute requirements of melee weapons and melee skills"] = { flag("StrengthSatisfiesMeleeWeaponsAndSkills") },
 	["mana reservation of herald skills is always (%d+)%%"] = function(num) return { mod("SkillData", "LIST", { key = "ManaReservationPercentForced", value = num }, { type = "SkillType", skillType = SkillType.Herald }) } end,
 	["([%a%s]+) reserves no mana"] = function(_, name) return {

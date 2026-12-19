@@ -1151,6 +1151,14 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 
 					local selectedSlot = getSelectedSlot()
 					local itemsSafe = self:FilterToSafeItems(items, selectedSlot and selectedSlot.slotName)
+					for i, _ in ipairs(itemsSafe) do
+						local item = new("Item"):Item(itemsSafe[i].item_string)
+						-- assume the user will add quality if they buy the item
+						if item.base then
+							item:NormaliseQuality()
+							itemsSafe[i].item_string = item:BuildRaw()
+						end
+					end
 
 					if self.tradeQueryGenerator.lastAugmentBehaviour == "Copy Current" or self.tradeQueryGenerator.lastAnointBehaviour == "Copy Current" then
 						for i, _ in ipairs(itemsSafe) do
