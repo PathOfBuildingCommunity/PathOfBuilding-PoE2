@@ -612,6 +612,21 @@ function PassiveTreeClass:ProcessNode(node)
 			self:ProcessStats(switchNode)
 		end
 	end
+
+	-- Cache all choices for display and search without adding their effects to modList.
+	if node.isMultipleChoiceVariant then
+		node.sd = copyTable(node.stats)
+		for _, option in ipairs(node.options) do
+			t_insert(node.sd, option.dn)
+			t_insert(node.mods, { isVariantName = true })
+			for i, line in ipairs(option.sd) do
+				if not isValueInArray(node.stats, line) then
+					t_insert(node.sd, line)
+					t_insert(node.mods, option.mods[i])
+				end
+			end
+		end
+	end
 end
 
 -- Checks if a given image is present and downloads it from the given URL if it isn't there

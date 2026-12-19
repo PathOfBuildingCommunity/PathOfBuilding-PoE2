@@ -106,7 +106,7 @@ describe("TestAttacks", function()
 		local statSet = build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet
 		assert.are.equals("Explosion", statSet.statSet.label)
 		local skillFlags = statSet.skillFlags
-		assert.is_true(skillFlags.attack)
+		assert.is_true(skillFlags.nonWeaponAttack)
 		assert.is_true(skillFlags.area)
 		local baseAreaMod = build.calcsTab.mainOutput.AreaOfEffectMod
 		local baseRadius = build.calcsTab.mainOutput.AreaOfEffectRadius
@@ -512,7 +512,7 @@ describe("TestAttacks", function()
 		return 2 / (1/a + 1/b)
 	end
 	
-	it("correctly calculates dual wield DPS for double hits", function()
+	it("correctly calculates dual wield DPS for alternating hits", function()
 		setupDualWieldTestConditions()
 		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 		runCallback("OnFrame")
@@ -531,9 +531,9 @@ describe("TestAttacks", function()
 		local combinedAvgDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.equals(round((mainHandAvgDmg + offHandAvgDmg) / 2, 4), round(combinedAvgDmg, 4))
 
-		-- DPS (hits twice per attack)
+		-- Mace Strike alternates hands; combinedSpeed is the total hit rate.
 		local combinedDPS = build.calcsTab.mainOutput.TotalDPS
-		assert.are.equals(round(combinedAvgDmg * combinedSpeed * 2,4), round(combinedDPS,4))
+		assert.are.equals(round(combinedAvgDmg * combinedSpeed, 4), round(combinedDPS, 4))
 	end)
 
 	it("correctly calculates dual wield crit chance for double hits", function()
@@ -671,6 +671,54 @@ describe("TestAttacks", function()
 		local combinedCritChance = mainHandCritChance + offHandCritChance - (mainHandCritChance * offHandCritChance / 100)
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end) ]]
+
+	it("scales Charged Slash and its readied projectiles with different damage modifiers", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Shortsword
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Charged Slash 20/0  1")
+		build.mainSocketGroup = 1
+
+		local function averageHit(index, mods)
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { ChargedSlashPlayer = index }
+			build.configTab.input.customMods = mods
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.MainHand.AverageHit
+		end
+
+		for index = 1, 3 do
+			local base = averageHit(index, "")
+			assert.is_true(base > 0)
+			assert.are.equal(index ~= 3, averageHit(index, "100% increased Melee Damage") > base)
+			assert.are.equal(index ~= 3, averageHit(index, "100% increased Area Damage") > base)
+			assert.are.equal(index == 3, averageHit(index, "100% increased Projectile Damage") > base)
+		end
+	end)
+
+	it("keeps Spear of Solaris hits separate from its ignited ground", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Hardwood Spear
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Spear of Solaris 20/0  1")
+		build.mainSocketGroup = 1
+
+		for index = 1, 3 do
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { SpearOfSolarisPlayer = index }
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local output = build.calcsTab.mainOutput
+			assert.are.equal(index ~= 3, output.TotalDPS > 0)
+			if index == 3 then
+				assert.is_true(output.IgniteDPS > 0)
+			end
+		end
+	end)
 
 	it("builds the accuracy breakdown for long enemy distances", function()
 		build.configTab.input.enemyDistance = 1005

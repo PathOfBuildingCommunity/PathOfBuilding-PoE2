@@ -1323,6 +1323,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
+				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
+				if modLine.socketedSoulCoreType == "shield" then
+					modLine.socketedSoulCoreType = "targe"
+				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
 				local modMagnitudeTagMap = {
@@ -2304,10 +2308,11 @@ function ItemClass:UpdateRunes()
 	local statOrder = {}
 	-- Normal and Bonded stats share display ordering and stacking, but Bonded is only
 	-- added for display; it is not part of the text sent to the modifier parser.
-	local addModLine = function(mod, line, order, bonded)
+	-- Bonded lines from the Idol that unlocks "Other Idols" are kept apart so the unlock can skip them.
+	local addModLine = function(mod, line, order, bonded, fromIdolUnlockSource)
 		local orderValue = order or 0
 		local displayLine = bonded and "Bonded: " .. line or line
-		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. orderValue
+		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. (fromIdolUnlockSource and "IdolUnlockSource:" or "") .. orderValue
 		if statOrder[orderKey] then
 			-- Combine stats
 			local start = 1
@@ -2325,6 +2330,7 @@ function ItemClass:UpdateRunes()
 			local modLine = { line = displayLine, order = orderValue, modList = modList or { }, extra = extra, rune = true, enchant = true, augmentType = mod.type }
 			if bonded then
 				modLine.bonded = true
+				modLine.fromIdolUnlockSource = fromIdolUnlockSource
 			end
 			for l = 1, #self.runeModLines + 1 do
 				if not self.runeModLines[l] or self.runeModLines[l].order > orderValue then
@@ -2334,6 +2340,7 @@ function ItemClass:UpdateRunes()
 			end
 			statOrder[orderKey] = modLine
 		end
+		return statOrder[orderKey]
 	end
 	local baseType, specificType = self:GetSocketedAugmentTypes()
 	local soulCoreTypes = self.socketedSoulCoreTypes
@@ -2351,18 +2358,24 @@ function ItemClass:UpdateRunes()
 				end
 				for soulCoreType in pairs(soulCoreTypes) do
 					local soulCoreMod = rune[soulCoreType]
-					if soulCoreMod and soulCoreMod.type == "SoulCore" then
+					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" then
 						t_insert(gatheredMods, soulCoreMod)
 					end
 				end
 			end
 			for _, mod in ipairs(gatheredMods) do
+				local unlocksOtherIdols = false
 				for i, modLine in ipairs(mod) do
-					addModLine(mod, modLine, mod.statOrder and mod.statOrder[i], false)
+					local addedLine = addModLine(mod, modLine, mod.statOrder and mod.statOrder[i], false)
+					for _, parsedMod in ipairs(addedLine.modList) do
+						if parsedMod.name == "SocketedIdolsUseBondedModifiers" then
+							unlocksOtherIdols = true
+						end
+					end
 				end
 				if mod.bonded then
 					for i, modLine in ipairs(mod.bonded) do
-						addModLine(mod, modLine, mod.bonded.statOrder and mod.bonded.statOrder[i], true)
+						addModLine(mod, modLine, mod.bonded.statOrder and mod.bonded.statOrder[i], true, unlocksOtherIdols)
 					end
 				end
 			end
@@ -2388,6 +2401,7 @@ end
 
 -- Return the item's calculated modifiers for a slot, including only Bonded modifiers
 -- enabled by the global Rune/Idol unlock or this item's Idol-only unlock.
+-- The Idol-only unlock applies to other Idols, not to the Idol that grants it.
 function ItemClass:GetActiveModListForSlotNum(slotNum, canUseBonded)
 	local bondedState = canUseBonded and "all" or self.socketedIdolsUseBondedModifiers and "idol" or nil
 	if self.activeBondedState ~= bondedState then
@@ -2395,7 +2409,7 @@ function ItemClass:GetActiveModListForSlotNum(slotNum, canUseBonded)
 		local activeBaseList
 		if bondedState then
 			for _, modLine in ipairs(self.runeModLines or { }) do
-				local canUseBondedMod = modLine.bonded and (bondedState == "all" or modLine.augmentType == "Idol")
+				local canUseBondedMod = modLine.bonded and (bondedState == "all" or (modLine.augmentType == "Idol" and not modLine.fromIdolUnlockSource))
 				if canUseBondedMod and modLine.bondedModList and modLine.bondedModList[1] then
 					activeBaseList = activeBaseList or new("ModList"):ModList()
 					activeBaseList:AddList(modLine.bondedModList)
@@ -2582,7 +2596,12 @@ function ItemClass:GetArmourDataValue(name, level)
 	if not armourData then
 		return 0
 	end
-	return (armourData[name] or 0) + round((armourData[name.."PerLevel"] or 0) * (level or 0))
+	local perLevel = armourData[name.."PerLevel"] or 0
+	if perLevel == 0 then
+		return armourData[name] or 0
+	end
+	-- The game rounds the per-level part down and adds it to the flat value before increases and quality apply
+	return round((armourData[name.."Flat"] + m_floor(perLevel * (level or 0))) * armourData[name.."Scale"])
 end
 
 -- Calculate local modifiers, and removes them from the modifier list
@@ -2753,14 +2772,20 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		armourData.ArmourBase = self.base.armour.Armour or 0
 		armourData.Armour = round((armourBase + armourEvasionBase + armourEnergyShieldBase) * (1 + (armourInc + armourEvasionInc + armourEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
 		armourData.EvasionBase = self.base.armour.Evasion or 0
-		armourData.Evasion = round((evasionBase + armourEvasionBase + evasionEnergyShieldBase) * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EvasionFlat = evasionBase + armourEvasionBase + evasionEnergyShieldBase
+		armourData.EvasionScale = (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.Evasion = round(armourData.EvasionFlat * armourData.EvasionScale)
 		armourData.EnergyShieldBase = self.base.armour.EnergyShield or 0
-		armourData.EnergyShield = round((energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase) * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EnergyShieldFlat = energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase
+		armourData.EnergyShieldScale = (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.EnergyShield = round(armourData.EnergyShieldFlat * armourData.EnergyShieldScale)
 		armourData.WardBase = self.base.armour.Ward or 0
-		armourData.Ward = round((wardBase) * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
-		armourData.EvasionPerLevel = evasionPerLevel * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
-		armourData.EnergyShieldPerLevel = energyShieldPerLevel * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
-		armourData.WardPerLevel = wardPerLevel * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.WardFlat = wardBase
+		armourData.WardScale = (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.Ward = round(armourData.WardFlat * armourData.WardScale)
+		armourData.EvasionPerLevel = evasionPerLevel
+		armourData.EnergyShieldPerLevel = energyShieldPerLevel
+		armourData.WardPerLevel = wardPerLevel
 
 		if self.base.armour.BlockChance then
 			armourData.BlockChance = m_floor((self.base.armour.BlockChance + calcLocal(modList, "BlockChance", "BASE", 0)) * (1 + calcLocal(modList, "BlockChance", "INC", 0) / 100))
@@ -2770,6 +2795,8 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		end
 		for _, value in ipairs(modList:List(nil, "ArmourData")) do
 			armourData[value.key] = value.value
+			-- An override such as "Has no Energy Shield" replaces the per-level part too
+			armourData[value.key.."PerLevel"] = nil
 		end
 	elseif self.base.flask then
 		local flaskData = self.flaskData
@@ -2982,8 +3009,12 @@ function ItemClass:BuildModList()
 	for _, modLine in ipairs(self.classRequirementModLines) do
 		processModLine(modLine)
 	end
+	local displaySkills = data.characterSkillDisplayMods[self.base.type]
+	local implicitSkill = displaySkills and itemLib.getImplicitDisplaySkill(self, displaySkills)
 	for _, modLine in ipairs(self.implicitModLines) do
-		processModLine(modLine)
+		if not implicitSkill or displaySkills[modLine.line:lower()] ~= implicitSkill then
+			processModLine(modLine)
+		end
 	end
 	for _, modLine in ipairs(self.explicitModLines) do
 		processModLine(modLine)
@@ -3016,8 +3047,13 @@ function ItemClass:BuildModList()
 	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
+			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
+			local effect = displaySkills and data.skills[skill.skillId]
+			local display = effect and displaySkills["grants skill: " .. effect.name:lower()]
+			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
 			t_insert(self.grantedSkills, {
-				skillId = skillVariants[skill.skillId] or skill.skillId,
+				skillId = skillId,
+				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
