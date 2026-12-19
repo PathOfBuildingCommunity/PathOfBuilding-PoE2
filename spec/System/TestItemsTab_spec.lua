@@ -1431,7 +1431,7 @@ Item Level: 66
 
 	it("keeps off-hand shield enabled when Giant's Blood is granted by a non-weapon item", function()
 		newBuild()
-		local mace = new("Item", [[
+		local mace = new("Item"):Item([[
 Rarity: Rare
 Test Maul
 Felled Greatclub
@@ -1439,7 +1439,7 @@ Felled Greatclub
 		build.itemsTab:AddItem(mace, true)
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(mace.id)
 
-		local shield = new("Item", [[
+		local shield = new("Item"):Item([[
 Rarity: Rare
 Test Shield
 Splintered Tower Shield
@@ -1448,7 +1448,7 @@ Splintered Tower Shield
 		build.itemsTab:AddItem(shield, true)
 		build.itemsTab.slots["Weapon 2"]:SetSelItemId(shield.id)
 
-		local gloves = new("Item", [[
+		local gloves = new("Item"):Item([[
 Rarity: Unique
 Treefingers
 Riveted Mitts
