@@ -21078,6 +21078,11 @@ skills["MetaSpellslingerPlayer"] = {
 			label = "Spellslinger",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["spellslinger_invocation_gain_X_centienergy_per_10ms_base_cast_time"] = {
+					skill("energyPerSecBaseTime", nil),
+				}
+			},
 			baseFlags = {
 			},
 			constantStats = {

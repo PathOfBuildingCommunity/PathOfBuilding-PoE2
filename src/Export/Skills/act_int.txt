@@ -1443,6 +1443,11 @@ statMap = {
 #skill MetaSpellslingerPlayer
 #set MetaSpellslingerPlayer
 #flags auto
+statMap = {
+	["spellslinger_invocation_gain_X_centienergy_per_10ms_base_cast_time"] = {
+		skill("energyPerSecBaseTime", nil),
+	}
+},
 #mods
 #skillEnd
 

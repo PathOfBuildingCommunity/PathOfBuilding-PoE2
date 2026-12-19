@@ -246,7 +246,7 @@ local function calcAilmentEnergy(env, cachedData, metaData, config, maxAward)
 	shockEnergy, igniteEnergy, freezeEnergy = m_min(shockEnergy, maxAward), m_min(igniteEnergy, maxAward), m_min(freezeEnergy, maxAward)
 	local breakdown
 	if env.player.breakdown then
-		breakdown = {}
+		breakdown = { s_format("^8(average over %ss inflicted)", config.eventName) }
 		if shockRate > 0 then
 			t_insert(breakdown, s_format("^8%.2f Shocks per second, %.2f base Energy each (Monster Power)", shockRate, shockEnergy))
 		end
@@ -380,6 +380,16 @@ local function isMeleeAttack(skill)
 	return skill.skillTypes[SkillType.Melee] and skill.skillTypes[SkillType.Attack]
 end
 
+---@param skill ActiveSkill
+local function isSpell(skill)
+	return skill.skillTypes[SkillType.Spell]
+end
+
+---@param skill ActiveSkill
+local function isSpellslingerSource(skill)
+	return isSpell(skill) and (not skill.skillTypes[SkillType.Persistent] or skill.skillTypes[SkillType.PersistentShowsCastTime])
+end
+
 -- Keyed by the hidden support each meta gem applies to its socketed skills.
 -- energy returns the Energy gained per event, how often that event happens, and the skill causing it if any.
 -- Defaults to Energy from the player's hits
@@ -420,6 +430,35 @@ local metaGemConfigs = {
 	["SupportMetaCastOnCharmUsePlayer"] = { eventName = "Charm Charge", energy = function(env, actor, metaData)
 		return metaData.energyPerCharmCharge, env.modDB:Sum("BASE", nil, "Multiplier:CharmChargesUsedPerSecond")
 	end },
+	["SupportSpellslingerPlayer"] = {
+		eventName = "Cast",
+		energy = function(env, actor, metaData, energyMult)
+			local bestEnergyPerEvent, bestData, source
+			local bestEnergyRate = 0
+			for _, skill in ipairs(env.player.activeSkillList) do
+				if isUseSource(env, skill, isSpellslingerSource) then
+					local cachedData = getSourceData(env, skill)
+					if cachedData and cachedData.BaseTime then
+						local energyPerCast = metaData.energyPerSecBaseTime * cachedData.BaseTime
+						local energyRate = roundEnergy(energyPerCast, energyMult) * cachedData.Speed
+						if energyRate > bestEnergyRate or not source then
+							bestEnergyRate = energyRate
+							bestEnergyPerEvent = energyPerCast
+							bestData = cachedData
+							source = skill
+						end
+					end
+				end
+			end
+			if bestData then
+				local breakdown
+				if actor.breakdown then
+					breakdown = { s_format("^8(%.2fs base cast time x %.2f Energy per second of base cast time)", bestData.BaseTime, metaData.energyPerSecBaseTime) }
+				end
+				return bestEnergyPerEvent, bestData.Speed, source, breakdown
+			end
+		end,
+	},
 }
 
 ---@param skill ActiveSkill
@@ -578,7 +617,6 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 		if source then
 			t_insert(breakdown.EnergyPerSecond, s_format("%.2f ^8(base Energy per %s from %s)", baseEnergyPerEvent, config.eventName, source.activeEffect.grantedEffect.name))
 			if energyBreakdown then
-				t_insert(breakdown.EnergyPerSecond, s_format("^8(average over %ss inflicted)", config.eventName))
 				for _, line in ipairs(energyBreakdown) do
 					t_insert(breakdown.EnergyPerSecond, line)
 				end
@@ -940,11 +978,6 @@ local function defaultTriggerHandler(env, actor, config)
 	skillData.triggerSourceUUID = cacheSkillUUID(source, env)
 	skill.infoMessage = triggerName .. "'s Trigger: " .. sourceName
 	skill.infoTrigger = triggerName
-end
-
----@param skill ActiveSkill
-local function isSpell(skill)
-	return skill.skillTypes[SkillType.Spell]
 end
 
 ---@param skill ActiveSkill
