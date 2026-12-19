@@ -2962,6 +2962,36 @@ describe("TestSkills", function()
 		assert.near(build.calcsTab.mainOutput.AverageDamage / 2, spirit, 0.0001)
 	end)
 
+	it("Ahuana's Aid applies its penalty before the Ancestors copy the Strike", function()
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ahuana's Aid")
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		assert.are.equal(out.AverageDamage / 2, out.AncestralSpiritDamage)
+		local hit = out.AverageDamage
+		build.skillsTab.socketGroupList[1].gemList[2].enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		-- Skill damage rolls are rounded before averaging.
+		assert.near(build.calcsTab.mainOutput.AverageDamage / 2, hit, 0.25)
+		assert.is_nil(build.calcsTab.mainOutput.AncestralSpiritCount)
+	end)
+
+	it("Armour mitigates each Ancestor's smaller hit separately", function()
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ahuana's Aid")
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		assert.are.equal(2, out.AvgAncestralCallDamageEffect)
+		build.configTab.input.enemyArmour = 100
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		out = build.calcsTab.mainOutput
+		local hand = out.MainHand
+		local hit, crit = hand.PhysicalStoredHitAvg / 2, hand.PhysicalStoredCritAvg / 2
+		local critChance = hand.CritChance / 100
+		local normalDamage = hit * (1 - build.calcsTab.calcs.armourReductionF(100, hit) / 100)
+		local critDamage = crit * (1 - build.calcsTab.calcs.armourReductionF(100, crit) / 100)
+		assert.near((normalDamage * (1 - critChance) + critDamage * critChance) * hand.HitChance / 100, out.AncestralSpiritDamage, 0.0001)
+	end)
+
 	it("Ancestral Call cannot copy skills with usage conditions", function()
 		local out = boostedStrike("Greatsword", "Sandblast", "Ancestral Call II")
 		assert.True(out.TotalDPS > 0)

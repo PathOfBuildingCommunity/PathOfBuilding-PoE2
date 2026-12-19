@@ -2972,6 +2972,13 @@ return function(mod, flag, skill)
 	},
 	flag("Condition:AncestrallyBoosted"),
 },
+["strikes_are_ancestrally_boosted"] = {
+	flag("Condition:AncestrallyBoosted"),
+	flag("MaxBoostedUptimeRatio"),
+},
+["support_ancestral_call_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
 ["ancestral_call_spirit_strike_interval_ms"] = {
 	{
 		mod("AncestralCallCooldown", "BASE", nil),
