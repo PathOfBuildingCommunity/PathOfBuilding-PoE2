@@ -20,6 +20,7 @@ local s_gsub = string.gsub
 local s_byte = string.byte
 local tradeHelpers = require("Classes.TradeHelpers")
 local dkjson = require "dkjson"
+local AutoAttribute = require("Modules.AutoAttribute")
 
 -- Helper function to find toast index by content pattern
 -- TODO: remove this when when we can control toast notifications better
@@ -142,6 +143,7 @@ function TreeTabClass:TreeTab(build)
 	self.controls.compareSelect.maxDroppedWidth = 1000
 	self.controls.compareSelect.enableDroppedWidth = true
 	self.controls.compareSelect.enableChangeBoxWidth = true
+	-- Reset Tree Button
 	self.controls.reset = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.compareCheck, "RIGHT" }, { 8, 0, 100, 20 }, "Reset Tree", function()
 		local controls = { }
 		local buttonY = 65
@@ -160,6 +162,11 @@ function TreeTabClass:TreeTab(build)
 		main:OpenPopup(470, 100, "Reset Tree", controls, nil, "edit", "cancel")
 	end)
 
+	-- Auto Attribute Config Button
+	self.controls.autoAttributeButton = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 150, 20 }, "Auto Attribute Config", function()
+		AutoAttribute.ConfigureAutoAttributePopup(self)
+	end)
+
 	-- Tree Version Dropdown
 	self.treeVersions = { }
 	for _, num in ipairs(treeVersionList) do
@@ -169,7 +176,7 @@ function TreeTabClass:TreeTab(build)
 		}
 		t_insert(self.treeVersions, value)
 	end
-	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
+	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.autoAttributeButton, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
 	self.controls.versionSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
 		if selected.value ~= self.build.spec.treeVersion then
 			self:OpenVersionConvertPopup(selected.value, true)
@@ -597,6 +604,7 @@ function TreeTabClass:ConvertToVersion(version, remove, success, ignoreRuthlessC
 	local newSpec = new("PassiveSpec"):PassiveSpec(self.build, version)
 	newSpec.title = self.build.spec.title
 	newSpec.jewels = copyTable(self.build.spec.jewels)
+	AutoAttribute.CopyConfigs(self.build.spec, newSpec)
 	newSpec:RestoreUndoState(self.build.spec:CreateUndoState(), version)
 	newSpec:BuildClusterJewelGraphs()
 	t_insert(self.specList, self.activeSpec + 1, newSpec)
@@ -655,6 +663,7 @@ function TreeTabClass:CopyTree(sourceSpecId, newSpecName)
 	local defaultTitle = (self.specList[sourceSpecId].title or "Default") .. " (Copy)"
 	newSpec.title = newSpecName or defaultTitle
 	newSpec.jewels = copyTable(self.specList[sourceSpecId].jewels)
+	AutoAttribute.CopyConfigs(self.specList[sourceSpecId], newSpec)
 	newSpec:RestoreUndoState(self.specList[sourceSpecId]:CreateUndoState())
 	newSpec:BuildClusterJewelGraphs()
 	newSpec.id = #self.specList + 1
@@ -932,7 +941,11 @@ function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 		..colorCodes.RARE.."Right-click ^8an allocated node to toggle attribute types or to set an\n" .. 
 		"unallocated node to your last used attribute\n\n"
 	)
-	main:OpenPopup(550, 185, "Choose Attribute", controls, "save")
+
+	controls.autoAttributeHint = new("LabelControl"):LabelControl({ "TOPLEFT", controls.hotkeyTooltip, "BOTTOMLEFT" }, { 0, 80, 0, 16 },
+		colorCodes.TIP .. "Hint: ^8You can also configure ratios for automatic attribute allocation\nClick the '^7Auto Attribute Config^8' button at the bottom of the tree menu" .. "^7")
+
+	main:OpenPopup(550, 265, "Choose Attribute", controls, "save")
 end
 
 function TreeTabClass:SaveMasteryPopup(node, listControl)
