@@ -641,6 +641,7 @@ function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 						ttFunc(self.tooltip)
 						self.tooltip:Draw(col.x, rowY, col.width, 12, viewPort)
 					elseif ttNode and ttNode.x and ttNode.y then -- The source "node" from cluster jewels don't know their location because it's the abstract node in tree.lua rather than the generated node from the cluster jewel.
+						self.hoverNode = ttNode
 						local viewerX = col.x + col.width + 5
 						if viewPort.x + viewPort.width < viewerX + 304 then
 							viewerX = col.x - 309
@@ -749,6 +750,7 @@ function CalcBreakdownClass:Draw(viewPort)
 	DrawImage(nil, x + width - borderThickness, y, borderThickness, height)
 	SetDrawLayer(nil, 10)
 	self:DrawControls(viewPort)
+	self.hoverNode = nil
 	-- Draw the sections
 	y = y - scrollBar.offset
 	for i, section in ipairs(self.sectionList) do
@@ -790,6 +792,13 @@ function CalcBreakdownClass:OnKeyDown(key, doubleClick)
 				self.calcsTab:ClearDisplayStat()
 			end
 			self.shown = false
+			return
+		end
+		local node = self.hoverNode
+		if key == "LEFTBUTTON" and node then
+			local build = self.calcsTab.build
+			build.treeTab.jumpToNode = node
+			build.viewMode = "TREE"
 			return
 		end
 	end
