@@ -102,7 +102,7 @@ describe("TestAilments", function()
 	end)
 
 	it("grants additional poison stack for Viper Strike while dual wielding", function()
-		local d1 = new("Item", [[
+		local d1 = new("Item"):Item([[
 Rarity: Rare
 Main Dagger
 Glass Shank
@@ -114,7 +114,7 @@ Glass Shank
 		runCallback("OnFrame")
 		local oneHandStacks = build.calcsTab.mainOutput.PoisonStacksMax
 
-		local d2 = new("Item", [[
+		local d2 = new("Item"):Item([[
 Rarity: Rare
 Off Dagger
 Glass Shank
