@@ -165,7 +165,7 @@ describe("TestLeech", function()
 			-- Positive control: statSet 1 (Arrow) is a real hit and leeches normally
 			local arrowOut = addSkill("Gas Arrow 20/0  1")
 			local gem = build.skillsTab.socketGroupList[build.mainSocketGroup].gemList[1]
-			assert.is_falsy(build.calcsTab.mainEnv.player.mainSkill.skillFlags.fakeHit)
+			assert.is_falsy(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.fakeHit)
 			assertGreater(arrowOut.LifeLeechRateTotal, 0, "Arrow LifeLeechRateTotal")
 			assertGreater(arrowOut.ManaLeechRateTotal, 0, "Arrow ManaLeechRateTotal")
 			assertGreater(arrowOut.EnergyShieldLeechRateTotal, 0, "Arrow EnergyShieldLeechRateTotal")
@@ -177,7 +177,7 @@ describe("TestLeech", function()
 			gem.statSet[grantedEffect.id] = 2
 			gem.statSetCalcs[grantedEffect.id] = 2
 			local cloudOut = recalculate()
-			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillFlags.fakeHit)
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.fakeHit)
 			assert.are.equals(0, cloudOut.LifeLeechAmountTotal, "Gas Cloud LifeLeechAmountTotal")
 			assert.are.equals(0, cloudOut.ManaLeechAmountTotal, "Gas Cloud ManaLeechAmountTotal")
 			assert.are.equals(0, cloudOut.EnergyShieldLeechAmountTotal, "Gas Cloud EnergyShieldLeechAmountTotal")
