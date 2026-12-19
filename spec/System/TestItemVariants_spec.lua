@@ -671,7 +671,9 @@ describe("Versioned item variants", function()
 				{ "Voll's Protector, Plated Vestments", "Ironclad Vestments", "Plated Vestments" },
 			}) do
 				local item = dbItem(case[1])
-				item.variant = 1
+				local selection = item.versionList and "selectedVersion" or "variant"
+				local options = item.versionList or item.variantList
+				item[selection] = 1
 				item:BuildAndParseRaw()
 				assert.equals(case[2], item.baseName)
 				item.selectedBase = 3
@@ -680,7 +682,7 @@ describe("Versioned item variants", function()
 				item.selectedBase = 1
 				item:BuildAndParseRaw()
 				assert.equals(case[2], item.baseName)
-				item.variant = #item.variantList
+				item[selection] = #options
 				item:BuildAndParseRaw()
 				assert.equals(case[3], item.baseName)
 				item.selectedBase = 3
@@ -757,18 +759,230 @@ describe("Versioned item variants", function()
 			end
 		end)
 
-		it("does not duplicate shared implicits or augment an item twice", function()
-			local item = dbItem("The Surrender, Vaal Tower Shield")
-			for _, baseId in ipairs({ 1, 2, 3 }) do
-				item.selectedBase = baseId
+		it("preserves duplicate Mageblood legacies while switching charm slot versions", function()
+			local item = dbItem("Mageblood, Utility Belt")
+			item.variantAlt = item.variant
+			for version, slots in ipairs({ "Has (1-3) Charm Slot", "Has (1-2) Charm Slot" }) do
+				item.selectedVersion = version
 				item:BuildAndParseRaw()
-				local count = 0
-				for _, modLine in ipairs(item.implicitModLines) do
-					if modLine.line == "Grants Skill: Raise Shield" and item:CheckModLineVariant(modLine) then
-						count += 1
+				item = new("Item"):Item(item.raw)
+				assert.equals(version, item.selectedVersion)
+				assert.equals(2, item.baseModList:Sum("BASE", nil, "LegacyOfAmethyst"))
+				assert.equals(3, item.variantAlt2)
+				assert.equals(4, item.variantAlt3)
+				local active = { }
+				for _, line in ipairs(item.implicitModLines) do
+					if line.line:match("Charm Slot") and item:CheckModLineVariant(line) then
+						table.insert(active, line.line)
 					end
 				end
-				assert.equals(1, count)
+				assert.same({ slots }, active)
+			end
+		end)
+
+		local function activeLines(item, lines, pattern)
+			local active = { }
+			for _, line in ipairs(lines) do
+				if line.line:match(pattern) and item:CheckModLineVariant(line) then
+					table.insert(active, line.line)
+				end
+			end
+			return active
+		end
+
+		it("restores Runemastered implicits without duplicating legacy rolls", function()
+			for _, case in ipairs({
+				{ "Cospri's Will, Assassin Garb", "Movement Speed" },
+				{ "Hyrri's Ire, Adorned Coat", "Elemental Ailment Threshold" },
+				{ "Sacrosanctum, Corvus Mantle", "to Spirit" },
+				{ "Silks of Veneration, Arcane Raiment", "Mana Regeneration Rate" },
+				{ "The Coming Calamity, Heroic Armour", "to maximum Life" },
+			}) do
+				local item = dbItem(case[1])
+				local current = #item.versionList
+				item.selectedBase = 3
+				item:BuildAndParseRaw()
+				local expected = { item.base.implicit }
+				assert.same(expected, activeLines(item, item.implicitModLines, case[2]), case[1])
+				item = new("Item"):Item(item.raw)
+				item.selectedVersion = 1
+				item:BuildAndParseRaw()
+				assert.same(expected, activeLines(item, item.implicitModLines, case[2]), case[1])
+				item.selectedVersion, item.selectedBase = current, 1
+				item:BuildAndParseRaw()
+				assert.same({ }, activeLines(item, item.implicitModLines, case[2]), case[1])
+			end
+		end)
+
+		it("keeps Raise Shield on the correct Runemastered Eyes of the Runefather base", function()
+			local item = dbItem("Eyes of the Runefather, Venerable Defender")
+			for _, baseId in ipairs({ 2, 3, 4, 1 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				local skill = baseId == 2 and "Raise Shield" or "Parry"
+				assert.same({ "Grants Skill: " .. skill }, activeLines(item, item.implicitModLines, "^Grants Skill:"))
+			end
+		end)
+
+		it("keeps implicit and explicit Dexterity separate on Surefooted Sigil", function()
+			local item = dbItem("Surefooted Sigil, Jade Amulet")
+			for version, dex in ipairs({ "+(5-15) to Dexterity", "+(10-15) to Dexterity" }) do
+				item.selectedVersion = version
+				item:BuildAndParseRaw()
+				assert.same({ "+(10-15) to Dexterity" }, activeLines(item, item.implicitModLines, "Dexterity"))
+				assert.same({ dex }, activeLines(item, item.explicitModLines, "Dexterity"))
+				assert.equals(version - 1, #activeLines(item, item.explicitModLines, "Agility"))
+			end
+		end)
+
+		it("keeps the current Reckoning and flask effects implicit", function()
+			local hammer = dbItem("Nebuloch, Execratus Hammer")
+			assert.equals(1, #activeLines(hammer, hammer.implicitModLines, "Reckoning"))
+			hammer.selectedVersion = 1
+			hammer:BuildAndParseRaw()
+			assert.same({ }, activeLines(hammer, hammer.implicitModLines, "Reckoning"))
+			for _, key in ipairs({ "Darkness Enthroned, Fine Belt", "Shavronne's Satchel, Fine Belt", "Midnight Braid, Linen Belt", "Umbilicus Immortalis, Rawhide Belt" }) do
+				local item = dbItem(key)
+				for version = 1, 2 do
+					item.selectedVersion = version
+					item:BuildAndParseRaw()
+					local pattern = item.baseName == "Fine Belt" and "^Flasks gain" or "Recovery from Flasks$"
+					assert.equals(1, #activeLines(item, item.implicitModLines, pattern))
+					assert.equals(0, #activeLines(item, item.explicitModLines, pattern))
+				end
+			end
+		end)
+
+		it("preserves legacy poison, critical chance and block rolls", function()
+			local ring = dbItem("Icefang Orbit, Iron Ring")
+			assert.same({ }, activeLines(ring, ring.explicitModLines, "chance to Poison"))
+			ring.selectedVersion = 1
+			ring:BuildAndParseRaw()
+			assert.same({ "(10-20)% chance to Poison on Hit" }, activeLines(ring, ring.explicitModLines, "chance to Poison"))
+			local spear = dbItem("Tangletongue, Forked Spear")
+			local shield = dbItem("Redblade Banner, Heraldric Tower Shield")
+			for version, range in ipairs({ "(10-20)", "(5-8)", "(4-6)" }) do
+				spear.selectedVersion = version
+				spear:BuildAndParseRaw()
+				shield.selectedVersion = version
+				shield:BuildAndParseRaw()
+				assert.same({ "+" .. range .. "% to Critical Hit Chance" }, activeLines(spear, spear.explicitModLines, "Critical Hit Chance"))
+				assert.same({ (version == 2 and "(10-15)" or "(20-30)") .. "% increased Block chance" }, activeLines(shield, shield.explicitModLines, "Block chance"))
+			end
+		end)
+
+		it("retains the selected curse while switching between increased and more spell damage", function()
+			local item = dbItem("Cursecarver, Acrid Wand")
+			item.variant = 3
+			for version, damage in ipairs({ "(80-100)% increased Spell Damage", "(34-44)% more Spell Damage" }) do
+				item.selectedVersion = version
+				item:BuildAndParseRaw()
+				item = new("Item"):Item(item.raw)
+				assert.same({ damage }, activeLines(item, item.explicitModLines, "Spell Damage"))
+				assert.same({ "+4 to Level of Despair Skills" }, activeLines(item, item.explicitModLines, "Level of"))
+			end
+		end)
+
+		it("keeps the second line of a selected Loreweave modifier", function()
+			local item = dbItem("Loreweave, Ornate Ringmail")
+			for index, name in ipairs(item.variantList) do
+				if name == "Andvarius 1" then
+					item.variant = index
+					item:BuildAndParseRaw()
+					assert.equals(1, #activeLines(item, item.explicitModLines, "Your other Modifiers to Rarity"))
+					return
+				end
+			end
+			assert(false, "Loreweave Andvarius option not found")
+		end)
+
+		it("keeps both fixed Grip of Kulemak penalties with alternate variants", function()
+			local item = dbItem("Grip of Kulemak, Abyssal Signet")
+			item.variant = #item.variantList
+			item:BuildAndParseRaw()
+			assert.same({ "(20-30)% reduced Presence Area of Effect" }, activeLines(item, item.explicitModLines, "reduced Presence"))
+			assert.same({ "(20-30)% reduced Light Radius" }, activeLines(item, item.explicitModLines, "reduced Light Radius"))
+			assert.equals(1, #item.implicitModLines)
+		end)
+
+		it("selects the correct Storm Caster effect for grouped and imported Byrnabas belts", function()
+			local item = dbItem("Byrnabas, Wide Belt")
+			for variant, element in ipairs({ "Lightning", "Cold" }) do
+				item.variantGroupSelections[1] = variant
+				item:BuildAndParseRaw()
+				item = new("Item"):Item(item.raw)
+				local expected = "ByrnabasTornado" .. element .. "Player"
+				assert.equals(1, #item.grantedSkills)
+				assert.equals(expected, item.grantedSkills[1].skillId)
+				local imported = new("Item"):Item("Rarity: Unique\nByrnabas\nWide Belt\nImplicits: 1\nGrants Skill: Level 11 Storm Caster\nCannot be " .. (variant == 1 and "Shocked" or "Chilled"))
+				assert.equals(expected, imported.grantedSkills[1].skillId)
+			end
+			item.selectedVersion = 2
+			item:BuildAndParseRaw()
+			assert.equals(0, #item.grantedSkills)
+		end)
+
+		it("uses the selected Beetlebite base level in both directions and after reload", function()
+			local item = dbItem("Beetlebite, Threaded Shoes")
+			for version, level in ipairs({ 54, 16 }) do
+				item.selectedVersion = version
+				item:BuildAndParseRaw()
+				assert.equals(level, item.requirements.level)
+				item = new("Item"):Item(item.raw)
+				assert.equals(level, item.requirements.level)
+			end
+		end)
+
+		it("can still load a saved shield with the redundant third version", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				The Surrender
+				{version:1}Stone Tower Shield
+				{version:2,3}Vaal Tower Shield
+				Version: Pre 0.4.0
+				Version: Pre 1.0.0
+				Version: Current
+				Selected Version: 3
+				Implicits: 1
+				Grants Skill: Raise Shield
+			]])
+			assert.equals(3, item.selectedVersion)
+			item.selectedVersion = 2
+			item:BuildAndParseRaw()
+			assert.equals("Vaal Tower Shield", new("Item"):Item(item.raw).baseName)
+		end)
+
+		it("selects each affinity tier independently on Pale Sovereign's Demand", function()
+			local item = dbItem("Pale Sovereign's Demand, Diamond")
+			assert.same({ 1, 20, 79 }, item.variantGroupSelections)
+			item.variantGroupSelections = { 19, 78, 97 }
+			item:BuildAndParseRaw()
+			assert.same({ 19, 78, 97 }, new("Item"):Item(item.raw).variantGroupSelections)
+		end)
+
+		it("finds renamed uniques without changing the saved title", function()
+			local current = dbItem("Vow of Naoma, Wayfarer Jacket")
+			local legacy = new("Item"):Item((current.raw:gsub("Vow of Naoma", "The Dancing Mirage")))
+			assert.equals("The Dancing Mirage", legacy.title)
+			assert.equals(current.name, legacy:GetUniqueDBItem().name)
+		end)
+
+		it("does not duplicate shared implicits or augment an item twice", function()
+			local item = dbItem("The Surrender, Vaal Tower Shield")
+			assert.equals(2, #item.versionList)
+			for version = 1, #item.versionList do
+				item.selectedVersion = version
+				for baseId = 1, #item.baseList do
+					item.selectedBase = baseId
+					item:BuildAndParseRaw()
+					local active = { }
+					for _, modLine in ipairs(item.implicitModLines) do
+						if modLine.line:match("^Grants Skill: .*Raise Shield$") and item:CheckModLineVariant(modLine) then
+							table.insert(active, modLine.line)
+						end
+					end
+					assert.same({ "Grants Skill: Raise Shield" }, active)
+				end
 			end
 			local raw = item.raw
 			itemLib.addRuneforgingBaseVariants(item)

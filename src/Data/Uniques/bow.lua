@@ -5,19 +5,24 @@ return {
 [[
 Death's Harp
 Dualstring Bow
-Variant: 0.2.0
-Variant: 0.3.0
-Variant: 0.5.0
-Variant: Current
-Implicits: 1
-{tags:attack}Bow Attacks have +50% Surpassing chance to fire an additional Projectile
-{variant:1}{tags:damage,attack,critical}+(50-70)% to Critical Damage Bonus
-{variant:2}{tags:damage,attack,critical}+(30-40)% to Critical Damage Bonus
-{variant:3,4}{tags:damage,attack,critical}+(20-25)% to Critical Damage Bonus
-{variant:1,2,3}{tags:attack}Bow Attacks fire 3 additional Arrows
+Version: Pre 0.2.0
+Version: Pre 0.3.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+Version: Pre 0.4.0
+Selected Version: 5
+Implicits: 2
+{version:1,2,6}{tags:attack}Bow Attacks fire an additional Arrow
+{version:3,4,5}{tags:attack}Bow Attacks have +50% Surpassing chance to fire an additional Projectile
+{version:1}{tags:damage,attack,critical}+(50-70)% to Critical Damage Bonus
+{version:2}{tags:damage,attack,critical}+(30-40)% to Critical Damage Bonus
+{version:3,4,5,6}{tags:damage,attack,critical}+(20-25)% to Critical Damage Bonus
+{version:1,2,3,6}{tags:attack}Bow Attacks fire 3 additional Arrows
 {tags:resource,life}Gain (20-30) Life per enemy killed
 {tags:resource,mana}Gain (12-18) Mana per enemy killed
-{variant:4}{tags:attack}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile
+{version:4,5}{tags:attack}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile
+{version:5}{tags:attack}Projectile Attacks with this weapon advance Death's Chords
 ]],[[
 Doomfletch
 Composite Bow
@@ -33,12 +38,17 @@ Variant: Current
 Fairgraves' Curse
 Artillery Bow
 League: Rise of the Abyssal
-Implicits: 2
+Version: Pre 1.0.0
+Version: Current
+Implicits: 3
 Grants Skill: Level (1-20) Phantasmal Arrow
-Bow Rain Skills fire 50% increased number of Projectiles
+{version:1}50% reduced Projectile Range
+{version:2}Bow Rain Skills fire 50% increased number of Projectiles
 {tags:elemental_damage,damage,elemental,fire,attack}Adds (76-98) to (126-193) Fire Damage
-{tags:elemental,fire,ailment}(200-300)% increased Flammability Magnitude
-{tags:elemental_damage,damage,elemental,fire,ailment}(75-100)% increased Ignite Magnitude
+{version:1}{tags:elemental,fire,ailment}(30-50)% increased Flammability Magnitude
+{version:2}{tags:elemental,fire,ailment}(200-300)% increased Flammability Magnitude
+{version:1}{tags:elemental_damage,damage,elemental,fire,ailment}(10-20)% increased Ignite Magnitude
+{version:2}{tags:elemental_damage,damage,elemental,fire,ailment}(75-100)% increased Ignite Magnitude
 {tags:resource,life}30% reduced Life Recovery rate
 {tags:physical}-30 Physical Damage taken from Hits
 Attack Hits inflict Spectral Fire for 8 seconds
@@ -69,18 +79,19 @@ Grants Skill: Level (1-20) Azmerian Swarms
 Lioneye's Glare
 Heavy Bow
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
-Mark Skills have +1 to Limit
+{version:3}Mark Skills have +1 to Limit
 {tags:physical_damage,damage,physical,attack}(150-240)% increased Physical Damage
 {tags:attack}+(300-500) to Accuracy Rating
 {tags:attack,speed}10% increased Attack Speed
 {tags:attribute}+(20-30) to Dexterity
 +2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently
 -1 metre to Dodge Roll distance if you've Dodge Rolled Recently
-{variant:1}Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence
-{variant:2}Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence
+{version:1}Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence
+{version:2,3}Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence
 ]],[[
 Quill Rain
 Shortbow
@@ -109,6 +120,19 @@ Variant: Current
 {tags:speed}(20-30)% increased Projectile Speed
 Projectiles Split towards +2 targets
 ]],[[
+The Flame of Hope
+Tribal Bow
+Implicits: 2
+Grants Skill: Level (1-20) Blazing Vortex
+Targets can be affected by +1 of your Poisons at the same time
+{tags:elemental_damage,damage,elemental,fire,attack}Adds (152-195) to (449-517) Fire Damage
+{tags:attack,speed}(13-18)% increased Attack Speed
+{tags:elemental,fire,ailment}Ignites inflicted with this Weapon Spread to other
+{tags:elemental,fire,ailment}Enemies that stay within 2 metres for 0.5 seconds
+Modifiers which make Ignite deal damage faster also affect how quickly it Spreads
+{tags:elemental_damage,damage,elemental,fire,ailment}Ignites you inflict deal Damage (50-100)% faster
+{tags:elemental_damage,damage,elemental,fire}Avatar of Fire
+]],[[
 Voltaxic Rift
 Fanatic Bow
 League: Dawn of the Hunt
@@ -123,5 +147,19 @@ Variant: Current
 Widowhail
 Crude Bow
 (150-250)% increased bonuses gained from Equipped Quiver
+]],[[
+Windripper
+Greatbow
+Implicits: 3
+Grants Skill: Level (1-20) Perfect Squall
++20% to Maximum Quality
+50% reduced Projectile Range
+{tags:physical_damage,damage,physical,attack}(80-120)% increased Physical Damage
+{tags:elemental_damage,damage,elemental,lightning}Gain (20-30)% of Damage as Extra Lightning Damage
+{tags:elemental_damage,damage,elemental,cold}Gain (20-30)% of Damage as Extra Cold Damage
+{tags:attack,speed}(12-18)% increased Attack Speed
+{tags:elemental_damage,damage,elemental,lightning}Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters
+{tags:elemental_damage,damage,elemental,cold}Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters
+{tags:ailment}(30-50)% increased Magnitude of Non-Damaging Ailments you inflict
 ]],
 }

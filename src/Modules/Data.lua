@@ -381,6 +381,7 @@ data.cursePriority = {
 data.keystones = {
 	"Acrobatics",
 	"Ancestral Bond",
+	"Arcane Archery",
 	"Avatar of Fire",
 	"Blackflame Covenant",
 	"Blood Magic",
@@ -391,11 +392,14 @@ data.keystones = {
 	"Dance with Death",
 	"Eldritch Battery",
 	"Elemental Equilibrium",
+	"Embrace the Night",
+	"Emergency Aid",
 	"Eternal Youth",
 	"Giant's Blood",
 	"Glancing Blows",
 	"Heartstopper",
 	"Hollow Palm Technique",
+	"Indomitable Will",
 	"Iron Reflexes",
 	"Lord of the Wilds",
 	"Mind Over Matter",
@@ -414,6 +418,7 @@ data.keystones = {
 	"Walker of the Wilds",
 	"Whispers of Doom",
 	"Wildsurge Incantation",
+	"Withering Disintegration",
 	"Zealot's Oath",
 }
 
@@ -1298,10 +1303,20 @@ for oldName, newName in pairs(data.renamedBases) do
 	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
 end
 
+-- Accept the previous base name in saved builds and pasted items.
+data.itemBasesByName["Blessed Claymore"] = data.itemBasesByName["Vampiric Longsword"]
+
 -- Rare templates
 data.rares = LoadModule("Data/Rares")
 
 -- Uniques (loaded after version-specific data because reasons)
+data.renamedUniques = {
+	["Aerisvane's Wings"] = "Pledge of Absolution",
+	["Horns of Bynden"] = "Horns of Brynden",
+	["Infernoclasp"] = "Molten Tenet",
+	["Kingsguard"] = "The Biting Gale",
+	["The Dancing Mirage"] = "Vow of Naoma",
+}
 data.uniques = { }
 for _, type in pairs(itemTypes) do
 	data.uniques[type] = LoadModule("Data/Uniques/"..type)

@@ -5,21 +5,30 @@ return {
 [[
 Atziri's Acuity
 Moulded Mitts
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Current
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Herald of the Royal Queen
-{variant:1,2}{tags:defences,armour}(80-100)% increased Armour
-{variant:3}{tags:defences,armour}(150-200)% increased Armour
-{variant:3}{tags:resource,life}+(100-150) to maximum Life
-{variant:1}{tags:critical}(20-30)% increased Critical Hit Chance
-{variant:2}{tags:critical}(30-50)% increased Critical Hit Chance
-{variant:1,2}{tags:attribute}+(20-30) to Intelligence
-{variant:3}{tags:resource,life,physical,attack}Leech 10% of Physical Attack Damage as Life
-{variant:1,2}{tags:critical}Leech from Critical Hits is instant
-{variant:3}10% of Physical damage dealt by your Hits causes Blood Loss
-{variant:3}{tags:resource,life}Vaal Pact
+{version:3}Grants Skill: Level (1-20) Herald of the Royal Queen
+{version:1,2}{tags:defences,armour}(80-100)% increased Armour
+{version:3}{tags:defences,armour}(150-200)% increased Armour
+{version:3}{tags:resource,life}+(100-150) to maximum Life
+{version:1}{tags:critical}(20-30)% increased Critical Hit Chance
+{version:2}{tags:critical}(30-50)% increased Critical Hit Chance
+{version:1,2}{tags:attribute}+(20-30) to Intelligence
+{version:3}{tags:resource,life,physical,attack}Leech 10% of Physical Attack Damage as Life
+{version:1,2}{tags:critical}Leech from Critical Hits is instant
+{version:3}10% of Physical damage dealt by your Hits causes Blood Loss
+{version:3}{tags:resource,life}Vaal Pact
+]],[[
+Caged Mammoth
+Titan Mitts
+{tags:defences,armour}(80-110)% increased Armour
+{tags:physical_damage,damage,physical,attack}Adds 10 to 15 Physical Damage to Attacks
+Aftershocks of Slam skills have (10-20)% chance to create Jagged Ground
+(20-30)% increased Glory generation
+Melee Skills have (25-75)% reduced Detonation Time
+10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock
 ]],[[
 Dreadfist
 Bolstered Mitts
@@ -28,7 +37,6 @@ League: Dawn of the Hunt
 {tags:damage,critical}(20-30)% increased Critical Damage Bonus
 {tags:physical,attack}Critical Hits Impale
 {tags:physical_damage,damage,physical}(20-31) to (32-49) Physical Thorns damage
-UniqueCriticalsCannotConsumeImpale1
 ]],[[
 Facebreaker
 Stocky Mitts
@@ -46,11 +54,13 @@ Moulded Mitts
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
 Variant: Pre 0.4.0
 Variant: Current
+Requires Level 60
 {variant:1}{tags:defences,armour}(50-80)% increased Armour
 {variant:2}{tags:defences,armour}(300-400)% increased Armour
 {variant:2}Gain (3-6) Rage on Hit
 Gain a random Charge on reaching Maximum Rage, no more than once every (3-6) seconds
 Lose all Rage on reaching Maximum Rage
++(-10-10) to Maximum Rage
 ]],[[
 Lochtonial Caress
 Tempered Mitts
@@ -64,24 +74,38 @@ Share Charges with Allies in your Presence
 ]],[[
 Empire's Grasp
 Titan Mitts
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 {tags:defences,armour}(150-200)% increased Armour
 {tags:attribute}+(20-30) to Strength
 {tags:resource,life}Gain (30-50) Life per enemy killed
-{tags:physical_damage,damage,physical}(10-20)% increased Global Physical Damage
+{version:1}{tags:physical_damage,damage,physical}(10-20)% increased Global Physical Damage
 Knockback direction is reversed
+{version:2}Inflict Sundered Armour on Knocking back enemies with
+{version:2}Fully Broken Armour
+]],[[
+The Celestial Brace
+Destroyer Mitts
+{tags:defences,armour}(140-200)% increased Armour
+{tags:physical_damage,damage,physical,attack}Adds (12-16) to (24-30) Physical Damage to Attacks
+(10-15)% increased Block chance
+Gain Fortified when you Block a Hit while your Shield is Raised
+Your Armour cannot be Broken
 ]],[[
 Treefingers
 Riveted Mitts
-Variant: Pre 0.1.1
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 {tags:defences,armour}(30-60)% increased Armour
-{variant:1}{tags:physical_damage,damage,physical,attack}Adds (3-5) to (6-8) Physical Damage to Attacks
-{variant:2,3}{tags:physical_damage,damage,physical,attack}Adds (6-10) to (12-16) Physical Damage to Attacks
-{variant:2,3}{tags:attack,speed}5% reduced Attack Speed
-{variant:3}{tags:attribute}+(15-20) to Strength
-{variant:2,3}(20-30)% increased Stun Buildup
+{version:1}{tags:physical_damage,damage,physical,attack}Adds (3-5) to (6-8) Physical Damage to Attacks
+{version:2,3,4}{tags:physical_damage,damage,physical,attack}Adds (6-10) to (12-16) Physical Damage to Attacks
+{version:2,3,4}{tags:attack,speed}5% reduced Attack Speed
+{version:3,4}{tags:attribute}+(15-20) to Strength
+{version:2,3,4}(20-30)% increased Stun Buildup
+{version:4}Ignore Strength Requirements of main hand Weapon
 Giant's Blood
 ]],
 -- Gloves: Evasion
@@ -111,11 +135,19 @@ Raven-Touched
 ]],[[
 Idle Hands
 Sectioned Bracers
-{tags:defences,evasion}(40-60)% increased Evasion Rating
-{tags:attack}+(60-100) to Accuracy Rating
-{tags:attribute}+(15-25) to Intelligence
-{tags:attack,speed}25% increased Attack Speed while on Full Mana
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Idle Hands
+{version:2}{tags:defences,evasion}+(30-50) to Evasion Rating
+{version:2}{tags:defences,energy_shield}+(30-50) to maximum Energy Shield
+{version:1}{tags:defences,evasion}(40-60)% increased Evasion Rating
+{version:1}{tags:attack}+(60-100) to Accuracy Rating
+{version:1}{tags:attribute}+(5-10) to Intelligence
+{version:2}{tags:attribute}+(15-25) to Intelligence
+{version:1}{tags:attack,speed}25% increased Attack Speed while on Full Mana
 You count as on Full Mana while at 90% of maximum Mana or above
+{version:2}{tags:resource,mana,speed}12% increased Skill Speed while on Full Mana
 ]],[[
 Maligaro's Virtuosity
 Fine Bracers
@@ -156,15 +188,19 @@ Targets can be affected by +1 of your Poisons at the same time
 [[
 Candlemaker
 Sombre Gloves
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Candlemaker's Incinerate
 {tags:defences,energy_shield}(50-80)% increased Energy Shield
-{variant:2}{tags:elemental_damage,damage,elemental,fire}(30-50)% increased Fire Damage
-{variant:2}{tags:elemental_damage,damage,elemental,cold}(10-20)% reduced Cold Damage
-{variant:1}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(15-30)% to Fire Resistance
-{variant:2}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(20-40)% to Fire Resistance
-{variant:1}{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}-(30-15)% to Cold Resistance
-{variant:2}{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}-(20-10)% to Cold Resistance
+{version:2}{tags:elemental_damage,damage,elemental,fire}(20-40)% increased Fire Damage
+{version:3}{tags:elemental_damage,damage,elemental,fire}(30-50)% increased Fire Damage
+{version:2,3}{tags:elemental_damage,damage,elemental,cold}(10-20)% reduced Cold Damage
+{version:1}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(15-30)% to Fire Resistance
+{version:2,3}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(20-40)% to Fire Resistance
+{version:1}{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}-(30-15)% to Cold Resistance
+{version:2,3}{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}-(20-10)% to Cold Resistance
 Flammability Magnitude is doubled
 ]],[[
 Demon Stitcher
@@ -176,12 +212,14 @@ Intricate Gloves
 ]],[[
 Doedre's Tenure
 Stitched Gloves
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}{tags:defences,energy_shield}+(20-30) to maximum Energy Shield
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}{tags:defences,energy_shield}+(20-30) to maximum Energy Shield
 {tags:caster_damage,damage,caster}100% increased Spell Damage
-{tags:caster_speed,caster,speed}(15-25)% reduced Cast Speed
+{version:1,2}{tags:caster_speed,caster,speed}(15-25)% reduced Cast Speed
 {tags:attribute}+(10-15) to Intelligence
+{version:3}Spells have +0.1 seconds to Total Cast Time
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -210,13 +248,19 @@ League: Dawn of the Hunt
 ]],[[
 Nightscale
 Pauascale Gloves
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
+Implicits: 1
+{version:2}Grants Skill: Level (1-20) Siren's Scales
 {tags:defences,energy_shield}(60-100)% increased Energy Shield
-{tags:critical}(30-40)% increased Critical Hit Chance
+{version:1}{tags:critical}(30-50)% increased Critical Hit Chance
+{version:2}{tags:critical}(30-40)% increased Critical Hit Chance
 {tags:attribute}+(10-20) to Intelligence
 {tags:cold_resistance,elemental_resistance,elemental,cold,resistance}+(20-30)% to Cold Resistance
-{tags:resource,mana,critical}100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
-{tags:resource,mana}Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
+{version:1}{tags:resource,mana,critical}150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:2}{tags:resource,mana,critical}100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
+{version:1}{tags:resource,mana}Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
 ]],[[
 Painter's Servant
 Torn Gloves
@@ -234,12 +278,21 @@ Variant: Current
 ]],
 -- Gloves: Armour/Evasion
 [[
-Aerisvane's Wings
+Pledge of Absolution
 Burnished Gauntlets
-{tags:defences,armour,evasion}(80-120)% increased Armour and Evasion
-{tags:attack,speed}(8-14)% increased Attack Speed
-{tags:attribute}+(20-30) to Intelligence
-Decimating Strike
+Version: Pre 1.0.0
+Version: Current
+{version:1}{tags:defences,armour,evasion}(50-70)% increased Armour and Evasion
+{version:2}{tags:defences,armour,evasion}(80-120)% increased Armour and Evasion
+{version:1}{tags:attack,speed}(5-10)% increased Attack Speed
+{version:2}{tags:attack,speed}(8-14)% increased Attack Speed
+{version:1}{tags:attribute}+(20-30) to Intelligence
+{version:2}Gain Deflection Rating equal to 100% of Missing Armour
+{version:2}(80-100)% increased Armour Break Duration
+{version:2}Break your Armour equal to 1% of Physical Damage you deal with Hits
+{version:1}Decimating Strike
+{version:2}You have Divine Strikes while your Armour is Fully Broken
+{version:2}Hits against you Break Armour equal to (40-60)% of Physical Damage
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -259,12 +312,14 @@ No Inherent loss of Rage
 ]],[[
 Deathblow
 Doubled Gauntlets
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 {tags:defences,armour,evasion}(100-150)% increased Armour and Evasion
-{variant:2}{tags:attack,speed}(5-10)% increased Attack Speed
+{version:2,3}{tags:attack,speed}(5-10)% increased Attack Speed
 {tags:resource,life}Gain (20-30) Life per enemy killed
 {tags:resource,mana}Gain (20-30) Mana per enemy killed
+{version:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
 Culling Strike
 ]],[[
 Jarngreipr
@@ -291,13 +346,20 @@ League: Dawn of the Hunt
 [[
 Blueflame Bracers
 Goldcast Cuffs
-Variant: Pre 0.1.1
-Variant: Current
-{variant:2}{tags:defences,energy_shield}+20 to maximum Energy Shield
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Frostflame
+{version:2}{tags:defences,energy_shield}+20 to maximum Energy Shield
+{version:3}{tags:defences,armour,energy_shield}(120-160)% increased Armour and Energy Shield
 100% of Fire Damage Converted to Cold Damage
-{tags:attribute}+(10-20) to Intelligence
-{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(20-30)% to Fire Resistance
-{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}+(20-30)% to Cold Resistance
+{version:1,2}{tags:attribute}+(10-20) to Intelligence
+{version:1,2}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(5-15)% to Fire Resistance
+{version:3}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(20-30)% to Fire Resistance
+{version:1,2}{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}+(5-15)% to Cold Resistance
+{version:3}{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}+(20-30)% to Cold Resistance
+{version:3}{tags:elemental,fire,ailment}Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
 ]],[[
 Gravebind
 Rope Cuffs
@@ -310,6 +372,17 @@ Your other Modifiers to Rarity of Items found do not apply
 {tags:resource,life}Gain (7-10) Life per enemy killed
 {tags:resource,mana}Gain (4-6) Mana per enemy killed
 Enemies in your Presence killed by anyone count as being killed by you instead
+]],[[
+The Master's Reach
+Tethering Bands
+Implicits: 1
+Grants Skill: Level (1-20) Untether
+{tags:defences,armour,energy_shield}(200-300)% increased Armour and Energy Shield
+{tags:resource,life}+(75-125) to maximum Life
+{tags:attribute}+(15-25) to Intelligence
+Reveal Weaknesses against Rare and Unique enemies
+Eat a Soul when you Hit an enemy with an Open Weakness
+(80-100)% of damage taken from enemies with an Open Weakness Recouped as Life
 ]],[[
 The Prisoner's Manacles
 Kalguuran Cuffs
@@ -344,6 +417,18 @@ Inflict Cold Exposure on Igniting an Enemy
 Inflict Fire Exposure on Shocking an Enemy
 Inflict Lightning Exposure on Critical Hit
 ]],[[
+Dreamer's Benediction
+Spiral Wraps
+Requires Level 55
+Implicits: 1
+Grants Skill: Level (1-20) Chayula's Grasp
+{tags:defences,evasion,energy_shield}+(40-70) to Evasion Rating
+{tags:defences,evasion,energy_shield}+(30-50) to maximum Energy Shield
+100% increased Attribute Requirements
+{tags:caster_speed,caster,speed}(10-15)% increased Cast Speed
+{tags:resource,mana,curse}(40-60)% increased Mana Cost Efficiency of Curses
+{tags:caster,curse}Curse Skills have (30-50)% increased Skill Effect Duration
+]],[[
 Hand of Wisdom and Action
 Variant: Pre 0.2.0
 Variant: Current
@@ -357,12 +442,17 @@ Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 {tags:elemental,lightning,attack}Adds 1 to 10 Lightning Damage to Attacks per 20 Intelligence
 ]],[[
 Killjoy
-Linen Wraps
-Variant: Pre 0.1.1
-Variant: Current
-{tags:defences,evasion,energy_shield}(70-100)% increased Evasion and Energy Shield
-{tags:resource,life}+(60-90) to maximum Life
-{variant:2}{tags:damage,critical}(20-30)% increased Critical Damage Bonus
+{version:1,2}Linen Wraps
+{version:3}Buckled Wraps
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}{tags:defences,evasion,energy_shield}(30-60)% increased Evasion and Energy Shield
+{version:3}{tags:defences,evasion,energy_shield}(70-100)% increased Evasion and Energy Shield
+{version:1,2}{tags:resource,life}+(30-50) to maximum Life
+{version:3}{tags:resource,life}+(60-90) to maximum Life
+{version:2,3}{tags:damage,critical}(20-30)% increased Critical Damage Bonus
+{version:3}{tags:resource,life}Gain (25-35) Life per enemy killed
 Flasks do not recover Life
 On-Kill Effects happen twice
 ]],[[
@@ -394,16 +484,16 @@ Grants Skill: Level (1-20) Crackling Palm
 Sine Aequo
 Grand Manchettes
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Current
 {tags:speed}(10-15)% increased Skill Speed
-{variant:1}{tags:defences,armour,evasion,energy_shield}(40-60)% increased Armour, Evasion and Energy Shield
-{variant:2}{tags:defences,armour,evasion,energy_shield}(100-150)% increased Armour, Evasion and Energy Shield
-{variant:3}{tags:defences,armour,evasion,energy_shield}(150-200)% increased Armour, Evasion and Energy Shield
+{version:1}{tags:defences,armour,evasion,energy_shield}(40-60)% increased Armour, Evasion and Energy Shield
+{version:2}{tags:defences,armour,evasion,energy_shield}(100-150)% increased Armour, Evasion and Energy Shield
+{version:3}{tags:defences,armour,evasion,energy_shield}(150-200)% increased Armour, Evasion and Energy Shield
 Immobilise enemies at 50% buildup instead of 100%
-{variant:3}(30-50)% increased Damage against Immobilised Enemies
-{variant:1}Enemies Immobilised by you take 25% less Damage
-{variant:2}Enemies Immobilised by you take 20% more Damage
+{version:3}(30-50)% increased Damage against Immobilised Enemies
+{version:1}Enemies Immobilised by you take 25% less Damage
+{version:2}Enemies Immobilised by you take 20% more Damage
 ]],
 }

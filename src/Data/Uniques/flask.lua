@@ -18,6 +18,7 @@ Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
 Version: Pre 0.4.0
 Version: Pre 0.5.0
+Version: Pre 1.0.0
 Version: Current
 {version:1,2}{tags:flask}Instant Recovery
 {tags:flask}(100-150)% increased Charges per use
@@ -25,6 +26,8 @@ Version: Current
 {version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
 {version:1}Excess Life Recovery added as Guard for 10 seconds
 {version:2}Excess Life Recovery added as Guard for 20 seconds
+{version:4}Lose 50% of current Runic Ward when Effect ends to gain
+{version:4}200% of that amount as Guard for 10 seconds
 ]],[[
 Opportunity
 Ultimate Life Flask
@@ -39,6 +42,14 @@ League: Runes of Aldur
 ]],
 -- Flask: Mana
 [[
+Cradle of Blood
+Anemic Flask
+{tags:flask,resource,mana}No Mana Recovery
+{tags:flask}Gains (2-5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost
+{tags:flask}(200-400)% increased maximum Charges
+{tags:flask}Requires no charge to use
+{tags:flask}Consumes all charges when used to grant Bloodwell for (8-12) seconds
+]],[[
 Lavianga's Spirits
 Gargantuan Mana Flask
 League: Fate of the Vaal
@@ -49,14 +60,14 @@ Requires Level 49
 Melting Maelstrom
 Ultimate Mana Flask
 Source: Drops from unique{Kosis, The Revelation}
-Variant: Pre 0.2.0
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.2.0
+Version: Pre 0.4.0
+Version: Current
 {tags:flask,resource,mana}Effect is not removed when Unreserved Mana is Filled
 {tags:flask,resource,mana}(200-250)% increased Duration
-{variant:1,2}{tags:flask,chaos}Every 3 seconds during Effect, deal 50% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
-{variant:3}{tags:flask,chaos}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
-{variant:1}{tags:flask,resource,mana}Recover all Mana when Used
+{version:1,2}{tags:flask,chaos}Every 3 seconds during Effect, deal 50% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
+{version:3}{tags:flask,chaos}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
+{version:1}{tags:flask,resource,mana}Recover all Mana when Used
 {tags:flask}Deals 25% of current Mana as Chaos Damage to you when Effect ends
 ]],[[
 Uhtred's Chalice
@@ -72,10 +83,13 @@ League: Runes of Aldur
 [[
 Arakaali's Gift
 Antidote Charm
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 1
 Used when you become Poisoned
-{tags:charm,resource,life}Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used
+{version:1}{tags:charm,resource,life}Recover Life equal to (15-20)% of Mana Flask's Recovery Amount when used
+{version:2}{tags:charm,resource,life}Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used
 {tags:charm,resource,mana}Recover Mana equal to (15-20)% of Life Flask's Recovery Amount when used
 ]],[[
 Beira's Anguish

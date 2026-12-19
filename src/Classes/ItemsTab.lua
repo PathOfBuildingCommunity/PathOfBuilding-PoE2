@@ -515,7 +515,14 @@ holding Shift will put it in the second.]])
 				rows += 1
 			end
 			if self.displayItem:HasIndependentVariants() then
-				rows = rows + (#self.displayItem.variantList > 1 and 1 or 0)
+				if #self.displayItem.variantList > 1 then
+					rows += 1
+					for i = 1, 5 do
+						if self.displayItem["hasAltVariant" .. (i == 1 and "" or i)] then
+							rows += 1
+						end
+					end
+				end
 			else
 				local groups = 0
 				for groupId in pairsSortByKey(self.displayItem.variantGroups) do
@@ -2146,13 +2153,18 @@ function ItemsTabClass:UpdateDisplayItemVariantControls()
 	self.controls.displayItemVersion.selIndex = item.selectedVersion or 1
 	self.controls.displayItemVersion:CheckDroppedWidth(true)
 	if item:HasIndependentVariants() then
-		local control = self.controls.displayItemVariant
-		control.list = item.variantList
-		control.selIndex = item.variant
-		control.variantGroupId = nil
-		control.newVariantVisible = #item.variantList > 1
-		control.newVariantEnabled = #item.variantList > 1
-		control:CheckDroppedWidth(true)
+		-- Mageblood keeps its independently selectable legacies across versions.
+		for index, control in ipairs(controls) do
+			local suffix = index == 2 and "" or index - 1
+			if index == 1 or item["hasAltVariant" .. suffix] then
+				control.list = item.variantList
+				control.selIndex = index == 1 and item.variant or item["variantAlt" .. suffix]
+				control.variantGroupId = nil
+				control.newVariantVisible = #item.variantList > 1
+				control.newVariantEnabled = control.newVariantVisible
+				control:CheckDroppedWidth(true)
+			end
+		end
 		return
 	end
 	local controlIndex = 1

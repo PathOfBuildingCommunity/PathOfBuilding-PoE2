@@ -58,6 +58,16 @@ Implicits: 1
 {tags:damage}Projectiles deal (42-64)% increased Damage with Hits for each time they have Pierced
 {tags:critical}Projectiles have (42-64)% increased Critical Hit chance for each time they have Pierced
 ]],[[
+Spinehail
+Penetrating Quiver
+Implicits: 1
++100% Surpassing chance to Pierce a target
+{tags:minion}Minions Revive (60-80)% faster
+(40-60)% increased Reservation Efficiency of Minion Skills
+Bow Attacks Sacrifice a random Reviving Minion to fire (2-3) additional Arrows
+Bow Attacks that Sacrifice a Minion are Pinning
+Bow Attacks that Sacrifice a Minion Gain (30-40)% of Damage as Extra Physical Damage
+]],[[
 The Lethal Draw
 Sacral Quiver
 League: Dawn of the Hunt
@@ -73,10 +83,13 @@ Implicits: 1
 ]],[[
 Murkshaft
 Toxic Quiver
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-Implicits: 2
+Implicits: 3
 Grants Skill: Level (1-20) Bursting Fen Toad
-{tags:damage,ailment}(15-25)% increased Magnitude of Poison you inflict
+{version:1}{tags:poison,chaos,attack,ailment}(20-30)% chance to Poison on Hit with Attacks
+{version:2}{tags:damage,ailment}(15-25)% increased Magnitude of Poison you inflict
 {tags:physical_damage,damage,physical,attack}Adds (6-10) to (13-17) Physical Damage to Attacks
 {tags:resource,mana}Gain (10-15) Mana per enemy killed
 {tags:poison,chaos,ailment}(10-20)% increased Poison Duration
@@ -95,5 +108,19 @@ Implicits: 2
 {tags:defences,armour}+(150-200) to Armour
 {tags:speed}(20-30)% increased Projectile Speed
 {tags:block}+(15-25)% to Block chance
+]],[[
+The Thaumic Draw
+Volant Quiver
+Implicits: 3
+Grants Skill: Level (1-20) Archmage
+Grants Skill: Level (1-20) Mana Tempest
+{tags:attack,speed}(20-30)% increased Arrow Speed
+{tags:resource,mana}+(150-250) to maximum Mana
+{tags:attack,speed}(10-16)% increased Attack Speed
+{tags:resource,mana,physical,attack}Leeches (8-10)% of Physical Damage as Mana
+{tags:flask,resource,mana}(80-100)% increased Mana Recovery from Flasks
+Benefits granted by Archmage also apply to Attacks
+{tags:resource,mana,elemental,lightning}Mana Leech recovers based on Lightning Damage as well as Physical Damage
+Benefits granted by Mana Tempest also apply to Attacks
 ]],
 }

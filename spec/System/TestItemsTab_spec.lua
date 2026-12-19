@@ -929,6 +929,15 @@ Ruby]])
 		end)
 
 		describe("Augments", function ()
+			local function darknessEnthroned()
+				for _, rawUnique in ipairs(data.uniques.belt) do
+					if rawUnique:match("^Darkness Enthroned") then
+						return rawUnique
+					end
+				end
+				error("Darkness Enthroned not found")
+			end
+
 			local rune = "Greater Robust Rune"
 
 			local existingItemText = string.format([[
@@ -1034,7 +1043,7 @@ Ruby]])
 			end)
 
 			it("uses variant socket types for valid augments", function ()
-				for _, itemRaw in ipairs({ data.uniques.belt[6], data.uniques.body[1] }) do
+				for _, itemRaw in ipairs({ darknessEnthroned(), data.uniques.body[1] }) do
 					local item = new("Item"):Item(itemRaw)
 					build.itemsTab:SetDisplayItem(item)
 					build.itemsTab.controls.displayItemVariant:SetSel(1) -- Helmet
@@ -1070,7 +1079,7 @@ Ruby]])
 			end)
 
 			it("restricts augments that cannot be socketed in jewellery", function()
-				local item = new("Item"):Item(data.uniques.belt[6])
+				local item = new("Item"):Item(darknessEnthroned())
 				assert.matches("Darkness Enthroned", item.name, nil, true)
 				item.variant = 2 -- Body Armour
 				item:BuildModList()
