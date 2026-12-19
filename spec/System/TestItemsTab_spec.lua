@@ -1462,5 +1462,10 @@ Giant's Blood
 		runCallback("OnFrame")
 
 		assert.is_true((build.calcsTab.mainOutput.BlockChance or 0) > 0)
+		local calc = build.calcsTab:GetMiscCalculator()
+		assert.is_true(calc().BlockChance > 0)
+		local withoutGloves = calc({ repSlotName = "Gloves" })
+		assert.are.equal(0, withoutGloves.BlockChance)
+		assert.are.equal(shield.id, build.itemsTab.slots["Weapon 2"].selItemId)
 	end)
 end)

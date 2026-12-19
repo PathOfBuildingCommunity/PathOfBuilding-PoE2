@@ -1249,6 +1249,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 			else
 				item = build.itemsTab.items[slot.selItemId]
 			end
+			-- A comparison can remove the item granting permission to use this off hand.
+			if item and slotName:match("^Weapon 2") and override.repSlotName and not override.repSlotName:match("^Weapon ") then
+				if not build.itemsTab:IsItemValidForSlot(item, slotName, nil, weaponFlagState) then
+					goto continue
+				end
+			end
 			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
 			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
 				local mainSlotName = slotName:gsub("^Weapon 2", "Weapon 1")

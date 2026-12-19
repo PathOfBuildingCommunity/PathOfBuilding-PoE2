@@ -2679,7 +2679,6 @@ function ItemsTabClass:GetComparisonSlotNameForItem(item)
 	return item:GetPrimarySlot()
 end
 
--- Check if the given item could be equipped in the given slot, taking into account possible conflicts with currently equipped items
 -- Collect weapon-rule flags (e.g. Giant's Blood) from equipped non-weapon items before slot validation.
 function ItemsTabClass:CollectItemWeaponFlags(flagState, itemSet, override)
 	itemSet = itemSet or self.activeItemSet
@@ -2699,7 +2698,10 @@ function ItemsTabClass:CollectItemWeaponFlags(flagState, itemSet, override)
 	for _, wsSlot in pairs(self.orderedSlots) do
 		if not wsSlot.weaponSet and not wsSlot.nodeId then
 			local itemId = (itemSet and itemSet[wsSlot.slotName] and itemSet[wsSlot.slotName].selItemId) or wsSlot.selItemId
-			local wsItem = (override and wsSlot.slotName == override.repSlotName) and override.repItem or self.items[itemId]
+			local wsItem = self.items[itemId]
+			if override and wsSlot.slotName == override.repSlotName then
+				wsItem = override.repItem
+			end
 			if wsItem then
 				checkMods(wsItem.baseModList)
 				checkMods(wsItem.slotModList and wsItem.slotModList[wsSlot.slotNum])
@@ -2709,7 +2711,7 @@ function ItemsTabClass:CollectItemWeaponFlags(flagState, itemSet, override)
 	end
 end
 
--- Check if the given item is valid for the given slot
+-- Check if the given item could be equipped in the given slot, taking into account possible conflicts with currently equipped items
 -- For example, a shield is not valid for Weapon 2 if Weapon 1 is a staff, and a wand is not valid for Weapon 2 if Weapon 1 is a dagger
 function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 	itemSet = itemSet or self.activeItemSet
