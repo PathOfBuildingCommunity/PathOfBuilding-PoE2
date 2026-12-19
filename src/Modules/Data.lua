@@ -1266,14 +1266,25 @@ for name, list in pairs(data.itemBasesByName) do
 			type = type .. ": " .. base.subType
 		end
 		local label = #visible > 1 and name .. " (" .. data.getItemBaseDistinction(base, visible) .. ")" or name
+		local searchFilter = label
+		if base.implicit then
+			searchFilter = searchFilter .. " " .. base.implicit
+		end
+		local flaskOrCharm = base.flask or base.charm
+		if flaskOrCharm and flaskOrCharm.buff then
+			searchFilter = searchFilter .. " " .. t_concat(flaskOrCharm.buff, " ")
+		end
 		data.itemBaseLists[type] = data.itemBaseLists[type] or { }
-		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base })
+		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base, searchFilter = searchFilter })
 	end
 end
 data.itemBaseTypeList = { }
 for type, list in pairs(data.itemBaseLists) do
 	table.insert(data.itemBaseTypeList, type)
 	table.sort(list, function(a, b)
+		if a.name ~= b.name then
+			return a.name < b.name
+		end
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
 				return a.label < b.label
