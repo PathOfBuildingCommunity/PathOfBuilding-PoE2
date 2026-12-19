@@ -1532,15 +1532,16 @@ function PassiveTreeViewClass:Zoom(level, viewPort)
 end
 
 ---@param build Build
-function PassiveTreeViewClass:Focus(x, y, viewPort, build)
-	self.zoomLevel = 20
+function PassiveTreeViewClass:Focus(node, viewPort, build)
+	self.zoomLevel = 12
 	self.zoom = 1.2 ^ self.zoomLevel
 
 	local tree = build.spec.tree
 	local scale = m_min(viewPort.width, viewPort.height) / tree.size * self.zoom
 
-	self.zoomX = -x * scale
-	self.zoomY = -y * scale
+	self.zoomX = -node.x * scale
+	self.zoomY = -node.y * scale
+	self.searchStr = tostring(node.id)
 end
 
 function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
@@ -1625,13 +1626,20 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 		end
 	end
 
-	-- Check node id for devs
+	-- Check node id, allowing partial matches for devs
+	local nodeId = tostring(node.id)
 	if launch.devMode then
-		err, needMatches = PCall(search, tostring(node.id), needMatches)
+		err, needMatches = PCall(search, nodeId, needMatches)
 		if err then return false end
-		if #needMatches == 0 then
-			return true
+	else
+		for i = #needMatches, 1, -1 do
+			if needMatches[i] == nodeId then
+				table.remove(needMatches, i)
+			end
 		end
+	end
+	if #needMatches == 0 then
+		return true
 	end
 end
 
