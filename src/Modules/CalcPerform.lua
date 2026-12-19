@@ -2059,6 +2059,7 @@ function calcs.perform(env, skipEHP)
 			return (a.id or 0) < (b.id or 0)
 		end)
 		local cannotUseCharms = modDB:Flag(nil, "CannotUseCharms")
+		local originalCharmLimit = charmLimit
 		for _, item in ipairs(orderedCharms) do
 			if charmLimit <= 0 then
 				break
@@ -2072,7 +2073,13 @@ function calcs.perform(env, skipEHP)
 				calcCharmMods(item, item.baseName, item.buffModList, item.modList, charmBuffs, charmBuffsPerBase)
 			end
 		end
-		output.EmptyCharms = charmLimit
+		local equippedCount = 0
+		if env.equippedCharms then
+			for _ in pairs(env.equippedCharms) do
+				equippedCount = equippedCount + 1
+			end
+		end
+		output.EmptyCharms = m_max(0, originalCharmLimit - equippedCount)
 		for charmCond, status in pairs(charmConditions) do
 			modDB.conditions[charmCond] = status
 		end
