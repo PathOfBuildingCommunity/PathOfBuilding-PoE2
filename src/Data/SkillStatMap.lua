@@ -1696,6 +1696,12 @@ return function(mod, flag, skill)
 ["active_skill_ignite_effect_+%_final"] = {
 	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
 },
+["support_stronger_ignites_hit_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit),
+},
+["support_stronger_ignites_ignite_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+},
 ["base_ignite_effect_+%"] = {
 	mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Ignite),
 },
