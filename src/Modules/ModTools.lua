@@ -285,6 +285,11 @@ function modLib.getSourceType(mod, actor, breakdown)
 		mod.name, mod.type, modLib.formatValue(mod.value), actorName, breakdown or mod.name), 2)
 end
 
+---Sets the source of a mod, including the inner mod of a LIST mod
+---@generic T: Mod
+---@param mod T
+---@param source string
+---@return T
 function modLib.setSource(mod, source)
 	mod.source = source
 	if type(mod.value) == "table" and mod.value.mod then

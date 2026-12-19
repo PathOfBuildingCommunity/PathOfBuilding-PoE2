@@ -1456,6 +1456,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		end
 
 		env.itemSlotIndex = { }
+		local charmEmpowerments = {}
 		for _, slot in pairs(build.itemsTab.orderedSlots) do
 			local slotName = slot.slotName
 			local item = items[slotName]
@@ -1485,6 +1486,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 				if slot.active then
 					env.charms[item] = true
 				end
+				local isUnique = item.rarity == "UNIQUE" or item.rarity == "RELIC"
+				local charmEmpowermentKey = isUnique and item.title or item.baseName
+				if charmEmpowermentKey then
+					charmEmpowerments[charmEmpowermentKey:lower()] = charmEmpowermentKey
+				end
 				item = nil
 			end
 			local scale = 1
@@ -1497,6 +1503,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 					item = nil
 				else
 					scale = parentItem.socketedJewelEffectModifier
+					local socketedVar = item.baseName:gsub(" ", "") .. "SocketedIn" .. slot.parentSlot.slotName
+					env.itemModDB.multipliers[socketedVar] = (env.itemModDB.multipliers[socketedVar] or 0) + 1
 				end
 			end
 			if slot.nodeId and item and item.type == "Jewel" and item.jewelData and item.jewelData.jewelIncEffectFromClassStart and not (node and node.sinister) then
@@ -1778,6 +1786,28 @@ function calcs.initEnv(build, mode, override, specEnv)
 				end
 			end
 		end
+		env.charmEmpowerments = charmEmpowerments
+		-- Empowerments are attributed to the thing giving the flag
+		local wildwoodSource
+		for _, modStore in ipairs({ env.itemModDB, env.modDB, nodesModsList }) do
+			local flagSource = modStore:Tabulate("FLAG", nil, "WildwoodEmpowermentsFromCharms")[1]
+			if flagSource then
+				wildwoodSource = flagSource.mod.source
+				break
+			end
+		end
+		if wildwoodSource then
+			for name in pairs(charmEmpowerments) do
+				for _, line in ipairs(data.charmEmpowerments[name] or {}) do
+					local modList, extra = modLib.parseMod(line)
+					if modList and not extra then
+						for _, mod in ipairs(modList) do
+							env.itemModDB:AddMod(modLib.setSource(mod, wildwoodSource))
+						end
+					end
+				end
+			end
+		end
 		if override.toggleFlask then
 			if env.flasks[override.toggleFlask] then
 				env.flasks[override.toggleFlask] = nil
@@ -1792,7 +1822,6 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.charms[override.toggleCharm] = true
 			end
 		end
-
 		local augmentLimits = { }
 		for augmentName, count in pairs(augmentCounts) do
 			local dbAugment = data.itemMods.Runes[augmentName] or {}

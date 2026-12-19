@@ -291,7 +291,7 @@ data.misc = { -- magic numbers
 	CompanionRevivalTimeBase = data.characterConstants["global_companion_resummon_time_ms"] / 1000,
 	BrandAttachmentRangeBase = 30,
 	ProjectileDistanceCap = 150,
-	MinStunChanceNeeded = 20,
+	MinStunChanceNeeded = data.gameConstants["LightStunMinimumChancePlayer"],
 	StunBaseMult = 200,
 	StunBaseDuration = data.characterConstants["stun_base_duration_override_ms"] / 1000,
 	MinionBaseStunDuration = (data.monsterConstants["stun_base_duration_override_ms"] + data.playerMinionIntrinsicStats["stun_base_duration_override_ms"]) / 1000,
@@ -735,6 +735,8 @@ data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
 -- Stat descriptions
 data.describeStats = LoadModule("Modules/StatDescriber")
+
+data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
 
 -- Load item modifiers
 data.itemMods = {
