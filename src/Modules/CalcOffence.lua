@@ -692,7 +692,7 @@ local function physicalHitReduction(armour, hit, armourEffect, baseReduction, ig
 end
 
 -- Ancestors add separate hits without changing the player's hit or ailment magnitude.
-local function calcAncestorStrikes(activeSkill, output)
+local function calcAncestorStrikes(activeSkill, output, breakdown)
 	local types = activeSkill.skillTypes
 	if not (types[SkillType.Strike] or types[SkillType.SpecialAncestralBoost])
 		or types[SkillType.CannotSpiritStrike] or types[SkillType.UsedByProxy] or types[SkillType.Triggered] then
@@ -715,13 +715,13 @@ local function calcAncestorStrikes(activeSkill, output)
 	output.AncestralCallCooldown = cooldown
 	output.CreateWarcryOffensiveCalcSection = true
 	local useTime = 1 / output.Speed
-	local repeatInterval
+	local repeatInterval, channelTime
 	local coverage = 1
 	if types[SkillType.Channel] then
 		useTime = output.ChannelTime or useTime
 		if types[SkillType.Sustained] and activeSkill.skillData.sustainTimeMultiplier then
 			local sustainTime = activeSkill.skillData.sustainTimeMultiplier * (output.ChannelAttackTime or 1 / output.Speed)
-			local channelTime = mods:Sum("BASE", cfg, "Multiplier:ChannellingTime")
+			channelTime = mods:Sum("BASE", cfg, "Multiplier:ChannellingTime")
 			useTime = channelTime > 0 and channelTime or sustainTime
 			output.AncestralSpiritChannelTime = m_min(useTime, sustainTime)
 			-- Ancestral Call can summon another pair during the same channel. Average one pair per cooldown.
@@ -741,6 +741,40 @@ local function calcAncestorStrikes(activeSkill, output)
 	end
 	output.AncestralSpiritCount = 2
 	output.AncestralSpiritHits = output.AncestralSpiritCount * coverage
+	if breakdown then
+		local lines = { }
+		breakdown.AncestralCallUptimeRatio = lines
+		if guaranteed then
+			t_insert(lines, "100% ^8(every use is boosted)")
+		else
+			if channelTime and channelTime <= 0 then
+				local attackRate = output.ChannelAttackTime and 1 / output.ChannelAttackTime or output.Speed
+				t_insert(lines, s_format("%g ^8(attack time multiplier)", activeSkill.skillData.sustainTimeMultiplier))
+				t_insert(lines, s_format("/ %.3f ^8(attacks per second)", attackRate))
+				t_insert(lines, s_format("= %.2fs ^8(Ancestor channel limit, used by default)", useTime))
+			elseif types[SkillType.Channel] then
+				t_insert(lines, s_format("%.2fs ^8(channel duration)", useTime))
+			else
+				t_insert(lines, "1 ^8(attack)")
+				t_insert(lines, s_format("/ %.2f ^8(attacks per second)", output.Speed))
+				t_insert(lines, s_format("= %.2fs ^8(time per attack)", useTime))
+			end
+			t_insert(lines, s_format("/ %.2fs ^8(Ancestral Call cooldown)", cooldown))
+			t_insert(lines, s_format("= %.2f%% ^8(%s)", output.AncestralCallUptimeRatio, uptime == 1 and "boost uptime, capped at 100%" or "boost uptime"))
+			if repeatInterval then
+				t_insert(lines, "Assumes Ancestral Call repeats on cooldown while channelling.")
+			end
+		end
+		local damage = { }
+		breakdown.AvgAncestralCallDamage = damage
+		if coverage < 1 then
+			t_insert(damage, "Channel duration copied:")
+			t_insert(damage, s_format("%.2fs ^8(Ancestor channel duration)", output.AncestralSpiritChannelTime))
+			t_insert(damage, s_format("/ %.2fs ^8(%s)", repeatInterval or useTime, repeatInterval and "time between summons" or "your channel duration"))
+			t_insert(damage, s_format("= %.2f%% ^8(fraction copied)", coverage * 100))
+			t_insert(damage, "")
+		end
+	end
 end
 
 -- Performs all offensive calculations
@@ -3657,11 +3691,18 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	if env.mode_combat and actor == env.player then
-		calcAncestorStrikes(activeSkill, output)
+		calcAncestorStrikes(activeSkill, output, breakdown)
 	end
 	if skillFlags.melee and activeSkill.skillTypes[SkillType.Strike] then
 		local targets = 1 + skillModList:Sum("BASE", skillCfg, "AdditionalStrikeTarget")
 		output.StrikeTargets = targets + (output.AncestralSpiritCount or 0)
+		if breakdown and output.AncestralSpiritCount then
+			breakdown.StrikeTargets = {
+				s_format("%d ^8(player targets)", targets),
+				s_format("+ %d ^8(Ancestors, which may hit the same target)", output.AncestralSpiritCount),
+				s_format("= %d ^8(maximum distinct targets on a boosted Strike)", output.StrikeTargets),
+			}
+		end
 	end
 
 	-- dynamic way of calculating the Ancestral Boost from a single source without duplicating the code
@@ -5201,6 +5242,43 @@ function calcs.offence(env, actor, activeSkill)
 			output.MaxAncestralCallDamageEffect = 1 + maxExtraDamage
 			output.TheoreticalOffensiveWarcryEffect = output.TheoreticalOffensiveWarcryEffect * output.AvgAncestralCallDamageEffect
 			output.TheoreticalMaxOffensiveWarcryEffect = output.TheoreticalMaxOffensiveWarcryEffect * output.MaxAncestralCallDamageEffect
+			if breakdown then
+				local damageBreakdown = breakdown.AvgAncestralCallDamage
+				t_insert(damageBreakdown, "Average Ancestor damage:")
+				t_insert(damageBreakdown, s_format("%.2f ^8(per Ancestor after mitigation and hit chance)", output.AncestralSpiritDamage))
+				t_insert(damageBreakdown, s_format("x %d ^8(Ancestors hitting the target)", output.AncestralSpiritCount))
+				if output.AncestralSpiritHits < output.AncestralSpiritCount then
+					t_insert(damageBreakdown, s_format("x %.2f%% ^8(fraction of the channel copied)", 100 * output.AncestralSpiritHits / output.AncestralSpiritCount))
+				end
+				t_insert(damageBreakdown, s_format("= %.2f ^8(Ancestor damage per player hit)", totalAncestorDamage))
+				if output.AverageDamage > 0 then
+					t_insert(damageBreakdown, s_format("/ %.2f ^8(your average damage)", output.AverageDamage))
+					t_insert(damageBreakdown, s_format("= %.2f ^8(average damage effect)", extraDamage))
+				end
+				t_insert(damageBreakdown, "")
+				t_insert(damageBreakdown, "Assumes both Ancestors hit this target for 50% damage each.")
+				t_insert(damageBreakdown, "Ailments and other on-hit effects only use your hits.")
+				if output.AverageDamage > 0 then
+					breakdown.AvgAncestralCallDamageEffect = {
+						s_format("%.2f ^8(Ancestor damage relative to your average damage)", extraDamage),
+						s_format("x %.2f%% ^8(boost uptime)", output.AncestralCallUptimeRatio),
+						"+ 1 ^8(your hit)",
+						s_format("= %.2f ^8(effective impact)", output.AvgAncestralCallDamageEffect),
+					}
+				end
+				local maxImpact = { }
+				breakdown.MaxAncestralCallDamageEffect = maxImpact
+				if output.BoostedStrikeDamage > 0 then
+					t_insert(maxImpact, s_format("%.2f ^8(damage per Ancestor)", output.AncestralSpiritDamage))
+					t_insert(maxImpact, s_format("x %d ^8(Ancestors)", output.AncestralSpiritCount))
+					t_insert(maxImpact, s_format("= %.2f ^8(total Ancestor damage)", maxAncestorDamage))
+					t_insert(maxImpact, s_format("/ %.2f ^8(your boosted hit)", output.BoostedStrikeDamage))
+				else
+					t_insert(maxImpact, "0 ^8(no damage from your hit)")
+				end
+				t_insert(maxImpact, "+ 1 ^8(your hit)")
+				t_insert(maxImpact, s_format("= %.2f ^8(maximum impact)", output.MaxAncestralCallDamageEffect))
+			end
 		end
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeOnHit", "DPS")
@@ -5329,7 +5407,7 @@ function calcs.offence(env, actor, activeSkill)
 
 	if env.mode == "CALCS" then
 		if skillData.showAverage then
-			output.DisplayDamage = formatNumSep(s_format("%.1f", output.AverageDamage)) .. " average damage"
+			output.DisplayDamage = formatNumSep(s_format("%.1f", output.AverageDamage)) .. (output.AncestralSpiritHits and " player average damage" or " average damage")
 		else
 			output.DisplayDamage = formatNumSep(s_format("%.1f", output.TotalDPS)) .. " DPS"
 		end
@@ -5361,6 +5439,11 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		if quantityMultiplier > 1 then
 			t_insert(breakdown.TotalDPS, s_format("x %g ^8(quantity multiplier for this skill)", quantityMultiplier))
+		end
+		if ancestorHitsPerUse then
+			local ancestorDamage = output.AncestralSpiritDamage * ancestorHitsPerUse
+			t_insert(breakdown.TotalDPS, 2, s_format("+ %.2f ^8(Ancestor damage per use)", ancestorDamage))
+			t_insert(breakdown.TotalDPS, 3, s_format("= %.2f ^8(combined damage per use)", output.AverageDamage + ancestorDamage))
 		end
 		t_insert(breakdown.TotalDPS, s_format("= %.1f", output.TotalDPS))
 		if skillFlags.isPvP then
