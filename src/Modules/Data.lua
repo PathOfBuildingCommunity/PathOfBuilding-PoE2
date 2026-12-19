@@ -291,7 +291,7 @@ data.misc = { -- magic numbers
 	CompanionRevivalTimeBase = data.characterConstants["global_companion_resummon_time_ms"] / 1000,
 	BrandAttachmentRangeBase = 30,
 	ProjectileDistanceCap = 150,
-	MinStunChanceNeeded = 20,
+	MinStunChanceNeeded = data.gameConstants["LightStunMinimumChancePlayer"],
 	StunBaseMult = 200,
 	StunBaseDuration = data.characterConstants["stun_base_duration_override_ms"] / 1000,
 	MinionBaseStunDuration = (data.monsterConstants["stun_base_duration_override_ms"] + data.playerMinionIntrinsicStats["stun_base_duration_override_ms"]) / 1000,
@@ -734,7 +734,10 @@ end
 data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
 -- Stat descriptions
+data.statLookups = LoadModule("Data/StatLookups")
 data.describeStats = LoadModule("Modules/StatDescriber")
+
+data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
 
 -- Load item modifiers
 data.itemMods = {
@@ -747,7 +750,8 @@ data.itemMods = {
 	Corruption = LoadModule("Data/ModCorrupted"),
 	Runes = LoadModule("Data/ModRunes"),
 	Exclusive = LoadModule("Data/ModItemExclusive"),
-	Desecrated = LoadModule("Data/ModVeiled")
+	Desecrated = LoadModule("Data/ModVeiled"),
+	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
 -- update JewelRadius affixes for Time-Lost jewels
@@ -766,6 +770,7 @@ do
 end
 
 data.essences = LoadModule("Data/Essence")
+data.affinities = LoadModule("Data/Affinities")
 data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
 data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")
@@ -1304,8 +1309,6 @@ end
 data.uniques['race'] = LoadModule("Data/Uniques/Special/race")
 LoadModule("Data/Uniques/Special/Generated")
 LoadModule("Data/Uniques/Special/New")
-
-data.questRewards = LoadModule("Data/QuestRewards")
 
 data.flavourText = LoadModule("Data/FlavourText")
 data.worldAreas = {}

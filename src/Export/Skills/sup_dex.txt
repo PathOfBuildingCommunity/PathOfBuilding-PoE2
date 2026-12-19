@@ -713,7 +713,7 @@ statMap = {
 #skillEnd
 
 #skill SupportEmpoweredCullPlayer
-legacy = true
+legacy = true,
 #set SupportEmpoweredCullPlayer
 statMap = {
 	["support_empowered_culling_strike"] = {
@@ -774,7 +774,7 @@ statMap = {
 #skillEnd
 
 #skill SupportOverextendPlayer
-legacy = true
+legacy = true,
 #set SupportOverextendPlayer
 statMap = {
 	["support_overextend_critical_strike_multiplier_+%_final"] = {

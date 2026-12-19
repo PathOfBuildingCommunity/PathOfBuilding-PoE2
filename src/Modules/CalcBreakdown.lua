@@ -142,6 +142,8 @@ return function(modDB, output, actor)
 			t_insert(out, s_format("%d%% ^8(resistance)", resist))
 			if pen < 0 then
 				t_insert(out, s_format("+ %d%% ^8(penetration)", -pen))
+			elseif pen == math.huge then
+				t_insert(out, "- infinite ^8(penetration)")
 			elseif pen > 0 then
 				t_insert(out, s_format("- %d%% ^8(penetration)", pen))
 			end

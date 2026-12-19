@@ -983,13 +983,15 @@ Has +1 to maximum Runic Ward per 2 player levels
 
 		local node = build.spec.nodes[45202]
 		build.spec:AllocNode(node)
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.buildFlag = true
 		runCallback("OnFrame")
 		assert.is_true(node.alloc)
 		assert.are.equals(2, build.calcsTab.mainOutput.ActiveTotemLimit)
 		assert.are.equals(150, build.calcsTab.mainOutput.SpiritReserved)
 
-		build.configTab.input.customMods = "+1 to maximum number of Summoned Totems"
+		build.configTab.input.customMods = "+100 to Spirit\n+1 to maximum number of Summoned Totems"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		assert.are.equals(4, build.calcsTab.mainOutput.ActiveTotemLimit)
@@ -1021,7 +1023,7 @@ Has +1 to maximum Runic Ward per 2 player levels
 
 		build.configTab.input.customMods = [[
 		Totems reserve 75 spirit each
-		+100 spirit
+		+200 spirit
 		]]
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -1029,6 +1031,7 @@ Has +1 to maximum Runic Ward per 2 player levels
 
 		build.configTab.input.customMods = [[
 		Totems reserve 75 spirit each
+		+100 spirit
 		100% increased spirit reservation efficiency
 		]]
 		build.configTab:BuildModList()

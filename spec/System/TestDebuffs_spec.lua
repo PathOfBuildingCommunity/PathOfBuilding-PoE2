@@ -7,6 +7,88 @@ describe("TestAilments", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("counts only the strongest gas cloud alongside regular poison", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.configTab.input.customMods = [[
+			Targets can be affected by +3 of your Poisons at the same time
+			Adds 100 to 200 Fire Damage to Attacks
+			100% chance to Bleed on Hit
+			100% chance to Poison on Hit
+		]]
+		build.configTab:BuildModList()
+		local function addCloud(name, id)
+			build.skillsTab:PasteSocketGroup(name .. " 20/0  1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+			group.gemList[1].statSet = { [id] = 2 }
+			group.includeInFullDPS = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+		local gas = addCloud("Gas Arrow", "GasArrowPlayer")
+		assert.are.equal(1, gas.PoisonStacksMax)
+		assert.is_true(gas.PoisonDPS > 0)
+		assert.are.equal(0, gas.IgniteDPS or 0)
+		assert.are.equal(0, gas.BleedDPS or 0)
+		local gasDPS, speed = gas.PoisonDPS, gas.Speed
+		build.configTab.input.customMods = build.configTab.input.customMods .. "\n100% increased Attack Speed"
+		build.configTab:BuildModList()
+		local faster = addCloud("Gas Arrow", "GasArrowPlayer")
+		assert.is_true(faster.Speed > speed)
+		assert.are.near(gasDPS, faster.PoisonDPS, 0.001)
+		local regular = addCloud("Poisonburst Arrow", "PoisonBurstArrowPlayer")
+		assert.are.equal(4, regular.PoisonStacksMax)
+		assert.are.near(gasDPS + regular.PoisonDPS, regular.FullDPS, 0.001)
+
+		build.mainSocketGroup = 1
+		build.skillsTab.socketGroupList[1].gemList[1].statSet.GasArrowPlayer = 1
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local hit = build.calcsTab.mainOutput
+		assert.is_true(hit.IgniteDPS > 0 and hit.BleedDPS > 0 and hit.PoisonDPS > 0)
+	end)
+
+	it("only ignites with Explosive Spear's frenzy-charged fake hit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nHardwood Spear")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Explosive Spear 20/0  1")
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { ExplosiveSpearPlayer = 3 }
+		build.configTab.input.customMods = "Adds 100 to 200 Chaos Damage to Attacks\n100% chance to Poison on Hit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.IgniteDPS > 0)
+		assert.are.equal(0, output.TotalDPS)
+		assert.are.equal(0, output.PoisonDPS or 0)
+	end)
+
+	it("Viper Strike gains an extra poison stack only while dual wielding", function()
+		build.skillsTab:PasteSocketGroup("Viper Strike 20/0  1")
+		for hand = 1, 2 do
+			local dagger = new("Item"):Item("New Item\nSimple Dagger")
+			build.itemsTab:AddItem(dagger)
+			build.itemsTab.slots["Weapon "..hand].selItemId = dagger.id
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equal(hand, build.calcsTab.mainOutput.PoisonStacksMax)
+		end
+	end)
+
+	it("adds uncapped Necrotic Poison from each skill instance", function()
+		build.skillsTab:PasteSocketGroup("skillId:AcidicConcoctionPlayer Acidic Concoction 20/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		group.gemList[1].count = 2
+		build.configTab.input.customMods = "100% chance to Poison on Hit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(math.huge, output.PoisonStacksMax)
+		assert.is_true(output.PoisonDPS > 0)
+		assert.are.near(2 * (output.TotalDPS + output.PoisonDPS), output.FullDPS, 0.001)
+	end)
+
 	it("applies Chill to the enemy once, and Slowing Potency reduces the slow", function()
 		local function enemyActionSpeed()
 			return build.calcsTab.calcs.actionSpeedMod(build.calcsTab.mainEnv.player.enemy)
