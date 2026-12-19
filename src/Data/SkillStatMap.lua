@@ -2752,7 +2752,7 @@ return function(mod, flag, skill)
 	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
 },
 ["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
-	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+	skill("loyaltyRedirect", nil),
 },
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
