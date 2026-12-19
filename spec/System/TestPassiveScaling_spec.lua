@@ -103,10 +103,9 @@ describe("TestPassiveScaling", function()
 		end)
 
 		it("scales and caps Area of Effect for Sword Skills only", function()
-			build.skillsTab:PasteSocketGroup("Herald of Ice 20/0  1")
-			build.skillsTab.socketGroupList[1].gemList[1].statSet = { HeraldOfIcePlayer = 2 }
+			build.skillsTab:PasteSocketGroup("Bonespear Field 20/0  1")
 			local baseSwordOutput = equipItem("Weapon 1", "Rarity: Normal\nShortsword")
-			assert.are.equals("Explosion", build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.statSet.label)
+			assert.are.equals("Bonespear Field", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
 			local baseSwordArea = baseSwordOutput.AreaOfEffectMod
 			assert.is_true(baseSwordArea > 0)
 
@@ -183,12 +182,16 @@ describe("TestPassiveScaling", function()
 			assert.are.near(baseLifeRegen * 1.20, twoHazardsOutput.LifeRegen, 1e-3)
 			assert.are.near(baseManaRegen * 1.20, twoHazardsOutput.ManaRegen, 0.1)
 
+			build.configTab.input.multiplierHazardsTriggeredPast8s = 5
+			local fiveHazardsOutput = recalculate()
+
 			build.configTab.input.multiplierHazardsTriggeredPast8s = 10
 			local cappedOutput = recalculate()
 			assert.are.equals(50, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Damage"))
 			assert.are.equals(30, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "LifeRegen"))
 			assert.are.equals(30, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "ManaRegen"))
-			assert.are.near(baseDamage * 1.50, cappedOutput.AverageDamage, 1e-2)
+			assert.are.near(1.50, cappedOutput.AverageDamage / baseDamage, 1e-3)
+			assert.are.equals(fiveHazardsOutput.AverageDamage, cappedOutput.AverageDamage)
 			assert.are.near(baseLifeRegen * 1.30, cappedOutput.LifeRegen, 1e-3)
 			assert.are.near(baseManaRegen * 1.30, cappedOutput.ManaRegen, 0.1)
 		end)

@@ -7,6 +7,37 @@ describe("TetsItemMods", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("gives Hand Wraps defences per 2 player levels, rounded down before quality", function()
+		local item = new("Item"):Item([[
+Rarity: NORMAL
+Fists of Stone
+Quality: 20
+Implicits: 2
+Has +3 to Evasion Rating per 2 player levels
+Has +1 to maximum Energy Shield per 2 player levels
+]])
+		-- At level 17 these are 25 evasion and 8 energy shield before 20% quality
+		assert.are.equals(30, item:GetArmourDataValue("Evasion", 17))
+		assert.are.equals(10, item:GetArmourDataValue("EnergyShield", 17))
+		assert.are.equals(36, item:GetArmourDataValue("Evasion", 20))
+		assert.are.equals(0, item:GetArmourDataValue("Ward", 17))
+	end)
+
+	it("adds Runic Ward per 2 player levels", function()
+		local item = new("Item"):Item([[
+Rarity: NORMAL
+Runeforged Fists of Stone
+Quality: 0
+Implicits: 3
+Has +2 to Evasion Rating per 2 player levels
+Has +1 to maximum Energy Shield per 2 player levels
+Has +1 to maximum Runic Ward per 2 player levels
+]])
+		assert.are.equals(17, item:GetArmourDataValue("Evasion", 17))
+		assert.are.equals(8, item:GetArmourDataValue("EnergyShield", 17))
+		assert.are.equals(8, item:GetArmourDataValue("Ward", 17))
+	end)
+
 	it("retains mod tags without generation weight multipliers", function()
 		local mod = data.itemMods.Item.IgniteChanceIncrease1
 
@@ -85,13 +116,13 @@ describe("TetsItemMods", function()
 			Rune: Perfect Storm Rune
 			LevelReq: 1
 			Implicits: 1
-			{enchant}{rune}Gain 12% of Damage as Extra Lightning Damage
+			{enchant}{rune}Gain 18% of Damage as Extra Lightning Damage
 			200% increased effect of Socketed Runes
 		]])
 		local item = build.itemsTab.displayItem
 		local runeModLine
 		for _, modLine in ipairs(item.runeModLines) do
-			if modLine.line == "Gain 12% of Damage as Extra Lightning Damage" then
+			if modLine.line == "Gain 18% of Damage as Extra Lightning Damage" then
 				runeModLine = modLine
 				break
 			end

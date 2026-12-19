@@ -204,7 +204,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			elseif event.key == "d" and IsKeyDown("CTRL") then
 				self.showStatDifferences = not self.showStatDifferences
 			elseif event.key == "c" and IsKeyDown("CTRL") and self.hoverNode and self.hoverNode.type ~= "Socket" then
-				local result = "# ".. self.hoverNode.dn .. "\n"
+				local result = "# ".. self.hoverNode.dn .. " (#".. self.hoverNode.id ..")\n"
 				for _, line in ipairs(self.hoverNode.sd) do
 					result = result .. line .. "\n"
 				end
@@ -1776,8 +1776,19 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(14)
 	end
 
+	local showedVariantHeader = false
 	local function addModInfoToTooltip(node, i, line, localIncEffect)
-		if node.mods[i] then
+		if node.mods[i] and node.mods[i].isVariantName then
+			tooltip:AddSeparator(14)
+			if not showedVariantHeader then
+				tooltip:AddLine(14, "^7Available node options are:")
+				tooltip:AddLine(6, "")
+				showedVariantHeader = true
+			end
+			if line ~= node.dn then
+				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. line, "FONTIN")
+			end
+		elseif node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
 				-- Modifier debugging info
 				local modStr

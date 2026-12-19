@@ -72,7 +72,17 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 		-- Search by unique name
 		-- Strip "Foulborn" prefix from unique name for trade search
 		local tradeName = (item.title or item.name):gsub("^Foulborn%s+", "")
-		queryTable.name = tradeName
+		-- only strip a trailing numeric identifier to avoid e.g. including
+		-- timeless jewel ids or other numbers appended to the item name.
+		tradeName = tradeName:gsub("%s+$", "")
+		tradeName = (tradeName:match("^(.-)%s+%d+$") or tradeName)?.:lower()
+		-- verify the name since the trade site will error on an invalid name
+		for _, dbUnique in pairs(main.uniqueDB.list) do
+			if tradeName:find(dbUnique.title:lower(), 1, true) then
+				queryTable.name = dbUnique.title
+				break
+			end
+		end
 		queryTable.type = item.baseName
 		-- If item is Foulborn, add the foulborn_item filter
 		if item.foulborn then
@@ -207,7 +217,7 @@ function M.addModEntries(item, modTypeSources)
 		for _, existingFilter in ipairs(modEntries) do
 			-- check if all result trade ids are equal
 			local sameHashes = #entry.tradeIds > 0 and tableDeepEquals(entry.tradeIds, existingFilter.tradeIds)
-			if sameHashes and existingFilter.type == entry.type then
+			if sameHashes and existingFilter.type == entry.type and not entry.isOption then
 				if entry.value then
 					local value = (entry.invert ~= existingFilter.invert) and -entry.value or entry.value or 0
 					existingFilter.value = (existingFilter.value or 0) + value

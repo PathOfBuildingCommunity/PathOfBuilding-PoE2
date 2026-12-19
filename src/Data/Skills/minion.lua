@@ -26,8 +26,8 @@ skills["MeleeAtAnimationSpeed"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -61,8 +61,8 @@ skills["MinionMelee"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -95,8 +95,8 @@ skills["MinionMeleeStep"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -132,8 +132,8 @@ skills["MinionMeleeBow"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				projectile = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- RangedAttack + Projectile with arrow/contact projectile stats
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -171,9 +171,9 @@ skills["GasShotSkeletonSniperMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "sniper_gas_shot_statset_0",
 			baseFlags = {
-				attack = true,
-				projectile = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 14 },
@@ -199,9 +199,10 @@ skills["GasShotSkeletonSniperMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "sniper_gas_shot_statset_1",
 			baseFlags = {
-				attack = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				fakeHit = true, -- display_skill_poisons_without_hit stat
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 14 },
@@ -234,8 +235,8 @@ skills["GasShotSkeletonSniperMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "sniper_gas_shot_statset_2",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 14 },
@@ -279,9 +280,9 @@ skills["BoneshatterBruteMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_range_+", 2 },
@@ -300,8 +301,8 @@ skills["BoneshatterBruteMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "melee_range_+", 2 },
@@ -340,9 +341,9 @@ skills["ShatteringRoarSkeletalBruteMinion"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "brute_warcry",
 			baseFlags = {
-				hit = true,
-				duration = true,
-				warcry = true,
+				area = true, -- Area type on a warcry
+				duration = true, -- duration stat with Duration type
+				warcry = true, -- Warcry + Nova types
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -425,8 +426,8 @@ skills["ArcSkeletonMageMinion"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				chaining = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "arc_chain_distance", 35 },
@@ -474,9 +475,9 @@ skills["DeathStormSkeletonStormMageMinion"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "death_storm",
 			baseFlags = {
-				spell = true,
-				area = true,
-				hit = true,
+				area = true, -- is_area_damage stat, Area type on a non-Hit spell, curse or offering
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "ground_lightning_art_variation", 1003 },
@@ -525,8 +526,8 @@ skills["FrostBoltSkeletonMageMinion"] = {
 			damageIncrementalEffectiveness = 0.034499999135733,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1064 },
@@ -557,8 +558,9 @@ skills["FrostBoltSkeletonMageMinion"] = {
 			damageIncrementalEffectiveness = 0.034499999135733,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				area = true,
-				hit = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1064 },
@@ -609,8 +611,9 @@ skills["IceArmourSkeletonMageMinion"] = {
 			damageIncrementalEffectiveness = 0.034499999135733,
 			statDescriptionScope = "apply_rimeshield",
 			baseFlags = {
-				spell = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -686,6 +689,8 @@ skills["HealSkeletonClericMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "add_buff_to_target",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -759,9 +764,9 @@ skills["FireBombSkeletonMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 2000 },
@@ -786,6 +791,10 @@ skills["FireBombSkeletonMinion"] = {
 			damageIncrementalEffectiveness = 0.012719999998808,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				hit = false, -- stat set adds damage over time without hit damage
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 2000 },
@@ -871,8 +880,8 @@ skills["DestructiveLinkSkeletonBombadierMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "bombadier_destructive_link",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -994,8 +1003,8 @@ skills["GAAncestralJadeHulkLeapImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			stats = {
 				"is_area_damage",
@@ -1036,9 +1045,9 @@ skills["TCAncestralLeagueKaruiHulk"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"ignores_proximity_shield",
@@ -1071,8 +1080,8 @@ skills["MPSAncestralTotemSpiritSoulCasterProjectile"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -23 },
@@ -1149,9 +1158,9 @@ skills["GAAnimateWeaponMaceSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"is_area_damage",
@@ -1181,9 +1190,9 @@ skills["DTTAnimateWeaponSpearDashStabImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"is_area_damage",
@@ -1214,8 +1223,9 @@ skills["GAAnimateWeaponQuarterstaffSweep"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"is_area_damage",
@@ -1246,9 +1256,9 @@ skills["GAManifestWeaponTalismanRake"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"is_area_damage",
@@ -1318,9 +1328,9 @@ skills["RavenousSwarmAttack"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"apply_X_armour_break_on_hit",
@@ -1431,9 +1441,9 @@ skills["LivingLightningZapAttack"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				chaining = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			baseMods = {
 				skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" }),
@@ -1552,8 +1562,8 @@ skills["LivingLightningZapSpell"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				chaining = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			baseMods = {
 				skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" }),
@@ -1675,9 +1685,9 @@ skills["LivingLightningZapAttackTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				chaining = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			baseMods = {
 				skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" }),
@@ -1796,8 +1806,8 @@ skills["LivingLightningZapSpellTwo"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				chaining = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			baseMods = {
 				skill("timeOverride", 0.001, { type = "Multiplier", var = "LivingLightningAttackTime" }),
@@ -1885,9 +1895,9 @@ skills["DeathFromAboveDaemonMinion"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				projectile = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "death_from_above_volley_delay_ms", 750 },
@@ -1931,8 +1941,8 @@ skills["HyenaCompanionMelee"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "maim_on_hit_%", 25 },
@@ -1969,8 +1979,8 @@ skills["MeleeAtAnimationSpeedWolfCompanion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			stats = {
 				"skill_can_fire_arrows",
@@ -2014,9 +2024,9 @@ skills["WolfLeapAttackMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "skill_added_attack_time_by_distance_ms", 250 },
@@ -2053,8 +2063,8 @@ skills["CorpseBeetleExplode"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "corpse_beetle_explode",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -2103,8 +2113,8 @@ skills["WaterBubbleWaterDjinn"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "djinn_bubble",
 			baseFlags = {
-				duration = true,
-				area = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -2154,8 +2164,8 @@ skills["ChilledGroundBurstWaterDjinn"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "djinn_ground_burst",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 60 },
@@ -2202,7 +2212,7 @@ skills["ESRechargeForceRestartWaterDjinn"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "djinn_force_recharge",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -2241,7 +2251,8 @@ skills["ChilledGroundOasisConvertWaterDjinn"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "djinn_oasis",
 			baseFlags = {
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 15000 },
@@ -2284,7 +2295,8 @@ skills["PassiveTriggeredManaWaveWaterDjinn"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "djinn_triggered_wave",
 			baseFlags = {
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -2325,9 +2337,9 @@ skills["LivingBombFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_living_bomb",
 			baseFlags = {
-				spell = true,
-				area = true,
-				hit = true,
+				area = true, -- is_area_damage stat, Area type on a non-Hit spell, curse or offering
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -2377,8 +2389,8 @@ skills["FireRuneFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_fire_rune_statset_0",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 50 },
@@ -2411,8 +2423,8 @@ skills["FireRuneFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_fire_rune_statset_1",
 			baseFlags = {
-				spell = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "fire_djinn_number_of_flame_runes_placed", 8 },
@@ -2436,7 +2448,7 @@ skills["FireRuneFireDjinn"] = {
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, }, actorLevel = 1, },
+				[1] = { 0, 0, statInterpolation = { 3, 3, }, actorLevel = 1, },
 			},
 		},
 		[3] = {
@@ -2446,9 +2458,9 @@ skills["FireRuneFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_fire_rune_statset_2",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "fire_djinn_maximum_flame_runes_allowed", 21 },
@@ -2474,7 +2486,7 @@ skills["FireRuneFireDjinn"] = {
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, 0.80000001192093, 1.2000000476837, 700, statInterpolation = { 3, 3, 3, 3, 1, }, actorLevel = 1, },
+				[1] = { 0, 0, 0.80000001192093, 1.2000000476837, 700, statInterpolation = { 3, 3, 3, 3, 1, }, actorLevel = 1, },
 				[2] = { 0.80000001192093, 1.2000000476837, 0, 0, 510, statInterpolation = { 3, 3, 0, 0, 1, }, actorLevel = 100, },
 			},
 		},
@@ -2503,8 +2515,8 @@ skills["MeteorFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "djinn_meteor_statset_0",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -2532,8 +2544,8 @@ skills["MeteorFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "djinn_meteor_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -2556,7 +2568,7 @@ skills["MeteorFireDjinn"] = {
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
+				[1] = { 0, 0, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
 			},
 		},
 	}
@@ -2584,9 +2596,9 @@ skills["MassFusilladeFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_mass_fusillade",
 			baseFlags = {
-				spell = true,
-				projectile = true,
 				area = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 20 },
@@ -2618,9 +2630,9 @@ skills["MassFusilladeFireDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_mass_fusillade",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_damage_+%_final_vs_immobilised_enemies", 60 },
@@ -2670,9 +2682,9 @@ skills["FlameSliceFireDjinn"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 60 },
@@ -2714,8 +2726,8 @@ skills["KnifeThrowSandDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_knife_throw_statset_0",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "djinn_knife_throw_number_of_knives_created", 12 },
@@ -2747,9 +2759,9 @@ skills["KnifeThrowSandDjinn"] = {
 			damageIncrementalEffectiveness = 0.037999998778105,
 			statDescriptionScope = "djinn_knife_throw_statset_1",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "djinn_knife_throw_number_of_knives_created", 12 },
@@ -2774,7 +2786,7 @@ skills["KnifeThrowSandDjinn"] = {
 				"spell_maximum_base_physical_damage",
 			},
 			levels = {
-				[1] = { 0.80000001192093, 1.2000000476837, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
+				[1] = { 0, 0, 0.80000001192093, 1.2000000476837, statInterpolation = { 3, 3, 3, 3, }, actorLevel = 1, },
 			},
 		},
 	}
@@ -2802,8 +2814,8 @@ skills["ExplosiveTeleportSandDjinn"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "djinn_explosive_teleport",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -2833,8 +2845,8 @@ skills["ExplosiveTeleportSandDjinn"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "djinn_explosive_teleport",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -2887,8 +2899,9 @@ skills["HandSlamSandDjinn"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "djinn_hand_slam",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				channelRelease = true, -- non-sustained channel with a release hit
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -2988,8 +3001,8 @@ skills["ApplyTangmazuSwarmAuraPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -3030,8 +3043,8 @@ skills["TangmazuMadFlightMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "tangmazu_mad_flight",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true,
 			},
 			constantStats = {
@@ -3072,8 +3085,8 @@ skills["AzmerianSwarmAttack"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 4 },
@@ -3107,8 +3120,8 @@ skills["MeleeAtAnimationSpeedWolfPackleader"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "maim_on_hit_%", 100 },
@@ -3142,9 +3155,9 @@ skills["WolfPackleaderDashAttack"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 35 },
@@ -3178,9 +3191,9 @@ skills["WolfPackleaderLungeBite"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 30 },
@@ -3216,7 +3229,7 @@ skills["GreatHuntPackleaderMinion"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "packleader_great_hunt",
 			baseFlags = {
-				attack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true,
 			},
 			constantStats = {
@@ -3257,8 +3270,8 @@ skills["CompanionBearMaul"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 5 },
@@ -3295,9 +3308,9 @@ skills["CompanionBearSlam"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -3335,9 +3348,9 @@ skills["CompanionBearLeapImpact"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true,
-				area = true,
 			},
 			constantStats = {
 				{ "generic_knockback_+%_final_at_min_distance", 200 },
@@ -3379,8 +3392,8 @@ skills["GSWardboundMinionBlast"] = {
 			damageIncrementalEffectiveness = 0.041499998420477,
 			statDescriptionScope = "geometry_spell",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "spell_maximum_action_distance_+%", -65 },

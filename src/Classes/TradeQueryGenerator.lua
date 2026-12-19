@@ -393,6 +393,7 @@ function TradeQueryGeneratorClass:InitMods()
 		return
 	end
 
+	ConPrintf("Regenerating QueryMods.lua")
 	-- Download stats JSON from GGG API. Do not use launch:DownloadPage here as it is async, and QueryMods.lua must use the freshly downloaded stats.
 	local tradeStats = ""
 	local easy = curl.easy()
