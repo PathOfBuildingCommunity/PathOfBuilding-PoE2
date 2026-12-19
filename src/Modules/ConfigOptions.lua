@@ -475,6 +475,10 @@ local configSettings = {
 	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula collected (max 10).", ifSkill = "Into the Breach", defaultState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", m_min(val, 10), "Config")
 	end },
+	{ label = "Jagged Edge:", ifSkill = "Jagged Edge" },
+	{ var = "jaggedEdgeShards", type = "count", label = "# of Jagged Edge Shards:", ifSkill = "Jagged Edge", tooltip = "Each Shard grants added Physical Damage with Melee Attacks, up to the skill's maximum number of Shards.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:JaggedEdgeShards", "BASE", val, "Config")
+	end },
 	{ label = "Leylines:", ifSkill = "Leylines" },
 	{ var = "onLeyline", type = "check", label = "Are you on a Leyline?", ifSkill = "Leylines", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:OnLeyline", "FLAG", true, "Config")
