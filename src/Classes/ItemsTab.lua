@@ -1922,9 +1922,9 @@ function ItemsTabClass:DeleteItem(item, deferUndoState)
 				rebuildClusterJewelGraphs = true
 				-- Deallocate all nodes that required this jewel
 				if spec.nodes[nodeId] then
-					for depNodeId, depNode in ipairs(spec.nodes[nodeId].depends) do
+					for _, depNode in ipairs(spec.nodes[nodeId].depends) do
 						depNode.alloc = false
-						spec.allocNodes[depNodeId] = nil
+						spec.allocNodes[depNode.id] = nil
 					end
 					spec.nodes[nodeId].alloc = false
 					spec.allocNodes[nodeId] = nil
