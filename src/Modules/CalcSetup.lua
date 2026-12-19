@@ -1526,6 +1526,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.player.itemList[slotName] = item
 				-- Merge mods for this item
 				local srcList = item:GetActiveModListForSlotNum(slot.slotNum, canUseBonded)
+				local itemForCorruption = item
 				local corruptedJewelEffect = slot.nodeId and getCorruptedJewelEffect(env, item, node) or 0
 
 				-- Remove Spirit Base if CannotGainSpiritFromEquipment flag is true
@@ -1701,12 +1702,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 					env.itemModDB:AddList(combinedList)
 				elseif item.name:match("Kalandra's Touch") then
-					-- Reset mult counters since they don't work for kalandra
-					if item["corrupted"] then
-						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) - 1
-					else
-						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) - 1
-					end
+					-- Only the reflected ring contributes to the corruption count for this slot.
+					itemForCorruption = nil
 					local otherRing = items[(slotName == "Ring 1" and "Ring 2") or (slotName == "Ring 2" and "Ring 1")]
 					if otherRing and not otherRing.name:match("Kalandra's Touch") then
 						for _, mod in ipairs(otherRing.modList or otherRing.slotModList[slot.slotNum] or {}) do
@@ -1723,12 +1720,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 
 							::skip_mod::
 						end
-						-- Adjust multipliers based on other ring
-						if item["corrupted"] then
-							env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
-						else
-							env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) - 1
-						end
+						itemForCorruption = otherRing
 					end
 
 					-- Only ExtraSkill implicit mods work (none should but this is likely an in game bug)
@@ -1771,10 +1763,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 					env.itemModDB.multipliers[key] = (env.itemModDB.multipliers[key] or 0) + 1
 					env.itemModDB.conditions[key .. "In" .. slotName] = true
-					if item["corrupted"] then
-						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
-					else
-						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) + 1
+					if itemForCorruption then
+						local corruptionKey = itemForCorruption.corrupted and "CorruptedItem" or "NonCorruptedItem"
+						env.itemModDB.multipliers[corruptionKey] = (env.itemModDB.multipliers[corruptionKey] or 0) + 1
 					end
 
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1

@@ -16,6 +16,24 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("counts the reflected ring's corruption for Kalandra's Touch", function()
+		newBuild()
+		local function equipRing(slot, raw)
+			local ring = new("Item"):Item(raw)
+			build.itemsTab:AddItem(ring, true)
+			build.itemsTab.slots[slot]:SetSelItemId(ring.id)
+			build.buildFlag = true
+			runCallback("OnFrame")
+		end
+		equipRing("Ring 1", "Rarity: Unique\nKalandra's Touch\nRing\nReflects opposite Ring\nMirrored")
+		assert.are.equal(0, build.calcsTab.mainEnv.modDB:GetMultiplier("NonCorruptedItem"))
+		equipRing("Ring 2", "Rarity: Normal\nGold Ring")
+		assert.are.equal(2, build.calcsTab.mainEnv.modDB:GetMultiplier("NonCorruptedItem"))
+		equipRing("Ring 2", "Rarity: Normal\nGold Ring\nCorrupted")
+		assert.are.equal(2, build.calcsTab.mainEnv.modDB:GetMultiplier("CorruptedItem"))
+		assert.are.equal(0, build.calcsTab.mainEnv.modDB:GetMultiplier("NonCorruptedItem"))
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }
