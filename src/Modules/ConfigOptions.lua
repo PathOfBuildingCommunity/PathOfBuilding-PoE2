@@ -511,14 +511,6 @@ local configSettings = {
 	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "The Parry debuff grants:\n\tEnemies take 50% more Attack Damage", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config")
 	end },
-	{ label = "Plague Bearer:", ifSkill = "Plague Bearer"},
-	{ var = "plagueBearerState", type = "list", label = "State:", ifSkill = "Plague Bearer", list = {{val="INC",label="Incubating"},{val="INF",label="Infecting"}}, apply = function(val, modList, enemyModList)
-		if val == "INC" then
-			modList:NewMod("Condition:PlagueBearerIncubating", "FLAG", true, "Config")
-		elseif val == "INF" then
-			modList:NewMod("Condition:PlagueBearerInfecting", "FLAG", true, "Config")
-		end
-	end },
 	{ label = "Perforate:", ifSkill = "Perforate", includeTransfigured = true },
 	{ var = "perforateSpikeOverlap", type = "count", label = "# of Overlapping Spikes:", tooltip = "Affects the DPS of Perforate in Blood Stance.\nMaximum is limited by the number of Spikes of Perforate.", ifSkill = "Perforate", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:PerforateSpikeOverlap", "BASE", val, "Config", { type = "SkillName", skillName = "Perforate", includeTransfigured = true })
@@ -677,6 +669,11 @@ local configSettings = {
 	{ label = "Tornado Shot:", ifSkill = "Tornado Shot" },
 	{ var = "tornadoShotSecondaryHitChance", type = "count", label = "% chance for second proj to hit:", tooltip = "Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)", ifSkill = "Tornado Shot", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "tornadoShotSecondaryHitChance", value = val }, "Config", { type = "SkillName", skillName = "Tornado Shot" })
+	end },
+	{ label = "Pustules:", ifMult = "PustuleGrowth" },
+	{ var = "pustuleDamageTaken", type = "count", label = "Pustule Damage Taken %:", ifMult = "PustuleGrowth", tooltip = [[Enter the percentage of the Poison damage done to each pustule to scale the explosion bonuses.
+Maximum bonuses at 100%. Leave blank or enter 0 for no bonus.]], apply = function(val, modList)
+		modList:NewMod("Multiplier:PustuleGrowth", "BASE", m_min(m_max(val, 0), 100), "Config")
 	end },
 	{ label = "Toxic Rain:", ifSkill = "Toxic Rain", includeTransfigured = true },
 	{ var = "toxicRainPodOverlap", type = "count", label = "# of Overlapping Pods:", tooltip = "Maximum is limited by the number of Projectiles.", ifSkill = "Toxic Rain", includeTransfigured = true, apply = function(val, modList, enemyModList)

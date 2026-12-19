@@ -155,6 +155,11 @@ local function captureFields(output)
 	for _, field in ipairs(harvestFields) do
 		captured[field] = output[field]
 	end
+	if output.GasCloudPoison then
+		captured.GasCloudPoisonDPS, captured.PoisonDPS = captured.PoisonDPS, nil
+	elseif output.NecroticPoison then
+		captured.NecroticPoisonDPS, captured.PoisonDPS = captured.PoisonDPS, nil
+	end
 	return captured
 end
 
@@ -163,6 +168,8 @@ local mergeStatsSpec = {
 	{ key = "IgniteDPS", target = "igniteDPS", mode = "max" },
 	{ key = "BurningGroundDPS", target = "burningGroundDPS", mode = "max" },
 	{ key = "PoisonDPS", target = "poisonDPS", mode = "max" },
+	{ key = "GasCloudPoisonDPS", target = "gasCloudPoisonDPS", mode = "max" },
+	{ key = "NecroticPoisonDPS", target = "necroticPoisonDPS", mode = "add", scaled = true },
 	{ key = "CausticGroundDPS", target = "causticGroundDPS", mode = "max" },
 	{ key = "ImpaleDPS", target = "impaleDPS", mode = "add", scaled = true },
 	{ key = "DecayDPS", target = "decayDPS", mode = "add" },
@@ -294,6 +301,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		TotalDotDPS = 0,
 		skills = { },
 		poisonDPS = 0,
+		gasCloudPoisonDPS = 0,
+		necroticPoisonDPS = 0,
 		causticGroundDPS = 0,
 		impaleDPS = 0,
 		igniteDPS = 0,
@@ -441,6 +450,14 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	if fullDPS.poisonDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Poison DPS", dps = fullDPS.poisonDPS, count = 1, source = sources.poisonDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.poisonDPS
+	end
+	if fullDPS.gasCloudPoisonDPS > 0 then
+		t_insert(fullDPS.skills, { name = "Best Gas Cloud DPS", dps = fullDPS.gasCloudPoisonDPS, count = 1, source = sources.gasCloudPoisonDPS })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.gasCloudPoisonDPS
+	end
+	if fullDPS.necroticPoisonDPS > 0 then
+		t_insert(fullDPS.skills, { name = "Necrotic Poison DPS", dps = fullDPS.necroticPoisonDPS, count = 1 })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.necroticPoisonDPS
 	end
 	if fullDPS.causticGroundDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Caustic Ground DPS", dps = fullDPS.causticGroundDPS, count = 1, source = sources.causticGroundDPS or "" })

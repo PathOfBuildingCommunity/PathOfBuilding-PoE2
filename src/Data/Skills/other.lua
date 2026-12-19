@@ -28671,16 +28671,16 @@ skills["InfernalStepPlayer"] = {
 		[39] = { attackSpeedMultiplier = -51, baseMultiplier = 10.08, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { attackSpeedMultiplier = -51, baseMultiplier = 10.86, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
-				activeSkill.skillData.averageBurstHits = strikes
-				local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
-				-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
-				if strikes > 1 then
-					local averageMore = strikes / (1 + (strikes - 1) / speedMult)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
+		activeSkill.skillData.averageBurstHits = strikes
+		local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+		-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
+		if strikes > 1 then
+			local averageMore = strikes / (1 + (strikes - 1) / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Infernal Step",
@@ -41846,7 +41846,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, [SkillType.Melee] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41984,7 +41984,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, [SkillType.Melee] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
