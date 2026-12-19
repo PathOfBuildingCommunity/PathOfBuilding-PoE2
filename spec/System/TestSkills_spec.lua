@@ -2992,6 +2992,64 @@ describe("TestSkills", function()
 		assert.near((normalDamage * (1 - critChance) + critDamage * critChance) * hand.HitChance / 100, out.AncestralSpiritDamage, 0.0001)
 	end)
 
+	it("Ancestral Call copies a channelled release and includes it in combined average damage", function()
+		local out = boostedStrike("Fanatic Greathammer", "Perfect Strike", "Ancestral Call I")
+		local channelTime = out.ChannelTime or out.Time
+		local uptime = channelTime / 5 -- Ancestral Call I boosts once every 5 seconds.
+		assert.True(uptime > 0 and uptime < 1)
+		assert.near(channelTime, out.AncestralSpiritChannelTime, 0.0001)
+		assert.near(100 * uptime, out.AncestralCallUptimeRatio, 0.0001)
+		assert.near(out.AverageDamage * (1 + uptime) + out.IgniteDamage, out.CombinedAvg, 0.0001)
+
+		-- The average roll can round to zero even though the fully boosted roll still deals damage.
+		newBuild()
+		build.configTab.input.customMods = "100% reduced Damage\nAncestrally Boosted Attacks deal 3% increased Damage"
+		out = boostedStrike("Wooden Club", "Perfect Strike", "Ancestral Call I")
+		assert.are.equal(0, out.AverageDamage)
+		assert.True(out.AncestralSpiritDamage > 0)
+		assert.near(2 * out.AncestralSpiritDamage * out.AncestralCallUptimeRatio / 100, out.CombinedAvg, 0.0001)
+		assert.near(out.CombinedAvg * (out.HitSpeed or out.Speed), out.TotalDPS, 0.0001)
+	end)
+
+	it("Ancestral Call repeats during Cyclone and Arctic Cyclone with one sustain interval per spirit", function()
+		for _, case in ipairs({
+			{ skill = "Cyclone", support = "Ancestral Call II", cooldown = 3 },
+			{ skill = "skillId:ArcticCyclonePlayer Arctic Cyclone", support = "Ancestral Call I", cooldown = 5 },
+		}) do
+			newBuild()
+			local out = boostedStrike("Greatsword", case.skill, case.support)
+			assert.is_true(build.configTab.varControls.multiplierChannelling:IsShown())
+			local sustain = 6 / out.Speed
+			assert.near(sustain, out.AncestralSpiritChannelTime, 0.0001)
+			local gem = build.skillsTab.socketGroupList[1].gemList[1]
+			for part = 1, 3 do
+				gem.statSet = { [gem.skillId] = part }
+				build.configTab.input.warcryMode = "AVERAGE"
+				for _, duration in ipairs({ 1, case.cooldown, case.cooldown + 1, 10 }) do
+					build.configTab.input.multiplierChannelling = duration
+					build.configTab:BuildModList()
+					build.buildFlag = true
+					runCallback("OnFrame")
+					out = build.calcsTab.mainOutput
+					assert.near(math.min(sustain, duration), out.AncestralSpiritChannelTime, 0.0001)
+					local avgEffect = 1 + math.min(sustain, duration) / case.cooldown
+					assert.near(avgEffect, out.AvgAncestralCallDamageEffect, 0.0001)
+					assert.near(avgEffect * out.AverageDamage * (out.HitSpeed or out.Speed), out.TotalDPS, 0.0001)
+					assert.near(2, out.MaxAncestralCallDamageEffect, 0.0001)
+				end
+				-- Max Hit counts both Ancestors even when they only copy part of the channel.
+				build.configTab.input.warcryMode = "MAX"
+				build.configTab:BuildModList()
+				build.buildFlag = true
+				runCallback("OnFrame")
+				out = build.calcsTab.mainOutput
+				assert.near(2 * out.AverageDamage * (out.HitSpeed or out.Speed), out.TotalDPS, 0.0001)
+			end
+			-- Blood waves still use their own interval for hit damage.
+			assert.near(0.62, out.Time, 0.0001)
+		end
+	end)
+
 	it("Ancestral Call cannot copy skills with usage conditions", function()
 		local out = boostedStrike("Greatsword", "Sandblast", "Ancestral Call II")
 		assert.True(out.TotalDPS > 0)

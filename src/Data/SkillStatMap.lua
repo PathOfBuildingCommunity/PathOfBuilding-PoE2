@@ -2979,6 +2979,10 @@ return function(mod, flag, skill)
 ["support_ancestral_call_damage_+%_final"] = {
 	mod("Damage", "MORE", nil),
 },
+["main_channelling_action_sustains_every_%_of_attack_time"] = {
+	skill("sustainTimeMultiplier", nil, { type = "SkillType", skillType = SkillType.Strike }, { type = "Condition", var = "AncestrallyBoosted" }),
+	div = 100,
+},
 ["ancestral_call_spirit_strike_interval_ms"] = {
 	{
 		mod("AncestralCallCooldown", "BASE", nil),

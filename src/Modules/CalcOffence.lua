@@ -701,7 +701,8 @@ local function calcAncestorStrikes(activeSkill, output)
 	if types[SkillType.Strike] and types[SkillType.HasUsageCondition] then
 		return
 	end
-	if types[SkillType.Channel] then
+	-- Stormhunt's missed-release cooldown currently masks its channel time.
+	if activeSkill.activeEffect.grantedEffect.id == "StormhuntPlayer" then
 		return
 	end
 	local mods, cfg = activeSkill.skillModList, activeSkill.skillCfg
@@ -714,6 +715,24 @@ local function calcAncestorStrikes(activeSkill, output)
 	output.AncestralCallCooldown = cooldown
 	output.CreateWarcryOffensiveCalcSection = true
 	local useTime = 1 / output.Speed
+	local repeatInterval
+	local coverage = 1
+	if types[SkillType.Channel] then
+		useTime = output.ChannelTime or useTime
+		if types[SkillType.Sustained] and activeSkill.skillData.sustainTimeMultiplier then
+			local sustainTime = activeSkill.skillData.sustainTimeMultiplier * (output.ChannelAttackTime or 1 / output.Speed)
+			local channelTime = mods:Sum("BASE", cfg, "Multiplier:ChannellingTime")
+			useTime = channelTime > 0 and channelTime or sustainTime
+			output.AncestralSpiritChannelTime = m_min(useTime, sustainTime)
+			-- Ancestral Call can summon another pair during the same channel. Average one pair per cooldown.
+			if not guaranteed and useTime > cooldown then
+				repeatInterval = cooldown
+			end
+			coverage = m_min(output.AncestralSpiritChannelTime / (repeatInterval or useTime), 1)
+		else
+			output.AncestralSpiritChannelTime = useTime
+		end
+	end
 	local uptime = guaranteed and 1 or m_min(useTime / cooldown, 1)
 	output.AncestralCallUptimeRatio = uptime * 100
 	-- Tempest Bell can receive the player's boost without being copied.
@@ -721,7 +740,7 @@ local function calcAncestorStrikes(activeSkill, output)
 		return
 	end
 	output.AncestralSpiritCount = 2
-	output.AncestralSpiritHits = output.AncestralSpiritCount
+	output.AncestralSpiritHits = output.AncestralSpiritCount * coverage
 end
 
 -- Performs all offensive calculations
@@ -3123,22 +3142,26 @@ function calcs.offence(env, actor, activeSkill)
 			output.Speed = skillData.triggerRate
 			skillData.showAverage = false
 		else
-			local baseTime
+			local baseTime, channelBaseTime
 			if isAttack then
 				-- The game feeds the gem's attack speed multiplier into active_skill_attack_speed_+%_final, so the two add
 				local attackSpeedMultiplier = (skillData.attackSpeedMultiplier or 0) + (skillData.attackSpeedFinal or 0)
 				if attackSpeedMultiplier ~= 0 and source.AttackRate then
 					source.AttackRate = source.AttackRate * (1 + attackSpeedMultiplier / 100)
 				end
-				-- Some skills add a flat amount to the weapon's base attack time; the skill's attack speed multiplier applies to the total
-				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + attackSpeedMultiplier / 100)
+				if not skillData.castTimeOverridesAttackTime or skillData.sustainTimeMultiplier then
+					-- The skill's attack speed multiplier also applies to flat additional attack time.
+					local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + attackSpeedMultiplier / 100)
+					baseTime = 1 / (source.AttackRate or 1) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")
+					local attackTimeMod = calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
+					if attackTimeMod > 0 then
+						baseTime = baseTime * attackTimeMod
+					end
+				end
 				if skillData.castTimeOverridesAttackTime then
-					-- Skill is overriding weapon attack speed
+					-- Cyclone's blood waves override hit timing, but the channel still sustains on weapon attacks.
+					channelBaseTime = baseTime
 					baseTime = skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
-				elseif calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
-					baseTime = (1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
-				else
-					baseTime = 1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")
 				end
 			else
 				baseTime = (skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime or 1) + skillModList:Sum("BASE", cfg, "Speed")
@@ -3235,8 +3258,13 @@ function calcs.offence(env, actor, activeSkill)
 			if skillFlags.warcry then
 				output.Speed = 1 / output.WarcryCastTime
 			else
-				output.Speed = 1 / (baseTime / round((1 + inc/100) * more, 2) + skillModList:Sum("BASE", cfg, "TotalAttackTime") + skillModList:Sum("BASE", cfg, "TotalCastTime"))
-
+				local speedMod = round((1 + inc/100) * more, 2)
+				local attackTime = skillModList:Sum("BASE", cfg, "TotalAttackTime")
+				local castTime = skillModList:Sum("BASE", cfg, "TotalCastTime")
+				output.Speed = 1 / (baseTime / speedMod + attackTime + castTime)
+				if channelBaseTime then
+					output.ChannelAttackTime = (channelBaseTime / speedMod + attackTime + castTime) / (skillFlags.selfCast and globalOutput.ActionSpeedMod or 1)
+				end
 			end
 			output.CastRate = output.Speed
 			if skillFlags.selfCast then
@@ -3453,6 +3481,9 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("HitChance", "AVERAGE")
 		combineStat("AccuracyHitChanceUncapped", "AVERAGE")
 		combineStat("Speed", "HARMONICMEAN")
+		if skillData.sustainTimeMultiplier and skillData.castTimeOverridesAttackTime then
+			combineStat("ChannelAttackTime", "AVERAGE")
+		end
 		combineStat("HitSpeed", "OR")
 		combineStat("HitTime", "OR")
 		combineStat("TriggerTime", "OR")
@@ -3721,9 +3752,9 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
 	local ancestorInc = 0
-	local ancestorHitsPerUse = output.AncestralSpiritHits
+	local ancestorHitsPerUse = output.AncestralSpiritCount
 	if ancestorHitsPerUse and not skillModList:Flag(nil, "Condition:WarcryMaxHit") then
-		ancestorHitsPerUse = ancestorHitsPerUse * output.AncestralCallUptimeRatio / 100
+		ancestorHitsPerUse = output.AncestralSpiritHits * output.AncestralCallUptimeRatio / 100
 	end
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
@@ -5161,8 +5192,9 @@ function calcs.offence(env, actor, activeSkill)
 			combineStat("BoostedStrikeDamage", "DPS")
 			local totalAncestorDamage = output.AncestralSpiritDamage * output.AncestralSpiritHits
 			local extraDamage = output.AverageDamage > 0 and totalAncestorDamage / output.AverageDamage or 0
-			-- Max impact compares both sides of the same boosted use, even in Average mode.
-			local maxExtraDamage = output.BoostedStrikeDamage > 0 and totalAncestorDamage / output.BoostedStrikeDamage or 0
+			-- Max impact counts both Ancestors on a boosted hit, regardless of channel coverage.
+			local maxAncestorDamage = output.AncestralSpiritDamage * output.AncestralSpiritCount
+			local maxExtraDamage = output.BoostedStrikeDamage > 0 and maxAncestorDamage / output.BoostedStrikeDamage or 0
 			local uptime = output.AncestralCallUptimeRatio / 100
 			output.AvgAncestralCallDamage = extraDamage
 			output.AvgAncestralCallDamageEffect = 1 + extraDamage * uptime
