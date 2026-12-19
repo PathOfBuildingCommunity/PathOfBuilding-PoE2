@@ -4052,6 +4052,7 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Calculate crit chance, crit multiplier, and their combined effect
 		local inevitableCrits = false
+		local inevitableCritBonusFactor = nil
 		if skillModList:Flag(cfg, "NeverCrit") then
 			output.PreEffectiveCritChance = 0
 			output.CritChance = 0
@@ -4170,6 +4171,7 @@ function calcs.offence(env, actor, activeSkill)
 
 					-- This gets rounded when used in damage logic, so round it ahead of time to make the breakdown accurate (and less ugly)
 					local lessCritBonus = round((1 - critBonusMultiplier) * -100.0, 0)
+					inevitableCritBonusFactor = 1 + lessCritBonus / 100
 					skillModList:NewMod("CritMultiplier", "MORE", lessCritBonus, "Tree:55135")
 
 					-- For the sake of any logic that depends on it, every hit is considered a crit
@@ -4233,6 +4235,9 @@ function calcs.offence(env, actor, activeSkill)
 				local multiOverride = skillModList:Override(skillCfg, "CritMultiplier")
 				if multiOverride then
 					extraDamage = multiOverride / 100
+					if inevitableCritBonusFactor then
+						extraDamage = extraDamage * inevitableCritBonusFactor
+					end
 				end
 
 				output.PreEffectiveCritMultiplier = 1 + extraDamage
