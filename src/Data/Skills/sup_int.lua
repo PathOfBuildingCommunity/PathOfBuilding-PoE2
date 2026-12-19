@@ -939,7 +939,7 @@ skills["SupportBlazingCriticalPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"] = {
-					mod("DamageGainAsFire", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "CritRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Blazing Critical", unscalable = true }),
+					mod("DamageGainAsFire", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "BlazingCritical" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Blazing Critical", unscalable = true }),
 				},
 				["support_blazing_crits_base_duration_ms"] = {
 					-- Display only
@@ -3161,10 +3161,7 @@ skills["ChaosFrogExplosionPlayer"] = {
 		local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
 		if interval == 0 then
 			-- An inactive support cannot spawn toads or deal damage, including ailments.
-			activeSkill.skillData.hitTimeMultiplier = math.huge
 			activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
-		else
-			activeSkill.skillData.hitTimeMultiplier = interval / 1000
 		end
 	end,
 	statSets = {

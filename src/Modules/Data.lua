@@ -381,6 +381,7 @@ data.cursePriority = {
 data.keystones = {
 	"Acrobatics",
 	"Ancestral Bond",
+	"Arcane Archery",
 	"Avatar of Fire",
 	"Blackflame Covenant",
 	"Blood Magic",
@@ -391,11 +392,14 @@ data.keystones = {
 	"Dance with Death",
 	"Eldritch Battery",
 	"Elemental Equilibrium",
+	"Embrace the Night",
+	"Emergency Aid",
 	"Eternal Youth",
 	"Giant's Blood",
 	"Glancing Blows",
 	"Heartstopper",
 	"Hollow Palm Technique",
+	"Indomitable Will",
 	"Iron Reflexes",
 	"Lord of the Wilds",
 	"Mind Over Matter",
@@ -414,6 +418,7 @@ data.keystones = {
 	"Walker of the Wilds",
 	"Whispers of Doom",
 	"Wildsurge Incantation",
+	"Withering Disintegration",
 	"Zealot's Oath",
 }
 
@@ -734,6 +739,7 @@ end
 data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
 -- Stat descriptions
+data.statLookups = LoadModule("Data/StatLookups")
 data.describeStats = LoadModule("Modules/StatDescriber")
 
 data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
@@ -749,7 +755,8 @@ data.itemMods = {
 	Corruption = LoadModule("Data/ModCorrupted"),
 	Runes = LoadModule("Data/ModRunes"),
 	Exclusive = LoadModule("Data/ModItemExclusive"),
-	Desecrated = LoadModule("Data/ModVeiled")
+	Desecrated = LoadModule("Data/ModVeiled"),
+	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
 -- update JewelRadius affixes for Time-Lost jewels
@@ -768,6 +775,7 @@ do
 end
 
 data.essences = LoadModule("Data/Essence")
+data.affinities = LoadModule("Data/Affinities")
 data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
 data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")
@@ -1295,10 +1303,20 @@ for oldName, newName in pairs(data.renamedBases) do
 	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
 end
 
+-- Accept the previous base name in saved builds and pasted items.
+data.itemBasesByName["Blessed Claymore"] = data.itemBasesByName["Vampiric Longsword"]
+
 -- Rare templates
 data.rares = LoadModule("Data/Rares")
 
 -- Uniques (loaded after version-specific data because reasons)
+data.renamedUniques = {
+	["Aerisvane's Wings"] = "Pledge of Absolution",
+	["Horns of Bynden"] = "Horns of Brynden",
+	["Infernoclasp"] = "Molten Tenet",
+	["Kingsguard"] = "The Biting Gale",
+	["The Dancing Mirage"] = "Vow of Naoma",
+}
 data.uniques = { }
 for _, type in pairs(itemTypes) do
 	data.uniques[type] = LoadModule("Data/Uniques/"..type)
@@ -1306,8 +1324,6 @@ end
 data.uniques['race'] = LoadModule("Data/Uniques/Special/race")
 LoadModule("Data/Uniques/Special/Generated")
 LoadModule("Data/Uniques/Special/New")
-
-data.questRewards = LoadModule("Data/QuestRewards")
 
 data.flavourText = LoadModule("Data/FlavourText")
 data.worldAreas = {}
