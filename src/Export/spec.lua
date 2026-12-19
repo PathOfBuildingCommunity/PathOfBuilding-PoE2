@@ -11296,6 +11296,13 @@ return {
 			refTo="SkillGems",
 			type="Key",
 			width=360
+		},
+		[3]={
+			list=false,
+			name="OffHandOnly",
+			refTo="",
+			type="Bool",
+			width=100
 		}
 	},
 	characterstartitems={
@@ -25298,7 +25305,7 @@ return {
 		},
 		[24]={
 			list=false,
-			name="",
+			name="AdditionalAttackTime",
 			refTo="",
 			type="Int",
 			width=150
