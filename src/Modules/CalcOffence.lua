@@ -679,6 +679,18 @@ local function calcPooledDualWieldLeech(mhOutput, ohOutput, res, mhInstances, oh
 	return pooledAmount
 end
 
+local function averageHitRoll(min, max, luckyChance)
+	local normal = min / 2 + max / 2
+	local lucky = min / 3 + 2 * max / 3
+	return normal * (1 - luckyChance) + lucky * luckyChance
+end
+
+local function physicalHitReduction(armour, hit, armourEffect, baseReduction, ignoreReduction)
+	local reduction = baseReduction + calcs.armourReductionF(armour, hit) * armourEffect
+	reduction = m_min(m_max(-data.misc.NegArmourDmgBonusCap, reduction), data.misc.EnemyPhysicalDamageReductionCap)
+	return reduction > 0 and reduction * (1 - ignoreReduction) or reduction
+end
+
 -- Performs all offensive calculations
 ---@param env Env
 ---@param actor Actor
@@ -4469,7 +4481,7 @@ function calcs.offence(env, actor, activeSkill)
 			cfg.skillCond["CriticalStrike"] = (pass == 1)
 
 			for _, damageType in ipairs(dmgTypeList) do
-				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg, damageTypeLuckyChance, damageTypeHitAvgLucky, damageTypeHitAvgNotLucky = 0, 0, 0, 0, 0
+				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg = 0, 0, 0
 				if skillFlags.hit and canDeal[damageType] then
 					damageTypeHitMin, damageTypeHitMax = calcDamage(activeSkill, output, cfg, pass == 2 and breakdown and breakdown[damageType], damageType, 0)
 					if pass == 2 and breakdown and skillData.unscalableDamage then
@@ -4519,6 +4531,7 @@ function calcs.offence(env, actor, activeSkill)
 						damageTypeHitMin = damageTypeHitMin * allMult
 						damageTypeHitMax = damageTypeHitMax * allMult
 					end
+					local damageTypeLuckyChance
 					if skillModList:Flag(skillCfg, "LuckyHits")
 					or (pass == 2 and damageType == "Lightning" and skillModList:Flag(skillCfg, "LightningNoCritLucky"))
 					or (pass == 1 and skillModList:Flag(skillCfg, "CritLucky"))
@@ -4527,9 +4540,7 @@ function calcs.offence(env, actor, activeSkill)
 					else
 						damageTypeLuckyChance = m_min(skillModList:Sum("BASE", skillCfg, damageType.."LuckyHitsChance", "LuckyHitsChance"), 100) / 100
 					end
-					damageTypeHitAvgNotLucky = (damageTypeHitMin / 2 + damageTypeHitMax / 2)
-					damageTypeHitAvgLucky = (damageTypeHitMin / 3 + 2 * damageTypeHitMax / 3)
-					damageTypeHitAvg = damageTypeHitAvgNotLucky * (1 - damageTypeLuckyChance) + damageTypeHitAvgLucky * damageTypeLuckyChance
+					damageTypeHitAvg = averageHitRoll(damageTypeHitMin, damageTypeHitMax, damageTypeLuckyChance)
 
 					-- Store pre-resist/armour/penetration hit damage for ailment calculations
 					if pass == 1 then
@@ -4566,7 +4577,6 @@ function calcs.offence(env, actor, activeSkill)
 							local chanceIgnoreEnemyArmour = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyArmour") / 100, 1)
 							local ignoreEnemyArmour = skillModList:Flag(cfg, "IgnoreEnemyArmour") and enemyArmour or calcLib.val(enemyDB, "IgnoreArmour") -- check for mods that ignore Armour
 							if ignoreEnemyArmour and (enemyArmour > 0) then enemyArmour = m_max(enemyArmour - ignoreEnemyArmour, 0) end -- subtract ignored value up to zero, if Armour is still positive (to allow future support of negative Armour)
-							local armourReduction = calcs.armourReductionF(enemyArmour, damageTypeHitAvg * skillModList:More(cfg, "CalcArmourAsThoughDealing"))
 							local ChanceToIgnoreEnemyPhysicalDamageReduction = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyPhysicalDamageReduction"), 100)
 							if ChanceToIgnoreEnemyPhysicalDamageReduction > 0 and ChanceToIgnoreEnemyPhysicalDamageReduction < 100 then
 								if env.configInput.ChanceToIgnoreEnemyPhysicalDamageReductionMode == "MAX" then
@@ -4578,8 +4588,10 @@ function calcs.offence(env, actor, activeSkill)
 							if skillModList:Flag(cfg, "IgnoreEnemyPhysicalDamageReduction") or ChanceToIgnoreEnemyPhysicalDamageReduction >= 100 then
 								resist = 0
 							else
-								resist = m_min(m_max(-data.misc.NegArmourDmgBonusCap, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyPhysicalDamageReduction") + armourReduction * (1 - chanceIgnoreEnemyArmour)), data.misc.EnemyPhysicalDamageReductionCap)
-								resist = resist > 0 and resist * (1 - (skillModList:Sum("BASE", nil, "PartialIgnoreEnemyPhysicalDamageReduction") / 100 + ChanceToIgnoreEnemyPhysicalDamageReduction / 100)) or resist
+								local armourHitMod = skillModList:More(cfg, "CalcArmourAsThoughDealing")
+								local baseReduction = enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyPhysicalDamageReduction")
+								local ignoreReduction = (skillModList:Sum("BASE", nil, "PartialIgnoreEnemyPhysicalDamageReduction") + ChanceToIgnoreEnemyPhysicalDamageReduction) / 100
+								resist = physicalHitReduction(enemyArmour, damageTypeHitAvg * armourHitMod, 1 - chanceIgnoreEnemyArmour, baseReduction, ignoreReduction)
 							end
 						else
 							resist = calcResistForType(damageType, cfg)
