@@ -368,6 +368,9 @@ statMap = {
 #set PlagueBearerPlayer
 #flags auto
 statMap = {
+	["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = {
+		mod("PlagueBearerStorageRate", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
+	},
 	["plague_bearer_maximum_stored_poison_damage"] = {
 		mod("PlagueBearerMaxDamage", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
 	},
@@ -642,6 +645,10 @@ statMap = {
 #skill ToxicGrowthPlayer
 #set ToxicGrowthPlayer
 #flags auto
+statMap = {
+	["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = { },
+	["toxic_pustule_max_additional_burst_base_radius_+"] = { },
+},
 #mods
 #set ToxicGrowthBurstPlayer
 #flags auto

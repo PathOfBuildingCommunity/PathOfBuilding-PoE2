@@ -111,6 +111,7 @@ local function getStatEntries(modType)
 		["Rune"] = "rune",
 		["HeartOfTheWell"] = "explicit",
 		["AgainstTheDarkness"] = "explicit",
+		["PaleSovereignsDemand"] = "explicit",
 		["pseudo"] = "pseudo",
 		["Enchant"] = "enchant",
 	}
@@ -233,6 +234,14 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 		-- still get parsed correctly if we combine them, and that makes it
 		-- simpler to process them
 		local modLine = table.concat(modLines, " ")
+		-- Mods whose value is shown as a name have a trade stat for each name, e.g. explicit.stat_264262054|1 for "Legacy of Amethyst"
+		local lookupOptions = itemLib.getLookupOptions(modLine)
+		if lookupOptions then
+			for _, option in ipairs(lookupOptions) do
+				self:ProcessMod({ type = mod.type, weightKey = mod.weightKey, weightVal = mod.weightVal, tradeHashes = { [tradeHash .. "|" .. option.index] = { option.line } } }, itemCategoriesMask, itemCategoriesOverride)
+			end
+			goto nextModLine
+		end
 		if modLine:find("Grants Level") or modLine:find("inflict Decay") then -- skip mods that grant skills / decay, as they will often be overwhelmingly powerful but don't actually fit into the build
 			goto nextModLine
 		end
@@ -264,11 +273,19 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 			for _, v in ipairs(getStatEntries(modType) or {}) do
 				-- prefix removed
 				local ids = v.id:gsub(".+..stat_", "").."|"
-				-- split by non-integer
-				for id in ids:gmatch("%d+") do
-					if tradeHashStr == id then
+				if tradeHashStr:find("|", 1, true) then
+					-- an option of a stat must match exactly
+					if ids == tradeHashStr .. "|" then
 						entry = v
 						goto finish
+					end
+				else
+					-- split by non-integer
+					for id in ids:gmatch("%d+") do
+						if tradeHashStr == id then
+							entry = v
+							goto finish
+						end
 					end
 				end
 			end
@@ -444,6 +461,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 		["Rune"] = { },
 		["HeartOfTheWell"] = { },
 		["AgainstTheDarkness"] = { },
+		["PaleSovereignsDemand"] = { },
 	}
 
 	-- create mask for regular mods
@@ -454,6 +472,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 
 	self:GenerateModData(data.itemMods.Item, regularItemMask)
 	self:GenerateModData(data.itemMods.Desecrated, regularItemMask)
+	self:GenerateModData(data.itemMods.Bloodmarked, regularItemMask)
 	self:GenerateModData(data.itemMods.Corruption, regularItemMask)
 	self:GenerateModData(data.itemMods.Jewel, { ["BaseJewel"] = true, ["AnyJewel"] = true, ["RadiusJewel"] = true })
 	self:GenerateModData(data.itemMods.Flask, { ["LifeFlask"] = true, ["ManaFlask"] = true })
@@ -536,6 +555,14 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 		end
 	end
 	self:GenerateModData(darknessMods, { ["RadiusJewel"] = true, ["AnyJewel"] = true }, { ["AnyJewel"] = "AnyJewel" })
+
+	-- pale sovereign's demand affinities. the trade ids end with "|[affinity index]"
+	for _, entry in ipairs(getStatEntries("PaleSovereignsDemand") or {}) do
+		local affinity = entry.text:match("^Grants (.+ Affinity)$")
+		if affinity and data.affinities[affinity:lower()] then
+			self.modData.PaleSovereignsDemand[entry.id] = { tradeMod = entry, specialCaseData = { }, AnyJewel = { min = 1, max = 1 } }
+		end
+	end
 
 	-- implicit mods
 	for baseName, entry in pairsSortByKey(data.itemBases) do
@@ -852,6 +879,18 @@ function TradeQueryGeneratorClass:StartQuery(slot, options)
 			itemCategory = "AnyJewel"
 			itemCategoryQueryStr = "jewel"
 		end
+		if options.special.itemName == "Pale Sovereign's Demand" then
+			special = {
+				queryFilters = {},
+				queryExtra = {
+					name = options.special.itemName,
+					type = "Diamond"
+				},
+				PaleSovereignsDemand = true
+			}
+			itemCategory = "AnyJewel"
+			itemCategoryQueryStr = "jewel"
+		end
 	else
 		itemCategoryQueryStr, itemCategory = tradeHelpers.getTradeCategory(slot.slotName, existingItem)
 		if not itemCategory then
@@ -924,6 +963,10 @@ function TradeQueryGeneratorClass:ExecuteQuery()
 		if self.calcContext.options.includeCorrupted then
 			self:GenerateModWeights(self.modData["Corrupted"])
 		end
+		return
+	end
+	if self.calcContext.special.PaleSovereignsDemand then
+		self:GenerateModWeights(self.modData.PaleSovereignsDemand)
 		return
 	end
 
@@ -1235,7 +1278,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 		options.special = { itemName = context.slotTbl.slotName }
 	end
 
-	if context.slotTbl.slotName == "Megalomaniac" or context.slotTbl.slotName == "Heart of the Well" or context.slotTbl.slotName == "Against the Darkness" then
+	if context.slotTbl.slotName == "Megalomaniac" or context.slotTbl.slotName == "Heart of the Well" or context.slotTbl.slotName == "Against the Darkness" or context.slotTbl.slotName == "Pale Sovereign's Demand" then
 		local activeSocketList = { }
 		for nodeId, jewelSlot in pairs(self.itemsTab.sockets) do
 			if not jewelSlot.inactive and not self.itemsTab.build.spec.nodes[nodeId].containJewelSocket then

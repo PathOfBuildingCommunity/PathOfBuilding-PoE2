@@ -51,6 +51,52 @@ describe("TestTriggers", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("charges Plague Bearer from only the strongest poison source and releases a fixed physical hit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Plague Bearer 20/20  1")
+		local nova = build.skillsTab.socketGroupList[1]
+		nova.includeInFullDPS = true
+		selectSkill(1, 2)
+		assert.are.equal("PlagueBearerNovaPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+		assert.are.equal(0, build.calcsTab.mainOutput.TotalDPS)
+		assert.are.equal(0, build.calcsTab.mainOutput.Speed)
+
+		local function addCloud(name, id)
+			build.skillsTab:PasteSocketGroup(name .. " 20/0  1")
+			local index = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[index]
+			group.gemList[1].statSet = { [id] = 2 }
+			group.gemList[1].statSetCalcs = { [id] = 2 }
+			group.includeInFullDPS = true
+			selectSkill(index, 1)
+			return build.calcsTab.mainOutput.PoisonDPSUnmitigated
+		end
+		local gas = addCloud("Gas Arrow", "GasArrowPlayer")
+		local regular = addCloud("Poisonburst Arrow", "PoisonBurstArrowPlayer")
+		assert.is_true(gas > 0 and regular > 0)
+		selectSkill(1, 2)
+		local output = build.calcsTab.mainOutput
+		local capacity = build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "PlagueBearerMaxDamage")
+		assertNear(math.max(gas, regular) * 0.08, output.PlagueBearerStorage)
+		assertNear(output.PlagueBearerStorage / capacity, output.Speed)
+		assertNear(capacity, output.PhysicalStoredHitMin)
+		assert.is_true(output.NecroticPoison and output.PoisonDPS > 0)
+		assert.is_true(output.FullDPS > output.TotalDPS + output.PoisonDPS)
+		local storage = output.PlagueBearerStorage
+		setConfig("customMods", "100% more Damage\nAdds 5000000 to 5000000 Physical Damage to Attacks")
+		output = build.calcsTab.mainOutput
+		assert.is_true(output.PlagueBearerStorage > storage)
+		assert.is_true(output.PlagueBearerChargeTime < output.Time)
+		assertNear(1 / data.skills.PlagueBearerNovaPlayer.castTime, output.Speed)
+		assertNear(capacity, output.PhysicalStoredHitMax)
+		assertNear(capacity, output.PhysicalStoredCritMax)
+		setConfig("enemyArmour", 100000)
+		output = build.calcsTab.mainOutput
+		assertNear(capacity, output.PhysicalStoredHitMax)
+		assert.is_true(output.PhysicalHitAverage < capacity)
+	end)
+
 	describe("Meta gem Energy", function()
 		it("Maximum Energy is 100 per second of base cast time of the socketed skill", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
@@ -1103,6 +1149,25 @@ describe("TestTriggers", function()
 			end)
 		end
 
+		it("Sevira's Devotion triggers Blood Nova on Attack Hits, dealing damage from current Life", function()
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nCorroded Longsword")
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			build.skillsTab:PasteSocketGroup("Cyclone 20/0  1\nSevira's Devotion 1/0  1")
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Cyclone"), 2)
+			local skill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equals("TriggeredBloodNovaPlayer", skill.activeEffect.grantedEffect.id)
+			assert.are.equals("Blood Nova's Trigger: Cyclone", skill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			assert.is_true(output.SkillTriggerRate > 0 and output.SkillTriggerRate <= output.TriggerRateCap)
+			local life = build.calcsTab.mainEnv.player.output.LifeUnreserved
+			local baseMultiplier = skill.activeEffect.grantedEffectLevel.baseMultiplier
+			assertNear(math.ceil(life * 0.25) * baseMultiplier, output.PhysicalMinBase)
+			setConfig("multiplierCurrentLifePercentage", 50)
+			assertNear(math.ceil(life * 0.5 * 0.25) * baseMultiplier, build.calcsTab.mainOutput.PhysicalMinBase)
+		end)
+
 		it("Mana Flare is not triggered by a supported skill that is itself triggered", function()
 			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 			runCallback("OnFrame")
@@ -1209,6 +1274,55 @@ describe("TestTriggers", function()
 			local output = build.calcsTab.mainOutput
 			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Imminent Doom triggers Doom Blast when the supported Curse expires or is replaced", function()
+			setupSupport("Despair", "Imminent Doom")
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local cached = triggerSourceData()
+			assertNear(1 / cached.Env.player.output.Duration, build.calcsTab.mainOutput.SkillTriggerRate)
+			-- Imminent Doom shortens the supported Curse's duration
+			assert.is_true(cached.Env.player.output.DurationMod < 1)
+			setConfig("doomBlastSource", "replacement")
+			assertNear(triggerSourceData().Speed, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("curseOverlaps", 3)
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Imminent Doom triggers Doom Blast once per cast of a Cursed Ground Curse", function()
+			build.skillsTab:PasteSocketGroup("Despair 20/0  1\nDoedre's Undoing 1/0  1\nImminent Doom 20/0  1\nSpell Cascade 20/0  1")
+			runCallback("OnFrame")
+			local index = groupIndex("Despair")
+			for i, skill in ipairs(build.skillsTab.socketGroupList[index].displaySkillList) do
+				if skill.activeEffect.grantedEffect.id == "DoomBlastPlayerTwo" then
+					selectSkill(index, i)
+				end
+			end
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			-- Spell Cascade's side areas replace the Cursed enemy's area, and don't remove the Curse again themselves
+			setConfig("curseOverlaps", 3)
+			local output = build.calcsTab.mainOutput
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+		end)
+
+		it("Imminent Doom triggers Doom Blast when Hexblast detonates the Curse", function()
+			build.skillsTab:PasteSocketGroup("Hexblast 20/0  1")
+			runCallback("OnFrame")
+			setupSupport("Despair", "Imminent Doom")
+			setConfig("doomBlastSource", "hexblast")
+			local cached = triggerSourceData()
+			local curseOutput = cached.Env.player.output
+			local hexblastSpeed
+			for _, data in pairs(GlobalCache.cachedData[build.calcsTab.mainEnv.mode]) do
+				if data.ActiveSkill and data.ActiveSkill.activeEffect.grantedEffect.id == "HexblastPlayer" then
+					hexblastSpeed = data.Speed
+				end
+			end
+			local wait = math.max(1 / hexblastSpeed, curseOutput.CurseDelay)
+			assertNear(1 / (1 / cached.Speed + wait), build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 	end)
 

@@ -3,7 +3,7 @@
 -- Dexterity support gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["SupportAdhesiveGrenadesPlayer"] = {
 	name = "Adhesive Grenades I",
@@ -8205,4 +8205,4 @@ skills["SupportWindBladesPlayer"] = {
 		},
 	}
 }
-			end
+end
