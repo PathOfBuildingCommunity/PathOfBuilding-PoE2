@@ -2921,6 +2921,12 @@ return function(mod, flag, skill)
 ["minion_command_skill_cooldown_speed_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("CooldownRecovery", "INC", nil, 0, 0, {type = "Condition", var = "CommandableSkill"}) }),
 },
+["gain_unholy_might_for_X_ms_on_command"] = {
+	flag("Condition:UnholyMight", { type = "GlobalEffect", effectType = "Buff", effectName = "Kurgal's Leash" }),
+},
+["minion_gain_unholy_might_for_X_ms_on_command"] = {
+	mod("MinionModifier", "LIST", { mod = flag("Condition:UnholyMight") }),
+},
 ["is_resummoning_minion"] = {
 	flag("RevivingMinion")
 },
