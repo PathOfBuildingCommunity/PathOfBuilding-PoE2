@@ -437,7 +437,7 @@ return function(mod, flag, skill)
 ["summon_sacred_wisps_on_hit"] = {
 	skill("triggeredBySacredWisps", true,  { type = "SkillType", skillTypeList = {SkillType.Spell, SkillType.RangedAttack}}),
 },
-["skill_double_hits_when_dual_wielding"] = {
+["display_skill_hits_with_both_weapons_when_dual_wielding"] = {
 	skill("doubleHitsWhenDualWielding", true),
 },
 ["skill_combines_hits_when_dual_wielding"] = { -- NOTE: This is before PoE2 has "combined hit" dual wield skills, so stat will have to be updated in the future
@@ -1226,7 +1226,6 @@ return function(mod, flag, skill)
 },
 ["active_skill_damage_+%_final_while_dual_wielding"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
-	skill("doubleHitsWhenDualWielding", true),
 },
 ["active_skill_additive_minion_damage_modifiers_apply_to_all_damage_at_%_value"] = {
 	flag("MinionDamageAppliesToPlayer"),
