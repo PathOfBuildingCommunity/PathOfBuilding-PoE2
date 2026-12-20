@@ -954,10 +954,23 @@ describe("Versioned item variants", function()
 
 		it("selects each affinity tier independently on Pale Sovereign's Demand", function()
 			local item = dbItem("Pale Sovereign's Demand, Diamond")
-			assert.same({ 1, 20, 79 }, item.variantGroupSelections)
-			item.variantGroupSelections = { 19, 78, 97 }
+			local selected = { }
+			for group, tier in ipairs({ "Lesser", "Moderate", "Greater" }) do
+				local expected = { }
+				for id, name in ipairs(item.variantList) do
+					if name:match("^" .. tier .. " ") then
+						table.insert(expected, id)
+						selected[group] = id
+					elseif group == 3 and name == "No Greater Affinity" then
+						table.insert(expected, id)
+					end
+				end
+				assert.is_not_nil(selected[group])
+				assert.same(expected, item:GetVariantGroupOptions(group, false))
+			end
+			item.variantGroupSelections = copyTable(selected)
 			item:BuildAndParseRaw()
-			assert.same({ 19, 78, 97 }, new("Item"):Item(item.raw).variantGroupSelections)
+			assert.same(selected, new("Item"):Item(item.raw).variantGroupSelections)
 		end)
 
 		it("finds renamed uniques without changing the saved title", function()
