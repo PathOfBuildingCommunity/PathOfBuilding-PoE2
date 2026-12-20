@@ -26,11 +26,15 @@ describe("TestPassiveWording", function()
 		return node
 	end
 
-	local function setMainSkill(socketGroupText, activeSkillIndex)
+	local function setMainSkill(socketGroupText, activeSkillIndex, statSet)
 		build.skillsTab:PasteSocketGroup(socketGroupText)
 		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
 		if activeSkillIndex then
-			build.skillsTab.socketGroupList[build.mainSocketGroup].mainActiveSkill = activeSkillIndex
+			group.mainActiveSkill = activeSkillIndex
+		end
+		if statSet then
+			group.gemList[1].statSet = statSet
 		end
 		return recalc()
 	end
@@ -56,7 +60,7 @@ describe("TestPassiveWording", function()
 
 			equipItem("Weapon 1", "Rarity: Normal\nWooden Club")
 			build.configTab.input.enemyDistance = 20
-			local baseCloseOut = setMainSkill("Rolling Slam 20/0  1")
+			local baseCloseOut = setMainSkill("Rolling Slam 20/0  1", nil, { RollingSlamPlayer = 2 }) -- First Slam
 			local baseSkill = build.calcsTab.mainEnv.player.mainSkill
 			local baseDamageInc = baseSkill.skillModList:Sum("INC", baseSkill.skillCfg, "Damage")
 
@@ -237,25 +241,25 @@ describe("TestPassiveWording", function()
 			assert.is_nil(none.shock)
 			assert.is_nil(none.chill)
 
-			local red = checkImmunities("Fireball 20/0  1\nBrutality I 1/0  1\nRage I 1/0  1\nBlind I 1/0  1")
+			local red = checkImmunities("Fireball 20/0  1\nExecute I 1/0  1\nFire Attunement 1/0  1\nSurprise Attack 1/0  1")
 			assert.is_true(red.ignite)
 			assert.are.equals(100, red.igniteAvoid)
 			assert.is_nil(red.shock)
 			assert.is_nil(red.chill)
 
-			local green = checkImmunities("Fireball 20/0  1\nBlind I 1/0  1\nRapid Attacks I 1/0  1\nBrutality I 1/0  1")
+			local green = checkImmunities("Fireball 20/0  1\nSurprise Attack 1/0  1\nPierce I 1/0  1\nExecute I 1/0  1")
 			assert.is_nil(green.ignite)
 			assert.is_true(green.shock)
 			assert.are.equals(100, green.shockAvoid)
 			assert.is_nil(green.chill)
 
-			local blue = checkImmunities("Fireball 20/0  1\nRapid Casting I 1/0  1\nMagnified Area I 1/0  1\nBrutality I 1/0  1")
+			local blue = checkImmunities("Fireball 20/0  1\nRapid Casting I 1/0  1\nMagnified Area I 1/0  1\nExecute I 1/0  1")
 			assert.is_nil(blue.ignite)
 			assert.is_nil(blue.shock)
 			assert.is_true(blue.chill)
 			assert.are.equals(100, blue.chillAvoid)
 
-			local tied = checkImmunities("Fireball 20/0  1\nBrutality I 1/0  1\nBlind I 1/0  1")
+			local tied = checkImmunities("Fireball 20/0  1\nExecute I 1/0  1\nSurprise Attack 1/0  1")
 			assert.is_nil(tied.ignite)
 			assert.is_nil(tied.shock)
 			assert.is_nil(tied.chill)

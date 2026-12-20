@@ -16,6 +16,55 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("applies a sixth active charm and caps charm capacity at six", function()
+		local itemsTab = build.itemsTab
+		local baseFireResist = build.calcsTab.mainOutput.FireResist
+		local belt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 7 Charm Slots")
+		itemsTab:AddItem(belt)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(itemsTab.slots["Charm 6"]:IsShown())
+		local charmBases = { "Thawing Charm", "Staunching Charm", "Antidote Charm", "Dousing Charm", "Grounding Charm", "Ruby Charm" }
+		for index, baseName in ipairs(charmBases) do
+			local item = new("Item"):Item("Rarity: Normal\n" .. baseName)
+			itemsTab:AddItem(item)
+			itemsTab.slots["Charm " .. index].controls.activate.changeFunc(true)
+		end
+		runCallback("OnFrame")
+
+		assert.are.equal(6, build.calcsTab.calcsOutput.CharmLimit)
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+
+		local sixthId = itemsTab.slots["Charm 6"].selItemId
+		local smallerBelt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 4 Charm Slots")
+		itemsTab:EquipItemInSet(smallerBelt, itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+		assert.is_true(itemsTab.slots["Charm 4"]:IsShown())
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.is_false(itemsTab.slots["Charm 5"]:IsShown())
+		assert.are.equal(0, itemsTab.slots["Charm 5"].selItemId)
+		assert.are.equal(0, itemsTab.activeItemSet["Charm 6"].selItemId)
+		assert.is_false(itemsTab.slots["Charm 6"].active)
+		assert.is_not_nil(itemsTab.items[sixthId])
+		assert.are.equal(baseFireResist, build.calcsTab.mainOutput.FireResist)
+
+		itemsTab:Undo()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(sixthId, itemsTab.slots["Charm 6"].selItemId)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+
+		itemsTab.slots.Belt:SetSelItemId(0)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(itemsTab.slots["Charm 3"]:IsShown())
+		assert.is_false(itemsTab.slots["Charm 4"]:IsShown())
+		for index = 1, 6 do
+			assert.are.equal(0, itemsTab.slots["Charm " .. index].selItemId)
+		end
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }
@@ -47,6 +96,31 @@ describe("TestItemsTab", function()
 			end
 		end
 		comparison:revert()
+	end)
+
+	it("filters Craft Item bases by label, implicit and charm buff", function()
+		build.itemsTab:CraftItem()
+		local controls = main.popups[1].controls
+		main:ClosePopup()
+
+		local function search(itemType, query)
+			local base = controls.base
+			base:ResetSearch()
+			controls.type:SetSel(isValueInArray(controls.type.list, itemType))
+			for char in query:gmatch(".") do
+				base:OnSearchChar(char)
+			end
+			local labels = { }
+			for index = 1, base:GetDropCount() do
+				labels[index] = base.list[base:DropIndexToListIndex(index)].label
+			end
+			return labels
+		end
+
+		assert.same({ "Ruby Ring" }, search("Ring", "ruby fire resistance"))
+		assert.same({ "Thawing Charm" }, search("Charm", "immune to freeze"))
+		assert.same({ "Runeforged Ornate Buckler (Level 65)", "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler"))
+		assert.same({ "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler level 54 parry"))
 	end)
 
 	describe("Crafted affix limits", function()
@@ -276,6 +350,70 @@ Implicits: 0
 		tooltip:AddLine(16, "Previous rune")
 		build.itemsTab.controls.displayItemRune1.tooltipFunc(tooltip, "BODY", 1, nil)
 		assert.are.equal(0, #tooltip.lines)
+	end)
+
+	it("sorts and previews affixes on the edited offhand when another item set uses it as a main hand", function()
+		local tab = build.itemsTab
+		local mainHand = new("Item"):Item("Rarity: RARE\nStone Fist\nWooden Club\n+30 to Strength")
+		local offHand = new("Item"):Item("Rarity: RARE\nEcho Strike\nWooden Club\nCrafted: true")
+		tab:AddItem(mainHand, true)
+		tab:AddItem(offHand, true)
+		tab.activeItemSet.weaponSet = 2
+		tab.slots["Weapon 1 Swap"]:SetSelItemId(mainHand.id)
+		tab.slots["Weapon 2 Swap"]:SetSelItemId(offHand.id)
+		tab:NewItemSet(2, "Other")["Weapon 1"].selItemId = offHand.id
+		tab:PopulateSlots()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		tab.controls.itemList:OnSelClick(0, offHand.id, true)
+		local sorting = tab.controls.craftingSorting
+		sorting:SelByValue("Life", "stat")
+		sorting.selFunc()
+		local suffix = tab.controls.displayItemAffix4
+		assert.is_true(suffix.list[2].sortValue > build.calcsTab.mainOutput.Life)
+		local tooltip = new("Tooltip"):Tooltip()
+		local popup = main.popups[1]
+		main.popups[1] = nil
+		suffix.tooltipFunc(tooltip, "HOVER", 2, suffix.list[2])
+		main.popups[1] = popup
+		local lifeLine = isValueInArrayPred(tooltip.lines, function(line)
+			return line.text and line.text:match("%+%d+ Total Life")
+		end)
+		assert.is_not_nil(lifeLine)
+
+		tab:EditDisplayItemText()
+		local controls = main.popups[1].controls
+		controls.edit:SetText(controls.edit.buf:gsub("Echo Strike", "Echo Smash"))
+		controls.save.onClick()
+		assert.are.equal(build.calcsTab.mainOutput.Life, suffix.list[3].sortValue)
+
+		build.viewMode = "ITEMS"
+		tab:SetActiveItemSet(2)
+		runCallback("OnFrame")
+		assert.are.equal(build.calcsTab.mainOutput.Life, suffix.list[3].sortValue)
+	end)
+
+	it("uses the calculated weapon set for equipped items and primary slot fallbacks", function()
+		local tab = build.itemsTab
+		local club = new("Item"):Item("New Item\nWooden Club")
+		tab:AddItem(club, true)
+		tab.slots["Weapon 1"]:SetSelItemId(club.id)
+		tab.slots["Weapon 2 Set 3"]:SetSelItemId(club.id)
+		tab.activeItemSet.weaponSet = 3
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+		local group = build.skillsTab.displayGroup
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, group)
+		group.set1, group.set2, group.set3 = false, true, true
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal("Weapon 2 Set 3", tab:GetComparisonSlotNameForItem(club))
+		assert.are.equal("Weapon 1", tab:GetComparisonSlotNameForItem(club, true))
+
+		group.set3 = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal("Weapon 1 Swap", tab:GetComparisonSlotNameForItem(club))
 	end)
 
 	it("compares weapons in the skill's assigned set, with Both following the Items tab", function()
@@ -865,6 +1003,15 @@ Ruby]])
 		end)
 
 		describe("Augments", function ()
+			local function darknessEnthroned()
+				for _, rawUnique in ipairs(data.uniques.belt) do
+					if rawUnique:match("^Darkness Enthroned") then
+						return rawUnique
+					end
+				end
+				error("Darkness Enthroned not found")
+			end
+
 			local rune = "Greater Robust Rune"
 
 			local existingItemText = string.format([[
@@ -970,7 +1117,7 @@ Ruby]])
 			end)
 
 			it("uses variant socket types for valid augments", function ()
-				for _, itemRaw in ipairs({ data.uniques.belt[6], data.uniques.body[1] }) do
+				for _, itemRaw in ipairs({ darknessEnthroned(), data.uniques.body[1] }) do
 					local item = new("Item"):Item(itemRaw)
 					build.itemsTab:SetDisplayItem(item)
 					build.itemsTab.controls.displayItemVariant:SetSel(1) -- Helmet
@@ -1006,7 +1153,7 @@ Ruby]])
 			end)
 
 			it("restricts augments that cannot be socketed in jewellery", function()
-				local item = new("Item"):Item(data.uniques.belt[6])
+				local item = new("Item"):Item(darknessEnthroned())
 				assert.matches("Darkness Enthroned", item.name, nil, true)
 				item.variant = 2 -- Body Armour
 				item:BuildModList()
@@ -1102,7 +1249,7 @@ Ruby]])
 					Item Level: 86
 					--------
 					+83 to Spirit (rune)
-					Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+					Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 					-1 to Spirit per 2 Levels (rune)
 					Bonded: +8% to Quality of all Skills (rune)
 					--------
@@ -1371,12 +1518,19 @@ Ruby]])
 		end)
 
 		it("groups runes that share a named augment limit", function()
-			selectRune("Helmet Rune #1", "Legacy of Elevore")
-			selectRune("Body Armour Rune #1", "Legacy of Bramblejack")
+			selectRune("Helmet Rune #1", "Emergent Protection")
+			assert.are.equals("Emergent Protection", build.itemsTab.runeSlots["Helmet Rune #1"]:GetSelValue().name)
+			assert.are.equals(0, #build.controls.warnings.lines)
+
+			selectRune("Body Armour Rune #1", "Emergent Vigour")
+			assert.are.equals("Emergent Vigour", build.itemsTab.runeSlots["Body Armour Rune #1"]:GetSelValue().name)
 
 			local warnings = build.controls.warnings.lines
 			assert.is_not_nil(warnings)
-			assert.equal("You are exceeding augment limit with: Legacy of Bramblejack, Legacy of Elevore", warnings[1])
+			assert.equal("You are exceeding augment limit with: Emergent Protection, Emergent Vigour", warnings[1])
+
+			selectRune("Body Armour Rune #1", "None")
+			assert.are.equals(0, #build.controls.warnings.lines)
 		end)
 
 		it("does not group unrelated individually limited runes", function()
@@ -1385,5 +1539,40 @@ Ruby]])
 
 			assert.are.equals(0, #build.controls.warnings.lines)
 		end)
+	end)
+	it("keeps mod rolls on items with a rune after reloading the build", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+Item Class: Gloves
+Rarity: Unique
+Doedre's Tenure
+Runemastered Stitched Gloves
+--------
+Sockets: S 
+--------
+Item Level: 66
+--------
+50% increased Glory generation (rune)
+--------
+19(25-15)% reduced Cast Speed
+100% increased Spell Damage
++11(10-15) to Intelligence
++26(20-30) to maximum Energy Shield
+]], true)
+		local item = build.itemsTab.displayItem
+		build.itemsTab:AddDisplayItem(true)
+		assert.is_true(#item.runeModLines > 0)
+		local xml = build:SaveDB("test")
+		local ranges = { }
+		for i, modLine in ipairs(item.explicitModLines) do
+			ranges[i] = modLine.range
+		end
+
+		loadBuildFromXML(xml)
+
+		local loaded = build.itemsTab.items[item.id]
+		assert.are.equal(#ranges, #loaded.explicitModLines)
+		for i, modLine in ipairs(loaded.explicitModLines) do
+			assert.are.equal(ranges[i], modLine.range, modLine.line)
+		end
 	end)
 end)

@@ -43,6 +43,18 @@ describe("TestAilments", function()
 		assert.True(math.abs(chance / 2 - build.calcsTab.mainOutput.ShockChanceOnHit) < 1e-9)
 	end)
 
+	it("counts one Ignite per full Flameblast channel", function()
+		build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
+		build.skillsTab.socketGroupList[1].gemList[1].skillStageCount = 10
+		build.configTab.input.customMods = "Hits always Ignite"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(2.5, output.ChannelTime)
+		assert.are.near(output.IgniteDuration / output.ChannelTime, output.IgniteStackPotential, 1e-9)
+	end)
+
 	it("adds Flammability from other hits in the last 8 seconds to the chance to Ignite", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\n")
 		build.configTab.input.customMods = "Never deal Critical Hits"
@@ -99,5 +111,18 @@ describe("TestAilments", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		assert.are.equals(1.21, build.calcsTab.mainOutput.ShockEffectMod)
+	end)
+
+	it("applies Searing Flame III hit damage and ignite magnitude modifiers", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\n")
+		runCallback("OnFrame")
+		local baseHit = build.calcsTab.mainOutput.AverageHit
+		assert.are.equals(1, build.calcsTab.mainOutput.IgniteMagnitudeEffect)
+
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\nSearing Flame III 20/0  1\n")
+		runCallback("OnFrame")
+		assert.are.near(baseHit * 0.60, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
+		assert.are.near(2.5, build.calcsTab.mainOutput.IgniteMagnitudeEffect, 0.005)
 	end)
 end)

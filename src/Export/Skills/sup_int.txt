@@ -17,7 +17,7 @@ return function(skills, mod, flag, skill)
 
 #skill TriggeredExplosiveGrowthPlayerTwo
 #set TriggeredExplosiveGrowthPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -28,12 +28,17 @@ return function(skills, mod, flag, skill)
 
 #skill TriggeredExplosiveGrowthPlayer
 #set TriggeredExplosiveGrowthPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill SupportAcrimonyPlayer
 #set SupportAcrimonyPlayer
+statMap = {
+	["support_acrimony_damage_over_time_+%_final"] = {
+		mod("Damage", "MORE", nil, ModFlag.Dot),
+	},
+},
 #mods
 #skillEnd
 
@@ -99,21 +104,11 @@ statMap = {
 
 #skill SupportAstralProjectionPlayer
 #set SupportAstralProjectionPlayer
-statMap = {
-	["support_astral_projection_aoe_+%_final"] = {
-		mod("AreaOfEffect", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportAtzirisAllurePlayer
 #set SupportAtzirisAllurePlayer
-statMap = {
-	["support_atziri_curse_effect_+%_final"] = {
-		mod("CurseEffect", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -148,9 +143,6 @@ statMap = {
 	["support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
 	},
-	["support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
-	},
 },
 #mods
 #skillEnd
@@ -161,9 +153,6 @@ statMap = {
 	["support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
 	},
-	["support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
-	},
 },
 #mods
 #skillEnd
@@ -172,7 +161,7 @@ statMap = {
 #set SupportBlazingCriticalPlayer
 statMap = {
 	["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"] = {
-		mod("DamageGainAsFire", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "CritRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Blazing Critical", unscalable = true }),
+		mod("DamageGainAsFire", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "BlazingCritical" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Blazing Critical", unscalable = true }),
 	},
 	["support_blazing_crits_base_duration_ms"] = {
 		-- Display only
@@ -188,7 +177,7 @@ statMap = {
 
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
-#flags hit area
+#flags auto
 -- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
 -- Do replace this if it returns later
 #baseMod skill("explodeCorpse", true)
@@ -249,7 +238,7 @@ statMap = {
 		mod("IgniteFireHitDamage", "OVERRIDE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percent = 1 }),
 	},
 },
-#flags duration
+#flags auto fakeHit
 #baseMod mod("EnemyIgniteChance", "BASE", 100)
 #baseMod mod("IgniteStacks", "OVERRIDE", 1)
 #baseMod flag("NeverCrit")
@@ -263,34 +252,21 @@ statMap = {
 
 #skill TriggeredCatalysingDischargePlayer
 #set TriggeredCatalysingDischargePlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeFirePlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeLightningPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeColdPlayer
-#flags
-#mods
-#skillEnd
-
-#skill SupportCatharsisPlayer
-#set SupportCatharsisPlayer
+#flags auto
 #mods
 #skillEnd
 
 #skill SupportAddedChaosDamagePlayer
 #set SupportAddedChaosDamagePlayer
-statMap = {
-	["support_chaos_support_non_chaos_damage_+%_final"] = {
-		mod("ColdDamage", "MORE", nil),
-		mod("LightningDamage", "MORE", nil),
-		mod("FireDamage", "MORE", nil),
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -356,7 +332,7 @@ statMap = {
 #skillEnd
 
 #skill SupportCommandment
-legacy = true
+legacy = true,
 #set SupportCommandment
 statMap = {
 	["support_minion_damage_with_non_command_skills_+%_final"] = {
@@ -419,7 +395,7 @@ statMap = {
 
 #skill TriggeredDeadlyCurrentPlayer
 #set TriggeredDeadlyCurrentPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -447,7 +423,7 @@ statMap = {
 
 #skill TriggeredCreepingChillPlayer
 #set TriggeredCreepingChillPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -459,8 +435,8 @@ statMap = {
 #skill SupportCrescendoPlayerTwo
 #set SupportCrescendoPlayerTwo
 statMap = {
-	["support_crescendo_non_final_strike_attack_speed_+%_final"] = {
-		mod("Speed", "MORE", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true})
+	["support_crescendo_non_final_strike_attack_speed_+%"] = {
+		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true})
 	},
 },
 #mods
@@ -501,19 +477,13 @@ statMap = {
 
 #skill SupportDecayingHexPlayer
 #set SupportDecayingHexPlayer
-statMap = {
-	["support_decaying_hex_base_chaos_damage_per_minute_as_%_of_intelligence_for_8_seconds"] = {
-		skill("decay", nil, { type = "PercentStat", stat = "Int", percent = 1 }),
-		div = 60,
-	},
-},
-#baseMod mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Decaying Hex" })
 #mods
 #skillEnd
 
 #skill TriggeredDecayingHexPlayer
 #set TriggeredDecayingHexPlayer
-#flags
+#flags auto
+#baseMod mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Decaying Hex" })
 #mods
 #skillEnd
 
@@ -525,11 +495,10 @@ statMap = {
 #skill SupportDerangePlayer
 #set SupportDerangePlayer
 statMap = {
-	["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"] = {
-		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "PerStat", stat = "Int", div = 100 }),
+	["support_derange_damage_over_time_+%_final"] = {
+		mod("Damage", "MORE", nil, ModFlag.Dot),
 	},
 },
-
 #mods
 #skillEnd
 
@@ -556,14 +525,11 @@ preDamageFunc = function(activeSkill, output)
 	local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
 	if interval == 0 then
 		-- An inactive support cannot spawn toads or deal damage, including ailments.
-		activeSkill.skillData.hitTimeMultiplier = math.huge
 		activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
-	else
-		activeSkill.skillData.hitTimeMultiplier = interval / 1000
 	end
 end,
 #set ChaosFrogExplosionPlayer
-#flags spell area triggered
+#flags auto
 statMap = {
 	["triggered_by_chaos_frog_explosion_chance_%"] = {
 		-- Display Only
@@ -574,7 +540,7 @@ statMap = {
 
 #skill TriggeredCurseZoneHazardExplosionPlayer
 #set TriggeredCurseZoneHazardExplosionPlayer
-#flags spell
+#flags auto
 #mods
 #skillEnd
 
@@ -595,10 +561,10 @@ statMap = {
 
 #skill TriggeredShockingRiftPlayer
 #set TriggeredShockingRiftPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredShockingRiftFinalPulsePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -614,28 +580,13 @@ statMap = {
 
 #skill TriggeredElementalDischargePlayer
 #set TriggeredElementalDischargePlayer
-#flags spell area
+#flags auto
 statMap = {
-	["spell_minimum_base_fire_damage_as_%_of_intelligence"] = {
-		mod("FireMin", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "IgniteConsumed" }),
-	},
-	["spell_maximum_base_fire_damage_as_%_of_intelligence"] = {
-		mod("FireMax", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "IgniteConsumed" }),
-	},
-	["spell_minimum_base_cold_damage_as_%_of_intelligence"] = {
-		mod("ColdMin", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "FreezeConsumed" }),
-	},
-	["spell_maximum_base_cold_damage_as_%_of_intelligence"] = {
-		mod("ColdMax", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "FreezeConsumed" }),
-	},
-	["spell_minimum_base_lightning_damage_as_%_of_intelligence"] = {
-		mod("LightningMin", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "ShockConsumed" }),
-	},
-	["spell_maximum_base_lightning_damage_as_%_of_intelligence"] = {
-		mod("LightningMax", "BASE", nil, 0, KeywordFlag.Spell, { type = "PercentStat", stat = "Int", percent = 1 }, { type = "Condition", var = "ShockConsumed" }),
-	},
 	["elemental_discharge_no_physical_chaos_damage"] = {
 		flag("DealNoPhysical"),
+		flag("DealNoFire", { type = "Condition", var = "IgniteConsumed", neg = true }),
+		flag("DealNoCold", { type = "Condition", var = "FreezeConsumed", neg = true }),
+		flag("DealNoLightning", { type = "Condition", var = "ShockConsumed", neg = true }),
 		flag("DealNoChaos"),
 	},
 },
@@ -674,13 +625,13 @@ statMap = {
 
 #skill TriggeredEmpoweredSparkPlayer
 #set TriggeredEmpoweredSparkPlayer
-#flags hit projectile duration
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredEmpoweredSparkPlayerTwo
 #set TriggeredEmpoweredSparkPlayerTwo
-#flags hit projectile duration
+#flags auto
 #mods
 #skillEnd
 
@@ -702,7 +653,7 @@ statMap = {
 #from item
 #skill EnervatingNovaPlayer
 #set EnervatingNovaPlayer
-#flags spell area
+#flags auto -duration
 #mods
 #skillEnd
 
@@ -803,7 +754,7 @@ statMap = {
 
 #skill TriggeredFieryDeathPlayer
 #set TriggeredFieryDeathPlayer
-#flags spell area
+#flags auto
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Fire")
 #mods
@@ -854,9 +805,6 @@ statMap = {
 statMap = {
 	["support_wall_fortress_hit_damage_+%_final"] = {
 		mod("Damage", "MORE", nil),
-	},
-	["support_wall_fortress_area_of_effect_+%_final"] = {
-		mod("AreaOfEffect", "MORE", nil),
 	},
 },
 #mods
@@ -934,7 +882,7 @@ statMap = {
 
 #skill SupportTriggeredAnnihilationPlayer
 #set SupportTriggeredAnnihilationPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1006,7 +954,7 @@ statMap = {
 
 #skill DoomBlastPlayer
 #set DoomBlastPlayer
-#flags spell area
+#flags auto
 #mods
 #skillEnd
 
@@ -1098,7 +1046,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningAttackPlayer
 #set TriggeredLivingLightningAttackPlayer
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1113,7 +1061,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningSpellPlayer
 #set TriggeredLivingLightningSpellPlayer
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1133,7 +1081,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningAttackPlayerTwo
 #set TriggeredLivingLightningAttackPlayerTwo
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1148,7 +1096,7 @@ statMap = {
 #minionList LivingLightning
 #skill TriggeredLivingLightningSpellPlayerTwo
 #set TriggeredLivingLightningSpellPlayerTwo
-#flags minion
+#flags auto
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
@@ -1182,11 +1130,6 @@ statMap = {
 
 #skill SupportMagnifiedAreaPlayerTwo
 #set SupportMagnifiedAreaPlayerTwo
-statMap = {
-	["support_increased_area_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Area),
-	},
-},
 #mods
 #skillEnd
 
@@ -1197,7 +1140,7 @@ statMap = {
 
 #skill TriggeredManaFlarePlayer
 #set TriggeredManaFlarePlayer
-#flags spell area
+#flags auto
 #baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
@@ -1269,8 +1212,8 @@ statMap = {
 #skill SupportMusterPlayer
 #set SupportMusterPlayer
 statMap = {
-	["support_varied_troops_damage_+%_final_per_different_persistent_ominion"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
+	["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentUndeadMinionTypes" }) }),
 	},
 },
 #mods
@@ -1279,8 +1222,8 @@ statMap = {
 #skill SupportMysticismPlayer
 #set SupportMysticismPlayer
 statMap = {
-	["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"] = {
-		mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism I" }),
+	["you_have_mysticism_while_on_full_energy_shield"] = {
+		flag("Mysticism", { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism" }),
 	},
 },
 #mods
@@ -1289,8 +1232,11 @@ statMap = {
 #skill SupportMysticismPlayerTwo
 #set SupportMysticismPlayerTwo
 statMap = {
-	["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"] = {
-		mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
+	["you_have_mysticism_while_on_full_energy_shield"] = {
+		flag("Mysticism", { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism" }),
+	},
+	["skill_mysticism_effect_+%"] = {
+		mod("MysticismEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism" }),
 	},
 },
 #mods
@@ -1378,7 +1324,7 @@ statMap = {
 #skill SupportTempestuousTempoPlayer
 #set SupportTempestuousTempoPlayer
 statMap = {
-	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"] = {
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"] = {
 		mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "DifferentElementalSkillUsedRecently" }),
 	},
 },
@@ -1431,7 +1377,7 @@ statMap = {
 #skillEnd
 
 #skill SupportShockConductionPlayerTwo
-legacy = true
+legacy = true,
 #set SupportShockConductionPlayerTwo
 #mods
 #skillEnd
@@ -1481,7 +1427,7 @@ statMap = {
 
 #skill TriggeredStaticShocksPlayer
 #set TriggeredStaticShocksPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1593,7 +1539,7 @@ statMap = {
 
 #skill TriggeredXibaquasRendingPlayer
 #set TriggeredXibaquasRendingPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1630,7 +1576,7 @@ statMap = {
 
 #skill TriggeredExplosiveGrowthAttackPlayer
 #set TriggeredExplosiveGrowthAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1651,16 +1597,16 @@ statMap = {
 
 #skill TriggeredCatalysingDischargeAttackPlayer
 #set TriggeredCatalysingDischargeAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeFireAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeLightningAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredCatalysingDischargeColdAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1671,7 +1617,7 @@ statMap = {
 
 #skill TriggeredDeadlyCurrentAttackPlayer
 #set TriggeredDeadlyCurrentAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1682,7 +1628,7 @@ statMap = {
 
 #skill TriggeredBoneSpirePlayer
 #set TriggeredBoneSpirePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1693,10 +1639,10 @@ statMap = {
 
 #skill TriggeredShockingRiftAttackPlayer
 #set TriggeredShockingRiftAttackPlayer
-#flags
+#flags auto
 #mods
 #set TriggeredShockingRiftFinalPulseAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1717,7 +1663,7 @@ statMap = {
 
 #skill TriggeredLightningBurstPlayer
 #set TriggeredLightningBurstPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1733,7 +1679,7 @@ statMap = {
 
 #skill DoomBlastPlayerTwo
 #set DoomBlastPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1749,7 +1695,7 @@ statMap = {
 
 #skill TriggeredLunarBombardmentPlayer
 #set TriggeredLunarBombardmentPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1760,7 +1706,7 @@ statMap = {
 
 #skill TriggeredLundarasGalePlayer
 #set TriggeredLundarasGalePlayer
-#flags spell area duration projectile
+#flags auto
 statMap = {
 	["twister_hit_interval_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1772,7 +1718,7 @@ statMap = {
 
 #skill TriggeredExplosiveGrowthAttackPlayerTwo
 #set TriggeredExplosiveGrowthAttackPlayerTwo
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1783,19 +1729,19 @@ statMap = {
 
 #skill TriggeredManaFlareTwoPlayer
 #set TriggeredManaFlareTwoPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredManaFlareTwoAttackPlayer
 #set TriggeredManaFlareTwoAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredManaFlareAttackPlayer
 #set TriggeredManaFlareAttackPlayer
-#flags nonWeaponAttack area
+#flags auto
 #baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
@@ -1827,7 +1773,7 @@ statMap = {
 
 #skill TriggeredReprievePlayer
 #set TriggeredReprievePlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1858,19 +1804,19 @@ statMap = {
 
 #skill TriggeredSupportSplinteringIceIceFragmentSpellPlayer
 #set TriggeredSupportSplinteringIceIceFragmentSpellPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredSupportSplinteringIceIceFragmentAttackPlayer
 #set TriggeredSupportSplinteringIceIceFragmentAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredStaticShocksAttackPlayer
 #set TriggeredStaticShocksAttackPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1881,7 +1827,7 @@ statMap = {
 
 #skill TriggeredVolatileShadesExplosionPlayer
 #set TriggeredVolatileShadesExplosionPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 
@@ -1892,7 +1838,7 @@ statMap = {
 
 #skill TriggeredWastingHexPlayer
 #set TriggeredWastingHexPlayer
-#flags
+#flags auto
 #mods
 #skillEnd
 end

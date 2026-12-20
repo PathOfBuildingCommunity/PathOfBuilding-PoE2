@@ -1102,6 +1102,9 @@ function PassiveSpecClass:AllocNode(node, altPath)
 	if not path then
 		return
 	end
+	if node.isOnlyWeaponSet and self.allocMode == 0 then
+		return
+	end
 	self:AllocNodes(path, node)
 end
 
@@ -1109,18 +1112,18 @@ end
 -- An explicit selection without a destination spends normal points on the listed nodes.
 function PassiveSpecClass:AllocNodes(path, node)
 	self.build.treeTab.viewer.searchStrCached = ""
-	local allocMode = node and not node.ascendancyName and self.allocMode or 0
+	local allocMode = node and self.allocMode or 0
 	if node and #node.intuitiveLeapLikesAffecting > 0 then
 		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
 			self:SwitchVariantNode(node.id, node.options[1].effectId)
 		end
 		node.alloc = true
-		node.allocMode = (node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or allocMode
+		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or allocMode
 		self.allocNodes[node.id] = node
 	else
 		for _, pathNode in ipairs(path) do
 			pathNode.alloc = true
-			pathNode.allocMode = (pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or allocMode
+			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or allocMode
 			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
 			if pathNode.isAttribute then 
 				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
@@ -1144,6 +1147,26 @@ function PassiveSpecClass:AllocNodes(path, node)
 		for _, optNode in ipairs(parent.linked) do
 			if optNode.isMultipleChoiceOption and optNode.alloc and optNode ~= node then
 				self:DeallocSingleNode(optNode)
+			end
+		end
+	end
+
+	if node and node.isOnlyWeaponSet then
+		-- Check if the parent already have a weapon set allocated to dealloc
+		local parent = nil
+		for _, possibleParent in ipairs(node.linked) do
+			if possibleParent.alloc and possibleParent ~= node then
+				parent = possibleParent
+				break
+			end
+		end
+		assert(parent)
+		if parent then
+			-- search for alloc nodes linked to this parent and dealloc them
+			for _, linkedNode in ipairs(parent.linked) do
+				if linkedNode.alloc and linkedNode.isOnlyWeaponSet and linkedNode ~= node and linkedNode.allocMode == node.allocMode then
+					self:DeallocSingleNode(linkedNode)
+				end
 			end
 		end
 	end
@@ -1565,7 +1588,7 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 			local canPath = true
 			if other.unlockConstraint then
 				for _, nodeId in ipairs(other.unlockConstraint.nodes) do
-					if not self.nodes[nodeId].alloc then
+					if not self.nodes[nodeId]?.alloc then
 						canPath = false
 						break
 					end
@@ -2219,6 +2242,12 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		node.pathDist = (node.alloc and #node.intuitiveLeapLikesAffecting == 0) and 0 or 1000
 		node.path = nil
 		node.pathRoot = nil
+		-- Detached quest reward nodes can be allocated on their own
+		if node.isFreeAllocate and #node.linked == 0 and not node.alloc then
+			node.path = { node }
+			node.pathRoot = node
+			node.pathDist = 1
+		end
 		if node.isJewelSocket or node.expansionJewel then
 			node.distanceToClassStart = 0
 		end
@@ -3045,11 +3074,12 @@ function PassiveSpecClass:SwitchVariantNode(nodeId, effectId)
 	if not treeNode or not treeNode.isMultipleChoiceVariant then
 		return false
 	end
-	for _, option in ipairs(treeNode.options) do
+	for index, option in ipairs(treeNode.options) do
 		if option.effectId == effectId then
 			local newNode = copyTableSafe(treeNode, true, true)
 			self:ReplaceNode(newNode, option)
 			newNode.variantEffectId = effectId
+			newNode.variantIndex = index
 			self.hashOverrides[nodeId] = newNode
 			self.build.treeTab.viewer.searchStrCached = ""
 			if self.nodes[nodeId] then

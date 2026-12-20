@@ -4,7 +4,7 @@
 -- Active Intelligence skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["ArcPlayer"] = {
 	name = "Arc",
@@ -84,9 +84,9 @@ skills["ArcPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				chaining = true,
-				projectile = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "arc_damage_+%_final_from_infusion_consumption", 100 },
@@ -349,7 +349,7 @@ skills["ArcticArmourPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "new_new_arctic_armour",
 			baseFlags = {
-				spell = true,
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_hit_damage_freeze_multiplier_+%_final", 200 },
@@ -480,9 +480,9 @@ skills["BallLightningPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_shock_chance_+%_final", 500 },
@@ -559,9 +559,9 @@ skills["BallLightningPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ball_lightning_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -639,11 +639,11 @@ skills["BallLightningPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "ball_lightning_statset_2",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
-				duration = true,
-				fakeHit = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				fakeHit = true, -- Ignite or IgnitedGround stat set label
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -1013,7 +1013,7 @@ skills["BlasphemyPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
 			},
 			constantStats = {
 				{ "blasphemy_base_spirit_reservation_per_socketed_curse", 60 },
@@ -1138,7 +1138,6 @@ skills["SupportBlasphemyPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
 			},
 			stats = {
 				"support_blasphemy_curse_effect_+%_final",
@@ -1251,7 +1250,6 @@ skills["BlinkReservationPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -1363,6 +1361,7 @@ skills["BlinkPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "blink_valid_placement_search_radius", 15 },
@@ -1483,9 +1482,9 @@ skills["BoneBlastPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "bone_blast",
 			baseFlags = {
-				spell = true,
-				duration = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1000 },
@@ -1614,9 +1613,9 @@ skills["BoneCagePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "bone_cage",
 			baseFlags = {
-				area = true,
-				duration = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1600 },
@@ -1750,8 +1749,8 @@ skills["BoneOfferingPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "bone_offering",
 			baseFlags = {
-				area = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -1870,11 +1869,11 @@ skills["BonestormPlayer"] = {
 		[39] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 20158, }, },
 		[40] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 21924, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -1888,9 +1887,9 @@ skills["BonestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				channelRelease = true,
+				channelRelease = true, -- non-sustained channel with a release hit
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 1 },
@@ -1981,10 +1980,10 @@ skills["BonestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
-				channelRelease = true,
+				area = true, -- is_area_damage stat
+				channelRelease = true, -- non-sustained channel with a release hit
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -3058,8 +3057,8 @@ skills["WeaponGrantedChaosboltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1109 },
@@ -3340,9 +3339,8 @@ skills["ChargedStaffPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "charged_staff_buff_duration_per_stack_ms", 6000 },
@@ -3458,8 +3456,8 @@ skills["ChargedStaffShockwavePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "charged_staff_shockwave",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 50 },
@@ -3522,6 +3520,7 @@ skills["CoilingBoltsPlayer"] = {
 	name = "Coiling Bolts",
 	baseTypeName = "Coiling Bolts",
 	icon = "Art/2DArt/SkillIcons/CoilOfUndoingSkill.dds",
+	fromItem = true, -- granted by UniqueCoilingBoltsSkill1
 	color = 3,
 	description = "Simultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.",
 	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Chaos] = true, [SkillType.Unleashable] = true, [SkillType.Invokable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Physical] = true, },
@@ -3581,8 +3580,8 @@ skills["CoilingBoltsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1109 },
@@ -3659,8 +3658,8 @@ skills["CoilingBoltsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "monster_projectile_variation", 1109 },
@@ -3804,8 +3803,8 @@ skills["CometPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "range_backflip_conditional_distance", 30 },
@@ -3877,8 +3876,8 @@ skills["CometPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "range_backflip_conditional_distance", 30 },
@@ -3952,7 +3951,7 @@ skills["ContagionPlayer"] = {
 	baseTypeName = "Contagion",
 	icon = "Art/2DArt/SkillIcons/WitchContagion.dds",
 	color = 3,
-	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each PoisonSpread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
+	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.DamageOverTime] = true, [SkillType.Chaos] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.DegenOnlySpellDamage] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.AppliesDecay] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -4011,9 +4010,9 @@ skills["ContagionPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "contagion",
 			baseFlags = {
-				area = true,
-				duration = true,
-				spell = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering, AreaSpell type with a damage over time stat
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				skill("debuff", true),
@@ -4252,7 +4251,8 @@ skills["ConvalescenceActivePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "convalescence_active",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -4380,6 +4380,7 @@ skills["CracklingPalmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "crackling_palm_statset_0",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -4436,9 +4437,9 @@ skills["CracklingPalmPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "crackling_palm_statset_1",
 			baseFlags = {
-				attack = true,
-				unarmed = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				unarmed = true, -- attack restricted to Unarmed weapon class
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -4792,10 +4793,8 @@ skills["DarkEffigyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				area = true,
-				spell = true,
-				totem = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				totem = true, -- SummonsTotem type
 			},
 			baseMods = {
 				mod("Damage", "INC", 40, ModFlag.Dot, nil, { type = "GlobalEffect", effectType = "Aura" }, { type = "Condition", var = "StrategicEmbankments"}),
@@ -4922,10 +4921,10 @@ skills["DarkEffigyProjectilePlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "dark_effigy_projectile",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
-				totem = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
+				totem = true, -- UsedByTotem type
 			},
 			baseMods = {
 				mod("DPS", "MORE", 100, 0, 0, { type = "Multiplier", var = "ChaosDebuff", actor = "enemy" }),
@@ -5064,8 +5063,9 @@ skills["CorpseCloudPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				mod("PoisonChance", "BASE", 100),
@@ -5139,8 +5139,8 @@ skills["CorpseCloudPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "corpse_cloud_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -5276,8 +5276,9 @@ skills["CorpsewadeCorpseCloudPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				mod("PoisonChance", "BASE", 100),
@@ -5353,8 +5354,8 @@ skills["CorpsewadeCorpseCloudPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "corpse_cloud_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -5490,10 +5491,9 @@ skills["DespairPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				curse = true,
-				area = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -5621,8 +5621,8 @@ skills["DetonateDeadPlayer"] = {
 			damageIncrementalEffectiveness = 0.003000000026077,
 			statDescriptionScope = "detonate_dead",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -5759,6 +5759,7 @@ skills["DisciplinePlayer"] = {
 				},
 			},
 			baseFlags = {
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -5881,7 +5882,7 @@ skills["ElementalConfluxPlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6234,9 +6235,9 @@ skills["ElementalWeaknessPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -6365,9 +6366,9 @@ skills["EmberFusilladePlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_0",
 			baseFlags = {
-				spell = true,
-				duration = true,
-				projectile = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1300 },
@@ -6443,9 +6444,9 @@ skills["EmberFusilladePlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -6522,8 +6523,8 @@ skills["EmberFusilladePlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_2",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -6662,9 +6663,9 @@ skills["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_0",
 			baseFlags = {
-				spell = true,
-				duration = true,
-				projectile = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1300 },
@@ -6741,9 +6742,9 @@ skills["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -6821,8 +6822,8 @@ skills["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_2",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "blazing_cluster_delay_between_projectiles_ms", 100 },
@@ -6963,16 +6964,13 @@ skills["EnfeeblePlayer"] = {
 			statDescriptionScope = "enfeeble",
 			statMap = {
 				["base_skill_buff_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
-				},
-				["base_skill_buff_damage_+%_final_vs_unique_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique" }),
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -7100,8 +7098,8 @@ skills["EssenceDrainPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "essence_drain",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -7176,9 +7174,10 @@ skills["EssenceDrainPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "essence_drain",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				hit = false, -- stat set adds damage over time without hit damage
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				skill("debuff", true),
@@ -7263,7 +7262,7 @@ skills["ExsanguinatePlayer"] = {
 	baseTypeName = "Exsanguinate",
 	icon = "Art/2DArt/SkillIcons/BloodTendrilsSkill.dds",
 	fromItem = true,
-	color = 3,
+	color = 4,
 	description = "Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Corrupted Blood.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, },
 	castTime = 1,
@@ -7322,9 +7321,8 @@ skills["ExsanguinatePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "exsanguinate",
 			baseFlags = {
-				spell = true,
-				duration = true,
-				chaining = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "number_of_chains", 2 },
@@ -7401,9 +7399,9 @@ skills["ExsanguinatePlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "exsanguinate",
 			baseFlags = {
-				spell = true,
-				duration = true,
-				chaining = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				duration = true, -- duration stat on a damage over time skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -7548,8 +7546,8 @@ skills["EyeOfWinterPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "projectile_firing_forward_distance_override", 100 },
@@ -7683,9 +7681,9 @@ skills["FallingThunderPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "falling_thunder",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 60 },
@@ -7757,10 +7755,11 @@ skills["FallingThunderPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				projectile = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
+				{ "is_area_damage", 1 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 60 },
 				{ "melee_conditional_step_distance", 21 },
 				{ "lightning_strike_maximum_action_distance_+_when_empowered", 120 },
@@ -7853,6 +7852,8 @@ skills["FeastOfFleshPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "feast_of_flesh",
 			baseFlags = {
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7977,8 +7978,8 @@ skills["FireballPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "fireball",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -8051,9 +8052,9 @@ skills["FireballPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "fireball",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -8128,8 +8129,8 @@ skills["FireballPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "fireball",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -8267,8 +8268,8 @@ skills["FireboltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "firebolt",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -8342,9 +8343,9 @@ skills["FireboltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "firebolt",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -8490,9 +8491,9 @@ skills["FirestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "fire_storm_fireball_delay_ms", 200 },
@@ -8584,9 +8585,9 @@ skills["FirestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "fire_storm_fireball_delay_ms", 200 },
@@ -8683,9 +8684,9 @@ skills["FirestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "fire_storm_fireball_delay_ms", 200 },
@@ -8831,9 +8832,9 @@ skills["FlameWallPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "flame_wall",
 			baseFlags = {
-				spell = true,
-				area = true,
-				fakeHit = true,
+				area = true, -- is_area_damage stat, AreaSpell type with a damage over time stat
+				fakeHit = true, -- DamageOverTime spell with fire hit and burning damage stats
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "number_of_allowed_firewalls", 3 },
@@ -8925,6 +8926,8 @@ skills["FlameWallPlayer"] = {
 				},
 			},
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "number_of_allowed_firewalls", 3 },
@@ -9057,9 +9060,10 @@ skills["FlameblastPlayer"] = {
 		[39] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 19137, }, },
 		[40] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 20814, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelTimeMultiplier
+	end,
 	statSets = {
 		[1] = {
 			label = "Flameblast",
@@ -9082,9 +9086,9 @@ skills["FlameblastPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				channelRelease = true,
+				area = true, -- is_area_damage stat
+				channelRelease = true, -- non-sustained channel with a release hit
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "charged_blast_spell_damage_+%_final_per_stack", 75 },
@@ -9212,15 +9216,16 @@ skills["FlickerStrikePlayer"] = {
 		[39] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 13.44, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 14.48, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
-				activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-				-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
-				if additionalStrikes > 0 then
-					local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
+		activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
+		-- Only the additional strikes have more Attack Speed, so average it over the whole sequence
+		if additionalStrikes > 0 then
+			local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+			local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Flicker Strike",
@@ -9234,14 +9239,17 @@ skills["FlickerStrikePlayer"] = {
 				["cannot_gain_power_charges_during_skill"] = {
 					-- Display Only
 				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					skill("flickerMoreSpeed", nil)
+				},
 				["base_skill_show_average_damage_instead_of_dps"] = {
 					-- Override
 				},
 			},
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "flicker_strike_additional_flickers_from_power_charges", 2 },
@@ -9371,8 +9379,7 @@ skills["FreezingMarkPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -9499,8 +9506,8 @@ skills["FreezingShardsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 5 },
@@ -9632,9 +9639,9 @@ skills["FrostBombPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "frost_bomb",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -9774,8 +9781,8 @@ skills["FrostDartsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "frost_darts_statset_0",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 3 },
@@ -9848,9 +9855,9 @@ skills["FrostDartsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "frost_darts_statset_1",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -9927,9 +9934,9 @@ skills["FrostDartsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "frost_darts_statset_2",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -10069,9 +10076,9 @@ skills["FrostWallPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "frost_wall_new_statset_0",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "wall_expand_delay_ms", 150 },
@@ -10152,9 +10159,9 @@ skills["FrostWallPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "frost_wall_new_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "wall_expand_delay_ms", 150 },
@@ -10299,10 +10306,8 @@ skills["FrostboltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "frost_bolt",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -10374,9 +10379,9 @@ skills["FrostboltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "frost_bolt",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -10516,7 +10521,8 @@ skills["FrozenLocusPlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -10583,8 +10589,8 @@ skills["FrozenLocusPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "frozen_locus_statset_1",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -10715,6 +10721,7 @@ skills["FulminationPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "fulmination",
 			baseFlags = {
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -10837,9 +10844,8 @@ skills["GalvanicFieldBuffPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
-				chaining = true,
+				hit = false,
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "galvanic_field_shock_chance_+%_final", 30 },
@@ -10907,8 +10913,9 @@ skills["GalvanicFieldBuffPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				duration = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -10998,61 +11005,61 @@ skills["GatheringStormPlayer"] = {
 		{ "chance_for_extra_damage_roll_with_lightning_damage_%", 1.5, {  } },
 	},
 	levels = {
-		[1] = { baseMultiplier = 1.2, levelRequirement = 0, cost = { ManaPerMinute = 474, }, },
-		[2] = { baseMultiplier = 1.32, levelRequirement = 3, cost = { ManaPerMinute = 548, }, },
-		[3] = { baseMultiplier = 1.45, levelRequirement = 6, cost = { ManaPerMinute = 628, }, },
-		[4] = { baseMultiplier = 1.59, levelRequirement = 10, cost = { ManaPerMinute = 713, }, },
-		[5] = { baseMultiplier = 1.72, levelRequirement = 14, cost = { ManaPerMinute = 805, }, },
-		[6] = { baseMultiplier = 1.85, levelRequirement = 18, cost = { ManaPerMinute = 903, }, },
-		[7] = { baseMultiplier = 1.99, levelRequirement = 22, cost = { ManaPerMinute = 1008, }, },
-		[8] = { baseMultiplier = 2.12, levelRequirement = 26, cost = { ManaPerMinute = 1120, }, },
-		[9] = { baseMultiplier = 2.24, levelRequirement = 31, cost = { ManaPerMinute = 1239, }, },
-		[10] = { baseMultiplier = 2.37, levelRequirement = 36, cost = { ManaPerMinute = 1367, }, },
-		[11] = { baseMultiplier = 2.51, levelRequirement = 41, cost = { ManaPerMinute = 1503, }, },
-		[12] = { baseMultiplier = 2.66, levelRequirement = 46, cost = { ManaPerMinute = 1648, }, },
-		[13] = { baseMultiplier = 2.82, levelRequirement = 52, cost = { ManaPerMinute = 1803, }, },
-		[14] = { baseMultiplier = 2.99, levelRequirement = 58, cost = { ManaPerMinute = 1968, }, },
-		[15] = { baseMultiplier = 3.18, levelRequirement = 64, cost = { ManaPerMinute = 2143, }, },
-		[16] = { baseMultiplier = 3.38, levelRequirement = 66, cost = { ManaPerMinute = 2330, }, },
-		[17] = { baseMultiplier = 3.59, levelRequirement = 72, cost = { ManaPerMinute = 2529, }, },
-		[18] = { baseMultiplier = 3.82, levelRequirement = 78, cost = { ManaPerMinute = 2740, }, },
-		[19] = { baseMultiplier = 4.07, levelRequirement = 84, cost = { ManaPerMinute = 2964, }, },
-		[20] = { baseMultiplier = 4.35, levelRequirement = 90, cost = { ManaPerMinute = 3203, }, },
-		[21] = { baseMultiplier = 4.64, levelRequirement = 90, cost = { ManaPerMinute = 3456, }, },
-		[22] = { baseMultiplier = 4.94, levelRequirement = 90, cost = { ManaPerMinute = 3725, }, },
-		[23] = { baseMultiplier = 5.27, levelRequirement = 90, cost = { ManaPerMinute = 4011, }, },
-		[24] = { baseMultiplier = 5.63, levelRequirement = 90, cost = { ManaPerMinute = 4314, }, },
-		[25] = { baseMultiplier = 6, levelRequirement = 90, cost = { ManaPerMinute = 4635, }, },
-		[26] = { baseMultiplier = 6.4, levelRequirement = 90, cost = { ManaPerMinute = 4976, }, },
-		[27] = { baseMultiplier = 6.83, levelRequirement = 90, cost = { ManaPerMinute = 5337, }, },
-		[28] = { baseMultiplier = 7.28, levelRequirement = 90, cost = { ManaPerMinute = 5719, }, },
-		[29] = { baseMultiplier = 7.77, levelRequirement = 90, cost = { ManaPerMinute = 6125, }, },
-		[30] = { baseMultiplier = 8.28, levelRequirement = 90, cost = { ManaPerMinute = 6554, }, },
-		[31] = { baseMultiplier = 8.84, levelRequirement = 90, cost = { ManaPerMinute = 7009, }, },
-		[32] = { baseMultiplier = 9.42, levelRequirement = 90, cost = { ManaPerMinute = 7490, }, },
-		[33] = { baseMultiplier = 10.05, levelRequirement = 90, cost = { ManaPerMinute = 7999, }, },
-		[34] = { baseMultiplier = 10.72, levelRequirement = 90, cost = { ManaPerMinute = 8538, }, },
-		[35] = { baseMultiplier = 11.44, levelRequirement = 90, cost = { ManaPerMinute = 9108, }, },
-		[36] = { baseMultiplier = 12.2, levelRequirement = 90, cost = { ManaPerMinute = 9711, }, },
-		[37] = { baseMultiplier = 13.01, levelRequirement = 90, cost = { ManaPerMinute = 10348, }, },
-		[38] = { baseMultiplier = 13.88, levelRequirement = 90, cost = { ManaPerMinute = 11022, }, },
-		[39] = { baseMultiplier = 14.8, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
-		[40] = { baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
+		[1] = { additionalAttackTime = 0.8, baseMultiplier = 1.2, levelRequirement = 0, cost = { ManaPerMinute = 474, }, },
+		[2] = { additionalAttackTime = 0.8, baseMultiplier = 1.32, levelRequirement = 3, cost = { ManaPerMinute = 548, }, },
+		[3] = { additionalAttackTime = 0.8, baseMultiplier = 1.45, levelRequirement = 6, cost = { ManaPerMinute = 628, }, },
+		[4] = { additionalAttackTime = 0.8, baseMultiplier = 1.59, levelRequirement = 10, cost = { ManaPerMinute = 713, }, },
+		[5] = { additionalAttackTime = 0.8, baseMultiplier = 1.72, levelRequirement = 14, cost = { ManaPerMinute = 805, }, },
+		[6] = { additionalAttackTime = 0.8, baseMultiplier = 1.85, levelRequirement = 18, cost = { ManaPerMinute = 903, }, },
+		[7] = { additionalAttackTime = 0.8, baseMultiplier = 1.99, levelRequirement = 22, cost = { ManaPerMinute = 1008, }, },
+		[8] = { additionalAttackTime = 0.8, baseMultiplier = 2.12, levelRequirement = 26, cost = { ManaPerMinute = 1120, }, },
+		[9] = { additionalAttackTime = 0.8, baseMultiplier = 2.24, levelRequirement = 31, cost = { ManaPerMinute = 1239, }, },
+		[10] = { additionalAttackTime = 0.8, baseMultiplier = 2.37, levelRequirement = 36, cost = { ManaPerMinute = 1367, }, },
+		[11] = { additionalAttackTime = 0.8, baseMultiplier = 2.51, levelRequirement = 41, cost = { ManaPerMinute = 1503, }, },
+		[12] = { additionalAttackTime = 0.8, baseMultiplier = 2.66, levelRequirement = 46, cost = { ManaPerMinute = 1648, }, },
+		[13] = { additionalAttackTime = 0.8, baseMultiplier = 2.82, levelRequirement = 52, cost = { ManaPerMinute = 1803, }, },
+		[14] = { additionalAttackTime = 0.8, baseMultiplier = 2.99, levelRequirement = 58, cost = { ManaPerMinute = 1968, }, },
+		[15] = { additionalAttackTime = 0.8, baseMultiplier = 3.18, levelRequirement = 64, cost = { ManaPerMinute = 2143, }, },
+		[16] = { additionalAttackTime = 0.8, baseMultiplier = 3.38, levelRequirement = 66, cost = { ManaPerMinute = 2330, }, },
+		[17] = { additionalAttackTime = 0.8, baseMultiplier = 3.59, levelRequirement = 72, cost = { ManaPerMinute = 2529, }, },
+		[18] = { additionalAttackTime = 0.8, baseMultiplier = 3.82, levelRequirement = 78, cost = { ManaPerMinute = 2740, }, },
+		[19] = { additionalAttackTime = 0.8, baseMultiplier = 4.07, levelRequirement = 84, cost = { ManaPerMinute = 2964, }, },
+		[20] = { additionalAttackTime = 0.8, baseMultiplier = 4.35, levelRequirement = 90, cost = { ManaPerMinute = 3203, }, },
+		[21] = { additionalAttackTime = 0.8, baseMultiplier = 4.64, levelRequirement = 90, cost = { ManaPerMinute = 3456, }, },
+		[22] = { additionalAttackTime = 0.8, baseMultiplier = 4.94, levelRequirement = 90, cost = { ManaPerMinute = 3725, }, },
+		[23] = { additionalAttackTime = 0.8, baseMultiplier = 5.27, levelRequirement = 90, cost = { ManaPerMinute = 4011, }, },
+		[24] = { additionalAttackTime = 0.8, baseMultiplier = 5.63, levelRequirement = 90, cost = { ManaPerMinute = 4314, }, },
+		[25] = { additionalAttackTime = 0.8, baseMultiplier = 6, levelRequirement = 90, cost = { ManaPerMinute = 4635, }, },
+		[26] = { additionalAttackTime = 0.8, baseMultiplier = 6.4, levelRequirement = 90, cost = { ManaPerMinute = 4976, }, },
+		[27] = { additionalAttackTime = 0.8, baseMultiplier = 6.83, levelRequirement = 90, cost = { ManaPerMinute = 5337, }, },
+		[28] = { additionalAttackTime = 0.8, baseMultiplier = 7.28, levelRequirement = 90, cost = { ManaPerMinute = 5719, }, },
+		[29] = { additionalAttackTime = 0.8, baseMultiplier = 7.77, levelRequirement = 90, cost = { ManaPerMinute = 6125, }, },
+		[30] = { additionalAttackTime = 0.8, baseMultiplier = 8.28, levelRequirement = 90, cost = { ManaPerMinute = 6554, }, },
+		[31] = { additionalAttackTime = 0.8, baseMultiplier = 8.84, levelRequirement = 90, cost = { ManaPerMinute = 7009, }, },
+		[32] = { additionalAttackTime = 0.8, baseMultiplier = 9.42, levelRequirement = 90, cost = { ManaPerMinute = 7490, }, },
+		[33] = { additionalAttackTime = 0.8, baseMultiplier = 10.05, levelRequirement = 90, cost = { ManaPerMinute = 7999, }, },
+		[34] = { additionalAttackTime = 0.8, baseMultiplier = 10.72, levelRequirement = 90, cost = { ManaPerMinute = 8538, }, },
+		[35] = { additionalAttackTime = 0.8, baseMultiplier = 11.44, levelRequirement = 90, cost = { ManaPerMinute = 9108, }, },
+		[36] = { additionalAttackTime = 0.8, baseMultiplier = 12.2, levelRequirement = 90, cost = { ManaPerMinute = 9711, }, },
+		[37] = { additionalAttackTime = 0.8, baseMultiplier = 13.01, levelRequirement = 90, cost = { ManaPerMinute = 10348, }, },
+		[38] = { additionalAttackTime = 0.8, baseMultiplier = 13.88, levelRequirement = 90, cost = { ManaPerMinute = 11022, }, },
+		[39] = { additionalAttackTime = 0.8, baseMultiplier = 14.8, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
+		[40] = { additionalAttackTime = 0.8, baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Dash",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gathering_storm_statset_0",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
-				channelRelease = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				channelRelease = true, -- non-sustained channel with a release hit
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
@@ -11121,10 +11128,10 @@ skills["GatheringStormPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gathering_storm_statset_1",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
-				channelRelease = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				channelRelease = true, -- non-sustained channel with a release hit
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
@@ -11196,11 +11203,11 @@ skills["GatheringStormPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gathering_storm_statset_2",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
-				channelRelease = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				channelRelease = true, -- non-sustained channel with a release hit
 				duration = true,
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
@@ -11271,11 +11278,11 @@ skills["GatheringStormPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gathering_storm_statset_3",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
-				channelRelease = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				channelRelease = true, -- non-sustained channel with a release hit
+				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
@@ -11406,7 +11413,6 @@ skills["GhostDancePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ghost_dance",
 			baseFlags = {
-				duration = true,
 			},
 			constantStats = {
 				{ "skill_base_ghost_dance_grants_%_evasion_as_es_regeneration_per_minute_if_have_lost_ghost_dance_shroud_recently", 120 },
@@ -11531,8 +11537,8 @@ skills["GlacialCascadePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "glacial_cascade_attack",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "upheaval_number_of_spikes", 8 },
@@ -11599,6 +11605,9 @@ skills["GlacialCascadePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "glacial_cascade_attack",
 			statMap = {
+				["active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" })
+				},
 				["active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique", neg = true })
 				},
@@ -11607,8 +11616,8 @@ skills["GlacialCascadePlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_cold", 80 },
@@ -11855,6 +11864,7 @@ skills["GrimFeastResummonPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -11928,46 +11938,46 @@ skills["HandOfChayulaPlayer"] = {
 		{ "active_skill_base_all_damage_%_to_gain_as_chaos", 1, {  } },
 	},
 	levels = {
-		[1] = { baseMultiplier = 0.67, levelRequirement = 0, cost = { Mana = 11, }, },
-		[2] = { baseMultiplier = 0.74, levelRequirement = 3, cost = { Mana = 13, }, },
-		[3] = { baseMultiplier = 0.81, levelRequirement = 6, cost = { Mana = 15, }, },
-		[4] = { baseMultiplier = 0.88, levelRequirement = 10, cost = { Mana = 17, }, },
-		[5] = { baseMultiplier = 0.95, levelRequirement = 14, cost = { Mana = 19, }, },
-		[6] = { baseMultiplier = 1.03, levelRequirement = 18, cost = { Mana = 22, }, },
-		[7] = { baseMultiplier = 1.1, levelRequirement = 22, cost = { Mana = 24, }, },
-		[8] = { baseMultiplier = 1.16, levelRequirement = 26, cost = { Mana = 27, }, },
-		[9] = { baseMultiplier = 1.22, levelRequirement = 31, cost = { Mana = 30, }, },
-		[10] = { baseMultiplier = 1.28, levelRequirement = 36, cost = { Mana = 33, }, },
-		[11] = { baseMultiplier = 1.35, levelRequirement = 41, cost = { Mana = 37, }, },
-		[12] = { baseMultiplier = 1.41, levelRequirement = 46, cost = { Mana = 40, }, },
-		[13] = { baseMultiplier = 1.49, levelRequirement = 52, cost = { Mana = 44, }, },
-		[14] = { baseMultiplier = 1.56, levelRequirement = 58, cost = { Mana = 48, }, },
-		[15] = { baseMultiplier = 1.64, levelRequirement = 64, cost = { Mana = 52, }, },
-		[16] = { baseMultiplier = 1.72, levelRequirement = 66, cost = { Mana = 57, }, },
-		[17] = { baseMultiplier = 1.81, levelRequirement = 72, cost = { Mana = 62, }, },
-		[18] = { baseMultiplier = 1.9, levelRequirement = 78, cost = { Mana = 67, }, },
-		[19] = { baseMultiplier = 1.99, levelRequirement = 84, cost = { Mana = 73, }, },
-		[20] = { baseMultiplier = 2.09, levelRequirement = 90, cost = { Mana = 79, }, },
-		[21] = { baseMultiplier = 2.19, levelRequirement = 90, cost = { Mana = 85, }, },
-		[22] = { baseMultiplier = 2.3, levelRequirement = 90, cost = { Mana = 91, }, },
-		[23] = { baseMultiplier = 2.42, levelRequirement = 90, cost = { Mana = 98, }, },
-		[24] = { baseMultiplier = 2.54, levelRequirement = 90, cost = { Mana = 106, }, },
-		[25] = { baseMultiplier = 2.67, levelRequirement = 90, cost = { Mana = 114, }, },
-		[26] = { baseMultiplier = 2.8, levelRequirement = 90, cost = { Mana = 122, }, },
-		[27] = { baseMultiplier = 2.94, levelRequirement = 90, cost = { Mana = 131, }, },
-		[28] = { baseMultiplier = 3.09, levelRequirement = 90, cost = { Mana = 141, }, },
-		[29] = { baseMultiplier = 3.24, levelRequirement = 90, cost = { Mana = 151, }, },
-		[30] = { baseMultiplier = 3.4, levelRequirement = 90, cost = { Mana = 161, }, },
-		[31] = { baseMultiplier = 3.57, levelRequirement = 90, cost = { Mana = 172, }, },
-		[32] = { baseMultiplier = 3.75, levelRequirement = 90, cost = { Mana = 184, }, },
-		[33] = { baseMultiplier = 3.94, levelRequirement = 90, cost = { Mana = 197, }, },
-		[34] = { baseMultiplier = 4.14, levelRequirement = 90, cost = { Mana = 210, }, },
-		[35] = { baseMultiplier = 4.34, levelRequirement = 90, cost = { Mana = 224, }, },
-		[36] = { baseMultiplier = 4.56, levelRequirement = 90, cost = { Mana = 239, }, },
-		[37] = { baseMultiplier = 4.79, levelRequirement = 90, cost = { Mana = 255, }, },
-		[38] = { baseMultiplier = 5.03, levelRequirement = 90, cost = { Mana = 271, }, },
-		[39] = { baseMultiplier = 5.28, levelRequirement = 90, cost = { Mana = 289, }, },
-		[40] = { baseMultiplier = 5.54, levelRequirement = 90, cost = { Mana = 307, }, },
+		[1] = { additionalAttackTime = 0.5, baseMultiplier = 0.67, levelRequirement = 0, cost = { Mana = 11, }, },
+		[2] = { additionalAttackTime = 0.5, baseMultiplier = 0.74, levelRequirement = 3, cost = { Mana = 13, }, },
+		[3] = { additionalAttackTime = 0.5, baseMultiplier = 0.81, levelRequirement = 6, cost = { Mana = 15, }, },
+		[4] = { additionalAttackTime = 0.5, baseMultiplier = 0.88, levelRequirement = 10, cost = { Mana = 17, }, },
+		[5] = { additionalAttackTime = 0.5, baseMultiplier = 0.95, levelRequirement = 14, cost = { Mana = 19, }, },
+		[6] = { additionalAttackTime = 0.5, baseMultiplier = 1.03, levelRequirement = 18, cost = { Mana = 22, }, },
+		[7] = { additionalAttackTime = 0.5, baseMultiplier = 1.1, levelRequirement = 22, cost = { Mana = 24, }, },
+		[8] = { additionalAttackTime = 0.5, baseMultiplier = 1.16, levelRequirement = 26, cost = { Mana = 27, }, },
+		[9] = { additionalAttackTime = 0.5, baseMultiplier = 1.22, levelRequirement = 31, cost = { Mana = 30, }, },
+		[10] = { additionalAttackTime = 0.5, baseMultiplier = 1.28, levelRequirement = 36, cost = { Mana = 33, }, },
+		[11] = { additionalAttackTime = 0.5, baseMultiplier = 1.35, levelRequirement = 41, cost = { Mana = 37, }, },
+		[12] = { additionalAttackTime = 0.5, baseMultiplier = 1.41, levelRequirement = 46, cost = { Mana = 40, }, },
+		[13] = { additionalAttackTime = 0.5, baseMultiplier = 1.49, levelRequirement = 52, cost = { Mana = 44, }, },
+		[14] = { additionalAttackTime = 0.5, baseMultiplier = 1.56, levelRequirement = 58, cost = { Mana = 48, }, },
+		[15] = { additionalAttackTime = 0.5, baseMultiplier = 1.64, levelRequirement = 64, cost = { Mana = 52, }, },
+		[16] = { additionalAttackTime = 0.5, baseMultiplier = 1.72, levelRequirement = 66, cost = { Mana = 57, }, },
+		[17] = { additionalAttackTime = 0.5, baseMultiplier = 1.81, levelRequirement = 72, cost = { Mana = 62, }, },
+		[18] = { additionalAttackTime = 0.5, baseMultiplier = 1.9, levelRequirement = 78, cost = { Mana = 67, }, },
+		[19] = { additionalAttackTime = 0.5, baseMultiplier = 1.99, levelRequirement = 84, cost = { Mana = 73, }, },
+		[20] = { additionalAttackTime = 0.5, baseMultiplier = 2.09, levelRequirement = 90, cost = { Mana = 79, }, },
+		[21] = { additionalAttackTime = 0.5, baseMultiplier = 2.19, levelRequirement = 90, cost = { Mana = 85, }, },
+		[22] = { additionalAttackTime = 0.5, baseMultiplier = 2.3, levelRequirement = 90, cost = { Mana = 91, }, },
+		[23] = { additionalAttackTime = 0.5, baseMultiplier = 2.42, levelRequirement = 90, cost = { Mana = 98, }, },
+		[24] = { additionalAttackTime = 0.5, baseMultiplier = 2.54, levelRequirement = 90, cost = { Mana = 106, }, },
+		[25] = { additionalAttackTime = 0.5, baseMultiplier = 2.67, levelRequirement = 90, cost = { Mana = 114, }, },
+		[26] = { additionalAttackTime = 0.5, baseMultiplier = 2.8, levelRequirement = 90, cost = { Mana = 122, }, },
+		[27] = { additionalAttackTime = 0.5, baseMultiplier = 2.94, levelRequirement = 90, cost = { Mana = 131, }, },
+		[28] = { additionalAttackTime = 0.5, baseMultiplier = 3.09, levelRequirement = 90, cost = { Mana = 141, }, },
+		[29] = { additionalAttackTime = 0.5, baseMultiplier = 3.24, levelRequirement = 90, cost = { Mana = 151, }, },
+		[30] = { additionalAttackTime = 0.5, baseMultiplier = 3.4, levelRequirement = 90, cost = { Mana = 161, }, },
+		[31] = { additionalAttackTime = 0.5, baseMultiplier = 3.57, levelRequirement = 90, cost = { Mana = 172, }, },
+		[32] = { additionalAttackTime = 0.5, baseMultiplier = 3.75, levelRequirement = 90, cost = { Mana = 184, }, },
+		[33] = { additionalAttackTime = 0.5, baseMultiplier = 3.94, levelRequirement = 90, cost = { Mana = 197, }, },
+		[34] = { additionalAttackTime = 0.5, baseMultiplier = 4.14, levelRequirement = 90, cost = { Mana = 210, }, },
+		[35] = { additionalAttackTime = 0.5, baseMultiplier = 4.34, levelRequirement = 90, cost = { Mana = 224, }, },
+		[36] = { additionalAttackTime = 0.5, baseMultiplier = 4.56, levelRequirement = 90, cost = { Mana = 239, }, },
+		[37] = { additionalAttackTime = 0.5, baseMultiplier = 4.79, levelRequirement = 90, cost = { Mana = 255, }, },
+		[38] = { additionalAttackTime = 0.5, baseMultiplier = 5.03, levelRequirement = 90, cost = { Mana = 271, }, },
+		[39] = { additionalAttackTime = 0.5, baseMultiplier = 5.28, levelRequirement = 90, cost = { Mana = 289, }, },
+		[40] = { additionalAttackTime = 0.5, baseMultiplier = 5.54, levelRequirement = 90, cost = { Mana = 307, }, },
 	},
 	statSets = {
 		[1] = {
@@ -11975,9 +11985,9 @@ skills["HandOfChayulaPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "hand_of_chayula",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -12211,8 +12221,8 @@ skills["HeartOfIcePlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "heart_of_ice",
 			baseFlags = {
-				buff = true,
-				aura = true,
+				aura = true, -- persistent non-meta Aura
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -12359,6 +12369,7 @@ skills["HeraldOfIcePlayer"] = {
 				},
 			},
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -12413,8 +12424,8 @@ skills["HeraldOfIcePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_ice",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -12537,8 +12548,8 @@ skills["HexblastPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "hexblast",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "hexblast_maximum_number_of_explosions", 10 },
@@ -12675,9 +12686,9 @@ skills["HisFoulEmergencePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "range_backflip_conditional_distance", 30 },
@@ -12809,8 +12820,8 @@ skills["ScatteringCalamityPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "scattering_calamity_statset_0",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 700 },
@@ -12885,9 +12896,9 @@ skills["ScatteringCalamityPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "scattering_calamity_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_secondary_skill_effect_duration", 1200 },
@@ -13022,9 +13033,9 @@ skills["VileDisruptionPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "vile_disruption",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				skill("debuff", true),
@@ -13162,8 +13173,8 @@ skills["HisWinnowingFlamePlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "his_winnowing_flame",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -13290,8 +13301,8 @@ skills["TriggeredHisWinnowingFlamePillarPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_winnowing_flame_pillars",
 			baseFlags = {
-				hit = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
 			},
 			constantStats = {
 				{ "triggered_by_flame_pillar_unique_%", 100 },
@@ -13413,8 +13424,8 @@ skills["IceNovaPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "ice_nova_statset_0",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "generic_knockback_+%_final_at_min_distance", 50 },
@@ -13489,10 +13500,10 @@ skills["IceNovaPlayer"] = {
 			baseEffectiveness = 4.8200001716614,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
-			statDescriptionScope = "ice_nova_statset_1",
+			statDescriptionScope = "ice_nova_statset_2",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "generic_knockback_+%_final_at_min_distance", 50 },
@@ -13634,9 +13645,9 @@ skills["IceStrikePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -13696,9 +13707,9 @@ skills["IceStrikePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -13831,9 +13842,9 @@ skills["IcestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "fire_storm_fireball_delay_ms", 150 },
@@ -13918,9 +13929,9 @@ skills["IcestormPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
 				duration = true,
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "icestorm_max_number_of_storms", 3 },
@@ -14059,9 +14070,9 @@ skills["ImpurityPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				aura = true,
 				area = true,
+				aura = true, -- persistent non-meta Aura
+				spell = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -14171,9 +14182,9 @@ skills["IncineratePlayer"] = {
 		[39] = { critChance = 6, levelRequirement = 90, },
 		[40] = { critChance = 6, levelRequirement = 90, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Incinerate",
@@ -14194,11 +14205,11 @@ skills["IncineratePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat, AreaSpell type with a damage over time stat
 				channelRelease = true,
-				fakeHit = true,
+				duration = true,
+				fakeHit = true, -- DamageOverTime spell with fire hit and burning damage stats
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_cone_angle", 20 },
@@ -14283,10 +14294,10 @@ skills["IncineratePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "incinerate_player_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
-				fakeHit = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				fakeHit = true, -- Ignite or IgnitedGround stat set label
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_cone_angle", 20 },
@@ -14434,9 +14445,9 @@ skills["KillingPalmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "killing_palm",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -14567,8 +14578,8 @@ skills["LightningBoltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "lightning_bolt",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_shock_chance_+%_final", 200 },
@@ -14695,8 +14706,8 @@ skills["UniqueBreachLightningBoltPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "lightning_bolt",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_shock_chance_+%_final", 200 },
@@ -14830,7 +14841,7 @@ skills["LightningConduitPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "range_backflip_conditional_distance", 30 },
@@ -14956,9 +14967,9 @@ skills["LightningWarpPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "lightning_warp",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 30 },
@@ -15195,7 +15206,7 @@ skills["LingeringIllusionSpawnPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "create_illusion",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 3000 },
@@ -15258,10 +15269,9 @@ skills["LivingBombPlayer"] = {
 	name = "Living Bomb",
 	baseTypeName = "Living Bomb",
 	icon = "Art/2DArt/SkillIcons/LivingBombWeaponSkill.dds",
-	fromItem = true,
 	color = 3,
 	description = "Plant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, [SkillType.Cascadable] = true, },
 	castTime = 0.6,
 	qualityStats = {
 		{ "active_skill_ignite_chance_+%_final", 1, {  } },
@@ -15320,13 +15330,14 @@ skills["LivingBombPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "living_bomb_player",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 15000 },
 				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "living_bomb_base_number_of_bombs_allowed", 1 },
 				{ "movement_speed_+%_final_while_performing_action", -70 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -15457,7 +15468,8 @@ skills["MalicePlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
+				aura = true, -- persistent non-meta Aura
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -15574,6 +15586,7 @@ skills["ManaDrainPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "mana_drain",
 			baseFlags = {
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -15816,6 +15829,7 @@ skills["ManaTempestPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "mana_tempest",
 			baseFlags = {
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				mod("Empowered", "FLAG", true, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "StatThreshold", stat = "ManaCost", threshold = 1 }),
@@ -15947,7 +15961,8 @@ skills["MantraOfDestructionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "mantra_of_destruction",
 			baseFlags = {
-				duration = true,
+				duration = true, -- empowering buff with base_osm_duration
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_required_number_of_combo_stacks", 8 },
@@ -16073,7 +16088,7 @@ skills["MirrorOfRefractionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "mirror_of_refraction",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_mirror_of_refraction_limit", 4 },
@@ -16199,8 +16214,8 @@ skills["OrbOfStormsPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "orb_of_storms",
 			baseFlags = {
-				spell = true,
-				chaining = true,
+				chaining = true, -- Chains type with a chain count or per-chain damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "arc_chain_distance", 35 },
@@ -16347,6 +16362,8 @@ skills["PainOfferingPlayer"] = {
 				},
 			},
 			baseFlags = {
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
 			},
 			baseMods = {
 				skill("buffMinions", true),
@@ -16477,7 +16494,7 @@ skills["PowerSiphonPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "power_siphon",
 			baseFlags = {
-				spell = true,
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -16605,8 +16622,8 @@ skills["ProfaneRitualPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "profane_ritual",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering, AreaSpell type with a damage over time stat
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Profane Ritual" }),
@@ -16738,9 +16755,7 @@ skills["PurityOfFirePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				aura = true,
-				area = true,
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -16861,9 +16876,7 @@ skills["PurityOfIcePlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				aura = true,
-				area = true,
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -16984,9 +16997,7 @@ skills["PurityOfLightningPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				aura = true,
-				area = true,
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -17048,7 +17059,7 @@ skills["RagingSpiritsPlayer"] = {
 		"SummonedRagingSpirit",
 	},
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
+	description = "While active, Fire Spells you or your Meta Minions use will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Minion] = true, [SkillType.Fire] = true, [SkillType.CreatesMinion] = true, [SkillType.CreatesUndeadMinion] = true, [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Duration] = true, [SkillType.Persistent] = true, [SkillType.Limit] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, [SkillType.Fire] = true, },
 	castTime = 1,
@@ -17106,8 +17117,8 @@ skills["RagingSpiritsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "raging_spirits",
 			baseFlags = {
-				spell = true,
-				minion = true,
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "base_number_of_raging_spirits_allowed", 10 },
@@ -17232,8 +17243,8 @@ skills["RaiseZombiePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "raise_zombie",
 			baseFlags = {
-				spell = true,
-				minion = true,
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 1 },
@@ -17363,8 +17374,7 @@ skills["RavenousSwarmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ravenous_swarm",
 			baseFlags = {
-				spell = true,
-				minion = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -17484,8 +17494,8 @@ skills["ReapPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "reap",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -17850,7 +17860,6 @@ skills["SacrificePlayer"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
 			},
 			stats = {
 				"harvester_minion_resummon_speed_+%_final",
@@ -17967,9 +17976,9 @@ skills["ShatteringPalmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "shattering_palm",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -18092,8 +18101,8 @@ skills["ShatteringPalmExplosionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_freezing_word_explosion",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -18223,9 +18232,9 @@ skills["SigilOfPowerPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "circle_of_power_max_stages", 4 },
@@ -18474,9 +18483,9 @@ skills["SiphoningStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "siphoning_strike",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -18540,8 +18549,8 @@ skills["SiphoningStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "siphoning_strike",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -18668,9 +18677,7 @@ skills["SummonSkeletalArsonistsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -18791,9 +18798,7 @@ skills["SummonSkeletalBrutesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -18914,9 +18919,7 @@ skills["SummonSkeletalClericsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19037,9 +19040,7 @@ skills["SummonSkeletalFrostMagesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19169,9 +19170,7 @@ skills["SummonSkeletalReaversPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19292,9 +19291,7 @@ skills["SummonSkeletalSnipersPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19415,9 +19412,7 @@ skills["SummonSkeletalStormMagesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19539,9 +19534,7 @@ skills["SummonSkeletalWarriorsPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -19667,8 +19660,8 @@ skills["SnapPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -19745,8 +19738,8 @@ skills["SnapPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "snap",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -19826,8 +19819,8 @@ skills["SnapPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "snap",
 			baseFlags = {
-				area = true,
-				spell = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -19906,6 +19899,7 @@ skills["SolarOrbPlayer"] = {
 	name = "Solar Orb",
 	baseTypeName = "Solar Orb",
 	icon = "Art/2DArt/SkillIcons/SorceressSolarOrb.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff5
 	color = 3,
 	description = "Create a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Orb] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Unleashable] = true, },
@@ -19971,9 +19965,9 @@ skills["SolarOrbPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -20045,9 +20039,9 @@ skills["SolarOrbPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "solar_orb_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				fakeHit = true,
+				area = true, -- is_area_damage stat
+				fakeHit = true, -- Ignite or IgnitedGround stat set label
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -20180,7 +20174,7 @@ skills["SoulOfferingPlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_number_of_power_offerings_allowed", 1 },
@@ -20304,8 +20298,8 @@ skills["SoulrendPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "soulrend",
 			baseFlags = {
-				spell = true,
-				projectile = true,
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_projectile_speed_+%_variation_final", 25 },
@@ -20376,8 +20370,9 @@ skills["SoulrendPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "soulrend",
 			baseFlags = {
-				spell = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				hit = false, -- stat set adds damage over time without hit damage
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				skill("debuff", true),
@@ -20515,9 +20510,9 @@ skills["SparkPlayer"] = {
 			damageIncrementalEffectiveness = 0.0060999998822808,
 			statDescriptionScope = "spark_statset_0",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -20593,9 +20588,9 @@ skills["SparkPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "spark_statset_1",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -20739,9 +20734,9 @@ skills["UniqueEarthboundTriggeredSparkPlayer"] = {
 			damageIncrementalEffectiveness = 0.0060999998822808,
 			statDescriptionScope = "spark_statset_0",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -20818,9 +20813,9 @@ skills["UniqueEarthboundTriggeredSparkPlayer"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "spark_statset_1",
 			baseFlags = {
-				spell = true,
-				projectile = true,
-				duration = true,
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -20967,10 +20962,8 @@ skills["SummonSpectrePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				minion = true,
-				spectre = true,
-				duration = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
+				spectre = true, -- empty #minionList on an undead summon
 			},
 			constantStats = {
 				{ "active_skill_hidden_minion_damage_+%_final", 25 },
@@ -21326,8 +21319,7 @@ skills["SummonSpiralingConspiracyPlayer"] = {
 				},
 			},
 			baseFlags = {
-				spell = true,
-				minion = true,
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
@@ -21393,6 +21385,7 @@ skills["CommandMadFlightPlayer"] = {
 	name = "Command: {0} ",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromItem = true, -- granted by UniqueTangmazuConspiracySkill1
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -21570,9 +21563,9 @@ skills["StaggeringPalmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "staggering_palm",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -21698,8 +21691,8 @@ skills["StaggeringPalmProjectilePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				projectile = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 1 },
@@ -21822,9 +21815,9 @@ skills["StormWavePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "storm_wave",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 80 },
@@ -21951,10 +21944,10 @@ skills["TempestBellPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "tempest_bell_statset_0",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_required_number_of_combo_stacks", 4 },
@@ -22023,9 +22016,9 @@ skills["TempestBellPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "tempest_bell_statset_1",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 21 },
@@ -22092,9 +22085,9 @@ skills["TempestBellPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "tempest_bell_statset_2",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 21 },
@@ -22229,9 +22222,9 @@ skills["TempestFlurryPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "statset_index_for_third_animation_combo_index", 1 },
@@ -22293,8 +22286,9 @@ skills["TempestFlurryPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "statset_index_for_third_animation_combo_index", 1 },
@@ -22357,8 +22351,9 @@ skills["TempestFlurryPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				attack = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "statset_index_for_third_animation_combo_index", 1 },
@@ -22494,8 +22489,9 @@ skills["TemporalChainsPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -22641,8 +22637,6 @@ skills["TrinityPlayer"] = {
 				},
 			},
 			baseFlags = {
-				buff = true,
-				duration = true,
 			},
 			constantStats = {
 				{ "trinity_resonance_decay_delay_ms", 8000 },
@@ -22768,9 +22762,10 @@ skills["UnearthPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "unearth",
 			baseFlags = {
-				spell = true,
-				area = true,
-				minion = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "unearth_base_cone_speed_multiplier", 50 },
@@ -22903,6 +22898,8 @@ skills["UnleashPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "unleash",
 			baseFlags = {
+				duration = true, -- empowering buff with base_osm_duration
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				mod("Empowered", "FLAG", true, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }),
@@ -22981,46 +22978,46 @@ skills["VaultingImpactPlayer"] = {
 		{ "active_skill_damage_+%_final_against_heavy_stunned_enemies", 2.5, {  } },
 	},
 	levels = {
-		[1] = { baseMultiplier = 1.6, levelRequirement = 0, cost = { Mana = 12, }, },
-		[2] = { baseMultiplier = 1.76, levelRequirement = 3, cost = { Mana = 14, }, },
-		[3] = { baseMultiplier = 1.93, levelRequirement = 6, cost = { Mana = 16, }, },
-		[4] = { baseMultiplier = 2.1, levelRequirement = 10, cost = { Mana = 18, }, },
-		[5] = { baseMultiplier = 2.25, levelRequirement = 14, cost = { Mana = 20, }, },
-		[6] = { baseMultiplier = 2.41, levelRequirement = 18, cost = { Mana = 23, }, },
-		[7] = { baseMultiplier = 2.57, levelRequirement = 22, cost = { Mana = 26, }, },
-		[8] = { baseMultiplier = 2.7, levelRequirement = 26, cost = { Mana = 29, }, },
-		[9] = { baseMultiplier = 2.82, levelRequirement = 31, cost = { Mana = 32, }, },
-		[10] = { baseMultiplier = 2.93, levelRequirement = 36, cost = { Mana = 35, }, },
-		[11] = { baseMultiplier = 3.05, levelRequirement = 41, cost = { Mana = 39, }, },
-		[12] = { baseMultiplier = 3.18, levelRequirement = 46, cost = { Mana = 42, }, },
-		[13] = { baseMultiplier = 3.3, levelRequirement = 52, cost = { Mana = 46, }, },
-		[14] = { baseMultiplier = 3.43, levelRequirement = 58, cost = { Mana = 51, }, },
-		[15] = { baseMultiplier = 3.55, levelRequirement = 64, cost = { Mana = 55, }, },
-		[16] = { baseMultiplier = 3.68, levelRequirement = 66, cost = { Mana = 60, }, },
-		[17] = { baseMultiplier = 3.81, levelRequirement = 72, cost = { Mana = 65, }, },
-		[18] = { baseMultiplier = 3.95, levelRequirement = 78, cost = { Mana = 71, }, },
-		[19] = { baseMultiplier = 4.08, levelRequirement = 84, cost = { Mana = 77, }, },
-		[20] = { baseMultiplier = 4.22, levelRequirement = 90, cost = { Mana = 83, }, },
-		[21] = { baseMultiplier = 4.36, levelRequirement = 90, cost = { Mana = 89, }, },
-		[22] = { baseMultiplier = 4.5, levelRequirement = 90, cost = { Mana = 96, }, },
-		[23] = { baseMultiplier = 4.65, levelRequirement = 90, cost = { Mana = 104, }, },
-		[24] = { baseMultiplier = 4.81, levelRequirement = 90, cost = { Mana = 112, }, },
-		[25] = { baseMultiplier = 4.97, levelRequirement = 90, cost = { Mana = 120, }, },
-		[26] = { baseMultiplier = 5.13, levelRequirement = 90, cost = { Mana = 129, }, },
-		[27] = { baseMultiplier = 5.3, levelRequirement = 90, cost = { Mana = 138, }, },
-		[28] = { baseMultiplier = 5.48, levelRequirement = 90, cost = { Mana = 148, }, },
-		[29] = { baseMultiplier = 5.66, levelRequirement = 90, cost = { Mana = 159, }, },
-		[30] = { baseMultiplier = 5.85, levelRequirement = 90, cost = { Mana = 170, }, },
-		[31] = { baseMultiplier = 6.04, levelRequirement = 90, cost = { Mana = 182, }, },
-		[32] = { baseMultiplier = 6.24, levelRequirement = 90, cost = { Mana = 194, }, },
-		[33] = { baseMultiplier = 6.45, levelRequirement = 90, cost = { Mana = 208, }, },
-		[34] = { baseMultiplier = 6.66, levelRequirement = 90, cost = { Mana = 222, }, },
-		[35] = { baseMultiplier = 6.88, levelRequirement = 90, cost = { Mana = 237, }, },
-		[36] = { baseMultiplier = 7.11, levelRequirement = 90, cost = { Mana = 252, }, },
-		[37] = { baseMultiplier = 7.35, levelRequirement = 90, cost = { Mana = 269, }, },
-		[38] = { baseMultiplier = 7.59, levelRequirement = 90, cost = { Mana = 286, }, },
-		[39] = { baseMultiplier = 7.84, levelRequirement = 90, cost = { Mana = 305, }, },
-		[40] = { baseMultiplier = 8.1, levelRequirement = 90, cost = { Mana = 325, }, },
+		[1] = { additionalAttackTime = 1, baseMultiplier = 1.6, levelRequirement = 0, cost = { Mana = 12, }, },
+		[2] = { additionalAttackTime = 1, baseMultiplier = 1.76, levelRequirement = 3, cost = { Mana = 14, }, },
+		[3] = { additionalAttackTime = 1, baseMultiplier = 1.93, levelRequirement = 6, cost = { Mana = 16, }, },
+		[4] = { additionalAttackTime = 1, baseMultiplier = 2.1, levelRequirement = 10, cost = { Mana = 18, }, },
+		[5] = { additionalAttackTime = 1, baseMultiplier = 2.25, levelRequirement = 14, cost = { Mana = 20, }, },
+		[6] = { additionalAttackTime = 1, baseMultiplier = 2.41, levelRequirement = 18, cost = { Mana = 23, }, },
+		[7] = { additionalAttackTime = 1, baseMultiplier = 2.57, levelRequirement = 22, cost = { Mana = 26, }, },
+		[8] = { additionalAttackTime = 1, baseMultiplier = 2.7, levelRequirement = 26, cost = { Mana = 29, }, },
+		[9] = { additionalAttackTime = 1, baseMultiplier = 2.82, levelRequirement = 31, cost = { Mana = 32, }, },
+		[10] = { additionalAttackTime = 1, baseMultiplier = 2.93, levelRequirement = 36, cost = { Mana = 35, }, },
+		[11] = { additionalAttackTime = 1, baseMultiplier = 3.05, levelRequirement = 41, cost = { Mana = 39, }, },
+		[12] = { additionalAttackTime = 1, baseMultiplier = 3.18, levelRequirement = 46, cost = { Mana = 42, }, },
+		[13] = { additionalAttackTime = 1, baseMultiplier = 3.3, levelRequirement = 52, cost = { Mana = 46, }, },
+		[14] = { additionalAttackTime = 1, baseMultiplier = 3.43, levelRequirement = 58, cost = { Mana = 51, }, },
+		[15] = { additionalAttackTime = 1, baseMultiplier = 3.55, levelRequirement = 64, cost = { Mana = 55, }, },
+		[16] = { additionalAttackTime = 1, baseMultiplier = 3.68, levelRequirement = 66, cost = { Mana = 60, }, },
+		[17] = { additionalAttackTime = 1, baseMultiplier = 3.81, levelRequirement = 72, cost = { Mana = 65, }, },
+		[18] = { additionalAttackTime = 1, baseMultiplier = 3.95, levelRequirement = 78, cost = { Mana = 71, }, },
+		[19] = { additionalAttackTime = 1, baseMultiplier = 4.08, levelRequirement = 84, cost = { Mana = 77, }, },
+		[20] = { additionalAttackTime = 1, baseMultiplier = 4.22, levelRequirement = 90, cost = { Mana = 83, }, },
+		[21] = { additionalAttackTime = 1, baseMultiplier = 4.36, levelRequirement = 90, cost = { Mana = 89, }, },
+		[22] = { additionalAttackTime = 1, baseMultiplier = 4.5, levelRequirement = 90, cost = { Mana = 96, }, },
+		[23] = { additionalAttackTime = 1, baseMultiplier = 4.65, levelRequirement = 90, cost = { Mana = 104, }, },
+		[24] = { additionalAttackTime = 1, baseMultiplier = 4.81, levelRequirement = 90, cost = { Mana = 112, }, },
+		[25] = { additionalAttackTime = 1, baseMultiplier = 4.97, levelRequirement = 90, cost = { Mana = 120, }, },
+		[26] = { additionalAttackTime = 1, baseMultiplier = 5.13, levelRequirement = 90, cost = { Mana = 129, }, },
+		[27] = { additionalAttackTime = 1, baseMultiplier = 5.3, levelRequirement = 90, cost = { Mana = 138, }, },
+		[28] = { additionalAttackTime = 1, baseMultiplier = 5.48, levelRequirement = 90, cost = { Mana = 148, }, },
+		[29] = { additionalAttackTime = 1, baseMultiplier = 5.66, levelRequirement = 90, cost = { Mana = 159, }, },
+		[30] = { additionalAttackTime = 1, baseMultiplier = 5.85, levelRequirement = 90, cost = { Mana = 170, }, },
+		[31] = { additionalAttackTime = 1, baseMultiplier = 6.04, levelRequirement = 90, cost = { Mana = 182, }, },
+		[32] = { additionalAttackTime = 1, baseMultiplier = 6.24, levelRequirement = 90, cost = { Mana = 194, }, },
+		[33] = { additionalAttackTime = 1, baseMultiplier = 6.45, levelRequirement = 90, cost = { Mana = 208, }, },
+		[34] = { additionalAttackTime = 1, baseMultiplier = 6.66, levelRequirement = 90, cost = { Mana = 222, }, },
+		[35] = { additionalAttackTime = 1, baseMultiplier = 6.88, levelRequirement = 90, cost = { Mana = 237, }, },
+		[36] = { additionalAttackTime = 1, baseMultiplier = 7.11, levelRequirement = 90, cost = { Mana = 252, }, },
+		[37] = { additionalAttackTime = 1, baseMultiplier = 7.35, levelRequirement = 90, cost = { Mana = 269, }, },
+		[38] = { additionalAttackTime = 1, baseMultiplier = 7.59, levelRequirement = 90, cost = { Mana = 286, }, },
+		[39] = { additionalAttackTime = 1, baseMultiplier = 7.84, levelRequirement = 90, cost = { Mana = 305, }, },
+		[40] = { additionalAttackTime = 1, baseMultiplier = 8.1, levelRequirement = 90, cost = { Mana = 325, }, },
 	},
 	statSets = {
 		[1] = {
@@ -23028,9 +23025,9 @@ skills["VaultingImpactPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vaulting_impact_statset_0",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 42 },
@@ -23091,9 +23088,9 @@ skills["VaultingImpactPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vaulting_impact_statset_1",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 42 },
@@ -23179,9 +23176,9 @@ skills["VolatileDeadPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "volatile_dead_statset_0",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "volatile_dead_base_number_of_corpses_to_consume", 1 },
@@ -23245,9 +23242,9 @@ skills["VolatileDeadPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "volatile_dead_statset_1",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "volatile_dead_base_number_of_corpses_to_consume", 1 },
@@ -23318,10 +23315,10 @@ skills["VolatileDeadPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "volatile_dead_statset_2",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
 				fakeHit = true,
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "volatile_dead_base_number_of_corpses_to_consume", 1 },
@@ -23455,8 +23452,9 @@ skills["VulnerabilityPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "curse_delay_duration_ms", 1500 },
@@ -23590,9 +23588,9 @@ skills["WaveOfFrostPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_cold", 80 },
@@ -23669,46 +23667,46 @@ skills["WhirlingAssaultPlayer"] = {
 		{ "active_skill_physical_damage_+%_final", 1, {  } },
 	},
 	levels = {
-		[1] = { baseMultiplier = 0.4, levelRequirement = 0, cost = { Mana = 18, }, },
-		[2] = { baseMultiplier = 0.44, levelRequirement = 3, cost = { Mana = 21, }, },
-		[3] = { baseMultiplier = 0.49, levelRequirement = 6, cost = { Mana = 24, }, },
-		[4] = { baseMultiplier = 0.53, levelRequirement = 10, cost = { Mana = 28, }, },
-		[5] = { baseMultiplier = 0.58, levelRequirement = 14, cost = { Mana = 31, }, },
-		[6] = { baseMultiplier = 0.63, levelRequirement = 18, cost = { Mana = 35, }, },
-		[7] = { baseMultiplier = 0.68, levelRequirement = 22, cost = { Mana = 39, }, },
-		[8] = { baseMultiplier = 0.73, levelRequirement = 26, cost = { Mana = 44, }, },
-		[9] = { baseMultiplier = 0.77, levelRequirement = 31, cost = { Mana = 48, }, },
-		[10] = { baseMultiplier = 0.82, levelRequirement = 36, cost = { Mana = 53, }, },
-		[11] = { baseMultiplier = 0.87, levelRequirement = 41, cost = { Mana = 59, }, },
-		[12] = { baseMultiplier = 0.93, levelRequirement = 46, cost = { Mana = 64, }, },
-		[13] = { levelRequirement = 52, cost = { Mana = 71, }, },
-		[14] = { baseMultiplier = 1.06, levelRequirement = 58, cost = { Mana = 77, }, },
-		[15] = { baseMultiplier = 1.14, levelRequirement = 64, cost = { Mana = 84, }, },
-		[16] = { baseMultiplier = 1.22, levelRequirement = 66, cost = { Mana = 91, }, },
-		[17] = { baseMultiplier = 1.31, levelRequirement = 72, cost = { Mana = 99, }, },
-		[18] = { baseMultiplier = 1.41, levelRequirement = 78, cost = { Mana = 107, }, },
-		[19] = { baseMultiplier = 1.52, levelRequirement = 84, cost = { Mana = 116, }, },
-		[20] = { baseMultiplier = 1.63, levelRequirement = 90, cost = { Mana = 126, }, },
-		[21] = { baseMultiplier = 1.76, levelRequirement = 90, cost = { Mana = 136, }, },
-		[22] = { baseMultiplier = 1.9, levelRequirement = 90, cost = { Mana = 146, }, },
-		[23] = { baseMultiplier = 2.04, levelRequirement = 90, cost = { Mana = 158, }, },
-		[24] = { baseMultiplier = 2.2, levelRequirement = 90, cost = { Mana = 169, }, },
-		[25] = { baseMultiplier = 2.37, levelRequirement = 90, cost = { Mana = 182, }, },
-		[26] = { baseMultiplier = 2.55, levelRequirement = 90, cost = { Mana = 196, }, },
-		[27] = { baseMultiplier = 2.75, levelRequirement = 90, cost = { Mana = 210, }, },
-		[28] = { baseMultiplier = 2.96, levelRequirement = 90, cost = { Mana = 225, }, },
-		[29] = { baseMultiplier = 3.19, levelRequirement = 90, cost = { Mana = 241, }, },
-		[30] = { baseMultiplier = 3.44, levelRequirement = 90, cost = { Mana = 258, }, },
-		[31] = { baseMultiplier = 3.7, levelRequirement = 90, cost = { Mana = 276, }, },
-		[32] = { baseMultiplier = 3.99, levelRequirement = 90, cost = { Mana = 295, }, },
-		[33] = { baseMultiplier = 4.3, levelRequirement = 90, cost = { Mana = 315, }, },
-		[34] = { baseMultiplier = 4.63, levelRequirement = 90, cost = { Mana = 336, }, },
-		[35] = { baseMultiplier = 4.99, levelRequirement = 90, cost = { Mana = 358, }, },
-		[36] = { baseMultiplier = 5.37, levelRequirement = 90, cost = { Mana = 382, }, },
-		[37] = { baseMultiplier = 5.79, levelRequirement = 90, cost = { Mana = 407, }, },
-		[38] = { baseMultiplier = 6.24, levelRequirement = 90, cost = { Mana = 434, }, },
-		[39] = { baseMultiplier = 6.72, levelRequirement = 90, cost = { Mana = 462, }, },
-		[40] = { baseMultiplier = 7.24, levelRequirement = 90, cost = { Mana = 491, }, },
+		[1] = { additionalAttackTime = 1.5, baseMultiplier = 0.4, levelRequirement = 0, cost = { Mana = 18, }, },
+		[2] = { additionalAttackTime = 1.5, baseMultiplier = 0.44, levelRequirement = 3, cost = { Mana = 21, }, },
+		[3] = { additionalAttackTime = 1.5, baseMultiplier = 0.49, levelRequirement = 6, cost = { Mana = 24, }, },
+		[4] = { additionalAttackTime = 1.5, baseMultiplier = 0.53, levelRequirement = 10, cost = { Mana = 28, }, },
+		[5] = { additionalAttackTime = 1.5, baseMultiplier = 0.58, levelRequirement = 14, cost = { Mana = 31, }, },
+		[6] = { additionalAttackTime = 1.5, baseMultiplier = 0.63, levelRequirement = 18, cost = { Mana = 35, }, },
+		[7] = { additionalAttackTime = 1.5, baseMultiplier = 0.68, levelRequirement = 22, cost = { Mana = 39, }, },
+		[8] = { additionalAttackTime = 1.5, baseMultiplier = 0.73, levelRequirement = 26, cost = { Mana = 44, }, },
+		[9] = { additionalAttackTime = 1.5, baseMultiplier = 0.77, levelRequirement = 31, cost = { Mana = 48, }, },
+		[10] = { additionalAttackTime = 1.5, baseMultiplier = 0.82, levelRequirement = 36, cost = { Mana = 53, }, },
+		[11] = { additionalAttackTime = 1.5, baseMultiplier = 0.87, levelRequirement = 41, cost = { Mana = 59, }, },
+		[12] = { additionalAttackTime = 1.5, baseMultiplier = 0.93, levelRequirement = 46, cost = { Mana = 64, }, },
+		[13] = { additionalAttackTime = 1.5, levelRequirement = 52, cost = { Mana = 71, }, },
+		[14] = { additionalAttackTime = 1.5, baseMultiplier = 1.06, levelRequirement = 58, cost = { Mana = 77, }, },
+		[15] = { additionalAttackTime = 1.5, baseMultiplier = 1.14, levelRequirement = 64, cost = { Mana = 84, }, },
+		[16] = { additionalAttackTime = 1.5, baseMultiplier = 1.22, levelRequirement = 66, cost = { Mana = 91, }, },
+		[17] = { additionalAttackTime = 1.5, baseMultiplier = 1.31, levelRequirement = 72, cost = { Mana = 99, }, },
+		[18] = { additionalAttackTime = 1.5, baseMultiplier = 1.41, levelRequirement = 78, cost = { Mana = 107, }, },
+		[19] = { additionalAttackTime = 1.5, baseMultiplier = 1.52, levelRequirement = 84, cost = { Mana = 116, }, },
+		[20] = { additionalAttackTime = 1.5, baseMultiplier = 1.63, levelRequirement = 90, cost = { Mana = 126, }, },
+		[21] = { additionalAttackTime = 1.5, baseMultiplier = 1.76, levelRequirement = 90, cost = { Mana = 136, }, },
+		[22] = { additionalAttackTime = 1.5, baseMultiplier = 1.9, levelRequirement = 90, cost = { Mana = 146, }, },
+		[23] = { additionalAttackTime = 1.5, baseMultiplier = 2.04, levelRequirement = 90, cost = { Mana = 158, }, },
+		[24] = { additionalAttackTime = 1.5, baseMultiplier = 2.2, levelRequirement = 90, cost = { Mana = 169, }, },
+		[25] = { additionalAttackTime = 1.5, baseMultiplier = 2.37, levelRequirement = 90, cost = { Mana = 182, }, },
+		[26] = { additionalAttackTime = 1.5, baseMultiplier = 2.55, levelRequirement = 90, cost = { Mana = 196, }, },
+		[27] = { additionalAttackTime = 1.5, baseMultiplier = 2.75, levelRequirement = 90, cost = { Mana = 210, }, },
+		[28] = { additionalAttackTime = 1.5, baseMultiplier = 2.96, levelRequirement = 90, cost = { Mana = 225, }, },
+		[29] = { additionalAttackTime = 1.5, baseMultiplier = 3.19, levelRequirement = 90, cost = { Mana = 241, }, },
+		[30] = { additionalAttackTime = 1.5, baseMultiplier = 3.44, levelRequirement = 90, cost = { Mana = 258, }, },
+		[31] = { additionalAttackTime = 1.5, baseMultiplier = 3.7, levelRequirement = 90, cost = { Mana = 276, }, },
+		[32] = { additionalAttackTime = 1.5, baseMultiplier = 3.99, levelRequirement = 90, cost = { Mana = 295, }, },
+		[33] = { additionalAttackTime = 1.5, baseMultiplier = 4.3, levelRequirement = 90, cost = { Mana = 315, }, },
+		[34] = { additionalAttackTime = 1.5, baseMultiplier = 4.63, levelRequirement = 90, cost = { Mana = 336, }, },
+		[35] = { additionalAttackTime = 1.5, baseMultiplier = 4.99, levelRequirement = 90, cost = { Mana = 358, }, },
+		[36] = { additionalAttackTime = 1.5, baseMultiplier = 5.37, levelRequirement = 90, cost = { Mana = 382, }, },
+		[37] = { additionalAttackTime = 1.5, baseMultiplier = 5.79, levelRequirement = 90, cost = { Mana = 407, }, },
+		[38] = { additionalAttackTime = 1.5, baseMultiplier = 6.24, levelRequirement = 90, cost = { Mana = 434, }, },
+		[39] = { additionalAttackTime = 1.5, baseMultiplier = 6.72, levelRequirement = 90, cost = { Mana = 462, }, },
+		[40] = { additionalAttackTime = 1.5, baseMultiplier = 7.24, levelRequirement = 90, cost = { Mana = 491, }, },
 	},
 	statSets = {
 		[1] = {
@@ -23721,9 +23719,9 @@ skills["WhirlingAssaultPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 42 },
@@ -23852,9 +23850,9 @@ skills["GaleStrikePlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "generic_knockback_+%_final_at_min_distance", 200 },
@@ -23981,9 +23979,9 @@ skills["WitherPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				spell = true,
-				area = true,
-				duration = true,
+				area = true, -- Area type on a non-Hit spell, curse or offering
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			baseMods = {
 				flag("Condition:CanWither"),
@@ -24114,7 +24112,8 @@ skills["WitheringPresencePlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true,
+				aura = true, -- persistent non-meta Aura
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -24230,6 +24229,10 @@ skills["ArohonguiBloodMoonPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "arohongui_blood_moon",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1300 },
@@ -24367,6 +24370,9 @@ skills["ArohonguiBloodMoonFragmentsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -24503,6 +24509,8 @@ skills["BladeVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_vortex_statset_0",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -24577,6 +24585,8 @@ skills["BladeVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_vortex_statset_1",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -24663,6 +24673,8 @@ skills["BladeVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_vortex_statset_2",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -24810,6 +24822,9 @@ skills["BladeOfNightPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_melee_dash_range", 78 },
@@ -24869,6 +24884,9 @@ skills["BladeOfNightPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_melee_dash_range", 78 },
@@ -25005,6 +25023,9 @@ skills["EngulfedInDarknessPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "engulfed_in_darkness",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -25065,6 +25086,7 @@ skills["FlameEffigyPlayer"] = {
 	name = "Burning Effigy",
 	baseTypeName = "Burning Effigy",
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	color = 3,
 	description = "Raise a Totem that bombards Ignited enemies with Molten Effusion.",
 	skillTypes = { [SkillType.SummonsTotem] = true, [SkillType.Multicastable] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Fire] = true, [SkillType.Limit] = true, },
@@ -25121,6 +25143,8 @@ skills["FlameEffigyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				totem = true, -- SummonsTotem type
 			},
 			constantStats = {
 				{ "base_totem_duration", 8000 },
@@ -25186,6 +25210,7 @@ skills["FlameEffigyProjectilePlayer"] = {
 	name = "Molten Effusion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	description = "Fires one Projectile at each nearby Ignited enemy. Number of Projectiles fired cannot be modified.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.UsedByTotem] = true, [SkillType.UsedByProxy] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
@@ -25244,6 +25269,10 @@ skills["FlameEffigyProjectilePlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "flame_effigy_projectile",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
+				totem = true, -- UsedByTotem type
 			},
 			constantStats = {
 				{ "skill_disabled_unless_cloned", 2 },
@@ -25311,6 +25340,7 @@ skills["CandlemakersIncineratePlayer"] = {
 	name = "Candlemaker's Incinerate",
 	baseTypeName = "Candlemaker's Incinerate",
 	icon = "Art/2DArt/SkillIcons/CandlemakerIncinerate.dds",
+	fromItem = true, -- granted by UniqueGrantsCandlemakersIncinerate1
 	color = 3,
 	description = "Conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure. ",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Fire] = true, [SkillType.Channel] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Sustained] = true, [SkillType.DamageOverTime] = true, [SkillType.ConsumesInfusion] = true, },
@@ -25370,6 +25400,9 @@ skills["CandlemakersIncineratePlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "candlemakers_incinerate_player_statset_0",
 			baseFlags = {
+				area = true, -- is_area_damage stat, AreaSpell type with a damage over time stat
+				fakeHit = true, -- DamageOverTime spell with fire hit and burning damage stats
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_cone_angle", 20 },
@@ -25620,6 +25653,7 @@ skills["ClusterTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -25737,6 +25771,8 @@ skills["ClusterTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -25796,6 +25832,9 @@ skills["ClusterTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_impale_magnitude_+%_final", 200 },
@@ -25932,6 +25971,8 @@ skills["CobraLashPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cobra_lash",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -26058,6 +26099,7 @@ skills["ConcussiveTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -26174,6 +26216,8 @@ skills["ConcussiveTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "concussive_trap_statset_0",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -26242,6 +26286,8 @@ skills["ConcussiveTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "concussive_trap_statset_1",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "base_knockback_speed_+%", 300 },
@@ -26304,6 +26350,9 @@ skills["ConcussiveTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "concussive_trap_statset_2",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_knockback_speed_+%", 300 },
@@ -26425,6 +26474,7 @@ skills["ContingencyPlanPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "contingency_plan",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -26489,6 +26539,7 @@ skills["CrushingEarthPlayer"] = {
 	name = "Crushing Earth",
 	baseTypeName = "Crushing Earth",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinBoulderToss.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4
 	color = 3,
 	description = "Channel to convene the earth around you into an immense boulder Projectile. Loosing the boulder causes a devastating impact at target location that is larger and more intense based on the length of time you spent Channelling.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Channel] = true, [SkillType.GainsStages] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, },
@@ -26547,7 +26598,28 @@ skills["CrushingEarthPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "crushing_earth",
+			statMap = {
+				["crushing_earth_damage_+%_final_per_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_area_of_effect_+%_final_per_stage"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_stun_buildup_+%_final_per_stage"] = {
+					mod("EnemyHeavyStunBuildup", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_max_stages"] = {
+					mod("Multiplier:CrushingEarthMaxStages", "BASE", nil),
+				},
+				["crushing_earth_max_stages_per_additional_projectile"] = {
+					flag("NoAdditionalProjectiles"),
+					mod("MaxStagesPerAdditionalProjectile", "BASE", nil),
+				},
+			},
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				channelRelease = true, -- non-sustained channel with a release hit
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -26688,6 +26760,7 @@ skills["DeadRingerPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				minion = true, -- Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "number_of_dead_ringers_allowed", 1 },
@@ -26928,6 +27001,9 @@ skills["DuplicityPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "duplicity",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
@@ -27075,6 +27151,7 @@ skills["EclipsePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27199,6 +27276,7 @@ skills["ElectrocutionTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27314,6 +27392,8 @@ skills["ElectrocutionTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "electrocution_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
@@ -27438,6 +27518,8 @@ skills["EtherealKnivesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ethereal_knives_statset_0",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_projectile_speed_+%_variation_final", 110 },
@@ -27511,6 +27593,8 @@ skills["EtherealKnivesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ethereal_knives_statset_1",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_projectile_speed_+%_variation_final", 110 },
@@ -27642,6 +27726,7 @@ skills["FireTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27758,6 +27843,8 @@ skills["FireTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "fire_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -27875,6 +27962,7 @@ skills["FreezingTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27991,6 +28079,8 @@ skills["FreezingTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "freezing_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "freezing_trap_secondary_explosion_interval_ms", 150 },
@@ -28052,6 +28142,8 @@ skills["FreezingTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "freezing_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "freezing_trap_secondary_explosion_interval_ms", 150 },
@@ -28169,6 +28261,9 @@ skills["IceFragmentsFreezingTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -28238,6 +28333,7 @@ skills["FungalTerrainPlayer"] = {
 	name = "Fungal Terrain",
 	baseTypeName = "Fungal Terrain",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinMushrooms.dds",
+	fromItem = true, -- granted by UniqueFungalTerrainSkill1
 	color = 3,
 	description = "Rapidly cultivate a field of Hazardous mushrooms around target location. The mushrooms remain for a duration, or explode when enemies touch them. The explosion deals Physical damage and leaves a spore cloud that deals Physical damage over time to enemies that enter the space.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.DamageOverTime] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, },
@@ -28295,6 +28391,8 @@ skills["FungalTerrainPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "fungal_terrain_statset_0",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self", -80 },
@@ -28358,6 +28456,9 @@ skills["FungalTerrainPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "fungal_terrain_statset_1",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self", -80 },
@@ -28434,6 +28535,7 @@ skills["GeyserPlayer"] = {
 	name = "Geyser",
 	baseTypeName = "Geyser",
 	icon = "Art/2DArt/SkillIcons/Geyser.dds",
+	fromItem = true, -- granted by UniqueGrantsTriggeredGeyserSkill1
 	color = 3,
 	description = "Create a geyser of water out of the ground that rapidly hits enemies with freezing Cold damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -28494,6 +28596,9 @@ skills["GeyserPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "geyser",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -28749,6 +28854,17 @@ skills["JaggedEdgePlayer"] = {
 			label = "Jagged Edge",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "jagged_edge",
+			statMap = {
+				["skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage"] = {
+					mod("PhysicalMin", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+				},
+				["skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"] = {
+					mod("PhysicalMax", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+				},
+				["skill_buff_grants_maximum_jagged_edges_+"] = {
+					mod("Multiplier:JaggedEdgeShardsLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -28808,6 +28924,7 @@ skills["EternalManaTempestPlayer"] = {
 	name = "Mana Battery",
 	baseTypeName = "Mana Battery",
 	icon = "Art/2DArt/SkillIcons/SorceressManaTempest.dds",
+	fromItem = true, -- granted by UniqueEternalManaTempestEffectOnManaFlaskUse1
 	color = 3,
 	description = "Using a Mana Flask Triggers a storm of arcane energies around you that Empowers your Mana-costing Spells. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The power of the storm grows every time you use a Mana Flask, until you run out of Mana and can no longer maintain the storm.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Lightning] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.Storm] = true, [SkillType.IndeterminateEmpowermentAmount] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -28865,6 +28982,7 @@ skills["EternalManaTempestPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "mana_tempest",
 			baseFlags = {
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "mana_tempest_mana_cost_%_to_add_to_cost_per_second", 30 },
@@ -28989,6 +29107,8 @@ skills["NightmarePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "nightmare",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -29108,6 +29228,9 @@ skills["NightmareStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "skill_disabled_unless_cloned", 2 },
@@ -29223,6 +29346,7 @@ skills["NullTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -29338,6 +29462,8 @@ skills["NullTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "null_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -29457,7 +29583,14 @@ skills["PestilentVolleyPlayer"] = {
 			label = "Projectiles",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pestilent_volley_statset_0",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 6 },
@@ -29525,8 +29658,18 @@ skills["PestilentVolleyPlayer"] = {
 		[2] = {
 			label = "Gas Cloud",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_1",
+			statDescriptionScope = "pestilent_volley_statset_2",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				fakeHit = true, -- display_skill_poisons_without_hit stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "total_projectile_spread_angle_override", 45 },
@@ -29597,8 +29740,16 @@ skills["PestilentVolleyPlayer"] = {
 		[3] = {
 			label = "Gas Explosion",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_2",
+			statDescriptionScope = "pestilent_volley_statset_3",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "total_projectile_spread_angle_override", 45 },
@@ -29724,6 +29875,7 @@ skills["PoisonTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -29840,6 +29992,10 @@ skills["PoisonTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				fakeHit = true, -- display_skill_poisons_without_hit stat
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -29904,6 +30060,8 @@ skills["PoisonTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "ground_caustic_art_variation", 7 },
@@ -29963,6 +30121,7 @@ skills["RaiseHuskPlayer"] = {
 	name = "Raise Husk",
 	baseTypeName = "Raise Husk",
 	icon = "Art/2DArt/SkillIcons/RodofEnervation.dds",
+	fromItem = true, -- granted by UniqueGrantsRaiseHuskSkill1
 	color = 3,
 	description = "Raise an Undead Husk Minion which leaves Poisoned Ground when it dies. Husks lose life every second and decay more rapidly as they persist.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.MinionsCanExplode] = true, [SkillType.CreatesMinion] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.CreatesUndeadMinion] = true, },
@@ -30022,6 +30181,8 @@ skills["RaiseHuskPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "raise_husk",
 			baseFlags = {
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 1 },
@@ -30156,16 +30317,16 @@ skills["ScrapCollectorPlayer"] = {
 				"base_deal_no_damage",
 			},
 			levels = {
-				[1] = { 47, statInterpolation = { 1, }, actorLevel = 1, },
-				[2] = { 49, statInterpolation = { 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 51, statInterpolation = { 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 53, statInterpolation = { 1, }, actorLevel = 10.307999610901, },
-				[5] = { 55, statInterpolation = { 1, }, actorLevel = 14.074999809265, },
-				[6] = { 57, statInterpolation = { 1, }, actorLevel = 18.068000793457, },
-				[7] = { 59, statInterpolation = { 1, }, actorLevel = 22.287000656128, },
-				[8] = { 61, statInterpolation = { 1, }, actorLevel = 26.732000350952, },
-				[9] = { 63, statInterpolation = { 1, }, actorLevel = 31.40299987793, },
-				[10] = { 65, statInterpolation = { 1, }, actorLevel = 36.299999237061, },
+				[1] = { 47, 0, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 49, 0, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 51, 0, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 53, 0, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 55, 0, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 57, 0, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 59, 0, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 61, 0, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 63, 0, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 65, 0, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
 				[11] = { 67, 1, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
 				[12] = { 69, 1, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
 				[13] = { 71, 1, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
@@ -30264,6 +30425,9 @@ skills["ShadowAssaultPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -30386,6 +30550,9 @@ skills["ShadowAssaultShadeStabPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -30508,6 +30675,9 @@ skills["ShadowExtractionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "display_hits_X_additional_times_while_dual_wielding", 1 },
@@ -30621,6 +30791,8 @@ skills["ShadowExtractionBackstabPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_damage_+%_final_while_dual_wielding", -35 },
@@ -30680,6 +30852,7 @@ skills["ShardOfWinterPlayer"] = {
 	name = "Shard of Winter",
 	baseTypeName = "Shard of Winter",
 	icon = "Art/2DArt/SkillIcons/ShardofWinter.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	color = 3,
 	description = "Conjure a Frozen Shard that hovers above you and grows each time you recast this spell. After a short duration, the Shard launches at an enemy, dealing Cold damage in an area on impact and prioritising the last enemy targeted. The area of the impact grows the larger the Shard becomes. Consumes a Cold Infusion if possible to create Chilled Ground and Trigger Ice Fragments. The Frozen Shard does not collide with enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.ConsumesInfusion] = true, },
@@ -30739,6 +30912,10 @@ skills["ShardOfWinterPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "shard_of_winter",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1300 },
@@ -30817,6 +30994,7 @@ skills["ShardOfWinterFragmentsPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	description = "Projectiles which explode to deal Spell Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.Spell] = true, },
 	castTime = 1,
@@ -30874,6 +31052,9 @@ skills["ShardOfWinterFragmentsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -31009,6 +31190,9 @@ skills["ShroudPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "shroud",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -31136,6 +31320,7 @@ skills["SoulCrystalPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				minion = true, -- Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "skill_desired_initial_amount", 1 },
@@ -31262,6 +31447,8 @@ skills["SoulExtractionPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "blight",
 			baseFlags = {
+				area = true, -- is_area_damage stat, Area type on a non-Hit spell, curse or offering, AreaSpell type with a damage over time stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_cone_angle", 100 },
@@ -31334,6 +31521,7 @@ skills["TransiencePlayer"] = {
 	name = "Transience",
 	baseTypeName = "Transience",
 	icon = "Art/2DArt/SkillIcons/TemporalScepterAura.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12
 	color = 3,
 	description = "Emit an Aura that boosts the Skill Speed and Cooldown Recovery Rate of you and Allies in your Presence.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
@@ -31390,7 +31578,16 @@ skills["TransiencePlayer"] = {
 			label = "Transience",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "transience",
+			statMap = {
+				["base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"] = {
+					mod("CooldownRecovery", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+				["base_skill_aura_buff_skill_speed_+%_to_apply"] = {
+					mod("Speed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+			},
 			baseFlags = {
+				aura = true, -- persistent non-meta Aura
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -31509,7 +31706,16 @@ skills["ViperStrikePlayer"] = {
 			label = "Viper Strike",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["number_of_additional_poison_stacks_while_dual_wielding"] = {
+					mod("PoisonStacks", "BASE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+					flag("PoisonCanStack", { type = "Condition", var = "DualWielding" }),
+				},
+			},
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -31631,6 +31837,8 @@ skills["TriggeredViperStrikeNovaPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_viper_strike_nova",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -31706,46 +31914,46 @@ skills["VipersBitePlayer"] = {
 		{ "viper_bite_%_chance_to_summon_additional_snake", 1.5, { 1 } },
 	},
 	levels = {
-		[1] = { attackSpeedMultiplier = -30, levelRequirement = 0, },
-		[2] = { attackSpeedMultiplier = -30, baseMultiplier = 1.1, levelRequirement = 3, },
-		[3] = { attackSpeedMultiplier = -30, baseMultiplier = 1.21, levelRequirement = 6, },
-		[4] = { attackSpeedMultiplier = -30, baseMultiplier = 1.32, levelRequirement = 10, },
-		[5] = { attackSpeedMultiplier = -30, baseMultiplier = 1.42, levelRequirement = 14, },
-		[6] = { attackSpeedMultiplier = -30, baseMultiplier = 1.53, levelRequirement = 18, },
-		[7] = { attackSpeedMultiplier = -30, baseMultiplier = 1.64, levelRequirement = 22, },
-		[8] = { attackSpeedMultiplier = -30, baseMultiplier = 1.74, levelRequirement = 26, },
-		[9] = { attackSpeedMultiplier = -30, baseMultiplier = 1.82, levelRequirement = 31, },
-		[10] = { attackSpeedMultiplier = -30, baseMultiplier = 1.91, levelRequirement = 36, },
-		[11] = { attackSpeedMultiplier = -30, baseMultiplier = 2.01, levelRequirement = 41, },
-		[12] = { attackSpeedMultiplier = -30, baseMultiplier = 2.11, levelRequirement = 46, },
-		[13] = { attackSpeedMultiplier = -30, baseMultiplier = 2.22, levelRequirement = 52, },
-		[14] = { attackSpeedMultiplier = -30, baseMultiplier = 2.33, levelRequirement = 58, },
-		[15] = { attackSpeedMultiplier = -30, baseMultiplier = 2.44, levelRequirement = 64, },
-		[16] = { attackSpeedMultiplier = -30, baseMultiplier = 2.57, levelRequirement = 66, },
-		[17] = { attackSpeedMultiplier = -30, baseMultiplier = 2.69, levelRequirement = 72, },
-		[18] = { attackSpeedMultiplier = -30, baseMultiplier = 2.83, levelRequirement = 78, },
-		[19] = { attackSpeedMultiplier = -30, baseMultiplier = 2.97, levelRequirement = 84, },
-		[20] = { attackSpeedMultiplier = -30, baseMultiplier = 3.12, levelRequirement = 90, },
-		[21] = { attackSpeedMultiplier = -30, baseMultiplier = 3.27, levelRequirement = 90, },
-		[22] = { attackSpeedMultiplier = -30, baseMultiplier = 3.44, levelRequirement = 90, },
-		[23] = { attackSpeedMultiplier = -30, baseMultiplier = 3.61, levelRequirement = 90, },
-		[24] = { attackSpeedMultiplier = -30, baseMultiplier = 3.79, levelRequirement = 90, },
-		[25] = { attackSpeedMultiplier = -30, baseMultiplier = 3.98, levelRequirement = 90, },
-		[26] = { attackSpeedMultiplier = -30, baseMultiplier = 4.18, levelRequirement = 90, },
-		[27] = { attackSpeedMultiplier = -30, baseMultiplier = 4.39, levelRequirement = 90, },
-		[28] = { attackSpeedMultiplier = -30, baseMultiplier = 4.61, levelRequirement = 90, },
-		[29] = { attackSpeedMultiplier = -30, baseMultiplier = 4.84, levelRequirement = 90, },
-		[30] = { attackSpeedMultiplier = -30, baseMultiplier = 5.08, levelRequirement = 90, },
-		[31] = { attackSpeedMultiplier = -30, baseMultiplier = 5.33, levelRequirement = 90, },
-		[32] = { attackSpeedMultiplier = -30, baseMultiplier = 5.6, levelRequirement = 90, },
-		[33] = { attackSpeedMultiplier = -30, baseMultiplier = 5.88, levelRequirement = 90, },
-		[34] = { attackSpeedMultiplier = -30, baseMultiplier = 6.18, levelRequirement = 90, },
-		[35] = { attackSpeedMultiplier = -30, baseMultiplier = 6.48, levelRequirement = 90, },
-		[36] = { attackSpeedMultiplier = -30, baseMultiplier = 6.81, levelRequirement = 90, },
-		[37] = { attackSpeedMultiplier = -30, baseMultiplier = 7.15, levelRequirement = 90, },
-		[38] = { attackSpeedMultiplier = -30, baseMultiplier = 7.51, levelRequirement = 90, },
-		[39] = { attackSpeedMultiplier = -30, baseMultiplier = 7.88, levelRequirement = 90, },
-		[40] = { attackSpeedMultiplier = -30, baseMultiplier = 8.28, levelRequirement = 90, },
+		[1] = { attackSpeedMultiplier = -30, levelRequirement = 0, cost = { Mana = 9, }, },
+		[2] = { attackSpeedMultiplier = -30, baseMultiplier = 1.1, levelRequirement = 3, cost = { Mana = 10, }, },
+		[3] = { attackSpeedMultiplier = -30, baseMultiplier = 1.21, levelRequirement = 6, cost = { Mana = 12, }, },
+		[4] = { attackSpeedMultiplier = -30, baseMultiplier = 1.32, levelRequirement = 10, cost = { Mana = 14, }, },
+		[5] = { attackSpeedMultiplier = -30, baseMultiplier = 1.42, levelRequirement = 14, cost = { Mana = 15, }, },
+		[6] = { attackSpeedMultiplier = -30, baseMultiplier = 1.53, levelRequirement = 18, cost = { Mana = 17, }, },
+		[7] = { attackSpeedMultiplier = -30, baseMultiplier = 1.64, levelRequirement = 22, cost = { Mana = 19, }, },
+		[8] = { attackSpeedMultiplier = -30, baseMultiplier = 1.74, levelRequirement = 26, cost = { Mana = 22, }, },
+		[9] = { attackSpeedMultiplier = -30, baseMultiplier = 1.82, levelRequirement = 31, cost = { Mana = 24, }, },
+		[10] = { attackSpeedMultiplier = -30, baseMultiplier = 1.91, levelRequirement = 36, cost = { Mana = 27, }, },
+		[11] = { attackSpeedMultiplier = -30, baseMultiplier = 2.01, levelRequirement = 41, cost = { Mana = 29, }, },
+		[12] = { attackSpeedMultiplier = -30, baseMultiplier = 2.11, levelRequirement = 46, cost = { Mana = 32, }, },
+		[13] = { attackSpeedMultiplier = -30, baseMultiplier = 2.22, levelRequirement = 52, cost = { Mana = 35, }, },
+		[14] = { attackSpeedMultiplier = -30, baseMultiplier = 2.33, levelRequirement = 58, cost = { Mana = 38, }, },
+		[15] = { attackSpeedMultiplier = -30, baseMultiplier = 2.44, levelRequirement = 64, cost = { Mana = 42, }, },
+		[16] = { attackSpeedMultiplier = -30, baseMultiplier = 2.57, levelRequirement = 66, cost = { Mana = 46, }, },
+		[17] = { attackSpeedMultiplier = -30, baseMultiplier = 2.69, levelRequirement = 72, cost = { Mana = 50, }, },
+		[18] = { attackSpeedMultiplier = -30, baseMultiplier = 2.83, levelRequirement = 78, cost = { Mana = 54, }, },
+		[19] = { attackSpeedMultiplier = -30, baseMultiplier = 2.97, levelRequirement = 84, cost = { Mana = 58, }, },
+		[20] = { attackSpeedMultiplier = -30, baseMultiplier = 3.12, levelRequirement = 90, cost = { Mana = 63, }, },
+		[21] = { attackSpeedMultiplier = -30, baseMultiplier = 3.27, levelRequirement = 90, cost = { Mana = 68, }, },
+		[22] = { attackSpeedMultiplier = -30, baseMultiplier = 3.44, levelRequirement = 90, cost = { Mana = 73, }, },
+		[23] = { attackSpeedMultiplier = -30, baseMultiplier = 3.61, levelRequirement = 90, cost = { Mana = 79, }, },
+		[24] = { attackSpeedMultiplier = -30, baseMultiplier = 3.79, levelRequirement = 90, cost = { Mana = 85, }, },
+		[25] = { attackSpeedMultiplier = -30, baseMultiplier = 3.98, levelRequirement = 90, cost = { Mana = 91, }, },
+		[26] = { attackSpeedMultiplier = -30, baseMultiplier = 4.18, levelRequirement = 90, cost = { Mana = 98, }, },
+		[27] = { attackSpeedMultiplier = -30, baseMultiplier = 4.39, levelRequirement = 90, cost = { Mana = 105, }, },
+		[28] = { attackSpeedMultiplier = -30, baseMultiplier = 4.61, levelRequirement = 90, cost = { Mana = 113, }, },
+		[29] = { attackSpeedMultiplier = -30, baseMultiplier = 4.84, levelRequirement = 90, cost = { Mana = 121, }, },
+		[30] = { attackSpeedMultiplier = -30, baseMultiplier = 5.08, levelRequirement = 90, cost = { Mana = 129, }, },
+		[31] = { attackSpeedMultiplier = -30, baseMultiplier = 5.33, levelRequirement = 90, cost = { Mana = 138, }, },
+		[32] = { attackSpeedMultiplier = -30, baseMultiplier = 5.6, levelRequirement = 90, cost = { Mana = 148, }, },
+		[33] = { attackSpeedMultiplier = -30, baseMultiplier = 5.88, levelRequirement = 90, cost = { Mana = 158, }, },
+		[34] = { attackSpeedMultiplier = -30, baseMultiplier = 6.18, levelRequirement = 90, cost = { Mana = 169, }, },
+		[35] = { attackSpeedMultiplier = -30, baseMultiplier = 6.48, levelRequirement = 90, cost = { Mana = 180, }, },
+		[36] = { attackSpeedMultiplier = -30, baseMultiplier = 6.81, levelRequirement = 90, cost = { Mana = 192, }, },
+		[37] = { attackSpeedMultiplier = -30, baseMultiplier = 7.15, levelRequirement = 90, cost = { Mana = 205, }, },
+		[38] = { attackSpeedMultiplier = -30, baseMultiplier = 7.51, levelRequirement = 90, cost = { Mana = 218, }, },
+		[39] = { attackSpeedMultiplier = -30, baseMultiplier = 7.88, levelRequirement = 90, cost = { Mana = 232, }, },
+		[40] = { attackSpeedMultiplier = -30, baseMultiplier = 8.28, levelRequirement = 90, cost = { Mana = 247, }, },
 	},
 	statSets = {
 		[1] = {
@@ -31753,6 +31961,9 @@ skills["VipersBitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vipers_bite",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -31814,6 +32025,9 @@ skills["VipersBitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vipers_bite",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -31937,6 +32151,7 @@ skills["WeaverTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -32126,46 +32341,46 @@ skills["WhirlingBladesPlayer"] = {
 		{ "active_skill_impale_magnitude_+%_final", 5, {  } },
 	},
 	levels = {
-		[1] = { baseMultiplier = 0.3, levelRequirement = 0, cost = { Mana = 10, }, },
-		[2] = { baseMultiplier = 0.33, levelRequirement = 3, cost = { Mana = 12, }, },
-		[3] = { baseMultiplier = 0.36, levelRequirement = 6, cost = { Mana = 14, }, },
-		[4] = { baseMultiplier = 0.4, levelRequirement = 10, cost = { Mana = 16, }, },
-		[5] = { baseMultiplier = 0.43, levelRequirement = 14, cost = { Mana = 18, }, },
-		[6] = { baseMultiplier = 0.46, levelRequirement = 18, cost = { Mana = 20, }, },
-		[7] = { baseMultiplier = 0.49, levelRequirement = 22, cost = { Mana = 22, }, },
-		[8] = { baseMultiplier = 0.52, levelRequirement = 26, cost = { Mana = 25, }, },
-		[9] = { baseMultiplier = 0.54, levelRequirement = 31, cost = { Mana = 27, }, },
-		[10] = { baseMultiplier = 0.57, levelRequirement = 36, cost = { Mana = 30, }, },
-		[11] = { baseMultiplier = 0.59, levelRequirement = 41, cost = { Mana = 33, }, },
-		[12] = { baseMultiplier = 0.62, levelRequirement = 46, cost = { Mana = 36, }, },
-		[13] = { baseMultiplier = 0.65, levelRequirement = 52, cost = { Mana = 40, }, },
-		[14] = { baseMultiplier = 0.68, levelRequirement = 58, cost = { Mana = 44, }, },
-		[15] = { baseMultiplier = 0.71, levelRequirement = 64, cost = { Mana = 48, }, },
-		[16] = { baseMultiplier = 0.74, levelRequirement = 66, cost = { Mana = 52, }, },
-		[17] = { baseMultiplier = 0.77, levelRequirement = 72, cost = { Mana = 56, }, },
-		[18] = { baseMultiplier = 0.8, levelRequirement = 78, cost = { Mana = 61, }, },
-		[19] = { baseMultiplier = 0.84, levelRequirement = 84, cost = { Mana = 66, }, },
-		[20] = { baseMultiplier = 0.87, levelRequirement = 90, cost = { Mana = 71, }, },
-		[21] = { baseMultiplier = 0.91, levelRequirement = 90, cost = { Mana = 77, }, },
-		[22] = { baseMultiplier = 0.94, levelRequirement = 90, cost = { Mana = 83, }, },
-		[23] = { baseMultiplier = 0.98, levelRequirement = 90, cost = { Mana = 89, }, },
-		[24] = { baseMultiplier = 1.03, levelRequirement = 90, cost = { Mana = 96, }, },
-		[25] = { baseMultiplier = 1.07, levelRequirement = 90, cost = { Mana = 103, }, },
-		[26] = { baseMultiplier = 1.11, levelRequirement = 90, cost = { Mana = 111, }, },
-		[27] = { baseMultiplier = 1.16, levelRequirement = 90, cost = { Mana = 119, }, },
-		[28] = { baseMultiplier = 1.21, levelRequirement = 90, cost = { Mana = 128, }, },
-		[29] = { baseMultiplier = 1.26, levelRequirement = 90, cost = { Mana = 137, }, },
-		[30] = { baseMultiplier = 1.31, levelRequirement = 90, cost = { Mana = 147, }, },
-		[31] = { baseMultiplier = 1.37, levelRequirement = 90, cost = { Mana = 157, }, },
-		[32] = { baseMultiplier = 1.43, levelRequirement = 90, cost = { Mana = 167, }, },
-		[33] = { baseMultiplier = 1.49, levelRequirement = 90, cost = { Mana = 179, }, },
-		[34] = { baseMultiplier = 1.55, levelRequirement = 90, cost = { Mana = 191, }, },
-		[35] = { baseMultiplier = 1.61, levelRequirement = 90, cost = { Mana = 204, }, },
-		[36] = { baseMultiplier = 1.68, levelRequirement = 90, cost = { Mana = 217, }, },
-		[37] = { baseMultiplier = 1.75, levelRequirement = 90, cost = { Mana = 232, }, },
-		[38] = { baseMultiplier = 1.83, levelRequirement = 90, cost = { Mana = 247, }, },
-		[39] = { baseMultiplier = 1.9, levelRequirement = 90, cost = { Mana = 263, }, },
-		[40] = { baseMultiplier = 1.98, levelRequirement = 90, cost = { Mana = 280, }, },
+		[1] = { additionalAttackTime = 0.6, baseMultiplier = 0.3, levelRequirement = 0, cost = { Mana = 10, }, },
+		[2] = { additionalAttackTime = 0.6, baseMultiplier = 0.33, levelRequirement = 3, cost = { Mana = 12, }, },
+		[3] = { additionalAttackTime = 0.6, baseMultiplier = 0.36, levelRequirement = 6, cost = { Mana = 14, }, },
+		[4] = { additionalAttackTime = 0.6, baseMultiplier = 0.4, levelRequirement = 10, cost = { Mana = 16, }, },
+		[5] = { additionalAttackTime = 0.6, baseMultiplier = 0.43, levelRequirement = 14, cost = { Mana = 18, }, },
+		[6] = { additionalAttackTime = 0.6, baseMultiplier = 0.46, levelRequirement = 18, cost = { Mana = 20, }, },
+		[7] = { additionalAttackTime = 0.6, baseMultiplier = 0.49, levelRequirement = 22, cost = { Mana = 22, }, },
+		[8] = { additionalAttackTime = 0.6, baseMultiplier = 0.52, levelRequirement = 26, cost = { Mana = 25, }, },
+		[9] = { additionalAttackTime = 0.6, baseMultiplier = 0.54, levelRequirement = 31, cost = { Mana = 27, }, },
+		[10] = { additionalAttackTime = 0.6, baseMultiplier = 0.57, levelRequirement = 36, cost = { Mana = 30, }, },
+		[11] = { additionalAttackTime = 0.6, baseMultiplier = 0.59, levelRequirement = 41, cost = { Mana = 33, }, },
+		[12] = { additionalAttackTime = 0.6, baseMultiplier = 0.62, levelRequirement = 46, cost = { Mana = 36, }, },
+		[13] = { additionalAttackTime = 0.6, baseMultiplier = 0.65, levelRequirement = 52, cost = { Mana = 40, }, },
+		[14] = { additionalAttackTime = 0.6, baseMultiplier = 0.68, levelRequirement = 58, cost = { Mana = 44, }, },
+		[15] = { additionalAttackTime = 0.6, baseMultiplier = 0.71, levelRequirement = 64, cost = { Mana = 48, }, },
+		[16] = { additionalAttackTime = 0.6, baseMultiplier = 0.74, levelRequirement = 66, cost = { Mana = 52, }, },
+		[17] = { additionalAttackTime = 0.6, baseMultiplier = 0.77, levelRequirement = 72, cost = { Mana = 56, }, },
+		[18] = { additionalAttackTime = 0.6, baseMultiplier = 0.8, levelRequirement = 78, cost = { Mana = 61, }, },
+		[19] = { additionalAttackTime = 0.6, baseMultiplier = 0.84, levelRequirement = 84, cost = { Mana = 66, }, },
+		[20] = { additionalAttackTime = 0.6, baseMultiplier = 0.87, levelRequirement = 90, cost = { Mana = 71, }, },
+		[21] = { additionalAttackTime = 0.6, baseMultiplier = 0.91, levelRequirement = 90, cost = { Mana = 77, }, },
+		[22] = { additionalAttackTime = 0.6, baseMultiplier = 0.94, levelRequirement = 90, cost = { Mana = 83, }, },
+		[23] = { additionalAttackTime = 0.6, baseMultiplier = 0.98, levelRequirement = 90, cost = { Mana = 89, }, },
+		[24] = { additionalAttackTime = 0.6, baseMultiplier = 1.03, levelRequirement = 90, cost = { Mana = 96, }, },
+		[25] = { additionalAttackTime = 0.6, baseMultiplier = 1.07, levelRequirement = 90, cost = { Mana = 103, }, },
+		[26] = { additionalAttackTime = 0.6, baseMultiplier = 1.11, levelRequirement = 90, cost = { Mana = 111, }, },
+		[27] = { additionalAttackTime = 0.6, baseMultiplier = 1.16, levelRequirement = 90, cost = { Mana = 119, }, },
+		[28] = { additionalAttackTime = 0.6, baseMultiplier = 1.21, levelRequirement = 90, cost = { Mana = 128, }, },
+		[29] = { additionalAttackTime = 0.6, baseMultiplier = 1.26, levelRequirement = 90, cost = { Mana = 137, }, },
+		[30] = { additionalAttackTime = 0.6, baseMultiplier = 1.31, levelRequirement = 90, cost = { Mana = 147, }, },
+		[31] = { additionalAttackTime = 0.6, baseMultiplier = 1.37, levelRequirement = 90, cost = { Mana = 157, }, },
+		[32] = { additionalAttackTime = 0.6, baseMultiplier = 1.43, levelRequirement = 90, cost = { Mana = 167, }, },
+		[33] = { additionalAttackTime = 0.6, baseMultiplier = 1.49, levelRequirement = 90, cost = { Mana = 179, }, },
+		[34] = { additionalAttackTime = 0.6, baseMultiplier = 1.55, levelRequirement = 90, cost = { Mana = 191, }, },
+		[35] = { additionalAttackTime = 0.6, baseMultiplier = 1.61, levelRequirement = 90, cost = { Mana = 204, }, },
+		[36] = { additionalAttackTime = 0.6, baseMultiplier = 1.68, levelRequirement = 90, cost = { Mana = 217, }, },
+		[37] = { additionalAttackTime = 0.6, baseMultiplier = 1.75, levelRequirement = 90, cost = { Mana = 232, }, },
+		[38] = { additionalAttackTime = 0.6, baseMultiplier = 1.83, levelRequirement = 90, cost = { Mana = 247, }, },
+		[39] = { additionalAttackTime = 0.6, baseMultiplier = 1.9, levelRequirement = 90, cost = { Mana = 263, }, },
+		[40] = { additionalAttackTime = 0.6, baseMultiplier = 1.98, levelRequirement = 90, cost = { Mana = 280, }, },
 	},
 	statSets = {
 		[1] = {
@@ -32173,6 +32388,8 @@ skills["WhirlingBladesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 20 },
@@ -32239,7 +32456,7 @@ skills["WhispersOfTheDamnedPlayer"] = {
 	baseTypeName = "Whispers of the Damned",
 	icon = "Art/2DArt/SkillIcons/ShadowDarkWhispers.dds",
 	color = 3,
-	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers your subsequent Attacks to deal extra Chaos damage. Does not break Stealth.",
+	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers subsequent Attacks you use or Trigger to deal extra Chaos damage. Does not break Stealth.",
 	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, },
 	castTime = 0.8,
 	qualityStats = {
@@ -32296,6 +32513,9 @@ skills["WhispersOfTheDamnedPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "whispers_of_the_damned",
 			baseFlags = {
+				area = true, -- Area type on a warcry
+				duration = true, -- duration stat with Duration type
+				warcry = true, -- Warcry + Nova types
 			},
 			constantStats = {
 				{ "dark_whispers_cry_share_%_damage", 25 },
@@ -32489,7 +32709,7 @@ skills["SpiritsOfSoleraiPlayer"] = {
 	baseTypeName = "Spirits of Solerai",
 	icon = "Art/2DArt/SkillIcons/SpiritsofSolerai.dds",
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
+	description = "While active, Fire Spells you or your Meta Minions use will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Fire] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -32546,6 +32766,8 @@ skills["SpiritsOfSoleraiPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "spirits_of_solerai",
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 12000 },
@@ -32664,6 +32886,8 @@ skills["SpiritsOfSoleraiSpell"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "spirits_of_solerai_spell",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -32675,6 +32899,7 @@ skills["SpiritsOfSoleraiSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
@@ -32724,4 +32949,134 @@ skills["SpiritsOfSoleraiSpell"] = {
 			},
 		},
 	}
-}			end
+}
+skills["AbyssalPactPlayer"] = {
+	name = "Abyssal Pact",
+	baseTypeName = "Abyssal Pact",
+	icon = "Art/2DArt/SkillIcons/AbyssDeathPactSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique5
+	color = 3,
+	description = "Sacrifice some of a damageable Minion's life to deal Physical damage in an area around it.",
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Multicastable] = true, [SkillType.Physical] = true, [SkillType.Minion] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, },
+	castTime = 0.7,
+	qualityStats = {
+		{ "active_skill_cast_speed_+%_final", 1, {  } },
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { critChance = 14, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { critChance = 14, levelRequirement = 3, cost = { Mana = 0, }, },
+		[3] = { critChance = 14, levelRequirement = 6, cost = { Mana = 0, }, },
+		[4] = { critChance = 14, levelRequirement = 10, cost = { Mana = 0, }, },
+		[5] = { critChance = 14, levelRequirement = 14, cost = { Mana = 0, }, },
+		[6] = { critChance = 14, levelRequirement = 18, cost = { Mana = 0, }, },
+		[7] = { critChance = 14, levelRequirement = 22, cost = { Mana = 0, }, },
+		[8] = { critChance = 14, levelRequirement = 26, cost = { Mana = 0, }, },
+		[9] = { critChance = 14, levelRequirement = 31, cost = { Mana = 0, }, },
+		[10] = { critChance = 14, levelRequirement = 36, cost = { Mana = 0, }, },
+		[11] = { critChance = 14, levelRequirement = 41, cost = { Mana = 0, }, },
+		[12] = { critChance = 14, levelRequirement = 46, cost = { Mana = 0, }, },
+		[13] = { critChance = 14, levelRequirement = 52, cost = { Mana = 0, }, },
+		[14] = { critChance = 14, levelRequirement = 58, cost = { Mana = 0, }, },
+		[15] = { critChance = 14, levelRequirement = 64, cost = { Mana = 0, }, },
+		[16] = { critChance = 14, levelRequirement = 66, cost = { Mana = 0, }, },
+		[17] = { critChance = 14, levelRequirement = 72, cost = { Mana = 0, }, },
+		[18] = { critChance = 14, levelRequirement = 78, cost = { Mana = 0, }, },
+		[19] = { critChance = 14, levelRequirement = 84, cost = { Mana = 0, }, },
+		[20] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[21] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[22] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[23] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[24] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[25] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[26] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[27] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[28] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[29] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[30] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[31] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[32] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[33] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[34] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[35] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[36] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[37] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[38] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[39] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[40] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+	},
+	statSets = {
+		[1] = {
+			label = "Abyssal Pact",
+			baseEffectiveness = 0.63999998569489,
+			incrementalEffectiveness = 0.12999999523163,
+			damageIncrementalEffectiveness = 0.0082000000402331,
+			statDescriptionScope = "abyssal_pact",
+			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
+			},
+			constantStats = {
+				{ "movement_speed_+%_final_while_performing_action", -70 },
+				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
+				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
+				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 25 },
+			},
+			stats = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+				"skeletal_chains_aoe_%_health_dealt_as_physical_damage",
+				"is_area_damage",
+				"can_perform_skill_while_moving",
+			},
+			notMinionStat = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+			},
+			levels = {
+				[1] = { 1, 3, 1, statInterpolation = { 1, 1, 1, }, actorLevel = 1, },
+				[2] = { 2, 3, 2, statInterpolation = { 1, 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 3, 5, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 3, 6, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 4, 8, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 5, 10, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 6, 12, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 7, 14, 8, statInterpolation = { 1, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 9, 16, 9, statInterpolation = { 1, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 10, 19, 10, statInterpolation = { 1, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 12, 23, 11, statInterpolation = { 1, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 14, 26, 12, statInterpolation = { 1, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 16, 30, 13, statInterpolation = { 1, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 19, 35, 14, statInterpolation = { 1, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 21, 40, 15, statInterpolation = { 1, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 25, 46, 16, statInterpolation = { 1, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 28, 52, 17, statInterpolation = { 1, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 32, 60, 18, statInterpolation = { 1, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 37, 68, 19, statInterpolation = { 1, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 42, 77, 20, statInterpolation = { 1, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 47, 88, 21, statInterpolation = { 1, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 54, 100, 22, statInterpolation = { 1, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 61, 114, 23, statInterpolation = { 1, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 69, 129, 24, statInterpolation = { 1, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 79, 146, 25, statInterpolation = { 1, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 90, 166, 26, statInterpolation = { 1, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 102, 189, 27, statInterpolation = { 1, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 115, 214, 28, statInterpolation = { 1, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 131, 244, 29, statInterpolation = { 1, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 149, 277, 30, statInterpolation = { 1, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 170, 315, 31, statInterpolation = { 1, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 193, 359, 32, statInterpolation = { 1, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 220, 408, 33, statInterpolation = { 1, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 250, 465, 34, statInterpolation = { 1, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 286, 530, 35, statInterpolation = { 1, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 326, 605, 36, statInterpolation = { 1, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 372, 691, 37, statInterpolation = { 1, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 426, 790, 38, statInterpolation = { 1, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 487, 904, 39, statInterpolation = { 1, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 558, 1036, 40, statInterpolation = { 1, 1, 1, }, actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}end
