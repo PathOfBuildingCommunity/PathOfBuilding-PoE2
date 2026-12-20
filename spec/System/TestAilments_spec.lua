@@ -29,6 +29,36 @@ describe("TestAilments", function()
 		assert.are.equals(1.1, build.calcsTab.mainOutput.PoisonEffMult)
 	end)
 
+	it("applies Unbound Avatar to Comet only while Unbound and respects Elemental Focus", function()
+		build.skillsTab:PasteSocketGroup("Comet 20/0  1\n")
+		local spec = build.spec
+		local invoker = spec.tree.ascendNameMap.Invoker
+		spec:SelectClass(invoker.classId)
+		spec:SelectAscendClass(invoker.ascendClassId)
+		spec:AllocNode(spec.nodes[64031]) -- ...and I Shall Rage
+		runCallback("OnFrame")
+
+		local baseHit = build.calcsTab.mainOutput.AverageHit
+		assert.True(baseHit > 0)
+		assert.are.equal(0, build.calcsTab.mainOutput.ShockChanceOnHit or 0)
+
+		build.configTab.input.Unbound = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		-- Hit ranges round to integer damage before averaging.
+		assert.near(1.5, output.AverageHit / baseHit, 0.001)
+		assert.True((output.ShockChanceOnHit or 0) > 0)
+		assert.True((output.IgniteDPS or 0) > 0)
+
+		build.skillsTab:PasteSocketGroup("Comet 20/0  1\nElemental Focus 1/0  1\n")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		runCallback("OnFrame")
+		assert.True(build.calcsTab.mainOutput.AverageHit > output.AverageHit)
+		assert.are.equal(0, build.calcsTab.mainOutput.ShockChanceOnHit or 0)
+		assert.are.equal(0, build.calcsTab.mainOutput.IgniteDPS or 0)
+	end)
+
 	it("uses damage after enemy resistance for the chance to Shock", function()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1\n")
 		build.configTab.input.enemyLightningResist = 0

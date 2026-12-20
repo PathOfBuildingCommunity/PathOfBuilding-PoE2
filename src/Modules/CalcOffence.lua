@@ -5483,8 +5483,10 @@ function calcs.offence(env, actor, activeSkill)
 			if not canDeal[damageType] or not allowsAilment(ailmentType) then
 				return false
 			end
-			-- check against input valid types
-			if ((defaultDamageTypes and defaultDamageTypes[damageType])
+			-- Unbound expands the eligible hit damage types, subject to the same ailment restrictions.
+			local unbound = (ailmentType == "Shock" or ailmentType == "Ignite" or ailmentType == "Chill" or ailmentType == "Freeze")
+				and skillModList:Flag(cfg, "AllDamageContributesToElementalAilments")
+			if (unbound or (defaultDamageTypes and defaultDamageTypes[damageType])
 				or (ailmentData[ailmentType] and damageType == ailmentData[ailmentType].associatedType)) then
 				if skillModList:Flag(cfg, damageType.."Cannot"..ailmentType) or skillModList:Flag(cfg, "Cannot"..ailmentType) then
 					return false
