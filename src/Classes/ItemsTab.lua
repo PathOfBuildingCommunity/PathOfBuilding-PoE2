@@ -54,7 +54,7 @@ local socketDropList = {
 	{ label = colorCodes.SCION.."S", color = "W" }
 }
 
-local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
+local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
 
 local characterRuneSlotList = {
 	{ "Helmet Rune #1", "helmet", "Helmet Rune 1" },
@@ -280,6 +280,10 @@ function ItemsTabClass:ItemsTab(build)
 				setSlot.shown = function()
 					return self.activeItemSet.weaponSet == set
 				end
+			end
+		elseif slotName:match("^Charm") and slot.slotNum > 3 then
+			slot.shown = function()
+				return slot.slotNum <= (self.activeItemSet.charmLimit or 0)
 			end
 		elseif slotName == "Ring 3" then
 			slot.shown = function()
@@ -2879,6 +2883,30 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 	end
 end
 
+-- Keep the original three slots available for planning, but unequip excess
+-- charms when this set loses capacity. Never leave an item in a hidden slot.
+function ItemsTabClass:ReconcileCharmSlots(limit)
+	local itemSet = self.activeItemSet
+	local keep = m_max(3, limit)
+	if itemSet.charmLimit and limit < itemSet.charmLimit then
+		keep = limit
+	end
+	itemSet.charmLimit = limit
+	local changed = false
+	for index = keep + 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		if slot.selItemId ~= 0 then
+			slot:SetSelItemId(0)
+			slot.active = false
+			itemSet[slot.slotName].active = false
+			slot.controls.activate.state = false
+			slot:Populate()
+			changed = true
+		end
+	end
+	return changed
+end
+
 -- Ensure weapon 2 slots remain valid if keystone-dependent restrictions change
 function ItemsTabClass:ValidateWeaponSlots(flagState)
 	local activeSetChanged = false
@@ -4800,6 +4828,11 @@ function ItemsTabClass:RestoreUndoState(state)
 	end
 	self.activeItemSetId = state.activeItemSetId
 	self.activeItemSet = self.itemSets[self.activeItemSetId]
+	for index = 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		slot.active = self.activeItemSet[slot.slotName].active
+		slot.controls.activate.state = slot.active
+	end
 	for slotName, slot in pairs(self.runeSlots) do
 		slot:SelByValue(self.activeItemSet[slotName].runeName, "name")
 	end
