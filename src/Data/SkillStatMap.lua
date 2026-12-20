@@ -1811,8 +1811,11 @@ return function(mod, flag, skill)
 ["base_deal_no_chaos_damage"] = {
 	flag("DealNoChaos"),
 },
+["base_deal_no_damage"] = {
+	flag("DealNoDamage"),
+},
 ["base_deal_no_damage_over_time"] = {
-	flag("DealNoDamage")
+	flag("DealNoDamageOverTime"),
 },
 ["all_damage_can_ignite"] = {
 	flag("PhysicalCanIgnite"),

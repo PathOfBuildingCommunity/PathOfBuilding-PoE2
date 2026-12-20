@@ -2900,8 +2900,10 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		build.skillsTab:PasteSocketGroup("skillId:ParryPlayer Parry 20/0  1")
 		build.skillsTab:PasteSocketGroup("Rolling Slam 20/0  1")
+		local group = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
+		group.gemList[1].statSet = { RollingSlamPlayer = 2 } -- First Slam
 		runCallback("OnFrame")
-		assert.is_not_nil(selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "RollingSlamPlayer"))
+		assert.is_not_nil(selectActiveSkillById(group, "RollingSlamPlayer"))
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()
