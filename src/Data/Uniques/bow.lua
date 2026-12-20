@@ -122,6 +122,7 @@ Projectiles Split towards +2 targets
 ]],[[
 The Flame of Hope
 Tribal Bow
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Blazing Vortex
 Targets can be affected by +1 of your Poisons at the same time
@@ -150,6 +151,7 @@ Crude Bow
 ]],[[
 Windripper
 Greatbow
+League: Conquerors of Wraeclast
 Implicits: 3
 Grants Skill: Level (1-20) Perfect Squall
 +20% to Maximum Quality

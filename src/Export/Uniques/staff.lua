@@ -15,6 +15,7 @@ UniqueSpellsThatCostLifeGainDamageAsExtraPhys1
 ]],[[
 Ervig's Cane
 Druidic Staff
+League: Conquerors of Wraeclast
 UniqueAreaOfEffect2
 UniqueCannotBeLightStunnedWhileChanneling1
 UniqueCrushHeavilyStunnedEnemies1
@@ -27,6 +28,7 @@ UniqueStunDamageIncrease4
 ]],[[
 Screamcatcher
 Roaring Staff
+League: Conquerors of Wraeclast
 UniqueDealNoElementalDamage1
 UniqueEnemiesYouPinArePacified1
 UniqueEternalScreamsSkill1
@@ -119,6 +121,7 @@ UniqueIncreasedCastSpeed5
 ]],[[
 The Watcher in the Dark
 Rotwood Oar
+League: Conquerors of Wraeclast
 Selected Variant: 1
 Variant: Unrevealed
 Variant: Ally Elemental Resistances
@@ -170,6 +173,7 @@ UniqueIncreasedCastSpeed16
 [[
 Ako's Answer
 Barrier Quarterstaff
+League: Conquerors of Wraeclast
 UniqueBellsAreImmuneToElementalAilments1
 UniqueBellSkillLimit1
 UniqueBellSkillsAreAncestrallyBoosted1

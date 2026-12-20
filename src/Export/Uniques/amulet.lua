@@ -5,6 +5,7 @@ return {
 [[
 Bonemeld
 Gold Amulet
+League: Conquerors of Wraeclast
 UniqueAllAttributes21
 UniqueArmourPerUndeadMinion1
 UniqueBlockPerUndeadMinion1
@@ -13,6 +14,7 @@ UniqueMinionReviveSpeed5
 ]],[[
 Dreadroar
 Bloodstone Amulet
+League: Conquerors of Wraeclast
 UniqueAddedPhysicalDamage13
 UniqueBearMaul1
 UniqueFeral1
@@ -24,6 +26,7 @@ UniqueStunDamageIncrease5
 ]],[[
 Fellflight
 Stellar Amulet
+League: Conquerors of Wraeclast
 UniqueAddedFireDamage2
 UniqueAddedLightningDamage4
 UniqueFeral1
@@ -35,6 +38,7 @@ UniqueWyvernRend1
 ]],[[
 Hinekora's Will
 Stellar Amulet
+League: Conquerors of Wraeclast
 ForesightUnique__1
 UniqueChanceToAvoidCooldown1
 UniqueDamageTakenGainedAsLife3
@@ -44,6 +48,7 @@ UniqueLifeManaRecoupSpeedChance1
 ]],[[
 Nighthowl
 Lunar Amulet
+League: Conquerors of Wraeclast
 UniqueAddedColdDamage4
 UniqueColdResist38
 UniqueFeral1
@@ -55,6 +60,7 @@ UniqueWerewolfShred1
 ]],[[
 Reins of the Lord
 Scarlet Pendant
+League: Conquerors of Wraeclast
 UniqueBleedEffect2
 UniqueGainCorruptedBloodEqualToLifeLost1
 UniqueGainPetrifiedBloodOnMaxCorruptedBlood1
@@ -344,6 +350,7 @@ UniqueNoCriticalStrikeMultiplier1
 ]],[[
 Vile Communion
 Lapis Amulet
+League: Conquerors of Wraeclast
 UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1
 UniqueGlobalChaosSpellGemsLevel1
 UniqueManaFlaskChargeGainFromPowerCharges1

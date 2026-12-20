@@ -23,6 +23,7 @@ Implicits: 1
 ]],[[
 Caged Mammoth
 Titan Mitts
+League: Conquerors of Wraeclast
 {tags:defences,armour}(80-110)% increased Armour
 {tags:physical_damage,damage,physical,attack}Adds 10 to 15 Physical Damage to Attacks
 Aftershocks of Slam skills have (10-20)% chance to create Jagged Ground
@@ -87,6 +88,7 @@ Knockback direction is reversed
 ]],[[
 The Celestial Brace
 Destroyer Mitts
+League: Conquerors of Wraeclast
 {tags:defences,armour}(140-200)% increased Armour
 {tags:physical_damage,damage,physical,attack}Adds (12-16) to (24-30) Physical Damage to Attacks
 (10-15)% increased Block chance
@@ -419,6 +421,7 @@ Inflict Lightning Exposure on Critical Hit
 ]],[[
 Dreamer's Benediction
 Spiral Wraps
+League: Conquerors of Wraeclast
 Requires Level 55
 Implicits: 1
 Grants Skill: Level (1-20) Chayula's Grasp

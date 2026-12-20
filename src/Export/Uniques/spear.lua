@@ -41,6 +41,7 @@ UniqueProjectileDamageIfMeleeHitRecently1
 ]],[[
 Riptide
 Seaglass Spear
+League: Conquerors of Wraeclast
 UniqueDamageAsExtraColdAgainstFrozenEnemies1
 UniqueDexterity49
 UniqueFreezeBuildupAgainstParriedEnemies1

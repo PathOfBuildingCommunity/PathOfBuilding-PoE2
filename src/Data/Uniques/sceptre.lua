@@ -5,6 +5,7 @@ return {
 [[
 Death's Hand
 Clasped Sceptre
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Heart of Ice
 (30-50)% increased Spirit
@@ -16,6 +17,7 @@ Grants Skill: Level (1-20) Heart of Ice
 ]],[[
 Hand of Weeping Black
 Rattling Sceptre
+League: Conquerors of Wraeclast
 Requires Level 26
 Implicits: 1
 Grants Skill: Level (1-20) Skeletal Warrior Minion
@@ -164,6 +166,7 @@ You can have any number of Companions of different types
 ]],[[
 The Sands of Time
 Chronal Sceptre
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Transience
 {tags:skill}Grants Skill: Level (1-20) Suspend in Time

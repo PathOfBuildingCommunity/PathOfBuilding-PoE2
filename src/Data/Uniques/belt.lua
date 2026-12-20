@@ -5,6 +5,7 @@ return {
 [[
 Belmund's Bandolier
 Loaded Belt
+League: Conquerors of Wraeclast
 Implicits: 3
 {tags:charm}Has (1-2) Charm Slot
 Grenade Skills have +1 Cooldown Use
@@ -125,6 +126,7 @@ Implicits: 4
 ]],[[
 Siegebreaker
 Ornate Belt
+League: Conquerors of Wraeclast
 Requires Level 50
 Implicits: 3
 Grants Skill: Level (1-20) Bunkerbuster
@@ -138,6 +140,7 @@ Grants Skill: Level (1-20) Bunkerbuster
 ]],[[
 Solerai's Radiance
 Plate Belt
+League: Conquerors of Wraeclast
 Requires Level 45
 Implicits: 3
 Grants Skill: Level (1-20) Blazing Glare

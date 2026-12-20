@@ -121,6 +121,7 @@ UniqueFireResist12
 ]],[[
 The Leviathan
 Chieftain Cuirass
+League: Conquerors of Wraeclast
 UniqueFireAndColdResistance1
 UniqueGainLeviathanPlates1
 UniqueIncreasedSpirit18
@@ -358,6 +359,7 @@ GlobalCooldownRecoveryUnique__2
 ]],[[
 The Wanderer
 Leather Vest
+League: Conquerors of Wraeclast
 UniqueAilmentThreshold3
 UniqueExperienceIncrease2
 UniqueExperiencePerLevel1
@@ -529,6 +531,7 @@ UniqueMinionsHaveUnholyMight1
 [[
 Daresso's Defiance
 Gladiator Armour
+League: Conquerors of Wraeclast
 UniqueArmourAppliesToElementalDamagePerXChanceToDeflect1
 UniqueGainDaressosDance1
 UniqueLocalIncreasedArmourAndEvasion36
@@ -884,6 +887,7 @@ UniqueWitherNeverExpires1
 ]],[[
 Sorrowshroud
 Ascetic Garb
+League: Conquerors of Wraeclast
 Base Type Id: Metadata/Items/Armours/BodyArmours/FourBodyDexInt8
 UniqueDexterity49
 UniqueIncreasedCriticalStrikeChanceForAmbushingHits1

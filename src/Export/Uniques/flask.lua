@@ -40,6 +40,7 @@ UniqueFlaskChargesUsed3
 [[
 Cradle of Blood
 Anemic Flask
+League: Conquerors of Wraeclast
 UniqueFlaskChargeGainFromLifeCosts1
 UniqueFlaskConsumesChargesToGrantBloodwell1
 UniqueFlaskExtraCharges3

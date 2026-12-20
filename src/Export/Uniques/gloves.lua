@@ -22,6 +22,7 @@ Version: Current
 ]],[[
 Caged Mammoth
 Titan Mitts
+League: Conquerors of Wraeclast
 UniqueAddedPhysicalDamage12
 UniqueAftershockChance2
 UniqueGloryGeneration1
@@ -83,6 +84,7 @@ UniqueEnemyKnockbackDirectionReversed1
 ]],[[
 The Celestial Brace
 Destroyer Mitts
+League: Conquerors of Wraeclast
 UniqueAddedPhysicalDamage11
 UniqueBlockChanceIncrease2
 UniqueCannotBeArmourBroken1
@@ -404,6 +406,7 @@ UniqueLightningExposureOnCrit1
 ]],[[
 Dreamer's Benediction
 Spiral Wraps
+League: Conquerors of Wraeclast
 UniqueChayulasGraspSkill1
 UniqueCurseDuration1
 UniqueIncreasedCastSpeed23

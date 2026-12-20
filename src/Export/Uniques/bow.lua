@@ -121,6 +121,7 @@ UniqueProjectilesSplitCount1
 ]],[[
 The Flame of Hope
 Tribal Bow
+League: Conquerors of Wraeclast
 IgniteSpeedAppliesToProliferationDelay1
 UniqueAvatarOfFire1
 UniqueBlazingVortexSkill1
@@ -146,6 +147,7 @@ UniqueQuiverModifierEffect1
 ]],[[
 Windripper
 Greatbow
+League: Conquerors of Wraeclast
 UniqueAilmentMagnitude1
 UniqueDamageGainedAsCold3
 UniqueDamageGainedAsLightning2
