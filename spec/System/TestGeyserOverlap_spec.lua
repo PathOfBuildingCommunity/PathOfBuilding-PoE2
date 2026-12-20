@@ -48,7 +48,7 @@ describe("TestGeyserOverlap", function()
 
 	before_each(function()
 		newBuild()
-		build.skillsTab:PasteSocketGroup("Geyser 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:GeyserPlayer Geyser 20/0  1")
 		runCallback("OnFrame")
 		selectGeyser()
 	end)

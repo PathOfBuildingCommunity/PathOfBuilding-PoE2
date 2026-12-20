@@ -4,7 +4,7 @@
 -- Other active skills
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["TriggeredAbyssalApparitionPlayer"] = {
 	name = "Abyssal Apparition",
@@ -10851,10 +10851,10 @@ skills["ManifestWeaponPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
-			minionHasItemSet = true,
-			minionUses = {
-				["Weapon 1"] = true,
-			},
+	minionHasItemSet = true,
+	minionUses = {
+		["Weapon 1"] = true,
+	},
 	statSets = {
 		[1] = {
 			label = "Manifest Weapon",
@@ -11188,6 +11188,14 @@ skills["SupportMedvedsFelling"] = {
 			label = "Medved's Felling",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
+					flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+				},
+				["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+					mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -12269,7 +12277,7 @@ skills["SupportMorrigansInsight"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Morrigan's Insight",
@@ -12800,13 +12808,11 @@ skills["ParryPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "parry",
 			statMap = {
-				["base_maximum_active_block_distance_for_non_projectiles"] = {
-					skill("parryRangeNonProj", nil),
-					div = 10,
+				["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+					mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 				},
-				["base_maximum_active_block_distance_for_projectiles"] = {
-					skill("parryRangeProj", nil),
-					div = 10,
+				["off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+					mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 				},
 			},
 			baseFlags = {
@@ -14110,6 +14116,7 @@ skills["WyvernRendPlayer"] = {
 	name = "Rend",
 	baseTypeName = "Rend",
 	icon = "Art/2DArt/SkillIcons/DruidWyvernSwipe.dds",
+	fromItem = true, -- granted by UniqueWyvernRend1
 	color = 4,
 	description = "Shapeshift into a Wyvern and perform a wide slash with your wingtip claws. Consumes a Power Charge if possible to grant you a Buff that gives you extra Lightning damage. While you have the Buff, Rend covers a much larger area but is slower.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Shapeshift] = true, [SkillType.Wyvern] = true, [SkillType.ConsumesCharges] = true, [SkillType.Duration] = true, },
@@ -18509,9 +18516,9 @@ skills["TemperWeaponPlayer"] = {
 		[39] = { cooldown = 1, levelRequirement = 90, storedUses = 1, cost = { ManaPerMinute = 4319, }, },
 		[40] = { cooldown = 1, levelRequirement = 90, storedUses = 1, cost = { ManaPerMinute = 4596, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:TemperWeaponStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:TemperWeaponStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Temper Weapon",
@@ -19884,11 +19891,11 @@ skills["SupportUhtredsRitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+				["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", varList = { "UsingLifeFlask", "UsedLifeFlaskInPast8Sec" } }),
 				},
-				["base_mana_cost_efficiency_+%_during_mana_flask"] = {
-					mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+				["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
+					mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", varList = { "UsingManaFlask", "UsedManaFlaskInPast8Sec" } }),
 				},
 			},
 			baseFlags = {
@@ -21388,208 +21395,209 @@ skills["AncientGiftsPlayer"] = {
 		},
 	}
 }
-			skills["BloodbarrierPlayer"] = {
-				name = "Bloodbarrier",
-				baseTypeName = "Bloodbarrier",
-				fromItem = true,
-				skillTypes = { [SkillType.Duration] = true,	[SkillType.AttackInPlace] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true },
-				cannotBeSupported = true,
-				castTime = 0,
-				levels = {
-					[1] = { levelRequirement = 0, },
+skills["BloodbarrierPlayer"] = {
+	name = "Bloodbarrier",
+	baseTypeName = "Bloodbarrier",
+	fromItem = true,
+	skillTypes = { [SkillType.Duration] = true,	[SkillType.AttackInPlace] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true },
+	cannotBeSupported = true,
+	castTime = 0,
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Corrupted Blood",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["base_physical_damage_%_of_maximum_life_to_deal_per_minute"] = {
+					skill("PhysicalDot", nil, { type = "PercentStat", stat = "Life", percent = 1 }),
 				},
-				statSets = {
-					[1] = {
-						label = "Corrupted Blood",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						statMap = {
-							["base_physical_damage_%_of_maximum_life_to_deal_per_minute"] = {
-								skill("PhysicalDot", nil, { type = "PercentStat", stat = "Life", percent = 1 }),
-							},
-						},
-						baseFlags = {
-							duration = true,
-						},
-						baseMods = {
-							skill("debuff", true),
-							flag("dotIsCorruptingBlood"),
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+			},
+			baseFlags = {
+				duration = true,
+			},
+			baseMods = {
+				skill("debuff", true),
+				flag("dotIsCorruptingBlood"),
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
-			skills["EnemyExplode"] = {
-				name = "On Kill Monster Explosion",
-				hidden = true,
-				color = 4,
-				skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
-				castTime = 0,
-				levels = {
-					[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
-				},
-				preDamageFunc = function(activeSkill, output)
-					output.ExplodeChance = 0
-					local statSet = activeSkill.activeEffect.statSet or activeSkill.activeEffect.statSetCalcs
-					if statSet.index ~= 3 then
-						local allExplodeMods = activeSkill.skillModList:Tabulate("LIST", activeSkill.skillCfg, "ExplodeMod")
-						for _, explodeMod in ipairs(allExplodeMods) do
-							local activeEffectSource = activeSkill.activeEffect.srcInstance.explodeSource.modSource or "Tree:"..activeSkill.activeEffect.srcInstance.explodeSource.id
-							if explodeMod.mod.source == activeEffectSource then
-								local explodeMod = explodeMod.value
-								if explodeMod.type == "RandomElement" then
-									activeSkill.skillData["FireEffectiveExplodePercentage"] = explodeMod.amount / 3
-									activeSkill.skillData["ColdEffectiveExplodePercentage"] = explodeMod.amount / 3
-									activeSkill.skillData["LightningEffectiveExplodePercentage"] = explodeMod.amount / 3
-								else
-									activeSkill.skillData[explodeMod.type.."EffectiveExplodePercentage"] = explodeMod.amount
-								end
-								output.ExplodeChance = statSet.index == 2 and 1 or explodeMod.value / 100
-							end
-						end
+skills["EnemyExplode"] = {
+	name = "On Kill Monster Explosion",
+	hidden = true,
+	color = 4,
+	skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
+	castTime = 0,
+	levels = {
+		[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
+	},
+	preDamageFunc = function(activeSkill, output)
+		output.ExplodeChance = 0
+		local statSet = activeSkill.activeEffect.statSet or activeSkill.activeEffect.statSetCalcs
+		if statSet.index ~= 3 then
+			local allExplodeMods = activeSkill.skillModList:Tabulate("LIST", activeSkill.skillCfg, "ExplodeMod")
+			for _, explodeMod in ipairs(allExplodeMods) do
+				local activeEffectSource = activeSkill.activeEffect.srcInstance.explodeSource.modSource or "Tree:"..activeSkill.activeEffect.srcInstance.explodeSource.id
+				if explodeMod.mod.source == activeEffectSource then
+					local explodeMod = explodeMod.value
+					if explodeMod.type == "RandomElement" then
+						activeSkill.skillData["FireEffectiveExplodePercentage"] = explodeMod.amount / 3
+						activeSkill.skillData["ColdEffectiveExplodePercentage"] = explodeMod.amount / 3
+						activeSkill.skillData["LightningEffectiveExplodePercentage"] = explodeMod.amount / 3
 					else
-						local typeAmountChances = { }
-						local explodeModList = activeSkill.skillModList:List(activeSkill.skillCfg, "ExplodeMod")
-						for _, explodeMod in ipairs(explodeModList) do
-							local amountChance = typeAmountChances[explodeMod.type] or { }
-							amountChance[explodeMod.amount] = (amountChance[explodeMod.amount] or 0) + explodeMod.value / 100
-							typeAmountChances[explodeMod.type] = amountChance
-						end
-						for type, amountChance in pairs(typeAmountChances) do
-							local physExplodeChance = 0
-							for amount, chance in pairs(amountChance) do
-								local amountXChance = amount * chance
-								if type == "RandomElement" then
-									activeSkill.skillData["FireEffectiveExplodePercentage"] = (activeSkill.skillData["FireEffectiveExplodePercentage"] or 0) + amountXChance / 3
-									activeSkill.skillData["ColdEffectiveExplodePercentage"] = (activeSkill.skillData["ColdEffectiveExplodePercentage"] or 0) + amountXChance / 3
-									activeSkill.skillData["LightningEffectiveExplodePercentage"] = (activeSkill.skillData["LightningEffectiveExplodePercentage"] or 0) + amountXChance / 3
-								else
-									activeSkill.skillData[type.."EffectiveExplodePercentage"] = (activeSkill.skillData[type.."EffectiveExplodePercentage"] or 0) + amountXChance
-								end
-								if type == "Physical" then
-									physExplodeChance = 1 - ((1 - physExplodeChance) * (1 - chance))
-								end
-								output.ExplodeChance = 1 - ((1 - output.ExplodeChance) * (1 - chance))
-							end
-							if type == "Physical" and physExplodeChance ~= 0 then
-								activeSkill.skillModList:NewMod("CalcArmourAsThoughDealing", "MORE", 100 / math.min(physExplodeChance, 1) - 100)
-							end
-						end
+						activeSkill.skillData[explodeMod.type.."EffectiveExplodePercentage"] = explodeMod.amount
 					end
-					output.ExplodeChance = math.min(output.ExplodeChance * 100, 100)
-				end,
-				statSets = {
-					[1] = {
-						label = "This Source Only",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-							skill("hitChanceIsExplodeChance", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-					[2] = {
-						label = "This Source Only, Ignoring Chance",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-					[3] = {
-						label = "Average of All Sources",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-				}
-			}
+					output.ExplodeChance = statSet.index == 2 and 1 or explodeMod.value / 100
+				end
+			end
+		else
+			local typeAmountChances = { }
+			local explodeModList = activeSkill.skillModList:List(activeSkill.skillCfg, "ExplodeMod")
+			for _, explodeMod in ipairs(explodeModList) do
+				local amountChance = typeAmountChances[explodeMod.type] or { }
+				amountChance[explodeMod.amount] = (amountChance[explodeMod.amount] or 0) + explodeMod.value / 100
+				typeAmountChances[explodeMod.type] = amountChance
+			end
+			for type, amountChance in pairs(typeAmountChances) do
+				local physExplodeChance = 0
+				for amount, chance in pairs(amountChance) do
+					local amountXChance = amount * chance
+					if type == "RandomElement" then
+						activeSkill.skillData["FireEffectiveExplodePercentage"] = (activeSkill.skillData["FireEffectiveExplodePercentage"] or 0) + amountXChance / 3
+						activeSkill.skillData["ColdEffectiveExplodePercentage"] = (activeSkill.skillData["ColdEffectiveExplodePercentage"] or 0) + amountXChance / 3
+						activeSkill.skillData["LightningEffectiveExplodePercentage"] = (activeSkill.skillData["LightningEffectiveExplodePercentage"] or 0) + amountXChance / 3
+					else
+						activeSkill.skillData[type.."EffectiveExplodePercentage"] = (activeSkill.skillData[type.."EffectiveExplodePercentage"] or 0) + amountXChance
+					end
+					if type == "Physical" then
+						physExplodeChance = 1 - ((1 - physExplodeChance) * (1 - chance))
+					end
+					output.ExplodeChance = 1 - ((1 - output.ExplodeChance) * (1 - chance))
+				end
+				if type == "Physical" and physExplodeChance ~= 0 then
+					activeSkill.skillModList:NewMod("CalcArmourAsThoughDealing", "MORE", 100 / math.min(physExplodeChance, 1) - 100)
+				end
+			end
+		end
+		output.ExplodeChance = math.min(output.ExplodeChance * 100, 100)
+	end,
+	statSets = {
+		[1] = {
+			label = "This Source Only",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+				skill("hitChanceIsExplodeChance", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+		[2] = {
+			label = "This Source Only, Ignoring Chance",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+		[3] = {
+			label = "Average of All Sources",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+	}
+}
 
-			skills["ThornsPlayer"] = {
-				name = "Thorns",
-				hidden = true,
-				fromItem = true,
-				skillTypes = { [SkillType.Damage] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Thorns",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				}
-			}
+skills["ThornsPlayer"] = {
+	name = "Thorns",
+	hidden = true,
+	fromItem = true,
+	skillTypes = { [SkillType.Damage] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Thorns",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	}
+}
 
 skills["TriggeredAcceleratedGrowthOnDrenchPlayer"] = {
 	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerAcceleratedGrowthOnDrench1
 	color = 4,
 	description = "Spawn a verdant flower that grows and explodes.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, },
@@ -21715,6 +21723,7 @@ skills["ArcticTombPlayer"] = {
 	name = "Arctic Tomb",
 	baseTypeName = "Arctic Tomb",
 	icon = "Art/2DArt/SkillIcons/ArcticTombSkill.dds",
+	fromItem = true, -- granted by UniqueArcticTombSkill1
 	color = 4,
 	description = "While active, periodically grants stages of an icy barrier that gives you more Armour per stage. Being Hit by an Enemy while you have this buff consumes all stages to Trigger Arctic Force, releasing a burst of Cold Spell damage around you.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Cold] = true, [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.GainsStages] = true, [SkillType.AttackInPlace] = true, },
@@ -21830,6 +21839,7 @@ skills["TriggeredArcticTombPlayer"] = {
 	name = "Arctic Force",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ArcticTombSkill.dds",
+	fromItem = true, -- granted by UniqueArcticTombSkill1
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Cold] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, [SkillType.Hit] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -21952,6 +21962,7 @@ skills["AssassinsMarkPlayer"] = {
 	name = "Assassin's Mark",
 	baseTypeName = "Assassin's Mark",
 	icon = "Art/2DArt/SkillIcons/AssassinMarkedForDeathSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow1Notable4
 	color = 4,
 	description = "Mark a target, making them more susceptible to being Immobilised. Immobilising the target Activates the Mark, inflicting potent Critical Weakness and Consuming the Mark.",
 	skillTypes = { [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Mark] = true, [SkillType.Cooldown] = true, [SkillType.Limit] = true, [SkillType.UsableWhileMounted] = true, },
@@ -22079,6 +22090,7 @@ skills["BatwingBrumePlayer"] = {
 	name = "Batwing Brume",
 	baseTypeName = "Batwing Brume",
 	icon = "Art/2DArt/BuffIcons/BelmundsBane.dds",
+	fromItem = true, -- granted by UniqueBatwingBrumeSkill1
 	color = 4,
 	description = "Dissolve into a swarm of bats, reappearing at target location and setting loose a Storm of bats. The Storm rapidly deals Attack damage to Enemies in it, and grants more Evasion to Allies.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Duration] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Movement] = true, [SkillType.Storm] = true, [SkillType.Hit] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, },
@@ -22204,6 +22216,7 @@ skills["BeetleSwarmPlayer"] = {
 	name = "Beetle Swarm",
 	baseTypeName = "Beetle Swarm",
 	icon = "Art/2DArt/BuffIcons/Beetlebite.dds",
+	fromItem = true, -- granted by UniqueGrantsBeetleSwarmSkill1
 	color = 4,
 	description = "Harness Kelari's power to passively summon Beetle Minions to your aid and Consume Corpses in your Presence to cause even more to burst forth. The Beetles rush towards enemies and explode, Breaking their Armour.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.Persistent] = true, [SkillType.HasReservation] = true, [SkillType.MinionsAreUndamagable] = true, [SkillType.OngoingSkill] = true, [SkillType.TargetsDestructibleCorpses] = true, [SkillType.TargetsDestructibleRareCorpses] = true, [SkillType.AttackInPlace] = true, [SkillType.Duration] = true, [SkillType.AffectedByCooldownRate] = true, },
@@ -22327,6 +22340,7 @@ skills["BlazingGlarePlayer"] = {
 	name = "Blazing Glare",
 	baseTypeName = "Blazing Glare",
 	icon = "Art/2DArt/SkillIcons/SoleraisRadiance.dds",
+	fromItem = true, -- granted by UniqueGrantsBlazingGlareSkill1
 	color = 4,
 	description = "When Hit, release a Nova of fiery vengeance, dealing Spell Fire Damage and Blinding enemies Hit.",
 	skillTypes = { [SkillType.Cooldown] = true, [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Nova] = true, [SkillType.InbuiltTrigger] = true, [SkillType.AreaSpell] = true, [SkillType.Hit] = true, },
@@ -22337,53 +22351,53 @@ skills["BlazingGlarePlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 1, critChance = 5, levelRequirement = 0, storedUses = 1, },
-		[2] = { cooldown = 1, critChance = 5, levelRequirement = 3, storedUses = 1, },
-		[3] = { cooldown = 1, critChance = 5, levelRequirement = 6, storedUses = 1, },
-		[4] = { cooldown = 1, critChance = 5, levelRequirement = 10, storedUses = 1, },
-		[5] = { cooldown = 1, critChance = 5, levelRequirement = 14, storedUses = 1, },
-		[6] = { cooldown = 1, critChance = 5, levelRequirement = 18, storedUses = 1, },
-		[7] = { cooldown = 1, critChance = 5, levelRequirement = 22, storedUses = 1, },
-		[8] = { cooldown = 1, critChance = 5, levelRequirement = 26, storedUses = 1, },
-		[9] = { cooldown = 1, critChance = 5, levelRequirement = 31, storedUses = 1, },
-		[10] = { cooldown = 1, critChance = 5, levelRequirement = 36, storedUses = 1, },
-		[11] = { cooldown = 1, critChance = 5, levelRequirement = 41, storedUses = 1, },
-		[12] = { cooldown = 1, critChance = 5, levelRequirement = 46, storedUses = 1, },
-		[13] = { cooldown = 1, critChance = 5, levelRequirement = 52, storedUses = 1, },
-		[14] = { cooldown = 1, critChance = 5, levelRequirement = 58, storedUses = 1, },
-		[15] = { cooldown = 1, critChance = 5, levelRequirement = 64, storedUses = 1, },
-		[16] = { cooldown = 1, critChance = 5, levelRequirement = 66, storedUses = 1, },
-		[17] = { cooldown = 1, critChance = 5, levelRequirement = 72, storedUses = 1, },
-		[18] = { cooldown = 1, critChance = 5, levelRequirement = 78, storedUses = 1, },
-		[19] = { cooldown = 1, critChance = 5, levelRequirement = 84, storedUses = 1, },
-		[20] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[21] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[22] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[23] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[24] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[25] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[26] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[27] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[28] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[29] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[30] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[31] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[32] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[33] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[34] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[35] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[36] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[37] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[38] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[39] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[40] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
+		[1] = { cooldown = 1, critChance = 7, levelRequirement = 0, storedUses = 1, },
+		[2] = { cooldown = 1, critChance = 7, levelRequirement = 3, storedUses = 1, },
+		[3] = { cooldown = 1, critChance = 7, levelRequirement = 6, storedUses = 1, },
+		[4] = { cooldown = 1, critChance = 7, levelRequirement = 10, storedUses = 1, },
+		[5] = { cooldown = 1, critChance = 7, levelRequirement = 14, storedUses = 1, },
+		[6] = { cooldown = 1, critChance = 7, levelRequirement = 18, storedUses = 1, },
+		[7] = { cooldown = 1, critChance = 7, levelRequirement = 22, storedUses = 1, },
+		[8] = { cooldown = 1, critChance = 7, levelRequirement = 26, storedUses = 1, },
+		[9] = { cooldown = 1, critChance = 7, levelRequirement = 31, storedUses = 1, },
+		[10] = { cooldown = 1, critChance = 7, levelRequirement = 36, storedUses = 1, },
+		[11] = { cooldown = 1, critChance = 7, levelRequirement = 41, storedUses = 1, },
+		[12] = { cooldown = 1, critChance = 7, levelRequirement = 46, storedUses = 1, },
+		[13] = { cooldown = 1, critChance = 7, levelRequirement = 52, storedUses = 1, },
+		[14] = { cooldown = 1, critChance = 7, levelRequirement = 58, storedUses = 1, },
+		[15] = { cooldown = 1, critChance = 7, levelRequirement = 64, storedUses = 1, },
+		[16] = { cooldown = 1, critChance = 7, levelRequirement = 66, storedUses = 1, },
+		[17] = { cooldown = 1, critChance = 7, levelRequirement = 72, storedUses = 1, },
+		[18] = { cooldown = 1, critChance = 7, levelRequirement = 78, storedUses = 1, },
+		[19] = { cooldown = 1, critChance = 7, levelRequirement = 84, storedUses = 1, },
+		[20] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[21] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[22] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[23] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[24] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[25] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[26] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[27] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[28] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[29] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[30] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[31] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[32] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[33] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[34] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[35] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[36] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[37] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[38] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[39] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[40] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
 			label = "Blazing Glare",
-			baseEffectiveness = 2.2599999904633,
+			baseEffectiveness = 3.4400000572205,
 			incrementalEffectiveness = 0.12999999523163,
-			damageIncrementalEffectiveness = 0.0082000000402331,
+			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				area = true, -- is_area_damage stat
@@ -22398,52 +22412,54 @@ skills["BlazingGlarePlayer"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 11, 16, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 14, 22, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 20, 30, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 26, 39, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 33, 49, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 41, 61, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 49, 74, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 59, 89, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 71, 106, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 84, 126, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 98, 148, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 115, 173, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 134, 201, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 156, 233, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 180, 270, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 208, 312, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 240, 360, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 276, 415, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 318, 477, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 366, 548, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 420, 630, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 482, 724, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 554, 831, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 636, 954, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 731, 1096, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 840, 1260, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 965, 1448, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 1110, 1666, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 1278, 1917, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 1472, 2208, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 1696, 2545, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 1957, 2936, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 2260, 3390, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 2612, 3918, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 3023, 4534, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 3501, 5252, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 4061, 6091, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 4715, 7073, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 5482, 8223, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 6382, 9572, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -22452,6 +22468,7 @@ skills["TriggeredBloodNovaFromLifeFlaskPlayer"] = {
 	name = "Blood Nova",
 	baseTypeName = "Blood Nova",
 	icon = "Art/2DArt/SkillIcons/BloodNovaSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsBeltGrantsTriggerBloodNovaOnUsingLifeFlask1
 	color = 4,
 	description = "Send a nova of Blood in all directions,  dealing Physical Attack damage that is not based on your Weapon and leaves a pool of Blood Ground.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, [SkillType.Duration] = true, },
@@ -22605,6 +22622,7 @@ skills["LeechBearerPlayer"] = {
 	name = "Blood Reservoir",
 	baseTypeName = "Blood Reservoir",
 	icon = "Art/2DArt/SkillIcons/BloodMageLeechBearer.dds",
+	fromTree = true, -- granted by AscendancyWitch2Notable1
 	color = 4,
 	description = "While active, stores blood equal to a percentage of the life you recover from Leech. Using this Skill violently expels the stored blood, damaging enemies around you for a short duration.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, },
@@ -22722,6 +22740,7 @@ skills["LeechBearerActivePlayer"] = {
 	name = "Blood Reservoir",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BloodMageLeechBearer.dds",
+	fromTree = true, -- granted by AscendancyWitch2Notable1
 	skillTypes = { [SkillType.Area] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Physical] = true, [SkillType.UsableWhileShapeshifted] = true, [SkillType.Duration] = true, [SkillType.DamageOverTime] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -22844,6 +22863,7 @@ skills["BloodSacrificePlayer"] = {
 	name = "Blood Sacrifice",
 	baseTypeName = "Blood Sacrifice",
 	icon = "Art/2DArt/SkillIcons/TheRiver.dds",
+	fromItem = true, -- granted by UniqueGrantsBloodSacrifice1
 	color = 4,
 	description = "Sacrifice a portion of your Life to gain Blood Sacrament, causing your Attack Hits to always inflict Bleeding and enemies in your Presence to gain Corrupted Blood. Duration is extended based on Life sacrificed.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Duration] = true, },
@@ -22962,6 +22982,7 @@ skills["TriggeredBloodMoonCrystalPlayer"] = {
 	name = "Bloodmoon Crystals",
 	baseTypeName = "Bloodmoon Crystals",
 	icon = "Art/2DArt/SkillIcons/BloodMoonCrystals.dds",
+	fromItem = true, -- granted by UniqueSkillBloodMoonCrystals1
 	color = 4,
 	description = "Fires explosive blood-filled Fragments which deal Physical Damage in an Area based on a percentage of the expected Damage of the Bleeding on the target. Cannot inflict Bleeding.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Projectile] = true, [SkillType.Cooldown] = true, [SkillType.ProjectileNoCollision] = true, },
@@ -23090,6 +23111,7 @@ skills["BloodstalkerPlayer"] = {
 	name = "Bloodstalker",
 	baseTypeName = "Bloodstalker",
 	icon = "Art/2DArt/SkillIcons/AssassinBloodstalkerSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow1Notable6
 	color = 4,
 	description = "Single out your prey and close in for the kill, entering Stealth and creating a Shade. A random nearby enemy is chosen as your Prey, and all other nearby enemies are Deathtouched, reducing their detection range. Killing your Prey heals you and Triggers a bloodsoaked dagger that Chains between Deathtouched enemies. This Skill can be used while using other Skills to interrupt them.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.GrantsStealth] = true, [SkillType.Cooldown] = true, [SkillType.CanCancelActions] = true, [SkillType.CreatesShades] = true, [SkillType.Limit] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
@@ -23177,6 +23199,7 @@ skills["BloodstalkerPlayer"] = {
 				{ "skill_stealth_art_variation", 1 },
 				{ "base_skill_buff_movement_speed_+%_to_apply", 10 },
 				{ "bloodstalker_%_maximum_life_recovered_on_marked_kill", 15 },
+				{ "active_skill_unscalable_area_of_effect_radius", 50 },
 			},
 			stats = {
 				"skill_shade_base_maximum_life",
@@ -23233,6 +23256,7 @@ skills["BloodstalkerProjectilePlayer"] = {
 	name = "Death's Dagger",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/CoilOfUndoingSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow1Notable6
 	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Attack] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -23369,6 +23393,7 @@ skills["TriggeredBoneShrapnelOnPinPlayer"] = {
 	name = "Bone Shrapnel Explosion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BoneShrapnelSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerBoneShrapnelOnPin1
 	color = 4,
 	description = "Deal Physical Spell Area Damage when you Pin an enemy.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AttackInPlace] = true, },
@@ -23494,6 +23519,7 @@ skills["BunkerbusterPlayer"] = {
 	name = "Bunkerbuster",
 	baseTypeName = "Bunkerbuster",
 	icon = "Art/2DArt/SkillIcons/Siegebreaker.dds",
+	fromItem = true, -- granted by UniqueGrantsSkillBunkerbuster1
 	color = 4,
 	description = "Target a location to send the closest reviving Minion moving towards it, removing Freeze and Pin from that Minion if affected, then consume that minion to create a powerful explosion dealing spell damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Cooldown] = true, },
@@ -23623,6 +23649,7 @@ skills["TriggeredBuriedBladeFromFrenzyChargePlayer"] = {
 	name = "Buried Blade",
 	baseTypeName = "Buried Blade",
 	icon = "Art/2DArt/SkillIcons/BuriedBladeSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsSpendFrenzyChargeToTriggerBuriedBladeOnHit1
 	color = 4,
 	description = "A blade erupts from the ground, damaging nearby enemies and persisting for a duration. Blades can be charged by Chaining Lightning beams, causing them to fire their own Chain Lightning at nearby targets.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, },
@@ -23760,6 +23787,7 @@ skills["CadigansMasterworkPlayer"] = {
 	name = "Cadigan's Masterwork",
 	baseTypeName = "Cadigan's Masterwork",
 	icon = "Art/2DArt/SkillIcons/InflitratorVerisiumSentry.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable4c
 	color = 4,
 	description = "You are accompanied by a Masterwork Verisium Sentry that grants you random Runic Modifiers. The Modifiers granted change randomly between areas. ",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, },
@@ -23876,6 +23904,7 @@ skills["ChargedflameReservationPlayer"] = {
 	name = "Chargedflame",
 	baseTypeName = "Chargedflame",
 	icon = "Art/2DArt/SkillIcons/BlueflameBracersChargedflame.dds",
+	fromItem = true, -- granted by HandWrapsUniqueGrantsChargedflame1
 	color = 4,
 	description = "While active, Lightning courses through enemies you Ignite, rapidly Electrocuting them but preventing them from being Ignited further until the Ignite expires.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, },
@@ -23986,6 +24015,7 @@ skills["TriggeredChargedflamePlayer"] = {
 	name = "Volatile Sparks",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BlueflameBracersChargedflame.dds",
+	fromItem = true, -- granted by HandWrapsUniqueGrantsChargedflame1
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Lightning] = true, [SkillType.Fire] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -24111,6 +24141,7 @@ skills["ChayulasGraspPlayer"] = {
 	name = "Chayula's Grasp",
 	baseTypeName = "Chayula's Grasp",
 	icon = "Art/2DArt/SkillIcons/HandoftheLords.dds",
+	fromItem = true, -- granted by UniqueChayulasGraspSkill1
 	color = 4,
 	description = "Call forth Hazardous Breach hands which create crushing vacuums when enemies stray too close. Crushing vacuums deal extra Chaos damage for every Curse inflicted on targets.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Chaos] = true, [SkillType.Cascadable] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.Hazard] = true, [SkillType.Duration] = true, },
@@ -24311,6 +24342,7 @@ skills["AscendancyConductiveRunesPlayer"] = {
 	name = "Conductive Runes",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExpeditionRunewordHazard.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable3c
 	color = 4,
 	description = "Spend Runic Ward to create a number of Hazardous Runes in a cone in front of you, which arm after a time. After arming, these Runes will activate when enemies step on them, exploding to deal Attack damage that is not based on your Weapon's damage and apply Electrocution buildup.",
 	skillTypes = { [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.Duration] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Limit] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, [SkillType.Lightning] = true, [SkillType.Totemable] = true, [SkillType.UsableWhileShapeshifted] = true, },
@@ -24522,6 +24554,7 @@ skills["TrapConduitBeamPlayer"] = {
 	name = "Conduit",
 	baseTypeName = "Conduit",
 	icon = "Art/2DArt/SkillIcons/ShadowTrapConduitSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap8
 	color = 4,
 	description = "Releases a Lightning beam at a nearby enemy when a Trap is Triggered. The beam Chains to other nearby enemies.",
 	skillTypes = { [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Cooldown] = true, },
@@ -24642,6 +24675,7 @@ skills["CovenantOfBeidatPlayer"] = {
 	name = "Covenant of Beidat",
 	baseTypeName = "Covenant of Beidat",
 	icon = "Art/2DArt/SkillIcons/ConvenantofBeidat.dds",
+	fromTree = true, -- granted by AscendancyWitch1Notable8_1
 	color = 4,
 	description = "Forms a Covenant of Beidat, draining your Mana while active and sacrificing all your Undead Minions on Cast to grant you Tribute of Beidat. You and Allies deal more Spell Damage and recover Mana on Kill while within the Covenant.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.AreaSpell] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Physical] = true, },
@@ -24699,6 +24733,11 @@ skills["CovenantOfBeidatPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "covenant_of_beidat",
+			statMap = {
+				["skill_buff_grants_spell_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a non-Hit spell, curse or offering
 				duration = true, -- duration stat with Duration type
@@ -24772,6 +24811,7 @@ skills["CovenantOfGhorrPlayer"] = {
 	name = "Covenant of Ghorr",
 	baseTypeName = "Covenant of Ghorr",
 	icon = "Art/2DArt/SkillIcons/ConvenantofGhorr.dds",
+	fromTree = true, -- granted by AscendancyWitch1Notable8_2
 	color = 4,
 	description = "Forms a Covenant of Ghorr that drains your Life while active to create a Swarm of Withering Bloatflies every few seconds. You and Allies deal more Damage over Time and recover Life on Kill while within the Covenant.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.AreaSpell] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Minion] = true, },
@@ -24829,6 +24869,11 @@ skills["CovenantOfGhorrPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "covenant_of_ghorr",
+			statMap = {
+				["skill_buff_grants_damage_over_time_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "GlobalEffect", effectType = "Buff" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a non-Hit spell, curse or offering
 				duration = true, -- duration stat with Duration type
@@ -24902,6 +24947,7 @@ skills["CovenantOfKtashPlayer"] = {
 	name = "Covenant of K'Tash",
 	baseTypeName = "Covenant of K'Tash",
 	icon = "Art/2DArt/SkillIcons/ConvenantofKtash.dds",
+	fromTree = true, -- granted by AscendancyWitch1Notable8_3
 	color = 4,
 	description = "Forms a Covenant of K'Tash that drains your Energy Shield and interrupts Energy Shield Recharge while it is active. You and Allies have more Minion Damage and recover Energy Shield on Kill while within the Covenant. All Allied Minions within the Covenant gain a Soul when any Ally within the Covenant Kills.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.AreaSpell] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, },
@@ -24959,6 +25005,11 @@ skills["CovenantOfKtashPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "covenant_of_ktash",
+			statMap = {
+				["skill_buff_grants_minion_damage_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a non-Hit spell, curse or offering
 				duration = true, -- duration stat with Duration type
@@ -25031,6 +25082,7 @@ skills["TriggeredCraterFromEnduranceChargePlayer"] = {
 	name = "Crater",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/CraterSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsSpendEnduranceChargeToTriggerCraterOnSlamLanding1
 	color = 4,
 	description = "Spends an Endurance Charge to create multiple Fissures when you Slam.",
 	skillTypes = { [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.CreatesFissure] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Duration] = true, [SkillType.Melee] = true, [SkillType.Limit] = true, [SkillType.AttackInPlace] = true, },
@@ -25154,6 +25206,7 @@ skills["CurtainCallPlayer"] = {
 	name = "Curtain Call",
 	baseTypeName = "Curtain Call",
 	icon = "Art/2DArt/SkillIcons/FidelioSkill.dds",
+	fromItem = true, -- granted by UniqueCurtainCall1
 	color = 4,
 	description = "Triggers when your Marks activate to create a burst of smoke which Blinds nearby audience members, grants you Stealth, and leaves a Shade where you stood.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.CreatesShades] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.GrantsStealth] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, },
@@ -25271,6 +25324,7 @@ skills["MeleeDaggerDaggerPlayer"] = {
 	name = "Dagger Stab",
 	baseTypeName = "Dagger Stab",
 	icon = "Art/2DArt/SkillIcons/TwoHandDaggerDefaultSkill.dds",
+	fromItem = true,
 	color = 4,
 	description = "Strike quickly with your Daggers, alternating between them.  When Ambushing, dash to your target to Strike.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.DualWieldOnly] = true, [SkillType.AttackInPlace] = true, },
@@ -25393,6 +25447,7 @@ skills["MeleeDaggerPlayer"] = {
 	name = "Dagger Stab",
 	baseTypeName = "Dagger Stab",
 	icon = "Art/2DArt/SkillIcons/OneHandDaggerDefaultSkill.dds",
+	fromItem = true,
 	color = 4,
 	description = "Strike with your Dagger. When Ambushing, dash to your target to Strike.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, },
@@ -25514,6 +25569,7 @@ skills["DancingMiragesPlayer"] = {
 	name = "Dancing Mirages",
 	baseTypeName = "Dancing Mirages",
 	icon = "Art/2DArt/SkillIcons/DancingMiragesSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSkillDancingMirages1
 	color = 4,
 	description = "While active, passively leaves sand mirages of your recent past. Cast the Spell to return to the oldest mirage, teleporting to that location and granting Tailwind.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Cooldown] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.OngoingSkill] = true, [SkillType.PersistentShowsCastTime] = true, [SkillType.FixedCastTime] = true, [SkillType.AttackInPlace] = true, },
@@ -25633,6 +25689,7 @@ skills["ReleaseDartsPlayer"] = {
 	name = "Dart Traps",
 	baseTypeName = "Dart Traps",
 	icon = "Art/2DArt/SkillIcons/InflitratorReleaseDartsSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable2
 	color = 4,
 	description = "This skill is Triggered when your Hazards are activated, and fires Maiming and Poisoning darts in a cross pattern.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.AttackInPlace] = true, [SkillType.NoAttackOrCastTime] = true, },
@@ -25758,6 +25815,7 @@ skills["DominatePlayer"] = {
 	name = "Dominate",
 	baseTypeName = "Dominate",
 	icon = "Art/2DArt/SkillIcons/BloodmageDomination.dds",
+	fromTree = true, -- granted by AscendancyWitch2Notable9
 	color = 4,
 	description = "Curse all targets in an area after a short delay, summoning any slain monsters under your control for a short duration.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Cascadable] = true, [SkillType.AppliesCurse] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.AffectedByMinionDuration] = true, [SkillType.Minion] = true, },
@@ -25887,6 +25945,7 @@ skills["SummonDominatedSpectrePlayer"] = {
 	name = "Dominated Minion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BloodmageDomination.dds",
+	fromTree = true, -- granted by AscendancyWitch2Notable9
 	skillTypes = { [SkillType.Minion] = true, [SkillType.MinionsCanExplode] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.CreatesMinion] = true, [SkillType.AttackInPlace] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.Chains] = true, [SkillType.Duration] = true, [SkillType.SummonsTotem] = true, [SkillType.DamageOverTime] = true, [SkillType.Channel] = true, [SkillType.RangedAttack] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Cooldown] = true, [SkillType.Barrageable] = true, [SkillType.Cascadable] = true, },
 	castTime = 1,
@@ -26005,6 +26064,7 @@ skills["ChayulaCloneBodySwapPlayer"] = {
 	name = "Dreamer's Path",
 	baseTypeName = "Dreamer's Path",
 	icon = "Art/2DArt/SkillIcons/KeeperoftheFlameTeleport.dds",
+	fromTree = true, -- granted by AscendancyMonk3Notable7
 	color = 4,
 	description = "Take on the position of your Keeper of the Flame, exploding your old body to deal Chaos damage around you. Your Keeper of the Flame is sacrificed in the process and will Revive after a short delay.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Hit] = true, [SkillType.Instant] = true, [SkillType.Chaos] = true, [SkillType.Travel] = true, [SkillType.Cooldown] = true, },
@@ -26127,6 +26187,7 @@ skills["TriggeredElementalDischargeOnConsumeIgnitePlayer"] = {
 	name = "Elemental Discharge",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ElementalDischargeSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerElementalDischargeOnConsumeIgnite1
 	color = 4,
 	description = "Triggered when supported skill Consumes Ignite, to deal Fire Damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, },
@@ -26259,6 +26320,7 @@ skills["EnduringLegacyReservationPlayer"] = {
 	name = "Enduring Legacy",
 	baseTypeName = "Enduring Legacy",
 	icon = "Art/2DArt/SkillIcons/FallenFormation.dds",
+	fromItem = true, -- granted by UniqueEnduringLegacySkill1
 	color = 4,
 	description = "Applies the Auras of socketed Banner Skills around you, affecting you and nearby allies constantly without placing the Banners.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.Meta] = true, },
@@ -26371,6 +26433,7 @@ skills["EnduringLegacyReservationPlayer"] = {
 skills["SupportEnduringLegacyReservationPlayer"] = {
 	name = "SupportEnduringLegacyReservationPlayer",
 	hidden = true,
+	fromItem = true, -- granted by UniqueEnduringLegacySkill1
 	support = true,
 	requireSkillTypes = { SkillType.Banner, },
 	addSkillTypes = { },
@@ -26482,6 +26545,7 @@ skills["CulturalBannerEzomytePlayer"] = {
 	name = "Ezomyte Standard",
 	baseTypeName = "Ezomyte Standard",
 	icon = "Art/2DArt/SkillIcons/KnightBannerEzomyteSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6d
 	color = 4,
 	description = "Your placed Banners apply the socketed Curse Skill to any enemies within their area.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AffectedByCooldownRate] = true, [SkillType.Area] = true, [SkillType.Aura] = true, [SkillType.AreaSpell] = true, [SkillType.Persistent] = true, [SkillType.Meta] = true, [SkillType.IsBlasphemy] = true, [SkillType.Limit] = true, },
@@ -26595,6 +26659,7 @@ skills["CulturalBannerEzomytePlayer"] = {
 skills["SupportCulturalBannerEzomytePlayer"] = {
 	name = "SupportCulturalBannerEzomytePlayer",
 	hidden = true,
+	fromTree = true, -- granted by AscendancyDuelist2Notable6d
 	support = true,
 	requireSkillTypes = { SkillType.AppliesCurse, },
 	addSkillTypes = { SkillType.Aura, SkillType.AuraAffectsEnemies, SkillType.Triggered, },
@@ -26709,6 +26774,7 @@ skills["BloodHarvestReservationPlayer"] = {
 	name = "Feasting Blade",
 	baseTypeName = "Feasting Blade",
 	icon = "Art/2DArt/SkillIcons/ReachofNight.dds",
+	fromItem = true, -- granted by UniqueBloodHarvest1
 	color = 4,
 	description = "While active, Leech cannot restore your life but instead accumulates Blood Tithe. Once you have Tithed enough, you lose all Blood Tithe to gain Blood Harvest for a duration.",
 	skillTypes = { [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, },
@@ -26825,6 +26891,7 @@ skills["FlamewalkerPlayer"] = {
 	name = "Flamewalker",
 	baseTypeName = "Flamewalker",
 	icon = "Art/2DArt/SkillIcons/BirthofFury.dds",
+	fromItem = true, -- granted by UniqueGrantsFlamewalker1
 	color = 4,
 	description = "While active, stride forth with the glorious aid of Ngamahu leaving a trail of Ignited Ground with every step. Ignites inflicted by this skill are able to Spread. ",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.Hit] = true, [SkillType.DamageOverTime] = true, [SkillType.CreatesGroundEffect] = true, },
@@ -26950,6 +27017,7 @@ skills["TriggeredFleshChunksOnKillPlayer"] = {
 	name = "Flesh Chunks",
 	baseTypeName = "Flesh Chunks",
 	icon = "Art/2DArt/SkillIcons/FleshChunksSkillicon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerFleshChunksOnKill1
 	color = 4,
 	description = "Carve off Volatile chunks of flesh that fall to the ground and Detonate after a short delay, dealing Attack damage in an area.",
 	skillTypes = { [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.RangedAttack] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Attack] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.Physical] = true, [SkillType.Cooldown] = true, },
@@ -27074,6 +27142,7 @@ skills["AscendancyFragmentsOfThePastPlayer"] = {
 	name = "Fragments of the Past",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExpeditionFragmentsofthePast.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable3d
 	color = 4,
 	description = "Spend Runic Ward to create a Verisium volcano that deals damage on initial eruption and Triggers Ice Fragments.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Projectile] = true, [SkillType.Totemable] = true, [SkillType.Projectile] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.GamepadDeflectable] = true, [SkillType.Cold] = true, [SkillType.Sustained] = true, [SkillType.UsableWhileShapeshifted] = true, },
@@ -27215,6 +27284,7 @@ skills["AscendancyFragmentsOfThePastFragmentPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable3d
 	description = "Projectiles which explode to deal Attack Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.Attack] = true, [SkillType.RangedAttack] = true, },
 	castTime = 1,
@@ -27344,6 +27414,7 @@ skills["FrostflameReservationPlayer"] = {
 	name = "Frostflame",
 	baseTypeName = "Frostflame",
 	icon = "Art/2DArt/SkillIcons/BlueflameBracers.dds",
+	fromItem = true, -- granted by UniqueGrantsFrostflame1
 	color = 4,
 	description = "While active, ice latches onto enemies you Ignite, rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
@@ -27454,6 +27525,7 @@ skills["TriggeredFrostflamePlayer"] = {
 	name = "Volatile Ice",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BlueflameBracers.dds",
+	fromItem = true, -- granted by UniqueGrantsFrostflame1
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cold] = true, [SkillType.Fire] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -27578,6 +27650,7 @@ skills["HeraldOfChayulaPlayer"] = {
 	name = "Herald of Chayula",
 	baseTypeName = "Herald of Chayula",
 	icon = "Art/2DArt/SkillIcons/HeraldofChayulaSkillIcon.dds",
+	fromTree = true, -- granted by AscendancyMonk3Notable9
 	color = 4,
 	description = "Makes your non-Herald Attack Hits inflict Decay, and when your Attacks land Killing Blows on targets, will Consume Decay on those targets to cause explosions of Chaos damage which are not based on your weapon. These explosions can also be caused before a target is killed by using Dreamer's Wrath.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Herald] = true, [SkillType.UseGlobalStats] = true, [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Chaos] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, [SkillType.NonWeaponAttack] = true, },
@@ -27793,6 +27866,7 @@ skills["HeraldOfChayulaActivePlayer"] = {
 	name = "Dreamer's Wrath",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/HeraldofChayulaSkillIcon.dds",
+	fromTree = true, -- granted by AscendancyMonk3Notable9
 	description = "Use this skill to make Herald of Chayula Consume Decay to cause an explosion on a living target. It will then also cause explosions on other Decayed targets Hit by the explosions caused this way.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.UseGlobalStats] = true, [SkillType.Attack] = true, [SkillType.Chaos] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UsableWhileMoving] = true, },
 	weaponTypes = {
@@ -27817,46 +27891,46 @@ skills["HeraldOfChayulaActivePlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { levelRequirement = 0, },
-		[2] = { levelRequirement = 0, },
-		[3] = { levelRequirement = 0, },
-		[4] = { levelRequirement = 0, },
-		[5] = { levelRequirement = 0, },
-		[6] = { levelRequirement = 0, },
-		[7] = { levelRequirement = 0, },
-		[8] = { levelRequirement = 0, },
-		[9] = { levelRequirement = 0, },
-		[10] = { levelRequirement = 0, },
-		[11] = { levelRequirement = 0, },
-		[12] = { levelRequirement = 0, },
-		[13] = { levelRequirement = 0, },
-		[14] = { levelRequirement = 0, },
-		[15] = { levelRequirement = 0, },
-		[16] = { levelRequirement = 0, },
-		[17] = { levelRequirement = 0, },
-		[18] = { levelRequirement = 0, },
-		[19] = { levelRequirement = 0, },
-		[20] = { levelRequirement = 0, },
-		[21] = { levelRequirement = 0, },
-		[22] = { levelRequirement = 0, },
-		[23] = { levelRequirement = 0, },
-		[24] = { levelRequirement = 0, },
-		[25] = { levelRequirement = 0, },
-		[26] = { levelRequirement = 0, },
-		[27] = { levelRequirement = 0, },
-		[28] = { levelRequirement = 0, },
-		[29] = { levelRequirement = 0, },
-		[30] = { levelRequirement = 0, },
-		[31] = { levelRequirement = 0, },
-		[32] = { levelRequirement = 0, },
-		[33] = { levelRequirement = 0, },
-		[34] = { levelRequirement = 0, },
-		[35] = { levelRequirement = 0, },
-		[36] = { levelRequirement = 0, },
-		[37] = { levelRequirement = 0, },
-		[38] = { levelRequirement = 0, },
-		[39] = { levelRequirement = 0, },
-		[40] = { levelRequirement = 0, },
+		[1] = { attackTime = 600, levelRequirement = 0, },
+		[2] = { attackTime = 600, levelRequirement = 0, },
+		[3] = { attackTime = 600, levelRequirement = 0, },
+		[4] = { attackTime = 600, levelRequirement = 0, },
+		[5] = { attackTime = 600, levelRequirement = 0, },
+		[6] = { attackTime = 600, levelRequirement = 0, },
+		[7] = { attackTime = 600, levelRequirement = 0, },
+		[8] = { attackTime = 600, levelRequirement = 0, },
+		[9] = { attackTime = 600, levelRequirement = 0, },
+		[10] = { attackTime = 600, levelRequirement = 0, },
+		[11] = { attackTime = 600, levelRequirement = 0, },
+		[12] = { attackTime = 600, levelRequirement = 0, },
+		[13] = { attackTime = 600, levelRequirement = 0, },
+		[14] = { attackTime = 600, levelRequirement = 0, },
+		[15] = { attackTime = 600, levelRequirement = 0, },
+		[16] = { attackTime = 600, levelRequirement = 0, },
+		[17] = { attackTime = 600, levelRequirement = 0, },
+		[18] = { attackTime = 600, levelRequirement = 0, },
+		[19] = { attackTime = 600, levelRequirement = 0, },
+		[20] = { attackTime = 600, levelRequirement = 0, },
+		[21] = { attackTime = 600, levelRequirement = 0, },
+		[22] = { attackTime = 600, levelRequirement = 0, },
+		[23] = { attackTime = 600, levelRequirement = 0, },
+		[24] = { attackTime = 600, levelRequirement = 0, },
+		[25] = { attackTime = 600, levelRequirement = 0, },
+		[26] = { attackTime = 600, levelRequirement = 0, },
+		[27] = { attackTime = 600, levelRequirement = 0, },
+		[28] = { attackTime = 600, levelRequirement = 0, },
+		[29] = { attackTime = 600, levelRequirement = 0, },
+		[30] = { attackTime = 600, levelRequirement = 0, },
+		[31] = { attackTime = 600, levelRequirement = 0, },
+		[32] = { attackTime = 600, levelRequirement = 0, },
+		[33] = { attackTime = 600, levelRequirement = 0, },
+		[34] = { attackTime = 600, levelRequirement = 0, },
+		[35] = { attackTime = 600, levelRequirement = 0, },
+		[36] = { attackTime = 600, levelRequirement = 0, },
+		[37] = { attackTime = 600, levelRequirement = 0, },
+		[38] = { attackTime = 600, levelRequirement = 0, },
+		[39] = { attackTime = 600, levelRequirement = 0, },
+		[40] = { attackTime = 600, levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -27933,6 +28007,7 @@ skills["HonourboundBladeEmpowermentPlayer"] = {
 	name = "Honourbound",
 	baseTypeName = "Honourbound",
 	icon = "Art/2DArt/SkillIcons/KnightHonourableCombatantSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable7
 	color = 4,
 	description = "Generate Valour in combat to become Honourbound, causing your Strikes to consume Valour to launch forward Waves of Justice.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Instant] = true, },
@@ -28050,6 +28125,7 @@ skills["HonourboundBladeShockwavePlayer"] = {
 	name = "Wave of Justice",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/KnightHonourableCombatantSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable7
 	skillTypes = { [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -28168,6 +28244,7 @@ skills["TriggeredIceFragmentsOnHitPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1
 	color = 4,
 	description = "Trigger Ice Fragments when you hit a Frozen target. Ice Fragments are Projectiles which explode to deal Attack Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Cooldown] = true, },
@@ -28294,6 +28371,7 @@ skills["IdleHandsPlayer"] = {
 	name = "Idle Hands",
 	baseTypeName = "Idle Hands",
 	icon = "Art/2DArt/SkillIcons/IdleHands.dds",
+	fromItem = true, -- granted by UniqueGrantsIdleHands1
 	color = 4,
 	description = "While active, your hands take on a mind of their own, periodically creating Puppets of yourself to cast one of your Spells from your first valid Weapon Set. For each different Spell your Puppets cast, you gain  increased Skill Speed. Puppets can only cast damaging, non-Channelling, non-Buff Spells you could cast that have no cooldown.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.ReserveInAllSets] = true, [SkillType.AffectedByCooldownRate] = true, },
@@ -28416,6 +28494,7 @@ skills["TriggeredImpalingBladeOnStunPlayer"] = {
 	name = "Impaling Blade",
 	baseTypeName = "Impaling Blade",
 	icon = "Art/2DArt/SkillIcons/ImpalingBlade.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1
 	color = 4,
 	description = " Send forward a Large Blade when you Heavy Stun an enemy to deal large damage and Impale.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, },
@@ -28535,6 +28614,7 @@ skills["InfernalStepPlayer"] = {
 	name = "Infernal Step",
 	baseTypeName = "Infernal Step",
 	icon = "Art/2DArt/SkillIcons/OrosSacrifice.dds",
+	fromItem = true, -- granted by UniqueGrantsInfernalStep1
 	color = 4,
 	description = "Take fire damage as you traverse through an infernal realm to teleport and Strike enemies. The more you use this skill, the more you become marked by Sacrificial Flames which increase the damage taken, damage dealt, and number of additional Strikes made when using this skill. ",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, },
@@ -28589,12 +28669,39 @@ skills["InfernalStepPlayer"] = {
 		[39] = { attackSpeedMultiplier = -51, baseMultiplier = 10.08, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { attackSpeedMultiplier = -51, baseMultiplier = 10.86, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
+		activeSkill.skillData.averageBurstHits = strikes
+		local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+		-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
+		if strikes > 1 then
+			local averageMore = strikes / (1 + (strikes - 1) / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Infernal Step",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "infernal_step",
+			statMap = {
+				["take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"] = {
+					skill("fireDamagePerFlame")
+				},
+				["passions_rebuke_extra_flickers_per_sacrificial_flame_stack"] = {
+					mod("AdditionalFlickersPerSacrificialFlame", "BASE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" }),
+				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					skill("flickerMoreSpeed", nil)
+				},
+				["damage_+%_final_per_sacrificial_flame_stack"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" })
+				},
+				["passions_rebuke_base_flicker_count"] = {
+					skill("baseFlickers", nil)
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -28662,6 +28769,7 @@ skills["IntoTheShadowsPlayer"] = {
 	name = "Into the Shadows",
 	baseTypeName = "Into the Shadows",
 	icon = "Art/2DArt/SkillIcons/AssassinIntoTheShadowsSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow1Notable7
 	color = 4,
 	description = "Your supernaturally enhanced reflexes allow you to turn the tables on enemies. This Skill is automatically Triggered when you are Hit, causing you to enter Stealth, create a Shade, and dull the senses of enemies around you, reducing their ability to detect you as if they were Blinded.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.GrantsStealth] = true, [SkillType.Cooldown] = true, [SkillType.CreatesShades] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Limit] = true, },
@@ -28783,6 +28891,7 @@ skills["IzarosPrototypePlayer"] = {
 	name = "Izaro's Prototype",
 	baseTypeName = "Izaro's Prototype",
 	icon = "Art/2DArt/SkillIcons/InflitratorIzarosPrototypeSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable4b
 	color = 4,
 	description = "Raise Izaro's Prototype Totem, which holds your Hazards in stasis, preventing them from being triggered by enemies. It periodically releases a Pulse, triggering and Rearming the Hazards.",
 	skillTypes = { [SkillType.SummonsTotem] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, [SkillType.UsableWhileShapeshifted] = true, },
@@ -28904,6 +29013,7 @@ skills["IzarosPrototypePulsePlayer"] = {
 	name = "Detonating Pulse",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/InflitratorIzarosPrototypeSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable4b
 	skillTypes = { [SkillType.Area] = true, [SkillType.Nova] = true, [SkillType.UsedByTotem] = true, [SkillType.UsedByProxy] = true, [SkillType.UsableWhileShapeshifted] = true, [SkillType.AffectedByCooldownRate] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -29021,6 +29131,7 @@ skills["CulturalBannerKalguurPlayer"] = {
 	name = "Kalguuran Standard",
 	baseTypeName = "Kalguuran Standard",
 	icon = "Art/2DArt/SkillIcons/KnightBannerKalguurSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6e
 	color = 4,
 	description = "Your placed Banners periodically mark the ground with runes. These Runemarks explode when enemies approach dealing Attack damage that is not based on your Weapon's damage, applying Electrocution Buildup, and Buffing nearby Allies.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AffectedByCooldownRate] = true, [SkillType.Limit] = true, },
@@ -29139,6 +29250,7 @@ skills["CulturalBannerKalguurRunePlayer"] = {
 	name = "Runemark",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/KnightBannerKalguurSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6e
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Hazard] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Limit] = true, [SkillType.NonWeaponAttack] = true, [SkillType.Lightning] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -29329,6 +29441,7 @@ skills["CulturalBannerKaruiPlayer"] = {
 	name = "Karui Standard",
 	baseTypeName = "Karui Standard",
 	icon = "Art/2DArt/SkillIcons/KnightBannerKaruiSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6b
 	color = 4,
 	description = "Your placed Banners periodically thrust Earthen protrusions from the ground. Warcries performed near these protrusions will cause them to shatter, Slamming surrounding enemies and Buffing nearby Allies.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AffectedByCooldownRate] = true, [SkillType.Limit] = true, },
@@ -29447,6 +29560,7 @@ skills["CulturalBannerKaruiStonePlayer"] = {
 	name = "Earthen Protrusion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/KnightBannerKaruiSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6b
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Slam] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Limit] = true, [SkillType.CanCreateStoneElementals] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -29567,6 +29681,7 @@ skills["ChayulaClonePlayer"] = {
 	name = "Keeper of the Flame",
 	baseTypeName = "Keeper of the Flame",
 	icon = "Art/2DArt/SkillIcons/SummonKeeperoftheFlameMonk.dds",
+	fromTree = true, -- granted by AscendancyMonk3Notable1
 	color = 4,
 	description = "Summon a Reviving Companion to aid you in combat. The Keeper will use socketed Quarterstaff Skills.",
 	skillTypes = { [SkillType.Companion] = true, [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.Meta] = true, },
@@ -29687,6 +29802,7 @@ skills["ChayulaClonePlayer"] = {
 skills["ChayulaCloneSupport"] = {
 	name = "ChayulaCloneSupport",
 	hidden = true,
+	fromTree = true, -- granted by AscendancyMonk3Notable1
 	support = true,
 	requireSkillTypes = { SkillType.Melee, },
 	addSkillTypes = { },
@@ -29799,9 +29915,10 @@ skills["KineticOverloadPlayer"] = {
 	name = "Kinetic Overload",
 	baseTypeName = "Kinetic Overload",
 	icon = "Art/2DArt/SkillIcons/Hammerhead.dds",
+	fromItem = true, -- granted by UniqueKineticOverloadSkill1
 	color = 4,
-	description = "Raise your Crossbow to Block all incoming Blockable hits. Releasing creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup. While your Crossbow is raised Blocking too much damage may Heavy Stun you. ",
-	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, },
+	description = "Raise your Crossbow to Block all incoming Blockable hits. While your Crossbow is raised Blocked Hits build up Heavy Stun on you. Releasing shortly after you Block a Hit creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup.",
+	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, [SkillType.ActiveBlock] = true, [SkillType.DoesNotBreakStealth] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
 	},
@@ -29939,6 +30056,7 @@ skills["AscendancyLeylinesPlayer"] = {
 	name = "Leylines",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExpeditionLeylines.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable3a
 	color = 4,
 	description = "While active, areas of intense runic energy are revealed to you. Standing over them grants you a powerful damage boost but constantly drains your Runic Ward. Running out of Runic Ward causes the energy to temporarily dissipate.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.Area] = true, },
@@ -30063,8 +30181,9 @@ skills["MountedChargePlayer"] = {
 	name = "Liberator's Chariot",
 	baseTypeName = "Liberator's Chariot",
 	icon = "Art/2DArt/SkillIcons/KnightChariotChargeSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable5
 	color = 4,
-	description = "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup, pushing through enemies and exploding when crashing into obstacles that cannot be pushed. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed insteaf of Attack speed.",
+	description = "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup and exploding when crashing into obstacles. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed instead of Attack speed.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Travel] = true, [SkillType.HasUsageCondition] = true, [SkillType.CanGainGlory] = true, [SkillType.Banner] = true, [SkillType.Duration] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -30348,6 +30467,7 @@ skills["LightlessStalkerPlayer"] = {
 	name = "Lightless Stalker",
 	baseTypeName = "Lightless Stalker",
 	icon = "Art/2DArt/SkillIcons/WatcherintheDark1.dds",
+	fromItem = true, -- granted by UniqueLightlessStalker1
 	color = 4,
 	description = "Summons an immortal Lightless Stalker Minion which puts enemies it Hits under the Watcher's Gaze. Killing those enemies, or Hitting them if Rare or Unique, Triggers Foul Eye to summon a temporary Minions.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.Persistent] = true, [SkillType.HasReservation] = true, [SkillType.AttackInPlace] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, },
@@ -30465,6 +30585,7 @@ skills["LightlessStalkerEyeSummonPlayer"] = {
 	name = "Foul Eye",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/WatcherintheDark2.dds",
+	fromItem = true, -- granted by UniqueLightlessStalker1
 	description = "Summons a temporary Foul Eye Minion. The minion casts a spell that deals Physical damage.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.Persistent] = true, [SkillType.HasReservation] = true, [SkillType.AttackInPlace] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Spell] = true, },
 	minionSkillTypes = { [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.Hit] = true, },
@@ -30582,6 +30703,7 @@ skills["GravenStakesAmmoPlayer"] = {
 	name = "Load Graven Stakes",
 	baseTypeName = "Load Graven Stakes",
 	icon = "Art/2DArt/SkillIcons/Penance.dds",
+	fromItem = true, -- granted by UniqueGrantsGravenStakesSkill1
 	color = 4,
 	description = "Load your Crossbow with stakes that Pierce Normal and Magic enemies, inflicting Impale on Hit based on the Power of the target. The stake embeds in the final target or the ground and Detonates after a short delay, dealing more damage for each Impale on the target it is embedded in. Ammunition for this Skill cannot be Reloaded manually.",
 	skillTypes = { [SkillType.CrossbowAmmoSkill] = true, [SkillType.ReservesManually] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.UsableWhileMoving] = true, [SkillType.DoesNotBreakStealth] = true, },
@@ -30705,6 +30827,7 @@ skills["GravenStakesPlayer"] = {
 	name = "Graven Stakes",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Penance.dds",
+	fromItem = true, -- granted by UniqueGrantsGravenStakesSkill1
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.CrossbowSkill] = true, [SkillType.Physical] = true, [SkillType.Area] = true, [SkillType.UsableWhileMoving] = true, [SkillType.DetonatesAfterTime] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
@@ -30916,6 +31039,7 @@ skills["MaligarosPerfectionPlayer"] = {
 	name = "Maligaro's Extraction",
 	baseTypeName = "Maligaro's Extraction",
 	icon = "Art/2DArt/SkillIcons/MaligarosPerfectionSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/MaligarosPerfectionArm
 	color = 4,
 	description = "Channel Maligaro's Power, extend your arm and rip the Impales from targets in front of you, pulling the shards into your grasp. Releasing the Skill fires the shards.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Channel] = true, [SkillType.Projectile] = true, [SkillType.Physical] = true, [SkillType.UsableWhileMoving] = true, },
@@ -31142,6 +31266,7 @@ skills["CulturalBannerMarakethPlayer"] = {
 	name = "Maraketh Standard",
 	baseTypeName = "Maraketh Standard",
 	icon = "Art/2DArt/SkillIcons/KnightBannerMarakethSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6a
 	color = 4,
 	description = "Your placed Banners periodically kick up Whirlwinds, Slowing enemies and Blinding them in its area of effect. Entering or leaving the Whirlwind collapses it, dealing damage, causing Knockback and Buffing nearby Allies.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AffectedByCooldownRate] = true, [SkillType.Limit] = true, },
@@ -31261,6 +31386,7 @@ skills["CulturalBannerMarakethWhirlwindPlayer"] = {
 	name = "Whirlwind",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/KnightBannerMarakethSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6a
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Limit] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -31393,6 +31519,7 @@ skills["TriggeredMoonbeamFromPowerChargePlayer"] = {
 	name = "Moonbeam",
 	baseTypeName = "Moonbeam",
 	icon = "Art/2DArt/SkillIcons/MoonbeamSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1
 	color = 4,
 	description = "Spend a Power Charge to call down power Moonbeams that strike a number of enemies around you.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.Cooldown] = true, [SkillType.Hit] = true, },
@@ -31516,6 +31643,7 @@ skills["TriggeredMountainsWakePlayer"] = {
 	name = "Mountain's Wake",
 	baseTypeName = "Mountain's Wake",
 	icon = "Art/2DArt/SkillIcons/KaomsBootsSkill.dds",
+	fromItem = true, -- granted by UniqueMountainsWake1
 	color = 4,
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Slam] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.ReserveInAllSets] = true, [SkillType.Physical] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
 	castTime = 1,
@@ -31642,6 +31770,7 @@ skills["OakswornFlamePlayer"] = {
 	name = "Oaksworn Flame",
 	baseTypeName = "Oaksworn Flame",
 	icon = "Art/2DArt/SkillIcons/FlameOakswornSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSkillFlameOaksworn1
 	color = 4,
 	description = "While active, paths of volcanic oaksworn roots are revealed to you. Standing over them grants you a powerful Fire damage boost.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.Area] = true, [SkillType.Fire] = true, },
@@ -31762,6 +31891,7 @@ skills["ParryDaggerPlayer"] = {
 	name = "Parry",
 	baseTypeName = "Parry",
 	icon = "Art/2DArt/SkillIcons/DuelistParry.dds",
+	fromItem = true, -- granted by DaggerImplicitGrantsOffHandParry1
 	color = 4,
 	description = "Ready your Dagger to parry the next Hit you would take, Blocking the Hit and retaliating with a quick sweep that leaves enemies off balance, causing them to take massively increased Attack damage for a short duration. Parrying causes you to accumulate Heavy Stun buildup. You cannot Evade a Hit you could parry, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Duration] = true, [SkillType.DualWieldOnly] = true, [SkillType.ActiveBlock] = true, [SkillType.CanCancelActions] = true, [SkillType.OnlyGrantedFromOffhand] = true, [SkillType.AppliesParried] = true, [SkillType.Area] = true, [SkillType.ChannelSkillCanRequeue] = true, [SkillType.NotUsedByDuplicants] = true, [SkillType.DoesNotBreakStealth] = true, },
@@ -31898,6 +32028,7 @@ skills["ParrySwordPlayer"] = {
 	name = "Parry",
 	baseTypeName = "Parry",
 	icon = "Art/2DArt/SkillIcons/DuelistParry.dds",
+	fromItem = true, -- granted by SwordImplicitDisplayOffHandParry1
 	color = 4,
 	description = "Ready your Sword to parry the next Hit you would take, Blocking the Hit and retaliating with a quick sweep that leaves enemies off balance, causing them to take massively increased Attack damage for a short duration. Parrying causes you to accumulate Heavy Stun buildup. You cannot Evade a Hit you could parry, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Duration] = true, [SkillType.DualWieldOnly] = true, [SkillType.ActiveBlock] = true, [SkillType.CanCancelActions] = true, [SkillType.OnlyGrantedFromOffhand] = true, [SkillType.AppliesParried] = true, [SkillType.Area] = true, [SkillType.ChannelSkillCanRequeue] = true, [SkillType.NotUsedByDuplicants] = true, [SkillType.DoesNotBreakStealth] = true, },
@@ -32035,6 +32166,7 @@ skills["ParrySwordTwoHandPlayer"] = {
 	name = "Parry",
 	baseTypeName = "Parry",
 	icon = "Art/2DArt/SkillIcons/DuelistTwoHandParry.dds",
+	fromItem = true, -- granted by SwordImplicitGrantsTwoHandParry1
 	color = 4,
 	description = "Ready your Sword to parry the next Hit you would take, Blocking the Hit and retaliating with a quick sweep that leaves enemies off balance, causing them to take massively increased Attack damage for a short duration. Parrying causes you to accumulate Heavy Stun buildup. You cannot Evade a Hit you could parry, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Duration] = true, [SkillType.ActiveBlock] = true, [SkillType.CanCancelActions] = true, [SkillType.AppliesParried] = true, [SkillType.Area] = true, [SkillType.ChannelSkillCanRequeue] = true, [SkillType.NotUsedByDuplicants] = true, [SkillType.DoesNotBreakStealth] = true, },
@@ -32172,6 +32304,7 @@ skills["PerfectDrawPlayer"] = {
 	name = "Perfect Draw",
 	baseTypeName = "Perfect Draw",
 	icon = "Art/2DArt/SkillIcons/PerfectDraw.dds",
+	fromItem = true, -- granted by UniquePerfectDrawSkill1
 	color = 4,
 	description = "Channel to sheath your Sword before releasing to dash forward through enemies. Releasing with Perfect Timing causes you to draw and slash at a target enemy at the end of your dash. Hits against you while Channelling are Blocked and inflict enemies with the Parried Debuff. Failing to Perfectly Time this skill causes it to go on cooldown.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Channel] = true, [SkillType.PerfectTiming] = true, [SkillType.Cooldown] = true, [SkillType.Chaos] = true, [SkillType.Melee] = true, [SkillType.Movement] = true, [SkillType.Area] = true, [SkillType.Travel] = true, },
@@ -32181,6 +32314,7 @@ skills["PerfectDrawPlayer"] = {
 	},
 	castTime = 1,
 	qualityStats = {
+		{ "base_cooldown_speed_+%", 1, {  } },
 	},
 	altQualityStats = {
 	},
@@ -32241,7 +32375,7 @@ skills["PerfectDrawPlayer"] = {
 				{ "perfect_strike_timing_window_base_ms", 300 },
 				{ "base_melee_dash_range", 60 },
 				{ "perfect_draw_minimum_dash_range", 20 },
-				{ "active_skill_base_area_of_effect_radius", 26 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "channel_end_duration_as_%_of_use_time", 61 },
 				{ "base_maximum_channel_time_ms", 2500 },
 			},
@@ -32307,10 +32441,11 @@ skills["PerfectDrawPlayer"] = {
 				{ "perfect_strike_timing_window_base_ms", 300 },
 				{ "base_melee_dash_range", 60 },
 				{ "perfect_draw_minimum_dash_range", 20 },
-				{ "active_skill_base_area_of_effect_radius", 26 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "channel_end_duration_as_%_of_use_time", 61 },
 				{ "base_maximum_channel_time_ms", 2500 },
 				{ "base_melee_dash_range", 40 },
+				{ "melee_range_+", 10 },
 			},
 			stats = {
 				"attack_speed_cannot_be_modified",
@@ -32366,6 +32501,7 @@ skills["PerfectSquallPlayer"] = {
 	name = "Perfect Squall",
 	baseTypeName = "Perfect Squall",
 	icon = "Art/2DArt/SkillIcons/Windripper.dds",
+	fromItem = true, -- granted by UniquePerfectSquallSkill1
 	color = 4,
 	description = "Channel to charge up your bow before releasing a powerful shot. Releasing with Perfect Timing causes the arrow to transform into a roaring squall Projectile. On impact or reaching the end of its duration the Squall Projectile bursts into a set of smaller erratic squalls. If a smaller squall touches a Whirlwind from your other skills, it Consumes the Whirlwind to create additional squalls that deal more damage.  Passing over Elemental Ground Surfaces or Consuming an Elemental Whirlwind will grant squalls extra damage of that element.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Wind] = true, [SkillType.Channel] = true, [SkillType.PerfectTiming] = true, [SkillType.Barrageable] = true, [SkillType.Projectile] = true, [SkillType.ProjectileSpeed] = true, [SkillType.Bow] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.RangedAttack] = true, [SkillType.InteractsWithElementalGround] = true, [SkillType.CannotTerrainChain] = true, [SkillType.Sustained] = true, },
@@ -32674,6 +32810,7 @@ skills["TriggeredToxicPustuleOnPoisonPlayer"] = {
 	name = "Poison Pustule",
 	baseTypeName = "Poison Pustule",
 	icon = "Art/2DArt/SkillIcons/RangerToxicDomain.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerToxicPustuleOnPoison1
 	color = 4,
 	description = "Attach a Toxic Pustule to the enemy, which Detonates after a delay, dealing Attack damage. Damage the enemy takes from Poison while the Pustule is attached will cause it to Detonate faster and more violently.",
 	skillTypes = { [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Physical] = true, [SkillType.Plant] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, },
@@ -32799,6 +32936,7 @@ skills["PowerLeylinesPlayer"] = {
 	name = "Power Leylines",
 	baseTypeName = "Power Leylines",
 	icon = "Art/2DArt/SkillIcons/PowertreadLeyline.dds",
+	fromItem = true, -- granted by UniqueGrantsPowerLeylines1
 	color = 4,
 	description = "While active, the earth offers its lifeforce to you, revealing areas of latent Power. Standing over the area for the full duration causes the energy to dissipate and grants you a Power Charge.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.Area] = true, [SkillType.GeneratesCharges] = true, },
@@ -32920,6 +33058,7 @@ skills["PyromanticPactPlayer"] = {
 	name = "Pyromantic Pact",
 	baseTypeName = "Pyromantic Pact",
 	icon = "Art/2DArt/SkillIcons/PyromanticPactSkill.dds",
+	fromTree = true, -- granted by AscendancyWitch1Notable9
 	color = 4,
 	description = "Causes your Non-Channelling Spells to cost additional mana based on your maximum Mana and deal extra Fire damage based on your current Mana, both doubled while you have High Mana.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Fire] = true, [SkillType.AttackInPlace] = true, },
@@ -32976,6 +33115,17 @@ skills["PyromanticPactPlayer"] = {
 			label = "Pyromantic Pact",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pyromantic_pact",
+			statMap = {
+				["pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
+					mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }),
+					mod("ManaCostBase", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PercentStat", stat = "Mana", percent = 1 }, { type = "Condition", var = "HighMana" }),
+					div = 100,
+				},
+				["pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"] = {
+					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PerStat", stat = "Mana", div = 100 }),
+					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell }, { type = "PerStat", stat = "Mana", div = 100 }, { type = "Condition", var = "HighMana" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -33038,6 +33188,7 @@ skills["RadiancePlayer"] = {
 	name = "Radiance",
 	baseTypeName = "Radiance",
 	icon = "Art/2DArt/SkillIcons/RadiantGrief.dds",
+	fromItem = true, -- granted by UniqueGrantsRadianceSkill1
 	color = 4,
 	description = "Emit radiant light from your helmet, Igniting enemies in an Area around you based on your Light Radius.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.Hit] = true, [SkillType.DamageOverTime] = true, },
@@ -33164,6 +33315,7 @@ skills["ReleaseToxinsPlayer"] = {
 	name = "Release Toxins",
 	baseTypeName = "Release Toxins",
 	icon = "Art/2DArt/SkillIcons/ShadowTrapGasCloud.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap4
 	color = 4,
 	description = "Releases a cloud of Poisonous gas when a Trap is Triggered. The cloud will explode if hit by a Detonator Skill, creating a fiery blast.",
 	skillTypes = { [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, [SkillType.CreatesGasCloud] = true, },
@@ -33352,6 +33504,7 @@ skills["AscendancyMetaRemnantsOfKalguurPlayer"] = {
 	name = "Remnants of Kalguur",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExpeditionRemnantsofKalguur.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable3b
 	color = 4,
 	description = "While active, enemies you Immobilise or kill have a chance to generate a Runic Ward Remnant. These Remnants can Overflow your Runic Ward.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.GeneratesRemnants] = true, },
@@ -33473,6 +33626,7 @@ skills["BlinkSandPlayer"] = {
 	name = "Sand Blink",
 	baseTypeName = "Sand Blink",
 	icon = "Art/2DArt/SkillIcons/SandBlink.dds",
+	fromItem = true, -- granted by UniqueGrantsBlinkSand1
 	color = 4,
 	description = "While active, replaces your dodge roll with a short-cooldown Spell that lets you harness the sands of time, tunneling through space and instantly reappearing a medium distance away. Has multiple cooldown uses.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Spell] = true, [SkillType.Cooldown] = true, [SkillType.Travel] = true, [SkillType.CanCancelActions] = true, [SkillType.UsableWhileShapeshifted] = true, [SkillType.DoesNotBreakStealth] = true, },
@@ -33592,6 +33746,7 @@ skills["ScapegoatPlayer"] = {
 	name = "Scapegoat",
 	baseTypeName = "Scapegoat",
 	icon = "Art/2DArt/SkillIcons/InflitratorPerfectCrimeSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable7
 	color = 4,
 	description = "When you're caught in a sticky situation, a decoy is the perfect tool to throw pursuers off the scent. While active, being Hit Triggers the creation of a Shade near you.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, },
@@ -33704,6 +33859,7 @@ skills["CreateShadeScapegoatPlayer"] = {
 	name = "Shade",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/InflitratorPerfectCrimeSkill.dds",
+	fromTree = true, -- granted by AscendancyShadow2Notable7
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Duration] = true, [SkillType.InbuiltTrigger] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.CreatesShades] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, [SkillType.Instant] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -33813,6 +33969,7 @@ skills["SelfSacrificePlayer"] = {
 	name = "Self Sacrifice",
 	baseTypeName = "Self Sacrifice",
 	icon = "Art/2DArt/SkillIcons/LiguriumTalisman.dds",
+	fromItem = true, -- granted by UniqueGrantsSkillLiguriumSelfSacrifice1
 	color = 4,
 	description = "Sacrifice your own life force and harness the power of Ralakesh, as your blood re-enters your body imbued with power, recovering more Life than was lost as Energy Shield.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.DoesNotBreakStealth] = true, },
@@ -33929,6 +34086,7 @@ skills["ShadowIllusionPlayer"] = {
 	name = "Shadow Illusion",
 	baseTypeName = "Shadow Illusion",
 	icon = "Art/2DArt/SkillIcons/GloomForm.dds",
+	fromItem = true, -- granted by UniqueGrantsShadowIllusion1
 	color = 4,
 	description = "While active, creates a short-lived Shade whenever you dodge roll. Shades created this way have 1 Life, and Trigger an explosion if destroyed by an enemy Hit. The same explosion is also Triggered if you are Hit while Sprinting.",
 	skillTypes = { [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, },
@@ -34058,6 +34216,7 @@ skills["ShadowIllusionSpawnPlayer"] = {
 	name = "",
 	hidden = true,
 	icon = "",
+	fromItem = true, -- granted by UniqueGrantsShadowIllusion1
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.CreatesShades] = true, [SkillType.Limit] = true, [SkillType.DoesNotBreakStealth] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -34172,6 +34331,7 @@ skills["ExplodeShadowIllusionPlayer"] = {
 	name = "",
 	hidden = true,
 	icon = "",
+	fromItem = true, -- granted by UniqueGrantsShadowIllusion1
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.UsedByClone] = true, [SkillType.UsedByProxy] = true, [SkillType.DoesNotBreakStealth] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -34288,6 +34448,7 @@ skills["ShadowstepPlayer"] = {
 	name = "Shadowstep",
 	baseTypeName = "Shadowstep",
 	icon = "Art/2DArt/SkillIcons/ShadowstepSkill.dds",
+	fromItem = true, -- granted by UniqueShadowstepSkill1
 	color = 4,
 	description = "While active, replaces your dodge roll with a short-cooldown Spell that allows you to warp through the shadows, instantly reappearing a medium distance away, and leaving a Shade in the space you left.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Spell] = true, [SkillType.Cooldown] = true, [SkillType.Travel] = true, [SkillType.CanCancelActions] = true, [SkillType.UsableWhileShapeshifted] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.CreatesShades] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.TicksCooldownInStealth] = true, [SkillType.GrantsStealth] = true, },
@@ -34407,6 +34568,7 @@ skills["ShrapnelTrapThrowPlayer"] = {
 	name = "Shrapnel Trap",
 	baseTypeName = "Shrapnel Trap",
 	icon = "Art/2DArt/SkillIcons/ShadowShrapnelTrap.dds",
+	fromItem = true, -- granted by TrapImplicitDisplayShrapnelTrap1
 	color = 4,
 	description = "Throw a Trap that sprays shards of metal when Triggered, damaging and Impaling nearby enemies.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
@@ -34524,6 +34686,7 @@ skills["ShrapnelTrapPlayer"] = {
 	name = "Shrapnel Trap",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowShrapnelTrap.dds",
+	fromItem = true, -- granted by TrapImplicitDisplayShrapnelTrap1
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -34639,6 +34802,7 @@ skills["SiegeOfSandsPlayer"] = {
 	name = "Siege of Sands",
 	baseTypeName = "Siege of Sands",
 	icon = "Art/2DArt/SkillIcons/WarpedHorizonSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSiegeOfSands1
 	color = 4,
 	description = "Channel to gather ancient sand within your Sword before dashing through an enemy or target location, dealing damage as you travel. After arriving, for each stage reached, a Sand Mirage appears and uses the Sand Dash skill to slash through your target. Wind Blades on enemies Hit activate immediately and deal higher damage.",
 	skillTypes = { [SkillType.Channel] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Cooldown] = true, [SkillType.GainsStages] = true, },
@@ -34766,6 +34930,7 @@ skills["CloneSiegeOfSandsDashPlayer"] = {
 	name = "Sand Dash",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	fromItem = true, -- granted by UniqueGrantsSiegeOfSands1
 	description = "This skill is used by the Sand Mirages, you cannot use it yourself.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, },
 	castTime = 1,
@@ -34882,6 +35047,7 @@ skills["SiegeOfTimePlayer"] = {
 	name = "Siege of Time",
 	baseTypeName = "Siege of Time",
 	icon = "Art/2DArt/SkillIcons/WarpedHorizonSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSiegeOfTime1
 	color = 4,
 	description = "If you have collected enough Time-Infused Sand, using this skill first consumes it to Trigger Halt the Flow, freezing time for enemies around you. Then Channel to gather ancient sand within your Sword before dashing through an enemy or target location, dealing damage as you travel. After arriving, for each stage reached, a Sand Mirage appears and uses the Sand Dash skill to slash through your target. Wind Blades on enemies Hit activate immediately and deal higher damage. ",
 	skillTypes = { [SkillType.Channel] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Cooldown] = true, [SkillType.GainsStages] = true, },
@@ -35011,6 +35177,7 @@ skills["CloneSiegeOfTimeDashPlayer"] = {
 	name = "Sand Dash",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	fromItem = true, -- granted by UniqueGrantsSiegeOfTime1
 	description = "This skill is used by the Sand Mirages, you cannot use it yourself.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, },
 	castTime = 1,
@@ -35128,6 +35295,7 @@ skills["SiegeOfTimePlayerTimeFreeze"] = {
 	name = "Halt the Flow",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	fromItem = true, -- granted by UniqueGrantsSiegeOfTime1
 	description = "Release a large wave that stops time for all affected enemies for a duration. Duration is lower the more times the enemy has had time stopped for them.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Cooldown] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
 	castTime = 0,
@@ -35245,6 +35413,7 @@ skills["SirensScalesPlayer"] = {
 	name = "Siren's Scales",
 	baseTypeName = "Siren's Scales",
 	icon = "Art/2DArt/SkillIcons/SirensScales.dds",
+	fromItem = true, -- granted by UniqueGrantsSirensScalesSkill1
 	color = 4,
 	description = "While active, constantly drains your mana to harness the scales of Diamora, reducing the amount of Physical and Cold Hit Damage taken.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Physical] = true, [SkillType.Cold] = true, },
@@ -35359,6 +35528,7 @@ skills["TriggeredSkitteringStoneOnSlamPlayer"] = {
 	name = "Skittering Stone",
 	baseTypeName = "Skittering Stone",
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	fromItem = true, -- granted by ConquerorsGrantsTriggerSkitteringStoneOnSlam1
 	color = 4,
 	description = "Creates Skittering Stone Minions when Slamming.",
 	skillTypes = { [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, },
@@ -35476,8 +35646,9 @@ skills["SummonSpiritOfNgamahuPlayer"] = {
 	name = "Spirits of Ngamahu",
 	baseTypeName = "Spirits of Ngamahu",
 	icon = "Art/2DArt/SkillIcons/AshcallerAncestralSpirits.dds",
+	fromItem = true, -- granted by UniqueSummonSpiritOfNgamahu1
 	color = 4,
-	description = "Summons a Spirit of Ngamahu when you Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
+	description = "While active, manifest a Spirit of Ngamahu when you or your Meta Minions Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.AreaSpell] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -35594,6 +35765,7 @@ skills["SpiritOfNgamahuSpell"] = {
 	name = "Ancestral Flame",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/AshcallerAncestralSpirits.dds",
+	fromItem = true, -- granted by UniqueSummonSpiritOfNgamahu1
 	description = "Deals fire damage and Covering targets in Ash in a cone-shaped area. You cannot cast this Spell yourself.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Duration] = true, [SkillType.UsedByProxy] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.AreaSpell] = true, },
 	castTime = 1,
@@ -35665,6 +35837,7 @@ skills["SpiritOfNgamahuSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
@@ -35719,6 +35892,7 @@ skills["StoneWardPlayer"] = {
 	name = "Stone Ward",
 	baseTypeName = "Stone Ward",
 	icon = "Art/2DArt/SkillIcons/StoneWard.dds",
+	fromItem = true, -- granted by UniqueGrantsStoneWard1
 	color = 4,
 	description = "While active, stores a portion of Physical Damage you prevent from Hits you take. Using this skill creates an armour of stone, granting Guard based on the amount of damage prevention stored.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, },
@@ -35835,6 +36009,7 @@ skills["StoneWardActivePlayer"] = {
 	name = "Stone Ward",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/StoneWard.dds",
+	fromItem = true, -- granted by UniqueGrantsStoneWard1
 	skillTypes = { [SkillType.Buff] = true, [SkillType.AttackInPlace] = true, [SkillType.DoesNotBreakStealth] = true, },
 	castTime = 0.3,
 	qualityStats = {
@@ -35946,6 +36121,7 @@ skills["ByrnabasTornadoColdPlayer"] = {
 	name = "Storm Caster",
 	baseTypeName = "Storm Caster",
 	icon = "Art/2DArt/SkillIcons/StormCasterCold.dds",
+	fromItem = true, -- granted by UniqueByrnabasColdVariation1
 	color = 4,
 	description = "Harness the power of the storms, regularly conjuring a Cold tornado that chases down and Slows enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.Triggerable] = true, [SkillType.Area] = true, [SkillType.Storm] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cold] = true, [SkillType.Hit] = true, [SkillType.Sustained] = true, },
@@ -36080,6 +36256,7 @@ skills["ByrnabasColdPlayer"] = {
 	name = "Storm Caster",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/StormCasterCold.dds",
+	fromItem = true, -- granted by UniqueByrnabasColdVariation1
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Duration] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -36192,6 +36369,7 @@ skills["ByrnabasTornadoLightningPlayer"] = {
 	name = "Storm Caster",
 	baseTypeName = "Storm Caster",
 	icon = "Art/2DArt/SkillIcons/StormCasterLightning.dds",
+	fromItem = true, -- granted by UniqueByrnabasLightningVariation1
 	color = 4,
 	description = "Harness the power of the storms, regularly conjuring a Lightning tornado that chases down and Slows enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.Triggerable] = true, [SkillType.Area] = true, [SkillType.Storm] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Lightning] = true, [SkillType.Hit] = true, [SkillType.Sustained] = true, },
@@ -36326,6 +36504,7 @@ skills["ByrnabasLightningPlayer"] = {
 	name = "Storm Caster",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/StormCasterLightning.dds",
+	fromItem = true, -- granted by UniqueByrnabasLightningVariation1
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Duration] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -36438,6 +36617,7 @@ skills["StormhuntPlayer"] = {
 	name = "Stormhunt",
 	baseTypeName = "Stormhunt",
 	icon = "Art/2DArt/SkillIcons/AtmohuasLie.dds",
+	fromItem = true, -- granted by UniqueStormhuntSkill1
 	color = 4,
 	description = "Channel to charge yourself with Lightning and release to leap forward. Releasing with Perfect Timing Triggers Stormshroud where you land which creates a Storm that deals damage in an area for a duration. While in the Storm you and Allies cause more Electrocute buildup and a portion of Physical Hit damage is taken as Lightning damage. Failing to Perfectly Time this skill causes it to go on cooldown.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Channel] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Strike] = true, [SkillType.PerfectTiming] = true, [SkillType.Storm] = true, [SkillType.Duration] = true, [SkillType.Cooldown] = true, [SkillType.Sustained] = true, [SkillType.Jumping] = true, [SkillType.Limit] = true, },
@@ -36565,6 +36745,7 @@ skills["StormshroudPlayer"] = {
 	name = "Stormshroud",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/AtmohuasLie.dds",
+	fromItem = true, -- granted by UniqueStormhuntSkill1
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Storm] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
 	weaponTypes = {
 		["Talisman"] = true,
@@ -36691,6 +36872,7 @@ skills["DemonMagusPlayer"] = {
 	name = "Summon Demon Magus",
 	baseTypeName = "Summon Demon Magus",
 	icon = "Art/2DArt/SkillIcons/SpellcastingMinionSupport.dds",
+	fromTree = true, -- granted by AscendancyWitch1Notable7
 	color = 4,
 	description = "Summon a Reviving Demon Magus which casts socketed Spells.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Meta] = true, [SkillType.Persistent] = true, [SkillType.Singlular] = true, [SkillType.Companion] = true, [SkillType.CreatesCompanion] = true, [SkillType.CreatesDemonMinion] = true, [SkillType.AttackInPlace] = true, },
@@ -36810,6 +36992,7 @@ skills["DemonMagusPlayer"] = {
 skills["SupportDemonMagusPlayer"] = {
 	name = "SupportDemonMagusPlayer",
 	hidden = true,
+	fromTree = true, -- granted by AscendancyWitch1Notable7
 	support = true,
 	requireSkillTypes = { SkillType.Spell, },
 	addSkillTypes = { SkillType.UsedByTotem, SkillType.UsedByProxy, SkillType.SupportedByDemonMagus, },
@@ -36927,6 +37110,7 @@ skills["CommandInfernalHoundPlayer"] = {
 	name = "Command: {0} ",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromTree = true, -- granted by AscendancyWitch1Notable10
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -37043,6 +37227,7 @@ skills["SquireCompanionPlayer"] = {
 	name = "Summon Squire",
 	baseTypeName = "Summon Squire",
 	icon = "Art/2DArt/SkillIcons/KnightSummonSquireSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable1
 	color = 4,
 	description = "Summon a Reviving Companion to aid you in combat. Your Squire can be given equipment in the Skills Panel and will use socketed Skills.",
 	skillTypes = { [SkillType.Companion] = true, [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.Meta] = true, },
@@ -37169,6 +37354,7 @@ skills["SquireCompanionPlayer"] = {
 skills["SquireCompanionSupport"] = {
 	name = "SquireCompanionSupport",
 	hidden = true,
+	fromTree = true, -- granted by AscendancyDuelist2Notable1
 	support = true,
 	requireSkillTypes = { SkillType.Melee, SkillType.Warcry, SkillType.Mark, },
 	addSkillTypes = { },
@@ -37281,6 +37467,7 @@ skills["SuspendInTimePlayer"] = {
 	name = "Suspend in Time",
 	baseTypeName = "Suspend in Time",
 	icon = "Art/2DArt/SkillIcons/TheSandsofTime.dds",
+	fromItem = true, -- granted by UniqueTriggerSuspendInTimeOnSpellCast1
 	color = 4,
 	description = "Creates a Sand Mimic of yourself, suspended in time at the point of casting the Triggering Spell. If you reach the Limit of Sand Mimics, they will all finish casting their Spells and disappear.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Instant] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.Area] = true, },
@@ -37398,6 +37585,7 @@ skills["Melee1HSwordPlayer"] = {
 	name = "Sword Slash",
 	baseTypeName = "Sword Slash",
 	icon = "Art/2DArt/SkillIcons/OneHandSwordDefaultSkill.dds",
+	fromItem = true,
 	color = 4,
 	description = "Strike with your Sword. Fires a shockwave if used in Ready Stance, a blood wave from Blood Stance, or a sand disk from Sand Stance.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.ConsumesCoating] = true, [SkillType.ReadiedSkill] = true, [SkillType.Sustained] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.CreatesSandDisk] = true, [SkillType.Duration] = true, },
@@ -37717,6 +37905,7 @@ skills["Melee2HSwordPlayer"] = {
 	name = "Sword Slash",
 	baseTypeName = "Sword Slash",
 	icon = "Art/2DArt/SkillIcons/TwoHandSwordDefaultSkill.dds",
+	fromItem = true,
 	color = 4,
 	description = "Strike with your Sword. Fires a shockwave if used in Ready Stance, a blood wave from Blood Stance, or a sand disk from Sand Stance.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.ConsumesCoating] = true, [SkillType.ReadiedSkill] = true, [SkillType.Sustained] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.CreatesSandDisk] = true, [SkillType.Duration] = true, },
@@ -38036,6 +38225,7 @@ skills["MeleeSwordShieldPlayer"] = {
 	name = "Sword Slash",
 	baseTypeName = "Sword Slash",
 	icon = "Art/2DArt/SkillIcons/OneHandSwordDefaultSkill.dds",
+	fromItem = true,
 	color = 4,
 	description = "Strike with your Sword. Fires a shockwave if used in Ready Stance, a blood wave from Blood Stance, or a sand disk from Sand Stance.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.ConsumesCoating] = true, [SkillType.ReadiedSkill] = true, [SkillType.Sustained] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.CreatesSandDisk] = true, [SkillType.Duration] = true, },
@@ -38355,6 +38545,7 @@ skills["MeleeSwordSwordPlayer"] = {
 	name = "Sword Slash",
 	baseTypeName = "Sword Slash",
 	icon = "Art/2DArt/SkillIcons/DualWieldSwordDefaultSkill.dds",
+	fromItem = true,
 	color = 4,
 	description = "Strike quickly with your Swords, alternating between them. Fires shockwaves if used in Ready Stance, blood waves from Blood Stance, or sand disks from Sand Stance.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.ConsumesCoating] = true, [SkillType.ReadiedSkill] = true, [SkillType.Sustained] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.CreatesSandDisk] = true, [SkillType.Duration] = true, },
@@ -38675,6 +38866,7 @@ skills["TasaliosChargePlayer"] = {
 	name = "Tasalio's Charge",
 	baseTypeName = "Tasalio's Charge",
 	icon = "Art/2DArt/SkillIcons/Depthcharge.dds",
+	fromItem = true, -- granted by UniqueTasaliosChargeSkill1
 	color = 4,
 	description = "Lunge towards an enemy to lance them. Hitting an enemy that is Frozen Consumes the Freeze causing an implosion that pulls nearby enemies followed by a secondary Cold damage explosion. This skill cannot be Ancestrally Boosted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, [SkillType.Cold] = true, [SkillType.Area] = true, [SkillType.Movement] = true, [SkillType.Spear] = true, [SkillType.Area] = true, [SkillType.SkillConsumesFreeze] = true, [SkillType.CannotSpiritStrike] = true, [SkillType.AttackInPlace] = true, },
@@ -38931,6 +39123,7 @@ skills["TearThroughRealityPlayer"] = {
 	name = "Tear Through Reality",
 	baseTypeName = "Tear Through Reality",
 	icon = "Art/2DArt/SkillIcons/KeepersOblation.dds",
+	fromItem = true, -- granted by UniqueGrantsTearThroughReality1
 	color = 4,
 	description = "Dash through an enemy or target location, dealing damage as you travel. Can be used in Ready Stance to slash a tear in reality, causing chaotic flames to wash out over nearby enemies until the tear closes.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Cooldown] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, [SkillType.Duration] = true, [SkillType.KillingBlowsSliceEnemies] = true, [SkillType.ReadiedSkill] = true, },
@@ -39119,6 +39312,7 @@ skills["CulturalBannerVaalPlayer"] = {
 	name = "Vaal Standard",
 	baseTypeName = "Vaal Standard",
 	icon = "Art/2DArt/SkillIcons/KnightBannerVaalSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6c_
 	color = 4,
 	description = "Your placed Banners periodically forms fields of Blood Ground, dealing damage over time to enemies in its area of effect, and Buffing Allies that enter them for a short time.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AffectedByCooldownRate] = true, [SkillType.Limit] = true, },
@@ -39234,6 +39428,7 @@ skills["CulturalBannerVaalBloodPoolPlayer"] = {
 	name = "Blood Field",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/KnightBannerVaalSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable6c_
 	skillTypes = { [SkillType.Spell] = true, [SkillType.DamageOverTime] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Limit] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Physical] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -39357,6 +39552,7 @@ skills["ExplodeVoidIllusionPlayer"] = {
 	name = "",
 	hidden = true,
 	icon = "",
+	fromTree = true, -- granted by AscendancyMonk3Notable8
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.UsedByClone] = true, [SkillType.UsedByProxy] = true, [SkillType.DoesNotBreakStealth] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -39473,12 +39669,13 @@ skills["WarmthPlayer"] = {
 	name = "Warmth",
 	baseTypeName = "Warmth",
 	icon = "Art/2DArt/SkillIcons/Igniferis.dds",
+	fromItem = true, -- granted by UniqueGrantsWarmthSkill1
 	color = 4,
 	description = "Emit an Aura that grants Damage Recouped as Life and Mana to you and Allies in your Presence.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 0,
 	qualityStats = {
-		{ "base_skill_buff_life_regeneration_rate_per_minute_to_apply", 1, {  } },
+		{ "base_skill_buff_recoup_speed_%_to_apply", 0.5, {  } },
 	},
 	altQualityStats = {
 	},
@@ -39591,6 +39788,7 @@ skills["UniqueWitheringPresencePlayer"] = {
 	name = "Withering Presence",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/WitchWitheringPresence.dds",
+	fromItem = true, -- granted by UniqueGrantsWitheringPresence1
 	color = 4,
 	description = "While active, emits an Aura that periodically Withers enemies in your Presence.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.Chaos] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
@@ -39850,6 +40048,7 @@ skills["BastionOfLightPlayer"] = {
 	name = "Bastion of Light",
 	baseTypeName = "Bastion of Light",
 	icon = "Art/2DArt/SkillIcons/TimeOfNeedSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsBastionOfLight1
 	color = 4,
 	description = "While stationary a Bastion of Light starts to charge. When fully charged, Consecrated Ground is placed at your feet and grants the Bastion of Light Buff which provides Life Regeneration, Movement Speed, Elemental Ailment Immunity and Light Stun Immunity.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.Area] = true, [SkillType.Duration] = true, },
@@ -39969,9 +40168,10 @@ skills["WeaponmasterTriggeredBladePillarPlayer"] = {
 	name = "Blades of the Blackguard",
 	baseTypeName = "Blades of the Blackguard",
 	icon = "Art/2DArt/SkillIcons/BladesoftheBlackguardTriggeredSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection1Choice1
 	color = 4,
 	description = "Your Blackguard training showed you the power of shocking brutality. Your Slams Trigger Blades of the Blackguard to erupt at their target location, dealing damage to nearby targets. These blades can be charged with Chaining Lightning beams, causing them to fire their own periodic Chain Lightning.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.Cooldown] = true, [SkillType.Area] = true, },
 	weaponTypes = {
 		["Bow"] = true,
 		["Claw"] = true,
@@ -40179,6 +40379,7 @@ skills["TriggeredSandDiskBloodGroundPlayer"] = {
 	name = "Blood Pool",
 	baseTypeName = "Blood Pool",
 	icon = "Art/2DArt/SkillIcons/ConquerorsBloodPools.dds",
+	fromItem = true, -- granted by ConquerorsSwordVampiricSandDisks1
 	color = 4,
 	description = "Creates an area of Blood Ground when your Sand Disks expire, matching the size of the Sand Disk.",
 	skillTypes = { [SkillType.Physical] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.DamageOverTime] = true, },
@@ -40299,6 +40500,7 @@ skills["WeaponmasterBloodLossReservationPlayer"] = {
 	name = "Blood of the Arena",
 	baseTypeName = "Blood of the Arena",
 	icon = "Art/2DArt/SkillIcons/BloodoftheArenaReservation.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection1Choice2
 	color = 4,
 	description = "Your formative years were bathed in blood. Your Physical Hits cause Blood Loss, and Leech Life based on the target's Blood Loss.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Physical] = true, },
@@ -40414,6 +40616,7 @@ skills["CommandSquireLeapSlamPlayer"] = {
 	name = "Command: {0} ",
 	baseTypeName = "Command: {0} ",
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable2_
 	color = 4,
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1.4,
@@ -40468,6 +40671,7 @@ skills["CommandSquireShieldWallPlayer"] = {
 	name = "Command: {0} ",
 	baseTypeName = "Command: {0} ",
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable3
 	color = 4,
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1,
@@ -40522,6 +40726,7 @@ skills["CommandSquireWarcryPlayer"] = {
 	name = "Command: {0} ",
 	baseTypeName = "Command: {0} ",
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromTree = true, -- granted by AscendancyDuelist2Notable4_
 	color = 4,
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 0.8,
@@ -40576,9 +40781,10 @@ skills["BrinerotConduitPlayer"] = {
 	name = "Conduit of the Stormy Seas",
 	baseTypeName = "Conduit of the Stormy Seas",
 	icon = "Art/2DArt/SkillIcons/ConduitofBrinerot.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice3
 	color = 4,
 	description = "Charge your weapon and hurl it at the target location, creating an electrified Conduit. Striking the Conduit Triggers Living Conduits to emerge and fire lightning bolts at enemies. Projectiles that pass through the Conduit cause it to Trigger deadly Brinerot Arcs. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -40648,6 +40854,7 @@ skills["BrinerotConduitPlayer"] = {
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -40656,7 +40863,7 @@ skills["BrinerotConduitPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "active_skill_base_secondary_area_of_effect_radius", 50 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 26 },
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -40718,6 +40925,7 @@ skills["BrinerotConduitPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -40725,7 +40933,7 @@ skills["BrinerotConduitPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "active_skill_base_secondary_area_of_effect_radius", 50 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 26 },
 				{ "active_skill_base_area_of_effect_radius", 30 },
 			},
 			stats = {
@@ -40786,6 +40994,7 @@ skills["BrinerotLivingLightningPlayer"] = {
 	name = "Living Conduit",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/LivingLightningSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice3
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Lightning] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -40900,6 +41109,7 @@ skills["BrinerotLivingLightningZapPlayer"] = {
 	name = "Living Bolt",
 	hidden = true,
 	icon = "",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice3
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Melee] = true, [SkillType.CannotTerrainChain] = true, [SkillType.AttackInPlace] = true, [SkillType.UsedByProxy] = true, [SkillType.Cooldown] = true, },
 	weaponTypes = {
 		["Claw"] = true,
@@ -41030,6 +41240,7 @@ skills["BrinerotArcingLightningPlayer"] = {
 	name = "Brinerot Arc",
 	hidden = true,
 	icon = "",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice3
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Chains] = true, [SkillType.Lightning] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, },
 	weaponTypes = {
 		["Claw"] = true,
@@ -41164,6 +41375,7 @@ skills["EmpoweredMedallionPlayer"] = {
 	name = "Empower Medallion",
 	baseTypeName = "Empower Medallion",
 	icon = "Art/2DArt/SkillIcons/EmpoweredMedallion.dds",
+	fromItem = true, -- granted by UniqueGrantsEmpoweredMedallion1
 	color = 4,
 	description = "Draw out latent power from your amulet for a short time, granting you a Buff that increases the bonuses gained from your equipped Amulet. Channelling gains stages, making the Buff more powerful and refreshing it's duration.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.Spell] = true, [SkillType.AttackInPlace] = true, [SkillType.Channel] = true, [SkillType.GainsStages] = true, },
@@ -41282,6 +41494,7 @@ skills["EternalScreamsPlayer"] = {
 	name = "Eternal Screams",
 	baseTypeName = "Eternal Screams",
 	icon = "Art/2DArt/SkillIcons/Screamcatcher.dds",
+	fromItem = true, -- granted by UniqueEternalScreamsSkill1
 	color = 4,
 	description = "Targets you Pin become assailed by horrific screams taking Physical Hit damage on an interval until they are no longer Pinned.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, },
@@ -41409,9 +41622,10 @@ skills["RedbladeForgePlayer"] = {
 	name = "Forge of the Molten One",
 	baseTypeName = "Forge of the Molten One",
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
 	color = 4,
 	description = "Superheat your weapon and hurl it at the target location, encapsulating it in a molten sphere. Standing near the sphere periodically grants you Redblade-Forged, which is Consumed by your Strikes to unleash a fiery flare. Slams that hit the sphere cause an eruption of lava. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41482,6 +41696,7 @@ skills["RedbladeForgePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -41556,6 +41771,7 @@ skills["RedbladeForgePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -41627,7 +41843,8 @@ skills["RedbladeForgeFlarePlayer"] = {
 	name = "Redblade Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41696,6 +41913,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 50 },
@@ -41763,7 +41981,8 @@ skills["RedbladeForgeEruptionPlayer"] = {
 	name = "Molten Eruption",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, },
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41832,6 +42051,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -41898,6 +42118,7 @@ skills["EngulfedInDarknessFromHitWithChaosSkillsPlayer"] = {
 	name = "Grasp of Darkness",
 	baseTypeName = "Grasp of Darkness",
 	icon = "Art/2DArt/BuffIcons/EngulfedinDarknessDebuff.dds",
+	fromItem = true, -- granted by ConquerorsDaggerEngulfInDarknessChaosSkills1
 	color = 4,
 	description = "Inflicts the Engulfed in Darkness Debuff. Targets that are Engulfed in Darkness also explode if they are killed or Immobilised, or if the Debuff is Consumed. The explosion deals Attack damage, and leaves behind a Remnant that grants 3 Darkness when collected.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.GeneratesRemnants] = true, },
@@ -42034,6 +42255,7 @@ skills["HolyflameLinkPlayer"] = {
 	name = "Holyflame Link",
 	baseTypeName = "Holyflame Link",
 	icon = "Art/2DArt/SkillIcons/FlameLink.dds",
+	fromItem = true, -- granted by UniqueHolyflameLink1
 	color = 4,
 	description = "Targets an Ally to apply a buff which Links you to them. While linked, they deal additional Fire damage based on your maximum Life. Linked Minions take significantly less damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, [SkillType.Link] = true, [SkillType.Fire] = true, },
@@ -42152,6 +42374,7 @@ skills["RedirectionPlayer"] = {
 	name = "Redirection",
 	baseTypeName = "Redirection",
 	icon = "Art/2DArt/SkillIcons/TheCelestialBrace.dds",
+	fromItem = true, -- granted by UniqueGrantsRedirection1
 	color = 4,
 	description = "Ready your Quarterstaff to parry the next Hit you would take, Blocking the Hit and retaliating with a quick sweep that leaves enemies Blind and off balance, causing them to take massively increased Attack damage for a short duration. Blocking causes you to accumulate Heavy Stun buildup. You cannot Evade a Hit you could Block, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Duration] = true, [SkillType.ActiveBlock] = true, [SkillType.CanCancelActions] = true, [SkillType.AppliesParried] = true, [SkillType.Area] = true, [SkillType.ChannelSkillCanRequeue] = true, },
@@ -42290,6 +42513,7 @@ skills["ReflectionPlayer"] = {
 	name = "Reflection",
 	baseTypeName = "Reflection",
 	icon = "Art/2DArt/SkillIcons/IterExsilium.dds",
+	fromItem = true, -- granted by UniqueReflectionSkill1
 	color = 4,
 	description = "Slice through the fabric of reality itself. The fractured shards of existence reform into an invulnerable Reflection of you from a different reality. The Reflection acts on its own, using your Socketed Sword Skills and paying their costs with your resources.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.AttackInPlace] = true, },
@@ -42406,6 +42630,7 @@ skills["UniqueRendingDashPlayer"] = {
 	name = "Rending Dash",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/DuelistDash.dds",
+	fromItem = true, -- granted by UniqueGrantsRendingDash1
 	color = 4,
 	description = "Dash through an enemy or target location, dealing damage as you travel and Culling enemies with low enough Life. Wind Blades on enemies you Hit are activated immediately and deal extra damage, and enemies suffering from Blood Loss lose extra life. Can be used in Ready Stance without breaking the stance. Each enemy killed by this dash grants a Frenzy Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Cooldown] = true, [SkillType.Physical] = true, [SkillType.Travel] = true, [SkillType.KillingBlowsSliceEnemies] = true, [SkillType.AppliesWindBlades] = true, [SkillType.ReadiedSkill] = true, [SkillType.GeneratesCharges] = true, },
@@ -42541,9 +42766,10 @@ skills["SandDiskPlayer"] = {
 	name = "Sand of the Dunes",
 	baseTypeName = "Sand of the Dunes",
 	icon = "Art/2DArt/SkillIcons/SandEncrustedReservationSkill.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection1Choice3
 	color = 4,
 	description = "Barely scraping a living surrounded by the sands of a harsh desert has taught you many tricks. Trigger a Sand Disk when you Heavy Stun a target.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.CreatesSandDisk] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "base_skill_effect_duration", 20, {  } },
@@ -42666,9 +42892,10 @@ skills["MutewindTempestPlayer"] = {
 	name = "Tempest of the Snowy Peaks",
 	baseTypeName = "Tempest of the Snowy Peaks",
 	icon = "Art/2DArt/SkillIcons/TempestoftheMutewind.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice2
 	color = 4,
-	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, },
+	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Non-Returning Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -42739,6 +42966,7 @@ skills["MutewindTempestPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -42814,6 +43042,7 @@ skills["MutewindTempestPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -42886,6 +43115,7 @@ skills["MutewindTempestSnowballPlayer"] = {
 	name = "Ice Burst",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/TempestoftheMutewind.dds",
+	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice2
 	skillTypes = { [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, },
 	weaponTypes = {
 		["Claw"] = true,
@@ -43022,6 +43252,7 @@ skills["TriggeredThunderousImpactPlayer"] = {
 	name = "Thunderous Impact",
 	baseTypeName = "Thunderous Impact",
 	icon = "Art/2DArt/SkillIcons/ThunderstepSkill.dds",
+	fromItem = true, -- granted by UniqueThunderousImpact1
 	color = 4,
 	description = "Slam the ground with thunderous force, dealing attack damage which isn't based on your equipped weapon, and leaving Shocked Ground in the area.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.Slam] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
@@ -43153,6 +43384,7 @@ skills["WerewolfPackPlayer"] = {
 	name = "Werewolf Pack",
 	baseTypeName = "Werewolf Pack",
 	icon = "Art/2DArt/SkillIcons/AlphasHowlSkill.dds",
+	fromItem = true, -- granted by UniqueWerewolfPackSkill1
 	color = 4,
 	description = "Activate to summon a Pack of Werewolf Companions. Werewolves explode dealing Cold Damage on death. Werewolves can be Buffed by Lunar Blessing.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Physical] = true, [SkillType.Companion] = true, [SkillType.CreatesCompanion] = true, [SkillType.CreatesMinion] = true, [SkillType.AttackInPlace] = true, [SkillType.CreatesPackCompanion] = true, },
@@ -43266,4 +43498,4 @@ skills["WerewolfPackPlayer"] = {
 			},
 		},
 	}
-}			end
+}end

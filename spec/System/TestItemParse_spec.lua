@@ -701,7 +701,23 @@ describe("TestItemParse", function()
 	it("keeps legacy base implicit variants as implicits", function()
 		for _, rawUnique in ipairs(data.uniques.belt) do
 			if rawUnique:match("Goregirdle") then
-				assert(rawUnique:find("Implicits: 3\n{variant:2}+(140-180) to Armour\n{variant:1}+(100-140) to Armour\nHas (1-3) Charm Slot", 1, true))
+				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.5.0", "Pre 1.0.0", "Current" }, item.versionList)
+				for version, expected in ipairs({
+					{ "+(100-140) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-2) Charm Slot" },
+				}) do
+					item.selectedVersion = version
+					item:BuildAndParseRaw()
+					local active = { }
+					for _, line in ipairs(item.implicitModLines) do
+						if item:CheckModLineVariant(line) then
+							table.insert(active, line.line)
+						end
+					end
+					assert.same(expected, active)
+				end
 				return
 			end
 		end
@@ -820,12 +836,14 @@ describe("TestItemParse", function()
 		end
 	end)
 
-	it("inherits implicits from variant base types", function()
+	it("keeps one shared Raise Shield grant across versions", function()
 		for _, rawUnique in ipairs(data.uniques.shield) do
 			if rawUnique:match("The Surrender") then
-				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
 				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.4.0", "Current" }, item.versionList)
 				assert.are.equals(75, item.requirements.level)
+				assert.equals(1, #item.implicitModLines)
+				assert.equals("Grants Skill: Raise Shield", item.implicitModLines[1].line)
 				return
 			end
 		end
@@ -1214,6 +1232,49 @@ describe("TestItemParse", function()
 		assert.are.equals(65, item.requirements.level)
 	end)
 
+	it("Pale Sovereign's Demand affinities grant their stats", function()
+		local item = new("Item"):Item([[
+			Item Class: Jewels
+			Rarity: Unique
+			Pale Sovereign's Demand
+			Diamond
+			--------
+			Limited to: 1
+			--------
+			Item Level: 82
+			--------
+			{ Unique Modifier }
+			Grants Lesser Agility Affinity(...) — Unscalable Value
+			{ Unique Modifier }
+			Grants Moderate Marksman Affinity(...) — Unscalable Value
+			--------
+			Corrupted
+		]])
+		assert.are.equals(2, #item.explicitModLines)
+		for _, modLine in ipairs(item.explicitModLines) do
+			assert.is_nil(modLine.extra)
+		end
+		-- Each bonus needs one more Equipped Item with a matching modifier tag
+		local modDB = new("ModDB"):ModDB()
+		modDB:AddList(item.modList)
+		modDB.multipliers.AffinityItemspeed = 1
+		modDB.multipliers.AffinityItemcritical = 2
+		assert.are.equals(0, modDB:Sum("INC", nil, "MovementSpeed"))
+		assert.are.equals(0, modDB:Sum("INC", nil, "CritMultiplier"))
+		modDB.multipliers.AffinityItemspeed = 2
+		modDB.multipliers.AffinityItemcritical = 3
+		assert.is_true(modDB:Sum("INC", nil, "MovementSpeed") > 0)
+		assert.is_true(modDB:Sum("INC", nil, "CritMultiplier") > 0)
+
+		-- Equipped items count once for each of their mod tags
+		newBuild()
+		local boots = new("Item"):Item("Rarity: Rare\nName\nRough Greaves\n{tags:speed}30% increased Movement Speed")
+		build.itemsTab:AddItem(boots)
+		build.itemsTab:EquipItemInSet(boots, build.itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemspeed"))
+	end)
+
 	it("multi-line rune mod", function()
 		-- Thruldana is Bow-only as well
 		local item = new("Item"):Item([[
@@ -1235,7 +1296,14 @@ describe("TestItemParse", function()
 	end)
 
 	it("loads Darkness Enthroned with two augment sockets", function()
-		local item = new("Item"):Item(data.uniques.belt[6])
+		local item
+		for _, rawUnique in ipairs(data.uniques.belt) do
+			if rawUnique:match("^Darkness Enthroned") then
+				item = new("Item"):Item(rawUnique)
+				break
+			end
+		end
+		assert.is_not_nil(item)
 
 		assert.are.equals("Darkness Enthroned, Fine Belt", item.name)
 		assert.are.equals(2, item.itemSocketCount)
@@ -1502,7 +1570,6 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals("Adds 8 to 13 Cold damage to Attacks", item.explicitModLines[1].line)
 	end)
 
-	-- GGG scales each mod line separately here, but PoB scales them both together, so this parsing is a bit wonky
 	it("parses multi-line mod", function()
 		local item = new("Item"):Item(raw([[
 			{ Prefix Modifier "Bishop's" (Tier: 3) — Life, Defences }
@@ -1510,8 +1577,11 @@ describe("TestAdvancedItemParse #item", function()
 			+31(26-32) to maximum Life
 		]], "Ancestral Tiara"))
 		assert.are.equals("LocalIncreasedEnergyShieldAndLife4", item.prefixes[1].modId)
-		assert.are.equals(0, item.prefixes[1].range)
+		-- Each line of the mod rolls separately
+		assert.are.same({ 0, 0.833333 }, item.prefixes[1].range)
 		assert.are.equals(0.833333, item.explicitModLines[2].range)
+		item:Craft()
+		assert.are.equals("+31 to maximum Life", item.explicitModLines[2].line)
 	end)
 
 	it("resets linePrefix", function() 
@@ -1614,7 +1684,7 @@ describe("TestAdvancedItemParse #item", function()
 			+8(6-10)% to Fire Resistance
 		]]))
 		assert.are.equals(8, item.enchantModLines[1].modList[1].value)
-		assert.are.equals("energyshield", item.enchantModLines[1].modTags[1])
+		assert.are.equals("energy_shield", item.enchantModLines[1].modTags[1])
 	end)
 
 	it("parses junk", function()
