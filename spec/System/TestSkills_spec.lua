@@ -2947,6 +2947,57 @@ describe("TestSkills", function()
 		assert.near(hit * speed * 2, out.TotalDPS, 0.0001)
 	end)
 
+	it("Ancestral Call boosts a full Infernal Step burst without multiplying its strike rate", function()
+		build.configTab.input.multiplierSacrificialFlame = 1
+		local out = boostedStrike("Twilight Longsword", "skillId:InfernalStepPlayer Infernal Step", "Ancestral Call I")
+		local useTime = 5 / out.Speed -- Two base strikes plus three from one Sacrificial Flame.
+		local uptime = useTime / 5 -- Ancestral Call I boosts once every five seconds.
+		assert.True(uptime > 0 and uptime < 1)
+		assert.near(100 * uptime, out.AncestralCallUptimeRatio, 0.0001)
+		local damage = out.AverageDamage * (1 + uptime)
+		assert.near(5 * damage, out.AverageBurstDamage, 0.0001)
+		assert.near(damage * out.Speed, out.TotalDPS, 0.0001)
+
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		recalculate()
+		out = build.calcsTab.mainOutput
+		assert.near(5 * out.AverageDamage * 2, out.AverageBurstDamage, 0.0001)
+
+		build.configTab.input.warcryMode = "AVERAGE"
+		build.configTab.input.multiplierSacrificialFlame = 3
+		build.configTab:BuildModList()
+		recalculate()
+		out = build.calcsTab.mainOutput
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		assert.near(11 * out.AverageDamage * 2, out.AverageBurstDamage, 0.0001)
+	end)
+
+	it("Ancestral Call includes both swords in Infernal Step's boosted burst", function()
+		build.configTab.input.customMods = "You can wield Two-Handed Axes, Maces and Swords in one hand"
+		build.configTab.input.multiplierSacrificialFlame = 3
+		boostedStrike("Twilight Longsword", "skillId:InfernalStepPlayer Infernal Step", "Ancestral Call II")
+		local sword = new("Item"):Item("New Item\nGreatsword\nQuality: 0")
+		build.itemsTab:AddItem(sword, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(sword.id)
+		recalculate()
+		local out = build.calcsTab.mainOutput
+		assert.True(out.MainHand.AverageDamage ~= out.OffHand.AverageDamage and out.OffHand.AverageDamage > 0)
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		local average = (out.MainHand.AverageDamage + out.OffHand.AverageDamage) / 2
+		assert.near(11 * average * 2, out.AverageBurstDamage, 0.0001)
+	end)
+
+	it("Ancestral Call uses attack time for Perforate's independently timed drill hits", function()
+		boostedStrike("Greatsword", "Perforate", "Ancestral Call II")
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { PerforatePlayer = 2 }
+		recalculate()
+		local out = build.calcsTab.mainOutput
+		assert.True(out.AverageBurstHits > 1 and out.HitSpeed > out.Speed)
+		assert.near(100 / (out.Speed * 3), out.AncestralCallUptimeRatio, 0.0001)
+		assert.near(out.AverageDamage * out.AverageBurstHits, out.AverageBurstDamage, 0.0001)
+	end)
+
 	it("Ancestral Call copies the full boosted damage on each proc in Average mode", function()
 		build.configTab.input.customMods = "Ancestrally Boosted Attacks deal 100% increased Damage\nEmpowered Attacks deal 30% increased Damage\n40% of Physical Damage Converted to Fire Damage"
 		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ancestral Call II")
@@ -3051,7 +3102,11 @@ describe("TestSkills", function()
 	end)
 
 	it("Ancestral Call cannot copy skills with usage conditions", function()
-		local out = boostedStrike("Greatsword", "Sandblast", "Ancestral Call II")
+		boostedStrike("Greatsword", "Sandblast", "Ancestral Call II")
+		-- Only the Sand Disk deals damage.
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { SandblastPlayer = 2 }
+		recalculate()
+		local out = build.calcsTab.mainOutput
 		assert.True(out.TotalDPS > 0)
 		assert.are.equal(1, out.StrikeTargets)
 		assert.is_nil(out.AncestralCallUptimeRatio)
