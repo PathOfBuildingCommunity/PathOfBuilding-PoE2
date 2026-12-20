@@ -391,14 +391,14 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 	end
 
 	-- Apply Inc Node scaling from Hulking Form
-	if (incSmallPassiveSkill + localSmallIncEffect) > 0 and node.type == "Normal" and not node.isAttribute and not node.ascendancyName then
+	if (incSmallPassiveSkill + localSmallIncEffect) > 0 and node.type == "Normal" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + (incSmallPassiveSkill + localSmallIncEffect) / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
 		modList = scaledList
 	end
 
-	if localNotableIncEffect > 0 and node.type == "Notable" and not node.isAttribute and not node.ascendancyName then
+	if localNotableIncEffect > 0 and node.type == "Notable" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + localNotableIncEffect / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
@@ -505,6 +505,7 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.grantedSkillsItems)
 		wipeTable(env.flasks)
 		wipeTable(env.charms)
+		wipeTable(env.equippedCharms)
 
 		-- Special / Unique Items that have their own ModDB()
 		if env.talismanModList then
@@ -913,6 +914,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		env.itemWarnings = { }
 		env.flasks = { }
 		env.charms = { }
+		env.equippedCharms = { }
 
 		-- tree based
 		env.grantedPassives = { }
@@ -1483,6 +1485,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.itemModDB.multipliers[item.base.subType..slotName:gsub(" ", "").."MaxCharges"] = item.flaskData.chargesMax
 				item = nil
 			elseif item and item.type == "Charm" then
+				env.equippedCharms[item] = true
 				if slot.active then
 					env.charms[item] = true
 				end
@@ -1778,6 +1781,20 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
+					-- Affinities count each item once per tag
+					local itemTags = { }
+					for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+						for _, modLine in ipairs(modLines) do
+							if item:CheckModLineVariant(modLine) then
+								for _, tag in ipairs(modLine.modTags or { }) do
+									itemTags[tag] = true
+								end
+							end
+						end
+					end
+					for tag in pairs(itemTags) do
+						env.itemModDB.multipliers["AffinityItem"..tag] = (env.itemModDB.multipliers["AffinityItem"..tag] or 0) + 1
+					end
 					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
 						if itemHasResistModifier(item, resist) then
 							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1

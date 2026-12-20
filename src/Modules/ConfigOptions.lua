@@ -37,76 +37,6 @@ local function FullLifeTooltip(modList, build)
 	return out
 end
 
-local function questModsRewards(source, line, modList)
-	local strippedLine = StripEscapes(line):gsub("^[%s?]+", ""):gsub("[%s?]+$", "")
-	local mods, extra = modLib.parseMod(strippedLine)
-
-	if mods and not extra then
-		for i = 1, #mods do
-			local mod = mods[i]
-
-			if mod then
-				mod = modLib.setSource(mod, source)
-				modList:AddMod(mod)
-			end
-		end
-	end
-end
-
-local function addQuestModsRewardsConfigOptions(configSettings)
-	table.insert(configSettings, { section = "Quest Rewards", col = 3 })
-
-	-- Loop through sections of line to apply multiple mods
-	local function applyModsFromString(source, str, modList)
-		for line in tostring(str):gmatch("[^\r\n]+") do
-			if line ~= "" then
-				questModsRewards(source, line, modList)
-			end
-		end
-	end
-
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig == false then
-			goto continue
-		end
-		local key = "quest" .. quest.Description .. quest.Area .. quest.Info
-		local label = string.format("%s: %s", quest.Description, quest.Area)
-		local source = string.format("Quest:%s: %s", quest.Description, quest.Area)
-		if quest.Stat then
-			table.insert(configSettings, {
-				var = key,
-				label = label,
-				type = "check",
-				defaultState = true,
-				tooltip = "^x88FFFF" .. quest.Info .. "^7\n" .. quest.Stat,
-				apply = function(val, modList, enemyModList)
-					applyModsFromString(source, quest.Stat, modList)
-				end
-			})
-		elseif quest.Options then
-			local listOptions = { { label = "^1Nothing^7", val = "None" } }
-			for _, option in ipairs(quest.Options) do
-				table.insert(listOptions, { label = option, val = option })
-			end
-			table.insert(configSettings, {
-				var = key,
-				label = label,
-				type = "list",
-				list = listOptions,
-				defaultIndex = 1,
-				tooltip = "^x88FFFF" .. quest.Info .. "^7\nOne of the following:\n" .. table.concat(quest.Options, "\n"),
-				apply = function(val, modList, enemyModList)
-				if val == "None" then
-					return
-				end
-				applyModsFromString(source, val, modList)
-				end
-			})
-		end
-		::continue::
-	end
-end
-
 local configSettings = {
 	-- Section: General options
 	{ section = "General", col = 1 },
@@ -365,6 +295,11 @@ local configSettings = {
 	{ var = "demonFormStacks", type = "count", label = "Demonflame Stacks", ifSkill = "Demon Form", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:DemonFlameStacks", "BASE", val, "Config", { type = "Condition", var = "DemonForm" } )
 	end },
+	{ label = "Imminent Doom:", ifSkillData = "doomBlastOnCurseRemoved", ifFlag = "ChoosesDoomBlastSource" },
+	{ var = "doomBlastSource", type = "list", label = "Doom Blast Trigger Source:", ifSkillData = "doomBlastOnCurseRemoved", ifFlag = "ChoosesDoomBlastSource", list = {{val="expiration",label="Curse Expiration"},{val="replacement",label="Curse Replacement"},{val="hexblast",label="Hexblast Replacement"}} },
+	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkillData = "doomBlastOnCurseRemoved", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:CurseOverlaps", "BASE", val, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
 	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")
@@ -475,6 +410,10 @@ local configSettings = {
 	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula collected (max 10).", ifSkill = "Into the Breach", defaultState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", m_min(val, 10), "Config")
 	end },
+	{ label = "Jagged Edge:", ifSkill = "Jagged Edge" },
+	{ var = "jaggedEdgeShards", type = "count", label = "# of Jagged Edge Shards:", ifSkill = "Jagged Edge", tooltip = "Each Shard grants added Physical Damage with Melee Attacks, up to the skill's maximum number of Shards.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:JaggedEdgeShards", "BASE", val, "Config")
+	end },
 	{ label = "Leylines:", ifSkill = "Leylines" },
 	{ var = "onLeyline", type = "check", label = "Are you on a Leyline?", ifSkill = "Leylines", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:OnLeyline", "FLAG", true, "Config")
@@ -510,14 +449,6 @@ local configSettings = {
 	{ label = "Parry:", ifFlag = "CanParry" },
 	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "The Parry debuff grants:\n\tEnemies take 50% more Attack Damage", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config")
-	end },
-	{ label = "Plague Bearer:", ifSkill = "Plague Bearer"},
-	{ var = "plagueBearerState", type = "list", label = "State:", ifSkill = "Plague Bearer", list = {{val="INC",label="Incubating"},{val="INF",label="Infecting"}}, apply = function(val, modList, enemyModList)
-		if val == "INC" then
-			modList:NewMod("Condition:PlagueBearerIncubating", "FLAG", true, "Config")
-		elseif val == "INF" then
-			modList:NewMod("Condition:PlagueBearerInfecting", "FLAG", true, "Config")
-		end
 	end },
 	{ label = "Perforate:", ifSkill = "Perforate", includeTransfigured = true },
 	{ var = "perforateSpikeOverlap", type = "count", label = "# of Overlapping Spikes:", tooltip = "Affects the DPS of Perforate in Blood Stance.\nMaximum is limited by the number of Spikes of Perforate.", ifSkill = "Perforate", includeTransfigured = true, apply = function(val, modList, enemyModList)
@@ -677,6 +608,11 @@ local configSettings = {
 	{ label = "Tornado Shot:", ifSkill = "Tornado Shot" },
 	{ var = "tornadoShotSecondaryHitChance", type = "count", label = "% chance for second proj to hit:", tooltip = "Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)", ifSkill = "Tornado Shot", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "tornadoShotSecondaryHitChance", value = val }, "Config", { type = "SkillName", skillName = "Tornado Shot" })
+	end },
+	{ label = "Pustules:", ifMult = "PustuleGrowth" },
+	{ var = "pustuleDamageTaken", type = "count", label = "Pustule Damage Taken %:", ifMult = "PustuleGrowth", tooltip = [[Enter the percentage of the Poison damage done to each pustule to scale the explosion bonuses.
+Maximum bonuses at 100%. Leave blank or enter 0 for no bonus.]], apply = function(val, modList)
+		modList:NewMod("Multiplier:PustuleGrowth", "BASE", m_min(m_max(val, 0), 100), "Config")
 	end },
 	{ label = "Toxic Rain:", ifSkill = "Toxic Rain", includeTransfigured = true },
 	{ var = "toxicRainPodOverlap", type = "count", label = "# of Overlapping Pods:", tooltip = "Maximum is limited by the number of Projectiles.", ifSkill = "Toxic Rain", includeTransfigured = true, apply = function(val, modList, enemyModList)
@@ -1186,6 +1122,9 @@ Huge sets the radius to 11.
 	{ var = "conditionHitProjectileRecently", type = "check", label = "Have you Hit with a Proj. Att. Recently?", ifCond = "HitProjectileRecently", implyCond = "HitRecently", tooltip = "This also implies that you have Hit Recently.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:HitProjectileRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:HitRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionBlazingCritical", type = "check", label = "Is Blazing Critical active?", ifCond = "BlazingCritical", tooltip = "Only Critical Hits with the supported skill grant this buff.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:BlazingCritical", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionCritRecently", type = "check", label = "Have you Crit Recently?", ifCond = "CritRecently", implyCondList = { "SkillCritRecently", "CritInPast8Sec" }, tooltip = "This also implies that your Skills have Crit Recently.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:CritRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
@@ -2357,7 +2296,5 @@ Huge sets the radius to 11.
 	-- Section: Custom mods
 	{ section = "Custom Modifiers", col = 1 },
 }
-
-addQuestModsRewardsConfigOptions(configSettings)
 
 return configSettings
