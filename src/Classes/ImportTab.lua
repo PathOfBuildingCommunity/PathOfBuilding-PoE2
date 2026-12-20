@@ -1201,9 +1201,32 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 	end
 
+	-- Item-triggered skills are excluded from gemForBaseName because their names can
+	-- overlap with normal gems. Resolve only unambiguous grants from equipped items.
+	local itemTriggeredGems = { }
+	for _, slot in pairs(itemsTab.slots) do
+		local item = itemsTab.items[slot.selItemId]
+		for _, grant in ipairs(item and item.grantedSkills or { }) do
+			local effect = self.build.data.skills[grant.skillId]
+			local gemId = effect and self.build.data.gemForSkill[effect]
+			local gem = gemId and self.build.data.gems[gemId]
+			if gem and gem.uniqueTriggered then
+				local name = gem.name:lower()
+				if itemTriggeredGems[name] == nil then
+					itemTriggeredGems[name] = gemId
+				else
+					itemTriggeredGems[name] = false
+				end
+			end
+		end
+	end
+
 	local funcGetGemInstance = function(skillData)
 		local typeLine = sanitiseText(skillData.typeLine) .. (skillData.support and " Support" or "")
 		local gemId = self.build.data.gemForBaseName[typeLine:lower()]
+		if not gemId and not skillData.support then
+			gemId = itemTriggeredGems[typeLine:lower()]
+		end
 
 		if typeLine:match("^Spectre:") then
 			gemId = "Metadata/Items/Gems/SkillGemSummonSpectre"
