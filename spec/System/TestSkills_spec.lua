@@ -2652,6 +2652,49 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasExposure"))
 	end)
 
+	it("Holyflame Link scales attack damage with the caster's Life and only protects linked minions", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Sniper 15/0  1")
+		local helm = new("Item"):Item("Rarity: UNIQUE\nThe Hallowed Monarch\nLavish Crown\nGrants Skill: Level 20 Holyflame Link")
+		build.itemsTab:AddItem(helm)
+		build.itemsTab:EquipItemInSet(helm, build.itemsTab.activeItemSetId)
+		build.partyTab.enableExportBuffs = true
+		runCallback("OnFrame")
+
+		local attack = { flags = ModFlag.Attack }
+		local unlinked = build.calcsTab.mainEnv.minion.modDB
+		local baseFire = unlinked:Sum("BASE", attack, "FireMin")
+		local baseTaken = unlinked:More(nil, "DamageTaken")
+		build.configTab.input.linkedToMinion = true
+		build.configTab.input.customMods = "+1000 to maximum Life"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local linked = build.calcsTab.mainEnv.minion.modDB
+		local addedFire = linked:Sum("BASE", attack, "FireMin") - baseFire
+		assert.is_true(addedFire > 0)
+		assert.are.equals(0, linked:Sum("BASE", { flags = ModFlag.Spell }, "FireMin"))
+		assert.is_true(linked:More(nil, "DamageTaken") < baseTaken)
+
+		local link = build.partyTab:exportBuffs("Link")
+		local stats = build.partyTab:exportBuffs("PlayerMods")
+		build.configTab.input.customMods = nil
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(build.calcsTab.mainEnv.minion.modDB:Sum("BASE", attack, "FireMin") < baseFire + addedFire)
+
+		newBuild()
+		local party = build.partyTab
+		party:ParseBuffs(party.actor.modDB, stats, "PartyMemberStats", party.actor.output)
+		party:ParseBuffs(party.actor.Link, link, "Link", party.controls.simpleLinks)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local player = build.calcsTab.mainEnv.player.modDB
+		assert.are.equals(addedFire, player:Sum("BASE", attack, "FireMin"))
+		assert.are.equals(1, player:More(nil, "DamageTaken"))
+	end)
+
 	describe("Banner auras", function()
 		local attackCfg = { flags = ModFlag.Attack }
 

@@ -42312,6 +42312,24 @@ skills["HolyflameLinkPlayer"] = {
 			label = "Holyflame Link",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "holyflame_link",
+			statMap = {
+				["link_skills_can_target_minions"] = {
+					flag("Condition:CanLinkToMinions"),
+				},
+				["flame_link_minimum_fire_attack_damage"] = {
+					mod("FireMin", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }),
+				},
+				["flame_link_maximum_fire_attack_damage"] = {
+					mod("FireMax", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }),
+				},
+				["flame_link_added_fire_attack_damage_from_life_%"] = {
+					mod("FireMin", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }, { type = "PercentStat", stat = "Life", percent = 1, actor = "parent" }),
+					mod("FireMax", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }, { type = "PercentStat", stat = "Life", percent = 1, actor = "parent" }),
+				},
+				["flame_link_minions_take_damage_+%_final"] = {
+					mod("DamageTaken", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Link" }, { type = "Condition", var = "LinkedMinion" }),
+				},
+			},
 			baseFlags = {
 				spell = true, -- Spell type
 			},
