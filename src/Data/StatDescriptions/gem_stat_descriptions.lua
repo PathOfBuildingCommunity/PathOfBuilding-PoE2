@@ -19954,35 +19954,6 @@ return {
 	[853]={
 		[1]={
 			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="{0}% increased Skill Speed while total Affinity is over 250"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="{0}% reduced Skill Speed while total Affinity is over 250"
-			}
-		},
-		stats={
-			[1]="trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
-		}
-	},
-	[854]={
-		[1]={
-			[1]={
 				[1]={
 					k="divide_by_ten_1dp_if_required",
 					v=1
@@ -20000,7 +19971,7 @@ return {
 			[1]="skill_unusable_until_moved_X_distance"
 		}
 	},
-	[855]={
+	[854]={
 		[1]={
 			[1]={
 				limit={
@@ -20029,7 +20000,7 @@ return {
 			[1]="skill_used_by_fractured_mimic_spell_damage_+%_final"
 		}
 	},
-	[856]={
+	[855]={
 		[1]={
 			[1]={
 				limit={
@@ -20045,7 +20016,7 @@ return {
 			[1]="skill_werewolf_pack_size"
 		}
 	},
-	[857]={
+	[856]={
 		[1]={
 			[1]={
 				limit={
@@ -20061,7 +20032,7 @@ return {
 			[1]="skill_wolf_pack_size"
 		}
 	},
-	[858]={
+	[857]={
 		[1]={
 			[1]={
 				limit={
@@ -20077,7 +20048,7 @@ return {
 			[1]="skills_are_usable_without_mana_cost_while_surrounded"
 		}
 	},
-	[859]={
+	[858]={
 		[1]={
 			[1]={
 				limit={
@@ -20093,7 +20064,7 @@ return {
 			[1]="slam_aftershock_chance_%"
 		}
 	},
-	[860]={
+	[859]={
 		[1]={
 			[1]={
 				limit={
@@ -20122,7 +20093,7 @@ return {
 			[1]="slam_skill_area_of_effect_+%"
 		}
 	},
-	[861]={
+	[860]={
 		[1]={
 			[1]={
 				limit={
@@ -20151,7 +20122,7 @@ return {
 			[1]="snipe_triggered_skill_damage_+%_final"
 		}
 	},
-	[862]={
+	[861]={
 		[1]={
 			[1]={
 				limit={
@@ -20180,7 +20151,7 @@ return {
 			[1]="spell_critical_strike_chance_+%"
 		}
 	},
-	[863]={
+	[862]={
 		[1]={
 			[1]={
 				limit={
@@ -20209,7 +20180,7 @@ return {
 			[1]="spell_damage_+%"
 		}
 	},
-	[864]={
+	[863]={
 		[1]={
 			[1]={
 				limit={
@@ -20225,7 +20196,7 @@ return {
 			[1]="spell_daze_on_critical_hit_dealing_physical_damage"
 		}
 	},
-	[865]={
+	[864]={
 		[1]={
 			[1]={
 				limit={
@@ -20241,7 +20212,7 @@ return {
 			[1]="spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"
 		}
 	},
-	[866]={
+	[865]={
 		[1]={
 			[1]={
 				limit={
@@ -20257,7 +20228,7 @@ return {
 			[1]="spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack"
 		}
 	},
-	[867]={
+	[866]={
 		[1]={
 			[1]={
 				[1]={
@@ -20290,7 +20261,7 @@ return {
 			[1]="static_strike_base_zap_frequency_ms"
 		}
 	},
-	[868]={
+	[867]={
 		[1]={
 			[1]={
 				limit={
@@ -20306,7 +20277,7 @@ return {
 			[1]="static_strike_zap_speed_+%"
 		}
 	},
-	[869]={
+	[868]={
 		[1]={
 			[1]={
 				[1]={
@@ -20326,7 +20297,7 @@ return {
 			[1]="storm_barrier_grants_life_regeneration_rate_per_minute_%"
 		}
 	},
-	[870]={
+	[869]={
 		[1]={
 			[1]={
 				limit={
@@ -20342,7 +20313,7 @@ return {
 			[1]="storm_skills_spawn_at_initiator_location"
 		}
 	},
-	[871]={
+	[870]={
 		[1]={
 			[1]={
 				limit={
@@ -20358,7 +20329,7 @@ return {
 			[1]="stormfire_support_shocks_from_skill_do_not_expire_on_ingited_targets"
 		}
 	},
-	[872]={
+	[871]={
 		[1]={
 			[1]={
 				limit={
@@ -20374,7 +20345,7 @@ return {
 			[1]="summon_mirage_archer_on_hit"
 		}
 	},
-	[873]={
+	[872]={
 		[1]={
 			[1]={
 				limit={
@@ -20403,7 +20374,7 @@ return {
 			[1]="summon_totem_cast_speed_+%"
 		}
 	},
-	[874]={
+	[873]={
 		[1]={
 			[1]={
 				[1]={
@@ -20433,7 +20404,7 @@ return {
 			[3]="shock_nearby_enemy_base_area_of_effect_radius"
 		}
 	},
-	[875]={
+	[874]={
 		[1]={
 			[1]={
 				limit={
@@ -20458,7 +20429,7 @@ return {
 			[1]="support_%_chance_to_trigger_deadly_current_on_shock_or_electrocute"
 		}
 	},
-	[876]={
+	[875]={
 		[1]={
 			[1]={
 				limit={
@@ -20483,7 +20454,7 @@ return {
 			[1]="support_%_chance_trigger_flesh_chunks_on_applying_bleed"
 		}
 	},
-	[877]={
+	[876]={
 		[1]={
 			[1]={
 				limit={
@@ -20508,7 +20479,7 @@ return {
 			[1]="support_%_chance_trigger_flesh_chunks_on_slice"
 		}
 	},
-	[878]={
+	[877]={
 		[1]={
 			[1]={
 				limit={
@@ -20533,7 +20504,7 @@ return {
 			[1]="support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
 		}
 	},
-	[879]={
+	[878]={
 		[1]={
 			[1]={
 				limit={
@@ -20562,7 +20533,7 @@ return {
 			[1]="support_ablation_offering_skill_damage_+%_final"
 		}
 	},
-	[880]={
+	[879]={
 		[1]={
 			[1]={
 				limit={
@@ -20591,7 +20562,7 @@ return {
 			[1]="support_acrimony_damage_over_time_+%_final"
 		}
 	},
-	[881]={
+	[880]={
 		[1]={
 			[1]={
 				limit={
@@ -20620,7 +20591,7 @@ return {
 			[1]="support_additional_accurary_rating_+%_final"
 		}
 	},
-	[882]={
+	[881]={
 		[1]={
 			[1]={
 				limit={
@@ -20649,7 +20620,7 @@ return {
 			[1]="support_additional_fissures_damage_+%_final"
 		}
 	},
-	[883]={
+	[882]={
 		[1]={
 			[1]={
 				limit={
@@ -20678,7 +20649,7 @@ return {
 			[1]="support_additional_fissures_skill_speed_+%_final"
 		}
 	},
-	[884]={
+	[883]={
 		[1]={
 			[1]={
 				limit={
@@ -20694,7 +20665,7 @@ return {
 			[1]="support_additional_trap_%_chance_for_1_additional_trap"
 		}
 	},
-	[885]={
+	[884]={
 		[1]={
 			[1]={
 				limit={
@@ -20723,7 +20694,7 @@ return {
 			[1]="support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"
 		}
 	},
-	[886]={
+	[885]={
 		[1]={
 			[1]={
 				limit={
@@ -20752,7 +20723,7 @@ return {
 			[1]="support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"
 		}
 	},
-	[887]={
+	[886]={
 		[1]={
 			[1]={
 				limit={
@@ -20790,7 +20761,7 @@ return {
 			[1]="support_advancing_assault_projectile_damage_+%_final"
 		}
 	},
-	[888]={
+	[887]={
 		[1]={
 			[1]={
 				limit={
@@ -20819,7 +20790,7 @@ return {
 			[1]="support_ailment_cooldown_ailment_chance_+%_final"
 		}
 	},
-	[889]={
+	[888]={
 		[1]={
 			[1]={
 				limit={
@@ -20848,7 +20819,7 @@ return {
 			[1]="support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"
 		}
 	},
-	[890]={
+	[889]={
 		[1]={
 			[1]={
 				limit={
@@ -20877,7 +20848,7 @@ return {
 			[1]="support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"
 		}
 	},
-	[891]={
+	[890]={
 		[1]={
 			[1]={
 				limit={
@@ -20906,7 +20877,7 @@ return {
 			[1]="support_ammo_conservation_crossbow_reload_speed_+%_final"
 		}
 	},
-	[892]={
+	[891]={
 		[1]={
 			[1]={
 				limit={
@@ -20935,7 +20906,7 @@ return {
 			[1]="support_ancestral_call_damage_+%_final"
 		}
 	},
-	[893]={
+	[892]={
 		[1]={
 			[1]={
 				limit={
@@ -20964,7 +20935,7 @@ return {
 			[1]="support_ancestral_warrior_totem_attack_speed_+%_final"
 		}
 	},
-	[894]={
+	[893]={
 		[1]={
 			[1]={
 				limit={
@@ -20993,7 +20964,7 @@ return {
 			[1]="support_aoe_cooldown_aoe_+%_final"
 		}
 	},
-	[895]={
+	[894]={
 		[1]={
 			[1]={
 				limit={
@@ -21009,7 +20980,7 @@ return {
 			[1]="support_apply_daze_on_armour_break"
 		}
 	},
-	[896]={
+	[895]={
 		[1]={
 			[1]={
 				limit={
@@ -21025,7 +20996,7 @@ return {
 			[1]="support_apply_daze_on_warcry"
 		}
 	},
-	[897]={
+	[896]={
 		[1]={
 			[1]={
 				[1]={
@@ -21058,7 +21029,7 @@ return {
 			[1]="support_apply_exposure_for_X_ms_on_freeze"
 		}
 	},
-	[898]={
+	[897]={
 		[1]={
 			[1]={
 				limit={
@@ -21087,7 +21058,7 @@ return {
 			[1]="support_arcane_archery_damage_+%_final"
 		}
 	},
-	[899]={
+	[898]={
 		[1]={
 			[1]={
 				limit={
@@ -21116,7 +21087,7 @@ return {
 			[1]="support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge"
 		}
 	},
-	[900]={
+	[899]={
 		[1]={
 			[1]={
 				limit={
@@ -21145,7 +21116,7 @@ return {
 			[1]="support_area_of_effect_+%_final"
 		}
 	},
-	[901]={
+	[900]={
 		[1]={
 			[1]={
 				limit={
@@ -21174,7 +21145,7 @@ return {
 			[1]="support_armour_break_attack_speed_+%_final"
 		}
 	},
-	[902]={
+	[901]={
 		[1]={
 			[1]={
 				limit={
@@ -21190,7 +21161,7 @@ return {
 			[1]="support_armour_explosion"
 		}
 	},
-	[903]={
+	[902]={
 		[1]={
 			[1]={
 				limit={
@@ -21219,7 +21190,7 @@ return {
 			[1]="support_arms_length_knockback_distance_+%_final"
 		}
 	},
-	[904]={
+	[903]={
 		[1]={
 			[1]={
 				limit={
@@ -21248,7 +21219,7 @@ return {
 			[1]="support_astral_projection_aoe_+%_final"
 		}
 	},
-	[905]={
+	[904]={
 		[1]={
 			[1]={
 				limit={
@@ -21290,7 +21261,7 @@ return {
 			[1]="support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
 		}
 	},
-	[906]={
+	[905]={
 		[1]={
 			[1]={
 				limit={
@@ -21319,7 +21290,7 @@ return {
 			[1]="support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"
 		}
 	},
-	[907]={
+	[906]={
 		[1]={
 			[1]={
 				limit={
@@ -21348,7 +21319,7 @@ return {
 			[1]="support_atziri_curse_effect_+%_final"
 		}
 	},
-	[908]={
+	[907]={
 		[1]={
 			[1]={
 				limit={
@@ -21377,7 +21348,7 @@ return {
 			[1]="support_auto_shotgun_attack_speed_+%_final"
 		}
 	},
-	[909]={
+	[908]={
 		[1]={
 			[1]={
 				limit={
@@ -21406,7 +21377,7 @@ return {
 			[1]="support_auto_shotgun_damage_+%_final"
 		}
 	},
-	[910]={
+	[909]={
 		[1]={
 			[1]={
 				limit={
@@ -21435,7 +21406,7 @@ return {
 			[1]="support_auto_shotgun_projectile_count_+%_final"
 		}
 	},
-	[911]={
+	[910]={
 		[1]={
 			[1]={
 				limit={
@@ -21464,7 +21435,7 @@ return {
 			[1]="support_auto_shotgun_reload_speed_+%_final"
 		}
 	},
-	[912]={
+	[911]={
 		[1]={
 			[1]={
 				limit={
@@ -21493,7 +21464,7 @@ return {
 			[1]="support_barrage_attack_time_+%_per_projectile_fired"
 		}
 	},
-	[913]={
+	[912]={
 		[1]={
 			[1]={
 				limit={
@@ -21522,7 +21493,7 @@ return {
 			[1]="support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"
 		}
 	},
-	[914]={
+	[913]={
 		[1]={
 			[1]={
 				[1]={
@@ -21564,7 +21535,7 @@ return {
 			[2]="support_blazing_crits_base_duration_ms"
 		}
 	},
-	[915]={
+	[914]={
 		[1]={
 			[1]={
 				[1]={
@@ -21584,7 +21555,7 @@ return {
 			[1]="support_blood_fountain_life_regeneration_rate_per_minute_%"
 		}
 	},
-	[916]={
+	[915]={
 		[1]={
 			[1]={
 				limit={
@@ -21613,7 +21584,7 @@ return {
 			[1]="support_blood_thirst_damage_+%_final"
 		}
 	},
-	[917]={
+	[916]={
 		[1]={
 			[1]={
 				limit={
@@ -21638,7 +21609,7 @@ return {
 			[1]="support_blunt_chance_to_trigger_shockwave_on_hit_%"
 		}
 	},
-	[918]={
+	[917]={
 		[1]={
 			[1]={
 				limit={
@@ -21654,7 +21625,7 @@ return {
 			[1]="support_bone_spire_trigger_on_hit"
 		}
 	},
-	[919]={
+	[918]={
 		[1]={
 			[1]={
 				limit={
@@ -21683,7 +21654,7 @@ return {
 			[1]="support_brand_area_of_effect_+%_final"
 		}
 	},
-	[920]={
+	[919]={
 		[1]={
 			[1]={
 				limit={
@@ -21712,7 +21683,7 @@ return {
 			[1]="support_brand_damage_+%_final"
 		}
 	},
-	[921]={
+	[920]={
 		[1]={
 			[1]={
 				limit={
@@ -21728,7 +21699,7 @@ return {
 			[1]="support_break_%_armour_on_freeze_or_electrocute"
 		}
 	},
-	[922]={
+	[921]={
 		[1]={
 			[1]={
 				limit={
@@ -21757,7 +21728,7 @@ return {
 			[1]="support_brink_damage_+%_final_vs_heavy_stunned_target"
 		}
 	},
-	[923]={
+	[922]={
 		[1]={
 			[1]={
 				limit={
@@ -21786,7 +21757,7 @@ return {
 			[1]="support_brink_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[924]={
+	[923]={
 		[1]={
 			[1]={
 				limit={
@@ -21802,7 +21773,7 @@ return {
 			[1]="support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"
 		}
 	},
-	[925]={
+	[924]={
 		[1]={
 			[1]={
 				[1]={
@@ -21844,7 +21815,7 @@ return {
 			[2]="buried_blade_damage_font_radius"
 		}
 	},
-	[926]={
+	[925]={
 		[1]={
 			[1]={
 				limit={
@@ -21873,7 +21844,7 @@ return {
 			[1]="support_burning_damage_+%_final"
 		}
 	},
-	[927]={
+	[926]={
 		[1]={
 			[1]={
 				limit={
@@ -21889,7 +21860,7 @@ return {
 			[1]="support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"
 		}
 	},
-	[928]={
+	[927]={
 		[1]={
 			[1]={
 				limit={
@@ -21910,7 +21881,7 @@ return {
 			[2]="support_bursting_plague_max_value_%_of_max_life"
 		}
 	},
-	[929]={
+	[928]={
 		[1]={
 			[1]={
 				limit={
@@ -21926,7 +21897,7 @@ return {
 			[1]="support_called_shots_additional_projectiles_when_matching_indicated_direction"
 		}
 	},
-	[930]={
+	[929]={
 		[1]={
 			[1]={
 				limit={
@@ -21955,7 +21926,7 @@ return {
 			[1]="support_called_shots_projectile_damage_+%_final_when_matching_direction"
 		}
 	},
-	[931]={
+	[930]={
 		[1]={
 			[1]={
 				limit={
@@ -21971,7 +21942,7 @@ return {
 			[1]="support_cannibalism_recover_%_maximum_life_on_kill"
 		}
 	},
-	[932]={
+	[931]={
 		[1]={
 			[1]={
 				limit={
@@ -22000,7 +21971,7 @@ return {
 			[1]="support_cast_on_crit_quality_attack_damage_+%_final"
 		}
 	},
-	[933]={
+	[932]={
 		[1]={
 			[1]={
 				limit={
@@ -22029,7 +22000,7 @@ return {
 			[1]="support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"
 		}
 	},
-	[934]={
+	[933]={
 		[1]={
 			[1]={
 				limit={
@@ -22058,7 +22029,7 @@ return {
 			[1]="support_cast_while_channelling_triggered_skill_non_damaging_ailment_effect_+%"
 		}
 	},
-	[935]={
+	[934]={
 		[1]={
 			[1]={
 				limit={
@@ -22074,7 +22045,7 @@ return {
 			[1]="support_catalysing_elements_triggers_elemental_discharge"
 		}
 	},
-	[936]={
+	[935]={
 		[1]={
 			[1]={
 				limit={
@@ -22103,7 +22074,7 @@ return {
 			[1]="support_chain_reaction_damage_+%_final"
 		}
 	},
-	[937]={
+	[936]={
 		[1]={
 			[1]={
 				limit={
@@ -22132,7 +22103,7 @@ return {
 			[1]="support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"
 		}
 	},
-	[938]={
+	[937]={
 		[1]={
 			[1]={
 				limit={
@@ -22161,7 +22132,7 @@ return {
 			[1]="support_chance_to_bleed_bleeding_effect_+%_final"
 		}
 	},
-	[939]={
+	[938]={
 		[1]={
 			[1]={
 				limit={
@@ -22203,7 +22174,7 @@ return {
 			[2]="support_channelling_damage_cap"
 		}
 	},
-	[940]={
+	[939]={
 		[1]={
 			[1]={
 				limit={
@@ -22232,7 +22203,7 @@ return {
 			[1]="support_chaos_attacks_damage_+%_final"
 		}
 	},
-	[941]={
+	[940]={
 		[1]={
 			[1]={
 				limit={
@@ -22261,7 +22232,7 @@ return {
 			[1]="support_chaos_damage_+%_final_if_corpse_consumed_on_use"
 		}
 	},
-	[942]={
+	[941]={
 		[1]={
 			[1]={
 				limit={
@@ -22290,7 +22261,7 @@ return {
 			[1]="support_chaos_damage_+%_final_per_corpse_consumed_on_use"
 		}
 	},
-	[943]={
+	[942]={
 		[1]={
 			[1]={
 				limit={
@@ -22319,7 +22290,7 @@ return {
 			[1]="support_chaos_support_elemental_damage_+%_final"
 		}
 	},
-	[944]={
+	[943]={
 		[1]={
 			[1]={
 				limit={
@@ -22335,7 +22306,7 @@ return {
 			[1]="support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"
 		}
 	},
-	[945]={
+	[944]={
 		[1]={
 			[1]={
 				limit={
@@ -22364,7 +22335,7 @@ return {
 			[1]="support_chaotic_assassination_skill_effect_duration_+%_final"
 		}
 	},
-	[946]={
+	[945]={
 		[1]={
 			[1]={
 				limit={
@@ -22380,7 +22351,7 @@ return {
 			[1]="support_chaotic_freeze_dots_allow_enemies_to_be_frozen_by_chaos_damage"
 		}
 	},
-	[947]={
+	[946]={
 		[1]={
 			[1]={
 				limit={
@@ -22409,7 +22380,7 @@ return {
 			[1]="support_charge_inhibitor_damage_+%_final_if_you_have_charge"
 		}
 	},
-	[948]={
+	[947]={
 		[1]={
 			[1]={
 				limit={
@@ -22434,7 +22405,7 @@ return {
 			[1]="support_charged_shots_applies_every_X_shots"
 		}
 	},
-	[949]={
+	[948]={
 		[1]={
 			[1]={
 				limit={
@@ -22450,7 +22421,7 @@ return {
 			[1]="support_charged_shots_%_damage_to_gain_as_lightning"
 		}
 	},
-	[950]={
+	[949]={
 		[1]={
 			[1]={
 				limit={
@@ -22466,7 +22437,7 @@ return {
 			[1]="support_charged_shots_recover_%_mana_cost_on_use"
 		}
 	},
-	[951]={
+	[950]={
 		[1]={
 			[1]={
 				limit={
@@ -22495,7 +22466,7 @@ return {
 			[1]="support_charm_charges_gained_+%_final_from_killing_blow"
 		}
 	},
-	[952]={
+	[951]={
 		[1]={
 			[1]={
 				limit={
@@ -22524,7 +22495,7 @@ return {
 			[1]="support_chilled_ground_effect_duration_+%_final"
 		}
 	},
-	[953]={
+	[952]={
 		[1]={
 			[1]={
 				limit={
@@ -22545,7 +22516,7 @@ return {
 			[2]="support_chilly_blade_ground_effect_radius_+%_max"
 		}
 	},
-	[954]={
+	[953]={
 		[1]={
 			[1]={
 				[1]={
@@ -22578,7 +22549,7 @@ return {
 			[1]="support_chilly_blades_chilled_ground_radius"
 		}
 	},
-	[955]={
+	[954]={
 		[1]={
 			[1]={
 				limit={
@@ -22607,7 +22578,7 @@ return {
 			[1]="support_clarity_mana_regeneration_rate_+%"
 		}
 	},
-	[956]={
+	[955]={
 		[1]={
 			[1]={
 				limit={
@@ -22623,7 +22594,7 @@ return {
 			[1]="support_close_combat_attack_damage_+%_final_from_distance"
 		}
 	},
-	[957]={
+	[956]={
 		[1]={
 			[1]={
 				limit={
@@ -22652,7 +22623,7 @@ return {
 			[1]="support_clustertrap_damage_+%_final"
 		}
 	},
-	[958]={
+	[957]={
 		[1]={
 			[1]={
 				limit={
@@ -22681,7 +22652,7 @@ return {
 			[1]="support_cold_and_fire_damage_+%_final"
 		}
 	},
-	[959]={
+	[958]={
 		[1]={
 			[1]={
 				limit={
@@ -22710,7 +22681,7 @@ return {
 			[1]="support_cold_and_lightning_damage_+%_final"
 		}
 	},
-	[960]={
+	[959]={
 		[1]={
 			[1]={
 				limit={
@@ -22739,7 +22710,7 @@ return {
 			[1]="support_cold_exposure_damage_+%_final"
 		}
 	},
-	[961]={
+	[960]={
 		[1]={
 			[1]={
 				limit={
@@ -22768,7 +22739,7 @@ return {
 			[1]="support_cold_inhibitor_cold_damage_+%_final_if_you_have_a_cold_infusion"
 		}
 	},
-	[962]={
+	[961]={
 		[1]={
 			[1]={
 				limit={
@@ -22797,7 +22768,7 @@ return {
 			[1]="support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
 		}
 	},
-	[963]={
+	[962]={
 		[1]={
 			[1]={
 				limit={
@@ -22826,7 +22797,7 @@ return {
 			[1]="support_combo_finisher_damage_+%_final"
 		}
 	},
-	[964]={
+	[963]={
 		[1]={
 			[1]={
 				limit={
@@ -22855,7 +22826,7 @@ return {
 			[1]="support_combo_finisher_damage_+%_final_per_combo"
 		}
 	},
-	[965]={
+	[964]={
 		[1]={
 			[1]={
 				limit={
@@ -22871,7 +22842,7 @@ return {
 			[1]="support_combo_finisher_next_use_requires_x_additional_combo"
 		}
 	},
-	[966]={
+	[965]={
 		[1]={
 			[1]={
 				limit={
@@ -22905,7 +22876,7 @@ return {
 			[2]="support_combo_finisher_max_combo_required"
 		}
 	},
-	[967]={
+	[966]={
 		[1]={
 			[1]={
 				limit={
@@ -22934,7 +22905,7 @@ return {
 			[1]="support_command_skill_damage_+%_final"
 		}
 	},
-	[968]={
+	[967]={
 		[1]={
 			[1]={
 				limit={
@@ -22972,7 +22943,7 @@ return {
 			[2]="consume_%_of_maximum_life_flask_charges_on_skill_use"
 		}
 	},
-	[969]={
+	[968]={
 		[1]={
 			[1]={
 				limit={
@@ -23001,7 +22972,7 @@ return {
 			[1]="support_conduction_chance_to_shock_+%_final"
 		}
 	},
-	[970]={
+	[969]={
 		[1]={
 			[1]={
 				limit={
@@ -23026,7 +22997,7 @@ return {
 			[1]="support_consume_X_endurance_charges_on_use"
 		}
 	},
-	[971]={
+	[970]={
 		[1]={
 			[1]={
 				limit={
@@ -23055,7 +23026,7 @@ return {
 			[1]="support_consume_power_charge_to_gain_curse_duration_+%_final"
 		}
 	},
-	[972]={
+	[971]={
 		[1]={
 			[1]={
 				limit={
@@ -23084,7 +23055,7 @@ return {
 			[1]="support_cooldown_reduction_cooldown_recovery_+%"
 		}
 	},
-	[973]={
+	[972]={
 		[1]={
 			[1]={
 				limit={
@@ -23100,7 +23071,7 @@ return {
 			[1]="support_corrupting_cry_%_life_cost_per_supported_skill_trigger_or_use_recently_up_to_30%"
 		}
 	},
-	[974]={
+	[973]={
 		[1]={
 			[1]={
 				limit={
@@ -23129,7 +23100,7 @@ return {
 			[1]="support_corrupting_cry_area_of_effect_+%_final"
 		}
 	},
-	[975]={
+	[974]={
 		[1]={
 			[1]={
 				limit={
@@ -23145,7 +23116,7 @@ return {
 			[1]="support_corrupting_cry_%_life_lost_per_corrupting_blood_applied"
 		}
 	},
-	[976]={
+	[975]={
 		[1]={
 			[1]={
 				limit={
@@ -23161,7 +23132,7 @@ return {
 			[1]="support_crater_trigger_fissure_on_landing"
 		}
 	},
-	[977]={
+	[976]={
 		[1]={
 			[1]={
 				limit={
@@ -23190,7 +23161,7 @@ return {
 			[1]="support_crazed_minions_minion_damage_+%_final_if_revived_recently"
 		}
 	},
-	[978]={
+	[977]={
 		[1]={
 			[1]={
 				limit={
@@ -23206,7 +23177,7 @@ return {
 			[1]="support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
 		}
 	},
-	[979]={
+	[978]={
 		[1]={
 			[1]={
 				limit={
@@ -23222,7 +23193,7 @@ return {
 			[1]="support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
 		}
 	},
-	[980]={
+	[979]={
 		[1]={
 			[1]={
 				limit={
@@ -23238,7 +23209,7 @@ return {
 			[1]="support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
 		}
 	},
-	[981]={
+	[980]={
 		[1]={
 			[1]={
 				[1]={
@@ -23280,7 +23251,7 @@ return {
 			[2]="support_jagged_ground_base_duration_ms"
 		}
 	},
-	[982]={
+	[981]={
 		[1]={
 			[1]={
 				limit={
@@ -23305,7 +23276,7 @@ return {
 			[1]="support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"
 		}
 	},
-	[983]={
+	[982]={
 		[1]={
 			[1]={
 				limit={
@@ -23334,7 +23305,7 @@ return {
 			[1]="support_crescendo_non_final_strike_attack_speed_+%"
 		}
 	},
-	[984]={
+	[983]={
 		[1]={
 			[1]={
 				limit={
@@ -23363,7 +23334,7 @@ return {
 			[1]="support_crit_cooldown_crit_chance_+%_final"
 		}
 	},
-	[985]={
+	[984]={
 		[1]={
 			[1]={
 				limit={
@@ -23392,7 +23363,7 @@ return {
 			[1]="support_critical_damage_critical_strike_chance_+%_final"
 		}
 	},
-	[986]={
+	[985]={
 		[1]={
 			[1]={
 				limit={
@@ -23421,7 +23392,7 @@ return {
 			[1]="support_critical_damage_hit_damage_+%_final"
 		}
 	},
-	[987]={
+	[986]={
 		[1]={
 			[1]={
 				[1]={
@@ -23441,7 +23412,7 @@ return {
 			[1]="support_crushing_stuns_crush_on_stun_ms"
 		}
 	},
-	[988]={
+	[987]={
 		[1]={
 			[1]={
 				[1]={
@@ -23466,7 +23437,7 @@ return {
 			[2]="support_crystalshatter_buff_duration"
 		}
 	},
-	[989]={
+	[988]={
 		[1]={
 			[1]={
 				limit={
@@ -23495,7 +23466,7 @@ return {
 			[1]="support_culmination_damage_+%_final_per_combo_stack"
 		}
 	},
-	[990]={
+	[989]={
 		[1]={
 			[1]={
 				limit={
@@ -23524,7 +23495,7 @@ return {
 			[1]="support_focus_curse_curse_delay_+%_final"
 		}
 	},
-	[991]={
+	[990]={
 		[1]={
 			[1]={
 				limit={
@@ -23553,7 +23524,7 @@ return {
 			[1]="support_curse_effect_+%_final"
 		}
 	},
-	[992]={
+	[991]={
 		[1]={
 			[1]={
 				limit={
@@ -23578,7 +23549,7 @@ return {
 			[1]="support_cursed_ground_trigger_curse_explosion_on_hazard_trigger_chance_%"
 		}
 	},
-	[993]={
+	[992]={
 		[1]={
 			[1]={
 				limit={
@@ -23607,7 +23578,7 @@ return {
 			[1]="support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"
 		}
 	},
-	[994]={
+	[993]={
 		[1]={
 			[1]={
 				limit={
@@ -23636,7 +23607,7 @@ return {
 			[1]="support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"
 		}
 	},
-	[995]={
+	[994]={
 		[1]={
 			[1]={
 				limit={
@@ -23665,7 +23636,7 @@ return {
 			[1]="support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"
 		}
 	},
-	[996]={
+	[995]={
 		[1]={
 			[1]={
 				limit={
@@ -23694,7 +23665,7 @@ return {
 			[1]="support_danse_macabre_offering_skill_damage_+%_final_if_consumed_additional_skeleton"
 		}
 	},
-	[997]={
+	[996]={
 		[1]={
 			[1]={
 				limit={
@@ -23710,7 +23681,7 @@ return {
 			[1]="support_dark_torture_darkness_cost"
 		}
 	},
-	[998]={
+	[997]={
 		[1]={
 			[1]={
 				[1]={
@@ -23756,7 +23727,7 @@ return {
 			[1]="support_daze_break_duration_ms"
 		}
 	},
-	[999]={
+	[998]={
 		[1]={
 			[1]={
 				[1]={
@@ -23802,7 +23773,7 @@ return {
 			[1]="support_dazed_cry_duration_ms"
 		}
 	},
-	[1000]={
+	[999]={
 		[1]={
 			[1]={
 				limit={
@@ -23831,7 +23802,7 @@ return {
 			[1]="support_deadly_poison_hit_damage_+%_final"
 		}
 	},
-	[1001]={
+	[1000]={
 		[1]={
 			[1]={
 				limit={
@@ -23860,7 +23831,7 @@ return {
 			[1]="support_deadly_poison_poison_effect_+%_final"
 		}
 	},
-	[1002]={
+	[1001]={
 		[1]={
 			[1]={
 				[1]={
@@ -23885,7 +23856,7 @@ return {
 			[2]="support_deatheater_corpse_search_radius"
 		}
 	},
-	[1003]={
+	[1002]={
 		[1]={
 			[1]={
 				limit={
@@ -23906,7 +23877,7 @@ return {
 			[2]="support_deatheater_recover_%_maximum_mana_per_corpse"
 		}
 	},
-	[1004]={
+	[1003]={
 		[1]={
 			[1]={
 				limit={
@@ -23935,7 +23906,7 @@ return {
 			[1]="support_decay_damage_+%_final"
 		}
 	},
-	[1005]={
+	[1004]={
 		[1]={
 			[1]={
 				limit={
@@ -23964,7 +23935,7 @@ return {
 			[1]="support_decay_decay_inflicted_+%_final"
 		}
 	},
-	[1006]={
+	[1005]={
 		[1]={
 			[1]={
 				limit={
@@ -23993,7 +23964,7 @@ return {
 			[1]="support_deceleration_projectile_damage_+%_final"
 		}
 	},
-	[1007]={
+	[1006]={
 		[1]={
 			[1]={
 				limit={
@@ -24022,7 +23993,7 @@ return {
 			[1]="support_deep_cuts_bleeding_effect_+%_final"
 		}
 	},
-	[1008]={
+	[1007]={
 		[1]={
 			[1]={
 				limit={
@@ -24051,7 +24022,7 @@ return {
 			[1]="support_deep_cuts_hit_damage_+%_final"
 		}
 	},
-	[1009]={
+	[1008]={
 		[1]={
 			[1]={
 				[1]={
@@ -24084,7 +24055,7 @@ return {
 			[1]="support_delayed_reaction_base_hazard_duration_override"
 		}
 	},
-	[1010]={
+	[1009]={
 		[1]={
 			[1]={
 				limit={
@@ -24113,7 +24084,7 @@ return {
 			[1]="support_deliberation_damage_+%_final"
 		}
 	},
-	[1011]={
+	[1010]={
 		[1]={
 			[1]={
 				limit={
@@ -24142,7 +24113,7 @@ return {
 			[1]="support_deliberation_movement_speed_penalty_+%_final_while_performing_action"
 		}
 	},
-	[1012]={
+	[1011]={
 		[1]={
 			[1]={
 				limit={
@@ -24158,7 +24129,7 @@ return {
 			[1]="support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"
 		}
 	},
-	[1013]={
+	[1012]={
 		[1]={
 			[1]={
 				limit={
@@ -24187,7 +24158,7 @@ return {
 			[1]="support_derange_damage_over_time_+%_final"
 		}
 	},
-	[1014]={
+	[1013]={
 		[1]={
 			[1]={
 				limit={
@@ -24216,7 +24187,7 @@ return {
 			[1]="support_discount_accuracy_rating_+%_final_if_empowered"
 		}
 	},
-	[1015]={
+	[1014]={
 		[1]={
 			[1]={
 				limit={
@@ -24245,7 +24216,7 @@ return {
 			[1]="support_discount_skill_cost_+%_final_if_empowered"
 		}
 	},
-	[1016]={
+	[1015]={
 		[1]={
 			[1]={
 				limit={
@@ -24274,7 +24245,7 @@ return {
 			[1]="support_divine_cry_damage_+%_final"
 		}
 	},
-	[1017]={
+	[1016]={
 		[1]={
 			[1]={
 				limit={
@@ -24303,7 +24274,7 @@ return {
 			[1]="support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds"
 		}
 	},
-	[1018]={
+	[1017]={
 		[1]={
 			[1]={
 				limit={
@@ -24332,7 +24303,7 @@ return {
 			[1]="support_double_barrel_crossbow_reload_speed_-%_final"
 		}
 	},
-	[1019]={
+	[1018]={
 		[1]={
 			[1]={
 				limit={
@@ -24357,7 +24328,7 @@ return {
 			[1]="support_double_barrel_number_of_crossbow_bolts_+"
 		}
 	},
-	[1020]={
+	[1019]={
 		[1]={
 			[1]={
 				limit={
@@ -24373,7 +24344,7 @@ return {
 			[1]="support_double_number_of_cooldown_uses"
 		}
 	},
-	[1021]={
+	[1020]={
 		[1]={
 			[1]={
 				limit={
@@ -24389,7 +24360,7 @@ return {
 			[1]="support_drained_ailment_damage_over_time_+%_final_if_ailment_consumed"
 		}
 	},
-	[1022]={
+	[1021]={
 		[1]={
 			[1]={
 				limit={
@@ -24418,7 +24389,7 @@ return {
 			[1]="support_dual_cascade_aftershocks_attack_speed_+%_final"
 		}
 	},
-	[1023]={
+	[1022]={
 		[1]={
 			[1]={
 				limit={
@@ -24447,7 +24418,7 @@ return {
 			[1]="support_echoing_cry_area_of_effect_+%_final"
 		}
 	},
-	[1024]={
+	[1023]={
 		[1]={
 			[1]={
 				limit={
@@ -24476,7 +24447,7 @@ return {
 			[1]="support_echoing_cry_damage_+%_final"
 		}
 	},
-	[1025]={
+	[1024]={
 		[1]={
 			[1]={
 				[1]={
@@ -24509,7 +24480,7 @@ return {
 			[1]="support_echoing_cry_warcry_monster_power_+%_final"
 		}
 	},
-	[1026]={
+	[1025]={
 		[1]={
 			[1]={
 				limit={
@@ -24538,7 +24509,7 @@ return {
 			[1]="support_electrocute_damage_+%_final"
 		}
 	},
-	[1027]={
+	[1026]={
 		[1]={
 			[1]={
 				limit={
@@ -24554,7 +24525,7 @@ return {
 			[1]="support_electrocute_lineage_triggers_explosion"
 		}
 	},
-	[1028]={
+	[1027]={
 		[1]={
 			[1]={
 				limit={
@@ -24583,7 +24554,7 @@ return {
 			[1]="support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"
 		}
 	},
-	[1029]={
+	[1028]={
 		[1]={
 			[1]={
 				limit={
@@ -24612,7 +24583,7 @@ return {
 			[1]="support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"
 		}
 	},
-	[1030]={
+	[1029]={
 		[1]={
 			[1]={
 				limit={
@@ -24641,7 +24612,7 @@ return {
 			[1]="support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"
 		}
 	},
-	[1031]={
+	[1030]={
 		[1]={
 			[1]={
 				limit={
@@ -24670,7 +24641,7 @@ return {
 			[1]="support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"
 		}
 	},
-	[1032]={
+	[1031]={
 		[1]={
 			[1]={
 				limit={
@@ -24686,7 +24657,7 @@ return {
 			[1]="support_empowered_culling_strike"
 		}
 	},
-	[1033]={
+	[1032]={
 		[1]={
 			[1]={
 				limit={
@@ -24715,7 +24686,7 @@ return {
 			[1]="support_empowered_damage_+%_final"
 		}
 	},
-	[1034]={
+	[1033]={
 		[1]={
 			[1]={
 				limit={
@@ -24740,7 +24711,7 @@ return {
 			[1]="support_empowers_x_additional_other_skills"
 		}
 	},
-	[1035]={
+	[1034]={
 		[1]={
 			[1]={
 				limit={
@@ -24756,7 +24727,7 @@ return {
 			[1]="support_enter_shadow_gain_darkness_on_entering_stealth"
 		}
 	},
-	[1036]={
+	[1035]={
 		[1]={
 			[1]={
 				limit={
@@ -24785,7 +24756,7 @@ return {
 			[1]="support_eternal_flame_chance_to_ignite_+%_final"
 		}
 	},
-	[1037]={
+	[1036]={
 		[1]={
 			[1]={
 				limit={
@@ -24814,7 +24785,7 @@ return {
 			[1]="support_executioner_damage_+%_final_while_on_low_life"
 		}
 	},
-	[1038]={
+	[1037]={
 		[1]={
 			[1]={
 				limit={
@@ -24843,7 +24814,7 @@ return {
 			[1]="support_executioner_damage_vs_enemies_on_low_life_+%_final"
 		}
 	},
-	[1039]={
+	[1038]={
 		[1]={
 			[1]={
 				[1]={
@@ -24863,7 +24834,7 @@ return {
 			[1]="support_executioner_gain_one_rare_monster_mod_on_kill_ms"
 		}
 	},
-	[1040]={
+	[1039]={
 		[1]={
 			[1]={
 				[1]={
@@ -24883,7 +24854,7 @@ return {
 			[1]="support_executioner_gain_two_rare_monster_mod_on_kill_ms"
 		}
 	},
-	[1041]={
+	[1040]={
 		[1]={
 			[1]={
 				limit={
@@ -24899,7 +24870,7 @@ return {
 			[1]="support_executioner_refresh_stolen_mod_on_hitting_rare_or_unique_monster_chance_%"
 		}
 	},
-	[1042]={
+	[1041]={
 		[1]={
 			[1]={
 				limit={
@@ -24915,7 +24886,7 @@ return {
 			[1]="support_explosive_growth_trigger_explosion_on_plant_growth"
 		}
 	},
-	[1043]={
+	[1042]={
 		[1]={
 			[1]={
 				limit={
@@ -24931,7 +24902,7 @@ return {
 			[1]="support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"
 		}
 	},
-	[1044]={
+	[1043]={
 		[1]={
 			[1]={
 				limit={
@@ -24947,7 +24918,7 @@ return {
 			[1]="support_far_combat_attack_damage_+%_final_from_distance"
 		}
 	},
-	[1045]={
+	[1044]={
 		[1]={
 			[1]={
 				limit={
@@ -24976,7 +24947,7 @@ return {
 			[1]="support_faster_attacks_attack_speed_+%_final"
 		}
 	},
-	[1046]={
+	[1045]={
 		[1]={
 			[1]={
 				limit={
@@ -25005,7 +24976,7 @@ return {
 			[1]="support_faster_attacks_damage_+%_final"
 		}
 	},
-	[1047]={
+	[1046]={
 		[1]={
 			[1]={
 				limit={
@@ -25034,7 +25005,7 @@ return {
 			[1]="support_faster_casting_cast_speed_+%_final"
 		}
 	},
-	[1048]={
+	[1047]={
 		[1]={
 			[1]={
 				limit={
@@ -25063,7 +25034,7 @@ return {
 			[1]="support_faster_casting_damage_+%_final"
 		}
 	},
-	[1049]={
+	[1048]={
 		[1]={
 			[1]={
 				limit={
@@ -25092,7 +25063,7 @@ return {
 			[1]="support_faster_projectiles_projectile_speed_+%_final"
 		}
 	},
-	[1050]={
+	[1049]={
 		[1]={
 			[1]={
 				[1]={
@@ -25122,7 +25093,7 @@ return {
 			[3]="support_fiery_demise_base_buff_duration"
 		}
 	},
-	[1051]={
+	[1050]={
 		[1]={
 			[1]={
 				limit={
@@ -25151,7 +25122,7 @@ return {
 			[1]="support_fire_and_lightning_damage_+%_final"
 		}
 	},
-	[1052]={
+	[1051]={
 		[1]={
 			[1]={
 				limit={
@@ -25180,7 +25151,7 @@ return {
 			[1]="support_fire_exposure_damage_+%_final"
 		}
 	},
-	[1053]={
+	[1052]={
 		[1]={
 			[1]={
 				limit={
@@ -25209,7 +25180,7 @@ return {
 			[1]="support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
 		}
 	},
-	[1054]={
+	[1053]={
 		[1]={
 			[1]={
 				limit={
@@ -25238,7 +25209,7 @@ return {
 			[1]="support_fire_inhibitor_fire_damage_+%_final_if_you_have_a_fire_infusion"
 		}
 	},
-	[1055]={
+	[1054]={
 		[1]={
 			[1]={
 				limit={
@@ -25267,7 +25238,7 @@ return {
 			[1]="support_focus_curse_curse_delay_+%_final"
 		}
 	},
-	[1056]={
+	[1055]={
 		[1]={
 			[1]={
 				limit={
@@ -25296,7 +25267,7 @@ return {
 			[1]="support_focused_ballista_totem_attack_speed_+%_final"
 		}
 	},
-	[1057]={
+	[1056]={
 		[1]={
 			[1]={
 				limit={
@@ -25325,7 +25296,7 @@ return {
 			[1]="support_focused_ballista_totem_damage_+%_final"
 		}
 	},
-	[1058]={
+	[1057]={
 		[1]={
 			[1]={
 				limit={
@@ -25354,7 +25325,7 @@ return {
 			[1]="support_fortify_melee_damage_+%_final"
 		}
 	},
-	[1059]={
+	[1058]={
 		[1]={
 			[1]={
 				limit={
@@ -25383,7 +25354,7 @@ return {
 			[1]="support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
 		}
 	},
-	[1060]={
+	[1059]={
 		[1]={
 			[1]={
 				limit={
@@ -25412,7 +25383,7 @@ return {
 			[1]="support_frostfire_ignite_effect_+%_final_per_freeze_consumption"
 		}
 	},
-	[1061]={
+	[1060]={
 		[1]={
 			[1]={
 				limit={
@@ -25428,7 +25399,7 @@ return {
 			[1]="support_frozen_fragments_create_ice_fragment_every_X_life_lost"
 		}
 	},
-	[1062]={
+	[1061]={
 		[1]={
 			[1]={
 				[1]={
@@ -25453,7 +25424,7 @@ return {
 			[2]="support_fury_base_buff_duration"
 		}
 	},
-	[1063]={
+	[1062]={
 		[1]={
 			[1]={
 				limit={
@@ -25491,7 +25462,7 @@ return {
 			[1]="support_fury_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[1064]={
+	[1063]={
 		[1]={
 			[1]={
 				limit={
@@ -25520,7 +25491,7 @@ return {
 			[1]="support_fusillade_skill_speed_+%_final"
 		}
 	},
-	[1065]={
+	[1064]={
 		[1]={
 			[1]={
 				limit={
@@ -25545,7 +25516,7 @@ return {
 			[1]="support_gain_X_frenzy_charges_on_dismembering_killing_blow"
 		}
 	},
-	[1066]={
+	[1065]={
 		[1]={
 			[1]={
 				limit={
@@ -25574,7 +25545,7 @@ return {
 			[1]="support_gambleshot_projectile_damage_+%_final"
 		}
 	},
-	[1067]={
+	[1066]={
 		[1]={
 			[1]={
 				limit={
@@ -25603,7 +25574,7 @@ return {
 			[1]="support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"
 		}
 	},
-	[1068]={
+	[1067]={
 		[1]={
 			[1]={
 				[1]={
@@ -25623,7 +25594,7 @@ return {
 			[1]="support_ghost_base_duration"
 		}
 	},
-	[1069]={
+	[1068]={
 		[1]={
 			[1]={
 				limit={
@@ -25652,7 +25623,7 @@ return {
 			[1]="support_glacier_ice_crystal_maximum_life_+%_final"
 		}
 	},
-	[1070]={
+	[1069]={
 		[1]={
 			[1]={
 				limit={
@@ -25681,7 +25652,7 @@ return {
 			[1]="support_glory_required_+%_final"
 		}
 	},
-	[1071]={
+	[1070]={
 		[1]={
 			[1]={
 				limit={
@@ -25710,7 +25681,7 @@ return {
 			[1]="support_greater_projectile_intensity_projectile_damage_+%_final"
 		}
 	},
-	[1072]={
+	[1071]={
 		[1]={
 			[1]={
 				[1]={
@@ -25730,7 +25701,7 @@ return {
 			[1]="support_greatwood_life_regeneration_rate_per_minute_%_per_totem_in_radius"
 		}
 	},
-	[1073]={
+	[1072]={
 		[1]={
 			[1]={
 				limit={
@@ -25759,7 +25730,7 @@ return {
 			[1]="support_greatwood_maximum_life_+%_final"
 		}
 	},
-	[1074]={
+	[1073]={
 		[1]={
 			[1]={
 				limit={
@@ -25775,7 +25746,7 @@ return {
 			[1]="support_greatwood_maximum_number_of_active_totems_in_radius_for_effects"
 		}
 	},
-	[1075]={
+	[1074]={
 		[1]={
 			[1]={
 				[1]={
@@ -25808,7 +25779,7 @@ return {
 			[1]="support_greatwood_number_of_active_totems_in_base_radius_to_track"
 		}
 	},
-	[1076]={
+	[1075]={
 		[1]={
 			[1]={
 				limit={
@@ -25837,7 +25808,7 @@ return {
 			[1]="support_grenade_damage_+%_final"
 		}
 	},
-	[1077]={
+	[1076]={
 		[1]={
 			[1]={
 				limit={
@@ -25879,7 +25850,7 @@ return {
 			[2]="support_ground_effect_radius_+%_final_per_second_max"
 		}
 	},
-	[1078]={
+	[1077]={
 		[1]={
 			[1]={
 				limit={
@@ -25921,7 +25892,7 @@ return {
 			[2]="support_ground_effect_radius_+%_max"
 		}
 	},
-	[1079]={
+	[1078]={
 		[1]={
 			[1]={
 				limit={
@@ -25946,7 +25917,7 @@ return {
 			[1]="support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"
 		}
 	},
-	[1080]={
+	[1079]={
 		[1]={
 			[1]={
 				limit={
@@ -25962,7 +25933,7 @@ return {
 			[1]="support_hatching_elementals_triggered_on_shatter"
 		}
 	},
-	[1081]={
+	[1080]={
 		[1]={
 			[1]={
 				[1]={
@@ -26013,7 +25984,7 @@ return {
 			[3]="support_healing_runes_healing_per_ward_spent_%"
 		}
 	},
-	[1082]={
+	[1081]={
 		[1]={
 			[1]={
 				limit={
@@ -26042,7 +26013,7 @@ return {
 			[1]="support_heft_maximum_physical_damage_+%_final"
 		}
 	},
-	[1083]={
+	[1082]={
 		[1]={
 			[1]={
 				limit={
@@ -26071,7 +26042,7 @@ return {
 			[1]="support_herbalism_life_recovery_+%_from_life_flasks"
 		}
 	},
-	[1084]={
+	[1083]={
 		[1]={
 			[1]={
 				[1]={
@@ -26104,7 +26075,7 @@ return {
 			[1]="support_hide_of_helbrym_soak_duration_ms"
 		}
 	},
-	[1085]={
+	[1084]={
 		[1]={
 			[1]={
 				limit={
@@ -26120,7 +26091,7 @@ return {
 			[1]="support_hinder_dots_also_apply_hinder"
 		}
 	},
-	[1086]={
+	[1085]={
 		[1]={
 			[1]={
 				limit={
@@ -26145,7 +26116,7 @@ return {
 			[1]="support_hit_damage_stun_multiplier_+%_final_from_current_poise"
 		}
 	},
-	[1087]={
+	[1086]={
 		[1]={
 			[1]={
 				limit={
@@ -26161,7 +26132,7 @@ return {
 			[1]="support_hits_inflict_sundered_armour_on_hit"
 		}
 	},
-	[1088]={
+	[1087]={
 		[1]={
 			[1]={
 				[1]={
@@ -26181,7 +26152,7 @@ return {
 			[1]="support_holy_descent_consecrated_ground_base_duration_ms"
 		}
 	},
-	[1089]={
+	[1088]={
 		[1]={
 			[1]={
 				[1]={
@@ -26214,7 +26185,7 @@ return {
 			[1]="support_holy_descent_consecrated_ground_on_landing_radius"
 		}
 	},
-	[1090]={
+	[1089]={
 		[1]={
 			[1]={
 				[1]={
@@ -26247,7 +26218,7 @@ return {
 			[1]="support_hourglass_display_cooldown_time_ms"
 		}
 	},
-	[1091]={
+	[1090]={
 		[1]={
 			[1]={
 				limit={
@@ -26276,7 +26247,7 @@ return {
 			[1]="support_hypothermia_cold_damage_over_time_+%_final"
 		}
 	},
-	[1092]={
+	[1091]={
 		[1]={
 			[1]={
 				limit={
@@ -26305,7 +26276,7 @@ return {
 			[1]="support_hypothermia_damage_+%_vs_chilled_enemies_final"
 		}
 	},
-	[1093]={
+	[1092]={
 		[1]={
 			[1]={
 				limit={
@@ -26334,7 +26305,7 @@ return {
 			[1]="support_hypothermia_hit_damage_freeze_multiplier_+%_final"
 		}
 	},
-	[1094]={
+	[1093]={
 		[1]={
 			[1]={
 				limit={
@@ -26350,7 +26321,7 @@ return {
 			[1]="support_ice_bite_buff_grant_%_added_cold_attack_damage"
 		}
 	},
-	[1095]={
+	[1094]={
 		[1]={
 			[1]={
 				limit={
@@ -26366,7 +26337,7 @@ return {
 			[1]="support_ice_bite_vs_unique_buff_duration_+%_final"
 		}
 	},
-	[1096]={
+	[1095]={
 		[1]={
 			[1]={
 				[1]={
@@ -26399,7 +26370,7 @@ return {
 			[1]="support_ice_bite_base_buff_duration"
 		}
 	},
-	[1097]={
+	[1096]={
 		[1]={
 			[1]={
 				limit={
@@ -26428,7 +26399,7 @@ return {
 			[1]="support_ice_bite_hit_damage_freeze_multiplier_+%_final"
 		}
 	},
-	[1098]={
+	[1097]={
 		[1]={
 			[1]={
 				limit={
@@ -26457,7 +26428,7 @@ return {
 			[1]="support_icicle_ice_crystal_maximum_life_+%_final"
 		}
 	},
-	[1099]={
+	[1098]={
 		[1]={
 			[1]={
 				limit={
@@ -26486,7 +26457,7 @@ return {
 			[1]="support_ignite_duration_ignite_effect_+%_final"
 		}
 	},
-	[1100]={
+	[1099]={
 		[1]={
 			[1]={
 				limit={
@@ -26515,7 +26486,7 @@ return {
 			[1]="support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"
 		}
 	},
-	[1101]={
+	[1100]={
 		[1]={
 			[1]={
 				limit={
@@ -26544,7 +26515,7 @@ return {
 			[1]="support_ignited_ground_effect_duration_+%_final"
 		}
 	},
-	[1102]={
+	[1101]={
 		[1]={
 			[1]={
 				limit={
@@ -26573,7 +26544,7 @@ return {
 			[1]="support_ignition_chance_to_ignite_+%_final"
 		}
 	},
-	[1103]={
+	[1102]={
 		[1]={
 			[1]={
 				[1]={
@@ -26598,7 +26569,7 @@ return {
 			[2]="support_immolate_base_buff_duration"
 		}
 	},
-	[1104]={
+	[1103]={
 		[1]={
 			[1]={
 				limit={
@@ -26627,7 +26598,7 @@ return {
 			[1]="support_immolate_chance_to_ignite_+%_final"
 		}
 	},
-	[1105]={
+	[1104]={
 		[1]={
 			[1]={
 				[1]={
@@ -26660,7 +26631,7 @@ return {
 			[1]="support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"
 		}
 	},
-	[1106]={
+	[1105]={
 		[1]={
 			[1]={
 				limit={
@@ -26689,7 +26660,7 @@ return {
 			[1]="support_impending_doom_curse_duration_+%_final"
 		}
 	},
-	[1107]={
+	[1106]={
 		[1]={
 			[1]={
 				limit={
@@ -26705,7 +26676,7 @@ return {
 			[1]="support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"
 		}
 	},
-	[1108]={
+	[1107]={
 		[1]={
 			[1]={
 				limit={
@@ -26734,7 +26705,7 @@ return {
 			[1]="support_increased_area_damage_+%_final"
 		}
 	},
-	[1109]={
+	[1108]={
 		[1]={
 			[1]={
 				limit={
@@ -26763,7 +26734,7 @@ return {
 			[1]="support_increased_armour_break_armour_break_amount_+%_final"
 		}
 	},
-	[1110]={
+	[1109]={
 		[1]={
 			[1]={
 				limit={
@@ -26784,7 +26755,7 @@ return {
 			[2]="support_inevitable_criticals_critical_strike_chance_+%_cap"
 		}
 	},
-	[1111]={
+	[1110]={
 		[1]={
 			[1]={
 				[1]={
@@ -26834,7 +26805,7 @@ return {
 			[2]="support_inevitable_criticals_critical_strike_multiplier_+%_final_cap"
 		}
 	},
-	[1112]={
+	[1111]={
 		[1]={
 			[1]={
 				limit={
@@ -26863,7 +26834,7 @@ return {
 			[1]="support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"
 		}
 	},
-	[1113]={
+	[1112]={
 		[1]={
 			[1]={
 				limit={
@@ -26892,7 +26863,7 @@ return {
 			[1]="support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"
 		}
 	},
-	[1114]={
+	[1113]={
 		[1]={
 			[1]={
 				[1]={
@@ -26917,7 +26888,7 @@ return {
 			[2]="support_innervate_buff_base_duration_ms"
 		}
 	},
-	[1115]={
+	[1114]={
 		[1]={
 			[1]={
 				limit={
@@ -26946,7 +26917,7 @@ return {
 			[1]="support_innervate_chance_to_shock_+%_final"
 		}
 	},
-	[1116]={
+	[1115]={
 		[1]={
 			[1]={
 				limit={
@@ -26975,7 +26946,7 @@ return {
 			[1]="support_inspiration_cost_+%_final"
 		}
 	},
-	[1117]={
+	[1116]={
 		[1]={
 			[1]={
 				limit={
@@ -27004,7 +26975,7 @@ return {
 			[1]="support_jagged_ground_area_of_effect_+%_final"
 		}
 	},
-	[1118]={
+	[1117]={
 		[1]={
 			[1]={
 				limit={
@@ -27020,7 +26991,7 @@ return {
 			[1]="support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action"
 		}
 	},
-	[1119]={
+	[1118]={
 		[1]={
 			[1]={
 				limit={
@@ -27036,7 +27007,7 @@ return {
 			[1]="support_knockback_wave_on_stunned"
 		}
 	},
-	[1120]={
+	[1119]={
 		[1]={
 			[1]={
 				[1]={
@@ -27069,7 +27040,7 @@ return {
 			[1]="support_last_gasp_duration_ms"
 		}
 	},
-	[1121]={
+	[1120]={
 		[1]={
 			[1]={
 				limit={
@@ -27085,7 +27056,7 @@ return {
 			[1]="support_last_gasp_minion_soul_eater_while_undying"
 		}
 	},
-	[1122]={
+	[1121]={
 		[1]={
 			[1]={
 				limit={
@@ -27114,7 +27085,7 @@ return {
 			[1]="support_lasting_shock_chance_to_shock_+%_final"
 		}
 	},
-	[1123]={
+	[1122]={
 		[1]={
 			[1]={
 				limit={
@@ -27143,7 +27114,7 @@ return {
 			[1]="support_life_flask_charges_gained_+%_final_from_killing_blow"
 		}
 	},
-	[1124]={
+	[1123]={
 		[1]={
 			[1]={
 				limit={
@@ -27159,7 +27130,7 @@ return {
 			[1]="support_lifetap_spent_life_threshold"
 		}
 	},
-	[1125]={
+	[1124]={
 		[1]={
 			[1]={
 				limit={
@@ -27188,7 +27159,7 @@ return {
 			[1]="support_lifetap_damage_+%_final_while_buffed"
 		}
 	},
-	[1126]={
+	[1125]={
 		[1]={
 			[1]={
 				[1]={
@@ -27247,7 +27218,7 @@ return {
 			[2]="quality_display_lifetap_is_gem"
 		}
 	},
-	[1127]={
+	[1126]={
 		[1]={
 			[1]={
 				limit={
@@ -27276,7 +27247,7 @@ return {
 			[1]="support_lightning_exposure_damage_+%_final"
 		}
 	},
-	[1128]={
+	[1127]={
 		[1]={
 			[1]={
 				limit={
@@ -27305,7 +27276,7 @@ return {
 			[1]="support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
 		}
 	},
-	[1129]={
+	[1128]={
 		[1]={
 			[1]={
 				limit={
@@ -27334,7 +27305,7 @@ return {
 			[1]="support_lightning_inhibitor_lightning_damage_+%_final_if_you_have_a_lightning_infusion"
 		}
 	},
-	[1130]={
+	[1129]={
 		[1]={
 			[1]={
 				limit={
@@ -27363,7 +27334,7 @@ return {
 			[1]="support_limit_skill_effect_duration_+%_final"
 		}
 	},
-	[1131]={
+	[1130]={
 		[1]={
 			[1]={
 				limit={
@@ -27379,7 +27350,7 @@ return {
 			[1]="support_lineage_remnants_grant_cdr_buff_on_collection"
 		}
 	},
-	[1132]={
+	[1131]={
 		[1]={
 			[1]={
 				limit={
@@ -27408,7 +27379,7 @@ return {
 			[1]="support_lingering_mirage_damage_+%_final"
 		}
 	},
-	[1133]={
+	[1132]={
 		[1]={
 			[1]={
 				limit={
@@ -27437,7 +27408,7 @@ return {
 			[1]="support_lockdown_distance_based_pin_damage_+%_final"
 		}
 	},
-	[1134]={
+	[1133]={
 		[1]={
 			[1]={
 				limit={
@@ -27466,7 +27437,7 @@ return {
 			[1]="support_long_fuse_detonation_damage_+%_final"
 		}
 	},
-	[1135]={
+	[1134]={
 		[1]={
 			[1]={
 				limit={
@@ -27482,7 +27453,7 @@ return {
 			[1]="support_loyalty_parent_damage_takes_%_from_companion_life"
 		}
 	},
-	[1136]={
+	[1135]={
 		[1]={
 			[1]={
 				limit={
@@ -27498,7 +27469,7 @@ return {
 			[1]="loyalty_%_of_redirected_damage_recouped_as_life_for_owner"
 		}
 	},
-	[1137]={
+	[1136]={
 		[1]={
 			[1]={
 				[1]={
@@ -27531,7 +27502,7 @@ return {
 			[1]="support_lundaras_gale_base_repeat_interval_ms"
 		}
 	},
-	[1138]={
+	[1137]={
 		[1]={
 			[1]={
 				limit={
@@ -27547,7 +27518,7 @@ return {
 			[1]="support_lundaras_gale_cooldown_recovery_modifiers_also_apply_to_repeat_interval"
 		}
 	},
-	[1139]={
+	[1138]={
 		[1]={
 			[1]={
 				limit={
@@ -27576,7 +27547,7 @@ return {
 			[1]="support_maimed_enemies_physical_damage_taken_+%"
 		}
 	},
-	[1140]={
+	[1139]={
 		[1]={
 			[1]={
 				limit={
@@ -27605,7 +27576,7 @@ return {
 			[1]="support_mana_flask_charges_gained_+%_final_from_killing_blow"
 		}
 	},
-	[1141]={
+	[1140]={
 		[1]={
 			[1]={
 				limit={
@@ -27634,7 +27605,7 @@ return {
 			[1]="support_mana_fountain_mana_regeneration_rate_+%"
 		}
 	},
-	[1142]={
+	[1141]={
 		[1]={
 			[1]={
 				limit={
@@ -27663,7 +27634,7 @@ return {
 			[1]="support_manaforged_arrows_damage_+%_final"
 		}
 	},
-	[1143]={
+	[1142]={
 		[1]={
 			[1]={
 				limit={
@@ -27679,7 +27650,7 @@ return {
 			[1]="support_manaforged_arrows_hit_damage_+%_final_per_mana_spent"
 		}
 	},
-	[1144]={
+	[1143]={
 		[1]={
 			[1]={
 				limit={
@@ -27708,7 +27679,7 @@ return {
 			[1]="support_max_attack_damage_+%_final_if_current_poise_is_nonzero"
 		}
 	},
-	[1145]={
+	[1144]={
 		[1]={
 			[1]={
 				limit={
@@ -27737,7 +27708,7 @@ return {
 			[1]="support_measured_speed_attack_speed_+%_final_per_stack"
 		}
 	},
-	[1146]={
+	[1145]={
 		[1]={
 			[1]={
 				[1]={
@@ -27779,7 +27750,7 @@ return {
 			[2]="support_measured_speed_disabled_ms"
 		}
 	},
-	[1147]={
+	[1146]={
 		[1]={
 			[1]={
 				limit={
@@ -27808,7 +27779,7 @@ return {
 			[1]="support_meat_shield_minion_damage_+%_final"
 		}
 	},
-	[1148]={
+	[1147]={
 		[1]={
 			[1]={
 				limit={
@@ -27884,7 +27855,7 @@ return {
 			[2]="support_melee_damage_+%_final_vs_lower_percent_life_target"
 		}
 	},
-	[1149]={
+	[1148]={
 		[1]={
 			[1]={
 				limit={
@@ -27913,7 +27884,7 @@ return {
 			[1]="support_melee_physical_damage_attack_speed_+%_final"
 		}
 	},
-	[1150]={
+	[1149]={
 		[1]={
 			[1]={
 				limit={
@@ -27934,7 +27905,7 @@ return {
 			[2]="global_maximum_added_fire_damage_vs_burning_enemies"
 		}
 	},
-	[1151]={
+	[1150]={
 		[1]={
 			[1]={
 				limit={
@@ -27963,7 +27934,7 @@ return {
 			[1]="support_minion_damage_+%_final"
 		}
 	},
-	[1152]={
+	[1151]={
 		[1]={
 			[1]={
 				limit={
@@ -27992,7 +27963,7 @@ return {
 			[1]="support_minion_damage_minion_life_+%_final"
 		}
 	},
-	[1153]={
+	[1152]={
 		[1]={
 			[1]={
 				limit={
@@ -28021,7 +27992,7 @@ return {
 			[1]="support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana"
 		}
 	},
-	[1154]={
+	[1153]={
 		[1]={
 			[1]={
 				limit={
@@ -28050,7 +28021,7 @@ return {
 			[1]="support_minion_damage_with_non_command_skills_+%_final"
 		}
 	},
-	[1155]={
+	[1154]={
 		[1]={
 			[1]={
 				limit={
@@ -28079,7 +28050,7 @@ return {
 			[1]="support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"
 		}
 	},
-	[1156]={
+	[1155]={
 		[1]={
 			[1]={
 				limit={
@@ -28108,7 +28079,7 @@ return {
 			[1]="support_minion_defensive_stance_minion_damage_taken_+%_final"
 		}
 	},
-	[1157]={
+	[1156]={
 		[1]={
 			[1]={
 				limit={
@@ -28124,7 +28095,7 @@ return {
 			[1]="minion_fire_damage_resistance_%"
 		}
 	},
-	[1158]={
+	[1157]={
 		[1]={
 			[1]={
 				limit={
@@ -28153,7 +28124,7 @@ return {
 			[1]="support_minion_focus_fire_critical_strike_chance_+%_vs_focused_target"
 		}
 	},
-	[1159]={
+	[1158]={
 		[1]={
 			[1]={
 				limit={
@@ -28169,7 +28140,7 @@ return {
 			[1]="support_minion_focus_fire_critical_strike_multiplier_+_vs_focused_target"
 		}
 	},
-	[1160]={
+	[1159]={
 		[1]={
 			[1]={
 				limit={
@@ -28198,7 +28169,7 @@ return {
 			[1]="support_minion_focus_fire_damage_+%_final_vs_focussed_target"
 		}
 	},
-	[1161]={
+	[1160]={
 		[1]={
 			[1]={
 				limit={
@@ -28227,7 +28198,7 @@ return {
 			[1]="support_minion_maximum_life_+%_final"
 		}
 	},
-	[1162]={
+	[1161]={
 		[1]={
 			[1]={
 				limit={
@@ -28248,7 +28219,7 @@ return {
 			[2]="support_minion_pact_damage_+%_final"
 		}
 	},
-	[1163]={
+	[1162]={
 		[1]={
 			[1]={
 				limit={
@@ -28277,7 +28248,7 @@ return {
 			[1]="support_minion_totem_resistance_elemental_damage_+%_final"
 		}
 	},
-	[1164]={
+	[1163]={
 		[1]={
 			[1]={
 				limit={
@@ -28293,7 +28264,7 @@ return {
 			[1]="support_minion_use_focussed_target"
 		}
 	},
-	[1165]={
+	[1164]={
 		[1]={
 			[1]={
 				[1]={
@@ -28318,7 +28289,7 @@ return {
 			[2]="infernal_legion_minion_burning_effect_radius"
 		}
 	},
-	[1166]={
+	[1165]={
 		[1]={
 			[1]={
 				limit={
@@ -28347,7 +28318,7 @@ return {
 			[1]="support_mirage_archer_attack_speed_+%_final"
 		}
 	},
-	[1167]={
+	[1166]={
 		[1]={
 			[1]={
 				[1]={
@@ -28367,7 +28338,7 @@ return {
 			[1]="support_mirage_archer_base_duration"
 		}
 	},
-	[1168]={
+	[1167]={
 		[1]={
 			[1]={
 				limit={
@@ -28396,7 +28367,7 @@ return {
 			[1]="support_mirage_archer_damage_+%_final"
 		}
 	},
-	[1169]={
+	[1168]={
 		[1]={
 			[1]={
 				limit={
@@ -28425,7 +28396,7 @@ return {
 			[1]="support_mobile_assault_skill_speed_+%_final"
 		}
 	},
-	[1170]={
+	[1169]={
 		[1]={
 			[1]={
 				limit={
@@ -28454,7 +28425,7 @@ return {
 			[1]="support_mobility_damage_+%_final"
 		}
 	},
-	[1171]={
+	[1170]={
 		[1]={
 			[1]={
 				limit={
@@ -28483,7 +28454,7 @@ return {
 			[1]="support_mobility_movement_speed_penalty_+%_final_while_performing_action"
 		}
 	},
-	[1172]={
+	[1171]={
 		[1]={
 			[1]={
 				[1]={
@@ -28567,7 +28538,7 @@ return {
 			[2]="support_momnetum_damage_+%_final_with_momentum"
 		}
 	},
-	[1173]={
+	[1172]={
 		[1]={
 			[1]={
 				limit={
@@ -28596,7 +28567,7 @@ return {
 			[1]="support_more_duration_skill_effect_duration_+%_final"
 		}
 	},
-	[1174]={
+	[1173]={
 		[1]={
 			[1]={
 				[1]={
@@ -28629,7 +28600,7 @@ return {
 			[1]="support_mothers_declaration_intimidate_enemies_when_they_enter_your_presence_base_duration_ms"
 		}
 	},
-	[1175]={
+	[1174]={
 		[1]={
 			[1]={
 				[1]={
@@ -28649,7 +28620,7 @@ return {
 			[1]="support_mothers_ward_base_duration_ms"
 		}
 	},
-	[1176]={
+	[1175]={
 		[1]={
 			[1]={
 				limit={
@@ -28682,7 +28653,7 @@ return {
 			[1]="support_multi_poison_poison_duration_+%_final"
 		}
 	},
-	[1177]={
+	[1176]={
 		[1]={
 			[1]={
 				limit={
@@ -28711,7 +28682,7 @@ return {
 			[1]="support_multiple_arrows_projectile_speed_+%_final"
 		}
 	},
-	[1178]={
+	[1177]={
 		[1]={
 			[1]={
 				limit={
@@ -28740,7 +28711,7 @@ return {
 			[1]="support_multiple_attack_and_cast_speed_+%_final"
 		}
 	},
-	[1179]={
+	[1178]={
 		[1]={
 			[1]={
 				limit={
@@ -28769,7 +28740,7 @@ return {
 			[1]="support_multiple_orbs_area_of_effect_+%_final"
 		}
 	},
-	[1180]={
+	[1179]={
 		[1]={
 			[1]={
 				limit={
@@ -28798,7 +28769,7 @@ return {
 			[1]="support_next_skill_used_from_readied_gains_area_of_effect_+%"
 		}
 	},
-	[1181]={
+	[1180]={
 		[1]={
 			[1]={
 				[1]={
@@ -28818,7 +28789,7 @@ return {
 			[1]="support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"
 		}
 	},
-	[1182]={
+	[1181]={
 		[1]={
 			[1]={
 				limit={
@@ -28834,7 +28805,7 @@ return {
 			[1]="support_no_fear_damage_+%_final_per_second_up_to_30%"
 		}
 	},
-	[1183]={
+	[1182]={
 		[1]={
 			[1]={
 				limit={
@@ -28863,7 +28834,7 @@ return {
 			[1]="support_nova_projectiles_damage_+%_final"
 		}
 	},
-	[1184]={
+	[1183]={
 		[1]={
 			[1]={
 				limit={
@@ -28888,7 +28859,7 @@ return {
 			[1]="support_number_of_additional_uses_before_expiry"
 		}
 	},
-	[1185]={
+	[1184]={
 		[1]={
 			[1]={
 				limit={
@@ -28904,7 +28875,7 @@ return {
 			[1]="support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
 		}
 	},
-	[1186]={
+	[1185]={
 		[1]={
 			[1]={
 				limit={
@@ -28920,7 +28891,7 @@ return {
 			[1]="support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
 		}
 	},
-	[1187]={
+	[1186]={
 		[1]={
 			[1]={
 				limit={
@@ -28936,7 +28907,7 @@ return {
 			[1]="support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
 		}
 	},
-	[1188]={
+	[1187]={
 		[1]={
 			[1]={
 				limit={
@@ -28965,7 +28936,7 @@ return {
 			[1]="support_overextend_critical_strike_multiplier_+%_final"
 		}
 	},
-	[1189]={
+	[1188]={
 		[1]={
 			[1]={
 				[1]={
@@ -28998,7 +28969,7 @@ return {
 			[1]="support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"
 		}
 	},
-	[1190]={
+	[1189]={
 		[1]={
 			[1]={
 				limit={
@@ -29045,7 +29016,7 @@ return {
 			[2]="overflowing_channel_support_area_of_effect_+%"
 		}
 	},
-	[1191]={
+	[1190]={
 		[1]={
 			[1]={
 				limit={
@@ -29074,7 +29045,7 @@ return {
 			[1]="support_overpower_damage_+%_final"
 		}
 	},
-	[1192]={
+	[1191]={
 		[1]={
 			[1]={
 				limit={
@@ -29099,7 +29070,7 @@ return {
 			[1]="support_overpower_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[1193]={
+	[1192]={
 		[1]={
 			[1]={
 				limit={
@@ -29124,7 +29095,7 @@ return {
 			[1]="support_parallel_projectile_number_of_points_per_side"
 		}
 	},
-	[1194]={
+	[1193]={
 		[1]={
 			[1]={
 				limit={
@@ -29153,7 +29124,7 @@ return {
 			[1]="support_parallel_projectiles_damage_+%_final"
 		}
 	},
-	[1195]={
+	[1194]={
 		[1]={
 			[1]={
 				limit={
@@ -29182,7 +29153,7 @@ return {
 			[1]="support_phys_chaos_projectile_chaos_damage_over_time_+%_final"
 		}
 	},
-	[1196]={
+	[1195]={
 		[1]={
 			[1]={
 				limit={
@@ -29211,7 +29182,7 @@ return {
 			[1]="support_phys_chaos_projectile_physical_damage_over_time_+%_final"
 		}
 	},
-	[1197]={
+	[1196]={
 		[1]={
 			[1]={
 				limit={
@@ -29240,7 +29211,7 @@ return {
 			[1]="support_phys_chaos_projectile_spell_physical_projectile_damage_+%_final"
 		}
 	},
-	[1198]={
+	[1197]={
 		[1]={
 			[1]={
 				limit={
@@ -29256,7 +29227,7 @@ return {
 			[1]="support_physical_damage_%_to_gain_as_daze_build_up"
 		}
 	},
-	[1199]={
+	[1198]={
 		[1]={
 			[1]={
 				limit={
@@ -29285,7 +29256,7 @@ return {
 			[1]="support_physical_damage_taken_while_bleeding_+%"
 		}
 	},
-	[1200]={
+	[1199]={
 		[1]={
 			[1]={
 				limit={
@@ -29314,7 +29285,7 @@ return {
 			[1]="support_pierce_damage_+%_final_per_pierced_target"
 		}
 	},
-	[1201]={
+	[1200]={
 		[1]={
 			[1]={
 				limit={
@@ -29343,7 +29314,7 @@ return {
 			[1]="support_pierce_projectile_damage_+%_final_if_pierced_enemy"
 		}
 	},
-	[1202]={
+	[1201]={
 		[1]={
 			[1]={
 				limit={
@@ -29359,7 +29330,7 @@ return {
 			[1]="support_pin_buildup_pin_instead_of_stun"
 		}
 	},
-	[1203]={
+	[1202]={
 		[1]={
 			[1]={
 				limit={
@@ -29397,7 +29368,7 @@ return {
 			[1]="support_pin_hit_damage_stun_multiplier_+%_final"
 		}
 	},
-	[1204]={
+	[1203]={
 		[1]={
 			[1]={
 				limit={
@@ -29413,7 +29384,7 @@ return {
 			[1]="support_pin_physical_damage_can_pin"
 		}
 	},
-	[1205]={
+	[1204]={
 		[1]={
 			[1]={
 				limit={
@@ -29442,7 +29413,7 @@ return {
 			[1]="support_pin_pin_buildup_+%_final"
 		}
 	},
-	[1206]={
+	[1205]={
 		[1]={
 			[1]={
 				limit={
@@ -29471,7 +29442,7 @@ return {
 			[1]="support_pin_pin_duration_+%_final"
 		}
 	},
-	[1207]={
+	[1206]={
 		[1]={
 			[1]={
 				limit={
@@ -29500,7 +29471,7 @@ return {
 			[1]="support_pinned_pin_duration_+%_final"
 		}
 	},
-	[1208]={
+	[1207]={
 		[1]={
 			[1]={
 				limit={
@@ -29529,7 +29500,7 @@ return {
 			[1]="support_pinpoint_critical_strike_chance_+%_final"
 		}
 	},
-	[1209]={
+	[1208]={
 		[1]={
 			[1]={
 				limit={
@@ -29558,7 +29529,7 @@ return {
 			[1]="support_pinpoint_critical_strike_multiplier_+%_final"
 		}
 	},
-	[1210]={
+	[1209]={
 		[1]={
 			[1]={
 				limit={
@@ -29574,7 +29545,7 @@ return {
 			[1]="support_planned_trap_cannot_be_triggered_by_enemies"
 		}
 	},
-	[1211]={
+	[1210]={
 		[1]={
 			[1]={
 				limit={
@@ -29603,7 +29574,7 @@ return {
 			[1]="support_power_charge_on_crit_damage_+%_final_per_power_charge"
 		}
 	},
-	[1212]={
+	[1211]={
 		[1]={
 			[1]={
 				limit={
@@ -29632,7 +29603,7 @@ return {
 			[1]="support_precision_accuracy_rating_+%"
 		}
 	},
-	[1213]={
+	[1212]={
 		[1]={
 			[1]={
 				limit={
@@ -29661,7 +29632,7 @@ return {
 			[1]="support_projectile_attack_physical_damage_+%_final"
 		}
 	},
-	[1214]={
+	[1213]={
 		[1]={
 			[1]={
 				limit={
@@ -29690,7 +29661,7 @@ return {
 			[1]="support_projectile_attack_speed_+%_final"
 		}
 	},
-	[1215]={
+	[1214]={
 		[1]={
 			[1]={
 				limit={
@@ -29719,7 +29690,7 @@ return {
 			[1]="support_pulverise_area_of_effect_+%_final"
 		}
 	},
-	[1216]={
+	[1215]={
 		[1]={
 			[1]={
 				limit={
@@ -29748,7 +29719,7 @@ return {
 			[1]="support_pulverise_attack_speed_+%_final"
 		}
 	},
-	[1217]={
+	[1216]={
 		[1]={
 			[1]={
 				limit={
@@ -29777,7 +29748,7 @@ return {
 			[1]="support_pulverise_melee_area_damage_+%_final"
 		}
 	},
-	[1218]={
+	[1217]={
 		[1]={
 			[1]={
 				limit={
@@ -29793,7 +29764,7 @@ return {
 			[1]="support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"
 		}
 	},
-	[1219]={
+	[1218]={
 		[1]={
 			[1]={
 				limit={
@@ -29822,7 +29793,7 @@ return {
 			[1]="support_pure_shock_shock_duration_+%_final"
 		}
 	},
-	[1220]={
+	[1219]={
 		[1]={
 			[1]={
 				limit={
@@ -29851,7 +29822,7 @@ return {
 			[1]="support_greater_volley_projectile_damage_+%_final"
 		}
 	},
-	[1221]={
+	[1220]={
 		[1]={
 			[1]={
 				limit={
@@ -29880,7 +29851,7 @@ return {
 			[1]="support_rage_attack_damage_+%_final"
 		}
 	},
-	[1222]={
+	[1221]={
 		[1]={
 			[1]={
 				limit={
@@ -29909,7 +29880,7 @@ return {
 			[1]="support_rage_attack_speed_+%_while_not_at_maximum_rage"
 		}
 	},
-	[1223]={
+	[1222]={
 		[1]={
 			[1]={
 				[1]={
@@ -29929,7 +29900,7 @@ return {
 			[1]="support_rage_fountain_rage_regeneration_per_minute"
 		}
 	},
-	[1224]={
+	[1223]={
 		[1]={
 			[1]={
 				[1]={
@@ -29949,7 +29920,7 @@ return {
 			[1]="support_rage_gain_rage_on_melee_hit_cooldown_ms"
 		}
 	},
-	[1225]={
+	[1224]={
 		[1]={
 			[1]={
 				limit={
@@ -29987,7 +29958,7 @@ return {
 			[2]="support_rageforged_enraged_damage_+%_final"
 		}
 	},
-	[1226]={
+	[1225]={
 		[1]={
 			[1]={
 				[1]={
@@ -30012,7 +29983,7 @@ return {
 			[2]="support_randomise_higher_aoe_+%_final"
 		}
 	},
-	[1227]={
+	[1226]={
 		[1]={
 			[1]={
 				[1]={
@@ -30037,7 +30008,7 @@ return {
 			[2]="support_randomise_higher_projectile_speed_+%_final"
 		}
 	},
-	[1228]={
+	[1227]={
 		[1]={
 			[1]={
 				[1]={
@@ -30062,7 +30033,7 @@ return {
 			[2]="support_randomise_higher_damage_+%_final"
 		}
 	},
-	[1229]={
+	[1228]={
 		[1]={
 			[1]={
 				[1]={
@@ -30087,7 +30058,7 @@ return {
 			[2]="support_randomise_higher_recover_%_cost_on_use"
 		}
 	},
-	[1230]={
+	[1229]={
 		[1]={
 			[1]={
 				limit={
@@ -30116,7 +30087,7 @@ return {
 			[1]="support_rapid_activation_brand_activation_rate_+%_final"
 		}
 	},
-	[1231]={
+	[1230]={
 		[1]={
 			[1]={
 				limit={
@@ -30145,7 +30116,7 @@ return {
 			[1]="support_reach_accuracy_within_2m_+%_final"
 		}
 	},
-	[1232]={
+	[1231]={
 		[1]={
 			[1]={
 				limit={
@@ -30174,7 +30145,7 @@ return {
 			[1]="support_reach_area_of_effect_+%_final"
 		}
 	},
-	[1233]={
+	[1232]={
 		[1]={
 			[1]={
 				limit={
@@ -30190,7 +30161,7 @@ return {
 			[1]="support_recover_%_maximum_energy_shield_killing_shocked_enemies"
 		}
 	},
-	[1234]={
+	[1233]={
 		[1]={
 			[1]={
 				limit={
@@ -30219,7 +30190,7 @@ return {
 			[1]="critical_strike_chance_+%_per_righteous_charge"
 		}
 	},
-	[1235]={
+	[1234]={
 		[1]={
 			[1]={
 				limit={
@@ -30248,7 +30219,7 @@ return {
 			[1]="elemental_damage_+%_final_per_righteous_charge"
 		}
 	},
-	[1236]={
+	[1235]={
 		[1]={
 			[1]={
 				limit={
@@ -30264,7 +30235,7 @@ return {
 			[1]="lose_all_righteous_charges_on_mana_use_threshold"
 		}
 	},
-	[1237]={
+	[1236]={
 		[1]={
 			[1]={
 				[1]={
@@ -30284,7 +30255,7 @@ return {
 			[1]="support_regenerate_mana_per_minute_on_shock"
 		}
 	},
-	[1238]={
+	[1237]={
 		[1]={
 			[1]={
 				limit={
@@ -30305,7 +30276,7 @@ return {
 			[2]="support_relentless_rage_gain_X_rage_on_skill_use_if_enough_was_spent"
 		}
 	},
-	[1239]={
+	[1238]={
 		[1]={
 			[1]={
 				limit={
@@ -30343,7 +30314,7 @@ return {
 			[1]="support_retreating_assault_melee_damage_+%_final"
 		}
 	},
-	[1240]={
+	[1239]={
 		[1]={
 			[1]={
 				limit={
@@ -30372,7 +30343,7 @@ return {
 			[1]="support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"
 		}
 	},
-	[1241]={
+	[1240]={
 		[1]={
 			[1]={
 				limit={
@@ -30401,7 +30372,7 @@ return {
 			[1]="support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"
 		}
 	},
-	[1242]={
+	[1241]={
 		[1]={
 			[1]={
 				limit={
@@ -30430,7 +30401,7 @@ return {
 			[1]="support_ritual_curse_curse_delay_+%_final"
 		}
 	},
-	[1243]={
+	[1242]={
 		[1]={
 			[1]={
 				limit={
@@ -30446,7 +30417,7 @@ return {
 			[1]="support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"
 		}
 	},
-	[1244]={
+	[1243]={
 		[1]={
 			[1]={
 				[1]={
@@ -30479,7 +30450,7 @@ return {
 			[1]="support_sacrificial_lamb_base_radius"
 		}
 	},
-	[1245]={
+	[1244]={
 		[1]={
 			[1]={
 				[1]={
@@ -30512,7 +30483,7 @@ return {
 			[1]="support_sacrificial_shades_detection_immunity_ms"
 		}
 	},
-	[1246]={
+	[1245]={
 		[1]={
 			[1]={
 				limit={
@@ -30528,7 +30499,7 @@ return {
 			[1]="support_sand_disk_break_X_armour_on_hit"
 		}
 	},
-	[1247]={
+	[1246]={
 		[1]={
 			[1]={
 				limit={
@@ -30557,7 +30528,7 @@ return {
 			[1]="support_scattershot_skill_speed_+%_final"
 		}
 	},
-	[1248]={
+	[1247]={
 		[1]={
 			[1]={
 				limit={
@@ -30586,7 +30557,7 @@ return {
 			[1]="support_scion_onslaught_duration_+%"
 		}
 	},
-	[1249]={
+	[1248]={
 		[1]={
 			[1]={
 				limit={
@@ -30607,7 +30578,7 @@ return {
 			[2]="support_scion_onslaught_on_unique_hit_duration_ms"
 		}
 	},
-	[1250]={
+	[1249]={
 		[1]={
 			[1]={
 				[1]={
@@ -30637,7 +30608,7 @@ return {
 			[3]="virtual_support_scion_onslaught_on_killing_blow_duration_ms"
 		}
 	},
-	[1251]={
+	[1250]={
 		[1]={
 			[1]={
 				limit={
@@ -30666,7 +30637,7 @@ return {
 			[1]="support_scouring_flame_ignite_effect_+%_final"
 		}
 	},
-	[1252]={
+	[1251]={
 		[1]={
 			[1]={
 				limit={
@@ -30691,7 +30662,7 @@ return {
 			[1]="support_shade_all_elemental_resistance_%"
 		}
 	},
-	[1253]={
+	[1252]={
 		[1]={
 			[1]={
 				limit={
@@ -30720,7 +30691,7 @@ return {
 			[1]="support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"
 		}
 	},
-	[1254]={
+	[1253]={
 		[1]={
 			[1]={
 				limit={
@@ -30749,7 +30720,7 @@ return {
 			[1]="support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
 		}
 	},
-	[1255]={
+	[1254]={
 		[1]={
 			[1]={
 				limit={
@@ -30778,7 +30749,7 @@ return {
 			[1]="support_shocked_ground_effect_duration_+%_final"
 		}
 	},
-	[1256]={
+	[1255]={
 		[1]={
 			[1]={
 				[1]={
@@ -30870,7 +30841,7 @@ return {
 			[2]="support_shocking_leap_shocked_ground_radius"
 		}
 	},
-	[1257]={
+	[1256]={
 		[1]={
 			[1]={
 				limit={
@@ -30899,7 +30870,7 @@ return {
 			[1]="support_short_fuse_damage_+%_final"
 		}
 	},
-	[1258]={
+	[1257]={
 		[1]={
 			[1]={
 				limit={
@@ -30924,7 +30895,7 @@ return {
 			[1]="support_slam_spend_%_supported_skill_cost_as_ward_for_runic_boost"
 		}
 	},
-	[1259]={
+	[1258]={
 		[1]={
 			[1]={
 				[1]={
@@ -30957,7 +30928,7 @@ return {
 			[1]="support_slashing_buff_base_duration_ms"
 		}
 	},
-	[1260]={
+	[1259]={
 		[1]={
 			[1]={
 				limit={
@@ -30986,7 +30957,7 @@ return {
 			[1]="support_slashing_buff_attack_speed_+%_final_to_grant"
 		}
 	},
-	[1261]={
+	[1260]={
 		[1]={
 			[1]={
 				limit={
@@ -31015,7 +30986,7 @@ return {
 			[1]="support_slow_cast_cast_speed_+%_final"
 		}
 	},
-	[1262]={
+	[1261]={
 		[1]={
 			[1]={
 				limit={
@@ -31044,7 +31015,7 @@ return {
 			[1]="support_slow_cast_spell_damage_+%_final"
 		}
 	},
-	[1263]={
+	[1262]={
 		[1]={
 			[1]={
 				limit={
@@ -31073,7 +31044,7 @@ return {
 			[1]="support_slower_projectiles_damage_+%_final"
 		}
 	},
-	[1264]={
+	[1263]={
 		[1]={
 			[1]={
 				limit={
@@ -31089,7 +31060,7 @@ return {
 			[1]="support_soulbreaker_%_enemy_energy_shield_dealt_as_chaos_damage"
 		}
 	},
-	[1265]={
+	[1264]={
 		[1]={
 			[1]={
 				limit={
@@ -31118,7 +31089,7 @@ return {
 			[1]="support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"
 		}
 	},
-	[1266]={
+	[1265]={
 		[1]={
 			[1]={
 				limit={
@@ -31147,7 +31118,7 @@ return {
 			[1]="support_spectral_arrows_damage_+%_final_with_spectral_projectiles"
 		}
 	},
-	[1267]={
+	[1266]={
 		[1]={
 			[1]={
 				limit={
@@ -31163,7 +31134,7 @@ return {
 			[1]="support_spectral_arrows_maximum_spectral_arrows"
 		}
 	},
-	[1268]={
+	[1267]={
 		[1]={
 			[1]={
 				limit={
@@ -31239,7 +31210,7 @@ return {
 			[2]="support_spell_boost_area_of_effect_+%_final_per_charge"
 		}
 	},
-	[1269]={
+	[1268]={
 		[1]={
 			[1]={
 				limit={
@@ -31268,7 +31239,7 @@ return {
 			[1]="support_spell_cascade_area_delay_+%"
 		}
 	},
-	[1270]={
+	[1269]={
 		[1]={
 			[1]={
 				limit={
@@ -31297,7 +31268,7 @@ return {
 			[1]="support_spell_cascade_area_of_effect_+%_final"
 		}
 	},
-	[1271]={
+	[1270]={
 		[1]={
 			[1]={
 				limit={
@@ -31326,7 +31297,7 @@ return {
 			[1]="support_spell_cascade_area_of_effect_+%_for_cascade"
 		}
 	},
-	[1272]={
+	[1271]={
 		[1]={
 			[1]={
 				limit={
@@ -31355,7 +31326,7 @@ return {
 			[1]="support_spell_cascade_damage_+%_final"
 		}
 	},
-	[1273]={
+	[1272]={
 		[1]={
 			[1]={
 				limit={
@@ -31389,7 +31360,7 @@ return {
 			[2]="support_spell_cascade_sideways"
 		}
 	},
-	[1274]={
+	[1273]={
 		[1]={
 			[1]={
 				limit={
@@ -31418,7 +31389,7 @@ return {
 			[1]="support_spell_damage_+%_final_while_above_90%_maximum_mana"
 		}
 	},
-	[1275]={
+	[1274]={
 		[1]={
 			[1]={
 				limit={
@@ -31447,7 +31418,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final"
 		}
 	},
-	[1276]={
+	[1275]={
 		[1]={
 			[1]={
 				limit={
@@ -31476,7 +31447,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_0"
 		}
 	},
-	[1277]={
+	[1276]={
 		[1]={
 			[1]={
 				limit={
@@ -31505,7 +31476,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_1"
 		}
 	},
-	[1278]={
+	[1277]={
 		[1]={
 			[1]={
 				limit={
@@ -31534,7 +31505,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_2"
 		}
 	},
-	[1279]={
+	[1278]={
 		[1]={
 			[1]={
 				limit={
@@ -31563,7 +31534,7 @@ return {
 			[1]="support_spell_echo_area_of_effect_+%_final_for_cascade_3"
 		}
 	},
-	[1280]={
+	[1279]={
 		[1]={
 			[1]={
 				limit={
@@ -31592,7 +31563,7 @@ return {
 			[1]="support_spell_echo_damage_+%_final"
 		}
 	},
-	[1281]={
+	[1280]={
 		[1]={
 			[1]={
 				limit={
@@ -31621,7 +31592,7 @@ return {
 			[1]="support_spellslinger_damage_+%_final"
 		}
 	},
-	[1282]={
+	[1281]={
 		[1]={
 			[1]={
 				limit={
@@ -31650,7 +31621,7 @@ return {
 			[1]="support_spiral_projectiles_damage_+%_final"
 		}
 	},
-	[1283]={
+	[1282]={
 		[1]={
 			[1]={
 				limit={
@@ -31679,7 +31650,7 @@ return {
 			[1]="support_spiritual_cry_damage_+%_final"
 		}
 	},
-	[1284]={
+	[1283]={
 		[1]={
 			[1]={
 				limit={
@@ -31704,7 +31675,7 @@ return {
 			[1]="support_splinter_totem_X_times"
 		}
 	},
-	[1285]={
+	[1284]={
 		[1]={
 			[1]={
 				[1]={
@@ -31733,7 +31704,7 @@ return {
 			[1]="support_splinter_totem_area_of_effect_+%_final_each_splinter"
 		}
 	},
-	[1286]={
+	[1285]={
 		[1]={
 			[1]={
 				[1]={
@@ -31762,7 +31733,7 @@ return {
 			[1]="support_splinter_totem_damage_+%_final_each_splinter"
 		}
 	},
-	[1287]={
+	[1286]={
 		[1]={
 			[1]={
 				[1]={
@@ -31791,7 +31762,7 @@ return {
 			[1]="support_splinter_totem_maximum_life_+%_final_each_splinter"
 		}
 	},
-	[1288]={
+	[1287]={
 		[1]={
 			[1]={
 				[1]={
@@ -31820,7 +31791,7 @@ return {
 			[1]="support_splinter_totem_skill_speed_+%_final_each_splinter"
 		}
 	},
-	[1289]={
+	[1288]={
 		[1]={
 			[1]={
 				limit={
@@ -31845,7 +31816,7 @@ return {
 			[1]="support_splinter_totem_splinter_after_X_actions"
 		}
 	},
-	[1290]={
+	[1289]={
 		[1]={
 			[1]={
 				limit={
@@ -31874,7 +31845,7 @@ return {
 			[1]="support_stability_heavy_stun_threshold_+%_final_while_performing_action"
 		}
 	},
-	[1291]={
+	[1290]={
 		[1]={
 			[1]={
 				limit={
@@ -31899,7 +31870,7 @@ return {
 			[1]="support_static_charge_X_chains_per_10_charge"
 		}
 	},
-	[1292]={
+	[1291]={
 		[1]={
 			[1]={
 				limit={
@@ -31924,7 +31895,7 @@ return {
 			[1]="support_static_charge_X_chains_per_40_charge"
 		}
 	},
-	[1293]={
+	[1292]={
 		[1]={
 			[1]={
 				limit={
@@ -31940,7 +31911,7 @@ return {
 			[1]="support_static_charge_%_damage_gained_as_lightning_per_10_charge"
 		}
 	},
-	[1294]={
+	[1293]={
 		[1]={
 			[1]={
 				limit={
@@ -31969,7 +31940,7 @@ return {
 			[1]="support_steadfast_ailment_threshold_+%_final_while_channelling"
 		}
 	},
-	[1295]={
+	[1294]={
 		[1]={
 			[1]={
 				limit={
@@ -31998,7 +31969,7 @@ return {
 			[1]="support_steadfast_stun_threshold_+%_final_while_channelling"
 		}
 	},
-	[1296]={
+	[1295]={
 		[1]={
 			[1]={
 				limit={
@@ -32027,7 +31998,7 @@ return {
 			[1]="support_steel_infusion_elemental_damage_+%_final"
 		}
 	},
-	[1297]={
+	[1296]={
 		[1]={
 			[1]={
 				limit={
@@ -32056,7 +32027,7 @@ return {
 			[1]="support_sticky_grenade_damage_+%_final"
 		}
 	},
-	[1298]={
+	[1297]={
 		[1]={
 			[1]={
 				limit={
@@ -32072,7 +32043,7 @@ return {
 			[1]="support_stomping_ground"
 		}
 	},
-	[1299]={
+	[1298]={
 		[1]={
 			[1]={
 				[1]={
@@ -32105,7 +32076,7 @@ return {
 			[1]="support_storm_barrier_damage_buff_base_duration_ms"
 		}
 	},
-	[1300]={
+	[1299]={
 		[1]={
 			[1]={
 				[1]={
@@ -32177,7 +32148,7 @@ return {
 			[2]="support_storm_barrier_damage_buff_time_threshold_ms"
 		}
 	},
-	[1301]={
+	[1300]={
 		[1]={
 			[1]={
 				limit={
@@ -32206,7 +32177,7 @@ return {
 			[1]="support_storm_barrier_damage_+%_final"
 		}
 	},
-	[1302]={
+	[1301]={
 		[1]={
 			[1]={
 				limit={
@@ -32235,7 +32206,7 @@ return {
 			[1]="support_storm_barrier_physical_damage_taken_when_hit_+%_final"
 		}
 	},
-	[1303]={
+	[1302]={
 		[1]={
 			[1]={
 				limit={
@@ -32264,7 +32235,7 @@ return {
 			[1]="support_storm_barrier_skill_type_damage_+%_final"
 		}
 	},
-	[1304]={
+	[1303]={
 		[1]={
 			[1]={
 				[1]={
@@ -32284,7 +32255,7 @@ return {
 			[1]="support_storm_barrier_skill_type_damage_taken_when_hit_+%_final"
 		}
 	},
-	[1305]={
+	[1304]={
 		[1]={
 			[1]={
 				limit={
@@ -32300,7 +32271,7 @@ return {
 			[1]="support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"
 		}
 	},
-	[1306]={
+	[1305]={
 		[1]={
 			[1]={
 				limit={
@@ -32329,7 +32300,7 @@ return {
 			[1]="support_stronger_ignites_hit_damage_+%_final"
 		}
 	},
-	[1307]={
+	[1306]={
 		[1]={
 			[1]={
 				limit={
@@ -32358,7 +32329,7 @@ return {
 			[1]="support_stronger_ignites_ignite_effect_+%_final"
 		}
 	},
-	[1308]={
+	[1307]={
 		[1]={
 			[1]={
 				[1]={
@@ -32378,7 +32349,7 @@ return {
 			[1]="support_stunforged_forged_in_flame_base_gain_cooldown_ms"
 		}
 	},
-	[1309]={
+	[1308]={
 		[1]={
 			[1]={
 				limit={
@@ -32394,7 +32365,7 @@ return {
 			[1]="support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"
 		}
 	},
-	[1310]={
+	[1309]={
 		[1]={
 			[1]={
 				limit={
@@ -32410,7 +32381,7 @@ return {
 			[1]="support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"
 		}
 	},
-	[1311]={
+	[1310]={
 		[1]={
 			[1]={
 				limit={
@@ -32426,7 +32397,7 @@ return {
 			[1]="support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"
 		}
 	},
-	[1312]={
+	[1311]={
 		[1]={
 			[1]={
 				[1]={
@@ -32468,7 +32439,7 @@ return {
 			[2]="support_stunning_magic_buff_duration_ms"
 		}
 	},
-	[1313]={
+	[1312]={
 		[1]={
 			[1]={
 				limit={
@@ -32497,7 +32468,7 @@ return {
 			[1]="support_sunblast_hazard_hazard_damage_+%_final"
 		}
 	},
-	[1314]={
+	[1313]={
 		[1]={
 			[1]={
 				limit={
@@ -32526,7 +32497,7 @@ return {
 			[1]="support_sunblast_hazard_hazard_duration_+%_final"
 		}
 	},
-	[1315]={
+	[1314]={
 		[1]={
 			[1]={
 				limit={
@@ -32555,7 +32526,7 @@ return {
 			[1]="support_surprise_attack_ambushing_critical_strike_chance_+%_final"
 		}
 	},
-	[1316]={
+	[1315]={
 		[1]={
 			[1]={
 				limit={
@@ -32584,7 +32555,7 @@ return {
 			[1]="support_surprise_attack_ambushing_critical_strike_multiplier_+%_final"
 		}
 	},
-	[1317]={
+	[1316]={
 		[1]={
 			[1]={
 				limit={
@@ -32613,7 +32584,7 @@ return {
 			[1]="support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"
 		}
 	},
-	[1318]={
+	[1317]={
 		[1]={
 			[1]={
 				limit={
@@ -32642,7 +32613,7 @@ return {
 			[1]="support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final"
 		}
 	},
-	[1319]={
+	[1318]={
 		[1]={
 			[1]={
 				limit={
@@ -32658,7 +32629,7 @@ return {
 			[1]="support_tangmazu_light_radius_+%"
 		}
 	},
-	[1320]={
+	[1319]={
 		[1]={
 			[1]={
 				limit={
@@ -32687,7 +32658,7 @@ return {
 			[1]="support_tangmazu_slow_potency_+%"
 		}
 	},
-	[1321]={
+	[1320]={
 		[1]={
 			[1]={
 				limit={
@@ -32703,7 +32674,7 @@ return {
 			[1]="support_tangmazu_sprint_speed_+%"
 		}
 	},
-	[1322]={
+	[1321]={
 		[1]={
 			[1]={
 				limit={
@@ -32719,7 +32690,7 @@ return {
 			[1]="support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"
 		}
 	},
-	[1323]={
+	[1322]={
 		[1]={
 			[1]={
 				limit={
@@ -32735,7 +32706,7 @@ return {
 			[1]="support_tempered_valour_deflection_rating_%_of_evasion_rating"
 		}
 	},
-	[1324]={
+	[1323]={
 		[1]={
 			[1]={
 				limit={
@@ -32751,7 +32722,7 @@ return {
 			[1]="support_tempered_valour_%_armour_to_apply_to_elemental_damage"
 		}
 	},
-	[1325]={
+	[1324]={
 		[1]={
 			[1]={
 				limit={
@@ -32780,7 +32751,7 @@ return {
 			[1]="support_thorns_spirit_cost_thorns_damage_+%"
 		}
 	},
-	[1326]={
+	[1325]={
 		[1]={
 			[1]={
 				[1]={
@@ -32813,7 +32784,7 @@ return {
 			[1]="support_thrill_of_the_kill_buff_base_duration_ms"
 		}
 	},
-	[1327]={
+	[1326]={
 		[1]={
 			[1]={
 				limit={
@@ -32829,7 +32800,7 @@ return {
 			[1]="support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"
 		}
 	},
-	[1328]={
+	[1327]={
 		[1]={
 			[1]={
 				limit={
@@ -32858,7 +32829,7 @@ return {
 			[1]="support_thrill_of_the_kill_buff_shock_chance_+%"
 		}
 	},
-	[1329]={
+	[1328]={
 		[1]={
 			[1]={
 				limit={
@@ -32883,7 +32854,7 @@ return {
 			[1]="support_timerot_stacks_gained_per_500_ms"
 		}
 	},
-	[1330]={
+	[1329]={
 		[1]={
 			[1]={
 				limit={
@@ -32912,7 +32883,7 @@ return {
 			[1]="support_titanic_arrows_attack_speed_+%_final"
 		}
 	},
-	[1331]={
+	[1330]={
 		[1]={
 			[1]={
 				limit={
@@ -32941,7 +32912,7 @@ return {
 			[1]="support_titanic_arrows_projectile_speed_+%_final"
 		}
 	},
-	[1332]={
+	[1331]={
 		[1]={
 			[1]={
 				limit={
@@ -32970,7 +32941,7 @@ return {
 			[1]="support_trap_hit_damage_+%_final"
 		}
 	},
-	[1333]={
+	[1332]={
 		[1]={
 			[1]={
 				limit={
@@ -32986,7 +32957,7 @@ return {
 			[1]="support_trigger_blood_nova_on_attack_hit"
 		}
 	},
-	[1334]={
+	[1333]={
 		[1]={
 			[1]={
 				limit={
@@ -33002,7 +32973,7 @@ return {
 			[1]="support_trigger_brambleslam_on_slam"
 		}
 	},
-	[1335]={
+	[1334]={
 		[1]={
 			[1]={
 				[1]={
@@ -33078,7 +33049,7 @@ return {
 			[2]="support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
 		}
 	},
-	[1336]={
+	[1335]={
 		[1]={
 			[1]={
 				limit={
@@ -33094,7 +33065,7 @@ return {
 			[1]="support_trigger_empowered_fire_explosion_on_kill"
 		}
 	},
-	[1337]={
+	[1336]={
 		[1]={
 			[1]={
 				limit={
@@ -33110,7 +33081,7 @@ return {
 			[1]="support_trigger_mana_flare_on_cast_if_on_full_mana_and_mana_cost"
 		}
 	},
-	[1338]={
+	[1337]={
 		[1]={
 			[1]={
 				limit={
@@ -33126,7 +33097,7 @@ return {
 			[1]="support_trigger_mana_flare_on_crit"
 		}
 	},
-	[1339]={
+	[1338]={
 		[1]={
 			[1]={
 				limit={
@@ -33142,7 +33113,7 @@ return {
 			[1]="support_trigger_pummel_on_heavy_stun"
 		}
 	},
-	[1340]={
+	[1339]={
 		[1]={
 			[1]={
 				limit={
@@ -33158,7 +33129,7 @@ return {
 			[1]="support_trigger_shocked_ground_on_mark_activate"
 		}
 	},
-	[1341]={
+	[1340]={
 		[1]={
 			[1]={
 				limit={
@@ -33174,7 +33145,7 @@ return {
 			[1]="support_triple_number_of_cooldown_uses"
 		}
 	},
-	[1342]={
+	[1341]={
 		[1]={
 			[1]={
 				limit={
@@ -33203,7 +33174,7 @@ return {
 			[1]="support_trusty_companion_minion_life_+%_final"
 		}
 	},
-	[1343]={
+	[1342]={
 		[1]={
 			[1]={
 				limit={
@@ -33232,7 +33203,7 @@ return {
 			[1]="support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"
 		}
 	},
-	[1344]={
+	[1343]={
 		[1]={
 			[1]={
 				limit={
@@ -33261,7 +33232,7 @@ return {
 			[1]="support_unbound_ailments_damaging_ailment_effect_+%_final"
 		}
 	},
-	[1345]={
+	[1344]={
 		[1]={
 			[1]={
 				limit={
@@ -33290,7 +33261,7 @@ return {
 			[1]="support_unbreakable_light_stun_threshold_+%_final_while_performing_action"
 		}
 	},
-	[1346]={
+	[1345]={
 		[1]={
 			[1]={
 				limit={
@@ -33319,7 +33290,7 @@ return {
 			[1]="support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"
 		}
 	},
-	[1347]={
+	[1346]={
 		[1]={
 			[1]={
 				limit={
@@ -33348,7 +33319,7 @@ return {
 			[1]="support_unending_ailments_all_ailment_duration_+%_final"
 		}
 	},
-	[1348]={
+	[1347]={
 		[1]={
 			[1]={
 				limit={
@@ -33386,7 +33357,7 @@ return {
 			[2]="support_unmoving_damage_multiplier_cap"
 		}
 	},
-	[1349]={
+	[1348]={
 		[1]={
 			[1]={
 				limit={
@@ -33415,7 +33386,7 @@ return {
 			[1]="support_unseen_critical_damage_multiplier_+%_final_vs_blinded_enemies"
 		}
 	},
-	[1350]={
+	[1349]={
 		[1]={
 			[1]={
 				limit={
@@ -33444,7 +33415,7 @@ return {
 			[1]="support_unseen_critical_strike_chance_+%_final_vs_blinded_enemies"
 		}
 	},
-	[1351]={
+	[1350]={
 		[1]={
 			[1]={
 				limit={
@@ -33473,7 +33444,7 @@ return {
 			[1]="support_upheaval_area_of_effect_+%_final"
 		}
 	},
-	[1352]={
+	[1351]={
 		[1]={
 			[1]={
 				limit={
@@ -33489,7 +33460,7 @@ return {
 			[1]="support_vaal_lineage_trigger_detonate_on_landing"
 		}
 	},
-	[1353]={
+	[1352]={
 		[1]={
 			[1]={
 				limit={
@@ -33518,7 +33489,7 @@ return {
 			[1]="support_vicious_projectiles_physical_damage_+%_final"
 		}
 	},
-	[1354]={
+	[1353]={
 		[1]={
 			[1]={
 				limit={
@@ -33547,7 +33518,7 @@ return {
 			[1]="support_vicious_projectiles_chaos_damage_+%_final"
 		}
 	},
-	[1355]={
+	[1354]={
 		[1]={
 			[1]={
 				[1]={
@@ -33567,7 +33538,7 @@ return {
 			[1]="support_vitality_life_regeneration_rate_per_minute_%"
 		}
 	},
-	[1356]={
+	[1355]={
 		[1]={
 			[1]={
 				limit={
@@ -33592,7 +33563,7 @@ return {
 			[1]="support_volcanic_eruption_%_chance_to_trigger_vs_ignited_enemies"
 		}
 	},
-	[1357]={
+	[1356]={
 		[1]={
 			[1]={
 				limit={
@@ -33608,7 +33579,7 @@ return {
 			[1]="support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies"
 		}
 	},
-	[1358]={
+	[1357]={
 		[1]={
 			[1]={
 				limit={
@@ -33637,7 +33608,7 @@ return {
 			[1]="support_wall_fortress_area_of_effect_+%_final"
 		}
 	},
-	[1359]={
+	[1358]={
 		[1]={
 			[1]={
 				limit={
@@ -33670,7 +33641,7 @@ return {
 			[1]="support_wall_fortress_hit_damage_+%_final"
 		}
 	},
-	[1360]={
+	[1359]={
 		[1]={
 			[1]={
 				limit={
@@ -33691,7 +33662,7 @@ return {
 			[2]="support_enraged_warcry_+%_damage_final_for_exerted_attacks"
 		}
 	},
-	[1361]={
+	[1360]={
 		[1]={
 			[1]={
 				limit={
@@ -33720,7 +33691,7 @@ return {
 			[1]="support_window_of_opportunity_perfect_timing_damage_+%_final"
 		}
 	},
-	[1362]={
+	[1361]={
 		[1]={
 			[1]={
 				limit={
@@ -33749,7 +33720,7 @@ return {
 			[1]="support_winterblast_chill_effect_+%_final"
 		}
 	},
-	[1363]={
+	[1362]={
 		[1]={
 			[1]={
 				limit={
@@ -33778,7 +33749,7 @@ return {
 			[1]="support_withering_touch_damage_+%_final"
 		}
 	},
-	[1364]={
+	[1363]={
 		[1]={
 			[1]={
 				limit={
@@ -33794,7 +33765,7 @@ return {
 			[1]="support_zerphis_legacy_area_of_effect_+%"
 		}
 	},
-	[1365]={
+	[1364]={
 		[1]={
 			[1]={
 				limit={
@@ -33810,7 +33781,7 @@ return {
 			[1]="support_zerphis_legacy_damage_+%_final"
 		}
 	},
-	[1366]={
+	[1365]={
 		[1]={
 			[1]={
 				[1]={
@@ -33830,7 +33801,7 @@ return {
 			[1]="supported_offerings_grant_you_a_powercharge_every_x_ms"
 		}
 	},
-	[1367]={
+	[1366]={
 		[1]={
 			[1]={
 				limit={
@@ -33846,7 +33817,7 @@ return {
 			[1]="supported_skill_can_only_use_axe_and_sword"
 		}
 	},
-	[1368]={
+	[1367]={
 		[1]={
 			[1]={
 				limit={
@@ -33862,7 +33833,7 @@ return {
 			[1]="skill_can_only_use_bow"
 		}
 	},
-	[1369]={
+	[1368]={
 		[1]={
 			[1]={
 				limit={
@@ -33878,7 +33849,7 @@ return {
 			[1]="supported_skill_can_only_use_dagger_and_claw"
 		}
 	},
-	[1370]={
+	[1369]={
 		[1]={
 			[1]={
 				limit={
@@ -33894,7 +33865,7 @@ return {
 			[1]="supported_skill_can_only_use_mace_and_staff"
 		}
 	},
-	[1371]={
+	[1370]={
 		[1]={
 			[1]={
 				limit={
@@ -33910,7 +33881,7 @@ return {
 			[1]="skill_can_only_use_non_melee_weapons"
 		}
 	},
-	[1372]={
+	[1371]={
 		[1]={
 			[1]={
 				[1]={
@@ -33943,7 +33914,7 @@ return {
 			[1]="supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"
 		}
 	},
-	[1373]={
+	[1372]={
 		[1]={
 			[1]={
 				limit={
@@ -33959,7 +33930,7 @@ return {
 			[1]="supported_skill_triggers_living_lightning_on_dealing_lightning_damage"
 		}
 	},
-	[1374]={
+	[1373]={
 		[1]={
 			[1]={
 				limit={
@@ -33975,7 +33946,7 @@ return {
 			[1]="surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"
 		}
 	},
-	[1375]={
+	[1374]={
 		[1]={
 			[1]={
 				limit={
@@ -33991,7 +33962,7 @@ return {
 			[1]="surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"
 		}
 	},
-	[1376]={
+	[1375]={
 		[1]={
 			[1]={
 				limit={
@@ -34012,7 +33983,7 @@ return {
 			[2]="jolt_lightning_damage_taken_+%_per_stack"
 		}
 	},
-	[1377]={
+	[1376]={
 		[1]={
 			[1]={
 				limit={
@@ -34028,7 +33999,7 @@ return {
 			[1]="totem_elemental_resistance_%"
 		}
 	},
-	[1378]={
+	[1377]={
 		[1]={
 			[1]={
 				[1]={
@@ -34061,7 +34032,7 @@ return {
 			[1]="totem_gain_onslaught_for_x_ms_after_summon"
 		}
 	},
-	[1379]={
+	[1378]={
 		[1]={
 			[1]={
 				limit={
@@ -34099,7 +34070,7 @@ return {
 			[2]="totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
 		}
 	},
-	[1380]={
+	[1379]={
 		[1]={
 			[1]={
 				limit={
@@ -34115,7 +34086,7 @@ return {
 			[1]="transfer_hexes_to_X_nearby_enemies_on_kill"
 		}
 	},
-	[1381]={
+	[1380]={
 		[1]={
 			[1]={
 				limit={
@@ -34131,7 +34102,7 @@ return {
 			[1]="trap_critical_strike_multiplier_+_per_power_charge"
 		}
 	},
-	[1382]={
+	[1381]={
 		[1]={
 			[1]={
 				limit={
@@ -34160,7 +34131,7 @@ return {
 			[1]="trap_damage_+%"
 		}
 	},
-	[1383]={
+	[1382]={
 		[1]={
 			[1]={
 				limit={
@@ -34189,7 +34160,7 @@ return {
 			[1]="trap_detonation_radius_+%"
 		}
 	},
-	[1384]={
+	[1383]={
 		[1]={
 			[1]={
 				limit={
@@ -34218,7 +34189,7 @@ return {
 			[1]="trap_spread_+%"
 		}
 	},
-	[1385]={
+	[1384]={
 		[1]={
 			[1]={
 				limit={
@@ -34247,7 +34218,7 @@ return {
 			[1]="trap_trigger_radius_+%"
 		}
 	},
-	[1386]={
+	[1385]={
 		[1]={
 			[1]={
 				limit={
@@ -34276,7 +34247,7 @@ return {
 			[1]="trap_trigger_radius_+%_per_power_charge"
 		}
 	},
-	[1387]={
+	[1386]={
 		[1]={
 			[1]={
 				limit={
@@ -34301,7 +34272,7 @@ return {
 			[1]="treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"
 		}
 	},
-	[1388]={
+	[1387]={
 		[1]={
 			[1]={
 				limit={
@@ -34317,7 +34288,7 @@ return {
 			[1]="trigger_ballistic_ice_chunks_on_killing_frozen_enemy"
 		}
 	},
-	[1389]={
+	[1388]={
 		[1]={
 			[1]={
 				limit={
@@ -34333,7 +34304,7 @@ return {
 			[1]="trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"
 		}
 	},
-	[1390]={
+	[1389]={
 		[1]={
 			[1]={
 				limit={
@@ -34362,7 +34333,7 @@ return {
 			[1]="trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"
 		}
 	},
-	[1391]={
+	[1390]={
 		[1]={
 			[1]={
 				limit={
@@ -34378,7 +34349,7 @@ return {
 			[1]="trigger_caltrops_at_end_of_projectile_flight"
 		}
 	},
-	[1392]={
+	[1391]={
 		[1]={
 			[1]={
 				[1]={
@@ -34411,7 +34382,7 @@ return {
 			[1]="trigger_from_hayhoxis_binding_after_x_ms"
 		}
 	},
-	[1393]={
+	[1392]={
 		[1]={
 			[1]={
 				limit={
@@ -34427,7 +34398,7 @@ return {
 			[1]="trigger_frozen_vortex_on_shattering_enemy"
 		}
 	},
-	[1394]={
+	[1393]={
 		[1]={
 			[1]={
 				limit={
@@ -34443,7 +34414,7 @@ return {
 			[1]="trigger_on_attack_hit_against_rare_or_unique"
 		}
 	},
-	[1395]={
+	[1394]={
 		[1]={
 			[1]={
 				limit={
@@ -34459,7 +34430,7 @@ return {
 			[1]="trigger_on_trigger_link_target_hit"
 		}
 	},
-	[1396]={
+	[1395]={
 		[1]={
 			[1]={
 				limit={
@@ -34475,7 +34446,7 @@ return {
 			[1]="trigger_poison_spore_pustule"
 		}
 	},
-	[1397]={
+	[1396]={
 		[1]={
 			[1]={
 				limit={
@@ -34500,7 +34471,7 @@ return {
 			[1]="trigger_prismatic_burst_on_hit_%_chance"
 		}
 	},
-	[1398]={
+	[1397]={
 		[1]={
 			[1]={
 				limit={
@@ -34516,7 +34487,7 @@ return {
 			[1]="trigger_skills_refund_half_energy_spent_chance_%"
 		}
 	},
-	[1399]={
+	[1398]={
 		[1]={
 			[1]={
 				limit={
@@ -34541,7 +34512,7 @@ return {
 			[1]="trigger_spiked_gauntlets_for_X_hits_after_thorns_trigger"
 		}
 	},
-	[1400]={
+	[1399]={
 		[1]={
 			[1]={
 				limit={
@@ -34557,7 +34528,7 @@ return {
 			[1]="trigger_titanic_arrows_on_impact"
 		}
 	},
-	[1401]={
+	[1400]={
 		[1]={
 			[1]={
 				limit={
@@ -34573,7 +34544,7 @@ return {
 			[1]="triggered_by_brand_support"
 		}
 	},
-	[1402]={
+	[1401]={
 		[1]={
 			[1]={
 				limit={
@@ -34589,7 +34560,7 @@ return {
 			[1]="triggered_by_divine_cry"
 		}
 	},
-	[1403]={
+	[1402]={
 		[1]={
 			[1]={
 				limit={
@@ -34623,7 +34594,7 @@ return {
 			[2]="support_manaforged_arrows_mana_cost_%_threshold"
 		}
 	},
-	[1404]={
+	[1403]={
 		[1]={
 			[1]={
 				limit={
@@ -34639,7 +34610,7 @@ return {
 			[1]="triggered_by_spiritual_cry"
 		}
 	},
-	[1405]={
+	[1404]={
 		[1]={
 			[1]={
 				limit={
@@ -34655,7 +34626,7 @@ return {
 			[1]="triggered_fan_the_flames_spread_ignite_to_hit_enemies"
 		}
 	},
-	[1406]={
+	[1405]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -34694,14 +34665,14 @@ return {
 			[1]="triggered_skill_damage_+%"
 		}
 	},
-	[1407]={
+	[1406]={
 		[1]={
 		},
 		stats={
 			[1]="triggers_burning_runes_on_placing_ground_rune"
 		}
 	},
-	[1408]={
+	[1407]={
 		[1]={
 			[1]={
 				limit={
@@ -34717,7 +34688,7 @@ return {
 			[1]="wall_is_created_along_a_fissure_instead"
 		}
 	},
-	[1409]={
+	[1408]={
 		[1]={
 			[1]={
 				limit={
@@ -34733,7 +34704,7 @@ return {
 			[1]="wall_is_created_in_a_circle_instead"
 		}
 	},
-	[1410]={
+	[1409]={
 		[1]={
 			[1]={
 				limit={
@@ -34749,7 +34720,7 @@ return {
 			[1]="warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"
 		}
 	},
-	[1411]={
+	[1410]={
 		[1]={
 			[1]={
 				limit={
@@ -34817,7 +34788,7 @@ return {
 			[2]="warcry_echo_delay_ms_from_support"
 		}
 	},
-	[1412]={
+	[1411]={
 		[1]={
 			[1]={
 				[1]={
@@ -34846,7 +34817,7 @@ return {
 			[1]="warcry_echo_area_of_effect_+%_final_per_repeat"
 		}
 	},
-	[1413]={
+	[1412]={
 		[1]={
 			[1]={
 				limit={
@@ -34862,7 +34833,7 @@ return {
 			[1]="warcry_grant_X_rage_per_5_power"
 		}
 	},
-	[1414]={
+	[1413]={
 		[1]={
 			[1]={
 				limit={
@@ -34891,7 +34862,7 @@ return {
 			[1]="warcry_speed_+%"
 		}
 	},
-	[1415]={
+	[1414]={
 		[1]={
 			[1]={
 				limit={
@@ -34907,7 +34878,7 @@ return {
 			[1]="warcry_triggers_corrupting_cry"
 		}
 	},
-	[1416]={
+	[1415]={
 		[1]={
 			[1]={
 				limit={
@@ -34923,7 +34894,7 @@ return {
 			[1]="warcry_triggers_paquates_pact"
 		}
 	},
-	[1417]={
+	[1416]={
 		[1]={
 			[1]={
 				limit={
@@ -34952,7 +34923,7 @@ return {
 			[1]="weapon_elemental_damage_+%"
 		}
 	},
-	[1418]={
+	[1417]={
 		[1]={
 			[1]={
 				limit={
@@ -34968,7 +34939,7 @@ return {
 			[1]="wither_applies_additional_wither_%"
 		}
 	},
-	[1419]={
+	[1418]={
 		[1]={
 			[1]={
 				limit={
@@ -34984,7 +34955,7 @@ return {
 			[1]="wither_on_hit_chance_rollovercapped"
 		}
 	},
-	[1420]={
+	[1419]={
 		[1]={
 			[1]={
 				limit={
@@ -35009,7 +34980,7 @@ return {
 			[1]="withered_on_chaos_damage_hit_chance_%"
 		}
 	},
-	[1421]={
+	[1420]={
 		[1]={
 			[1]={
 				[1]={
@@ -35029,7 +35000,7 @@ return {
 			[1]="withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"
 		}
 	},
-	[1422]={
+	[1421]={
 		[1]={
 			[1]={
 				limit={
@@ -35058,7 +35029,7 @@ return {
 			[1]="support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"
 		}
 	},
-	[1423]={
+	[1422]={
 		[1]={
 			[1]={
 				limit={
@@ -35087,7 +35058,7 @@ return {
 			[1]="support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"
 		}
 	},
-	[1424]={
+	[1423]={
 		[1]={
 			[1]={
 				limit={
@@ -35103,7 +35074,7 @@ return {
 			[1]="you_have_mysticism_while_on_full_energy_shield"
 		}
 	},
-	[1425]={
+	[1424]={
 		[1]={
 			[1]={
 				limit={
@@ -35128,7 +35099,7 @@ return {
 			[1]="your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"
 		}
 	},
-	[1426]={
+	[1425]={
 		[1]={
 			[1]={
 				limit={
@@ -35144,7 +35115,7 @@ return {
 			[1]="hazard_can_be_detonated_by_detonator_skills"
 		}
 	},
-	[1427]={
+	[1426]={
 		[1]={
 			[1]={
 				limit={
@@ -35160,7 +35131,7 @@ return {
 			[1]="support_active_skill_consume_enemy_freeze_to_apply_chill"
 		}
 	},
-	[1428]={
+	[1427]={
 		[1]={
 			[1]={
 				limit={
@@ -35189,7 +35160,7 @@ return {
 			[1]="support_spell_rapid_fire_repeat_use_damage_+%_final"
 		}
 	},
-	[1429]={
+	[1428]={
 		[1]={
 			[1]={
 				limit={
@@ -35205,7 +35176,7 @@ return {
 			[1]="minion_larger_aggro_radius"
 		}
 	},
-	[1430]={
+	[1429]={
 		[1]={
 			[1]={
 				limit={
@@ -35221,7 +35192,7 @@ return {
 			[1]="minions_are_defensive"
 		}
 	},
-	[1431]={
+	[1430]={
 		[1]={
 			[1]={
 				limit={
@@ -35237,7 +35208,7 @@ return {
 			[1]="support_slam_chance_for_one_additional_aftershock_%"
 		}
 	},
-	[1432]={
+	[1431]={
 		[1]={
 			[1]={
 				limit={
@@ -35253,7 +35224,7 @@ return {
 			[1]="support_warcries_explode_ice_crystals"
 		}
 	},
-	[1433]={
+	[1432]={
 		[1]={
 			[1]={
 				limit={
@@ -35269,7 +35240,7 @@ return {
 			[1]="support_slam_chance_for_two_additional_aftershocks_%"
 		}
 	},
-	[1434]={
+	[1433]={
 		[1]={
 			[1]={
 				limit={
@@ -35285,7 +35256,7 @@ return {
 			[1]="support_warcries_detonate_your_ice_fragments"
 		}
 	},
-	[1435]={
+	[1434]={
 		[1]={
 			[1]={
 				limit={
@@ -35301,7 +35272,7 @@ return {
 			[1]="fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"
 		}
 	},
-	[1436]={
+	[1435]={
 		[1]={
 			[1]={
 				limit={
@@ -35330,7 +35301,7 @@ return {
 			[1]="support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"
 		}
 	},
-	[1437]={
+	[1436]={
 		[1]={
 			[1]={
 				limit={
@@ -35359,7 +35330,7 @@ return {
 			[1]="support_last_gasp_attack_and_cast_speed_+%_while_undying"
 		}
 	},
-	[1438]={
+	[1437]={
 		[1]={
 			[1]={
 				limit={
@@ -35375,7 +35346,7 @@ return {
 			[1]="returning_projectiles_always_pierce"
 		}
 	},
-	[1439]={
+	[1438]={
 		[1]={
 			[1]={
 				limit={
@@ -35391,7 +35362,7 @@ return {
 			[1]="support_slam_chance_for_three_additional_aftershocks_%"
 		}
 	},
-	[1440]={
+	[1439]={
 		[1]={
 			[1]={
 				[1]={
@@ -35424,7 +35395,7 @@ return {
 			[1]="support_timerot_reparation_duration_per_timerot_lost_ms"
 		}
 	},
-	[1441]={
+	[1440]={
 		[1]={
 			[1]={
 				limit={
@@ -35453,7 +35424,7 @@ return {
 			[1]="support_unstable_earth_damage_+%_final"
 		}
 	},
-	[1442]={
+	[1441]={
 		[1]={
 			[1]={
 				limit={
@@ -35647,7 +35618,7 @@ return {
 	["base_trap_duration_+"]=75,
 	["base_trap_duration_override"]=73,
 	["base_use_life_in_place_of_mana"]=63,
-	["base_warcry_echo_X_times"]=1411,
+	["base_warcry_echo_X_times"]=1410,
 	["base_ward_cost_%"]=381,
 	["base_ward_cost_+"]=382,
 	["base_ward_cost_+_%_of_maximum_ward"]=216,
@@ -35665,7 +35636,7 @@ return {
 	["branching_fissure_area_of_effect_+%_final"]=214,
 	["branching_fissure_damage_+%_final"]=213,
 	["break_armour_equal_to_%_of_dexterity_vs_parried_enemies"]=392,
-	["buried_blade_damage_font_radius"]=925,
+	["buried_blade_damage_font_radius"]=924,
 	["burn_damage_+%"]=393,
 	["can_only_damage_low_life_enemies"]=394,
 	["cannot_break_armour"]=395,
@@ -35754,7 +35725,7 @@ return {
 	["companions_are_gigantic"]=458,
 	["conditional_skill_additional_usages_after_meeting_requirement"]=461,
 	["conditional_skill_additional_usages_duration_ms"]=461,
-	["consume_%_of_maximum_life_flask_charges_on_skill_use"]=968,
+	["consume_%_of_maximum_life_flask_charges_on_skill_use"]=967,
 	["consume_%_of_maximum_mana_flask_charges_on_skill_use"]=600,
 	["consume_all_freeze_on_ignite"]=462,
 	["consume_armour_break_to_trigger_battershout_explosion"]=463,
@@ -35777,7 +35748,7 @@ return {
 	["critical_hit_damaging_ailment_effect_+%"]=480,
 	["critical_strike_chance_+%"]=82,
 	["critical_strike_chance_+%_per_5_rage"]=481,
-	["critical_strike_chance_+%_per_righteous_charge"]=1234,
+	["critical_strike_chance_+%_per_righteous_charge"]=1233,
 	["critical_strike_chance_+%_vs_blinded_enemies"]=482,
 	["critical_strike_chance_+%_vs_immobilised_enemies"]=483,
 	["critical_strike_multiplier_+_while_affected_by_elusive"]=172,
@@ -35843,7 +35814,7 @@ return {
 	["echoed_spell_area_of_effect_+%"]=538,
 	["elemental_damage_+%"]=540,
 	["elemental_damage_+%_final_per_5_lowest_resonance"]=208,
-	["elemental_damage_+%_final_per_righteous_charge"]=1235,
+	["elemental_damage_+%_final_per_righteous_charge"]=1234,
 	["elemental_damage_cannot_be_reflected"]=539,
 	["elusive_effect_+%"]=541,
 	["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]=542,
@@ -35889,7 +35860,7 @@ return {
 	["frost_bomb_damage_+%_final_per_100ms_duration"]=577,
 	["fully_break_enemies_armour_on_heavy_stun"]=578,
 	["fully_broken_armour_and_sundered_armour_duration_ms_+"]=579,
-	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"]=1435,
+	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"]=1434,
 	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_damage"]=580,
 	["fully_broken_armour_duration_ms_removed_on_hit"]=581,
 	["gain_%_damage_as_lighting_per_mana_flask_charge_consumed"]=600,
@@ -35937,13 +35908,13 @@ return {
 	["global_maximum_added_chaos_damage"]=613,
 	["global_maximum_added_cold_damage"]=614,
 	["global_maximum_added_fire_damage"]=615,
-	["global_maximum_added_fire_damage_vs_burning_enemies"]=1150,
+	["global_maximum_added_fire_damage_vs_burning_enemies"]=1149,
 	["global_maximum_added_lightning_damage"]=616,
 	["global_maximum_added_physical_damage"]=617,
 	["global_minimum_added_chaos_damage"]=613,
 	["global_minimum_added_cold_damage"]=614,
 	["global_minimum_added_fire_damage"]=615,
-	["global_minimum_added_fire_damage_vs_burning_enemies"]=1150,
+	["global_minimum_added_fire_damage_vs_burning_enemies"]=1149,
 	["global_minimum_added_lightning_damage"]=616,
 	["global_minimum_added_physical_damage"]=617,
 	["global_poison_on_hit"]=168,
@@ -35962,7 +35933,7 @@ return {
 	["grounding_shocks_chance_%_to_create_orb_on_shocking_enemy"]=629,
 	["guard_on_stun_guard_duration_ms"]=630,
 	["haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed"]=41,
-	["hazard_can_be_detonated_by_detonator_skills"]=1426,
+	["hazard_can_be_detonated_by_detonator_skills"]=1425,
 	["hazard_rearm_surpassing_%_chance"]=631,
 	["hazards_trigger_at_end_of_duration_instead"]=632,
 	["herald_effect_on_self_+%"]=633,
@@ -35980,7 +35951,7 @@ return {
 	["impale_magnitude_+%"]=644,
 	["impale_support_physical_damage_+%_final"]=645,
 	["inc_aoe_plus_more_area_damage_+%_final"]=646,
-	["infernal_legion_minion_burning_effect_radius"]=1165,
+	["infernal_legion_minion_burning_effect_radius"]=1164,
 	["infernal_legion_minions_have_burning_effect_radius_+"]=195,
 	["inflict_exposure_for_x_ms_on_cold_crit"]=647,
 	["inflict_exposure_for_x_ms_on_ignite"]=648,
@@ -35994,7 +35965,7 @@ return {
 	["iron_grip_damage_modifier_effectiveness_%"]=656,
 	["iron_will_damage_modifier_effectiveness_%"]=657,
 	["jagged_ground_enemy_damage_taken_+%"]=659,
-	["jolt_lightning_damage_taken_+%_per_stack"]=1376,
+	["jolt_lightning_damage_taken_+%_per_stack"]=1375,
 	["keystone_point_blank"]=69,
 	["kill_enemy_on_hit_if_under_10%_life"]=68,
 	["knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"]=660,
@@ -36009,8 +35980,8 @@ return {
 	["local_gem_str_requirement_+%"]=669,
 	["lose_%_of_life_es_and_mana_when_skill_is_used"]=670,
 	["lose_%_of_maximum_rage_on_dealing_critical_strike"]=671,
-	["lose_all_righteous_charges_on_mana_use_threshold"]=1236,
-	["loyalty_%_of_redirected_damage_recouped_as_life_for_owner"]=1136,
+	["lose_all_righteous_charges_on_mana_use_threshold"]=1235,
+	["loyalty_%_of_redirected_damage_recouped_as_life_for_owner"]=1135,
 	["maim_effect_+%"]=672,
 	["maim_on_hit_%"]=673,
 	["mana_gain_per_target"]=124,
@@ -36056,10 +36027,10 @@ return {
 	["minion_damage_+%_on_full_life"]=706,
 	["minion_elemental_resistance_%"]=185,
 	["minion_fire_damage_%_of_maximum_life_taken_per_minute"]=192,
-	["minion_fire_damage_resistance_%"]=1157,
+	["minion_fire_damage_resistance_%"]=1156,
 	["minion_fire_damage_taken_+%"]=193,
 	["minion_gain_unholy_might_for_X_ms_on_command"]=707,
-	["minion_larger_aggro_radius"]=1429,
+	["minion_larger_aggro_radius"]=1428,
 	["minion_maximum_all_elemental_resistances_%"]=186,
 	["minion_maximum_life_+%"]=708,
 	["minion_melee_splash"]=709,
@@ -36068,7 +36039,7 @@ return {
 	["minion_on_death_heal_radius"]=711,
 	["minion_projectile_speed_+%"]=712,
 	["minion_recover_%_maximum_life_on_hit"]=713,
-	["minions_are_defensive"]=1430,
+	["minions_are_defensive"]=1429,
 	["minions_are_gigantic"]=714,
 	["minions_cannot_be_damaged"]=715,
 	["minions_deal_no_damage"]=716,
@@ -36125,7 +36096,7 @@ return {
 	["offering_spells_effect_+%_if_consumed_additional_skeleton"]=759,
 	["on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies"]=760,
 	["onslaught_time_granted_on_killing_shocked_enemy_ms"]=761,
-	["overflowing_channel_support_area_of_effect_+%"]=1190,
+	["overflowing_channel_support_area_of_effect_+%"]=1189,
 	["overwhelm_%_physical_damage_reduction_while_max_fortification"]=762,
 	["palm_skill_number_of_spirit_strikes"]=763,
 	["parallel_projectile_firing_point_x_dist_+%"]=764,
@@ -36158,7 +36129,7 @@ return {
 	["projectiles_rain"]=64,
 	["projectiles_return"]=95,
 	["projectiles_spiral"]=785,
-	["quality_display_lifetap_is_gem"]=1126,
+	["quality_display_lifetap_is_gem"]=1125,
 	["quality_display_melee_splash_is_gem"]=127,
 	["quality_display_swiftbrand_is_gem"]=165,
 	["rage_skip_consume_chance_%"]=786,
@@ -36187,7 +36158,7 @@ return {
 	["repeat_last_step_of_combo_attack"]=808,
 	["restore_%_life_on_skill_use_per_1000_ms_cooldown"]=809,
 	["return_%_of_maximum_mana_as_lightning_damage_to_attacker_while_channelling"]=810,
-	["returning_projectiles_always_pierce"]=1438,
+	["returning_projectiles_always_pierce"]=1437,
 	["rip_support_buff_base_duration"]=477,
 	["rip_support_life_regeneration_rate_+%"]=477,
 	["rip_support_life_remnant_creation_radius"]=811,
@@ -36204,8 +36175,8 @@ return {
 	["shock_chance_+%"]=819,
 	["shock_duration_+%"]=820,
 	["shock_effect_+%"]=821,
-	["shock_nearby_enemy_area_of_effect_radius"]=874,
-	["shock_nearby_enemy_base_area_of_effect_radius"]=874,
+	["shock_nearby_enemy_area_of_effect_radius"]=873,
+	["shock_nearby_enemy_base_area_of_effect_radius"]=873,
 	["shocks_reflected_to_self"]=822,
 	["sigil_repeat_frequency_+%"]=823,
 	["skill_additional_projectiles_per_seal_broken"]=25,
@@ -36215,8 +36186,8 @@ return {
 	["skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap"]=826,
 	["skill_aura_also_disables_non_blessing_mana_reservation_skills"]=827,
 	["skill_buff_effect_+%"]=828,
-	["skill_can_only_use_bow"]=1368,
-	["skill_can_only_use_non_melee_weapons"]=1371,
+	["skill_can_only_use_bow"]=1367,
+	["skill_can_only_use_non_melee_weapons"]=1370,
 	["skill_can_own_mirage_archers"]=829,
 	["skill_cannot_be_used_unless_stationary_for_X_ms"]=830,
 	["skill_cannot_generate_endurance_charges"]=831,
@@ -36249,679 +36220,679 @@ return {
 	["skill_rapid_fire_repeats_per_broken_seal"]=28,
 	["skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit"]=852,
 	["skill_uncapped_combo_counter"]=220,
-	["skill_unusable_until_moved_X_distance"]=854,
-	["skill_used_by_fractured_mimic_spell_damage_+%_final"]=855,
-	["skill_werewolf_pack_size"]=856,
-	["skill_wolf_pack_size"]=857,
-	["skills_are_usable_without_mana_cost_while_surrounded"]=858,
-	["slam_aftershock_chance_%"]=859,
-	["slam_skill_area_of_effect_+%"]=860,
-	["snipe_triggered_skill_damage_+%_final"]=861,
-	["spell_critical_strike_chance_+%"]=862,
-	["spell_damage_+%"]=863,
-	["spell_daze_on_critical_hit_dealing_physical_damage"]=864,
+	["skill_unusable_until_moved_X_distance"]=853,
+	["skill_used_by_fractured_mimic_spell_damage_+%_final"]=854,
+	["skill_werewolf_pack_size"]=855,
+	["skill_wolf_pack_size"]=856,
+	["skills_are_usable_without_mana_cost_while_surrounded"]=857,
+	["slam_aftershock_chance_%"]=858,
+	["slam_skill_area_of_effect_+%"]=859,
+	["snipe_triggered_skill_damage_+%_final"]=860,
+	["spell_critical_strike_chance_+%"]=861,
+	["spell_damage_+%"]=862,
+	["spell_daze_on_critical_hit_dealing_physical_damage"]=863,
 	["spell_only_castable_on_death"]=147,
-	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"]=865,
-	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack"]=866,
+	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"]=864,
+	["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack"]=865,
 	["spell_uncastable_if_triggerable"]=147,
 	["spells_consume_x_endurance_charges_to_become_ancestrally_boosted"]=199,
 	["spellslinger_trigger_on_wand_attack_%"]=150,
-	["static_strike_base_zap_frequency_ms"]=867,
-	["static_strike_zap_speed_+%"]=868,
-	["storm_barrier_grants_life_regeneration_rate_per_minute_%"]=869,
-	["storm_skills_spawn_at_initiator_location"]=870,
-	["stormfire_support_shocks_from_skill_do_not_expire_on_ingited_targets"]=871,
+	["static_strike_base_zap_frequency_ms"]=866,
+	["static_strike_zap_speed_+%"]=867,
+	["storm_barrier_grants_life_regeneration_rate_per_minute_%"]=868,
+	["storm_skills_spawn_at_initiator_location"]=869,
+	["stormfire_support_shocks_from_skill_do_not_expire_on_ingited_targets"]=870,
 	["strikes_are_ancestrally_boosted"]=200,
 	["summon_2_totems"]=78,
 	["summon_cold_resistance_+"]=137,
 	["summon_fire_resistance_+"]=136,
 	["summon_lightning_resistance_+"]=138,
-	["summon_mirage_archer_on_hit"]=872,
-	["summon_totem_cast_speed_+%"]=873,
-	["support_%_chance_to_shock_nearby_enemy_on_shock"]=874,
-	["support_%_chance_to_trigger_deadly_current_on_shock_or_electrocute"]=875,
-	["support_%_chance_trigger_flesh_chunks_on_applying_bleed"]=876,
-	["support_%_chance_trigger_flesh_chunks_on_slice"]=877,
-	["support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"]=878,
+	["summon_mirage_archer_on_hit"]=871,
+	["summon_totem_cast_speed_+%"]=872,
+	["support_%_chance_to_shock_nearby_enemy_on_shock"]=873,
+	["support_%_chance_to_trigger_deadly_current_on_shock_or_electrocute"]=874,
+	["support_%_chance_trigger_flesh_chunks_on_applying_bleed"]=875,
+	["support_%_chance_trigger_flesh_chunks_on_slice"]=876,
+	["support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"]=877,
 	["support_%_of_total_cast_time_as_base_skill_seal_gain_interval"]=22,
-	["support_ablation_offering_skill_damage_+%_final"]=879,
-	["support_acrimony_damage_over_time_+%_final"]=880,
-	["support_active_skill_consume_enemy_freeze_to_apply_chill"]=1427,
-	["support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"]=1422,
-	["support_additional_accurary_rating_+%_final"]=881,
-	["support_additional_fissures_damage_+%_final"]=882,
-	["support_additional_fissures_skill_speed_+%_final"]=883,
+	["support_ablation_offering_skill_damage_+%_final"]=878,
+	["support_acrimony_damage_over_time_+%_final"]=879,
+	["support_active_skill_consume_enemy_freeze_to_apply_chill"]=1426,
+	["support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"]=1421,
+	["support_additional_accurary_rating_+%_final"]=880,
+	["support_additional_fissures_damage_+%_final"]=881,
+	["support_additional_fissures_skill_speed_+%_final"]=882,
 	["support_additional_totem_damage_+%_final"]=112,
-	["support_additional_trap_%_chance_for_1_additional_trap"]=884,
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"]=885,
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"]=886,
-	["support_advancing_assault_projectile_damage_+%_final"]=887,
-	["support_ailment_cooldown_ailment_chance_+%_final"]=888,
-	["support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"]=889,
-	["support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"]=890,
-	["support_ammo_conservation_crossbow_reload_speed_+%_final"]=891,
+	["support_additional_trap_%_chance_for_1_additional_trap"]=883,
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"]=884,
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"]=885,
+	["support_advancing_assault_projectile_damage_+%_final"]=886,
+	["support_ailment_cooldown_ailment_chance_+%_final"]=887,
+	["support_ailment_effect_+%_final_while_afflicted_by_relevant_ailment"]=888,
+	["support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"]=889,
+	["support_ammo_conservation_crossbow_reload_speed_+%_final"]=890,
 	["support_ancestor_slam_totem_damage_+%_final"]=29,
-	["support_ancestral_call_damage_+%_final"]=892,
+	["support_ancestral_call_damage_+%_final"]=891,
 	["support_ancestral_slam_big_hit_area_+%"]=206,
 	["support_ancestral_slam_big_hit_hit_damage_+%_final"]=205,
-	["support_ancestral_warrior_totem_attack_speed_+%_final"]=893,
-	["support_aoe_cooldown_aoe_+%_final"]=894,
-	["support_apply_daze_on_armour_break"]=895,
-	["support_apply_daze_on_warcry"]=896,
-	["support_apply_exposure_for_X_ms_on_freeze"]=897,
-	["support_arcane_archery_damage_+%_final"]=898,
+	["support_ancestral_warrior_totem_attack_speed_+%_final"]=892,
+	["support_aoe_cooldown_aoe_+%_final"]=893,
+	["support_apply_daze_on_armour_break"]=894,
+	["support_apply_daze_on_warcry"]=895,
+	["support_apply_exposure_for_X_ms_on_freeze"]=896,
+	["support_arcane_archery_damage_+%_final"]=897,
 	["support_arcane_surge_base_duration_ms"]=173,
 	["support_arcane_surge_gain_buff_on_%_of_maximum_mana_use_threshold"]=173,
-	["support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge"]=899,
+	["support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge"]=898,
 	["support_area_concentrate_area_damage_+%_final"]=35,
-	["support_area_of_effect_+%_final"]=900,
-	["support_armour_break_attack_speed_+%_final"]=901,
-	["support_armour_explosion"]=902,
-	["support_arms_length_knockback_distance_+%_final"]=903,
-	["support_astral_projection_aoe_+%_final"]=904,
-	["support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"]=905,
-	["support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"]=906,
+	["support_area_of_effect_+%_final"]=899,
+	["support_armour_break_attack_speed_+%_final"]=900,
+	["support_armour_explosion"]=901,
+	["support_arms_length_knockback_distance_+%_final"]=902,
+	["support_astral_projection_aoe_+%_final"]=903,
+	["support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"]=904,
+	["support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"]=905,
 	["support_attack_skills_elemental_damage_+%_final"]=33,
 	["support_attack_totem_attack_speed_+%_final"]=158,
-	["support_atziri_curse_effect_+%_final"]=907,
-	["support_auto_shotgun_attack_speed_+%_final"]=908,
-	["support_auto_shotgun_damage_+%_final"]=909,
-	["support_auto_shotgun_projectile_count_+%_final"]=910,
-	["support_auto_shotgun_reload_speed_+%_final"]=911,
+	["support_atziri_curse_effect_+%_final"]=906,
+	["support_auto_shotgun_attack_speed_+%_final"]=907,
+	["support_auto_shotgun_damage_+%_final"]=908,
+	["support_auto_shotgun_projectile_count_+%_final"]=909,
+	["support_auto_shotgun_reload_speed_+%_final"]=910,
 	["support_bane_curse_effect_+%_final"]=154,
-	["support_barrage_attack_time_+%_per_projectile_fired"]=912,
+	["support_barrage_attack_time_+%_per_projectile_fired"]=911,
 	["support_barrage_damage_+%_final"]=36,
 	["support_base_cruelty_duration_ms"]=175,
-	["support_base_lifetap_buff_duration"]=1126,
+	["support_base_lifetap_buff_duration"]=1125,
 	["support_better_ailments_damaging_ailment_effect_+%_final"]=113,
 	["support_better_ailments_hit_damage_+%_final"]=114,
-	["support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"]=913,
+	["support_biting_frost_damage_+%_final_vs_frozen_unique_enemies"]=912,
 	["support_blasphemy_curse_effect_+%_final"]=155,
-	["support_blazing_crits_base_duration_ms"]=914,
-	["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"]=914,
-	["support_blood_fountain_life_regeneration_rate_per_minute_%"]=915,
-	["support_blood_thirst_damage_+%_final"]=916,
+	["support_blazing_crits_base_duration_ms"]=913,
+	["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"]=913,
+	["support_blood_fountain_life_regeneration_rate_per_minute_%"]=914,
+	["support_blood_thirst_damage_+%_final"]=915,
 	["support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies"]=161,
-	["support_blunt_chance_to_trigger_shockwave_on_hit_%"]=917,
-	["support_bone_spire_trigger_on_hit"]=918,
-	["support_brand_area_of_effect_+%_final"]=919,
-	["support_brand_damage_+%_final"]=920,
-	["support_break_%_armour_on_freeze_or_electrocute"]=921,
-	["support_brink_damage_+%_final_vs_heavy_stunned_target"]=922,
-	["support_brink_hit_damage_stun_multiplier_+%_final"]=923,
+	["support_blunt_chance_to_trigger_shockwave_on_hit_%"]=916,
+	["support_bone_spire_trigger_on_hit"]=917,
+	["support_brand_area_of_effect_+%_final"]=918,
+	["support_brand_damage_+%_final"]=919,
+	["support_break_%_armour_on_freeze_or_electrocute"]=920,
+	["support_brink_damage_+%_final_vs_heavy_stunned_target"]=921,
+	["support_brink_hit_damage_stun_multiplier_+%_final"]=922,
 	["support_brutality_physical_damage_+%_final"]=115,
-	["support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"]=924,
-	["support_buried_blade_fountain_melee_weapon_damage_+%_final"]=925,
-	["support_burning_damage_+%_final"]=926,
-	["support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"]=927,
-	["support_bursting_plague_max_value_%_of_max_life"]=928,
-	["support_bursting_plague_store_%_poison_applied_magnitude_towards_burst"]=928,
-	["support_called_shots_additional_projectiles_when_matching_indicated_direction"]=929,
+	["support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"]=923,
+	["support_buried_blade_fountain_melee_weapon_damage_+%_final"]=924,
+	["support_burning_damage_+%_final"]=925,
+	["support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"]=926,
+	["support_bursting_plague_max_value_%_of_max_life"]=927,
+	["support_bursting_plague_store_%_poison_applied_magnitude_towards_burst"]=927,
+	["support_called_shots_additional_projectiles_when_matching_indicated_direction"]=928,
 	["support_called_shots_enable_directional_buff"]=221,
-	["support_called_shots_projectile_damage_+%_final_when_matching_direction"]=930,
-	["support_cannibalism_recover_%_maximum_life_on_kill"]=931,
-	["support_cast_on_crit_quality_attack_damage_+%_final"]=932,
+	["support_called_shots_projectile_damage_+%_final_when_matching_direction"]=929,
+	["support_cannibalism_recover_%_maximum_life_on_kill"]=930,
+	["support_cast_on_crit_quality_attack_damage_+%_final"]=931,
 	["support_cast_on_crit_spell_damage_+%_final"]=45,
 	["support_cast_on_melee_kill_spell_damage_+%_final"]=46,
-	["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"]=933,
+	["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"]=932,
 	["support_cast_while_channelling_triggered_skill_damage_+%_final"]=47,
-	["support_cast_while_channelling_triggered_skill_non_damaging_ailment_effect_+%"]=934,
-	["support_catalysing_elements_triggers_elemental_discharge"]=935,
+	["support_cast_while_channelling_triggered_skill_non_damaging_ailment_effect_+%"]=933,
+	["support_catalysing_elements_triggers_elemental_discharge"]=934,
 	["support_chain_hit_damage_+%_final"]=97,
 	["support_chain_hit_damage_+%_final_after_chaining"]=96,
-	["support_chain_reaction_damage_+%_final"]=936,
-	["support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"]=937,
-	["support_chance_to_bleed_bleeding_effect_+%_final"]=938,
+	["support_chain_reaction_damage_+%_final"]=935,
+	["support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"]=936,
+	["support_chance_to_bleed_bleeding_effect_+%_final"]=937,
 	["support_chance_to_ignite_fire_damage_+%_final"]=116,
-	["support_chanelling_damage_+%_final_per_second_channelling"]=939,
-	["support_channelling_damage_cap"]=939,
-	["support_chaos_attacks_damage_+%_final"]=940,
-	["support_chaos_damage_+%_final_if_corpse_consumed_on_use"]=941,
-	["support_chaos_damage_+%_final_per_corpse_consumed_on_use"]=942,
-	["support_chaos_support_elemental_damage_+%_final"]=943,
-	["support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"]=944,
-	["support_chaotic_assassination_skill_effect_duration_+%_final"]=945,
-	["support_chaotic_freeze_dots_allow_enemies_to_be_frozen_by_chaos_damage"]=946,
-	["support_charge_inhibitor_damage_+%_final_if_you_have_charge"]=947,
-	["support_charged_shots_%_damage_to_gain_as_lightning"]=949,
-	["support_charged_shots_applies_every_X_shots"]=948,
-	["support_charged_shots_recover_%_mana_cost_on_use"]=950,
-	["support_charm_charges_gained_+%_final_from_killing_blow"]=951,
-	["support_chilled_ground_effect_duration_+%_final"]=952,
-	["support_chilly_blade_ground_effect_radius_+%_max"]=953,
-	["support_chilly_blade_ground_effect_radius_+%_per_second"]=953,
-	["support_chilly_blades_chilled_ground_radius"]=954,
-	["support_clarity_mana_regeneration_rate_+%"]=955,
-	["support_close_combat_attack_damage_+%_final_from_distance"]=956,
-	["support_clustertrap_damage_+%_final"]=957,
-	["support_cold_and_fire_damage_+%_final"]=958,
-	["support_cold_and_lightning_damage_+%_final"]=959,
-	["support_cold_exposure_damage_+%_final"]=960,
-	["support_cold_inhibitor_cold_damage_+%_final_if_you_have_a_cold_infusion"]=961,
-	["support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"]=962,
-	["support_combo_finisher_damage_+%_final"]=963,
-	["support_combo_finisher_damage_+%_final_per_combo"]=964,
-	["support_combo_finisher_max_combo_required"]=966,
-	["support_combo_finisher_next_use_requires_x_additional_combo"]=965,
-	["support_combo_finisher_required_number_of_combo_stacks"]=966,
-	["support_command_skill_damage_+%_final"]=967,
+	["support_chanelling_damage_+%_final_per_second_channelling"]=938,
+	["support_channelling_damage_cap"]=938,
+	["support_chaos_attacks_damage_+%_final"]=939,
+	["support_chaos_damage_+%_final_if_corpse_consumed_on_use"]=940,
+	["support_chaos_damage_+%_final_per_corpse_consumed_on_use"]=941,
+	["support_chaos_support_elemental_damage_+%_final"]=942,
+	["support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"]=943,
+	["support_chaotic_assassination_skill_effect_duration_+%_final"]=944,
+	["support_chaotic_freeze_dots_allow_enemies_to_be_frozen_by_chaos_damage"]=945,
+	["support_charge_inhibitor_damage_+%_final_if_you_have_charge"]=946,
+	["support_charged_shots_%_damage_to_gain_as_lightning"]=948,
+	["support_charged_shots_applies_every_X_shots"]=947,
+	["support_charged_shots_recover_%_mana_cost_on_use"]=949,
+	["support_charm_charges_gained_+%_final_from_killing_blow"]=950,
+	["support_chilled_ground_effect_duration_+%_final"]=951,
+	["support_chilly_blade_ground_effect_radius_+%_max"]=952,
+	["support_chilly_blade_ground_effect_radius_+%_per_second"]=952,
+	["support_chilly_blades_chilled_ground_radius"]=953,
+	["support_clarity_mana_regeneration_rate_+%"]=954,
+	["support_close_combat_attack_damage_+%_final_from_distance"]=955,
+	["support_clustertrap_damage_+%_final"]=956,
+	["support_cold_and_fire_damage_+%_final"]=957,
+	["support_cold_and_lightning_damage_+%_final"]=958,
+	["support_cold_exposure_damage_+%_final"]=959,
+	["support_cold_inhibitor_cold_damage_+%_final_if_you_have_a_cold_infusion"]=960,
+	["support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"]=961,
+	["support_combo_finisher_damage_+%_final"]=962,
+	["support_combo_finisher_damage_+%_final_per_combo"]=963,
+	["support_combo_finisher_max_combo_required"]=965,
+	["support_combo_finisher_next_use_requires_x_additional_combo"]=964,
+	["support_combo_finisher_required_number_of_combo_stacks"]=965,
+	["support_command_skill_damage_+%_final"]=966,
 	["support_concentrated_effect_skill_area_of_effect_+%_final"]=56,
-	["support_concoct_bleed_effect_+%_final_per_life_flask_charge_consumed"]=968,
-	["support_conduction_chance_to_shock_+%_final"]=969,
-	["support_consume_X_endurance_charges_on_use"]=970,
+	["support_concoct_bleed_effect_+%_final_per_life_flask_charge_consumed"]=967,
+	["support_conduction_chance_to_shock_+%_final"]=968,
+	["support_consume_X_endurance_charges_on_use"]=969,
 	["support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"]=245,
-	["support_consume_power_charge_to_gain_curse_duration_+%_final"]=971,
+	["support_consume_power_charge_to_gain_curse_duration_+%_final"]=970,
 	["support_controlled_destruction_critical_strike_chance_+%_final"]=83,
 	["support_controlled_destruction_spell_damage_+%_final"]=107,
-	["support_cooldown_reduction_cooldown_recovery_+%"]=972,
-	["support_corrupting_cry_%_life_cost_per_supported_skill_trigger_or_use_recently_up_to_30%"]=973,
-	["support_corrupting_cry_%_life_lost_per_corrupting_blood_applied"]=975,
-	["support_corrupting_cry_area_of_effect_+%_final"]=974,
-	["support_crater_trigger_fissure_on_landing"]=976,
-	["support_crazed_minions_minion_damage_+%_final_if_revived_recently"]=977,
-	["support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"]=978,
-	["support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"]=979,
-	["support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"]=980,
-	["support_create_jagged_ground_if_consumed_endurance_charge"]=981,
-	["support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"]=982,
-	["support_crescendo_non_final_strike_attack_speed_+%"]=983,
-	["support_crit_cooldown_crit_chance_+%_final"]=984,
-	["support_critical_damage_critical_strike_chance_+%_final"]=985,
-	["support_critical_damage_hit_damage_+%_final"]=986,
+	["support_cooldown_reduction_cooldown_recovery_+%"]=971,
+	["support_corrupting_cry_%_life_cost_per_supported_skill_trigger_or_use_recently_up_to_30%"]=972,
+	["support_corrupting_cry_%_life_lost_per_corrupting_blood_applied"]=974,
+	["support_corrupting_cry_area_of_effect_+%_final"]=973,
+	["support_crater_trigger_fissure_on_landing"]=975,
+	["support_crazed_minions_minion_damage_+%_final_if_revived_recently"]=976,
+	["support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"]=977,
+	["support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"]=978,
+	["support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"]=979,
+	["support_create_jagged_ground_if_consumed_endurance_charge"]=980,
+	["support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"]=981,
+	["support_crescendo_non_final_strike_attack_speed_+%"]=982,
+	["support_crit_cooldown_crit_chance_+%_final"]=983,
+	["support_critical_damage_critical_strike_chance_+%_final"]=984,
+	["support_critical_damage_hit_damage_+%_final"]=985,
 	["support_cruelty_hit_damage_+%_final"]=117,
-	["support_crushing_stuns_crush_on_stun_ms"]=987,
-	["support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life"]=988,
-	["support_crystalshatter_buff_duration"]=988,
-	["support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"]=1436,
-	["support_culmination_damage_+%_final_per_combo_stack"]=989,
-	["support_curse_effect_+%_final"]=991,
-	["support_cursed_ground_trigger_curse_explosion_on_hazard_trigger_chance_%"]=992,
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"]=993,
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"]=994,
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"]=995,
+	["support_crushing_stuns_crush_on_stun_ms"]=986,
+	["support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life"]=987,
+	["support_crystalshatter_buff_duration"]=987,
+	["support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"]=1435,
+	["support_culmination_damage_+%_final_per_combo_stack"]=988,
+	["support_curse_effect_+%_final"]=990,
+	["support_cursed_ground_trigger_curse_explosion_on_hazard_trigger_chance_%"]=991,
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"]=992,
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"]=993,
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"]=994,
 	["support_damage_while_on_full_life_+%_final"]=32,
-	["support_danse_macabre_offering_skill_damage_+%_final_if_consumed_additional_skeleton"]=996,
-	["support_dark_torture_darkness_cost"]=997,
-	["support_daze_break_duration_ms"]=998,
-	["support_dazed_cry_duration_ms"]=999,
-	["support_deadly_poison_hit_damage_+%_final"]=1000,
-	["support_deadly_poison_poison_effect_+%_final"]=1001,
-	["support_deatheater_consume_up_to_X_corpses_on_entering_stealth"]=1002,
-	["support_deatheater_corpse_search_radius"]=1002,
-	["support_deatheater_recover_%_maximum_life_per_corpse"]=1003,
-	["support_deatheater_recover_%_maximum_mana_per_corpse"]=1003,
+	["support_danse_macabre_offering_skill_damage_+%_final_if_consumed_additional_skeleton"]=995,
+	["support_dark_torture_darkness_cost"]=996,
+	["support_daze_break_duration_ms"]=997,
+	["support_dazed_cry_duration_ms"]=998,
+	["support_deadly_poison_hit_damage_+%_final"]=999,
+	["support_deadly_poison_poison_effect_+%_final"]=1000,
+	["support_deatheater_consume_up_to_X_corpses_on_entering_stealth"]=1001,
+	["support_deatheater_corpse_search_radius"]=1001,
+	["support_deatheater_recover_%_maximum_life_per_corpse"]=1002,
+	["support_deatheater_recover_%_maximum_mana_per_corpse"]=1002,
 	["support_debilitate_hit_damage_+%_final_max"]=101,
 	["support_debilitate_hit_damage_+%_final_per_poison_stack"]=101,
 	["support_debilitate_poison_effect_+%_final"]=102,
-	["support_decay_damage_+%_final"]=1004,
-	["support_decay_decay_inflicted_+%_final"]=1005,
-	["support_deceleration_projectile_damage_+%_final"]=1006,
-	["support_deep_cuts_bleeding_effect_+%_final"]=1007,
-	["support_deep_cuts_hit_damage_+%_final"]=1008,
-	["support_delayed_reaction_base_hazard_duration_override"]=1009,
-	["support_deliberation_damage_+%_final"]=1010,
-	["support_deliberation_movement_speed_penalty_+%_final_while_performing_action"]=1011,
-	["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"]=1012,
-	["support_derange_damage_over_time_+%_final"]=1013,
-	["support_discount_accuracy_rating_+%_final_if_empowered"]=1014,
-	["support_discount_skill_cost_+%_final_if_empowered"]=1015,
-	["support_divine_cry_damage_+%_final"]=1016,
-	["support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds"]=1017,
+	["support_decay_damage_+%_final"]=1003,
+	["support_decay_decay_inflicted_+%_final"]=1004,
+	["support_deceleration_projectile_damage_+%_final"]=1005,
+	["support_deep_cuts_bleeding_effect_+%_final"]=1006,
+	["support_deep_cuts_hit_damage_+%_final"]=1007,
+	["support_delayed_reaction_base_hazard_duration_override"]=1008,
+	["support_deliberation_damage_+%_final"]=1009,
+	["support_deliberation_movement_speed_penalty_+%_final_while_performing_action"]=1010,
+	["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"]=1011,
+	["support_derange_damage_over_time_+%_final"]=1012,
+	["support_discount_accuracy_rating_+%_final_if_empowered"]=1013,
+	["support_discount_skill_cost_+%_final_if_empowered"]=1014,
+	["support_divine_cry_damage_+%_final"]=1015,
+	["support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds"]=1016,
 	["support_dominus_grasp_chain_count_+%_final"]=91,
-	["support_double_barrel_crossbow_reload_speed_-%_final"]=1018,
-	["support_double_barrel_number_of_crossbow_bolts_+"]=1019,
-	["support_double_number_of_cooldown_uses"]=1020,
-	["support_drained_ailment_damage_over_time_+%_final_if_ailment_consumed"]=1021,
-	["support_dual_cascade_aftershocks_attack_speed_+%_final"]=1022,
+	["support_double_barrel_crossbow_reload_speed_-%_final"]=1017,
+	["support_double_barrel_number_of_crossbow_bolts_+"]=1018,
+	["support_double_number_of_cooldown_uses"]=1019,
+	["support_drained_ailment_damage_over_time_+%_final_if_ailment_consumed"]=1020,
+	["support_dual_cascade_aftershocks_attack_speed_+%_final"]=1021,
 	["support_echo_damage_+%_final"]=30,
-	["support_echoing_cry_area_of_effect_+%_final"]=1023,
-	["support_echoing_cry_damage_+%_final"]=1024,
-	["support_echoing_cry_warcry_monster_power_+%_final"]=1025,
+	["support_echoing_cry_area_of_effect_+%_final"]=1022,
+	["support_echoing_cry_damage_+%_final"]=1023,
+	["support_echoing_cry_warcry_monster_power_+%_final"]=1024,
 	["support_efficacy_damage_over_time_+%_final"]=111,
 	["support_efficacy_spell_damage_+%_final"]=108,
-	["support_electrocute_damage_+%_final"]=1026,
-	["support_electrocute_lineage_triggers_explosion"]=1027,
-	["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"]=1028,
-	["support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"]=1029,
-	["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"]=1030,
-	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"]=1031,
+	["support_electrocute_damage_+%_final"]=1025,
+	["support_electrocute_lineage_triggers_explosion"]=1026,
+	["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"]=1027,
+	["support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target"]=1028,
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"]=1029,
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"]=1030,
 	["support_elemental_proliferation_damage_+%_final"]=31,
-	["support_empowered_culling_strike"]=1032,
-	["support_empowered_damage_+%_final"]=1033,
-	["support_empowers_x_additional_other_skills"]=1034,
-	["support_enraged_warcry_+%_damage_final_for_exerted_attacks"]=1360,
-	["support_enter_shadow_gain_darkness_on_entering_stealth"]=1035,
-	["support_eternal_flame_chance_to_ignite_+%_final"]=1036,
-	["support_executioner_damage_+%_final_while_on_low_life"]=1037,
-	["support_executioner_damage_vs_enemies_on_low_life_+%_final"]=1038,
-	["support_executioner_gain_one_rare_monster_mod_on_kill_ms"]=1039,
-	["support_executioner_gain_two_rare_monster_mod_on_kill_ms"]=1040,
-	["support_executioner_refresh_stolen_mod_on_hitting_rare_or_unique_monster_chance_%"]=1041,
-	["support_explosive_growth_trigger_explosion_on_plant_growth"]=1042,
-	["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"]=1043,
-	["support_far_combat_attack_damage_+%_final_from_distance"]=1044,
-	["support_faster_attacks_attack_speed_+%_final"]=1045,
-	["support_faster_attacks_damage_+%_final"]=1046,
-	["support_faster_casting_cast_speed_+%_final"]=1047,
-	["support_faster_casting_damage_+%_final"]=1048,
-	["support_faster_projectiles_projectile_speed_+%_final"]=1049,
-	["support_fiery_demise_base_buff_duration"]=1050,
-	["support_fiery_demise_buff_grant_maximum_added_fire_damage"]=1050,
-	["support_fiery_demise_buff_grant_minimum_added_fire_damage"]=1050,
-	["support_fire_and_lightning_damage_+%_final"]=1051,
-	["support_fire_exposure_damage_+%_final"]=1052,
-	["support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"]=1053,
-	["support_fire_inhibitor_fire_damage_+%_final_if_you_have_a_fire_infusion"]=1054,
-	["support_focus_curse_curse_delay_+%_final"]=1055,
-	["support_focused_ballista_totem_attack_speed_+%_final"]=1056,
-	["support_focused_ballista_totem_damage_+%_final"]=1057,
+	["support_empowered_culling_strike"]=1031,
+	["support_empowered_damage_+%_final"]=1032,
+	["support_empowers_x_additional_other_skills"]=1033,
+	["support_enraged_warcry_+%_damage_final_for_exerted_attacks"]=1359,
+	["support_enter_shadow_gain_darkness_on_entering_stealth"]=1034,
+	["support_eternal_flame_chance_to_ignite_+%_final"]=1035,
+	["support_executioner_damage_+%_final_while_on_low_life"]=1036,
+	["support_executioner_damage_vs_enemies_on_low_life_+%_final"]=1037,
+	["support_executioner_gain_one_rare_monster_mod_on_kill_ms"]=1038,
+	["support_executioner_gain_two_rare_monster_mod_on_kill_ms"]=1039,
+	["support_executioner_refresh_stolen_mod_on_hitting_rare_or_unique_monster_chance_%"]=1040,
+	["support_explosive_growth_trigger_explosion_on_plant_growth"]=1041,
+	["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"]=1042,
+	["support_far_combat_attack_damage_+%_final_from_distance"]=1043,
+	["support_faster_attacks_attack_speed_+%_final"]=1044,
+	["support_faster_attacks_damage_+%_final"]=1045,
+	["support_faster_casting_cast_speed_+%_final"]=1046,
+	["support_faster_casting_damage_+%_final"]=1047,
+	["support_faster_projectiles_projectile_speed_+%_final"]=1048,
+	["support_fiery_demise_base_buff_duration"]=1049,
+	["support_fiery_demise_buff_grant_maximum_added_fire_damage"]=1049,
+	["support_fiery_demise_buff_grant_minimum_added_fire_damage"]=1049,
+	["support_fire_and_lightning_damage_+%_final"]=1050,
+	["support_fire_exposure_damage_+%_final"]=1051,
+	["support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"]=1052,
+	["support_fire_inhibitor_fire_damage_+%_final_if_you_have_a_fire_infusion"]=1053,
+	["support_focus_curse_curse_delay_+%_final"]=1054,
+	["support_focused_ballista_totem_attack_speed_+%_final"]=1055,
+	["support_focused_ballista_totem_damage_+%_final"]=1056,
 	["support_fork_forked_projectile_damage_+%_final"]=103,
 	["support_fork_projectile_damage_+%_final"]=100,
-	["support_fortify_melee_damage_+%_final"]=1058,
-	["support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"]=1059,
-	["support_frostfire_ignite_effect_+%_final_per_freeze_consumption"]=1060,
-	["support_frozen_fragments_create_ice_fragment_every_X_life_lost"]=1061,
-	["support_fury_base_buff_duration"]=1062,
-	["support_fury_buff_grant_%_added_physical_damage"]=1062,
-	["support_fury_hit_damage_stun_multiplier_+%_final"]=1063,
-	["support_fusillade_skill_speed_+%_final"]=1064,
-	["support_gain_X_frenzy_charges_on_dismembering_killing_blow"]=1065,
+	["support_fortify_melee_damage_+%_final"]=1057,
+	["support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"]=1058,
+	["support_frostfire_ignite_effect_+%_final_per_freeze_consumption"]=1059,
+	["support_frozen_fragments_create_ice_fragment_every_X_life_lost"]=1060,
+	["support_fury_base_buff_duration"]=1061,
+	["support_fury_buff_grant_%_added_physical_damage"]=1061,
+	["support_fury_hit_damage_stun_multiplier_+%_final"]=1062,
+	["support_fusillade_skill_speed_+%_final"]=1063,
+	["support_gain_X_frenzy_charges_on_dismembering_killing_blow"]=1064,
 	["support_gain_X_guard_on_skill_use"]=234,
-	["support_gambleshot_projectile_damage_+%_final"]=1066,
-	["support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"]=1067,
+	["support_gambleshot_projectile_damage_+%_final"]=1065,
+	["support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"]=1066,
 	["support_gem_elemental_damage_+%_final"]=118,
-	["support_ghost_base_duration"]=1068,
-	["support_glacier_ice_crystal_maximum_life_+%_final"]=1069,
-	["support_glory_required_+%_final"]=1070,
-	["support_greater_projectile_intensity_projectile_damage_+%_final"]=1071,
-	["support_greater_volley_projectile_damage_+%_final"]=1220,
-	["support_greatwood_life_regeneration_rate_per_minute_%_per_totem_in_radius"]=1072,
-	["support_greatwood_maximum_life_+%_final"]=1073,
-	["support_greatwood_maximum_number_of_active_totems_in_radius_for_effects"]=1074,
-	["support_greatwood_number_of_active_totems_in_base_radius_to_track"]=1075,
-	["support_grenade_damage_+%_final"]=1076,
-	["support_ground_effect_radius_+%_final_per_second"]=1077,
-	["support_ground_effect_radius_+%_final_per_second_max"]=1077,
-	["support_ground_effect_radius_+%_max"]=1078,
-	["support_ground_effect_radius_+%_per_second"]=1078,
+	["support_ghost_base_duration"]=1067,
+	["support_glacier_ice_crystal_maximum_life_+%_final"]=1068,
+	["support_glory_required_+%_final"]=1069,
+	["support_greater_projectile_intensity_projectile_damage_+%_final"]=1070,
+	["support_greater_volley_projectile_damage_+%_final"]=1219,
+	["support_greatwood_life_regeneration_rate_per_minute_%_per_totem_in_radius"]=1071,
+	["support_greatwood_maximum_life_+%_final"]=1072,
+	["support_greatwood_maximum_number_of_active_totems_in_radius_for_effects"]=1073,
+	["support_greatwood_number_of_active_totems_in_base_radius_to_track"]=1074,
+	["support_grenade_damage_+%_final"]=1075,
+	["support_ground_effect_radius_+%_final_per_second"]=1076,
+	["support_ground_effect_radius_+%_final_per_second_max"]=1076,
+	["support_ground_effect_radius_+%_max"]=1077,
+	["support_ground_effect_radius_+%_per_second"]=1077,
 	["support_guard_on_skill_use_cooldown_ms"]=234,
 	["support_guard_on_skill_use_duration_ms"]=236,
-	["support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"]=1079,
-	["support_hatching_elementals_triggered_on_shatter"]=1080,
-	["support_healing_runes_healing_per_ward_spent_%"]=1081,
-	["support_healing_runes_healing_pulse_interval_ms"]=1081,
-	["support_healing_runes_maximum_ward_spent_per_pulse_%"]=1081,
-	["support_heft_maximum_physical_damage_+%_final"]=1082,
-	["support_herbalism_life_recovery_+%_from_life_flasks"]=1083,
+	["support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"]=1078,
+	["support_hatching_elementals_triggered_on_shatter"]=1079,
+	["support_healing_runes_healing_per_ward_spent_%"]=1080,
+	["support_healing_runes_healing_pulse_interval_ms"]=1080,
+	["support_healing_runes_maximum_ward_spent_per_pulse_%"]=1080,
+	["support_heft_maximum_physical_damage_+%_final"]=1081,
+	["support_herbalism_life_recovery_+%_from_life_flasks"]=1082,
 	["support_hextouch_curse_effect_+%_final"]=156,
-	["support_hide_of_helbrym_soak_duration_ms"]=1084,
-	["support_hinder_dots_also_apply_hinder"]=1085,
-	["support_hit_damage_stun_multiplier_+%_final_from_current_poise"]=1086,
-	["support_hits_inflict_sundered_armour_on_hit"]=1087,
-	["support_holy_descent_consecrated_ground_base_duration_ms"]=1088,
-	["support_holy_descent_consecrated_ground_on_landing_radius"]=1089,
-	["support_hourglass_display_cooldown_time_ms"]=1090,
-	["support_hypothermia_cold_damage_over_time_+%_final"]=1091,
-	["support_hypothermia_damage_+%_vs_chilled_enemies_final"]=1092,
-	["support_hypothermia_hit_damage_freeze_multiplier_+%_final"]=1093,
-	["support_ice_bite_base_buff_duration"]=1096,
-	["support_ice_bite_buff_grant_%_added_cold_attack_damage"]=1094,
-	["support_ice_bite_hit_damage_freeze_multiplier_+%_final"]=1097,
-	["support_ice_bite_vs_unique_buff_duration_+%_final"]=1095,
-	["support_icicle_ice_crystal_maximum_life_+%_final"]=1098,
-	["support_ignite_duration_ignite_effect_+%_final"]=1099,
+	["support_hide_of_helbrym_soak_duration_ms"]=1083,
+	["support_hinder_dots_also_apply_hinder"]=1084,
+	["support_hit_damage_stun_multiplier_+%_final_from_current_poise"]=1085,
+	["support_hits_inflict_sundered_armour_on_hit"]=1086,
+	["support_holy_descent_consecrated_ground_base_duration_ms"]=1087,
+	["support_holy_descent_consecrated_ground_on_landing_radius"]=1088,
+	["support_hourglass_display_cooldown_time_ms"]=1089,
+	["support_hypothermia_cold_damage_over_time_+%_final"]=1090,
+	["support_hypothermia_damage_+%_vs_chilled_enemies_final"]=1091,
+	["support_hypothermia_hit_damage_freeze_multiplier_+%_final"]=1092,
+	["support_ice_bite_base_buff_duration"]=1095,
+	["support_ice_bite_buff_grant_%_added_cold_attack_damage"]=1093,
+	["support_ice_bite_hit_damage_freeze_multiplier_+%_final"]=1096,
+	["support_ice_bite_vs_unique_buff_duration_+%_final"]=1094,
+	["support_icicle_ice_crystal_maximum_life_+%_final"]=1097,
+	["support_ignite_duration_ignite_effect_+%_final"]=1098,
 	["support_ignite_prolif_ignite_effect_+%_final"]=119,
 	["support_ignite_proliferation_radius"]=66,
-	["support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"]=1100,
-	["support_ignited_ground_effect_duration_+%_final"]=1101,
-	["support_ignition_chance_to_ignite_+%_final"]=1102,
-	["support_immolate_base_buff_duration"]=1103,
-	["support_immolate_buff_grant_%_added_fire_damage"]=1103,
-	["support_immolate_chance_to_ignite_+%_final"]=1104,
-	["support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"]=1105,
-	["support_impending_doom_curse_duration_+%_final"]=1106,
-	["support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"]=1107,
-	["support_increased_area_damage_+%_final"]=1108,
-	["support_increased_armour_break_armour_break_amount_+%_final"]=1109,
-	["support_inevitable_criticals_critical_strike_chance_+%_cap"]=1110,
-	["support_inevitable_criticals_critical_strike_chance_+%_per_second"]=1110,
-	["support_inevitable_criticals_critical_strike_multiplier_+%_final_cap"]=1111,
-	["support_inevitable_criticals_critical_strike_multiplier_+%_final_per_second"]=1111,
+	["support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"]=1099,
+	["support_ignited_ground_effect_duration_+%_final"]=1100,
+	["support_ignition_chance_to_ignite_+%_final"]=1101,
+	["support_immolate_base_buff_duration"]=1102,
+	["support_immolate_buff_grant_%_added_fire_damage"]=1102,
+	["support_immolate_chance_to_ignite_+%_final"]=1103,
+	["support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"]=1104,
+	["support_impending_doom_curse_duration_+%_final"]=1105,
+	["support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"]=1106,
+	["support_increased_area_damage_+%_final"]=1107,
+	["support_increased_armour_break_armour_break_amount_+%_final"]=1108,
+	["support_inevitable_criticals_critical_strike_chance_+%_cap"]=1109,
+	["support_inevitable_criticals_critical_strike_chance_+%_per_second"]=1109,
+	["support_inevitable_criticals_critical_strike_multiplier_+%_final_cap"]=1110,
+	["support_inevitable_criticals_critical_strike_multiplier_+%_final_per_second"]=1110,
 	["support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"]=201,
-	["support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"]=1112,
-	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"]=1113,
-	["support_innervate_buff_base_duration_ms"]=1114,
-	["support_innervate_buff_grant_%_added_lightning_attack_damage"]=1114,
-	["support_innervate_chance_to_shock_+%_final"]=1115,
-	["support_inspiration_cost_+%_final"]=1116,
-	["support_jagged_ground_area_of_effect_+%_final"]=1117,
-	["support_jagged_ground_base_duration_ms"]=981,
+	["support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"]=1111,
+	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"]=1112,
+	["support_innervate_buff_base_duration_ms"]=1113,
+	["support_innervate_buff_grant_%_added_lightning_attack_damage"]=1113,
+	["support_innervate_chance_to_shock_+%_final"]=1114,
+	["support_inspiration_cost_+%_final"]=1115,
+	["support_jagged_ground_area_of_effect_+%_final"]=1116,
+	["support_jagged_ground_base_duration_ms"]=980,
 	["support_knights_ferocity_crush_on_hit_ms"]=235,
-	["support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action"]=1118,
-	["support_knockback_wave_on_stunned"]=1119,
-	["support_last_gasp_attack_and_cast_speed_+%_while_undying"]=1437,
-	["support_last_gasp_duration_ms"]=1120,
-	["support_last_gasp_minion_soul_eater_while_undying"]=1121,
-	["support_lasting_shock_chance_to_shock_+%_final"]=1122,
+	["support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action"]=1117,
+	["support_knockback_wave_on_stunned"]=1118,
+	["support_last_gasp_attack_and_cast_speed_+%_while_undying"]=1436,
+	["support_last_gasp_duration_ms"]=1119,
+	["support_last_gasp_minion_soul_eater_while_undying"]=1120,
+	["support_lasting_shock_chance_to_shock_+%_final"]=1121,
 	["support_lesser_multiple_projectile_damage_+%_final"]=39,
-	["support_life_flask_charges_gained_+%_final_from_killing_blow"]=1123,
-	["support_lifetap_damage_+%_final_while_buffed"]=1125,
-	["support_lifetap_spent_life_threshold"]=1124,
-	["support_lightning_exposure_damage_+%_final"]=1127,
-	["support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"]=1128,
-	["support_lightning_inhibitor_lightning_damage_+%_final_if_you_have_a_lightning_infusion"]=1129,
-	["support_limit_skill_effect_duration_+%_final"]=1130,
-	["support_lineage_remnants_grant_cdr_buff_on_collection"]=1131,
-	["support_lingering_mirage_damage_+%_final"]=1132,
-	["support_lockdown_distance_based_pin_damage_+%_final"]=1133,
-	["support_long_fuse_detonation_damage_+%_final"]=1134,
-	["support_loyalty_parent_damage_takes_%_from_companion_life"]=1135,
+	["support_life_flask_charges_gained_+%_final_from_killing_blow"]=1122,
+	["support_lifetap_damage_+%_final_while_buffed"]=1124,
+	["support_lifetap_spent_life_threshold"]=1123,
+	["support_lightning_exposure_damage_+%_final"]=1126,
+	["support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"]=1127,
+	["support_lightning_inhibitor_lightning_damage_+%_final_if_you_have_a_lightning_infusion"]=1128,
+	["support_limit_skill_effect_duration_+%_final"]=1129,
+	["support_lineage_remnants_grant_cdr_buff_on_collection"]=1130,
+	["support_lingering_mirage_damage_+%_final"]=1131,
+	["support_lockdown_distance_based_pin_damage_+%_final"]=1132,
+	["support_long_fuse_detonation_damage_+%_final"]=1133,
+	["support_loyalty_parent_damage_takes_%_from_companion_life"]=1134,
 	["support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms"]=202,
-	["support_lundaras_gale_base_repeat_interval_ms"]=1137,
-	["support_lundaras_gale_cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=1138,
+	["support_lundaras_gale_base_repeat_interval_ms"]=1136,
+	["support_lundaras_gale_cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=1137,
 	["support_maim_chance_physical_damage_+%_final"]=120,
-	["support_maimed_enemies_physical_damage_taken_+%"]=1139,
-	["support_mana_flask_charges_gained_+%_final_from_killing_blow"]=1140,
-	["support_mana_fountain_mana_regeneration_rate_+%"]=1141,
-	["support_manaforged_arrows_damage_+%_final"]=1142,
-	["support_manaforged_arrows_hit_damage_+%_final_per_mana_spent"]=1143,
-	["support_manaforged_arrows_mana_cost_%_threshold"]=1403,
-	["support_max_attack_damage_+%_final_if_current_poise_is_nonzero"]=1144,
-	["support_measured_speed_attack_speed_+%_final_per_stack"]=1145,
-	["support_measured_speed_disabled_ms"]=1146,
-	["support_measured_speed_maximum_stacks"]=1146,
-	["support_meat_shield_minion_damage_+%_final"]=1147,
+	["support_maimed_enemies_physical_damage_taken_+%"]=1138,
+	["support_mana_flask_charges_gained_+%_final_from_killing_blow"]=1139,
+	["support_mana_fountain_mana_regeneration_rate_+%"]=1140,
+	["support_manaforged_arrows_damage_+%_final"]=1141,
+	["support_manaforged_arrows_hit_damage_+%_final_per_mana_spent"]=1142,
+	["support_manaforged_arrows_mana_cost_%_threshold"]=1402,
+	["support_max_attack_damage_+%_final_if_current_poise_is_nonzero"]=1143,
+	["support_measured_speed_attack_speed_+%_final_per_stack"]=1144,
+	["support_measured_speed_disabled_ms"]=1145,
+	["support_measured_speed_maximum_stacks"]=1145,
+	["support_meat_shield_minion_damage_+%_final"]=1146,
 	["support_medveds_felling_lose_x%_of_life_per_5_rage_on_skill_use"]=232,
 	["support_meginord_damage_+%_final"]=121,
-	["support_melee_damage_+%_final_vs_higher_percent_life_target"]=1148,
-	["support_melee_damage_+%_final_vs_lower_percent_life_target"]=1148,
+	["support_melee_damage_+%_final_vs_higher_percent_life_target"]=1147,
+	["support_melee_damage_+%_final_vs_lower_percent_life_target"]=1147,
 	["support_melee_physical_damage_+%_final"]=682,
-	["support_melee_physical_damage_attack_speed_+%_final"]=1149,
+	["support_melee_physical_damage_attack_speed_+%_final"]=1148,
 	["support_melee_splash_damage_+%_final"]=125,
 	["support_melee_splash_damage_+%_final_for_splash"]=127,
-	["support_minion_damage_+%_final"]=1151,
-	["support_minion_damage_minion_life_+%_final"]=1152,
-	["support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana"]=1153,
-	["support_minion_damage_with_non_command_skills_+%_final"]=1154,
-	["support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"]=1155,
-	["support_minion_defensive_stance_minion_damage_taken_+%_final"]=1156,
-	["support_minion_focus_fire_critical_strike_chance_+%_vs_focused_target"]=1158,
-	["support_minion_focus_fire_critical_strike_multiplier_+_vs_focused_target"]=1159,
-	["support_minion_focus_fire_damage_+%_final_vs_focussed_target"]=1160,
+	["support_minion_damage_+%_final"]=1150,
+	["support_minion_damage_minion_life_+%_final"]=1151,
+	["support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana"]=1152,
+	["support_minion_damage_with_non_command_skills_+%_final"]=1153,
+	["support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"]=1154,
+	["support_minion_defensive_stance_minion_damage_taken_+%_final"]=1155,
+	["support_minion_focus_fire_critical_strike_chance_+%_vs_focused_target"]=1157,
+	["support_minion_focus_fire_critical_strike_multiplier_+_vs_focused_target"]=1158,
+	["support_minion_focus_fire_damage_+%_final_vs_focussed_target"]=1159,
 	["support_minion_instability_minion_base_fire_area_damage_%_of_maximum_life_per_minute"]=194,
-	["support_minion_maximum_life_+%_final"]=1161,
-	["support_minion_pact_damage_+%_final"]=1162,
-	["support_minion_pact_user_life_%_removed_from_nearby_minion"]=1162,
-	["support_minion_totem_resistance_elemental_damage_+%_final"]=1163,
-	["support_minion_use_focussed_target"]=1164,
-	["support_minions_ignite_for_%_max_life"]=1165,
-	["support_mirage_archer_attack_speed_+%_final"]=1166,
-	["support_mirage_archer_base_duration"]=1167,
-	["support_mirage_archer_damage_+%_final"]=1168,
-	["support_mobile_assault_skill_speed_+%_final"]=1169,
-	["support_mobility_damage_+%_final"]=1170,
-	["support_mobility_movement_speed_penalty_+%_final_while_performing_action"]=1171,
-	["support_momentum_distance_travelled_to_gain_momentum"]=1172,
-	["support_momnetum_damage_+%_final_with_momentum"]=1172,
-	["support_more_duration_skill_effect_duration_+%_final"]=1173,
-	["support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"]=1423,
-	["support_mothers_declaration_intimidate_enemies_when_they_enter_your_presence_base_duration_ms"]=1174,
-	["support_mothers_ward_base_duration_ms"]=1175,
-	["support_multi_poison_poison_duration_+%_final"]=1176,
+	["support_minion_maximum_life_+%_final"]=1160,
+	["support_minion_pact_damage_+%_final"]=1161,
+	["support_minion_pact_user_life_%_removed_from_nearby_minion"]=1161,
+	["support_minion_totem_resistance_elemental_damage_+%_final"]=1162,
+	["support_minion_use_focussed_target"]=1163,
+	["support_minions_ignite_for_%_max_life"]=1164,
+	["support_mirage_archer_attack_speed_+%_final"]=1165,
+	["support_mirage_archer_base_duration"]=1166,
+	["support_mirage_archer_damage_+%_final"]=1167,
+	["support_mobile_assault_skill_speed_+%_final"]=1168,
+	["support_mobility_damage_+%_final"]=1169,
+	["support_mobility_movement_speed_penalty_+%_final_while_performing_action"]=1170,
+	["support_momentum_distance_travelled_to_gain_momentum"]=1171,
+	["support_momnetum_damage_+%_final_with_momentum"]=1171,
+	["support_more_duration_skill_effect_duration_+%_final"]=1172,
+	["support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"]=1422,
+	["support_mothers_declaration_intimidate_enemies_when_they_enter_your_presence_base_duration_ms"]=1173,
+	["support_mothers_ward_base_duration_ms"]=1174,
+	["support_multi_poison_poison_duration_+%_final"]=1175,
 	["support_multicast_cast_speed_+%_final"]=129,
-	["support_multiple_arrows_projectile_speed_+%_final"]=1177,
-	["support_multiple_attack_and_cast_speed_+%_final"]=1178,
+	["support_multiple_arrows_projectile_speed_+%_final"]=1176,
+	["support_multiple_attack_and_cast_speed_+%_final"]=1177,
 	["support_multiple_attack_damage_+%_final"]=131,
 	["support_multiple_attacks_melee_attack_speed_+%_final"]=130,
 	["support_multiple_damage_+%_final"]=37,
-	["support_multiple_orbs_area_of_effect_+%_final"]=1179,
+	["support_multiple_orbs_area_of_effect_+%_final"]=1178,
 	["support_multiple_projectiles_critical_strike_chance_+%_final"]=60,
 	["support_multithrow_damage_+%_final"]=133,
-	["support_next_skill_used_from_readied_gains_area_of_effect_+%"]=1180,
-	["support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"]=1181,
-	["support_no_fear_damage_+%_final_per_second_up_to_30%"]=1182,
-	["support_nova_projectiles_damage_+%_final"]=1183,
-	["support_number_of_additional_uses_before_expiry"]=1184,
-	["support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"]=1185,
-	["support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"]=1186,
-	["support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"]=1187,
-	["support_overextend_critical_strike_multiplier_+%_final"]=1188,
-	["support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"]=1189,
-	["support_overflowing_channel_damage_+%_final"]=1190,
-	["support_overpower_damage_+%_final"]=1191,
-	["support_overpower_hit_damage_stun_multiplier_+%_final"]=1192,
-	["support_parallel_projectile_number_of_points_per_side"]=1193,
-	["support_parallel_projectiles_damage_+%_final"]=1194,
-	["support_phys_chaos_projectile_chaos_damage_over_time_+%_final"]=1195,
-	["support_phys_chaos_projectile_physical_damage_over_time_+%_final"]=1196,
-	["support_phys_chaos_projectile_spell_physical_projectile_damage_+%_final"]=1197,
-	["support_physical_damage_%_to_gain_as_daze_build_up"]=1198,
-	["support_physical_damage_taken_while_bleeding_+%"]=1199,
-	["support_pierce_damage_+%_final_per_pierced_target"]=1200,
-	["support_pierce_projectile_damage_+%_final_if_pierced_enemy"]=1201,
-	["support_pin_buildup_pin_instead_of_stun"]=1202,
-	["support_pin_hit_damage_stun_multiplier_+%_final"]=1203,
-	["support_pin_physical_damage_can_pin"]=1204,
-	["support_pin_pin_buildup_+%_final"]=1205,
-	["support_pin_pin_duration_+%_final"]=1206,
-	["support_pinned_pin_duration_+%_final"]=1207,
-	["support_pinpoint_critical_strike_chance_+%_final"]=1208,
-	["support_pinpoint_critical_strike_multiplier_+%_final"]=1209,
-	["support_planned_trap_cannot_be_triggered_by_enemies"]=1210,
+	["support_next_skill_used_from_readied_gains_area_of_effect_+%"]=1179,
+	["support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"]=1180,
+	["support_no_fear_damage_+%_final_per_second_up_to_30%"]=1181,
+	["support_nova_projectiles_damage_+%_final"]=1182,
+	["support_number_of_additional_uses_before_expiry"]=1183,
+	["support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"]=1184,
+	["support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"]=1185,
+	["support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"]=1186,
+	["support_overextend_critical_strike_multiplier_+%_final"]=1187,
+	["support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"]=1188,
+	["support_overflowing_channel_damage_+%_final"]=1189,
+	["support_overpower_damage_+%_final"]=1190,
+	["support_overpower_hit_damage_stun_multiplier_+%_final"]=1191,
+	["support_parallel_projectile_number_of_points_per_side"]=1192,
+	["support_parallel_projectiles_damage_+%_final"]=1193,
+	["support_phys_chaos_projectile_chaos_damage_over_time_+%_final"]=1194,
+	["support_phys_chaos_projectile_physical_damage_over_time_+%_final"]=1195,
+	["support_phys_chaos_projectile_spell_physical_projectile_damage_+%_final"]=1196,
+	["support_physical_damage_%_to_gain_as_daze_build_up"]=1197,
+	["support_physical_damage_taken_while_bleeding_+%"]=1198,
+	["support_pierce_damage_+%_final_per_pierced_target"]=1199,
+	["support_pierce_projectile_damage_+%_final_if_pierced_enemy"]=1200,
+	["support_pin_buildup_pin_instead_of_stun"]=1201,
+	["support_pin_hit_damage_stun_multiplier_+%_final"]=1202,
+	["support_pin_physical_damage_can_pin"]=1203,
+	["support_pin_pin_buildup_+%_final"]=1204,
+	["support_pin_pin_duration_+%_final"]=1205,
+	["support_pinned_pin_duration_+%_final"]=1206,
+	["support_pinpoint_critical_strike_chance_+%_final"]=1207,
+	["support_pinpoint_critical_strike_multiplier_+%_final"]=1208,
+	["support_planned_trap_cannot_be_triggered_by_enemies"]=1209,
 	["support_poison_poison_effect_+%_final"]=104,
-	["support_power_charge_on_crit_damage_+%_final_per_power_charge"]=1211,
-	["support_precision_accuracy_rating_+%"]=1212,
-	["support_projectile_attack_physical_damage_+%_final"]=1213,
-	["support_projectile_attack_speed_+%_final"]=1214,
-	["support_pulverise_area_of_effect_+%_final"]=1215,
-	["support_pulverise_attack_speed_+%_final"]=1216,
-	["support_pulverise_melee_area_damage_+%_final"]=1217,
-	["support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"]=1218,
-	["support_pure_shock_shock_duration_+%_final"]=1219,
-	["support_rage_attack_damage_+%_final"]=1221,
-	["support_rage_attack_speed_+%_while_not_at_maximum_rage"]=1222,
-	["support_rage_fountain_rage_regeneration_per_minute"]=1223,
-	["support_rage_gain_rage_on_melee_hit_cooldown_ms"]=1224,
-	["support_rageforged_consumes_X_rage_to_enrage_skill_use"]=1225,
-	["support_rageforged_enraged_damage_+%_final"]=1225,
+	["support_power_charge_on_crit_damage_+%_final_per_power_charge"]=1210,
+	["support_precision_accuracy_rating_+%"]=1211,
+	["support_projectile_attack_physical_damage_+%_final"]=1212,
+	["support_projectile_attack_speed_+%_final"]=1213,
+	["support_pulverise_area_of_effect_+%_final"]=1214,
+	["support_pulverise_attack_speed_+%_final"]=1215,
+	["support_pulverise_melee_area_damage_+%_final"]=1216,
+	["support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"]=1217,
+	["support_pure_shock_shock_duration_+%_final"]=1218,
+	["support_rage_attack_damage_+%_final"]=1220,
+	["support_rage_attack_speed_+%_while_not_at_maximum_rage"]=1221,
+	["support_rage_fountain_rage_regeneration_per_minute"]=1222,
+	["support_rage_gain_rage_on_melee_hit_cooldown_ms"]=1223,
+	["support_rageforged_consumes_X_rage_to_enrage_skill_use"]=1224,
+	["support_rageforged_enraged_damage_+%_final"]=1224,
 	["support_rain_projectile_damage_+%_final"]=38,
-	["support_randomise_higher_aoe_+%_final"]=1226,
-	["support_randomise_higher_damage_+%_final"]=1228,
-	["support_randomise_higher_projectile_speed_+%_final"]=1227,
-	["support_randomise_higher_recover_%_cost_on_use"]=1229,
-	["support_randomise_lower_aoe_+%_final"]=1226,
-	["support_randomise_lower_damage_+%_final"]=1228,
-	["support_randomise_lower_projectile_speed_+%_final"]=1227,
-	["support_randomise_lower_recover_%_cost_on_use"]=1229,
-	["support_rapid_activation_brand_activation_rate_+%_final"]=1230,
+	["support_randomise_higher_aoe_+%_final"]=1225,
+	["support_randomise_higher_damage_+%_final"]=1227,
+	["support_randomise_higher_projectile_speed_+%_final"]=1226,
+	["support_randomise_higher_recover_%_cost_on_use"]=1228,
+	["support_randomise_lower_aoe_+%_final"]=1225,
+	["support_randomise_lower_damage_+%_final"]=1227,
+	["support_randomise_lower_projectile_speed_+%_final"]=1226,
+	["support_randomise_lower_recover_%_cost_on_use"]=1228,
+	["support_rapid_activation_brand_activation_rate_+%_final"]=1229,
 	["support_rapid_activation_brand_skill_only_primary_duration_+%_final"]=165,
 	["support_rapid_activation_brand_skill_only_secondary_duration_+%_final"]=166,
 	["support_rapid_decay_damage_over_time_+%_final"]=109,
-	["support_reach_accuracy_within_2m_+%_final"]=1231,
-	["support_reach_area_of_effect_+%_final"]=1232,
-	["support_recover_%_maximum_energy_shield_killing_shocked_enemies"]=1233,
+	["support_reach_accuracy_within_2m_+%_final"]=1230,
+	["support_reach_area_of_effect_+%_final"]=1231,
+	["support_recover_%_maximum_energy_shield_killing_shocked_enemies"]=1232,
 	["support_reduced_duration_damage_+%_final"]=163,
 	["support_reduced_duration_skill_effect_duration_+%_final"]=164,
-	["support_regenerate_mana_per_minute_on_shock"]=1237,
-	["support_relentless_rage_gain_X_rage_on_skill_use_if_enough_was_spent"]=1238,
-	["support_relentless_rage_spending_X_rage_grants_rage_on_next_skill_use"]=1238,
-	["support_retreating_assault_melee_damage_+%_final"]=1239,
-	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"]=1240,
-	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"]=1241,
+	["support_regenerate_mana_per_minute_on_shock"]=1236,
+	["support_relentless_rage_gain_X_rage_on_skill_use_if_enough_was_spent"]=1237,
+	["support_relentless_rage_spending_X_rage_grants_rage_on_next_skill_use"]=1237,
+	["support_retreating_assault_melee_damage_+%_final"]=1238,
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"]=1239,
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"]=1240,
 	["support_return_projectile_damage_+%_final"]=105,
 	["support_rigwald_attack_speed_+%_in_weapon_set_one"]=188,
 	["support_rigwald_attack_speed_+%_in_weapon_set_two"]=190,
 	["support_rigwald_damage_+%_final_in_weapon_set_one"]=189,
 	["support_rigwald_damage_+%_final_in_weapon_set_two"]=191,
-	["support_ritual_curse_curse_delay_+%_final"]=1242,
-	["support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"]=1243,
+	["support_ritual_curse_curse_delay_+%_final"]=1241,
+	["support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"]=1242,
 	["support_ruthless_big_hit_max_count"]=178,
 	["support_ruthless_big_hit_stun_damage_+%_final"]=178,
-	["support_sacrificial_lamb_base_radius"]=1244,
-	["support_sacrificial_shades_detection_immunity_ms"]=1245,
-	["support_sand_disk_break_X_armour_on_hit"]=1246,
-	["support_scattershot_skill_speed_+%_final"]=1247,
-	["support_scion_onslaught_duration_+%"]=1248,
-	["support_scion_onslaught_for_3_seconds_on_hitting_unique_enemy_%_chance"]=1249,
-	["support_scion_onslaught_on_killing_blow_%_chance"]=1250,
-	["support_scion_onslaught_on_killing_blow_duration_ms"]=1250,
-	["support_scion_onslaught_on_unique_hit_duration_ms"]=1249,
-	["support_scouring_flame_ignite_effect_+%_final"]=1251,
+	["support_sacrificial_lamb_base_radius"]=1243,
+	["support_sacrificial_shades_detection_immunity_ms"]=1244,
+	["support_sand_disk_break_X_armour_on_hit"]=1245,
+	["support_scattershot_skill_speed_+%_final"]=1246,
+	["support_scion_onslaught_duration_+%"]=1247,
+	["support_scion_onslaught_for_3_seconds_on_hitting_unique_enemy_%_chance"]=1248,
+	["support_scion_onslaught_on_killing_blow_%_chance"]=1249,
+	["support_scion_onslaught_on_killing_blow_duration_ms"]=1249,
+	["support_scion_onslaught_on_unique_hit_duration_ms"]=1248,
+	["support_scouring_flame_ignite_effect_+%_final"]=1250,
 	["support_seraphs_heart_enemy_hits_%_chance_to_treat_all_resistances_as_90%"]=546,
-	["support_shade_all_elemental_resistance_%"]=1252,
+	["support_shade_all_elemental_resistance_%"]=1251,
 	["support_shade_maximum_life_+%_final"]=817,
-	["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"]=1253,
-	["support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"]=1254,
-	["support_shocked_ground_effect_duration_+%_final"]=1255,
-	["support_shocking_leap_shocked_ground_duration_ms"]=1256,
-	["support_shocking_leap_shocked_ground_radius"]=1256,
-	["support_short_fuse_damage_+%_final"]=1257,
-	["support_slam_chance_for_one_additional_aftershock_%"]=1431,
-	["support_slam_chance_for_three_additional_aftershocks_%"]=1439,
-	["support_slam_chance_for_two_additional_aftershocks_%"]=1433,
-	["support_slam_spend_%_supported_skill_cost_as_ward_for_runic_boost"]=1258,
-	["support_slashing_buff_attack_speed_+%_final_to_grant"]=1260,
-	["support_slashing_buff_base_duration_ms"]=1259,
+	["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"]=1252,
+	["support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"]=1253,
+	["support_shocked_ground_effect_duration_+%_final"]=1254,
+	["support_shocking_leap_shocked_ground_duration_ms"]=1255,
+	["support_shocking_leap_shocked_ground_radius"]=1255,
+	["support_short_fuse_damage_+%_final"]=1256,
+	["support_slam_chance_for_one_additional_aftershock_%"]=1430,
+	["support_slam_chance_for_three_additional_aftershocks_%"]=1438,
+	["support_slam_chance_for_two_additional_aftershocks_%"]=1432,
+	["support_slam_spend_%_supported_skill_cost_as_ward_for_runic_boost"]=1257,
+	["support_slashing_buff_attack_speed_+%_final_to_grant"]=1259,
+	["support_slashing_buff_base_duration_ms"]=1258,
 	["support_slashing_damage_+%_final_from_distance"]=122,
-	["support_slow_cast_cast_speed_+%_final"]=1261,
-	["support_slow_cast_spell_damage_+%_final"]=1262,
-	["support_slower_projectiles_damage_+%_final"]=1263,
+	["support_slow_cast_cast_speed_+%_final"]=1260,
+	["support_slow_cast_spell_damage_+%_final"]=1261,
+	["support_slower_projectiles_damage_+%_final"]=1262,
 	["support_slower_projectiles_projectile_speed_+%_final"]=162,
-	["support_soulbreaker_%_enemy_energy_shield_dealt_as_chaos_damage"]=1264,
+	["support_soulbreaker_%_enemy_energy_shield_dealt_as_chaos_damage"]=1263,
 	["support_spectral_arrows_base_duration_ms"]=239,
-	["support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"]=1265,
-	["support_spectral_arrows_damage_+%_final_with_spectral_projectiles"]=1266,
+	["support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"]=1264,
+	["support_spectral_arrows_damage_+%_final_with_spectral_projectiles"]=1265,
 	["support_spectral_arrows_delay_between_projectiles_ms"]=240,
-	["support_spectral_arrows_maximum_spectral_arrows"]=1267,
-	["support_spell_boost_area_damage_+%_final_per_charge"]=1268,
-	["support_spell_boost_area_of_effect_+%_final_per_charge"]=1268,
-	["support_spell_cascade_area_delay_+%"]=1269,
-	["support_spell_cascade_area_of_effect_+%_final"]=1270,
-	["support_spell_cascade_area_of_effect_+%_for_cascade"]=1271,
-	["support_spell_cascade_damage_+%_final"]=1272,
-	["support_spell_cascade_number_of_cascades_per_side"]=1273,
-	["support_spell_cascade_sideways"]=1273,
-	["support_spell_damage_+%_final_while_above_90%_maximum_mana"]=1274,
-	["support_spell_echo_area_of_effect_+%_final"]=1275,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_0"]=1276,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_1"]=1277,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_2"]=1278,
-	["support_spell_echo_area_of_effect_+%_final_for_cascade_3"]=1279,
-	["support_spell_echo_damage_+%_final"]=1280,
+	["support_spectral_arrows_maximum_spectral_arrows"]=1266,
+	["support_spell_boost_area_damage_+%_final_per_charge"]=1267,
+	["support_spell_boost_area_of_effect_+%_final_per_charge"]=1267,
+	["support_spell_cascade_area_delay_+%"]=1268,
+	["support_spell_cascade_area_of_effect_+%_final"]=1269,
+	["support_spell_cascade_area_of_effect_+%_for_cascade"]=1270,
+	["support_spell_cascade_damage_+%_final"]=1271,
+	["support_spell_cascade_number_of_cascades_per_side"]=1272,
+	["support_spell_cascade_sideways"]=1272,
+	["support_spell_damage_+%_final_while_above_90%_maximum_mana"]=1273,
+	["support_spell_echo_area_of_effect_+%_final"]=1274,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_0"]=1275,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_1"]=1276,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_2"]=1277,
+	["support_spell_echo_area_of_effect_+%_final_for_cascade_3"]=1278,
+	["support_spell_echo_damage_+%_final"]=1279,
 	["support_spell_echo_number_of_echo_cascades"]=128,
-	["support_spell_rapid_fire_repeat_use_damage_+%_final"]=1428,
+	["support_spell_rapid_fire_repeat_use_damage_+%_final"]=1427,
 	["support_spell_totem_cast_speed_+%_final"]=157,
-	["support_spellslinger_damage_+%_final"]=1281,
-	["support_spiral_projectiles_damage_+%_final"]=1282,
+	["support_spellslinger_damage_+%_final"]=1280,
+	["support_spiral_projectiles_damage_+%_final"]=1281,
 	["support_spirit_strike_damage_+%_final"]=98,
-	["support_spiritual_cry_damage_+%_final"]=1283,
-	["support_splinter_totem_X_times"]=1284,
-	["support_splinter_totem_area_of_effect_+%_final_each_splinter"]=1285,
-	["support_splinter_totem_damage_+%_final_each_splinter"]=1286,
-	["support_splinter_totem_maximum_life_+%_final_each_splinter"]=1287,
-	["support_splinter_totem_skill_speed_+%_final_each_splinter"]=1288,
-	["support_splinter_totem_splinter_after_X_actions"]=1289,
+	["support_spiritual_cry_damage_+%_final"]=1282,
+	["support_splinter_totem_X_times"]=1283,
+	["support_splinter_totem_area_of_effect_+%_final_each_splinter"]=1284,
+	["support_splinter_totem_damage_+%_final_each_splinter"]=1285,
+	["support_splinter_totem_maximum_life_+%_final_each_splinter"]=1286,
+	["support_splinter_totem_skill_speed_+%_final_each_splinter"]=1287,
+	["support_splinter_totem_splinter_after_X_actions"]=1288,
 	["support_split_projectile_damage_+%_final"]=99,
-	["support_stability_heavy_stun_threshold_+%_final_while_performing_action"]=1290,
-	["support_static_charge_%_damage_gained_as_lightning_per_10_charge"]=1293,
-	["support_static_charge_X_chains_per_10_charge"]=1291,
-	["support_static_charge_X_chains_per_40_charge"]=1292,
+	["support_stability_heavy_stun_threshold_+%_final_while_performing_action"]=1289,
+	["support_static_charge_%_damage_gained_as_lightning_per_10_charge"]=1292,
+	["support_static_charge_X_chains_per_10_charge"]=1290,
+	["support_static_charge_X_chains_per_40_charge"]=1291,
 	["support_static_charge_charge_gain_per_metre"]=42,
 	["support_static_charge_maximum_charge"]=67,
-	["support_steadfast_ailment_threshold_+%_final_while_channelling"]=1294,
-	["support_steadfast_stun_threshold_+%_final_while_channelling"]=1295,
-	["support_steel_infusion_elemental_damage_+%_final"]=1296,
-	["support_sticky_grenade_damage_+%_final"]=1297,
-	["support_stomping_ground"]=1298,
-	["support_storm_barrier_damage_+%_final"]=1301,
-	["support_storm_barrier_damage_buff_base_duration_ms"]=1299,
-	["support_storm_barrier_damage_buff_time_threshold_ms"]=1300,
-	["support_storm_barrier_damage_buff_uses_time_threshold"]=1300,
-	["support_storm_barrier_physical_damage_taken_when_hit_+%_final"]=1302,
-	["support_storm_barrier_skill_type_damage_+%_final"]=1303,
-	["support_storm_barrier_skill_type_damage_taken_when_hit_+%_final"]=1304,
+	["support_steadfast_ailment_threshold_+%_final_while_channelling"]=1293,
+	["support_steadfast_stun_threshold_+%_final_while_channelling"]=1294,
+	["support_steel_infusion_elemental_damage_+%_final"]=1295,
+	["support_sticky_grenade_damage_+%_final"]=1296,
+	["support_stomping_ground"]=1297,
+	["support_storm_barrier_damage_+%_final"]=1300,
+	["support_storm_barrier_damage_buff_base_duration_ms"]=1298,
+	["support_storm_barrier_damage_buff_time_threshold_ms"]=1299,
+	["support_storm_barrier_damage_buff_uses_time_threshold"]=1299,
+	["support_storm_barrier_physical_damage_taken_when_hit_+%_final"]=1301,
+	["support_storm_barrier_skill_type_damage_+%_final"]=1302,
+	["support_storm_barrier_skill_type_damage_taken_when_hit_+%_final"]=1303,
 	["support_storm_skill_limit_+"]=19,
-	["support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"]=1305,
-	["support_stronger_ignites_hit_damage_+%_final"]=1306,
-	["support_stronger_ignites_ignite_effect_+%_final"]=1307,
-	["support_stunforged_forged_in_flame_base_gain_cooldown_ms"]=1308,
-	["support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"]=1309,
-	["support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"]=1310,
-	["support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"]=1311,
-	["support_stunning_magic_buff_duration_ms"]=1312,
-	["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"]=1312,
-	["support_sunblast_hazard_hazard_damage_+%_final"]=1313,
-	["support_sunblast_hazard_hazard_duration_+%_final"]=1314,
-	["support_surprise_attack_ambushing_critical_strike_chance_+%_final"]=1315,
-	["support_surprise_attack_ambushing_critical_strike_multiplier_+%_final"]=1316,
+	["support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"]=1304,
+	["support_stronger_ignites_hit_damage_+%_final"]=1305,
+	["support_stronger_ignites_ignite_effect_+%_final"]=1306,
+	["support_stunforged_forged_in_flame_base_gain_cooldown_ms"]=1307,
+	["support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"]=1308,
+	["support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"]=1309,
+	["support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"]=1310,
+	["support_stunning_magic_buff_duration_ms"]=1311,
+	["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"]=1311,
+	["support_sunblast_hazard_hazard_damage_+%_final"]=1312,
+	["support_sunblast_hazard_hazard_duration_+%_final"]=1313,
+	["support_surprise_attack_ambushing_critical_strike_chance_+%_final"]=1314,
+	["support_surprise_attack_ambushing_critical_strike_multiplier_+%_final"]=1315,
 	["support_swift_affliction_damaging_ailment_effect_+%_final"]=110,
-	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"]=1317,
-	["support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final"]=1318,
-	["support_tangmazu_light_radius_+%"]=1319,
-	["support_tangmazu_slow_potency_+%"]=1320,
-	["support_tangmazu_sprint_speed_+%"]=1321,
-	["support_tempered_valour_%_armour_to_apply_to_elemental_damage"]=1324,
-	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"]=1322,
-	["support_tempered_valour_deflection_rating_%_of_evasion_rating"]=1323,
-	["support_thorns_spirit_cost_thorns_damage_+%"]=1325,
-	["support_thrill_of_the_kill_buff_base_duration_ms"]=1326,
-	["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"]=1327,
-	["support_thrill_of_the_kill_buff_shock_chance_+%"]=1328,
-	["support_timerot_reparation_duration_per_timerot_lost_ms"]=1440,
-	["support_timerot_stacks_gained_per_500_ms"]=1329,
-	["support_titanic_arrows_attack_speed_+%_final"]=1330,
-	["support_titanic_arrows_projectile_speed_+%_final"]=1331,
+	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"]=1316,
+	["support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final"]=1317,
+	["support_tangmazu_light_radius_+%"]=1318,
+	["support_tangmazu_slow_potency_+%"]=1319,
+	["support_tangmazu_sprint_speed_+%"]=1320,
+	["support_tempered_valour_%_armour_to_apply_to_elemental_damage"]=1323,
+	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"]=1321,
+	["support_tempered_valour_deflection_rating_%_of_evasion_rating"]=1322,
+	["support_thorns_spirit_cost_thorns_damage_+%"]=1324,
+	["support_thrill_of_the_kill_buff_base_duration_ms"]=1325,
+	["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"]=1326,
+	["support_thrill_of_the_kill_buff_shock_chance_+%"]=1327,
+	["support_timerot_reparation_duration_per_timerot_lost_ms"]=1439,
+	["support_timerot_stacks_gained_per_500_ms"]=1328,
+	["support_titanic_arrows_attack_speed_+%_final"]=1329,
+	["support_titanic_arrows_projectile_speed_+%_final"]=1330,
 	["support_totem_damage_+%_final"]=43,
 	["support_totem_life_+%_final"]=181,
 	["support_trap_damage_+%_final"]=132,
-	["support_trap_hit_damage_+%_final"]=1332,
+	["support_trap_hit_damage_+%_final"]=1331,
 	["support_tricksters_shard_trigger_fractured_self_on_cast"]=146,
-	["support_trigger_blood_nova_on_attack_hit"]=1333,
-	["support_trigger_brambleslam_on_slam"]=1334,
-	["support_trigger_buried_blade_on_hit_%"]=1335,
-	["support_trigger_buried_blade_on_hit_base_minimum_interval_ms"]=1335,
-	["support_trigger_empowered_fire_explosion_on_kill"]=1336,
+	["support_trigger_blood_nova_on_attack_hit"]=1332,
+	["support_trigger_brambleslam_on_slam"]=1333,
+	["support_trigger_buried_blade_on_hit_%"]=1334,
+	["support_trigger_buried_blade_on_hit_base_minimum_interval_ms"]=1334,
+	["support_trigger_empowered_fire_explosion_on_kill"]=1335,
 	["support_trigger_link_damage_+%_final"]=48,
-	["support_trigger_mana_flare_on_cast_if_on_full_mana_and_mana_cost"]=1337,
-	["support_trigger_mana_flare_on_crit"]=1338,
-	["support_trigger_pummel_on_heavy_stun"]=1339,
-	["support_trigger_shocked_ground_on_mark_activate"]=1340,
-	["support_triple_number_of_cooldown_uses"]=1341,
-	["support_trusty_companion_minion_life_+%_final"]=1342,
-	["support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"]=1343,
+	["support_trigger_mana_flare_on_cast_if_on_full_mana_and_mana_cost"]=1336,
+	["support_trigger_mana_flare_on_crit"]=1337,
+	["support_trigger_pummel_on_heavy_stun"]=1338,
+	["support_trigger_shocked_ground_on_mark_activate"]=1339,
+	["support_triple_number_of_cooldown_uses"]=1340,
+	["support_trusty_companion_minion_life_+%_final"]=1341,
+	["support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"]=1342,
 	["support_uhtreds_chalice_buff_on_skill_use_duration_ms_per_1000_ms_cooldown"]=229,
 	["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"]=230,
-	["support_unbound_ailments_damaging_ailment_effect_+%_final"]=1344,
-	["support_unbreakable_light_stun_threshold_+%_final_while_performing_action"]=1345,
-	["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"]=1346,
-	["support_unending_ailments_all_ailment_duration_+%_final"]=1347,
-	["support_unmoving_damage_+%_final_per_250_ms_stationary"]=1348,
-	["support_unmoving_damage_multiplier_cap"]=1348,
-	["support_unseen_critical_damage_multiplier_+%_final_vs_blinded_enemies"]=1349,
-	["support_unseen_critical_strike_chance_+%_final_vs_blinded_enemies"]=1350,
-	["support_unstable_earth_damage_+%_final"]=1441,
-	["support_upheaval_area_of_effect_+%_final"]=1351,
-	["support_vaal_lineage_trigger_detonate_on_landing"]=1352,
+	["support_unbound_ailments_damaging_ailment_effect_+%_final"]=1343,
+	["support_unbreakable_light_stun_threshold_+%_final_while_performing_action"]=1344,
+	["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"]=1345,
+	["support_unending_ailments_all_ailment_duration_+%_final"]=1346,
+	["support_unmoving_damage_+%_final_per_250_ms_stationary"]=1347,
+	["support_unmoving_damage_multiplier_cap"]=1347,
+	["support_unseen_critical_damage_multiplier_+%_final_vs_blinded_enemies"]=1348,
+	["support_unseen_critical_strike_chance_+%_final_vs_blinded_enemies"]=1349,
+	["support_unstable_earth_damage_+%_final"]=1440,
+	["support_upheaval_area_of_effect_+%_final"]=1350,
+	["support_vaal_lineage_trigger_detonate_on_landing"]=1351,
 	["support_vampiric_strikes_empower_after_x_ms"]=203,
-	["support_vicious_projectiles_chaos_damage_+%_final"]=1354,
-	["support_vicious_projectiles_physical_damage_+%_final"]=1353,
-	["support_vitality_life_regeneration_rate_per_minute_%"]=1355,
+	["support_vicious_projectiles_chaos_damage_+%_final"]=1353,
+	["support_vicious_projectiles_physical_damage_+%_final"]=1352,
+	["support_vitality_life_regeneration_rate_per_minute_%"]=1354,
 	["support_void_manipulation_chaos_damage_+%_final"]=106,
-	["support_volcanic_eruption_%_chance_to_trigger_vs_ignited_enemies"]=1356,
-	["support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies"]=1357,
-	["support_wall_fortress_area_of_effect_+%_final"]=1358,
-	["support_wall_fortress_hit_damage_+%_final"]=1359,
-	["support_warcries_detonate_your_ice_fragments"]=1434,
-	["support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed"]=1442,
-	["support_warcries_explode_ice_crystals"]=1432,
-	["support_warcry_consumes_up_to_X_rage"]=1360,
+	["support_volcanic_eruption_%_chance_to_trigger_vs_ignited_enemies"]=1355,
+	["support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies"]=1356,
+	["support_wall_fortress_area_of_effect_+%_final"]=1357,
+	["support_wall_fortress_hit_damage_+%_final"]=1358,
+	["support_warcries_detonate_your_ice_fragments"]=1433,
+	["support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed"]=1441,
+	["support_warcries_explode_ice_crystals"]=1431,
+	["support_warcry_consumes_up_to_X_rage"]=1359,
 	["support_weapon_elemental_damage_+%_final"]=34,
-	["support_window_of_opportunity_perfect_timing_damage_+%_final"]=1361,
-	["support_winterblast_chill_effect_+%_final"]=1362,
+	["support_window_of_opportunity_perfect_timing_damage_+%_final"]=1360,
+	["support_winterblast_chill_effect_+%_final"]=1361,
 	["support_withered_base_duration_ms"]=177,
-	["support_withering_touch_damage_+%_final"]=1363,
-	["support_zerphis_legacy_area_of_effect_+%"]=1364,
-	["support_zerphis_legacy_damage_+%_final"]=1365,
+	["support_withering_touch_damage_+%_final"]=1362,
+	["support_zerphis_legacy_area_of_effect_+%"]=1363,
+	["support_zerphis_legacy_damage_+%_final"]=1364,
 	["supported_active_skill_gem_level_+"]=3,
 	["supported_active_skill_gem_level_+_if_no_other_supports"]=4,
 	["supported_active_skill_gem_level_+_if_one_other_support"]=1,
@@ -36934,80 +36905,79 @@ return {
 	["supported_fire_skill_gem_level_+"]=10,
 	["supported_lightning_skill_gem_level_+"]=11,
 	["supported_minion_skill_gem_level_+"]=12,
-	["supported_offerings_grant_you_a_powercharge_every_x_ms"]=1366,
+	["supported_offerings_grant_you_a_powercharge_every_x_ms"]=1365,
 	["supported_physical_skill_gem_level_+"]=13,
-	["supported_skill_can_only_use_axe_and_sword"]=1367,
-	["supported_skill_can_only_use_dagger_and_claw"]=1369,
-	["supported_skill_can_only_use_mace_and_staff"]=1370,
-	["supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"]=1372,
-	["supported_skill_triggers_living_lightning_on_dealing_lightning_damage"]=1373,
+	["supported_skill_can_only_use_axe_and_sword"]=1366,
+	["supported_skill_can_only_use_dagger_and_claw"]=1368,
+	["supported_skill_can_only_use_mace_and_staff"]=1369,
+	["supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"]=1371,
+	["supported_skill_triggers_living_lightning_on_dealing_lightning_damage"]=1372,
 	["supported_strike_skill_gem_level_+"]=14,
-	["surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"]=1374,
-	["surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"]=1375,
-	["targets_electrocuted_by_you_gain_1_jolt_per_second"]=1376,
+	["surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"]=1373,
+	["surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"]=1374,
+	["targets_electrocuted_by_you_gain_1_jolt_per_second"]=1375,
 	["throw_traps_in_circle_radius"]=70,
-	["totem_elemental_resistance_%"]=1377,
-	["totem_gain_onslaught_for_x_ms_after_summon"]=1378,
+	["totem_elemental_resistance_%"]=1376,
+	["totem_gain_onslaught_for_x_ms_after_summon"]=1377,
 	["totem_maximum_all_elemental_resistances_%"]=187,
 	["totem_skill_attack_speed_+%"]=226,
 	["totem_skill_cast_speed_+%"]=225,
-	["totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"]=1379,
-	["totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap"]=1379,
-	["transfer_hexes_to_X_nearby_enemies_on_kill"]=1380,
-	["trap_critical_strike_multiplier_+_per_power_charge"]=1381,
-	["trap_damage_+%"]=1382,
-	["trap_detonation_radius_+%"]=1383,
+	["totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"]=1378,
+	["totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap"]=1378,
+	["transfer_hexes_to_X_nearby_enemies_on_kill"]=1379,
+	["trap_critical_strike_multiplier_+_per_power_charge"]=1380,
+	["trap_damage_+%"]=1381,
+	["trap_detonation_radius_+%"]=1382,
 	["trap_duration_+%"]=79,
-	["trap_spread_+%"]=1384,
-	["trap_trigger_radius_+%"]=1385,
-	["trap_trigger_radius_+%_per_power_charge"]=1386,
+	["trap_spread_+%"]=1383,
+	["trap_trigger_radius_+%"]=1384,
+	["trap_trigger_radius_+%_per_power_charge"]=1385,
 	["traps_have_legs"]=244,
-	["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]=1387,
-	["trigger_ballistic_ice_chunks_on_killing_frozen_enemy"]=1388,
-	["trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"]=1389,
-	["trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"]=1390,
-	["trigger_caltrops_at_end_of_projectile_flight"]=1391,
+	["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]=1386,
+	["trigger_ballistic_ice_chunks_on_killing_frozen_enemy"]=1387,
+	["trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"]=1388,
+	["trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"]=1389,
+	["trigger_caltrops_at_end_of_projectile_flight"]=1390,
 	["trigger_doom_blast_when_curse_is_removed"]=143,
 	["trigger_doom_blast_when_target_is_killed"]=144,
-	["trigger_from_hayhoxis_binding_after_x_ms"]=1392,
-	["trigger_frozen_vortex_on_shattering_enemy"]=1393,
+	["trigger_from_hayhoxis_binding_after_x_ms"]=1391,
+	["trigger_frozen_vortex_on_shattering_enemy"]=1392,
 	["trigger_haemocrystals_on_hit_vs_bleeding_enemy"]=40,
-	["trigger_on_attack_hit_against_rare_or_unique"]=1394,
-	["trigger_on_trigger_link_target_hit"]=1395,
-	["trigger_poison_spore_pustule"]=1396,
-	["trigger_prismatic_burst_on_hit_%_chance"]=1397,
-	["trigger_skills_refund_half_energy_spent_chance_%"]=1398,
-	["trigger_spiked_gauntlets_for_X_hits_after_thorns_trigger"]=1399,
-	["trigger_titanic_arrows_on_impact"]=1400,
-	["triggered_by_brand_support"]=1401,
-	["triggered_by_divine_cry"]=1402,
-	["triggered_by_manaforged_arrows_support_%_chance"]=1403,
-	["triggered_by_spiritual_cry"]=1404,
-	["triggered_fan_the_flames_spread_ignite_to_hit_enemies"]=1405,
-	["triggered_skill_damage_+%"]=1406,
+	["trigger_on_attack_hit_against_rare_or_unique"]=1393,
+	["trigger_on_trigger_link_target_hit"]=1394,
+	["trigger_poison_spore_pustule"]=1395,
+	["trigger_prismatic_burst_on_hit_%_chance"]=1396,
+	["trigger_skills_refund_half_energy_spent_chance_%"]=1397,
+	["trigger_spiked_gauntlets_for_X_hits_after_thorns_trigger"]=1398,
+	["trigger_titanic_arrows_on_impact"]=1399,
+	["triggered_by_brand_support"]=1400,
+	["triggered_by_divine_cry"]=1401,
+	["triggered_by_manaforged_arrows_support_%_chance"]=1402,
+	["triggered_by_spiritual_cry"]=1403,
+	["triggered_fan_the_flames_spread_ignite_to_hit_enemies"]=1404,
+	["triggered_skill_damage_+%"]=1405,
 	["triggered_spell_spell_damage_+%"]=44,
-	["triggers_burning_runes_on_placing_ground_rune"]=1407,
-	["trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"]=853,
+	["triggers_burning_runes_on_placing_ground_rune"]=1406,
 	["try_consuming_shock_or_electrocute_to_trigger_shocking_rift_in_radius_on_hit"]=474,
 	["vicious_hex_explosion_delay_ms_maximum"]=145,
 	["virtual_cast_when_damage_taken_threshold"]=151,
-	["virtual_support_scion_onslaught_on_killing_blow_duration_ms"]=1250,
-	["wall_is_created_along_a_fissure_instead"]=1408,
-	["wall_is_created_in_a_circle_instead"]=1409,
-	["warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"]=1410,
-	["warcry_echo_area_of_effect_+%_final_per_repeat"]=1412,
-	["warcry_echo_delay_ms_from_support"]=1411,
-	["warcry_grant_X_rage_per_5_power"]=1413,
-	["warcry_speed_+%"]=1414,
-	["warcry_triggers_corrupting_cry"]=1415,
-	["warcry_triggers_paquates_pact"]=1416,
-	["weapon_elemental_damage_+%"]=1417,
-	["wither_applies_additional_wither_%"]=1418,
-	["wither_on_hit_chance_rollovercapped"]=1419,
-	["withered_on_chaos_damage_hit_chance_%"]=1420,
+	["virtual_support_scion_onslaught_on_killing_blow_duration_ms"]=1249,
+	["wall_is_created_along_a_fissure_instead"]=1407,
+	["wall_is_created_in_a_circle_instead"]=1408,
+	["warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"]=1409,
+	["warcry_echo_area_of_effect_+%_final_per_repeat"]=1411,
+	["warcry_echo_delay_ms_from_support"]=1410,
+	["warcry_grant_X_rage_per_5_power"]=1412,
+	["warcry_speed_+%"]=1413,
+	["warcry_triggers_corrupting_cry"]=1414,
+	["warcry_triggers_paquates_pact"]=1415,
+	["weapon_elemental_damage_+%"]=1416,
+	["wither_applies_additional_wither_%"]=1417,
+	["wither_on_hit_chance_rollovercapped"]=1418,
+	["withered_on_chaos_damage_hit_chance_%"]=1419,
 	["withered_on_hit_chance_%"]=170,
-	["withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"]=1421,
-	["you_have_mysticism_while_on_full_energy_shield"]=1424,
-	["your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"]=1425,
+	["withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage"]=1420,
+	["you_have_mysticism_while_on_full_energy_shield"]=1423,
+	["your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"]=1424,
 	["your_strikes_are_vampirically_boosted"]=204
 }

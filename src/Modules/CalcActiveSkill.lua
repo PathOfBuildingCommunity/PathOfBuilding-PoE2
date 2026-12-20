@@ -186,10 +186,14 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 		activeEffect.statSet.statSet = statSet
 		activeEffect.statSet.skillFlags = skillFlags
 	end
-	skillFlags.hit = skillFlags.hit or activeSkill.skillTypes[SkillType.Attack] or activeSkill.skillTypes[SkillType.Damage] or activeSkill.skillTypes[SkillType.Projectile]
-	-- Some 1.0 skill stats ship with empty baseFlags. Fall back to the skill type so
-	-- these attacks still get their weapon flags and the mods that use them.
-	skillFlags.attack = skillFlags.attack or (not skillFlags.nonWeaponAttack and activeSkill.skillTypes[SkillType.Attack])
+	-- An exported hit = false marks a part that deals no hit despite its skill types.
+	if skillFlags.hit == nil then
+		skillFlags.hit = activeSkill.skillTypes[SkillType.Attack] or activeSkill.skillTypes[SkillType.Damage] or activeSkill.skillTypes[SkillType.Projectile]
+	end
+	-- Burning ground and other ignite spells set fakeHit directly in their base flags.
+	if skillFlags.fakeHit then
+		activeSkill.fakeHitAilment = "Ignite"
+	end
 
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
@@ -453,6 +457,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeStatSet = activeEffect.statSet.statSet
 		skillFlags = activeEffect.statSet.skillFlags
 	end
+	if activeStatSet.infoMessage then
+		activeSkill.infoMessage = activeStatSet.infoMessage
+	end
 	-- Active skills granted by support gems inherit the level of the skill that support applied to.
 	local supportGrantedInheritedLevel
 	if activeEffect.gemData and activeEffect.gemData.grantedEffect.support then
@@ -592,11 +599,17 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 	end
 
-	-- Apply stat-map flagged skill flags.
+	-- Apply skill flags from the selected stat set.
 	for stat, statValue in pairs(calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)) do
 		local map = activeGrantedEffect.statMap[stat]
-		if statValue ~= 0 and map and map.skillFlag then
-			skillFlags[map.skillFlag] = true
+		if statValue ~= 0 and map then
+			if map.skillFlag then
+				skillFlags[map.skillFlag] = true
+			end
+			if map.fakeHitAilment then
+				skillFlags.fakeHit = true
+				activeSkill.fakeHitAilment = map.fakeHitAilment
+			end
 		end
 	end
 	-- Build skill mod flag set
@@ -676,6 +689,10 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		skillKeywordFlags = bor(skillKeywordFlags, KeywordFlag.Mine)
 	elseif not skillTypes[SkillType.Triggered] then
 		skillFlags.selfCast = true
+	end
+	if skillTypes[SkillType.ThrowsTrap] or skillTypes[SkillType.TriggeredByTrap] then
+		-- Skills that throw a Trap, and the skills those Traps Trigger, are Trap skills
+		skillKeywordFlags = bor(skillKeywordFlags, KeywordFlag.Trap)
 	end
 	if skillTypes[SkillType.Attack] then
 		skillKeywordFlags = bor(skillKeywordFlags, KeywordFlag.Attack)
@@ -917,6 +934,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 	end
 
+	local stagesPerProjectile = skillModList:Sum("BASE", activeSkill.skillCfg, "MaxStagesPerAdditionalProjectile")
+	if stagesPerProjectile ~= 0 then
+		local additionalProjectiles = skillModList:Sum("BASE", activeSkill.skillCfg, "ProjectileCount") * skillModList:More(activeSkill.skillCfg, "ProjectileCount") - 1
+		skillModList:NewMod("Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages", "BASE", m_floor(additionalProjectiles * stagesPerProjectile), "Additional Projectiles")
+	end
 	if skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MaxStages") > 0 then
 		skillFlags.multiStage = true
 		activeSkill.activeStageCount = m_max((env.mode == "CALCS" and activeEffect.srcInstance.skillStageCountCalcs) or (env.mode ~= "CALCS" and activeEffect.srcInstance.skillStageCount) or 1, 1 + skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:"..activeGrantedEffect.name:gsub("%s+", "").."MinimumStage"))

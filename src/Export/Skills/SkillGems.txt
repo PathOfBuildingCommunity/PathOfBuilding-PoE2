@@ -9,6 +9,7 @@
 						--------- Active Strength ---------
 Ancestral Cry                 		----		AncestralCryPlayer	AncestralCryShockwavePlayer	AncestralCryProjectilePlayer
 Ancestral Warrior Totem       		----		AncestralWarriorTotemPlayer	SupportAncestralWarriorTotemPlayer
+Anchor Drop                   		----		AnchorDropPlayer
 Arcane Parry                  		----		ArcaneParryPlayer	ArcaneParryExplosionPlayer
 Arctic Cyclone                		----		ArcticCyclonePlayer
 Arctic Howl                   		----		WolfArcticHowlPlayer
@@ -378,7 +379,6 @@ Xoph's Pyre                   		----		SupportXophsPyrePlayer
 Zerphi's Infamy               		----		SupportZerphisLegacyPlayer
 
 						--------- Potentially Disabled Strength ---------
-Anchor Drop                   		----		AnchorDropPlayer
 Cast when Damage Taken        		----		MetaCastWhenDamageTakenPlayer	SupportMetaCastWhenDamageTakenPlayer
 Spinning Inferno              		----		SpinningInfernoPlayer
 Sulphite Grenade              		----		SulphiteGrenadePlayer
@@ -386,6 +386,7 @@ Sulphite Grenade              		----		SulphiteGrenadePlayer
 						--------- Active Dexterity ---------
 Alchemist's Boon              		----		AlchemistsBoonPlayer
 Barrage                       		----		BarragePlayer
+Blazing Vortex                		----		BlazingVortexPlayer
 Blood Hunt                    		----		BloodHuntPlayer
 Bloodhound's Mark             		----		BloodhoundsMarkPlayer	BloodhoundsMarkExplosionPlayer
 Bonespear Field               		----		BonespearFieldPlayer
@@ -646,7 +647,6 @@ Window of Opportunity I       		----		SupportWindowOfOpportunityPlayer
 Window of Opportunity II      		----		SupportWindowOfOpportunityPlayerTwo
 
 						--------- Potentially Disabled Dexterity ---------
-Blazing Vortex                		----		BlazingVortexPlayer
 Explosive Demise              		----		DestructiveLinkSkeletonBombadierMinion
 
 						--------- Active Intelligence ---------
@@ -704,7 +704,6 @@ Ember Fusillade               		----		UniqueDuskVigilTriggeredBlazingClusterPlay
 Enfeeble                      		----		EnfeeblePlayer
 Essence Drain                 		----		EssenceDrainPlayer
 Ethereal Knives               		----		EtherealKnivesPlayer
-Exsanguinate                  		----		ExsanguinatePlayer
 Eye of Winter                 		----		EyeOfWinterPlayer
 Falling Thunder               		----		FallingThunderPlayer
 Feast of Flesh                		----		FeastOfFleshPlayer
@@ -809,6 +808,7 @@ Spark                         		----		UniqueEarthboundTriggeredSparkPlayer
 Spectre: {0}                  		----		SummonSpectrePlayer
 Spellslinger                  		----		MetaSpellslingerPlayer	SupportSpellslingerPlayer
 Spiralling Conspiracy         		----		SummonSpiralingConspiracyPlayer	CommandMadFlightPlayer
+Spirits of Solerai            		----		SpiritsOfSoleraiPlayer	SpiritsOfSoleraiSpell
 Staggering Palm               		----		StaggeringPalmPlayer	StaggeringPalmProjectilePlayer
 Storm Wave                    		----		StormWavePlayer
 Tempest Bell                  		----		TempestBellPlayer
@@ -1069,7 +1069,6 @@ Detonate                      		----		DetonatePlayer
 Enervating Nova               		----		EnervatingNovaPlayer
 His Grave Command             		----		GraveCommandPlayer
 Hydra Familiar                		----		HydraPlayer	SupportHydraPlayer
-Spirits of Solerai            		----		SpiritsOfSoleraiPlayer	SpiritsOfSoleraiSpell
 Wither                        		----		WitherPlayer
 
 						--------- Active Other ---------
@@ -1085,16 +1084,19 @@ Arctic Tomb                   		----		ArcticTombPlayer	TriggeredArcticTombPlayer
 Assassin's Mark               		----		AssassinsMarkPlayer
 Azmerian Swarms               		----		AzmerianSwarmPlayer
 Azmerian Wolf                 		----		SummonAzmerianWolfPlayer	CommandPackleaderPlayer
+Bastion of Light              		----		BastionOfLightPlayer
 Batwing Brume                 		----		BatwingBrumePlayer
 Beetle Swarm                  		----		BeetleSwarmPlayer
 Bitter Dead                   		----		BitterDeadPlayer
 Black Powder Blitz            		----		BlackPowderBlitzReservationPlayer	BlackPowderBlitzPlayer
+Blades of the Blackguard      		----		WeaponmasterTriggeredBladePillarPlayer
 Blazing Glare                 		----		BlazingGlarePlayer
 Bleeding Concoction           		----		BleedingConcoctionPlayer
 Blood Boil                    		----		BloodBoilPlayer
 Blood Nova                    		----		TriggeredBloodNovaFromLifeFlaskPlayer
 Blood Reservoir               		----		LeechBearerPlayer	LeechBearerActivePlayer
 Blood Sacrifice               		----		BloodSacrificePlayer
+Blood of the Arena            		----		WeaponmasterBloodLossReservationPlayer
 Bloodmoon Crystals            		----		TriggeredBloodMoonCrystalPlayer
 Bloodstalker                  		----		BloodstalkerPlayer	BloodstalkerProjectilePlayer
 Bone Shrapnel Explosion       		----		TriggeredBoneShrapnelOnPinPlayer
@@ -1114,6 +1116,7 @@ Compose Requiem               		----		CrossbowRequiemAmmoPlayer	CrossbowRequiemP
 Conductive Runes              		----		AscendancyConductiveRunesPlayer
 Conductive Runes              		----		ConductiveRunesPlayer
 Conduit                       		----		TrapConduitBeamPlayer
+Conduit of the Stormy Seas    		----		BrinerotConduitPlayer	BrinerotLivingLightningPlayer	BrinerotLivingLightningZapPlayer	BrinerotArcingLightningPlayer
 Covenant of Beidat            		----		CovenantOfBeidatPlayer
 Covenant of Ghorr             		----		CovenantOfGhorrPlayer
 Covenant of K'Tash            		----		CovenantOfKtashPlayer
@@ -1135,16 +1138,20 @@ Elemental Discharge           		----		TriggeredElementalDischargeOnConsumeIgnite
 Elemental Expression          		----		ElementalExpressionTriggeredPlayer
 Elemental Storm               		----		ElementalStormPlayer
 Elemental Surge               		----		AmazonTriggerElementalSurgePlayer
+Empower Medallion             		----		EmpoweredMedallionPlayer
 Encase in Jade                		----		EncaseInJadePlayer
 Enduring Legacy               		----		EnduringLegacyReservationPlayer	SupportEnduringLegacyReservationPlayer
 Eternal March                 		----		EternalMarchPlayer
+Eternal Screams               		----		EternalScreamsPlayer
 Explosive Concoction          		----		ExplosiveConcoctionPlayer
 Explosive Transmutation       		----		ExplosiveTransmutationPlayer	TriggeredExplosiveTransmutationExplosionPlayer
+Exsanguinate                  		----		ExsanguinatePlayer
 Ezomyte Standard              		----		CulturalBannerEzomytePlayer	SupportCulturalBannerEzomytePlayer
 Feasting Blade                		----		BloodHarvestReservationPlayer
 Fire Spell on Melee Hit       		----		MetaCastFireSpellOnHitPlayer	SupportMetaCastFireSpellOnHitPlayer
 Flamewalker                   		----		FlamewalkerPlayer
 Flesh Chunks                  		----		TriggeredFleshChunksOnKillPlayer
+Forge of the Molten One       		----		RedbladeForgePlayer	RedbladeForgeFlarePlayer	RedbladeForgeEruptionPlayer
 Fragments of the Past         		----		AscendancyFragmentsOfThePastPlayer	AscendancyFragmentsOfThePastFragmentPlayer
 Fragments of the Past         		----		FragmentsOfThePastPlayer	FragmentsOfThePastFragmentPlayer
 Frostflame                    		----		FrostflameReservationPlayer	TriggeredFrostflamePlayer
@@ -1162,6 +1169,7 @@ Hollow Focus                  		----		HollowFocusPlayer
 Hollow Form                   		----		MetaHollowFormPlayer	SupportHollowFormPlayer
 Hollow Resonance              		----		HollowResonancePlayer
 Hollow Shell                  		----		HollowShellPlayer
+Holyflame Link                		----		HolyflameLinkPlayer
 Honourbound                   		----		HonourboundBladeEmpowermentPlayer	HonourboundBladeShockwavePlayer
 Ice Fragments                 		----		TriggeredIceFragmentsOnHitPlayer
 Idle Hands                    		----		IdleHandsPlayer
@@ -1233,6 +1241,7 @@ Runic Reprieve                		----		RunicReprievePlayer
 Runic Tempering               		----		RunicTemperingPlayer
 Ruzhan, the Blazing Sword     		----		SummonFireDjinnPlayer	CommandFireDjinnLivingBombPlayer
 Sand Blink                    		----		BlinkSandPlayer
+Sand of the Dunes             		----		SandDiskPlayer
 Scapegoat                     		----		ScapegoatPlayer	CreateShadeScapegoatPlayer
 Self Sacrifice                		----		SelfSacrificePlayer
 Shadow Illusion               		----		ShadowIllusionPlayer	ShadowIllusionSpawnPlayer	ExplodeShadowIllusionPlayer
@@ -1270,9 +1279,11 @@ Sword Slash                   		----		MeleeSwordSwordPlayer
 Tasalio's Charge              		----		TasaliosChargePlayer
 Tear Through Reality          		----		TearThroughRealityPlayer
 Temper Weapon                 		----		TemperWeaponPlayer	TemperWeaponCombustionPlayer
+Tempest of the Snowy Peaks    		----		MutewindTempestPlayer	MutewindTempestSnowballPlayer
 Temporal Rift                 		----		TemporalRiftPlayer
 The Stars Answer              		----		TheStarsAnswerPlayer	TheStarsAnswerCometPlayer
 Thundergod's Wrath            		----		MetaCastLightningSpellOnHitPlayer	SupportMetaCastLightningSpellOnHitPlayer
+Thunderous Impact             		----		TriggeredThunderousImpactPlayer
 Time Freeze                   		----		TimeFreezePlayer
 Time Snap                     		----		TimeSnapPlayer
 Triskelion Cascade            		----		TriskelionCascadePlayer
@@ -1286,6 +1297,7 @@ Void Illusion                 		----		VoidIllusionPlayer	VoidIllusionSpawnPlayer
 Voltaic Barrier               		----		VoltaicBarrierPlayer	VoltaicBarrierTriggeredChainLightningPlayer
 Wardbound Minions             		----		WardboundMinionsPlayer
 Warmth                        		----		WarmthPlayer
+Werewolf Pack                 		----		WerewolfPackPlayer
 Wild Protector                		----		WildProtectorPlayer
 Wildwood's Gifts              		----		AncientGiftsPlayer
 Withering Presence            		----		UniqueWitheringPresencePlayer
@@ -1328,10 +1340,7 @@ Abyssal Apparition            		----		TriggeredAbyssalApparitionPlayer
 Axe Slash                     		----		Melee1HAxePlayer
 Axe Slash                     		----		Melee2HAxePlayer
 Axe Slash                     		----		MeleeAxeAxePlayer
-Bastion of Light              		----		BastionOfLightPlayer
-Blades of the Blackguard      		----		WeaponmasterTriggeredBladePillarPlayer
 Blood Pool                    		----		TriggeredSandDiskBloodGroundPlayer
-Blood of the Arena            		----		WeaponmasterBloodLossReservationPlayer
 Claw Stab                     		----		MeleeClawClawPlayer
 Claw Stab                     		----		MeleeClawPlayer
 Command: {0}                  		----		CommandFireDjinnFireRunesPlayer
@@ -1345,26 +1354,17 @@ Command: {0}                  		----		CommandSquireWarcryPlayer
 Command: {0}                  		----		CommandWaterDjinnESRechargePlayer
 Command: {0}                  		----		CommandWaterDjinnGroundBurstPlayer
 Command: {0}                  		----		CommandWaterDjinnOasisPlayer
-Conduit of the Stormy Seas    		----		BrinerotConduitPlayer	BrinerotLivingLightningPlayer	BrinerotLivingLightningZapPlayer	BrinerotArcingLightningPlayer
-Empower Medallion             		----		EmpoweredMedallionPlayer
-Eternal Screams               		----		EternalScreamsPlayer
 Flail Strike                  		----		MeleeFlailPlayer
-Forge of the Molten One       		----		RedbladeForgePlayer	RedbladeForgeFlarePlayer	RedbladeForgeEruptionPlayer
 Gelid Palm                    		----		GelidPalmPlayer
 Grasp of Darkness             		----		EngulfedInDarknessFromHitWithChaosSkillsPlayer
 Harbinger of Madness          		----		HarbingerOfMadnessPlayer
 Herald of the Royal Queen     		----		UniqueAtziriHeraldPlayer
-Holyflame Link                		----		HolyflameLinkPlayer
 Ice Fragments                 		----		IceFragmentsPlayer
 Redirection                   		----		RedirectionPlayer
 Reflection                    		----		ReflectionPlayer
 Rending Dash                  		----		UniqueRendingDashPlayer
-Sand of the Dunes             		----		SandDiskPlayer
 Sanguine Revelry              		----		SanguineRevelryPlayer
 Smash to Smithereens          		----		SmashToSmithereensPlayer
 Summon Companion              		----		SummonMercenaryCompanionPlayer	SummonMercenaryCompanionSupportPlayer	UnloadAmmoPlayer
-Tempest of the Snowy Peaks    		----		MutewindTempestPlayer	MutewindTempestSnowballPlayer
-Thunderous Impact             		----		TriggeredThunderousImpactPlayer
 Virtuous Barrier              		----		VirtuousBarrierPlayer
-Werewolf Pack                 		----		WerewolfPackPlayer
 

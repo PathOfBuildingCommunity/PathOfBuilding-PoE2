@@ -584,7 +584,7 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Movement] then
 				condList["UsedMovementSkillRecently"] = true
 			end
-			if skillFlags.minion and not skillFlags.duration then
+			if skillFlags.minion and skillFlags.duration then
 				condList["UsedMinionSkillRecently"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
@@ -1492,12 +1492,16 @@ function calcs.perform(env, skipEHP)
 
 	local minionTypeCount, undeadMinionTypeCount, ammoTypeCount, grenadeTypeCount = 0, 0, 0, 0
 	local minionCount, minionType, undeadMinionType, ammoType, grenadeType = { }, { }, { }, { }, { }
+	local loyaltyRedirect
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		local skillFlags
 		if env.mode == "CALCS" then
 			skillFlags = activeSkill.activeEffect.statSetCalcs.skillFlags
 		else
 			skillFlags = activeSkill.activeEffect.statSet.skillFlags
+		end
+		if not loyaltyRedirect and activeSkill.skillData.loyaltyRedirect and activeSkill.minion and not skillFlags.disable then
+			loyaltyRedirect = activeSkill.skillData.loyaltyRedirect
 		end
 		if skillFlags.brand then
 			local attachLimit = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "BrandsAttachedLimit")
@@ -1617,7 +1621,7 @@ function calcs.perform(env, skipEHP)
 		end
 		env.modDB.multipliers["PersistentMinionTypes"] = minionTypeCount
 		env.modDB.multipliers["PersistentUndeadMinionTypes"] = undeadMinionTypeCount
-		ConPrintf("minionTypes: %d, undeadMinionTypes %d", minionTypeCount, undeadMinionTypeCount)
+		-- ConPrintf("minionTypes: %d, undeadMinionTypes %d", minionTypeCount, undeadMinionTypeCount)
 		if activeSkill.skillTypes[SkillType.CrossbowAmmoSkill] and not ammoType[activeSkill.activeEffect.grantedEffect.id] then
 			ammoTypeCount = ammoTypeCount + 1
 			ammoType[activeSkill.activeEffect.grantedEffect.id] = true
@@ -1996,12 +2000,13 @@ function calcs.perform(env, skipEHP)
 
 	local effectInc = modDB:Sum("INC", {actor = "player"}, "CharmEffect")
 	local effectIncMagic = modDB:Sum("INC", {actor = "player"}, "MagicCharmEffect")
-	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 3)
+	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6)
+
+	output.CharmLimit = charmLimit
 
 	-- charm breakdown
 	if breakdown then
 		output.CharmEffect = effectInc
-		output.CharmLimit = charmLimit
 	end
 
 
@@ -2054,17 +2059,28 @@ function calcs.perform(env, skipEHP)
 			end
 			return (a.id or 0) < (b.id or 0)
 		end)
+		local cannotUseCharms = modDB:Flag(nil, "CannotUseCharms")
+		local originalCharmLimit = charmLimit
 		for _, item in ipairs(orderedCharms) do
 			if charmLimit <= 0 then
 				break
 			end
+			-- Charms that cannot be used still fill their slots
 			charmLimit = charmLimit - 1
-			charmBuffsPerBase[item.baseName] = charmBuffsPerBase[item.baseName] or {}
-			charmConditions["UsingCharm"] = true
-			charmConditions["Using"..item.baseName:gsub("%s+", "")] = true
-			calcCharmMods(item, item.baseName, item.buffModList, item.modList, charmBuffs, charmBuffsPerBase)
+			if not cannotUseCharms then
+				charmBuffsPerBase[item.baseName] = charmBuffsPerBase[item.baseName] or {}
+				charmConditions["UsingCharm"] = true
+				charmConditions["Using"..item.baseName:gsub("%s+", "")] = true
+				calcCharmMods(item, item.baseName, item.buffModList, item.modList, charmBuffs, charmBuffsPerBase)
+			end
 		end
-		output.EmptyCharms = charmLimit
+		local equippedCount = 0
+		if env.equippedCharms then
+			for _ in pairs(env.equippedCharms) do
+				equippedCount = equippedCount + 1
+			end
+		end
+		output.EmptyCharms = m_max(0, originalCharmLimit - equippedCount)
 		for charmCond, status in pairs(charmConditions) do
 			modDB.conditions[charmCond] = status
 		end
@@ -3408,9 +3424,10 @@ function calcs.perform(env, skipEHP)
 	end
 	modDB.multipliers["CurseOnEnemy"] = #cursesInCurseSlots
 	for _, slot in ipairs(curseSlots) do
-		enemyDB.conditions["Cursed"] = true
 		if slot.isMark then
 			enemyDB.conditions["Marked"] = true
+		else
+			enemyDB.conditions["Cursed"] = true
 		end
 		if slot.modList then
 			enemyDB:AddList(slot.modList)
@@ -3661,7 +3678,11 @@ function calcs.perform(env, skipEHP)
 				end
 				calcs.doActorLifeManaSpirit(minion, true)
 				totalLife = totalLife + minion.output.Life
-				t_insert(lifeList, { name = minion.minionData and minion.minionData.name or activeSkill.activeEffect.grantedEffect.name, life = minion.output.Life })
+				t_insert(lifeList, {
+					name = minion.minionData and minion.minionData.name or activeSkill.activeEffect.grantedEffect.name,
+					life = minion.output.Life,
+					loyaltyRedirect = activeSkill.skillData.loyaltyRedirect,
+				})
 			end
 		end
 		return totalLife, lifeList
@@ -3678,12 +3699,18 @@ function calcs.perform(env, skipEHP)
 	end
 
 	-- Total life of damageable companions, for "% of Damage from Hits is taken from your Companion's Life before you"
-	if not skipEHP and modDB:HasMod("BASE", nil, "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected") and not modDB:Override(nil, "TotalCompanionLife") then
+	local globalCompanionRedirect = modDB:HasMod("BASE", nil, "TakenFromCompanionBeforeYou", "TakenFromCompanionBeforeYouFromDeflected")
+	if not skipEHP and (globalCompanionRedirect or loyaltyRedirect) and not modDB:Override(nil, "TotalCompanionLife") then
 		local totalCompanionLife, companionLifeList = calcMinionLifePool(env, buffs, function(activeSkill)
 			return activeSkill.skillTypes[SkillType.Companion] and not activeSkill.skillTypes[SkillType.MinionsAreUndamagable]
+				and (globalCompanionRedirect or activeSkill.skillData.loyaltyRedirect)
 		end)
 		modDB:NewMod("TotalCompanionLife", "BASE", totalCompanionLife, "Companions")
 		env.player.companionLifeList = companionLifeList
+	end
+	-- Loyalty and Romira's Requital share damage across all supported companions
+	if loyaltyRedirect then
+		modDB:NewMod("TakenFromCompanionBeforeYou", "BASE", loyaltyRedirect, "Supported Companions")
 	end
 
 	if enemyDB:Flag(env.player.mainSkill.skillCfg, "AbyssalWasted") then
