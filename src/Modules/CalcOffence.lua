@@ -4662,13 +4662,11 @@ function calcs.offence(env, actor, activeSkill)
 						damageTypeHitMax = damageTypeHitMax * effMult
 						damageTypeHitAvg = damageTypeHitAvg * effMult
 						output[damageType.."EffMult"] = effMult
-						local breakdownResist = invertChance > 0 and resist or normalHitResist
-						if pass == 2 and breakdown and (effMult ~= 1 or sourceRes ~= damageType or invertChance > 0) and cannotElePenIgnore then
+						if pass == 2 and breakdown and (effMult ~= 1 or pen ~= 0 or sourceRes ~= damageType or invertChance > 0 or normalHitResist ~= resist) then
+							local ignored = not cannotElePenIgnore and ignoreNonNegativeEleRes and resist >= 0 and invertChance == 0
+							local breakdownPen = (cannotElePenIgnore or ignored) and 0 or pen
 							t_insert(breakdown[damageType], s_format("x %.3f ^8(effective DPS modifier)", effMult))
-							breakdown[damageType.."EffMult"] = breakdown.effMult(damageType, breakdownResist, 0, takenInc, effMult, takenMore, sourceRes, usesResistance, invertChance, minPen, effectiveResist, normalHitResist, invertedHitResist)
-						elseif pass == 2 and breakdown and (effMult ~= 1 or (resist - pen) < minPen or sourceRes ~= damageType or invertChance > 0) then
-							t_insert(breakdown[damageType], s_format("x %.3f ^8(effective DPS modifier)", effMult))
-							breakdown[damageType.."EffMult"] = breakdown.effMult(damageType, breakdownResist, pen, takenInc, effMult, takenMore, sourceRes, usesResistance, invertChance, minPen, effectiveResist, normalHitResist, invertedHitResist)
+							breakdown[damageType.."EffMult"] = breakdown.effMult(damageType, resist, breakdownPen, takenInc, effMult, takenMore, sourceRes, usesResistance and not ignored, invertChance, minPen, effectiveResist, normalHitResist, invertedHitResist)
 						end
 					end
 					if pass == 2 and breakdown then
