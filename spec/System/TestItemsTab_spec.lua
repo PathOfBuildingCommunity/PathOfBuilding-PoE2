@@ -49,6 +49,31 @@ describe("TestItemsTab", function()
 		comparison:revert()
 	end)
 
+	it("filters Craft Item bases by label, implicit and charm buff", function()
+		build.itemsTab:CraftItem()
+		local controls = main.popups[1].controls
+		main:ClosePopup()
+
+		local function search(itemType, query)
+			local base = controls.base
+			base:ResetSearch()
+			controls.type:SetSel(isValueInArray(controls.type.list, itemType))
+			for char in query:gmatch(".") do
+				base:OnSearchChar(char)
+			end
+			local labels = { }
+			for index = 1, base:GetDropCount() do
+				labels[index] = base.list[base:DropIndexToListIndex(index)].label
+			end
+			return labels
+		end
+
+		assert.same({ "Ruby Ring" }, search("Ring", "ruby fire resistance"))
+		assert.same({ "Thawing Charm" }, search("Charm", "immune to freeze"))
+		assert.same({ "Runeforged Ornate Buckler (Level 65)", "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler"))
+		assert.same({ "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler level 54 parry"))
+	end)
+
 	describe("Crafted affix limits", function()
 		local cannon = [[Rarity: RARE
 Test Cannon
