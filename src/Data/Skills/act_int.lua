@@ -28854,6 +28854,17 @@ skills["JaggedEdgePlayer"] = {
 			label = "Jagged Edge",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "jagged_edge",
+			statMap = {
+				["skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage"] = {
+					mod("PhysicalMin", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+				},
+				["skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"] = {
+					mod("PhysicalMax", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+				},
+				["skill_buff_grants_maximum_jagged_edges_+"] = {
+					mod("Multiplier:JaggedEdgeShardsLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
