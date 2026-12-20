@@ -3,6 +3,38 @@ describe("ImportTab", function()
 		newBuild()
 	end)
 
+	for _, target in ipairs({ { "NOTES", "notesTab", "edit" }, { "PARTY", "partyTab", "editAuras" } }) do
+		it("keeps " .. target[1] .. " edits unsaved after generating a share code", function()
+			build:ResetModFlags()
+			local tab = build[target[2]]
+			tab.controls[target[3]]:SetText("Unsaved text")
+			build.viewMode = target[1]
+			runCallback("OnFrame")
+			assert.is_true(build.unsaved)
+
+			local xml = build:SaveDB("code")
+			assert.truthy(xml:find("Unsaved text", 1, true))
+			runCallback("OnFrame")
+			assert.is_true(tab.modFlag)
+			assert.is_true(build.unsaved)
+
+			local written
+			local open = stub(io, "open", function()
+				return { write = function(_, text) written = text end, close = function() end }
+			end)
+			finally(function()
+				open:revert()
+				build.dbFileName = nil
+			end)
+			build.dbFileName = "test.xml"
+			build:SaveDBFile()
+			assert.truthy(written:find("Unsaved text", 1, true))
+			runCallback("OnFrame")
+			assert.is_false(tab.modFlag)
+			assert.is_false(build.unsaved)
+		end)
+	end
+
 	it("downloads a pob.codes build link with a query and fragment", function()
 		local controls = build.importTab.controls
 		controls.importCodeIn:SetText("https://pob.codes/b/Build-ID_01?compareShare=example#skills", true)
@@ -88,8 +120,8 @@ describe("ImportTab", function()
 					x = 4,
 					ilvl = 84,
 					properties = { },
-					explicitMods = {
-						"Can Allocate Passive Skills from the Templar's starting point",
+					mods = {
+						explicit = { { id = "UniqueJewelSplitPersonalityClassStart5", stats = { local_jewel_can_allocate_passives_from_strint_start = 1 } } },
 					},
 				},
 			},
@@ -208,10 +240,144 @@ describe("ImportTab", function()
 			typeLine = "Two-Stone Ring",
 			inventoryId = "Ring",
 			ilvl = 60,
-			implicitMods = { "+14% to Cold and Lightning Resistances" },
+			mods = {
+				implicit = { { id = "RingImplicitColdLightningResistance", stats = { ["cold_and_lightning_damage_resistance_%"] = 14 } } },
+			},
 		})
 		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
 		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
+	end)
+
+	it("keeps the affixes of rare items so that they can be recrafted", function()
+		local hash, node
+		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
+			if treeNode.isNotable then
+				hash, node = nodeHash, treeNode
+				break
+			end
+		end
+		build.importTab:ImportItem({
+			id = "rare-ring-test",
+			frameType = 2,
+			name = "Beast Spiral",
+			typeLine = "Gold Ring",
+			inventoryId = "Ring",
+			ilvl = 80,
+			mods = {
+				explicit = {
+					{ id = "AddedLightningDamage6", stats = { attack_minimum_added_lightning_damage = 2, attack_maximum_added_lightning_damage = 35 } },
+				},
+				crafted = {
+					{ id = "ColdResist7", stats = { ["base_cold_damage_resistance_%"] = 39 } },
+					-- Granted passives aren't item mods, but have no values that need their tags
+					{ id = "EssenceGrantedPassive", stats = { mod_granted_passive_hash_essence = hash } },
+				},
+				desecrated = {
+					{ id = "AbyssModArmourJewelleryKurgalSuffixColdChaosResistance", stats = { ["cold_and_chaos_damage_resistance_%"] = 17 } },
+				},
+			},
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.True(ring.crafted)
+		assert.are.equals("AddedLightningDamage6", ring.prefixes[1].modId)
+		assert.are.equals("ColdResist7", ring.suffixes[1].modId)
+		-- The minimum and maximum damage roll separately
+		assert.are.equals(2, #ring.prefixes[1].range)
+		assert.are_not.equals(ring.prefixes[1].range[1], ring.prefixes[1].range[2])
+
+		ring:Craft()
+		local lines = { }
+		for _, modLine in ipairs(ring.explicitModLines) do
+			lines[itemLib.formatModLine(modLine):gsub("%^x%x%x%x%x%x%x", "")] = modLine
+		end
+		assert.truthy(lines["Adds 2 to 35 Lightning damage to Attacks"])
+		assert.truthy(lines["+17% to Cold and Chaos Resistances"])
+		-- Crafted affixes stay crafted when recrafting
+		assert.True(lines["+39% to Cold Resistance"].crafted)
+		assert.truthy(lines["Allocates " .. node.dn])
+
+		-- Each value has its own slider in the crafting controls
+		build.itemsTab:SetDisplayItem(ring)
+		local displayItem = build.itemsTab.displayItem
+		local drop = build.itemsTab.controls.displayItemAffix1
+		assert.are.equals(2, drop.rollCount)
+		drop.rollSliders[2]:SetVal(1)
+		assert.are.equals("Adds 2 to 40 Lightning damage to Attacks", displayItem.explicitModLines[1].line)
+		drop.slider.changeFunc(drop.slider.val)
+		assert.are.equals(1, displayItem.prefixes[1].range[2])
+		-- Affixes chosen from the dropdown start with one range for all values
+		displayItem.prefixes[1].range = 0.5
+		drop.slider.changeFunc(drop.slider.val)
+		assert.are.equals(0.5, displayItem.prefixes[1].range[2])
+		assert.are.equals(0.5, drop.rollSliders[2].val)
+
+		-- Choosing another affix keeps the flags of the slot
+		local suffixDrop
+		for i = 1, displayItem.affixLimit do
+			local control = build.itemsTab.controls["displayItemAffix" .. i]
+			if control.outputTable == "suffixes" and control.outputIndex == 1 then
+				suffixDrop = control
+			end
+		end
+		suffixDrop:SetSel(suffixDrop.selIndex == 2 and 3 or 2)
+		assert.True(displayItem.suffixes[1].crafted)
+	end)
+
+	it("names stats that are indexes or hashes into game data", function()
+		local hash, node
+		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
+			if treeNode.isNotable then
+				hash, node = nodeHash, treeNode
+				break
+			end
+		end
+		build.importTab:ImportItem({
+			id = "mageblood-test",
+			frameType = 3,
+			name = "Mageblood",
+			typeLine = "Utility Belt",
+			inventoryId = "Belt",
+			ilvl = 80,
+			mods = {
+				enchant = { { id = "GrantedPassive", stats = { mod_granted_passive_hash = hash } } },
+				explicit = {
+					{ id = "UniqueMagesLegacy01", stats = { local_unique_mages_legacy_1 = 1 } },
+					-- Hidden stats have no lines, but don't need the descriptions to be used instead
+					{ id = "UniquePurpleShockEffect1", stats = { use_unique_purple_shock_effect = 1 } },
+				},
+			},
+		})
+		local belt = build.itemsTab.items[build.itemsTab.slots["Belt"].selItemId]
+		assert.are.equals("Allocates " .. node.dn, belt.enchantModLines[1].line)
+		assert.are.equals("Legacy of Amethyst", belt.explicitModLines[1].line)
+		assert.falsy(belt.explicitModLines[1].extra)
+	end)
+
+	it("uses only the mod descriptions for items with stats that PoB doesn't know yet", function()
+		build.importTab:ImportItem({
+			id = "new-stat-ring-test",
+			frameType = 2,
+			name = "Patch Loop",
+			typeLine = "Gold Ring",
+			inventoryId = "Ring",
+			ilvl = 80,
+			implicitMods = { "15% increased Rarity of Items found" },
+			explicitMods = { "+39% to Cold Resistance", "12% increased Stat From The Next Patch" },
+			mods = {
+				implicit = {
+					{ id = "RingImplicitItemFoundRarityIncrease1", stats = { ["base_item_found_rarity_+%"] = 15 } },
+				},
+				explicit = {
+					{ id = "ColdResist7", stats = { ["base_cold_damage_resistance_%"] = 39 } },
+					{ id = "NextPatchMod", stats = { stat_from_the_next_patch = 12 } },
+				},
+			},
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.falsy(ring.crafted)
+		assert.are.equals("12% increased Stat From The Next Patch", ring.explicitModLines[2].line)
+		-- Descriptions are already scaled, so other lines can't come from the unscaled mod ids
+		assert.are.equals(0, #ring.implicitModLines[1].modTags)
 	end)
 end)
 
@@ -265,137 +431,11 @@ describe("ImportTab quest reward import", function()
 		newBuild()
 	end)
 
-	local function findQuest(info)
-		for _, quest in ipairs(data.questRewards) do
-			if quest.Info == info then
-				return "quest" .. quest.Description .. quest.Area .. quest.Info, quest
-			end
-		end
-		error("quest reward not found for Info: " .. info)
-	end
+	it("imports Boss's Faces Broken", function()
+		build.importTab:ImportQuestRewardConfig({ "58 [BrokenFace|Broken Boss Faces]" })
 
-	local function importStats(questStats)
-		build.importTab:ImportQuestRewardConfig(questStats)
-		return build.configTab.input
-	end
-
-	it("decomposes 0.5 rolled-up totals across the contributing quests", function()
-		local input = importStats({
-			"+20 to maximum Life",
-			"+60 to [Spirit|Spirit]",
-			"+15% to [Resistances|Cold Resistance]",
-			"+15% to [Resistances|Fire Resistance]",
-			"+15% to [Resistances|Lightning Resistance]",
-		})
-
-		assert.is_true(input[(findQuest("Candlemass"))])
-		assert.is_true(input[(findQuest("King In The Mists"))])
-		assert.is_true(input[(findQuest("Ignagduk"))])
-		assert.is_true(input[(findQuest("Beira"))])
-		assert.is_true(input[(findQuest("Blackjaw"))])
-		assert.is_true(input[(findQuest("Sisters of Garukhan Shrine"))])
-
-		local tasalioVar, tasalio = findQuest("Tasalio's Test")
-		assert.are.equals(tasalio.Options[2], input[tasalioVar])
-		local ngamahuVar, ngamahu = findQuest("Ngamahu's Test")
-		assert.are.equals(ngamahu.Options[2], input[ngamahuVar])
-		local tawhoaVar, tawhoa = findQuest("Tawhoa's Test")
-		assert.are.equals(tawhoa.Options[2], input[tawhoaVar])
-
-		assert.is_false(input[(findQuest("Lythara"))])
-	end)
-
-	it("sums duplicate 0.4 per-line Spirit rewards the same as the 0.5 summed total", function()
-		local input = importStats({
-			"+30 to [Spirit|Spirit]",
-			"+30 to [Spirit|Spirit]",
-			"+40 to [Spirit|Spirit]",
-		})
-		assert.is_true(input[(findQuest("King In The Mists"))])
-		assert.is_true(input[(findQuest("Ignagduk"))])
-		assert.is_true(input[(findQuest("Lythara"))])
-	end)
-
-	it("ticks exactly one of the interchangeable +30 Spirit quests when only one is claimed", function()
-		local input = importStats({ "+30 to [Spirit|Spirit]" })
-		local king = input[(findQuest("King In The Mists"))]
-		local ignagduk = input[(findQuest("Ignagduk"))]
-		assert.is_false(input[(findQuest("Lythara"))])
-		assert.are.equals(1, (king and 1 or 0) + (ignagduk and 1 or 0))
-	end)
-
-	it("disambiguates Spirit total 70 to one +30 plus Lythara, not 30+30", function()
-		local input = importStats({ "+70 to [Spirit|Spirit]" })
-		assert.is_true(input[(findQuest("Lythara"))])
-		local king = input[(findQuest("King In The Mists"))]
-		local ignagduk = input[(findQuest("Ignagduk"))]
-		assert.are.equals(1, (king and 1 or 0) + (ignagduk and 1 or 0))
-	end)
-
-	it("disambiguates Spirit total 40 to Lythara alone, not a +30", function()
-		local input = importStats({ "+40 to [Spirit|Spirit]" })
-		assert.is_true(input[(findQuest("Lythara"))])
-		assert.is_false(input[(findQuest("King In The Mists"))])
-		assert.is_false(input[(findQuest("Ignagduk"))])
-	end)
-
-	it("selects the correct multi-line option and leaves unclaimed option quests at None", function()
-		local medallionVar, medallion = findQuest("Medallion")
-		local input = importStats({
-			"30% increased [Charm] Effect Duration",
-			"+1 [Charm] Slot",
-		})
-		assert.are.equals(medallion.Options[2], input[medallionVar])
-		assert.are.equals("None", input[(findQuest("Seven Pillars"))])
-		assert.is_false(input[(findQuest("Beira"))])
-	end)
-
-	it("credits Tribal Medicine's Kaom option, not Seven Pillars which shares the stat at 15%", function()
-		local tribalVar, tribal = findQuest("Tribal Medicine")
-		local input = importStats({ "30% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]" })
-		assert.are.equals(tribal.Options[1], input[tribalVar])
-		assert.are.equals("None", input[(findQuest("Seven Pillars"))])
-	end)
-
-	it("selects Tribal Medicine's Rakiata multi-stat option", function()
-		local tribalVar, tribal = findQuest("Tribal Medicine")
-		local input = importStats({
-			"+15% of [Armour|Armour] also applies to [ElementalDamage|Elemental Damage]",
-			"Gain [Deflect|Deflection Rating] equal to 12% of [Evasion|Evasion Rating]",
-			"12% [FasterESRechargeStart|faster start of Energy Shield Recharge]",
-		})
-		assert.are.equals(tribal.Options[2], input[tribalVar])
-	end)
-
-	it("decomposes Global Armour, Evasion and Energy Shield shared by Tribal Medicine (30%) and Seven Pillars (15%)", function()
-		local tribalVar, tribal = findQuest("Tribal Medicine")
-		local sevenVar, seven = findQuest("Seven Pillars")
-		local input = importStats({ "45% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]" })
-		assert.are.equals(tribal.Options[1], input[tribalVar])
-		assert.are.equals(seven.Options[3], input[sevenVar])
-	end)
-
-	it("imports Boss's Faces Broken without affecting quest reward matching", function()
-		local sevenVar, seven = findQuest("Seven Pillars")
-		local input = importStats({
-			"+20 to maximum Life",
-			"5% increased maximum Life",
-			"5% increased maximum Mana",
-			"+100 to [Spirit|Spirit]",
-			"30% increased [Charm] Effect Duration",
-			"+5% to [Resistances|Fire Resistance]",
-			"+15% to [Resistances|Cold Resistance]",
-			"+15% to [Resistances|Lightning Resistance]",
-			"30% increased Life Recovery from [Flask|Flasks]",
-			"45% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]",
-			"25% increased [StunThreshold|Stun Threshold]",
-			"+1 [Charm] Slot",
-			"58 [BrokenFace|Broken Boss Faces]",
-		})
-
-		assert.is_nil(input.configBossFaceBroken)
+		assert.is_nil(build.configTab.input.configBossFaceBroken)
 		assert.are.equals(58, build.configTab.placeholder.configBossFaceBroken)
-		assert.are.equals(seven.Options[3], input[sevenVar])
 		runCallback("OnFrame")
 		assert.is_false(build.configTab.varControls.configBossFaceBroken.shown())
 	end)

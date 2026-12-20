@@ -9,10 +9,7 @@ describe("TestDefence", function()
 	
 	local function pob1and2Compat()
 		build.configTab.input.customMods = build.configTab.input.customMods.."\n\z
-		5% reduced maximum life\n\z
-		5% reduced maximum mana\n\z
-		-2 to life\n\z
-		-10% to elemental resistances\n\z
+		+18 to life\n\z
 		-60% to chaos resistance\n\z
 		+2 to mana\n\z
 		"
@@ -29,6 +26,16 @@ describe("TestDefence", function()
 		local _, takenDamages = takenHitFromTypeMaxHit(type, enemyDamageMulti)
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
+
+	it("keeps reserved Life without granting Low Life under Chaos Inoculation", function()
+		build.configTab.input.customMods = "Chaos Inoculation\nReserves 25% of Life"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equal(1, build.calcsTab.mainOutput.LifeReserved)
+		assert.are.equal(0, build.calcsTab.mainOutput.LifeUnreserved)
+		assert.is_falsy(build.calcsTab.mainEnv.modDB:GetCondition("LowLife"))
+	end)
 
 	it("reserves Nightguard from Embrace the Night independently of Darkness", function()
 		build.characterLevelAutoMode = false
@@ -932,12 +939,30 @@ describe("TestDefence", function()
 			assert.are.near(mainSkillCompanionLife, output.TotalCompanionLife, 1)
 		end)
 
-		it("stacks Loyalty's redirect from multiple companion skills", function()
+		it("shares Loyalty's redirect across supported companions", function()
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1\nLoyalty 1/0  1")
+			runCallback("OnFrame")
+			local firstLife = build.calcsTab.calcsOutput.TotalCompanionLife
+
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Moray 20/0  1\nLoyalty 1/0  1")
 			runCallback("OnFrame")
 
-			assert.are.equals(20, build.calcsTab.calcsOutput.CompanionAllyDamageMitigation)
+			local output = build.calcsTab.calcsOutput
+			assert.are.equals(10, output.CompanionAllyDamageMitigation)
+			assert.is_true(output.TotalCompanionLife > firstLife)
+
+			build.skillsTab.socketGroupList[2].gemList[2].enabled = false
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equals(firstLife, build.calcsTab.calcsOutput.TotalCompanionLife)
+
+			build.configTab.input.customMods = "5% of Damage from Hits is taken from your Damageable Companion's Life before you"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			output = build.calcsTab.calcsOutput
+			assert.are.equals(15, output.CompanionAllyDamageMitigation)
+			local secondLife = build.calcsTab.calcsEnv.player.companionLifeList[2].life
+			assert.are.near(firstLife + secondLife / 3, output.TotalCompanionLife, 0.001)
 		end)
 
 		it("does not count global companion redirect once per companion skill", function()

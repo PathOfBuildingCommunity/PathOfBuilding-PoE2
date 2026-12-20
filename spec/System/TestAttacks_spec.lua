@@ -89,6 +89,39 @@ describe("TestAttacks", function()
 		assert.are.equals(baseSpellCritMulti, build.calcsTab.mainOutput.CritMultiplier)
 	end)
 
+	it("Glacial Cascade Final Burst deals more damage to Frozen enemies", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Wrapped Quarterstaff
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Glacial Cascade 19/0  1")
+		build.mainSocketGroup = 1
+		-- select the Final Burst stat set
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { GlacialCascadePlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		local statSet = mainSkill.activeEffect.statSet.statSet
+		assert.are.equals("Final Burst", statSet.label)
+		local consumeFreeze = statSet.levels[19][1]
+		assert.True(consumeFreeze > 0)
+		local baseMore = mainSkill.skillModList:More(mainSkill.skillCfg, "Damage")
+		local baseHit = build.calcsTab.mainOutput.MainHand.AverageHit
+		assert.True(baseHit > 0)
+
+		build.configTab.input.conditionEnemyFrozen = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		local frozenMore = mainSkill.skillModList:More(mainSkill.skillCfg, "Damage")
+		assert.True(math.abs(frozenMore / baseMore - (1 + consumeFreeze / 100)) < 1e-9)
+		-- hit damage is rounded, so only check it went up by roughly the same amount
+		assert.True(build.calcsTab.mainOutput.MainHand.AverageHit / baseHit > 1 + consumeFreeze / 100 - 0.1)
+	end)
+
 	it("Herald of Blood explosion is affected by increased Area of Effect for Attacks (issue #2573)", function()
 		-- the explosion needs a usable weapon equipped
 		build.itemsTab:CreateDisplayItemFromRaw([[

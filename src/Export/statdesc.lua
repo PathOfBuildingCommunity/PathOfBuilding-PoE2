@@ -1,4 +1,6 @@
 local nk = { }
+-- Exported by Scripts/statLookups.lua
+local statLookups = LoadModule("../Data/StatLookups")
 
 local statDescriptor
 local statDescriptors = { }
@@ -370,6 +372,13 @@ function describeStats(stats)
 				elseif spec.k == "plus_two_hundred" then
 					val[spec.v].min = val[spec.v].min + 200
 					val[spec.v].max = val[spec.v].max + 200
+				elseif statLookups[spec.k] then
+					local name = val[spec.v].min == val[spec.v].max and statLookups[spec.k][val[spec.v].min]
+					if name then
+						val[spec.v].min = name
+						val[spec.v].max = name
+						val[spec.v].fmt = "s"
+					end
 				elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 				elseif spec.k then
 					print("Unknown description function: %s", spec.k)

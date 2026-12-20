@@ -3,6 +3,17 @@
 return {
 -- Helmet: Armour
 [[
+Abyssus
+Goliath Greathelm
+League: Conquerors of Wraeclast
+UniqueAllAttributes5
+UniqueCriticalStrikeChance7
+UniqueDestroyEnemiesOnKillingBlow1
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent35
+UniqueRageAlsoGrantsAddedPhysicalDamage1
+UniqueRageAlsoGrantsIncreasedDamageTaken1
+UniqueRageAlsoGrantsLifeOnKill1
+]],[[
 Black Sun Crest
 Wrapped Greathelm
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent8
@@ -13,22 +24,33 @@ UniquePercentageIntelligence1
 ]],[[
 Blood Price
 Fierce Greathelm
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
 UniqueEnemiesInPresenceReservesLife1
-UniqueLifeRegeneration18
-UniqueStunThreshold17
-UniquePresenceRadius3
+{version:1}UniqueLifeRegeneration18
+{version:1}UniqueStunThreshold17
+{version:1}UniquePresenceRadius3
+{version:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26[80,120]
+{version:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
+{version:2}ExtraBlood
+{version:2}UniqueAttacksGainAddedPhysicalFromPercentLifeCosts1
+{version:2}UniqueBloodMagic2
+{version:2}UniqueIncreasedLife61
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
-Variant: Pre 0.1.1
-Variant: Current
-UniqueIncreasedAccuracy5
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:1,2}UniqueIncreasedAccuracy5
 UniqueIncreasedLife27
-{variant:2}UniqueFireResist28
+{version:2,3}UniqueFireResist28
 UniqueLightRadius11
 UniqueLifeLeechToAllies1
+{version:3}UniqueLifeLeechAlsoBasedOnFireDamage1
+{version:3}UniqueLifeLeechPhysicalAgainstIgnitedEnemies1
+{version:3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent37
 ]],[[
 Deidbell
 Elite Greathelm
@@ -42,16 +64,20 @@ UniqueWarcryAreaOfEffect1
 ]],[[
 Ezomyte Peak
 Soldier Greathelm
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7
-{variant:1}UniqueIncreasedLife11[30,50]
-{variant:2}UniqueIncreasedLife11
-{variant:2}UniqueLifeRegeneration13
-UniqueAreaOfEffect1
-UniqueUnwaveringStance1
+{version:1}UniqueIncreasedLife11[30,50]
+{version:2,3}UniqueIncreasedLife11
+{version:2,3}UniqueLifeRegeneration13
+{version:1,2}UniqueAreaOfEffect1[10,20]
+{version:1,2}UniqueUnwaveringStance1
+{version:3}UniqueAreaOfEffect1
+{version:3}UniqueStunThreshold21
+{version:3}UniqueUnwaveringStanceBuffs1
 ]],[[
-Horns of Bynden
+Horns of Brynden
 Rusted Greathelm
 Variant: Pre 0.1.1
 Variant: Current
@@ -79,19 +105,26 @@ UniqueIncreasedStunThresholdPerRage1
 [[
 Alpha's Howl
 Plumed Cap
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent18
-UniqueIncreasedSpirit4
+{version:1}UniqueIncreasedSpirit4[100,100]
 UniqueColdResist16
 UniqueDoublePresenceRadius1
+{version:2}UniqueIncreasedSpirit4
+{version:2}UniquePackleader1
+{version:2}UniqueWerewolfPackSkill1
 ]],[[
 The Black Insignia
 Corsair Cap
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 UniqueLocalIncreasedEvasionRatingPercent24
 UniqueItemFoundRarityIncrease20
 UniqueLightningResist24
 UniqueTailwindOnCriticalStrike1
-UniqueLoseTailwindOnHit1
+{version:1}UniqueLoseTailwindOnHit1
 ]],[[
 Constricting Command
 Viper Cap
@@ -106,16 +139,20 @@ UniqueLifeRegeneration20
 ]],[[
 Elevore
 Hunter Hood
-Variant: Pre 0.1.1
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent21
-{variant:1}UniqueDexterity26[10,20]
-{variant:2,3}UniqueDexterity26
-{variant:1,2}UniqueCharmChargeGeneration1[30,30]
-{variant:3}UniqueCharmChargeGeneration1
-{variant:2}UniqueGlobalAdditionalCharm1[1,1]
-{variant:3}UniqueGlobalAdditionalCharm1
+{version:1}UniqueDexterity26[10,20]
+{version:2,3,4}UniqueDexterity26
+{version:1,2}UniqueCharmChargeGeneration1[30,30]
+{version:3}UniqueCharmChargeGeneration1
+{version:2}UniqueGlobalAdditionalCharm1[1,1]
+{version:3}UniqueGlobalAdditionalCharm1
+{version:4}UniqueLifePerEquippedCharm1
+{version:4}UniqueCharmsNoCharges2
+{version:4}UniqueUseRandomCharmWhenYouDeflect1
 ]],[[
 Goldrim
 Felt Cap
@@ -144,20 +181,28 @@ UniqueManaRegeneration4
 ]],[[
 Myris Uxor
 Covert Hood
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent14
 UniqueIncreasedAccuracy6
 UniqueIncreasedMana18
-UniqueCullingStrikeThreshold1
+{version:1}UniqueCullingStrikeThreshold1
+{version:2}UniqueHasExecutioner1
 ]],[[
 Radiant Grief
 Lace Hood
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueLocalIncreasedEvasionRatingPercent1
-UniqueFireResist15
+{version:1,2}UniqueFireResist15[15,25]
 UniqueLightRadius10
-{variant:1}UniqueIgniteEnemiesInPresence1[100,100]
-{variant:2}UniqueIgniteEnemiesInPresence1
+{version:1}UniqueIgniteEnemiesInPresence1[100,100]
+{version:2}UniqueIgniteEnemiesInPresence1[200,200]
+{version:3}UniqueFireResist15
+{version:3}UniqueGrantsRadianceSkill1
+{version:3}UniqueIncreasedLife65
+{version:3}UniqueLightRadiusToIgniteMagnitude1
 ]],[[
 Starkonja's Head
 Leatherbound Hood
@@ -223,15 +268,15 @@ UniqueLightRadius1
 Indigon
 Magus Tiara
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedEnergyShieldPercent26[60,100]
-{variant:2}UniqueLocalIncreasedEnergyShieldPercent26
+Version: Pre 0.4.0
+Version: Current
+{version:1}UniqueLocalIncreasedEnergyShieldPercent26[60,100]
+{version:2}UniqueLocalIncreasedEnergyShieldPercent26
 UniqueIncreasedMana49
-{variant:1}UniqueSpellDamagePerManaSpent1[35,50]
-{variant:2}UniqueSpellDamagePerManaSpent1
-{variant:1}UniqueManaCostPerManaSpent1[35,50]
-{variant:2}UniqueManaCostPerManaSpent1
+{version:1}UniqueSpellDamagePerManaSpent1[35,50]
+{version:2}UniqueSpellDamagePerManaSpent1
+{version:1}UniqueManaCostPerManaSpent1[35,50]
+{version:2}UniqueManaCostPerManaSpent1
 UniqueCannotRecoverManaExceptRegen1
 ]],[[
 Mask of the Stitched Demon
@@ -328,7 +373,7 @@ Variant: Current
 {variant:1}UniqueFireResist11[0,5]
 {variant:1}UniqueColdResist13[0,5]
 {variant:1}UniqueLightningResist9[0,5]
-{variant:1}UniqueLifeRegeneration5[0,3]
+{variant:1}UniqueLifeRegeneration5[0,180]
 {variant:2}UniqueLocalIncreasedPhysicalDamageReductionRating1
 {variant:2}UniqueLocalIncreasedEvasionRating3
 {variant:2}UniqueLocalIncreasedEnergyShield5
@@ -364,6 +409,16 @@ UniqueLocalIncreasedArmourAndEvasion20
 UniqueIncreasedMana25
 UniqueLightningResist15
 UniqueAccuracyUnaffectedDistance1
+]],[[
+The Honoured Dead
+Closed Helm
+League: Conquerors of Wraeclast
+UniqueChaosResist12
+UniqueCriticalHitsBreakArmour1
+UniqueFullyArmourBrokenNonUniqueEnemiesCountAsFullLife1
+UniqueIncreasedLife64
+UniqueLocalIncreasedArmourAndEvasion12
+UniqueMovementVelocity12
 ]],[[
 The Smiling Knight
 Cowled Helm
@@ -436,17 +491,30 @@ UniqueEnemiesInPresenceLowLife1
 ]],[[
 Keeper of the Arc
 Spiritbone Crown
+LevelReq: 62
 Source: Drops from unique{Olroth, Origin of the Fall}
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
-{variant:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
-{variant:3}UniqueLocalIncreasedArmourAndEnergyShield17
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
+{version:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
+{version:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
+{version:3,4}UniqueLocalIncreasedArmourAndEnergyShield17
 UniqueLifeRegeneration10
 UniqueManaRegeneration26
-{variant:1}UniqueAlternatingDamageTaken1[-30,-30]
-{variant:2,3}UniqueAlternatingDamageTaken1
+{version:1}UniqueAlternatingDamageTaken1[-30,-30]
+{version:2,3}UniqueAlternatingDamageTaken1[-40,-40]
+{version:4}UniqueKeeperAlternatingDamageTaken1
+]],[[
+The Hallowed Monarch
+Lavish Crown
+League: Conquerors of Wraeclast
+UniqueAllAttributes20
+UniqueAllResistances31
+UniqueHolyflameLink1
+UniqueLightRadius23
+UniqueLinkedMinionsGainRareMonsterModsOnKill1
+UniqueLocalIncreasedArmourAndEnergyShield33
 ]],[[
 Vestige of Darkness
 Tenebrous Crown
@@ -477,6 +545,15 @@ UniqueDexterity13
 UniqueIntelligence14
 UniquePoisonOnCrit1
 ]],[[
+Fidelio
+Shaded Mask
+League: Conquerors of Wraeclast
+UniqueCurtainCall1
+UniqueDexterityAndIntelligence2
+UniqueLocalIncreasedEvasionAndEnergyShield22
+UniqueLuckyDeflectionIfBrokenStealthRecently1
+UniqueSurpriseEnemiesOnStealthLost1
+]],[[
 Glimpse of Chaos
 Tribal Mask
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
@@ -494,7 +571,7 @@ Variant: Pre 0.1.1
 Variant: Pre 0.5.0
 Variant: Current
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Wildwood's Gifts
+{variant:3}UniqueAncientGiftsSkill1
 UniqueIncreasedLife14
 UniqueAdditionalPhysicalDamageReduction1
 UniqueAllResistances4
@@ -523,10 +600,10 @@ UniqueBloodMagic1
 Mind of the Council
 Death Mask
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueLocalIncreasedEvasionAndEnergyShield16[60,90]
-{variant:2}UniqueLocalIncreasedEvasionAndEnergyShield16
+Version: Pre 0.4.0
+Version: Current
+{version:1}UniqueLocalIncreasedEvasionAndEnergyShield16[60,90]
+{version:2}UniqueLocalIncreasedEvasionAndEnergyShield16
 UniqueIncreasedMana42
 UniqueLightningResist25
 UniqueAttackManaCost1
@@ -558,14 +635,14 @@ UniqueChaosResist15
 Solus Ipse
 Grand Visage
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Current
 UniqueIncreasedMana34
 UniqueLightRadius15
-{variant:1}UniqueLocalArmourAndEvasionAndEnergyShield2[100,150]
-{variant:2}UniqueLocalArmourAndEvasionAndEnergyShield2
+{version:1}UniqueLocalArmourAndEvasionAndEnergyShield2[100,150]
+{version:2}UniqueLocalArmourAndEvasionAndEnergyShield2
 UniqueGlobalItemAttributeRequirements2
-{variant:1}UniqueSupportGemLimit1[1,1]
-{variant:2}UniqueSupportGemLimit1
+{version:1}UniqueSupportGemLimit1[1,1]
+{version:2}UniqueSupportGemLimit1
 ]],
 }
