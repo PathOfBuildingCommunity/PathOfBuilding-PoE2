@@ -2000,12 +2000,13 @@ function calcs.perform(env, skipEHP)
 
 	local effectInc = modDB:Sum("INC", {actor = "player"}, "CharmEffect")
 	local effectIncMagic = modDB:Sum("INC", {actor = "player"}, "MagicCharmEffect")
-	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 3)
+	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6)
+
+	output.CharmLimit = charmLimit
 
 	-- charm breakdown
 	if breakdown then
 		output.CharmEffect = effectInc
-		output.CharmLimit = charmLimit
 	end
 
 
@@ -2059,6 +2060,7 @@ function calcs.perform(env, skipEHP)
 			return (a.id or 0) < (b.id or 0)
 		end)
 		local cannotUseCharms = modDB:Flag(nil, "CannotUseCharms")
+		local originalCharmLimit = charmLimit
 		for _, item in ipairs(orderedCharms) do
 			if charmLimit <= 0 then
 				break
@@ -2072,7 +2074,13 @@ function calcs.perform(env, skipEHP)
 				calcCharmMods(item, item.baseName, item.buffModList, item.modList, charmBuffs, charmBuffsPerBase)
 			end
 		end
-		output.EmptyCharms = charmLimit
+		local equippedCount = 0
+		if env.equippedCharms then
+			for _ in pairs(env.equippedCharms) do
+				equippedCount = equippedCount + 1
+			end
+		end
+		output.EmptyCharms = m_max(0, originalCharmLimit - equippedCount)
 		for charmCond, status in pairs(charmConditions) do
 			modDB.conditions[charmCond] = status
 		end
@@ -3416,9 +3424,10 @@ function calcs.perform(env, skipEHP)
 	end
 	modDB.multipliers["CurseOnEnemy"] = #cursesInCurseSlots
 	for _, slot in ipairs(curseSlots) do
-		enemyDB.conditions["Cursed"] = true
 		if slot.isMark then
 			enemyDB.conditions["Marked"] = true
+		else
+			enemyDB.conditions["Cursed"] = true
 		end
 		if slot.modList then
 			enemyDB:AddList(slot.modList)

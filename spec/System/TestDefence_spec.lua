@@ -9,10 +9,7 @@ describe("TestDefence", function()
 	
 	local function pob1and2Compat()
 		build.configTab.input.customMods = build.configTab.input.customMods.."\n\z
-		5% reduced maximum life\n\z
-		5% reduced maximum mana\n\z
-		-2 to life\n\z
-		-10% to elemental resistances\n\z
+		+18 to life\n\z
 		-60% to chaos resistance\n\z
 		+2 to mana\n\z
 		"
@@ -29,6 +26,16 @@ describe("TestDefence", function()
 		local _, takenDamages = takenHitFromTypeMaxHit(type, enemyDamageMulti)
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
+
+	it("keeps reserved Life without granting Low Life under Chaos Inoculation", function()
+		build.configTab.input.customMods = "Chaos Inoculation\nReserves 25% of Life"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equal(1, build.calcsTab.mainOutput.LifeReserved)
+		assert.are.equal(0, build.calcsTab.mainOutput.LifeUnreserved)
+		assert.is_falsy(build.calcsTab.mainEnv.modDB:GetCondition("LowLife"))
+	end)
 
 	it("reserves Nightguard from Embrace the Night independently of Darkness", function()
 		build.characterLevelAutoMode = false

@@ -701,6 +701,23 @@ describe("TestItemParse", function()
 	it("keeps legacy base implicit variants as implicits", function()
 		for _, rawUnique in ipairs(data.uniques.belt) do
 			if rawUnique:match("Goregirdle") then
+				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.5.0", "Pre 1.0.0", "Current" }, item.versionList)
+				for version, expected in ipairs({
+					{ "+(100-140) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-2) Charm Slot" },
+				}) do
+					item.selectedVersion = version
+					item:BuildAndParseRaw()
+					local active = { }
+					for _, line in ipairs(item.implicitModLines) do
+						if item:CheckModLineVariant(line) then
+							table.insert(active, line.line)
+						end
+					end
+					assert.same(expected, active)
+				end
 				assert(rawUnique:find("Implicits: 3\n{variant:2}{tags:defences,armour}+(140-180) to Armour\n{variant:1}{tags:defences,armour}+(100-140) to Armour\n{tags:charm}Has (1-3) Charm Slot", 1, true))
 				return
 			end
@@ -820,12 +837,14 @@ describe("TestItemParse", function()
 		end
 	end)
 
-	it("inherits implicits from variant base types", function()
+	it("keeps one shared Raise Shield grant across versions", function()
 		for _, rawUnique in ipairs(data.uniques.shield) do
 			if rawUnique:match("The Surrender") then
-				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
 				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.4.0", "Current" }, item.versionList)
 				assert.are.equals(75, item.requirements.level)
+				assert.equals(1, #item.implicitModLines)
+				assert.equals("Grants Skill: Raise Shield", item.implicitModLines[1].line)
 				return
 			end
 		end
@@ -1278,7 +1297,14 @@ describe("TestItemParse", function()
 	end)
 
 	it("loads Darkness Enthroned with two augment sockets", function()
-		local item = new("Item"):Item(data.uniques.belt[6])
+		local item
+		for _, rawUnique in ipairs(data.uniques.belt) do
+			if rawUnique:match("^Darkness Enthroned") then
+				item = new("Item"):Item(rawUnique)
+				break
+			end
+		end
+		assert.is_not_nil(item)
 
 		assert.are.equals("Darkness Enthroned, Fine Belt", item.name)
 		assert.are.equals(2, item.itemSocketCount)

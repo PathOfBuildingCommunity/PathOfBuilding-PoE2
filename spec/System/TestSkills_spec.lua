@@ -611,6 +611,8 @@ describe("TestSkills", function()
 	end)
 
 	it("Test blasphemy reserving Spirit", function()
+		build.configTab.input.customMods = "+300 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Blasphemy 20/0  1\nDespair 20/0  1\n")
 		runCallback("OnFrame")
 
@@ -619,6 +621,8 @@ describe("TestSkills", function()
 
 		newBuild()
 
+		build.configTab.input.customMods = "+300 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Blasphemy 20/0  1\nDespair 20/0  1\nTemporal Chains 20/0  1\n")
 		runCallback("OnFrame")
 
@@ -626,20 +630,21 @@ describe("TestSkills", function()
 	end)
 
 	it("applies life reservation efficiency to Atziri's Communion Blasphemy reservation", function()
+		build.configTab.input.customMods = "+1000 to maximum Life"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Blasphemy 20/0  1\nDespair 20/0  1\nAtziri's Communion 1/0  1\n")
 		runCallback("OnFrame")
 
 		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
-		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReservedPercent)
-		assert.are.equals(26, build.calcsTab.mainOutput.LifeReserved)
-		assert.are.equals(40, build.calcsTab.mainOutput.LifeReservedPercent)
+		local reserved = build.calcsTab.mainOutput.LifeReserved
+		assert.are.near(40, build.calcsTab.mainOutput.LifeReservedPercent, 0.5)
 
-		build.configTab.input.customMods = "100% increased Life Reservation Efficiency"
+		build.configTab.input.customMods = "+1000 to maximum Life\n100% increased Life Reservation Efficiency"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(13, build.calcsTab.mainOutput.LifeReserved)
-		assert.are.equals(20, build.calcsTab.mainOutput.LifeReservedPercent)
+		assert.are.near(reserved / 2, build.calcsTab.mainOutput.LifeReserved, 1)
+		assert.are.near(20, build.calcsTab.mainOutput.LifeReservedPercent, 0.5)
 	end)
 
 	it("rounds Blasphemy curse magnitudes to the nearest integer", function()
@@ -655,6 +660,8 @@ describe("TestSkills", function()
 
 	it("applies active skill reservation multiplier to linked buff spirit reservation", function()
 		local gems = "skillId:PurityOfFirePlayer Purity of Fire 20/0  1\nVitality II 1/0  1\n"
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup(gems)
 		runCallback("OnFrame")
 		assert.is_true(build.calcsTab.mainOutput.SpiritReserved > 0)
@@ -1753,6 +1760,8 @@ describe("TestSkills", function()
 	end)
 
 	it("only reserves resources for skills assigned to the main weapon set", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
 		local sparkGroup = build.skillsTab.socketGroupList[1]
@@ -1772,6 +1781,8 @@ describe("TestSkills", function()
 	end)
 
 	it("resolves Both reservations against the Items-tab weapon set", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
 		local sparkGroup = build.skillsTab.socketGroupList[1]

@@ -6,11 +6,18 @@ return {
 The Adorned
 Diamond
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Limited to: 1
-{variant:1}CorruptedMagicJewelModEffectUnique__1[0,100]
-{variant:2}CorruptedMagicJewelModEffectUnique__1
+Selected Variant Group: 1=1
+Variant: Uncultivated
+Variant: Cultivated (Rare Jewel Effect)
+{version:1}CorruptedMagicJewelModEffectUnique__1[0,100]
+{version:2}{variant:1}{group:1}CorruptedMagicJewelModEffectUnique__1[0,150]
+{version:3}{variant:1}{group:1}CorruptedMagicJewelModEffectUnique__1
+{version:2}{variant:2}{group:1}UniqueMutatedVaalCorruptedRareJewelModEffect[0,75]
+{version:3}{variant:2}{group:1}UniqueMutatedVaalCorruptedRareJewelModEffect
 ]],[[
 Controlled Metamorphosis
 Diamond
@@ -92,6 +99,7 @@ Corrupted
 Pale Sovereign's Demand
 Diamond
 Source: Drops from unique{Sevira, Sovereign of Silas}
+League: Conquerors of Wraeclast
 Has Alt Variant: true
 Has Alt Variant Two: true
 Selected Variant: 13
@@ -322,12 +330,13 @@ Variant: Kurgal
 Variant: Tecrod
 Variant: Ulaman
 Radius: Very Large
-{variant:1}Glorifying the defilement of (100-8000) souls in tribute to Amanamu
-{variant:2}Glorifying the defilement of (100-8000) souls in tribute to Kulemak
-{variant:3}Glorifying the defilement of (100-8000) souls in tribute to Kurgal
-{variant:4}Glorifying the defilement of (100-8000) souls in tribute to Tecrod
-{variant:5}Glorifying the defilement of (100-8000) souls in tribute to Ulaman
+{variant:1}Glorifying the defilement of (79-30977) souls in tribute to Amanamu
+{variant:2}Glorifying the defilement of (79-30977) souls in tribute to Kulemak
+{variant:3}Glorifying the defilement of (79-30977) souls in tribute to Kurgal
+{variant:4}Glorifying the defilement of (79-30977) souls in tribute to Tecrod
+{variant:5}Glorifying the defilement of (79-30977) souls in tribute to Ulaman
 Passives in radius are Conquered by the Abyssals
+Desecration makes this item unstable
 Historic
 ]],
 }

@@ -835,84 +835,12 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 		return tradeHelpers.modLineTemplate(text), tradeHelpers.modLineValue(text) or 0
 	end
 
-	local statTotals = {}
 	local updated = false
 	for _, stat in ipairs(questStats) do
 		local key, value = statKey(stat)
-		if key == "# broken boss faces" then
-			if configTab.placeholder.configBossFaceBroken ~= value then
-				configTab.placeholder.configBossFaceBroken = value
-				updated = true
-			end
-		else
-			statTotals[key] = (statTotals[key] or 0) + value
-		end
-	end
-
-	-- Stats shared by 3+ quests can't be split greedily (two +30 Spirit quests make 40/70 ambiguous),
-	-- so resolve those by exact total then zero their totals.
-	local disambiguation = {
-		["+# to spirit"] = {
-			[30] = { "King In The Mists" },
-			[40] = { "Lythara" },
-			[60] = { "King In The Mists", "Ignagduk" },
-			[70] = { "King In The Mists", "Lythara" },
-			[100] = { "King In The Mists", "Ignagduk", "Lythara" },
-		},
-	}
-	local resolved = {}
-	for stat, byTotal in pairs(disambiguation) do
-		local taken = byTotal[statTotals[stat] or 0]
-		if taken then
-			for _, info in ipairs(taken) do resolved[info] = true end
-			statTotals[stat] = 0
-		end
-	end
-
-	local function splitLine(text)
-		local out = {}
-		for line in tostring(text):gmatch("[^\r\n]+") do
-			local key, value = statKey(line)
-			t_insert(out, { key = key, value = value })
-		end
-		return out
-	end
-
-	-- True if the totals still hold every line of the reward; consume them so a later quest can't reclaim it
-	local function matchQuest(requiredLines)
-		for _, line in ipairs(requiredLines) do
-			if (statTotals[line.key] or 0) < line.value then
-				return false
-			end
-		end
-		for _, line in ipairs(requiredLines) do
-			statTotals[line.key] = statTotals[line.key] - line.value
-		end
-		return true
-	end
-
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig == true then
-			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
-			if quest.Stat then
-				local matches = resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
-				if configTab.input[var] ~= matches then
-					configTab.input[var] = matches
-					updated = true
-				end
-			elseif quest.Options then
-				local selected = configTab.defaultState[var] or "None"
-				for _, option in ipairs(quest.Options) do
-					if matchQuest(splitLine(option)) then
-						selected = option
-						break
-					end
-				end
-				if configTab.input[var] ~= selected then
-					configTab.input[var] = selected
-					updated = true
-				end
-			end
+		if key == "# broken boss faces" and configTab.placeholder.configBossFaceBroken ~= value then
+			configTab.placeholder.configBossFaceBroken = value
+			updated = true
 		end
 	end
 
@@ -1002,16 +930,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build.configTab:UpdateLevel()
 	self.build.controls.characterLevel:SetText(charData.level)
 	self.build:EstimatePlayerProgress()
-	local resistancePenaltyIndex = 7
-	if self.build.Act then -- Estimate resistance penalty setting based on act progression estimate
-		if type(self.build.Act) == "string" and self.build.Act == "Endgame" then resistancePenaltyIndex = 7
-		elseif type(self.build.Act) == "number" then
-			if self.build.Act > 6 then resistancePenaltyIndex = 7
-			elseif self.build.Act < 1 then resistancePenaltyIndex = 1
-			else resistancePenaltyIndex = self.build.Act end
-		end
-	end
-	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
+	self.build.configTab.varControls["resistancePenalty"]:SetSel(self.build.Act or 1)
 	self.build.buildFlag = true
 	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", self.build.buildName, charData.name, charData.class, charData.league))
 end

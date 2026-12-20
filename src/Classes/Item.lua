@@ -475,7 +475,8 @@ function ItemClass:GetUniqueDBItem()
 		if not dbItem and self.title and self.baseName then
 			local prefix = itemLib.getRuneforgedPrefix(self.baseName)
 			local originalBaseName = prefix and self.baseName:sub(#prefix + 2)
-			dbItem = originalBaseName and main.uniqueDB.list[self.title .. ", " .. originalBaseName]
+			local title = data.renamedUniques[self.title] or self.title
+			dbItem = main.uniqueDB.list[title .. ", " .. (originalBaseName or self.baseName)]
 		end
 		return dbItem
 	end
@@ -1450,7 +1451,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 		::continue::
 		l = l + 1
 	end
-	if not self:UsesVersionedOrGroupedVariants() and self.variantList then
+	if self.variantList and not self:HasVariantGroups() then
 		self.variant = m_min(#self.variantList, self.variant or #self.variantList)
 		if self.hasAltVariant then
 			self.variantAlt = m_min(#self.variantList, self.variantAlt or #self.variantList)
@@ -1839,6 +1840,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 			end
 			self.requirements.naturalLevel = self.requirements.level
+			-- A legacy base may have no uniqueDB entry of its own.
+			if self.baseLines[self.baseName] and self.baseLines[self.baseName].versionList then
+				self.requirements.naturalLevel = m_max(self.requirements.naturalLevel or 0, self.base.req.level or 0)
+			end
 		end
 		if not self.requirements.naturalLevel then
 			self.requirements.naturalLevel = 0
@@ -2228,23 +2233,24 @@ function ItemClass:BuildRaw()
 				writeModLine(baseLine)
 			end
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant then
+		local allowAlternates = not self:HasVariantGroups()
+		if allowAlternates and self.hasAltVariant then
 			t_insert(rawLines, "Has Alt Variant: true")
 			t_insert(rawLines, "Selected Alt Variant: " .. self.variantAlt)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant2 then
+		if allowAlternates and self.hasAltVariant2 then
 			t_insert(rawLines, "Has Alt Variant Two: true")
 			t_insert(rawLines, "Selected Alt Variant Two: " .. self.variantAlt2)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant3 then
+		if allowAlternates and self.hasAltVariant3 then
 			t_insert(rawLines, "Has Alt Variant Three: true")
 			t_insert(rawLines, "Selected Alt Variant Three: " .. self.variantAlt3)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant4 then
+		if allowAlternates and self.hasAltVariant4 then
 			t_insert(rawLines, "Has Alt Variant Four: true")
 			t_insert(rawLines, "Selected Alt Variant Four: " .. self.variantAlt4)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant5 then
+		if allowAlternates and self.hasAltVariant5 then
 			t_insert(rawLines, "Has Alt Variant Five: true")
 			t_insert(rawLines, "Selected Alt Variant Five: " .. self.variantAlt5)
 		end
@@ -2281,7 +2287,10 @@ function ItemClass:BuildRaw()
 		socketString = socketString:gsub(" $", "")
 		t_insert(rawLines, "Sockets: " .. socketString)
 	end
-	if self.requirements and self.requirements.level then
+	-- When changing versions, do not carry the previous base's derived requirement to the new base.
+	local oldBase = self.baseLines and self.baseLines[self.baseName]
+	local switchingBase = oldBase and oldBase.versionList and not oldBase.versionList[self.selectedVersion]
+	if self.requirements and self.requirements.level and not (switchingBase and self.requirements.level == self.base.req.level) then
 		t_insert(rawLines, "LevelReq: " .. self.requirements.level)
 	end
 	if self.jewelRadiusLabel then
@@ -2539,7 +2548,8 @@ function ItemClass:CheckModLineVariant(modLine)
 			return false
 		end
 		if modLine.variantGroupList then
-			if not modLine.variantList then
+			-- A tag-only line makes "None" selectable without displaying a blank modifier.
+			if not modLine.variantList or modLine.line == "" then
 				return false
 			end
 			for groupId in pairs(modLine.variantGroupList) do
@@ -2550,12 +2560,10 @@ function ItemClass:CheckModLineVariant(modLine)
 			end
 			return false
 		end
-		if self:HasIndependentVariants() and modLine.variantList then
-			return modLine.variantList[self.variant] or false
+		if not self:HasIndependentVariants() then
+			return not modLine.variantList
 		end
-		return not modLine.variantList
-	end
-	if self.baseList and modLine.baseVariantList and not modLine.baseVariantList[self.selectedBase] then
+	elseif self.baseList and modLine.baseVariantList and not modLine.baseVariantList[self.selectedBase] then
 		return false
 	end
 	return not modLine.variantList
@@ -2565,11 +2573,15 @@ function ItemClass:CheckModLineVariant(modLine)
 		or (self.hasAltVariant3 and modLine.variantList[self.variantAlt3])
 		or (self.hasAltVariant4 and modLine.variantList[self.variantAlt4])
 		or (self.hasAltVariant5 and modLine.variantList[self.variantAlt5])
+		or false
 end
 
 function ItemClass:GetModLineVariantCount(modLine)
-	if self:UsesVersionedOrGroupedVariants() or not self.allowDuplicateVariants or not modLine.variantList then
-		return self:CheckModLineVariant(modLine) and 1 or 0
+	if not self:CheckModLineVariant(modLine) then
+		return 0
+	end
+	if not self.allowDuplicateVariants or not modLine.variantList or self:HasVariantGroups() then
+		return 1
 	end
 
 	-- Mageblood can intentionally select the same variant more than once.
@@ -2709,9 +2721,13 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		modList:NewMod("Multiplier:QualityOn"..slotName, "BASE", self.quality, "Quality")
 	end
 	if self.spiritValue then
-		local spiritBase = self.base.spirit + calcLocal(modList, "Spirit", "BASE", 0)
-		local spiritInc = calcLocal(modList, "Spirit", "INC", 0)
-		self.spiritValue = round( spiritBase * (1 + spiritInc / 100))
+		if calcLocal(modList, "NoSpirit", "FLAG", 0) then
+			self.spiritValue = nil
+		else
+			local spiritBase = self.base.spirit + calcLocal(modList, "Spirit", "BASE", 0)
+			local spiritInc = calcLocal(modList, "Spirit", "INC", 0)
+			self.spiritValue = round(spiritBase * (1 + spiritInc / 100))
+		end
 	end
 	if self.charmLimit then
 		self.charmLimit = self.base.charmLimit + calcLocal(modList, "CharmLimit", "BASE", 0)
@@ -3079,6 +3095,18 @@ function ItemClass:BuildModList()
 	local skillVariants = { }
 	for _, variant in ipairs(baseList:List(nil, "ExtraSkillVariant")) do
 		skillVariants[variant.skillId] = variant.variantId
+	end
+	-- Storm Caster has two granted effects with the same display name. Imported
+	-- belts without a variant selector can be identified by the paired immunity.
+	if self.title == "Byrnabas" then
+		local element = self.variantList and self.variantList[self.variantGroupSelections[1]]
+		local cold = baseList:Flag(nil, "ChillImmune")
+		local lightning = baseList:Flag(nil, "ShockImmune")
+		if element == "Cold" or (not element and cold and not lightning) then
+			skillVariants.ByrnabasTornadoLightningPlayer = "ByrnabasTornadoColdPlayer"
+		elseif element == "Lightning" or (not element and lightning and not cold) then
+			skillVariants.ByrnabasTornadoColdPlayer = "ByrnabasTornadoLightningPlayer"
+		end
 	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
