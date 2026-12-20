@@ -129,6 +129,9 @@ describe("TradeQueryGenerator", function()
 		local weapon = new("Item"):Item("Rarity: RARE\nTest Weapon\nWooden Club\nSockets: J")
 		itemsTab:AddItem(weapon)
 		itemsTab:EquipItemInSet(weapon, itemsTab.activeItemSetId)
+		local shield = new("Item"):Item("Rarity: RARE\nTest Shield\nSplintered Tower Shield\n50% increased Damage")
+		itemsTab:AddItem(shield)
+		itemsTab:EquipItemInSet(shield, itemsTab.activeItemSetId)
 		runCallback("OnFrame")
 		local slot = itemsTab.slots["Weapon 1 Jewel Socket 1"]
 		assert.is_true(slot.shown())
@@ -145,7 +148,7 @@ describe("TradeQueryGenerator", function()
 		end
 		local context = checkQuery()
 		local raw = "Rarity: RARE\nTest Jewel\nRuby\n+10 to Strength"
-		trade.statSortSelectionList = { { stat = "Str", weightMult = 1 } }
+		trade.statSortSelectionList = { { stat = "Str", weightMult = 1 }, { stat = "TotalDPS", weightMult = 1 } }
 		trade.slotTables = { { slotName = slot.label, fullName = slot.slotName } }
 		trade.resultTbl = { { { item_string = raw } } }
 		local evaluation = trade:GetResultEvaluation(1, 1, context.calcFunc, context.baseOutput)
@@ -156,7 +159,8 @@ describe("TradeQueryGenerator", function()
 		slot:SetSelItemId(jewel.id)
 		runCallback("OnFrame")
 		assert.are.equal(jewel.id, slot.selItemId)
-		checkQuery()
+		local equipped = checkQuery()
+		assert.are.equal(equipped.baseOutput.TotalDPS, evaluation[1].output.TotalDPS)
 	end)
 
 	describe("Filter prioritization", function()
