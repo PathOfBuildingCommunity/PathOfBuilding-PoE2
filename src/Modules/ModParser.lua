@@ -5649,6 +5649,7 @@ local specialModList = {
 	["recover an additional (%d+)%% of flask's life recovery amount over 10 seconds if used while not on full life"] = function(num) return {
 		mod("FlaskAdditionalLifeRecovery", "BASE", num)
 	} end,
+	["grants up to your maximum rage on use"] = { flag("Condition:CanGainRage") },
 	["creates a smoke cloud on use"] = { },
 	["creates chilled ground on use"] = { },
 	["creates consecrated ground on use"] = { },

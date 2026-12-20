@@ -1632,16 +1632,25 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist") < fireResistWithoutPotentExposure)
 	end)
 
-	it("averages inverted elemental resistance after penetration", function()
+	it("shows penetration once before averaging inverted elemental resistance", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		build.configTab.input.enemyIsBoss = "None"
 		build.configTab.input.enemyFireResist = 50
+		build.configTab.input.customMods = "Damage Penetrates 42% of Enemy Fire Resistance"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equals(0.92, build.calcsTab.calcsOutput.FireEffMult)
+		local breakdownText = table.concat(build.calcsTab.calcsEnv.player.breakdown.FireEffMult, "\n")
+		assert.truthy(breakdownText:match("Enemy resistance: 50%%"))
+		assert.truthy(breakdownText:match("= 8%%"))
+
 		build.configTab.input.customMods = "Hits have 50% chance to treat Enemy Monster Elemental Resistance values as inverted\nDamage Penetrates 50% of Enemy Fire Resistance"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
 		assert.are.equals(1.25, build.calcsTab.calcsOutput.FireEffMult)
-		local breakdownText = table.concat(build.calcsTab.calcsEnv.player.breakdown.FireEffMult, "\n")
+		breakdownText = table.concat(build.calcsTab.calcsEnv.player.breakdown.FireEffMult, "\n")
 		assert.truthy(breakdownText:match("inverted hit"))
 		assert.truthy(breakdownText:match("weighted average"))
 	end)
