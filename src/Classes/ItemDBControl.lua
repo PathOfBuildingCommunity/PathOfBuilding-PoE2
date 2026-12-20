@@ -27,6 +27,7 @@ function ItemDBClass:ItemDBControl(anchor, rect, itemsTab, db, dbType)
 	self.itemsTab = itemsTab
 	self.db = db
 	self.dbType = dbType
+	self.reserveIconSpace = true
 	self.dragTargetList = { }
 	self.sortControl = { 
 		NAME = { key = "name", dir = "ASCEND", func = function(a,b) return a:gsub("^The ","") < b:gsub("^The ","") end },
@@ -39,6 +40,9 @@ function ItemDBClass:ItemDBControl(anchor, rect, itemsTab, db, dbType)
 	self.leagueList = { "Any league", "No league" }
 	self.typeList = { "Any type", "Armour", "Jewellery", "One Handed Melee", "Two Handed Melee" }
 	self.slotList = { "Any slot", "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring", "Belt", "Jewel" }
+	if dbType == "UNIQUE" then
+		t_insert(self.slotList, "Charm")
+	end
 	local baseY = dbType == "RARE" and -22 or -62
 	self.controls.slot = new("DropDownControl"):DropDownControl({ "BOTTOMLEFT", self, "TOPLEFT" }, { 0, baseY, 179, 18 }, self.slotList, function(index, value)
 		self.listBuildFlag = true
@@ -251,11 +255,11 @@ function ItemDBClass:ListBuilder()
 		local useFullDPS = self.sortDetail.stat == "FullDPS"
 		local start = GetTime()
 		local calcFunc, calcBase = self.itemsTab.build.calcsTab:GetMiscCalculator(self.build)
-		local weaponSet = self.itemsTab.build.calcsTab.mainEnv and self.itemsTab.build.calcsTab.mainEnv.weaponSet or (self.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1)
+		local weaponSet = self.itemsTab.build.calcsTab.mainEnv and self.itemsTab.build.calcsTab.mainEnv.weaponSet or self.itemsTab.activeItemSet.weaponSet
 		for itemIndex, item in ipairs(list) do
 			item.measuredPower = nil
 			for slotName, slot in pairs(self.itemsTab.slots) do
-				if self.itemsTab:IsItemValidForSlot(item, slotName) and not slot.inactive and (not slot.weaponSet or slot.weaponSet == weaponSet) then
+				if self.itemsTab:IsItemValidForSlot(item, slotName) and not slot.inactive and (not slot.weaponSet or slot.weaponSet == weaponSet) and (slot.weaponSet or slot.shown()) then
 					local output = calcFunc(item.base.flask and { toggleFlask = item } or item.base.charm and { toggleCharm = item } or { repSlotName = slotName, repItem = item }, useFullDPS)
 					local measuredPower = data.powerStatList.GetFromOutput(output, self.sortDetail)
 					item.measuredPower = item.measuredPower and m_max(item.measuredPower, measuredPower) or measuredPower
@@ -330,6 +334,10 @@ function ItemDBClass:GetRowValue(column, index, item)
 	end
 end
 
+function ItemDBClass:GetRowIcon(column, index, item)
+	return item and self.itemsTab:GetItemIcon(item)
+end
+
 function ItemDBClass:AddValueTooltip(tooltip, index, item)
 	if main.popups[1] then
 		tooltip:Clear()
@@ -354,9 +362,9 @@ function ItemDBClass:OnSelClick(index, item, doubleClick)
 		-- Equip item if able
 		local slotName = newItem:GetPrimarySlot()
 		if slotName and self.itemsTab.slots[slotName] then
-			if self.itemsTab.slots[slotName].weaponSet == 1 and self.itemsTab.activeItemSet.useSecondWeaponSet then
-				-- Redirect to second weapon set
-				slotName = slotName .. " Swap"
+			if self.itemsTab.slots[slotName].weaponSet then
+				-- Redirect to weapon set
+				slotName = weaponSetSlotName(slotName, self.itemsTab.activeItemSet.weaponSet)
 			end
 			if IsKeyDown("SHIFT") then
 				-- Redirect to second slot if possible

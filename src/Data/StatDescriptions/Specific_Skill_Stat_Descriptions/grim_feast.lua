@@ -34,7 +34,15 @@ return {
 			[1]="grim_remnant_max_health_stored"
 		}
 	},
+	[3]={
+		[1]={
+		},
+		stats={
+			[1]="virtual_grim_remnant_health_stored_in_globe_%"
+		}
+	},
 	["grim_remnant_health_stored_in_globe_%"]=1,
 	["grim_remnant_max_health_stored"]=2,
-	parent="skill_stat_descriptions"
+	parent="skill_stat_descriptions",
+	["virtual_grim_remnant_health_stored_in_globe_%"]=3
 }

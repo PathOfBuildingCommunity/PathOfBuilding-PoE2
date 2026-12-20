@@ -79,8 +79,25 @@ return {
 			[1]="mantra_of_illusions_bonus_illusions_when_consuming_power_charge"
 		}
 	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="You cannot gain Power Charges while using this Skill"
+			}
+		},
+		stats={
+			[1]="cannot_gain_power_charges_during_skill"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
+	["cannot_gain_power_charges_during_skill"]=5,
 	["mantra_of_illusions_bonus_illusions_when_consuming_power_charge"]=4,
 	["mantra_of_illusions_cloned_skill_mana_cost_%"]=3,
 	parent="skill_stat_descriptions"

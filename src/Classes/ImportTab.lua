@@ -835,84 +835,12 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 		return tradeHelpers.modLineTemplate(text), tradeHelpers.modLineValue(text) or 0
 	end
 
-	local statTotals = {}
 	local updated = false
 	for _, stat in ipairs(questStats) do
 		local key, value = statKey(stat)
-		if key == "# broken boss faces" then
-			if configTab.placeholder.configBossFaceBroken ~= value then
-				configTab.placeholder.configBossFaceBroken = value
-				updated = true
-			end
-		else
-			statTotals[key] = (statTotals[key] or 0) + value
-		end
-	end
-
-	-- Stats shared by 3+ quests can't be split greedily (two +30 Spirit quests make 40/70 ambiguous),
-	-- so resolve those by exact total then zero their totals.
-	local disambiguation = {
-		["+# to spirit"] = {
-			[30] = { "King In The Mists" },
-			[40] = { "Lythara" },
-			[60] = { "King In The Mists", "Ignagduk" },
-			[70] = { "King In The Mists", "Lythara" },
-			[100] = { "King In The Mists", "Ignagduk", "Lythara" },
-		},
-	}
-	local resolved = {}
-	for stat, byTotal in pairs(disambiguation) do
-		local taken = byTotal[statTotals[stat] or 0]
-		if taken then
-			for _, info in ipairs(taken) do resolved[info] = true end
-			statTotals[stat] = 0
-		end
-	end
-
-	local function splitLine(text)
-		local out = {}
-		for line in tostring(text):gmatch("[^\r\n]+") do
-			local key, value = statKey(line)
-			t_insert(out, { key = key, value = value })
-		end
-		return out
-	end
-
-	-- True if the totals still hold every line of the reward; consume them so a later quest can't reclaim it
-	local function matchQuest(requiredLines)
-		for _, line in ipairs(requiredLines) do
-			if (statTotals[line.key] or 0) < line.value then
-				return false
-			end
-		end
-		for _, line in ipairs(requiredLines) do
-			statTotals[line.key] = statTotals[line.key] - line.value
-		end
-		return true
-	end
-
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig == true then
-			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
-			if quest.Stat then
-				local matches = resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
-				if configTab.input[var] ~= matches then
-					configTab.input[var] = matches
-					updated = true
-				end
-			elseif quest.Options then
-				local selected = configTab.defaultState[var] or "None"
-				for _, option in ipairs(quest.Options) do
-					if matchQuest(splitLine(option)) then
-						selected = option
-						break
-					end
-				end
-				if configTab.input[var] ~= selected then
-					configTab.input[var] = selected
-					updated = true
-				end
-			end
+		if key == "# broken boss faces" and configTab.placeholder.configBossFaceBroken ~= value then
+			configTab.placeholder.configBossFaceBroken = value
+			updated = true
 		end
 	end
 
@@ -953,24 +881,37 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 		end
 	end
 
-	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, {}, charPassiveData.mastery_effects or {}, latestTreeVersion)
+	local variantOverrides = {}
+	local tree = main:LoadTree(latestTreeVersion)
+	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
+		local id = tonumber(skillId)
+		local node = id and tree.nodes[id]
+		if node and node.isMultipleChoiceVariant then
+			local matched = false
+			for _, option in ipairs(node.options) do
+				if option.dn == nodeInfo.name then
+					variantOverrides[id] = { variantEffectId = option.effectId }
+					matched = true
+					break
+				end
+			end
+			if not matched then
+				ConPrintf("[ImportPassiveTreeAndJewels] Unknown variant '%s' for node %s", tostring(nodeInfo.name), tostring(skillId))
+			end
+		end
+	end
+
+	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, variantOverrides, charPassiveData.mastery_effects or {}, latestTreeVersion)
 
 	-- workaround to update the ui to last option
 	self.build.treeTab.controls.versionSelect.selIndex = #self.build.treeTab.treeVersions
 	-- attributes nodes
 	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
-		local changeAttributeId = 0
-		if nodeInfo.name == "Intelligence" then
-			changeAttributeId = 3
-		elseif nodeInfo.name == "Dexterity" then
-			changeAttributeId = 2
-		elseif nodeInfo.name == "Strength" then
-			changeAttributeId = 1
-		end
-
-		if changeAttributeId > 0 then
-			local id = tonumber(skillId)
-			self.build.spec:SwitchAttributeNode(id, changeAttributeId)
+		local id = tonumber(skillId)
+		local changeAttributeIndex = self.build.spec:GetAttributeIndexForNodeId(id, nodeInfo.name)
+		
+		if changeAttributeIndex > 0 then
+			self.build.spec:SwitchAttributeNode(id, changeAttributeIndex)
 			local node = self.build.spec.nodes[id]
 
 			if node then
@@ -989,16 +930,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build.configTab:UpdateLevel()
 	self.build.controls.characterLevel:SetText(charData.level)
 	self.build:EstimatePlayerProgress()
-	local resistancePenaltyIndex = 7
-	if self.build.Act then -- Estimate resistance penalty setting based on act progression estimate
-		if type(self.build.Act) == "string" and self.build.Act == "Endgame" then resistancePenaltyIndex = 7
-		elseif type(self.build.Act) == "number" then
-			if self.build.Act > 6 then resistancePenaltyIndex = 7
-			elseif self.build.Act < 1 then resistancePenaltyIndex = 1
-			else resistancePenaltyIndex = self.build.Act end
-		end
-	end
-	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
+	self.build.configTab.varControls["resistancePenalty"]:SetSel(self.build.Act or 1)
 	self.build.buildFlag = true
 	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", self.build.buildName, charData.name, charData.class, charData.league))
 end
@@ -1013,6 +945,8 @@ local function getSocketGroupReimportKey(socketGroup)
 	end
 	return table.concat({
 		tostring(#socketGroup.gemList),
+		-- Same-name variants can arrive in a different order on reimport.
+		socketGroup.gemList[1] and socketGroup.gemList[1].skillId or "",
 		table.concat(gemNameParts, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR),
 	}, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR)
 end
@@ -1047,6 +981,9 @@ local function snapshotSocketGroupReimportState(socketGroup, isMainGroup)
 		enabled = socketGroup.enabled,
 		includeInFullDPS = socketGroup.includeInFullDPS,
 		groupCount = socketGroup.groupCount,
+		set1 = socketGroup.set1,
+		set2 = socketGroup.set2,
+		set3 = socketGroup.set3,
 		label = socketGroup.label,
 		mainActiveSkill = socketGroup.mainActiveSkill,
 		mainActiveSkillCalcs = socketGroup.mainActiveSkillCalcs,
@@ -1082,6 +1019,9 @@ local function applySocketGroupReimportState(socketGroup, state)
 	socketGroup.enabled = state.enabled
 	socketGroup.includeInFullDPS = state.includeInFullDPS
 	socketGroup.groupCount = state.groupCount
+	socketGroup.set1 = state.set1
+	socketGroup.set2 = state.set2
+	socketGroup.set3 = state.set3
 	socketGroup.label = state.label
 	socketGroup.mainActiveSkill = state.mainActiveSkill
 	socketGroup.mainActiveSkillCalcs = state.mainActiveSkillCalcs
@@ -1137,6 +1077,46 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		self:ImportItem(itemData)
 	end
 
+	-- Several default attacks share a name. Resolve variants from the same weapon pairs as CalcSetup.
+	local defaultSkills = { }
+	local itemsTab = self.build.itemsTab
+	for set = 1, itemsTab:GetWeaponSetCount() do
+		local mainItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 1", set)].selItemId]
+		local offItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 2", set)].selItemId]
+		local mainSkills, offSkills = itemLib.getDefaultSkills(mainItem, offItem)
+		for hand, gems in ipairs({ mainSkills, offSkills }) do
+			local item = hand == 1 and mainItem or offItem
+			for _, gem in ipairs(gems) do
+				if gem then
+					defaultSkills[gem.name] = defaultSkills[gem.name] or { }
+					t_insert(defaultSkills[gem.name], { id = gem.id, base = item and item.base, weaponSet = set })
+				end
+			end
+		end
+	end
+
+	-- Reserve exact weapon matches before assigning entries without requirements.
+	-- The character response need not list same-name skills in weapon set order.
+	local matchedSkills = { }
+	for _, skill in pairs(charData.skills) do
+		local requirement = skill.weaponRequirements and skill.weaponRequirements[1]
+		local value = requirement and requirement.values and requirement.values[1]
+		if value and value[1] then
+			local requiredType = escapeGGGString(value[1])
+			local name = sanitiseText(skill.typeLine)
+			local variants = defaultSkills[name]
+			local index = variants and isValueInArrayPred(variants, function(variant)
+				local base = variant.base
+				return base and (base.type == requiredType or base.subType == requiredType or base.tags[requiredType:lower()])
+			end)
+			if index then
+				matchedSkills[skill] = t_remove(variants, index)
+			elseif name == "Mace Strike" and requiredType == "Two Hand Mace" then
+				matchedSkills[skill] = { id = self.build.data.characterMeleeSkills[requiredType].Any[1].id }
+			end
+		end
+	end
+
 	local funcGetGemInstance = function(skillData)
 		local typeLine = sanitiseText(skillData.typeLine) .. (skillData.support and " Support" or "")
 		local gemId = self.build.data.gemForBaseName[typeLine:lower()]
@@ -1148,25 +1128,13 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			gemId = "Metadata/Items/Gems/SkillGemSummonBeast"
 		end
 
-		-- Prefer the character skill requirement, then fall back to equipped items for older responses and dual wielding.
-		if typeLine:match("Mace Strike") then
-			local weaponRequirement = skillData.weaponRequirements and skillData.weaponRequirements[1]
-			local requiredWeaponType = weaponRequirement and escapeGGGString(weaponRequirement.values[1][1])
-			local mainItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 1"].selItemId]
-			local offItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 2"].selItemId]
+		local variants = defaultSkills[typeLine]
+		local variant = matchedSkills[skillData] or variants and variants[1] and t_remove(variants, 1)
+		if variant then
+			gemId = variant.id
+		elseif typeLine == "Mace Strike" then
 			-- Facebreaker uses the one-handed variant when no mace is equipped.
-			local mainType = requiredWeaponType == "Two Hand Mace" and requiredWeaponType
-				or mainItem and mainItem.base.type == "Two Hand Mace" and mainItem.base.type or "One Hand Mace"
-			local offType = requiredWeaponType ~= "Two Hand Mace" and offItem and offItem.base.type or "Unarmed"
-			local maceSkills = self.build.data.characterMeleeSkills[mainType]
-			gemId = (maceSkills[offType] or maceSkills.Unarmed)[1].id
-		elseif typeLine:match("Spear Stab") then
-			local mainItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 1"].selItemId]
-			local swapItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet["Weapon 1 Swap"].selItemId]
-			local slot = (not mainItem or mainItem.base.type ~= "Spear") and swapItem and swapItem.base.type == "Spear" and "Weapon 2 Swap" or "Weapon 2"
-			local offItem = self.build.itemsTab.items[self.build.itemsTab.activeItemSet[slot].selItemId]
-			local offType = offItem and offItem.base.tags.buckler and "Buckler" or "Unarmed"
-			gemId = self.build.data.characterMeleeSkills.Spear[offType][1].id
+			gemId = self.build.data.characterMeleeSkills["One Hand Mace"].Any[1].id
 		end
 
 		if gemId then
@@ -1238,15 +1206,18 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				end
 			end
 
-			return gemInstance
+			return gemInstance, variant and variant.weaponSet
 		end
 		return nil
 	end
+	local unrecognisedGems = { }
+	local defaultWeaponSets = { }
 	for _, skillData in pairs(charData.skills) do
-		local gemInstance = funcGetGemInstance(skillData)
+		local gemInstance, weaponSet = funcGetGemInstance(skillData)
 
 		if gemInstance then
 			local group = { label = "", enabled = true, gemList = { } }
+			defaultWeaponSets[group] = weaponSet
 			t_insert(group.gemList, gemInstance )
 
 			if skillData.socketedItems then
@@ -1254,13 +1225,23 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 					local anotherGemInstance = funcGetGemInstance(anotherSkillData)
 					if anotherGemInstance then
 						t_insert(group.gemList, anotherGemInstance )
+					else
+						t_insert(unrecognisedGems, sanitiseText(anotherSkillData.typeLine))
 					end
 				end
 			end
 
 			t_insert(self.build.skillsTab.socketGroupList, group)
 			self.build.skillsTab:ProcessSocketGroup(group)
+		else
+			-- Supports socketed into an unrecognised skill are skipped along with it
+			local supportCount = skillData.socketedItems and #skillData.socketedItems or 0
+			t_insert(unrecognisedGems, sanitiseText(skillData.typeLine) .. (supportCount > 0 and s_format(" (and %d socketed support%s)", supportCount, supportCount == 1 and "" or "s") or ""))
 		end
+	end
+	if unrecognisedGems[1] then
+		self.charImportStatus = colorCodes.WARNING..s_format("Items and skills imported, but %d unrecognised gem%s skipped.", #unrecognisedGems, #unrecognisedGems == 1 and " was" or "s were")
+		main:OpenMessagePopup("Unrecognised Gems", "These gems are not recognised by this version of Path of Building and were not imported:\n"..t_concat(unrecognisedGems, "\n"))
 	end
 
 	if skillOrder then
@@ -1305,7 +1286,15 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		for index, socketGroup in ipairs(self.build.skillsTab.socketGroupList) do
 			local stateList = preservedSocketGroupStateByKey[getSocketGroupReimportKey(socketGroup)]
 			if stateList and stateList[1] then
-				local state = t_remove(stateList, 1)
+				-- Two sets can grant the same skill ID with identical supports.
+				local weaponSet = defaultWeaponSets[socketGroup]
+				local match
+				if weaponSet and #stateList > 1 then
+					match = isValueInArrayPred(stateList, function(state)
+						return state["set" .. weaponSet]
+					end)
+				end
+				local state = t_remove(stateList, match or 1)
 				applySocketGroupReimportState(socketGroup, state)
 				if state.isMainGroup then
 					restoredMainSocketGroup = index
@@ -1314,6 +1303,12 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 		if restoredMainSocketGroup then
 			self.build.mainSocketGroup = restoredMainSocketGroup
+		end
+	end
+	-- A default skill follows its current equipment, even if the saved group was disabled or moved.
+	for group, weaponSet in pairs(defaultWeaponSets) do
+		for set = 1, 3 do
+			group["set" .. set] = set == weaponSet
 		end
 	end
 	if mainSkillEmpty then
@@ -1331,8 +1326,157 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 end
 
 local rarityMap = { [0] = "NORMAL", "MAGIC", "RARE", "UNIQUE", [9] = "RELIC", [10] = "RELIC", [11] = "NORMAL", [12] = "MAGIC", [13] = "RARE", [14] = "UNIQUE" }
-local slotMap = { ["Weapon"] = "Weapon 1", ["Offhand"] = "Weapon 2", ["Weapon2"] = "Weapon 1 Swap", ["Offhand2"] = "Weapon 2 Swap", ["Helm"] = "Helmet", ["BodyArmour"] = "Body Armour", ["Gloves"] = "Gloves", ["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Ring2"] = "Ring 2", ["Ring3"] = "Ring 3", ["Belt"] = "Belt", ["IncursionArmLeft"] = "Arm 2", ["IncursionArmRight"] = "Arm 1", ["IncursionLegLeft"] = "Leg 2", ["IncursionLegRight"] = "Leg 1" }
+local slotMap = { ["Weapon"] = "Weapon 1", ["Offhand"] = "Weapon 2", ["Weapon2"] = "Weapon 1 Swap", ["Offhand2"] = "Weapon 2 Swap", ["Weapon3"] = "Weapon 1 Set 3", ["Offhand3"] = "Weapon 2 Set 3", ["Helm"] = "Helmet", ["BodyArmour"] = "Body Armour", ["Gloves"] = "Gloves", ["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Ring2"] = "Ring 2", ["Ring3"] = "Ring 3", ["Belt"] = "Belt", ["IncursionArmLeft"] = "Arm 2", ["IncursionArmRight"] = "Arm 1", ["IncursionLegLeft"] = "Leg 2", ["IncursionLegRight"] = "Leg 1", ["AssassinCoin1"] = "Prospero's Coin 1", ["AssassinCoin2"] = "Prospero's Coin 2", }
+local weaponSwapInventories = { ["Weapon2"] = true, ["Offhand2"] = true, ["Weapon3"] = true, ["Offhand3"] = true }
 
+-- Mod groups that are also mod line flags
+local modLineFlagGroups = { enchant = true, fractured = true, crafted = true, desecrated = true, mutated = true }
+-- Mod descriptions of each mod line list
+local modDescriptionKeys = { implicit = "implicitMods", explicit = "explicitMods", enchant = "enchantMods" }
+
+-- Returns the lines of mod descriptions such as itemData.explicitMods
+local function getModDescriptionLines(itemModDescriptions, enchant)
+	local modLines = { }
+	for _, itemMod in ipairs(itemModDescriptions or { }) do
+		local flags = type(itemMod) == "table" and itemMod.flags or { }
+		for line in (itemMod.description or itemMod):gmatch("[^\n]+") do
+			t_insert(modLines, { line = line, modTags = { }, enchant = enchant or nil,
+				fractured = flags.fractured, crafted = flags.crafted, mutated = flags.mutated, desecrated = flags.desecrated })
+		end
+	end
+	return modLines
+end
+-- Escapes all punctuation, so that the text is matched literally when used in a pattern
+local function escape(text)
+	return (text:gsub("%p", "%%%0"))
+end
+
+-- Writes the rolled values in front of the ranges of a mod line, like advanced copy does
+-- e.g. "+(5-8) to Strength" rolled as "+7 to Strength" becomes "+7(5-8) to Strength"
+-- Also returns where each value rolled within its range, from 0 to 1
+local function getAdvancedModLine(line, rolledLine)
+	-- Turn the mod line into a pattern for the rolled line, capturing a number in place of each range
+	-- e.g. "+(5-8) to Strength" becomes "^%+(%-?%d+%.?%d*) to Strength$"
+	local numberPattern, rangePattern = itemLib.numberPattern, itemLib.rangePattern
+	local pattern = "^"
+	local textStart = 1
+	for rangeStart, rangeEnd in line:gmatch("()" .. rangePattern .. "()") do
+		pattern = pattern .. escape(line:sub(textStart, rangeStart - 1)) .. "(" .. numberPattern .. ")"
+		textStart = rangeEnd
+	end
+	pattern = pattern .. escape(line:sub(textStart)) .. "$"
+	local values = { rolledLine:match(pattern) }
+	if not values[1] then
+		return
+	end
+	local rollRanges = { }
+	local rolledModLine = line:gsub(rangePattern, function(range)
+		local value = values[#rollRanges + 1]
+		local min, max = range:match("%((" .. numberPattern .. ")%-(" .. numberPattern .. ")%)")
+		t_insert(rollRanges, itemLib.getRollRange(value, min, max))
+		return value .. range
+	end)
+	return rolledModLine, rollRanges
+end
+
+-- Converts the non-advanced lines of a mod to advanced x(y-z) lines
+-- Also returns the range of each rolled value, or nil unless every line matches the mod's line with the same index
+local function getAdvancedModLines(mod, lines)
+	local rolledLines, ranges = { }, mod and #lines == #mod and { } or nil
+	for i, line in ipairs(lines) do
+		local rolledLine, lineRanges
+		if ranges then
+			rolledLine, lineRanges = getAdvancedModLine(mod[i], line)
+		end
+		rolledLines[i] = rolledLine or line
+		if rolledLine then
+			for _, range in ipairs(lineRanges) do
+				t_insert(ranges, range)
+			end
+		else
+			ranges = nil
+		end
+	end
+	return rolledLines, ranges
+end
+
+local function findItemMod(id)
+	for _, mods in pairs(data.itemMods) do
+		if mods[id] then
+			return mods[id]
+		end
+	end
+end
+
+-- Mod ids can only be used if every mod is known, as the lines would otherwise be missing or
+-- without tags. If we don't have them, we want to fall back to using the GGG given mod
+-- descriptions
+local function canBuildModLinesFromIds(itemData)
+	local lineCounts = { implicit = 0, explicit = 0, enchant = 0 }
+	for group, itemModList in pairs(itemData.mods or {}) do
+		local key = lineCounts[group] and group or "explicit"
+		for _, itemMod in ipairs(itemModList) do
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			-- Lines of unknown mods have no tags, so they can only be kept if they have no values to scale,
+			-- such as granted passives. Stats that can't be described have no lines, which the line count catches
+			if not findItemMod(itemMod.id) and table.concat(lines):match("%d") then
+				return false
+			end
+			lineCounts[key] = lineCounts[key] + #lines
+		end
+	end
+	for key, descriptionKey in pairs(modDescriptionKeys) do
+		-- More descriptions than lines means that some are missing
+		if #(itemData[descriptionKey] or {}) > lineCounts[key] then
+			return false
+		end
+	end
+	return true
+end
+-- Rebuilds mod lines from the mod ids and rolled stats, so that they keep their mod tags
+-- When given the item's affix pool, also returns the prefixes and suffixes that can be selected when crafting
+function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
+	local out = { implicit = {}, explicit = {}, enchant = {} }
+	local prefixes, suffixes = { }, { }
+	local affixLists = { Prefix = prefixes, Suffix = suffixes }
+	for group, itemModList in pairsSortByKey(itemData.mods or {}) do
+		local key = out[group] and group or "explicit"
+		local modLines = out[key]
+		local flag = modLineFlagGroups[group] and group
+		for _, itemMod in ipairs(itemModList) do
+			local mod = findItemMod(itemMod.id)
+			-- Describe the stats as non-advanced lines
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local advancedLines, ranges = getAdvancedModLines(mod, lines)
+			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
+			for i, line in ipairs(advancedLines) do
+				local modLine = mod and itemLib.newModLine(mod, i, line) or { line = line, modTags = { } }
+				modLine.order = modLine.order or 0
+				modLine.index = #modLines
+				if flag then
+					modLine[flag] = true
+				end
+				-- Crafting only rebuilds the lines of the selected affixes, so other explicit lines need to be kept
+				if affixes and key == "explicit" and not affixList then
+					modLine.custom = true
+				end
+				t_insert(modLines, modLine)
+			end
+			if affixList then
+				-- Values that roll separately keep separate ranges
+				local affix = { modId = itemMod.id, range = ranges[2] and ranges or ranges[1] }
+				if flag then
+					affix[flag] = true
+				end
+				t_insert(affixList, affix)
+			end
+		end
+	end
+	for _, modLines in pairs(out) do
+		table.sort(modLines, function(a, b) return a.order < b.order or (a.order == b.order and a.index < b.index) end)
+	end
+	return out, prefixes, suffixes
+end
 function ImportTabClass:ImportItem(itemData, slotName)
 	if not slotName then
 		if itemData.inventoryId == "Chakra" then
@@ -1353,7 +1497,7 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			else
 				slotName = "Flask "..(itemData.x + 1)
 			end
-		elseif not (self.controls.charImportItemsIgnoreWeaponSwap.state and (itemData.inventoryId == "Weapon2" or itemData.inventoryId == "Offhand2")) then
+		elseif not (self.controls.charImportItemsIgnoreWeaponSwap.state and weaponSwapInventories[itemData.inventoryId]) then
 			slotName = slotMap[itemData.inventoryId]
 		end
 	end
@@ -1378,22 +1522,9 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		end
 	else
 		item.name = sanitiseText(itemData.typeLine)
-		if item.name:match("Energy Blade") then
-			local oneHanded = false
-			for _, p in ipairs(itemData.properties) do
-				if self.build.data.weaponTypeInfo[p.name] and self.build.data.weaponTypeInfo[p.name].oneHand then
-					oneHanded = true
-					break
-				end
-			end
-			item.name = oneHanded and "Energy Blade One Handed" or "Energy Blade Two Handed"
-			item.rarity = "NORMAL"
-			itemData.implicitMods = { }
-			itemData.explicitMods = { }
-		end
 		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
 			local s, e = item.name:find(baseName, 1, true)
-			if s then
+			if s and not self.build.data.renamedBases[baseName] then
 				item.baseName = baseName
 				item.namePrefix = item.name:sub(1, s - 1)
 				item.nameSuffix = item.name:sub(e + 1)
@@ -1420,6 +1551,8 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			local propertyName = escapeGGGString(property.name)
 			if propertyName == "Quality" then
 				item.quality = tonumber(property.values[1][1]:match("%d+"))
+			elseif propertyName:match("Quality %(%a+ Modifiers%)") then
+				item:ParseCatalystQuality(propertyName, property.values[1][1])
 			elseif propertyName == "Radius" then
 				item.jewelRadiusLabel = property.values[1][1]
 			elseif propertyName == "Limited to" then
@@ -1477,19 +1610,28 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		item.requirements = item.requirements or { }
 		item.requirements.level = dbItem.requirements.naturalLevel or dbItem.requirements.level
 	end
-	item.enchantModLines = { }
-	item.runeModLines = { }
-	item.classRequirementModLines = { }
-	item.implicitModLines = { }
-	item.explicitModLines = { }
-	if itemData.enchantMods then
-		for _, line in ipairs(itemData.enchantMods) do
-			for line in line:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.enchantModLines, { line = line, extra = extra, mods = modList or { }, enchant = true })
-			end
+	-- Magic and rare items keep their affixes, so that they can be recrafted
+	local base = (item.rarity == "MAGIC" or item.rarity == "RARE") and item.baseName and self.build.data.getItemBase(item.baseName)
+	local modLines = {}
+	-- Sometimes we don't have the mods exported, in which case we use the descriptions GGG gives us
+	if canBuildModLinesFromIds(itemData) then
+		local prefixes, suffixes
+		modLines, prefixes, suffixes = self:BuildModLinesFromIds(itemData, base and itemLib.getAffixPool(base))
+		if base then
+			item.crafted = true
+			item.prefixes = prefixes
+			item.suffixes = suffixes
+		end
+	else
+		for key, descriptionKey in pairs(modDescriptionKeys) do
+			modLines[key] = getModDescriptionLines(itemData[descriptionKey], key == "enchant")
 		end
 	end
+	item.enchantModLines = modLines.enchant
+	item.runeModLines = { }
+	item.classRequirementModLines = { }
+	item.implicitModLines = modLines.implicit
+	item.explicitModLines = modLines.explicit
 	if itemData.runeMods then
 		for _, line in ipairs(itemData.runeMods) do
 			for line in line:gmatch("[^\n]+") do
@@ -1498,31 +1640,6 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			end
 		end
 	end
-	if itemData.implicitMods then
-		for _, itemMod in ipairs(itemData.implicitMods) do
-			local modLine = itemMod.description or itemMod
-			for line in modLine:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.implicitModLines, { line = line, extra = extra, mods = modList or { } })
-			end
-		end
-	end
-	if itemData.explicitMods then
-		for _, itemMod in ipairs(itemData.explicitMods) do
-			local modLine = itemMod.description or itemMod
-			local flags = itemMod.flags or itemMod
-			for line in modLine:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { },
-					fractured = flags.fractured,
-					crafted = flags.crafted,
-					mutated = flags.mutated,
-					desecrated = flags.desecrated,
-				})
-			end
-		end
-	end
-
 	if itemData.grantedSkills then
 		for _, grantedSkillInfo in ipairs(itemData.grantedSkills) do
 			local level = grantedSkillInfo.values and #grantedSkillInfo.values > 0 and #grantedSkillInfo.values[1] > 0 and grantedSkillInfo.values[1][1] or "unknown"
@@ -1555,13 +1672,26 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				-- If the line parses, then it should be included as an explicit mod
 				local modList, extra = modLib.parseMod(line)
 				if modList then
-					t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { } })
+					t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { }, custom = item.crafted })
 				end
 			end
 		end
 	end
 
 	-- Add and equip the new item
+	if item.crafted then
+		-- Bugged legacy items can have more affixes than the crafting controls support
+		-- A copy is parsed to find how many affixes the crafting controls keep
+		local limitItem = new("Item"):Item(item:BuildRaw())
+		if #item.prefixes > #limitItem.prefixes or #item.suffixes > #limitItem.suffixes then
+			item.crafted = nil
+			item.prefixes = { }
+			item.suffixes = { }
+			for _, modLine in ipairs(item.explicitModLines) do
+				modLine.custom = nil
+			end
+		end
+	end
 	-- Leave same-named bases to be resolved from the imported implicits instead of saving the default
 	item.base = nil
 	item:BuildAndParseRaw()

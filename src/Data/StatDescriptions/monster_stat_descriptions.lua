@@ -321,7 +321,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Causes Bleeding"
+				text="Inflicts Bleeding"
 			}
 		},
 		stats={

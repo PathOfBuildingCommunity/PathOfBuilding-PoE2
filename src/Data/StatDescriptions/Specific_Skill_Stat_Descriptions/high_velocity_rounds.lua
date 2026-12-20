@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applies Riven Armour on Hit\nRiven Armour has {0} second duration, or until Fully\nBroken Armour is removed"
+				text="Applies Riven Armour on Hit\nRiven Armour lasts until Fully Broken Armour is removed"
 			}
 		},
 		stats={
@@ -91,19 +91,11 @@ return {
 			[1]="active_skill_damage_+%_final_vs_unique_enemies"
 		}
 	},
-	[7]={
-		[1]={
-		},
-		stats={
-			[1]="skill_effect_duration"
-		}
-	},
 	["active_skill_damage_+%_final_vs_unique_enemies"]=6,
 	["base_knockback_distance"]=2,
 	["base_skill_effect_duration"]=5,
 	["cannot_break_armour"]=1,
 	["exploit_debuff_attack_damage_to_convert_to_magnitude_%"]=3,
 	parent="skill_stat_descriptions",
-	["projectile_base_number_of_targets_to_pierce"]=4,
-	["skill_effect_duration"]=7
+	["projectile_base_number_of_targets_to_pierce"]=4
 }

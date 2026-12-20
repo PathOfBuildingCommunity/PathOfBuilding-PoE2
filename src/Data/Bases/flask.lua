@@ -129,7 +129,7 @@ itemBases["Metadata/Items/Flasks/FourCharm13"] = {
 	tags = { default = true, flask = true, utility_flask = true, },
 	implicit = "Used when you become Cursed",
 	implicitModTypes = { {  }, },
-	charm = { duration = 3, chargesUsed = 20, chargesMax = 40, buff = { "" }, },
+	charm = { duration = 3, chargesUsed = 20, chargesMax = 40, buff = { "Immune to Curses" }, },
 	req = { level = 40, },
 }
 
@@ -312,6 +312,17 @@ itemBases["Metadata/Items/Flasks/FourFlaskMana9"] = {
 	tags = { default = true, flask = true, mana_flask = true, },
 	implicitModTypes = { },
 	flask = { mana = 310, duration = 3, chargesUsed = 10, chargesMax = 75, },
+	req = { level = 60, },
+}
+itemBases["Metadata/Items/Flasks/FourFlaskManaUnique1"] = {
+	name = "Anemic Flask",
+	type = "Flask",
+	subType = "Mana",
+	quality = 20,
+	hidden = true,
+	tags = { default = true, flask = true, mana_flask = true, },
+	implicitModTypes = { },
+	flask = { mana = 333, duration = 3, chargesUsed = 10, chargesMax = 50, },
 	req = { level = 60, },
 }
 			end

@@ -80,6 +80,22 @@ return {
 			}
 		},
 		stats={
+			[1]="display_warcry_grant_break_X_armour_on_hit"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Empowered Attacks Break {0} Armour on Hit"
+			}
+		},
+		stats={
 			[1]="warcry_grant_break_X_armour_on_hit"
 		}
 	},
@@ -87,6 +103,7 @@ return {
 	["active_skill_base_area_of_effect_radius"]=3,
 	["base_skill_effect_duration"]=1,
 	["bear_warcry_gain_X_centirage_per_enemy_power"]=4,
+	["display_warcry_grant_break_X_armour_on_hit"]=5,
 	parent="skill_stat_descriptions",
-	["warcry_grant_break_X_armour_on_hit"]=5
+	["warcry_grant_break_X_armour_on_hit"]=6
 }

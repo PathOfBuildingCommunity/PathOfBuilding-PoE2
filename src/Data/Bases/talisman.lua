@@ -9,7 +9,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman1"] = {
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 9, PhysicalMax = 15, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 8, PhysicalMax = 13, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman2"] = {
@@ -30,7 +30,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman3"] = {
 	tags = { default = true, ezomyte_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(50-80)% increased Flammability Magnitude",
 	implicitModTypes = { { "elemental", "fire", "ailment" }, },
-	weapon = { PhysicalMin = 12, PhysicalMax = 25, FireMin = 5, FireMax = 10, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 25, FireMin = 5, FireMax = 11, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 10, str = 15, int = 11, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman4"] = {
@@ -41,7 +41,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman4"] = {
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Minions deal (30-50)% increased Damage",
 	implicitModTypes = { { "minion_damage", "damage", "minion" }, },
-	weapon = { PhysicalMin = 20, PhysicalMax = 34, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 22, PhysicalMax = 37, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 16, str = 21, int = 16, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5"] = {
@@ -51,7 +51,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5"] = {
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 23, PhysicalMax = 38, CritChanceBase = 8, AttackRateBase = 1.4, Range = 12, },
+	weapon = { PhysicalMin = 26, PhysicalMax = 44, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 22, str = 28, int = 20, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6"] = {
@@ -62,7 +62,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6"] = {
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "+(14-18)% to Block chance",
 	implicitModTypes = { { "block" }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 46, CritChanceBase = 9, AttackRateBase = 1.3, Range = 12, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 9, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 28, str = 34, int = 25, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7"] = {
@@ -73,7 +73,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7"] = {
 	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "+(7-10) to Maximum Rage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 58, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 32, PhysicalMax = 59, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 34, str = 40, int = 29, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8"] = {
@@ -83,7 +83,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8"] = {
 	socketLimit = 4,
 	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 43, PhysicalMax = 71, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 43, PhysicalMax = 72, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 40, str = 47, int = 34, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman9"] = {
@@ -94,8 +94,8 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman9"] = {
 	tags = { default = true, karui_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(20-30)% increased Magnitude of Shock you inflict",
 	implicitModTypes = { { "elemental", "lightning", "ailment" }, },
-	weapon = { PhysicalMin = 16, PhysicalMax = 91, LightningMin = 6, LightningMax = 39, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
-	req = { level = 46, str = 53, int = 38, },
+	weapon = { PhysicalMin = 17, PhysicalMax = 99, LightningMin = 7, LightningMax = 42, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
+	req = { level = 45, str = 52, int = 37, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman10"] = {
 	name = "Lumbering Talisman",
@@ -104,7 +104,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman10"] = {
 	socketLimit = 4,
 	tags = { default = true, karui_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 71, PhysicalMax = 107, CritChanceBase = 5, AttackRateBase = 1.1, Range = 12, },
+	weapon = { PhysicalMin = 65, PhysicalMax = 98, CritChanceBase = 5, AttackRateBase = 1.1, Range = 12, },
 	req = { level = 52, str = 60, int = 43, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman11"] = {
@@ -112,32 +112,32 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman11"] = {
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
-	implicit = "+(7-10) to Maximum Rage",
+	tags = { default = true, oriath_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	implicit = "Warcries grant (1-2) Rage per 5 Power of Enemies in range",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 57, PhysicalMax = 96, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
-	req = { level = 58, str = 66, int = 47, },
+	weapon = { PhysicalMin = 55, PhysicalMax = 92, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
+	req = { level = 54, str = 62, int = 44, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman12"] = {
 	name = "Wingbeat Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	tags = { default = true, oriath_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 45, PhysicalMax = 83, CritChanceBase = 7, AttackRateBase = 1.45, Range = 12, },
-	req = { level = 65, str = 74, int = 52, },
+	weapon = { PhysicalMin = 50, PhysicalMax = 93, CritChanceBase = 7, AttackRateBase = 1.25, Range = 12, },
+	req = { level = 58, str = 66, int = 47, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman13"] = {
 	name = "Condemned Talisman",
 	type = "Talisman",
 	quality = 20,
 	socketLimit = 4,
-	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	tags = { default = true, talisman = true, thebeast_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(10-20)% increased Effect of your Mark Skills",
 	implicitModTypes = { { "caster", "curse" }, },
-	weapon = { PhysicalMin = 68, PhysicalMax = 113, CritChanceBase = 9, AttackRateBase = 1.25, Range = 12, },
-	req = { level = 65, str = 74, int = 52, },
+	weapon = { PhysicalMin = 63, PhysicalMax = 106, CritChanceBase = 9, AttackRateBase = 1.15, Range = 12, },
+	req = { level = 61, str = 69, int = 49, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6Cruel"] = {
 	name = "Howling Talisman",
@@ -147,7 +147,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6Cruel"] = {
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "+(14-18)% to Block chance",
 	implicitModTypes = { { "block" }, },
-	weapon = { PhysicalMin = 52, PhysicalMax = 78, CritChanceBase = 9, AttackRateBase = 1.3, Range = 12, },
+	weapon = { PhysicalMin = 55, PhysicalMax = 83, CritChanceBase = 9, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 55, str = 63, int = 45, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7Cruel"] = {
@@ -158,7 +158,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7Cruel"] = {
 	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "+(7-10) to Maximum Rage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 49, PhysicalMax = 91, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 53, PhysicalMax = 98, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 59, str = 67, int = 48, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8Cruel"] = {
@@ -168,7 +168,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8Cruel"] = {
 	socketLimit = 4,
 	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 62, PhysicalMax = 103, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 70, PhysicalMax = 117, CritChanceBase = 8, AttackRateBase = 1.15, Range = 12, },
 	req = { level = 63, str = 72, int = 51, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium1"] = {
@@ -178,7 +178,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium1"] =
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 91, PhysicalMax = 151, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 83, PhysicalMax = 138, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 38, str = 45, int = 32, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium2a"] = {
@@ -188,7 +188,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium2a"] 
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 51, PhysicalMax = 86, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 47, PhysicalMax = 78, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 38, str = 45, int = 32, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium2b"] = {
@@ -199,7 +199,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium2b"] 
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, runeforged = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 68, PhysicalMax = 114, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 62, PhysicalMax = 104, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 55, str = 63, int = 45, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium4a"] = {
@@ -210,7 +210,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium4a"] 
 	tags = { default = true, maraketh_basetype = true, runeforged = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Minions deal (30-50)% increased Damage",
 	implicitModTypes = { { "minion_damage", "damage", "minion" }, },
-	weapon = { PhysicalMin = 54, PhysicalMax = 91, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 53, PhysicalMax = 88, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 38, str = 45, int = 32, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium4b"] = {
@@ -222,7 +222,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium4b"] 
 	tags = { default = true, maraketh_basetype = true, runeforged = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Minions deal (51-100)% increased Damage",
 	implicitModTypes = { { "minion_damage", "damage", "minion" }, },
-	weapon = { PhysicalMin = 73, PhysicalMax = 122, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 71, PhysicalMax = 118, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 55, str = 63, int = 45, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium8"] = {
@@ -232,7 +232,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium8"] =
 	socketLimit = 4,
 	tags = { default = true, runeforged = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 123, PhysicalMax = 205, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 112, PhysicalMax = 187, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 65, str = 74, int = 52, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman2Endgame"] = {
@@ -242,7 +242,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman2Endgame"] = 
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 60, PhysicalMax = 99, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 61, PhysicalMax = 101, CritChanceBase = 11, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 67, str = 86, int = 65, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman3Endgame"] = {
@@ -253,7 +253,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman3Endgame"] = 
 	tags = { default = true, ezomyte_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(50-80)% increased Flammability Magnitude",
 	implicitModTypes = { { "elemental", "fire", "ailment" }, },
-	weapon = { PhysicalMin = 50, PhysicalMax = 105, FireMin = 21, FireMax = 45, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
+	weapon = { PhysicalMin = 51, PhysicalMax = 107, FireMin = 22, FireMax = 45, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 72, str = 94, int = 67, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman4Endgame"] = {
@@ -264,7 +264,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman4Endgame"] = 
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Minions deal (30-50)% increased Damage",
 	implicitModTypes = { { "minion_damage", "damage", "minion" }, },
-	weapon = { PhysicalMin = 70, PhysicalMax = 116, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 74, PhysicalMax = 124, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 77, str = 89, int = 68, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5Endgame"] = {
@@ -274,7 +274,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5Endgame"] = 
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 59, PhysicalMax = 98, CritChanceBase = 8, AttackRateBase = 1.4, Range = 12, },
+	weapon = { PhysicalMin = 70, PhysicalMax = 117, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
 	req = { level = 78, str = 96, int = 70, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6Endgame"] = {
@@ -285,7 +285,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman6Endgame"] = 
 	tags = { default = true, maraketh_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "+(14-18)% to Block chance",
 	implicitModTypes = { { "block" }, },
-	weapon = { PhysicalMin = 63, PhysicalMax = 94, CritChanceBase = 9, AttackRateBase = 1.3, Range = 12, },
+	weapon = { PhysicalMin = 71, PhysicalMax = 107, CritChanceBase = 9, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 75, str = 98, int = 72, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7Endgame"] = {
@@ -296,7 +296,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman7Endgame"] = 
 	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "+(7-10) to Maximum Rage",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 61, PhysicalMax = 114, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 62, PhysicalMax = 115, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 79, str = 100, int = 67, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8Endgame"] = {
@@ -306,7 +306,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman8Endgame"] = 
 	socketLimit = 4,
 	tags = { default = true, talisman = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 67, PhysicalMax = 112, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
+	weapon = { PhysicalMin = 68, PhysicalMax = 114, CritChanceBase = 8, AttackRateBase = 1.25, Range = 12, },
 	req = { level = 70, str = 98, int = 72, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman9Endgame"] = {
@@ -317,7 +317,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman9Endgame"] = 
 	tags = { default = true, karui_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(20-30)% increased Magnitude of Shock you inflict",
 	implicitModTypes = { { "elemental", "lightning", "ailment" }, },
-	weapon = { PhysicalMin = 23, PhysicalMax = 130, LightningMin = 9, LightningMax = 56, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
+	weapon = { PhysicalMin = 27, PhysicalMax = 155, LightningMin = 11, LightningMax = 66, CritChanceBase = 8, AttackRateBase = 1.2, Range = 12, },
 	req = { level = 77, str = 102, int = 72, },
 }
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman10Endgame"] = {
@@ -327,7 +327,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman10Endgame"] =
 	socketLimit = 4,
 	tags = { default = true, karui_basetype = true, talisman = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 101, PhysicalMax = 151, CritChanceBase = 5, AttackRateBase = 1.1, Range = 12, },
+	weapon = { PhysicalMin = 92, PhysicalMax = 138, CritChanceBase = 5, AttackRateBase = 1.1, Range = 12, },
 	req = { level = 78, str = 109, int = 65, },
 }
 			end

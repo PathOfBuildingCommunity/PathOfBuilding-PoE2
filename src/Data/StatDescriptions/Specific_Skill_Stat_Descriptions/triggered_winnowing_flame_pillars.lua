@@ -56,7 +56,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Grisly Pyres deal Damage equal to the highest expected remaining Damage of the Consumed Ignites"
+				text="Grisly Pyres deal unscalable Fire damage equal to the highest expected remaining damage of the Consumed Ignites"
 			},
 			[2]={
 				limit={
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grisly Pyres deal Damage equal to {0}% of the highest expected remaining Damage of the Consumed Ignites"
+				text="Grisly Pyres deal unscalable Fire damage equal to {0}% of the highest expected remaining damage of the Consumed Ignites"
 			}
 		},
 		stats={

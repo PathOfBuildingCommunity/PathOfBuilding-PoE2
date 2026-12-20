@@ -93,7 +93,7 @@ Prefix: IncreasedLife6
 -- Body Armour
 [[
 Armour Chest
-Runeforged Soldier Cuirass
+Runeforged Conqueror Plate
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamageReductionRating5
 Prefix: LocalIncreasedPhysicalDamageReductionRatingPercent5

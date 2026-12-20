@@ -7,6 +7,59 @@ describe("TetsItemMods", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("clears catalyst quality when removing a catalyst and reopening an item", function()
+		local tab = build.itemsTab
+		tab:CreateDisplayItemFromRaw("Rarity: Rare\nTest Ring\nBreach Ring\nImplicits: 0\n{tags:life}+50 to maximum Life")
+		local item = tab.displayItem
+		local catalyst = tab.controls.displayItemCatalyst
+		local quality = tab.controls.displayItemCatalystQualityEdit
+		catalyst:SetSel(2)
+		assert.are.equal(50, item.catalystQuality)
+		quality:SetText("17", true)
+		assert.matches("CatalystQuality: 17", item:BuildRaw())
+
+		catalyst:SetSel(1)
+		assert.is_nil(item.catalystQuality)
+		assert.are.equal("0", quality.buf)
+		assert.is_nil(item:BuildRaw():match("CatalystQuality:"))
+
+		item.catalystQuality = 17
+		tab:SetDisplayItem(item)
+		assert.is_nil(item.catalystQuality)
+		assert.are.equal("0", quality.buf)
+	end)
+
+	it("gives Hand Wraps defences per 2 player levels, rounded down before quality", function()
+		local item = new("Item"):Item([[
+Rarity: NORMAL
+Fists of Stone
+Quality: 20
+Implicits: 2
+Has +3 to Evasion Rating per 2 player levels
+Has +1 to maximum Energy Shield per 2 player levels
+]])
+		-- At level 17 these are 25 evasion and 8 energy shield before 20% quality
+		assert.are.equals(30, item:GetArmourDataValue("Evasion", 17))
+		assert.are.equals(10, item:GetArmourDataValue("EnergyShield", 17))
+		assert.are.equals(36, item:GetArmourDataValue("Evasion", 20))
+		assert.are.equals(0, item:GetArmourDataValue("Ward", 17))
+	end)
+
+	it("adds Runic Ward per 2 player levels", function()
+		local item = new("Item"):Item([[
+Rarity: NORMAL
+Runeforged Fists of Stone
+Quality: 0
+Implicits: 3
+Has +2 to Evasion Rating per 2 player levels
+Has +1 to maximum Energy Shield per 2 player levels
+Has +1 to maximum Runic Ward per 2 player levels
+]])
+		assert.are.equals(17, item:GetArmourDataValue("Evasion", 17))
+		assert.are.equals(8, item:GetArmourDataValue("EnergyShield", 17))
+		assert.are.equals(8, item:GetArmourDataValue("Ward", 17))
+	end)
+
 	it("retains mod tags without generation weight multipliers", function()
 		local mod = data.itemMods.Item.IgniteChanceIncrease1
 
@@ -85,13 +138,13 @@ describe("TetsItemMods", function()
 			Rune: Perfect Storm Rune
 			LevelReq: 1
 			Implicits: 1
-			{enchant}{rune}Gain 12% of Damage as Extra Lightning Damage
+			{enchant}{rune}Gain 18% of Damage as Extra Lightning Damage
 			200% increased effect of Socketed Runes
 		]])
 		local item = build.itemsTab.displayItem
 		local runeModLine
 		for _, modLine in ipairs(item.runeModLines) do
-			if modLine.line == "Gain 12% of Damage as Extra Lightning Damage" then
+			if modLine.line == "Gain 18% of Damage as Extra Lightning Damage" then
 				runeModLine = modLine
 				break
 			end
@@ -809,7 +862,7 @@ describe("TetsItemMods", function()
 			build = {
 				itemsTab = {
 					activeItemSet = {
-						useSecondWeaponSet = false,
+						weaponSet = 1,
 					},
 				},
 				spec = {
@@ -874,8 +927,13 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 		runCallback("OnFrame")
+
+		local physical = build.calcsTab.calcsEnv.player.breakdown.MainHand.Physical
+		assert.are.equal("You can't deal Physical damage", physical[1])
+		assert.are.equal("DealNoPhysical", physical.modList[1].mod.name)
+		assert.are.equal("Custom", physical.modList[1].mod.source)
 
 		local baseBleedPlusAvatarWithoutBlistering = build.calcsTab.mainOutput.BleedDPS
 		assert.True(baseBleedPlusAvatarWithoutBlistering == nil) -- fire cannot bleed, deal no physical = no bleed
@@ -916,6 +974,56 @@ describe("TetsItemMods", function()
 		assert.True(baseBleedPlusAvatar > 0) -- fire can bleed, deal no physical = can bleed
 	end)
 
+	for _, case in ipairs({ { level = 8, limit = 1 }, { level = 14, limit = 2 } }) do
+		it("uses the level " .. case.level .. " Spell Totem limit for its supported spell", function()
+			build.skillsTab:PasteSocketGroup("Spell Totem " .. case.level .. "/0 1\nGrim Pillars 20/0 1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+			group.mainActiveSkill = 2
+			group.mainActiveSkillCalcs = 2
+			runCallback("OnFrame")
+			assert.are.equals(case.limit, build.calcsTab.mainOutput.ActiveTotemLimit)
+
+			local node = build.spec.nodes[45202]
+			build.spec:AllocNode(node)
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.is_true(node.alloc)
+			assert.are.equals(case.limit * 2, build.calcsTab.mainOutput.ActiveTotemLimit)
+			build.configTab.input.customMods = "+1 to maximum number of Summoned Totems"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			assert.are.equals((case.limit + 1) * 2, build.calcsTab.mainOutput.ActiveTotemLimit)
+		end)
+	end
+
+	it("doubles the allocated Ancestral Bond totem limit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nPlated Mace")
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nRattling Sceptre")
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+		build.skillsTab:PasteSocketGroup("Shockwave Totem 20/0 2")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.ActiveTotemLimit)
+
+		local node = build.spec.nodes[45202]
+		build.spec:AllocNode(node)
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(node.alloc)
+		assert.are.equals(2, build.calcsTab.mainOutput.ActiveTotemLimit)
+		assert.are.equals(150, build.calcsTab.mainOutput.SpiritReserved)
+
+		build.configTab.input.customMods = "+100 to Spirit\n+1 to maximum number of Summoned Totems"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(4, build.calcsTab.mainOutput.ActiveTotemLimit)
+	end)
+
 	it("ancestral bond", function()
 		build.itemsTab:CreateDisplayItemFromRaw([[
 		Rarity: UNIQUE
@@ -942,7 +1050,7 @@ describe("TetsItemMods", function()
 
 		build.configTab.input.customMods = [[
 		Totems reserve 75 spirit each
-		+100 spirit
+		+200 spirit
 		]]
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -950,6 +1058,7 @@ describe("TetsItemMods", function()
 
 		build.configTab.input.customMods = [[
 		Totems reserve 75 spirit each
+		+100 spirit
 		100% increased spirit reservation efficiency
 		]]
 		build.configTab:BuildModList()

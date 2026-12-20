@@ -16,8 +16,8 @@ itemBases["Metadata/Items/Belts/FourBelt1"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "(20-30)% increased Life Recovery from Flasks\nHas (1-3) Charm Slot",
-	implicitModTypes = { { "flask", "resource", "life" }, { "charm" }, },
+	implicit = "Has (1-3) Charm Slot\n(30-40)% increased Life Recovery from Flasks",
+	implicitModTypes = { { "charm" }, { "flask", "resource", "life" }, },
 	req = { },
 }
 itemBases["Metadata/Items/Belts/FourBelt2"] = {
@@ -25,8 +25,8 @@ itemBases["Metadata/Items/Belts/FourBelt2"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "(20-30)% increased Mana Recovery from Flasks\nHas (1-3) Charm Slot",
-	implicitModTypes = { { "flask", "resource", "mana" }, { "charm" }, },
+	implicit = "Has (1-3) Charm Slot\n(30-40)% increased Mana Recovery from Flasks",
+	implicitModTypes = { { "charm" }, { "flask", "resource", "mana" }, },
 	req = { },
 }
 itemBases["Metadata/Items/Belts/FourBelt3"] = {
@@ -88,8 +88,8 @@ itemBases["Metadata/Items/Belts/FourBelt9"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "(20-30)% increased Stun Threshold\nHas (1-3) Charm Slot",
-	implicitModTypes = { {  }, { "charm" }, },
+	implicit = "Has (1-3) Charm Slot\n(20-30)% increased Stun Threshold",
+	implicitModTypes = { { "charm" }, {  }, },
 	req = { level = 50, },
 }
 itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique1"] = {
@@ -98,8 +98,8 @@ itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique1"] = {
 	charmLimit = 0,
 	hidden = true,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, runeforged = true, },
-	implicit = "(20-30)% increased Stun Threshold\nHas (1-3) Charm Slot\n(15-25)% Life Recovery from Flasks also applies to Runic Ward",
-	implicitModTypes = { {  }, { "charm" }, {  }, },
+	implicit = "Has (1-3) Charm Slot\n(20-30)% increased Stun Threshold\n(15-25)% Life Recovery from Flasks also applies to Runic Ward",
+	implicitModTypes = { { "charm" }, {  }, {  }, },
 	req = { level = 50, },
 }
 itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique2"] = {
@@ -108,8 +108,8 @@ itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique2"] = {
 	charmLimit = 0,
 	hidden = true,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, runeforged = true, },
-	implicit = "(20-30)% increased Stun Threshold\nHas (1-3) Charm Slot\n(20-40)% increased Runic Ward Regeneration Rate",
-	implicitModTypes = { {  }, { "charm" }, { "runic_ward" }, },
+	implicit = "Has (1-3) Charm Slot\n(20-30)% increased Stun Threshold\n(20-40)% increased Runic Ward Regeneration Rate",
+	implicitModTypes = { { "charm" }, {  }, { "runic_ward" }, },
 	req = { level = 50, },
 }
 itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique3"] = {
@@ -118,8 +118,8 @@ itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique3"] = {
 	charmLimit = 0,
 	hidden = true,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, runeforged = true, },
-	implicit = "(20-30)% increased Stun Threshold\nHas (1-3) Charm Slot\nRunic Ward recovery can Overflow maximum Runic Ward",
-	implicitModTypes = { {  }, { "charm" }, {  }, },
+	implicit = "Has (1-3) Charm Slot\n(20-30)% increased Stun Threshold\nRunic Ward recovery can Overflow maximum Runic Ward",
+	implicitModTypes = { { "charm" }, {  }, {  }, },
 	req = { level = 50, },
 }
 itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique4"] = {
@@ -128,8 +128,8 @@ itemBases["Metadata/Items/Belts/FourBelt9VerisiumUnique4"] = {
 	charmLimit = 0,
 	hidden = true,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, runeforged = true, },
-	implicit = "(20-30)% increased Stun Threshold\nHas (1-3) Charm Slot\nFlasks gain (0.5-1) charges per Second",
-	implicitModTypes = { {  }, { "charm" }, {  }, },
+	implicit = "Has (1-3) Charm Slot\n(20-30)% increased Stun Threshold\nFlasks gain (0.5-1) charges per Second",
+	implicitModTypes = { { "charm" }, {  }, {  }, },
 	req = { level = 50, },
 }
 itemBases["Metadata/Items/Belts/FourBelt10"] = {
@@ -146,9 +146,19 @@ itemBases["Metadata/Items/Belts/FourBelt11"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "Has (1-3) Charm Slot\nFlasks gain 0.17 charges per Second",
+	implicit = "Has (1-3) Charm Slot\nFlasks gain (0.25-0.33) charges per Second",
 	implicitModTypes = { { "charm" }, {  }, },
 	req = { level = 62, },
+}
+itemBases["Metadata/Items/Belts/FourBeltUnique1"] = {
+	name = "Loaded Belt",
+	type = "Belt",
+	charmLimit = 0,
+	hidden = true,
+	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
+	implicit = "Has (1-3) Charm Slot\nGrenade Skills have +1 Cooldown Use\nAmmunition Skills load (100-150)% increased number of Bolts",
+	implicitModTypes = { { "charm" }, {  }, { "attack" }, },
+	req = { level = 65, },
 }
 itemBases["Metadata/Items/Belts/FourBeltB1"] = {
 	name = "Stalking Belt",

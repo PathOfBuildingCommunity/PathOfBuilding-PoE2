@@ -3,13 +3,23 @@
 
 return {
 	[1]={
+		stats={
+			[1]="active_skill_hundred_times_generates_glory_per_ignite"
+		}
+	},
+	[2]={
+		stats={
+			[1]="active_skill_hundred_times_generates_glory_per_shock"
+		}
+	},
+	[3]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[2]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -42,7 +52,34 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=1,
-	["active_skill_base_area_of_effect_radius"]=2,
+	[5]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_one_hundred_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="This Skill generates {0} Glory when you Shock or Ignite a target"
+			}
+		},
+		stats={
+			[1]="active_skill_hundred_times_generates_glory_per_ignite",
+			[2]="active_skill_hundred_times_generates_glory_per_shock"
+		}
+	},
+	["active_skill_area_of_effect_radius"]=3,
+	["active_skill_base_area_of_effect_radius"]=4,
+	["active_skill_hundred_times_generates_glory_per_ignite"]=5,
+	["active_skill_hundred_times_generates_glory_per_shock"]=5,
 	parent="skill_stat_descriptions"
 }

@@ -350,7 +350,7 @@ end
 function ModListClass:TabulateInternal(context, result, modType, cfg, flags, keywordFlags, source, modName)
 	for i = 1, #self do
 		local mod = self[i]
-		if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+		if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or modLib.getSourceType(mod, context.actor) == source) then
 			local value
 			if mod[1] then
 				value = context:EvalMod(mod, cfg)
@@ -372,7 +372,7 @@ function ModListClass:TabulateInternalMulti(context, result, modType, cfg, flags
 		local modName = nameAt(nameIndex, n1, n2, n3, n4, n5, n6, n7, n8)
 		for i = 1, #self do
 			local mod = self[i]
-			if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or mod.source:match("[^:]+") == source) then
+			if mod.name == modName and (mod.type == modType or not modType) and band(flags, mod.flags) == mod.flags and MatchKeywordFlags(keywordFlags, mod.keywordFlags) and (not source or modLib.getSourceType(mod, context.actor) == source) then
 				local value
 				if mod[1] then
 					value = context:EvalMod(mod, cfg)

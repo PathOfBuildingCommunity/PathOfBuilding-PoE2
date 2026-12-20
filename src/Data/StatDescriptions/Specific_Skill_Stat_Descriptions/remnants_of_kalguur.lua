@@ -122,6 +122,16 @@ return {
 	[3]={
 		[1]={
 			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Each Remnant grants {0:+d} Runic Ward"
+			},
+			[2]={
 				limit={
 					[1]={
 						[1]=1,
@@ -142,10 +152,94 @@ return {
 			[1]="virtual_ward_remnants_gain_per_globe"
 		}
 	},
+	[5]={
+		[1]={
+			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0:+d}% chance to spawn a Remnant on Immobilising an Enemy"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="{0}% chance to spawn a Remnant on Immobilising an Enemy, no more than once per second"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% chance to spawn a Remnant on Immobilising an Enemy, no more than once every {1} seconds"
+			},
+			[4]={
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					},
+					[2]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Spawn a Remnant on Immobilising an Enemy, no more than once per second"
+			},
+			[5]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Spawn a Remnant on Immobilising an Enemy, no more than once every {1} seconds"
+			}
+		},
+		stats={
+			[1]="ward_remnants_chance_to_spawn_remnant_on_immobilise_%",
+			[2]="ward_remnants_spawn_remnant_on_immobilise_cooldown_ms"
+		}
+	},
 	parent="skill_stat_descriptions",
 	["virtual_ward_remnants_gain_per_globe"]=4,
 	["ward_remnants_chance_to_spawn_orb_on_killing_enemy_%"]=2,
+	["ward_remnants_chance_to_spawn_remnant_on_immobilise_%"]=5,
 	["ward_remnants_chance_to_spawn_remnant_on_stun_%"]=1,
 	["ward_remnants_gain_per_globe"]=3,
+	["ward_remnants_spawn_remnant_on_immobilise_cooldown_ms"]=5,
 	["ward_remnants_spawn_remnant_on_stun_cooldown_ms"]=1
 }

@@ -3,21 +3,6 @@
 
 return {
 	[1]={
-		stats={
-			[1]="toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
-		}
-	},
-	[2]={
-		stats={
-			[1]="toxic_pustule_max_additional_burst_base_radius_+"
-		}
-	},
-	[3]={
-		stats={
-			[1]="pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet"
-		}
-	},
-	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -94,7 +79,7 @@ return {
 			[3]="quality_display_base_number_of_projectiles_is_gem"
 		}
 	},
-	[5]={
+	[2]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -139,20 +124,17 @@ return {
 			[1]="number_of_poisonbloom_arrow_bloom_allowed"
 		}
 	},
-	[6]={
+	[3]={
 		[1]={
 		},
 		stats={
 			[1]="virtual_poisonbloom_arrow_bloom_limit"
 		}
 	},
-	["base_number_of_projectiles"]=4,
-	["number_of_poisonbloom_arrow_bloom_allowed"]=5,
+	["base_number_of_projectiles"]=1,
+	["number_of_poisonbloom_arrow_bloom_allowed"]=2,
 	parent="skill_stat_descriptions",
-	["pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet"]=3,
-	["quality_display_base_number_of_projectiles_is_gem"]=4,
-	["skill_can_fire_arrows"]=4,
-	["toxic_pustule_max_additional_burst_base_radius_+"]=2,
-	["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"]=1,
-	["virtual_poisonbloom_arrow_bloom_limit"]=6
+	["quality_display_base_number_of_projectiles_is_gem"]=1,
+	["skill_can_fire_arrows"]=1,
+	["virtual_poisonbloom_arrow_bloom_limit"]=3
 }

@@ -26,4 +26,5 @@ return function(itemBases)
 
 #subType
 #base Metadata/Items/Armours/Shields/ShieldDemigods
+#base Metadata/Items/Armours/Shields/FourShieldDemigod
 end

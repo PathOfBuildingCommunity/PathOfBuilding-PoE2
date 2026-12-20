@@ -526,11 +526,16 @@ describe("TestSkillsTab", function()
 				assert.are.equals("Weapon 1 Swap", xml[1][#xml[1]].attrib.slot)
 			end)
 
-			it("normalizes persisted groups with neither weapon set selected", function()
+			it("normalizes persisted weapon set selections from older builds", function()
 				build.skillsTab:LoadSkill({ elem = "Skill", attrib = { enabled = "true", set1 = "false", set2 = "false" } }, 1)
 				local socketGroup = build.skillsTab.skillSets[1].socketGroupList[#build.skillsTab.skillSets[1].socketGroupList]
 				assert.is_true(socketGroup.set1)
 				assert.is_true(socketGroup.set2)
+
+				-- Groups saved before set 3 existed only join it when they were in both sets
+				build.skillsTab:LoadSkill({ elem = "Skill", attrib = { enabled = "true", set1 = "true", set2 = "false" } }, 1)
+				socketGroup = build.skillsTab.skillSets[1].socketGroupList[#build.skillsTab.skillSets[1].socketGroupList]
+				assert.is_false(socketGroup.set3)
 			end)
 
 			it("does not allow both weapon sets to be unchecked", function()

@@ -315,6 +315,31 @@ Implicits: 0
 		assert.are.equal("Standalone note", inventoryEntry(exported, "Ring 1").additional_text)
 	end)
 
+	it("exports weapon set 3 slots and passives", function()
+		local staff = new("Item"):Item("New Item\nRazor Quarterstaff")
+		build.itemsTab:AddItem(staff, true)
+		build.itemsTab.slots["Weapon 1 Set 3"]:SetSelItemId(staff.id)
+		build.itemsTab.activeItemSet["Weapon 2 Set 3"].note = "Set 3 note"
+		local node = build.spec.nodes[35660]
+		build.spec.allocMode = 3
+		build.spec:AllocNode(node)
+		local exported = BuildExportPoE2.BuildTable(build, { }, {
+			specIndex = build.treeTab.activeSpec,
+			skillSetId = build.skillsTab.activeSkillSetId,
+			itemSetId = build.itemsTab.activeItemSetId,
+		})
+
+		assert.are.equal("Weapon3", inventoryEntry(exported, "Weapon 1 Set 3").inventory_id)
+		assert.are.equal("Set 3 note", inventoryEntry(exported, "Weapon 2 Set 3").additional_text)
+		local weaponSet
+		for _, passive in ipairs(exported.passives) do
+			if passive.id == node.stringId then
+				weaponSet = passive.weapon_set
+			end
+		end
+		assert.are.equal(3, weaponSet)
+	end)
+
 	it("keeps linked loadout identifiers in filenames", function()
 		local paths = {}
 		BuildExportPoE2.WriteFile = function(_, path)

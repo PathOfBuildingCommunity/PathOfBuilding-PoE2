@@ -19,7 +19,7 @@ end
 
 ---@class Build: ControlHost
 ---@field spec PassiveSpec added by TreeTab
----@field powerBuilderProgressCallback fun(progress: number)?
+---@field powerBuilderProgressCallback fun(progress: number, pathPower: boolean?)?
 ---@field powerBuilderCallback fun()?
 local buildMode = new("ControlHost"):ControlHost()
 
@@ -80,24 +80,15 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	end
 
 	self.abortSave = true
-	-- calculate acts Table based on data.questRewards
-	self.acts = { { level = 1 , questPoints = 0 } }
-	for _, quest in ipairs(data.questRewards) do
-		if not quest.questPoints then
-			goto nextQuest
-		end
-		local act = quest.Act + (quest.Type == "Cruel" and 3 or 0) + 1
-		if not self.acts[act] then
-			self.acts[act] = {
-				level = quest.AreaLevel,
-				questPoints = quest.questPoints + self.acts[act - 1].questPoints,
-			}
-		else
-			self.acts[act].questPoints = self.acts[act].questPoints + quest.questPoints
-			self.acts[act].level = m_max(self.acts[act].level, quest.AreaLevel)
-		end
-		:: nextQuest ::
-	end
+	self.acts = {
+		{ level = 1, questPoints = 0 },
+		{ level = 16, questPoints = 4 },
+		{ level = 33, questPoints = 8 },
+		{ level = 46, questPoints = 12 },
+		{ level = 54, questPoints = 16 },
+		{ level = 61, questPoints = 20 },
+		{ level = 65, questPoints = 24 },
+	}
 	self.maxActs = #self.acts
 	self.maxWeaponSets = self.acts[self.maxActs].questPoints
 
@@ -1024,7 +1015,14 @@ end
 
 function buildMode:EstimatePlayerProgress()
 	if self.spec then
-		local PointsUsed, AscUsed, SecondaryAscUsed, socketsUsed, weaponSet1Used, weaponSet2Used = self.spec:CountAllocNodes()
+		local PointsUsed, AscUsed, SecondaryAscUsed, socketsUsed, weaponSet1Used, weaponSet2Used, weaponSet3Used = self.spec:CountAllocNodes()
+		local weaponSetUsed = { weaponSet1Used, weaponSet2Used, weaponSet3Used }
+		local weaponSetCount = m_max(self.itemsTab:GetWeaponSetCount(), weaponSet3Used > 0 and 3 or 2)
+		-- A weapon set point is spent once for a node in every set, so only the most used set costs points
+		local weaponSetPointsShared = -m_max(weaponSet1Used, weaponSet2Used, weaponSet3Used)
+		for set = 1, weaponSetCount do
+			weaponSetPointsShared = weaponSetPointsShared + weaponSetUsed[set]
+		end
 		local extra = self.calcsTab.mainOutput and self.calcsTab.mainOutput.ExtraPoints or 0
 		local maxWeaponSets = self.maxWeaponSets
 		local extraWeaponSets = self.calcsTab.mainOutput and self.calcsTab.mainOutput.PassivePointsToWeaponSetPoints or 0
@@ -1032,7 +1030,7 @@ function buildMode:EstimatePlayerProgress()
 
 		repeat
 			act = act + 1
-			level = m_min(m_max(PointsUsed + 1 -  self.acts[act].questPoints - extra - m_min(weaponSet1Used, weaponSet2Used), self.acts[act].level), 100)
+			level = m_min(m_max(PointsUsed + 1 -  self.acts[act].questPoints - extra - weaponSetPointsShared, self.acts[act].level), 100)
 		until act == self.maxActs or level <= self.acts[act + 1].level
 
 		if self.characterLevelAutoMode and self.characterLevel ~= level then
@@ -1050,54 +1048,56 @@ function buildMode:EstimatePlayerProgress()
 			or level < 90 and "\nLabyrinth: Uber Lab"
 			or ""
 
-		local normalPassives = PointsUsed - m_min(weaponSet1Used, weaponSet2Used)
+		local normalPassives = PointsUsed - weaponSetPointsShared
 		if normalPassives > usedMax then InsertIfNew(self.controls.warnings.lines, "You have too many passive points allocated") end
 		if AscUsed > ascMax then InsertIfNew(self.controls.warnings.lines, "You have too many ascendancy points allocated") end
 		if SecondaryAscUsed > secondaryAscMax then InsertIfNew(self.controls.warnings.lines, "You have too many secondary ascendancy points allocated") end
 
 		-- if you are using more than maxWeaponSets + extraWeaponSets, you are using too many weapon sets
 		local warningsWeaponSet = false
-		if weaponSet1Used > (maxWeaponSets + extraWeaponSets) then
-			warningsWeaponSet = true
-			InsertIfNew(self.controls.warnings.lines, string.format(
-				"You have allocated %d too many weapon set 1 passives",
-				math.abs((maxWeaponSets + extraWeaponSets) - weaponSet1Used)
-			))
-		end
-		if weaponSet2Used > (maxWeaponSets + extraWeaponSets) then
-			warningsWeaponSet = true
-			InsertIfNew(self.controls.warnings.lines, string.format(
-				"You have allocated %d too many weapon set 2 passives",
-				math.abs((maxWeaponSets + extraWeaponSets) - weaponSet2Used)
-			))
+		local weaponSetMax = maxWeaponSets + extraWeaponSets
+		local weaponSetMostUsed = 0
+		for set = 1, weaponSetCount do
+			if weaponSetUsed[set] > weaponSetMax then
+				warningsWeaponSet = true
+				InsertIfNew(self.controls.warnings.lines, string.format(
+					"You have allocated %d too many weapon set %d passives",
+					weaponSetUsed[set] - weaponSetMax, set
+				))
+			end
+			weaponSetMostUsed = m_max(weaponSetMostUsed, weaponSetUsed[set])
 		end
 
-		if not warningsWeaponSet and weaponSet1Used ~= weaponSet2Used then
-			-- The set with fewer allocated points is the one with points to
-			-- spare, since a node allocated in both sets is only paid for once.
-			InsertIfNew(self.controls.warnings.lines, string.format(
-				"You have %d Weapon set %d passives available",
-				math.abs(weaponSet2Used - weaponSet1Used),
-				weaponSet1Used < weaponSet2Used and 1 or 2
-			))
+		if not warningsWeaponSet then
+			-- The sets with fewer allocated points are the ones with points to
+			-- spare, since a node allocated in every set is only paid for once.
+			for set = 1, weaponSetCount do
+				if weaponSetUsed[set] < weaponSetMostUsed then
+					InsertIfNew(self.controls.warnings.lines, string.format(
+						"You have %d Weapon set %d passives available",
+						weaponSetMostUsed - weaponSetUsed[set], set
+					))
+				end
+			end
 		end
 
-		self.Act = act == self.maxActs and "Endgame" or "Act " .. act
+		self.Act = act
 
+		local weaponSetPointStr = ""
+		for set = 1, weaponSetCount do
+			weaponSetPointStr = weaponSetPointStr .. string.format(" %s%2d / %2d", colorCodes["WEAPONSET" .. set], weaponSetUsed[set], weaponSetMax)
+		end
 		self.controls.pointDisplay.str = string.format(
-			"%s%3d / %3d %s%2d / %2d %s%2d / %2d   %s%d / %d",
+			"%s%3d / %3d%s   %s%d / %d",
 			normalPassives > usedMax and colorCodes.NEGATIVE or "^7",
 			normalPassives, usedMax,
-			colorCodes.NEGATIVE,
-			weaponSet1Used, maxWeaponSets + extraWeaponSets,
-			colorCodes.POSITIVE,
-			weaponSet2Used, maxWeaponSets + extraWeaponSets,
+			weaponSetPointStr,
 			AscUsed > ascMax and colorCodes.NEGATIVE or "^7",
 			AscUsed, ascMax
 		)
 		self.controls.pointDisplay.req = string.format(
 			"Required Level: %d\nEstimated Progress:\nAct: %s\nExtra Skillpoints: %d%s",
-			level, self.Act, extra, labSuggest
+			level, act == self.maxActs and "Endgame" or "Act " .. act, extra, labSuggest
 		)
 	end
 end
@@ -1271,8 +1271,8 @@ end
 
 function buildMode:ResetModFlags()
 	self.modFlag = false
-	self.notesTab.modFlag = false
-	self.partyTab.modFlag = false
+	self.notesTab:ResetModFlags()
+	self.partyTab:ResetModFlags()
 	self.configTab.modFlag = false
 	self.treeTab.modFlag = false
 	self.treeTab.searchFlag = false
@@ -1331,7 +1331,7 @@ function buildMode:OnFrame(inputEvents)
 				end
 			end
 		elseif event.type == "KeyUp" and event.key == "LEFTBUTTON" and self.controls.pointDisplay:IsMouseInBounds() then
-			self.spec.allocMode = (self.spec.allocMode + 1) % 3
+			self.spec.allocMode = (self.spec.allocMode + 1) % (self.itemsTab:GetWeaponSetCount() + 1)
 		end
 	end
 
@@ -2502,15 +2502,20 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 	if actor.output.EternalLifeWarning then
 		InsertIfNew(self.controls.warnings.lines, "You cannot pay Life costs of skills while You have Energy Shield and have Eternal Life allocated")
 	end
-	if actor.output.VixensTooMuchCastSpeedWarn then
-		InsertIfNew(self.controls.warnings.lines, "You may have too much cast speed or too little cooldown reduction to effectively use Vixen's Curse replacement")
-	end
-	if actor.output.VixenModeNoVixenGlovesWarn then
-		InsertIfNew(self.controls.warnings.lines, "Vixen's calculation mode for Doom Blast is selected but you do not have Vixen's Entrapment Embroidered Gloves equipped")
-	end
 end
 
 function buildMode:InsertItemWarnings()
+	local enabledCharms = 0
+	for _, slot in ipairs(self.itemsTab.orderedSlots) do
+		local item = slot.active and self.itemsTab.items[slot.selItemId]
+		if item and item.type == "Charm" then
+			enabledCharms = enabledCharms + 1
+		end
+	end
+	local charmLimit = self.calcsTab.mainOutput.CharmLimit
+	if enabledCharms > charmLimit then
+		InsertIfNew(self.controls.warnings.lines, s_format("Enabled charms exceed available charm slots (%d enabled, %d available).", enabledCharms, charmLimit))
+	end
 	if self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning) do
 			InsertIfNew(self.controls.warnings.lines, "You are exceeding jewel limit with the jewel "..warning)

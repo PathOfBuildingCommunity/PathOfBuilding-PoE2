@@ -125,6 +125,23 @@ return {
 	},
 	[6]={
 		[1]={
+			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0:+d} maximum Stage"
+			}
+		},
+		stats={
+			[1]="channelled_slam_max_stages_from_quality"
+		}
+	},
+	[7]={
+		[1]={
 		},
 		stats={
 			[1]="virtual_channelled_slam_max_stages"
@@ -135,7 +152,8 @@ return {
 	["base_skill_effect_duration"]=1,
 	["channelled_slam_damage_+%_final_per_stage"]=4,
 	["channelled_slam_max_stages"]=5,
+	["channelled_slam_max_stages_from_quality"]=6,
 	parent="skill_stat_descriptions",
 	["quality_display_supercharged_slam_is_gem"]=5,
-	["virtual_channelled_slam_max_stages"]=6
+	["virtual_channelled_slam_max_stages"]=7
 }

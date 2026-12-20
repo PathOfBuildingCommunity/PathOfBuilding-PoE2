@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against targets with attached Rods gain {0}% of Damage as extra Lightning Damage"
+				text="Hits against targets with attached Rods Gain {0}% of Damage as extra Lightning Damage"
 			}
 		},
 		stats={

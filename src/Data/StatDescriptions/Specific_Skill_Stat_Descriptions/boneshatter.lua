@@ -84,8 +84,156 @@ return {
 			[1]="boneshatter_damage_+%_final_if_created_from_unique"
 		}
 	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					},
+					[3]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Stunning a monster grants {2} Endurance Charges"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					},
+					[3]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charge\nRare monsters grant {1} Endurance Charge\nUnique monsters grant {2} Endurance Charges"
+			},
+			[3]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					},
+					[3]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charge\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charge"
+			},
+			[4]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					},
+					[3]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charge\nUnique monsters grant {2} Endurance Charge"
+			},
+			[5]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					},
+					[3]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charge\nUnique monsters grant {2} Endurance Charges"
+			},
+			[6]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					},
+					[3]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charge"
+			},
+			[7]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					},
+					[3]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charge\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charges"
+			},
+			[8]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					},
+					[3]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charges"
+			}
+		},
+		stats={
+			[1]="skill_grant_X_endurance_charges_against_normal_and_magic_monsters",
+			[2]="skill_grant_X_endurance_charges_against_rare_monsters",
+			[3]="skill_grant_X_endurance_charges_against_unique_monsters"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["boneshatter_damage_+%_final_if_created_from_unique"]=3,
-	parent="skill_stat_descriptions"
+	parent="skill_stat_descriptions",
+	["skill_grant_X_endurance_charges_against_normal_and_magic_monsters"]=4,
+	["skill_grant_X_endurance_charges_against_rare_monsters"]=4,
+	["skill_grant_X_endurance_charges_against_unique_monsters"]=4
 }

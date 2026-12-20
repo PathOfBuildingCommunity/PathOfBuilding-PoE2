@@ -154,6 +154,31 @@ describe("TestFullDPSCache", function()
 		end
 	end)
 
+	it("recalculates skills triggered by other skills", function()
+		local sparkGroup = buildTwoGroups()
+		build.spec:SelectClass(build.spec.tree.classNameMap["Monk"])
+		for ascendClassId, ascendClass in pairs(build.spec.curClass.classes) do
+			if ascendClass.name == "Martial Artist" then
+				build.spec:SelectAscendClass(ascendClassId)
+			end
+		end
+		local node = build.spec.nodes[17356]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.buildFlag = true
+		runCallback("OnFrame")
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.displayLabel == "Hollow Resonance" then
+				group.includeInFullDPS = true
+			end
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local cachedResult, counts, freshResult = evaluateGem(sparkGroup, findGem("Controlled Destruction"))
+		assert.is_true((counts["Hollow Resonance"] or 0) >= 1, "Hollow Resonance depends on Spark's Critical Hits")
+		assertClose(freshResult.combinedDPS, cachedResult.combinedDPS, "combinedDPS with Hollow Resonance")
+	end)
+
 	it("a stale cache is not reused after the build changes when recaptured", function()
 		local sparkGroup, fireballGroup = buildTwoGroups()
 		local gemData = findGem("Controlled Destruction")

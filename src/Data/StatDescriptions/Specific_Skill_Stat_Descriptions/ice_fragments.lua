@@ -42,7 +42,24 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Deals {0}% of slain target's Maximum Life as Cold Damage"
+			}
+		},
+		stats={
+			[1]="ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
+	["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"]=3,
 	parent="skill_stat_descriptions"
 }

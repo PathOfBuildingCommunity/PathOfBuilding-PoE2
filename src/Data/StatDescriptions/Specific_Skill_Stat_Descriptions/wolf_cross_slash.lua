@@ -123,7 +123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Flings Ice Fragments within {0} metres"
+				text="Flings Fragments within {0} metres"
 			}
 		},
 		stats={
