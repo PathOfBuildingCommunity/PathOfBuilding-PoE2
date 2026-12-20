@@ -690,6 +690,10 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	elseif not skillTypes[SkillType.Triggered] then
 		skillFlags.selfCast = true
 	end
+	if skillTypes[SkillType.ThrowsTrap] or skillTypes[SkillType.TriggeredByTrap] then
+		-- Skills that throw a Trap, and the skills those Traps Trigger, are Trap skills
+		skillKeywordFlags = bor(skillKeywordFlags, KeywordFlag.Trap)
+	end
 	if skillTypes[SkillType.Attack] then
 		skillKeywordFlags = bor(skillKeywordFlags, KeywordFlag.Attack)
 	end
