@@ -157,6 +157,7 @@ describe("TestPassiveConditions", function()
 			assert.is_false(control.shown())
 
 			recalc([[
+				+1000 to maximum Life
 				20% increased Damage if you've used a Life Flask in the past 8 seconds
 				Recover 3% of maximum Life on Kill if you have used a Life Flask in the past 8 seconds
 				10% increased Attack Speed if you've used a Flask in the past 8 seconds
@@ -181,7 +182,7 @@ describe("TestPassiveConditions", function()
 			local output = build.calcsTab.mainOutput
 			assert.are.equals(20, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Damage"))
 			assert.is_true(output.LifeOnKill > 0)
-			assert.are.equals(round(output.Life * 0.03), round(output.LifeOnKill))
+			assert.are.equals(math.ceil(output.Life * 0.03), output.LifeOnKill)
 			assert.are.equals(10, build.calcsTab.mainEnv.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed"))
 		end)
 	end)

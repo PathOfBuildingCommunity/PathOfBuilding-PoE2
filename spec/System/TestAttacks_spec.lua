@@ -89,6 +89,39 @@ describe("TestAttacks", function()
 		assert.are.equals(baseSpellCritMulti, build.calcsTab.mainOutput.CritMultiplier)
 	end)
 
+	it("Glacial Cascade Final Burst deals more damage to Frozen enemies", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Wrapped Quarterstaff
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Glacial Cascade 19/0  1")
+		build.mainSocketGroup = 1
+		-- select the Final Burst stat set
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { GlacialCascadePlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		local statSet = mainSkill.activeEffect.statSet.statSet
+		assert.are.equals("Final Burst", statSet.label)
+		local consumeFreeze = statSet.levels[19][1]
+		assert.True(consumeFreeze > 0)
+		local baseMore = mainSkill.skillModList:More(mainSkill.skillCfg, "Damage")
+		local baseHit = build.calcsTab.mainOutput.MainHand.AverageHit
+		assert.True(baseHit > 0)
+
+		build.configTab.input.conditionEnemyFrozen = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		local frozenMore = mainSkill.skillModList:More(mainSkill.skillCfg, "Damage")
+		assert.True(math.abs(frozenMore / baseMore - (1 + consumeFreeze / 100)) < 1e-9)
+		-- hit damage is rounded, so only check it went up by roughly the same amount
+		assert.True(build.calcsTab.mainOutput.MainHand.AverageHit / baseHit > 1 + consumeFreeze / 100 - 0.1)
+	end)
+
 	it("Herald of Blood explosion is affected by increased Area of Effect for Attacks (issue #2573)", function()
 		-- the explosion needs a usable weapon equipped
 		build.itemsTab:CreateDisplayItemFromRaw([[
@@ -671,6 +704,54 @@ describe("TestAttacks", function()
 		local combinedCritChance = mainHandCritChance + offHandCritChance - (mainHandCritChance * offHandCritChance / 100)
 		assert.are.equals(combinedCritChance, build.calcsTab.mainOutput.CritChance)
 	end) ]]
+
+	it("scales Charged Slash and its readied projectiles with different damage modifiers", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Shortsword
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Charged Slash 20/0  1")
+		build.mainSocketGroup = 1
+
+		local function averageHit(index, mods)
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { ChargedSlashPlayer = index }
+			build.configTab.input.customMods = mods
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.MainHand.AverageHit
+		end
+
+		for index = 1, 3 do
+			local base = averageHit(index, "")
+			assert.is_true(base > 0)
+			assert.are.equal(index ~= 3, averageHit(index, "100% increased Melee Damage") > base)
+			assert.are.equal(index ~= 3, averageHit(index, "100% increased Area Damage") > base)
+			assert.are.equal(index == 3, averageHit(index, "100% increased Projectile Damage") > base)
+		end
+	end)
+
+	it("keeps Spear of Solaris hits separate from its ignited ground", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Hardwood Spear
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Spear of Solaris 20/0  1")
+		build.mainSocketGroup = 1
+
+		for index = 1, 3 do
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { SpearOfSolarisPlayer = index }
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local output = build.calcsTab.mainOutput
+			assert.are.equal(index ~= 3, output.TotalDPS > 0)
+			if index == 3 then
+				assert.is_true(output.IgniteDPS > 0)
+			end
+		end
+	end)
 
 	it("builds the accuracy breakdown for long enemy distances", function()
 		build.configTab.input.enemyDistance = 1005

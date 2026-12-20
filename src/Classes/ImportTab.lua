@@ -835,84 +835,12 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 		return tradeHelpers.modLineTemplate(text), tradeHelpers.modLineValue(text) or 0
 	end
 
-	local statTotals = {}
 	local updated = false
 	for _, stat in ipairs(questStats) do
 		local key, value = statKey(stat)
-		if key == "# broken boss faces" then
-			if configTab.placeholder.configBossFaceBroken ~= value then
-				configTab.placeholder.configBossFaceBroken = value
-				updated = true
-			end
-		else
-			statTotals[key] = (statTotals[key] or 0) + value
-		end
-	end
-
-	-- Stats shared by 3+ quests can't be split greedily (two +30 Spirit quests make 40/70 ambiguous),
-	-- so resolve those by exact total then zero their totals.
-	local disambiguation = {
-		["+# to spirit"] = {
-			[30] = { "King In The Mists" },
-			[40] = { "Lythara" },
-			[60] = { "King In The Mists", "Ignagduk" },
-			[70] = { "King In The Mists", "Lythara" },
-			[100] = { "King In The Mists", "Ignagduk", "Lythara" },
-		},
-	}
-	local resolved = {}
-	for stat, byTotal in pairs(disambiguation) do
-		local taken = byTotal[statTotals[stat] or 0]
-		if taken then
-			for _, info in ipairs(taken) do resolved[info] = true end
-			statTotals[stat] = 0
-		end
-	end
-
-	local function splitLine(text)
-		local out = {}
-		for line in tostring(text):gmatch("[^\r\n]+") do
-			local key, value = statKey(line)
-			t_insert(out, { key = key, value = value })
-		end
-		return out
-	end
-
-	-- True if the totals still hold every line of the reward; consume them so a later quest can't reclaim it
-	local function matchQuest(requiredLines)
-		for _, line in ipairs(requiredLines) do
-			if (statTotals[line.key] or 0) < line.value then
-				return false
-			end
-		end
-		for _, line in ipairs(requiredLines) do
-			statTotals[line.key] = statTotals[line.key] - line.value
-		end
-		return true
-	end
-
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig == true then
-			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
-			if quest.Stat then
-				local matches = resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
-				if configTab.input[var] ~= matches then
-					configTab.input[var] = matches
-					updated = true
-				end
-			elseif quest.Options then
-				local selected = configTab.defaultState[var] or "None"
-				for _, option in ipairs(quest.Options) do
-					if matchQuest(splitLine(option)) then
-						selected = option
-						break
-					end
-				end
-				if configTab.input[var] ~= selected then
-					configTab.input[var] = selected
-					updated = true
-				end
-			end
+		if key == "# broken boss faces" and configTab.placeholder.configBossFaceBroken ~= value then
+			configTab.placeholder.configBossFaceBroken = value
+			updated = true
 		end
 	end
 
@@ -1002,16 +930,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build.configTab:UpdateLevel()
 	self.build.controls.characterLevel:SetText(charData.level)
 	self.build:EstimatePlayerProgress()
-	local resistancePenaltyIndex = 7
-	if self.build.Act then -- Estimate resistance penalty setting based on act progression estimate
-		if type(self.build.Act) == "string" and self.build.Act == "Endgame" then resistancePenaltyIndex = 7
-		elseif type(self.build.Act) == "number" then
-			if self.build.Act > 6 then resistancePenaltyIndex = 7
-			elseif self.build.Act < 1 then resistancePenaltyIndex = 1
-			else resistancePenaltyIndex = self.build.Act end
-		end
-	end
-	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
+	self.build.configTab.varControls["resistancePenalty"]:SetSel(self.build.Act or 1)
 	self.build.buildFlag = true
 	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", self.build.buildName, charData.name, charData.class, charData.league))
 end
@@ -1410,6 +1329,154 @@ local rarityMap = { [0] = "NORMAL", "MAGIC", "RARE", "UNIQUE", [9] = "RELIC", [1
 local slotMap = { ["Weapon"] = "Weapon 1", ["Offhand"] = "Weapon 2", ["Weapon2"] = "Weapon 1 Swap", ["Offhand2"] = "Weapon 2 Swap", ["Weapon3"] = "Weapon 1 Set 3", ["Offhand3"] = "Weapon 2 Set 3", ["Helm"] = "Helmet", ["BodyArmour"] = "Body Armour", ["Gloves"] = "Gloves", ["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Ring2"] = "Ring 2", ["Ring3"] = "Ring 3", ["Belt"] = "Belt", ["IncursionArmLeft"] = "Arm 2", ["IncursionArmRight"] = "Arm 1", ["IncursionLegLeft"] = "Leg 2", ["IncursionLegRight"] = "Leg 1", ["AssassinCoin1"] = "Prospero's Coin 1", ["AssassinCoin2"] = "Prospero's Coin 2", }
 local weaponSwapInventories = { ["Weapon2"] = true, ["Offhand2"] = true, ["Weapon3"] = true, ["Offhand3"] = true }
 
+-- Mod groups that are also mod line flags
+local modLineFlagGroups = { enchant = true, fractured = true, crafted = true, desecrated = true, mutated = true }
+-- Mod descriptions of each mod line list
+local modDescriptionKeys = { implicit = "implicitMods", explicit = "explicitMods", enchant = "enchantMods" }
+
+-- Returns the lines of mod descriptions such as itemData.explicitMods
+local function getModDescriptionLines(itemModDescriptions, enchant)
+	local modLines = { }
+	for _, itemMod in ipairs(itemModDescriptions or { }) do
+		local flags = type(itemMod) == "table" and itemMod.flags or { }
+		for line in (itemMod.description or itemMod):gmatch("[^\n]+") do
+			t_insert(modLines, { line = line, modTags = { }, enchant = enchant or nil,
+				fractured = flags.fractured, crafted = flags.crafted, mutated = flags.mutated, desecrated = flags.desecrated })
+		end
+	end
+	return modLines
+end
+-- Escapes all punctuation, so that the text is matched literally when used in a pattern
+local function escape(text)
+	return (text:gsub("%p", "%%%0"))
+end
+
+-- Writes the rolled values in front of the ranges of a mod line, like advanced copy does
+-- e.g. "+(5-8) to Strength" rolled as "+7 to Strength" becomes "+7(5-8) to Strength"
+-- Also returns where each value rolled within its range, from 0 to 1
+local function getAdvancedModLine(line, rolledLine)
+	-- Turn the mod line into a pattern for the rolled line, capturing a number in place of each range
+	-- e.g. "+(5-8) to Strength" becomes "^%+(%-?%d+%.?%d*) to Strength$"
+	local numberPattern, rangePattern = itemLib.numberPattern, itemLib.rangePattern
+	local pattern = "^"
+	local textStart = 1
+	for rangeStart, rangeEnd in line:gmatch("()" .. rangePattern .. "()") do
+		pattern = pattern .. escape(line:sub(textStart, rangeStart - 1)) .. "(" .. numberPattern .. ")"
+		textStart = rangeEnd
+	end
+	pattern = pattern .. escape(line:sub(textStart)) .. "$"
+	local values = { rolledLine:match(pattern) }
+	if not values[1] then
+		return
+	end
+	local rollRanges = { }
+	local rolledModLine = line:gsub(rangePattern, function(range)
+		local value = values[#rollRanges + 1]
+		local min, max = range:match("%((" .. numberPattern .. ")%-(" .. numberPattern .. ")%)")
+		t_insert(rollRanges, itemLib.getRollRange(value, min, max))
+		return value .. range
+	end)
+	return rolledModLine, rollRanges
+end
+
+-- Converts the non-advanced lines of a mod to advanced x(y-z) lines
+-- Also returns the range of each rolled value, or nil unless every line matches the mod's line with the same index
+local function getAdvancedModLines(mod, lines)
+	local rolledLines, ranges = { }, mod and #lines == #mod and { } or nil
+	for i, line in ipairs(lines) do
+		local rolledLine, lineRanges
+		if ranges then
+			rolledLine, lineRanges = getAdvancedModLine(mod[i], line)
+		end
+		rolledLines[i] = rolledLine or line
+		if rolledLine then
+			for _, range in ipairs(lineRanges) do
+				t_insert(ranges, range)
+			end
+		else
+			ranges = nil
+		end
+	end
+	return rolledLines, ranges
+end
+
+local function findItemMod(id)
+	for _, mods in pairs(data.itemMods) do
+		if mods[id] then
+			return mods[id]
+		end
+	end
+end
+
+-- Mod ids can only be used if every mod is known, as the lines would otherwise be missing or
+-- without tags. If we don't have them, we want to fall back to using the GGG given mod
+-- descriptions
+local function canBuildModLinesFromIds(itemData)
+	local lineCounts = { implicit = 0, explicit = 0, enchant = 0 }
+	for group, itemModList in pairs(itemData.mods or {}) do
+		local key = lineCounts[group] and group or "explicit"
+		for _, itemMod in ipairs(itemModList) do
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			-- Lines of unknown mods have no tags, so they can only be kept if they have no values to scale,
+			-- such as granted passives. Stats that can't be described have no lines, which the line count catches
+			if not findItemMod(itemMod.id) and table.concat(lines):match("%d") then
+				return false
+			end
+			lineCounts[key] = lineCounts[key] + #lines
+		end
+	end
+	for key, descriptionKey in pairs(modDescriptionKeys) do
+		-- More descriptions than lines means that some are missing
+		if #(itemData[descriptionKey] or {}) > lineCounts[key] then
+			return false
+		end
+	end
+	return true
+end
+-- Rebuilds mod lines from the mod ids and rolled stats, so that they keep their mod tags
+-- When given the item's affix pool, also returns the prefixes and suffixes that can be selected when crafting
+function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
+	local out = { implicit = {}, explicit = {}, enchant = {} }
+	local prefixes, suffixes = { }, { }
+	local affixLists = { Prefix = prefixes, Suffix = suffixes }
+	for group, itemModList in pairsSortByKey(itemData.mods or {}) do
+		local key = out[group] and group or "explicit"
+		local modLines = out[key]
+		local flag = modLineFlagGroups[group] and group
+		for _, itemMod in ipairs(itemModList) do
+			local mod = findItemMod(itemMod.id)
+			-- Describe the stats as non-advanced lines
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local advancedLines, ranges = getAdvancedModLines(mod, lines)
+			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
+			for i, line in ipairs(advancedLines) do
+				local modLine = mod and itemLib.newModLine(mod, i, line) or { line = line, modTags = { } }
+				modLine.order = modLine.order or 0
+				modLine.index = #modLines
+				if flag then
+					modLine[flag] = true
+				end
+				-- Crafting only rebuilds the lines of the selected affixes, so other explicit lines need to be kept
+				if affixes and key == "explicit" and not affixList then
+					modLine.custom = true
+				end
+				t_insert(modLines, modLine)
+			end
+			if affixList then
+				-- Values that roll separately keep separate ranges
+				local affix = { modId = itemMod.id, range = ranges[2] and ranges or ranges[1] }
+				if flag then
+					affix[flag] = true
+				end
+				t_insert(affixList, affix)
+			end
+		end
+	end
+	for _, modLines in pairs(out) do
+		table.sort(modLines, function(a, b) return a.order < b.order or (a.order == b.order and a.index < b.index) end)
+	end
+	return out, prefixes, suffixes
+end
 function ImportTabClass:ImportItem(itemData, slotName)
 	if not slotName then
 		if itemData.inventoryId == "Chakra" then
@@ -1455,19 +1522,6 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		end
 	else
 		item.name = sanitiseText(itemData.typeLine)
-		if item.name:match("Energy Blade") then
-			local oneHanded = false
-			for _, p in ipairs(itemData.properties) do
-				if self.build.data.weaponTypeInfo[p.name] and self.build.data.weaponTypeInfo[p.name].oneHand then
-					oneHanded = true
-					break
-				end
-			end
-			item.name = oneHanded and "Energy Blade One Handed" or "Energy Blade Two Handed"
-			item.rarity = "NORMAL"
-			itemData.implicitMods = { }
-			itemData.explicitMods = { }
-		end
 		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
 			local s, e = item.name:find(baseName, 1, true)
 			if s and not self.build.data.renamedBases[baseName] then
@@ -1497,6 +1551,8 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			local propertyName = escapeGGGString(property.name)
 			if propertyName == "Quality" then
 				item.quality = tonumber(property.values[1][1]:match("%d+"))
+			elseif propertyName:match("Quality %(%a+ Modifiers%)") then
+				item:ParseCatalystQuality(propertyName, property.values[1][1])
 			elseif propertyName == "Radius" then
 				item.jewelRadiusLabel = property.values[1][1]
 			elseif propertyName == "Limited to" then
@@ -1554,19 +1610,28 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		item.requirements = item.requirements or { }
 		item.requirements.level = dbItem.requirements.naturalLevel or dbItem.requirements.level
 	end
-	item.enchantModLines = { }
-	item.runeModLines = { }
-	item.classRequirementModLines = { }
-	item.implicitModLines = { }
-	item.explicitModLines = { }
-	if itemData.enchantMods then
-		for _, line in ipairs(itemData.enchantMods) do
-			for line in line:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.enchantModLines, { line = line, extra = extra, mods = modList or { }, enchant = true })
-			end
+	-- Magic and rare items keep their affixes, so that they can be recrafted
+	local base = (item.rarity == "MAGIC" or item.rarity == "RARE") and item.baseName and self.build.data.getItemBase(item.baseName)
+	local modLines = {}
+	-- Sometimes we don't have the mods exported, in which case we use the descriptions GGG gives us
+	if canBuildModLinesFromIds(itemData) then
+		local prefixes, suffixes
+		modLines, prefixes, suffixes = self:BuildModLinesFromIds(itemData, base and itemLib.getAffixPool(base))
+		if base then
+			item.crafted = true
+			item.prefixes = prefixes
+			item.suffixes = suffixes
+		end
+	else
+		for key, descriptionKey in pairs(modDescriptionKeys) do
+			modLines[key] = getModDescriptionLines(itemData[descriptionKey], key == "enchant")
 		end
 	end
+	item.enchantModLines = modLines.enchant
+	item.runeModLines = { }
+	item.classRequirementModLines = { }
+	item.implicitModLines = modLines.implicit
+	item.explicitModLines = modLines.explicit
 	if itemData.runeMods then
 		for _, line in ipairs(itemData.runeMods) do
 			for line in line:gmatch("[^\n]+") do
@@ -1575,31 +1640,6 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			end
 		end
 	end
-	if itemData.implicitMods then
-		for _, itemMod in ipairs(itemData.implicitMods) do
-			local modLine = itemMod.description or itemMod
-			for line in modLine:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.implicitModLines, { line = line, extra = extra, mods = modList or { } })
-			end
-		end
-	end
-	if itemData.explicitMods then
-		for _, itemMod in ipairs(itemData.explicitMods) do
-			local modLine = itemMod.description or itemMod
-			local flags = itemMod.flags or itemMod
-			for line in modLine:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { },
-					fractured = flags.fractured,
-					crafted = flags.crafted,
-					mutated = flags.mutated,
-					desecrated = flags.desecrated,
-				})
-			end
-		end
-	end
-
 	if itemData.grantedSkills then
 		for _, grantedSkillInfo in ipairs(itemData.grantedSkills) do
 			local level = grantedSkillInfo.values and #grantedSkillInfo.values > 0 and #grantedSkillInfo.values[1] > 0 and grantedSkillInfo.values[1][1] or "unknown"
@@ -1632,13 +1672,26 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				-- If the line parses, then it should be included as an explicit mod
 				local modList, extra = modLib.parseMod(line)
 				if modList then
-					t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { } })
+					t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { }, custom = item.crafted })
 				end
 			end
 		end
 	end
 
 	-- Add and equip the new item
+	if item.crafted then
+		-- Bugged legacy items can have more affixes than the crafting controls support
+		-- A copy is parsed to find how many affixes the crafting controls keep
+		local limitItem = new("Item"):Item(item:BuildRaw())
+		if #item.prefixes > #limitItem.prefixes or #item.suffixes > #limitItem.suffixes then
+			item.crafted = nil
+			item.prefixes = { }
+			item.suffixes = { }
+			for _, modLine in ipairs(item.explicitModLines) do
+				modLine.custom = nil
+			end
+		end
+	end
 	-- Leave same-named bases to be resolved from the imported implicits instead of saving the default
 	item.base = nil
 	item:BuildAndParseRaw()
