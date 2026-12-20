@@ -505,6 +505,7 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.grantedSkillsItems)
 		wipeTable(env.flasks)
 		wipeTable(env.charms)
+		wipeTable(env.equippedCharms)
 
 		-- Special / Unique Items that have their own ModDB()
 		if env.talismanModList then
@@ -913,6 +914,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		env.itemWarnings = { }
 		env.flasks = { }
 		env.charms = { }
+		env.equippedCharms = { }
 
 		-- tree based
 		env.grantedPassives = { }
@@ -1483,6 +1485,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.itemModDB.multipliers[item.base.subType..slotName:gsub(" ", "").."MaxCharges"] = item.flaskData.chargesMax
 				item = nil
 			elseif item and item.type == "Charm" then
+				env.equippedCharms[item] = true
 				if slot.active then
 					env.charms[item] = true
 				end
