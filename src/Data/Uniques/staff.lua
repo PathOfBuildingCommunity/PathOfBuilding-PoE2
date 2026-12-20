@@ -17,6 +17,7 @@ Grants Skill: Level (1-20) Mirror of Refraction
 ]],[[
 Ervig's Cane
 Druidic Staff
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Crushing Earth
 Grants Skill: Level (1-20) Fungal Terrain
@@ -31,6 +32,7 @@ Enemies you Hinder are Dazed
 ]],[[
 Screamcatcher
 Roaring Staff
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Unleash
 Grants Skill: Level (1-20) Eternal Screams
@@ -144,6 +146,7 @@ Grants Skill: Level (1-20) Freezing Shards
 ]],[[
 The Watcher in the Dark
 Rotwood Oar
+League: Conquerors of Wraeclast
 Selected Variant: 1
 Variant: Unrevealed
 Variant: Ally Elemental Resistances
@@ -200,6 +203,7 @@ Grants Skill: Level (1-20) Icestorm
 [[
 Ako's Answer
 Barrier Quarterstaff
+League: Conquerors of Wraeclast
 Implicits: 1
 {tags:block}+(12-18)% to Block chance
 {tags:physical_damage,damage,physical,attack}(130-180)% increased Physical Damage

@@ -5,6 +5,7 @@ return {
 [[
 Belmund's Bane
 Winged Dagger
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Batwing Brume
 Projectile Attacks Chain an additional time
@@ -16,6 +17,7 @@ Projectile Attacks Chain an additional time
 ]],[[
 Seske's Spoon
 Crone Knife
+League: Conquerors of Wraeclast
 {tags:physical_damage,damage,physical,attack}Adds (6-9) to (11-16) Physical Damage
 {tags:attack,critical}+8% to Critical Hit Chance
 {tags:critical}100% increased Critical Hit chance with Ambushing Skills
@@ -24,6 +26,7 @@ Crone Knife
 ]],[[
 Viper's Pledge
 Bloodletting Dagger
+League: Conquerors of Wraeclast
 Implicits: 3
 Grants Skill: Level (1-20) Blood Sacrifice
 Ambushing Hits with this Weapon inflict Corrupted Blood on
@@ -37,6 +40,7 @@ Hit equal to (21-37)% of Damage dealt
 ]],[[
 Winter's Bite
 Glass Shank
+League: Conquerors of Wraeclast
 Version: Pre 1.0.0
 Version: Current
 {tags:physical_damage,damage,physical,attack}No Physical Damage

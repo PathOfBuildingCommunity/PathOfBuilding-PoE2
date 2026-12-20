@@ -15,6 +15,7 @@ UniqueMaximumPowerChargesWand_1
 ]],[[
 Ashcaller
 Searing Wand
+League: Conquerors of Wraeclast
 UniqueAncestralBoostEffectPerAncestralSpirit1
 UniqueBoostXFireSpellsOnCollectingFireInfusion1
 UniqueDamageGainedAsFire5
@@ -55,6 +56,7 @@ UniqueChanceToNotConsumeCorpse1
 ]],[[
 Grasp of Undeath
 Galvanic Wand
+League: Conquerors of Wraeclast
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Mana Drain
@@ -112,6 +114,7 @@ UniqueSpellLifeCostPercent1
 ]],[[
 Shattered Moon
 Frigid Wand
+League: Conquerors of Wraeclast
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Arohongui's Bloodmoon

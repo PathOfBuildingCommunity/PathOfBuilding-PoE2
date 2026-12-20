@@ -5,6 +5,7 @@ return {
 [[
 Abyssus
 Goliath Greathelm
+League: Conquerors of Wraeclast
 {tags:defences,armour}(200-300)% increased Armour
 {tags:critical}(30-40)% increased Critical Hit Chance
 {tags:attribute}+(10-20) to all Attributes
@@ -416,6 +417,7 @@ You have no Accuracy Penalty at Distance
 ]],[[
 The Honoured Dead
 Closed Helm
+League: Conquerors of Wraeclast
 {tags:speed}10% increased Movement Speed
 {tags:defences,armour,evasion}(100-150)% increased Armour and Evasion
 {tags:resource,life}+(115-155) to maximum Life
@@ -516,6 +518,7 @@ Requires Level 62
 ]],[[
 The Hallowed Monarch
 Lavish Crown
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Holyflame Link
 {tags:defences,armour,energy_shield}(150-200)% increased Armour and Energy Shield
@@ -555,6 +558,7 @@ Variant: Current
 ]],[[
 Fidelio
 Shaded Mask
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Curtain Call
 {tags:defences,evasion,energy_shield}(100-120)% increased Evasion and Energy Shield

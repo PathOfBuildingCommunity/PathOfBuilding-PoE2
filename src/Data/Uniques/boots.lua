@@ -42,6 +42,7 @@ Trigger Decompose every 1.2 metres travelled
 ]],[[
 Kaom's Roots
 Monument Greaves
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Mountain's Wake
 {tags:resource,life}+(200-350) to maximum Life
@@ -84,6 +85,7 @@ Version: Current
 ]],[[
 Torchoak Step
 Reefsteel Greaves
+League: Conquerors of Wraeclast
 {tags:speed}(15-20)% increased Movement Speed
 {tags:defences,armour}(60-80)% increased Armour
 {tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(15-25)% to Fire Resistance
@@ -136,6 +138,7 @@ Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again
 ]],[[
 Seven-League Step
 Featherweight Boots
+League: Conquerors of Wraeclast
 {tags:speed}40% increased Movement Speed
 ]],[[
 Thunderstep
@@ -230,6 +233,7 @@ Braced Sabatons
 ]],[[
 Duskblight
 Bold Sabatons
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Impurity
 {tags:speed}(20-25)% increased Movement Speed
@@ -331,6 +335,7 @@ Dodge Roll passes through Enemies
 ]],[[
 Nightwalker
 Frayed Shoes
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Shadowstep
 {tags:speed}10% increased Movement Speed

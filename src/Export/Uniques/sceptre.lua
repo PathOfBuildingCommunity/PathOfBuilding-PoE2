@@ -5,6 +5,7 @@ return {
 [[
 Death's Hand
 Clasped Sceptre
+League: Conquerors of Wraeclast
 UniqueAllMinionDamageCanFreeze1
 UniqueGainUnholyMightWhenYourMinionsRevive1
 UniqueLocalIncreasedSpiritPercent5
@@ -14,6 +15,7 @@ UniqueMinionsGainUnholyMightOnRevive1
 ]],[[
 Hand of Weeping Black
 Rattling Sceptre
+League: Conquerors of Wraeclast
 UniqueNearbyAlliesAddedPhysicalDamage1
 UniqueNoLocalSpirit1
 UniqueRaisedZombiesAlwaysEmpowered1
@@ -151,6 +153,7 @@ UniqueUnlimitedCompanionsOfDifferentTypes1
 ]],[[
 The Sands of Time
 Chronal Sceptre
+League: Conquerors of Wraeclast
 UniqueLocalIncreasedSpiritPercent11
 UniqueSandsOfTimeCastSpeedPerUniqueSpell1
 UniqueSandsOfTimeManaRegenPerReservedSpirit1

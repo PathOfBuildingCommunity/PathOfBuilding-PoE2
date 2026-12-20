@@ -60,6 +60,7 @@ Implicits: 1
 ]],[[
 Spinehail
 Penetrating Quiver
+League: Conquerors of Wraeclast
 Implicits: 1
 +100% Surpassing chance to Pierce a target
 {tags:minion}Minions Revive (60-80)% faster
@@ -111,6 +112,7 @@ Implicits: 2
 ]],[[
 The Thaumic Draw
 Volant Quiver
+League: Conquerors of Wraeclast
 Implicits: 3
 Grants Skill: Level (1-20) Archmage
 Grants Skill: Level (1-20) Mana Tempest

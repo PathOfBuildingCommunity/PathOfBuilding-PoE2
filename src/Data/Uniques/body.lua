@@ -121,6 +121,7 @@ Vaal Cuirass
 ]],[[
 The Leviathan
 Chieftain Cuirass
+League: Conquerors of Wraeclast
 {tags:defences,armour}(150-300)% increased Armour
 +30 to Spirit
 {tags:cold_resistance,elemental_resistance,fire_resistance,elemental,fire,cold,resistance}+(35-50)% to Fire and Cold Resistances
@@ -362,6 +363,7 @@ Grants Skill: Level (1-20) Sand Blink
 ]],[[
 The Wanderer
 Leather Vest
+League: Conquerors of Wraeclast
 +(100-150) to Ailment Threshold
 20% increased Experience gain
 1% reduced Experience gained per 5 Player levels
@@ -533,6 +535,7 @@ League: Dawn of the Hunt
 [[
 Daresso's Defiance
 Gladiator Armour
+League: Conquerors of Wraeclast
 Implicits: 1
 Generate 1 Glory when Hit by an Enemy
 {tags:defences,armour,evasion}(120-160)% increased Armour and Evasion
@@ -899,6 +902,7 @@ Withered you inflict has infinite Duration
 ]],[[
 Sorrowshroud
 Ascetic Garb
+League: Conquerors of Wraeclast
 Base Type Id: Metadata/Items/Armours/BodyArmours/FourBodyDexInt8
 {tags:defences,evasion,energy_shield}(180-240)% increased Evasion and Energy Shield
 {tags:attribute}+(20-30) to Dexterity

@@ -5,6 +5,7 @@ return {
 [[
 Ancestral Arbalest
 Piercing Crossbow
+League: Conquerors of Wraeclast
 Implicits: 1
 Bolts Pierce 1 additional target
 {tags:physical_damage,damage,physical,attack}(75-110)% increased Physical Damage
@@ -59,6 +60,7 @@ Variant: Current
 ]],[[
 Penance
 Conscripted Instrument
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Load Graven Stakes
 {tags:physical_damage,damage,physical,attack}(250-300)% increased Physical Damage

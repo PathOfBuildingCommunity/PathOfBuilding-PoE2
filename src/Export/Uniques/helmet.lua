@@ -5,6 +5,7 @@ return {
 [[
 Abyssus
 Goliath Greathelm
+League: Conquerors of Wraeclast
 UniqueAllAttributes5
 UniqueCriticalStrikeChance7
 UniqueDestroyEnemiesOnKillingBlow1
@@ -411,6 +412,7 @@ UniqueAccuracyUnaffectedDistance1
 ]],[[
 The Honoured Dead
 Closed Helm
+League: Conquerors of Wraeclast
 UniqueChaosResist12
 UniqueCriticalHitsBreakArmour1
 UniqueFullyArmourBrokenNonUniqueEnemiesCountAsFullLife1
@@ -506,6 +508,7 @@ UniqueManaRegeneration26
 ]],[[
 The Hallowed Monarch
 Lavish Crown
+League: Conquerors of Wraeclast
 UniqueAllAttributes20
 UniqueAllResistances31
 UniqueHolyflameLink1
@@ -544,6 +547,7 @@ UniquePoisonOnCrit1
 ]],[[
 Fidelio
 Shaded Mask
+League: Conquerors of Wraeclast
 UniqueCurtainCall1
 UniqueDexterityAndIntelligence2
 UniqueLocalIncreasedEvasionAndEnergyShield22
