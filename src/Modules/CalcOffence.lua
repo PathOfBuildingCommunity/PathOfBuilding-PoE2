@@ -2359,7 +2359,7 @@ function calcs.offence(env, actor, activeSkill)
 		-- Limit on the active patches that each detonate once (e.g. Earthquake's Jagged Ground), "+X to Limit" included
 		if skillData.hitRateLimitedByDetonation then
 			local baseLimit = skillModList:Sum("BASE", skillCfg, "ActiveEarthquakeLimit")
-			local additionalLimit = skillModList:Sum("BASE", skillCfg, "AdditionalCooldownUses")
+			local additionalLimit = skillModList:Sum("BASE", skillCfg, "SkillLimit")
 			output.ActiveEarthquakeLimit = m_floor(baseLimit + additionalLimit)
 			if breakdown then
 				breakdown.ActiveEarthquakeLimit = {

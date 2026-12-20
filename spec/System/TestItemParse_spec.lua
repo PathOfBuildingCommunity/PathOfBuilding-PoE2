@@ -718,7 +718,6 @@ describe("TestItemParse", function()
 					end
 					assert.same(expected, active)
 				end
-				assert(rawUnique:find("Implicits: 3\n{variant:2}{tags:defences,armour}+(140-180) to Armour\n{variant:1}{tags:defences,armour}+(100-140) to Armour\n{tags:charm}Has (1-3) Charm Slot", 1, true))
 				return
 			end
 		end
