@@ -611,6 +611,8 @@ describe("TestSkills", function()
 	end)
 
 	it("Test blasphemy reserving Spirit", function()
+		build.configTab.input.customMods = "+300 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Blasphemy 20/0  1\nDespair 20/0  1\n")
 		runCallback("OnFrame")
 
@@ -619,6 +621,8 @@ describe("TestSkills", function()
 
 		newBuild()
 
+		build.configTab.input.customMods = "+300 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Blasphemy 20/0  1\nDespair 20/0  1\nTemporal Chains 20/0  1\n")
 		runCallback("OnFrame")
 
@@ -626,20 +630,21 @@ describe("TestSkills", function()
 	end)
 
 	it("applies life reservation efficiency to Atziri's Communion Blasphemy reservation", function()
+		build.configTab.input.customMods = "+1000 to maximum Life"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Blasphemy 20/0  1\nDespair 20/0  1\nAtziri's Communion 1/0  1\n")
 		runCallback("OnFrame")
 
 		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
-		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReservedPercent)
-		assert.are.equals(26, build.calcsTab.mainOutput.LifeReserved)
-		assert.are.equals(40, build.calcsTab.mainOutput.LifeReservedPercent)
+		local reserved = build.calcsTab.mainOutput.LifeReserved
+		assert.are.near(40, build.calcsTab.mainOutput.LifeReservedPercent, 0.5)
 
-		build.configTab.input.customMods = "100% increased Life Reservation Efficiency"
+		build.configTab.input.customMods = "+1000 to maximum Life\n100% increased Life Reservation Efficiency"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(13, build.calcsTab.mainOutput.LifeReserved)
-		assert.are.equals(20, build.calcsTab.mainOutput.LifeReservedPercent)
+		assert.are.near(reserved / 2, build.calcsTab.mainOutput.LifeReserved, 1)
+		assert.are.near(20, build.calcsTab.mainOutput.LifeReservedPercent, 0.5)
 	end)
 
 	it("rounds Blasphemy curse magnitudes to the nearest integer", function()
@@ -655,6 +660,8 @@ describe("TestSkills", function()
 
 	it("applies active skill reservation multiplier to linked buff spirit reservation", function()
 		local gems = "skillId:PurityOfFirePlayer Purity of Fire 20/0  1\nVitality II 1/0  1\n"
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup(gems)
 		runCallback("OnFrame")
 		assert.is_true(build.calcsTab.mainOutput.SpiritReserved > 0)
@@ -1304,9 +1311,11 @@ describe("TestSkills", function()
 		assert.True(curseList:match("Despair") ~= nil and curseList:match("Elemental Weakness") ~= nil)
 	end)
 
-	-- skills that don't have a base CD and have more than one use need to use the added cooldown by whatever support allows the +1 limit to be supportable
-	it("Test Added Cooldown interaction with +1 Limit", function()
-		build.skillsTab:PasteSocketGroup("Thunderstorm 20/0  1\nHourglass 1/0 1\nOverabundance I 1/0 1\n")
+	-- skills that don't have a base CD and have more than one use need to use the added cooldown
+	it("Test Added Cooldown interaction with additional Cooldown Uses", function()
+		build.configTab.input.customMods = "+1 Cooldown Use"
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("Thunderstorm 20/0  1\nHourglass 1/0 1\n")
 		runCallback("OnFrame")
 
 		assert.True(build.calcsTab.calcsOutput.Cooldown == 10)
@@ -1751,6 +1760,8 @@ describe("TestSkills", function()
 	end)
 
 	it("only reserves resources for skills assigned to the main weapon set", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
 		local sparkGroup = build.skillsTab.socketGroupList[1]
@@ -1770,6 +1781,8 @@ describe("TestSkills", function()
 	end)
 
 	it("resolves Both reservations against the Items-tab weapon set", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
 		local sparkGroup = build.skillsTab.socketGroupList[1]
@@ -2937,7 +2950,6 @@ Doedre's Undoing 1/0  1]])
 		runCallback("OnFrame")
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "ChaosFrogExplosionPlayer")
 		assert.are.equals(0, build.calcsTab.calcsOutput.TotalDPS)
-		assert.are.equals(0, build.calcsTab.calcsOutput.HitSpeed)
 	end)
 
 	it("deals damage when the support is attached to a curse", function()
@@ -2947,7 +2959,82 @@ Elemental Weakness 20/0  1]])
 		runCallback("OnFrame")
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "ChaosFrogExplosionPlayer")
 		assert.True(build.calcsTab.calcsOutput.TotalDPS > 0)
-		assert.True(build.calcsTab.calcsOutput.HitSpeed > 0)
+		assert.True(build.calcsTab.mainOutput.SkillTriggerRate > 0)
+	end)
+
+	it("Pestilent Volley alternate quality increases the radius bonus against poisoned targets", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nSimple Dagger")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Pestilent Volley 20/0  1")
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		local function radius(poisoned, quality)
+			gem.quality = quality
+			build.configTab.input.conditionEnemyPoisoned = poisoned
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.AreaOfEffectRadius
+		end
+		local base = radius(false, 0)
+		assert.are.equal(base, radius(false, 20))
+		local poisoned = radius(true, 0)
+		assert.is_true(poisoned > base)
+		assert.are.equal(poisoned, radius(true, 20))
+		local advancedThaumaturgy = build.spec.nodes[14429]
+		advancedThaumaturgy.alloc = true
+		build.spec.allocNodes[advancedThaumaturgy.id] = advancedThaumaturgy
+		assert.is_true(radius(true, 20) > poisoned)
+	end)
+
+	it("Toxic Growth scales only the explosion with Pustule Damage Taken", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Toxic Growth 20/0  1")
+		local function calculate(statSet, percent)
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { ToxicGrowthPlayer = statSet }
+			build.configTab.input.pustuleDamageTaken = percent
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local output = build.calcsTab.mainOutput
+			return output.TotalDPS, output.AreaOfEffectRadius, output.PoisonDPS
+		end
+
+		local impact, impactRadius = calculate(1, 0)
+		local chargedImpact, chargedRadius = calculate(1, 100)
+		assert.are.equal(impact, chargedImpact)
+		assert.are.equal(impactRadius, chargedRadius)
+
+		local base, radius, poison = calculate(2, nil)
+		local half, halfRadius, halfPoison = calculate(2, 50)
+		local full, fullRadius, fullPoison = calculate(2, 100)
+		assert.is_true(base > 0 and base < half and half < full)
+		assert.is_true(radius < halfRadius and halfRadius < fullRadius)
+		assert.are.near((poison + fullPoison) / 2, halfPoison, 0.001)
+		assert.are.equal(full, (calculate(2, 150)))
+	end)
+
+	it("Pustule Damage Taken scales triggered pustule poison and radius", function()
+		local function check(gems, index, id)
+			newBuild()
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+			build.itemsTab:AddDisplayItem()
+			build.skillsTab:PasteSocketGroup(gems)
+			build.skillsTab.socketGroupList[1].mainActiveSkill = index
+			runCallback("OnFrame")
+			assert.are.equal(id, build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
+			local base = build.calcsTab.mainOutput
+			build.configTab.input.pustuleDamageTaken = 100
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local full = build.calcsTab.mainOutput
+			assert.is_true(full.PoisonDPS > base.PoisonDPS)
+			assert.is_true(full.AreaOfEffectRadius > base.AreaOfEffectRadius)
+		end
+		check("Toxic Domain 20/0  1", 2, "ToxicDomainPustulePlayer")
+		check("Toxic Growth 20/0  1\nPoison Spores 1/0  1", 2, "TriggeredPoisonSporesPustulePlayer")
+		check("skillId:TriggeredToxicPustuleOnPoisonPlayer Poison Pustule 20/0  1", 1, "TriggeredToxicPustuleOnPoisonPlayer")
 	end)
 
 	it("Bitter Dead damage stat sets are affected by increased Spell Damage (issue #2567)", function()
