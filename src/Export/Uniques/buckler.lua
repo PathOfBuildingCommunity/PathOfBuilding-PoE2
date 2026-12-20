@@ -6,17 +6,20 @@ return {
 [[
 Bloodbarrier
 Iron Buckler
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-{variant:1}UniqueLocalBlockChance11[20,30]
-{variant:2}UniqueLocalBlockChance11
+{version:1}UniqueLocalBlockChance11[20,30]
+{version:2,3}UniqueLocalBlockChance11
 UniqueChaosResist31
 UniqueLifeRegeneration21
 UniqueApplyCorruptedBloodOnBlock1
+{version:3}UniqueParryDealsPercentOfCorruptedBloodDamage1
 ]],[[
 Calgyra's Arc
 Ornate Buckler
+Base Type Id: Metadata/Items/Armours/Shields/FourShieldDex11
 League: Dawn of the Hunt
 UniqueLocalIncreasedEvasionRatingPercent30
 UniqueIncreasedMana45
@@ -26,11 +29,11 @@ UniqueParriedDebuffDuration1
 ]],[[
 Dunkelhalt
 Leather Buckler
-Variant: Pre 0.3.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Current
 League: Dawn of the Hunt
-{variant:1}UniqueLocalBlockChance10[30,50]
-{variant:2}UniqueLocalBlockChance10
+{version:1}UniqueLocalBlockChance10[30,50]
+{version:2}UniqueLocalBlockChance10
 UniqueLocalIncreasedEvasionRating6
 UniqueBaseBlockDamageTaken2
 UniqueParriedDebuffMagnitude1
@@ -71,12 +74,21 @@ UniqueAllResistances25
 UniqueCriticalWeaknessOnParry1
 UniqueParryDamage1
 ]],[[
+Stalwart Ode
+Laminate Buckler
+UniqueAllResistances30
+UniqueDeflectDamagePreventionWhileYouHaveMagicBarriers1
+UniqueLocalIncreasedEnergyShield20
+UniqueLocalIncreasedEvasionRatingPercent37
+UniqueMagicBarrierWhenInflictingParried1
+]],[[
 Sunsplinter
 Array Buckler
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
-Has Alt Variant: true
-Selected Variant: 1
-Selected Alt Variant: 7
+Selected Variant Group: 1=1
+Selected Variant Group: 2=13
 Variant: Max Res: 1 Fire, 2 Cold, 3 Lightning
 Variant: Max Res: 1 Fire, 3 Cold, 2 Lightning
 Variant: Max Res: 2 Fire, 1 Cold, 3 Lightning
@@ -89,18 +101,36 @@ Variant: Level: 1 Cold, 2 Fire, 3 Lightning
 Variant: Level: 3 Cold, 2 Fire, 1 Lightning
 Variant: Level: 1 Cold, 3 Fire, 2 Lightning
 Variant: Level: 2 Cold, 3 Fire, 1 Lightning
+Variant: Level: 2 Fire, 1 Cold, 1 Lightning
+Variant: Level: 1 Fire, 2 Cold, 1 Lightning
+Variant: Level: 1 Fire, 1 Cold, 2 Lightning
 UniqueLocalIncreasedEvasionRatingPercent25
-{variant:1}UniqueMaximumElementalResistances1
-{variant:2}UniqueMaximumElementalResistances2
-{variant:3}UniqueMaximumElementalResistances3
-{variant:4}UniqueMaximumElementalResistances4
-{variant:5}UniqueMaximumElementalResistances5
-{variant:6}UniqueMaximumElementalResistances6
-{variant:7}UniqueAdditionalElementalGemLevels1
-{variant:8}UniqueAdditionalElementalGemLevels2
-{variant:9}UniqueAdditionalElementalGemLevels3
-{variant:10}UniqueAdditionalElementalGemLevels4
-{variant:11}UniqueAdditionalElementalGemLevels5
-{variant:12}UniqueAdditionalElementalGemLevels6
+{variant:1}{group:1}UniqueMaximumElementalResistances1
+{variant:2}{group:1}UniqueMaximumElementalResistances2
+{variant:3}{group:1}UniqueMaximumElementalResistances3
+{variant:4}{group:1}UniqueMaximumElementalResistances4
+{variant:5}{group:1}UniqueMaximumElementalResistances5
+{variant:6}{group:1}UniqueMaximumElementalResistances6
+{version:1}{variant:7}{group:2}+1 to Level of all Fire Skills
+{version:1}{variant:7}{group:2}+2 to Level of all Cold Skills
+{version:1}{variant:7}{group:2}+3 to Level of all Lightning Skills
+{version:1}{variant:8}{group:2}+1 to Level of all Fire Skills
+{version:1}{variant:8}{group:2}+3 to Level of all Cold Skills
+{version:1}{variant:8}{group:2}+2 to Level of all Lightning Skills
+{version:1}{variant:9}{group:2}+2 to Level of all Fire Skills
+{version:1}{variant:9}{group:2}+1 to Level of all Cold Skills
+{version:1}{variant:9}{group:2}+3 to Level of all Lightning Skills
+{version:1}{variant:10}{group:2}+2 to Level of all Fire Skills
+{version:1}{variant:10}{group:2}+3 to Level of all Cold Skills
+{version:1}{variant:10}{group:2}+1 to Level of all Lightning Skills
+{version:1}{variant:11}{group:2}+3 to Level of all Fire Skills
+{version:1}{variant:11}{group:2}+1 to Level of all Cold Skills
+{version:1}{variant:11}{group:2}+2 to Level of all Lightning Skills
+{version:1}{variant:12}{group:2}+3 to Level of all Fire Skills
+{version:1}{variant:12}{group:2}+2 to Level of all Cold Skills
+{version:1}{variant:12}{group:2}+1 to Level of all Lightning Skills
+{version:2}{variant:13}{group:2}UniqueAdditionalElementalGemLevels3
+{version:2}{variant:14}{group:2}UniqueAdditionalElementalGemLevels2
+{version:2}{variant:15}{group:2}UniqueAdditionalElementalGemLevels1
 ]],
 }
