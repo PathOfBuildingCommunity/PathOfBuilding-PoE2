@@ -15,6 +15,7 @@ local b_lshift = bit.lshift
 local b_rshift = bit.rshift
 local band = AND64 -- bit.band
 local bor = OR64 -- bit.bor
+local AutoAttribute = require("Modules.AutoAttribute")
 
 local legacyClassIdMap = {
 	["0_1"] = { [0] = 2, [1] = 6, [2] = 9, [3] = 1, [4] = 7, [5] = 10 },
@@ -112,6 +113,9 @@ function PassiveSpecClass:Init(treeVersion, convert)
 	-- set one). Keyed by node id; emitted into the PoE2 .build export as the
 	-- node's additional_text.
 	self.nodeNotes = { }
+
+	self.autoAttributeConfigs = nil
+	self.autoAttributeConfigsSaved = nil
 end
 
 function PassiveSpecClass:Load(xml, dbFileName)
@@ -169,6 +173,10 @@ function PassiveSpecClass:Load(xml, dbFileName)
 						end
 					end
 				end
+			elseif node.elem == "AutoAttributeConfigs" then
+				local autoAttributeConfigs = AutoAttribute.LoadFromXML(node)
+				self.autoAttributeConfigs = copyTable(autoAttributeConfigs)
+				self.autoAttributeConfigsSaved = copyTable(autoAttributeConfigs) --extra entry to detect changes later
 			end
 		end
 	end
@@ -419,6 +427,13 @@ function PassiveSpecClass:Save(xml)
 		end
 	end
 	if hasNotes then t_insert(xml, notesElem) end
+
+	local maxWeaponSets = self.build and self.build.itemsTab and self.build.itemsTab:GetWeaponSetCount()
+	local autoAttributeConfigsXml = AutoAttribute.SaveToXML(self.autoAttributeConfigs, maxWeaponSets)
+	if autoAttributeConfigsXml then
+		t_insert(xml, autoAttributeConfigsXml)
+		self.autoAttributeConfigsSaved = copyTable(self.autoAttributeConfigs)
+	end
 end
 
 function PassiveSpecClass:PostLoad()
@@ -1093,7 +1108,7 @@ function PassiveSpecClass:GetEffectiveAllocationPath(node, altPath)
 	return path
 end
 
-function PassiveSpecClass:AllocNode(node, altPath)
+function PassiveSpecClass:AllocNode(node, altPath, manualAttribute)
 	self.build.treeTab.viewer.searchStrCached = ""
 	if not node.path then
 		-- Node cannot be connected to the tree as there is no possible path
@@ -1104,21 +1119,36 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		return
 	end
 
+	local autoAlloc = (not manualAttribute) and AutoAttribute.CreatePathAllocator(self, #node.intuitiveLeapLikesAffecting > 0 and { node } or path) or nil
+	local function handleAttributeNode(attrNode)
+		if not attrNode.isAttribute then return end
+		if autoAlloc then
+			autoAlloc(attrNode)
+		else
+			self:SwitchAttributeNode(attrNode.id, self.attributeIndex or 1)
+		end
+	end
+
 	-- Allocate all nodes along the path
 	if #node.intuitiveLeapLikesAffecting > 0 then
+		local wasAllocated = node.alloc
 		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
 			self:SwitchVariantNode(node.id, node.options[1].effectId)
 		end
 		node.alloc = true
 		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or self.allocMode
+		if node.isAttribute and not wasAllocated then
+			handleAttributeNode(node)
+		end
 		self.allocNodes[node.id] = node
 	else
 		for _, pathNode in ipairs(path) do
+			local wasAllocated = pathNode.alloc
 			pathNode.alloc = true
 			pathNode.allocMode = (node.ascendancyName or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or self.allocMode
-			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
-			if pathNode.isAttribute then 
-				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
+			-- set path attribute nodes to latest chosen attribute, configured auto attribute, or default to Strength if allocating before choosing an attribute
+			if pathNode.isAttribute and not wasAllocated then
+				handleAttributeNode(pathNode)
 			elseif pathNode.isMultipleChoiceVariant and not self.hashOverrides[pathNode.id] then
 				self:SwitchVariantNode(pathNode.id, pathNode.options[1].effectId)
 			end
