@@ -2721,9 +2721,13 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		modList:NewMod("Multiplier:QualityOn"..slotName, "BASE", self.quality, "Quality")
 	end
 	if self.spiritValue then
-		local spiritBase = self.base.spirit + calcLocal(modList, "Spirit", "BASE", 0)
-		local spiritInc = calcLocal(modList, "Spirit", "INC", 0)
-		self.spiritValue = round( spiritBase * (1 + spiritInc / 100))
+		if calcLocal(modList, "NoSpirit", "FLAG", 0) then
+			self.spiritValue = nil
+		else
+			local spiritBase = self.base.spirit + calcLocal(modList, "Spirit", "BASE", 0)
+			local spiritInc = calcLocal(modList, "Spirit", "INC", 0)
+			self.spiritValue = round(spiritBase * (1 + spiritInc / 100))
+		end
 	end
 	if self.charmLimit then
 		self.charmLimit = self.base.charmLimit + calcLocal(modList, "CharmLimit", "BASE", 0)

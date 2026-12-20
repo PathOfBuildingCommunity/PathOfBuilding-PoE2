@@ -2104,4 +2104,10 @@ statMap = {
 #flags auto
 #mods
 #skillEnd
+
+#skill AbyssalPactPlayer
+#set AbyssalPactPlayer
+#flags auto
+#mods
+#skillEnd
 end
