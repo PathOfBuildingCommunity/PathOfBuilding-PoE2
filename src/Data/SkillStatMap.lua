@@ -2941,9 +2941,11 @@ return function(mod, flag, skill)
 },
 -- Vampirism
 ["support_vampiric_strikes_empower_after_x_ms"] = {
-	flag("VampiricallyBoosted", { type = "Condition", var = "VampiricBoost" }),
-	flag("Condition:Empowered", { type = "Condition", var = "VampiricBoost" }),
-	flag("MaxEmpoweredUptimeRatio", { type = "Condition", var = "VampiricBoost" }),
+	{
+		mod("VampirismCooldown", "BASE", nil),
+		div = 1000,
+	},
+	flag("Condition:Empowered", { type = "Condition", var = "WarcryMaxHit" }),
 },
 -- Final Strike
 ["final_strike_is_ancestrally_boosted"] = {

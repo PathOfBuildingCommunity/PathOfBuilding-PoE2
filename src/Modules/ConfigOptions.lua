@@ -644,10 +644,6 @@ Maximum bonuses at 100%. Leave blank or enter 0 for no bonus.]], apply = functio
 	}, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:"..val.."Unravel", "FLAG", true, "Config")
 	end },
-	{ label = "Vampirism Support:", ifCond = "VampiricBoost" },
-	{ var = "conditionVampiricBoost", type = "check", label = "Is the Strike Vampirically Boosted?", ifCond = "VampiricBoost", tooltip = "Show one boosted Strike. Damage and leech are not averaged over the time between boosts.", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:VampiricBoost", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
-	end },
 	{ label = "Vigilant Strike:", ifSkill = "Vigilant Strike" },
 	{ var = "VigilantStrikeBypassCD", type = "check", label = "Bypass CD?", ifSkill = "Vigilant Strike", defaultState = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("CooldownRecovery", "OVERRIDE", 0, "Config", { type = "SkillName", skillName = "Vigilant Strike" })

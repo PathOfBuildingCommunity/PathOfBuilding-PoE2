@@ -919,11 +919,6 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList:NewMod("CritMultiplier", "BASE", m_floor(nightbladeMulti * elusiveEffect), "Nightblade")
 	end
 
-	if skillModList:Flag(skillCfg, "VampiricallyBoosted") then
-		skillModList:NewMod("PhysicalDamage", "MORE", data.gameConstants.VampiricStrikePhysicalDamagePlusPercentFinal, "Vampiric Boost")
-		skillModList:NewMod("PhysicalDamageLifeLeech", "BASE", data.gameConstants.VampiricStrikePhysicalAttackDamageLeechedAsLifePermyriad / 100, "Vampiric Boost", ModFlag.Attack)
-	end
-
 	-- set other limits
 	output.ActiveTrapLimit = skillModList:Sum("BASE", skillCfg, "ActiveTrapLimit")
 	output.ActiveMineLimit = skillModList:Sum("BASE", skillCfg, "ActiveMineLimit")
@@ -3587,6 +3582,19 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	-- Only boosted hits leech. Weight their share of physical damage, not just their count.
+	local vampirismCooldown = skillModList:Sum("BASE", skillCfg, "VampirismCooldown")
+	if env.mode_buffs and vampirismCooldown > 0 and output.Speed and output.Speed > 0 then
+		local uptime = m_min(1 / (output.Speed * vampirismCooldown), 1)
+		output.VampirismUptimeRatio = uptime * 100
+		local share = skillModList:Flag(nil, "Condition:WarcryMaxHit") and 1 or uptime
+		local more = data.gameConstants.VampiricStrikePhysicalDamagePlusPercentFinal
+		local leech = data.gameConstants.VampiricStrikePhysicalAttackDamageLeechedAsLifePermyriad / 100
+		local damageShare = share * (100 + more) / (100 + more * share)
+		skillModList:NewMod("PhysicalDamage", "MORE", more * share, "Vampirism")
+		skillModList:NewMod("PhysicalDamageLifeLeech", "BASE", leech * damageShare, "Vampirism", ModFlag.Attack)
+	end
+
 	-- dynamic way of calculating the Ancestral Boost from a single source without duplicating the code
 	-- uptimeOverride: Ancestral Empowerment
 	-- combinedCalcs: ignore INC AoE as we will run that in calcCombinedAncestralBoost
@@ -3968,7 +3976,7 @@ function calcs.offence(env, actor, activeSkill)
 		local maxEmpoweredUptimeRatio = (skillModList:Flag(cfg, "MaxBoostedUptimeRatio") or skillModList:Flag(cfg, "MaxEmpoweredUptimeRatio")) and 100
 		local warcryList = { "InfernalCryUptimeRatio" }
 		local ancestralBoostList = { "AncestralEmpowermentCombinedUptimeRatio", "AncestralEmpowermentUptimeRatio", "FistOfWarUptimeRatio", "AncestralCallUptimeRatio" }
-		local combinedList = {}
+		local combinedList = { "VampirismUptimeRatio" }
 		for _, ratio in ipairs(warcryList) do
 			t_insert(combinedList, ratio)
 		end
@@ -3990,13 +3998,20 @@ function calcs.offence(env, actor, activeSkill)
 			t_insert(globalBreakdown.ExertedAttackUptimeRatio, s_format("= %d%%", globalOutput.ExertedAttackUptimeRatio))
 		end
 		if globalOutput.ExertedAttackUptimeRatio > 0 and not globalOutput.ExertedAttackUptimeRatioCalculated then
-			local incExertedAttacks = skillModList:Sum("INC", cfg, "EmpoweredIncrease")
+			-- Evaluate Empowered bonuses for the boosted portion only.
+			local empoweredCfg = nil
+			if globalOutput.VampirismUptimeRatio then
+				empoweredCfg = copyTable(cfg, true)
+				empoweredCfg.skillCond = copyTable(cfg.skillCond, true)
+				empoweredCfg.skillCond.Empowered = true
+			end
+			local incExertedAttacks = skillModList:Sum("INC", empoweredCfg or cfg, "EmpoweredIncrease")
 			if activeSkill.skillModList:Flag(nil, "Condition:WarcryMaxHit") then
 				skillModList:NewMod("Damage", "INC", incExertedAttacks, "Empowered Attacks", ModFlag.Attack)
 			else
 				skillModList:NewMod("Damage", "INC", incExertedAttacks * globalOutput.ExertedAttackUptimeRatio / 100, "Uptime Scaled Empowered Attacks", ModFlag.Attack)
 			end
-			globalOutput.ExertedAttackAvgDmg = calcLib.mod(skillModList, skillCfg, "EmpoweredIncrease")
+			globalOutput.ExertedAttackAvgDmg = calcLib.mod(skillModList, empoweredCfg or skillCfg, "EmpoweredIncrease")
 			globalOutput.ExertedAttackHitEffect = globalOutput.ExertedAttackAvgDmg * globalOutput.ExertedAttackUptimeRatio / 100
 			globalOutput.ExertedAttackMaxHitEffect = globalOutput.ExertedAttackAvgDmg
 			if globalBreakdown then
