@@ -784,6 +784,36 @@ Item Level: 80
 		assert.is_nil(spec.hashOverrides[nodeId])
 	end)
 
+	it("loads a Path Seeker choice stored as a parent override without replacing an explicit choice", function()
+		local spec = build.spec
+		spec:SelectClass(spec.tree.classNameMap.Ranger)
+		spec:SelectAscendClass(spec.tree.ascendNameMap.Pathfinder.ascendClassId)
+		local seekerId, seeker = findNodeByName(spec, "Path Seeker")
+		local warriorId = findNodeByName(spec, "Path of the Warrior")
+		local sorceressId, sorceress = findNodeByName(spec, "Path of the Sorceress")
+		spec:AllocNode(seeker)
+
+		local function reload()
+			local xml = { }
+			spec:Save(xml)
+			for _, child in ipairs(xml) do
+				if child.elem == "Overrides" then
+					table.insert(child, { elem = "VariantOverride", attrib = { nodeId = tostring(seekerId), effectId = tostring(warriorId) } })
+				end
+			end
+			local restored = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+			restored:Load(xml, "path-seeker-legacy.xml")
+			return restored
+		end
+
+		local restored = reload()
+		assert.is_true(restored.nodes[warriorId].alloc)
+		spec:AllocNode(sorceress)
+		restored = reload()
+		assert.is_true(restored.nodes[sorceressId].alloc)
+		assert.is_not_true(restored.nodes[warriorId].alloc)
+	end)
+
 	it("restores Path Seeker choices and removes passives that lose their starting point", function()
 		local spec = build.spec
 		spec:SelectClass(spec.tree.classNameMap.Ranger)
