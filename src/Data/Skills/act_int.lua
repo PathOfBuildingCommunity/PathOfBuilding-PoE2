@@ -23723,6 +23723,9 @@ skills["WhirlingAssaultPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
+			baseMods = {
+				skill("dpsMultiplier", 7),
+			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 42 },
 				{ "melee_range_+", 14 },

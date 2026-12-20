@@ -1614,6 +1614,7 @@ statMap = {
 #skill WhirlingAssaultPlayer
 #set WhirlingAssaultPlayer
 #flags auto
+#baseMod skill("dpsMultiplier", 7)
 statMap = {
 	["area_of_effect_+%_final_from_whirling_assault_level"] = {
 		mod("AreaOfEffect", "MORE", nil),
