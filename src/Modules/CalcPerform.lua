@@ -3018,6 +3018,7 @@ function calcs.perform(env, skipEHP)
 							local curse = {
 								name = buff.name,
 								priority = determineCursePriority(buff.name, activeMinionSkill),
+								isMark = activeMinionSkill.skillTypes[SkillType.Mark],
 							}
 							local inc = skillModList:Sum("INC", skillCfg, "CurseEffect") + enemyDB:Sum("INC", nil, "CurseEffectOnSelf")
 							local more = skillModList:More(skillCfg, "CurseEffect") * enemyDB:More(nil, "CurseEffectOnSelf") * calcLib.mod(skillModList, skillCfg, "Magnitude")
