@@ -2,24 +2,26 @@ VERSION[0.27.0][2026/12/20]
 
 --- New to Path of Building ---
 * Quest nodes can now be found on the tree instead of the Config tab (trompetin17, vaisest)
-* Add and improve skill support by vaisest, TPlant, Blitz54, 515k4, JoeMarsh, Jetttyy777, filipecavalc, APXEOLOG
-  * Add support for Imminent Doom trigger in 
-  * Add Necrotic Poison and Toxic Growth mods, and Plague Bearer support in 
-  * Add Surpassing aftershock chance for Slam skills and cap Earthquake's Aftershock at its limit in 
-  * Add support for Searing Flame hit damage and ignite magnitude modifiers in 
-  * Add support for Glacial Cascade Final Burst freeze stat in 
-  * Add support for Trap Limit, Shield Skills, Channelling cost, and totem max resistance wording in 
-  * Apply Trap modifiers to 1.0 Trap skills in 
-  * Add support for Jagged Edge Shards in 
-  * Add support for Kurgal's Leash Support in 
-  * Add support for Parry damage per ev/armour on shield in 
-  * Add support for Inspiring Leader banner elemental resistances in 
+* Add and improve skill support (vaisest, TPlant, Blitz54, 515k4, JoeMarsh, Jetttyy777, filipecavalc, APXEOLOG)
+  * Imminent Doom
+  * Necrotic Poison
+  * Toxic Growth
+  * Plague Bearer
+  * Surpassing aftershock chance for Slam skills
+  * Searing Flame hit damage and ignite magnitude modifiers 
+  * Glacial Cascade Final Burst
+  * Trap modifiers
+  * Jagged Edge Shards
+  * Kurgal's Leash Support
+  * Parry damage per ev/armour on shield
+  * Inspiring Leader banner elemental resistances
+  * Trap Limit, Shield Skills, Channelling cost, and totem max resistance wording
   * And many more!
 * Update unique item templates for PoE2 1.0 (AdamZ-8113, dzikidziki, Fakebl0cks, YayFeminism, generalct83, juddisjudd, JoeMarsh, kylande01)
 * Add support for several 1.0 uniques (vaisest)
 * Add support for multiple unique mods (Blitz54)
 * Add support for Pale Sovereign's Demand (vaisest)
-* Add minimal support for Corrupting Blood by TPlant
+* Add minimal support for Corrupting Blood (TPlant)
 * Add 1.0 Bloodmarked mods (vaisest)
 * Track Blazing Critical separately from recent critical hits (JoeMarsh)
 * Add mod parsing for "enemies you <verb> have ..." (moxaj)
@@ -27,7 +29,6 @@ VERSION[0.27.0][2026/12/20]
 * Add support for totem Cost Efficiency and Unaffected by Bleeding wording (filipecavalc)
 * Add option to import .build files (vaisest)
 * Show selected travel attributes in build planner notes (JoeMarsh)
-
 
 --- User Interface ---
 * Jump to node when clicking calcs breakdown tree cell (vaisest)
@@ -40,7 +41,6 @@ VERSION[0.27.0][2026/12/20]
 * Show element name on weapon tooltip with one elemental damage type (Blitz54)
 * Add item type icons and (equipped) text to items tab (vaisest)
 * Include node ID in Ctrl+C copy text (BaoAL31)
-
 
 --- Fixed Calculations ---
 * Update Soul Eater to PoE2 value (vaisest)
@@ -55,17 +55,14 @@ VERSION[0.27.0][2026/12/20]
 * Fix channel timing for Snipe, Perfect Strike, and Gathering Storm (JoeMarsh)
 * Fix the base projectile count on skills with a fixed count (JoeMarsh)
 
-
 --- Fixed Behaviours ---
 * Fix Fox Idol affecting itself and Flame Breath attack speed (Popcorn8493)
 * Fix Presence and aura effects applying to the Artillery Squad (APXEOLOG)
 * Fix banner auras not reaching minions and party members (515k4)
 
-
 --- Accuracy Improvements ---
 * Fix Perforate, Pestilent Volley, and Ice Nova descriptions (Blitz54)
 * Add source league to new uniques (Blitz54)
-
 
 --- Fixed Bugs ---
 * Fix several tree-related bugs by exporting from the game data (trompetin17)
