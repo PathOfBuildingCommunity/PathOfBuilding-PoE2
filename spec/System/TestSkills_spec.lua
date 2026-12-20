@@ -2118,6 +2118,24 @@ describe("TestSkills", function()
 		assert.are.equals("ShieldBlockPlayer", group.gemList[1].skillId)
 	end)
 
+	it("starts a granted army at its free count and keeps an explicit count of one", function()
+		local item = new("Item"):Item("Rarity: Normal\nRattling Sceptre\nImplicits: 1\nGrants Skill: Level 10 Skeletal Warrior Minion")
+		build.itemsTab:AddItem(item, true)
+		local slot = build.itemsTab.slots["Weapon 1"]
+		slot:SetSelItemId(item.id)
+		recalculate()
+		local group = findGrantedGroup("sourceItem", item)
+		assert.are.equals(2, group.groupCount)
+		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
+
+		group.groupCount = 1
+		slot:SetSelItemId(0)
+		recalculate()
+		slot:SetSelItemId(item.id)
+		recalculate()
+		assert.are.equals(1, findGrantedGroup("sourceItem", item).groupCount)
+	end)
+
 	it("uses a custom equipment grant once without adding the base fallback", function()
 		for _, case in ipairs({
 			{ "Soaring Targe", "Raise Shield", "ShieldBlockPlayer", 1 },
