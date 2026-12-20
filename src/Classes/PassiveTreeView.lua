@@ -2088,6 +2088,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
 	end
 
+	-- add isOnlyWeaponSet warning message if allow mode is 0
+	if node.isOnlyWeaponSet and build.spec.allocMode == 0 then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
+	end
+
 	-- Pathing distance
 	tooltip:AddSeparator(14)
 	if node.path and #node.path > 0 then
