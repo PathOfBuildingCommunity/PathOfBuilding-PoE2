@@ -128,6 +128,14 @@ end
 ---@class TradeQueryGenerator
 local TradeQueryGeneratorClass = newClass("TradeQueryGenerator")
 
+function TradeQueryGeneratorClass.HasAttributeRequirementFilters(slotName, tradeCategory, unique)
+	slotName = slotName or ""
+	-- A maximum requirement excludes items that have no attribute requirements in the trade API.
+	-- These item categories normally have none, so filtering them would remove valid results.
+	return not (unique or slotName:find("Ring") or slotName:find("Amulet") or slotName:find("Belt")
+		or slotName:find("Jewel") or slotName:find("Flask") or slotName:find("Charm") or tradeCategory == "armour.quiver")
+end
+
 function TradeQueryGeneratorClass:TradeQueryGenerator(queryTab)
 	self:InitMods()
 	self.queryTab = queryTab
@@ -1159,16 +1167,20 @@ function TradeQueryGeneratorClass:FinishQuery()
 		complexityBudget = complexityBudget - 3
 		queryTable.filters.trade_filters.filters.account = { input = options.account }
 	end
-	if options.maxLevel and options.maxLevel > 0 then
-		complexityBudget = complexityBudget - 3
-		queryTable.filters.req_filters = {
-			disabled = false,
-			filters = {
-				lvl = {
-					max = options.maxLevel
-				}
-			}
-		}
+	local requirements = { }
+	for _, requirement in ipairs({
+		{ id = "lvl", value = options.maxLevel, minimum = 1 },
+		{ id = "str", value = options.maxStr, minimum = 0 },
+		{ id = "dex", value = options.maxDex, minimum = 0 },
+		{ id = "int", value = options.maxInt, minimum = 0 },
+	}) do
+		if requirement.value and requirement.value >= requirement.minimum then
+			complexityBudget = complexityBudget - 3
+			requirements[requirement.id] = { max = requirement.value }
+		end
+	end
+	if next(requirements) then
+		queryTable.filters.req_filters = { disabled = false, filters = requirements }
 	end
 
 	if options.sockets and options.sockets > 0 then
@@ -1324,6 +1336,21 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.maxLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxLevel, "LEFT" }, { -5, 0, 0, 16 }, "Max Level:")
 	updateLastAnchor(controls.maxLevel)
 
+	local slotName = slot and slot.slotName or ""
+	local existingItem = slot and self.itemsTab.items[slot.selItemId]
+	local tradeCategory = slot and tradeHelpers.getTradeCategory(slotName, existingItem)
+	local hasAttributeRequirements = TradeQueryGeneratorClass.HasAttributeRequirementFilters(slotName, tradeCategory, context.slotTbl.unique)
+	if hasAttributeRequirements then
+		for _, attribute in ipairs({ { "Str", "Strength" }, { "Dex", "Dexterity" }, { "Int", "Intelligence" } }) do
+			local key = "max" .. attribute[1]
+			controls[key] = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
+			controls[key].tooltipText = "The trade site excludes items without attribute requirements when this filter is set."
+			controls[key].buf = self["lastMax" .. attribute[1]] and tostring(self["lastMax" .. attribute[1]]) or ""
+			controls[key .. "Label"] = new("LabelControl"):LabelControl({ "RIGHT", controls[key], "LEFT" }, { -5, 0, 0, 16 }, "Max " .. attribute[2] .. ":")
+			updateLastAnchor(controls[key])
+		end
+	end
+
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
 		controls.sockets = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 70, 18 }, nil, nil, "%D")
@@ -1403,6 +1430,13 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if controls.maxLevel.buf then
 			options.maxLevel = tonumber(controls.maxLevel.buf)
 			self.lastMaxLevel = options.maxLevel
+		end
+		for _, attribute in ipairs({ "Str", "Dex", "Int" }) do
+			local key = "max" .. attribute
+			if controls[key] then
+				options[key] = tonumber(controls[key].buf)
+				self["lastMax" .. attribute] = options[key]
+			end
 		end
 		if controls.sockets and controls.sockets.buf then
 			options.sockets = tonumber(controls.sockets.buf)
