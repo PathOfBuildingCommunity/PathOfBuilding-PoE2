@@ -3622,11 +3622,11 @@ skills["DefianceBannerPlayer"] = {
 			statDescriptionScope = "defiance_banner",
 			statMap = {
 				["base_skill_buff_armour_evasion_+%_final_to_apply"] = {
-					mod("Armour", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
-					mod("Evasion", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+					mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 				["base_skill_buff_movement_speed_+%_to_apply"] = {
-					mod("MovementSpeed", "INC", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("MovementSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 			},
 			baseFlags = {
@@ -3998,12 +3998,14 @@ skills["DreadBannerPlayer"] = {
 			statDescriptionScope = "dread_banner",
 			statMap = {
 				["base_skill_buff_flask_charge_per_min_to_apply"] = {
-					mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 					div = 60,
 				},
-				["base_skill_buff_stun_and_ailment_threshold_+%_final_to_apply"] = {
-					mod("AilmentThreshold", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
-					mod("StunThreshold", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+				["base_skill_buff_ailment_threshold_+%_final_to_apply"] = {
+					mod("AilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+				},
+				["base_skill_buff_additional_maximum_all_elemental_resistances_%_to_apply"] = {
+					mod("ElementalResistMax", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 			},
 			baseFlags = {
@@ -21169,10 +21171,13 @@ skills["WarBannerPlayer"] = {
 			statDescriptionScope = "war_banner",
 			statMap = {
 				["base_skill_buff_attack_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 				["base_skill_buff_banner_accuracy_+%_to_apply"] = {
-					mod("Accuracy", "INC", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+				},
+				["base_skill_buff_banner_attack_speed_+%_to_apply"] = {
+					mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 			},
 			baseFlags = {
