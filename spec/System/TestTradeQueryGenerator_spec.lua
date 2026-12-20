@@ -128,7 +128,7 @@ describe("TradeQueryGenerator", function()
 
 		before_each(function()
 			newBuild()
-			queryGen = build.itemsTab.tradeQuery.tradeQueryGenerator
+			queryGen = new("TradeQueryGenerator"):TradeQueryGenerator(build.itemsTab.tradeQuery)
 			queryGen.modData = {
 				Explicit = { { Ring = true, tradeMod = { id = "explicit.test_life", text = "+# to maximum Life" } } },
 				Implicit = {}, Corrupted = {},
