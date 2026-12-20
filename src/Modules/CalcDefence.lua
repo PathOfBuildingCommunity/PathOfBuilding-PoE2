@@ -347,7 +347,9 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		if max > 0 then
 			output[pool.."ReservedPercent"] = m_min(reserved / max * 100, 100)
 			output[pool.."UnreservedPercent"] = (max - reserved) / max * 100
-			if (max - reserved) / max <= (lowPerc > 0 and lowPerc or data.misc.LowPoolThreshold) then
+			-- Reserving the only point of Life under Chaos Inoculation cannot grant Low Life.
+			local ciLife = pool == "Life" and output.ChaosInoculation and max == 1
+			if not ciLife and (max - reserved) / max <= (lowPerc > 0 and lowPerc or data.misc.LowPoolThreshold) then
 				condList["Low"..pool] = true
 			end
 		end
