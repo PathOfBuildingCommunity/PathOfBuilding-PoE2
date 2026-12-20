@@ -272,6 +272,10 @@ function ItemsTabClass:ItemsTab(build)
 					return self.activeItemSet.weaponSet == set
 				end
 			end
+		elseif slotName:match("^Charm") and slot.slotNum > 3 then
+			slot.shown = function()
+				return slot.slotNum <= (self.activeItemSet.charmLimit or 0)
+			end
 		elseif slotName == "Ring 3" then
 			slot.shown = function()
 				return self.build.calcsTab.mainEnv.modDB:Flag(nil, "AdditionalRingSlot")
@@ -2769,6 +2773,30 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 	end
 end
 
+-- Keep the original three slots available for planning, but unequip excess
+-- charms when this set loses capacity. Never leave an item in a hidden slot.
+function ItemsTabClass:ReconcileCharmSlots(limit)
+	local itemSet = self.activeItemSet
+	local keep = m_max(3, limit)
+	if itemSet.charmLimit and limit < itemSet.charmLimit then
+		keep = limit
+	end
+	itemSet.charmLimit = limit
+	local changed = false
+	for index = keep + 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		if slot.selItemId ~= 0 then
+			slot:SetSelItemId(0)
+			slot.active = false
+			itemSet[slot.slotName].active = false
+			slot.controls.activate.state = false
+			slot:Populate()
+			changed = true
+		end
+	end
+	return changed
+end
+
 -- Ensure weapon 2 slots remain valid if keystone-dependent restrictions change
 function ItemsTabClass:ValidateWeaponSlots(flagState)
 	local activeSetChanged = false
@@ -4655,6 +4683,11 @@ function ItemsTabClass:RestoreUndoState(state)
 	end
 	self.activeItemSetId = state.activeItemSetId
 	self.activeItemSet = self.itemSets[self.activeItemSetId]
+	for index = 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		slot.active = self.activeItemSet[slot.slotName].active
+		slot.controls.activate.state = slot.active
+	end
 	for slotName, slot in pairs(self.runeSlots) do
 		slot:SelByValue(self.activeItemSet[slotName].runeName, "name")
 	end

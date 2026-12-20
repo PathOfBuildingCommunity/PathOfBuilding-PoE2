@@ -507,7 +507,8 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	end
 
 	self.mainEnv = self.calcs.buildOutput(self.build, "MAIN")
-	if self.build.skillsTab:ReconcileSocketGroupWeaponSets(self.mainEnv, validateWeaponSets) then
+	local charmsChanged = self.build.itemsTab:ReconcileCharmSlots(self.mainEnv.player.output.CharmLimit)
+	if self.build.skillsTab:ReconcileSocketGroupWeaponSets(self.mainEnv, validateWeaponSets) or charmsChanged then
 		wipeGlobalCache()
 		self.mainEnv = self.calcs.buildOutput(self.build, "MAIN")
 		self.build.skillsTab:CacheSocketGroupWeaponSetValidity(self.mainEnv)
