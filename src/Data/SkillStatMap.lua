@@ -246,6 +246,7 @@ return function(mod, flag, skill)
 },
 ["cast_on_crit_gain_X_centienergy_per_monster_power_on_crit"] = {
 	skill("energyPerPowerOnCrit", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["cast_on_dodge_roll_gain_X_centienergy_per_unit_travelled_while_dodge_rolling"] = {
@@ -254,34 +255,42 @@ return function(mod, flag, skill)
 },
 ["cast_fire_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"] = {
 	skill("energyPerPowerOnMeleeHit", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"] = {
 	skill("energyPerPowerOnMeleeHit", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["cast_on_shock_gain_X_centienergy_per_monster_power_on_shock"] = {
 	skill("energyPerPowerOnShock", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["cast_on_ignite_gain_X_centienergy_per_monster_power_on_ignite"] = {
 	skill("energyPerPowerOnIgnite", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["cast_on_freeze_gain_X_centienergy_per_monster_power_on_freeze"] = {
 	skill("energyPerPowerOnFreeze", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["elemental_invocation_gain_X_centienergy_per_monster_power_on_shock"] = {
 	skill("energyPerPowerOnShock", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["elemental_invocation_gain_X_centienergy_per_monster_power_on_ignite"] = {
 	skill("energyPerPowerOnIgnite", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["elemental_invocation_gain_X_centienergy_per_monster_power_on_freeze"] = {
 	skill("energyPerPowerOnFreeze", nil),
+	flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
 	div = 100,
 },
 ["cast_on_block_gain_X_centienergy_on_block"] = {
@@ -351,6 +360,14 @@ return function(mod, flag, skill)
 ["support_mana_flare_%_of_current_mana_consumed"] = {
 	mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
 	mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+	div = 100,
+},
+["cold_damage_can_inflict_bleeding"] = {
+	flag("ColdCanBleed"),
+},
+["support_blood_nova_%_of_current_life_consumed"] = {
+	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "LifeUnreserved", percentVar = "CurrentLifePercentage" }),
+	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "LifeUnreserved", percentVar = "CurrentLifePercentage" }),
 	div = 100,
 },
 ["chance_to_trigger_volcanic_eruption"] = {
@@ -481,7 +498,7 @@ return function(mod, flag, skill)
 ["skill_cannot_gain_repeat_bonuses"] = {
 	flag("NoRepeatBonuses"),
 },
-["hazard_rearm_%_chance"] = {
+["hazard_rearm_surpassing_%_chance"] = {
 	mod("HazardRearmChance", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Hazard } ),
 },
 ["movement_speed_+%_final_while_performing_action"] = {
@@ -923,6 +940,14 @@ return function(mod, flag, skill)
 ["base_bleed_duration_+%"] = {
 	mod("EnemyBleedDuration", "INC", nil),
 },
+["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "PustuleGrowth" }),
+	div = 100,
+},
+["toxic_pustule_max_additional_burst_base_radius_+"] = {
+	mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "Multiplier", var = "PustuleGrowth" }),
+	div = 100,
+},
 ["base_skill_detonation_time"] = {
 	mod("DetonationTime", "BASE", nil),
 	div = 1000,
@@ -1227,6 +1252,9 @@ return function(mod, flag, skill)
 ["hits_ignore_enemy_monster_physical_damage_reduction_%_chance"] = {
 	mod("ChanceToIgnoreEnemyPhysicalDamageReduction", "BASE", nil),
 },
+["active_skill_damage_+%_final_vs_unique_enemies"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+},
 -- PvP Damage
 ["support_makes_skill_mine_pvp_damage_+%_final"] = {
 	mod("PvpDamageMultiplier", "MORE", nil),
@@ -1440,6 +1468,7 @@ return function(mod, flag, skill)
 	skillFlag = "fakeHit",
 },
 ["display_fake_attack_hit_bleed"] = {
+	fakeHitAilment = "Bleed",
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
@@ -1475,8 +1504,31 @@ return function(mod, flag, skill)
 	value = 100,
 },
 ["display_fake_attack_hit_poison"] = {
+	fakeHitAilment = "Poison",
 	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
+},
+["display_fake_attack_hit_gas_poison"] = {
+	fakeHitAilment = "Poison",
+	skillFlag = "gasCloudPoison",
+	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
+	value = 100,
+},
+["corpse_explosion_monster_life_permillage_chaos"] = {
+	fakeHitAilment = "Poison",
+	skillFlag = "gasCloudPoison",
+},
+["display_fake_attack_hit_stacking_poison"] = {
+	fakeHitAilment = "Poison",
+	skillFlag = "necroticPoison",
+	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
+	value = 100,
+},
+["plague_bearer_nova_area_+%_final_per_incubation_%"] = {
+	skill("areaPerStoredPercent", nil),
+},
+["poisons_you_inflict_can_stack_infintely"] = {
+	skillFlag = "necroticPoison",
 },
 ["base_chance_to_ignite_%"] = {
 	mod("EnemyIgniteChance", "BASE", nil),
@@ -1491,7 +1543,11 @@ return function(mod, flag, skill)
 	mod("EnemyIgniteChance", "BASE", nil),
 	value = 100,
 },
+["display_fake_attack_hit_chill"] = {
+	fakeHitAilment = "Chill",
+},
 ["display_fake_attack_hit_ignite"] = {
+	fakeHitAilment = "Ignite",
 	mod("EnemyIgniteChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
@@ -1674,6 +1730,12 @@ return function(mod, flag, skill)
 	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
 },
 ["active_skill_ignite_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+},
+["support_stronger_ignites_hit_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit),
+},
+["support_stronger_ignites_ignite_effect_+%_final"] = {
 	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
 },
 ["base_ignite_effect_+%"] = {
@@ -1956,6 +2018,9 @@ return function(mod, flag, skill)
 },
 ["base_skill_gain_es_cost_%_of_mana_cost"] = {
 	mod("ManaCostAsEnergyShieldCost", "BASE", nil),
+},
+["base_ward_cost_+"] = {
+	mod("WardCost", "BASE", nil)
 },
 ["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
 	mod("WardCostAsPercentOfManaCost", "BASE", nil),
@@ -2729,7 +2794,7 @@ return function(mod, flag, skill)
 	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
 },
 ["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
-	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+	skill("loyaltyRedirect", nil),
 },
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
@@ -2877,6 +2942,9 @@ return function(mod, flag, skill)
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },
+["base_number_of_earthquakes_allowed"] = {
+	mod("ActiveEarthquakeLimit", "BASE", nil),
+},
 -- Final Strike
 ["final_strike_is_ancestrally_boosted"] = {
 	flag("Condition:AncestrallyBoosted", { type = "Condition", var = "FinalStrike" }),
@@ -2922,6 +2990,9 @@ return function(mod, flag, skill)
 ["base_curse_duration_+%"] = {
 	mod("Duration", "INC", nil, 0, KeywordFlag.Curse),
 },
+["support_impending_doom_curse_duration_+%_final"] = {
+	mod("Duration", "MORE", nil, 0, KeywordFlag.Curse),
+},
 ["curse_skill_effect_duration_+%"] = {
 	mod("Duration", "INC", nil, 0, KeywordFlag.Curse),
 },
@@ -2938,6 +3009,18 @@ return function(mod, flag, skill)
 -- Hex
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
+},
+["curse_apply_as_curse_zone"] = {
+	skill("curseZone", true),
+},
+["maximum_curse_zones_allowed"] = {
+	skill("curseZoneLimit", nil),
+},
+["support_spell_cascade_number_of_cascades_per_side"] = {
+	skill("spellCascadesPerSide", nil),
+},
+["trigger_doom_blast_when_curse_is_removed"] = {
+	skill("doomBlastOnCurseRemoved", true),
 },
 ["triggered_vicious_hex_explosion"] = {
 	skill("triggeredWhenHexEnds", nil, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }),
@@ -3057,6 +3140,14 @@ return function(mod, flag, skill)
 ["base_cannot_apply_parried"] = {
 	flag("CannotParry"),
 },
+["base_maximum_active_block_distance_for_non_projectiles"] = {
+	skill("parryRangeNonProj", nil),
+	div = 10,
+},
+["base_maximum_active_block_distance_for_projectiles"] = {
+	skill("parryRangeProj", nil),
+	div = 10,
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("Damage", "INC", nil),
@@ -3104,17 +3195,17 @@ return function(mod, flag, skill)
 ["discharge_damage_+%_if_3_charge_types_removed"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "Multiplier", var = "RemovableEnduranceCharge", limit = 1 }, { type = "Multiplier", var = "RemovableFrenzyCharge", limit = 1 }, { type = "Multiplier", var = "RemovablePowerCharge", limit = 1 }),
 },
-["support_added_cooldown_count_if_not_instant"] = {
+["added_cooldown_count_if_not_instant"] = {
 	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Instant, neg = true })
 },
 ["base_added_cooldown_count"] = {
 	mod("AdditionalCooldownUses", "BASE", nil)
 },
 ["base_limit_+"] = {
-	mod("AdditionalCooldownUses", "BASE", nil),
+	mod("SkillLimit", "BASE", nil),
 },
 ["support_storm_skill_limit_+"] = {
-	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
+	mod("SkillLimit", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
 },
 ["kill_enemy_on_hit_if_under_10%_life"] = {
 	flag("CanCull"), -- none of the skills with this stat say anything about a 10% threshold

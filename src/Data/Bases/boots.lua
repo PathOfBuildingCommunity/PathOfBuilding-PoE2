@@ -763,8 +763,8 @@ itemBases["Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1"] = {
 	socketLimit = 3,
 	tags = { armour = true, boots = true, default = true, dex_armour = true, maraketh_basetype = true, runeforged = true, },
 	implicitModTypes = { },
-	armour = { Evasion = 113, Ward = 28, },
-	req = { level = 40, dex = 54, },
+	armour = { Evasion = 133, Ward = 33, },
+	req = { level = 48, dex = 65, },
 }
 itemBases["Metadata/Items/Armours/Boots/FourBootsDex5VerisiumUnique1"] = {
 	name = "Runemastered Lizardscale Boots",

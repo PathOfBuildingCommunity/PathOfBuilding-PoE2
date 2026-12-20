@@ -737,6 +737,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local white = "^xFFFFFF"
 	local function renderConnector(connector)
 		local node1, node2 = spec.nodes[connector.nodeId1], spec.nodes[connector.nodeId2]
+
+		-- support for isHiddenConnection
+		if node1.isHideConnection or node2.isHideConnection then
+			return
+		end
+
 		connector.colour = white
 		local state = getState(node1, node2)
 		local baseState = state
@@ -955,7 +961,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		local base, overlay, effect
 		local isAlloc = node.alloc or build.calcsTab.mainEnv.grantedPassives[nodeId] or (compareNode and compareNode.alloc)
 		local allocMode = nodeWillAllocateWithAllocMode(node) and spec.allocMode or node.allocMode
-		local allocModeColor = not self.showHeatMap and not launch.devModeAlt and not compareNode and allocMode and allocMode > 0 and not nodeWillChangeAllocMode(node)
+		local allocModeColor = not self.showHeatMap and not launch.devModeAlt and not compareNode and isAlloc and allocMode and allocMode > 0 and not nodeWillChangeAllocMode(node)
 		SetDrawLayer(nil, 25)
 		if node.type == "ClassStart" then
 			overlay = nil
@@ -1082,6 +1088,15 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			SetDrawLayer(nil, 25)
 		end
 
+		-- Quest reward frames are solid discs, so they are drawn below the icon
+		if overlay and node.isQuestReward then
+			local overlayImage = tree:GetAssetByName(overlay)
+			overlayImage.width = node.targetSize["overlay"].width
+			overlayImage.height = node.targetSize["overlay"].height
+			self:DrawAsset(overlayImage, scrX, scrY, scale)
+			overlay = nil
+		end
+
 		-- Draw base artwork
 		if base then
 			-- apply target size to the base image
@@ -1180,6 +1195,17 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				SetDrawColor(1, 1, 1)
 			end
 		end
+		-- Quest reward choices show the number of the selected option
+		local variantOverride = node.isQuestReward and node.alloc and spec.hashOverrides[nodeId]
+		if variantOverride and variantOverride.variantIndex then
+			local numberImage = tree:GetAssetByName("GoldenNumber" .. variantOverride.variantIndex)
+			if numberImage then
+				numberImage.width = node.targetSize["number"].width
+				numberImage.height = node.targetSize["number"].height
+				self:DrawAsset(numberImage, scrX, scrY, scale)
+			end
+		end
+
 		if self.searchStrResults[nodeId] then
 			-- Node matches the search string, show the highlight circle
 			SetDrawLayer(nil, 30)
@@ -1526,15 +1552,16 @@ function PassiveTreeViewClass:Zoom(level, viewPort)
 end
 
 ---@param build Build
-function PassiveTreeViewClass:Focus(x, y, viewPort, build)
-	self.zoomLevel = 20
+function PassiveTreeViewClass:Focus(node, viewPort, build)
+	self.zoomLevel = 12
 	self.zoom = 1.2 ^ self.zoomLevel
 
 	local tree = build.spec.tree
 	local scale = m_min(viewPort.width, viewPort.height) / tree.size * self.zoom
 
-	self.zoomX = -x * scale
-	self.zoomY = -y * scale
+	self.zoomX = -node.x * scale
+	self.zoomY = -node.y * scale
+	self.searchStr = tostring(node.id)
 end
 
 function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
@@ -1619,13 +1646,20 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 		end
 	end
 
-	-- Check node id for devs
+	-- Check node id, allowing partial matches for devs
+	local nodeId = tostring(node.id)
 	if launch.devMode then
-		err, needMatches = PCall(search, tostring(node.id), needMatches)
+		err, needMatches = PCall(search, nodeId, needMatches)
 		if err then return false end
-		if #needMatches == 0 then
-			return true
+	else
+		for i = #needMatches, 1, -1 do
+			if needMatches[i] == nodeId then
+				table.remove(needMatches, i)
+			end
 		end
+	end
+	if #needMatches == 0 then
+		return true
 	end
 end
 
@@ -1804,7 +1838,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 
 			-- Apply Inc Node scaling from Hulking Form + Radius Jewels only visually
-			if (((incSmallPassiveSkillEffect + localIncEffect) > 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
+			if (((incSmallPassiveSkillEffect + localIncEffect) > 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isQuestReward and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
 				local base = (localIncEffect or 0)
 				local scale = 1 + ((node.type == "Normal" and ((incSmallPassiveSkillEffect or 0) + base) or base) / 100)
 
@@ -2060,6 +2094,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	else
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
+	end
+
+	-- add isOnlyWeaponSet warning message if allow mode is 0
+	if node.isOnlyWeaponSet and build.spec.allocMode == 0 then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
 	end
 
 	-- Pathing distance

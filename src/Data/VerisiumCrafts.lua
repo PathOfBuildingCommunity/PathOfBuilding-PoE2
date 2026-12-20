@@ -3594,6 +3594,10 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsDex4CruelVerisium",
 			["name"] = "Runeforged Studded Boots",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1",
+			["name"] = "Runemastered Studded Boots",
+		},
 	},
 	["Studded Greatclub"] = {
 		{

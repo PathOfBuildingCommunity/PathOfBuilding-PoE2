@@ -121,7 +121,7 @@ local use4kIfPossible = false
 local idPassiveTree = 'Default'
 -- Find a way to get version
 local basePath = GetWorkDir() .. "/../TreeData/"
-local version = "0_5"
+local version = "1_0"
 local path = basePath .. version .. "/"
 local fileTree = path .. "tree.lua"
 
@@ -145,6 +145,17 @@ main.ggpk:ExtractList({psgFile, uiImagesFile}, cacheExtract)
 local uiImages = parseUIImages(uiImagesFile)
 -- uncomment next line if wanna print what we found
 -- print_table(uiImages, 0)
+
+-- Quest reward passives have no icon of their own, the passive screen shows a UI image instead
+local function getPassiveIcon(passiveRow)
+	if passiveRow.Icon ~= "" then
+		return passiveRow.Icon
+	end
+	local reward = dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow)
+	local uiImage = reward and uiImages[string.lower(reward.Icon)]
+	return uiImage and uiImage.path or ""
+end
+
 
 --printf("Parsing passives tree " .. idPassiveTree .. " from " .. main.ggpk.oozPath .. psgFile)
 
@@ -379,7 +390,7 @@ local ascStart = uiImages[string.lower("Art/2DArt/UIImages/InGame/PassiveSkillSc
 addToSheet(getSheet("group-background"), ascStart, "startNode", commonMetadata("PSStartNodeBackgroundInactive"))
 
 -- adding passive tree assets
-addToSheet(getSheet("ascendancy-background"), "art/textures/interface/2d/2dart/uiimages/ingame/passivetree/passivetreemaincircle.dds", "AscendancyBackground", commonMetadata("BGTree"))
+addToSheet(getSheet("ascendancy-background"), "art/textures/interface/2d/2dart/uiimages/ingame/passivetree/passivetreemaincirclebonuses.dds", "AscendancyBackground", commonMetadata("BGTree"))
 addToSheet(getSheet("ascendancy-background"), "art/textures/interface/2d/2dart/uiimages/ingame/passivetree/passivetreemaincircleactive2.dds", "AscendancyBackground", commonMetadata("BGTreeActive"))
 
 -- adding jewel sockets
@@ -694,27 +705,27 @@ for i, group in ipairs(psg.groups) do
 			-- PassiveSkills.Id (e.g. "projectiles18", "AscendancyMercenary2Notable5"); needed to
 			-- to emit valid IDs in PoE2 .build (BuildPlanner) files.
 			node["stringId"] = passiveRow.Id
-			node["icon"] = passiveRow.Icon
+			node["icon"] = getPassiveIcon(passiveRow)
 			if passiveRow.FlavourText ~= "" then
 				node["flavourText"] = passiveRow.FlavourText:gsub('\r',''):gsub('\n','\\n')
 			end
 			if passiveRow.Keystone then
 				node["isKeystone"] = true
-				addToSheet(getSheet("skills"), passiveRow.Icon, "keystoneActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "keystoneInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "keystoneActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "keystoneInactive", commonMetadata(nil))
 			elseif passiveRow.Notable then
 				node["isNotable"] = true
-				addToSheet(getSheet("skills"), passiveRow.Icon, "notableActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "notableInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "notableActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "notableInactive", commonMetadata(nil))
 			elseif passiveRow.IsOnlyImage then
 				node["isOnlyImage"] = true
 			elseif passiveRow.JewelSocket then
 				node["isJewelSocket"] = true
-				addToSheet(getSheet("skills"), passiveRow.Icon, "socketActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "socketInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "socketActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "socketInactive", commonMetadata(nil))
 			else
-				addToSheet(getSheet("skills"), passiveRow.Icon, "normalActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "normalInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "normalActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "normalInactive", commonMetadata(nil))
 			end
 
 			-- Sinister jewel support
@@ -776,9 +787,15 @@ for i, group in ipairs(psg.groups) do
 				ascendancyGroups[passiveRow.Ascendancy.Name][i] = true
 			end
 
+			-- Quest reward passives have no FrameArt, the passive screen uses the bonus frames for them
+			local frameArt = passiveRow.FrameArt
+			if dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow) then
+				node["isQuestReward"] = true
+				frameArt = dat("passiveskilltreenodeframeart"):GetRow("Id", passiveRow.VariantType and "BonusMultiChoice" or "Bonus")
+			end
+
 			-- enable custom frameArt by node
-			if passiveRow.FrameArt ~= nil and node["isOnlyImage"] == nil then
-				local frameArt = passiveRow.FrameArt
+			if frameArt ~= nil and node["isOnlyImage"] == nil then
 				if frameArt ~= nil then
 					local uiNormal = uiImages[string.lower(frameArt.Normal)]
 					addToSheet(getSheet("group-background"), uiNormal.path, "frame", commonMetadata(nil))
@@ -799,14 +816,24 @@ for i, group in ipairs(psg.groups) do
 
 			-- Enable Ascendancy Unlock
 			if passiveRow.ConstraintNode ~= nil and #passiveRow.ConstraintNode > 0 then
-				node.unlockConstraint = {
-					ascendancy = passiveRow.AscendancyUnlock and passiveRow.AscendancyUnlock.Name or nil,
-					nodes = {}
-				}
+				if passiveRow.DuelistMultiChoice2 then
+					-- Get the variant node that enable this option
+					local variantEffect = dat("passiveskillvariants"):GetRow("Variant", passiveRow.ConstraintNode[1])
+					local nodeIdForEffect = dat("passiveskills"):GetRow("VariantType", variantEffect.Type)
+					node.variantRequirement = {
+						effectId = passiveRow.ConstraintNode[1].PassiveSkillNodeId,
+						nodeId = nodeIdForEffect.PassiveSkillNodeId
+					}
+				else
+					node.unlockConstraint = {
+						ascendancy = passiveRow.AscendancyUnlock and passiveRow.AscendancyUnlock.Name or nil,
+						nodes = {}
+					}
 
-				for id, refNode in ipairs(passiveRow.ConstraintNode) do
-					--printf(" - adding node " .. refNode.Name .. " to unlock constraint")
-					node.unlockConstraint.nodes[id] = refNode.PassiveSkillNodeId
+					for id, refNode in ipairs(passiveRow.ConstraintNode) do
+						--printf(" - adding node " .. refNode.Name .. " to unlock constraint")
+						node.unlockConstraint.nodes[id] = refNode.PassiveSkillNodeId
+					end
 				end
 
 				-- enable the alternative connectionArt for this node
@@ -1015,8 +1042,6 @@ for i, group in ipairs(psg.groups) do
 					}
 				end
 
-
-
 				node["options"] = {
 					[ascedancyReplacements[passiveRow.Ascendancy.Name]] = nodeInfo
 				}
@@ -1047,6 +1072,64 @@ for i, group in ipairs(psg.groups) do
 
 			if passiveRow["ApplyToArmour?"] == true then
 				node["applyToArmour"] = true
+			end
+
+			-- Support for isMultipleChoiceVariant / variantEffects
+			if passiveRow.VariantType and not passiveRow.Attribute then
+				node["isMultipleChoiceVariant"] = true
+				node["options"] = {}
+				local variants = dat("passiveskillvariants"):GetRowList("Type", passiveRow.VariantType)
+				for k, variant in ipairs(variants) do
+					local nodeVariantInfo = {
+						["effectId"] = variant.Variant.PassiveSkillNodeId,
+						["name"] = variant.Variant.Name,
+						["icon"] = getPassiveIcon(variant.Variant),
+						["stats"] = {},
+					}
+
+					-- add to assets
+					addToSheet(getSheet("skills"), nodeVariantInfo["icon"], "normalActive", commonMetadata(nil))
+					addToSheet(getSheet("skills-disabled"), nodeVariantInfo["icon"], "normalInactive", commonMetadata(nil))
+
+					if node["isQuestReward"] then
+						local number = uiImages[string.lower("Art/2DArt/UIImages/Common/GoldenNumber" .. k)]
+						addToSheet(getSheet("group-background"), number.path, "frame", commonMetadata("GoldenNumber" .. k))
+					end
+
+					-- Stats
+					if variant.Variant.Stats ~= nil then
+						local parseStats = {}
+						for k, stat in ipairs(variant.Variant.Stats) do
+							parseStats[stat.Id] = { min = variant.Variant["Stat" .. k], max = variant.Variant["Stat" .. k] }
+						end
+						local out, orders = describeStats(parseStats)
+						for k, line in ipairs(out) do
+							table.insert(nodeVariantInfo["stats"], line)
+						end
+					end
+
+					-- support for granted skills
+					if variant.Variant.GrantedSkill ~= nil then
+						nodeVariantInfo["stats"] = nodeVariantInfo["stats"] or {}
+
+						for _, gemEffect in pairs(variant.Variant.GrantedSkill.GemEffects) do
+							local skillName = variant.Variant.GrantedSkill.BaseItemType.Name
+							table.insert(nodeVariantInfo["stats"], "Grants Skill: " .. skillName)
+						end
+					end
+
+					table.insert(node["options"], nodeVariantInfo)
+				end
+			end
+
+			-- Support for isHidenNode from master of arm
+			if passiveRow["DuelistMultiChoice"] == true then
+				node["isHideConnection"] = true
+			end
+
+			-- Support for onlyWeaponSet enable option
+			if passiveRow["onlyWeaponSet"] == true then
+				node["isOnlyWeaponSet"] = true
 			end
 		end
 
@@ -1079,6 +1162,15 @@ for i, group in ipairs(psg.groups) do
 		end
 	else
 		--("Group " .. i .. " is empty")
+	end
+end
+
+-- TODO: Replace this harcode for something that help to identified this pattern (Lessons in War")
+local passiveLessonsInWar = 635
+for _, conn in ipairs(tree.nodes[passiveLessonsInWar].connections) do
+	local theNode = tree.nodes[conn.id]
+	if theNode.stringId:match("^AscendancyDuelist1BlankNotable%d") then
+		theNode.variantRequirement = { nodeId = passiveLessonsInWar }
 	end
 end
 
