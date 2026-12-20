@@ -100,11 +100,6 @@ local function calcMaxEnergy(env, metaSkill, breakdown)
 	return maxEnergy, triggeredSkills
 end
 
----@param skill ActiveSkill
-local function canHit(skill)
-	return skill.skillTypes[SkillType.Attack] or skill.skillTypes[SkillType.Damage]
-end
-
 ---@param output Output
 ---@param kind "StoredCritAvg"|"StoredCombinedAvg"
 ---@return number
@@ -290,7 +285,8 @@ end
 ---@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
 ---@param allowTriggered boolean? Also accept skills that are themselves triggered
 local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
-	return canHit(skill) and (allowFakeHit or not getSkillFlags(env, skill).fakeHit) and isUseSource(env, skill, sourceCond, allowTriggered)
+	local flags = getSkillFlags(env, skill)
+	return flags.hit and (allowFakeHit or not flags.fakeHit) and isUseSource(env, skill, sourceCond, allowTriggered)
 end
 
 -- Source skill calculations, shared by one calculator override's passes
@@ -690,6 +686,7 @@ local function calcCooldownAlignmentImpact(sourceRate, cooldown, chance, noConsu
 end
 
 ---@class TriggerConfig
+---@field triggerHandler (fun(env: Env, actor: Actor, config: TriggerConfig))? Defaults to defaultTriggerHandler
 ---@field comparer (fun(cachedData: CachedSkillData, sourceData: CachedSkillData?): any)? Picks the best source, defaults to the fastest
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? Which of the player's hits can trigger
 ---@field triggerOnUse boolean? Triggers when the source is used, so its hit and Critical Hit chance don't matter
@@ -699,6 +696,7 @@ end
 ---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
 ---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
 ---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
+---@field sourceRate (fun(env: Env, actor: Actor, sourceData: CachedSkillData): number, string[])? Triggering events per second when they aren't the source's uses or hits, with breakdown lines
 
 -- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
 ---@param skill ActiveSkill
@@ -753,6 +751,10 @@ local function defaultTriggerHandler(env, actor, config)
 	-- Once per use, not on each of its hits
 	if config.triggerOnUse then
 		trigRate = sourceData.Speed
+	end
+	local sourceRateBreakdown
+	if config.sourceRate then
+		trigRate, sourceRateBreakdown = config.sourceRate(env, actor, sourceData)
 	end
 
 	local icdr = calcLib.mod(skillModList, skillCfg, "CooldownRecovery")
@@ -829,7 +831,13 @@ local function defaultTriggerHandler(env, actor, config)
 		if config.assumingEveryHitKills then
 			t_insert(breakdown.EffectiveSourceRate, config.triggerOnUse and "Assuming every use kills" or "Assuming every attack kills")
 		end
-		t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
+		if sourceRateBreakdown then
+			for _, line in ipairs(sourceRateBreakdown) do
+				t_insert(breakdown.EffectiveSourceRate, line)
+			end
+		else
+			t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
+		end
 		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", trigRate))
 	end
 
@@ -949,14 +957,125 @@ local function isProjectileAttack(skill)
 	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
 end
 
+-- Curses are removed when they expire, when they are replaced (e.g. Cursed Ground with limit), or when Hexblast detonates them
+---@param env Env
+---@param actor Actor
+---@param sourceData CachedSkillData
+local function doomBlastRate(env, actor, sourceData)
+	local curseName = sourceData.ActiveSkill.activeEffect.grantedEffect.name
+	local curseOutput = sourceData.Env.player.output
+	local castRate = sourceData.Speed
+	local rate, lines = castRate, { s_format("%.2f ^8(%s cast rate)", castRate, curseName) }
+	if sourceData.ActiveSkill.skillData.curseZone then
+		return rate, lines
+	end
+	actor.mainSkill.skillModList:NewMod("ChoosesDoomBlastSource", "FLAG", true, "Config")
+	local mode = env.configInput.doomBlastSource or "expiration"
+	if mode == "expiration" then
+		local expirationRate = 1 / curseOutput.Duration
+		if expirationRate < castRate then
+			rate, lines = expirationRate, { s_format("1 / %.2f ^8(%s duration)", curseOutput.Duration, curseName) }
+		else
+			-- If a curse expires before it can be cast again, curse expiration is equivalent to curse replacement
+			mode = "replacement"
+		end
+	elseif mode == "hexblast" then
+		local hexblast, hexblastData
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id == "HexblastPlayer" and isUseSource(env, skill) then
+				hexblast, hexblastData = findTriggerSkill(env, skill, hexblast, hexblastData, defaultComparer)
+			end
+		end
+		if hexblastData then
+			-- Hexblast can detonate the Curse as soon as it applies, without waiting for its bonus at half expiry
+			local wait = m_max(1 / hexblastData.Speed, curseOutput.CurseDelay or 0)
+			rate = 1 / (1 / castRate + wait)
+			lines = { s_format("1 / (%.2f + %.2f) ^8(%s cast time, then Hexblast once the curse applies)", 1 / castRate, wait, curseName) }
+		end
+	end
+	if mode == "replacement" then
+		actor.mainSkill.skillModList:NewMod("UsesCurseOverlaps", "FLAG", true, "Config")
+		local overlaps = m_max(env.player.modDB:Sum("BASE", nil, "Multiplier:CurseOverlaps"), 1)
+		if overlaps > 1 then
+			rate = rate * overlaps
+			t_insert(lines, s_format("x %d ^8(curse overlaps)", overlaps))
+		end
+	end
+	return rate, lines
+end
+
+-- Doedre's Undoing. Each active Cursed Ground area spawns a frog
+---@param env Env
+---@param actor Actor
+---@param sourceData CachedSkillData
+local function frogRate(env, actor, sourceData)
+	local curse = sourceData.ActiveSkill
+	local curseData = curse.skillData
+	local castRate = sourceData.Speed
+	local areas = (1 + 2 * (curseData.spellCascadesPerSide or 0)) * (sourceData.Env.player.output.Repeats or 1)
+	local limit = (curseData.curseZoneLimit or 1) + curse.skillModList:Sum("BASE", curse.skillCfg, "SkillLimit")
+	local activeAreas = m_min(castRate * areas * (sourceData.Env.player.output.Duration or 0), limit)
+	local interval = actor.mainSkill.skillModList:Sum("BASE", actor.mainSkill.skillCfg, "ToadSpawnInterval") / 1000
+	return interval > 0 and activeAreas / interval or 0, {
+		s_format("min(%.2f x %d x %.2fs, %d) ^8(active Cursed Ground areas: cast rate x areas per cast x duration, limit)", castRate, areas, sourceData.Env.player.output.Duration or 0, limit),
+		s_format("/ %.2fs ^8(Frog spawn interval)", interval),
+	}
+end
+
 local elementalExpressionAttributes = {
 	["Fiery Explosion"] = "Str",
 	["Icy Wave"] = "Int",
 	["Arcing Bolt"] = "Dex",
 }
 
+-- Assume full releases against a single target sustained by one skill at a time.
+local function plagueBearer(env, actor)
+	local nova, output = actor.mainSkill, actor.output
+	local capacity = actor.modDB:Sum("BASE", nil, "PlagueBearerMaxDamage")
+	local percent = actor.modDB:Sum("BASE", nil, "PlagueBearerStorageRate")
+	local bestDPS, source = 0, nil
+	if capacity > 0 and percent > 0 then
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id ~= "PlagueBearerNovaPlayer" and isHitSource(env, skill, nil, true) then
+				local cached = getSourceData(env, skill)
+				local dps = cached and cached.Env.player.output.PoisonDPSUnmitigated or 0
+				if dps > bestDPS then
+					bestDPS, source = dps, skill
+				end
+			end
+		end
+	end
+	output.PlagueBearerStored = source and capacity or 0
+	output.PlagueBearerStorage = bestDPS * percent / 100
+	nova.skillData.unscalableDamage = true
+	nova.skillData.PhysicalMin = output.PlagueBearerStored
+	nova.skillData.PhysicalMax = output.PlagueBearerStored
+	if not source then
+		nova.infoMessage = "No active poison source for Plague Bearer"
+		return
+	end
+	local name = calcs.getActiveSkillDisplayName(source)
+	nova.infoMessage = "Plague Bearer source: " .. name
+	output.PlagueBearerChargeTime = capacity / output.PlagueBearerStorage
+	nova.skillModList:NewMod("AreaOfEffect", "MORE", nova.skillData.areaPerStoredPercent * 100, nova.activeEffect.grantedEffect.modSource)
+	if actor.breakdown then
+		actor.breakdown.PlagueBearerStorage = {
+			"Strongest poison source on one target: " .. name,
+			s_format("%.2f ^8(poison DPS before mitigation)", bestDPS),
+			s_format("x %g%% ^8(stored per second)", percent),
+			s_format("= %.2f", output.PlagueBearerStorage),
+		}
+		actor.breakdown.PlagueBearerChargeTime = {
+			s_format("%d ^8(maximum stored damage)", capacity),
+			s_format("/ %.2f ^8(damage stored per second)", output.PlagueBearerStorage),
+			s_format("= %.2fs ^8(time to fully charge)", output.PlagueBearerChargeTime),
+		}
+	end
+end
+
 ---@type table<string, TriggerConfig>
 local configTable = {
+	["PlagueBearerNovaPlayer"] = { triggerHandler = plagueBearer },
 	-- Unless the wording excludes them, triggered skills can trigger these. Energy can't be gained from triggered skills
 	-- Invoker
 	["ElementalExpressionTriggeredPlayer"] = {
@@ -988,8 +1107,13 @@ local configTable = {
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, sourceCond = isSpell, comparer = critComparer },
 	["TriggeredManaFlareAttackPlayer"] = { fromSupport = true, sourceCond = isAttack, comparer = critComparer },
+	-- Sevira's Devotion. Attack Hits
+	["TriggeredBloodNovaPlayer"] = { fromSupport = true, sourceCond = isAttack, allowTriggered = true },
 	-- Impending Doom. Curses you cast yourself trigger it when the Cursed enemy is killed
 	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, assumingEveryHitKills = true },
+	-- Imminent Doom. Curses you cast yourself trigger it when they are removed
+	["DoomBlastPlayerTwo"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
+	["ChaosFrogExplosionPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = frogRate },
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
 	["TriggeredDecayingHexPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	["TriggeredCorruptingCryPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
@@ -1025,7 +1149,8 @@ function calcs.triggers(env, actor)
 	end
 	local triggerConfig = configTable[actor.mainSkill.activeEffect.grantedEffect.id]
 	if triggerConfig then
-		defaultTriggerHandler(env, actor, triggerConfig)
+		local handler = triggerConfig.triggerHandler or defaultTriggerHandler
+		handler(env, actor, triggerConfig)
 		return
 	end
 	-- Only Energy based meta gems are handled here. Other triggers such as Blasphemy keep their own flags
