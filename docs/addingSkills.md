@@ -18,7 +18,7 @@ A template file is a list of skills. Each skill starts with `#skill`, has one `#
 #skillEnd
 ```
 
-Directives start with `#`. Any other line is copied into the output as is, so Lua such as a `statMap` table or a `preDamageFunc` can be written straight into the template. Where the line goes decides what it belongs to: after `#skill` it is part of the skill, and after `#set` it is part of that stat set. Comments, blank lines and `local` lines are copied without indentation.
+Directives start with `#`. Any other line is copied into the output with indentation based on the current skill or stat-set block. Lua such as a `statMap` table or a `preDamageFunc` can be written straight into the template. Where the line goes decides what it belongs to: after `#skill` it is part of the skill, and after `#set` it is part of that stat set. Top-level Lua, comments, and blank lines retain their template indentation.
 
 `SkillGemsExport.txt` contains a generated stub for every granted effect of every playable gem, with the right `#skill` and `#set` ids. It is not read by the export. Copy a stub from it when adding a skill. `SkillGems.txt` lists which gem each granted effect belongs to.
 
@@ -122,6 +122,8 @@ statMap = {
 ```
 
 A `statMap` belongs to the stat set it is written in, and the global `SkillStatMap.lua` is the fallback when a stat set has no entry for a stat. A modifier written with `nil` as its value takes the stat's value from the stat set's `levels`.
+
+A stat set can also have `infoMessage = "..."`, which shows a note at the top of the sidebar stats while that set is the main skill's set. Use it to explain a modelling assumption that is not clear, for example `infoMessage = "Assumes 1 disk hitting constantly",` on Cyclone's Sand-Enhanced set. Keep it short.
 
 ## Combined data
 Each skill in `src/Data/Skills` has skill-wide data, such as `skillTypes`, `castTime` and the per-gem-level `levels` (`critChance`, `levelRequirement`, `cost`, `cooldown`), and a `statSets` list. Each stat set has its own `stats`, `constantStats` and `levels`. For example, Fireball's first stat set shortened:

@@ -277,9 +277,7 @@ function TreeTabClass:TreeTab(build)
 		-- this code is called by the list control when the user "selects" one of the passives in the list.
 		-- we use this to set a flag which causes the next Draw() to recenter the passive tree on the desired node.
 		if selectedNode.x then
-			self.jumpToNode = true
-			self.jumpToX = selectedNode.x
-			self.jumpToY = selectedNode.y
+			self.jumpToNode = selectedNode
 		end
 	end)
 	self.controls.powerReportList.shown = false
@@ -344,9 +342,6 @@ function TreeTabClass:TreeTab(build)
 	self.controls.specConvertAll = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.specConvert, "RIGHT" }, { 8, 0, function() return DrawStringWidth(16, "VAR", buildConvertAllButtonLabel()) + 20 end, 20 }, buildConvertAllButtonLabel, function()
 		self:OpenVersionConvertAllPopup(getLatestTreeVersion())
 	end)
-	self.jumpToNode = false
-	self.jumpToX = 0
-	self.jumpToY = 0
 	return self
 end
 
@@ -440,8 +435,8 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 
 	local treeViewPort = { x = viewPort.x, y = viewPort.y, width = viewPort.width, height = viewPort.height - (self.showConvert and 64 + bottomDrawerHeight + linesHeight or 32 + bottomDrawerHeight + linesHeight)}
 	if self.jumpToNode then
-		self.viewer:Focus(self.jumpToX, self.jumpToY, treeViewPort, self.build)
-		self.jumpToNode = false
+		self.viewer:Focus(self.jumpToNode, treeViewPort, self.build)
+		self.jumpToNode = nil
 	end
 	self.viewer.compareSpec = self.isComparing and self.specList[self.activeCompareSpec] or nil
 	self.build.calcsTab.pathPowerWanted = self.controls.powerReportList.shown

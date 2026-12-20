@@ -36,6 +36,12 @@
 #mods
 #skillEnd
 
+#skill AnchorDropPlayer
+#set AnchorDropPlayer
+#flags auto
+#mods
+#skillEnd
+
 #skill ArcaneParryPlayer
 #set ArcaneParryPlayer
 #flags auto
@@ -2641,12 +2647,6 @@
 
 
 						--------- Potentially Disabled Strength ---------
-#skill AnchorDropPlayer
-#set AnchorDropPlayer
-#flags auto
-#mods
-#skillEnd
-
 #skill MetaCastWhenDamageTakenPlayer
 #set MetaCastWhenDamageTakenPlayer
 #flags auto
@@ -2680,6 +2680,15 @@
 
 #skill BarragePlayer
 #set BarragePlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill BlazingVortexPlayer
+#set BlazingVortexPlayer
+#flags auto
+#mods
+#set BlazingVortexNovaPlayer
 #flags auto
 #mods
 #skillEnd
@@ -4313,15 +4322,6 @@
 
 
 						--------- Potentially Disabled Dexterity ---------
-#skill BlazingVortexPlayer
-#set BlazingVortexPlayer
-#flags auto
-#mods
-#set BlazingVortexNovaPlayer
-#flags auto
-#mods
-#skillEnd
-
 #skill DestructiveLinkSkeletonBombadierMinion
 #set DestructiveLinkSkeletonBombadierMinion
 #flags auto
@@ -4820,12 +4820,6 @@
 #flags auto
 #mods
 #set EtherealKnivesStealthPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill ExsanguinatePlayer
-#set ExsanguinatePlayer
 #flags auto
 #mods
 #skillEnd
@@ -5702,6 +5696,18 @@
 
 #skill CommandMadFlightPlayer
 #set CommandMadFlightPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill SpiritsOfSoleraiPlayer
+#set SpiritsOfSoleraiPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill SpiritsOfSoleraiSpell
+#set SpiritsOfSoleraiSpell
 #flags auto
 #mods
 #skillEnd
@@ -7412,18 +7418,6 @@
 #mods
 #skillEnd
 
-#skill SpiritsOfSoleraiPlayer
-#set SpiritsOfSoleraiPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill SpiritsOfSoleraiSpell
-#set SpiritsOfSoleraiSpell
-#flags auto
-#mods
-#skillEnd
-
 #skill WitherPlayer
 #set WitherPlayer
 #flags auto
@@ -7552,6 +7546,12 @@
 #mods
 #skillEnd
 
+#skill BastionOfLightPlayer
+#set BastionOfLightPlayer
+#flags auto
+#mods
+#skillEnd
+
 #skill BatwingBrumePlayer
 #set BatwingBrumePlayer
 #flags auto
@@ -7587,6 +7587,15 @@
 
 #skill BlackPowderBlitzPlayer
 #set BlackPowderBlitzPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill WeaponmasterTriggeredBladePillarPlayer
+#set WeaponmasterTriggeredBladePillarPlayer
+#flags auto
+#mods
+#set TriggeredBladePillarZapPlayer
 #flags auto
 #mods
 #skillEnd
@@ -7632,6 +7641,12 @@
 
 #skill BloodSacrificePlayer
 #set BloodSacrificePlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill WeaponmasterBloodLossReservationPlayer
+#set WeaponmasterBloodLossReservationPlayer
 #flags auto
 #mods
 #skillEnd
@@ -7782,6 +7797,33 @@
 #flags auto
 #mods
 #set ConductiveRunesExplosionPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill BrinerotConduitPlayer
+#set BrinerotConduitPlayer
+#flags auto
+#mods
+#set BrinerotConduitImpactExplosionPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill BrinerotLivingLightningPlayer
+#set BrinerotLivingLightningPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill BrinerotLivingLightningZapPlayer
+#set BrinerotLivingLightningZapPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill BrinerotArcingLightningPlayer
+#set BrinerotArcingLightningPlayer
 #flags auto
 #mods
 #skillEnd
@@ -7966,6 +8008,12 @@
 #mods
 #skillEnd
 
+#skill EmpoweredMedallionPlayer
+#set EmpoweredMedallionPlayer
+#flags auto
+#mods
+#skillEnd
+
 #skill EncaseInJadePlayer
 #set EncaseInJadePlayer
 #flags auto
@@ -7985,6 +8033,12 @@
 
 #skill EternalMarchPlayer
 #set EternalMarchPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill EternalScreamsPlayer
+#set EternalScreamsPlayer
 #flags auto
 #mods
 #skillEnd
@@ -8018,6 +8072,12 @@
 #flags auto
 #mods
 #set ExplosiveTransmutationChaosPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill ExsanguinatePlayer
+#set ExsanguinatePlayer
 #flags auto
 #mods
 #skillEnd
@@ -8058,6 +8118,27 @@
 
 #skill TriggeredFleshChunksOnKillPlayer
 #set TriggeredFleshChunksOnKillPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill RedbladeForgePlayer
+#set RedbladeForgePlayer
+#flags auto
+#mods
+#set RedbladeForgeImpactExplosionPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill RedbladeForgeFlarePlayer
+#set RedbladeForgeFlarePlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill RedbladeForgeEruptionPlayer
+#set RedbladeForgeEruptionPlayer
 #flags auto
 #mods
 #skillEnd
@@ -8213,6 +8294,12 @@
 
 #skill HollowShellPlayer
 #set HollowShellPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill HolyflameLinkPlayer
+#set HolyflameLinkPlayer
 #flags auto
 #mods
 #skillEnd
@@ -8788,6 +8875,12 @@
 #mods
 #skillEnd
 
+#skill SandDiskPlayer
+#set WeaponmasterEncrustSandDiskPlayer
+#flags auto
+#mods
+#skillEnd
+
 #skill ScapegoatPlayer
 #set ScapegoatPlayer
 #flags auto
@@ -9187,6 +9280,21 @@
 #mods
 #skillEnd
 
+#skill MutewindTempestPlayer
+#set MutewindTempestPlayer
+#flags auto
+#mods
+#set MutewindTempestImpactExplosionPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill MutewindTempestSnowballPlayer
+#set MutewindTempestSnowballPlayer
+#flags auto
+#mods
+#skillEnd
+
 #skill TemporalRiftPlayer
 #set TemporalRiftPlayer
 #flags auto
@@ -9216,6 +9324,12 @@
 
 #skill SupportMetaCastLightningSpellOnHitPlayer
 #set SupportMetaCastLightningSpellOnHitPlayer
+#mods
+#skillEnd
+
+#skill TriggeredThunderousImpactPlayer
+#set TriggeredThunderousImpactPlayer
+#flags auto
 #mods
 #skillEnd
 
@@ -9326,6 +9440,12 @@
 
 #skill WarmthPlayer
 #set WarmthPlayer
+#flags auto
+#mods
+#skillEnd
+
+#skill WerewolfPackPlayer
+#set WerewolfPackPlayer
 #flags auto
 #mods
 #skillEnd
@@ -9568,29 +9688,8 @@
 #mods
 #skillEnd
 
-#skill BastionOfLightPlayer
-#set BastionOfLightPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill WeaponmasterTriggeredBladePillarPlayer
-#set WeaponmasterTriggeredBladePillarPlayer
-#flags auto
-#mods
-#set TriggeredBladePillarZapPlayer
-#flags auto
-#mods
-#skillEnd
-
 #skill TriggeredSandDiskBloodGroundPlayer
 #set TriggeredSandDiskBloodGroundPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill WeaponmasterBloodLossReservationPlayer
-#set WeaponmasterBloodLossReservationPlayer
 #flags auto
 #mods
 #skillEnd
@@ -9640,68 +9739,8 @@
 #skill CommandWaterDjinnOasisPlayer
 #skillEnd
 
-#skill BrinerotConduitPlayer
-#set BrinerotConduitPlayer
-#flags auto
-#mods
-#set BrinerotConduitImpactExplosionPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill BrinerotLivingLightningPlayer
-#set BrinerotLivingLightningPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill BrinerotLivingLightningZapPlayer
-#set BrinerotLivingLightningZapPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill BrinerotArcingLightningPlayer
-#set BrinerotArcingLightningPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill EmpoweredMedallionPlayer
-#set EmpoweredMedallionPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill EternalScreamsPlayer
-#set EternalScreamsPlayer
-#flags auto
-#mods
-#skillEnd
-
 #skill MeleeFlailPlayer
 #set MeleeFlailPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill RedbladeForgePlayer
-#set RedbladeForgePlayer
-#flags auto
-#mods
-#set RedbladeForgeImpactExplosionPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill RedbladeForgeFlarePlayer
-#set RedbladeForgeFlarePlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill RedbladeForgeEruptionPlayer
-#set RedbladeForgeEruptionPlayer
 #flags auto
 #mods
 #skillEnd
@@ -9736,12 +9775,6 @@
 #mods
 #skillEnd
 
-#skill HolyflameLinkPlayer
-#set HolyflameLinkPlayer
-#flags auto
-#mods
-#skillEnd
-
 #skill IceFragmentsPlayer
 #set IceFragmentsPlayer
 #flags auto
@@ -9762,12 +9795,6 @@
 
 #skill UniqueRendingDashPlayer
 #set UniqueRendingDashPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill SandDiskPlayer
-#set WeaponmasterEncrustSandDiskPlayer
 #flags auto
 #mods
 #skillEnd
@@ -9801,35 +9828,8 @@
 #mods
 #skillEnd
 
-#skill MutewindTempestPlayer
-#set MutewindTempestPlayer
-#flags auto
-#mods
-#set MutewindTempestImpactExplosionPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill MutewindTempestSnowballPlayer
-#set MutewindTempestSnowballPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill TriggeredThunderousImpactPlayer
-#set TriggeredThunderousImpactPlayer
-#flags auto
-#mods
-#skillEnd
-
 #skill VirtuousBarrierPlayer
 #set VirtuousBarrierPlayer
-#flags auto
-#mods
-#skillEnd
-
-#skill WerewolfPackPlayer
-#set WerewolfPackPlayer
 #flags auto
 #mods
 #skillEnd

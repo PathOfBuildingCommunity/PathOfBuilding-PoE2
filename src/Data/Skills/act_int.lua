@@ -4,7 +4,7 @@
 -- Active Intelligence skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["ArcPlayer"] = {
 	name = "Arc",
@@ -1869,11 +1869,11 @@ skills["BonestormPlayer"] = {
 		[39] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 20158, }, },
 		[40] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 21924, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -3520,6 +3520,7 @@ skills["CoilingBoltsPlayer"] = {
 	name = "Coiling Bolts",
 	baseTypeName = "Coiling Bolts",
 	icon = "Art/2DArt/SkillIcons/CoilOfUndoingSkill.dds",
+	fromItem = true, -- granted by UniqueCoilingBoltsSkill1
 	color = 3,
 	description = "Simultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.",
 	skillTypes = { [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Chaos] = true, [SkillType.Unleashable] = true, [SkillType.Invokable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Physical] = true, },
@@ -3950,7 +3951,7 @@ skills["ContagionPlayer"] = {
 	baseTypeName = "Contagion",
 	icon = "Art/2DArt/SkillIcons/WitchContagion.dds",
 	color = 3,
-	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each PoisonSpread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
+	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.DamageOverTime] = true, [SkillType.Chaos] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.DegenOnlySpellDamage] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.AppliesDecay] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -7261,7 +7262,7 @@ skills["ExsanguinatePlayer"] = {
 	baseTypeName = "Exsanguinate",
 	icon = "Art/2DArt/SkillIcons/BloodTendrilsSkill.dds",
 	fromItem = true,
-	color = 3,
+	color = 4,
 	description = "Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Corrupted Blood.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, },
 	castTime = 1,
@@ -9059,9 +9060,10 @@ skills["FlameblastPlayer"] = {
 		[39] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 19137, }, },
 		[40] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 20814, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelTimeMultiplier
+	end,
 	statSets = {
 		[1] = {
 			label = "Flameblast",
@@ -9214,15 +9216,16 @@ skills["FlickerStrikePlayer"] = {
 		[39] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 13.44, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 14.48, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
-				activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-				-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
-				if additionalStrikes > 0 then
-					local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
+		activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
+		-- Only the additional strikes have more Attack Speed, so average it over the whole sequence
+		if additionalStrikes > 0 then
+			local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+			local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Flicker Strike",
@@ -9235,6 +9238,9 @@ skills["FlickerStrikePlayer"] = {
 				},
 				["cannot_gain_power_charges_during_skill"] = {
 					-- Display Only
+				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					skill("flickerMoreSpeed", nil)
 				},
 				["base_skill_show_average_damage_instead_of_dps"] = {
 					-- Override
@@ -11040,10 +11046,10 @@ skills["GatheringStormPlayer"] = {
 		[39] = { additionalAttackTime = 0.8, baseMultiplier = 14.8, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { additionalAttackTime = 0.8, baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Dash",
@@ -11599,6 +11605,9 @@ skills["GlacialCascadePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "glacial_cascade_attack",
 			statMap = {
+				["active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" })
+				},
 				["active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique", neg = true })
 				},
@@ -13491,7 +13500,7 @@ skills["IceNovaPlayer"] = {
 			baseEffectiveness = 4.8200001716614,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
-			statDescriptionScope = "ice_nova_statset_1",
+			statDescriptionScope = "ice_nova_statset_2",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				spell = true, -- Spell type
@@ -14173,9 +14182,9 @@ skills["IncineratePlayer"] = {
 		[39] = { critChance = 6, levelRequirement = 90, },
 		[40] = { critChance = 6, levelRequirement = 90, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Incinerate",
@@ -15262,7 +15271,7 @@ skills["LivingBombPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/LivingBombWeaponSkill.dds",
 	color = 3,
 	description = "Plant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, [SkillType.Cascadable] = true, },
 	castTime = 0.6,
 	qualityStats = {
 		{ "active_skill_ignite_chance_+%_final", 1, {  } },
@@ -15328,6 +15337,7 @@ skills["LivingBombPlayer"] = {
 			constantStats = {
 				{ "base_skill_effect_duration", 15000 },
 				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "living_bomb_base_number_of_bombs_allowed", 1 },
 				{ "movement_speed_+%_final_while_performing_action", -70 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -17049,7 +17059,7 @@ skills["RagingSpiritsPlayer"] = {
 		"SummonedRagingSpirit",
 	},
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
+	description = "While active, Fire Spells you or your Meta Minions use will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Minion] = true, [SkillType.Fire] = true, [SkillType.CreatesMinion] = true, [SkillType.CreatesUndeadMinion] = true, [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Duration] = true, [SkillType.Persistent] = true, [SkillType.Limit] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, [SkillType.Fire] = true, },
 	castTime = 1,
@@ -19889,6 +19899,7 @@ skills["SolarOrbPlayer"] = {
 	name = "Solar Orb",
 	baseTypeName = "Solar Orb",
 	icon = "Art/2DArt/SkillIcons/SorceressSolarOrb.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff5
 	color = 3,
 	description = "Create a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Orb] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Unleashable] = true, },
@@ -21374,6 +21385,7 @@ skills["CommandMadFlightPlayer"] = {
 	name = "Command: {0} ",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Rolldodge.dds",
+	fromItem = true, -- granted by UniqueTangmazuConspiracySkill1
 	skillTypes = { [SkillType.CommandsMinions] = true, [SkillType.UsableWhileMoving] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -25074,6 +25086,7 @@ skills["FlameEffigyPlayer"] = {
 	name = "Burning Effigy",
 	baseTypeName = "Burning Effigy",
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	color = 3,
 	description = "Raise a Totem that bombards Ignited enemies with Molten Effusion.",
 	skillTypes = { [SkillType.SummonsTotem] = true, [SkillType.Multicastable] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Fire] = true, [SkillType.Limit] = true, },
@@ -25197,6 +25210,7 @@ skills["FlameEffigyProjectilePlayer"] = {
 	name = "Molten Effusion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SearingWandSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b
 	description = "Fires one Projectile at each nearby Ignited enemy. Number of Projectiles fired cannot be modified.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.Fire] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.UsedByTotem] = true, [SkillType.UsedByProxy] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
@@ -25326,6 +25340,7 @@ skills["CandlemakersIncineratePlayer"] = {
 	name = "Candlemaker's Incinerate",
 	baseTypeName = "Candlemaker's Incinerate",
 	icon = "Art/2DArt/SkillIcons/CandlemakerIncinerate.dds",
+	fromItem = true, -- granted by UniqueGrantsCandlemakersIncinerate1
 	color = 3,
 	description = "Conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure. ",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Fire] = true, [SkillType.Channel] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Sustained] = true, [SkillType.DamageOverTime] = true, [SkillType.ConsumesInfusion] = true, },
@@ -26524,6 +26539,7 @@ skills["CrushingEarthPlayer"] = {
 	name = "Crushing Earth",
 	baseTypeName = "Crushing Earth",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinBoulderToss.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4
 	color = 3,
 	description = "Channel to convene the earth around you into an immense boulder Projectile. Loosing the boulder causes a devastating impact at target location that is larger and more intense based on the length of time you spent Channelling.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Channel] = true, [SkillType.GainsStages] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, },
@@ -26582,6 +26598,24 @@ skills["CrushingEarthPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "crushing_earth",
+			statMap = {
+				["crushing_earth_damage_+%_final_per_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_area_of_effect_+%_final_per_stage"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_stun_buildup_+%_final_per_stage"] = {
+					mod("EnemyHeavyStunBuildup", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+				},
+				["crushing_earth_max_stages"] = {
+					mod("Multiplier:CrushingEarthMaxStages", "BASE", nil),
+				},
+				["crushing_earth_max_stages_per_additional_projectile"] = {
+					flag("NoAdditionalProjectiles"),
+					mod("MaxStagesPerAdditionalProjectile", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				channelRelease = true, -- non-sustained channel with a release hit
@@ -28299,6 +28333,7 @@ skills["FungalTerrainPlayer"] = {
 	name = "Fungal Terrain",
 	baseTypeName = "Fungal Terrain",
 	icon = "Art/2DArt/SkillIcons/ErvigsRuinMushrooms.dds",
+	fromItem = true, -- granted by UniqueFungalTerrainSkill1
 	color = 3,
 	description = "Rapidly cultivate a field of Hazardous mushrooms around target location. The mushrooms remain for a duration, or explode when enemies touch them. The explosion deals Physical damage and leaves a spore cloud that deals Physical damage over time to enemies that enter the space.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Hazard] = true, [SkillType.DamageOverTime] = true, [SkillType.Physical] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, },
@@ -28500,6 +28535,7 @@ skills["GeyserPlayer"] = {
 	name = "Geyser",
 	baseTypeName = "Geyser",
 	icon = "Art/2DArt/SkillIcons/Geyser.dds",
+	fromItem = true, -- granted by UniqueGrantsTriggeredGeyserSkill1
 	color = 3,
 	description = "Create a geyser of water out of the ground that rapidly hits enemies with freezing Cold damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -28877,6 +28913,7 @@ skills["EternalManaTempestPlayer"] = {
 	name = "Mana Battery",
 	baseTypeName = "Mana Battery",
 	icon = "Art/2DArt/SkillIcons/SorceressManaTempest.dds",
+	fromItem = true, -- granted by UniqueEternalManaTempestEffectOnManaFlaskUse1
 	color = 3,
 	description = "Using a Mana Flask Triggers a storm of arcane energies around you that Empowers your Mana-costing Spells. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The power of the storm grows every time you use a Mana Flask, until you run out of Mana and can no longer maintain the storm.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Lightning] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.Storm] = true, [SkillType.IndeterminateEmpowermentAmount] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
@@ -29535,6 +29572,11 @@ skills["PestilentVolleyPlayer"] = {
 			label = "Projectiles",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pestilent_volley_statset_0",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
@@ -29605,7 +29647,12 @@ skills["PestilentVolleyPlayer"] = {
 		[2] = {
 			label = "Gas Cloud",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_1",
+			statDescriptionScope = "pestilent_volley_statset_2",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -29682,7 +29729,12 @@ skills["PestilentVolleyPlayer"] = {
 		[3] = {
 			label = "Gas Explosion",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_2",
+			statDescriptionScope = "pestilent_volley_statset_3",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -30058,6 +30110,7 @@ skills["RaiseHuskPlayer"] = {
 	name = "Raise Husk",
 	baseTypeName = "Raise Husk",
 	icon = "Art/2DArt/SkillIcons/RodofEnervation.dds",
+	fromItem = true, -- granted by UniqueGrantsRaiseHuskSkill1
 	color = 3,
 	description = "Raise an Undead Husk Minion which leaves Poisoned Ground when it dies. Husks lose life every second and decay more rapidly as they persist.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.MinionsCanExplode] = true, [SkillType.CreatesMinion] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.CreatesUndeadMinion] = true, },
@@ -30788,6 +30841,7 @@ skills["ShardOfWinterPlayer"] = {
 	name = "Shard of Winter",
 	baseTypeName = "Shard of Winter",
 	icon = "Art/2DArt/SkillIcons/ShardofWinter.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	color = 3,
 	description = "Conjure a Frozen Shard that hovers above you and grows each time you recast this spell. After a short duration, the Shard launches at an enemy, dealing Cold damage in an area on impact and prioritising the last enemy targeted. The area of the impact grows the larger the Shard becomes. Consumes a Cold Infusion if possible to create Chilled Ground and Trigger Ice Fragments. The Frozen Shard does not collide with enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Cold] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.ConsumesInfusion] = true, },
@@ -30929,6 +30983,7 @@ skills["ShardOfWinterFragmentsPlayer"] = {
 	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9
 	description = "Projectiles which explode to deal Spell Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.Spell] = true, },
 	castTime = 1,
@@ -31455,6 +31510,7 @@ skills["TransiencePlayer"] = {
 	name = "Transience",
 	baseTypeName = "Transience",
 	icon = "Art/2DArt/SkillIcons/TemporalScepterAura.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12
 	color = 3,
 	description = "Emit an Aura that boosts the Skill Speed and Cooldown Recovery Rate of you and Allies in your Presence.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
@@ -31511,6 +31567,14 @@ skills["TransiencePlayer"] = {
 			label = "Transience",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "transience",
+			statMap = {
+				["base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"] = {
+					mod("CooldownRecovery", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+				["base_skill_aura_buff_skill_speed_+%_to_apply"] = {
+					mod("Speed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
+				},
+			},
 			baseFlags = {
 				aura = true, -- persistent non-meta Aura
 			},
@@ -31631,6 +31695,12 @@ skills["ViperStrikePlayer"] = {
 			label = "Viper Strike",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["number_of_additional_poison_stacks_while_dual_wielding"] = {
+					mod("PoisonStacks", "BASE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+					flag("PoisonCanStack", { type = "Condition", var = "DualWielding" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -32375,7 +32445,7 @@ skills["WhispersOfTheDamnedPlayer"] = {
 	baseTypeName = "Whispers of the Damned",
 	icon = "Art/2DArt/SkillIcons/ShadowDarkWhispers.dds",
 	color = 3,
-	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers your subsequent Attacks to deal extra Chaos damage. Does not break Stealth.",
+	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers subsequent Attacks you use or Trigger to deal extra Chaos damage. Does not break Stealth.",
 	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, },
 	castTime = 0.8,
 	qualityStats = {
@@ -32628,7 +32698,7 @@ skills["SpiritsOfSoleraiPlayer"] = {
 	baseTypeName = "Spirits of Solerai",
 	icon = "Art/2DArt/SkillIcons/SpiritsofSolerai.dds",
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
+	description = "While active, Fire Spells you or your Meta Minions use will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Fire] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -32818,6 +32888,7 @@ skills["SpiritsOfSoleraiSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
@@ -32867,4 +32938,134 @@ skills["SpiritsOfSoleraiSpell"] = {
 			},
 		},
 	}
-}			end
+}
+skills["AbyssalPactPlayer"] = {
+	name = "Abyssal Pact",
+	baseTypeName = "Abyssal Pact",
+	icon = "Art/2DArt/SkillIcons/AbyssDeathPactSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique5
+	color = 3,
+	description = "Sacrifice some of a damageable Minion's life to deal Physical damage in an area around it.",
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Multicastable] = true, [SkillType.Physical] = true, [SkillType.Minion] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, },
+	castTime = 0.7,
+	qualityStats = {
+		{ "active_skill_cast_speed_+%_final", 1, {  } },
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { critChance = 14, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { critChance = 14, levelRequirement = 3, cost = { Mana = 0, }, },
+		[3] = { critChance = 14, levelRequirement = 6, cost = { Mana = 0, }, },
+		[4] = { critChance = 14, levelRequirement = 10, cost = { Mana = 0, }, },
+		[5] = { critChance = 14, levelRequirement = 14, cost = { Mana = 0, }, },
+		[6] = { critChance = 14, levelRequirement = 18, cost = { Mana = 0, }, },
+		[7] = { critChance = 14, levelRequirement = 22, cost = { Mana = 0, }, },
+		[8] = { critChance = 14, levelRequirement = 26, cost = { Mana = 0, }, },
+		[9] = { critChance = 14, levelRequirement = 31, cost = { Mana = 0, }, },
+		[10] = { critChance = 14, levelRequirement = 36, cost = { Mana = 0, }, },
+		[11] = { critChance = 14, levelRequirement = 41, cost = { Mana = 0, }, },
+		[12] = { critChance = 14, levelRequirement = 46, cost = { Mana = 0, }, },
+		[13] = { critChance = 14, levelRequirement = 52, cost = { Mana = 0, }, },
+		[14] = { critChance = 14, levelRequirement = 58, cost = { Mana = 0, }, },
+		[15] = { critChance = 14, levelRequirement = 64, cost = { Mana = 0, }, },
+		[16] = { critChance = 14, levelRequirement = 66, cost = { Mana = 0, }, },
+		[17] = { critChance = 14, levelRequirement = 72, cost = { Mana = 0, }, },
+		[18] = { critChance = 14, levelRequirement = 78, cost = { Mana = 0, }, },
+		[19] = { critChance = 14, levelRequirement = 84, cost = { Mana = 0, }, },
+		[20] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[21] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[22] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[23] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[24] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[25] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[26] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[27] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[28] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[29] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[30] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[31] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[32] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[33] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[34] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[35] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[36] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[37] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[38] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[39] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[40] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+	},
+	statSets = {
+		[1] = {
+			label = "Abyssal Pact",
+			baseEffectiveness = 0.63999998569489,
+			incrementalEffectiveness = 0.12999999523163,
+			damageIncrementalEffectiveness = 0.0082000000402331,
+			statDescriptionScope = "abyssal_pact",
+			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
+			},
+			constantStats = {
+				{ "movement_speed_+%_final_while_performing_action", -70 },
+				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
+				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
+				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 25 },
+			},
+			stats = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+				"skeletal_chains_aoe_%_health_dealt_as_physical_damage",
+				"is_area_damage",
+				"can_perform_skill_while_moving",
+			},
+			notMinionStat = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+			},
+			levels = {
+				[1] = { 1, 3, 1, statInterpolation = { 1, 1, 1, }, actorLevel = 1, },
+				[2] = { 2, 3, 2, statInterpolation = { 1, 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 3, 5, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 3, 6, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 4, 8, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 5, 10, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 6, 12, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 7, 14, 8, statInterpolation = { 1, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 9, 16, 9, statInterpolation = { 1, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 10, 19, 10, statInterpolation = { 1, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 12, 23, 11, statInterpolation = { 1, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 14, 26, 12, statInterpolation = { 1, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 16, 30, 13, statInterpolation = { 1, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 19, 35, 14, statInterpolation = { 1, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 21, 40, 15, statInterpolation = { 1, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 25, 46, 16, statInterpolation = { 1, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 28, 52, 17, statInterpolation = { 1, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 32, 60, 18, statInterpolation = { 1, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 37, 68, 19, statInterpolation = { 1, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 42, 77, 20, statInterpolation = { 1, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 47, 88, 21, statInterpolation = { 1, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 54, 100, 22, statInterpolation = { 1, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 61, 114, 23, statInterpolation = { 1, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 69, 129, 24, statInterpolation = { 1, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 79, 146, 25, statInterpolation = { 1, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 90, 166, 26, statInterpolation = { 1, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 102, 189, 27, statInterpolation = { 1, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 115, 214, 28, statInterpolation = { 1, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 131, 244, 29, statInterpolation = { 1, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 149, 277, 30, statInterpolation = { 1, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 170, 315, 31, statInterpolation = { 1, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 193, 359, 32, statInterpolation = { 1, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 220, 408, 33, statInterpolation = { 1, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 250, 465, 34, statInterpolation = { 1, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 286, 530, 35, statInterpolation = { 1, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 326, 605, 36, statInterpolation = { 1, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 372, 691, 37, statInterpolation = { 1, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 426, 790, 38, statInterpolation = { 1, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 487, 904, 39, statInterpolation = { 1, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 558, 1036, 40, statInterpolation = { 1, 1, 1, }, actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}end
