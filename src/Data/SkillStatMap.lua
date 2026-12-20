@@ -2289,7 +2289,7 @@ return function(mod, flag, skill)
 	mod("Speed", "INC", nil, ModFlag.Attack),
 },
 ["active_skill_attack_speed_+%_final"] = {
-	mod("Speed", "MORE", nil, ModFlag.Attack),
+	skill("attackSpeedFinal", nil),
 },
 ["base_attack_speed_+%_per_frenzy_charge"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "FrenzyCharge" }),

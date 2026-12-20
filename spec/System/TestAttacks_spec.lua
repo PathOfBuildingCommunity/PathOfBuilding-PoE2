@@ -20,6 +20,26 @@ describe("TestAttacks", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("adds Blade of Night's Ambushing attack speed to the gem's attack speed multiplier", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Glass Shank
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Blade of Night 20/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local normalStrikesRate = build.calcsTab.mainOutput.Speed
+
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { BladeOfNightPlayer = 2 }
+		build.skillsTab.socketGroupList[1].gemList[1].statSetCalcs = { BladeOfNightPlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals("Ambushing", build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.statSet.label)
+		-- The gem's 20% less attack speed and Ambushing's 40% more make 20% more, not 0.8 times 1.4
+		assert.are.near(1.2 / 0.8, build.calcsTab.mainOutput.Speed / normalStrikesRate, 0.0001)
+	end)
+
 	it("creates an item and has the correct crit chance", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, data.unarmedWeaponData[0].CritChance * build.calcsTab.mainOutput.HitChance / 100)
 		build.itemsTab:CreateDisplayItemFromRaw([[
