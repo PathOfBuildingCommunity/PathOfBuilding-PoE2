@@ -1234,7 +1234,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	updateLastAnchor(controls.includeMirrored)
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
-	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
+	local isAugmentableSlot = slot and not isJewelSlot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
 	if isAugmentableSlot then
 		local augmentTooltip = [[Controls how augments are used in the search.
 
@@ -1252,7 +1252,7 @@ Remove: augments are completely ignored, and removed from items.]]
 		updateLastAnchor(controls.augmentBehaviour)
 	end
 
-	local isAmulet = slot and (slot.slotName:find("Amulet"))
+	local isAmulet = slot and slot.slotName == "Amulet"
 	if isAmulet then
 		local augmentTooltip = [[Controls how anoints are used in the search.
 
