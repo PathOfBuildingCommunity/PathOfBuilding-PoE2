@@ -3,6 +3,38 @@ describe("ImportTab", function()
 		newBuild()
 	end)
 
+	for _, target in ipairs({ { "NOTES", "notesTab", "edit" }, { "PARTY", "partyTab", "editAuras" } }) do
+		it("keeps " .. target[1] .. " edits unsaved after generating a share code", function()
+			build:ResetModFlags()
+			local tab = build[target[2]]
+			tab.controls[target[3]]:SetText("Unsaved text")
+			build.viewMode = target[1]
+			runCallback("OnFrame")
+			assert.is_true(build.unsaved)
+
+			local xml = build:SaveDB("code")
+			assert.truthy(xml:find("Unsaved text", 1, true))
+			runCallback("OnFrame")
+			assert.is_true(tab.modFlag)
+			assert.is_true(build.unsaved)
+
+			local written
+			local open = stub(io, "open", function()
+				return { write = function(_, text) written = text end, close = function() end }
+			end)
+			finally(function()
+				open:revert()
+				build.dbFileName = nil
+			end)
+			build.dbFileName = "test.xml"
+			build:SaveDBFile()
+			assert.truthy(written:find("Unsaved text", 1, true))
+			runCallback("OnFrame")
+			assert.is_false(tab.modFlag)
+			assert.is_false(build.unsaved)
+		end)
+	end
+
 	it("downloads a pob.codes build link with a query and fragment", function()
 		local controls = build.importTab.controls
 		controls.importCodeIn:SetText("https://pob.codes/b/Build-ID_01?compareShare=example#skills", true)

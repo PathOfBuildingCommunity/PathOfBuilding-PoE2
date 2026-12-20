@@ -2118,6 +2118,24 @@ describe("TestSkills", function()
 		assert.are.equals("ShieldBlockPlayer", group.gemList[1].skillId)
 	end)
 
+	it("starts a granted army at its free count and keeps an explicit count of one", function()
+		local item = new("Item"):Item("Rarity: Normal\nRattling Sceptre\nImplicits: 1\nGrants Skill: Level 10 Skeletal Warrior Minion")
+		build.itemsTab:AddItem(item, true)
+		local slot = build.itemsTab.slots["Weapon 1"]
+		slot:SetSelItemId(item.id)
+		recalculate()
+		local group = findGrantedGroup("sourceItem", item)
+		assert.are.equals(2, group.groupCount)
+		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
+
+		group.groupCount = 1
+		slot:SetSelItemId(0)
+		recalculate()
+		slot:SetSelItemId(item.id)
+		recalculate()
+		assert.are.equals(1, findGrantedGroup("sourceItem", item).groupCount)
+	end)
+
 	it("uses a custom equipment grant once without adding the base fallback", function()
 		for _, case in ipairs({
 			{ "Soaring Targe", "Raise Shield", "ShieldBlockPlayer", 1 },
@@ -2634,6 +2652,95 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasExposure"))
 	end)
 
+	describe("Banner auras", function()
+		local attackCfg = { flags = ModFlag.Attack }
+
+		local function setBannerPlanted(planted)
+			build.configTab.input.bannerPlanted = planted
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+		end
+
+		local function sumFromSkill(modDB, modType, cfg, modName, skillId)
+			local total = 0
+			for _, row in ipairs(modDB:Tabulate(modType, cfg, modName)) do
+				if row.mod.source == "Skill:" .. skillId then
+					total = total + row.value
+				end
+			end
+			return total
+		end
+
+		it("War Banner grants attack damage, accuracy and attack speed only while planted", function()
+			build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
+			setBannerPlanted(false)
+			local playerDB = build.calcsTab.mainEnv.player.modDB
+			assert.are.equals(0, sumFromSkill(playerDB, "MORE", attackCfg, "Damage", "WarBannerPlayer"))
+			assert.are.equals(0, sumFromSkill(playerDB, "INC", attackCfg, "Speed", "WarBannerPlayer"))
+
+			setBannerPlanted(true)
+			playerDB = build.calcsTab.mainEnv.player.modDB
+			assert.are.equals(25, sumFromSkill(playerDB, "MORE", attackCfg, "Damage", "WarBannerPlayer"))
+			assert.are.equals(50, sumFromSkill(playerDB, "INC", attackCfg, "Accuracy", "WarBannerPlayer"))
+			assert.are.equals(25, sumFromSkill(playerDB, "INC", attackCfg, "Speed", "WarBannerPlayer"))
+			assert.are.equals(0, sumFromSkill(playerDB, "INC", { flags = ModFlag.Spell }, "Speed", "WarBannerPlayer"))
+		end)
+
+		it("War Banner reaches minions while planted", function()
+			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1")
+			build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
+			build.mainSocketGroup = 1
+			setBannerPlanted(false)
+			local minionDB = build.calcsTab.mainEnv.minion.modDB
+			assert.are.equals(0, sumFromSkill(minionDB, "MORE", attackCfg, "Damage", "WarBannerPlayer"))
+
+			setBannerPlanted(true)
+			minionDB = build.calcsTab.mainEnv.minion.modDB
+			assert.are.equals(25, sumFromSkill(minionDB, "MORE", attackCfg, "Damage", "WarBannerPlayer"))
+			assert.are.equals(50, sumFromSkill(minionDB, "INC", attackCfg, "Accuracy", "WarBannerPlayer"))
+			assert.are.equals(25, sumFromSkill(minionDB, "INC", attackCfg, "Speed", "WarBannerPlayer"))
+		end)
+
+		it("exports War Banner to party members only while planted, without a receiver condition", function()
+			build.partyTab.enableExportBuffs = true
+			build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
+			setBannerPlanted(false)
+			assert.is_nil(build.partyTab.buffExports.Aura["War Banner"])
+
+			setBannerPlanted(true)
+			local exported = build.partyTab.buffExports.Aura["War Banner"]
+			assert.is_not_nil(exported)
+			local foundDamage = false
+			for _, mod in ipairs(exported.modList) do
+				for _, tag in ipairs(mod) do
+					assert.are_not.equals("Condition", tag.type)
+				end
+				if mod.name == "Damage" and mod.type == "MORE" then
+					foundDamage = true
+				end
+			end
+			assert.True(foundDamage)
+		end)
+
+		it("Dread Banner grants ailment threshold and maximum elemental resistances while planted", function()
+			build.skillsTab:PasteSocketGroup("Dread Banner 20/0  1")
+			setBannerPlanted(false)
+			local playerDB = build.calcsTab.mainEnv.player.modDB
+			local missingFire = build.calcsTab.mainOutput.MissingFireResist
+			local missingCold = build.calcsTab.mainOutput.MissingColdResist
+			assert.are.equals(0, sumFromSkill(playerDB, "MORE", nil, "AilmentThreshold", "DreadBannerPlayer"))
+			assert.are.equals(0, sumFromSkill(playerDB, "BASE", nil, "ElementalResistMax", "DreadBannerPlayer"))
+
+			setBannerPlanted(true)
+			playerDB = build.calcsTab.mainEnv.player.modDB
+			assert.are.equals(60, sumFromSkill(playerDB, "MORE", nil, "AilmentThreshold", "DreadBannerPlayer"))
+			assert.are.equals(4, sumFromSkill(playerDB, "BASE", nil, "ElementalResistMax", "DreadBannerPlayer"))
+			assert.are.equals(missingFire + 4, build.calcsTab.mainOutput.MissingFireResist)
+			assert.are.equals(missingCold + 4, build.calcsTab.mainOutput.MissingColdResist)
+		end)
+	end)
+
 	describe("Combo stacking", function()
 		local CHAKRA_MOD = "Skills deal 8% increased Damage per Combo consumed, up to 40%"
 
@@ -2900,8 +3007,10 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		build.skillsTab:PasteSocketGroup("skillId:ParryPlayer Parry 20/0  1")
 		build.skillsTab:PasteSocketGroup("Rolling Slam 20/0  1")
+		local group = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
+		group.gemList[1].statSet = { RollingSlamPlayer = 2 } -- First Slam
 		runCallback("OnFrame")
-		assert.is_not_nil(selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "RollingSlamPlayer"))
+		assert.is_not_nil(selectActiveSkillById(group, "RollingSlamPlayer"))
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()

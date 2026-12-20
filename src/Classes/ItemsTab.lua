@@ -54,7 +54,7 @@ local socketDropList = {
 	{ label = colorCodes.SCION.."S", color = "W" }
 }
 
-local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
+local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
 
 local characterRuneSlotList = {
 	{ "Helmet Rune #1", "helmet", "Helmet Rune 1" },
@@ -280,6 +280,10 @@ function ItemsTabClass:ItemsTab(build)
 				setSlot.shown = function()
 					return self.activeItemSet.weaponSet == set
 				end
+			end
+		elseif slotName:match("^Charm") and slot.slotNum > 3 then
+			slot.shown = function()
+				return slot.slotNum <= (self.activeItemSet.charmLimit or 0)
 			end
 		elseif slotName == "Ring 3" then
 			slot.shown = function()
@@ -763,7 +767,10 @@ holding Shift will put it in the second.]])
 		},
 		function(index, value)
 			self.displayItem.catalyst = index - 1
-			if not self.displayItem.catalystQuality then
+			if index == 1 then
+				self.displayItem.catalystQuality = nil
+				self.controls.displayItemCatalystQualityEdit:SetText(0)
+			elseif not self.displayItem.catalystQuality then
 				if string.match(self.displayItem.name, "Breach Ring") then
 					self.displayItem.catalystQuality = 50
 				else
@@ -2209,6 +2216,9 @@ end
 function ItemsTabClass:SetDisplayItem(item)
 	self.displayItem = item
 	if item then
+		if not item.catalyst or item.catalyst == 0 then
+			item.catalystQuality = nil
+		end
 		-- Update the display item controls
 		self:UpdateDisplayItemTooltip()
 		self.snapHScroll = "RIGHT"
@@ -2871,6 +2881,30 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 					or (giantsBlood and (item.base.tags.axe or item.base.tags.mace or item.base.tags.sword))
 		end
 	end
+end
+
+-- Keep the original three slots available for planning, but unequip excess
+-- charms when this set loses capacity. Never leave an item in a hidden slot.
+function ItemsTabClass:ReconcileCharmSlots(limit)
+	local itemSet = self.activeItemSet
+	local keep = m_max(3, limit)
+	if itemSet.charmLimit and limit < itemSet.charmLimit then
+		keep = limit
+	end
+	itemSet.charmLimit = limit
+	local changed = false
+	for index = keep + 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		if slot.selItemId ~= 0 then
+			slot:SetSelItemId(0)
+			slot.active = false
+			itemSet[slot.slotName].active = false
+			slot.controls.activate.state = false
+			slot:Populate()
+			changed = true
+		end
+	end
+	return changed
 end
 
 -- Ensure weapon 2 slots remain valid if keystone-dependent restrictions change
@@ -4026,13 +4060,17 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		end
 		if weaponData.ElementalDPS then
 			local elemLine
+			local elemTypes = 0
+			local singleElemType
 			for _, var in ipairs({"Fire","Cold","Lightning"}) do
 				if weaponData[var.."DPS"] then
-					elemLine = elemLine and elemLine.."^x7F7F7F, " or "^x7F7F7FElemental Damage: "
+					elemTypes = elemTypes + 1
+					singleElemType = var
+					elemLine = elemLine and elemLine.."^x7F7F7F, " or "^x7F7F7F"
 					elemLine = elemLine..s_format("%s%d-%d", colorCodes[var:upper()], weaponData[var.."Min"], weaponData[var.."Max"], "FONTIN SC")
 				end
 			end
-			tooltip:AddLine(fontSizeBig, elemLine, "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, "^x7F7F7F"..(elemTypes == 1 and singleElemType.." Damage: " or "Elemental Damage: ")..elemLine, "FONTIN SC")
 			tooltip:AddLine(fontSizeBig, s_format("^x7F7F7FElemental DPS: "..colorCodes.MAGIC.."%.1f", weaponData.ElementalDPS), "FONTIN SC")
 			totalDamageTypes = totalDamageTypes + 1
 		end
@@ -4794,6 +4832,11 @@ function ItemsTabClass:RestoreUndoState(state)
 	end
 	self.activeItemSetId = state.activeItemSetId
 	self.activeItemSet = self.itemSets[self.activeItemSetId]
+	for index = 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		slot.active = self.activeItemSet[slot.slotName].active
+		slot.controls.activate.state = slot.active
+	end
 	for slotName, slot in pairs(self.runeSlots) do
 		slot:SelByValue(self.activeItemSet[slotName].runeName, "name")
 	end
