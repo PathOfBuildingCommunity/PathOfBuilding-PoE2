@@ -10112,7 +10112,7 @@ c["Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0
 c["Ignites you inflict with Attacks deal Damage 35% faster"]={{[1]={flags=1,keywordFlags=0,name="IgniteFaster",type="INC",value=35}},nil}
 c["Ignore Attribute Requirements"]={{[1]={flags=0,keywordFlags=0,name="IgnoreAttributeRequirements",type="FLAG",value=true}},nil}
 c["Ignore Attribute Requirements to equip Gloves"]={nil,"Ignore Attribute Requirements to equip Gloves "}
-c["Ignore Strength Requirements of main hand Weapon"]={nil,"Ignore Strength Requirements of main hand Weapon "}
+c["Ignore Strength Requirements of main hand Weapon"]={{[1]={flags=0,keywordFlags=0,name="IgnoreMainHandStrRequirement",type="FLAG",value=true}},nil}
 c["Ignore Strength Requirements of main hand Weapon Giant's Blood"]={nil,"Ignore Strength Requirements of main hand Weapon Giant's Blood "}
 c["Ignore Strength Requirements to equip Melee Weapons and Melee Skills"]={nil,"Ignore Strength Requirements to equip Melee Weapons and Melee Skills "}
 c["Ignore all Movement Penalties from Armour"]={{[1]={flags=0,keywordFlags=0,name="Condition:IgnoreMovementPenalties",type="FLAG",value=true}},nil}
