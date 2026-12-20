@@ -763,7 +763,10 @@ holding Shift will put it in the second.]])
 		},
 		function(index, value)
 			self.displayItem.catalyst = index - 1
-			if not self.displayItem.catalystQuality then
+			if index == 1 then
+				self.displayItem.catalystQuality = nil
+				self.controls.displayItemCatalystQualityEdit:SetText(0)
+			elseif not self.displayItem.catalystQuality then
 				if string.match(self.displayItem.name, "Breach Ring") then
 					self.displayItem.catalystQuality = 50
 				else
@@ -2209,6 +2212,9 @@ end
 function ItemsTabClass:SetDisplayItem(item)
 	self.displayItem = item
 	if item then
+		if not item.catalyst or item.catalyst == 0 then
+			item.catalystQuality = nil
+		end
 		-- Update the display item controls
 		self:UpdateDisplayItemTooltip()
 		self.snapHScroll = "RIGHT"
