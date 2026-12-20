@@ -1104,6 +1104,11 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		return
 	end
 
+	if node.isOnlyWeaponSet and self.allocMode == 0 then
+		-- Node can only be allocated to a weapon set, but we are not in weapon set allocation mode
+		return
+	end
+
 	-- Allocate all nodes along the path
 	if #node.intuitiveLeapLikesAffecting > 0 then
 		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
@@ -1115,7 +1120,7 @@ function PassiveSpecClass:AllocNode(node, altPath)
 	else
 		for _, pathNode in ipairs(path) do
 			pathNode.alloc = true
-			pathNode.allocMode = (node.ascendancyName or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or self.allocMode
+			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or self.allocMode
 			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
 			if pathNode.isAttribute then 
 				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
@@ -1139,6 +1144,26 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		for _, optNode in ipairs(parent.linked) do
 			if optNode.isMultipleChoiceOption and optNode.alloc and optNode ~= node then
 				self:DeallocSingleNode(optNode)
+			end
+		end
+	end
+
+	if node.isOnlyWeaponSet then
+		-- Check if the parent already have a weapon set allocated to dealloc
+		local parent = nil
+		for _, possibleParent in ipairs(node.linked) do
+			if possibleParent.alloc and possibleParent ~= node then
+				parent = possibleParent
+				break
+			end
+		end
+		assert(parent)
+		if parent then
+			-- search for alloc nodes linked to this parent and dealloc them
+			for _, linkedNode in ipairs(parent.linked) do
+				if linkedNode.alloc and linkedNode.isOnlyWeaponSet and linkedNode ~= node and linkedNode.allocMode == node.allocMode then
+					self:DeallocSingleNode(linkedNode)
+				end
 			end
 		end
 	end
