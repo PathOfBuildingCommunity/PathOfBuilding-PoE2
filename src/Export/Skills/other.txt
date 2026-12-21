@@ -1719,6 +1719,7 @@ skills["ThornsPlayer"] = {
 #skill BatwingBrumePlayer
 #set BatwingBrumePlayer
 #flags auto
+infoMessage = "DPS of one active storm",
 #mods
 #skillEnd
 
@@ -2262,9 +2263,11 @@ statMap = {
 #mods
 #set PerfectSquallLargePlayer
 #flags auto
+infoMessage = "DPS while the squall stays on target",
 #mods
 #set PerfectSquallSmallPlayer
 #flags auto
+infoMessage = "DPS while squalls from one burst stay on target",
 #mods
 #skillEnd
 
@@ -2478,6 +2481,7 @@ statMap = {
 #skill StormshroudPlayer
 #set StormshroudPlayer
 #flags auto
+infoMessage = "Maximum DPS against one enemy in the storm",
 #mods
 #skillEnd
 

@@ -10165,10 +10165,6 @@ skills["TwisterPlayer"] = {
 				["twister_damage_+%_final_per_whirling_slash_stage"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WhirlwindStages" }),
 				},
-				["twister_hit_interval_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
 			},
 			baseFlags = {
 				area = true, -- is_area_damage stat

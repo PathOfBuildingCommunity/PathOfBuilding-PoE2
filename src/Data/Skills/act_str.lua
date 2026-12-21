@@ -19612,14 +19612,6 @@ skills["ThunderstormPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "thunderstorm",
 			statMap = {
-				["lightning_storm_hit_frequency_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
-				["lightning_storm_hit_prevention_duration_ms"] = {
-					skill("maxHitRatePerEnemy", nil),
-					div = 1000,
-				},
 				["thunderstorm_wet_debuff_shock_chance_on_+%_final"] = {
 					mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Thunderstorm"}),
 				},
@@ -28827,6 +28819,7 @@ skills["WorldcutterPlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_2",
+			infoMessage = "DPS while the sandstorm hits the enemy",
 			statMap = {
 				["world_cutter_damage_+%_final_per_additional_stage"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),

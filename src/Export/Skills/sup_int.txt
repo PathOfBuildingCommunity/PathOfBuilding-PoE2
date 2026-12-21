@@ -1707,12 +1707,6 @@ statMap = {
 #skill TriggeredLundarasGalePlayer
 #set TriggeredLundarasGalePlayer
 #flags auto
-statMap = {
-	["twister_hit_interval_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-},
 #mods
 #skillEnd
 
