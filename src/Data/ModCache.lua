@@ -10166,8 +10166,8 @@ c["Increases and Reductions to  Cold and Lightning Damage in Radius are transfor
 c["Increases and Reductions to  Fire and Lightning Damage in Radius are transformed to apply to Cold Damage"]={nil,"Increases and Reductions to  Fire and Lightning Damage in Radius are transformed to apply to Cold Damage "}
 c["Increases and Reductions to Companion Damage also apply to you"]={{[1]={flags=0,keywordFlags=0,name="CompanionDamageAppliesToPlayer",type="FLAG",value=true}},nil}
 c["Increases and Reductions to Light Radius also"]={nil,"Increases and Reductions to Light Radius also "}
-c["Increases and Reductions to Light Radius also apply to Area of Effect at 38% of their value"]={nil,"Increases and Reductions to Light Radius also apply to Area of Effect at 38% of their value "}
-c["Increases and Reductions to Light Radius also apply to Ignite Magnitude"]={nil,"Increases and Reductions to Light Radius also apply to Ignite Magnitude "}
+c["Increases and Reductions to Light Radius also apply to Area of Effect at 38% of their value"]={{[1]={flags=0,keywordFlags=0,name="LightRadiusAppliesToAreaOfEffect",type="BASE",value=38}},nil}
+c["Increases and Reductions to Light Radius also apply to Ignite Magnitude"]={{[1]={flags=0,keywordFlags=0,name="LightRadiusAppliesToIgniteMagnitude",type="FLAG",value=true}},nil}
 c["Increases and Reductions to Mana Regeneration Rate also"]={nil,"Increases and Reductions to Mana Regeneration Rate also "}
 c["Increases and Reductions to Mana Regeneration Rate also apply to Energy Shield Recharge Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegenAppliesToEnergyShieldRecharge",type="FLAG",value=true}},nil}
 c["Increases and Reductions to Mana Regeneration Rate also apply to Rage Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegenAppliesToRageRegen",type="FLAG",value=true}},nil}
@@ -12379,8 +12379,6 @@ c["Zealot's Oath during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},
 c["additional Elemental Infusion of the same type"]={nil,"additional Elemental Infusion of the same type "}
 c["additional Rune-only sockets:"]={{},nil}
 c["also Leech the same amount of Life"]={nil,"also Leech the same amount of Life "}
-c["apply to Ignite Magnitude"]={nil,"apply to Ignite Magnitude "}
-c["apply to Ignite Magnitude Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage"]={nil,"apply to Ignite Magnitude Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage "}
 c["apply to amount of Mana Recovered by Flasks"]={nil,"apply to amount of Mana Recovered by Flasks "}
 c["as being boosted by Chilled Ground"]={nil,"as being boosted by Chilled Ground "}
 c["as being boosted by Chilled Ground Wind Skills which can be boosted by Elemental Ground Surfaces count"]={nil,"as being boosted by Chilled Ground Wind Skills which can be boosted by Elemental Ground Surfaces count "}

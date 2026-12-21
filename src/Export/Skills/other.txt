@@ -2299,7 +2299,13 @@ statMap = {
 
 #skill RadiancePlayer
 #set RadiancePlayer
-#flags auto
+#flags auto fakeHit
+statMap = {
+	["base_skill_show_average_damage_instead_of_dps"] = {
+	},
+},
+#baseMod mod("EnemyIgniteChance", "BASE", 100)
+#baseMod flag("NeverCrit")
 #mods
 #skillEnd
 
