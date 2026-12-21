@@ -2833,10 +2833,12 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 			return not item.clusterJewel or item.clusterJewel.sizeIndex <= node.expansionJewel.size
 		end
 	elseif item.type == "Flask" and slotType == "Flask" then
-		if item.baseName:match("Life Flask") and slotName:match("Flask 1") then
+		local flaskType = item.base.subType
+		if (flaskType == "Life" and slotId == "1") or (flaskType == "Mana" and slotId == "2") then
 			return true
-		elseif item.baseName:match("Mana Flask") and slotName:match("Flask 2") then
-			return true
+		elseif (flaskType == "Life" and slotId == "2") or (flaskType == "Mana" and slotId == "1") then
+			local belt = self.items[itemSet.Belt.selItemId]
+			return belt and belt.baseModList:Flag(nil, "LifeManaFlaskAnySlot")
 		end
 	elseif item.base.subType == "Transcendent Arm" and slotType == "Arm" then
 		return true

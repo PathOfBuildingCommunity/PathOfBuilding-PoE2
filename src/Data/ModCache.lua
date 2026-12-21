@@ -10385,7 +10385,7 @@ c["Life Recovery other than Flasks cannot Recover Life to above Low Life Gain Ph
 c["Life Regeneration can Overflow Maximum Life"]={nil,"Life Regeneration can Overflow Maximum Life "}
 c["Life Regeneration can Overflow Maximum Life 50% less Life Regeneration Rate"]={nil,"Life Regeneration can Overflow Maximum Life 50% less Life Regeneration Rate "}
 c["Life Regeneration is applied to Energy Shield instead"]={{[1]={flags=0,keywordFlags=0,name="ZealotsOath",type="FLAG",value=true}},nil}
-c["Life and Mana Flasks can be equipped in either slot"]={nil,"Life and Mana Flasks can be equipped in either slot "}
+c["Life and Mana Flasks can be equipped in either slot"]={{[1]={flags=0,keywordFlags=0,name="LifeManaFlaskAnySlot",type="FLAG",value=true}},nil}
 c["Life that would be lost by taking Damage is instead Reserved"]={{[1]={flags=0,keywordFlags=0,name="DamageInsteadReservesLife",type="FLAG",value=true}},nil}
 c["Life that would be lost by taking Damage is instead Reserved until you take no Damage to Life for 3 seconds"]={nil,"Life that would be lost by taking Damage is instead Reserved until you take no Damage to Life for 3 seconds "}
 c["Light Radius is based on Energy Shield instead of Life"]={nil,"Light Radius is based on Energy Shield instead of Life "}
