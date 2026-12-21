@@ -920,10 +920,15 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
 			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
-			local chaosHitEffect = modDB:Max(nil, "WitherChaosHitEffectStack")
-			if chaosHitEffect then
+			local playerEffect = modDB:Max(nil, "WitherPlayerEffectStack")
+			if playerEffect then
 				local playerStackLimit = enemyDB:Override(nil, "WitheredStacksFromYou") or 10
-				enemyDB:NewMod("ChaosDamageTaken", "INC", chaosHitEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				if modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
+					enemyDB:NewMod("ChaosDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
+				if modDB:Flag(nil, "WitheredAddsFireHitDamageTaken") then
+					enemyDB:NewMod("FireDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
 			end
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
@@ -2841,8 +2846,8 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.skillModList:Flag(nil, "Condition:CanWither") or (activeSkill.minion and env.minion and env.minion.modDB:Flag(nil, "Condition:CanWither")) then
 			local effect = activeSkill.minion and 5 or m_floor(5 * (1 + modDB:Sum("INC", nil, "WitherEffect") / 100))
 			modDB:NewMod("WitherEffectStack", "MAX", effect)
-			if not activeSkill.minion and modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
-				modDB:NewMod("WitherChaosHitEffectStack", "MAX", effect)
+			if not activeSkill.minion then
+				modDB:NewMod("WitherPlayerEffectStack", "MAX", effect)
 			end
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then

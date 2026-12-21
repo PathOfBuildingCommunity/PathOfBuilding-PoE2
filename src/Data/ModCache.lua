@@ -10086,7 +10086,7 @@ c["If you would lose Energy Shield or Life from taking Damage, Reserve that much
 c["If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able Nightguard Reservation lasts for 5 seconds"]={nil,"If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able Nightguard Reservation lasts for 5 seconds "}
 c["If you've Warcried Recently, you and nearby allies have 20% increased Attack, Cast and Movement Speed"]={{[1]={[1]={type="Condition",var="UsedWarcryRecently"},flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=0,name="Speed",type="INC",value=20}}},[2]={[1]={type="Condition",var="UsedWarcryRecently"},flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=20}}}},nil}
 c["Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage"]={{[1]={[1]={skillType=2,type="SkillType"},[2]={skillType=28,type="SkillType"},flags=0,keywordFlags=0,name="IgniteToChaos",type="FLAG",value=true},[2]={[1]={skillType=2,type="SkillType"},[2]={skillType=28,type="SkillType"},flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="IgniteToChaos",value=true}}},nil}
-c["Ignite you inflict deals Chaos Damage instead of Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="IgniteToChaos",type="FLAG",value=true}},nil}
+c["Ignite you inflict deals Chaos Damage instead of Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="IgniteToChaos",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="IgniteToChaos",value=true}}},nil}
 c["Ignited enemies killed by your Hits are destroyed"]={nil,"Ignited enemies killed by your Hits are destroyed "}
 c["Ignites inflicted with this Weapon Spread to other"]={nil,"Ignites inflicted with this Weapon Spread to other "}
 c["Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds"]={nil,"Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds "}
@@ -12118,8 +12118,7 @@ c["Withered also causes enemies to deal 1% reduced Damage"]={nil,"Withered also 
 c["Withered does not expire on Enemies Ignited by you"]={nil,"Withered does not expire on Enemies Ignited by you "}
 c["Withered does not expire on Enemies Ignited by you 25% chance to Intimidate Enemies for 4 seconds on Hit"]={nil,"Withered does not expire on Enemies Ignited by you 25% chance to Intimidate Enemies for 4 seconds on Hit "}
 c["Withered you inflict also increases Chaos Hit Damage Taken"]={{[1]={flags=0,keywordFlags=0,name="WitheredAddsChaosHitDamageTaken",type="FLAG",value=true}},nil}
-c["Withered you inflict also increases Fire Hit Damage Taken"]={nil,"Withered you inflict also increases Fire Hit Damage Taken "}
-c["Withered you inflict also increases Fire Hit Damage Taken Withered does not expire on Enemies Ignited by you"]={nil,"Withered you inflict also increases Fire Hit Damage Taken Withered does not expire on Enemies Ignited by you "}
+c["Withered you inflict also increases Fire Hit Damage Taken"]={{[1]={flags=0,keywordFlags=0,name="WitheredAddsFireHitDamageTaken",type="FLAG",value=true}},nil}
 c["Withered you inflict has infinite Duration"]={nil,"Withered you inflict has infinite Duration "}
 c["Withering Disintegration"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Withering Disintegration"},[2]={flags=0,keywordFlags=0,name="Condition:HaveWitheringDisintegration",type="FLAG",value=true}},nil}
 c["You Recoup 10% of damage taken by your Shades as Life"]={nil,"You Recoup 10% of damage taken by your Shades as Life "}

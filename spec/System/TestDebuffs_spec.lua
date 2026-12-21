@@ -181,10 +181,11 @@ describe("TestAilments", function()
 		assert.True(temporalChainsSlowedDmg > nonSlowedDmg, "damage should be higher with Temporal Chains curse")
 	end)
 
-	it("increases damage over time against Withered enemies without scaling hits", function()
+	it("scales damage over time with Withered and adds fire hits with Blackflame", function()
 		build.skillsTab:PasteSocketGroup("Flame Wall 15/0  1")
 		build.skillsTab:PasteSocketGroup("Essence Drain 15/0  1")
 		build.skillsTab:PasteSocketGroup("Withering Presence 15/0  1")
+		build.skillsTab:PasteSocketGroup("Fireball 15/0  1")
 
 		local function outputAtStacks(group, stacks)
 			build.mainSocketGroup = group
@@ -202,6 +203,28 @@ describe("TestAilments", function()
 		assert.near(baseFireDot * 1.5, outputAtStacks(1, 15).TotalDot, 0.0001)
 		assert.are.equal(10, build.calcsTab.mainEnv.enemy.modDB:GetMultiplier("WitheredStack"))
 		assert.are.equal(baseChaosHit, outputAtStacks(2, 10).AverageHit)
+		assert.are.equal(outputAtStacks(4, 0).AverageHit, outputAtStacks(4, 10).AverageHit)
+
+		local ring = new("Item"):Item([[
+			Rarity: UNIQUE
+			Blackflame
+			Amethyst Ring
+			Implicits: 0
+			Ignite you inflict deals Chaos Damage instead of Fire Damage
+			Withered you inflict also increases Fire Hit Damage Taken
+		]])
+		build.itemsTab:AddItem(ring)
+		build.itemsTab:EquipItemInSet(ring, build.itemsTab.activeItemSetId)
+		build.configTab.input.enemyChaosResist = 25
+		build.configTab.input.customMods = "20% increased Withered Magnitude"
+		local base = outputAtStacks(4, 0)
+		local withered = outputAtStacks(4, 10)
+		assert.is_true(base.AverageHit > 0 and base.IgniteDPS > 0)
+		assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.IgniteToChaos)
+		assert.near(0.75, base.IgniteEffMult, 0.0001)
+		assert.near(base.AverageHit * 1.6, withered.AverageHit, 0.0001)
+		assert.near(base.IgniteDPS * 1.6, withered.IgniteDPS, 0.0001)
+		assert.are.equal(outputAtStacks(2, 0).AverageHit, outputAtStacks(2, 10).AverageHit)
 	end)
 
 	it("adds chaos hit damage taken to the player's Withered with Withering Disintegration", function()
