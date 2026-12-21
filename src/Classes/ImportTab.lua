@@ -1035,65 +1035,6 @@ local function getSocketGroupReimportKey(socketGroup)
 	}, SOCKET_GROUP_REIMPORT_KEY_SEPARATOR)
 end
 
-local function addEquippedGrantName(grantsByName, name, grant)
-	if not name or name == "" then
-		return
-	end
-	local key = name:lower()
-	grantsByName[key] = grantsByName[key] or { }
-	t_insert(grantsByName[key], grant)
-end
-
-local function collectEquippedItemGrants(itemsTab, skills)
-	local grantsByName = { }
-	for slotName, slot in pairs(itemsTab.slots) do
-		local item = slot.selItemId and slot.selItemId ~= 0 and itemsTab.items[slot.selItemId]
-		if item and item.grantedSkills then
-			for _, grantedSkill in ipairs(item.grantedSkills) do
-				local grantedEffect = skills[grantedSkill.skillId]
-				if grantedEffect then
-					local grant = {
-						skillId = grantedSkill.skillId,
-						slot = slotName,
-						weaponSet = slot.weaponSet,
-						source = grantedSkill.source,
-					}
-					addEquippedGrantName(grantsByName, grantedEffect.name, grant)
-					if grantedEffect.baseTypeName ~= grantedEffect.name then
-						addEquippedGrantName(grantsByName, grantedEffect.baseTypeName, grant)
-					end
-				end
-			end
-		end
-	end
-	return grantsByName
-end
-
-local function resolveEquippedItemGrant(grantsByName, typeLine)
-	local grants = grantsByName[typeLine:lower()]
-	if not grants then
-		return
-	end
-	local resolved
-	for _, grant in ipairs(grants) do
-		if not resolved then
-			resolved = {
-				skillId = grant.skillId,
-				slot = grant.slot,
-				weaponSet = grant.weaponSet,
-				source = grant.source,
-			}
-		elseif resolved.skillId ~= grant.skillId then
-			return
-		elseif resolved.slot ~= grant.slot then
-			resolved.slot = nil
-			resolved.weaponSet = nil
-			resolved.source = nil
-		end
-	end
-	return resolved
-end
-
 local function snapshotSocketGroupReimportState(socketGroup, isMainGroup)
 	local gemStates = { }
 	for gemIndex, gem in ipairs(socketGroup.gemList) do
@@ -1260,47 +1201,51 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 	end
 
-	local equippedGrantsByName = collectEquippedItemGrants(itemsTab, self.build.data.skills)
+	-- Item-triggered skills are excluded from gemForBaseName because their names can
+	-- overlap with normal gems. Resolve only unambiguous grants from equipped items.
+	local itemTriggeredGems = { }
+	for _, slot in pairs(itemsTab.slots) do
+		local item = itemsTab.items[slot.selItemId]
+		for _, grant in ipairs(item and item.grantedSkills or { }) do
+			local effect = self.build.data.skills[grant.skillId]
+			local gemId = effect and self.build.data.gemForSkill[effect]
+			local gem = gemId and self.build.data.gems[gemId]
+			if gem and gem.uniqueTriggered then
+				local name = gem.name:lower()
+				if itemTriggeredGems[name] == nil then
+					itemTriggeredGems[name] = gemId
+				else
+					itemTriggeredGems[name] = false
+				end
+			end
+		end
+	end
 
 	local funcGetGemInstance = function(skillData)
 		local typeLine = sanitiseText(skillData.typeLine) .. (skillData.support and " Support" or "")
 		local gemId = self.build.data.gemForBaseName[typeLine:lower()]
-		local grant
-		if not gemId then
-			grant = resolveEquippedItemGrant(equippedGrantsByName, typeLine)
-			if grant then
-				local grantedEffect = self.build.data.skills[grant.skillId]
-				gemId = grantedEffect and self.build.data.gemForSkill[grantedEffect]
-			end
+		if not gemId and not skillData.support then
+			gemId = itemTriggeredGems[typeLine:lower()]
 		end
 
 		if typeLine:match("^Spectre:") then
 			gemId = "Metadata/Items/Gems/SkillGemSummonSpectre"
-			grant = nil
 		end
 		if typeLine:match("^Companion:") then
 			gemId = "Metadata/Items/Gems/SkillGemSummonBeast"
-			grant = nil
 		end
 
 		local variants = defaultSkills[typeLine]
 		local variant = matchedSkills[skillData] or variants and variants[1] and t_remove(variants, 1)
 		if variant then
 			gemId = variant.id
-			grant = nil
 		elseif typeLine == "Mace Strike" then
 			-- Facebreaker uses the one-handed variant when no mace is equipped.
 			gemId = self.build.data.characterMeleeSkills["One Hand Mace"].Any[1].id
-			grant = nil
 		end
 
-		if gemId or grant then
-			local gemInstance = { level = 20, quality = 0, enabled = true, enableGlobal1 = true, enableGlobal2 = true, count = 1 }
-			if gemId then
-				gemInstance.gemId = gemId
-			else
-				gemInstance.skillId = grant.skillId
-			end
+		if gemId then
+			local gemInstance = { level = 20, quality = 0, enabled = true, enableGlobal1 = true, enableGlobal2 = true, count = 1,  gemId = gemId }
 			gemInstance.support = skillData.support
 			gemInstance.corrupted = skillData.corrupted
 
@@ -1350,11 +1295,7 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				end
 			end
 
-			if gemId then
-				gemInstance.nameSpec = self.build.data.gems[gemId].name
-			else
-				gemInstance.nameSpec = self.build.data.skills[grant.skillId].name
-			end
+			gemInstance.nameSpec = self.build.data.gems[gemId].name
 			for _, property in pairs(skillData.properties) do
 				if property.name == "Level" then
 					if skillData.properties[_ + 1] and skillData.properties[_ + 1].values[1][1]:match("(%d+) Level[s]? from Gem") then
@@ -1372,26 +1313,17 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				end
 			end
 
-			return gemInstance, variant and variant.weaponSet or grant and grant.weaponSet, grant
+			return gemInstance, variant and variant.weaponSet
 		end
 		return nil
 	end
 	local unrecognisedGems = { }
 	local defaultWeaponSets = { }
 	for _, skillData in pairs(charData.skills) do
-		local gemInstance, weaponSet, grant = funcGetGemInstance(skillData)
+		local gemInstance, weaponSet = funcGetGemInstance(skillData)
 
 		if gemInstance then
 			local group = { label = "", enabled = true, gemList = { } }
-			if grant then
-				group.slot = grant.slot
-				group.source = grant.source
-				if grant.weaponSet then
-					for set = 1, 3 do
-						group["set" .. set] = set == grant.weaponSet
-					end
-				end
-			end
 			defaultWeaponSets[group] = weaponSet
 			t_insert(group.gemList, gemInstance )
 
