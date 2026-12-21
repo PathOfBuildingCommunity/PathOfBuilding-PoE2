@@ -375,6 +375,21 @@ describe("TestSkills", function()
 		assert.is_falsy(build.calcsTab.mainEnv.enemy.modDB.conditions.Marked)
 	end)
 
+	it("only gives Squire secondary skills from eligible active gems", function()
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nShockwave Totem 12/0  1\nLiving Lightning I 1/0  1\nShadow Assault 12/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		build.calcsTab:BuildOutput()
+		local skills = build.calcsTab.mainEnv.minion.activeSkillList
+		assert.equals(2, #skills)
+		assert.equals("Shadow Assault", skills[1].activeEffect.grantedEffect.name)
+		assert.equals("Shade Dash", skills[2].activeEffect.grantedEffect.name)
+
+		group.gemList[4].enabled = false
+		build.calcsTab:BuildOutput()
+		assert.equals(0, build.calcsTab.mainOutput.FullDPS)
+	end)
+
 	it("uses Hollow Palm for the Keeper's quarterstaff skills and scales damage per distinct skill", function()
 		build.skillsTab:PasteSocketGroup("skillId:ChayulaClonePlayer Keeper of the Flame 19/0  1\nIce Strike 12/0  1\nFalling Thunder 12/0  1\nEarthquake 12/0  1\nHeavy Swing 1/0  1\nIce Strike 10/0  1")
 		local group = build.skillsTab.socketGroupList[1]

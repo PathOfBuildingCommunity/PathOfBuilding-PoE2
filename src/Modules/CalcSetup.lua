@@ -572,6 +572,7 @@ local function addSocketedMinionSkill(group, effect, index)
 			group.distinctCount = group.distinctCount + 1
 		end
 	end
+	return true
 end
 
 function calcs.applyHollowPalm(actor)
@@ -2468,7 +2469,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 						if minionGroup and gemInstance.gemData and grantedEffectList[1].support then
 							countGemAttributes(minionGroup.gemCounts, gemInstance.gemData)
 						end
+						local socketedMinionGem = minionGroup and gemIndex > 1
+						local primaryAccepted = false
 						for index, grantedEffect in ipairs(grantedEffectList) do
+							if socketedMinionGem and index > 1 and not primaryAccepted then
+								break
+							end
 							-- Some command gems have no stat sets to calculate.
 							if not grantedEffect.support and not grantedEffect.hideFromSideBar and grantedEffect.statSets[1]
 								and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
@@ -2512,7 +2518,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 									gemInstance.displayEffect = activeEffect
 								end
 								local appliedSupportList = {}
-								if not group.noSupports and (not minionGroup or gemIndex == 1) then
+								if not group.noSupports and not socketedMinionGem then
 									appliedSupportList = copyTable(supportLists[group] or supportLists[slotName][group], true)
 									-- add displayGemList for tooltip to display all gems linked to active skills
 									group.displayGemList = copyTable(group.gemList, true)
@@ -2538,8 +2544,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 										end
 									end
 								end
-								if minionGroup and gemIndex > 1 then
-									addSocketedMinionSkill(minionGroup, activeEffect, index)
+								if socketedMinionGem then
+									local added = addSocketedMinionSkill(minionGroup, activeEffect, index)
+									if index == 1 then
+										primaryAccepted = added
+									end
 								else
 									local activeSkill = calcs.createActiveSkill(activeEffect, appliedSupportList, env, env.player, group)
 									activeSkill.minionSkillGroup = minionGroup
