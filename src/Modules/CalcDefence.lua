@@ -129,6 +129,9 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 	output.LifeBeforeChaosInoculation = output.Life
 	if output.ChaosInoculation then
 		output.Life = 1
+		if breakdown then
+			t_insert(breakdown.Life, s_format("= %g ^8(Chaos Inoculation)", output.Life))
+		end
 		condList["FullLife"] = true
 	end
 	output.LowestOfMaximumLifeAndMaximumMana = m_min(output.Life, output.Mana)
