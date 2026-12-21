@@ -257,43 +257,67 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	local dropExtra = self.dropHeight + 4
 	scrollBar:SetContentDimension(lineHeight * self:GetDropCount(), self.dropHeight)
 	local dropY = self.dropUp and y - dropExtra or y + height
-	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
-	elseif mOver or self.dropped then
-		SetDrawColor(1, 1, 1)
-	elseif self.borderFunc then
-		local r, g, b = self.borderFunc()
-		SetDrawColor(r, g, b)
+	if Theme then
+		local state = not enabled and "disabled" or self.dropped and "active" or mOver and "hover" or "normal"
+		local borderCol
+		if enabled and not mOver and not self.dropped and self.borderFunc then
+			borderCol = { self.borderFunc() }
+		end
+		Theme:DrawInputBox(x, y, width, height, state, borderCol)
+		if self.dropped then
+			SetDrawLayer(nil, 5)
+			if not Theme:DrawPanelSection(x, dropY, self.droppedWidth, dropExtra) then
+				Theme:DrawInputBox(x, dropY, self.droppedWidth, dropExtra, "normal")
+			end
+			SetDrawLayer(nil, 0)
+		end
+		if not enabled then
+			SetDrawColor(unpack(Theme.colour.textDisabled))
+		elseif mOver or self.dropped then
+			SetDrawColor(unpack(Theme.colour.highlight))
+		else
+			SetDrawColor(unpack(Theme.colour.panelBorder))
+		end
+		main:DrawArrow(x + width - height/2, y + height/2, height/2, height/2, "DOWN")
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
-	end
-	DrawImage(nil, x, y, width, height)
-	if self.dropped then
-		SetDrawLayer(nil, 5)
-		DrawImage(nil, x, dropY, self.droppedWidth, dropExtra)
-		SetDrawLayer(nil, 0)
-	end
-	if not enabled or self.dropped then
-		SetDrawColor(0, 0, 0)
-	elseif mOver then
-		SetDrawColor(0.33, 0.33, 0.33)
-	else
-		SetDrawColor(0, 0, 0)
-	end
-	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
-	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
-	elseif mOver or self.dropped then
-		SetDrawColor(1, 1, 1)
-	else
-		SetDrawColor(0.5, 0.5, 0.5)
-	end
-	main:DrawArrow(x + width - height/2, y + height/2, height/2, height/2, "DOWN")
-	if self.dropped then
-		SetDrawLayer(nil, 5)
-		SetDrawColor(0, 0, 0)
-		DrawImage(nil, x + 1, dropY + 1, self.droppedWidth - 2, dropExtra - 2)
-		SetDrawLayer(nil, 0)
+		if not enabled then
+			SetDrawColor(0.33, 0.33, 0.33)
+		elseif mOver or self.dropped then
+			SetDrawColor(1, 1, 1)
+		elseif self.borderFunc then
+			local r, g, b = self.borderFunc()
+			SetDrawColor(r, g, b)
+		else
+			SetDrawColor(0.5, 0.5, 0.5)
+		end
+		DrawImage(nil, x, y, width, height)
+		if self.dropped then
+			SetDrawLayer(nil, 5)
+			DrawImage(nil, x, dropY, self.droppedWidth, dropExtra)
+			SetDrawLayer(nil, 0)
+		end
+		if not enabled or self.dropped then
+			SetDrawColor(0, 0, 0)
+		elseif mOver then
+			SetDrawColor(0.33, 0.33, 0.33)
+		else
+			SetDrawColor(0, 0, 0)
+		end
+		DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
+		if not enabled then
+			SetDrawColor(0.33, 0.33, 0.33)
+		elseif mOver or self.dropped then
+			SetDrawColor(1, 1, 1)
+		else
+			SetDrawColor(0.5, 0.5, 0.5)
+		end
+		main:DrawArrow(x + width - height/2, y + height/2, height/2, height/2, "DOWN")
+		if self.dropped then
+			SetDrawLayer(nil, 5)
+			SetDrawColor(0, 0, 0)
+			DrawImage(nil, x + 1, dropY + 1, self.droppedWidth - 2, dropExtra - 2)
+			SetDrawLayer(nil, 0)
+		end
 	end
 	if self.otherDragSource then
 		SetDrawColor(0, 1, 0, 0.25)

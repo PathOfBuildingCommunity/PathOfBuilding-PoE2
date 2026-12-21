@@ -42,55 +42,72 @@ function CheckBoxClass:Draw(viewPort, noTooltip)
 	local size = self.width
 	local enabled = self:IsEnabled()
 	local mOver = self:IsMouseOver()
-	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
-	elseif mOver then
-		SetDrawColor(1, 1, 1)
-	elseif self.borderFunc then
-		local r, g, b = self.borderFunc()
-		SetDrawColor(r, g, b)
-	elseif self.checkImage and self.state then
-		SetDrawColor(0.75, 0.75, 0.75)
+	if Theme and not self.checkImage and Theme:DrawCheckBox(x, y, size, self.state, mOver, enabled) then
+		-- Drawn via checkbox_box.png + checkbox_check.png
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
-	end
-	DrawImage(nil, x, y, size, size)
-	if not enabled then
-		SetDrawColor(0, 0, 0)
-	elseif self.clicked and mOver then
-		SetDrawColor(0.5, 0.5, 0.5)
-	elseif mOver then
-		SetDrawColor(0.33, 0.33, 0.33)
-	else
-		SetDrawColor(0, 0, 0)
-	end
-	DrawImage(nil, x + 1, y + 1, size - 2, size - 2)
-	if self.checkImage then
-		if self.state then
-			if not enabled then
-				SetDrawColor(0.33, 0.33, 0.33)
-			elseif mOver then
-				SetDrawColor(2, 2, 2)
-			else
-				SetDrawColor(1, 1, 1)
+		if Theme then
+			local state = not enabled and "disabled" or mOver and "hover" or self.state and "active" or "normal"
+			local borderCol
+			if enabled and not mOver and self.borderFunc then
+				borderCol = { self.borderFunc() }
 			end
+			Theme:DrawInputBox(x, y, size, size, state, borderCol)
 		else
-			SetDrawColor(0.5, 0.5, 0.5)
-		end
-		DrawImage(self.checkImage.handle, x + 1, y + 1, size - 2, size - 2, unpack(self.checkImage))
-	else
-		if self.state then
 			if not enabled then
 				SetDrawColor(0.33, 0.33, 0.33)
 			elseif mOver then
 				SetDrawColor(1, 1, 1)
-			else
+			elseif self.borderFunc then
+				local r, g, b = self.borderFunc()
+				SetDrawColor(r, g, b)
+			elseif self.checkImage and self.state then
 				SetDrawColor(0.75, 0.75, 0.75)
+			else
+				SetDrawColor(0.5, 0.5, 0.5)
 			end
-			main:DrawCheckMark(x + size/2, y + size/2, size * 0.8)
+			DrawImage(nil, x, y, size, size)
+			if not enabled then
+				SetDrawColor(0, 0, 0)
+			elseif self.clicked and mOver then
+				SetDrawColor(0.5, 0.5, 0.5)
+			elseif mOver then
+				SetDrawColor(0.33, 0.33, 0.33)
+			else
+				SetDrawColor(0, 0, 0)
+			end
+			DrawImage(nil, x + 1, y + 1, size - 2, size - 2)
+		end
+		if self.checkImage then
+			if self.state then
+				if not enabled then
+					SetDrawColor(0.33, 0.33, 0.33)
+				elseif mOver then
+					SetDrawColor(2, 2, 2)
+				else
+					SetDrawColor(1, 1, 1)
+				end
+			else
+				SetDrawColor(0.5, 0.5, 0.5)
+			end
+			DrawImage(self.checkImage.handle, x + 1, y + 1, size - 2, size - 2, unpack(self.checkImage))
+		else
+			if self.state then
+				if not enabled then
+					SetDrawColor(0.33, 0.33, 0.33)
+				elseif Theme then
+					SetDrawColor(unpack(mOver and Theme.colour.textHighlight or Theme.colour.highlight))
+				elseif mOver then
+					SetDrawColor(1, 1, 1)
+				else
+					SetDrawColor(0.75, 0.75, 0.75)
+				end
+				main:DrawCheckMark(x + size/2, y + size/2, size * 0.8)
+			end
 		end
 	end
-	if enabled then
+	if Theme then
+		SetDrawColor(unpack(enabled and Theme.colour.text or Theme.colour.textDisabled))
+	elseif enabled then
 		SetDrawColor(1, 1, 1)
 	else
 		SetDrawColor(0.33, 0.33, 0.33)

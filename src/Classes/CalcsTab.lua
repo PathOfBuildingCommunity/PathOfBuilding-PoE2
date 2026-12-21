@@ -36,10 +36,33 @@ function CalcsTabClass:CalcsTab(build)
 	self.input.misc_buffMode = "EFFECTIVE"
 
 	self.colWidth = 230
+	self.colGap = 10
 	self.sectionList = { }
+	self.subTab = "CHARACTER"
+	self.dashboard = LoadModule("Modules/CalcDashboard")
+	self.layout = LoadModule("Modules/CalcLayout")
 
-	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", nil, 100, nil, nil, nil, true)
-	t_insert(self.controls, self.controls.search)
+	self.headerControls = { }
+	self.headerControlSet = { }
+	local curX = self.layout.PAD_X
+	for _, def in ipairs(self.layout.subTabs) do
+		local btn = new("ButtonControl"):ButtonControl({ "TOPLEFT", self, "TOPLEFT" }, { curX, 9, def.w, 20 }, def.label, function()
+			self.subTab = def.mode
+			self.controls.scrollBar:SetOffset(0)
+		end)
+		btn.locked = function()
+			return self.subTab == def.mode
+		end
+		btn.isTab = true
+		self.controls[def.name] = btn
+		t_insert(self.headerControls, btn)
+		self.headerControlSet[btn] = true
+		curX = curX + def.w + 4
+	end
+
+	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { curX + 8, 9, 220, 20 }, "", "Search", nil, 100, nil, nil, nil, true)
+	t_insert(self.headerControls, self.controls.search)
+	self.headerControlSet[self.controls.search] = true
 
 	-- Special section for skill/mode selection
 	self.socketGroupRow = { label = "Socket Group: Both", { controlName = "mainSocketGroup",
@@ -192,6 +215,12 @@ Effective DPS: Curses and enemy properties (such as resistances and status condi
 	for _, section in ipairs(sectionData) do
 		self:NewSection(unpack(section))
 	end
+	-- Start sections collapsed as a clean 2-column accordion in Overview
+	for _, section in ipairs(self.sectionList) do
+		if section.subSection and section.subSection[1] then
+			section.subSection[1].collapsed = true
+		end
+	end
 
 	self.controls.breakdown = new("CalcBreakdownControl"):CalcBreakdownControl(self)
 
@@ -270,94 +299,19 @@ function CalcsTabClass:Draw(viewPort, inputEvents)
 	self.width = viewPort.width
 	self.height = viewPort.height
 
-	-- Arrange the sections
-	local baseX = viewPort.x + 4
-	local baseY = viewPort.y + 30
-	local maxCol = m_floor(viewPort.width / (self.colWidth + 8))
-	if main.portraitMode then maxCol = 3 end
-	local colY = { }
-	local maxY = 0
-	for _, section in ipairs(self.sectionList) do
-		section:UpdateSize()
-		if section.enabled and not section.isOverlay then
-			local col
-			if section.group == 1 then
-				-- Group 1: Offense or 3 wide sections
-				-- This group is put into the first 3 columns, with each section placed into the highest available location
-				col = 1
-				if section.width == self.colWidth then -- if 1 col wide
-					local minY = colY[col] or baseY
-					for c = 2, 3 do
-						if (colY[c] or baseY) < minY then
-							col = c
-							minY = colY[c] or baseY
-						end
-					end
-				else
-					for c = 2, 3 do
-						colY[col] = m_max(colY[col] or baseY, colY[c] or baseY)
-					end
-				end
-			elseif section.group == 2 then
-				-- Group 2: Defense (the first 4 sections)
-				-- This group is put entirely into the 4th column
-				if maxCol >= 4 then
-					col = 4
-				end
-			elseif section.group == 3 then
-				-- Group 3: Defense (the remaining sections)
-				-- This group is put into a 5th column if there's room for one, otherwise they are handled separately
-				if maxCol >= 5 then
-					col = 5
-				end
-			end
-			if col then
-				section.x = baseX + (self.colWidth + 8) * (col - 1)
-				section.y = colY[col] or baseY
-				for c = col, col + section.widthCols - 1 do
-					colY[c] = section.y + section.height + 8
-				end
-				maxY = m_max(maxY, colY[col])
-			end
-		end
-	end
-	if maxCol < 5 then
-		-- There's no room for a 5th column
-		-- Each section from group 3 will instead be placed into column 4 if there's room, otherwise they'll be put in columns 1-3
-		for c = 1, 3 do
-			colY[c] = m_max(colY[1], colY[2], colY[3])
-		end
-		for _, section in ipairs(self.sectionList) do
-			if section.enabled and not section.isOverlay and (main.portraitMode and section.group == 2 or section.group == 3) then
-				local col = 3
-				if colY[col] + section.height + 4 >= m_max(viewPort.y + viewPort.height, maxY) then
-					-- No room in the 4th column, find the highest available location in columns 1-4
-					local minY = colY[col]
-					for c = 3, 1, -1 do
-						if colY[c] < minY then
-							col = c
-							minY = colY[c]
-						end
-					end
-				end
-				section.x = baseX + (self.colWidth + 8) * (col - 1)
-				section.y = colY[col]
-				colY[col] = section.y + section.height + 8
-				maxY = m_max(maxY, colY[col])
-			end
-		end
-	end
-	self.controls.scrollBar.height = viewPort.height
-	self.controls.scrollBar:SetContentDimension(maxY - (baseY - 26), viewPort.height)
-	for _, section in ipairs(self.sectionList) do
-		if not section.isOverlay then
-			-- Give sections their actual Y position and let them update
-			section.y = section.y - self.controls.scrollBar.offset
-			section:UpdatePos()
-		end
-	end
-	
-	self.controls.search.y = 4 - self.controls.scrollBar.offset
+	-- Arrange sections via CalcLayout (pinned header bar + Character accordion / responsive grids)
+	local contentX, contentY, contentW = self.layout:Arrange(self, viewPort)
+	local headerH = self.layout.HEADER_H
+	local scrollViewPort = {
+		x = viewPort.x,
+		y = contentY,
+		width = viewPort.width,
+		height = m_max(40, viewPort.height - headerH),
+	}
+
+	-- Resize search box dynamically to fill remaining space in the pinned header
+	local searchX = self.controls.search.x or 380
+	self.controls.search.width = m_max(120, math.min(300, viewPort.width - searchX - 24))
 
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
@@ -394,17 +348,56 @@ function CalcsTabClass:Draw(viewPort, inputEvents)
 	if overlayBreakdown then
 		breakdown.shown = false
 	end
-	self:DrawControls(viewPort, self.selControl)
-	if overlayBreakdown then
-		breakdown.shown = true
+
+	-- Draw scrollable content (dashboard + sections) in screen coordinates
+	-- (Avoid SetViewport here because SimpleGraphic shifts origin (0,0) to (vx,vy),
+	-- which would double-offset both dashboard and section positions.)
+	if self.subTab == "CHARACTER" and self.dashboard then
+		local dashY = contentY + 6 - self.controls.scrollBar.offset
+		if dashY + 324 > contentY then
+			self.dashboard:Draw(self, contentX, dashY, contentW)
+		end
 	end
+	for _, section in ipairs(self.sectionList) do
+		if section.enabled and not section.isOverlay and section ~= self.selControl then
+			if section.y + section.height > contentY and section.y < viewPort.y + viewPort.height then
+				section:Draw(scrollViewPort)
+			end
+		end
+	end
+	if self.selControl and not self.headerControlSet[self.selControl] and self.selControl ~= self.controls.scrollBar and self.selControl ~= breakdown then
+		if self.selControl.Draw then
+			self.selControl:Draw(scrollViewPort)
+		end
+	end
+
+	-- Draw pinned header bar (backdrop + bottom bronze line + sub-tabs + Search)
+	-- Drawn after sections so scrolled content slides cleanly underneath it.
+	if Theme then
+		Theme:DrawSubtabBar(viewPort.x, viewPort.y, viewPort.width, headerH)
+	else
+		SetDrawColor(0.1, 0.1, 0.1)
+		DrawImage(nil, viewPort.x, viewPort.y, viewPort.width, headerH)
+		SetDrawColor(0.5, 0.5, 0.5)
+		DrawImage(nil, viewPort.x, viewPort.y + headerH - 1, viewPort.width, 1)
+	end
+	for _, ctrl in ipairs(self.headerControls) do
+		ctrl:Draw(viewPort)
+	end
+	self.controls.scrollBar:Draw(viewPort)
 
 	if self.displayData then
 		if self.displayPinned and not self.selControl then
 			self:SelectControl(self.controls.breakdown)
 		end
+		if not overlayBreakdown then
+			breakdown:Draw(viewPort)
+		end
 	else
 		self.controls.breakdown:SetBreakdownData()
+	end
+	if overlayBreakdown then
+		breakdown.shown = true
 	end
 end
 

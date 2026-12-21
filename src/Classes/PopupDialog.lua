@@ -44,20 +44,28 @@ function PopupDialogClass:Draw(viewPort)
 	local x, y = self:GetPos()
 	local width, height = self:GetSize()
 	-- Draw dialog background
-	SetDrawColor(0.8, 0.8, 0.8)
-	DrawImage(nil, x, y, width, height)
-	SetDrawColor(0.1, 0.1, 0.1)
-	DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
+	if not (Theme and Theme:DrawPopupModal(x, y, width, height)) then
+		SetDrawColor(0.8, 0.8, 0.8)
+		DrawImage(nil, x, y, width, height)
+		SetDrawColor(0.1, 0.1, 0.1)
+		DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
+	end
 	-- Draw dialog title box
 	local title = self:GetProperty("title")
 	local titleWidth = DrawStringWidth(16, "VAR", title)
-	local titleX = x + m_floor((width - titleWidth - 8) / 2)
-	SetDrawColor(1, 1, 1)
-	DrawImage(nil, titleX, y - 10, titleWidth + 8, 24)
-	SetDrawColor(0, 0, 0)
-	DrawImage(nil, titleX + 2, y - 8, titleWidth + 4, 20)
-	SetDrawColor(1, 1, 1)
-	DrawString(titleX + 4, y - 7, "LEFT", 16, "VAR", title)
+	local titleX = x + m_floor((width - titleWidth - 10) / 2)
+	if Theme and Theme:DrawSectionHeader(titleX, y - 10, titleWidth + 10, 24, Theme.colour.highlight) then
+		SetDrawColor(unpack(Theme.colour.textHighlight))
+	elseif Theme and Theme:DrawInputBox(titleX, y - 10, titleWidth + 10, 24, "active") then
+		SetDrawColor(unpack(Theme.colour.textHighlight))
+	else
+		SetDrawColor(1, 1, 1)
+		DrawImage(nil, titleX, y - 10, titleWidth + 8, 24)
+		SetDrawColor(0, 0, 0)
+		DrawImage(nil, titleX + 2, y - 8, titleWidth + 4, 20)
+		SetDrawColor(1, 1, 1)
+	end
+	DrawString(titleX + 5, y - 7, "LEFT", 16, "VAR", title)
 	if self.scrollBarFunc then
 		self.scrollBarFunc()
 	end

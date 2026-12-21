@@ -1121,11 +1121,17 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 
-	local maxCol = m_floor((viewPort.width - 10) / 370)
+	local padX = 14
+	local gap = 12
+	local minColW = 360
+	local contentW = m_max(minColW, viewPort.width - padX * 2 - 20)
+	local maxCol = m_max(1, m_min(3, m_floor((contentW + gap) / (minColW + gap))))
+	local colW = m_floor((contentW - gap * (maxCol - 1)) / maxCol)
 	local maxColY = 0
 	local colY = { 0 }
 	for _, section in ipairs(self.sectionList) do
 		local y = 14
+		section.width = colW
 		section.shown = true
 		-- Probe with the section expanded, so a collapsed section that still has
 		-- eligible options keeps its (clickable) header on screen
@@ -1146,7 +1152,7 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 		if doShow then
 			local width, height = section:GetSize()
 			local col
-			if section.col and (colY[section.col] or 0) + height + 28 <= viewPort.height and 10 + section.col * 370 <= viewPort.width then
+			if section.col and section.col <= maxCol and (colY[section.col] or 0) + height + 28 <= viewPort.height then
 				col = section.col
 			else
 				col = 1
@@ -1158,7 +1164,7 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 				end
 			end
 			colY[col] = colY[col] or 0
-			section.x = 10 + (col - 1) * 370
+			section.x = padX + (col - 1) * (colW + gap)
 			section.y = colY[col] + 18
 			colY[col] = colY[col] + height + 18
 			maxColY = m_max(maxColY, colY[col])

@@ -22,6 +22,7 @@ LoadModule("Modules/ModTools")
 LoadModule("Modules/ItemTools")
 LoadModule("Modules/CalcTools")
 LoadModule("Modules/BuildSiteTools")
+LoadModule("Modules/Theme")
 
 --[[if launch.devMode then
 	for skillName, skill in pairs(data.enchantments.Helmet) do
@@ -214,9 +215,9 @@ function main:Init()
 		self.defaultItemAffixQuality = saved
 	end
 
-	self.anchorMain = new("Control"):Control(nil, { 4, 0, 0, 0 })
+	self.anchorMain = new("Control"):Control(nil, { 10, 0, 0, 0 })
 	self.anchorMain.y = function()
-		return self.screenH - 4
+		return self.screenH - 8
 	end
 	self.controls.options = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, 0, 68, 20 }, "Options", function()
 		self:OpenOptionsPopup()
@@ -262,7 +263,7 @@ function main:Init()
 		return self.toastMode == "SHOWN"
 	end
 
-	self.mainBarHeight = 58
+	self.mainBarHeight = Theme and Theme.BOTTOMBAR_BASE_H or 58
 	self.toastMessages = { }
 
 	if launch.devMode and GetTime() >= 0 and GetTime() < 15000 then
@@ -374,6 +375,14 @@ end
 
 function main:OnFrame()
 	self.screenW, self.screenH = GetVirtualScreenSize()
+	if Theme and not self.themeScaleApplied then
+		self.themeScaleApplied = true
+		if self.dpiScaleOverridePercent == 0 then
+			self.dpiScaleOverridePercent = 200
+			SetDPIScaleOverridePercent(200)
+			self.screenW, self.screenH = GetVirtualScreenSize()
+		end
+	end
 
 	if self.screenH > self.screenW then
 		self.portraitMode = true
@@ -425,42 +434,60 @@ function main:OnFrame()
 			self.toastStart = GetTime()
 			self.toastHeight = #self.toastMessages[1]:gsub("[^\n]","") * 16 + 20 + 40
 		end
+		local sideBarW = Theme and Theme.SIDEBAR_W or 312
+		local baseBarH = Theme and Theme.BOTTOMBAR_BASE_H or 58
+		local divSize = Theme and Theme.DIVIDER_SIZE or 4
 		if self.toastMode == "SHOWING" then
 			local now = GetTime()
 			if now >= self.toastStart + 250 then
 				self.toastMode = "SHOWN"
 			else
-				self.mainBarHeight = 58 + self.toastHeight * (now - self.toastStart) / 250
+				self.mainBarHeight = baseBarH + self.toastHeight * (now - self.toastStart) / 250
 			end
 		end
 		if self.toastMode == "SHOWN" then
-			self.mainBarHeight = 58 + self.toastHeight
+			self.mainBarHeight = baseBarH + self.toastHeight
 		elseif self.toastMode == "HIDING" then
 			local now = GetTime()
 			if now >= self.toastStart + 75 then
 				self.toastMode = nil
-				self.mainBarHeight = 58
+				self.mainBarHeight = baseBarH
 				t_remove(self.toastMessages, 1)
 			else
-				self.mainBarHeight = 58 + self.toastHeight * (1 - (now - self.toastStart) / 75)
+				self.mainBarHeight = baseBarH + self.toastHeight * (1 - (now - self.toastStart) / 75)
 			end
 		end
 		if self.toastMode then
-			SetDrawColor(0.85, 0.85, 0.85)
-			DrawImage(nil, 0, self.screenH - self.mainBarHeight, 312, self.mainBarHeight)
-			SetDrawColor(0.1, 0.1, 0.1)
-			DrawImage(nil, 0, self.screenH - self.mainBarHeight + 4, 308, self.mainBarHeight - 4)
-			SetDrawColor(1, 1, 1)
-			DrawString(4, self.screenH - self.mainBarHeight + 8, "LEFT", 20, "VAR", self.toastMessages[1]:gsub("\n.*",""))
-			DrawString(4, self.screenH - self.mainBarHeight + 28, "LEFT", 16, "VAR", self.toastMessages[1]:gsub("^[^\n]*\n?",""))
+			if not (Theme and Theme:DrawFooter(0, self.screenH - self.mainBarHeight, sideBarW - divSize, self.mainBarHeight)) then
+				SetDrawColor(0.85, 0.85, 0.85)
+				DrawImage(nil, 0, self.screenH - self.mainBarHeight, sideBarW, self.mainBarHeight)
+				SetDrawColor(0.1, 0.1, 0.1)
+				DrawImage(nil, 0, self.screenH - self.mainBarHeight + divSize, sideBarW - divSize, self.mainBarHeight - divSize)
+			end
+			if Theme then
+				SetDrawColor(unpack(Theme.colour.text))
+			else
+				SetDrawColor(1, 1, 1)
+			end
+			DrawString(10, self.screenH - self.mainBarHeight + 8, "LEFT", 20, "VAR", self.toastMessages[1]:gsub("\n.*",""))
+			DrawString(10, self.screenH - self.mainBarHeight + 28, "LEFT", 16, "VAR", self.toastMessages[1]:gsub("^[^\n]*\n?",""))
 		end
 	end
 
 	-- Draw main controls
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, 0, self.screenH - 58, 312, 58)
-	SetDrawColor(0.1, 0.1, 0.1)
-	DrawImage(nil, 0, self.screenH - 54, 308, 54)
+	local sideBarW = Theme and Theme.SIDEBAR_W or 312
+	local baseBarH = Theme and Theme.BOTTOMBAR_BASE_H or 58
+	local divSize = Theme and Theme.DIVIDER_SIZE or 4
+	if not (Theme and Theme:DrawFooter(0, self.screenH - baseBarH, sideBarW - divSize, baseBarH)) then
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, 0, self.screenH - baseBarH, sideBarW, baseBarH)
+		SetDrawColor(0.1, 0.1, 0.1)
+		DrawImage(nil, 0, self.screenH - baseBarH + divSize, sideBarW - divSize, baseBarH - divSize)
+	end
+	if not (Theme and Theme:DrawDividerV(sideBarW - divSize, self.screenH - baseBarH, divSize, baseBarH)) then
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, sideBarW - divSize, self.screenH - baseBarH, divSize, baseBarH)
+	end
 	self:DrawControls(self.viewPort)
 
 	if self.popups[1] then
@@ -1509,8 +1536,10 @@ function main:DrawBackground(viewPort, keepLayer)
 	if not keepLayer then
 		SetDrawLayer(nil, -100)
 	end
-	SetDrawColor(8 / 255, 12 / 255, 17 / 255)
-	DrawImage(nil, viewPort.x, viewPort.y, viewPort.width, viewPort.height)
+	if not (Theme and Theme:DrawBackground(viewPort.x, viewPort.y, viewPort.width, viewPort.height)) then
+		SetDrawColor(8 / 255, 12 / 255, 17 / 255)
+		DrawImage(nil, viewPort.x, viewPort.y, viewPort.width, viewPort.height)
+	end
 	SetDrawColor(1, 1, 1, 1)
 	if not keepLayer then
 		SetDrawLayer(nil, 0)

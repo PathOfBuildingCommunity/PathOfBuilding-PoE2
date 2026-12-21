@@ -192,20 +192,26 @@ function ListClass:Draw(viewPort, noTooltip)
 	if label then
 		DrawString(x + self.labelPositionOffset[1], y - 20 + self.labelPositionOffset[2], "LEFT", 16, self.font, label)
 	end
-	if self.otherDragSource and not self.CanDragToValue then
-		SetDrawColor(0.2, 0.6, 0.2)
-	elseif self.hasFocus then
-		SetDrawColor(1, 1, 1)
+	if Theme and not (self.otherDragSource and not self.CanDragToValue) then
+		if not Theme:DrawPanelSection(x, y, width, height) then
+			Theme:DrawInputBox(x, y, width, height, self.hasFocus and "active" or "normal")
+		end
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		if self.otherDragSource and not self.CanDragToValue then
+			SetDrawColor(0.2, 0.6, 0.2)
+		elseif self.hasFocus then
+			SetDrawColor(1, 1, 1)
+		else
+			SetDrawColor(0.5, 0.5, 0.5)
+		end
+		DrawImage(nil, x, y, width, height)
+		if self.otherDragSource and not self.CanDragToValue then
+			SetDrawColor(0, 0.05, 0)
+		else
+			SetDrawColor(0, 0, 0)
+		end
+		DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	end
-	DrawImage(nil, x, y, width, height)
-	if self.otherDragSource and not self.CanDragToValue then
-		SetDrawColor(0, 0.05, 0)
-	else
-		SetDrawColor(0, 0, 0)
-	end
-	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	self:DrawControls(viewPort, (noTooltip and not self.forceTooltip) and self)
 
 	SetViewport(x + 2, y + 2,  self.scroll and width - 20 or width, height - 4 - (self.scroll and self.scrollH and 16 or 0))

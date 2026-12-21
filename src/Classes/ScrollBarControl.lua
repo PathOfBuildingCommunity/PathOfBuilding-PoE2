@@ -152,7 +152,9 @@ function ScrollBarClass:Draw()
 		end
 	end
 	-- Draw up/left button background
-	if not enabled then
+	if Theme then
+		SetDrawColor(unpack(not enabled and Theme.colour.panelBorderDisabled or mOverComp == "UP" and Theme.colour.highlight or Theme.colour.panelBorder))
+	elseif not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif mOverComp == "UP" then
 		SetDrawColor(1, 1, 1)
@@ -164,7 +166,9 @@ function ScrollBarClass:Draw()
 	else
 		DrawImage(nil, x, y, width, width)
 	end
-	if enabled and mOverComp == "UP" then
+	if Theme then
+		SetDrawColor(unpack(enabled and mOverComp == "UP" and Theme.colour.inputBgHover or Theme.colour.inputBg))
+	elseif enabled and mOverComp == "UP" then
 		SetDrawColor(0.33, 0.33, 0.33)
 	else
 		SetDrawColor(0, 0, 0)
@@ -175,7 +179,9 @@ function ScrollBarClass:Draw()
 		DrawImage(nil, x + 1, y + 1, width - 2, width - 2)
 	end
 	-- Draw up/left arrow
-	if not enabled then
+	if Theme then
+		SetDrawColor(unpack(not enabled and Theme.colour.textDisabled or mOverComp == "UP" and Theme.colour.highlight or Theme.colour.panelBorder))
+	elseif not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif mOverComp == "UP" then
 		SetDrawColor(1, 1, 1)
@@ -188,7 +194,9 @@ function ScrollBarClass:Draw()
 		main:DrawArrow(x + width/2, y + width/2, width/2, width/2, "UP")
 	end
 	-- Draw down/right button background
-	if not enabled then
+	if Theme then
+		SetDrawColor(unpack(not enabled and Theme.colour.panelBorderDisabled or mOverComp == "DOWN" and Theme.colour.highlight or Theme.colour.panelBorder))
+	elseif not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif mOverComp == "DOWN" then
 		SetDrawColor(1, 1, 1)
@@ -200,7 +208,9 @@ function ScrollBarClass:Draw()
 	else
 		DrawImage(nil, x, y + height - width, width, width)
 	end
-	if enabled and mOverComp == "DOWN" then
+	if Theme then
+		SetDrawColor(unpack(enabled and mOverComp == "DOWN" and Theme.colour.inputBgHover or Theme.colour.inputBg))
+	elseif enabled and mOverComp == "DOWN" then
 		SetDrawColor(0.33, 0.33, 0.33)
 	else
 		SetDrawColor(0, 0, 0)
@@ -211,7 +221,9 @@ function ScrollBarClass:Draw()
 		DrawImage(nil, x + 1, y + height - width + 1, width - 2, width - 2)
 	end
 	-- Draw down/right arrow
-	if not enabled then
+	if Theme then
+		SetDrawColor(unpack(not enabled and Theme.colour.textDisabled or mOverComp == "DOWN" and Theme.colour.highlight or Theme.colour.panelBorder))
+	elseif not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif mOverComp == "DOWN" then
 		SetDrawColor(1, 1, 1)
@@ -224,7 +236,9 @@ function ScrollBarClass:Draw()
 		main:DrawArrow(x + width/2, y + height - width/2, width/2, width/2, "DOWN")
 	end
 	-- Draw slide background
-	if not enabled then
+	if Theme then
+		SetDrawColor(unpack(not enabled and Theme.colour.panelBorderDisabled or (self.dragging or mOverComp == "KNOB" or mOverComp == "SLIDEUP" or mOverComp == "SLIDEDOWN") and Theme.colour.highlight or Theme.colour.panelBorder))
+	elseif not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif self.dragging or mOverComp == "KNOB" or mOverComp == "SLIDEUP" or mOverComp == "SLIDEDOWN" then
 		SetDrawColor(1, 1, 1)
@@ -233,16 +247,18 @@ function ScrollBarClass:Draw()
 	end
 	if dir == "HORIZONTAL" then
 		DrawImage(nil, x + height, y, width - height * 2, height)
-		SetDrawColor(0, 0, 0)
+		SetDrawColor(unpack(Theme and Theme.colour.inputBg or { 0, 0, 0 }))
 		DrawImage(nil, x + height, y + 1, width - height * 2, height - 2)
 	else
 		DrawImage(nil, x, y + width, width, height - width * 2)
-		SetDrawColor(0, 0, 0)
+		SetDrawColor(unpack(Theme and Theme.colour.inputBg or { 0, 0, 0 }))
 		DrawImage(nil, x + 1, y + width, width - 2, height - width * 2)
 	end
 	-- Draw knob
 	if enabled then
-		if self.dragging or mOverComp == "KNOB" then
+		if Theme then
+			SetDrawColor(unpack((self.dragging or mOverComp == "KNOB") and Theme.colour.highlight or Theme.colour.panelBorder))
+		elseif self.dragging or mOverComp == "KNOB" then
 			SetDrawColor(1, 1, 1)
 		else
 			SetDrawColor(0.5, 0.5, 0.5)

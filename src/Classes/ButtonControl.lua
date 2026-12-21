@@ -44,24 +44,28 @@ function ButtonClass:Draw(viewPort, noTooltip)
 	local enabled = self:IsEnabled()
 	local mOver = self:IsMouseOver()
 	local locked = self:GetProperty("locked")
-	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
-	elseif mOver or locked then
-		SetDrawColor(1, 1, 1)
-	else
-		SetDrawColor(0.5, 0.5, 0.5)
+	local state = not enabled and "disabled" or ((self.clicked and mOver) or locked) and "active" or mOver and "hover" or "normal"
+	local drewTheme = Theme and (self.isTab and Theme:DrawTab(locked and true or false, x, y, width, height) or Theme:DrawButton(state, x, y, width, height))
+	if not drewTheme then
+		if not enabled then
+			SetDrawColor(0.33, 0.33, 0.33)
+		elseif mOver or locked then
+			SetDrawColor(1, 1, 1)
+		else
+			SetDrawColor(0.5, 0.5, 0.5)
+		end
+		DrawImage(nil, x, y, width, height)
+		if not enabled then
+			SetDrawColor(0, 0, 0)
+		elseif self.clicked and mOver then
+			SetDrawColor(0.5, 0.5, 0.5)
+		elseif mOver or locked then
+			SetDrawColor(0.33, 0.33, 0.33)
+		else
+			SetDrawColor(0, 0, 0)
+		end
+		DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	end
-	DrawImage(nil, x, y, width, height)
-	if not enabled then
-		SetDrawColor(0, 0, 0)
-	elseif self.clicked and mOver then
-		SetDrawColor(0.5, 0.5, 0.5)
-	elseif mOver or locked then
-		SetDrawColor(0.33, 0.33, 0.33)
-	else
-		SetDrawColor(0, 0, 0)
-	end
-	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	if self.image then
 		if enabled then
 			SetDrawColor(1, 1, 1)
@@ -74,7 +78,15 @@ function ButtonClass:Draw(viewPort, noTooltip)
 			DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 		end
 	end
-	if enabled then
+	if Theme then
+		if not enabled then
+			SetDrawColor(unpack(Theme.colour.textDisabled))
+		elseif mOver or locked then
+			SetDrawColor(unpack(Theme.colour.textHighlight))
+		else
+			SetDrawColor(unpack(Theme.colour.text))
+		end
+	elseif enabled then
 		SetDrawColor(1, 1, 1)
 	else
 		SetDrawColor(0.33, 0.33, 0.33)
@@ -90,7 +102,7 @@ function ButtonClass:Draw(viewPort, noTooltip)
 		DrawImageQuad(nil, x + width * 0.7, y + height * 0.2, x + width * 0.8, y + height * 0.3, x + width * 0.3, y + height * 0.8, x + width * 0.2, y + height * 0.7)
 	else
 		local overSize = self.overSizeText or 0
-		DrawString(x + width / 2, y + 2 - overSize, "CENTER_X", height - 4 + overSize * 2, "VAR", label)
+		DrawString(x + width / 2, y + 3 - overSize, "CENTER_X", height - 6 + overSize * 2, "VAR", label)
 	end
 	if mOver then
 		if not noTooltip or self.forceTooltip then

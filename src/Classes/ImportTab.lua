@@ -597,6 +597,24 @@ function ImportTabClass:Draw(viewPort, inputEvents)
 	self.width = viewPort.width
 	self.height = viewPort.height
 
+	local secChar = self.controls.sectionCharImport
+	local secBuild = self.controls.sectionBuild
+	local secExport = self.controls.sectionPoE2Export
+	if viewPort.width >= 1340 then
+		secChar.x = 14
+		secChar.width = 650
+		secBuild.width = 650
+		secExport:SetAnchor("TOPLEFT", self, "TOPLEFT", 678, 18)
+		secExport.width = 650
+	else
+		local w = m_max(650, math.min(760, viewPort.width - 28))
+		secChar.x = 14
+		secChar.width = w
+		secBuild.width = w
+		secExport:SetAnchor("TOPLEFT", secBuild, "BOTTOMLEFT", 0, 18, true)
+		secExport.width = w
+	end
+
 	self:ProcessControlsInput(inputEvents, viewPort)
 
 	main:DrawBackground(viewPort)

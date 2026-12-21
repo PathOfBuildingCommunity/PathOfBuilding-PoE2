@@ -247,29 +247,44 @@ function EditClass:Draw(viewPort, noTooltip)
 	local width, height = self:GetSize()
 	local enabled = self:IsEnabled()
 	local mOver = self:IsMouseOver()
-	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
-	elseif mOver then
-		SetDrawColor(1, 1, 1)
-	elseif self.borderFunc then
-		local r, g, b = self.borderFunc()
-		SetDrawColor(r, g, b)
-	else
-		SetDrawColor(0.5, 0.5, 0.5)
-	end
-	DrawImage(nil, x, y, width, height)
-	if not enabled then
-		SetDrawColor(0, 0, 0)
-	elseif self.hasFocus or mOver then
-		if self.lineHeight then
-			SetDrawColor(0.1, 0.1, 0.1)
+	if Theme then
+		local state = not enabled and "disabled" or (self.hasFocus or mOver) and "hover" or "normal"
+		local borderCol
+		if enabled and not mOver and self.borderFunc then
+			borderCol = { self.borderFunc() }
+		end
+		if self.lineHeight and not borderCol then
+			if not Theme:DrawPanelSection(x, y, width, height) then
+				Theme:DrawInputBox(x, y, width, height, state, borderCol)
+			end
 		else
-			SetDrawColor(0.15, 0.15, 0.15)
+			Theme:DrawInputBox(x, y, width, height, state, borderCol)
 		end
 	else
-		SetDrawColor(0, 0, 0)
+		if not enabled then
+			SetDrawColor(0.33, 0.33, 0.33)
+		elseif mOver then
+			SetDrawColor(1, 1, 1)
+		elseif self.borderFunc then
+			local r, g, b = self.borderFunc()
+			SetDrawColor(r, g, b)
+		else
+			SetDrawColor(0.5, 0.5, 0.5)
+		end
+		DrawImage(nil, x, y, width, height)
+		if not enabled then
+			SetDrawColor(0, 0, 0)
+		elseif self.hasFocus or mOver then
+			if self.lineHeight then
+				SetDrawColor(0.1, 0.1, 0.1)
+			else
+				SetDrawColor(0.15, 0.15, 0.15)
+			end
+		else
+			SetDrawColor(0, 0, 0)
+		end
+		DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	end
-	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	local textX = x + 2
 	local textY = y + 2
 	local textHeight = self.lineHeight or (height - 4)

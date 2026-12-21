@@ -106,7 +106,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	local miscTooltip = new("Tooltip"):Tooltip()
 
 	-- Controls: top bar, left side
-	self.anchorTopBarLeft = new("Control"):Control(nil, { 4, 4, 0, 20 })
+	self.anchorTopBarLeft = new("Control"):Control(nil, { 8, 7, 0, 20 })
 	self.controls.back = new("ButtonControl"):ButtonControl({ "LEFT", self.anchorTopBarLeft, "RIGHT" }, { 0, 0, 60, 20 }, "<< Back", function()
 		if self.unsaved then
 			self:OpenSavePopup("LIST")
@@ -145,11 +145,17 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.controls.buildName.Draw = function(control)
 		local x, y = control:GetPos()
 		local width, height = control:GetSize()
-		SetDrawColor(0.5, 0.5, 0.5)
-		DrawImage(nil, x + 91, y, self.strWidth + 6, 20)
-		SetDrawColor(0, 0, 0)
-		DrawImage(nil, x + 92, y + 1, self.strWidth + 4, 18)
-		SetDrawColor(1, 1, 1)
+		if not (Theme and Theme:DrawInputBox(x + 91, y, self.strWidth + 6, 20, "normal")) then
+			SetDrawColor(0.5, 0.5, 0.5)
+			DrawImage(nil, x + 91, y, self.strWidth + 6, 20)
+			SetDrawColor(0, 0, 0)
+			DrawImage(nil, x + 92, y + 1, self.strWidth + 4, 18)
+		end
+		if Theme then
+			SetDrawColor(unpack(Theme.colour.text))
+		else
+			SetDrawColor(1, 1, 1)
+		end
 		SetViewport(x, y + 2, self.strWidth + 94, 16)
 		DrawString(0, 0, "LEFT", 16, "VAR", "Current build:  "..self.buildName)
 		SetViewport()
@@ -169,11 +175,11 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		return buildNameConditional() and -196 or 8
 	end
 	self.controls.buildName.y = function()
-		return buildNameConditional() and 32 or 0
+		return buildNameConditional() and 38 or 0
 	end
 
 	-- Controls: top bar, right side
-	self.anchorTopBarRight = new("Control"):Control(nil, { function() return main.screenW / 2 + self.controls.characterLevel.width + 10 end, 4, 0, 20 })
+	self.anchorTopBarRight = new("Control"):Control(nil, { function() return main.screenW / 2 + self.controls.characterLevel.width + 10 end, 7, 0, 20 })
 
 	local function getPointDisplayX() -- I had it hardcoded to -323 before switching to the control sizing
 		return - (23 + self.controls.pointDisplay:GetSize() + self.controls.levelScalingButton:GetSize() + self.controls.characterLevel:GetSize())
@@ -185,11 +191,17 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.controls.pointDisplay.Draw = function(control)
 		local x, y = control:GetPos()
 		local width, height = control:GetSize()
-		SetDrawColor(1, 1, 1)
-		DrawImage(nil, x, y, width, height)
-		SetDrawColor(0, 0, 0)
-		DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
-		SetDrawColor(1, 1, 1)
+		if not (Theme and Theme:DrawInputBox(x, y, width, height, "active")) then
+			SetDrawColor(1, 1, 1)
+			DrawImage(nil, x, y, width, height)
+			SetDrawColor(0, 0, 0)
+			DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
+		end
+		if Theme then
+			SetDrawColor(unpack(Theme.colour.text))
+		else
+			SetDrawColor(1, 1, 1)
+		end
 		DrawString(x + 4, y + 2, "LEFT", 16, "FIXED", control.str)
 		if control:IsMouseInBounds() then
 			SetDrawLayer(nil, 10)
@@ -317,9 +329,9 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.extraSaveStats = displayStatsModule.extraSaveStats
 
 	-- Controls: Side bar
-	self.anchorSideBar = new("Control"):Control(nil, { 4, 60, 0, 0 })
+	self.anchorSideBar = new("Control"):Control(nil, { 10, 68, 0, 0 })
 	self.anchorSideBar.y = function()
-		return buildNameConditional() and 60 or 36
+		return buildNameConditional() and 70 or 44
 	end
 
 	self.controls.modeImport = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.anchorSideBar, "TOPLEFT" }, { 0, 0, 134, 20 }, "Import/Export Build", function()
@@ -1425,12 +1437,15 @@ function buildMode:OnFrame(inputEvents)
 	self:RefreshSkillSelectControls(self.controls, self.mainSocketGroup, "")
 
 	-- Draw contents of current tab
-	local sideBarWidth = 312
+	local sideBarWidth = Theme and Theme.SIDEBAR_W or 312
+	local topBarH = Theme and Theme.TOPBAR_H or 28
+	local divSize = Theme and Theme.DIVIDER_SIZE or 4
+	local topTotal = topBarH + divSize
 	local tabViewPort = {
 		x = sideBarWidth,
-		y = 32,
+		y = topTotal,
 		width = main.screenW - sideBarWidth,
-		height = main.screenH - 32
+		height = main.screenH - topTotal
 	}
 	if self.viewMode == "IMPORT" then
 		self.importTab:Draw(tabViewPort, inputEvents)
@@ -1464,17 +1479,29 @@ function buildMode:OnFrame(inputEvents)
 	SetDrawLayer(5)
 
 	-- Draw top bar background
-	SetDrawColor(0.2, 0.2, 0.2)
-	DrawImage(nil, 0, 0, main.screenW, 28)
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, 0, 28, main.screenW, 4)
-	DrawImage(nil, main.screenW/2 - 2, 0, 4, 28)
+	if not (Theme and Theme:DrawTopBar(0, 0, main.screenW, topBarH)) then
+		SetDrawColor(0.2, 0.2, 0.2)
+		DrawImage(nil, 0, 0, main.screenW, topBarH)
+	end
+	if not (Theme and Theme:DrawDividerH(0, topBarH, main.screenW, divSize)) then
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, 0, topBarH, main.screenW, divSize)
+	end
+	if not (Theme and Theme:DrawDividerV(main.screenW / 2 - 2, 2, 4, topBarH - 4)) then
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, main.screenW / 2 - 2, 2, 4, topBarH - 4)
+	end
 
 	-- Draw side bar background
-	SetDrawColor(0.1, 0.1, 0.1)
-	DrawImage(nil, 0, 32, sideBarWidth - 4, main.screenH - 32)
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, sideBarWidth - 4, 32, 4, main.screenH - 32)
+	local bottomBarH = main.mainBarHeight or (Theme and Theme.BOTTOMBAR_BASE_H or 58)
+	if not (Theme and Theme:DrawPanelSidebar(0, topTotal, sideBarWidth - divSize, main.screenH - topTotal - bottomBarH)) then
+		SetDrawColor(0.1, 0.1, 0.1)
+		DrawImage(nil, 0, topTotal, sideBarWidth - divSize, main.screenH - topTotal - bottomBarH)
+	end
+	if not (Theme and Theme:DrawDividerV(sideBarWidth - divSize, topTotal, divSize, main.screenH - topTotal)) then
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, sideBarWidth - divSize, topTotal, divSize, main.screenH - topTotal)
+	end
 
 
 	local hovered = self.controls.statBox and self.controls.statBox.hoveredLine
