@@ -1375,8 +1375,8 @@ local function addMinionModifiers(modList, skillCfg, minion)
 	end
 end
 
-local function setSpectreSource(modList, sourceSkill, activeSkill, castingMinion)
-	if activeSkill.skillFlags.spectre then
+local function setSpectreSource(modList, sourceSkill, skillFlags, castingMinion)
+	if skillFlags.spectre then
 		local source = "Spectre:"
 		if sourceSkill then
 			source = source .. sourceSkill .. " - " .. castingMinion.minionData.name
@@ -2939,7 +2939,7 @@ function calcs.perform(env, skipEHP)
 										local srcList = new("ModList"):ModList()
 										srcList:ScaleAddList(buff.modList, mult)
 										srcList:ScaleAddList(extraAuraModList, mult)
-										setSpectreSource(srcList, buff.name, activeSkill, castingMinion)
+										setSpectreSource(srcList, buff.name, skillFlags, castingMinion)
 										mergeBuff(srcList, buffs, buff.name)
 									end
 								end
@@ -2954,7 +2954,7 @@ function calcs.perform(env, skipEHP)
 										local srcList = new("ModList"):ModList()
 										srcList:ScaleAddList(buff.modList, mult)
 										srcList:ScaleAddList(extraAuraModList, mult)
-										setSpectreSource(srcList, buff.name, activeSkill, castingMinion)
+										setSpectreSource(srcList, buff.name, skillFlags, castingMinion)
 										mergeBuff(srcList, minionBuffs, buff.name)
 									end
 								end
@@ -2964,7 +2964,7 @@ function calcs.perform(env, skipEHP)
 								local newModList = new("ModList"):ModList()
 								newModList:AddList(buff.modList)
 								newModList:AddList(extraAuraModList)
-								setSpectreSource(newModList, buff.name, activeSkill, castingMinion)
+								setSpectreSource(newModList, buff.name, skillFlags, castingMinion)
 								if buffExports["Aura"][buff.name] then
 									buffExports["Aura"][buff.name.."_Debuff"] = buffExports["Aura"][buff.name]
 								end
@@ -3003,7 +3003,7 @@ function calcs.perform(env, skipEHP)
 											end
 										end
 									end
-									setSpectreSource(srcList, nil, activeSkill, castingMinion)
+									setSpectreSource(srcList, nil, skillFlags, castingMinion)
 									mergeBuff(srcList, buffs, "Totem "..buff.name)
 								end
 							end
