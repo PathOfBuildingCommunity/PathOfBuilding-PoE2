@@ -29,6 +29,29 @@ describe("TestAilments", function()
 		assert.are.equals(1.1, build.calcsTab.mainOutput.PoisonEffMult)
 	end)
 
+	it("separates Swift Affliction skill and ailment duration penalties", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.configTab.input.customMods = "50% reduced Skill Effect Duration"
+		build.configTab:BuildModList()
+
+		local function checkCloud(name, id, poisonDuration)
+			build.skillsTab:PasteSocketGroup(name .. " 20/0  1\nSwift Affliction I 1/0  1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+			group.gemList[1].statSet = { [id] = 2 }
+			runCallback("OnFrame")
+
+			local output = build.calcsTab.mainOutput
+			assert.are.equals(0.4, output.DurationMod)
+			assert.are.near(poisonDuration, output.PoisonDuration, 1e-9)
+		end
+
+		-- Both skills have 50% reduced and 20% less skill duration. Only Poisonburst applies these to its poison as well.
+		checkCloud("Poisonburst Arrow", "PoisonBurstArrowPlayer", 4 * 0.5 * 0.8 * 0.8)
+		checkCloud("Gas Arrow", "GasArrowPlayer", 4 * 0.8)
+	end)
+
 	it("uses damage after enemy resistance for the chance to Shock", function()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1\n")
 		build.configTab.input.enemyLightningResist = 0
