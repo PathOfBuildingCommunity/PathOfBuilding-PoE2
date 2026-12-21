@@ -1041,14 +1041,14 @@ describe("TestSkills", function()
 		assert.are.equals(0, minion.mainSkill.skillModList:Sum("MORE", minion.mainSkill.skillCfg, "Damage"))
 	end)
 
-	it("does not apply minion offensive multiplier to spectre or companion added damage", function()
+	it("applies minion offensive multiplier to spectre and companion added damage", function()
 		for _, skill in ipairs({ "Spectre: Lightless Abomination 20/0  1", "Companion: Lightless Abomination 20/0  1" }) do
 			newBuild()
 			build.skillsTab:PasteSocketGroup(skill)
 			runCallback("OnFrame")
 
 			local minion = build.calcsTab.mainEnv.minion
-			assert.are.equals(0, minion.mainSkill.skillModList:Sum("MORE", minion.mainSkill.skillCfg, "AddedDamage"))
+			assert.are.near((minion.minionData.damage - 1) * 100, minion.mainSkill.skillModList:Sum("MORE", minion.mainSkill.skillCfg, "AddedDamage"), 0.0001)
 		end
 	end)
 
