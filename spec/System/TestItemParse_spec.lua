@@ -2301,6 +2301,7 @@ describe("TestAdvancedItemParse #item", function()
 				assert.is_false(hasLineAnywhere(item, "Darkness howls"))
 				assert.is_false(hasLineAnywhere(item, "The moon listens"))
 				assert.are.equals("Grants Skill: Level 19 Discipline", item.implicitModLines[1].line)
+				assert.are.equals("Grants Skill: Level 19 Azmerian Wolf", item.implicitModLines[2].line)
 			end
 		end)
 
