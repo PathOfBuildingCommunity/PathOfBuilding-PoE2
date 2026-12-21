@@ -118,7 +118,15 @@ function calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill)
 		return false
 	end
 	
-	local summon = activeSkill.summonSkill and not activeSkill.socketGroup and activeSkill.summonSkill
+	local summon = activeSkill.summonSkill
+	if summon and activeSkill.socketGroup then
+		-- Block "Cannot Support Skills used by Minions" supports, except for the support part of
+		-- the meta minion gem
+		if grantedEffect.ignoreMinionTypes and grantedEffect ~= summon.minionSkillGroup.support then
+			return false
+		end
+		summon = nil
+	end
 	local effectiveSkillTypes = summon and summon.skillTypes or activeSkill.skillTypes
 	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (summon and summon.minionSkillTypes or activeSkill.minionSkillTypes)
 	

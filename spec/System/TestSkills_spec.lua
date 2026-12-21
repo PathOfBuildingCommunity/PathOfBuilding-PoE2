@@ -407,7 +407,7 @@ describe("TestSkills", function()
 			{ skill = "SpiritVesselPlayer Spirit Vessel", expected = "Furious Slam" },
 		}) do
 			newBuild()
-			build.skillsTab:PasteSocketGroup("skillId:" .. summon.skill .. " 19/0  1\nSpark 12/0  1\nFurious Slam 12/0  1")
+			build.skillsTab:PasteSocketGroup("skillId:" .. summon.skill .. " 19/0  1\nSpark 12/0  1\nFurious Slam 12/0  1\nZenith II 1/0  1")
 			runCallback("OnFrame")
 			local env = build.calcsTab.mainEnv
 			assert.equals(1, #env.player.activeSkillList)
@@ -415,8 +415,18 @@ describe("TestSkills", function()
 			assert.equals(summon.expected, env.minion.mainSkill.activeEffect.grantedEffect.name)
 			assert.is_true(env.minion.output.TotalDPS > 0)
 			if summon.expected == "Spark" then
-				assert.is_true(env.player.output.ManaCost > 0)
+				local manaCost = env.player.output.ManaCost
+				assert.is_true(manaCost > 0)
 				assert.equals(env.minion.output.ManaPerSecondCost, env.player.output.ManaPerSecondCost)
+				assert.is_true(env.minion.mainSkill.skillTypes[SkillType.SupportedByDemonMagus])
+
+				local gems = build.skillsTab.socketGroupList[1].gemList
+				assert.is_falsy(gems[4].supportEffect.isSupporting[gems[2]])
+				gems[4].enabled = false
+				build.buildFlag = true
+				runCallback("OnFrame")
+				env = build.calcsTab.mainEnv
+				assert.equals(manaCost, env.player.output.ManaCost)
 			end
 			env.minion.mainSkill.activeEffect.srcInstance.enabled = false
 			build.buildFlag = true
