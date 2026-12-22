@@ -173,7 +173,7 @@ function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build
 end
 
 local function canExclude(build, node)
-	return build.calcsTab.best and not node.alloc and not node.ascendancyName and not node.isFreeAllocate
+	return (build.treeTab.travel or build.calcsTab.best) and not node.alloc and not node.ascendancyName and not node.isFreeAllocate
 		and not node.isMultipleChoiceOption and node.type ~= "Mastery" and node.path and #node.path > 0
 		and not build.calcsTab.mainEnv.grantedPassives[node.id]
 end
@@ -595,8 +595,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					spec.nodeNotes[nodeId] = text
 					build.modFlag = true
 				end)
-			elseif self.showHeatMap and not hotkeyPressed and canExclude(build, hoverNode) then
-				build.calcsTab:ToggleBestExclusion(hoverNode.id)
+			elseif not hotkeyPressed and canExclude(build, hoverNode) then
+				build.treeTab:ToggleSearchExclusion(hoverNode.id)
 			elseif hoverNode.alloc and hoverNode.isMultipleChoiceVariant then
 				build.treeTab:ModifyVariantPopup(hoverNode)
 			elseif hoverNode.alloc and (hoverNode.type == "Socket" or hoverNode.containJewelSocket) then
@@ -716,6 +716,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		build.calcsTab.best = nil
 	end
 	local best = build.calcsTab.best
+	local search = build.treeTab.travel or best
 	local travel = build.treeTab.travel and build.treeTab.travel.plan
 	local added = travel and travel.add or best and best.nodes
 	local removed = travel and travel.remove
@@ -1076,7 +1077,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 
 		-- Determine color for the base artwork
-		local excluded = best and best.excluded and best.excluded[nodeId] and not node.alloc
+		local excluded = search and search.excluded and search.excluded[nodeId] and not node.alloc
 		if added and added[node] then
 			SetDrawColor(0, 1, 0)
 		elseif removed and removed[node] then
@@ -1288,11 +1289,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			-- Draw tooltip
 			SetDrawLayer(nil, 100)
 			local size = m_floor(node.size * scale)
-			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, best ~= nil, excluded) then
+			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, search ~= nil, excluded) then
 				self:AddNodeTooltip(self.tooltip, node, build, incSmallPassiveSkillEffect)
 				if canExclude(build, node) then
-					self.tooltip:AddLine(14, excluded and "^1Excluded from Show Best. Right-click to allow again."
-						or colorCodes.TIP.."Right-click to exclude from Show Best.")
+					self.tooltip:AddLine(14, excluded and "^1Excluded from this search. Right-click to allow again."
+						or colorCodes.TIP.."Right-click to exclude from this search.")
 				end
 			end
 			self.tooltip.center = true

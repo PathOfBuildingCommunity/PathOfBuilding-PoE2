@@ -184,16 +184,18 @@ function TreeTabClass:TreeTab(build)
 	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
 
 	local optimizerWidth = m_max(76, DrawStringWidth(16, "VAR", "Cancel 88%") + 12)
+	local exclusionTip = "Right-click an unallocated passive to exclude it or allow it again."
+	local noGainTip = "No improvement found. Right-click a crossed-out passive to allow it again or click to close."
 	self.controls.optimizeLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 0, 16 }, "^7Optimize:")
 	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.optimizeLabel, "RIGHT" }, { 6, 0, optimizerWidth, 20 }, function()
 		if not self.travel or self.travel.mode then return "Pathing" end
-		return self.travel.plan and "Apply" or "Cancel"
+		return self.travel.plan and "Apply" or self.travel.thread and "Cancel" or "No Gain"
 	end, function() self:OptimizeTree() end)
 	self.controls.optimizeTree.tooltipText = function()
 		if not self.travel or self.travel.mode then
-			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems."
+			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems.\n" .. exclusionTip
 		elseif not self.travel.plan then
-			return "Looking for shorter routes. Click to cancel."
+			return self.travel.thread and "Looking for shorter routes. Click to cancel." or noGainTip
 		end
 		local saved = self.travel.plan.saved
 		return s_format("Save %d passive point%s. Green adds nodes, red refunds them.\nYou may lose attributes. Press Esc to discard or Ctrl+Z after applying to undo.", saved, saved == 1 and "" or "s")
@@ -202,19 +204,21 @@ function TreeTabClass:TreeTab(build)
 	local function optimizationButton(anchor, mode, objective)
 		local button = new("ButtonControl"):ButtonControl({ "LEFT", anchor, "RIGHT" }, { 4, 0, optimizerWidth, 20 }, function()
 			if not self.travel or self.travel.mode ~= mode then return mode end
-			return self.travel.plan and "Apply" or s_format("Cancel %d%%", self.travel.progress)
+			return self.travel.plan and "Apply" or self.travel.thread and s_format("Cancel %d%%", self.travel.progress) or "No Gain"
 		end, function() self:OptimizeTree(mode) end)
 		button.tooltipFunc = function(tooltip)
 			local search = self.travel
 			local active = search and search.mode == mode
 			local plan = active and search.plan
-			if not tooltip:CheckForUpdate(mode, active, plan, self.build.outputRevision) then return end
+			local running = active and search.thread ~= nil
+			if not tooltip:CheckForUpdate(mode, active, plan, running, self.build.outputRevision) then return end
 			if not active then
 				tooltip:AddLine(14, "Reallocate " .. mode:lower() .. " points to improve " .. objective .. ".")
 				tooltip:AddLine(14, "^8Keeps the same point count and all attribute travel nodes.")
 				tooltip:AddLine(14, "^8Mixed passives follow nearby allocated small passives, defaulting to Offense.")
+				tooltip:AddLine(14, colorCodes.TIP .. exclusionTip)
 			elseif not plan then
-				tooltip:AddLine(14, "Comparing allocations. Click to cancel.")
+				tooltip:AddLine(14, running and "Comparing allocations. Click to cancel." or noGainTip)
 			else
 				local calc, base = self.build.calcsTab:GetMiscCalculator()
 				local after = calc({ addNodes = plan.add, removeNodes = plan.remove })
@@ -318,8 +322,9 @@ function TreeTabClass:TreeTab(build)
 		return best.count > 0 and "Hide Best" or "No Gain"
 	end, function()
 		local calcs = self.build.calcsTab
+		local excluded = self.travel and self.travel.excluded
 		self.travel = nil
-		calcs.best = not calcs.best and { } or nil
+		calcs.best = not calcs.best and { excluded = excluded } or nil
 	end)
 	self.controls.showBest.enabled = function()
 		return self.build.calcsTab.best ~= nil or self.build.calcsTab:GetBestPointBudget() > 0
@@ -340,7 +345,7 @@ function TreeTabClass:TreeTab(build)
 		return detail .. "\n" .. target .. "\nCompares promising combinations without allocating any passives."
 			.. "\nRight-click an unallocated node to exclude it. A red X marks each exclusion."
 			.. "\nRight-click again to allow it."
-			.. "\nExclusions clear when Show Best ends."
+			.. "\nExclusions carry over to Optimize and clear when you close or apply the preview."
 	end
 
 	local function canAllocateBest(mode)
@@ -525,15 +530,36 @@ function TreeTabClass:OptimizationSummary(plan)
 	return s_format("Swap %d point%s     %s", plan.count, plan.count == 1 and "" or "s", gain)
 end
 
+-- Only the active preview owns exclusions. Carry IDs between searches, but
+-- never reuse a running coroutine or an Apply plan after a right-click.
+function TreeTabClass:StartOptimization(mode, excluded)
+	local spec = self.build.spec
+	self.build.calcsTab.best = nil
+	self.travel = {
+		spec = spec, revision = self.build.outputRevision, undo = spec.undo[1],
+		thread = coroutine.create(optimizeTree), mode = mode, progress = 0, excluded = excluded,
+	}
+end
+
+function TreeTabClass:ToggleSearchExclusion(id)
+	local search = self.travel or self.build.calcsTab.best
+	if not search then return end
+	local excluded = search.excluded or { }
+	excluded[id] = not excluded[id] or nil
+	if not next(excluded) then excluded = nil end
+	if self.travel then
+		self:StartOptimization(search.mode, excluded)
+	else
+		self.build.calcsTab.best = { excluded = excluded }
+	end
+end
+
 function TreeTabClass:OptimizeTree(mode)
 	local spec, search = self.build.spec, self.travel
 	self.travel = nil
 	if not search or search.mode ~= mode then
-		self.build.calcsTab.best = nil
-		self.travel = {
-			spec = spec, revision = self.build.outputRevision, undo = spec.undo[1],
-			thread = coroutine.create(optimizeTree), mode = mode, progress = 0,
-		}
+		local previous = search or self.build.calcsTab.best
+		self:StartOptimization(mode, previous and previous.excluded)
 	elseif search.plan and currentTravelSearch(self.build, search) then
 		if spec:ApplyTravelPlan(search.plan) then
 			self.build.buildFlag = true
@@ -560,7 +586,7 @@ function TreeTabClass:UpdateTravelSearch()
 				coroutine.yield()
 				start = GetTime()
 			end
-		end, search.mode)
+		end, search.mode, search.excluded)
 		-- Show Best's planner dispatches independent jobs on the main stack.
 		while ok and type(plan) == "function" do
 			if not coroutine.running() then pcall(plan) end
@@ -571,7 +597,8 @@ function TreeTabClass:UpdateTravelSearch()
 			if launch.devMode then error(plan) end
 			t_insert(main.toastMessages, "Could not optimise this tree.")
 		elseif coroutine.status(search.thread) == "dead" then
-			if plan then
+			if plan or search.excluded then
+				-- Keep the crosses clickable even if the last exclusion ruled out every improvement.
 				search.thread, search.plan = nil, plan
 			else
 				self.travel = nil
@@ -825,6 +852,7 @@ function TreeTabClass:SetActiveSpec(specId, deferSync)
 	local curSpec = self.specList[self.activeSpec]
 	if prevSpec and prevSpec ~= curSpec and self.build.calcsTab then
 		self.build.calcsTab.best = nil
+		self.travel = nil
 	end
 	data.setJewelRadiiGlobally(curSpec.treeVersion)
 	self.build.spec = curSpec

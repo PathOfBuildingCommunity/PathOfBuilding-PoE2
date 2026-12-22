@@ -12,7 +12,7 @@ end
 
 -- Keep the component connected to the active class. Remote allocations and
 -- weapon-specific branches stay where they are, including their attachment points.
-local function graph(spec, env, mode)
+local function graph(spec, env, mode, excluded)
 	local root
 	for _, node in pairs(spec.allocNodes) do
 		if node.type == "ClassStart" then
@@ -43,6 +43,9 @@ local function graph(spec, env, mode)
 	end
 	local travel, minor, wanted, eligible = { }, { }, { }, { }
 	local function classify(node)
+		-- Remove excluded candidates before building links so they cannot
+		-- connect two branches or substitute for an equivalent small passive.
+		if excluded and excluded[node.id] and not node.alloc then return end
 		if node.type ~= "Normal" and not (mode and (node.type == "Notable" or node.type == "Keystone")) then return end
 		if locked[node] or not ordinary(node) or node.id >= 65536
 			or (node.alloc and not original[node]) or env.grantedPassives[node.id] or node.isGrantedPassive
@@ -246,8 +249,8 @@ local function nextChoices(links, chosen, blocked, required, missing)
 	return smallest
 end
 
-return function(spec, env, checkpoint, mode)
-	local root, original, travel, minor, links, eligible = graph(spec, env, mode)
+return function(spec, env, checkpoint, mode, excluded)
+	local root, original, travel, minor, links, eligible = graph(spec, env, mode, excluded)
 	if not root then return end
 	if mode then
 		return optimizeAllocation(spec.build.calcsTab, mode, checkpoint, {

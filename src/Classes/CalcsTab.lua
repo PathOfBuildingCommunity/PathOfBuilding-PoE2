@@ -621,15 +621,6 @@ function CalcsTabClass:GetBestPointBudget()
 	return self.nodePowerMaxDepth or self.build.remainingPassivePoints or 0
 end
 
-function CalcsTabClass:ToggleBestExclusion(id)
-	-- The live and class-start searches use different node objects. Keep
-	-- IDs on this Show Best session only, never on the build or the spec.
-	local excluded = self.best.excluded or { }
-	excluded[id] = not excluded[id] or nil
-	-- Drop any running coroutine and stale allocation before the next frame.
-	self.best = { excluded = next(excluded) and excluded }
-end
-
 -- With All, allocating part of the winning tree shouldn't change which plans
 -- reach the shortlist. Reproduce the class-start search on a separate spec.
 -- Never change the live tree, even while the coroutine is suspended.

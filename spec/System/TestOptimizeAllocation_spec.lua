@@ -89,8 +89,8 @@ describe("Reallocate offensive and defensive passives", function()
 		end
 		return n
 	end
-	local function run(mode)
-		return optimize(spec, env, function() end, mode)
+	local function run(mode, excluded)
+		return optimize(spec, env, function() end, mode, excluded)
 	end
 	before_each(function()
 		local calcs = { }
@@ -120,6 +120,9 @@ describe("Reallocate offensive and defensive passives", function()
 		assert.is_nil(off.remove[mixed])
 		assert.is_true(def.remove[mixed] and def.add[guard])
 		assert.is_nil(def.remove[isolated])
+		local excluded = { [attack.id] = true, [guard.id] = true }
+		assert.is_nil(run("Offense", excluded))
+		assert.is_nil(run("Defense", excluded))
 	end)
 
 	it("protects travel, other roles, sockets and weapon set anchors", function()
@@ -163,6 +166,7 @@ describe("Reallocate offensive and defensive passives", function()
 		assert.is_true(plan.remove[old] and plan.remove[goal])
 		assert.is_true(plan.add[new] and plan.add[better])
 		assert.is_nil(plan.remove[utility])
+		assert.is_nil(run("Offense", { [new.id] = true }))
 	end)
 
 	it("rejects disconnected swaps even if an alternate connection exists", function()
@@ -246,6 +250,16 @@ describe("Reallocate offensive and defensive passives", function()
 			end)
 			_G.GetTime = originalTime
 			assert(ok, err)
+			assert.are.equal("Apply", button:GetProperty("label"))
+			-- A right-click invalidates Apply immediately, even with the heatmap off.
+			local blocked = next(tab.travel.plan.add)
+			tab:ToggleSearchExclusion(blocked.id)
+			assert.are.equal("Cancel 0%", button:GetProperty("label"))
+			while tab.travel.thread do tab:UpdateTravelSearch() end
+			assert.is_falsy(tab.travel.plan and tab.travel.plan.add[blocked])
+			tab:ToggleSearchExclusion(blocked.id)
+			while tab.travel.thread do tab:UpdateTravelSearch() end
+			assert.is_nil(tab.travel.excluded)
 			assert.are.equal("Apply", button:GetProperty("label"))
 			local plan = tab.travel.plan
 			local calc, baseOutput = build.calcsTab:GetMiscCalculator()

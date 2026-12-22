@@ -23,8 +23,8 @@ describe("Optimize tree", function()
 			table.insert(b.linked, a)
 		end
 	end
-	local function search()
-		return optimize(spec, env, function() end)
+	local function search(excluded)
+		return optimize(spec, env, function() end, nil, excluded)
 	end
 	before_each(function()
 		spec = { nodes = { }, allocNodes = { }, hashOverrides = { }, ignoredNodes = { } }
@@ -44,6 +44,7 @@ describe("Optimize tree", function()
 		assert.are.equal(5, plan.saved)
 		assert.is_true(plan.add[joint])
 		assert.is_false(joint.alloc)
+		assert.is_nil(search({ [joint.id] = true }))
 		for n in pairs(plan.remove) do
 			assert.is_true(n.isAttribute)
 			assert.is_true(n.alloc)
@@ -59,6 +60,7 @@ describe("Optimize tree", function()
 		local plan = search()
 		assert.are.equal(2, plan.saved)
 		assert.is_true(plan.remove[a] and plan.remove[b] and plan.add[x] and plan.add[y])
+		assert.is_nil(search({ [x.id] = true }))
 	end)
 
 	it("can move disconnected minor bonuses together to eliminate a travel point", function()
