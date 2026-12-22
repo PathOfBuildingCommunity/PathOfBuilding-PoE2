@@ -40,6 +40,48 @@ describe("TestAttacks", function()
 		assert.are.near(1.2 / 0.8, build.calcsTab.mainOutput.Speed / normalStrikesRate, 0.0001)
 	end)
 
+	it("uses Explosive Concoction's own damage and attack time while keeping added attack damage", function()
+		build.skillsTab:PasteSocketGroup("skillId:ExplosiveConcoctionPlayer Explosive Concoction 1/0  1")
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Rare
+			Test Ring
+			Ruby Ring
+			Adds 7 to 12 Physical Damage to Attacks
+			Adds 3 to 5 Fire Damage to Attacks
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.configTab.input.customMods = "Adds 100 to 200 Physical Damage to Unarmed Attacks\n100% increased Attack Speed with Unarmed Attacks"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(7, output.MainHand.PhysicalMinBase)
+		assert.are.equals(12, output.MainHand.PhysicalMaxBase)
+		assert.are.equals(17 + 3, output.MainHand.FireMinBase)
+		assert.are.equals(25 + 5, output.MainHand.FireMaxBase)
+		assert.are.near(0.85 / 0.714, output.Speed, 0.0001)
+	end)
+
+	it("shows DPS for one Explosive Concoction Mini Flask and prevents it from Igniting", function()
+		build.skillsTab:PasteSocketGroup("skillId:ExplosiveConcoctionPlayer Explosive Concoction 20/0  1")
+		runCallback("OnFrame")
+		assert.is_true(build.calcsTab.mainOutput.IgniteDPS > 0)
+
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		gem.statSet = { ExplosiveConcoctionPlayer = 2 }
+		local function miniFlaskDPS(quality)
+			gem.quality = quality
+			build.buildFlag = true
+			runCallback("OnFrame")
+			local output = build.calcsTab.mainOutput
+			assert.are.equals(0, output.IgniteDPS or 0)
+			assert.is_true(output.TotalDPS > 0)
+			return output.TotalDPS
+		end
+		local baseDPS = miniFlaskDPS(0)
+		assert.are.equals(baseDPS, miniFlaskDPS(20))
+	end)
+
 	it("creates an item and has the correct crit chance", function()
 		assert.are.equals(build.calcsTab.mainOutput.CritChance, data.unarmedWeaponData[0].CritChance * build.calcsTab.mainOutput.HitChance / 100)
 		build.itemsTab:CreateDisplayItemFromRaw([[

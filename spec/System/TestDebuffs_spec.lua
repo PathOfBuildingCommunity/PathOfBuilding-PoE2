@@ -7,6 +7,56 @@ describe("TestAilments", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("scales only Acidic Concoction's Gas Cloud with the number of Poisons converted", function()
+		build.skillsTab:PasteSocketGroup("skillId:AcidicConcoctionPlayer Acidic Concoction 20/20  1")
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		build.configTab.input.multiplierPoisonOnEnemy = 5
+		local function calculate(part, converted)
+			gem.statSet = { AcidicConcoctionPlayer = part }
+			build.configTab.input.multiplierPoisonsConverted = converted
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local cloud = calculate(2, 0)
+		assert.are.equal(0, cloud.TotalDPS)
+		assert.is_true(cloud.PoisonDPS > 0)
+		assert.are.equal(15, cloud.AreaOfEffectRadius)
+		local boosted = calculate(2, 2)
+		-- Poison damage uses rounded hit values.
+		assert.are.near(1.6 * cloud.PoisonDPS, boosted.PoisonDPS, 0.2)
+		assert.are.equal(1.6, boosted.AreaOfEffectMod)
+		assert.are.equal(18, boosted.AreaOfEffectRadius)
+
+		local flask = calculate(1, 0)
+		assert.are.equal(22, flask.AreaOfEffectRadius)
+		assert.is_true(flask.TotalDPS > 0)
+		local boostedFlask = calculate(1, 2)
+		assert.are.equal(flask.TotalDPS, boostedFlask.TotalDPS)
+		assert.are.equal(flask.AreaOfEffectRadius, boostedFlask.AreaOfEffectRadius)
+		local explosion = calculate(3, 0)
+		assert.is_true(explosion.TotalDPS > 0)
+		assert.are.equal(explosion.TotalDPS, calculate(3, 2).TotalDPS)
+	end)
+
+	it("scales Shattering Concoction's Exposure on another skill with quality", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ShatteringConcoctionPlayer Shattering Concoction 20/0  1")
+		build.mainSocketGroup = 1
+		build.configTab.input.enemyIsBoss = "None"
+		build.configTab.input.conditionEnemyFireExposure = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equal(-20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+
+		build.skillsTab.socketGroupList[2].gemList[1].quality = 20
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(-26, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+	end)
+
 	it("counts only the strongest gas cloud alongside regular poison", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
 		build.itemsTab:AddDisplayItem()

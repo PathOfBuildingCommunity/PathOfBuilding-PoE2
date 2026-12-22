@@ -1726,6 +1726,11 @@ Huge sets the radius to 11.
 	{ var = "multiplierPoisonOnEnemy", type = "count", label = "# of Poisons on enemy (if not average):", ifFlag = "PoisonCanStack", implyCond = "Poisoned", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:PoisonStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "multiplierPoisonsConverted", type = "count", label = "# of Poisons converted:", ifSkill = "Acidic Concoction",
+		tooltip = "Number of regular Poisons converted to Necrotic Poison by Acidic Concoction.\nIf you hit multiple enemies, use the highest number converted on a single enemy.\nThis increases the Gas Cloud's damage and area of effect.",
+		apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Multiplier:PoisonsConverted", "BASE", val, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ var = "decayInflictedPerSecond", type = "count", label = "Additional Decay inflicted per second:", ifFlag = "DecayInteraction", tooltip = "Decay inflicted on the enemy per second by sources Path of Building does not calculate,\nsuch as Herald of Chayula or allies.\nThis is added to the Decay inflicted by your skills when working out how long the enemy has Decay.", apply = function(val, modList, enemyModList)
 		modList:NewMod("DecayInflictedPerSecond", "BASE", val, "Config")
 	end },

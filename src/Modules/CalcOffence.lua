@@ -2745,10 +2745,13 @@ function calcs.offence(env, actor, activeSkill)
 				breakdown.MainHand = LoadModule(calcs.breakdownModule)(skillModList, output.MainHand)
 			end
 			activeSkill.weapon1Cfg.skillStats = output.MainHand
-			local source = copyTable(actor.weaponData1)
-			-- Unarmed override for Concoction skills
-			if skillFlags.unarmed then
+			local source
+			if skillFlags.replaceUnarmed then
+				source = { AttackRate = 1000 / skillData.attackTime }
+			elseif skillFlags.unarmed then
 				source = copyTable(data.unarmedWeaponData[env.classId])
+			else
+				source = copyTable(actor.weaponData1)
 			end
 			if source.FacebreakerItemDamage and activeSkill.activeEffect.grantedEffect.weaponTypes and activeSkill.activeEffect.grantedEffect.weaponTypes["One Hand Mace"] then
 				for _, damageType in ipairs(dmgTypeList) do
@@ -2776,7 +2779,6 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			activeSkill.weapon2Cfg.skillStats = output.OffHand
 			local source = copyTable(actor.weaponData2)
-			-- Unarmed override for Concoction skills
 			if skillFlags.unarmed then
 				source = copyTable(data.unarmedWeaponData[env.classId])
 			end
@@ -5700,6 +5702,10 @@ function calcs.offence(env, actor, activeSkill)
 			}
 
 			local dotCfg = pass.label ~= "Off Hand" and activeSkill[ailment:lower() .. "Cfg"] or activeSkill["OH" .. ailment:lower() .. "Cfg"]
+			-- Assume repeated hits sustain aggravated bleeding for this skill only.
+			if ailment == "Bleed" and (skillData.aggravateBleedingOnHitChance or 0) >= 100 then
+				dotCfg.overrideCond = { BleedAggravated = true }
+			end
 			checkWeapon1HFlags(dotCfg)
 			if breakdown then
 				for _, damageType in ipairs(dmgTypeList) do

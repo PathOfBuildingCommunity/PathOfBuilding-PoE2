@@ -20,8 +20,13 @@ return function(skills, mod, flag, skill)
 #set AcidicConcoctionCloudPlayer
 #flags auto -projectile
 statMap = {
+	-- The quality radius belongs to the flask only.
+	["active_skill_base_area_of_effect_radius"] = { },
+	["poisonous_concoction_damage_+%_final_per_active_poison_consumed"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonsConverted" }),
+	},
 	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
-		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
+		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonsConverted" }),
 	},
 	["active_skill_base_secondary_area_of_effect_radius"] = {
 		skill("radius", nil),
@@ -30,6 +35,9 @@ statMap = {
 #mods
 #set AcidicConcoctionCloudExplosionPlayer
 #flags auto -projectile
+statMap = {
+	["active_skill_base_area_of_effect_radius"] = { },
+},
 #mods
 #skillEnd
 
@@ -413,6 +421,10 @@ statMap = {
 #skill ExplosiveConcoctionPlayer
 #set ExplosiveConcoctionPlayer
 #flags auto duration
+#mods
+#set ExplosiveConcoctionSecondPlayer
+#flags auto
+infoMessage = "DPS of one Mini Flask",
 #mods
 #skillEnd
 

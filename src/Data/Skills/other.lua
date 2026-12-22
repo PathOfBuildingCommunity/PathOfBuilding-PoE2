@@ -265,8 +265,13 @@ skills["AcidicConcoctionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "acidic_concoction",
 			statMap = {
+				-- The quality radius belongs to the flask only.
+				["active_skill_base_area_of_effect_radius"] = { },
+				["poisonous_concoction_damage_+%_final_per_active_poison_consumed"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonsConverted" }),
+				},
 				["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
-					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonsConverted" }),
 				},
 				["active_skill_base_secondary_area_of_effect_radius"] = {
 					skill("radius", nil),
@@ -355,6 +360,9 @@ skills["AcidicConcoctionPlayer"] = {
 			baseEffectiveness = 3,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "acidic_concoction",
+			statMap = {
+				["active_skill_base_area_of_effect_radius"] = { },
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -6138,6 +6146,79 @@ skills["ExplosiveConcoctionPlayer"] = {
 				[38] = { 1229, 1844, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
 				[39] = { 1282, 1923, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
 				[40] = { 1336, 2003, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+			},
+		},
+		[2] = {
+			label = "Mini Flasks",
+			baseEffectiveness = 4.5,
+			incrementalEffectiveness = 0.27349999547005,
+			statDescriptionScope = "explosive_concoction",
+			infoMessage = "DPS of one Mini Flask",
+			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			constantStats = {
+				{ "base_number_of_projectiles", 1 },
+				{ "movement_speed_+%_final_while_performing_action", -70 },
+				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
+				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
+				{ "main_hand_base_weapon_attack_duration_ms", 714 },
+				{ "active_skill_base_area_of_effect_radius", 14 },
+				{ "explosive_concoction_number_of_secondary_projectiles", 4 },
+			},
+			stats = {
+				"main_hand_weapon_minimum_fire_damage",
+				"main_hand_weapon_maximum_fire_damage",
+				"base_is_projectile",
+				"projectile_behaviour_only_explode",
+				"can_perform_skill_while_moving",
+				"replace_main_hand_unarmed_attack_stats_with_nothing_type",
+				"is_area_damage",
+				"never_ignite",
+			},
+			levels = {
+				[1] = { 17, 25, baseMultiplier = 0.8, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 28, 42, baseMultiplier = 0.88, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 43, 65, baseMultiplier = 0.97, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 60, 89, baseMultiplier = 1.07, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 77, 115, baseMultiplier = 1.16, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 95, 143, baseMultiplier = 1.26, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 115, 172, baseMultiplier = 1.36, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 135, 202, baseMultiplier = 1.45, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 156, 235, baseMultiplier = 1.54, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 179, 268, baseMultiplier = 1.64, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 202, 304, baseMultiplier = 1.75, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 227, 340, baseMultiplier = 1.87, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 252, 379, baseMultiplier = 1.99, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 279, 419, baseMultiplier = 2.13, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 307, 460, baseMultiplier = 2.28, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 335, 503, baseMultiplier = 2.44, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 365, 548, baseMultiplier = 2.62, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 396, 594, baseMultiplier = 2.82, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 428, 642, baseMultiplier = 3.03, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 461, 691, baseMultiplier = 3.27, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 495, 742, baseMultiplier = 3.52, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 530, 794, baseMultiplier = 3.79, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 565, 848, baseMultiplier = 4.08, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 602, 904, baseMultiplier = 4.4, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 641, 961, baseMultiplier = 4.74, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 680, 1019, baseMultiplier = 5.11, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 720, 1080, baseMultiplier = 5.5, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 761, 1141, baseMultiplier = 5.93, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 803, 1205, baseMultiplier = 6.38, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 846, 1269, baseMultiplier = 6.88, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 891, 1336, baseMultiplier = 7.41, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 936, 1404, baseMultiplier = 7.98, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 982, 1473, baseMultiplier = 8.6, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 1030, 1544, baseMultiplier = 9.26, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 1078, 1617, baseMultiplier = 9.98, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 1127, 1691, baseMultiplier = 10.75, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 1178, 1767, baseMultiplier = 11.58, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 1229, 1844, baseMultiplier = 12.48, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 1282, 1923, baseMultiplier = 13.44, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 1336, 2003, baseMultiplier = 14.48, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
