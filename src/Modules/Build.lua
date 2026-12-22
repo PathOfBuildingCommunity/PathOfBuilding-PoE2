@@ -2299,6 +2299,9 @@ function buildMode:GetSidebarBreakdown(key, modNames, ignoredSections, actorName
 		end
 		t_insert(displayData, displayCell)
 	end
+	if breakdownData and breakdownData.extraSources then
+		t_insert(displayData, { label = "Damage type sources", modName = breakdownData.extraSources })
+	end
 	-- sometimes the breakdown doesn't include the mod names. for
 	-- example life has its mod tables separated to the inc and more breakdowns.
 	if modNames then
@@ -2428,7 +2431,8 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 						if actor.output[statData.stat.."Warning"] or (statData.warnFunc and statData.warnFunc(statVal, actor.output) and statData.warnColor) then
 							colorOverride = colorCodes.NEGATIVE
 						end
-						local formattedStat = self:FormatStat(statData, statVal, overCapStatVal, colorOverride)
+						local formattedStat = statData.formatValue and statData.formatValue(statVal, actor.output)
+							or self:FormatStat(statData, statVal, overCapStatVal, colorOverride)
 						if statData.suffix and (not statData.suffixCondFunc or statData.suffixCondFunc(statVal, actor.output)) then
 							local suffix = statData.suffix
 							if type(suffix) == "function" then
@@ -2599,7 +2603,7 @@ function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compare
 			if statData.stat == "FullDPS" and not compareOutput[statData.stat] then
 				diff = 0
 			end
-			if (diff > 0.001 or diff < -0.001) and (not statData.condFunc or statData.condFunc(statVal1,compareOutput) or statData.condFunc(statVal2,baseOutput)) then
+			if (diff > 0.001 or diff < -0.001) and (not statData.condFunc or statData.condFunc(statVal1, compareOutput, baseOutput) or statData.condFunc(statVal2, baseOutput, compareOutput)) then
 				if count == 0 and header then
 					tooltip:AddLine(14, header)
 				end

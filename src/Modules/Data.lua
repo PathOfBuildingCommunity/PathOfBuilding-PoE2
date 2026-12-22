@@ -123,6 +123,7 @@ end
 ---@field stat? string stat ID
 ---@field label string A short description of the stat
 ---@field shortLabel? string Compact label for the selected stat and report column
+---@field reportFmt? string Power Report format for stats without their own sidebar row
 ---@field transform? fun(in: number|string): number|string A function to e.g. invert the value, if the stat represents something where lower is better
 ---@field combinedOffDef? boolean
 ---@field ignoreForNodes? boolean
@@ -130,6 +131,13 @@ end
 ---@field reverseSort? boolean
 ---@field itemField string?
 ---@field requiresEHP? boolean Whether this stat requires effective health and maximum hit estimations
+
+local function recoupPowerStat(resource, label)
+	return {
+		stat = resource.."RecoupPerSecond", label = label.." Recoup (%/s, 40% Phys, 40% Elem, 20% Chaos)",
+		shortLabel = label.." Recoup %/s", reportFmt = ".2f%%/s", ignoreForItems = true,
+	}
+end
 
 ---@type PowerStat[]
 data.powerStatList = {
@@ -148,15 +156,18 @@ data.powerStatList = {
 	{ stat="PoisonDPS", label="Poison DPS" },
 	{ stat="Life", label="Life" },
 	{ stat="LifeRegen", label="Life regen" },
+	recoupPowerStat("Life", "Life"),
 	{ stat="LifeLeechRateTotal", label="Life leech" },
 	{ stat="Armour", label="Armour" },
 	{ stat="Evasion", label="Evasion" },
 	{ stat="EnergyShield", label="Energy Shield" },
 	{ stat="EnergyShieldRecoveryCap", label="Recoverable ES" },
 	{ stat="EnergyShieldRegen", label="Energy Shield regen" },
+	recoupPowerStat("EnergyShield", "ES"),
 	{ stat="EnergyShieldLeechRateTotal", label="Energy Shield leech" },
 	{ stat="Mana", label="Mana" },
 	{ stat="ManaRegen", label="Mana regen" },
+	recoupPowerStat("Mana", "Mana"),
 	{ stat="ManaLeechRateTotal", label="Mana leech" },
 	{ stat="Ward", label="Runic Ward" },
 	{ stat="Spirit", label="Spirit" },
@@ -227,6 +238,9 @@ end
 -- these stats don't exist on minions or generally don't exist on both player and minion
 local minionNonApplicableStats = {
 	SkillEffectDurationInc = true,
+	LifeRecoupPerSecond = true,
+	ManaRecoupPerSecond = true,
+	EnergyShieldRecoupPerSecond = true,
 	AverageDamage = true,
 	TotalDot = true,
 	Str = true,

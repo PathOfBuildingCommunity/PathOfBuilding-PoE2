@@ -33,6 +33,79 @@ describe("Build display stats", function()
 		end
 	end
 
+	local function setRecoupMods(text)
+		build.configTab.input.customMods = text
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		runCallback("OnFrame")
+	end
+
+	it("shows total recoup per hit type and copies Life to ES once with Sacrosanctum", function()
+		assert.is_nil(getSidebarLine("Phys Life Recoup"))
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: UNIQUE
+			Sacrosanctum
+			Corvus Mantle
+			Implicits: 0
+			15% of Damage taken Recouped as Life
+			Damage taken Recouped as Life is also Recouped as Energy Shield
+		]])
+		build.itemsTab:AddDisplayItem()
+		local mods = [[
+			34% of Damage taken Recouped as Life
+			20% of Physical Damage taken Recouped as Life
+			20% of Elemental Damage taken Recouped as Life
+			3% of Damage taken Recouped as Mana
+			8% of Damage taken Recouped as Energy Shield
+		]]
+		setRecoupMods(mods)
+		assert.are.equal("^78.63%/s", getSidebarLine("Phys Life Recoup")[2])
+		assert.are.equal("^78.63%/s", getSidebarLine("Elem Life Recoup")[2])
+		assert.are.equal("^76.13%/s", getSidebarLine("Chaos Life Recoup")[2])
+		assert.is_nil(getSidebarLine("Fire Life Recoup"))
+		assert.are.near(8.125, build.calcsTab.mainOutput.LifeRecoupPerSecond, 0.00001)
+
+		setRecoupMods(mods .. "25% increased speed of Recoup Effects")
+		local output = build.calcsTab.mainOutput
+		assert.are.near(6.4, output.LifeRecoupTime, 0.00001)
+		assert.are.near(69 / 6.4, output.PhysicalLifeRecoupPerSecond, 0.00001)
+		assert.are.near(57 / 6.4, output.ChaosEnergyShieldRecoupPerSecond, 0.00001)
+		assert.are.equal("^70.47%/s", getSidebarLine("Phys Mana Recoup")[2])
+		local line = getSidebarLine("Elem ES Recoup")
+		assert.are.equal("^712.03%/s", line[2])
+		build:SetDisplayStat({ line = line, x = 0, y = 0, width = 300 }, false)
+		assert.is_true(build.controls.breakdown.shown)
+		local details = table.concat(build.calcsTab.mainEnv.player.breakdown[line.breakdown])
+		assert.matches("77% over 6.40s", details, nil, true)
+		build:ClearDisplayStat()
+	end)
+
+	it("keeps a single elemental row and shows the affected element on hover", function()
+		setRecoupMods("12% of Fire Damage taken Recouped as Life")
+		local line = getSidebarLine("Elem Life Recoup")
+		assert.are.equal("^70.00-1.50%/s", line[2])
+		assert.is_nil(getSidebarLine("Phys Life Recoup"))
+		assert.is_nil(getSidebarLine("Chaos Life Recoup"))
+		assert.matches("Fire: 12% = 1.50%/s", table.concat(build.calcsTab.mainEnv.player.breakdown[line.breakdown]), nil, true)
+		assert.are.near(0.2, build.calcsTab.mainOutput.LifeRecoupPerSecond, 0.00001)
+	end)
+
+	it("compares recoup speed using the resource's own duration and recovery rate", function()
+		setRecoupMods([[
+			20% of Damage taken Recouped as Life, Mana and Energy Shield
+			Life Recoup Effects instead occur over 4 seconds
+			20% increased Life Recovery rate
+		]])
+		local calc, base = build.calcsTab:GetMiscCalculator()
+		local after = calc({ addNodes = { [build.spec.nodes[4091]] = true } }) -- Left Ventricle
+		local tooltip = { AddLine = function(self, size, text) table.insert(self, text) end }
+		build:AddStatComparesToTooltip(tooltip, base, after, "Node changes")
+		assert.matches("+1.20%/s Phys Life Recoup", table.concat(tooltip), nil, true)
+		assert.matches("+0.50%/s Elem Mana Recoup", table.concat(tooltip), nil, true)
+		assert.matches("+0.50%/s Chaos ES Recoup", table.concat(tooltip), nil, true)
+	end)
+
 	it("shows Time Freeze's duration above Cast Rate and compares it for Chronomancy", function()
 		local spec = build.spec
 		local ascendancy = spec.tree.ascendNameMap.Chronomancer

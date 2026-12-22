@@ -1242,7 +1242,7 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 	-- If no corresponding stat is found, just default to a generic stat display (>0=good, one digit of precision).
 	if not displayStat then
 		displayStat = {
-			fmt = ".1f"
+			fmt = currentStat.reportFmt or ".1f"
 		}
 	end
 

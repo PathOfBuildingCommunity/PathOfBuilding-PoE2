@@ -145,6 +145,26 @@ describe("PowerBuilder", function()
 		assert.are.equal(0.05, tab.powerMax.defence)
 	end)
 
+	it("weights recoup by hit type and includes speed in each resource's power", function()
+		newBuild()
+		local stats = {}
+		for _, stat in ipairs(build.treeTab.powerStatList) do
+			if stat.stat then stats[stat.stat] = stat end
+		end
+		local calcs, nodes = build.calcsTab, build.spec.nodes
+		local calc, base = calcs:GetMiscCalculator()
+		for _, id in ipairs({ 13542, 48774 }) do -- 20% elemental or physical
+			local after = calc({ addNodes = { [nodes[id]] = true } })
+			assert.are.near(0.4 * 20 / 8, calcs:CalculatePowerStat(stats.LifeRecoupPerSecond, after, base), 0.00001)
+		end
+		-- Glazed Flesh gives 4% to all resources. Left Ventricle adds 20% speed.
+		local after = calc({ addNodes = { [nodes[23939]] = true, [nodes[4091]] = true } })
+		for _, resource in ipairs({ "Life", "Mana", "EnergyShield" }) do
+			local stat = stats[resource .. "RecoupPerSecond"]
+			assert.are.near(0.6, calcs:CalculatePowerStat(stat, after, base), 0.00001)
+		end
+	end)
+
 	it("counts skill effect duration increases and reductions separately from ailment duration", function()
 		newBuild()
 		local calcs, nodes = build.calcsTab, build.spec.nodes
