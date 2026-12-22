@@ -1910,6 +1910,22 @@ function calcs.defence(env, actor)
 			-- The elemental portion is split evenly between the three elements.
 			local stat = recoupType .. "RecoupPerSecond"
 			output[stat] = 0.4 * (output["Physical"..stat] or 0) + 0.4 * (output["Elemental"..stat] or 0) + 0.2 * (output["Chaos"..stat] or 0)
+			if output[stat] > 0 then
+				output["CannotGain"..recoupType] = modDB:Flag(nil, "CannotGain"..recoupType)
+			end
+		end
+		-- Node power skips EHP, where PoB normally calculates damage taken
+		-- from mana. Only credit mana recoup against hits it can help absorb.
+		if output.ManaRecoupPerSecond > 0 and not output.CannotGainMana then
+			local shared = modDB:Sum("BASE", nil, "DamageTakenFromManaBeforeLife")
+			output.DefensiveManaRecoup = 0
+			for _, damageType in ipairs(dmgTypeList) do
+				local portion = shared + modDB:Sum("BASE", nil, damageType.."DamageTakenFromManaBeforeLife")
+				if portion > 0 then
+					local weight = damageType == "Physical" and 0.4 or damageType == "Chaos" and 0.2 or 0.4 / 3
+					output.DefensiveManaRecoup = output.DefensiveManaRecoup + weight * (output[damageType.."ManaRecoupPerSecond"] or 0)
+				end
+			end
 		end
 		-- pseudo recoup (eg %physical damage prevented from hits regenerated)
 		for _, resource in ipairs(recoupTypeList) do

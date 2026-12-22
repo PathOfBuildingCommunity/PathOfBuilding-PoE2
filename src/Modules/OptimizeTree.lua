@@ -1,5 +1,6 @@
 -- Reconnect the player's chosen passives using fewer ordinary attribute nodes.
 -- Search on node sets only. Nothing here changes the spec or the undo stack.
+local optimizeAllocation = LoadModule("Modules/OptimizeAllocation")
 local function sorted(set)
 	local list = { }
 	for node in pairs(set) do
@@ -11,7 +12,7 @@ end
 
 -- Keep the component connected to the active class. Remote allocations and
 -- weapon-specific branches stay where they are, including their attachment points.
-local function graph(spec, env)
+local function graph(spec, env, mode)
 	local root
 	for _, node in pairs(spec.allocNodes) do
 		if node.type == "ClassStart" then
@@ -40,9 +41,10 @@ local function graph(spec, env)
 			end
 		end
 	end
-	local travel, minor, wanted = { }, { }, { }
+	local travel, minor, wanted, eligible = { }, { }, { }, { }
 	local function classify(node)
-		if node.type ~= "Normal" or locked[node] or not ordinary(node) or node.id >= 65536
+		if node.type ~= "Normal" and not (mode and (node.type == "Notable" or node.type == "Keystone")) then return end
+		if locked[node] or not ordinary(node) or node.id >= 65536
 			or (node.alloc and not original[node]) or env.grantedPassives[node.id] or node.isGrantedPassive
 			or node.isMultipleChoice or node.isMultipleChoiceOption or node.isMultipleChoiceVariant
 			or node.isJewelSocket or node.containJewelSocket or node.unlockConstraint or node.variantRequirement
@@ -50,7 +52,9 @@ local function graph(spec, env)
 			or spec.ignoredNodes[node.id] then
 			return
 		end
-		if node.isAttribute then
+		if mode then
+			if not node.isAttribute and not spec.hashOverrides[node.id] then eligible[node] = true end
+		elseif node.isAttribute then
 			local override = spec.hashOverrides[node.id]
 			if not override or override.dn == "Strength" or override.dn == "Dexterity" or override.dn == "Intelligence" then
 				travel[node] = true
@@ -69,7 +73,7 @@ local function graph(spec, env)
 	for _, node in pairs(spec.nodes) do classify(node) end
 	local links = { }
 	for _, node in pairs(spec.nodes) do
-		if original[node] or travel[node] or wanted[minor[node]] then
+		if original[node] or travel[node] or wanted[minor[node]] or eligible[node] then
 			links[node] = { }
 		end
 	end
@@ -82,7 +86,7 @@ local function graph(spec, env)
 			return a.id < b.id
 		end)
 	end
-	return root, original, travel, minor, links
+	return root, original, travel, minor, links, eligible
 end
 
 -- Find unavoidable junctions with a depth-first traversal from the class.
@@ -242,9 +246,14 @@ local function nextChoices(links, chosen, blocked, required, missing)
 	return smallest
 end
 
-return function(spec, env, checkpoint)
-	local root, original, travel, minor, links = graph(spec, env)
+return function(spec, env, checkpoint, mode)
+	local root, original, travel, minor, links, eligible = graph(spec, env, mode)
 	if not root then return end
+	if mode then
+		return optimizeAllocation(spec.build.calcsTab, mode, checkpoint, {
+			root = root, original = original, links = links, eligible = eligible, junctions = junctions,
+		})
+	end
 	local locked, counts, initial, bonuses = { }, { }, 0, 0
 	for node in pairs(original) do
 		local key = minor[node]

@@ -161,12 +161,14 @@ function TreeTabClass:TreeTab(build)
 		main:OpenPopup(470, 100, "Reset Tree", controls, nil, "edit", "cancel")
 	end)
 
-	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 112, 20 }, function()
-		if not self.travel then return "Optimize tree" end
+	local optimizerWidth = m_max(76, DrawStringWidth(16, "VAR", "Cancel 88%") + 12)
+	self.controls.optimizeLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "^7Optimize:")
+	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.optimizeLabel, "RIGHT" }, { 6, 0, optimizerWidth, 20 }, function()
+		if not self.travel or self.travel.mode then return "Pathing" end
 		return self.travel.plan and "Apply" or "Cancel"
 	end, function() self:OptimizeTree() end)
 	self.controls.optimizeTree.tooltipText = function()
-		if not self.travel then
+		if not self.travel or self.travel.mode then
 			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems."
 		elseif not self.travel.plan then
 			return "Looking for shorter routes. Click to cancel."
@@ -174,6 +176,37 @@ function TreeTabClass:TreeTab(build)
 		local saved = self.travel.plan.saved
 		return s_format("Save %d passive point%s. Green adds nodes, red refunds them.\nYou may lose attributes. Press Esc to discard or Ctrl+Z after applying to undo.", saved, saved == 1 and "" or "s")
 	end
+
+	local function optimizationButton(anchor, mode, objective)
+		local button = new("ButtonControl"):ButtonControl({ "LEFT", anchor, "RIGHT" }, { 4, 0, optimizerWidth, 20 }, function()
+			if not self.travel or self.travel.mode ~= mode then return mode end
+			return self.travel.plan and "Apply" or s_format("Cancel %d%%", self.travel.progress)
+		end, function() self:OptimizeTree(mode) end)
+		button.tooltipFunc = function(tooltip)
+			local search = self.travel
+			local active = search and search.mode == mode
+			local plan = active and search.plan
+			if not tooltip:CheckForUpdate(mode, active, plan, self.build.outputRevision) then return end
+			if not active then
+				tooltip:AddLine(14, "Reallocate " .. mode:lower() .. " points to improve " .. objective .. ".")
+				tooltip:AddLine(14, "^8Keeps the same point count and all attribute travel nodes.")
+				tooltip:AddLine(14, "^8Mixed passives follow nearby allocated small passives, defaulting to Offense.")
+			elseif not plan then
+				tooltip:AddLine(14, "Comparing allocations. Click to cancel.")
+			else
+				local calc, base = self.build.calcsTab:GetMiscCalculator()
+				local after = calc({ addNodes = plan.add, removeNodes = plan.remove })
+				local focus = mode == "Offense" and { stat = "CombinedDPS", label = "Combined DPS" }
+				tooltip:AddLine(14, "^7" .. self:OptimizationSummary(plan))
+				self.build:AddStatComparesToTooltip(tooltip, base, after, nil, plan.count, focus)
+				tooltip:AddSeparator(10)
+				tooltip:AddLine(14, colorCodes.TIP.."Esc discards the preview. Ctrl+Z undoes the entire swap.")
+			end
+		end
+		return button
+	end
+	self.controls.optimizeOffense = optimizationButton(self.controls.optimizeTree, "Offense", "Combined DPS")
+	self.controls.optimizeDefense = optimizationButton(self.controls.optimizeOffense, "Defense", "the Offence/Defence defensive score")
 
 	-- Tree Version Dropdown
 	self.treeVersions = { }
@@ -184,7 +217,7 @@ function TreeTabClass:TreeTab(build)
 		}
 		t_insert(self.treeVersions, value)
 	end
-	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.optimizeTree, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
+	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.optimizeDefense, "RIGHT" }, { 8, 0, 0, 16 }, "^7Version:")
 	self.controls.versionSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
 		if selected.value ~= self.build.spec.treeVersion then
 			self:OpenVersionConvertPopup(selected.value, true)
@@ -482,14 +515,29 @@ local function currentTravelSearch(build, search)
 		and search.undo == build.spec.undo[1] and not build.buildFlag
 end
 
-function TreeTabClass:OptimizeTree()
+function TreeTabClass:OptimizationSummary(plan)
+	if not plan.mode then
+		return s_format("Save %d point%s", plan.saved, plan.saved == 1 and "" or "s")
+	end
+	local gain
+	if plan.mode == "Offense" then
+		local _, base = self.build.calcsTab:GetMiscCalculator()
+		local dps = base.CombinedDPS + (base.Minion and base.Minion.CombinedDPS or 0)
+		gain = dps == 0 and s_format("Combined DPS +%.2f", plan.gain) or s_format("Combined DPS +%.2f%%", plan.gain * 100)
+	else
+		gain = s_format("Defense score +%.2f", plan.gain * 100)
+	end
+	return s_format("Swap %d point%s     %s", plan.count, plan.count == 1 and "" or "s", gain)
+end
+
+function TreeTabClass:OptimizeTree(mode)
 	local spec, search = self.build.spec, self.travel
 	self.travel = nil
-	if not search then
+	if not search or search.mode ~= mode then
 		self.build.calcsTab.best = nil
 		self.travel = {
 			spec = spec, revision = self.build.outputRevision, undo = spec.undo[1],
-			thread = coroutine.create(optimizeTree),
+			thread = coroutine.create(optimizeTree), mode = mode, progress = 0,
 		}
 	elseif search.plan and currentTravelSearch(self.build, search) then
 		if spec:ApplyTravelPlan(search.plan) then
@@ -507,12 +555,22 @@ function TreeTabClass:UpdateTravelSearch()
 		self.travel = nil
 	elseif search.thread then
 		local start = GetTime()
-		local ok, plan = coroutine.resume(search.thread, search.spec, self.build.calcsTab.mainEnv, function()
+		local ok, plan = coroutine.resume(search.thread, search.spec, self.build.calcsTab.mainEnv, function(progress)
+			-- A calculator-only checkpoint just yields. Keep the last estimate
+			-- across frames and never go backwards when refinement restarts.
+			if progress then
+				search.progress = m_max(search.progress, m_min(99, m_floor(progress * 100)))
+			end
 			if GetTime() - start >= 8 then
 				coroutine.yield()
 				start = GetTime()
 			end
-		end)
+		end, search.mode)
+		-- Show Best's planner dispatches independent jobs on the main stack.
+		while ok and type(plan) == "function" do
+			if not coroutine.running() then pcall(plan) end
+			ok, plan = coroutine.resume(search.thread)
+		end
 		if not ok then
 			self.travel = nil
 			if launch.devMode then error(plan) end
@@ -522,7 +580,7 @@ function TreeTabClass:UpdateTravelSearch()
 				search.thread, search.plan = nil, plan
 			else
 				self.travel = nil
-				t_insert(main.toastMessages, "No shorter route found.")
+				t_insert(main.toastMessages, search.mode and "No " .. search.mode:lower() .. " improvement found." or "No shorter route found.")
 			end
 		end
 	end
@@ -573,12 +631,22 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	local widthFirstLineControls = self.controls.specSelect.width + 8
 								+ self.controls.compareCheck.width + self.controls.compareCheck.x
 								+ self.controls.reset.width + self.controls.reset.x
+								+ self.controls.optimizeLabel.width() + 8
 								+ self.controls.optimizeTree.width + self.controls.optimizeTree.x
+								+ self.controls.optimizeOffense.width + self.controls.optimizeOffense.x
+								+ self.controls.optimizeDefense.width + self.controls.optimizeDefense.x
 								+ self.controls.versionText.width() + self.controls.versionText.x
 								+ self.controls.versionSelect.width + self.controls.versionSelect.x
 								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
 	
 	local controls = self.controls
+	-- Keep the label and all three optimisers together on narrow panels.
+	local wrapOptimizers = widthFirstLineControls + rightMargin > viewPort.width
+	if wrapOptimizers then
+		controls.optimizeLabel:SetAnchor("TOPLEFT", controls.specSelect, "BOTTOMLEFT", 0, 6)
+	else
+		controls.optimizeLabel:SetAnchor("LEFT", controls.reset, "RIGHT", 8, 0)
+	end
 	local depthControl = self.isCustomMaxDepth and controls.nodePowerMaxDepthCustom or controls.nodePowerMaxDepthSelect
 	controls.treeHeatMapStatSelect:SetAnchor("LEFT", depthControl, "RIGHT", 8, 0)
 	controls.powerReport:SetAnchor("LEFT", controls.treeHeatMapStatSelect, "RIGHT", 8, 0)
@@ -609,7 +677,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		self.controls.treeSearch:SetAnchor("LEFT", self.controls.versionSelect, "RIGHT", 8, 0)
 		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.specSelect, "BOTTOMLEFT", 0, self.controls.specSelect.height + 6)
 	else
-		self.controls.treeSearch:SetAnchor("TOPLEFT", self.controls.specSelect, "BOTTOMLEFT", 0, 4)
+		self.controls.treeSearch:SetAnchor("TOPLEFT", controls.specSelect, "BOTTOMLEFT", 0, wrapOptimizers and 28 or 4)
 		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 0, self.controls.treeSearch.height + 6)
 	end
 
@@ -633,6 +701,8 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 			self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.powerReport, "BOTTOMLEFT", 0, self.controls.powerReport.height + 6)
 		end
 	end
+
+	if wrapOptimizers then linesHeight = linesHeight + 24 end
 
 	-- determine positions for convert line of controls
 	local convertTwoLineHeight = 24
@@ -694,8 +764,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	DrawImage(nil, viewPort.x, viewPort.y + viewPort.height - (32 + bottomDrawerHeight + linesHeight), viewPort.width, 4)
 
 	if self.travel and self.travel.plan then
-		local saved = self.travel.plan.saved
-		local message = s_format("^7Save %d point%s     ^2Green adds     ^1Red refunds     ^7Esc to cancel", saved, saved == 1 and "" or "s")
+		local message = "^7" .. self:OptimizationSummary(self.travel.plan) .. "     ^2Green adds     ^1Red refunds     ^7Esc to cancel"
 		local x, y = viewPort.x + viewPort.width / 2, treeViewPort.y + treeViewPort.height - 32
 		local width = DrawStringWidth(16, "VAR", message) + 24
 		SetDrawColor(0, 0, 0, 0.9)

@@ -704,14 +704,27 @@ end
 
 function CalcsTabClass:BuildBestPassives(best)
 	local calcFunc, calcBase = self:GetPowerCalculator()
+	local budget = self:GetBestPointBudget()
 	local function score(output, base)
 		if self.powerStat and self.powerStat.stat then
 			return self:CalculatePowerStat(self.powerStat, output, base), 0
 		end
 		return self:CalculateCombinedOffDefStat(output, base)
 	end
+	-- The planner ranks two values. Keep a third tie-breaker for complete
+	-- Offence/Defence plans without rounding either DPS or defence.
+	local tied
 	local function evaluate(nodes)
-		return score(calcFunc({ addNodes = nodes }), calcBase)
+		local primary, defence, reinforcement = score(calcFunc({ addNodes = nodes }), calcBase)
+		if reinforcement and (not tied or primary > tied.primary or primary == tied.primary and
+			(defence > tied.defence or defence == tied.defence and reinforcement > tied.reinforcement)) then
+			local count = 0
+			for _ in pairs(nodes) do count = count + 1 end
+			if count == budget then
+				tied = { nodes = copyTable(nodes, true), primary = primary, defence = defence, reinforcement = reinforcement }
+			end
+		end
+		return primary, defence
 	end
 	local start = GetTime()
 	local function checkpoint(progress)
@@ -721,7 +734,6 @@ function CalcsTabClass:BuildBestPassives(best)
 			start = GetTime()
 		end
 	end
-	local budget = self:GetBestPointBudget()
 	local reference, share
 	if not self.nodePowerMaxDepth and budget > 0 then
 		reference, share = self:BestFromClassStart(budget, calcFunc, score, checkpoint, best.excluded)
@@ -730,6 +742,12 @@ function CalcsTabClass:BuildBestPassives(best)
 		checkpoint(share and share + (1 - share) * progress or progress)
 	end
 	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded)
+	if tied and best.count == budget then
+		local primary, defence, reinforcement = score(calcFunc({ addNodes = best.nodes }), calcBase)
+		if primary == tied.primary and defence == tied.defence and reinforcement < tied.reinforcement then
+			best.nodes = tied.nodes
+		end
+	end
 	best.previous = nil
 	best.builder = nil
 end
@@ -934,6 +952,36 @@ function CalcsTabClass:CalculatePowerStat(selection, original, modified)
 	return originalValue - modifiedValue
 end
 
+-- Score the fraction of previously incoming damage prevented. Use capped
+-- resistances and the same hit mix as recoup (40% physical, 40% elemental,
+-- 20% chaos). Block only prevents the portion stopped by its block effect.
+local function prevention(after, before)
+	if before >= 100 then return after >= 100 and 0 or -1 end
+	return (after - before) / (100 - before)
+end
+
+local function block(output)
+	return (output.EffectiveAverageBlockChance or 0) * (output.BlockEffect or 100) / 100
+end
+
+local function resist(output, element)
+	if element == "Chaos" and output.ChaosInoculation then return 100 end
+	return output[element.."ResistWhenHit"] or output[element.."Resist"] or 0
+end
+
+local function recoup(output)
+	local life = not output.ChaosInoculation and not output.CannotGainLife and output.LifeRecoupPerSecond or 0
+	local es = (output.EnergyShieldRecoveryCap or output.EnergyShield) > 0 and not output.CannotGainEnergyShield and output.EnergyShieldRecoupPerSecond or 0
+	return (life + es + (output.DefensiveManaRecoup or 0)) / 100
+end
+
+local function existing(after, before, scale)
+	return (after - before) / m_max(scale, before) * math.min(1, before / scale)
+end
+
+-- Both scores are relative to the same starting build. The last return
+-- value only breaks defensive ties, leaving PoB's original weights intact.
+local elements = { "Fire", "Cold", "Lightning" }
 function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 	local defence = (original.LifeUnreserved - modified.LifeUnreserved) / m_max(3000, modified.Life) +
 					(original.Armour - modified.Armour) / m_max(10000, modified.Armour) +
@@ -941,9 +989,21 @@ function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 					(original.Evasion - modified.Evasion) / m_max(10000, modified.Evasion) +
 					(original.LifeRegenRecovery - modified.LifeRegenRecovery) / 500 +
 					(original.EnergyShieldRegenRecovery - modified.EnergyShieldRegenRecovery) / 1000
+	local res = 0.2 * prevention(resist(original, "Chaos"), resist(modified, "Chaos"))
+	for _, element in ipairs(elements) do
+		res = res + 0.4 / 3 * prevention(resist(original, element), resist(modified, element))
+	end
+	local blocked = prevention(block(original), block(modified))
+	local recovered = recoup(original) - recoup(modified)
+	defence = defence + res + blocked + recovered
+	local reinforcement = existing(original.Armour, modified.Armour, 10000)
+		+ existing(original.Evasion, modified.Evasion, 10000)
+		+ existing(original.EnergyShieldRecoveryCap or original.EnergyShield, modified.EnergyShieldRecoveryCap or modified.EnergyShield, 3000)
+		+ existing(original.LifeUnreserved, modified.LifeUnreserved, 3000)
+		+ (block(modified) > 0 and blocked or 0) + (recoup(modified) > 0 and recovered or 0)
 	local modifiedDps = modified.CombinedDPS + (modified.Minion and modified.Minion.CombinedDPS or 0)
 	local dpsIncr = original.CombinedDPS + (original.Minion and original.Minion.CombinedDPS or 0) - modifiedDps
-	return dpsIncr / (modifiedDps ~= 0 and modifiedDps or 1), defence
+	return dpsIncr / (modifiedDps ~= 0 and modifiedDps or 1), defence, reinforcement
 end
 
 function CalcsTabClass:GetMiscCalculator()
