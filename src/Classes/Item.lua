@@ -1350,6 +1350,15 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
 
+				-- Items acting as a "Shield" gain the effects for non-parrying shields, which tower shields share
+				if modLine.socketedAugmentTypeOverride == "shield" then
+					modLine.socketedAugmentTypeOverride = "tower shield"
+				end
+
+				if modLine.socketedSoulCoreType == "shield" then
+					modLine.socketedSoulCoreType = not (self.base and self.base.type == "Shield") and "tower shield" or nil
+				end
+
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
 				local modMagnitudeTagMap = {
 					defence = "defences",
@@ -1618,15 +1627,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 
 			local statGroupedRunes = { }
 			local broadItemType, specificItemType = self:GetSocketedAugmentTypes()
-			local itemIsShield = self.base.tags.shield
 			for runeName, runeMods in pairs(data.itemMods.Runes) do
 				for slotType, slotMod in pairs(runeMods) do
 					local isDirectMatch = slotType == broadItemType or slotType == specificItemType
 					local isSoulCoreMatch = not isDirectMatch and slotMod.type == "SoulCore" and self.socketedSoulCoreTypes[slotType]
-					-- A shield item already gets its own shield-type entry, so the generic shield soul core entry would double count
-					if isSoulCoreMatch and itemIsShield and slotType == "shield" then
-						isSoulCoreMatch = false
-					end
 					if isDirectMatch or isSoulCoreMatch then
 						local effectModifier = gameSocketedAugmentEffectModifiers.SocketedAugmentItemEffect + (gameSocketedAugmentEffectModifiers["Socketed" .. slotMod.type .. "Effect"] or 0)
 						local valueScalar = effectModifier ~= 0 and 1 + effectModifier
@@ -2387,7 +2391,6 @@ function ItemClass:UpdateRunes()
 	end
 	local baseType, specificType = self:GetSocketedAugmentTypes()
 	local soulCoreTypes = self.socketedSoulCoreTypes
-	local itemIsShield = self.base.tags and self.base.tags.shield
 	for i = 1, self.itemSocketCount do
 		local name = self.runes[i]
 		if name and name ~= "None" then
@@ -2402,10 +2405,7 @@ function ItemClass:UpdateRunes()
 				end
 				for soulCoreType in pairs(soulCoreTypes) do
 					local soulCoreMod = rune[soulCoreType]
-					-- A shield base already gets its own shield-type entry (targe, buckler, etc.),
-					-- so the generic shield entry would be counted a second time
-					local redundantShield = itemIsShield and soulCoreType == "shield" and rune[specificType]
-					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" and not redundantShield then
+					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" then
 						t_insert(gatheredMods, soulCoreMod)
 					end
 				end
@@ -2621,7 +2621,7 @@ end
 function ItemClass:GetPrimarySlot()
 	if self.base.weapon or self.base.type == "Wand" or self.base.type == "Sceptre" or self.base.type == "Staff" then
 		return "Weapon 1"
-	elseif self.type == "Quiver" or self.type == "Targe" or self.type == "Buckler" or self.type == "Crest Shield" or self.type == "Tower Shield" then
+	elseif self.type == "Quiver" or self.base.tags.shield then
 		return "Weapon 2"
 	elseif self.type == "Ring" then
 		return "Ring 1"
