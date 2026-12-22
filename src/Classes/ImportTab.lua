@@ -1625,6 +1625,8 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			else
 				slotName = "Flask "..(itemData.x + 1)
 			end
+		elseif itemData.inventoryId == "AssassinCoins" then
+			slotName = "Prospero's Coin " .. (itemData.x + 1)
 		elseif not (self.controls.charImportItemsIgnoreWeaponSwap.state and weaponSwapInventories[itemData.inventoryId]) then
 			slotName = slotMap[itemData.inventoryId]
 		end
