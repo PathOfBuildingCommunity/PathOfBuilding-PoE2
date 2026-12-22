@@ -1094,7 +1094,6 @@ function PassiveSpecClass:GetEffectiveAllocationPath(node, altPath)
 end
 
 function PassiveSpecClass:AllocNode(node, altPath)
-	self.build.treeTab.viewer.searchStrCached = ""
 	if not node.path then
 		-- Node cannot be connected to the tree as there is no possible path
 		return
@@ -1103,24 +1102,28 @@ function PassiveSpecClass:AllocNode(node, altPath)
 	if not path then
 		return
 	end
-
 	if node.isOnlyWeaponSet and self.allocMode == 0 then
-		-- Node can only be allocated to a weapon set, but we are not in weapon set allocation mode
 		return
 	end
+	self:AllocNodes(path, node)
+end
 
-	-- Allocate all nodes along the path
-	if #node.intuitiveLeapLikesAffecting > 0 then
+-- A clicked destination can change the allocation mode or skip its path.
+-- An explicit selection without a destination spends normal points on the listed nodes.
+function PassiveSpecClass:AllocNodes(path, node)
+	self.build.treeTab.viewer.searchStrCached = ""
+	local allocMode = node and self.allocMode or 0
+	if node and #node.intuitiveLeapLikesAffecting > 0 then
 		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
 			self:SwitchVariantNode(node.id, node.options[1].effectId)
 		end
 		node.alloc = true
-		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or self.allocMode
+		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or allocMode
 		self.allocNodes[node.id] = node
 	else
 		for _, pathNode in ipairs(path) do
 			pathNode.alloc = true
-			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or self.allocMode
+			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or allocMode
 			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
 			if pathNode.isAttribute then 
 				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
@@ -1131,7 +1134,7 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		end
 	end
 
-	if node.isMultipleChoiceOption then
+	if node and node.isMultipleChoiceOption then
 		-- For multiple choice passives, make sure no other choices are allocated
 		local parent = nil
 		for _, possibleParent in ipairs(node.linked) do
@@ -1148,7 +1151,7 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		end
 	end
 
-	if node.isOnlyWeaponSet then
+	if node and node.isOnlyWeaponSet then
 		-- Check if the parent already have a weapon set allocated to dealloc
 		local parent = nil
 		for _, possibleParent in ipairs(node.linked) do
