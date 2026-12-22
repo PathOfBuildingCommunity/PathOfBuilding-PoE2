@@ -1537,6 +1537,7 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList SkitteringStone
 #skill TriggeredSkitteringStonePlayer
 #set TriggeredSkitteringStonePlayer
 #flags auto
@@ -1553,6 +1554,7 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList SkitteringStone
 #skill TriggeredSkitteringStonePlayerTwo
 #set TriggeredSkitteringStonePlayerTwo
 #flags auto
