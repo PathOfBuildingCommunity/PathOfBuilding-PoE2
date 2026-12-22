@@ -76,6 +76,7 @@ end
 ---@field removeNodes table<Node|number, boolean>? A set of passive nodes. Only keyed by node id for anointed nodes.
 ---@field repSlotName string? The name of the replaced item slot
 ---@field repItem Item?
+---@field minionItems table? Replaces items for minions using the item set given by id. Keyed by base slot name, with false for an empty slot
 ---@field toggleFlask Item? Item object used as a table key.
 ---@field toggleCharm Item? Item object used as a table key.
 ---@field conditions string[]?
@@ -120,7 +121,7 @@ function calcs.getMiscCalculator(build)
 			-- The first call builds the reusable environment from scratch, like calcFullDPS does.
 			local accelerate = fastEnv and fastCalcOptions or nil
 			fastEnv = calcs.initEnv(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = fastEnv, accelerate = accelerate })
-			fastEnv.override = override
+			fastEnv.override = override or { }
 			fastEnv.triggerSourceCache = {}
 			calcs.perform(fastEnv, fastCalcOptions.skipEHP)
 			if useFullDPS ~= false and usedFullDPS then

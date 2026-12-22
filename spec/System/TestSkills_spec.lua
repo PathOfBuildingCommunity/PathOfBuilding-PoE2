@@ -348,6 +348,25 @@ describe("TestSkills", function()
 		local dps = env.player.output.FullDPS
 		assert.is_true(dps > 0)
 
+		-- Sorting reuses one environment, which also has to work for minions with their own items
+		selector:BuildList("")
+		selector:DPSBuilder()
+		assert.is_truthy(next(selector.sortCache.dps))
+
+		-- Item tooltips preview the Squire's item set without equipping anything
+		local tooltip = new("Tooltip"):Tooltip()
+		local better = new("Item"):Item("Rarity: RARE\nBetter\nWooden Club\nAdds 200 to 300 Physical Damage")
+		build.itemsTab:AddItemTooltip(tooltip, better)
+		local text = { }
+		for _, line in ipairs(tooltip.lines) do
+			table.insert(text, line.text or "")
+		end
+		text = StripEscapes(table.concat(text, "\n"))
+		local _, minionStats = text:find("Equipping this item in Squire's Weapon 1 will give you:.-Minion:\n")
+		assert.is_truthy(minionStats)
+		assert.is_truthy(text:find("^%+", minionStats + 1))
+		assert.equals(mace.id, gear["Weapon 1 Swap"].selItemId)
+
 		gear["Weapon 2 Swap"].selItemId = 0
 		build.configTab.input.squireSkillsUsed = 2
 		build.configTab:BuildModList()

@@ -1079,17 +1079,18 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				for slotName in pairs(minion.uses) do
 					local item
 					if minion.itemSet then
-						local slot = minion.itemSet[weaponSetSlotName(slotName, minion.itemSet.weaponSet)]
-						item = env.build.itemsTab.items[slot.selItemId]
+						local override = env.override.minionItems
+						if override and override.id == minion.itemSet.id and override[slotName] ~= nil then
+							item = override[slotName] or nil
+						else
+							local slot = minion.itemSet[weaponSetSlotName(slotName, minion.itemSet.weaponSet)]
+							item = env.build.itemsTab.items[slot.selItemId]
+						end
 					else
 						item = env.player.itemList[slotName]
 					end
-					-- Squires can only equip non-talisman martial weapons
-					if item and minionType == "Squire" and env.build.itemsTab.slots[slotName].weaponSet and item.type ~= "Shield" then
-						local info = env.data.weaponTypeInfo[item.type]
-						if not item.base.weapon or not info or not info.melee or item.type == "Talisman" then
-							item = nil
-						end
+					if item and env.build.itemsTab.slots[slotName].weaponSet and not itemLib.canEquipMinionWeapon(minionType, item) then
+						item = nil
 					end
 					minion.itemList[slotName] = item
 					if item and item.weaponData then
