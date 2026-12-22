@@ -1110,7 +1110,7 @@ end
 
 -- A clicked destination can change the allocation mode or skip its path.
 -- An explicit selection without a destination spends normal points on the listed nodes.
-function PassiveSpecClass:AllocNodes(path, node)
+function PassiveSpecClass:AllocNodes(path, node, attributeChoices)
 	self.build.treeTab.viewer.searchStrCached = ""
 	local allocMode = node and self.allocMode or 0
 	if node and #node.intuitiveLeapLikesAffecting > 0 then
@@ -1124,9 +1124,9 @@ function PassiveSpecClass:AllocNodes(path, node)
 		for _, pathNode in ipairs(path) do
 			pathNode.alloc = true
 			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or allocMode
-			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
+			-- Carry over attributes on a reroute. Otherwise use the latest choice or Strength.
 			if pathNode.isAttribute then 
-				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
+				self:SwitchAttributeNode(pathNode.id, attributeChoices and attributeChoices[pathNode] or self.attributeIndex or 1)
 			elseif pathNode.isMultipleChoiceVariant and not self.hashOverrides[pathNode.id] then
 				self:SwitchVariantNode(pathNode.id, pathNode.options[1].effectId)
 			end
@@ -1173,6 +1173,59 @@ function PassiveSpecClass:AllocNodes(path, node)
 
 	-- Rebuild all dependencies and paths for all allocated nodes
 	self:BuildAllDependsAndPaths()
+end
+
+-- Reuse the normal allocation rules and rebuild paths once for the whole swap.
+-- Carry the refunded attribute choices onto the new travel nodes where possible.
+function PassiveSpecClass:ApplyTravelPlan(plan)
+	local added, removed, expected, attributes = { }, { }, { }, { }
+	for id, node in pairs(self.allocNodes) do expected[id] = node end
+	for node in pairs(plan.remove) do
+		if expected[node.id] ~= node then return false end
+		expected[node.id] = nil
+		t_insert(removed, node)
+	end
+	for node in pairs(plan.add) do
+		if self.nodes[node.id] ~= node or node.alloc then return false end
+		expected[node.id] = node
+		t_insert(added, node)
+	end
+	if #removed - #added ~= plan.saved or plan.saved < 1 then return false end
+	local function byId(a, b) return a.id < b.id end
+	table.sort(added, byId)
+	table.sort(removed, byId)
+	local previous = self:CreateUndoState()
+	for _, node in ipairs(removed) do
+		if node.isAttribute then
+			t_insert(attributes, node.dn)
+			self.hashOverrides[node.id] = nil
+		end
+		self:DeallocSingleNode(node)
+	end
+	local choices = { }
+	for _, node in ipairs(added) do
+		if node.isAttribute then
+			local index = self:GetAttributeIndexForNodeId(node.id, table.remove(attributes))
+			choices[node] = index > 0 and index or 1
+		end
+	end
+	self:AllocNodes(added, nil, choices)
+	-- A special allocation rule (e.g. a jewel) can invalidate an otherwise
+	-- connected path. Never accept a tree different from the one previewed.
+	for id, node in pairs(self.allocNodes) do
+		if expected[id] ~= node then
+			self:RestoreUndoState(previous)
+			return false
+		end
+		expected[id] = nil
+	end
+	if next(expected) then
+		self:RestoreUndoState(previous)
+		return false
+	end
+	if not self.undo[1] then self.undo[1] = previous end
+	self:AddUndoState()
+	return true
 end
 
 function PassiveSpecClass:DeallocSingleNode(node)

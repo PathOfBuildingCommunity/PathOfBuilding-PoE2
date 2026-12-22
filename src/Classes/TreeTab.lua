@@ -20,6 +20,7 @@ local s_gsub = string.gsub
 local s_byte = string.byte
 local tradeHelpers = require("Classes.TradeHelpers")
 local dkjson = require "dkjson"
+local optimizeTree = LoadModule("Modules/OptimizeTree")
 
 -- Helper function to find toast index by content pattern
 -- TODO: remove this when when we can control toast notifications better
@@ -160,6 +161,20 @@ function TreeTabClass:TreeTab(build)
 		main:OpenPopup(470, 100, "Reset Tree", controls, nil, "edit", "cancel")
 	end)
 
+	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 112, 20 }, function()
+		if not self.travel then return "Optimize tree" end
+		return self.travel.plan and "Apply" or "Cancel"
+	end, function() self:OptimizeTree() end)
+	self.controls.optimizeTree.tooltipText = function()
+		if not self.travel then
+			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems."
+		elseif not self.travel.plan then
+			return "Looking for shorter routes. Click to cancel."
+		end
+		local saved = self.travel.plan.saved
+		return s_format("Save %d passive point%s. Green adds nodes, red refunds them.\nYou may lose attributes. Press Esc to discard or Ctrl+Z after applying to undo.", saved, saved == 1 and "" or "s")
+	end
+
 	-- Tree Version Dropdown
 	self.treeVersions = { }
 	for _, num in ipairs(treeVersionList) do
@@ -169,7 +184,7 @@ function TreeTabClass:TreeTab(build)
 		}
 		t_insert(self.treeVersions, value)
 	end
-	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
+	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.optimizeTree, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
 	self.controls.versionSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
 		if selected.value ~= self.build.spec.treeVersion then
 			self:OpenVersionConvertPopup(selected.value, true)
@@ -276,6 +291,7 @@ function TreeTabClass:TreeTab(build)
 		return best.count > 0 and "Hide Best" or "No Gain"
 	end, function()
 		local calcs = self.build.calcsTab
+		self.travel = nil
 		calcs.best = not calcs.best and { } or nil
 	end)
 	self.controls.showBest.enabled = function()
@@ -398,13 +414,68 @@ function TreeTabClass:TreeTab(build)
 	return self
 end
 
+-- Refuse stale previews, including changes made while the search was yielding.
+local function currentTravelSearch(build, search)
+	return search.spec == build.spec and search.revision == build.outputRevision
+		and search.undo == build.spec.undo[1] and not build.buildFlag
+end
+
+function TreeTabClass:OptimizeTree()
+	local spec, search = self.build.spec, self.travel
+	self.travel = nil
+	if not search then
+		self.build.calcsTab.best = nil
+		self.travel = {
+			spec = spec, revision = self.build.outputRevision, undo = spec.undo[1],
+			thread = coroutine.create(optimizeTree),
+		}
+	elseif search.plan and currentTravelSearch(self.build, search) then
+		if spec:ApplyTravelPlan(search.plan) then
+			self.build.buildFlag = true
+		else
+			t_insert(main.toastMessages, "The route is no longer valid. Your tree was kept.")
+		end
+	end
+end
+
+function TreeTabClass:UpdateTravelSearch()
+	local search = self.travel
+	if not search then return end
+	if not currentTravelSearch(self.build, search) then
+		self.travel = nil
+	elseif search.thread then
+		local start = GetTime()
+		local ok, plan = coroutine.resume(search.thread, search.spec, self.build.calcsTab.mainEnv, function()
+			if GetTime() - start >= 8 then
+				coroutine.yield()
+				start = GetTime()
+			end
+		end)
+		if not ok then
+			self.travel = nil
+			if launch.devMode then error(plan) end
+			t_insert(main.toastMessages, "Could not optimise this tree.")
+		elseif coroutine.status(search.thread) == "dead" then
+			if plan then
+				search.thread, search.plan = nil, plan
+			else
+				self.travel = nil
+				t_insert(main.toastMessages, "No shorter route found.")
+			end
+		end
+	end
+end
+
 function TreeTabClass:Draw(viewPort, inputEvents)
 	self.anchorControls.x = viewPort.x + 4
 	self.anchorControls.y = viewPort.y + viewPort.height - 24
 
 	for id, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
-			if event.key == "z" and IsKeyDown("CTRL") then
+			if self.travel and event.key == "ESCAPE" then
+				self.travel = nil
+				inputEvents[id] = nil
+			elseif event.key == "z" and IsKeyDown("CTRL") then
 				self.build.spec:Undo()
 				self.build.buildFlag = true
 				inputEvents[id] = nil
@@ -432,6 +503,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 	self:ProcessControlsInput(inputEvents, viewPort)
+	self:UpdateTravelSearch()
 
 	-- Determine positions if one line of controls doesn't fit in the screen width
 	local linesHeight = 24
@@ -439,6 +511,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	local widthFirstLineControls = self.controls.specSelect.width + 8
 								+ self.controls.compareCheck.width + self.controls.compareCheck.x
 								+ self.controls.reset.width + self.controls.reset.x
+								+ self.controls.optimizeTree.width + self.controls.optimizeTree.x
 								+ self.controls.versionText.width() + self.controls.versionText.x
 								+ self.controls.versionSelect.width + self.controls.versionSelect.x
 								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
@@ -548,6 +621,16 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	SetDrawColor(0.85, 0.85, 0.85)
 	DrawImage(nil, viewPort.x, viewPort.y + viewPort.height - (32 + bottomDrawerHeight + linesHeight), viewPort.width, 4)
 
+	if self.travel and self.travel.plan then
+		local saved = self.travel.plan.saved
+		local message = s_format("^7Save %d point%s     ^2Green adds     ^1Red refunds     ^7Esc to cancel", saved, saved == 1 and "" or "s")
+		local x, y = viewPort.x + viewPort.width / 2, treeViewPort.y + treeViewPort.height - 32
+		local width = DrawStringWidth(16, "VAR", message) + 24
+		SetDrawColor(0, 0, 0, 0.9)
+		DrawImage(nil, x - width / 2, y, width, 26)
+		SetDrawColor(1, 1, 1)
+		DrawString(x, y + 5, "CENTER_X", 16, "VAR", message)
+	end
 	self:DrawControls(viewPort)
 end
 
