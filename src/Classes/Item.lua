@@ -1349,9 +1349,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
-				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
+				-- Items acting as a "Shield" gain the effects for non-parrying shields, which tower shields share
+				if modLine.socketedAugmentTypeOverride == "shield" then
+					modLine.socketedAugmentTypeOverride = "tower shield"
+				end
 				if modLine.socketedSoulCoreType == "shield" then
-					modLine.socketedSoulCoreType = "targe"
+					-- Real shields already gain Soul Core effects through their own subtype
+					modLine.socketedSoulCoreType = not (self.base and self.base.type == "Shield") and "tower shield" or nil
 				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
