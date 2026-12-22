@@ -1036,7 +1036,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					SetDrawColor(0, 1, 0)
 				elseif self.heatMapStat and self.heatMapStat.stat then
 					-- Calculate color based on a single stat
-					local stat = m_max(node.power.singleStat or 0, 0)
+					local stat = m_max(node.power.heatMapStat or 0, 0)
 					local statCol = (stat / build.calcsTab.powerMax.singleStat * 1.5) ^ 0.5
 					if main.nodePowerTheme == "RED/BLUE" then
 						SetDrawColor(statCol, 0, 0)
@@ -1047,8 +1047,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					end
 				else
 					-- Calculate color based on DPS and defensive powers
-					local offence = m_max(node.power.offence or 0, 0)
-					local defence = m_max(node.power.defence or 0, 0)
+					local offence = m_max(node.power.heatMapOffence or 0, 0)
+					local defence = m_max(node.power.heatMapDefence or 0, 0)
 					local dpsCol = (offence / build.calcsTab.powerMax.offence * 1.5) ^ 0.5
 					local defCol = (defence / build.calcsTab.powerMax.defence * 1.5) ^ 0.5
 					local mixCol = (m_max(dpsCol - 0.5, 0) + m_max(defCol - 0.5, 0)) / 2
