@@ -5159,6 +5159,10 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	output.AverageBurstHits = skillData.averageBurstHits or (output.Repeats > 1 and output.Repeats) or output.AverageBurstHits or 1
+	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
+		-- AverageDamage is the average of both weapons, but each strike hits once with each of them
+		output.AverageBurstHits = output.AverageBurstHits * 2
+	end
 	output.ShowBurst = output.AverageBurstHits > 1
 	local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
 	local repeatDamage = output.AverageDamage * (output.AverageBurstHits - 1) * repeatPenalty
