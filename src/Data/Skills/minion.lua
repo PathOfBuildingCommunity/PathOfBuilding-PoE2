@@ -4,7 +4,7 @@
 -- Minion active skills
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["MeleeAtAnimationSpeed"] = {
 	name = "Basic Attack",
@@ -1103,41 +1103,41 @@ skills["MPSAncestralTotemSpiritSoulCasterProjectile"] = {
 		},
 	}
 }
-			skills["MinionInstability"] = {
-				name = "Minion Instability",
-				hidden = true,
-				skillTypes = { [SkillType.Damage] = true, },
-				qualityStats = {
-				},
-				levels = {
-					[1] = { levelRequirement = 0, },
-				},
-				preDamageFunc = function(activeSkill, output)
-					local skillData = activeSkill.skillData
-					skillData.FireBonusMin = output.Life * skillData.selfFireExplosionLifeMultiplier
-					skillData.FireBonusMax = output.Life * skillData.selfFireExplosionLifeMultiplier
-				end,
-				statSets = {
-					[1] = {
-						label = "Minion Instability",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-						},
-						baseMods = {
-							skill("selfFireExplosionLifeMultiplier", 0.01, { type = "Multiplier", var = "MinionInstabilityBaseDamage" }),
-							skill("showAverage", true),
-						},
-						constantStats = {
-						},
-						stats = {
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-				}
-			}
+skills["MinionInstability"] = {
+	name = "Minion Instability",
+	hidden = true,
+	skillTypes = { [SkillType.Damage] = true, },
+	qualityStats = {
+	},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	preDamageFunc = function(activeSkill, output)
+		local skillData = activeSkill.skillData
+		skillData.FireBonusMin = output.Life * skillData.selfFireExplosionLifeMultiplier
+		skillData.FireBonusMax = output.Life * skillData.selfFireExplosionLifeMultiplier
+	end,
+	statSets = {
+		[1] = {
+			label = "Minion Instability",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+			},
+			baseMods = {
+				skill("selfFireExplosionLifeMultiplier", 0.01, { type = "Multiplier", var = "MinionInstabilityBaseDamage" }),
+				skill("showAverage", true),
+			},
+			constantStats = {
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+	}
+}
 
 skills["GAAnimateWeaponMaceSlam"] = {
 	name = "Mace Slam",
@@ -2319,7 +2319,7 @@ skills["LivingBombFireDjinn"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressSummonFireDjinn.dds",
 	description = "Command Ruzhan to place a fiery brand on an enemy. After a delay or when Detonated, the brand explodes, dealing Spell damage to enemies caught in the blast.",
-	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Limit] = true, },
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Limit] = true, [SkillType.Cascadable] = true, },
 	castTime = 0.6,
 	qualityStats = {
 		{ "active_skill_damage_+%_final_vs_burning_enemies", 1, {  } },
@@ -2343,6 +2343,7 @@ skills["LivingBombFireDjinn"] = {
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "base_skill_detonation_time", 3000 },
 				{ "living_bomb_base_number_of_bombs_allowed", 3 },
 				{ "active_skill_damage_+%_final_vs_burning_enemies", 50 },
@@ -3413,4 +3414,40 @@ skills["GSWardboundMinionBlast"] = {
 			},
 		},
 	}
-}			end
+}
+skills["InfernalLegion"] = {
+	name = "Infernal Legion",
+	hidden = true,
+	skillTypes = { [SkillType.Damage] = true, },
+	qualityStats = {
+	},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Infernal Legion",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				fakeHit = true,
+			},
+			baseMods = {
+				mod("IgniteStacks", "OVERRIDE", 1),
+				mod("EnemyIgniteChance", "BASE", 100),
+				flag("NeverCrit"),
+				mod("IgniteFireHitDamage", "OVERRIDE", 1, 0, 0, { type = "Multiplier", var = "InfernalLegionBaseDamage" }),
+				skill("radius", 1, { type = "Multiplier", var = "InfernalLegionRadius" }),
+			},
+			constantStats = {
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+	}
+}
+
+end

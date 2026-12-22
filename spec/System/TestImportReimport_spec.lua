@@ -489,8 +489,8 @@ Fireball 20/0  1
 		local helmet = makeImportItem("Decorated Helm", "Helm", "test-import-bringer-of-rain")
 		helmet.frameType = 3
 		helmet.name = "The Bringer of Rain"
-		helmet.explicitMods = {
-			"You can wield Two-Handed Axes, Maces and Swords in one hand",
+		helmet.mods = {
+			explicit = { { id = "UniqueUseTwoHandedWeaponOneHand1", stats = { can_wield_2h_axe_sword_mace_in_one_hand = 1 } } },
 		}
 		local maceStrike = makeGemEntry(false, "Mace Strike", 20)
 		maceStrike.weaponRequirements = {
@@ -559,7 +559,7 @@ Fireball 20/0  1
 		build.importTab.controls.charImportItemsClearSkills.state = true
 
 		local sceptre = makeImportItem("Stoic Sceptre", "Offhand")
-		sceptre.explicitMods = { "Grants Skill: Level 20 Azmerian Wolf" }
+		sceptre.grantedSkills = { { name = "Grants Skill", values = { { "Level 20 Azmerian Wolf", 0 } } } }
 		build.importTab:ImportItemsAndSkills(buildImportPayload({ sceptre }, {
 			makeGemEntry(false, "Azmerian Wolf", 20, {
 				makeGemEntry(true, "Feeding Frenzy II", 1),
@@ -580,13 +580,64 @@ Fireball 20/0  1
 		assert.are.equal("Feeding Frenzy II", wolfGroups[1].gemList[2].nameSpec)
 	end)
 
+	it("imports item-triggered skills with their socketed supports", function()
+		build.importTab.controls.charImportItemsClearItems.state = true
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		local belt = makeImportItem("Plate Belt", "Belt")
+		belt.name = "Solerai's Radiance"
+		belt.frameType = 3
+		belt.grantedSkills = { { name = "Grants Skill", values = { { "Level 19 Blazing Glare", 25 } } } }
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ belt }, {
+			makeGemEntry(false, "Blazing Glare", 19, {
+				makeGemEntry(true, "Cooldown Recovery II", 1),
+				makeGemEntry(true, "Elemental Discharge", 1),
+				makeGemEntry(true, "Execute III", 1),
+				makeGemEntry(true, "Elemental Penetration", 1),
+			}),
+			makeGemEntry(false, "Spark", 20),
+		}))
+		runCallback("OnFrame")
+		local matches = { }
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.gemList[1] and group.gemList[1].skillId == "BlazingGlarePlayer" then
+				table.insert(matches, group)
+			end
+		end
+		assert.are.equal(1, #matches)
+		assert.are.equal("Belt", matches[1].slot)
+		assert.is_not_nil(matches[1].sourceItem)
+		assert.is_true(matches[1].gemList[1].fromItem)
+		assert.are.equal(5, #matches[1].gemList)
+		assert.are.equal("Cooldown Recovery II", matches[1].gemList[2].nameSpec)
+		assert.are.equal("Elemental Discharge", matches[1].gemList[3].nameSpec)
+		assert.are.equal("Execute III", matches[1].gemList[4].nameSpec)
+		assert.are.equal("Elemental Penetration", matches[1].gemList[5].nameSpec)
+		assert.is_falsy(build.importTab.charImportStatus:find("unrecognised", 1, true))
+		local spark
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.gemList[1] and group.gemList[1].nameSpec == "Spark" then spark = group end
+		end
+		assert.is_not_nil(spark)
+		assert.is_falsy(spark.gemList[1].fromItem)
+	end)
+
+	it("does not import an item-triggered skill without its source item", function()
+		build.importTab.controls.charImportItemsClearItems.state = true
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		build.importTab:ImportItemsAndSkills(buildImportPayload({}, {
+			makeGemEntry(false, "Blazing Glare", 19),
+		}))
+		assert.is_truthy(build.importTab.charImportStatus:find("unrecognised", 1, true))
+		main:ClosePopup()
+	end)
+
 	it("downlevels item-granted skills to meet attribute requirements", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true
 		build.configTab.modList:NewMod("Str", "BASE", 98 - build.calcsTab.mainOutput.Str, "Test")
 		build.configTab.modList:NewMod("Int", "BASE", 107 - build.calcsTab.mainOutput.Int, "Test")
 		local sceptre = makeImportItem("Stoic Sceptre", "Offhand")
-		sceptre.explicitMods = { "Grants Skill: Level 19 Discipline" }
+		sceptre.grantedSkills = { { name = "Grants Skill", values = { { "Level 19 Discipline", 0 } } } }
 		local payload = buildImportPayload({ sceptre }, {
 			makeGemEntry(false, "Discipline", 19),
 		})
@@ -712,9 +763,11 @@ Fireball 20/0  1
 			"-1 to Spirit per 2 Levels",
 			"Bonded: +8% to Quality of all Skills",
 		}
-		belt.explicitMods = {
-			"This item gains bonuses from Socketed Items as though it was a Body Armour",
-			"66% increased effect of Socketed Augment Items",
+		belt.mods = {
+			explicit = {
+				{ id = "LocalItemBenefitSocketableAsIfBodyArmourUnique__1", stats = { local_item_benefit_socketable_as_if_body_armour = 1 } },
+				{ id = "LocalSocketItemsEffectUnique__1", stats = { ["local_socketed_items_effect_+%"] = 66 } },
+			},
 		}
 
 		build.importTab:ImportItemsAndSkills(buildImportPayload({ belt }, {}))

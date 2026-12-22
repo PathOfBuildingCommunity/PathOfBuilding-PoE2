@@ -1128,22 +1128,6 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Effect of Arcane Surge on you per ten percent missing Mana"
-			}
-		},
-		stats={
-			[1]="arcane_surge_effect_on_self_+%_per_10%_missing_mana"
-		}
-	},
-	[58]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
 				text="{0}% more Armour from Equipped Boots while you have a Totem"
 			},
 			[2]={
@@ -1164,7 +1148,7 @@ return {
 			[1]="armour_from_equipped_boots_+%_final_while_totem_active"
 		}
 	},
-	[59]={
+	[58]={
 		[1]={
 			[1]={
 				limit={
@@ -1193,7 +1177,7 @@ return {
 			[1]="ascendancy_assassin_damage_vs_rare_and_unique_enemies_+%_final"
 		}
 	},
-	[60]={
+	[59]={
 		[1]={
 			[1]={
 				limit={
@@ -1209,7 +1193,7 @@ return {
 			[1]="ascendancy_disconnected_passives_can_be_allocated_around_allocated_keystones"
 		}
 	},
-	[61]={
+	[60]={
 		[1]={
 			[1]={
 				limit={
@@ -1225,7 +1209,7 @@ return {
 			[1]="dummy_display_cadigans_forge"
 		}
 	},
-	[62]={
+	[61]={
 		[1]={
 			[1]={
 				limit={
@@ -1241,7 +1225,7 @@ return {
 			[1]="dummy_display_dart_traps"
 		}
 	},
-	[63]={
+	[62]={
 		[1]={
 			[1]={
 				limit={
@@ -1257,7 +1241,7 @@ return {
 			[1]="ascendancy_gemling_charge_generator_buff_display"
 		}
 	},
-	[64]={
+	[63]={
 		[1]={
 			[1]={
 				limit={
@@ -1273,7 +1257,7 @@ return {
 			[1]="ascendancy_gemling_enable_thaumaturgy_quality_stats"
 		}
 	},
-	[65]={
+	[64]={
 		[1]={
 			[1]={
 				limit={
@@ -1289,7 +1273,7 @@ return {
 			[1]="ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
 		}
 	},
-	[66]={
+	[65]={
 		[1]={
 			[1]={
 				limit={
@@ -1305,7 +1289,7 @@ return {
 			[1]="ascendancy_lich_consume_power_for_apparition"
 		}
 	},
-	[67]={
+	[66]={
 		[1]={
 			[1]={
 				limit={
@@ -1321,36 +1305,7 @@ return {
 			[1]="ascendancy_lich_skeletons_are_buffs_instead_of_minions"
 		}
 	},
-	[68]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Spells which do not already consume Power Charges consume a Power Charge if able to deal {0}% more Damage"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="Spells which do not already consume Power Charges consume a Power Charge if able to deal {0}% less Damage"
-			}
-		},
-		stats={
-			[1]="ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
-		}
-	},
-	[69]={
+	[67]={
 		[1]={
 			[1]={
 				[1]={
@@ -1370,7 +1325,7 @@ return {
 			[1]="ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms"
 		}
 	},
-	[70]={
+	[68]={
 		[1]={
 			[1]={
 				limit={
@@ -1386,7 +1341,7 @@ return {
 			[1]="ascendancy_oracle_can_allocate_additional_oracle_only_passives_display"
 		}
 	},
-	[71]={
+	[69]={
 		[1]={
 			[1]={
 				limit={
@@ -1402,7 +1357,7 @@ return {
 			[1]="ascendancy_random_ignite_effect_+%_final_up_to_%"
 		}
 	},
-	[72]={
+	[70]={
 		[1]={
 			[1]={
 				limit={
@@ -1431,7 +1386,7 @@ return {
 			[1]="ascendancy_ritualist_damage_+%_final_vs_enemies_affected_by_blood_boil"
 		}
 	},
-	[73]={
+	[71]={
 		[1]={
 			[1]={
 				limit={
@@ -1447,7 +1402,7 @@ return {
 			[1]="ascendancy_shaman_+_spirit_per_empty_charm_slot"
 		}
 	},
-	[74]={
+	[72]={
 		[1]={
 			[1]={
 				limit={
@@ -1463,7 +1418,7 @@ return {
 			[1]="ascendancy_shaman_spell_damage_+%_final_per_2_rage"
 		}
 	},
-	[75]={
+	[73]={
 		[1]={
 			[1]={
 				limit={
@@ -1501,7 +1456,7 @@ return {
 			[1]="ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
 		}
 	},
-	[76]={
+	[74]={
 		[1]={
 			[1]={
 				limit={
@@ -1517,7 +1472,7 @@ return {
 			[1]="ascendancy_whispers_of_the_flesh_cursed_enemies_have_at_least_life_reserved_%"
 		}
 	},
-	[77]={
+	[75]={
 		[1]={
 			[1]={
 				limit={
@@ -1533,7 +1488,7 @@ return {
 			[1]="attack_speed_+%_while_totem_active"
 		}
 	},
-	[78]={
+	[76]={
 		[1]={
 			[1]={
 				[1]={
@@ -1553,7 +1508,7 @@ return {
 			[1]="base_rage_regeneration_rate_per_minute_%"
 		}
 	},
-	[79]={
+	[77]={
 		[1]={
 			[1]={
 				limit={
@@ -1569,7 +1524,7 @@ return {
 			[1]="bleeding_magnitude_+%_for_each_time_you_have_hit_recently_up_to_50%"
 		}
 	},
-	[80]={
+	[78]={
 		[1]={
 			[1]={
 				limit={
@@ -1585,7 +1540,7 @@ return {
 			[1]="bleeding_magnitude_+%_if_consumed_bleeding_recently"
 		}
 	},
-	[81]={
+	[79]={
 		[1]={
 			[1]={
 				[1]={
@@ -1636,7 +1591,7 @@ return {
 			[3]="blood_mage_life_flask_buff_duration_ms"
 		}
 	},
-	[82]={
+	[80]={
 		[1]={
 			[1]={
 				limit={
@@ -1661,7 +1616,7 @@ return {
 			[1]="brinerot_conduit_additional_arcing_lightning_chains"
 		}
 	},
-	[83]={
+	[81]={
 		[1]={
 			[1]={
 				limit={
@@ -1677,7 +1632,7 @@ return {
 			[1]="brinerot_conduit_arcs_on_owner_strike"
 		}
 	},
-	[84]={
+	[82]={
 		[1]={
 			[1]={
 				limit={
@@ -1693,7 +1648,7 @@ return {
 			[1]="can_equip_staff_with_focus"
 		}
 	},
-	[85]={
+	[83]={
 		[1]={
 			[1]={
 				limit={
@@ -1709,7 +1664,7 @@ return {
 			[1]="can_equip_wand_with_bow"
 		}
 	},
-	[86]={
+	[84]={
 		[1]={
 			[1]={
 				limit={
@@ -1725,7 +1680,7 @@ return {
 			[1]="can_gain_combo_from_any_attack_hit"
 		}
 	},
-	[87]={
+	[85]={
 		[1]={
 			[1]={
 				limit={
@@ -1741,7 +1696,7 @@ return {
 			[1]="can_only_spawn_blue_flame_of_chayula_remnants"
 		}
 	},
-	[88]={
+	[86]={
 		[1]={
 			[1]={
 				limit={
@@ -1757,7 +1712,7 @@ return {
 			[1]="can_only_spawn_purple_flame_of_chayula_remnants"
 		}
 	},
-	[89]={
+	[87]={
 		[1]={
 			[1]={
 				limit={
@@ -1773,7 +1728,7 @@ return {
 			[1]="can_only_spawn_red_flame_of_chayula_remnants"
 		}
 	},
-	[90]={
+	[88]={
 		[1]={
 			[1]={
 				limit={
@@ -1789,7 +1744,7 @@ return {
 			[1]="cannot_be_leeched_from_while_totem_active"
 		}
 	},
-	[91]={
+	[89]={
 		[1]={
 			[1]={
 				limit={
@@ -1805,7 +1760,7 @@ return {
 			[1]="cannot_poison_enemies_poisoned_by_non_necrotic_poison"
 		}
 	},
-	[92]={
+	[90]={
 		[1]={
 			[1]={
 				limit={
@@ -1821,7 +1776,7 @@ return {
 			[1]="chance_%_for_elemental_ailments_targeting_allies_in_presence_of_your_melee_totems_to_redirect_to_one_of_those_totems"
 		}
 	},
-	[93]={
+	[91]={
 		[1]={
 			[1]={
 				limit={
@@ -1837,7 +1792,7 @@ return {
 			[1]="chance_for_extra_damage_roll_%"
 		}
 	},
-	[94]={
+	[92]={
 		[1]={
 			[1]={
 				limit={
@@ -1853,7 +1808,7 @@ return {
 			[1]="chance_to_generate_owl_feather_%_on_crit"
 		}
 	},
-	[95]={
+	[93]={
 		[1]={
 			[1]={
 				limit={
@@ -1869,7 +1824,7 @@ return {
 			[1]="chaos_damage_resistance_%_while_totem_active"
 		}
 	},
-	[96]={
+	[94]={
 		[1]={
 			[1]={
 				limit={
@@ -1885,7 +1840,7 @@ return {
 			[1]="charge_skip_consume_chance_%"
 		}
 	},
-	[97]={
+	[95]={
 		[1]={
 			[1]={
 				limit={
@@ -1914,7 +1869,7 @@ return {
 			[1]="chill_duration_on_self_+%_while_totem_active"
 		}
 	},
-	[98]={
+	[96]={
 		[1]={
 			[1]={
 				limit={
@@ -1943,7 +1898,7 @@ return {
 			[1]="chill_effect_+%"
 		}
 	},
-	[99]={
+	[97]={
 		[1]={
 			[1]={
 				limit={
@@ -1972,7 +1927,7 @@ return {
 			[1]="chronomancer_damage_taken_+%_final"
 		}
 	},
-	[100]={
+	[98]={
 		[1]={
 			[1]={
 				limit={
@@ -1993,7 +1948,7 @@ return {
 			[2]="chronomancer_grant_area_of_effect_+%"
 		}
 	},
-	[101]={
+	[99]={
 		[1]={
 			[1]={
 				limit={
@@ -2009,7 +1964,7 @@ return {
 			[1]="chronomancer_take_%_of_hit_damage_4_seconds_after_being_hit"
 		}
 	},
-	[102]={
+	[100]={
 		[1]={
 			[1]={
 				limit={
@@ -2025,7 +1980,7 @@ return {
 			[1]="cold_damage_resistance_%_while_totem_active"
 		}
 	},
-	[103]={
+	[101]={
 		[1]={
 			[1]={
 				[1]={
@@ -2045,7 +2000,7 @@ return {
 			[1]="corrupted_blood_%_max_life_removal_per_minute"
 		}
 	},
-	[104]={
+	[102]={
 		[1]={
 			[1]={
 				limit={
@@ -2061,7 +2016,7 @@ return {
 			[1]="create_2_brinerot_conduits"
 		}
 	},
-	[105]={
+	[103]={
 		[1]={
 			[1]={
 				limit={
@@ -2077,23 +2032,7 @@ return {
 			[1]="created_remnants_have_%_chance_to_duplicate_pick_up_results"
 		}
 	},
-	[106]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Enemy Critical Hit Chance against you is Unlucky"
-			}
-		},
-		stats={
-			[1]="critical_chance_vs_self_is_unlucky"
-		}
-	},
-	[107]={
+	[104]={
 		[1]={
 			[1]={
 				limit={
@@ -2109,7 +2048,7 @@ return {
 			[1]="crushing_blow"
 		}
 	},
-	[108]={
+	[105]={
 		[1]={
 			[1]={
 				limit={
@@ -2143,7 +2082,7 @@ return {
 			[1]="current_energy_shield_%_as_elemental_damage_reduction"
 		}
 	},
-	[109]={
+	[106]={
 		[1]={
 			[1]={
 				limit={
@@ -2159,7 +2098,7 @@ return {
 			[1]="damage_taken_from_hits_is_unlucky"
 		}
 	},
-	[110]={
+	[107]={
 		[1]={
 			[1]={
 				limit={
@@ -2175,7 +2114,7 @@ return {
 			[1]="daze_enemies_on_block_with_shield_raised_chance_%"
 		}
 	},
-	[111]={
+	[108]={
 		[1]={
 			[1]={
 				limit={
@@ -2191,7 +2130,7 @@ return {
 			[1]="display_fire_djinn_enable_living_bomb"
 		}
 	},
-	[112]={
+	[109]={
 		[1]={
 			[1]={
 				limit={
@@ -2207,7 +2146,7 @@ return {
 			[1]="display_nearby_enemies_are_taunted"
 		}
 	},
-	[113]={
+	[110]={
 		[1]={
 			[1]={
 				limit={
@@ -2223,7 +2162,7 @@ return {
 			[1]="display_sand_djinn_enable_explode_teleport"
 		}
 	},
-	[114]={
+	[111]={
 		[1]={
 			[1]={
 				limit={
@@ -2239,7 +2178,7 @@ return {
 			[1]="display_sand_djinn_enable_hand_slam"
 		}
 	},
-	[115]={
+	[112]={
 		[1]={
 			[1]={
 				limit={
@@ -2255,7 +2194,7 @@ return {
 			[1]="display_sand_djinn_enable_knife_throw"
 		}
 	},
-	[116]={
+	[113]={
 		[1]={
 			[1]={
 				limit={
@@ -2271,7 +2210,7 @@ return {
 			[1]="display_travellers_wisdom_extra_attribute_options"
 		}
 	},
-	[117]={
+	[114]={
 		[1]={
 			[1]={
 				limit={
@@ -2287,7 +2226,7 @@ return {
 			[1]="display_you_have_x_fortification"
 		}
 	},
-	[118]={
+	[115]={
 		[1]={
 			[1]={
 				limit={
@@ -2303,7 +2242,7 @@ return {
 			[1]="double_adaptation_effect"
 		}
 	},
-	[119]={
+	[116]={
 		[1]={
 			[1]={
 				limit={
@@ -2319,23 +2258,7 @@ return {
 			[1]="dummy_description_black_venom_impales"
 		}
 	},
-	[120]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="{0}% of Elemental Damage is taken from Mana before Life"
-			}
-		},
-		stats={
-			[1]="elemental_damage_removed_from_mana_before_life_%"
-		}
-	},
-	[121]={
+	[117]={
 		[1]={
 			[1]={
 				limit={
@@ -2351,7 +2274,7 @@ return {
 			[1]="elemental_skill_limit_+"
 		}
 	},
-	[122]={
+	[118]={
 		[1]={
 			[1]={
 				[1]={
@@ -2384,7 +2307,7 @@ return {
 			[1]="empowered_attack_fissures_create_jagged_ground_base_radius"
 		}
 	},
-	[123]={
+	[119]={
 		[1]={
 			[1]={
 				limit={
@@ -2400,7 +2323,7 @@ return {
 			[1]="enemies_killed_by_your_melee_totems_explode_for_25%_of_their_maximum_life_as_fire_chance_%"
 		}
 	},
-	[124]={
+	[120]={
 		[1]={
 			[1]={
 				[1]={
@@ -2420,7 +2343,7 @@ return {
 			[1]="every_1_second_nearby_enemies_withered_for_X_ms"
 		}
 	},
-	[125]={
+	[121]={
 		[1]={
 			[1]={
 				limit={
@@ -2436,7 +2359,7 @@ return {
 			[1]="exposure_does_not_expire_on_enemies_affected_by_elemental_ailments"
 		}
 	},
-	[126]={
+	[122]={
 		[1]={
 			[1]={
 				limit={
@@ -2465,7 +2388,7 @@ return {
 			[1]="extra_damage_taken_from_crit_+%_while_totem_active"
 		}
 	},
-	[127]={
+	[123]={
 		[1]={
 			[1]={
 				limit={
@@ -2481,7 +2404,7 @@ return {
 			[1]="fire_damage_resistance_%_while_totem_active"
 		}
 	},
-	[128]={
+	[124]={
 		[1]={
 			[1]={
 				limit={
@@ -2510,7 +2433,7 @@ return {
 			[1]="fissure_skill_damage_+%"
 		}
 	},
-	[129]={
+	[125]={
 		[1]={
 			[1]={
 				limit={
@@ -2539,7 +2462,7 @@ return {
 			[1]="fissure_skill_duration_+%"
 		}
 	},
-	[130]={
+	[126]={
 		[1]={
 			[1]={
 				limit={
@@ -2568,7 +2491,7 @@ return {
 			[1]="focus_mod_effect_+%"
 		}
 	},
-	[131]={
+	[127]={
 		[1]={
 			[1]={
 				limit={
@@ -2584,7 +2507,7 @@ return {
 			[1]="gain_X_volatility_on_inflicting_elemental_ailment"
 		}
 	},
-	[132]={
+	[128]={
 		[1]={
 			[1]={
 				limit={
@@ -2600,7 +2523,7 @@ return {
 			[1]="gain_onslaught_while_at_maximum_stacks_of_satiated"
 		}
 	},
-	[133]={
+	[129]={
 		[1]={
 			[1]={
 				limit={
@@ -2629,7 +2552,7 @@ return {
 			[1]="gain_stack_of_satiated_every_X_ms_while_on_blood_ground"
 		}
 	},
-	[134]={
+	[130]={
 		[1]={
 			[1]={
 				limit={
@@ -2645,7 +2568,7 @@ return {
 			[1]="gain_x_rage_on_kill_bleeding_enemy"
 		}
 	},
-	[135]={
+	[131]={
 		[1]={
 			[1]={
 				limit={
@@ -2661,7 +2584,7 @@ return {
 			[1]="gain_x_rage_on_melee_hit_if_consumed_frenzy_charge_recently"
 		}
 	},
-	[136]={
+	[132]={
 		[1]={
 			[1]={
 				limit={
@@ -2677,7 +2600,7 @@ return {
 			[1]="gain_x_rage_when_you_summon_a_totem"
 		}
 	},
-	[137]={
+	[133]={
 		[1]={
 			[1]={
 				limit={
@@ -2693,7 +2616,7 @@ return {
 			[1]="has_ascendancy_assassin_contracts"
 		}
 	},
-	[138]={
+	[134]={
 		[1]={
 			[1]={
 				limit={
@@ -2709,7 +2632,7 @@ return {
 			[1]="hit_damage_remove_from_mana_before_life_while_mana_higher_than_life"
 		}
 	},
-	[139]={
+	[135]={
 		[1]={
 			[1]={
 				limit={
@@ -2738,7 +2661,7 @@ return {
 			[1]="ignite_duration_on_self_+%_while_totem_active"
 		}
 	},
-	[140]={
+	[136]={
 		[1]={
 			[1]={
 				limit={
@@ -2754,7 +2677,7 @@ return {
 			[1]="immune_to_volatility_damage"
 		}
 	},
-	[141]={
+	[137]={
 		[1]={
 			[1]={
 				limit={
@@ -2770,7 +2693,7 @@ return {
 			[1]="impale_magnitude_+%_per_impale_extracted_last_8_seconds_up_to_40%"
 		}
 	},
-	[142]={
+	[138]={
 		[1]={
 			[1]={
 				limit={
@@ -2786,7 +2709,7 @@ return {
 			[1]="impales_are_spectral"
 		}
 	},
-	[143]={
+	[139]={
 		[1]={
 			[1]={
 				limit={
@@ -2802,7 +2725,7 @@ return {
 			[1]="gain_elemental_archon_when_you_cast_a_spell_while_on_high_infernal_flame"
 		}
 	},
-	[144]={
+	[140]={
 		[1]={
 			[1]={
 				limit={
@@ -2818,7 +2741,7 @@ return {
 			[1]="elemental_archon_does_not_expire_while_on_high_infernal_flame"
 		}
 	},
-	[145]={
+	[141]={
 		[1]={
 			[1]={
 				limit={
@@ -2834,7 +2757,7 @@ return {
 			[1]="lose_elemental_archone_on_reaching_full_infernal_flame"
 		}
 	},
-	[146]={
+	[142]={
 		[1]={
 			[1]={
 				limit={
@@ -2850,7 +2773,7 @@ return {
 			[1]="inflict_%_of_killed_targets_decay_to_another_target"
 		}
 	},
-	[147]={
+	[143]={
 		[1]={
 			[1]={
 				limit={
@@ -2866,7 +2789,7 @@ return {
 			[1]="keystone_2_companions"
 		}
 	},
-	[148]={
+	[144]={
 		[1]={
 			[1]={
 				limit={
@@ -2882,7 +2805,7 @@ return {
 			[1]="keystone_add_mana_to_thresholds_instead_of_energy_shield"
 		}
 	},
-	[149]={
+	[145]={
 		[1]={
 			[1]={
 				limit={
@@ -2898,7 +2821,7 @@ return {
 			[1]="keystone_arcane_archery"
 		}
 	},
-	[150]={
+	[146]={
 		[1]={
 			[1]={
 				limit={
@@ -2914,7 +2837,7 @@ return {
 			[1]="keystone_bulwark"
 		}
 	},
-	[151]={
+	[147]={
 		[1]={
 			[1]={
 				limit={
@@ -2930,7 +2853,7 @@ return {
 			[1]="keystone_crimson_assault"
 		}
 	},
-	[152]={
+	[148]={
 		[1]={
 			[1]={
 				limit={
@@ -2946,7 +2869,7 @@ return {
 			[1]="keystone_crimson_dance"
 		}
 	},
-	[153]={
+	[149]={
 		[1]={
 			[1]={
 				limit={
@@ -2962,7 +2885,7 @@ return {
 			[1]="keystone_dance_with_death"
 		}
 	},
-	[154]={
+	[150]={
 		[1]={
 			[1]={
 				limit={
@@ -2978,7 +2901,7 @@ return {
 			[1]="keystone_giants_blood"
 		}
 	},
-	[155]={
+	[151]={
 		[1]={
 			[1]={
 				limit={
@@ -2994,7 +2917,7 @@ return {
 			[1]="keystone_withering_disintegration"
 		}
 	},
-	[156]={
+	[152]={
 		[1]={
 			[1]={
 				limit={
@@ -3010,7 +2933,7 @@ return {
 			[1]="keystone_zealots_oath"
 		}
 	},
-	[157]={
+	[153]={
 		[1]={
 			[1]={
 				limit={
@@ -3026,7 +2949,7 @@ return {
 			[1]="leech_also_recovers_based_on_chaos_damage_as_well"
 		}
 	},
-	[158]={
+	[154]={
 		[1]={
 			[1]={
 				limit={
@@ -3042,7 +2965,7 @@ return {
 			[1]="life_leech_is_instant_for_empowered_attacks"
 		}
 	},
-	[159]={
+	[155]={
 		[1]={
 			[1]={
 				limit={
@@ -3071,7 +2994,7 @@ return {
 			[1]="life_mastery_nearby_enemy_life_regeneration_rate_+%"
 		}
 	},
-	[160]={
+	[156]={
 		[1]={
 			[1]={
 				limit={
@@ -3087,7 +3010,7 @@ return {
 			[1]="lightning_damage_resistance_%_while_totem_active"
 		}
 	},
-	[161]={
+	[157]={
 		[1]={
 			[1]={
 				limit={
@@ -3103,7 +3026,7 @@ return {
 			[1]="mana_regeneration_rate_modifiers_apply_to_rage_regeneration"
 		}
 	},
-	[162]={
+	[158]={
 		[1]={
 			[1]={
 				limit={
@@ -3119,7 +3042,7 @@ return {
 			[1]="maximum_block_chance_override"
 		}
 	},
-	[163]={
+	[159]={
 		[1]={
 			[1]={
 				limit={
@@ -3135,7 +3058,7 @@ return {
 			[1]="maximum_old_darkness_+%_per_capped_chaos_damage_resistance"
 		}
 	},
-	[164]={
+	[160]={
 		[1]={
 			[1]={
 				limit={
@@ -3151,7 +3074,7 @@ return {
 			[1]="melee_totems_are_overgrown"
 		}
 	},
-	[165]={
+	[161]={
 		[1]={
 			[1]={
 				limit={
@@ -3167,7 +3090,7 @@ return {
 			[1]="melee_totems_can_be_overgrown"
 		}
 	},
-	[166]={
+	[162]={
 		[1]={
 			[1]={
 				limit={
@@ -3183,7 +3106,7 @@ return {
 			[1]="melee_totems_consume_enemy_elemental_ground_effects_on_summon"
 		}
 	},
-	[167]={
+	[163]={
 		[1]={
 			[1]={
 				limit={
@@ -3199,7 +3122,7 @@ return {
 			[1]="melee_totems_create_jagged_ground_on_summon_chance_%"
 		}
 	},
-	[168]={
+	[164]={
 		[1]={
 			[1]={
 				limit={
@@ -3215,7 +3138,7 @@ return {
 			[1]="minion_non_skill_base_elemental_damage_%_to_gain_as_chaos"
 		}
 	},
-	[169]={
+	[165]={
 		[1]={
 			[1]={
 				limit={
@@ -3231,7 +3154,7 @@ return {
 			[1]="molten_fissures_aftershock_every_4_seconds"
 		}
 	},
-	[170]={
+	[166]={
 		[1]={
 			[1]={
 				limit={
@@ -3260,7 +3183,7 @@ return {
 			[1]="movement_speed_penalty_+%_while_raising_shield"
 		}
 	},
-	[171]={
+	[167]={
 		[1]={
 			[1]={
 				limit={
@@ -3276,7 +3199,7 @@ return {
 			[1]="multishot_critical_damage_bonus_+%_final"
 		}
 	},
-	[172]={
+	[168]={
 		[1]={
 			[1]={
 				limit={
@@ -3292,7 +3215,7 @@ return {
 			[1]="natures_sustenance_added_rage_cost"
 		}
 	},
-	[173]={
+	[169]={
 		[1]={
 			[1]={
 				limit={
@@ -3308,7 +3231,7 @@ return {
 			[1]="natures_sustenance_additional_maximum_rage"
 		}
 	},
-	[174]={
+	[170]={
 		[1]={
 			[1]={
 				limit={
@@ -3324,7 +3247,7 @@ return {
 			[1]="no_barrage_projectile_spread"
 		}
 	},
-	[175]={
+	[171]={
 		[1]={
 			[1]={
 				limit={
@@ -3417,7 +3340,7 @@ return {
 			[3]="movement_speed_penalty_+%_final_while_performing_action_if_green_support_count_highest"
 		}
 	},
-	[176]={
+	[172]={
 		[1]={
 			[1]={
 				limit={
@@ -3433,7 +3356,7 @@ return {
 			[1]="non_necrotic_poison_%_chance_to_reapply_on_expiry"
 		}
 	},
-	[177]={
+	[173]={
 		[1]={
 			[1]={
 				limit={
@@ -3449,7 +3372,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_cold_while_totem_active"
 		}
 	},
-	[178]={
+	[174]={
 		[1]={
 			[1]={
 				limit={
@@ -3465,7 +3388,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_cold_with_skills_that_have_consumed_frenzy_charges"
 		}
 	},
-	[179]={
+	[175]={
 		[1]={
 			[1]={
 				limit={
@@ -3481,7 +3404,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_fire_while_totem_active"
 		}
 	},
-	[180]={
+	[176]={
 		[1]={
 			[1]={
 				limit={
@@ -3497,7 +3420,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_fire_with_skills_that_have_consumed_frenzy_charges"
 		}
 	},
-	[181]={
+	[177]={
 		[1]={
 			[1]={
 				limit={
@@ -3513,7 +3436,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_lightning_while_totem_active"
 		}
 	},
-	[182]={
+	[178]={
 		[1]={
 			[1]={
 				limit={
@@ -3529,7 +3452,7 @@ return {
 			[1]="non_skill_base_all_damage_%_to_gain_as_lightning_with_skills_that_have_consumed_frenzy_charges"
 		}
 	},
-	[183]={
+	[179]={
 		[1]={
 			[1]={
 				limit={
@@ -3545,7 +3468,7 @@ return {
 			[1]="ascendancy_non_unique_jewel_radius_+%"
 		}
 	},
-	[184]={
+	[180]={
 		[1]={
 			[1]={
 				limit={
@@ -3571,7 +3494,7 @@ return {
 			[3]="third_trap_triggered_by_breaking_stealth_non_damaging_ailment_effect_+%"
 		}
 	},
-	[185]={
+	[181]={
 		[1]={
 			[1]={
 				limit={
@@ -3597,7 +3520,7 @@ return {
 			[3]="third_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"
 		}
 	},
-	[186]={
+	[182]={
 		[1]={
 			[1]={
 				limit={
@@ -3623,7 +3546,7 @@ return {
 			[3]="third_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"
 		}
 	},
-	[187]={
+	[183]={
 		[1]={
 			[1]={
 				limit={
@@ -3648,7 +3571,7 @@ return {
 			[1]="number_of_infernal_familiars_allowed"
 		}
 	},
-	[188]={
+	[184]={
 		[1]={
 			[1]={
 				limit={
@@ -3664,7 +3587,7 @@ return {
 			[1]="offering_skill_target_cullable_enemies_instead"
 		}
 	},
-	[189]={
+	[185]={
 		[1]={
 			[1]={
 				limit={
@@ -3680,7 +3603,7 @@ return {
 			[1]="offerings_only_buff_you"
 		}
 	},
-	[190]={
+	[186]={
 		[1]={
 			[1]={
 				limit={
@@ -3696,7 +3619,7 @@ return {
 			[1]="oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
 		}
 	},
-	[191]={
+	[187]={
 		[1]={
 			[1]={
 				limit={
@@ -3725,7 +3648,7 @@ return {
 			[1]="oracle_maximum_life_+%_final"
 		}
 	},
-	[192]={
+	[188]={
 		[1]={
 			[1]={
 				limit={
@@ -3754,7 +3677,7 @@ return {
 			[1]="oracle_maximum_mana_+%_final"
 		}
 	},
-	[193]={
+	[189]={
 		[1]={
 			[1]={
 				limit={
@@ -3770,7 +3693,7 @@ return {
 			[1]="passive_notable_hiddentotem1_melee_skills_used_by_each_totem_are_ancestrally_boosted_every_X_seconds"
 		}
 	},
-	[194]={
+	[190]={
 		[1]={
 			[1]={
 				limit={
@@ -3799,7 +3722,7 @@ return {
 			[1]="physical_damage_+%"
 		}
 	},
-	[195]={
+	[191]={
 		[1]={
 			[1]={
 				limit={
@@ -3815,7 +3738,7 @@ return {
 			[1]="physical_spell_damage_can_pin_on_critical_hit"
 		}
 	},
-	[196]={
+	[192]={
 		[1]={
 			[1]={
 				limit={
@@ -3831,7 +3754,7 @@ return {
 			[1]="projectile_attacks_always_chain_to_marked_enemies_with_%_increased_chaining_distance"
 		}
 	},
-	[197]={
+	[193]={
 		[1]={
 			[1]={
 				limit={
@@ -3847,7 +3770,7 @@ return {
 			[1]="rage_gained_on_life_flask_use"
 		}
 	},
-	[198]={
+	[194]={
 		[1]={
 			[1]={
 				limit={
@@ -3863,7 +3786,7 @@ return {
 			[1]="random_freeze_duration_+%_up_to_%"
 		}
 	},
-	[199]={
+	[195]={
 		[1]={
 			[1]={
 				limit={
@@ -3879,7 +3802,7 @@ return {
 			[1]="redblade_forge_stack_consumption_creates_forged_mirage"
 		}
 	},
-	[200]={
+	[196]={
 		[1]={
 			[1]={
 				[1]={
@@ -3912,7 +3835,7 @@ return {
 			[1]="remnants_you_create_reappear_X_ms_after_being_collected"
 		}
 	},
-	[201]={
+	[197]={
 		[1]={
 			[1]={
 				limit={
@@ -3928,7 +3851,7 @@ return {
 			[1]="sacrificing_energy_shield_does_not_interrupt_recharge"
 		}
 	},
-	[202]={
+	[198]={
 		[1]={
 			[1]={
 				limit={
@@ -3957,7 +3880,7 @@ return {
 			[1]="shock_duration_on_self_+%_while_totem_active"
 		}
 	},
-	[203]={
+	[199]={
 		[1]={
 			[1]={
 				limit={
@@ -3986,7 +3909,7 @@ return {
 			[1]="shock_effect_+%"
 		}
 	},
-	[204]={
+	[200]={
 		[1]={
 			[1]={
 				limit={
@@ -4015,7 +3938,7 @@ return {
 			[1]="skill_cost_+%_per_socketed_soul_core"
 		}
 	},
-	[205]={
+	[201]={
 		[1]={
 			[1]={
 				limit={
@@ -4031,7 +3954,7 @@ return {
 			[1]="active_skill_generates_X_glory_per_boosted_skill_use"
 		}
 	},
-	[206]={
+	[202]={
 		[1]={
 			[1]={
 				limit={
@@ -4060,7 +3983,7 @@ return {
 			[1]="slow_potency_+%_while_totem_active"
 		}
 	},
-	[207]={
+	[203]={
 		[1]={
 			[1]={
 				limit={
@@ -4111,7 +4034,7 @@ return {
 			[2]="ascendancy_lich_spell_damage_+%_final_when_sacrificing_energy_shield"
 		}
 	},
-	[208]={
+	[204]={
 		[1]={
 			[1]={
 				limit={
@@ -4127,7 +4050,7 @@ return {
 			[1]="start_at_zero_energy_shield"
 		}
 	},
-	[209]={
+	[205]={
 		[1]={
 			[1]={
 				limit={
@@ -4143,7 +4066,7 @@ return {
 			[1]="surpassing_chance_%_to_extract_up_to_an_additional_impale_stack"
 		}
 	},
-	[210]={
+	[206]={
 		[1]={
 			[1]={
 				limit={
@@ -4159,7 +4082,7 @@ return {
 			[1]="tactician_grants_aura_to_deployed_totems"
 		}
 	},
-	[211]={
+	[207]={
 		[1]={
 			[1]={
 				limit={
@@ -4175,7 +4098,7 @@ return {
 			[1]="tempest_of_the_mutewind_create_three_tempests"
 		}
 	},
-	[212]={
+	[208]={
 		[1]={
 			[1]={
 				limit={
@@ -4191,7 +4114,7 @@ return {
 			[1]="tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova"
 		}
 	},
-	[213]={
+	[209]={
 		[1]={
 			[1]={
 				limit={
@@ -4216,7 +4139,7 @@ return {
 			[1]="titan_hand_eruption_%_chance_to_grant_redblade_forge_stack_on_hit"
 		}
 	},
-	[214]={
+	[210]={
 		[1]={
 			[1]={
 				limit={
@@ -4245,7 +4168,7 @@ return {
 			[1]="totem_damage_+%_per_rage"
 		}
 	},
-	[215]={
+	[211]={
 		[1]={
 			[1]={
 				[1]={
@@ -4265,7 +4188,7 @@ return {
 			[1]="totem_jagged_ground_base_duration_ms"
 		}
 	},
-	[216]={
+	[212]={
 		[1]={
 			[1]={
 				limit={
@@ -4294,7 +4217,7 @@ return {
 			[1]="totem_stun_buildup_+%_per_rage"
 		}
 	},
-	[217]={
+	[213]={
 		[1]={
 			[1]={
 				[1]={
@@ -4314,7 +4237,7 @@ return {
 			[1]="totems_apply_ravenous_on_hit_ms"
 		}
 	},
-	[218]={
+	[214]={
 		[1]={
 			[1]={
 				limit={
@@ -4330,7 +4253,7 @@ return {
 			[1]="totems_cannot_die_if_summoned_recently"
 		}
 	},
-	[219]={
+	[215]={
 		[1]={
 			[1]={
 				[1]={
@@ -4350,7 +4273,7 @@ return {
 			[1]="totems_grant_onslaught_to_allies_in_presence_after_X_ms"
 		}
 	},
-	[220]={
+	[216]={
 		[1]={
 			[1]={
 				limit={
@@ -4366,7 +4289,7 @@ return {
 			[1]="unravelling_cycling_buff_every_x_ms"
 		}
 	},
-	[221]={
+	[217]={
 		[1]={
 			[1]={
 				limit={
@@ -4395,7 +4318,7 @@ return {
 			[1]="wand_mod_effect_+%"
 		}
 	},
-	[222]={
+	[218]={
 		[1]={
 			[1]={
 				limit={
@@ -4411,7 +4334,7 @@ return {
 			[1]="warcries_cause_molten_fissures_to_aftershock"
 		}
 	},
-	[223]={
+	[219]={
 		[1]={
 			[1]={
 				limit={
@@ -4427,7 +4350,7 @@ return {
 			[1]="ward_+_per_armour_and_evasion_rating_on_body_armour"
 		}
 	},
-	[224]={
+	[220]={
 		[1]={
 			[1]={
 				limit={
@@ -4443,7 +4366,7 @@ return {
 			[1]="ward_+_per_maximum_energy_shield_on_body_armour"
 		}
 	},
-	[225]={
+	[221]={
 		[1]={
 			[1]={
 				limit={
@@ -4459,7 +4382,7 @@ return {
 			[1]="weapon_damage_%_granted_to_companions"
 		}
 	},
-	[226]={
+	[222]={
 		[1]={
 			[1]={
 				limit={
@@ -4475,7 +4398,7 @@ return {
 			[1]="weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage"
 		}
 	},
-	[227]={
+	[223]={
 		[1]={
 			[1]={
 				limit={
@@ -4491,7 +4414,7 @@ return {
 			[1]="weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage"
 		}
 	},
-	[228]={
+	[224]={
 		[1]={
 			[1]={
 				limit={
@@ -4507,7 +4430,7 @@ return {
 			[1]="weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage"
 		}
 	},
-	[229]={
+	[225]={
 		[1]={
 			[1]={
 				limit={
@@ -4536,7 +4459,7 @@ return {
 			[1]="weaponmaster_attacks_consume_endurance_charge_for_damage_+%_final"
 		}
 	},
-	[230]={
+	[226]={
 		[1]={
 			[1]={
 				limit={
@@ -4552,7 +4475,7 @@ return {
 			[1]="x%_of_armour_applies_to_elemental_damage_while_totem_active"
 		}
 	},
-	[231]={
+	[227]={
 		[1]={
 			[1]={
 				limit={
@@ -4568,7 +4491,7 @@ return {
 			[1]="your_impale_explosions_apply_paralysis"
 		}
 	},
-	[232]={
+	[228]={
 		[1]={
 			[1]={
 				limit={
@@ -4584,7 +4507,7 @@ return {
 			[1]="base_phasing_without_visual"
 		}
 	},
-	[233]={
+	[229]={
 		[1]={
 			[1]={
 				limit={
@@ -4605,7 +4528,7 @@ return {
 			[2]="infilitrator_stolen_kalguuran_skill_no_reservation"
 		}
 	},
-	[234]={
+	[230]={
 		[1]={
 			[1]={
 				limit={
@@ -4621,7 +4544,7 @@ return {
 			[1]="lich_offering_effect_+%_per_enemy_power"
 		}
 	},
-	[235]={
+	[231]={
 		[1]={
 			[1]={
 				limit={
@@ -4646,7 +4569,7 @@ return {
 			[1]="local_jewel_display_number_of_allocated_passives_between_jewel_and_class_start"
 		}
 	},
-	[236]={
+	[232]={
 		[1]={
 			[1]={
 				limit={
@@ -4662,7 +4585,7 @@ return {
 			[1]="keystone_alternate_dexterity_bonus"
 		}
 	},
-	[237]={
+	[233]={
 		[1]={
 			[1]={
 				limit={
@@ -4678,7 +4601,7 @@ return {
 			[1]="keystone_alternate_es_recovery"
 		}
 	},
-	[238]={
+	[234]={
 		[1]={
 			[1]={
 				limit={
@@ -4694,7 +4617,7 @@ return {
 			[1]="keystone_alternate_intelligence_bonus"
 		}
 	},
-	[239]={
+	[235]={
 		[1]={
 			[1]={
 				limit={
@@ -4710,7 +4633,7 @@ return {
 			[1]="keystone_alternate_strength_bonus"
 		}
 	},
-	[240]={
+	[236]={
 		[1]={
 			[1]={
 				limit={
@@ -4726,7 +4649,7 @@ return {
 			[1]="keystone_amanamus_defiance"
 		}
 	},
-	[241]={
+	[237]={
 		[1]={
 			[1]={
 				limit={
@@ -4742,7 +4665,7 @@ return {
 			[1]="keystone_auto_invocation"
 		}
 	},
-	[242]={
+	[238]={
 		[1]={
 			[1]={
 				limit={
@@ -4758,7 +4681,7 @@ return {
 			[1]="keystone_barbed_tips"
 		}
 	},
-	[243]={
+	[239]={
 		[1]={
 			[1]={
 				limit={
@@ -4774,7 +4697,7 @@ return {
 			[1]="keystone_blind_monk"
 		}
 	},
-	[244]={
+	[240]={
 		[1]={
 			[1]={
 				limit={
@@ -4790,7 +4713,7 @@ return {
 			[1]="keystone_call_to_arms"
 		}
 	},
-	[245]={
+	[241]={
 		[1]={
 			[1]={
 				limit={
@@ -4806,7 +4729,7 @@ return {
 			[1]="keystone_charge_cycle"
 		}
 	},
-	[246]={
+	[242]={
 		[1]={
 			[1]={
 				limit={
@@ -4822,7 +4745,7 @@ return {
 			[1]="keystone_darkness"
 		}
 	},
-	[247]={
+	[243]={
 		[1]={
 			[1]={
 				limit={
@@ -4838,7 +4761,7 @@ return {
 			[1]="keystone_disciple_of_kitava"
 		}
 	},
-	[248]={
+	[244]={
 		[1]={
 			[1]={
 				limit={
@@ -4854,7 +4777,7 @@ return {
 			[1]="keystone_divine_flesh"
 		}
 	},
-	[249]={
+	[245]={
 		[1]={
 			[1]={
 				limit={
@@ -4870,7 +4793,7 @@ return {
 			[1]="keystone_divine_shield"
 		}
 	},
-	[250]={
+	[246]={
 		[1]={
 			[1]={
 				limit={
@@ -4886,7 +4809,7 @@ return {
 			[1]="keystone_druidic_rage"
 		}
 	},
-	[251]={
+	[247]={
 		[1]={
 			[1]={
 				limit={
@@ -4902,7 +4825,7 @@ return {
 			[1]="keystone_elemental_overload"
 		}
 	},
-	[252]={
+	[248]={
 		[1]={
 			[1]={
 				limit={
@@ -4918,7 +4841,7 @@ return {
 			[1]="keystone_emergency_aid"
 		}
 	},
-	[253]={
+	[249]={
 		[1]={
 			[1]={
 				limit={
@@ -4934,7 +4857,7 @@ return {
 			[1]="keystone_emperors_heart"
 		}
 	},
-	[254]={
+	[250]={
 		[1]={
 			[1]={
 				limit={
@@ -4950,7 +4873,7 @@ return {
 			[1]="keystone_eternal_youth"
 		}
 	},
-	[255]={
+	[251]={
 		[1]={
 			[1]={
 				limit={
@@ -4966,7 +4889,7 @@ return {
 			[1]="keystone_fire_spells_become_chaos_spells"
 		}
 	},
-	[256]={
+	[252]={
 		[1]={
 			[1]={
 				limit={
@@ -4982,7 +4905,7 @@ return {
 			[1]="keystone_focused_rage"
 		}
 	},
-	[257]={
+	[253]={
 		[1]={
 			[1]={
 				limit={
@@ -4998,7 +4921,7 @@ return {
 			[1]="keystone_glancing_blows"
 		}
 	},
-	[258]={
+	[254]={
 		[1]={
 			[1]={
 				limit={
@@ -5014,7 +4937,7 @@ return {
 			[1]="keystone_heartstopper"
 		}
 	},
-	[259]={
+	[255]={
 		[1]={
 			[1]={
 				limit={
@@ -5030,7 +4953,7 @@ return {
 			[1]="keystone_herald_of_doom"
 		}
 	},
-	[260]={
+	[256]={
 		[1]={
 			[1]={
 				limit={
@@ -5046,7 +4969,7 @@ return {
 			[1]="keystone_hex_master"
 		}
 	},
-	[261]={
+	[257]={
 		[1]={
 			[1]={
 				limit={
@@ -5062,7 +4985,7 @@ return {
 			[1]="keystone_hollow_palm_technique"
 		}
 	},
-	[262]={
+	[258]={
 		[1]={
 			[1]={
 				limit={
@@ -5078,7 +5001,7 @@ return {
 			[1]="keystone_iron_grip"
 		}
 	},
-	[263]={
+	[259]={
 		[1]={
 			[1]={
 				limit={
@@ -5094,7 +5017,7 @@ return {
 			[1]="keystone_iron_will"
 		}
 	},
-	[264]={
+	[260]={
 		[1]={
 			[1]={
 				limit={
@@ -5110,7 +5033,7 @@ return {
 			[1]="keystone_kulemaks_sovereignty"
 		}
 	},
-	[265]={
+	[261]={
 		[1]={
 			[1]={
 				limit={
@@ -5126,7 +5049,7 @@ return {
 			[1]="keystone_kurgals_ambition"
 		}
 	},
-	[266]={
+	[262]={
 		[1]={
 			[1]={
 				limit={
@@ -5142,7 +5065,7 @@ return {
 			[1]="keystone_lord_of_the_wilds"
 		}
 	},
-	[267]={
+	[263]={
 		[1]={
 			[1]={
 				limit={
@@ -5158,7 +5081,7 @@ return {
 			[1]="keystone_magnetic_charge"
 		}
 	},
-	[268]={
+	[264]={
 		[1]={
 			[1]={
 				limit={
@@ -5174,7 +5097,7 @@ return {
 			[1]="keystone_mental_conditioning"
 		}
 	},
-	[269]={
+	[265]={
 		[1]={
 			[1]={
 				limit={
@@ -5190,7 +5113,7 @@ return {
 			[1]="keystone_natures_presence"
 		}
 	},
-	[270]={
+	[266]={
 		[1]={
 			[1]={
 				limit={
@@ -5206,7 +5129,7 @@ return {
 			[1]="keystone_oasis"
 		}
 	},
-	[271]={
+	[267]={
 		[1]={
 			[1]={
 				limit={
@@ -5222,7 +5145,7 @@ return {
 			[1]="keystone_precise_technique"
 		}
 	},
-	[272]={
+	[268]={
 		[1]={
 			[1]={
 				limit={
@@ -5238,7 +5161,7 @@ return {
 			[1]="keystone_prismatic_bulwark"
 		}
 	},
-	[273]={
+	[269]={
 		[1]={
 			[1]={
 				limit={
@@ -5254,7 +5177,7 @@ return {
 			[1]="keystone_quiet_might"
 		}
 	},
-	[274]={
+	[270]={
 		[1]={
 			[1]={
 				limit={
@@ -5270,7 +5193,7 @@ return {
 			[1]="keystone_runebinder"
 		}
 	},
-	[275]={
+	[271]={
 		[1]={
 			[1]={
 				limit={
@@ -5286,7 +5209,7 @@ return {
 			[1]="keystone_sacred_bastion"
 		}
 	},
-	[276]={
+	[272]={
 		[1]={
 			[1]={
 				limit={
@@ -5302,7 +5225,7 @@ return {
 			[1]="keystone_secrets_of_suffering"
 		}
 	},
-	[277]={
+	[273]={
 		[1]={
 			[1]={
 				limit={
@@ -5318,7 +5241,7 @@ return {
 			[1]="keystone_sharp_and_brittle"
 		}
 	},
-	[278]={
+	[274]={
 		[1]={
 			[1]={
 				limit={
@@ -5334,7 +5257,7 @@ return {
 			[1]="keystone_supreme_prodigy"
 		}
 	},
-	[279]={
+	[275]={
 		[1]={
 			[1]={
 				limit={
@@ -5350,7 +5273,7 @@ return {
 			[1]="keystone_tecrods_brutality"
 		}
 	},
-	[280]={
+	[276]={
 		[1]={
 			[1]={
 				limit={
@@ -5366,7 +5289,7 @@ return {
 			[1]="keystone_tempered_by_war"
 		}
 	},
-	[281]={
+	[277]={
 		[1]={
 			[1]={
 				limit={
@@ -5382,7 +5305,7 @@ return {
 			[1]="keystone_trarthan_rebellion_technique"
 		}
 	},
-	[282]={
+	[278]={
 		[1]={
 			[1]={
 				limit={
@@ -5398,7 +5321,7 @@ return {
 			[1]="keystone_ulamans_vision"
 		}
 	},
-	[283]={
+	[279]={
 		[1]={
 			[1]={
 				limit={
@@ -5414,7 +5337,7 @@ return {
 			[1]="keystone_versatile_combatant"
 		}
 	},
-	[284]={
+	[280]={
 		[1]={
 			[1]={
 				limit={
@@ -5430,7 +5353,7 @@ return {
 			[1]="keystone_veterans_awareness"
 		}
 	},
-	[285]={
+	[281]={
 		[1]={
 			[1]={
 				limit={
@@ -5447,33 +5370,31 @@ return {
 		}
 	},
 	["active_skill_additional_projectiles_description_mode"]=44,
-	["active_skill_generates_X_glory_per_boosted_skill_use"]=205,
+	["active_skill_generates_X_glory_per_boosted_skill_use"]=201,
 	["adaptation_duration_ms"]=53,
 	["add_frenzy_charge_on_kill"]=17,
 	["additional_combo_gain_chance_%"]=54,
 	["additional_maximum_all_elemental_resistances_%_while_totem_active"]=55,
 	["aggravate_bleeding_when_inflicted_vs_pinned_enemy"]=56,
-	["arcane_surge_effect_on_self_+%_per_10%_missing_mana"]=57,
-	["armour_from_equipped_boots_+%_final_while_totem_active"]=58,
-	["ascendancy_assassin_damage_vs_rare_and_unique_enemies_+%_final"]=59,
-	["ascendancy_disconnected_passives_can_be_allocated_around_allocated_keystones"]=60,
-	["ascendancy_gemling_charge_generator_buff_display"]=63,
-	["ascendancy_gemling_enable_thaumaturgy_quality_stats"]=64,
-	["ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"]=65,
-	["ascendancy_lich_consume_power_for_apparition"]=66,
-	["ascendancy_lich_skeletons_are_buffs_instead_of_minions"]=67,
-	["ascendancy_lich_spell_damage_+%_final_when_sacrificing_energy_shield"]=207,
-	["ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"]=68,
-	["ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms"]=69,
-	["ascendancy_non_unique_jewel_radius_+%"]=183,
-	["ascendancy_oracle_can_allocate_additional_oracle_only_passives_display"]=70,
-	["ascendancy_random_ignite_effect_+%_final_up_to_%"]=71,
-	["ascendancy_ritualist_damage_+%_final_vs_enemies_affected_by_blood_boil"]=72,
-	["ascendancy_shaman_+_spirit_per_empty_charm_slot"]=73,
-	["ascendancy_shaman_spell_damage_+%_final_per_2_rage"]=74,
-	["ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"]=75,
-	["ascendancy_whispers_of_the_flesh_cursed_enemies_have_at_least_life_reserved_%"]=76,
-	["attack_speed_+%_while_totem_active"]=77,
+	["armour_from_equipped_boots_+%_final_while_totem_active"]=57,
+	["ascendancy_assassin_damage_vs_rare_and_unique_enemies_+%_final"]=58,
+	["ascendancy_disconnected_passives_can_be_allocated_around_allocated_keystones"]=59,
+	["ascendancy_gemling_charge_generator_buff_display"]=62,
+	["ascendancy_gemling_enable_thaumaturgy_quality_stats"]=63,
+	["ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"]=64,
+	["ascendancy_lich_consume_power_for_apparition"]=65,
+	["ascendancy_lich_skeletons_are_buffs_instead_of_minions"]=66,
+	["ascendancy_lich_spell_damage_+%_final_when_sacrificing_energy_shield"]=203,
+	["ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms"]=67,
+	["ascendancy_non_unique_jewel_radius_+%"]=179,
+	["ascendancy_oracle_can_allocate_additional_oracle_only_passives_display"]=68,
+	["ascendancy_random_ignite_effect_+%_final_up_to_%"]=69,
+	["ascendancy_ritualist_damage_+%_final_vs_enemies_affected_by_blood_boil"]=70,
+	["ascendancy_shaman_+_spirit_per_empty_charm_slot"]=71,
+	["ascendancy_shaman_spell_damage_+%_final_per_2_rage"]=72,
+	["ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"]=73,
+	["ascendancy_whispers_of_the_flesh_cursed_enemies_have_at_least_life_reserved_%"]=74,
+	["attack_speed_+%_while_totem_active"]=75,
 	["base_devotion"]=2,
 	["base_dexterity"]=7,
 	["base_dexterity_and_intelligence"]=42,
@@ -5482,268 +5403,266 @@ return {
 	["base_number_of_raging_spirits_allowed"]=24,
 	["base_number_of_skeletons_allowed"]=23,
 	["base_number_of_spectres_allowed"]=22,
-	["base_phasing_without_visual"]=232,
-	["base_rage_regeneration_rate_per_minute_%"]=78,
+	["base_phasing_without_visual"]=228,
+	["base_rage_regeneration_rate_per_minute_%"]=76,
 	["base_strength"]=5,
 	["base_strength_and_dexterity"]=40,
 	["base_strength_and_intelligence"]=41,
 	["base_tribute"]=3,
-	["bleeding_magnitude_+%_for_each_time_you_have_hit_recently_up_to_50%"]=79,
-	["bleeding_magnitude_+%_if_consumed_bleeding_recently"]=80,
-	["blood_mage_life_flask_buff_%_charges_to_consume"]=81,
-	["blood_mage_life_flask_buff_%_damage_to_gain_as_physical_per_charge_consumed"]=81,
-	["blood_mage_life_flask_buff_duration_ms"]=81,
-	["brinerot_conduit_additional_arcing_lightning_chains"]=82,
-	["brinerot_conduit_arcs_on_owner_strike"]=83,
-	["can_equip_staff_with_focus"]=84,
-	["can_equip_wand_with_bow"]=85,
-	["can_gain_combo_from_any_attack_hit"]=86,
-	["can_only_spawn_blue_flame_of_chayula_remnants"]=87,
-	["can_only_spawn_purple_flame_of_chayula_remnants"]=88,
-	["can_only_spawn_red_flame_of_chayula_remnants"]=89,
-	["cannot_be_leeched_from_while_totem_active"]=90,
-	["cannot_poison_enemies_poisoned_by_non_necrotic_poison"]=91,
-	["chance_%_for_elemental_ailments_targeting_allies_in_presence_of_your_melee_totems_to_redirect_to_one_of_those_totems"]=92,
-	["chance_for_extra_damage_roll_%"]=93,
-	["chance_to_generate_owl_feather_%_on_crit"]=94,
-	["chaos_damage_resistance_%_while_totem_active"]=95,
-	["charge_skip_consume_chance_%"]=96,
-	["chill_duration_on_self_+%_while_totem_active"]=97,
-	["chill_effect_+%"]=98,
-	["chronomancer_damage_taken_+%_final"]=99,
-	["chronomancer_grant_area_of_effect_+%"]=100,
-	["chronomancer_grant_cast_speed_+%"]=100,
-	["chronomancer_take_%_of_hit_damage_4_seconds_after_being_hit"]=101,
-	["cold_damage_resistance_%_while_totem_active"]=102,
+	["bleeding_magnitude_+%_for_each_time_you_have_hit_recently_up_to_50%"]=77,
+	["bleeding_magnitude_+%_if_consumed_bleeding_recently"]=78,
+	["blood_mage_life_flask_buff_%_charges_to_consume"]=79,
+	["blood_mage_life_flask_buff_%_damage_to_gain_as_physical_per_charge_consumed"]=79,
+	["blood_mage_life_flask_buff_duration_ms"]=79,
+	["brinerot_conduit_additional_arcing_lightning_chains"]=80,
+	["brinerot_conduit_arcs_on_owner_strike"]=81,
+	["can_equip_staff_with_focus"]=82,
+	["can_equip_wand_with_bow"]=83,
+	["can_gain_combo_from_any_attack_hit"]=84,
+	["can_only_spawn_blue_flame_of_chayula_remnants"]=85,
+	["can_only_spawn_purple_flame_of_chayula_remnants"]=86,
+	["can_only_spawn_red_flame_of_chayula_remnants"]=87,
+	["cannot_be_leeched_from_while_totem_active"]=88,
+	["cannot_poison_enemies_poisoned_by_non_necrotic_poison"]=89,
+	["chance_%_for_elemental_ailments_targeting_allies_in_presence_of_your_melee_totems_to_redirect_to_one_of_those_totems"]=90,
+	["chance_for_extra_damage_roll_%"]=91,
+	["chance_to_generate_owl_feather_%_on_crit"]=92,
+	["chaos_damage_resistance_%_while_totem_active"]=93,
+	["charge_skip_consume_chance_%"]=94,
+	["chill_duration_on_self_+%_while_totem_active"]=95,
+	["chill_effect_+%"]=96,
+	["chronomancer_damage_taken_+%_final"]=97,
+	["chronomancer_grant_area_of_effect_+%"]=98,
+	["chronomancer_grant_cast_speed_+%"]=98,
+	["chronomancer_take_%_of_hit_damage_4_seconds_after_being_hit"]=99,
+	["cold_damage_resistance_%_while_totem_active"]=100,
 	["consecrate_ground_on_kill_%_for_3_seconds"]=47,
-	["corrupted_blood_%_max_life_removal_per_minute"]=103,
-	["create_2_brinerot_conduits"]=104,
-	["created_remnants_have_%_chance_to_duplicate_pick_up_results"]=105,
-	["critical_chance_vs_self_is_unlucky"]=106,
+	["corrupted_blood_%_max_life_removal_per_minute"]=101,
+	["create_2_brinerot_conduits"]=102,
+	["created_remnants_have_%_chance_to_duplicate_pick_up_results"]=103,
 	["critical_strike_chance_+%"]=34,
-	["crushing_blow"]=107,
-	["current_energy_shield_%_as_elemental_damage_reduction"]=108,
+	["crushing_blow"]=104,
+	["current_energy_shield_%_as_elemental_damage_reduction"]=105,
 	["damage_taken_+%_from_hits"]=1,
-	["damage_taken_from_hits_is_unlucky"]=109,
-	["daze_enemies_on_block_with_shield_raised_chance_%"]=110,
+	["damage_taken_from_hits_is_unlucky"]=106,
+	["daze_enemies_on_block_with_shield_raised_chance_%"]=107,
 	["dexterity_+%"]=8,
 	["display_can_take_character_start_point"]=46,
-	["display_fire_djinn_enable_living_bomb"]=111,
-	["display_nearby_enemies_are_taunted"]=112,
-	["display_sand_djinn_enable_explode_teleport"]=113,
-	["display_sand_djinn_enable_hand_slam"]=114,
-	["display_sand_djinn_enable_knife_throw"]=115,
-	["display_travellers_wisdom_extra_attribute_options"]=116,
-	["display_you_have_x_fortification"]=117,
-	["double_adaptation_effect"]=118,
-	["dummy_description_black_venom_impales"]=119,
-	["dummy_display_cadigans_forge"]=61,
-	["dummy_display_dart_traps"]=62,
-	["elemental_archon_does_not_expire_while_on_high_infernal_flame"]=144,
-	["elemental_damage_removed_from_mana_before_life_%"]=120,
-	["elemental_skill_limit_+"]=121,
-	["empowered_attack_fissures_create_jagged_ground_base_radius"]=122,
-	["enemies_killed_by_your_melee_totems_explode_for_25%_of_their_maximum_life_as_fire_chance_%"]=123,
+	["display_fire_djinn_enable_living_bomb"]=108,
+	["display_nearby_enemies_are_taunted"]=109,
+	["display_sand_djinn_enable_explode_teleport"]=110,
+	["display_sand_djinn_enable_hand_slam"]=111,
+	["display_sand_djinn_enable_knife_throw"]=112,
+	["display_travellers_wisdom_extra_attribute_options"]=113,
+	["display_you_have_x_fortification"]=114,
+	["double_adaptation_effect"]=115,
+	["dummy_description_black_venom_impales"]=116,
+	["dummy_display_cadigans_forge"]=60,
+	["dummy_display_dart_traps"]=61,
+	["elemental_archon_does_not_expire_while_on_high_infernal_flame"]=140,
+	["elemental_skill_limit_+"]=117,
+	["empowered_attack_fissures_create_jagged_ground_base_radius"]=118,
+	["enemies_killed_by_your_melee_totems_explode_for_25%_of_their_maximum_life_as_fire_chance_%"]=119,
 	["energy_shield_recharge_starts_X_ms_sooner"]=48,
-	["every_1_second_nearby_enemies_withered_for_X_ms"]=124,
-	["exposure_does_not_expire_on_enemies_affected_by_elemental_ailments"]=125,
-	["extra_damage_taken_from_crit_+%_while_totem_active"]=126,
-	["fire_damage_resistance_%_while_totem_active"]=127,
-	["first_trap_triggered_by_breaking_stealth_damage_+%"]=184,
-	["first_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"]=185,
-	["first_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"]=186,
-	["fissure_skill_damage_+%"]=128,
-	["fissure_skill_duration_+%"]=129,
-	["focus_mod_effect_+%"]=130,
+	["every_1_second_nearby_enemies_withered_for_X_ms"]=120,
+	["exposure_does_not_expire_on_enemies_affected_by_elemental_ailments"]=121,
+	["extra_damage_taken_from_crit_+%_while_totem_active"]=122,
+	["fire_damage_resistance_%_while_totem_active"]=123,
+	["first_trap_triggered_by_breaking_stealth_damage_+%"]=180,
+	["first_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"]=181,
+	["first_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"]=182,
+	["fissure_skill_damage_+%"]=124,
+	["fissure_skill_duration_+%"]=125,
+	["focus_mod_effect_+%"]=126,
 	["gain_X_life_flask_charges_per_4%_life_spent"]=50,
-	["gain_X_volatility_on_inflicting_elemental_ailment"]=131,
-	["gain_elemental_archon_when_you_cast_a_spell_while_on_high_infernal_flame"]=143,
-	["gain_onslaught_while_at_maximum_stacks_of_satiated"]=132,
-	["gain_stack_of_satiated_every_X_ms_while_on_blood_ground"]=133,
-	["gain_x_rage_on_kill_bleeding_enemy"]=134,
-	["gain_x_rage_on_melee_hit_if_consumed_frenzy_charge_recently"]=135,
-	["gain_x_rage_when_you_summon_a_totem"]=136,
+	["gain_X_volatility_on_inflicting_elemental_ailment"]=127,
+	["gain_elemental_archon_when_you_cast_a_spell_while_on_high_infernal_flame"]=139,
+	["gain_onslaught_while_at_maximum_stacks_of_satiated"]=128,
+	["gain_stack_of_satiated_every_X_ms_while_on_blood_ground"]=129,
+	["gain_x_rage_on_kill_bleeding_enemy"]=130,
+	["gain_x_rage_on_melee_hit_if_consumed_frenzy_charge_recently"]=131,
+	["gain_x_rage_when_you_summon_a_totem"]=132,
 	["global_armour_evasion_energy_shield_+%"]=52,
 	["global_chance_to_blind_on_hit_%"]=43,
-	["has_ascendancy_assassin_contracts"]=137,
-	["hit_damage_remove_from_mana_before_life_while_mana_higher_than_life"]=138,
-	["ignite_duration_on_self_+%_while_totem_active"]=139,
-	["immune_to_volatility_damage"]=140,
-	["impale_magnitude_+%_per_impale_extracted_last_8_seconds_up_to_40%"]=141,
-	["impales_are_spectral"]=142,
-	["infilitrator_stolen_kalguuran_skill_no_reservation"]=233,
-	["infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+%"]=233,
-	["inflict_%_of_killed_targets_decay_to_another_target"]=146,
+	["has_ascendancy_assassin_contracts"]=133,
+	["hit_damage_remove_from_mana_before_life_while_mana_higher_than_life"]=134,
+	["ignite_duration_on_self_+%_while_totem_active"]=135,
+	["immune_to_volatility_damage"]=136,
+	["impale_magnitude_+%_per_impale_extracted_last_8_seconds_up_to_40%"]=137,
+	["impales_are_spectral"]=138,
+	["infilitrator_stolen_kalguuran_skill_no_reservation"]=229,
+	["infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+%"]=229,
+	["inflict_%_of_killed_targets_decay_to_another_target"]=142,
 	["intelligence_+%"]=10,
-	["keystone_2_companions"]=147,
+	["keystone_2_companions"]=143,
 	["keystone_acrobatics"]=25,
-	["keystone_add_mana_to_thresholds_instead_of_energy_shield"]=148,
-	["keystone_alternate_dexterity_bonus"]=236,
-	["keystone_alternate_es_recovery"]=237,
-	["keystone_alternate_intelligence_bonus"]=238,
-	["keystone_alternate_strength_bonus"]=239,
-	["keystone_amanamus_defiance"]=240,
+	["keystone_add_mana_to_thresholds_instead_of_energy_shield"]=144,
+	["keystone_alternate_dexterity_bonus"]=232,
+	["keystone_alternate_es_recovery"]=233,
+	["keystone_alternate_intelligence_bonus"]=234,
+	["keystone_alternate_strength_bonus"]=235,
+	["keystone_amanamus_defiance"]=236,
 	["keystone_ancestral_bond"]=21,
-	["keystone_arcane_archery"]=149,
-	["keystone_auto_invocation"]=241,
+	["keystone_arcane_archery"]=145,
+	["keystone_auto_invocation"]=237,
 	["keystone_avatar_of_fire"]=19,
-	["keystone_barbed_tips"]=242,
-	["keystone_blind_monk"]=243,
+	["keystone_barbed_tips"]=238,
+	["keystone_blind_monk"]=239,
 	["keystone_blood_magic"]=29,
-	["keystone_bulwark"]=150,
-	["keystone_call_to_arms"]=244,
+	["keystone_bulwark"]=146,
+	["keystone_call_to_arms"]=240,
 	["keystone_chaos_inoculation"]=32,
-	["keystone_charge_cycle"]=245,
+	["keystone_charge_cycle"]=241,
 	["keystone_conduit"]=28,
-	["keystone_crimson_assault"]=151,
-	["keystone_crimson_dance"]=152,
-	["keystone_dance_with_death"]=153,
-	["keystone_darkness"]=246,
-	["keystone_disciple_of_kitava"]=247,
-	["keystone_divine_flesh"]=248,
-	["keystone_divine_shield"]=249,
-	["keystone_druidic_rage"]=250,
+	["keystone_crimson_assault"]=147,
+	["keystone_crimson_dance"]=148,
+	["keystone_dance_with_death"]=149,
+	["keystone_darkness"]=242,
+	["keystone_disciple_of_kitava"]=243,
+	["keystone_divine_flesh"]=244,
+	["keystone_divine_shield"]=245,
+	["keystone_druidic_rage"]=246,
 	["keystone_eldritch_battery"]=20,
 	["keystone_elemental_equilibrium"]=31,
-	["keystone_elemental_overload"]=251,
-	["keystone_emergency_aid"]=252,
-	["keystone_emperors_heart"]=253,
-	["keystone_eternal_youth"]=254,
-	["keystone_fire_spells_become_chaos_spells"]=255,
-	["keystone_focused_rage"]=256,
-	["keystone_giants_blood"]=154,
-	["keystone_glancing_blows"]=257,
-	["keystone_heartstopper"]=258,
-	["keystone_herald_of_doom"]=259,
-	["keystone_hex_master"]=260,
-	["keystone_hollow_palm_technique"]=261,
-	["keystone_iron_grip"]=262,
+	["keystone_elemental_overload"]=247,
+	["keystone_emergency_aid"]=248,
+	["keystone_emperors_heart"]=249,
+	["keystone_eternal_youth"]=250,
+	["keystone_fire_spells_become_chaos_spells"]=251,
+	["keystone_focused_rage"]=252,
+	["keystone_giants_blood"]=150,
+	["keystone_glancing_blows"]=253,
+	["keystone_heartstopper"]=254,
+	["keystone_herald_of_doom"]=255,
+	["keystone_hex_master"]=256,
+	["keystone_hollow_palm_technique"]=257,
+	["keystone_iron_grip"]=258,
 	["keystone_iron_reflexes"]=18,
-	["keystone_iron_will"]=263,
-	["keystone_kulemaks_sovereignty"]=264,
-	["keystone_kurgals_ambition"]=265,
-	["keystone_lord_of_the_wilds"]=266,
-	["keystone_magnetic_charge"]=267,
+	["keystone_iron_will"]=259,
+	["keystone_kulemaks_sovereignty"]=260,
+	["keystone_kurgals_ambition"]=261,
+	["keystone_lord_of_the_wilds"]=262,
+	["keystone_magnetic_charge"]=263,
 	["keystone_mana_shield"]=36,
-	["keystone_mental_conditioning"]=268,
+	["keystone_mental_conditioning"]=264,
 	["keystone_minion_instability"]=30,
-	["keystone_natures_presence"]=269,
-	["keystone_oasis"]=270,
+	["keystone_natures_presence"]=265,
+	["keystone_oasis"]=266,
 	["keystone_pain_attunement"]=26,
 	["keystone_point_blank"]=27,
-	["keystone_precise_technique"]=271,
-	["keystone_prismatic_bulwark"]=272,
-	["keystone_quiet_might"]=273,
-	["keystone_runebinder"]=274,
-	["keystone_sacred_bastion"]=275,
-	["keystone_secrets_of_suffering"]=276,
-	["keystone_sharp_and_brittle"]=277,
-	["keystone_supreme_prodigy"]=278,
-	["keystone_tecrods_brutality"]=279,
-	["keystone_tempered_by_war"]=280,
-	["keystone_trarthan_rebellion_technique"]=281,
-	["keystone_ulamans_vision"]=282,
+	["keystone_precise_technique"]=267,
+	["keystone_prismatic_bulwark"]=268,
+	["keystone_quiet_might"]=269,
+	["keystone_runebinder"]=270,
+	["keystone_sacred_bastion"]=271,
+	["keystone_secrets_of_suffering"]=272,
+	["keystone_sharp_and_brittle"]=273,
+	["keystone_supreme_prodigy"]=274,
+	["keystone_tecrods_brutality"]=275,
+	["keystone_tempered_by_war"]=276,
+	["keystone_trarthan_rebellion_technique"]=277,
+	["keystone_ulamans_vision"]=278,
 	["keystone_unwavering_stance"]=38,
 	["keystone_vaal_pact"]=33,
-	["keystone_versatile_combatant"]=283,
-	["keystone_veterans_awareness"]=284,
-	["keystone_wildsurge_incantation"]=285,
-	["keystone_withering_disintegration"]=155,
-	["keystone_zealots_oath"]=156,
-	["leech_also_recovers_based_on_chaos_damage_as_well"]=157,
-	["lich_offering_effect_+%_per_enemy_power"]=234,
-	["life_leech_is_instant_for_empowered_attacks"]=158,
-	["life_mastery_nearby_enemy_life_regeneration_rate_+%"]=159,
-	["lightning_damage_resistance_%_while_totem_active"]=160,
-	["local_jewel_display_number_of_allocated_passives_between_jewel_and_class_start"]=235,
-	["lose_elemental_archone_on_reaching_full_infernal_flame"]=145,
-	["mana_regeneration_rate_modifiers_apply_to_rage_regeneration"]=161,
+	["keystone_versatile_combatant"]=279,
+	["keystone_veterans_awareness"]=280,
+	["keystone_wildsurge_incantation"]=281,
+	["keystone_withering_disintegration"]=151,
+	["keystone_zealots_oath"]=152,
+	["leech_also_recovers_based_on_chaos_damage_as_well"]=153,
+	["lich_offering_effect_+%_per_enemy_power"]=230,
+	["life_leech_is_instant_for_empowered_attacks"]=154,
+	["life_mastery_nearby_enemy_life_regeneration_rate_+%"]=155,
+	["lightning_damage_resistance_%_while_totem_active"]=156,
+	["local_jewel_display_number_of_allocated_passives_between_jewel_and_class_start"]=231,
+	["lose_elemental_archone_on_reaching_full_infernal_flame"]=141,
+	["mana_regeneration_rate_modifiers_apply_to_rage_regeneration"]=157,
 	["mana_regeneration_rate_per_minute_%"]=11,
 	["mana_regeneration_rate_per_minute_%_per_power_charge"]=12,
 	["max_endurance_charges"]=13,
 	["max_frenzy_charges"]=14,
 	["max_power_charges"]=15,
-	["maximum_block_chance_override"]=162,
-	["maximum_old_darkness_+%_per_capped_chaos_damage_resistance"]=163,
-	["melee_totems_are_overgrown"]=164,
-	["melee_totems_can_be_overgrown"]=165,
-	["melee_totems_consume_enemy_elemental_ground_effects_on_summon"]=166,
-	["melee_totems_create_jagged_ground_on_summon_chance_%"]=167,
-	["minion_non_skill_base_elemental_damage_%_to_gain_as_chaos"]=168,
-	["molten_fissures_aftershock_every_4_seconds"]=169,
-	["movement_speed_penalty_+%_final_while_performing_action_if_green_support_count_highest"]=175,
-	["movement_speed_penalty_+%_while_raising_shield"]=170,
-	["multishot_critical_damage_bonus_+%_final"]=171,
-	["natures_sustenance_added_rage_cost"]=172,
-	["natures_sustenance_additional_maximum_rage"]=173,
-	["no_barrage_projectile_spread"]=174,
-	["no_self_critical_strike_multiplier_if_red_support_count_highest"]=175,
-	["non_necrotic_poison_%_chance_to_reapply_on_expiry"]=176,
+	["maximum_block_chance_override"]=158,
+	["maximum_old_darkness_+%_per_capped_chaos_damage_resistance"]=159,
+	["melee_totems_are_overgrown"]=160,
+	["melee_totems_can_be_overgrown"]=161,
+	["melee_totems_consume_enemy_elemental_ground_effects_on_summon"]=162,
+	["melee_totems_create_jagged_ground_on_summon_chance_%"]=163,
+	["minion_non_skill_base_elemental_damage_%_to_gain_as_chaos"]=164,
+	["molten_fissures_aftershock_every_4_seconds"]=165,
+	["movement_speed_penalty_+%_final_while_performing_action_if_green_support_count_highest"]=171,
+	["movement_speed_penalty_+%_while_raising_shield"]=166,
+	["multishot_critical_damage_bonus_+%_final"]=167,
+	["natures_sustenance_added_rage_cost"]=168,
+	["natures_sustenance_additional_maximum_rage"]=169,
+	["no_barrage_projectile_spread"]=170,
+	["no_self_critical_strike_multiplier_if_red_support_count_highest"]=171,
+	["non_necrotic_poison_%_chance_to_reapply_on_expiry"]=172,
 	["non_persistent_area_fire_skills_are_detonators"]=49,
-	["non_skill_base_all_damage_%_to_gain_as_cold_while_totem_active"]=177,
-	["non_skill_base_all_damage_%_to_gain_as_cold_with_skills_that_have_consumed_frenzy_charges"]=178,
-	["non_skill_base_all_damage_%_to_gain_as_fire_while_totem_active"]=179,
-	["non_skill_base_all_damage_%_to_gain_as_fire_with_skills_that_have_consumed_frenzy_charges"]=180,
-	["non_skill_base_all_damage_%_to_gain_as_lightning_while_totem_active"]=181,
-	["non_skill_base_all_damage_%_to_gain_as_lightning_with_skills_that_have_consumed_frenzy_charges"]=182,
+	["non_skill_base_all_damage_%_to_gain_as_cold_while_totem_active"]=173,
+	["non_skill_base_all_damage_%_to_gain_as_cold_with_skills_that_have_consumed_frenzy_charges"]=174,
+	["non_skill_base_all_damage_%_to_gain_as_fire_while_totem_active"]=175,
+	["non_skill_base_all_damage_%_to_gain_as_fire_with_skills_that_have_consumed_frenzy_charges"]=176,
+	["non_skill_base_all_damage_%_to_gain_as_lightning_while_totem_active"]=177,
+	["non_skill_base_all_damage_%_to_gain_as_lightning_with_skills_that_have_consumed_frenzy_charges"]=178,
 	["number_of_additional_projectiles"]=44,
-	["number_of_infernal_familiars_allowed"]=187,
-	["offering_skill_target_cullable_enemies_instead"]=188,
-	["offerings_only_buff_you"]=189,
-	["oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"]=190,
-	["oracle_maximum_life_+%_final"]=191,
-	["oracle_maximum_mana_+%_final"]=192,
+	["number_of_infernal_familiars_allowed"]=183,
+	["offering_skill_target_cullable_enemies_instead"]=184,
+	["offerings_only_buff_you"]=185,
+	["oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"]=186,
+	["oracle_maximum_life_+%_final"]=187,
+	["oracle_maximum_mana_+%_final"]=188,
 	parent="stat_descriptions",
 	["passive_can_be_allocated_without_connection"]=39,
-	["passive_notable_hiddentotem1_melee_skills_used_by_each_totem_are_ancestrally_boosted_every_X_seconds"]=193,
-	["physical_damage_+%"]=194,
+	["passive_notable_hiddentotem1_melee_skills_used_by_each_totem_are_ancestrally_boosted_every_X_seconds"]=189,
+	["physical_damage_+%"]=190,
 	["physical_damage_+%_per_frenzy_charge"]=16,
-	["physical_spell_damage_can_pin_on_critical_hit"]=195,
-	["projectile_attacks_always_chain_to_marked_enemies_with_%_increased_chaining_distance"]=196,
-	["rage_gained_on_life_flask_use"]=197,
-	["random_freeze_duration_+%_up_to_%"]=198,
-	["redblade_forge_stack_consumption_creates_forged_mirage"]=199,
-	["remnants_you_create_reappear_X_ms_after_being_collected"]=200,
+	["physical_spell_damage_can_pin_on_critical_hit"]=191,
+	["projectile_attacks_always_chain_to_marked_enemies_with_%_increased_chaining_distance"]=192,
+	["rage_gained_on_life_flask_use"]=193,
+	["random_freeze_duration_+%_up_to_%"]=194,
+	["redblade_forge_stack_consumption_creates_forged_mirage"]=195,
+	["remnants_you_create_reappear_X_ms_after_being_collected"]=196,
 	["resolute_technique"]=37,
-	["sacrificing_energy_shield_does_not_interrupt_recharge"]=201,
-	["second_trap_triggered_by_breaking_stealth_immobilisation_buildup_+%"]=184,
-	["second_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"]=185,
-	["second_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"]=186,
-	["shock_duration_on_self_+%_while_totem_active"]=202,
-	["shock_effect_+%"]=203,
-	["skill_cost_+%_final_if_blue_support_count_highest"]=175,
-	["skill_cost_+%_per_socketed_soul_core"]=204,
-	["slow_potency_+%_while_totem_active"]=206,
-	["spells_sacrifice_%_of_your_energy_shield"]=207,
+	["sacrificing_energy_shield_does_not_interrupt_recharge"]=197,
+	["second_trap_triggered_by_breaking_stealth_immobilisation_buildup_+%"]=180,
+	["second_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"]=181,
+	["second_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"]=182,
+	["shock_duration_on_self_+%_while_totem_active"]=198,
+	["shock_effect_+%"]=199,
+	["skill_cost_+%_final_if_blue_support_count_highest"]=171,
+	["skill_cost_+%_per_socketed_soul_core"]=200,
+	["slow_potency_+%_while_totem_active"]=202,
+	["spells_sacrifice_%_of_your_energy_shield"]=203,
 	["staff_block_%"]=35,
-	["start_at_zero_energy_shield"]=208,
+	["start_at_zero_energy_shield"]=204,
 	["strength_+%"]=6,
-	["surpassing_chance_%_to_extract_up_to_an_additional_impale_stack"]=209,
-	["tactician_grants_aura_to_deployed_totems"]=210,
-	["tempest_of_the_mutewind_create_three_tempests"]=211,
-	["tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova"]=212,
-	["third_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"]=185,
-	["third_trap_triggered_by_breaking_stealth_non_damaging_ailment_effect_+%"]=184,
-	["third_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"]=186,
-	["titan_hand_eruption_%_chance_to_grant_redblade_forge_stack_on_hit"]=213,
+	["surpassing_chance_%_to_extract_up_to_an_additional_impale_stack"]=205,
+	["tactician_grants_aura_to_deployed_totems"]=206,
+	["tempest_of_the_mutewind_create_three_tempests"]=207,
+	["tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova"]=208,
+	["third_trap_triggered_by_breaking_stealth_lucky_damage_chance_+%"]=181,
+	["third_trap_triggered_by_breaking_stealth_non_damaging_ailment_effect_+%"]=180,
+	["third_trap_triggered_by_breaking_stealth_surpassing_rearm_chance_+%"]=182,
+	["titan_hand_eruption_%_chance_to_grant_redblade_forge_stack_on_hit"]=209,
 	["totem_ancestral_boost_effect_+%"]=51,
-	["totem_damage_+%_per_rage"]=214,
-	["totem_jagged_ground_base_duration_ms"]=215,
-	["totem_stun_buildup_+%_per_rage"]=216,
-	["totems_apply_ravenous_on_hit_ms"]=217,
-	["totems_cannot_die_if_summoned_recently"]=218,
-	["totems_grant_onslaught_to_allies_in_presence_after_X_ms"]=219,
+	["totem_damage_+%_per_rage"]=210,
+	["totem_jagged_ground_base_duration_ms"]=211,
+	["totem_stun_buildup_+%_per_rage"]=212,
+	["totems_apply_ravenous_on_hit_ms"]=213,
+	["totems_cannot_die_if_summoned_recently"]=214,
+	["totems_grant_onslaught_to_allies_in_presence_after_X_ms"]=215,
 	["tribute_+%"]=4,
-	["unravelling_cycling_buff_every_x_ms"]=220,
-	["wand_mod_effect_+%"]=221,
-	["warcries_cause_molten_fissures_to_aftershock"]=222,
-	["ward_+_per_armour_and_evasion_rating_on_body_armour"]=223,
-	["ward_+_per_maximum_energy_shield_on_body_armour"]=224,
-	["weapon_damage_%_granted_to_companions"]=225,
-	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage"]=226,
-	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage"]=227,
-	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage"]=228,
-	["weaponmaster_attacks_consume_endurance_charge_for_damage_+%_final"]=229,
-	["x%_of_armour_applies_to_elemental_damage_while_totem_active"]=230,
-	["your_impale_explosions_apply_paralysis"]=231
+	["unravelling_cycling_buff_every_x_ms"]=216,
+	["wand_mod_effect_+%"]=217,
+	["warcries_cause_molten_fissures_to_aftershock"]=218,
+	["ward_+_per_armour_and_evasion_rating_on_body_armour"]=219,
+	["ward_+_per_maximum_energy_shield_on_body_armour"]=220,
+	["weapon_damage_%_granted_to_companions"]=221,
+	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage"]=222,
+	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage"]=223,
+	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage"]=224,
+	["weaponmaster_attacks_consume_endurance_charge_for_damage_+%_final"]=225,
+	["x%_of_armour_applies_to_elemental_damage_while_totem_active"]=226,
+	["your_impale_explosions_apply_paralysis"]=227
 }

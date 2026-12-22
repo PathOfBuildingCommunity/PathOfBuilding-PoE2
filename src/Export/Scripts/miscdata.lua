@@ -222,4 +222,20 @@ end
 
 -- tweak to allow multiline to maintain GGG's paragraph breaks
 utils.saveTableToFile("../Data/KeywordPopups.lua", keywordPopups, "This file contains the GGG keyword popup descriptions.", true)
+
+if not loadStatFile then
+	dofile("statdesc.lua")
+end
+loadStatFile("stat_descriptions.csd")
+local charmEmpowerments = {}
+for row in dat("CharmEmpowerments"):Rows() do
+	local template = row.BuffTemplate
+	local stats = {}
+	for i, stat in ipairs(template.BuffDefinition.Stats) do
+		stats[stat.Id] = { min = template.StatValues[i], max = template.StatValues[i] }
+	end
+	local item = row.Word and row.Word.Text or row.BaseItemType.Name
+	charmEmpowerments[item:lower()] = describeStats(stats)
+end
+utils.saveTableToFile("../Data/CharmEmpowerments.lua", charmEmpowerments, "Wildwood Empowerment bonuses granted per charm base or unique charm.")
 print("Misc data exported.")

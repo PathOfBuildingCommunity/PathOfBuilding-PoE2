@@ -17,7 +17,7 @@ local catalystDescriptorList = {"Life", "Mana", "Defence", "Physical", "Fire", "
 local catalystTags = {
 	{ "life" },
 	{ "mana" },
-	{ "defences", "armour", "evasion", "energyshield" },
+	{ "defences", "armour", "evasion", "energy_shield" },
 	{ "physical" },
 	{ "fire" },
 	{ "cold" },
@@ -113,6 +113,7 @@ local lineFlags = {
 	["prefix"] = true,
 	["suffix"] = true,
 }
+const affixFlags = itemLib.affixFlags
 
 local function baseHasImplicitLine(item, line)
 	for _, base in ipairs(item.baseCandidates or { item.base }) do
@@ -458,13 +459,24 @@ function ItemClass:NormaliseVariantSelections()
 	end
 end
 
+-- Sets the catalyst from a "Quality (<type> Modifiers): +X%" property
+function ItemClass:ParseCatalystQuality(name, value)
+	self.catalystQuality = specToNumber(value:match("(%d+)%%"))
+	for i = 1, #catalystDescriptorList do
+		if name:match("Quality %(([%a%s]+) Modifiers%)") == catalystDescriptorList[i] then
+			self.catalyst = i
+		end
+	end
+end
+
 function ItemClass:GetUniqueDBItem()
 	if (self.rarity == "UNIQUE" or self.rarity == "RELIC") and main.uniqueDB then
 		local dbItem = main.uniqueDB.list[self.name]
 		if not dbItem and self.title and self.baseName then
 			local prefix = itemLib.getRuneforgedPrefix(self.baseName)
 			local originalBaseName = prefix and self.baseName:sub(#prefix + 2)
-			dbItem = originalBaseName and main.uniqueDB.list[self.title .. ", " .. originalBaseName]
+			local title = data.renamedUniques[self.title] or self.title
+			dbItem = main.uniqueDB.list[title .. ", " .. (originalBaseName or self.baseName)]
 		end
 		return dbItem
 	end
@@ -583,6 +595,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	self.sockets = { }
 	self.runes = { }
 	self.itemSocketCount = 0
+	self.inferredSocketCount = nil
 	self.jewelSocketCount = 0
 	self.classRequirementModLines = { }
 	self.buffModLines = { }
@@ -706,6 +719,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	local charmBuffLines
 	local deferJewelRadiusIndexAssignment
 	local hasSerializedCraftedAffixes
+	-- Advanced copy affix whose later mod lines add their ranges to it
+	local currentAffix, currentAffixRanges
 	local gameModeStage = "FINDIMPLICIT"
 	local foundExplicit, foundImplicit
 	local inGrantedSkillSection = false
@@ -720,6 +735,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 		elseif line == "--------" then
 			linePrefix = ""
 			linePostfix = ""
+			currentAffix = nil
 			self.checkSection = true
 			inGrantedSkillSection = false
 		elseif line == "Sanctified" then
@@ -753,6 +769,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			linePrefix = ""
 			linePostfix = ""
 			self.crafted = true
+			currentAffix = nil
 			local fullModName, modTags, increasedAmt = line:match("^{ (.-) %- (.-)  %- (%d*).*}$")
 			if not fullModName then
 				fullModName, modTags = line:match("^{ (.-) %- (.-) }$")
@@ -806,7 +823,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 			end
 			if modTags and modTags ~= "" then
-				linePrefix = linePrefix .. "{tags:" .. modTags:lower():gsub("%s+", "") .. "}"
+				linePrefix = linePrefix .. "{tags:" .. modTags:lower():gsub("(%a) (%a)", "%1_%2") .. "}"
 			end
 		else
 			line = linePrefix .. line .. linePostfix
@@ -867,12 +884,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				elseif specName == "Spirit" then
 					self.spiritValue = specToNumber(specVal)
 				elseif specName:match("Quality %(%a+ Modifiers%)") then
-					self.catalystQuality = specToNumber(specVal:match("(%d+)%%"))
-					for i=1, #catalystDescriptorList do
-						if specName:match("Quality %(([%a%s]+) Modifiers%)") == catalystDescriptorList[i] then
-							self.catalyst = i
-						end
-					end
+					self:ParseCatalystQuality(specName, specVal)
 				elseif specName == "Quality" then
 					self.quality = specToNumber(specVal)
 				elseif specName == "Sockets" then
@@ -961,8 +973,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				elseif specName == "Prefix" or specName == "Suffix" then
 					hasSerializedCraftedAffixes = true
 					local affixes = specName == "Prefix" and self.prefixes or self.suffixes
-					local fractured = specVal:match("^{fractured}") and true
-					specVal = specVal:gsub("^{fractured}", "")
+					local flags = { }
+					local flag, rest = specVal:match("^{(%a+)}(.*)")
+					while flag and isValueInArray(affixFlags, flag) do
+						flags[flag] = true
+						specVal = rest
+						flag, rest = specVal:match("^{(%a+)}(.*)")
+					end
 					local range, affix = specVal:match("{range:([^}]+)}(.+)")
 					if range and range:find(",", 1, true) then
 						local ranges = { }
@@ -976,11 +993,9 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					if not range and (affix or specVal) ~= "None" then
 						range = main.defaultItemAffixQuality
 					end
-					t_insert(affixes, {
-						modId = affix or specVal,
-						range = range,
-						fractured = fractured,
-					})
+					flags.modId = affix or specVal
+					flags.range = range
+					t_insert(affixes, flags)
 				elseif specName == "Implicits" then
 					implicitLines = specToNumber(specVal) or 0
 					gameModeStage = "EXPLICIT"
@@ -1189,7 +1204,11 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				-- Advanced copy uses current(base) for fixed-value modifiers,
 				-- in addition to the current(min-max) form handled below.
-				line = line:gsub("(%-?%d+%.?%d*)%((%-?%d+%.?%d*)%)", "%1")
+				line = line:gsub("(%-?%d+%.?%d*)%((%-?%d+%.?%d*)%)", "%1"):gsub("%(%.%.%.%)", "")
+				-- x(y-z)
+				if line:match("%d%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)") then
+					self.advancedCopy = true
+				end
 				if self.pendingAffixList and #self.pendingAffixList > 0 then
 					if #self.pendingAffixList > 1 then
 						-- Probably a conqueror or Essence mod since the mod name is the same for all of them
@@ -1224,20 +1243,22 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					for value, range in line:gmatch("(%-?%d+%.?%d*)%((%-?%d+%.?%d*%-%-?%d+%.?%d*)%)") do
 						local min, max = range:match("(%-?%d+%.?%d*)%-(%-?%d+%.?%d*)")
 						local delta = tonumber(max) - min
-						t_insert(rollRanges, delta > 0 and round((value - min) / delta, 6) or 0.5)
+						t_insert(rollRanges, itemLib.getRollRange(value, min, max))
 						line = line:gsub(value .. "%(" .. range:gsub("%-", "%%-") .. "%)", value)
 						if delta > bestPrecisionDelta then
 							bestPrecisionRange = round((value - min) / delta, 3)
 							bestPrecisionDelta = delta
 						end
 					end
-					t_insert(self.pendingAffixList[1].table, {
+					currentAffix = {
 						modId = self.pendingAffixList[1].modId,
 						-- Legacy modifiers can roll outside the current data range. Keep the
 						-- extrapolated range so crafting a different affix doesn't normalise it.
 						range = #rollRanges > 1 and rollRanges or bestPrecisionDelta > 0 and bestPrecisionRange or 0.5,
 						fractured = modLine.fractured,
-					})
+					}
+					currentAffixRanges = rollRanges
+					t_insert(self.pendingAffixList[1].table, currentAffix)
 					self.pendingAffixList = {}
 				else
 					-- Use rolling Delta/Range in case one range is 1-3 and another is 1-100 so we get the finest precision possible
@@ -1258,7 +1279,12 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					for value, range in line:gmatch("(%-?%d+%.?%d*)%((%-?%d+%.?%d*%-%-?%d+%.?%d*)%)") do
 						local min, max = range:match("(%-?%d+%.?%d*)%-(%-?%d+%.?%d*)")
 						local delta = tonumber(max) - min
-						local rollRange = delta > 0 and round((value - min) / delta, 6) or 0.5
+						local rollRange = itemLib.getRollRange(value, min, max)
+						if currentAffix then
+							-- Later lines of a mod with several lines, which roll separately from the first line
+							t_insert(currentAffixRanges, rollRange)
+							currentAffix.range = currentAffixRanges[2] and currentAffixRanges or rollRange
+						end
 						if firstRollRange and firstRollRange ~= rollRange then
 							hasIndependentRolls = true
 						end
@@ -1426,7 +1452,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 		::continue::
 		l = l + 1
 	end
-	if not self:UsesVersionedOrGroupedVariants() and self.variantList then
+	if self.variantList and not self:HasVariantGroups() then
 		self.variant = m_min(#self.variantList, self.variant or #self.variantList)
 		if self.hasAltVariant then
 			self.variantAlt = m_min(#self.variantList, self.variantAlt or #self.variantList)
@@ -1815,6 +1841,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 			end
 			self.requirements.naturalLevel = self.requirements.level
+			-- A legacy base may have no uniqueDB entry of its own.
+			if self.baseLines[self.baseName] and self.baseLines[self.baseName].versionList then
+				self.requirements.naturalLevel = m_max(self.requirements.naturalLevel or 0, self.base.req.level or 0)
+			end
 		end
 		if not self.requirements.naturalLevel then
 			self.requirements.naturalLevel = 0
@@ -1907,9 +1937,7 @@ function ItemClass:SetBase(base)
 	self.base = base
 	self.charmLimit = base.charmLimit
 	self.spiritValue = base.spirit
-	self.affixes = (base.subType and data.itemMods[base.type .. base.subType])
-		or data.itemMods[base.type]
-		or data.itemMods.Item
+	self.affixes = itemLib.getAffixPool(base)
 	self.corruptible = not self.sanctified and base.type ~= "Flask" and base.type ~= "Charm" and base.type ~= "Transcendent Limb"
 	self.requirements.str = base.req.str or 0
 	self.requirements.dex = base.req.dex or 0
@@ -2048,13 +2076,20 @@ function ItemClass:BuildRaw()
 	end
 	if self.crafted then
 		t_insert(rawLines, "Crafted: true")
-		for _, affix in ipairs(self.prefixes or { }) do
-			local range = affix.range and "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}" or ""
-			t_insert(rawLines, "Prefix: " .. (affix.fractured and "{fractured}" or "") .. range .. affix.modId)
-		end
-		for _, affix in ipairs(self.suffixes or { }) do
-			local range = affix.range and "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}" or ""
-			t_insert(rawLines, "Suffix: " .. (affix.fractured and "{fractured}" or "") .. range .. affix.modId)
+		-- Save the affix ID along with its flags so that recrafting doesn't lose existing information
+		for _, affixType in ipairs({ "Prefix", "Suffix" }) do
+			for _, affix in ipairs(self[affixType:lower() .. "es"] or { }) do
+				local spec = ""
+				for _, flag in ipairs(affixFlags) do
+					if affix[flag] then
+						spec = spec .. "{" .. flag .. "}"
+					end
+				end
+				if affix.range then
+					spec = spec .. "{range:" .. (type(affix.range) == "table" and table.concat(affix.range, ",") or round(affix.range, 3)) .. "}"
+				end
+				t_insert(rawLines, affixType .. ": " .. spec .. affix.modId)
+			end
 		end
 	end
 	if self.catalyst and self.catalyst > 0 then
@@ -2199,23 +2234,24 @@ function ItemClass:BuildRaw()
 				writeModLine(baseLine)
 			end
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant then
+		local allowAlternates = not self:HasVariantGroups()
+		if allowAlternates and self.hasAltVariant then
 			t_insert(rawLines, "Has Alt Variant: true")
 			t_insert(rawLines, "Selected Alt Variant: " .. self.variantAlt)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant2 then
+		if allowAlternates and self.hasAltVariant2 then
 			t_insert(rawLines, "Has Alt Variant Two: true")
 			t_insert(rawLines, "Selected Alt Variant Two: " .. self.variantAlt2)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant3 then
+		if allowAlternates and self.hasAltVariant3 then
 			t_insert(rawLines, "Has Alt Variant Three: true")
 			t_insert(rawLines, "Selected Alt Variant Three: " .. self.variantAlt3)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant4 then
+		if allowAlternates and self.hasAltVariant4 then
 			t_insert(rawLines, "Has Alt Variant Four: true")
 			t_insert(rawLines, "Selected Alt Variant Four: " .. self.variantAlt4)
 		end
-		if not usesVersionedOrGroupedVariants and self.hasAltVariant5 then
+		if allowAlternates and self.hasAltVariant5 then
 			t_insert(rawLines, "Has Alt Variant Five: true")
 			t_insert(rawLines, "Selected Alt Variant Five: " .. self.variantAlt5)
 		end
@@ -2233,7 +2269,8 @@ function ItemClass:BuildRaw()
 	if self.quality then
 		t_insert(rawLines, "Quality: " .. self.quality)
 	end
-	if self.itemSocketCount and self.itemSocketCount > 0 then
+	-- Leave empty, inferred sockets variant-dependent when rebuilding the item.
+	if self.itemSocketCount and self.itemSocketCount > 0 and (self.itemSocketCount ~= self.inferredSocketCount or #self.runes > 0) then
 		local socketString = ""
 		for _ = 1, self.itemSocketCount do
 			socketString = socketString .. "S "
@@ -2252,7 +2289,10 @@ function ItemClass:BuildRaw()
 		socketString = socketString:gsub(" $", "")
 		t_insert(rawLines, "Sockets: " .. socketString)
 	end
-	if self.requirements and self.requirements.level then
+	-- When changing versions, do not carry the previous base's derived requirement to the new base.
+	local oldBase = self.baseLines and self.baseLines[self.baseName]
+	local switchingBase = oldBase and oldBase.versionList and not oldBase.versionList[self.selectedVersion]
+	if self.requirements and self.requirements.level and not (switchingBase and self.requirements.level == self.base.req.level) then
 		t_insert(rawLines, "LevelReq: " .. self.requirements.level)
 	end
 	if self.jewelRadiusLabel then
@@ -2457,8 +2497,9 @@ function ItemClass:Craft()
 					self.nameSuffix = self.nameSuffix .. " " .. mod.affix
 				end
 				self.requirements.level = m_max(self.requirements.level, m_floor(mod.level * 0.8))
+				local lineRanges = itemLib.getModLineRanges(mod, affix.range or 0.5)
 				for i, line in ipairs(mod) do
-					line = itemLib.applyRange(line, affix.range or 0.5)
+					line = itemLib.applyRange(line, lineRanges[i])
 					local order = mod.statOrder[i]
 					if statOrder[order] then
 						-- Combine stats
@@ -2469,8 +2510,10 @@ function ItemClass:Craft()
 							return tonumber(num) + tonumber(other)
 						end)
 					else
-						local modLine = { line = line, order = order, type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable, fractured = affix.fractured }
-						modLine[mod.type:lower()] = true
+						local modLine = itemLib.newModLine(mod, i, line)
+						for _, flag in ipairs(affixFlags) do
+							modLine[flag] = affix[flag]
+						end
 						for l = 1, #self.explicitModLines + 1 do
 							if not self.explicitModLines[l] or self.explicitModLines[l].order > order then
 								t_insert(self.explicitModLines, l, modLine)
@@ -2507,7 +2550,8 @@ function ItemClass:CheckModLineVariant(modLine)
 			return false
 		end
 		if modLine.variantGroupList then
-			if not modLine.variantList then
+			-- A tag-only line makes "None" selectable without displaying a blank modifier.
+			if not modLine.variantList or modLine.line == "" then
 				return false
 			end
 			for groupId in pairs(modLine.variantGroupList) do
@@ -2518,12 +2562,10 @@ function ItemClass:CheckModLineVariant(modLine)
 			end
 			return false
 		end
-		if self:HasIndependentVariants() and modLine.variantList then
-			return modLine.variantList[self.variant] or false
+		if not self:HasIndependentVariants() then
+			return not modLine.variantList
 		end
-		return not modLine.variantList
-	end
-	if self.baseList and modLine.baseVariantList and not modLine.baseVariantList[self.selectedBase] then
+	elseif self.baseList and modLine.baseVariantList and not modLine.baseVariantList[self.selectedBase] then
 		return false
 	end
 	return not modLine.variantList
@@ -2533,11 +2575,15 @@ function ItemClass:CheckModLineVariant(modLine)
 		or (self.hasAltVariant3 and modLine.variantList[self.variantAlt3])
 		or (self.hasAltVariant4 and modLine.variantList[self.variantAlt4])
 		or (self.hasAltVariant5 and modLine.variantList[self.variantAlt5])
+		or false
 end
 
 function ItemClass:GetModLineVariantCount(modLine)
-	if self:UsesVersionedOrGroupedVariants() or not self.allowDuplicateVariants or not modLine.variantList then
-		return self:CheckModLineVariant(modLine) and 1 or 0
+	if not self:CheckModLineVariant(modLine) then
+		return 0
+	end
+	if not self.allowDuplicateVariants or not modLine.variantList or self:HasVariantGroups() then
+		return 1
 	end
 
 	-- Mageblood can intentionally select the same variant more than once.
@@ -2677,9 +2723,13 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		modList:NewMod("Multiplier:QualityOn"..slotName, "BASE", self.quality, "Quality")
 	end
 	if self.spiritValue then
-		local spiritBase = self.base.spirit + calcLocal(modList, "Spirit", "BASE", 0)
-		local spiritInc = calcLocal(modList, "Spirit", "INC", 0)
-		self.spiritValue = round( spiritBase * (1 + spiritInc / 100))
+		if calcLocal(modList, "NoSpirit", "FLAG", 0) then
+			self.spiritValue = nil
+		else
+			local spiritBase = self.base.spirit + calcLocal(modList, "Spirit", "BASE", 0)
+			local spiritInc = calcLocal(modList, "Spirit", "INC", 0)
+			self.spiritValue = round(spiritBase * (1 + spiritInc / 100))
+		end
 	end
 	if self.charmLimit then
 		self.charmLimit = self.base.charmLimit + calcLocal(modList, "CharmLimit", "BASE", 0)
@@ -2959,7 +3009,8 @@ function ItemClass:BuildModList()
 			end
 		end
 	end
-	local function processModLine(modLine)
+	-- Ranges of affix lines are set with the crafting controls instead of the range list
+	local function processModLine(modLine, isAffixLine)
 		modLine.bondedModList = nil
 		if modLine.disabled then
 			return
@@ -2985,7 +3036,9 @@ function ItemClass:BuildModList()
 				local rangedModList = getRangedModList(self, modLine)
 				if rangedModList then
 					modLine.modList = rangedModList
-					t_insert(self.rangeLineList, modLine)
+					if not isAffixLine then
+						t_insert(self.rangeLineList, modLine)
+					end
 				end
 				for _, mod in ipairs(modLine.modList) do
 					for _ = 1, variantCount do
@@ -3017,7 +3070,7 @@ function ItemClass:BuildModList()
 		end
 	end
 	for _, modLine in ipairs(self.explicitModLines) do
-		processModLine(modLine)
+		processModLine(modLine, self.crafted and not modLine.custom)
 	end
 	self.socketedIdolsUseBondedModifiers = calcLocal(baseList, "SocketedIdolsUseBondedModifiers", "FLAG", 0)
 	self.socketedSoulCoreEffectModifier = calcLocal(baseList, "SocketedSoulCoreEffect", "INC", 0) / 100
@@ -3044,6 +3097,18 @@ function ItemClass:BuildModList()
 	local skillVariants = { }
 	for _, variant in ipairs(baseList:List(nil, "ExtraSkillVariant")) do
 		skillVariants[variant.skillId] = variant.variantId
+	end
+	-- Storm Caster has two granted effects with the same display name. Imported
+	-- belts without a variant selector can be identified by the paired immunity.
+	if self.title == "Byrnabas" then
+		local element = self.variantList and self.variantList[self.variantGroupSelections[1]]
+		local cold = baseList:Flag(nil, "ChillImmune")
+		local lightning = baseList:Flag(nil, "ShockImmune")
+		if element == "Cold" or (not element and cold and not lightning) then
+			skillVariants.ByrnabasTornadoLightningPlayer = "ByrnabasTornadoColdPlayer"
+		elseif element == "Lightning" or (not element and lightning and not cold) then
+			skillVariants.ByrnabasTornadoColdPlayer = "ByrnabasTornadoLightningPlayer"
+		end
 	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
@@ -3099,8 +3164,14 @@ function ItemClass:BuildModList()
 		self.requirements.dexMod = m_floor((self.requirements.dex + calcLocal(baseList, "DexRequirement", "BASE", 0)) * (1 + calcLocal(baseList, "DexRequirement", "INC", 0) / 100))
 		self.requirements.intMod = m_floor((self.requirements.int + calcLocal(baseList, "IntRequirement", "BASE", 0)) * (1 + calcLocal(baseList, "IntRequirement", "INC", 0) / 100))
 	end
+	-- Some variants grant sockets without a Sockets line. Preserve actual counts on imports.
+	local socketCount = calcLocal(baseList, "SocketCount", "BASE", 0)
+	if self.itemSocketCount == 0 and socketCount > 0 then
+		self.inferredSocketCount = m_min(socketCount, 6)
+		self.itemSocketCount = self.inferredSocketCount
+	end
 	if self.itemSocketCount > 0 then
-		-- Ensure that there are the correct number of abyssal sockets present
+		-- Ensure that there are the correct number of augment sockets present
 		local newSockets = { }
 		local group = 0
 		for i = 1, self.itemSocketCount do

@@ -4620,7 +4620,6 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Academy (Map)",
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Enslavement Quarry (Act 5)",
@@ -4671,7 +4670,6 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficer_"] = {
 	companionReservation = 37.8,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Academy (Map)",
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Enslavement Quarry (Act 5)",
@@ -13897,7 +13895,7 @@ minions["Metadata/Monsters/FallenGods/FallenGodsStalkerFoundry_"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Divine Heights (Map)",
+		"Cloister (Map)",
 		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
 		"Found in Maps",
@@ -13978,7 +13976,6 @@ minions["Metadata/Monsters/FallenGods/FallenHooksFoundry"] = {
 	companionReservation = 32.1,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Divine Heights (Map)",
 		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
 		"Found in Maps",
@@ -16253,7 +16250,6 @@ minions["Metadata/Monsters/DrownedCrew/DrownedCrewSword_"] = {
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
 		"Kedge Bay (Act 4)",
-		"Marooned (Map)",
 		"Port (Map)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
@@ -16502,7 +16498,6 @@ minions["Metadata/Monsters/Pirates/PirateBarrel"] = {
 		"Castaway (Map)",
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
-		"Marooned (Map)",
 		"Oriath Harbour (Act 5)",
 		"Found in Maps",
 	},
@@ -18325,7 +18320,6 @@ minions["Metadata/Monsters/KaruiSoulCaster/KaruiSoulCaster_"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18372,7 +18366,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiArcher_______"] = {
 		"Sinkhole (Map)",
 		"Tavakai's Dream (Act 6)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18417,7 +18410,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18460,7 +18452,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxe"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18502,7 +18493,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiOneHandMace"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19529,7 +19519,6 @@ minions["Metadata/Monsters/KaruiWarriorHorn/KaruiWarriorHorn_"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19662,6 +19651,7 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = 
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Cradle of the Nine (Act 5)",
+		"Mezzanine (Map)",
 		"Noble Terraces (Act 5)",
 		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
@@ -19759,7 +19749,6 @@ minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
-		"Urban Park (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",

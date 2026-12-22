@@ -798,6 +798,7 @@ Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/Boar/TawhoaBoarStandalone    
 Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/Tuatata/TawhoaTuataraStandalone        		----		Tawhoa's Tuatara
 Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/MedicineWoman/TawhoaMedicineWomanStandalone__		----		Tawhoa Mystic
 Metadata/Monsters/SkeletonSnake/SandSkeletonSnake                                         		----		Skeletal Cobra
+Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2                                   		----		Siro, the Tortured Beast
 Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                                    		----		Netor, the Gem-Crusted
 Metadata/Monsters/SlumsNun/SlumsNunLandmark                                               		----		Constance, Disgraced Nun
 Metadata/Monsters/Pirates/Oriath/PirateBarrel                                             		----		Rotting Demolitionist
@@ -1178,6 +1179,7 @@ Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterCold                   
 Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterLightning                        		----		Risen Rattler
 Metadata/Monsters/TormentedSpirits/Stag/SpiritStag                                        		----		Stag Spirit
 Metadata/Monsters/PrecursorDungeon/PrecursorCentipede                                     		----		Precursor Centipede
+Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2                                   		----		Siro, the Tortured Beast
 Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                                    		----		Netor, the Gem-Crusted
 Metadata/Monsters/SlumsNun/SlumsNunLandmark                                               		----		Constance, Disgraced Nun
 Metadata/Monsters/Pirates/Oriath/PirateBarrel                                             		----		Rotting Demolitionist
@@ -1750,6 +1752,9 @@ Metadata/Monsters/LeagueAbyss/Fodder/PaleWalker2/KulemaksGraspSpectre           
 Metadata/Monsters/LeagueAbyss/Pit/PrimordialMonster3AbyssSpectre                          		----		Primordium of the Pit
 Metadata/Monsters/LeagueAbyss/Pit/PrimordialMonster2Spectre                               		----		Hound of the Pit
 Metadata/Monsters/LeagueAbyss/Pit/PrimordialMonster2LargeSpectre                          		----		Hound of the Pit
+Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                                    		----		Netor, the Gem-Crusted
+Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                                    		----		Netor, the Gem-Crusted
+Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2                                   		----		Siro, the Tortured Beast
 Metadata/Monsters/Pirates/Oriath/PirateCannon                                             		----		Rotting Cannoneer
 Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionAxeShieldIncursion                  		----		Vaal Embalmed Axeman
 Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSpearIncursion                      		----		Vaal Embalmed Spearman

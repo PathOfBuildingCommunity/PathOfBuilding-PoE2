@@ -1056,6 +1056,14 @@ The difficulty of the connected Map when completed determines the number of Troo
 		["description"] = "50% less Life",
 		["name"] = "Siphoned",
 	},
+	["ConquerorsSupplies"] = {
+		["description"] = "Supplies are used to run Missions and upgrade The Last Bastion.",
+		["name"] = "Supplies",
+	},
+	["ConquerorsSupplyChest"] = {
+		["description"] = "Supply Chests grant you [ConquerorsSupplies|Supplies].",
+		["name"] = "Supply Chest",
+	},
 	["ConquerorsTroopRecruitment"] = {
 		["description"] = "Troops can be hired from Varric for a gold fee. Once hired, they can be used as part of your Army during [Missions].",
 		["name"] = "Troop Recruitment",
@@ -1849,6 +1857,14 @@ Any monsters with Essences [MonsterModifiers|Modifiers] drop an additional Essen
 	["EverlastingSacrifice"] = {
 		["description"] = "When you reach full [EnergyShield|Energy Shield], [Sacrifice] all [EnergyShield|Energy Shield] to gain +5% to all [MaximumResistances|Maximum Resistances] for 4 seconds",
 		["name"] = "Everlasting Sacrifice",
+	},
+	["EviscerateAdditionalStrikes"] = {
+		["description"] = "[KillingBlow|Killing Blows] with Eviscerate grant additional [Strike|Strikes] for that use of the Skill based on their [Rarity].\13\
+\13\
+[Rarity|Normal] monsters grant 1 additional [Strike].\13\
+[Rarity|Magic] monsters grant 2 additional [Strike|Strikes].\13\
+[Rarity|Rare and Unique] monsters grant 3 additional [Strike|Strikes].",
+		["name"] = "Eviscerate Additional Strikes",
 	},
 	["ExaltedOrb"] = {
 		["description"] = "",
@@ -4671,7 +4687,9 @@ Items that are already instillable will not be able to gain an additional instil
 		["name"] = "Ravenous",
 	},
 	["ReadyStance"] = {
-		["description"] = "Some [Sword] Skills can be held down to enter a [Channelling|Channelled] Ready Stance after the Skill ends. Many [Sword] Skills have more powerful effects if used while in Ready Stance. The Skill that places you in Ready Stance may also be able to place you in Blood Stance or Sand Stance, which grant even more powerful effects to specific Skills. These stances otherwise function identically to, and count as, Ready Stance.\13\
+		["description"] = "Some [Sword] Skills can be held down to enter a [Channelling|Channelled] Ready Stance after the Skill ends. Many [Sword] Skills have more powerful effects if used while in Ready Stance. Skills may also be able to place you in Blood or Sand Stance, from which specific Skills gain additional benefits. These stances otherwise function identically to, and count as, Ready Stance. \13\
+\13\
+A Skill which could benefit from Blood or Sand Stance will only benefit from a single stance unless [DualWield|Dual Wielding]. If multiple stances could be chosen when not [DualWield|Dual Wielding], [WeaponSets|Weapon Set] 1 will prioritise Blood, and [WeaponSets|Weapon Set] 2 will prioritise Sand.\13\
 \13\
 Using a Skill normally breaks you out of Ready Stance, but [Warcry|Warcries] and [Mark|Marks] maintain Ready Stance when used.\13\
 \13\

@@ -55,6 +55,36 @@ local trueGemNames = { }
 local exportedSkills = { }
 local currentTemplate
 
+-- Granted effects of gems that never drop (Tier 0), keyed by what grants the gem: item mods and bases, or passives.
+local grantSources = { item = { }, tree = { } }
+do
+	local function addGem(kind, gem, source)
+		if not gem or gem.Tier ~= 0 then
+			return
+		end
+		for _, gemEffect in ipairs(gem.GemEffects) do
+			grantSources[kind][gemEffect.GrantedEffect.Id] = grantSources[kind][gemEffect.GrantedEffect.Id] or source
+			for _, additional in ipairs(gemEffect.AdditionalGrantedEffects) do
+				grantSources[kind][additional.Id] = grantSources[kind][additional.Id] or source
+			end
+		end
+	end
+	for row in dat("ModGrantedSkills"):Rows() do
+		addGem("item", row.SkillGem, row.Mod.Id)
+	end
+	for row in dat("CharacterSkillDisplayMods"):Rows() do
+		addGem("item", row.SkillGem, row.Mod.Id)
+	end
+	for row in dat("ItemInherentSkills"):Rows() do
+		for _, gem in ipairs(row.Skill) do
+			addGem("item", gem, row.BaseItemType.Id)
+		end
+	end
+	for row in dat("PassiveSkills"):Rows() do
+		addGem("tree", row.GrantedSkill, row.Id)
+	end
+end
+
 local directiveTable = { }
 
 local whiteListStat = {
@@ -132,6 +162,7 @@ directiveTable.skill = function(state, args, out)
 		displayName = args
 	end
 	state.infoGrantedId = grantedId
+	state.indent = 1
 	local granted = dat("GrantedEffects"):GetRow("Id", grantedId)
 	if not granted then
 		error(("Skills/%s.txt: #skill %s is not in GrantedEffects. It was probably renamed or removed in the game data"):format(currentTemplate, grantedId), 0)
@@ -205,6 +236,14 @@ directiveTable.skill = function(state, args, out)
 	end
 	if state.fromSpec then
 		out:write('\tfrom' .. state.fromSpec:gsub("^%l", string.upper) .. ' = true,\n')
+	else
+		-- Skills granted by both items and passives need an explicit #from.
+		local item, tree = grantSources.item[grantedId], grantSources.tree[grantedId]
+		if item and not tree then
+			out:write('\tfromItem = true, -- granted by ', item, '\n')
+		elseif tree and not item then
+			out:write('\tfromTree = true, -- granted by ', tree, '\n')
+		end
 	end
 	if state.minionList then
 		out:write('\tminionList = {\n')
@@ -481,6 +520,7 @@ directiveTable.skillEnd = function(state, args, out)
 		out:write('\t}\n')
 	end
 	out:write('}')
+	state.indent = 0
 	state.skill = nil
 	state.fromSpec = nil
 	state.minionList = nil
@@ -500,6 +540,7 @@ directiveTable.set = function(state, args, out)
 	label = sanitiseText(label)
 	local set = { }
 	local skill = state.skill
+	state.indent = 3
 	if next(skill.sets) == nil then
 		out:write('\tstatSets = {\n')
 	end
@@ -818,16 +859,34 @@ directiveTable.set = function(state, args, out)
 			state.statDescriptionScope = "gem_stat_descriptions"
 		end
 	else
+		-- The stat description file is numbered by the stat set's position in the
+		-- granted effect's full list (primary = 0, then AdditionalStatSets in order),
+		-- not by the order of the sets we export. Sets we skip must not shift it.
+		local statDescriptionIndex
+		if statSetId == state.granted.Id then
+			statDescriptionIndex = 0
+		else
+			for i, additionalStatSet in ipairs(state.granted.AdditionalStatSets or { }) do
+				if additionalStatSet.Id == statSetId then
+					statDescriptionIndex = i
+					break
+				end
+			end
+		end
+		if not statDescriptionIndex then
+			-- Not listed on the granted effect, fall back to the old behaviour
+			statDescriptionIndex = skill.setIndex - 1
+		end
 		state.statDescriptionScope = state.granted.ActiveSkill.StatDescription:gsub("^Data/StatDescriptions/", ""):
-		-- Need to subtract 1 from setIndex because GGG indexes from 0
-		gsub("specific_skill_stat_descriptions/", ""):gsub("statset_0", "statset_"..(skill.setIndex - 1)):gsub("/$", ""):gsub("/", "_"):gsub(".csd", ""), '",\n'
+		gsub("specific_skill_stat_descriptions/", ""):gsub("statset_0", "statset_"..statDescriptionIndex):gsub("/$", ""):gsub("/", "_"):gsub(".csd", ""), '",\n'
 	end
 	out:write('\t\t\tstatDescriptionScope = "' .. state.statDescriptionScope .. '",\n')
 	skill.setIndex = skill.setIndex + 1
 end
 
 -- #from <tree | item>
--- Sets an optional from specifier if skill is granted by tree or item
+-- Sets an optional from specifier if skill is granted by tree or item.
+-- Without it, the specifier is inferred for skills of non-dropping gems that only items or only passives grant.
 directiveTable.from = function(state, args, out)
 	state.fromSpec = args
 end
@@ -1122,6 +1181,7 @@ directiveTable.mods = function(state, args, out)
 		end
 	end
 	state.set = nil
+	state.indent = 1
 end
 
 for _, name in pairs({"act_str","act_dex","act_int","other","minion","spectre","sup_str","sup_dex","sup_int"}) do
