@@ -2186,7 +2186,7 @@ describe("TestAdvancedItemParse #item", function()
 
 		it("The Unborn Lich scales its desecrated mods #f", function()
 			local raw
-			for _, itemStr in ipairs(data.uniques.staff) do
+			for _, itemStr in ipairs(data.uniques.quarterstaff) do
 				if itemStr:find("Unborn Lich") then
 					raw = itemStr
 					break
