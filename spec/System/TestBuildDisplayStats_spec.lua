@@ -33,6 +33,36 @@ describe("Build display stats", function()
 		end
 	end
 
+	it("shows Time Freeze's duration above Cast Rate and compares it for Chronomancy", function()
+		local spec = build.spec
+		local ascendancy = spec.tree.ascendNameMap.Chronomancer
+		spec:SelectClass(ascendancy.classId)
+		spec:SelectAscendClass(ascendancy.ascendClassId)
+		spec:AllocNode(spec.nodes[58747]) -- Ultimate Command grants Time Freeze.
+		build.buildFlag = true
+		runCallback("OnFrame")
+		runCallback("OnFrame")
+
+		local duration = getSidebarLine("Skill Duration")
+		assert.is_not_nil(duration)
+		assert.matches(string.format("%.3fs", build.calcsTab.mainOutput.Duration), duration[2], nil, true)
+		local lines = build.controls.statBox.list
+		assert.are.equal(isValueInArray(lines, duration) + 1, isValueInArray(lines, getSidebarLine("Cast Rate")))
+
+		local calc, base = build.calcsTab:GetMiscCalculator()
+		local after = calc({ addNodes = { [spec.nodes[39990]] = true } }) -- Chronomancy
+		local tooltip = { AddLine = function(self, size, text) table.insert(self, text) end }
+		build:AddStatComparesToTooltip(tooltip, base, after, "Node changes")
+		assert.matches(string.format("%+.3fs Skill Duration", after.Duration - base.Duration), table.concat(tooltip), nil, true)
+	end)
+
+	it("hides Skill Duration for spells without a duration", function()
+		build.skillsTab:PasteSocketGroup("Arc 20/0  1")
+		runCallback("OnFrame")
+		assert.is_not_nil(getSidebarLine("Cast Rate"))
+		assert.is_nil(getSidebarLine("Skill Duration"))
+	end)
+
 	it("only underlines sidebar stats with a visible breakdown", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
 		runCallback("OnFrame")
