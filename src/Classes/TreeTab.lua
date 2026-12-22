@@ -483,11 +483,60 @@ function TreeTabClass:TreeTab(build)
 	return self
 end
 
+local combinedDPS = { stat = "CombinedDPS", label = "Combined DPS" }
+
+-- Use the same display units as the sidebar and Power Report.
+local function powerDisplayStat(build, statId, reportFmt)
+	for _, stat in ipairs(build.displayStats) do
+		if stat.stat == statId then return stat end
+	end
+	return { fmt = reportFmt or ".1f" }
+end
+
+local function bestGain(build, power, base, after)
+	local stat = power and power.stat and power or combinedDPS
+	local before = data.powerStatList.GetFromOutput(base, stat, true)
+	local value = data.powerStatList.GetFromOutput(after, stat, true)
+	if stat == combinedDPS and value == before then
+		local _, defence = build.calcsTab:CalculateCombinedOffDefStat(after, base)
+		return s_format("Defense score %+.2f", defence * 100)
+	end
+	local label = (stat.shortLabel or stat.label):gsub(" %%.*$", "")
+	local statId = stat.stat:match("^Minion(.+)") or stat.stat
+	local display = powerDisplayStat(build, statId, stat.reportFmt)
+	if display.compPercent and before ~= 0 then
+		return s_format("%s %+.2f%%", label, (value / before - 1) * 100)
+	end
+	-- Flat changes (including a gain from zero) keep the stat's own units.
+	local diff = (value - before) * ((display.pc or display.mod) and 100 or 1)
+	local fmt = display.fmt
+	if statId == "SkillEffectDurationInc" or statId:match("Chance$") then fmt = ".2f%%" end
+	return label .. " " .. formatNumSep(s_format("%+" .. fmt, diff))
+end
+
+-- Share the normal allocation with the tooltip. Recalculate once per plan
+-- or attribute choice, never once per frame while the banner is visible.
+function TreeTabClass:BestAllocationPreview(best)
+	local build = self.build
+	local calcs = build.calcsTab
+	local calc, base = calcs:GetMiscCalculator()
+	local preview = best.preview
+	if not preview or preview.base ~= base or preview.attribute ~= build.spec.attributeIndex or preview.power ~= calcs.powerStat then
+		local after = calc({ addNodes = build.spec:PreviewAllocNodes(best.nodes, 0) })
+		local gain = bestGain(build, calcs.powerStat, base, after)
+		best.preview = {
+			base = base, after = after, attribute = build.spec.attributeIndex, power = calcs.powerStat,
+			summary = s_format("Add %d point%s     %s", best.count, best.count == 1 and "" or "s", gain),
+		}
+	end
+	return best.preview
+end
+
 function TreeTabClass:AddBestAllocationPreview(tooltip, best, mode, header)
 	local build = self.build
 	local calcs = build.calcsTab
 	local calc, base = calcs:GetMiscCalculator()
-	local override = { addNodes = build.spec:PreviewAllocNodes(best.nodes, mode) }
+	local override = { }
 	-- Compare both sides with the same equipment. Switching sets must not
 	-- count as a gain from allocating the green nodes.
 	if mode ~= 0 and mode ~= calcs.mainEnv.weaponSet then
@@ -500,9 +549,15 @@ function TreeTabClass:AddBestAllocationPreview(tooltip, best, mode, header)
 		override.weaponSet = mode
 		base = calc({ weaponSet = mode })
 	end
-	local after = calc(override)
+	local after
+	if mode == 0 then
+		after = self:BestAllocationPreview(best).after
+	else
+		override.addNodes = build.spec:PreviewAllocNodes(best.nodes, mode)
+		after = calc(override)
+	end
 	local power = calcs.powerStat
-	if not (power and power.stat) then power = { stat = "CombinedDPS", label = "Combined DPS" } end
+	if not (power and power.stat) then power = combinedDPS end
 	if build:AddStatComparesToTooltip(tooltip, base, after, header, best.count, power) == 0 then
 		tooltip:AddLine(14, header)
 		tooltip:AddLine(14, "^8No changes to displayed stats.")
@@ -614,8 +669,9 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 
 	for id, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
-			if self.travel and event.key == "ESCAPE" then
+			if event.key == "ESCAPE" and (self.travel or self.build.calcsTab.best) then
 				self.travel = nil
+				self.build.calcsTab.best = nil
 				inputEvents[id] = nil
 			elseif event.key == "z" and IsKeyDown("CTRL") then
 				self.build.spec:Undo()
@@ -778,8 +834,17 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	SetDrawColor(0.85, 0.85, 0.85)
 	DrawImage(nil, viewPort.x, viewPort.y + viewPort.height - (32 + bottomDrawerHeight + linesHeight), viewPort.width, 4)
 
+	local message
 	if self.travel and self.travel.plan then
-		local message = "^7" .. self:OptimizationSummary(self.travel.plan) .. "     ^2Green adds     ^1Red refunds     ^7Esc to cancel"
+		message = "^7" .. self:OptimizationSummary(self.travel.plan) .. "     ^2Green adds     ^1Red refunds     ^7Esc to cancel"
+	elseif controls.allocateBest:IsEnabled() then
+		local preview = self:BestAllocationPreview(self.build.calcsTab.best)
+		message = "^7" .. preview.summary .. "     ^2Green adds     ^7Right-click to exclude     Esc to cancel"
+		if DrawStringWidth(16, "VAR", message) + 24 > treeViewPort.width then
+			message = "^7" .. preview.summary .. "     Esc to cancel"
+		end
+	end
+	if message then
 		local x, y = viewPort.x + viewPort.width / 2, treeViewPort.y + treeViewPort.height - 32
 		local width = DrawStringWidth(16, "VAR", message) + 24
 		SetDrawColor(0, 0, 0, 0.9)
@@ -1309,27 +1374,7 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 		return report
 	end
 
-	-- locate formatting information for the type of heat map being used.
-	-- maybe a better place to find this? At the moment, it is the only place
-	-- in the code that has this information in a tidy place.
-	local displayStat = nil
-
-	for index, ds in ipairs(self.build.displayStats) do
-		if ds.stat == currentStat.stat then
-			displayStat = ds
-			break
-		end
-	end
-
-	-- not every heat map has an associated "stat" in the displayStats table
-	-- this is due to not every stat being displayed in the sidebar, I believe.
-	-- But, we do want to use the formatting knowledge stored in that table rather than duplicating it here.
-	-- If no corresponding stat is found, just default to a generic stat display (>0=good, one digit of precision).
-	if not displayStat then
-		displayStat = {
-			fmt = currentStat.reportFmt or ".1f"
-		}
-	end
+	local displayStat = powerDisplayStat(self.build, currentStat.stat, currentStat.reportFmt)
 
 	-- search all nodes, ignoring ascendancies, sockets, etc.
 	for nodeId, node in pairs(self.build.spec.nodes) do

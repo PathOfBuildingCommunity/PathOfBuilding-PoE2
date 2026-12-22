@@ -566,8 +566,14 @@ describe("Show Best", function()
 		calcs.best = { nodes = green, count = 10 }
 		local button = controls.allocateBest
 		assert.matches("+5 Strength ^8[+0.50 per point]", allocationTooltip(button), nil, true)
+		local first = build.treeTab:BestAllocationPreview(calcs.best)
+		assert.are.equal(first, build.treeTab:BestAllocationPreview(calcs.best))
 		spec.attributeIndex = spec:GetAttributeIndexForNodeId(56935, "Intelligence")
+		calcs.powerStat = { stat = "Int", label = "Intelligence" }
+		assert.are.equal("Add 10 points     Intelligence +15", build.treeTab:BestAllocationPreview(calcs.best).summary)
+		calcs.powerStat = nil
 		local preview = allocationTooltip(button)
+		local summary = calcs.best.preview.summary
 		assert.matches("10 normal passive points", preview, nil, true)
 		assert.matches("+15 Intelligence ^8[+1.50 per point]", preview, nil, true)
 		for mode = 1, 2 do
@@ -584,6 +590,7 @@ describe("Show Best", function()
 		runCallback("OnFrame")
 		local gain = calcs.mainOutput.CombinedDPS - before
 		local percent = gain / before * 100
+		assert.are.equal(string.format("Add 10 points     Combined DPS %+.2f%%", percent), summary)
 		assert.matches(string.format("%+.1f Combined DPS (%+.1f%%) ^8[%+.1f (%+.1f%%) per point]",
 			gain, percent, gain / 10, percent / 10), preview, nil, true)
 		assert.not_matches("per point", allocationTooltip(button), nil, true)
@@ -723,5 +730,13 @@ describe("Show Best", function()
 		assert.are.equal(0, completed)
 		tab:BuildPower()
 		assert.are.equal(1, completed)
+
+		newBuild()
+		local tree = build.treeTab
+		tree.controls.treeHeatMap.changeFunc(true)
+		tree.controls.showBest:Click()
+		tree:Draw({ x = 0, y = 0, width = 1024, height = 768 }, { { type = "KeyDown", key = "ESCAPE" } })
+		assert.is_nil(build.calcsTab.best)
+		assert.is_true(tree.viewer.showHeatMap)
 	end)
 end)
