@@ -538,7 +538,7 @@ function CalcsTabClass:BuildPower()
 		self.powerBuildFlag = false
 		-- Hide stale results and cancel the search. The last completed selection
 		-- can still compete after its cost, connectivity and score are checked again.
-		self.best = self.best and { previous = self.best.nodes or self.best.previous }
+		self.best = self.best and { previous = self.best.nodes or self.best.previous, excluded = self.best.excluded }
 		self.powerMax = nil
 		self.pathPowerQueue = nil
 		self.powerBuilder = coroutine.create(self.PowerBuilder)
@@ -621,10 +621,19 @@ function CalcsTabClass:GetBestPointBudget()
 	return self.nodePowerMaxDepth or self.build.remainingPassivePoints or 0
 end
 
+function CalcsTabClass:ToggleBestExclusion(id)
+	-- The live and class-start searches use different node objects. Keep
+	-- IDs on this Show Best session only, never on the build or the spec.
+	local excluded = self.best.excluded or { }
+	excluded[id] = not excluded[id] or nil
+	-- Drop any running coroutine and stale allocation before the next frame.
+	self.best = { excluded = next(excluded) and excluded }
+end
+
 -- With All, allocating part of the winning tree shouldn't change which plans
 -- reach the shortlist. Reproduce the class-start search on a separate spec.
 -- Never change the live tree, even while the coroutine is suspended.
-function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint)
+function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint, excluded)
 	local spec = self.build.spec
 	local spent, remove = 0, { }
 	for id, node in pairs(spec.allocNodes) do
@@ -661,7 +670,7 @@ function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint)
 	local granted = self.mainEnv.grantedPassives
 	for id, node in pairs(fresh.nodes) do
 		if node.path and #node.path > 0 and not node.ascendancyName and not node.isFreeAllocate
-			and not granted[id] and node.modKey ~= "" then
+			and not granted[id] and not (excluded and excluded[id]) and node.modKey ~= "" then
 			t_insert(candidates, node)
 		end
 	end
@@ -676,7 +685,7 @@ function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint)
 	end
 	local plan = findBestPassives(fresh, granted, budget + spent, evaluate, function(progress)
 		checkpoint(share * (0.20 + 0.80 * progress))
-	end)
+	end, nil, nil, excluded)
 	-- A different branch is already committed. Let the normal search respect it.
 	for node in pairs(remove) do
 		if not plan[fresh.nodes[node.id]] then
@@ -715,12 +724,12 @@ function CalcsTabClass:BuildBestPassives(best)
 	local budget = self:GetBestPointBudget()
 	local reference, share
 	if not self.nodePowerMaxDepth and budget > 0 then
-		reference, share = self:BestFromClassStart(budget, calcFunc, score, checkpoint)
+		reference, share = self:BestFromClassStart(budget, calcFunc, score, checkpoint, best.excluded)
 	end
 	local function report(progress)
 		checkpoint(share and share + (1 - share) * progress or progress)
 	end
-	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference)
+	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded)
 	best.previous = nil
 	best.builder = nil
 end

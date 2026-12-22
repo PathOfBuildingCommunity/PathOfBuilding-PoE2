@@ -30,9 +30,52 @@ describe("Show Best", function()
 		return score, defence
 	end
 
-	local function solve(points, evaluate, granted, previous, reference)
-		return findBestPassives(spec, granted or { }, points, evaluate or sum, function() end, previous, reference)
+	local function solve(points, evaluate, granted, previous, reference, excluded)
+		return findBestPassives(spec, granted or { }, points, evaluate or sum, function() end, previous, reference, excluded)
 	end
+
+	it("routes around excluded travel and rejects excluded nodes in cached plans", function()
+		local blocked, keystone = add(root, 1), add(root, 500)
+		local target = add(blocked, 100)
+		local a = add(root, 0)
+		local b = add(a, 0)
+		table.insert(b.linked, target)
+		table.insert(target.linked, b)
+		local excluded = { [blocked.id] = true, [keystone.id] = true }
+		local old = { [blocked] = true, [target] = true }
+		local function score(nodes)
+			assert.is_nil(nodes[blocked])
+			assert.is_nil(nodes[keystone])
+			return sum(nodes)
+		end
+		local nodes, count = solve(3, score, nil, old, { [keystone] = true }, excluded)
+		assert.are.equal(3, count)
+		assert.is_true(nodes[a] and nodes[b] and nodes[target])
+		assert.are.equal(blocked, target.path[2])
+		local _, tooFar = solve(2, score, nil, old, nil, excluded)
+		assert.are.equal(0, tooFar)
+	end)
+
+	it("keeps exclusions during recalculation and clears them when Show Best ends", function()
+		newBuild()
+		local calcs, controls = build.calcsTab, build.treeTab.controls
+		controls.treeHeatMap.changeFunc(true)
+		controls.showBest:Click()
+		calcs:ToggleBestExclusion(56349)
+		calcs:ToggleBestExclusion(45918)
+		calcs.powerBuildFlag = true
+		calcs:BuildPower()
+		assert.is_true(calcs.best.excluded[56349] and calcs.best.excluded[45918])
+		calcs:ToggleBestExclusion(56349)
+		assert.is_nil(calcs.best.excluded[56349])
+		assert.is_true(calcs.best.excluded[45918])
+		controls.showBest:Click()
+		assert.is_nil(calcs.best)
+		controls.showBest:Click()
+		assert.is_nil(calcs.best.excluded)
+		controls.treeHeatMap.changeFunc(false)
+		assert.is_nil(calcs.best)
+	end)
 
 	it("caches exact sets only for one search and keeps equal-looking passives distinct", function()
 		local a, b = add(root, 1), add(root, 1)
@@ -476,6 +519,8 @@ describe("Show Best", function()
 		local nodes = calcs:BestFromClassStart(1, calculate, score, function() end)
 		assert.is_true(nodes[nextNode])
 		assert.is_nil(nodes[starter])
+		local filtered = calcs:BestFromClassStart(1, calculate, score, function() end, { [nextNode.id] = true })
+		assert.is_nil(filtered[nextNode])
 		assert.are.equal(originalPath, nextNode.path)
 		assert.are.equal(1, active:CountAllocNodes())
 		active:AllocNode(otherStart)

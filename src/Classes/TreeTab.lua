@@ -223,6 +223,7 @@ function TreeTabClass:TreeTab(build)
 		self.controls.treeHeatMapStatSelect.shown = state
 
 		if state == false then
+			self.build.calcsTab.best = nil
 			self.controls.powerReportList.shown = false 
 		end
 	end)
@@ -311,13 +312,16 @@ function TreeTabClass:TreeTab(build)
 		local detail = best and s_format("%d of %d points highlighted in green.", best.count, budget)
 			or s_format("Preview up to %d points in green, including travel nodes.", budget)
 		return detail .. "\n" .. target .. "\nCompares promising combinations without allocating any passives."
+			.. "\nRight-click an unallocated node to exclude it. A red X marks each exclusion."
+			.. "\nRight-click again to allow it."
+			.. "\nExclusions clear when Show Best ends."
 	end
 
 	self.controls.allocateBest = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.showBest, "RIGHT" }, { 8, 0, 108, 20 }, "Allocate Best", function()
 		local spec, calcs = self.build.spec, self.build.calcsTab
 		local nodes = { }
 		for node in pairs(calcs.best.nodes) do
-			if spec.nodes[node.id] ~= node or node.alloc or not node.path then
+			if spec.nodes[node.id] ~= node or node.alloc or not node.path or (calcs.best.excluded and calcs.best.excluded[node.id]) then
 				return
 			end
 			t_insert(nodes, node)
@@ -694,6 +698,9 @@ function TreeTabClass:SetActiveSpec(specId, deferSync)
 	local prevSpec = self.build.spec
 	self.activeSpec = m_min(specId, #self.specList)
 	local curSpec = self.specList[self.activeSpec]
+	if prevSpec and prevSpec ~= curSpec and self.build.calcsTab then
+		self.build.calcsTab.best = nil
+	end
 	data.setJewelRadiiGlobally(curSpec.treeVersion)
 	self.build.spec = curSpec
 	self.build.buildFlag = true

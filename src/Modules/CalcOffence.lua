@@ -2165,6 +2165,9 @@ function calcs.offence(env, actor, activeSkill)
 		debuffDurationMult = 1 / m_max(data.misc.BuffExpirationSlowCap, calcLib.mod(enemyDB, skillCfg, "BuffExpireFaster"))
 	end
 	do
+		-- Show Node Power compares the additive skill effect duration percentage,
+		-- even for skills with no base duration or a separate ailment duration.
+		output.SkillEffectDurationInc = skillModList:Sum("INC", skillCfg, "Duration")
 		output.DurationMod = calcLib.mod(skillModList, skillCfg, "Duration", "PrimaryDuration", "DamagingAilmentDuration", skillData.mineDurationAppliesToSkill and "MineDuration" or nil)
 		output.DurationMod = m_max(output.DurationMod, 0)
 		if breakdown then

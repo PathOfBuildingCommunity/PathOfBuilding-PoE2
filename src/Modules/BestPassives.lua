@@ -46,12 +46,13 @@ end
 
 -- Turn the spec's existing shortest paths into branches sharing a virtual root.
 -- Empty travel nodes belong here even though PowerBuilder skips their calculations.
-local function getBranches(spec, granted, budget)
+local function getBranches(spec, granted, budget, excluded)
 	local children = { [spec] = { } }
 	local parents, count = { }, 0
+	local needsDetour = false
 	for id, node in pairs(spec.nodes) do
 		local path = node.path
-		if not node.alloc and not granted[id] and not node.ascendancyName and not node.isFreeAllocate
+		if not node.alloc and not granted[id] and not (excluded and excluded[id]) and not node.ascendancyName and not node.isFreeAllocate
 			and not node.isMultipleChoiceOption and node.type ~= "Mastery" and path and #path > 0 then
 			local leap = node.intuitiveLeapLikesAffecting and node.intuitiveLeapLikesAffecting[1]
 			local parent = leap and spec or path[2] or spec
@@ -60,6 +61,7 @@ local function getBranches(spec, granted, budget)
 				children[parent] = children[parent] or { }
 				table.insert(children[parent], node)
 				parents[node] = parent
+				if excluded and parent ~= spec and excluded[parent.id] then needsDetour = true end
 				count = count + 1
 			end
 		end
@@ -67,7 +69,7 @@ local function getBranches(spec, granted, budget)
 	for _, list in pairs(children) do
 		table.sort(list, byId)
 	end
-	return children, parents, count
+	return children, parents, count, needsDetour
 end
 
 -- Keep a short list per point cost. A pair of back references is enough to
@@ -775,8 +777,15 @@ local function cachedEvaluator(evaluate)
 	end
 end
 
-return function(spec, granted, budget, evaluate, checkpoint, previous, reference)
-	local children, parents, total = getBranches(spec, granted, budget)
+return function(spec, granted, budget, evaluate, checkpoint, previous, reference, excluded)
+	local children, parents, total, needsDetour = getBranches(spec, granted, budget, excluded)
+	if needsDetour then
+		-- An excluded parent breaks PoB's default path. Reuse the exchange
+		-- search to find reachable alternatives without changing the live tree.
+		local reachable
+		reachable, parents, children = alternatives(spec, { }, { }, parents, children[spec], budget, function() checkpoint(0) end)
+		total = #reachable
+	end
 	-- A custom range can exceed the number of reachable passives.
 	budget = math.min(budget, total)
 	if budget <= 0 then

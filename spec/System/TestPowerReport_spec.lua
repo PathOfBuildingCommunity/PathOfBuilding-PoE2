@@ -145,6 +145,21 @@ describe("PowerBuilder", function()
 		assert.are.equal(0.05, tab.powerMax.defence)
 	end)
 
+	it("counts skill effect duration increases and reductions separately from ailment duration", function()
+		newBuild()
+		local calcs, nodes = build.calcsTab, build.spec.nodes
+		local stat
+		for _, entry in ipairs(build.treeTab.powerStatList) do
+			if entry.stat == "SkillEffectDurationInc" then stat = entry end
+		end
+		local calc, base = calcs:GetMiscCalculator()
+		-- 8% increased and 4% reduced. Protraction also has a separate 15% ailment bonus.
+		local combined = calc({ addNodes = { [nodes[19746]] = true, [nodes[71]] = true } })
+		local protraction = calc({ addNodes = { [nodes[54998]] = true } })
+		assert.are.equal(4, calcs:CalculatePowerStat(stat, combined, base))
+		assert.are.equal(20, calcs:CalculatePowerStat(stat, protraction, base))
+	end)
+
 	it("marks power stats that only the EHP pass sets as requiresEHP", function()
 		newBuild()
 		local calcFunc = build.calcsTab:GetMiscCalculator()

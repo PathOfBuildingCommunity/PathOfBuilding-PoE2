@@ -122,6 +122,7 @@ end
 ---@class PowerStat
 ---@field stat? string stat ID
 ---@field label string A short description of the stat
+---@field shortLabel? string Compact label for the selected stat and report column
 ---@field transform? fun(in: number|string): number|string A function to e.g. invert the value, if the stat represents something where lower is better
 ---@field combinedOffDef? boolean
 ---@field ignoreForNodes? boolean
@@ -140,6 +141,7 @@ data.powerStatList = {
 	{ stat="WithImpaleDPS", label="Impale + Hit DPS" },
 	{ stat="AverageDamage", label="Average Hit" },
 	{ stat="Speed", label="Attack/Cast Speed" },
+	{ stat="SkillEffectDurationInc", label="Increased Skill Effect Duration", shortLabel="Inc. Duration %", ignoreForItems=true },
 	{ stat="TotalDot", label="DoT DPS" },
 	{ stat="BleedDPS", label="Bleed DPS" },
 	{ stat="IgniteDPS", label="Ignite DPS" },
@@ -224,6 +226,7 @@ function data.powerStatList.GetFromOutput(output, statTable, skipTransform)
 end
 -- these stats don't exist on minions or generally don't exist on both player and minion
 local minionNonApplicableStats = {
+	SkillEffectDurationInc = true,
 	AverageDamage = true,
 	TotalDot = true,
 	Str = true,
