@@ -961,6 +961,9 @@ function PassiveSpecClass:ResetNodes()
 	for id, node in pairs(self.nodes) do
 		if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
 			node.alloc = false
+			-- Undo restores set assignments only for allocated nodes. A leftover
+			-- assignment would restrict a refunded node's preview to its old set.
+			node.allocMode = 0
 			self.allocNodes[id] = nil
 			if node.isMultipleChoiceVariant then
 				self.hashOverrides[id] = nil
@@ -990,6 +993,17 @@ end
 -- Keystones and jewel sockets are always global, so weapon set allocation cannot path through them
 local function isUnallocGlobalNode(node)
 	return not node.alloc and (node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket)
+end
+
+-- A Show Best preview is a set of nodes, not a single path. Never spend
+-- normal points on part of a preview requested for one weapon set.
+function PassiveSpecClass:CanAllocateAsWeaponSet(nodes)
+	for node in pairs(nodes) do
+		if isUnallocGlobalNode(node) or node.ascendancyName then
+			return false
+		end
+	end
+	return true
 end
 
 local function pathHasUnallocGlobalNode(path)
@@ -1109,10 +1123,10 @@ function PassiveSpecClass:AllocNode(node, altPath)
 end
 
 -- A clicked destination can change the allocation mode or skip its path.
--- An explicit selection without a destination spends normal points on the listed nodes.
-function PassiveSpecClass:AllocNodes(path, node, attributeChoices)
+-- An explicit selection uses its requested mode without changing the tree's active mode.
+function PassiveSpecClass:AllocNodes(path, node, attributeChoices, selectionMode)
 	self.build.treeTab.viewer.searchStrCached = ""
-	local allocMode = node and self.allocMode or 0
+	local allocMode = selectionMode or (node and self.allocMode) or 0
 	if node and #node.intuitiveLeapLikesAffecting > 0 then
 		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
 			self:SwitchVariantNode(node.id, node.options[1].effectId)
@@ -2995,7 +3009,7 @@ function PassiveSpecClass:NodeInKeystoneRadius(keystoneNames, nodeId, radiusInde
 	return false
 end
 
-function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
+function PassiveSpecClass:CreateAttributeNode(nodeId, attributeIndex)
 	if not self.tree.nodes[nodeId] then --Make sure node exists on current tree
 		return
 	end
@@ -3028,8 +3042,35 @@ function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
 
 	self:ReplaceNode(newNode, option)
 	self.tree:ProcessStats(newNode)
-	
-	self.hashOverrides[nodeId] = newNode
+	return newNode
+end
+
+function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
+	local newNode = self:CreateAttributeNode(nodeId, attributeIndex)
+	if newNode then
+		self.hashOverrides[nodeId] = newNode
+	end
+end
+
+-- Match the choices made by AllocNodes without editing the tree or its undo history.
+function PassiveSpecClass:PreviewAllocNodes(nodes, mode)
+	local added = { }
+	for node in pairs(nodes) do
+		local preview = setmetatable({ alloc = true, allocMode = mode }, { __index = node })
+		if node.isAttribute then
+			local choice = self:CreateAttributeNode(node.id, self.attributeIndex or 1)
+			if choice then self:ReplaceNode(preview, choice) end
+		elseif node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
+			self:ReplaceNode(preview, node.options[1])
+		end
+		-- CalcSetup adds weapon set conditions directly to the modifiers.
+		-- Keep the preview's conditions out of the live nodes.
+		local mods = new("ModList"):ModList()
+		mods:CopyList(preview.modList)
+		preview.modList = mods
+		added[preview] = true
+	end
+	return added
 end
 
 function PassiveSpecClass:GetAttributeIndexForNodeId(nodeId, attributeName)

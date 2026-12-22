@@ -530,6 +530,58 @@ describe("Show Best", function()
 		assert.is_true(otherStart.alloc)
 	end)
 
+	local function allocationTooltip(button)
+		button.tooltipFunc(button.tooltip)
+		local lines = { }
+		for _, line in ipairs(button.tooltip.lines) do
+			if line.text then table.insert(lines, line.text) end
+		end
+		return table.concat(lines, "\n")
+	end
+
+	it("previews the whole route using the green point count and current attribute choice", function()
+		newBuild()
+		local controls, calcs, spec = build.treeTab.controls, build.calcsTab, build.spec
+		spec:SelectClass(spec.tree.classNameMap.Sorceress)
+		spec:AllocNode(spec.nodes[4739])
+		build.skillsTab:PasteSocketGroup("Ice Nova 10/0 1")
+		controls.treeHeatMap.changeFunc(true)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		runCallback("OnFrame")
+		local before = calcs.mainOutput.CombinedDPS
+		local green = { }
+		for _, id in ipairs({ 18845, 1755, 41965, 51184, 22314, 22821, 3823, 10192, 60230, 56935 }) do
+			green[spec.nodes[id]] = true
+		end
+		calcs.nodePowerMaxDepth = 12
+		calcs.powerBuildFlag = false
+		calcs.best = { nodes = green, count = 10 }
+		local button = controls.allocateBest
+		assert.matches("+5 Strength ^8[+0.50 per point]", allocationTooltip(button), nil, true)
+		spec.attributeIndex = spec:GetAttributeIndexForNodeId(56935, "Intelligence")
+		local preview = allocationTooltip(button)
+		assert.matches("10 normal passive points", preview, nil, true)
+		assert.matches("+15 Intelligence ^8[+1.50 per point]", preview, nil, true)
+		for mode = 1, 2 do
+			local text = allocationTooltip(controls["allocateBestSet" .. mode])
+			assert.matches("10 Weapon Set " .. mode .. " points", text, nil, true)
+			assert.matches("+15 Intelligence", text, nil, true)
+		end
+		assert.are.equal(1, spec:CountAllocNodes())
+		assert.is_nil(spec.hashOverrides[56935])
+		for node in pairs(green) do assert.are.equal(0, node.allocMode) end
+
+		button:Click()
+		runCallback("OnFrame")
+		runCallback("OnFrame")
+		local gain = calcs.mainOutput.CombinedDPS - before
+		local percent = gain / before * 100
+		assert.matches(string.format("%+.1f Combined DPS (%+.1f%%) ^8[%+.1f (%+.1f%%) per point]",
+			gain, percent, gain / 10, percent / 10), preview, nil, true)
+		assert.not_matches("per point", allocationTooltip(button), nil, true)
+	end)
+
 	it("allocates only the green route and undoes the entire selection in one step", function()
 		newBuild()
 		local tree, calcs, active = build.treeTab, build.calcsTab, build.spec
@@ -565,6 +617,55 @@ describe("Show Best", function()
 		assert.is_true(active.nodes[4739].alloc)
 		active:Redo()
 		assert.are.equal(11, active:CountAllocNodes())
+	end)
+
+	it("allocates the entire preview to the chosen weapon set in one undo step", function()
+		for mode = 1, 2 do
+			newBuild()
+			local controls, calcs, spec = build.treeTab.controls, build.calcsTab, build.spec
+			controls.treeHeatMap.changeFunc(true)
+			calcs.powerBuildFlag = false
+			local first, travel = spec.nodes[56651], spec.nodes[38143]
+			calcs.best = { nodes = { [first] = true, [travel] = true }, count = 2 }
+			spec.allocMode = 3 - mode -- Keep the other set selected for manual edits.
+			controls["allocateBestSet" .. mode]:Click()
+
+			local total, _, _, _, set1, set2 = spec:CountAllocNodes()
+			assert.are.equal(2, total)
+			assert.are.equal(mode == 1 and 2 or 0, set1)
+			assert.are.equal(mode == 2 and 2 or 0, set2)
+			assert.are.equal(3 - mode, spec.allocMode)
+			assert.is_nil(calcs.best)
+			spec:Undo()
+			assert.are.equal(0, spec:CountAllocNodes())
+			assert.are.equal(0, spec.nodes[first.id].allocMode)
+			assert.are.equal(0, spec.nodes[travel.id].allocMode)
+			spec:Redo()
+			assert.are.equal(mode, spec.nodes[first.id].allocMode)
+			assert.are.equal(mode, spec.nodes[travel.id].allocMode)
+		end
+	end)
+
+	it("never spends normal points from a set button on a keystone or jewel socket", function()
+		newBuild()
+		local controls, calcs = build.treeTab.controls, build.calcsTab
+		controls.treeHeatMap.changeFunc(true)
+		calcs.powerBuildFlag = false
+		for _, id in ipairs({ 56349, 23788 }) do
+			local path = build.spec.nodes[id].path
+			local nodes = { }
+			for _, node in ipairs(path) do nodes[node] = true end
+			calcs.nodePowerMaxDepth = #path
+			calcs.best = { nodes = nodes, count = #path }
+			assert.is_true(controls.allocateBest:IsEnabled())
+			for mode = 1, 2 do
+				local button = controls["allocateBestSet" .. mode]
+				assert.is_false(button:IsEnabled())
+				button:Click()
+				assert.are.equal(0, build.spec:CountAllocNodes())
+				assert.are.equal(nodes, calcs.best.nodes)
+			end
+		end
 	end)
 
 	it("ignores incomplete, empty, stale and over-budget previews", function()

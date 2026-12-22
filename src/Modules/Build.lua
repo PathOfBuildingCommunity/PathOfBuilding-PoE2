@@ -2588,10 +2588,11 @@ function buildMode:RefreshStatList()
 	self:EstimatePlayerProgress()
 end
 
-function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compareOutput, header, nodeCount)
+function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compareOutput, header, nodeCount, focus)
 	local count = 0
 	for _, statData in ipairs(statList) do
-		if statData.stat and (not statData.flag or actor.mainSkill.activeEffect.statSet.skillFlags[statData.flag]) and not statData.childStat and statData.stat ~= "SkillDPS" then
+		local alreadyShown = focus and statData ~= focus and statData.stat == focus.stat
+		if statData.stat and not alreadyShown and (not statData.flag or actor.mainSkill.activeEffect.statSet.skillFlags[statData.flag]) and not statData.childStat and statData.stat ~= "SkillDPS" then
 			local statVal1 = compareOutput[statData.stat] or 0
 			local statVal2 = baseOutput[statData.stat] or 0
 			local diff = statVal1 - statVal2
@@ -2599,7 +2600,7 @@ function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compare
 				diff = 0
 			end
 			if (diff > 0.001 or diff < -0.001) and (not statData.condFunc or statData.condFunc(statVal1,compareOutput) or statData.condFunc(statVal2,baseOutput)) then
-				if count == 0 then
+				if count == 0 and header then
 					tooltip:AddLine(14, header)
 				end
 				local color = ((statData.lowerIsBetter and diff < 0) or (not statData.lowerIsBetter and diff > 0)) and colorCodes.POSITIVE or colorCodes.NEGATIVE
@@ -2618,7 +2619,9 @@ function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compare
 					end
 				end
 				if nodeCount then
-					line = line .. s_format(" ^8[%+"..statData.fmt.."%s per point]", diff * ((statData.pc or statData.mod) and 100 or 1) / nodeCount, pcPerPt)
+					-- An integer gain such as +5 Intelligence can be spread across many points.
+					local fmt = focus and statData.fmt:gsub("d", ".2f"):gsub("%.0f", ".2f") or statData.fmt
+					line = line .. s_format(" ^8[%+"..fmt.."%s per point]", val / nodeCount, pcPerPt)
 				end
 				tooltip:AddLine(14, line)
 				count = count + 1
@@ -2631,17 +2634,39 @@ end
 -- Compare values of all display stats between the two output tables, and add any changed stats to the tooltip
 -- Adds the provided header line before the first stat line, if any are added
 -- Returns the number of stat lines added
-function buildMode:AddStatComparesToTooltip(tooltip, baseOutput, compareOutput, header, nodeCount)
+function buildMode:AddStatComparesToTooltip(tooltip, baseOutput, compareOutput, header, nodeCount, power)
 	local count = 0
+	local focus
+	-- Lead with Show Best's actual target, even when the sidebar normally
+	-- hides it (e.g. Combined DPS equal to Hit DPS, or weighted Recoup).
+	if power then
+		focus = { stat = power.stat, label = power.label, fmt = power.reportFmt or ".2f", lowerIsBetter = power.transform ~= nil }
+		for _, stat in ipairs(self.displayStats) do
+			if stat.stat == power.stat then
+				focus.fmt, focus.pc, focus.mod, focus.compPercent = stat.fmt, stat.pc, stat.mod, stat.compPercent
+				break
+			end
+		end
+		if power.stat == "SkillEffectDurationInc" then focus.fmt = ".1f%%" end
+		if power.shortLabel and power.stat:match("RecoupPerSecond$") then
+			focus.label = power.shortLabel:gsub(" %%/s$", " (weighted)")
+		end
+		local function selected(output)
+			return { [power.stat] = data.powerStatList.GetFromOutput(output, power, true) }
+		end
+		count = self:CompareStatList(tooltip, { focus }, self.calcsTab.mainEnv.player, selected(baseOutput), selected(compareOutput), header, nodeCount, focus)
+		if count > 0 then header = nil end
+	end
 	if self.calcsTab.mainEnv.player.mainSkill.minion and baseOutput.Minion and compareOutput.Minion then
-		count = count + self:CompareStatList(tooltip, self.minionDisplayStats, self.calcsTab.mainEnv.minion, baseOutput.Minion, compareOutput.Minion, header.."\n^7Minion:", nodeCount)
-		if count > 0 then
+		local minionCount = self:CompareStatList(tooltip, self.minionDisplayStats, self.calcsTab.mainEnv.minion, baseOutput.Minion, compareOutput.Minion, (header and header.."\n" or "").."^7Minion:", nodeCount)
+		count = count + minionCount
+		if minionCount > 0 or not header then
 			header = "^7Player:"
 		else
 			header = header.."\n^7Player:"
 		end
 	end
-	count = count + self:CompareStatList(tooltip, self.displayStats, self.calcsTab.mainEnv.player, baseOutput, compareOutput, header, nodeCount)
+	count = count + self:CompareStatList(tooltip, self.displayStats, self.calcsTab.mainEnv.player, baseOutput, compareOutput, header, nodeCount, focus)
 	return count
 end
 

@@ -242,14 +242,12 @@ function TreeTabClass:TreeTab(build)
 		if self.isCustomMaxDepth then
 			self.controls.nodePowerMaxDepthSelect.width = 70
 			self.controls.nodePowerMaxDepthCustom.shown = true
-			self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthCustom, "RIGHT", nil, nil, nil)
 			setNodePowerMaxDepth(self.controls.nodePowerMaxDepthCustom.buf)
 			return
 		end
 
 		self.controls.nodePowerMaxDepthSelect.width = 55
 		self.controls.nodePowerMaxDepthCustom.shown = false
-		self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT", nil, nil, nil)
 
 		setNodePowerMaxDepth(value)
 	end)
@@ -317,7 +315,16 @@ function TreeTabClass:TreeTab(build)
 			.. "\nExclusions clear when Show Best ends."
 	end
 
-	self.controls.allocateBest = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.showBest, "RIGHT" }, { 8, 0, 108, 20 }, "Allocate Best", function()
+	local function canAllocateBest(mode)
+		local calcs = self.build.calcsTab
+		local best = calcs.best
+		return not self.build.buildFlag and not calcs.powerBuildFlag and best ~= nil and best.nodes ~= nil
+			and best.count > 0 and best.count <= calcs:GetBestPointBudget()
+			and (mode == 0 or self.build.spec:CanAllocateAsWeaponSet(best.nodes))
+	end
+
+	local function allocateBest(mode)
+		if not canAllocateBest(mode) then return end
 		local spec, calcs = self.build.spec, self.build.calcsTab
 		local nodes = { }
 		for node in pairs(calcs.best.nodes) do
@@ -330,19 +337,44 @@ function TreeTabClass:TreeTab(build)
 			spec:ResetUndo()
 		end
 		-- The preview can use shared routes that differ from each node's default path.
-		spec:AllocNodes(nodes)
+		spec:AllocNodes(nodes, nil, nil, mode)
 		spec:AddUndoState()
 		calcs.best = nil
 		self.build.buildFlag = true
-	end)
-	self.controls.allocateBest.enabled = function()
-		local calcs = self.build.calcsTab
-		local best = calcs.best
-		return not self.build.buildFlag and not calcs.powerBuildFlag and best ~= nil and best.nodes ~= nil
-			and best.count > 0 and best.count <= calcs:GetBestPointBudget()
 	end
-	self.controls.allocateBest.tooltipText = "Allocate the green Show Best nodes with normal passive points.\n"
-		.. "Attribute nodes use your last choice, or Strength by default.\nPress Ctrl+Z to undo the whole allocation."
+
+	local function allocationButton(anchor, label, mode)
+		local button = new("ButtonControl"):ButtonControl({ "LEFT", anchor, "RIGHT" }, { 8, 0, mode == 0 and 108 or 72, 20 }, label, function()
+			allocateBest(mode)
+		end)
+		button.enabled = function() return canAllocateBest(mode) end
+		button.tooltipFunc = function(tooltip)
+			local calcs = self.build.calcsTab
+			local best = calcs.best
+			local ready = canAllocateBest(mode)
+			if not tooltip:CheckForUpdate(ready, best and best.nodes, self.build.outputRevision, self.build.spec.attributeIndex, calcs.powerStat) then
+				return
+			end
+			if mode ~= 0 and best and best.nodes and not self.build.spec:CanAllocateAsWeaponSet(best.nodes) then
+				tooltip:AddLine(14, "Keystones and jewel sockets require normal points.\nRight-click them to exclude them from Show Best.")
+				return
+			end
+			local kind = mode == 0 and "normal passive" or "Weapon Set " .. mode
+			if ready then
+				local header = s_format("^7Changes for %d %s point%s", best.count, kind, best.count == 1 and "" or "s")
+				self:AddBestAllocationPreview(tooltip, best, mode, header)
+				tooltip:AddSeparator(10)
+			else
+				tooltip:AddLine(14, "Allocate the green Show Best nodes with " .. kind .. " points.")
+			end
+			tooltip:AddLine(14, "^8Attribute nodes use your last choice, or Strength by default.")
+			tooltip:AddLine(14, colorCodes.TIP.."Press Ctrl+Z to undo the whole allocation.")
+		end
+		return button
+	end
+	self.controls.allocateBest = allocationButton(self.controls.showBest, "Allocate Best", 0)
+	self.controls.allocateBestSet1 = allocationButton(self.controls.allocateBest, "As Set 1", 1)
+	self.controls.allocateBestSet2 = allocationButton(self.controls.allocateBestSet1, "As Set 2", 2)
 
 	-- Power Report List
 	local yPos = self.controls.treeHeatMap.y == 0 and self.controls.specSelect.height + 4 or self.controls.specSelect.height * 2 + 8
@@ -416,6 +448,32 @@ function TreeTabClass:TreeTab(build)
 		self:OpenVersionConvertAllPopup(getLatestTreeVersion())
 	end)
 	return self
+end
+
+function TreeTabClass:AddBestAllocationPreview(tooltip, best, mode, header)
+	local build = self.build
+	local calcs = build.calcsTab
+	local calc, base = calcs:GetMiscCalculator()
+	local override = { addNodes = build.spec:PreviewAllocNodes(best.nodes, mode) }
+	-- Compare both sides with the same equipment. Switching sets must not
+	-- count as a gain from allocating the green nodes.
+	if mode ~= 0 and mode ~= calcs.mainEnv.weaponSet then
+		local group = build.skillsTab.socketGroupList[calcs.mainEnv.mainSocketGroup]
+		if group and group["set"..mode] == false then
+			tooltip:AddLine(14, header)
+			tooltip:AddLine(14, "^8The selected skill is disabled for this weapon set.")
+			return
+		end
+		override.weaponSet = mode
+		base = calc({ weaponSet = mode })
+	end
+	local after = calc(override)
+	local power = calcs.powerStat
+	if not (power and power.stat) then power = { stat = "CombinedDPS", label = "Combined DPS" } end
+	if build:AddStatComparesToTooltip(tooltip, base, after, header, best.count, power) == 0 then
+		tooltip:AddLine(14, header)
+		tooltip:AddLine(14, "^8No changes to displayed stats.")
+	end
 end
 
 -- Refuse stale previews, including changes made while the search was yielding.
@@ -520,18 +578,23 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 								+ self.controls.versionSelect.width + self.controls.versionSelect.x
 								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
 	
-	self.controls.powerReport:SetAnchor("LEFT", self.controls.treeHeatMapStatSelect, "RIGHT", 8, 0)
+	local controls = self.controls
+	local depthControl = self.isCustomMaxDepth and controls.nodePowerMaxDepthCustom or controls.nodePowerMaxDepthSelect
+	controls.treeHeatMapStatSelect:SetAnchor("LEFT", depthControl, "RIGHT", 8, 0)
+	controls.powerReport:SetAnchor("LEFT", controls.treeHeatMapStatSelect, "RIGHT", 8, 0)
+	controls.allocateBest:SetAnchor("LEFT", controls.showBest, "RIGHT", 8, 0)
 	local searchWidth = main.portraitMode and 200 or 300
-	local widthSecondLineControls = searchWidth + 8
-									--+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
-									+ self.controls.treeHeatMap.width + 130
-									+ self.controls.nodePowerPerPoint.width + self.controls.nodePowerPerPoint.x
-									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
-									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
-									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x 
-																	+ self.controls.powerReport.width + self.controls.powerReport.x
-																	+ self.controls.showBest.width + self.controls.showBest.x
-																	+ self.controls.allocateBest.width + self.controls.allocateBest.x) or 0)
+	local settingsWidth = controls.treeHeatMap.width + 130
+		+ controls.nodePowerPerPoint.width + controls.nodePowerPerPoint.x
+		+ controls.nodePowerMaxDepthSelect.width + controls.nodePowerMaxDepthSelect.x
+		+ (self.isCustomMaxDepth and (depthControl.width + depthControl.x) or 0)
+		+ (self.viewer.showHeatMap and (controls.treeHeatMapStatSelect.width + controls.treeHeatMapStatSelect.x) or 0)
+	local actionWidth = controls.powerReport.width
+		+ controls.showBest.width + controls.showBest.x
+		+ controls.allocateBest.width + controls.allocateBest.x
+		+ controls.allocateBestSet1.width + controls.allocateBestSet1.x
+		+ controls.allocateBestSet2.width + controls.allocateBestSet2.x
+	local widthSecondLineControls = searchWidth + 8 + settingsWidth + (self.viewer.showHeatMap and (actionWidth + controls.powerReport.x) or 0)
 	
 	-- Let the search field shrink a little before wrapping the power controls.
 	local overflow = widthFirstLineControls + widthSecondLineControls + rightMargin - viewPort.width
@@ -558,8 +621,13 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		linesHeight = linesHeight * 2
 		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 124, 4)
 		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, self.controls.treeHeatMap.height + 6)
-		-- Keep the three action buttons together on narrow windows.
-		if self.viewer.showHeatMap and widthSecondLineControls - searchWidth - 8 + rightMargin > viewPort.width then
+		-- Keep all three allocation choices together when the action row wraps.
+		if self.viewer.showHeatMap and m_max(settingsWidth, actionWidth) + rightMargin > viewPort.width then
+			linesHeight = linesHeight + 48
+			controls.treeHeatMapStatSelect:SetAnchor("TOPLEFT", controls.treeHeatMap, "BOTTOMLEFT", -124, 4)
+			controls.allocateBest:SetAnchor("TOPLEFT", controls.treeHeatMapStatSelect, "BOTTOMLEFT", 0, 4)
+			controls.powerReportList:SetAnchor("TOPLEFT", controls.allocateBest, "BOTTOMLEFT", 0, controls.allocateBest.height + 6)
+		elseif self.viewer.showHeatMap and widthSecondLineControls - searchWidth - 8 + rightMargin > viewPort.width then
 			linesHeight = linesHeight + 24
 			self.controls.powerReport:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, 4)
 			self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.powerReport, "BOTTOMLEFT", 0, self.controls.powerReport.height + 6)
