@@ -1352,11 +1352,15 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 
 				-- Items acting as a "Shield" gain the effects for non-parrying shields, which tower shields share
 				if modLine.socketedAugmentTypeOverride == "shield" then
-					modLine.socketedAugmentTypeOverride = "tower shield"
+					modLine.socketedAugmentTypeOverride = not (self.base and self.base.type == "Shield") and "tower shield" or nil
 				end
 
 				if modLine.socketedSoulCoreType == "shield" then
-					modLine.socketedSoulCoreType = not (self.base and self.base.type == "Shield") and "tower shield" or nil
+					if self.base and self.base.tags.shield then
+						modLine.socketedSoulCoreType = nil
+					else
+						modLine.socketedSoulCoreType = "tower shield"
+					end
 				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
