@@ -366,32 +366,32 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 			for _, modCriteria in ipairs(mod) do
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == env.weaponSet then
-						localSmallIncEffect = mod.value
+						localSmallIncEffect = localSmallIncEffect + mod.value
 					end
 					hasWSCondition = true
 				end
 			end
 			if not hasWSCondition then
-				localSmallIncEffect = mod.value
+				localSmallIncEffect = localSmallIncEffect + mod.value
 			end
 		end
 		if mod.name == "JewelNotablePassiveSkillEffect" then
 			for _, modCriteria in ipairs(mod) do
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == env.weaponSet then
-						localNotableIncEffect = mod.value
+						localNotableIncEffect = localNotableIncEffect + mod.value
 					end
 					hasWSCondition = true
 				end
 			end
 			if not hasWSCondition then
-				localNotableIncEffect = mod.value
+				localNotableIncEffect = localNotableIncEffect + mod.value
 			end
 		end
 	end
 
 	-- Apply Inc Node scaling from Hulking Form
-	if (incSmallPassiveSkill + localSmallIncEffect) > 0 and node.type == "Normal" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
+	if (incSmallPassiveSkill + localSmallIncEffect) ~= 0 and node.type == "Normal" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + (incSmallPassiveSkill + localSmallIncEffect) / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
