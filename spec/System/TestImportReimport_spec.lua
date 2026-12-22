@@ -554,6 +554,35 @@ Fireball 20/0  1
 		assert.is_false(projectedMirage.set2)
 	end)
 
+	it("imports an item-granted active skill and supports when its name matches a support", function()
+		local wand = makeImportItem("Volatile Wand", "Weapon")
+		wand.grantedSkills = { { name = "Grants Skill", values = { { "Level 17 Elemental Discharge", 25 } } } }
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ wand }, {
+			makeGemEntry(false, "Elemental Discharge", 17, {
+				makeGemEntry(true, "Magnified Area II", 1),
+				makeGemEntry(true, "Cooldown Recovery II", 1),
+				makeGemEntry(true, "Elemental Focus", 1),
+				makeGemEntry(true, "Execute III", 1),
+			}),
+		}))
+		runCallback("OnFrame")
+		local found
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.gemList[1] and group.gemList[1].skillId == "TriggeredElementalDischargePlayer" then
+				found = group
+			end
+		end
+		assert.is_not_nil(found)
+		assert.are.equal("Weapon 1", found.slot)
+		assert.is_true(found.gemList[1].fromItem)
+		assert.are.equal(5, #found.gemList)
+		assert.are.equal("Magnified Area II", found.gemList[2].nameSpec)
+		assert.are.equal("Cooldown Recovery II", found.gemList[3].nameSpec)
+		assert.are.equal("Elemental Focus", found.gemList[4].nameSpec)
+		assert.are.equal("Execute III", found.gemList[5].nameSpec)
+		assert.is_falsy(build.importTab.charImportStatus:find("unrecognised", 1, true))
+	end)
+
 	it("attaches imported item-granted skills to their generated source group", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true

@@ -3113,9 +3113,21 @@ function ItemClass:BuildModList()
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
 			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
-			local effect = displaySkills and data.skills[skill.skillId]
-			local display = effect and displaySkills["grants skill: " .. effect.name:lower()]
-			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
+			local effect = data.skills[skill.skillId]
+			local display = displaySkills and effect and displaySkills["grants skill: " .. effect.name:lower()]
+			local displayedEffect = display and display.gem and display.gem.grantedEffect
+			local skillId = skillVariants[skill.skillId] or displayedEffect and not displayedEffect.support and displayedEffect.id or skill.skillId
+			-- A support may grant an active skill with the same name (e.g. Elemental Discharge).
+			local selectedEffect = data.skills[skillId]
+			if selectedEffect and selectedEffect.support then
+				local gem = data.gems[data.gemForSkill[selectedEffect]]
+				for _, additional in ipairs(gem and gem.additionalGrantedEffects or { }) do
+					if not additional.support and additional.name == selectedEffect.name then
+						skillId = additional.id
+						break
+					end
+				end
+			end
 			t_insert(self.grantedSkills, {
 				skillId = skillId,
 				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
