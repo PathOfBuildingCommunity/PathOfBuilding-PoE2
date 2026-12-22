@@ -708,7 +708,17 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
+	-- Update the selection before drawing either the paths or the passives.
+	if self.showHeatMap then
+		build.calcsTab:BuildPower()
+		self.heatMapStat = build.calcsTab.powerStat
+	else
+		build.calcsTab.best = nil
+	end
+	local best = build.calcsTab.best
 	local travel = build.treeTab.travel and build.treeTab.travel.plan
+	local added = travel and travel.add or best and best.nodes
+	local removed = travel and travel.remove
 	if travel then
 		-- A hover preview would mix a second route into the proposed changes.
 		hoverPath, hoverDep = nil, nil
@@ -754,7 +764,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local brightGreen = "^x00FF00"
 	local white = "^xFFFFFF"
 	local function onNewRoute(node)
-		return travel.add[node] or (node.alloc and not travel.remove[node])
+		return added[node] or (node.alloc and not (removed and removed[node]))
 	end
 	local function renderConnector(connector)
 		local node1, node2 = spec.nodes[connector.nodeId1], spec.nodes[connector.nodeId2]
@@ -767,14 +777,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		connector.colour = white
 		local state = getState(node1, node2)
 		local baseState = state
-		if travel then
-			-- Reuse the comparison colours, including links to unchanged endpoints.
-			if travel.remove[node1] or travel.remove[node2] then
-				baseState = "Normal"
-			elseif onNewRoute(node1) and onNewRoute(node2) and (travel.add[node1] or travel.add[node2]) then
-				baseState = "Active"
-			end
-		elseif self.compareSpec then
+		if removed and (removed[node1] or removed[node2]) then
+			baseState = "Normal"
+		elseif not travel and self.compareSpec then
 			local cNode1, cNode2 = self.compareSpec.nodes[connector.nodeId1], self.compareSpec.nodes[connector.nodeId2]
 			if cNode1 and cNode2 then
 				baseState = getState(cNode1,cNode2)
@@ -795,6 +800,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if allocMode > 0 then
 				connector.colour = colorCodes["WEAPONSET" .. allocMode]
 			end
+		end
+
+		-- Highlight the proposed branch all the way to its existing attachment point.
+		if added and (added[node1] or added[node2]) and onNewRoute(node1) and onNewRoute(node2) then
+			state = "Active"
+			connector.colour = brightGreen
 		end
 
 		-- Convert vertex coordinates to screen-space and add them to the coordinate array
@@ -902,14 +913,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		SetDrawColor(1, 1, 1)
 	end
 
-	if self.showHeatMap then
-		-- Build the power numbers if needed
-		build.calcsTab:BuildPower()
-		self.heatMapStat = build.calcsTab.powerStat
-	else
-		build.calcsTab.best = nil
-	end
-
 	-- Update cached node data
 	if self.searchStrCached ~= self.searchStr then
 		self.searchStrCached = self.searchStr
@@ -980,7 +983,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 
 	-- Draw the nodes
-	local best = build.calcsTab.best
 	local halfGray = "^x808080"
 	for nodeId, node in pairs(spec.nodes) do
 		if node.variantRequirement and not spec:IsNodeVariantVisible(node) then
@@ -1057,18 +1059,33 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		-- Convert node position to screen-space
 		local scrX, scrY = treeToScreen(node.x, node.y)
 
+		-- Draw the background before choosing the preview colour for the icon and frame.
+		if effect and not launch.devModeAlt and not self.showHeatMap then
+			if node.targetSize and node.targetSize["effect"] then
+				effect.width = node.targetSize["effect"].width
+				effect.height = node.targetSize["effect"].height
+			end
+			SetDrawLayer(nil, 15)
+			if isAlloc or (self.tracePath and isValueInArray(self.tracePath, node)) or (hoverNode and hoverNode.path and isValueInArray(hoverNode.path, node)) then
+				SetDrawColor(1, 1, 1)
+			else
+				SetDrawColor(1, 1, 1, 0.15)
+			end
+			self:DrawAsset(effect, scrX, scrY, scale)
+			SetDrawLayer(nil, 25)
+		end
+
 		-- Determine color for the base artwork
-		local change = travel and (travel.add[node] or travel.remove[node])
 		local excluded = best and best.excluded and best.excluded[nodeId] and not node.alloc
-		if change then
-			if travel.add[node] then SetDrawColor(0, 1, 0) else SetDrawColor(1, 0, 0) end
-		elseif travel then
+		if added and added[node] then
+			SetDrawColor(0, 1, 0)
+		elseif removed and removed[node] then
+			SetDrawColor(1, 0, 0)
+		elseif travel and not self.showHeatMap then
 			if isAlloc then SetDrawColor(1, 1, 1) else SetDrawColor(0.23, 0.23, 0.23) end
 		elseif self.showHeatMap then
 			if not isAlloc and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
-				if best and best.nodes and best.nodes[node] then
-					SetDrawColor(0, 1, 0)
-				elseif self.heatMapStat and self.heatMapStat.stat then
+				if self.heatMapStat and self.heatMapStat.stat then
 					-- Calculate color based on a single stat
 					local stat = m_max(node.power.heatMapStat or 0, 0)
 					local maximum = build.calcsTab.powerMax.singleStat
@@ -1109,23 +1126,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		else
 			SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build))
-		end
-
-		-- Draw mastery effect artwork
-		if effect and not launch.devModeAlt and not self.showHeatMap then
-			if node.targetSize and node.targetSize["effect"] then
-				effect.width = node.targetSize["effect"].width
-				effect.height = node.targetSize["effect"].height
-			end
-			SetDrawLayer(nil, 15)
-			if isAlloc or (self.tracePath and isValueInArray(self.tracePath, node)) or (hoverNode and hoverNode.path and isValueInArray(hoverNode.path, node))  then
-				SetDrawColor(1, 1, 1)
-			else
-				SetDrawColor(1,1,1, 0.15)
-			end
-			self:DrawAsset(effect, scrX, scrY, scale)
-			SetDrawColor(1, 1, 1)
-			SetDrawLayer(nil, 25)
 		end
 
 		-- Quest reward frames are solid discs, so they are drawn below the icon
