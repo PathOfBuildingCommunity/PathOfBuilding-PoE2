@@ -5486,6 +5486,10 @@ local specialModList = {
 		return { mod(firstToUpper(statType) .. "Threshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
 	end,
 	["add (%d+)%% of maximum energy shield to your (%a+) threshold"] = function(num, _, statType)
+		-- Stun and Ailment are resolved in CalcDefence, as Indomitable Will can make them use Mana instead
+		if statType == "freeze" then
+			return { mod("FreezeThreshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
+		end
 		return { mod(firstToUpper(statType) .. "ThresholdFromEnergyShield", "BASE", num) }
 	end,
 	["(%d+)%% increased maximum life, mana and energy shield"] = function(num) return {

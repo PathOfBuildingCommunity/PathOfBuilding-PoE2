@@ -6195,13 +6195,13 @@ c["Add 10% of maximum Energy Shield to your Stun Threshold"]={{[1]={flags=0,keyw
 c["Add 12% of maximum Energy Shield to your Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=12}},nil}
 c["Add 12% of maximum Energy Shield to your Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThresholdFromEnergyShield",type="BASE",value=12}},nil}
 c["Add 15% of maximum Energy Shield to your Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=15}},nil}
-c["Add 15% of maximum Energy Shield to your Freeze Threshold"]={{[1]={flags=0,keywordFlags=0,name="FreezeThresholdFromEnergyShield",type="BASE",value=15}},nil}
+c["Add 15% of maximum Energy Shield to your Freeze Threshold"]={{[1]={[1]={percent=15,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="FreezeThreshold",type="BASE",value=1}},nil}
 c["Add 15% of maximum Energy Shield to your Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThresholdFromEnergyShield",type="BASE",value=15}},nil}
 c["Add 20% of maximum Energy Shield to your Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=20}},nil}
 c["Add 20% of maximum Energy Shield to your Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThresholdFromEnergyShield",type="BASE",value=20}},nil}
 c["Add 30% of maximum Energy Shield to your Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=30}},nil}
 c["Add 30% of maximum Energy Shield to your Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThresholdFromEnergyShield",type="BASE",value=30}},nil}
-c["Add 50% of maximum Energy Shield to your Freeze Threshold"]={{[1]={flags=0,keywordFlags=0,name="FreezeThresholdFromEnergyShield",type="BASE",value=50}},nil}
+c["Add 50% of maximum Energy Shield to your Freeze Threshold"]={{[1]={[1]={percent=50,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="FreezeThreshold",type="BASE",value=1}},nil}
 c["Add 7% of maximum Energy Shield to your Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=7}},nil}
 c["Add 7% of maximum Energy Shield to your Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThresholdFromEnergyShield",type="BASE",value=7}},nil}
 c["Add 8% of maximum Energy Shield to your Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=8}},nil}

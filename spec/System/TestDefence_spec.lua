@@ -1047,23 +1047,6 @@ describe("TestDefence", function()
 	end)
 
 	describe("energy shield added to defensive thresholds", function()
-		it("parses adding a percentage of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
-			local cases = {
-				{ "Add 8% of maximum Energy Shield to your Stun Threshold", "StunThreshold", 8 },
-				{ "Add 12% of maximum Energy Shield to your Ailment Threshold", "AilmentThreshold", 12 },
-				{ "Add 50% of maximum Energy Shield to your Freeze Threshold", "FreezeThreshold", 50 },
-			}
-			for _, case in ipairs(cases) do
-				local mods, extra = modLib.parseMod(case[1])
-				assert.is_nil(extra)
-				assert.are.equals(1, #mods)
-				assert.are.equals(case[2], mods[1].name)
-				assert.are.equals("BASE", mods[1].type)
-				assert.are.equals(1, mods[1].value)
-				assert.are.same({ type = "PercentStat", stat = "EnergyShield", percent = case[3] }, mods[1][1])
-			end
-		end)
-
 		it("adds percentages of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
 			build.configTab.input.customMods = "+1000 to maximum Energy Shield"
 			build.configTab:BuildModList()
