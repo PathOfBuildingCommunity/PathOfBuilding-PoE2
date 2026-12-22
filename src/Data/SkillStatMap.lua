@@ -2741,6 +2741,9 @@ return function(mod, flag, skill)
 ["minion_maximum_life_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Life", "INC", nil) }),
 },
+["combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%"] = {
+	mod("MinionModifier", "LIST", { mod = mod("LifeIncAppliesToToughness", "BASE", nil) }),
+},
 ["minion_movement_speed_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("MovementSpeed", "INC", nil) }),
 },
