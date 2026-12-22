@@ -3018,6 +3018,9 @@ return function(mod, flag, skill)
 ["base_curse_delay_+%"] = {
 	mod("CurseDelay", "INC", nil),
 },
+["support_blasphemy_curse_effect_+%_final"] = {
+	mod("CurseEffect", "MORE", nil),
+},
 -- Hex
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
@@ -3477,9 +3480,6 @@ return function(mod, flag, skill)
 ["quality_display_lightning_arrow_is_gem"] = {
 	-- Display Only
 },
-["quality_display_active_skill_base_area_of_effect_radius_is_gem"] = {
-	-- Display Only
-},
 ["quality_display_base_skill_effect_duration_is_gem"] = {
 	-- Display Only
 },
@@ -3490,9 +3490,6 @@ return function(mod, flag, skill)
 	-- Display Only
 },
 ["quality_display_active_skill_damage_+%_final_vs_immobilised_enemies_is_gem"] = {
-	-- Display Only
-},
-["quality_display_base_number_of_projectiles_is_gem"] = {
 	-- Display Only
 },
 ["quality_display_sandstorm_swipe_is_gem"] = {
