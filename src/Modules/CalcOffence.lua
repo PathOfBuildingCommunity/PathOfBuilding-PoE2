@@ -2707,13 +2707,15 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 
-		-- Apply all conversions simultaneously
+		-- Set all retained amounts first so they cannot overwrite incoming conversions.
 		for fromType, data in pairs(tempConversions) do
 			if fromType == damageType then
 				activeSkill.conversionTable[damageType].mult = data.mult
 			else
 				activeSkill.conversionTable[damageType][fromType] = data.base
 			end
+		end
+		for _, data in pairs(tempConversions) do
 			for toType, amount in pairs(data.conv) do
 				activeSkill.conversionTable[damageType][toType] =
 					(activeSkill.conversionTable[damageType][toType] or 0) + amount
