@@ -1,6 +1,6 @@
 -- Runs in one isolated Lua state. All drawing functions use the existing host stubs.
 local id, scriptPath, runtimePath, version = ...
-local inflate, deflate, fileSearch = Inflate, Deflate, NewFileSearch
+local inflate, deflate = Inflate, Deflate
 local open, load, send, receive = io.open, loadfile, PowerReportWorkerMessage, PowerReportWorkerRequest
 
 local function absolute(name)
@@ -28,7 +28,8 @@ local function run()
 	-- LuaSocket clock for the calculator's own relative times.
 	local epoch = socket.gettime()
 	function GetTime() return math.floor((socket.gettime() - epoch) * 1000) end
-	Inflate, Deflate, NewFileSearch = inflate, deflate, fileSearch
+	-- Keep the NewFileSearch stub. Native search handles cannot cross Lua states.
+	Inflate, Deflate = inflate, deflate
 	function GetScriptPath() return scriptPath end
 	function GetRuntimePath() return runtimePath end
 	function GetVirtualScreenSize() return 1920, 1080 end

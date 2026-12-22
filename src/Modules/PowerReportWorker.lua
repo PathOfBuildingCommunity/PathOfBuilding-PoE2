@@ -160,7 +160,7 @@ function Pool.Warm(count)
 		nextId = nextId + 1
 		local id = nextId
 		local worker = { id = id, seq = 0 }
-		local subscript = LaunchSubScript(scriptText, "Inflate,Deflate,NewFileSearch,PowerReportWorkerRequest", "PowerReportWorkerMessage",
+		local subscript = LaunchSubScript(scriptText, "Inflate,Deflate,PowerReportWorkerRequest", "PowerReportWorkerMessage",
 			id, scriptPath, runtimePath, launch.versionNumber)
 		if not subscript then
 			stop(worker)
