@@ -199,18 +199,23 @@ describe("Reallocate offensive and defensive passives", function()
 		assert.are.equal("Pathing", tab.controls.optimizeTree:GetProperty("label"))
 		assert.are.equal("Offense", tab.controls.optimizeOffense:GetProperty("label"))
 		assert.are.equal("Defense", tab.controls.optimizeDefense:GetProperty("label"))
-		for _, width in ipairs({ 640, 1280, 1608, 2248 }) do
+		for _, width in ipairs({ 640, 712, 768, 1280, 1608, 2248 }) do
 			tab:Draw({ x = 0, y = 0, width = width, height = 900 }, { })
-			local previous
-			for _, name in ipairs({ "optimizeLabel", "optimizeTree", "optimizeOffense", "optimizeDefense", "versionText" }) do
-				local button = tab.controls[name]
-				local x, y = button:GetPos()
-				if previous then
-					local px, py = previous:GetPos()
-					assert.is_true(px + previous:GetSize() < x and math.abs(py - y) < 5)
+			for _, row in ipairs({
+				{ "reset", "versionText", "versionSelect" },
+				{ "treeSearch", "optimizeLabel", "optimizeTree", "optimizeOffense", "optimizeDefense" },
+			}) do
+				local previous
+				for _, name in ipairs(row) do
+					local control = tab.controls[name]
+					local x, y = control:GetPos()
+					if previous then
+						local px, py = previous:GetPos()
+						assert.is_true(px + previous:GetSize() < x and math.abs(py - y) < 5)
+					end
+					assert.is_true(x + control:GetSize() <= width)
+					previous = control
 				end
-				assert.is_true(x + button:GetSize() <= width)
-				previous = button
 			end
 		end
 		tab.controls.optimizeOffense:Click()

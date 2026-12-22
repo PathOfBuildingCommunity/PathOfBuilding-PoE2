@@ -124,11 +124,6 @@ function TreeTabClass:TreeTab(build)
 		self.isComparing = state
 		self:SetCompareSpec(self.activeCompareSpec)
 		self.controls.compareSelect.shown = state
-		if state then
-			self.controls.reset:SetAnchor("LEFT", self.controls.compareSelect, "RIGHT", nil, nil, nil)
-		else
-			self.controls.reset:SetAnchor("LEFT", self.controls.compareCheck, "RIGHT", nil, nil, nil)
-		end
 	end)
 
 	-- Compare tree dropdown
@@ -161,8 +156,35 @@ function TreeTabClass:TreeTab(build)
 		main:OpenPopup(470, 100, "Reset Tree", controls, nil, "edit", "cancel")
 	end)
 
+	-- Tree Version Dropdown
+	self.treeVersions = { }
+	for _, num in ipairs(treeVersionList) do
+		local value = {
+			label = treeVersions[num].display,
+			value = num
+		}
+		t_insert(self.treeVersions, value)
+	end
+	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "^7Version:")
+	self.controls.versionSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
+		if selected.value ~= self.build.spec.treeVersion then
+			self:OpenVersionConvertPopup(selected.value, true)
+		end
+	end)
+	self.controls.versionSelect.maxDroppedWidth = 1000
+	self.controls.versionSelect.enableDroppedWidth = true
+	self.controls.versionSelect.enableChangeBoxWidth = true
+	self.controls.versionSelect.selIndex = #self.treeVersions
+
+	-- Tree Search Textbox
+	self.controls.treeSearch = new("EditControl"):EditControl({ "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", "Search", "%c", 100, function(buf)
+		self.viewer.searchStr = buf
+		self.searchFlag = buf ~= self.viewer.searchStrSaved
+	end, nil, nil, true)
+	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
+
 	local optimizerWidth = m_max(76, DrawStringWidth(16, "VAR", "Cancel 88%") + 12)
-	self.controls.optimizeLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "^7Optimize:")
+	self.controls.optimizeLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 0, 16 }, "^7Optimize:")
 	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.optimizeLabel, "RIGHT" }, { 6, 0, optimizerWidth, 20 }, function()
 		if not self.travel or self.travel.mode then return "Pathing" end
 		return self.travel.plan and "Apply" or "Cancel"
@@ -208,33 +230,6 @@ function TreeTabClass:TreeTab(build)
 	self.controls.optimizeOffense = optimizationButton(self.controls.optimizeTree, "Offense", "Combined DPS")
 	self.controls.optimizeDefense = optimizationButton(self.controls.optimizeOffense, "Defense", "the Offence/Defence defensive score")
 
-	-- Tree Version Dropdown
-	self.treeVersions = { }
-	for _, num in ipairs(treeVersionList) do
-		local value = {
-			label = treeVersions[num].display,
-			value = num
-		}
-		t_insert(self.treeVersions, value)
-	end
-	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.optimizeDefense, "RIGHT" }, { 8, 0, 0, 16 }, "^7Version:")
-	self.controls.versionSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
-		if selected.value ~= self.build.spec.treeVersion then
-			self:OpenVersionConvertPopup(selected.value, true)
-		end
-	end)
-	self.controls.versionSelect.maxDroppedWidth = 1000
-	self.controls.versionSelect.enableDroppedWidth = true
-	self.controls.versionSelect.enableChangeBoxWidth = true
-	self.controls.versionSelect.selIndex = #self.treeVersions
-
-	-- Tree Search Textbox
-	self.controls.treeSearch = new("EditControl"):EditControl({ "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", "Search", "%c", 100, function(buf)
-		self.viewer.searchStr = buf
-		self.searchFlag = buf ~= self.viewer.searchStrSaved
-	end, nil, nil, true)
-	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
-
 	self.tradeLeaguesList = { }
 	-- Find Timeless Jewel Button
 	-- Add button back if/when we figure out how to search for them again
@@ -251,7 +246,7 @@ function TreeTabClass:TreeTab(build)
 	end
 
 	-- Show Node Power Checkbox
-	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
+	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.optimizeDefense, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
 
@@ -625,84 +620,77 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	self:ProcessControlsInput(inputEvents, viewPort)
 	self:UpdateTravelSearch()
 
-	-- Determine positions if one line of controls doesn't fit in the screen width
-	local linesHeight = 24
-	local rightMargin = 10
-	local widthFirstLineControls = self.controls.specSelect.width + 8
-								+ self.controls.compareCheck.width + self.controls.compareCheck.x
-								+ self.controls.reset.width + self.controls.reset.x
-								+ self.controls.optimizeLabel.width() + 8
-								+ self.controls.optimizeTree.width + self.controls.optimizeTree.x
-								+ self.controls.optimizeOffense.width + self.controls.optimizeOffense.x
-								+ self.controls.optimizeDefense.width + self.controls.optimizeDefense.x
-								+ self.controls.versionText.width() + self.controls.versionText.x
-								+ self.controls.versionSelect.width + self.controls.versionSelect.x
-								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
-	
+	-- Wrap whole groups so the version stays with Reset Tree and the three
+	-- optimisers stay together after Search. Keep the existing visibility
+	-- chain when a control starts a new row.
 	local controls = self.controls
-	-- Keep the label and all three optimisers together on narrow panels.
-	local wrapOptimizers = widthFirstLineControls + rightMargin > viewPort.width
-	if wrapOptimizers then
-		controls.optimizeLabel:SetAnchor("TOPLEFT", controls.specSelect, "BOTTOMLEFT", 0, 6)
-	else
-		controls.optimizeLabel:SetAnchor("LEFT", controls.reset, "RIGHT", 8, 0)
-	end
-	local depthControl = self.isCustomMaxDepth and controls.nodePowerMaxDepthCustom or controls.nodePowerMaxDepthSelect
-	controls.treeHeatMapStatSelect:SetAnchor("LEFT", depthControl, "RIGHT", 8, 0)
-	controls.powerReport:SetAnchor("LEFT", controls.treeHeatMapStatSelect, "RIGHT", 8, 0)
-	controls.allocateBest:SetAnchor("LEFT", controls.showBest, "RIGHT", 8, 0)
-	local searchWidth = main.portraitMode and 200 or 300
-	local settingsWidth = controls.treeHeatMap.width + 130
-		+ controls.nodePowerPerPoint.width + controls.nodePowerPerPoint.x
-		+ controls.nodePowerMaxDepthSelect.width + controls.nodePowerMaxDepthSelect.x
-		+ (self.isCustomMaxDepth and (depthControl.width + depthControl.x) or 0)
-		+ (self.viewer.showHeatMap and (controls.treeHeatMapStatSelect.width + controls.treeHeatMapStatSelect.x) or 0)
-	local actionWidth = controls.powerReport.width
-		+ controls.showBest.width + controls.showBest.x
-		+ controls.allocateBest.width + controls.allocateBest.x
-		+ controls.allocateBestSet1.width + controls.allocateBestSet1.x
-		+ controls.allocateBestSet2.width + controls.allocateBestSet2.x
-	local widthSecondLineControls = searchWidth + 8 + settingsWidth + (self.viewer.showHeatMap and (actionWidth + controls.powerReport.x) or 0)
-	
-	-- Let the search field shrink a little before wrapping the power controls.
-	local overflow = widthFirstLineControls + widthSecondLineControls + rightMargin - viewPort.width
-	if overflow > 0 and overflow <= searchWidth - 100 then
-		searchWidth = searchWidth - overflow
-		widthSecondLineControls = widthSecondLineControls - overflow
-	end
-	self.controls.treeSearch.width = searchWidth
-	-- Check first line
-	if viewPort.width >= widthFirstLineControls + widthSecondLineControls + rightMargin then
-		linesHeight = 0
-		self.controls.treeSearch:SetAnchor("LEFT", self.controls.versionSelect, "RIGHT", 8, 0)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.specSelect, "BOTTOMLEFT", 0, self.controls.specSelect.height + 6)
-	else
-		self.controls.treeSearch:SetAnchor("TOPLEFT", controls.specSelect, "BOTTOMLEFT", 0, wrapOptimizers and 28 or 4)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 0, self.controls.treeSearch.height + 6)
-	end
-
-	-- Check second line
-	-- Revert comments if we add back find Timeless Jewel function
-	if viewPort.width >= widthSecondLineControls + rightMargin then
-		self.controls.treeHeatMap:SetAnchor("LEFT", self.controls.treeSearch, "RIGHT", 130, 0)
-	else
-		linesHeight = linesHeight * 2
-		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 124, 4)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, self.controls.treeHeatMap.height + 6)
-		-- Keep all three allocation choices together when the action row wraps.
-		if self.viewer.showHeatMap and m_max(settingsWidth, actionWidth) + rightMargin > viewPort.width then
-			linesHeight = linesHeight + 48
-			controls.treeHeatMapStatSelect:SetAnchor("TOPLEFT", controls.treeHeatMap, "BOTTOMLEFT", -124, 4)
-			controls.allocateBest:SetAnchor("TOPLEFT", controls.treeHeatMapStatSelect, "BOTTOMLEFT", 0, 4)
-			controls.powerReportList:SetAnchor("TOPLEFT", controls.allocateBest, "BOTTOMLEFT", 0, controls.allocateBest.height + 6)
-		elseif self.viewer.showHeatMap and widthSecondLineControls - searchWidth - 8 + rightMargin > viewPort.width then
+	local gap, available = 8, viewPort.width - 8
+	local linesHeight = 0
+	local used = controls.specSelect.width + controls.compareCheck.x + controls.compareCheck.width
+	local function place(first, previous, width, keepWith, inset)
+		inset = inset or 0
+		local needed = width
+		if keepWith and width + gap + keepWith <= available then
+			needed = width + gap + keepWith
+		end
+		if used + gap + needed <= available then
+			first:SetAnchor("LEFT", previous, "RIGHT", gap + inset, 0)
+			used = used + gap + width
+		else
+			first:SetAnchor("LEFT", previous, "RIGHT", inset - used, 24)
+			used = width
 			linesHeight = linesHeight + 24
-			self.controls.powerReport:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, 4)
-			self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.powerReport, "BOTTOMLEFT", 0, self.controls.powerReport.height + 6)
 		end
 	end
 
-	if wrapOptimizers then linesHeight = linesHeight + 24 end
+	local compare = controls.compareCheck
+	if self.isComparing then
+		place(controls.compareSelect, compare, controls.compareSelect.width)
+		compare = controls.compareSelect
+	end
+	place(controls.reset, compare, controls.reset.width
+		+ controls.versionText.x + controls.versionText:GetSize()
+		+ controls.versionSelect.x + controls.versionSelect.width)
+
+	local optimizerWidth = controls.optimizeLabel:GetSize()
+		+ controls.optimizeTree.x + controls.optimizeTree.width
+		+ controls.optimizeOffense.x + controls.optimizeOffense.width
+		+ controls.optimizeDefense.x + controls.optimizeDefense.width
+	local depth = self.isCustomMaxDepth and controls.nodePowerMaxDepthCustom or controls.nodePowerMaxDepthSelect
+	local powerInset = controls.treeHeatMap.labelWidth
+	local powerWidth = powerInset + controls.treeHeatMap.width
+		+ controls.nodePowerPerPoint.x + controls.nodePowerPerPoint.width
+		+ controls.nodePowerMaxDepthSelect.x + controls.nodePowerMaxDepthSelect.width
+		+ (self.isCustomMaxDepth and (depth.x + depth.width) or 0)
+	local statWidth = gap + controls.treeHeatMapStatSelect.width
+	local reportWidth = controls.powerReport.width + controls.showBest.x + controls.showBest.width
+	local allocateWidth = controls.allocateBest.width
+		+ controls.allocateBestSet1.x + controls.allocateBestSet1.width
+		+ controls.allocateBestSet2.x + controls.allocateBestSet2.width
+
+	-- Shrink Search before wrapping, but keep at least 100 pixels for typing.
+	local searchWidth = main.portraitMode and 200 or 300
+	local remaining = available - used - gap * 2 - optimizerWidth
+	local powerGroup = powerWidth + (self.viewer.showHeatMap and (statWidth + gap + reportWidth + gap + allocateWidth) or 0)
+	if remaining >= 100 + gap + powerGroup then
+		searchWidth = m_min(searchWidth, remaining - gap - powerGroup)
+	elseif remaining >= 100 then
+		searchWidth = m_min(searchWidth, remaining)
+	else
+		searchWidth = m_max(100, m_min(searchWidth, available - gap - optimizerWidth))
+	end
+	controls.treeSearch.width = searchWidth
+	place(controls.treeSearch, controls.versionSelect, searchWidth, optimizerWidth)
+	place(controls.optimizeLabel, controls.treeSearch, optimizerWidth)
+
+	place(controls.treeHeatMap, controls.optimizeDefense, powerWidth,
+		self.viewer.showHeatMap and controls.treeHeatMapStatSelect.width, powerInset)
+	if self.viewer.showHeatMap then
+		place(controls.treeHeatMapStatSelect, depth, controls.treeHeatMapStatSelect.width)
+		place(controls.powerReport, controls.treeHeatMapStatSelect, reportWidth, allocateWidth)
+		place(controls.allocateBest, controls.showBest, allocateWidth)
+	end
+	controls.powerReportList:SetAnchor("TOPLEFT", controls.specSelect, "BOTTOMLEFT", 0, linesHeight + 26)
 
 	-- determine positions for convert line of controls
 	local convertTwoLineHeight = 24
