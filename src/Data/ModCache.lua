@@ -8286,10 +8286,10 @@ c["Culling Strike against Unique Enemies"]={nil,"Culling Strike against Unique E
 c["Current Energy Shield also grants Elemental Damage reduction"]={{[1]={[1]={limit=150,type="Multiplier",var="CurrentEnergyShield"},[2]={type="Condition",var="UseCurrentEnergyShield"},flags=0,keywordFlags=0,name="EnergyShieldAppliesToColdDamageTaken",type="BASE",value=1},[2]={[1]={limit=150,type="Multiplier",var="CurrentEnergyShield"},[2]={type="Condition",var="UseCurrentEnergyShield"},flags=0,keywordFlags=0,name="EnergyShieldAppliesToFireDamageTaken",type="BASE",value=1},[3]={[1]={limit=150,type="Multiplier",var="CurrentEnergyShield"},[2]={type="Condition",var="UseCurrentEnergyShield"},flags=0,keywordFlags=0,name="EnergyShieldAppliesToLightningDamageTaken",type="BASE",value=1}},nil}
 c["Currently Tempered with the Soulflame of 1"]={nil,"Currently Tempered with the Soulflame of 1 "}
 c["Currently Tempered with the Soulflame of Captain Oran"]={nil,"Currently Tempered with the Soulflame of Captain Oran "}
-c["Curse Enemies with Enfeeble on Block"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="EnfeeblePlayer",triggered=true}}},nil}
+c["Curse Enemies with Enfeeble on Block"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="EnfeeblePlayer",triggered=true,useDefaultCurseStats=true}}},nil}
 c["Curse Enemies with Flammability on Hit"]={{},nil}
-c["Curse Enemies with Temporal Chains on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="TemporalChainsPlayer",triggered=true}}},nil}
-c["Curse Enemies with Vulnerability on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="VulnerabilityPlayer",triggered=true}}},nil}
+c["Curse Enemies with Temporal Chains on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="TemporalChainsPlayer",triggered=true,useDefaultCurseStats=true}}},nil}
+c["Curse Enemies with Vulnerability on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,noSupports=true,skillId="VulnerabilityPlayer",triggered=true,useDefaultCurseStats=true}}},nil}
 c["Curse Reflection"]={nil,"Curse Reflection "}
 c["Curse Skills have +1 to Limit"]={nil,nil}
 c["Curse Skills have 10% increased Cast Speed"]={{[1]={flags=16,keywordFlags=2,name="Speed",type="INC",value=10}},nil}
@@ -12150,7 +12150,7 @@ c["You and your Totems Regenerate 0.5% of maximum Life per second for each Summo
 c["You are Blind"]={{[1]={[1]={neg=true,type="Condition",var="CannotBeBlinded"},flags=0,keywordFlags=0,name="Condition:Blinded",type="FLAG",value=true}},nil}
 c["You are Blood-Soaked"]={nil,"Blood-Soaked "}
 c["You are Blood-Soaked Attacks that consume Blood-Soaked deal 3 to 6 Added Physical"]={nil,"Blood-Soaked Attacks that consume Blood-Soaked deal 3 to 6 Added Physical "}
-c["You are Cursed with Despair"]={{[1]={flags=0,keywordFlags=0,name="ExtraCurse",type="LIST",value={applyToPlayer=true,level=1,skillId="DespairPlayer"}}},nil}
+c["You are Cursed with Despair"]={{[1]={flags=0,keywordFlags=0,name="ExtraCurse",type="LIST",value={applyToPlayer=true,skillId="DespairPlayer"}}},nil}
 c["You are Immune to Bleeding"]={{[1]={flags=0,keywordFlags=0,name="BleedImmune",type="FLAG",value=true}},nil}
 c["You are Sand-Ingrained"]={nil,"Sand-Ingrained "}
 c["You are Unaffected by Chill while Dodge Rolling"]={nil,"Unaffected by Chill  "}

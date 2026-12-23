@@ -3124,6 +3124,7 @@ function ItemClass:BuildModList()
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
 				source = self.modSource,
 				triggered = skill.triggered,
+				useDefaultCurseStats = skill.useDefaultCurseStats,
 				triggerChance = skill.triggerChance,
 			})
 		end
