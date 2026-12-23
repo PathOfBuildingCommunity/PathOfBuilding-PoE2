@@ -32,7 +32,7 @@ for itemType, file in pairs({
 	["Gloves"] = "icon_gloves",
 	["Boots"] = "icon_boots",
 	["Amulet"] = "icon_amulet",
-	["Ring"] = "icon_ring_left",
+	["Ring"] = "icon_ring",
 	["Belt"] = "icon_belt",
 	["Flask"] = "icon_flask",
 	["Charm"] = "icon_flask",
@@ -54,7 +54,7 @@ local socketDropList = {
 	{ label = colorCodes.SCION.."S", color = "W" }
 }
 
-local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
+local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
 
 local characterRuneSlotList = {
 	{ "Helmet Rune #1", "helmet", "Helmet Rune 1" },
@@ -142,6 +142,15 @@ local function getSortedModValue(item, listMod, sortOption, calcFunc, slotName, 
 	local value = data.powerStatList.GetFromOutput(output, sortOption)
 	listMod.sortValues[stat] = value
 	return value
+end
+
+-- Gives each value of an affix that rolls separately its own range
+local function fillAffixRanges(affix, rollCount)
+	local ranges = type(affix.range) == "table" and affix.range or { }
+	for roll = 1, rollCount do
+		ranges[roll] = ranges[roll] or tonumber(affix.range) or main.defaultItemAffixQuality
+	end
+	affix.range = ranges
 end
 
 local function sortModList(modList, stat, getSortValue)
@@ -271,6 +280,10 @@ function ItemsTabClass:ItemsTab(build)
 				setSlot.shown = function()
 					return self.activeItemSet.weaponSet == set
 				end
+			end
+		elseif slotName:match("^Charm") and slot.slotNum > 3 then
+			slot.shown = function()
+				return slot.slotNum <= (self.activeItemSet.charmLimit or 0)
 			end
 		elseif slotName == "Ring 3" then
 			slot.shown = function()
@@ -488,7 +501,7 @@ holding Shift will put it in the second.]])
 
 	self.controls.displayItemBuySimilar = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.removeDisplayItem, "RIGHT", true },
 		{ 8, 0, 100, 20 }, "Buy similar", function()
-			local itemSlot = self:GetComparisonSlotNameForItem(self.displayItem)
+			local itemSlot = self:GetComparisonSlotNameForItem(self.displayItem, true)
 			buySimilar.openPopup(self.displayItem, itemSlot, self.build)
 		end)
 	self.controls.displayItemBuySimilar.shown = function()
@@ -506,7 +519,14 @@ holding Shift will put it in the second.]])
 				rows += 1
 			end
 			if self.displayItem:HasIndependentVariants() then
-				rows = rows + (#self.displayItem.variantList > 1 and 1 or 0)
+				if #self.displayItem.variantList > 1 then
+					rows += 1
+					for i = 1, 5 do
+						if self.displayItem["hasAltVariant" .. (i == 1 and "" or i)] then
+							rows += 1
+						end
+					end
+				end
 			else
 				local groups = 0
 				for groupId in pairsSortByKey(self.displayItem.variantGroups) do
@@ -747,7 +767,10 @@ holding Shift will put it in the second.]])
 		},
 		function(index, value)
 			self.displayItem.catalyst = index - 1
-			if not self.displayItem.catalystQuality then
+			if index == 1 then
+				self.displayItem.catalystQuality = nil
+				self.controls.displayItemCatalystQualityEdit:SetText(0)
+			elseif not self.displayItem.catalystQuality then
 				if string.match(self.displayItem.name, "Breach Ring") then
 					self.displayItem.catalystQuality = 50
 				else
@@ -902,17 +925,17 @@ holding Shift will put it in the second.]])
 
 	-- Section: Affix Selection
 	local maxModCount = 12
+	-- Values of a mod that roll separately each have a slider
+	local maxRollCount = 4
 	self.controls.displayItemSectionAffix = new("Control"):Control({ "TOPLEFT", self.controls.displayItemSectionCraftingSort, "BOTTOMLEFT" }, { 0, 0, 0, function()
 		if not self.displayItem or not self.displayItem.crafted then
 			return 0
 		end
 		local h = 6
 		for i = 1, maxModCount do
-			if self.controls["displayItemAffix"..i]:IsShown() then
-				h = h + 24
-				if self.controls["displayItemAffixRange"..i]:IsShown() then
-					h = h + 18
-				end
+			local drop = self.controls["displayItemAffix"..i]
+			if drop:IsShown() then
+				h = h + 24 + drop.getSliderHeight()
 			end
 		end
 		return h
@@ -962,7 +985,11 @@ holding Shift will put it in the second.]])
 			return range
 		end
 		drop = new("DropDownControl"):DropDownControl({ "TOPLEFT", prev, "TOPLEFT" }, { i == 1 and 40 or 0, 0, 418, 20 }, nil, function(index, value)
-			local affix = { modId = "None", fractured = self.displayItem[drop.outputTable][drop.outputIndex].fractured }
+			local oldAffix = self.displayItem[drop.outputTable][drop.outputIndex]
+			local affix = { modId = "None" }
+			for _, flag in ipairs(itemLib.affixFlags) do
+				affix[flag] = oldAffix[flag]
+			end
 			if value.modId then
 				affix.modId = value.modId
 				affix.range = slider.val
@@ -978,7 +1005,16 @@ holding Shift will put it in the second.]])
 			self:UpdateAffixControls()
 		end)
 		drop.y = function()
-			return i == 1 and 0 or 24 + (prev.slider:IsShown() and 18 or 0)
+			return i == 1 and 0 or 24 + prev.getSliderHeight()
+		end
+		drop.getSliderHeight = function()
+			local h = slider:IsShown() and 18 or 0
+			for _, rollSlider in pairs(drop.rollSliders) do
+				if rollSlider:IsShown() then
+					h = h + 18
+				end
+			end
+			return h
 		end
 		drop.tooltipFunc = function(tooltip, mode, index, value)
 			local modList = value and value.modList
@@ -1101,7 +1137,21 @@ holding Shift will put it in the second.]])
 			local index, range = slider:GetDivVal()
 			affix.modId = drop.list[drop.selIndex].modList[index]
 
-			affix.range = verifyRange(range, index, drop)
+			range = verifyRange(range, index, drop)
+			-- The first value's slider also selects the tier, and doesn't change the other values when they roll separately
+			local _, rollCount = itemLib.getModLineRanges(self.displayItem.affixes[affix.modId])
+			drop.rollCount = rollCount > 1 and rollCount or nil
+			if drop.rollCount then
+				fillAffixRanges(affix, rollCount)
+				for k, rollSlider in pairs(drop.rollSliders) do
+					rollSlider.val = m_min(1, m_max(0, affix.range[k] or main.defaultItemAffixQuality))
+				end
+			end
+			if type(affix.range) == "table" then
+				affix.range[1] = range
+			else
+				affix.range = range
+			end
 			self.displayItem:Craft()
 			self:UpdateDisplayItemTooltip()
 		end)
@@ -1117,8 +1167,16 @@ holding Shift will put it in the second.]])
 				range = verifyRange(range, index, drop)
 				local modId = modList[index]
 				local mod = self.displayItem.affixes[modId]
-				for _, line in ipairs(mod) do
-					tooltip:AddLine(16, itemLib.applyRange(line, range))
+				local affixRange = self.displayItem[drop.outputTable][drop.outputIndex].range
+				if type(affixRange) == "table" then
+					affixRange = copyTable(affixRange)
+					affixRange[1] = range
+				else
+					affixRange = range
+				end
+				local lineRanges = itemLib.getModLineRanges(mod, affixRange)
+				for l, line in ipairs(mod) do
+					tooltip:AddLine(16, itemLib.applyRange(line, lineRanges[l]))
 				end
 				tooltip:AddSeparator(10)
 				if #modList > 1 then
@@ -1135,13 +1193,30 @@ holding Shift will put it in the second.]])
 			end
 		end
 		drop.slider = slider
+		drop.rollSliders = { }
+		for k = 2, maxRollCount do
+			local rollSlider = new("SliderControl"):SliderControl({ "TOPLEFT", drop.rollSliders[k - 1] or slider, "BOTTOMLEFT" }, { 0, 2, 100, 16 }, function(val)
+				local affix = self.displayItem[drop.outputTable][drop.outputIndex]
+				fillAffixRanges(affix, drop.rollCount)
+				affix.range[k] = val
+				self.displayItem:Craft()
+				self:UpdateDisplayItemTooltip()
+			end)
+			rollSlider.shown = function()
+				return slider:IsShown() and (drop.rollCount or 1) >= k
+			end
+			drop.rollSliders[k] = rollSlider
+			self.controls["displayItemAffixRoll" .. i .. "_" .. k] = rollSlider
+			self.controls["displayItemAffixRollLabel" .. i .. "_" .. k] = new("LabelControl"):LabelControl({ "RIGHT", rollSlider, "LEFT" }, { -4, 0, 0, 14 }, "^7Roll " .. k .. ":")
+		end
 		self.controls["displayItemAffix"..i] = drop
 		self.controls["displayItemAffixLabel" .. i] = new("LabelControl"):LabelControl({ "RIGHT", drop, "LEFT" }, { -4, 0, 0, 14 }, function()
 			return drop.outputTable == "prefixes" and "^7Prefix:" or "^7Suffix:"
 		end)
 		self.controls["displayItemAffixRange"..i] = slider
 		self.controls["displayItemAffixRangeLabel" .. i] = new("LabelControl"):LabelControl({ "RIGHT", slider, "LEFT" }, { -4, 0, 0, 14 }, function()
-			return drop.selIndex > 1 and "^7Roll:" or "^x7F7F7FRoll:"
+			local label = drop.rollCount and "Roll 1:" or "Roll:"
+			return drop.selIndex > 1 and "^7" .. label or "^x7F7F7F" .. label
 		end)
 	end
 
@@ -1162,7 +1237,7 @@ holding Shift will put it in the second.]])
 		if not self.displayItem or not self.displayItem.rangeLineList[1] then
 			return 0
 		end
-		if main.showAllItemAffixes and (self.displayItem.rarity == "UNIQUE" or self.displayItem.rarity == "RELIC") then
+		if main.showAllItemAffixes then
 			local count = #self.displayItem.rangeLineList
 			return count * 22 + 4
 		else
@@ -1173,8 +1248,7 @@ holding Shift will put it in the second.]])
 		self.controls.displayItemRangeSlider.val = self.displayItem.rangeLineList[index].range
 	end)
 	self.controls.displayItemRangeLine.shown = function()
-		return self.displayItem and self.displayItem.rangeLineList[1] ~= nil and
-		not (main.showAllItemAffixes and (self.displayItem.rarity == "UNIQUE" or self.displayItem.rarity == "RELIC"))
+		return self.displayItem and self.displayItem.rangeLineList[1] ~= nil and not main.showAllItemAffixes
 	end
 	self.controls.displayItemRangeSlider = new("SliderControl"):SliderControl({ "LEFT", self.controls.displayItemRangeLine, "RIGHT" }, { 8, 0, 100, 18 }, function(val)
 		self.displayItem.rangeLineList[self.controls.displayItemRangeLine.selIndex].range = val
@@ -1203,9 +1277,7 @@ holding Shift will put it in the second.]])
 			return ""
 		end)
 		self.controls["displayItemStackedRangeSlider"..i].shown = function()
-			return main.showAllItemAffixes and self.displayItem and
-			(self.displayItem.rarity == "UNIQUE" or self.displayItem.rarity == "RELIC") and
-			self.displayItem.rangeLineList[i] ~= nil
+			return main.showAllItemAffixes and self.displayItem and self.displayItem.rangeLineList[i] ~= nil
 		end
 
 		self.controls["displayItemStackedRangeLine"..i].shown = function()
@@ -1471,6 +1543,9 @@ function ItemsTabClass:Save(xml)
 end
 
 function ItemsTabClass:Draw(viewPort, inputEvents)
+	if self.affixSortRevision ~= self.build.outputRevision and self.controls.craftingSorting:IsShown() and self.controls.craftingSorting:GetSelValue().stat then
+		self:UpdateAffixControls()
+	end
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
@@ -2034,7 +2109,7 @@ function ItemsTabClass:CopyAnointsAndAugments(newItem, copyAugments, overwrite, 
 end
 
 -- Attempt to create a new item from the given item raw text and sets it as the new display item
-function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
+function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise, itemId)
 	local newItem = new("Item"):Item(itemRaw)
 	if newItem.base then
 		self:CopyAnointsAndAugments(newItem, main.migrateAugments, false)
@@ -2042,6 +2117,7 @@ function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
 			newItem:NormaliseQuality()
 			newItem:BuildModList()
 		end
+		newItem.id = itemId
 		self:SetDisplayItem(newItem)
 	end
 end
@@ -2084,13 +2160,18 @@ function ItemsTabClass:UpdateDisplayItemVariantControls()
 	self.controls.displayItemVersion.selIndex = item.selectedVersion or 1
 	self.controls.displayItemVersion:CheckDroppedWidth(true)
 	if item:HasIndependentVariants() then
-		local control = self.controls.displayItemVariant
-		control.list = item.variantList
-		control.selIndex = item.variant
-		control.variantGroupId = nil
-		control.newVariantVisible = #item.variantList > 1
-		control.newVariantEnabled = #item.variantList > 1
-		control:CheckDroppedWidth(true)
+		-- Mageblood keeps its independently selectable legacies across versions.
+		for index, control in ipairs(controls) do
+			local suffix = index == 2 and "" or index - 1
+			if index == 1 or item["hasAltVariant" .. suffix] then
+				control.list = item.variantList
+				control.selIndex = index == 1 and item.variant or item["variantAlt" .. suffix]
+				control.variantGroupId = nil
+				control.newVariantVisible = #item.variantList > 1
+				control.newVariantEnabled = control.newVariantVisible
+				control:CheckDroppedWidth(true)
+			end
+		end
 		return
 	end
 	local controlIndex = 1
@@ -2135,6 +2216,9 @@ end
 function ItemsTabClass:SetDisplayItem(item)
 	self.displayItem = item
 	if item then
+		if not item.catalyst or item.catalyst == 0 then
+			item.catalystQuality = nil
+		end
 		-- Update the display item controls
 		self:UpdateDisplayItemTooltip()
 		self.snapHScroll = "RIGHT"
@@ -2269,6 +2353,7 @@ end
 
 -- Update affix selection controls
 function ItemsTabClass:UpdateAffixControls()
+	self.affixSortRevision = self.build.outputRevision
 	local item = self.displayItem
 	local prefixLimit = item.prefixes.limit or (item.affixLimit / 2)
 	local powerCache = { }
@@ -2456,6 +2541,7 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 	control.outputIndex = outputIndex
 	control.slider.shown = false
 	control.slider.val = main.defaultItemAffixQuality or 0.5
+	control.rollCount = nil
 	local selAffix = item[outputTable][outputIndex].modId
 	if (item.type == "Jewel" and item.base.subType ~= "Abyss") then
 		for i, modId in pairs(affixList) do
@@ -2553,6 +2639,18 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 			control.slider.divCount = nil
 		end
 		control.slider.shown = true
+		-- Values after the first that roll separately get their own sliders
+		local _, rollCount = itemLib.getModLineRanges(item.affixes[selAffix])
+		if rollCount > 1 then
+			control.rollCount = rollCount
+			for roll, rollSlider in pairs(control.rollSliders) do
+				local rollRange = affixRange
+				if type(affixRange) == "table" then
+					rollRange = affixRange[roll]
+				end
+				rollSlider.val = m_min(1, m_max(0, rollRange or 0.5))
+			end
+		end
 	end
 end
 
@@ -2583,9 +2681,7 @@ function ItemsTabClass:UpdateCustomControls()
 							t_remove(item.explicitModLines, index)
 						end
 						item:BuildAndParseRaw()
-						local id = item.id
-						self:CreateDisplayItemFromRaw(item:BuildRaw())
-						self.displayItem.id = id
+						self:CreateDisplayItemFromRaw(item:BuildRaw(), false, item.id)
 					end
 					i = i + 1
 				end
@@ -2664,19 +2760,37 @@ function ItemsTabClass:GetEquippedSlotForItem(item)
 	end
 end
 
-function ItemsTabClass:GetComparisonSlotNameForItem(item)
-	local equippedSlot = self:GetEquippedSlotForItem(item)
-	if equippedSlot then
-		return equippedSlot.slotName
-	end
-	if item.type == "Jewel" then
+function ItemsTabClass:GetComparisonSlotNameForItem(item, includeOtherSets)
+	local weaponSet
+	if includeOtherSets then
+		-- Buy Similar can use equipment from any item set.
+		local equippedSlot = self:GetEquippedSlotForItem(item)
+		if equippedSlot then
+			return equippedSlot.slotName
+		end
+	else
+		-- Modifier comparisons replace an item in the main skill's calculated weapon set.
+		local mainEnv = self.build.calcsTab.mainEnv
+		weaponSet = mainEnv and mainEnv.weaponSet or self.activeItemSet.weaponSet
 		for _, slot in ipairs(self.orderedSlots) do
-			if not slot.inactive and slot.selItemId == 0 and slot:IsShown() and self:IsItemValidForSlot(item, slot.slotName) then
+			if item.id and not slot.inactive and slot.selItemId == item.id and (not slot.weaponSet or slot.weaponSet == weaponSet) then
 				return slot.slotName
 			end
 		end
 	end
-	return item:GetPrimarySlot()
+	if item.type == "Jewel" then
+		for _, slot in ipairs(self.orderedSlots) do
+			local shown = slot:IsShown()
+			if weaponSet and slot.weaponSet then
+				shown = slot.weaponSet == weaponSet
+			end
+			if not slot.inactive and slot.selItemId == 0 and shown and self:IsItemValidForSlot(item, slot.slotName) then
+				return slot.slotName
+			end
+		end
+	end
+	local primarySlot = item:GetPrimarySlot()
+	return weaponSet and weaponSetSlotName(primarySlot, weaponSet) or primarySlot
 end
 
 -- Check if the given item could be equipped in the given slot, taking into account possible conflicts with currently equipped items
@@ -2719,9 +2833,9 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 			return not item.clusterJewel or item.clusterJewel.sizeIndex <= node.expansionJewel.size
 		end
 	elseif item.type == "Flask" and slotType == "Flask" then
-		if item.baseName:match("Life Flask") and slotName:match("Flask 1") then
+		if item.base.subType == "Life" and slotName:match("Flask 1") then
 			return true
-		elseif item.baseName:match("Mana Flask") and slotName:match("Flask 2") then
+		elseif item.base.subType == "Mana" and slotName:match("Flask 2") then
 			return true
 		end
 	elseif item.base.subType == "Transcendent Arm" and slotType == "Arm" then
@@ -2767,6 +2881,30 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 					or (giantsBlood and (item.base.tags.axe or item.base.tags.mace or item.base.tags.sword))
 		end
 	end
+end
+
+-- Keep the original three slots available for planning, but unequip excess
+-- charms when this set loses capacity. Never leave an item in a hidden slot.
+function ItemsTabClass:ReconcileCharmSlots(limit)
+	local itemSet = self.activeItemSet
+	local keep = m_max(3, limit)
+	if itemSet.charmLimit and limit < itemSet.charmLimit then
+		keep = limit
+	end
+	itemSet.charmLimit = limit
+	local changed = false
+	for index = keep + 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		if slot.selItemId ~= 0 then
+			slot:SetSelItemId(0)
+			slot.active = false
+			itemSet[slot.slotName].active = false
+			slot.controls.activate.state = false
+			slot:Populate()
+			changed = true
+		end
+	end
+	return changed
 end
 
 -- Ensure weapon 2 slots remain valid if keystone-dependent restrictions change
@@ -2938,9 +3076,7 @@ function ItemsTabClass:EditDisplayItemText(alsoAddItem)
 	controls.edit.font = "FIXED"
 	controls.edit.pasteFilter = sanitiseText
 	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, 470, 80, 20 }, self.displayItem and "Save" or "Create", function()
-		local id = self.displayItem and self.displayItem.id
-		self:CreateDisplayItemFromRaw(buildRaw(), not self.displayItem)
-		self.displayItem.id = id
+		self:CreateDisplayItemFromRaw(buildRaw(), not self.displayItem, self.displayItem and self.displayItem.id)
 		if alsoAddItem then
 			self:AddDisplayItem()
 		end
@@ -3603,6 +3739,24 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				end
 			end
 			table.sort(modList, desecratedSortFunc)
+		elseif sourceId == "BLOODMARKED" then
+			for _, mod in pairs(self.build.data.itemMods.Bloodmarked) do
+				if self.displayItem:GetModSpawnWeight(mod) > 0 then
+					-- Mods whose value is shown as a name get one entry for each name
+					local options = itemLib.getLookupOptions(mod[1]) or { { line = mod[1] } }
+					for _, option in ipairs(options) do
+						local optionMod = copyTable(mod, true)
+						optionMod[1] = option.line
+						t_insert(modList, {
+							label = mod.affix .. "   ^8[" .. table.concat(optionMod, "/") .. "]",
+							mod = optionMod,
+							-- Bloodmarked mods are always fractured
+							type = "fractured",
+						})
+					end
+				end
+			end
+			table.sort(modList, desecratedSortFunc)
 		end
 		setDefaultSortOrder(modList)
 	end
@@ -3614,6 +3768,8 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	local hasDesecratedMods = #modList > 0
 	buildMods("RUNEINFLUENCED")
 	local hasRuneInfluencedMods = #modList > 0
+	buildMods("BLOODMARKED")
+	local hasBloodmarkedMods = #modList > 0
 	buildMods("ESSENCE") 	-- This is technically a waste if there aren't any essence mods,
 									-- but it makes it so we don't have to maintain a list of applicable essence-able base types
 	if #modList > 0 then
@@ -3624,6 +3780,9 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	if hasRuneInfluencedMods then
 		t_insert(sourceList, { label = "Rune-Influenced", sourceId = "RUNEINFLUENCED" })
+	end
+	if hasBloodmarkedMods then
+		t_insert(sourceList, { label = "Bloodmarked", sourceId = "BLOODMARKED" })
 	end
 	if self.displayItem.base.type == "Jewel" then
 		buildMods("EMOTION")
@@ -3641,7 +3800,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			if controls.custom.buf:match("%S") then
 				t_insert(item.explicitModLines, { line = controls.custom.buf, custom = true })
 			end
-		elseif sourceId == "DESECRATED" then
+		elseif sourceId == "DESECRATED" or sourceId == "BLOODMARKED" then
 			local listMod = modList[controls.modSelect.selIndex]
 			for _, line in ipairs(listMod.mod) do
 				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true, custom = true })
@@ -3901,13 +4060,17 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		end
 		if weaponData.ElementalDPS then
 			local elemLine
+			local elemTypes = 0
+			local singleElemType
 			for _, var in ipairs({"Fire","Cold","Lightning"}) do
 				if weaponData[var.."DPS"] then
-					elemLine = elemLine and elemLine.."^x7F7F7F, " or "^x7F7F7FElemental Damage: "
+					elemTypes = elemTypes + 1
+					singleElemType = var
+					elemLine = elemLine and elemLine.."^x7F7F7F, " or "^x7F7F7F"
 					elemLine = elemLine..s_format("%s%d-%d", colorCodes[var:upper()], weaponData[var.."Min"], weaponData[var.."Max"], "FONTIN SC")
 				end
 			end
-			tooltip:AddLine(fontSizeBig, elemLine, "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, "^x7F7F7F"..(elemTypes == 1 and singleElemType.." Damage: " or "Elemental Damage: ")..elemLine, "FONTIN SC")
 			tooltip:AddLine(fontSizeBig, s_format("^x7F7F7FElemental DPS: "..colorCodes.MAGIC.."%.1f", weaponData.ElementalDPS), "FONTIN SC")
 			totalDamageTypes = totalDamageTypes + 1
 		end
@@ -4127,6 +4290,38 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 					end
 					for _ = 1, variantCount do
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
+					end
+
+					if modLine.modList[1] and modLine.modList[1].name == "WildwoodEmpowermentsFromCharms" then
+						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+						local charmNames = { }
+						for key, name in pairs(mainEnv and mainEnv.charmEmpowerments or { }) do
+							if data.charmEmpowerments[key] then
+								t_insert(charmNames, name)
+							end
+						end
+						table.sort(charmNames)
+						tooltip:AddLine(fontSizeSmall, "^x7F7F7F" .. (charmNames[1] and "From your Charms:" or "No equipped Charms grant Empowerment"), "FONTIN SC")
+						for _, name in ipairs(charmNames) do
+							for _, line in ipairs(data.charmEmpowerments[name:lower()]) do
+								local _, extra = modLib.parseMod(line)
+								tooltip:AddLine(fontSizeSmall, (extra and colorCodes.UNSUPPORTED or colorCodes.MAGIC) .. name .. ": " .. line, "FONTIN SC")
+							end
+						end
+					end
+
+					local affinity = data.affinities[modLine.line:lower():match("^grants (.+ affinity)$")]
+					if affinity then
+						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+						local itemCount = mainEnv and mainEnv.modDB:GetMultiplier("AffinityItem"..affinity.tag) or 0
+						tooltip:AddLine(fontSizeSmall, s_format("^x7F7F7FPer Equipped Item with a %s modifier (%d):", affinity.tag:gsub("_", " "):gsub("^%l", string.upper), itemCount), "FONTIN SC")
+						for i, affinityLine in ipairs(affinity) do
+							if affinityLine ~= "" then
+								local _, extra = modLib.parseMod(affinityLine)
+								local color = (extra and colorCodes.UNSUPPORTED) or (i <= itemCount and colorCodes.MAGIC) or "^x7F7F7F"
+								tooltip:AddLine(fontSizeSmall, color..i..": "..affinityLine, "FONTIN SC")
+							end
+						end
 					end
 
 					-- Show mods from granted passives
@@ -4637,6 +4832,11 @@ function ItemsTabClass:RestoreUndoState(state)
 	end
 	self.activeItemSetId = state.activeItemSetId
 	self.activeItemSet = self.itemSets[self.activeItemSetId]
+	for index = 1, 6 do
+		local slot = self.slots["Charm " .. index]
+		slot.active = self.activeItemSet[slot.slotName].active
+		slot.controls.activate.state = slot.active
+	end
 	for slotName, slot in pairs(self.runeSlots) do
 		slot:SelByValue(self.activeItemSet[slotName].runeName, "name")
 	end

@@ -93,7 +93,8 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 		local conv = m_min(modDB:Sum("BASE", nil, res .. "ConvertToEnergyShield", res .. "ConvertToArmour", res .. "ConvertToEvasion"), 100)
 		local override = modDB:Override(nil, res)
 		output[res.."HasOverride"] = override ~= nil
-		output[res] = override or m_max(round((base * (1 - conv/100) + extra) * (1 + inc/100) * more + total), 1)
+		local minResource = res == "Spirit" and 0 or 1
+		output[res] = override or m_max(round((base * (1 - conv / 100) + extra) * (1 + inc / 100) * more + total), minResource)
 		if breakdown then
 			if inc ~= 0 or more ~= 1 or conv ~= 0 or extra ~= 0 or total ~= 0 then
 				breakdown[res][1] = s_format("%g ^8(base)", base)
@@ -346,7 +347,9 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		if max > 0 then
 			output[pool.."ReservedPercent"] = m_min(reserved / max * 100, 100)
 			output[pool.."UnreservedPercent"] = (max - reserved) / max * 100
-			if (max - reserved) / max <= (lowPerc > 0 and lowPerc or data.misc.LowPoolThreshold) then
+			-- Reserving the only point of Life under Chaos Inoculation cannot grant Low Life.
+			local ciLife = pool == "Life" and output.ChaosInoculation and max == 1
+			if not ciLife and (max - reserved) / max <= (lowPerc > 0 and lowPerc or data.misc.LowPoolThreshold) then
 				condList["Low"..pool] = true
 			end
 		end
@@ -2252,7 +2255,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			enemyCritChance = enemyCritChance / 100 * enemyCritChance
 		end
 		output["EnemyCritChance"] = enemyCritChance
-		local enemyCritDamage = m_max(((env.configInput["enemyCritDamage"] or env.configPlaceholder["enemyCritDamage"] or 0) + enemyDB:Sum("BASE", nil, "CritMultiplier")) * (1 + enemyDB:Sum("INC", { flags = ModFlag.Hit }, "CritMultiplier") / 100), 0)
+		local enemyCritDamage = m_max(((env.configInput["enemyCritDamage"] or env.configPlaceholder["enemyCritDamage"] or 0) + enemyDB:Sum("BASE", nil, "CritMultiplier")) * calcLib.mod(enemyDB, { flags = ModFlag.Hit }, "CritMultiplier"), 0)
 		output["EnemyCritEffect"] = 1 + enemyCritChance / 100 * (enemyCritDamage / 100) * (1 - output.CritExtraDamageReduction / 100)
 		local enemyCfg = {keywordFlags = NOT64(KeywordFlag.MatchAll)} -- Match all keywordFlags parameter for enemy min-max damage mods
 		local enemyDamageConversion = {}
@@ -2807,7 +2810,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			effectiveEnemyDamage = effectiveEnemyDamage * data.misc.PhysicalStunMult
 		end
 		local baseStunChance = m_min(data.misc.StunBaseMult * effectiveEnemyDamage / output.StunThreshold, 100)
-		output.SelfStunChance = (baseStunChance > data.misc.MinStunChanceNeeded and baseStunChance or 0) * notAvoidChance / 100
+		output.SelfStunChance = (baseStunChance >= data.misc.MinStunChanceNeeded and baseStunChance or 0) * notAvoidChance / 100
 		if breakdown then
 			breakdown.SelfStunChance = {
 				s_format("%d%% ^8(stun multiplier)", data.misc.StunBaseMult),
@@ -2816,7 +2819,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			}
 			if baseStunChance < data.misc.MinStunChanceNeeded then
 				t_insert(breakdown.SelfStunChance, s_format("= %.2f%%", baseStunChance))
-				t_insert(breakdown.SelfStunChance, s_format("Stun Chance has to be more than %d%% to stun.", data.misc.MinStunChanceNeeded))
+				t_insert(breakdown.SelfStunChance, s_format("Stun Chance has to be at least %d%% to stun.", data.misc.MinStunChanceNeeded))
 			else
 				if notAvoidChance ~= 100 then
 					t_insert(breakdown.SelfStunChance, s_format("* %.2f ^8(1 - chance to avoid stun)", notAvoidChance / 100))
@@ -3131,14 +3134,31 @@ function calcs.buildDefenceEstimations(env, actor)
 		local companionMitigationFromDeflected = modDB:Sum("BASE", nil, "TakenFromCompanionBeforeYouFromDeflected")
 		output["CompanionAllyDamageMitigation"] = companionMitigation + companionMitigationFromDeflected * (output.DeflectChance or 0) / 100
 		if output["CompanionAllyDamageMitigation"] ~= 0 then
-			output["TotalCompanionLife"] = modDB:Override(nil, "TotalCompanionLife") or modDB:Sum("BASE", nil, "TotalCompanionLife")
+			local lifeOverride = modDB:Override(nil, "TotalCompanionLife")
+			output.TotalCompanionLife = lifeOverride or modDB:Sum("BASE", nil, "TotalCompanionLife")
+			local globalWeight = 1
+			if actor.companionLifeList and not lifeOverride then
+				-- Life contribution is weighted according to how much of redirection stat actually applies to each companion
+				local supportedLife = 0
+				for _, companion in ipairs(actor.companionLifeList) do
+					if companion.loyaltyRedirect then
+						supportedLife = supportedLife + companion.life
+						globalWeight = 1 - companion.loyaltyRedirect / output.CompanionAllyDamageMitigation
+					end
+				end
+				output.TotalCompanionLife = supportedLife + (output.TotalCompanionLife - supportedLife) * globalWeight
+			end
 			if breakdown then
 				breakdown["TotalCompanionLife"] = { }
-				if modDB:Override(nil, "TotalCompanionLife") then
+				if lifeOverride then
 					t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(from config)", output["TotalCompanionLife"]))
 				else
 					for _, companion in ipairs(actor.companionLifeList or { }) do
-						t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(%s)", companion.life, companion.name))
+						if not companion.loyaltyRedirect and globalWeight < 1 then
+							t_insert(breakdown["TotalCompanionLife"], s_format("%d x %.1f%% = %.1f ^8(%s)", companion.life, globalWeight * 100, companion.life * globalWeight, companion.name))
+						else
+							t_insert(breakdown["TotalCompanionLife"], s_format("%d ^8(%s)", companion.life, companion.name))
+						end
 					end
 				end
 				if companionMitigationFromDeflected ~= 0 then

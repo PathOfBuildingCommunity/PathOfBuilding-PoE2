@@ -55,6 +55,36 @@ local trueGemNames = { }
 local exportedSkills = { }
 local currentTemplate
 
+-- Granted effects of gems that never drop (Tier 0), keyed by what grants the gem: item mods and bases, or passives.
+local grantSources = { item = { }, tree = { } }
+do
+	local function addGem(kind, gem, source)
+		if not gem or gem.Tier ~= 0 then
+			return
+		end
+		for _, gemEffect in ipairs(gem.GemEffects) do
+			grantSources[kind][gemEffect.GrantedEffect.Id] = grantSources[kind][gemEffect.GrantedEffect.Id] or source
+			for _, additional in ipairs(gemEffect.AdditionalGrantedEffects) do
+				grantSources[kind][additional.Id] = grantSources[kind][additional.Id] or source
+			end
+		end
+	end
+	for row in dat("ModGrantedSkills"):Rows() do
+		addGem("item", row.SkillGem, row.Mod.Id)
+	end
+	for row in dat("CharacterSkillDisplayMods"):Rows() do
+		addGem("item", row.SkillGem, row.Mod.Id)
+	end
+	for row in dat("ItemInherentSkills"):Rows() do
+		for _, gem in ipairs(row.Skill) do
+			addGem("item", gem, row.BaseItemType.Id)
+		end
+	end
+	for row in dat("PassiveSkills"):Rows() do
+		addGem("tree", row.GrantedSkill, row.Id)
+	end
+end
+
 local directiveTable = { }
 
 local whiteListStat = {
@@ -132,6 +162,7 @@ directiveTable.skill = function(state, args, out)
 		displayName = args
 	end
 	state.infoGrantedId = grantedId
+	state.indent = 1
 	local granted = dat("GrantedEffects"):GetRow("Id", grantedId)
 	if not granted then
 		error(("Skills/%s.txt: #skill %s is not in GrantedEffects. It was probably renamed or removed in the game data"):format(currentTemplate, grantedId), 0)
@@ -205,6 +236,14 @@ directiveTable.skill = function(state, args, out)
 	end
 	if state.fromSpec then
 		out:write('\tfrom' .. state.fromSpec:gsub("^%l", string.upper) .. ' = true,\n')
+	else
+		-- Skills granted by both items and passives need an explicit #from.
+		local item, tree = grantSources.item[grantedId], grantSources.tree[grantedId]
+		if item and not tree then
+			out:write('\tfromItem = true, -- granted by ', item, '\n')
+		elseif tree and not item then
+			out:write('\tfromTree = true, -- granted by ', tree, '\n')
+		end
 	end
 	if state.minionList then
 		out:write('\tminionList = {\n')
@@ -214,7 +253,6 @@ directiveTable.skill = function(state, args, out)
 		out:write('\t},\n')
 	end
 	state.noGem = false
-	skill.baseFlags = { }
 	skill.baseStatRow = { }
 	skill.baseGrantedEffectStatSet = { }
 	skill.levels = { }
@@ -482,6 +520,7 @@ directiveTable.skillEnd = function(state, args, out)
 		out:write('\t}\n')
 	end
 	out:write('}')
+	state.indent = 0
 	state.skill = nil
 	state.fromSpec = nil
 	state.minionList = nil
@@ -501,12 +540,15 @@ directiveTable.set = function(state, args, out)
 	label = sanitiseText(label)
 	local set = { }
 	local skill = state.skill
+	state.indent = 3
 	if next(skill.sets) == nil then
 		out:write('\tstatSets = {\n')
 	end
 	skill.sets[args] = set
 	state.set = set
+	set.labelId = grantedEffectStatSet.LabelType and grantedEffectStatSet.LabelType.Id
 	set.baseFlags = { }
+	set.flagRules = { }
 	set.mods = { }
 	set.levels = { }
 	set.stats = { }
@@ -518,6 +560,7 @@ directiveTable.set = function(state, args, out)
 	end
 
 	if state.skill.setIndex == 1 then
+		skill.baseSet = set
 		skill.baseGrantedEffectStatSet = grantedEffectStatSet
 	else
 		-- For stat sets after the first we merge the base set with the current set
@@ -590,7 +633,8 @@ directiveTable.set = function(state, args, out)
 		level.statInterpolation = statRow.StatInterpolations
 		level.actorLevel = statRow.ActorLevel
 		local tempRemoveStats = copyTable(set.removeStats, true)
-		for i, removeStat in pairs(set.removeStats) do
+		for i = #set.removeStats, 1, -1 do
+			local removeStat = set.removeStats[i]
 			-- Fixes the case where a removeStat does not exist in the base set but does in future sets
 			-- It should not be removed if this is the case
 			local remove = false
@@ -611,6 +655,7 @@ directiveTable.set = function(state, args, out)
 			for k, v in pairs(tempRemoveStats) do
 				if stat.Id == v then
 					statRow.BaseResolvedValues[i] = 0 -- Set the removed stat value to zero, but would be better if we could remove the value and the corresponding statInterpolation value too
+					statRow.FloatStatsValues[i] = 0
 					table.remove(tempRemoveStats, k) -- Only remove the first stat which will be from the copied base set and not the current set
 					break
 				end
@@ -734,6 +779,7 @@ directiveTable.set = function(state, args, out)
 		table.insert(set.levels, level)
 	end
 	if grantedEffectStatSet and grantedEffectStatSet.ImplicitStats then
+		local seen = { }
 		for i, stat in ipairs(grantedEffectStatSet.ImplicitStats) do
 			local copy = true
 			for k, v in pairs(set.removeStats) do
@@ -743,10 +789,19 @@ directiveTable.set = function(state, args, out)
 					break
 				end
 			end
-			if copy then
-				if not statMap[stat.Id] then
-					statMap[stat.Id] = #set.stats + 1
+			if copy and not seen[stat.Id] then
+				seen[stat.Id] = true
+				local index = statMap[stat.Id]
+				if not index then
 					table.insert(set.stats, { id = stat.Id })
+				else
+					-- An explicit level adjustment would replace the implicit +1.
+					for _, level in ipairs(set.levels) do
+						if level[index] ~= nil then
+							table.insert(set.constantStats, { stat.Id, 1 })
+							break
+						end
+					end
 				end
 			end
 		end
@@ -804,16 +859,34 @@ directiveTable.set = function(state, args, out)
 			state.statDescriptionScope = "gem_stat_descriptions"
 		end
 	else
+		-- The stat description file is numbered by the stat set's position in the
+		-- granted effect's full list (primary = 0, then AdditionalStatSets in order),
+		-- not by the order of the sets we export. Sets we skip must not shift it.
+		local statDescriptionIndex
+		if statSetId == state.granted.Id then
+			statDescriptionIndex = 0
+		else
+			for i, additionalStatSet in ipairs(state.granted.AdditionalStatSets or { }) do
+				if additionalStatSet.Id == statSetId then
+					statDescriptionIndex = i
+					break
+				end
+			end
+		end
+		if not statDescriptionIndex then
+			-- Not listed on the granted effect, fall back to the old behaviour
+			statDescriptionIndex = skill.setIndex - 1
+		end
 		state.statDescriptionScope = state.granted.ActiveSkill.StatDescription:gsub("^Data/StatDescriptions/", ""):
-		-- Need to subtract 1 from setIndex because GGG indexes from 0
-		gsub("specific_skill_stat_descriptions/", ""):gsub("statset_0", "statset_"..(skill.setIndex - 1)):gsub("/$", ""):gsub("/", "_"):gsub(".csd", ""), '",\n'
+		gsub("specific_skill_stat_descriptions/", ""):gsub("statset_0", "statset_"..statDescriptionIndex):gsub("/$", ""):gsub("/", "_"):gsub(".csd", ""), '",\n'
 	end
 	out:write('\t\t\tstatDescriptionScope = "' .. state.statDescriptionScope .. '",\n')
 	skill.setIndex = skill.setIndex + 1
 end
 
 -- #from <tree | item>
--- Sets an optional from specifier if skill is granted by tree or item
+-- Sets an optional from specifier if skill is granted by tree or item.
+-- Without it, the specifier is inferred for skills of non-dropping gems that only items or only passives grant.
 directiveTable.from = function(state, args, out)
 	state.fromSpec = args
 end
@@ -827,12 +900,180 @@ directiveTable.minionList = function(state, args, out)
 	end
 end
 
--- #flags <flag>[ <flag>[...]]
--- Sets the base flags for this active set
+-- A stat applies to this part if its contributions have a nonzero sum at any level.
+local function activeStatIds(set)
+	local constants = { }
+	for _, stat in ipairs(set.constantStats) do
+		constants[stat[1]] = (constants[stat[1]] or 0) + stat[2]
+	end
+	local stats = { }
+	for _, level in ipairs(set.levels) do
+		local totals = copyTable(constants, true)
+		for i, stat in ipairs(set.stats) do
+			totals[stat.id] = (totals[stat.id] or 0) + (level[i] or 1)
+		end
+		for id, value in pairs(totals) do
+			if value ~= 0 then
+				stats[id] = true
+			end
+		end
+	end
+	return stats
+end
+
+local function hasStatMatching(stats, pattern)
+	for id in pairs(stats) do
+		if id:match(pattern) then
+			return true
+		end
+	end
+	return false
+end
+
+local function inferBaseFlags(state)
+	if state.granted.IsSupport then
+		return
+	end
+	-- Types and contexts are skill-wide. Stats distinguish individual parts.
+	local active = state.granted.ActiveSkill
+	local types, contexts = { }, { }
+	for _, skillType in ipairs(active.SkillTypes) do
+		types[skillType.Id] = true
+	end
+	for _, skillType in ipairs(state.skill.addSkillTypes or { }) do
+		types[skillType] = true
+	end
+	for _, context in ipairs(active.StatContextFlags) do
+		contexts[context.Id] = true
+	end
+	local stats = activeStatIds(state.set)
+	local flags, rules = state.set.baseFlags, state.set.flagRules
+	local function add(flag, enabled, rule, value)
+		if enabled then
+			value = value ~= false
+			if flags[flag] ~= value then
+				flags[flag] = value
+				rules[flag] = { }
+			end
+			table.insert(rules[flag], rule)
+		end
+	end
+
+	-- Shield attacks can also have NonWeaponAttack, but need the offhand damage path.
+	local shield = types.Attack and types.ShieldSkill and (stats.replace_off_hand_unarmed_attack_stats_with_shield_wieldable_type
+		or hasStatMatching(stats, "^off_hand_weapon_minimum_%a+_damage$"))
+	add("attack", shield, "Attack + ShieldSkill with shield/offhand damage stats")
+	-- Attack totems that use socketed skills lack Attack. Some monster beam spells have both types.
+	add("attack", types.SummonsTotem and types.Meta and (types.Melee or types.TotemsAreBallistae), "meta totem that uses socketed melee or ballista attacks")
+	add("attack", types.Attack and not types.Spell and not types.NonWeaponAttack, "Attack type without Spell or NonWeaponAttack")
+	add("nonWeaponAttack", types.Attack and types.NonWeaponAttack and not shield, "Attack + NonWeaponAttack types")
+	add("shieldAttack", shield, "Attack + ShieldSkill with shield/offhand damage stats")
+	-- Concoctions require an empty hand but replace its damage with their own.
+	local weapons = active.WeaponRestrictions and active.WeaponRestrictions.WeaponClass
+	add("unarmed", types.Attack and not stats.base_deal_no_damage and weapons and #weapons == 1 and weapons[1].ItemClass.Id == "Unarmed"
+		and not stats.replace_main_hand_unarmed_attack_stats_with_nothing_type, "attack restricted to Unarmed weapon class")
+	add("thorns", stats.display_skill_deals_thorns_damage, "display_skill_deals_thorns_damage stat")
+	add("spell", types.Spell, "Spell type")
+	-- Some support-granted effects omit Spell despite having a spell hit context.
+	add("spell", types.SkillGrantedBySupport and not types.Attack and contexts.SpellHit, "support-granted non-attack with SpellHit context")
+	local spell = flags.spell
+
+	-- A reservation buff can carry projectile stats for the skill it triggers.
+	local canProject = (types.Hit or types.Projectile) and not stats.is_not_projectile_override
+	add("projectile", canProject and stats.base_is_projectile, "base_is_projectile stat on a hit/projectile skill")
+	-- Basic attacks can support both melee and ranged weapons without base_is_projectile.
+	add("projectile", canProject and types.RangedAttack and types.Projectile and
+		(stats.arrow_projectile_variation or stats.maintain_projectile_direction_when_using_contact_position), "RangedAttack + Projectile with arrow/contact projectile stats")
+	local meleeAttack = types.Attack and (types.Melee or stats.attack_is_melee_override or stats["melee_range_+"]) and not stats.attack_is_not_melee_override
+	add("melee", meleeAttack and not flags.projectile, "melee attack type or stat, and not a projectile")
+	-- A generic monster attack can switch between melee and projectile with its weapon.
+	add("melee", meleeAttack and types.Melee and types.RangedAttack and stats.skill_can_fire_arrows and stats.base_is_projectile, "melee monster attack that can also fire arrows")
+
+	local warcry = types.Warcry and types.Nova
+	add("warcry", warcry, "Warcry + Nova types")
+	-- Ground damage and non-hitting area spells need not carry the hit's area stat.
+	local dot = hasStatMatching(stats, "^base_%a+_damage_to_deal_per_minute$")
+	add("area", stats.is_area_damage, "is_area_damage stat")
+	add("area", types.Area and warcry, "Area type on a warcry")
+	add("area", types.Area and not types.Hit and (types.Spell or types.AreaSpell or types.AppliesCurse or types.Offering), "Area type on a non-Hit spell, curse or offering")
+	add("area", types.Area and types.AreaSpell and dot, "AreaSpell type with a damage over time stat")
+
+	-- Ailment-only parts use hit damage without dealing a direct hit. Use the
+	-- stat set's internal label ID so a neighbouring explosion still hits.
+	add("fakeHit", state.set.labelId == "Ignite" or state.set.labelId == "IgnitedGround", "Ignite or IgnitedGround stat set label")
+	add("fakeHit", spell and types.DamageOverTime and stats.base_fire_damage_to_deal_per_minute and stats.spell_minimum_base_fire_damage, "DamageOverTime spell with fire hit and burning damage stats")
+	add("fakeHit", stats.display_skill_poisons_without_hit, "display_skill_poisons_without_hit stat")
+	local fakeHit = flags.fakeHit
+	-- CalcActiveSkill already derives hit from Attack, Hit and Projectile.
+	-- Contexts are skill-wide, so require area damage on this part as well.
+	add("hit", not (types.Attack or types.Hit or types.Projectile) and types.Area and stats.is_area_damage and not types.DamageOverTime
+		and (contexts.SpellHit or contexts.SecondaryHit), "area damage with a spell/secondary hit context but no hit type")
+	-- Ground and other DoT-only parts would otherwise get hit from the skill's types. Another part's
+	-- DoT stat is not evidence, and a main attack part hits with its weapon without damage stats.
+	local baseStats = state.set == state.skill.baseSet and { } or activeStatIds(state.skill.baseSet)
+	local ownDot = false
+	for id in pairs(stats) do
+		ownDot = ownDot or (not baseStats[id] and id:match("^base_%a+_damage_to_deal_per_minute$") ~= nil)
+	end
+	-- spell-checker: disable
+	local hitDamage = hasStatMatching(stats, "m[ia][nx]imum_base_%a+_damage$") or hasStatMatching(stats, "weapon_m[ia][nx]imum_%a+_damage$")
+	-- spell-checker: enable
+	local weaponHit = types.Attack and state.set == state.skill.baseSet
+	local typeHit = types.Attack or types.Hit or types.Damage or types.Projectile
+	add("hit", typeHit and types.CrossbowAmmoSkill, "crossbow ammo skills do not hit themselves", false)
+	add("hit", typeHit and ownDot and not hitDamage and not weaponHit and not fakeHit and not stats.display_statset_no_hit_damage, "stat set adds damage over time without hit damage", false)
+
+	add("aura", types.Aura and types.Persistent and not types.Meta, "persistent non-meta Aura")
+	add("totem", types.SummonsTotem, "SummonsTotem type")
+	add("totem", types.UsedByTotem, "UsedByTotem type")
+	add("minion", state.minionList, "has a #minionList")
+	add("minion", types.Minion and types.CreatesMinion and not types.Offering and not types.Hit, "Minion + CreatesMinion types without hit or offering")
+	local minion = flags.minion
+	-- An empty #minionList selects a monster from the build instead of a fixed summon.
+	if state.minionList and not next(state.minionList) then
+		add("summonBeast", types.CreatesCompanion, "empty #minionList on a companion summon")
+		add("spectre", types.CreatesUndeadMinion, "empty #minionList on an undead summon")
+	end
+
+	-- A sustained channel can hit repeatedly without a release.
+	if types.Channel and not types.Sustained then
+		add("channelRelease", types.Hit and (types.GainsStages or types.Travel or stats.base_minimum_channel_time_ms
+			or stats["channel_end_duration_as_%_of_use_time"]), "non-sustained channel with a release hit")
+		add("channelRelease", types.EmpowersOtherSkill and stats.channel_skill_end_animation_duration_override_ms, "non-sustained channel that empowers on release")
+	end
+	add("chaining", types.Chains and (stats.number_of_chains or stats["active_skill_damage_+%_final_per_time_chained"]), "Chains type with a chain count or per-chain damage stat")
+	-- On a summon, a timer marks the minions as temporary.
+	local timed = stats.base_skill_effect_duration or stats.base_secondary_skill_effect_duration or stats.base_tertiary_skill_effect_duration
+		or stats.base_totem_duration or stats.entangle_vine_duration_ms or stats.charged_staff_buff_duration_per_stack_ms
+		or stats.active_skill_withered_base_duration_ms or stats.elemental_power_buff_base_duration_ms
+	add("duration", types.Buff and types.EmpowersOtherSkill and stats.base_osm_duration, "empowering buff with base_osm_duration")
+	add("duration", timed and minion, "duration stat on a minion summon")
+	add("duration", timed and types.Duration, "duration stat with Duration type")
+	add("duration", timed and (dot or stats.spell_damage_modifiers_apply_to_skill_dot), "duration stat on a damage over time skill")
+end
+
+-- #flags [auto] [<flag> | -<flag> | <flag>=false ...]
+-- auto starts from the inferred flags wherever it appears, e.g. #flags auto duration -melee.
+-- -flag removes a flag, while flag=false emits false to stop the runtime deriving it.
 directiveTable.flags = function(state, args, out)
-	local set = state.set
-	for flag in args:gmatch("%a+") do
-		table.insert(set.baseFlags, flag)
+	local flags = state.set.baseFlags
+	if args:match("%f[%w]auto%f[%W]") then
+		inferBaseFlags(state)
+	end
+	for token in args:gmatch("%S+") do
+		local remove, flag, value = token:match("^(%-?)(%a+)=?(%a*)$")
+		if not flag or (value ~= "" and value ~= "false") or (remove == "-" and value ~= "") then
+			error(("Skills/%s.txt: invalid #flags token '%s' in skill %s"):format(currentTemplate, token, state.infoGrantedId), 0)
+		elseif flag ~= "auto" then
+			local new
+			if remove ~= "-" then
+				new = value == ""
+			end
+			if flags[flag] ~= new then
+				state.set.flagRules[flag] = nil
+			end
+			flags[flag] = new
+		end
 	end
 end
 
@@ -854,8 +1095,9 @@ directiveTable.mods = function(state, args, out)
 	if not args:match("noBaseFlags") then
 		if not set.isSupport then
 			out:write('\t\t\tbaseFlags = {\n')
-			for _, flag in ipairs(set.baseFlags) do
-				out:write('\t\t\t\t', flag, ' = true,\n')
+			for flag, value in pairsSortByKey(set.baseFlags) do
+				local rules = set.flagRules[flag]
+				out:write('\t\t\t\t', flag, ' = ', tostring(value), ',', rules and ' -- ' .. table.concat(rules, ', ') or '', '\n')
 			end
 			out:write('\t\t\t},\n')
 		end
@@ -939,6 +1181,7 @@ directiveTable.mods = function(state, args, out)
 		end
 	end
 	state.set = nil
+	state.indent = 1
 end
 
 for _, name in pairs({"act_str","act_dex","act_int","other","minion","spectre","sup_str","sup_dex","sup_int"}) do
