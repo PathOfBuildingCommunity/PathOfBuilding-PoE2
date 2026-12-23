@@ -1274,10 +1274,11 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 	if activeSkill.skillTypes[SkillType.Barrageable] and skillModList:Flag(nil, "SequentialProjectiles") and not skillModList:Flag(nil, "OneShotProj") and not skillModList:Flag(nil, "NoAdditionalProjectiles") and not skillModList:Flag(nil, "TriggeredBySnipe") then
-		-- Applies DPS multiplier based on projectile count
-		if skillModList:Sum("BASE", skillCfg, "BarrageRepeats") > 0 then
-			local dpsMulti = (1 + skillModList:Sum("BASE", skillCfg, "BarrageRepeats")) * (calcLib.mod(skillModList, skillCfg, "BarrageRepeatDamage"))
-			skillModList:NewMod("DPS", "MORE", dpsMulti, "Barrage Repeats")
+		local barrageRepeats = skillModList:Sum("BASE", skillCfg, "BarrageRepeats")
+		if barrageRepeats > 0 then
+			-- The original attack is already included at full damage.
+			local repeatDamage = calcLib.mod(skillModList, skillCfg, "BarrageRepeatDamage")
+			skillModList:NewMod("DPS", "MORE", barrageRepeats * repeatDamage * 100, "Barrage Repeats")
 		else
 			local additionalProjectiles = (skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100 - 1) * skillModList:More(skillCfg, "ProjectileCount")
 			if additionalProjectiles > 0 then
@@ -1608,7 +1609,8 @@ function calcs.offence(env, actor, activeSkill)
 			skillModList:NewMod("Damage", "MORE", 100, "Far Shot", bor(ModFlag.Attack, ModFlag.Projectile), { type = "DistanceRamp", ramp = {{10, -0.2}, {25, 0}, {70, 0.6}} })
 		end
 		if skillModList:Flag(skillCfg, "NoAdditionalProjectiles") then
-			output.ProjectileCount = 1
+			-- The base stat is stored relative to the default projectile.
+			output.ProjectileCount = 1 + (skillData.fixedProjectileCount and skillData.extraBaseProjectiles or 0)
 		else
 			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100
 			local projMore = skillModList:More(skillCfg, "ProjectileCount")
@@ -2359,7 +2361,7 @@ function calcs.offence(env, actor, activeSkill)
 		-- Limit on the active patches that each detonate once (e.g. Earthquake's Jagged Ground), "+X to Limit" included
 		if skillData.hitRateLimitedByDetonation then
 			local baseLimit = skillModList:Sum("BASE", skillCfg, "ActiveEarthquakeLimit")
-			local additionalLimit = skillModList:Sum("BASE", skillCfg, "AdditionalCooldownUses")
+			local additionalLimit = skillModList:Sum("BASE", skillCfg, "SkillLimit")
 			output.ActiveEarthquakeLimit = m_floor(baseLimit + additionalLimit)
 			if breakdown then
 				breakdown.ActiveEarthquakeLimit = {
@@ -2642,8 +2644,12 @@ function calcs.offence(env, actor, activeSkill)
 	-- Cache global damage disabling flags
 	local canDealDamageOverTime = not skillModList:Flag(skillCfg, "DealNoDamageOverTime")
 	local canDeal = { }
+	local damageDisableMods = breakdown and { }
 	for _, damageType in ipairs(dmgTypeList) do
 		canDeal[damageType] = not skillModList:Flag(skillCfg, "DealNo"..damageType, "DealNoDamage")
+		if damageDisableMods and not canDeal[damageType] then
+			damageDisableMods[damageType] = skillModList:Tabulate("FLAG", skillCfg, "DealNo"..damageType, "DealNoDamage")
+		end
 	end
 
 	-- Calculate damage conversion percentages
@@ -3085,11 +3091,13 @@ function calcs.offence(env, actor, activeSkill)
 		else
 			local baseTime
 			if isAttack then
-				if skillData.attackSpeedMultiplier and source.AttackRate then
-					source.AttackRate = source.AttackRate * (1 + skillData.attackSpeedMultiplier / 100)
+				-- The game feeds the gem's attack speed multiplier into active_skill_attack_speed_+%_final, so the two add
+				local attackSpeedMultiplier = (skillData.attackSpeedMultiplier or 0) + (skillData.attackSpeedFinal or 0)
+				if attackSpeedMultiplier ~= 0 and source.AttackRate then
+					source.AttackRate = source.AttackRate * (1 + attackSpeedMultiplier / 100)
 				end
 				-- Some skills add a flat amount to the weapon's base attack time; the skill's attack speed multiplier applies to the total
-				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + (skillData.attackSpeedMultiplier or 0) / 100)
+				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + attackSpeedMultiplier / 100)
 				if skillData.castTimeOverridesAttackTime then
 					-- Skill is overriding weapon attack speed
 					baseTime = skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
@@ -4671,7 +4679,8 @@ function calcs.offence(env, actor, activeSkill)
 				else
 					if breakdown then
 						breakdown[damageType] = {
-							"You can't deal "..damageType.." damage"
+							"You can't deal "..damageType.." damage",
+							modList = damageDisableMods[damageType],
 						}
 					end
 				end
@@ -4732,9 +4741,9 @@ function calcs.offence(env, actor, activeSkill)
 			-- Pass 1 is critical strike, pass 2 is non-critical strike (leaves cfg.skillCond["CriticalStrike"] = false)
 			local isCrit = (leechPass == 1)
 			cfg.skillCond["CriticalStrike"] = isCrit
-			local noLifeLeech = skillModList:Flag(cfg, "CannotLeechLife") or enemyDB:Flag(nil, "CannotLeechLifeFromSelf") or skillModList:Flag(cfg, "CannotGainLife")
-			local noEnergyShieldLeech = skillModList:Flag(cfg, "CannotLeechEnergyShield") or enemyDB:Flag(nil, "CannotLeechEnergyShieldFromSelf") or skillModList:Flag(cfg, "CannotGainEnergyShield")
-			local noManaLeech = skillModList:Flag(cfg, "CannotLeechMana") or enemyDB:Flag(nil, "CannotLeechManaFromSelf") or skillModList:Flag(cfg, "CannotGainMana")
+			local noLifeLeech = skillFlags.fakeHit or skillModList:Flag(cfg, "CannotLeechLife") or enemyDB:Flag(nil, "CannotLeechLifeFromSelf") or skillModList:Flag(cfg, "CannotGainLife")
+			local noEnergyShieldLeech = skillFlags.fakeHit or skillModList:Flag(cfg, "CannotLeechEnergyShield") or enemyDB:Flag(nil, "CannotLeechEnergyShieldFromSelf") or skillModList:Flag(cfg, "CannotGainEnergyShield")
+			local noManaLeech = skillFlags.fakeHit or skillModList:Flag(cfg, "CannotLeechMana") or enemyDB:Flag(nil, "CannotLeechManaFromSelf") or skillModList:Flag(cfg, "CannotGainMana")
 
 			-- NOTE: Need additional tag here because non-crit values for dmg are just `dmgType .. "Min"` but average values are `dmgType .. "HitAverage"`
 			local minMaxTag = isCrit and "Crit" or ""
@@ -4830,7 +4839,7 @@ function calcs.offence(env, actor, activeSkill)
 			-- faster/slower leech clamped to max 99% slower, to avoid div by 0
 			local leechRateMod = m_max(calcLib.mod(skillModList, cfg, res .. "LeechRate"), 0.01)
 			output[res .. "LeechDuration"] = data.misc.LeechBaseDuration * (1 / leechRateMod)
-			output[res .. "LeechInstances"] = output[res .. "LeechDuration"] * handHitRate -- # of simultaneously active leech instances for this hand
+			output[res .. "LeechInstances"] = skillData.showAverage and 1 or (output[res .. "LeechDuration"] * handHitRate) -- # of simultaneously active leech instances for this hand
 			output[res .. "LeechAmountAvg"] = critChance * (output[res .. "LeechAmountCritAvg"] or 0) + (1 - critChance) * (output[res .. "LeechAmountHitAvg"] or 0)
 		end
 
@@ -4866,14 +4875,14 @@ function calcs.offence(env, actor, activeSkill)
 			output[res .. "LeechBaseMax"] = baseMax
 
 			if breakdown and baseMax > 0 then
-				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate, leechPassData, totalCritMax, rollData)
+				breakdown[res .. "LeechBase"], breakdown[res .. "LeechBaseCrit"] = breakdown.leechBase(output, res, dmgTypeList, handHitRate, leechPassData, totalCritMax, rollData, skillData.showAverage)
 			end
 		end
 
 		-- Leech (per-hand) end
 
 		-- Calculate gain on hit
-		if skillFlags.mine or skillFlags.trap or skillFlags.totem or skillFlags.fakeHit then
+		if skillFlags.totem or skillFlags.fakeHit then
 			output.LifeOnHit = 0
 			output.EnergyShieldOnHit = 0
 			output.ManaOnHit = 0
@@ -5297,10 +5306,19 @@ function calcs.offence(env, actor, activeSkill)
 					local pooledAmount = (mhAmount > 0 and ohAmount > 0) and calcPooledDualWieldLeech(output.MainHand, output.OffHand, res, mhInstances, ohInstances) or 0
 					effectiveRaw = m_max(mhAmount, ohAmount, pooledAmount)
 					activeInstances = m_max(mhInstances, ohInstances)
+					if skillData.showAverage then
+						-- Single attack hits with both weapons, so instant leech sums both hands
+						output[res .. "LeechAmountAvg"] = (output.MainHand[res .. "LeechAmountAvg"] or 0) + (output.OffHand[res .. "LeechAmountAvg"] or 0)
+					end
 				else
 					-- Alternating weapons
+					if skillData.showAverage then
+						-- Single attack swings one weapon (50% MH / 50% OH), never both
+						mhInstances = mhInstances * 0.5
+						ohInstances = ohInstances * 0.5
+					end
 					activeInstances = mhInstances + ohInstances
-					if activeInstances > 0 and activeInstances < 1 then
+					if activeInstances > 0 and (activeInstances < 1 or skillData.showAverage) then
 						-- Non-overlapping alternating hits: each hand runs separately during its share of uptime
 						effectiveRaw = (mhAmount * mhInstances + ohAmount * ohInstances) / activeInstances
 						alternatingNonOverlap = true
@@ -5330,7 +5348,7 @@ function calcs.offence(env, actor, activeSkill)
 		-- Hit-based leech (affected by 40k dmg cap & enemy leech resistance)
 		local hitAvgScaled = (output[res .. "LeechAmountAvg"] or 0) * amountMod * enemyLeechResMod
 		local hitInstantPerHit = hitAvgScaled * instantProp
-		local hitInstantRate = hitInstantPerHit * hitRate
+		local hitInstantRate = skillData.showAverage and 0 or (hitInstantPerHit * hitRate)
 		local hitOverTimeScaled = effectiveRaw * amountMod * enemyLeechResMod
 		local hitOverTimeAmount = hitOverTimeScaled * (1 - instantProp)
 		local hitOverTimeRate = duration > 0 and (hitOverTimeAmount / duration) * recoveryRateMod * m_min(activeInstances, 1) or 0
@@ -5340,7 +5358,7 @@ function calcs.offence(env, actor, activeSkill)
 		output[res .. "LeechRateOverTime"] = hitOverTimeRate
 		output[res .. "LeechAmountTotal"] = hitOverTimeAmount + hitInstantPerHit
 		output[res .. "LeechRateTotal"] = hitInstantRate + hitOverTimeRate
-		output[res .. "LeechAmountPerHit"] = hitInstantPerHit + hitAvgScaled * (1 - instantProp) * recoveryRateMod
+		output[res .. "LeechAmountPerHit"] = hitInstantPerHit + (skillData.showAverage and (hitOverTimeAmount * m_min(activeInstances, 1)) or (hitAvgScaled * (1 - instantProp))) * recoveryRateMod
 
 		if leechBreakdownData then
 			leechBreakdownData[res] = {
@@ -5358,6 +5376,8 @@ function calcs.offence(env, actor, activeSkill)
 				alternatingNonOverlap = alternatingNonOverlap,
 				mhAmount = mhAmount,
 				ohAmount = ohAmount,
+				mhAvg = isAttack and (output.MainHand[res .. "LeechAmountAvg"] or 0) or 0,
+				ohAvg = isAttack and (output.OffHand[res .. "LeechAmountAvg"] or 0) or 0,
 				mhInstances = mhInstances,
 				ohInstances = ohInstances,
 			}

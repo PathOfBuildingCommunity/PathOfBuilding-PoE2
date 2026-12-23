@@ -112,4 +112,17 @@ describe("TestAilments", function()
 		runCallback("OnFrame")
 		assert.are.equals(1.21, build.calcsTab.mainOutput.ShockEffectMod)
 	end)
+
+	it("applies Searing Flame III hit damage and ignite magnitude modifiers", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\n")
+		runCallback("OnFrame")
+		local baseHit = build.calcsTab.mainOutput.AverageHit
+		assert.are.equals(1, build.calcsTab.mainOutput.IgniteMagnitudeEffect)
+
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\nSearing Flame III 20/0  1\n")
+		runCallback("OnFrame")
+		assert.are.near(baseHit * 0.60, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
+		assert.are.near(2.5, build.calcsTab.mainOutput.IgniteMagnitudeEffect, 0.005)
+	end)
 end)

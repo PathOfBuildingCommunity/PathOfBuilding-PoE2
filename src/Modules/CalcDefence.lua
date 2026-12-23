@@ -93,7 +93,8 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 		local conv = m_min(modDB:Sum("BASE", nil, res .. "ConvertToEnergyShield", res .. "ConvertToArmour", res .. "ConvertToEvasion"), 100)
 		local override = modDB:Override(nil, res)
 		output[res.."HasOverride"] = override ~= nil
-		output[res] = override or m_max(round((base * (1 - conv/100) + extra) * (1 + inc/100) * more + total), 1)
+		local minResource = res == "Spirit" and 0 or 1
+		output[res] = override or m_max(round((base * (1 - conv / 100) + extra) * (1 + inc / 100) * more + total), minResource)
 		if breakdown then
 			if inc ~= 0 or more ~= 1 or conv ~= 0 or extra ~= 0 or total ~= 0 then
 				breakdown[res][1] = s_format("%g ^8(base)", base)
@@ -346,7 +347,9 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		if max > 0 then
 			output[pool.."ReservedPercent"] = m_min(reserved / max * 100, 100)
 			output[pool.."UnreservedPercent"] = (max - reserved) / max * 100
-			if (max - reserved) / max <= (lowPerc > 0 and lowPerc or data.misc.LowPoolThreshold) then
+			-- Reserving the only point of Life under Chaos Inoculation cannot grant Low Life.
+			local ciLife = pool == "Life" and output.ChaosInoculation and max == 1
+			if not ciLife and (max - reserved) / max <= (lowPerc > 0 and lowPerc or data.misc.LowPoolThreshold) then
 				condList["Low"..pool] = true
 			end
 		end
@@ -2252,7 +2255,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			enemyCritChance = enemyCritChance / 100 * enemyCritChance
 		end
 		output["EnemyCritChance"] = enemyCritChance
-		local enemyCritDamage = m_max(((env.configInput["enemyCritDamage"] or env.configPlaceholder["enemyCritDamage"] or 0) + enemyDB:Sum("BASE", nil, "CritMultiplier")) * (1 + enemyDB:Sum("INC", { flags = ModFlag.Hit }, "CritMultiplier") / 100), 0)
+		local enemyCritDamage = m_max(((env.configInput["enemyCritDamage"] or env.configPlaceholder["enemyCritDamage"] or 0) + enemyDB:Sum("BASE", nil, "CritMultiplier")) * calcLib.mod(enemyDB, { flags = ModFlag.Hit }, "CritMultiplier"), 0)
 		output["EnemyCritEffect"] = 1 + enemyCritChance / 100 * (enemyCritDamage / 100) * (1 - output.CritExtraDamageReduction / 100)
 		local enemyCfg = {keywordFlags = NOT64(KeywordFlag.MatchAll)} -- Match all keywordFlags parameter for enemy min-max damage mods
 		local enemyDamageConversion = {}

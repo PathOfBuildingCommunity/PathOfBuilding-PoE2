@@ -580,6 +580,74 @@ Fireball 20/0  1
 		assert.are.equal("Feeding Frenzy II", wolfGroups[1].gemList[2].nameSpec)
 	end)
 
+	it("imports item-triggered skills with their socketed supports", function()
+		build.importTab.controls.charImportItemsClearItems.state = true
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		local belt = makeImportItem("Plate Belt", "Belt")
+		belt.name = "Solerai's Radiance"
+		belt.frameType = 3
+		belt.grantedSkills = { { name = "Grants Skill", values = { { "Level 19 Blazing Glare", 25 } } } }
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ belt }, {
+			makeGemEntry(false, "Blazing Glare", 19, {
+				makeGemEntry(true, "Cooldown Recovery II", 1),
+				makeGemEntry(true, "Elemental Discharge", 1),
+				makeGemEntry(true, "Execute III", 1),
+				makeGemEntry(true, "Elemental Penetration", 1),
+			}),
+			makeGemEntry(false, "Spark", 20),
+		}))
+		runCallback("OnFrame")
+		local matches = { }
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.gemList[1] and group.gemList[1].skillId == "BlazingGlarePlayer" then
+				table.insert(matches, group)
+			end
+		end
+		assert.are.equal(1, #matches)
+		assert.are.equal("Belt", matches[1].slot)
+		assert.is_not_nil(matches[1].sourceItem)
+		assert.is_true(matches[1].gemList[1].fromItem)
+		assert.are.equal(5, #matches[1].gemList)
+		assert.are.equal("Cooldown Recovery II", matches[1].gemList[2].nameSpec)
+		assert.are.equal("Elemental Discharge", matches[1].gemList[3].nameSpec)
+		assert.are.equal("Execute III", matches[1].gemList[4].nameSpec)
+		assert.are.equal("Elemental Penetration", matches[1].gemList[5].nameSpec)
+		assert.is_falsy(build.importTab.charImportStatus:find("unrecognised", 1, true))
+		local spark
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.gemList[1] and group.gemList[1].nameSpec == "Spark" then spark = group end
+		end
+		assert.is_not_nil(spark)
+		assert.is_falsy(spark.gemList[1].fromItem)
+	end)
+
+	it("keeps supports on an item-granted Crater separate from Crater support", function()
+		local hammer = makeImportItem("Fortified Hammer", "Weapon2")
+		hammer.grantedSkills = { { name = "Grants Skill", values = { { "Level 18 Crater", 25 } } } }
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ hammer }, {
+			makeGemEntry(false, "Crater", 18, { makeGemEntry(true, "Execute III", 1), makeGemEntry(true, "Cooldown Recovery II", 1) }),
+			makeGemEntry(false, "Leap Slam", 12, { makeGemEntry(true, "Crater", 1) }),
+		}))
+		runCallback("OnFrame")
+
+		local crater, slam = unpack(build.skillsTab.socketGroupList)
+		assert.are.equal("Weapon 1 Swap", crater.slot)
+		assert.are.equal("TriggeredCraterFromEnduranceChargePlayer", crater.gemList[1].skillId)
+		assert.are.equal("Execute III", crater.gemList[2].nameSpec)
+		assert.are.equal("Cooldown Recovery II", crater.gemList[3].nameSpec)
+		assert.are.equal("SupportCraterPlayer", slam.gemList[2].skillId)
+	end)
+
+	it("does not import an item-triggered skill without its source item", function()
+		build.importTab.controls.charImportItemsClearItems.state = true
+		build.importTab.controls.charImportItemsClearSkills.state = true
+		build.importTab:ImportItemsAndSkills(buildImportPayload({}, {
+			makeGemEntry(false, "Blazing Glare", 19),
+		}))
+		assert.is_truthy(build.importTab.charImportStatus:find("unrecognised", 1, true))
+		main:ClosePopup()
+	end)
+
 	it("downlevels item-granted skills to meet attribute requirements", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true

@@ -459,8 +459,6 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			row.sourceName = row.mod.source:match("Pantheon:(.+)")
 		elseif sourceType == "Spectre" then
 			row.sourceName = row.mod.source:match("Spectre:(.+)")
-		elseif sourceType == "Quest" then
-			row.sourceName = row.mod.source:match("Quest:(.+)")
 		elseif sourceType == "Custom" then
 			row.sourceName = row.mod.source:match("Custom:(.+)")
 		elseif sourceType == "Rune" then
