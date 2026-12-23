@@ -20,6 +20,10 @@ return function(mod, flag, skill)
 	skill("durationTertiary", nil),
 	div = 1000,
 },
+["sand_disk_hit_frequency_ms"] = {
+	skill("hitTimeOverride", nil),
+	div = 1000,
+},
 ["spell_minimum_base_physical_damage"] = {
 	skill("PhysicalMin", nil),
 },
