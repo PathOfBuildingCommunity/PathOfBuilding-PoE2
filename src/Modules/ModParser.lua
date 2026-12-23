@@ -2957,6 +2957,9 @@ local specialModList = {
 	["gain %d+ rage on hit with attacks, no more than once every [%d%.]+ seconds"] = {
 		flag("Condition:CanGainRage"),
 	},
+	["gain %d+ valour for every metre travelled"] = { flag("Condition:CanGainValour") },
+	["gain %d+ valour every %d+ seconds while a rare or unique monster is in your presence"] = { flag("Condition:CanGainValour") },
+	["gain %d+ valour per %d+ glory consumed"] = { flag("Condition:CanGainValour") },
 	["gain %d+ rage on attack hit"] = {
 		flag("Condition:CanGainRage"),
 	},

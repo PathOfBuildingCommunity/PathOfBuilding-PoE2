@@ -7,6 +7,31 @@ describe("TestDefence", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 	
+	it("caps current Valour and restores configured Rage when Valour is gone", function()
+		local input = build.configTab.input
+		input.customMods = "+1000 to Armour\n+1000 to Evasion Rating\nGain 1 Rage on Attack Hit\nGain 1 Valour for every metre travelled"
+		input.multiplierRage = 25
+		local function withValour(amount)
+			input.multiplierValour = amount
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local base = withValour(0)
+		assert.equals(25, base.Rage)
+		local capped = withValour(50)
+		assert.equals(40, capped.Valour)
+		assert.equals(0, capped.Rage)
+		assert.equals(round(base.Armour * 1.4), capped.Armour)
+		assert.equals(round(base.Evasion * 1.4), capped.Evasion)
+		assert.equals(25, withValour(0).Rage)
+		build.skillsTab:PasteSocketGroup("Skeletal Reaver 20/0  1")
+		runCallback("OnFrame")
+		assert.is_not_nil(build.calcsTab.mainEnv.minion)
+		assert.is_true(build.configTab.varControls.multiplierValour:shown())
+	end)
+
 	local function pob1and2Compat()
 		build.configTab.input.customMods = build.configTab.input.customMods.."\n\z
 		+18 to life\n\z
