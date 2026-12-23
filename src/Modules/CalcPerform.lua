@@ -1481,11 +1481,11 @@ function calcs.perform(env, skipEHP)
 		for _, v in ipairs(conditions) do
 			local conditionName = string.format("Condition:%s", v.condition)
 			if v.applyToEnemy then
-				enemyDB:NewMod(v.condition, "FLAG", true)
-				enemyDB:NewMod(conditionName, "FLAG", true)
+				enemyDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				enemyDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			else
-				modDB:NewMod(v.condition, "FLAG", true)
-				modDB:NewMod(conditionName, "FLAG", true)
+				modDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				modDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			end
 		end
 	end
