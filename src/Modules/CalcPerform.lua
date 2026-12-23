@@ -590,6 +590,9 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
 			end
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+				condList["UsedGlorySkillInPast20Sec"] = true
+			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
 				condList["Channelling"] = true
 			end
