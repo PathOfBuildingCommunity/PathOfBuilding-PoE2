@@ -447,8 +447,8 @@ local configSettings = {
 		modList:NewMod("Multiplier:StoicismCap", "BASE", 20, "Config")
 	end },
 	{ label = "Parry:", ifFlag = "CanParry" },
-	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "The Parry debuff grants:\n\tEnemies take 50% more Attack Damage", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config")
+	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "Parried enemies cannot Evade Attacks and take 50% more Attack Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config", { type = "Condition", var = "CannotParry", neg = true })
 	end },
 	{ label = "Perforate:", ifSkill = "Perforate", includeTransfigured = true },
 	{ var = "perforateSpikeOverlap", type = "count", label = "# of Overlapping Spikes:", tooltip = "Affects the DPS of Perforate in Blood Stance.\nMaximum is limited by the number of Spikes of Perforate.", ifSkill = "Perforate", includeTransfigured = true, apply = function(val, modList, enemyModList)

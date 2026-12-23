@@ -3016,13 +3016,22 @@ describe("TestSkills", function()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 
-		-- Test general debuff
+		-- Compare damage at full accuracy, then give the enemy enough evasion to avoid attacks.
+		build.configTab.input.enemyEvasion = 0
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.equals(100, build.calcsTab.mainOutput.HitChance)
 		local preParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.is_true(preParryDmg > 0)
+		build.configTab.input.enemyEvasion = 1000
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.is_true(build.calcsTab.mainOutput.HitChance < 100)
 		build.configTab.configSets[1].input.parryActive = true
 		build.configTab:BuildModList()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
+		assert.equals(100, build.calcsTab.mainOutput.HitChance)
 		local postParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.near(preParryDmg * 1.5, postParryDmg, 1e-5)
 		
