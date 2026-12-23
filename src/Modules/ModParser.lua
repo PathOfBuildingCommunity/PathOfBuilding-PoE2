@@ -4281,6 +4281,9 @@ local specialModList = {
 		flag("ColdCanBleed"),
 		flag("LightningCanBleed"),
 	},
+	["(%a+) damage from hits also contributes to flammability and ignite magnitudes"] = function(_, type) return {
+		flag(firstToUpper(type).."CanIgnite")
+	} end,
 	["(%a+) damage also contributes to bleeding magnitude"] = function(_, type) return {
 		flag(firstToUpper(type).."CanBleed")
 	} end,
