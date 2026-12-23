@@ -977,6 +977,9 @@ Huge sets the radius to 11.
 	{ var = "conditionUsedManaFlaskInPast8Sec", type = "check", label = "Used a ^x7070FFMana ^7Flask in past 8 Seconds?", ifCond = "UsedManaFlaskInPast8Sec", tooltip = "Having a Mana flask active also counts as having used one in the past 8 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsedManaFlaskInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "bloodwellChargesConsumed", type = "countAllowZero", label = "Flask charges consumed for Bloodwell:", ifFlag = "Bloodwell", tooltip = "Bloodwell grants 1% of Damage as Extra Physical Damage per 10 Flask charges consumed.\nIf not specified, the Flask is assumed to be used at maximum charges.", apply = function(val, modList, enemyModList)
+		modList:NewMod("BloodwellChargesConsumed", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionNoLifeFlaskUsesLeft", type = "check", label = "Are you out of Life Flask uses?", ifCond = "NoLifeFlaskUsesLeft", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:NoLifeFlaskUsesLeft", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
