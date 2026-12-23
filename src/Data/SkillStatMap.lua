@@ -3251,6 +3251,12 @@ return function(mod, flag, skill)
 ["chance_to_gain_1_more_charge_%"] = {
 	mod("AdditionalChargeChance", "BASE", nil)
 },
+["sunder_armor_break_extra_magnitude"] = {
+	skill("sunderedArmourMagnitude", nil),
+},
+["support_hits_inflict_sundered_armour_on_hit"] = {
+	flag("CanSunderArmour"),
+},
 ["apply_X_armour_break_on_hit"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 	mod("ArmourBreakPerHit", "BASE", nil),

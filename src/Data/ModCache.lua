@@ -2989,7 +2989,7 @@ c["18 to 28 Physical Thorns damage"]={{[1]={flags=32,keywordFlags=0,name="Physic
 c["18% chance for Spell Skills to fire 2 additional Projectiles"]={{[1]={flags=2,keywordFlags=0,name="TwoAdditionalProjectilesChance",type="BASE",value=18}},nil}
 c["18% chance to Maim on Hit"]={{}," to Maim  "}
 c["18% chance to Shock"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockChance",type="BASE",value=18}},nil}
-c["18% chance to Sunder Fully Broken Armour on hit"]={{[1]={[1]={includeTransfigured=true,skillName="Sunder",type="SkillName"},flags=4,keywordFlags=0,name="Armour",type="BASE",value=18}}," toFully Broken   "}
+c["18% chance to Sunder Fully Broken Armour on hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanSunderArmour",type="FLAG",value=true}},nil}
 c["18% chance to double Projectiles of Merging Skills"]={{[1]={flags=0,keywordFlags=0,name="ProjectileCount",type="BASE",value=18}}," to double  of Merging Skills "}
 c["18% chance when you Reload a Crossbow to be immediate"]={{[1]={flags=0,keywordFlags=0,name="InstantReloadChance",type="BASE",value=18}},nil}
 c["18% increased Area of Effect for Attacks"]={{[1]={flags=1,keywordFlags=0,name="AreaOfEffect",type="INC",value=18}},nil}
@@ -3177,8 +3177,7 @@ c["20% chance to Maim on Hit"]={{}," to Maim  "}
 c["20% chance to Poison on Hit"]={{[1]={flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=20}},nil}
 c["20% chance to Poison on Hit with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="PoisonChance",type="BASE",value=20}},nil}
 c["20% chance to Poison on Hit with this weapon"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="PoisonChance",type="BASE",value=20}},nil}
-c["20% chance to Sunder Fully Broken Armour on hit"]={{[1]={[1]={includeTransfigured=true,skillName="Sunder",type="SkillName"},flags=4,keywordFlags=0,name="Armour",type="BASE",value=20}}," toFully Broken   "}
-c["20% chance to Sunder Fully Broken Armour on hit Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},[3]={div=25,stat="Str",type="PerStat"},[4]={includeTransfigured=true,skillName="Sunder",type="SkillName"},flags=8196,keywordFlags=0,name="Armour",type="BASE",value=20}}," toFully Broken    have 5% chance to Trigger Molten Shower  "}
+c["20% chance to Sunder Fully Broken Armour on hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanSunderArmour",type="FLAG",value=true}},nil}
 c["20% chance to Trigger Level 16 Molten Burst on Melee Hit"]={{}," to Trigger Level 16 Molten Burst  "}
 c["20% chance to Trigger Level 20 Shade Form when you Use a Socketed Skill"]={{}," to Trigger Level 20 Shade Form when you Use a Socketed Skill "}
 c["20% chance to Trigger Level 20 Summon Volatile Anomaly on Kill"]={{}," to Trigger Level 20 Summon Volatile Anomaly  "}
@@ -5001,8 +5000,8 @@ c["45% increased Energy Shield Recharge Rate if you've Blocked Recently"]={{[1]=
 c["45% increased Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=45}},nil}
 c["45% increased Global Damage"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
 c["45% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=45}},nil}
-end)();(function()
 c["45% increased Life Regeneration Rate while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=45}},nil}
+end)();(function()
 c["45% increased Magnitude of Critical Weakness inflicted"]={{}," Magnitude of Critical Weakness inflicted "}
 c["45% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",threshold=1,type="MultiplierThreshold",upper=true,var="PoisonStacks"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=45}},nil}
 c["45% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=45}},nil}
@@ -8848,7 +8847,6 @@ c["Freezes targets with Opening Blows 50% less Freeze Duration on Enemies"]={nil
 c["Frenzy or Power Charge"]={nil,"Frenzy or Power Charge "}
 c["Frostbite has no Reservation if Cast as an Aura"]={{[1]={[1]={type="SkillId"},[2]={skillType=39,type="SkillType"},[3]={neg=true,skillType=109,type="SkillType"},flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="manaReservationFlat",value=0}},[2]={[1]={type="SkillId"},[2]={skillType=39,type="SkillType"},[3]={neg=true,skillType=109,type="SkillType"},flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="lifeReservationFlat",value=0}},[3]={[1]={type="SkillId"},[2]={skillType=39,type="SkillType"},[3]={neg=true,skillType=109,type="SkillType"},flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="manaReservationPercent",value=0}},[4]={[1]={type="SkillId"},[2]={skillType=39,type="SkillType"},[3]={neg=true,skillType=109,type="SkillType"},flags=0,keywordFlags=0,name="SkillData",type="LIST",value={key="lifeReservationPercent",value=0}}},nil}
 c["Fully Armour Broken enemies you kill with Hits Shatter"]={nil,"Fully Armour Broken enemies you kill with Hits Shatter "}
-c["Fully Broken Armour"]={nil,"Fully Broken Armour "}
 c["Fully Broken Armour you inflict also increases Cold and Lightning Damage Taken from Hits"]={{[1]={flags=0,keywordFlags=0,name="ArmourBreakColdDamageTaken",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ArmourBreakLightningDamageTaken",type="FLAG",value=true}},nil}
 c["Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"]={{[1]={flags=0,keywordFlags=0,name="ArmourBreakFireDamageTaken",type="FLAG",value=true}},nil}
 c["Fully Broken Armour you inflict increases all Damage Taken from Hits instead"]={{[1]={[1]={effectName="ImplodingImpacts",effectType="Buff",type="GlobalEffect"},flags=0,keywordFlags=0,name="FullyBrokenArmourIncreasesAllDamageFromHits",type="FLAG",value=true}},nil}
@@ -10003,9 +10001,9 @@ c["Hits Ignore enemy Cold Resistance"]={{[1]={flags=0,keywordFlags=0,name="Ignor
 c["Hits Ignore enemy Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="IgnoreLightningResistance",type="FLAG",value=true}},nil}
 c["Hits Impale Frozen Enemies 5 times"]={nil,"Hits Impale Frozen Enemies 5 times "}
 c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
-end)();(function()
 c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={nil,"Break Armour equal to 50% of Physical Damage "}
+end)();(function()
 c["Hits against you Break Armour equal to 60% of Physical Damage"]={nil,"Break Armour equal to 60% of Physical Damage "}
 c["Hits against you have 12% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-12}}}},nil}
 c["Hits against you have 15% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
@@ -10204,7 +10202,7 @@ c["Inflict Fire Exposure on Shocking an Enemy Inflict Lightning Exposure on Crit
 c["Inflict Haunted for 6 seconds on Blinding an enemy"]={nil,"Inflict Haunted for 6 seconds on Blinding an enemy "}
 c["Inflict Lightning Exposure on Critical Hit"]={nil,"Inflict Lightning Exposure on Critical Hit "}
 c["Inflict Sundered Armour on Knocking back enemies with"]={nil,"Inflict Sundered Armour on Knocking back enemies with "}
-c["Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour"]={nil,"Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour "}
+c["Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanSunderArmour",type="FLAG",value=true}},nil}
 c["Inflicts Bleeding on Hit"]={nil,"Inflicts Bleeding on Hit "}
 c["Inflicts Bleeding on Hit 5 to 10 Physical Thorns damage"]={{[1]={flags=4,keywordFlags=0,name="PhysicalMin",type="BASE",value=5},[2]={flags=4,keywordFlags=0,name="PhysicalMax",type="BASE",value=10}},"Inflicts Bleeding   "}
 c["Inflicts Corrupted Blood equal to 30% of Physical Hit Damage"]={nil,"Inflicts Corrupted Blood equal to 30% of Physical Hit Damage "}

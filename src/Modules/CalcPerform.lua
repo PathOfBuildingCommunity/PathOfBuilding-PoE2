@@ -940,8 +940,10 @@ local function doActorMisc(env, actor)
 			local effect = 5 * (100 + modDB:Sum("INC", nil, "WitherEffectOnSelf")) / 100 * modDB:More(nil, "WitherEffectOnSelf")
 			modDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
-		if enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
-			local effect = 25 * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
+		-- The player and friendly minions share one enemy modifier database.
+		if actor == env.player and enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
+			local sundered = enemyDB:Flag(nil, "Condition:SunderedArmour") and (modDB:Max(nil, "SunderedArmourMagnitude") or data.gameConstants.SunderedArmourIncreasedPhysicalDamageTaken)
+			local effect = (25 + (sundered or 0)) * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
 			if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then
 				enemyDB:NewMod("DamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
 			else
@@ -2857,6 +2859,12 @@ function calcs.perform(env, skipEHP)
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
 			modDB:NewMod("ApplyCriticalWeakness", "FLAG", true)
+		end
+		if activeSkill.skillData.sunderedArmourMagnitude or activeSkill.skillModList:Flag(nil, "CanSunderArmour") then
+			modDB:NewMod("Condition:CanSunderArmour", "FLAG", true)
+			if activeSkill.skillData.sunderedArmourMagnitude then
+				modDB:NewMod("SunderedArmourMagnitude", "MAX", activeSkill.skillData.sunderedArmourMagnitude, activeSkill.activeEffect.grantedEffect.modSource)
+			end
 		end
 		if activeSkill.skillModList:Flag(nil, "CanParry") then
 			modDB:NewMod("CanParry", "FLAG", true)
