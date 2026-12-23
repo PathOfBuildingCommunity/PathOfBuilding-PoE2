@@ -2270,6 +2270,13 @@ for _, gem in ipairs(gems) do
 		gemIdLookup[gemName] = grantedEffect.id
 	end
 end
+-- Some item skills have no gem entry. Keep only unambiguous item effects.
+local itemSkillByName = { }
+for id, effect in pairs(data.skills) do
+	if effect.fromItem and not effect.support then
+		itemSkillByName[effect.name] = itemSkillByName[effect.name] == nil and id or false
+	end
+end
 local function grantedExtraSkill(name, level, noSupports)
 	name = name:gsub(" skill","")
 	local skillId = gemIdLookup[name]
@@ -2279,6 +2286,11 @@ local function grantedExtraSkill(name, level, noSupports)
 		if ammoId and data.skills[ammoId].baseTypeName and data.skills[ammoId].baseTypeName:lower() == name then
 			skillId = ammoId
 		end
+	end
+	if skillId and data.skills[skillId].support then
+		-- Bone Shrapnel's active effect is named Bone Shrapnel Explosion.
+		local gem = data.gems[data.gemForSkill[data.skills[skillId]]]
+		skillId = itemSkillByName[gem.secondaryEffectName or gem.name]
 	end
 	if skillId then
 		return {
