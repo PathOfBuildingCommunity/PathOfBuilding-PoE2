@@ -1554,6 +1554,12 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 			local mod = findItemMod(itemMod.id)
 			-- Describe the stats as non-advanced lines
 			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local radiusPrefix = mod and data.jewelRadiusNodeTypePrefixes[mod.nodeType]
+			if radiusPrefix then
+				for i, line in ipairs(lines) do
+					lines[i] = radiusPrefix .. line
+				end
+			end
 			local advancedLines, ranges = getAdvancedModLines(mod, lines)
 			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
 			for i, line in ipairs(advancedLines) do

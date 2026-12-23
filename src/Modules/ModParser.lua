@@ -7320,7 +7320,7 @@ local jewelOtherFuncs = {
 		end
 	end,
 	-- Time-Lost Jewels / Against the Darkness ----
-	["(%d+)%% (%a+) Effect of Small Passive Skills in Radius$"] = function(num, direction)
+	["^(%d+)%% (%a+) Effect of Small Passive Skills in Radius$"] = function(num, direction)
 		local value = direction == "reduced" and -tonumber(num) or tonumber(num)
 		return function(node, out, data)
 			if node and node.type == "Normal" and not node.isAttribute then
@@ -7329,7 +7329,7 @@ local jewelOtherFuncs = {
 			end
 		end
 	end,
-	["(%d+)%% increased Effect of Notable Passive Skills in Radius$"] = function(num)
+	["^(%d+)%% increased Effect of Notable Passive Skills in Radius$"] = function(num)
 		return function(node, out, data)
 			if node and node.type == "Notable" then
 				out:NewMod("JewelNotablePassiveSkillEffect", "INC", tonumber(num), data.modSource, { type = "GlobalEffect", effectType = "Global", unscalable = true })
@@ -7374,7 +7374,7 @@ local jewelOtherFuncs = {
 		end
 	end,
 	--------
-	["(%d+)%% increased Effect of non%-Keystone Passive Skills in Radius"] = function(num)
+	["^(%d+)%% increased Effect of non%-Keystone Passive Skills in Radius"] = function(num)
 		return function(node, out, data)
 			if node and node.type ~= "Keystone" and node.type ~= "ClassStart" then
 				out:NewMod("PassiveSkillEffect", "INC", tonumber(num), data.modSource)
