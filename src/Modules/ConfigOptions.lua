@@ -930,11 +930,12 @@ Huge sets the radius to 11.
 	{ var = "multiplierDefiance", type = "count", label = "Defiance:", ifMult = "Defiance", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Defiance", "BASE", m_min(val, 10), "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "multiplierValour", type = "count", label = "Valour:", ifFlag = "Condition:CanGainValour",
-		tooltip = "Set your current Valour after gains have removed any Rage or Darkness. Each point grants 1% more Armour and Evasion, up to 40 Valour by default.\nWhile you have Valour, you cannot gain Rage or Darkness. Clear Valour to use the configured Rage value.", apply = function(val, modList, enemyModList)
+	{ var = "multiplierValour", type = "count", label = "Valour:", ifFlag = "Condition:CanGainValour", compareStat = "Valour",
+		tooltip = "Set your current Valour after removing any Rage or Darkness.\nEach point grants 1% more Armour and Evasion.\nWhile you have Valour, you cannot gain Rage or Darkness.\nClear Valour to use the configured Rage value.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Valour", "BASE", val, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainValour" })
 	end },
-	{ var = "multiplierRage", type = "count", label = "^xFF9922Rage:", ifPlayerFlag = "Condition:CanGainRage", tooltip = "Base Maximum ^xFF9922Rage ^7is 30, and inherently grants 1% More Attack Damage per 1 ^xFF9922Rage^7\nYou lose 5 ^xFF9922Rage ^7every second if you have not been Hit or gained ^xFF9922Rage ^7in the last 4 seconds.", apply = function(val, modList, enemyModList)
+	{ var = "multiplierRage", type = "count", label = "^xFF9922Rage:", ifPlayerFlag = "Condition:CanGainRage", compareStat = "Rage",
+		tooltip = "Each point of ^xFF9922Rage ^7inherently grants 1% more Attack Damage.\nBy default, you lose 5 ^xFF9922Rage ^7per second after 4 seconds without being Hit or gaining ^xFF9922Rage^7.\nWhile you have Valour, your configured ^xFF9922Rage ^7has no effect.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:RageStack", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainRage" }, { type = "Condition", var = "HaveValour", neg = true })
 	end },
 	{ var = "multiplierMinionRage", type = "count", label = "Minion ^xFF9922Rage:", ifMinionFlag = "Condition:CanGainRage", tooltip = "Sets the Minion's current Rage.\nRage is capped at Minion's Maximum Rage.", apply = function(val, modList, enemyModList) modList:NewMod("MinionModifier", "LIST", { mod = modLib.createMod("Multiplier:RageStack", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainRage" }) }, "Config")
