@@ -6310,14 +6310,17 @@ skills["SupportRefractionPlayer"] = {
 			label = "Refraction I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			baseMods = {
+				flag("Condition:RefractivePlatingActive", { type = "Condition", var = "BannerPlanted" }, { type = "Condition", var = "EnduringLegacy", neg = true }),
+			},
 			statMap = {
 				["support_tempered_valour_%_armour_to_apply_to_elemental_damage"] = {
-					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating" }, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
-					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating" }, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
-					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating"}, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
+					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
 				},
 				["support_tempered_valour_deflection_rating_%_of_evasion_rating"] = {
-					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating" }, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
+					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
 				},
 			},
 			baseFlags = {
@@ -6351,14 +6354,17 @@ skills["SupportRefractionPlayerTwo"] = {
 			label = "Refraction II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			baseMods = {
+				flag("Condition:RefractivePlatingActive", { type = "Condition", var = "BannerPlanted" }, { type = "Condition", var = "EnduringLegacy", neg = true }),
+			},
 			statMap = {
 				["support_tempered_valour_%_armour_to_apply_to_elemental_damage"] = {
-					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating" }, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
-					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating" }, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
-					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating"}, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
+					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
 				},
 				["support_tempered_valour_deflection_rating_%_of_evasion_rating"] = {
-					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating" }, { type = "MultiplierThreshold", var = "ValourStacks", thresholdVar = "RefractionMinimumValour" }),
+					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
 				},
 			},
 			baseFlags = {

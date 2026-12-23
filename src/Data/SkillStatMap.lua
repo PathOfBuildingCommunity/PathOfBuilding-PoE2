@@ -3091,6 +3091,12 @@ return function(mod, flag, skill)
 ["brand_cannot_be_recalled"] = {
 	flag("Condition:CannotRecallBrand"),
 },
+-- Enduring Legacy grants the socketed banner's aura without placing the banner.
+["enduring_legacy_aura_effect_+%_final"] = {
+	flag("Condition:EnduringLegacy"),
+	value = true,
+},
+
 -- Crossbow
 ["reload_speed_+%"] = {
 	mod("ReloadSpeed", "INC", nil),
