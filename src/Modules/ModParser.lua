@@ -497,6 +497,7 @@ local modNameList = {
 	["stun duration on you"] = "StunDuration",
 	["stun threshold"] = "StunThreshold",
 	["ailment and stun threshold"] = { "StunThreshold", "AilmentThreshold" },
+	["stun and ailment threshold"] = { "StunThreshold", "AilmentThreshold" },
 	["block recovery"] = "BlockRecovery",
 	["enemy stun threshold"] = "EnemyStunThreshold",
 	["stun duration"] = "EnemyStunDuration",
@@ -1380,7 +1381,7 @@ local preFlagList = {
 	["^slam skills [hd][ae][va][el] "] = { tag = { type = "SkillType", skillType = SkillType.Slam } },
 	["^warcry skills have "] = { tag = { type = "SkillType", skillType = SkillType.Warcry } },
 	["^non%-curse aura skills have "] = { tagList = { { type = "SkillType", skillType = SkillType.Aura }, { type = "SkillType", skillType = SkillType.AppliesCurse, neg = true } } },
-	["^non%-channelling skills have "] = { tag = { type = "SkillType", skillType = SkillType.Channel, neg = true } },
+	["^non%-channelling skills [hd][ae][va][el] "] = { tag = { type = "SkillType", skillType = SkillType.Channel, neg = true } },
 	["^non%-channelling spells "] = { keywordFlags = KeywordFlag.Spell, tag = { type = "SkillType", skillType = SkillType.Channel, neg = true } },
 	["^non%-channelling spells [hd][ae][va][el] "] = { flags = ModFlag.Spell, tag = { type = "SkillType", skillType = SkillType.Channel, neg = true } },
 	["^non%-vaal skills deal "] = { tag = { type = "SkillType", skillType = SkillType.Vaal, neg = true } },
@@ -1912,6 +1913,8 @@ local modTagList = {
 	["while elusive"] = { tag = { type = "Condition", var = "Elusive" } },
 	["gain elusive"] = { tag = { type = "Condition", varList = { "CanBeElusive", "Elusive" } } },
 	["while you have arcane surge"] = { tag = { type = "Condition", var = "AffectedByArcaneSurge" } },
+	["while you have a soul"] = { tag = { type = "MultiplierThreshold", var = "SoulEater", threshold = 1 } },
+	["per soul"] = { tag = { type = "Multiplier", var = "SoulEater" } },
 	["while you have cat's stealth"] = { tag = { type = "Condition", var = "AffectedByCat'sStealth" } },
 	["while in stealth"] = { tag = { type = "Condition", var = "InStealth" } },
 	["if stealth has broken recently"] = { tag = { type = "Condition", var = "StealthBrokenRecently" } },
@@ -2507,6 +2510,7 @@ local specialModList = {
 		mod("SpellBlockChance", "MORE", -30),
 	},
 	["(%d+)%% global chance to blind enemies on hit"] = function(num) return { mod("BlindChance", "BASE", num) } end,
+	["blind chilled enemies on hit"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Blinded") }, { type = "ActorCondition", actor = "enemy", var = "Chilled" }) },
 	["(%d+)%% increased blind effect"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("BlindEffect", "INC", num) }), } end,
 	["(%d+)%% increased effect of blind from melee weapons"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("BlindEffect", "INC", num) }), } end,
 	["%+(%d+)%% chance to block spell damage for each (%d+)%% overcapped chance to block attack damage"] = function(num, _, div) return { mod("SpellBlockChance", "BASE", num, { type = "PerStat", stat = "BlockChanceOverCap", div = tonumber(div) }) } end,
@@ -2775,6 +2779,12 @@ local specialModList = {
 		flag("ManaLeechBasedOnElementalDamage"),
 		flag("Condition:NoManaLeechFromPhysicalDamage"),
 	},
+	["hits treat (%a+) enemy monster elemental resistance values as inverted"] = function(_, word)
+		local condition = statusToEffectMap[word]
+		if condition then
+			return { mod("HitsInvertEleResChance", "CHANCE", 100, { type = "ActorCondition", actor = "enemy", var = firstToUpper(word) })}
+		end
+	end,
 	-- Legacy support
 	["(%d+)%% chance to defend with double armour"] = function(numChance) return {
 		mod("ArmourDefense", "MAX", 100, "Armour Mastery: Max Calc", { type = "Condition", var = "ArmourMax" }),
@@ -2871,6 +2881,9 @@ local specialModList = {
 	} end,
 	["leeche?s? ([%d%.]+)%% of (%a+) attack damage as life"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num, nil, ModFlag.Attack, 0),
+	} end,
+	["leech ([%d%.]+)%% of (%a+) attack damage as life against ignited enemies"] = function(num, _, dmgType) return {
+		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num, nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 	} end,
 	["opening blows leech ([%d%.]+)%% of (%a+) attack damage as life"] = function(num, _, dmgType) return {
 		mod(firstToUpper(dmgType) .. "DamageLifeLeech", "BASE", num, nil, ModFlag.Attack, KeywordFlag.Hit, { type = "Condition", var = "OpeningBlow" }),
@@ -4117,6 +4130,7 @@ local specialModList = {
 	["enemies ignited by an attack burn (%d+)%% faster"] = function(num) return { mod("IgniteFaster", "INC", num, nil, ModFlag.Attack) } end,
 	["ignites you inflict with attacks deal damage (%d+)%% faster"] = function(num) return { mod("IgniteFaster", "INC", num, nil, ModFlag.Attack) } end,
 	["ignites you inflict deal damage (%d+)%% faster"] = function(num) return { mod("IgniteFaster", "INC", num) } end,
+	["ignites you inflict deal damage (%d+)%% faster per ignite you have inflicted recently, up to a maximum of (%d+)%%"] = function(num, _, limit) return { mod("IgniteFaster", "INC", num, { type = "Multiplier", var = "IgniteAppliedRecently", limit = tonumber(limit), limitTotal = true }) } end,
 	["ignites you inflict on blinded targets deal damage (%d+)%% faster"] = function(num) return { mod("IgniteFaster", "INC", num, { type = "ActorCondition", actor = "enemy", var = "Blinded" }) } end,
 	["(%d+)%% chance for ignites inflicted with lightning strike or frost blades to deal (%d+)%% more damage"] = function(num, _, more) return {
 		mod("Damage", "MORE", tonumber(more) * num / 100, nil, 0, KeywordFlag.Ignite, { type = "SkillName", skillNameList = { "Lightning Strike", "Frost Blades" }, includeTransfigured = true }),
@@ -4582,6 +4596,7 @@ local specialModList = {
 	["gain arcane surge after spending a total of (%d+) life"] = function(num) return {
 		mod("ExtraAura", "LIST", { mod = flag("Condition:ArcaneSurge")}, { type = "MultiplierThreshold", var = "LifeSpentRecently", threshold = num }),
 	} end,
+	["gain arcane surge when you use a mana flask"] = { flag("Condition:ArcaneSurge", { type = "Condition", var = "UsingManaFlask" }) },
 	["arcane surge grants more life regeneration rate instead of mana regeneration rate"] = { flag("ArcaneSurgeLifeRegen") },
 	["(%d+)%% chance to gain onslaught on killing hits with this weapon"] = { flag("Onslaught", { type = "Condition", var = "KilledRecently" }) },
 	["gain onslaught for (%d+) seconds on hit while at maximum frenzy charges"] = { flag("Onslaught", { type = "StatThreshold", stat = "FrenzyCharges", thresholdStat = "FrenzyChargesMax" }, { type = "Condition", var = "HitRecently" }) },
@@ -4595,6 +4610,7 @@ local specialModList = {
 	["your warcries do not grant buffs or charges to you"] = { flag("CannotGainWarcryBuffs") },
 	["(%d+)%% chance to inflict corrosion on hit with attacks"] = { flag("Condition:CanCorrode") },
 	["(%d+)%% chance to inflict withered for (%d+) seconds on hit"] = { flag("Condition:CanWither") },
+	["spells have a (%d+)%% chance to inflict withered for (%d+) seconds on hit"] = { flag("Condition:CanWither") },
 	["withered you inflict also increase[sd] chaos hit damage taken"] = { flag("WitheredAddsChaosHitDamageTaken") },
 	["melee weapon hits inflict (%d+) withered debuffs for (%d+) seconds"] = { flag("Condition:CanWither") },
 	["inflict withered for (%d+) seconds on hit if you've cast (.-) in the past (%d+) seconds"] = function (_, _, curse) return { flag("Condition:CanWither", { type = "Condition", var = "SelfCast"..curse:gsub("^%l", string.upper):gsub(" %l", string.upper):gsub(" ", "") }) } end,
@@ -4776,6 +4792,7 @@ local specialModList = {
 	["applies critical weakness to enemies every ([%d%.]+) seconds?"] = { flag("ApplyCriticalWeakness") },
 	["inflicts critical weakness on hit"] = { flag("ApplyCriticalWeakness") },
 	["apply (%d+) critical weakness to enemies when consuming a mark on them"] = { flag("ApplyCriticalWeakness") },
+	["critical hits with spells apply (%d+) stacks? of critical weakness"] = { flag("ApplyCriticalWeakness") },
 	["modifiers to minimum endurance charges instead apply to minimum brutal charges"] = { flag("MinimumEnduranceChargesEqualsMinimumBrutalCharges") },
 	["modifiers to minimum frenzy charges instead apply to minimum affliction charges"] = { flag("MinimumFrenzyChargesEqualsMinimumAfflictionCharges") },
 	["modifiers to minimum power charges instead apply to minimum absorption charges"] = { flag("MinimumPowerChargesEqualsMinimumAbsorptionCharges") },
@@ -5912,6 +5929,12 @@ local specialModList = {
 	["reserves (%d+)%% of life"] = function(num) return { mod("ExtraLifeReserved", "BASE", num) } end,
 	["(%d+)%% of cold damage taken as lightning"] = function(num) return { mod("ColdDamageTakenAsLightning", "BASE", num) } end,
 	["(%d+)%% of fire damage taken as lightning"] = function(num) return { mod("FireDamageTakenAsLightning", "BASE", num) } end,
+	["(%d+)%% of non%-fire damage is taken as fire damage"] = function(num) return {
+		mod("PhysicalDamageTakenAsFire", "BASE", num),
+		mod("ColdDamageTakenAsFire", "BASE", num),
+		mod("LightningDamageTakenAsFire", "BASE", num),
+		mod("ChaosDamageTakenAsFire", "BASE", num),
+	} end,
 	["(%d+)%% of fire and lightning damage from hits taken as cold damage during effect"] = function(num) return {
 		mod("FireDamageFromHitsTakenAsCold", "BASE", num, { type = "Condition", var = "UsingFlask" }),
 		mod("LightningDamageFromHitsTakenAsCold", "BASE", num, { type = "Condition", var = "UsingFlask" }),
