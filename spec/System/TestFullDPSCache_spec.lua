@@ -154,6 +154,22 @@ describe("TestFullDPSCache", function()
 		end
 	end)
 
+	it("keeps Hollow Palm Technique active for later attacks in Full DPS", function()
+		build.spec:AllocNode(build.spec.nodes[64601]) -- Hollow Palm Technique
+		build.itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nWayfarer Jacket"))
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("Ice Strike 20/0  1")
+		build.skillsTab.socketGroupList[1].includeInFullDPS = true
+		build.skillsTab.socketGroupList[2].includeInFullDPS = true
+		build.mainSocketGroup = 2
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equal("Ice Strike", output.SkillDPS[2].name)
+		assertClose(output.TotalDPS, output.SkillDPS[2].dps, "Ice Strike DPS")
+	end)
+
 	it("recalculates skills triggered by other skills", function()
 		local sparkGroup = buildTwoGroups()
 		build.spec:SelectClass(build.spec.tree.classNameMap["Monk"])
