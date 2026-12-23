@@ -201,11 +201,11 @@ local configSettings = {
 	{ var = "aspectOfTheSpiderWebStacks", type = "count", label = "# of Spider's Web Stacks:", ifSkill = "Aspect of the Spider", apply = function(val, modList, enemyModList)
 		modList:NewMod("ExtraSkillMod", "LIST", { mod = modLib.createMod("Multiplier:SpiderWebApplyStack", "BASE", val) }, "Config", { type = "SkillName", skillName = "Aspect of the Spider" })
 	end },
-	{ label = "Banner Skills:", ifSkill = { "Dread Banner", "War Banner", "Defiance Banner" } },
-	{ var = "bannerPlanted", type = "check", label = "Is Banner Planted?", ifSkill = { "Dread Banner", "War Banner", "Defiance Banner" }, apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:BannerPlanted", "FLAG", true, "Config")
-		-- Placing a Banner uses a Skill that requires Glory, and Banners have a base duration of 10 seconds
-		modList:NewMod("Condition:UsedGlorySkillInPast20Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	{ label = "Banner Skills:", ifSkillFlag = "canPlaceBanner" },
+	{ var = "bannerPlanted", type = "check", label = "Is Banner Planted?", ifSkillFlag = "canPlaceBanner", hideIfInvalid = true, apply = function(val, modList, enemyModList)
+		-- Enduring Legacy supplies the aura without placing its supported banners.
+		modList:NewMod("Condition:BannerAuraActive", "FLAG", true, "Config")
+		modList:NewMod("Condition:BannerPlanted", "FLAG", true, "Config", { type = "Condition", var = "EnduringLegacy", neg = true })
 	end },
 	{ label = "Unbound Avatar:", ifSkill = "Unbound Avatar" },
 	{ var = "Unbound", type = "check", label = "Are you Unbound?", ifSkill = "Unbound Avatar", apply = function(val, modList, enemyModList)

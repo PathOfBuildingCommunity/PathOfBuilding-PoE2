@@ -7240,7 +7240,7 @@ local function parseMod(line, order)
 		if misc.addToAura then
 			if misc.onlyAddToBanners then
 				for i, effectMod in ipairs(modList) do
-					modList[i] = mod("ExtraAuraEffect", "LIST", { mod = effectMod }, { type = "Condition", var = "BannerPlanted" }, { type = "SkillType", skillType = SkillType.Banner })
+					modList[i] = mod("ExtraAuraEffect", "LIST", { mod = effectMod }, { type = "SkillType", skillType = SkillType.Banner })
 				end
 			else
 				-- Modifiers that add effects to your auras

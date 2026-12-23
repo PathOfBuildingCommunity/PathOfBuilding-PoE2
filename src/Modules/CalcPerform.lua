@@ -590,7 +590,7 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
 			end
-			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] and not actor.mainSkill.skillModList:GetCondition("EnduringLegacy", actor.mainSkill.skillCfg) then
 				condList["UsedGlorySkillInPast20Sec"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
@@ -1523,6 +1523,13 @@ function calcs.perform(env, skipEHP)
 			skillFlags = activeSkill.activeEffect.statSetCalcs.skillFlags
 		else
 			skillFlags = activeSkill.activeEffect.statSet.skillFlags
+		end
+		if activeSkill.skillTypes[SkillType.Banner] and activeSkill.skillTypes[SkillType.CanGainGlory] and not skillFlags.disable then
+			-- Enduring Legacy supplies the aura without allowing the banner to be placed.
+			skillFlags.canPlaceBanner = not activeSkill.skillModList:GetCondition("EnduringLegacy", activeSkill.skillCfg)
+			if env.mode_combat and activeSkill.skillModList:GetCondition("BannerPlanted", activeSkill.skillCfg) then
+				modDB.conditions["UsedGlorySkillInPast20Sec"] = true
+			end
 		end
 		if not loyaltyRedirect and activeSkill.skillData.loyaltyRedirect and activeSkill.minion and not skillFlags.disable then
 			loyaltyRedirect = activeSkill.skillData.loyaltyRedirect

@@ -786,6 +786,9 @@ function ConfigTabClass:ConfigTab(build)
 					end
 					return innerLabel
 				end
+			end
+			-- Checkboxes still need their stat comparison while visible.
+			if not varData.hideIfInvalid or varData.type == "check" then
 				local outputCache = {}
 				local outputCacheRevision = nil
 				local function getComparisonOutput(inputs, cur, target)

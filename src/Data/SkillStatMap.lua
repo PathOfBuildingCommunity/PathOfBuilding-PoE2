@@ -3118,6 +3118,17 @@ return function(mod, flag, skill)
 ["brand_cannot_be_recalled"] = {
 	flag("Condition:CannotRecallBrand"),
 },
+
+-- Refraction
+["support_tempered_valour_%_armour_to_apply_to_elemental_damage"] = {
+	mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+	mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+	mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+},
+["support_tempered_valour_deflection_rating_%_of_evasion_rating"] = {
+	mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+},
+
 -- Crossbow
 ["reload_speed_+%"] = {
 	mod("ReloadSpeed", "INC", nil),
