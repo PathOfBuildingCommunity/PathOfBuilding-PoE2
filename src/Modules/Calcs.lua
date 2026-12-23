@@ -19,6 +19,7 @@ require("Modules.CalcActiveSkill")
 require("Modules.CalcDefence")
 require("Modules.CalcOffence")
 require("Modules.CalcTriggers")
+require("Modules.CalcPassiveReuse")
 
 -- Get the average value of a table -- note this is unused
 function math.average(t)
@@ -83,6 +84,7 @@ end
 ---@field weaponSet integer?
 ---@field mainSocketGroup integer?
 ---@field skipWeaponSetContexts boolean?
+---@field onUnallocatedLookup fun(nodes: table, nodeId: integer)? Called when setup looks up a passive that isn't allocated
 
 -- Get calculator for other changes (adding/removing nodes, items, gems, etc)
 ---@param build Build
@@ -103,18 +105,28 @@ function calcs.getMiscCalculator(build)
 		env.player.output.FullDotDPS = fullDPS.TotalDotDPS
 	end
 	local fastEnv
+	local passiveRecording
 	return function(override, useFullDPS, fastCalcOptions, skipEHP)
 		if fastCalcOptions then
 			if fastCalcOptions.fullDPSOnly and usedFullDPS and useFullDPS then
 				-- The caller only reads the FullDPS roll-up (e.g. sorting gems by Full DPS), and
 				-- calcFullDPS builds its own environments, so the main-skill pass can be skipped entirely.
-				-- The base-pass cache store lets skills with unchanged inputs reuse their captured results.
-				-- Only inert passes are safe to reuse across passive changes. The other inputs only cover in-place gem changes.
-				local fullDPSCache = not override and { store = fullDPSStore } or nil
-				if override and (override.addNodes or override.removeNodes) then
-					fullDPSCache = { store = fullDPSStore, inertOnly = true }
+				-- The ordinary skill cache only tracks in-place gem changes. For passive previews,
+				-- reuse the entire result if possible, otherwise only reuse inert skills.
+				local fullDPS
+				local specEnv = {
+					cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB,
+					fullDPSCache = not override and { store = fullDPSStore } or nil,
+				}
+				if fastCalcOptions.reusePassives and override and (override.addNodes or override.removeNodes) then
+					if passiveRecording == nil then
+						-- A failed recording disables reuse for the lifetime of this calculator.
+						passiveRecording = calcs.recordPassiveReuse(build, specEnv) or false
+					end
+					fullDPS = passiveRecording and calcs.getPassiveReuse(passiveRecording, override)
+					specEnv.fullDPSCache = { store = fullDPSStore, inertOnly = true }
 				end
-				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, fullDPSCache = fullDPSCache })
+				fullDPS = fullDPS or calcs.calcFullDPS(build, "CALCULATOR", override, specEnv)
 				return { SkillDPS = fullDPS.skills, FullDPS = fullDPS.combinedDPS, FullDotDPS = fullDPS.TotalDotDPS }
 			end
 			-- Accelerated pass for hot loops (e.g. gem dropdown DPS sorting): reuse the cached
