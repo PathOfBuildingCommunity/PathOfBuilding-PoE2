@@ -207,9 +207,6 @@ local configSettings = {
 		-- Placing a Banner uses a Skill that requires Glory, and Banners have a base duration of 10 seconds
 		modList:NewMod("Condition:UsedGlorySkillInPast20Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "bannerValour", type = "count", label = "Banner Valour (legacy):", tooltip = "Valour consumed by a legacy banner. Current banners use Glory.", ifOption = "bannerValour", apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:ValourStacks", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" })
-	end },
 	{ label = "Unbound Avatar:", ifSkill = "Unbound Avatar" },
 	{ var = "Unbound", type = "check", label = "Are you Unbound?", ifSkill = "Unbound Avatar", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Unbound", "FLAG", true, "Config")
