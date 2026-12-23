@@ -325,7 +325,7 @@ describe("TestSkills", function()
 		build.itemsTab:AddItem(shield, true)
 		gear["Weapon 1 Swap"].selItemId = mace.id
 		gear["Weapon 2 Swap"].selItemId = shield.id
-		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nEarthquake 12/10  1\nShield Wall 9/0  1\nSniper's Mark 8/0  1\nHeavy Swing 1/0  1\nFireball 10/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nEarthquake 12/10  1\nShield Wall 9/0  1\nSniper's Mark 8/0  1\nHeavy Swing 1/0  1\nFireball 10/0  1\nMedved's Felling 1/0  1")
 		local group = build.skillsTab.socketGroupList[1]
 		group.gemList[1].skillMinionItemSet = gear.id
 		group.includeInFullDPS = true
@@ -339,6 +339,7 @@ describe("TestSkills", function()
 		assert.equals(12, squire.mainSkill.activeEffect.level)
 		assert.equals(10, squire.mainSkill.activeEffect.quality)
 		assert.is_true(group.gemList[5].supportEffect.isSupporting[group.gemList[2]])
+		assert.is_true(group.gemList[7].supportEffect.isSupporting[group.gemList[2]])
 		local selector = build.skillsTab.gemSlots[5].nameSpec
 		selector:UpdateSortCache()
 		assert.is_true(selector.sortCache.canSupport["Default:" .. group.gemList[5].gemId])
