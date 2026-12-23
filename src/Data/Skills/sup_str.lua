@@ -1535,6 +1535,11 @@ skills["SupportBrutalityPlayerThree"] = {
 			label = "Pure Brutality",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_brutality_physical_damage_+%_final"] = {
+					mod("PhysicalDamage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
