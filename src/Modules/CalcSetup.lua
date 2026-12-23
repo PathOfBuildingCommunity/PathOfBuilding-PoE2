@@ -545,23 +545,39 @@ local function getGemModList(env, groupCfg, socketColor, socketNum)
 	return env.modDB:Tabulate("LIST", gemCfg, "GemProperty")
 end
 
+local skillTypeForKeyword = { }
+for name, skillType in pairs(SkillType) do
+	skillTypeForKeyword[name:lower()] = skillType
+end
+
+local function effectIsType(effect, keyword)
+	if effect.gemData then
+		return calcLib.gemIsType(effect, keyword, true)
+	end
+	-- Skills granted without a gem (e.g. by item mods) have no gem tags, so their skill types decide
+	local skillTypes = effect.grantedEffect.skillTypes
+	return keyword == "all" or keyword == "grants_active_skill"
+		or (keyword == "elemental" and (skillTypes[SkillType.Fire] or skillTypes[SkillType.Cold] or skillTypes[SkillType.Lightning]))
+		or (skillTypeForKeyword[keyword] and skillTypes[skillTypeForKeyword[keyword]])
+end
+
 local function applyGemMods(effect, modList)
 	for _, mod in ipairs(modList) do
 		local match = true
 		local value = mod.value
 		if value.keywordList then
 			for _, keyword in ipairs(value.keywordList) do
-				if not calcLib.gemIsType(effect, keyword, true) then
+				if not effectIsType(effect, keyword) then
 					match = false
 					break
 				end
 			end
-		elseif not calcLib.gemIsType(effect, value.keyword, true) then
+		elseif not effectIsType(effect, value.keyword) then
 			match = false
 		end
 		if value.gemRequirements then
 			for req, val in pairs(value.gemRequirements) do
-				match = match and effect.gemData[req] > val
+				match = match and effect.gemData and effect.gemData[req] > val
 			end
 		end
 		if match then
@@ -2469,6 +2485,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 										groupCfg.dexterityGems = (groupCfg.dexterityGems or 0) + (gemInstance.gemData.tags.dexterity and 1 or 0)
 										groupCfg.strengthGems = (groupCfg.strengthGems or 0) + (gemInstance.gemData.tags.strength and 1 or 0)
 									end
+								elseif group.sourceItem and #grantedEffect.levels > 1 then
+									-- Item skills without a gem still gain levels from global modifiers; single-level skills have no other level to use
+									applyGemMods(activeEffect, propertyModList)
 								end
 								if env.mode == "MAIN" then
 									gemInstance.displayEffect = activeEffect
