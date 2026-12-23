@@ -2417,10 +2417,9 @@ function calcs.offence(env, actor, activeSkill)
 		["ESPercentPerMinute"] = { type = "ES", upfront = false, percent = true, text = "ES/s", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 	}
 
-	-- Since 1.0, inherently triggered skills without a cost of their own have no cost, so added costs (e.g. Archmage) don't apply
-	local ownCost = activeSkill.activeEffect.grantedEffectLevel.cost
-	local inherentlyFree = activeSkill.skillTypes[SkillType.InbuiltTrigger] and not (ownCost and next(ownCost))
-	if not skillModList:Flag(skillCfg, "HasNoCost") and not inherentlyFree then
+	-- Skills without a base cost have no cost, so added costs (e.g. Archmage) don't apply. A base cost of 0 is still a cost.
+	local baseCosts = activeSkill.activeEffect.grantedEffectLevel.cost
+	if not skillModList:Flag(skillCfg, "HasNoCost") and baseCosts and next(baseCosts) then
 		--Support cost multipliers are calculated first and rounded down after 4 digits
 		local mult = floor(skillModList:More(skillCfg, "SupportManaMultiplier"), 4)
 		-- First pass to calculate base costs. Used for cost conversion (e.g. Petrified Blood)
