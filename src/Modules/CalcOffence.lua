@@ -1245,10 +1245,10 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	local lightRadiusToArea = skillModList:Sum("BASE", skillCfg, "LightRadiusAppliesToAreaOfEffect")
 	local lightRadiusToIgnite = skillModList:Flag(skillCfg, "LightRadiusAppliesToIgniteMagnitude")
-	if lightRadiusToArea or lightRadiusToIgnite then
+	if lightRadiusToArea ~= 0 or lightRadiusToIgnite then
 		for _, value in ipairs(skillModList:Tabulate("INC", skillCfg, "LightRadius")) do
 			local mod = value.mod
-			if lightRadiusToArea then
+			if lightRadiusToArea ~= 0 then
 				skillModList:NewMod("AreaOfEffect", "INC", m_floor(mod.value * lightRadiusToArea / 100), mod.source, mod.flags, mod.keywordFlags, unpack(mod))
 			end
 			if lightRadiusToIgnite then
