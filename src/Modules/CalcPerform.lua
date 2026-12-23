@@ -1521,7 +1521,7 @@ function calcs.perform(env, skipEHP)
 		end
 		if skillFlags.totem then
 			local override = env.player.mainSkill.skillModList:Override(env.player.mainSkill.skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit" )
-			local extraTotemLimit = env.player.mainSkill.skillTypes[SkillType.Limit] and env.player.mainSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "AdditionalSkillLimit") or 0
+			local extraTotemLimit = env.player.mainSkill.skillTypes[SkillType.Limit] and env.player.mainSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "SkillLimit") or 0
 			local limit = override or ((env.player.mainSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit" ) + extraTotemLimit) * calcLib.mod(env.player.mainSkill.skillModList, env.player.mainSkill.skillCfg, "ActiveTotemLimit"))
 			output.ActiveTotemLimit = m_max(limit, output.ActiveTotemLimit or 0)
 			output.TotemsSummoned = modDB:Override(nil, "TotemsSummoned") or output.ActiveTotemLimit

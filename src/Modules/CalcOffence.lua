@@ -2103,7 +2103,7 @@ function calcs.offence(env, actor, activeSkill)
 				total = s_format("= %.2f ^8per second", output.TotemPlacementSpeed),
 			})
 		end
-		local extraTotemLimit = activeSkill.skillTypes[SkillType.Limit] and skillModList:Sum("BASE", skillCfg, "AdditionalSkillLimit") or 0
+		local extraTotemLimit = activeSkill.skillTypes[SkillType.Limit] and skillModList:Sum("BASE", skillCfg, "SkillLimit") or 0
 		output.ActiveTotemLimit = skillModList:Override(skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") or ((skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") + extraTotemLimit) * calcLib.mod(skillModList, skillCfg, "ActiveTotemLimit"))
 		output.TotemsSummoned = env.modDB:Override(nil, "TotemsSummoned") or output.ActiveTotemLimit
 		if breakdown then
