@@ -854,6 +854,12 @@ function PassiveTreeClass:GetNodeTargetSize(node)
 			['overlay'] = { width = math.floor(100 * self.scaleImage), height = math.floor(100 * self.scaleImage) },
 			width = math.floor(54  * self.scaleImage), height = math.floor( 54  * self.scaleImage)
 		}
+	elseif node.isQuestReward then
+		return {
+			['overlay'] = { width = math.floor(80 * self.scaleImage), height = math.floor(80 * self.scaleImage) },
+			['number'] = { width = math.floor(46 * self.scaleImage), height = math.floor(46 * self.scaleImage) },
+			width = math.floor(72 * self.scaleImage), height = math.floor(72 * self.scaleImage)
+		}
 	elseif node.type == "Notable"then
 		return {
 			['effect'] =  { width = math.floor(380 * self.scaleImage), height = math.floor(380 * self.scaleImage) },

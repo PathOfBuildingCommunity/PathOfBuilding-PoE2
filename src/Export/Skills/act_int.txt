@@ -829,6 +829,9 @@ end,
 #set GlacialCascadeLastSpikePlayer
 #flags auto -melee
 statMap = {
+	["active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" })
+	},
 	["active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique", neg = true })
 	},
@@ -1882,6 +1885,17 @@ statMap = {
 #skill JaggedEdgePlayer
 #set JaggedEdgePlayer
 #flags auto
+statMap = {
+	["skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage"] = {
+		mod("PhysicalMin", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+	},
+	["skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"] = {
+		mod("PhysicalMax", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+	},
+	["skill_buff_grants_maximum_jagged_edges_+"] = {
+		mod("Multiplier:JaggedEdgeShardsLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -2101,6 +2115,12 @@ statMap = {
 
 #skill SpiritsOfSoleraiSpell
 #set SpiritsOfSoleraiSpell
+#flags auto
+#mods
+#skillEnd
+
+#skill AbyssalPactPlayer
+#set AbyssalPactPlayer
 #flags auto
 #mods
 #skillEnd

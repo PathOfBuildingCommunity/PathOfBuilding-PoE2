@@ -3,12 +3,28 @@
 return {
 -- Weapon: Crossbow
 [[
+Ancestral Arbalest
+Piercing Crossbow
+League: Conquerors of Wraeclast
+Implicits: 1
+Bolts Pierce 1 additional target
+{tags:physical_damage,damage,physical,attack}(75-110)% increased Physical Damage
++(30-50) to Spirit
+{tags:resource,life}(25-50)% increased Totem Life
+{tags:physical_damage,damage,physical,attack}Hits with this weapon have (1-2) to (3-4) Added Physical Damage per 10 Spirit
+100% increased Reservation Efficiency of Totem Skills
+Place up to your Totem Limit when placing a Ballista Totem
+{tags:damage}Ancestral Bond
+]],[[
 Double Vision
 Dyad Crossbow
+Version: Pre 1.0.0
+Version: Current
 League: Rise of the Abyssal
-Implicits: 2
+Implicits: 3
 Grants Skill: Level (1-20) Gemini Surge
-Rain Skills fire an additional Projectile
+{version:1}Loads an additional bolt
+{version:2}Rain Skills fire an additional Projectile
 {tags:physical_damage,damage,physical,attack}Adds (14-21) to (25-37) Physical Damage
 {tags:attack,critical}+5% to Critical Hit Chance
 {tags:attack,speed}(15-25)% increased Reload speed
@@ -17,10 +33,12 @@ Rain Skills fire an additional Projectile
 ]],[[
 The Last Lament
 Desolate Crossbow
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 Implicits: 2
 Grants Skill: Level (1-20) Compose Requiem
-(15-25)% increased Cooldown Recovery Rate
+{version:2}(15-25)% increased Cooldown Recovery Rate
 {tags:physical_damage,damage,physical,attack}(250-300)% increased Physical Damage
 {tags:attack,speed}(10-20)% increased Attack Speed
 {tags:attack,speed}(40-60)% reduced Reload speed
@@ -40,6 +58,18 @@ Variant: Current
 {variant:1}Attacks Chain an additional time
 {variant:2}Attacks Chain 2 additional times
 ]],[[
+Penance
+Conscripted Instrument
+League: Conquerors of Wraeclast
+Implicits: 1
+Grants Skill: Level (1-20) Load Graven Stakes
+{tags:physical_damage,damage,physical,attack}(250-300)% increased Physical Damage
+{tags:speed}(30-50)% increased Projectile Speed
+{tags:attack,speed}(20-30)% reduced Attack Speed
+You can apply +(10-15) Maximum Impales on targets
+Inactive Ammunition Skills Overload a bolt every second
+Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres
+]],[[
 Rampart Raptor
 Tense Crossbow
 Implicits: 1
@@ -52,14 +82,18 @@ expend Ammunition if you've Reloaded Recently
 ]],[[
 Redemption
 Trarthan Cannon
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 Implicits: 2
-(25-35)% increased Cooldown Recovery Rate for Grenade Skills
 {tags:skill}Cannot load or fire Ammunition
+{version:2}(25-35)% increased Cooldown Recovery Rate for Grenade Skills
 {tags:physical_damage,damage,physical,attack}(300-400)% increased Physical Damage
 {tags:unmutatable,damage,critical}Hits with this Weapon have no Critical Damage Bonus
 (20-40)% reduced Cooldown Recovery Rate
-Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill
-Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
+{version:1}Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill
+{version:1}Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
+{version:2}Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill
+{version:2}Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
 ]],
 }

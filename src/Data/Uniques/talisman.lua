@@ -51,12 +51,15 @@ Grants Skill: Level (1-20) Cackling Companions
 Spiteful Floret
 Nettle Talisman
 League: Runes of Aldur
+Version: Pre 1.0.0
+Version: Current
 Implicits: 1
 Grants Skill: Level (1-20) Sanguine Revelry
 {tags:physical_damage,damage,physical,attack}(60-90)% increased Physical Damage
 {tags:attack,speed}(6-10)% increased Attack Speed
 {tags:attribute}+(7-14) to Strength
-{tags:bleed,physical,attack,ailment}50% chance to inflict Bleeding on Hit
+{version:1}{tags:bleed,physical,attack,ailment}(20-30)% chance to inflict Bleeding on Hit
+{version:2}{tags:bleed,physical,attack,ailment}50% chance to inflict Bleeding on Hit
 {tags:resource,life}Every 5 Rage also grants 5% of Damage taken Recouped as Life
 ]],[[
 Surge of the Tide

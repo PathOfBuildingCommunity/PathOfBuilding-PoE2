@@ -37,76 +37,6 @@ local function FullLifeTooltip(modList, build)
 	return out
 end
 
-local function questModsRewards(source, line, modList)
-	local strippedLine = StripEscapes(line):gsub("^[%s?]+", ""):gsub("[%s?]+$", "")
-	local mods, extra = modLib.parseMod(strippedLine)
-
-	if mods and not extra then
-		for i = 1, #mods do
-			local mod = mods[i]
-
-			if mod then
-				mod = modLib.setSource(mod, source)
-				modList:AddMod(mod)
-			end
-		end
-	end
-end
-
-local function addQuestModsRewardsConfigOptions(configSettings)
-	table.insert(configSettings, { section = "Quest Rewards", col = 3 })
-
-	-- Loop through sections of line to apply multiple mods
-	local function applyModsFromString(source, str, modList)
-		for line in tostring(str):gmatch("[^\r\n]+") do
-			if line ~= "" then
-				questModsRewards(source, line, modList)
-			end
-		end
-	end
-
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig == false then
-			goto continue
-		end
-		local key = "quest" .. quest.Description .. quest.Area .. quest.Info
-		local label = string.format("%s: %s", quest.Description, quest.Area)
-		local source = string.format("Quest:%s: %s", quest.Description, quest.Area)
-		if quest.Stat then
-			table.insert(configSettings, {
-				var = key,
-				label = label,
-				type = "check",
-				defaultState = true,
-				tooltip = "^x88FFFF" .. quest.Info .. "^7\n" .. quest.Stat,
-				apply = function(val, modList, enemyModList)
-					applyModsFromString(source, quest.Stat, modList)
-				end
-			})
-		elseif quest.Options then
-			local listOptions = { { label = "^1Nothing^7", val = "None" } }
-			for _, option in ipairs(quest.Options) do
-				table.insert(listOptions, { label = option, val = option })
-			end
-			table.insert(configSettings, {
-				var = key,
-				label = label,
-				type = "list",
-				list = listOptions,
-				defaultIndex = 1,
-				tooltip = "^x88FFFF" .. quest.Info .. "^7\nOne of the following:\n" .. table.concat(quest.Options, "\n"),
-				apply = function(val, modList, enemyModList)
-				if val == "None" then
-					return
-				end
-				applyModsFromString(source, val, modList)
-				end
-			})
-		end
-		::continue::
-	end
-end
-
 local configSettings = {
 	-- Section: General options
 	{ section = "General", col = 1 },
@@ -479,6 +409,10 @@ local configSettings = {
 	{ label = "Into the Breach:", ifSkill = "Into the Breach" },
 	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula collected (max 10).", ifSkill = "Into the Breach", defaultState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", m_min(val, 10), "Config")
+	end },
+	{ label = "Jagged Edge:", ifSkill = "Jagged Edge" },
+	{ var = "jaggedEdgeShards", type = "count", label = "# of Jagged Edge Shards:", ifSkill = "Jagged Edge", tooltip = "Each Shard grants added Physical Damage with Melee Attacks, up to the skill's maximum number of Shards.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:JaggedEdgeShards", "BASE", val, "Config")
 	end },
 	{ label = "Leylines:", ifSkill = "Leylines" },
 	{ var = "onLeyline", type = "check", label = "Are you on a Leyline?", ifSkill = "Leylines", apply = function(val, modList, enemyModList)
@@ -1042,6 +976,9 @@ Huge sets the radius to 11.
 	end },
 	{ var = "conditionUsedManaFlaskInPast8Sec", type = "check", label = "Used a ^x7070FFMana ^7Flask in past 8 Seconds?", ifCond = "UsedManaFlaskInPast8Sec", tooltip = "Having a Mana flask active also counts as having used one in the past 8 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsedManaFlaskInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "bloodwellChargesConsumed", type = "countAllowZero", label = "Flask charges consumed for Bloodwell:", ifFlag = "Bloodwell", tooltip = "Bloodwell grants 1% of Damage as Extra Physical Damage per 10 Flask charges consumed.\nIf not specified, the Flask is assumed to be used at maximum charges.", apply = function(val, modList, enemyModList)
+		modList:NewMod("BloodwellChargesConsumed", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionNoLifeFlaskUsesLeft", type = "check", label = "Are you out of Life Flask uses?", ifCond = "NoLifeFlaskUsesLeft", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:NoLifeFlaskUsesLeft", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
@@ -2362,7 +2299,5 @@ Huge sets the radius to 11.
 	-- Section: Custom mods
 	{ section = "Custom Modifiers", col = 1 },
 }
-
-addQuestModsRewardsConfigOptions(configSettings)
 
 return configSettings

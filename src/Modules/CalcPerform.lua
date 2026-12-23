@@ -870,6 +870,12 @@ local function doActorMisc(env, actor)
 			local effect = m_floor(30 * (1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100))
 			modDB:NewMod("PhysicalDamageGainAsChaos", "BASE", effect, "Chaotic Might")
 		end
+		if modDB:Flag(nil, "Bloodwell") then
+			local maxCharges = env.itemModDB.multipliers["ManaFlask2MaxCharges"] or 0
+			local charges = m_min(env.modDB:Override(nil, "BloodwellChargesConsumed") or maxCharges, maxCharges)
+			local effectMod = 1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100
+			modDB:NewMod("DamageGainAsPhysical", "BASE", m_floor(charges * data.gameConstants["BloodwellMagnitudePerChargesMultiplier"] * effectMod), "Bloodwell")
+		end
 		if modDB:Flag(nil, "Adrenaline") then
 			local effectMod = 1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100
 			modDB:NewMod("Damage", "INC", m_floor(100 * effectMod), "Adrenaline")
@@ -1481,11 +1487,11 @@ function calcs.perform(env, skipEHP)
 		for _, v in ipairs(conditions) do
 			local conditionName = string.format("Condition:%s", v.condition)
 			if v.applyToEnemy then
-				enemyDB:NewMod(v.condition, "FLAG", true)
-				enemyDB:NewMod(conditionName, "FLAG", true)
+				enemyDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				enemyDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			else
-				modDB:NewMod(v.condition, "FLAG", true)
-				modDB:NewMod(conditionName, "FLAG", true)
+				modDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				modDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			end
 		end
 	end
@@ -1937,13 +1943,17 @@ function calcs.perform(env, skipEHP)
 		for _, item in ipairs(orderedFlasks) do
 			flaskBuffsPerBase[item.baseName] = flaskBuffsPerBase[item.baseName] or {}
 			flaskBuffsPerBaseNonPlayer[item.baseName] = flaskBuffsPerBaseNonPlayer[item.baseName] or {}
-			flaskConditions["UsingFlask"] = true
-			flaskConditions["Using"..item.baseName:gsub("%s+", "")] = true
+			-- Mana flasks without recovery can be used, but never have an active flask effect
+			local hasFlaskEffect = item.flaskData.manaTotal ~= 0
+			if hasFlaskEffect then
+				flaskConditions["UsingFlask"] = true
+				flaskConditions["Using"..item.baseName:gsub("%s+", "")] = true
+			end
 			if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 				flaskConditions["UsingLifeFlask"] = true
 			end
 			if item.base.flask.mana then
-				flaskConditions["UsingManaFlask"] = true
+				flaskConditions[hasFlaskEffect and "UsingManaFlask" or "UsedManaFlaskInPast8Sec"] = true
 			end
 			if not onlyRecovery and not modDB:Flag(nil, "FlasksDoNotApplyToPlayer") then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
@@ -2000,12 +2010,13 @@ function calcs.perform(env, skipEHP)
 
 	local effectInc = modDB:Sum("INC", {actor = "player"}, "CharmEffect")
 	local effectIncMagic = modDB:Sum("INC", {actor = "player"}, "MagicCharmEffect")
-	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 3)
+	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6)
+
+	output.CharmLimit = charmLimit
 
 	-- charm breakdown
 	if breakdown then
 		output.CharmEffect = effectInc
-		output.CharmLimit = charmLimit
 	end
 
 
@@ -2059,6 +2070,7 @@ function calcs.perform(env, skipEHP)
 			return (a.id or 0) < (b.id or 0)
 		end)
 		local cannotUseCharms = modDB:Flag(nil, "CannotUseCharms")
+		local originalCharmLimit = charmLimit
 		for _, item in ipairs(orderedCharms) do
 			if charmLimit <= 0 then
 				break
@@ -2072,7 +2084,13 @@ function calcs.perform(env, skipEHP)
 				calcCharmMods(item, item.baseName, item.buffModList, item.modList, charmBuffs, charmBuffsPerBase)
 			end
 		end
-		output.EmptyCharms = charmLimit
+		local equippedCount = 0
+		if env.equippedCharms then
+			for _ in pairs(env.equippedCharms) do
+				equippedCount = equippedCount + 1
+			end
+		end
+		output.EmptyCharms = m_max(0, originalCharmLimit - equippedCount)
 		for charmCond, status in pairs(charmConditions) do
 			modDB.conditions[charmCond] = status
 		end
@@ -3416,9 +3434,10 @@ function calcs.perform(env, skipEHP)
 	end
 	modDB.multipliers["CurseOnEnemy"] = #cursesInCurseSlots
 	for _, slot in ipairs(curseSlots) do
-		enemyDB.conditions["Cursed"] = true
 		if slot.isMark then
 			enemyDB.conditions["Marked"] = true
+		else
+			enemyDB.conditions["Cursed"] = true
 		end
 		if slot.modList then
 			enemyDB:AddList(slot.modList)

@@ -16,6 +16,55 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("applies a sixth active charm and caps charm capacity at six", function()
+		local itemsTab = build.itemsTab
+		local baseFireResist = build.calcsTab.mainOutput.FireResist
+		local belt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 7 Charm Slots")
+		itemsTab:AddItem(belt)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(itemsTab.slots["Charm 6"]:IsShown())
+		local charmBases = { "Thawing Charm", "Staunching Charm", "Antidote Charm", "Dousing Charm", "Grounding Charm", "Ruby Charm" }
+		for index, baseName in ipairs(charmBases) do
+			local item = new("Item"):Item("Rarity: Normal\n" .. baseName)
+			itemsTab:AddItem(item)
+			itemsTab.slots["Charm " .. index].controls.activate.changeFunc(true)
+		end
+		runCallback("OnFrame")
+
+		assert.are.equal(6, build.calcsTab.calcsOutput.CharmLimit)
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+
+		local sixthId = itemsTab.slots["Charm 6"].selItemId
+		local smallerBelt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 4 Charm Slots")
+		itemsTab:EquipItemInSet(smallerBelt, itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+		assert.is_true(itemsTab.slots["Charm 4"]:IsShown())
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.is_false(itemsTab.slots["Charm 5"]:IsShown())
+		assert.are.equal(0, itemsTab.slots["Charm 5"].selItemId)
+		assert.are.equal(0, itemsTab.activeItemSet["Charm 6"].selItemId)
+		assert.is_false(itemsTab.slots["Charm 6"].active)
+		assert.is_not_nil(itemsTab.items[sixthId])
+		assert.are.equal(baseFireResist, build.calcsTab.mainOutput.FireResist)
+
+		itemsTab:Undo()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(sixthId, itemsTab.slots["Charm 6"].selItemId)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+
+		itemsTab.slots.Belt:SetSelItemId(0)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(itemsTab.slots["Charm 3"]:IsShown())
+		assert.is_false(itemsTab.slots["Charm 4"]:IsShown())
+		for index = 1, 6 do
+			assert.are.equal(0, itemsTab.slots["Charm " .. index].selItemId)
+		end
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }
@@ -47,6 +96,31 @@ describe("TestItemsTab", function()
 			end
 		end
 		comparison:revert()
+	end)
+
+	it("filters Craft Item bases by label, implicit and charm buff", function()
+		build.itemsTab:CraftItem()
+		local controls = main.popups[1].controls
+		main:ClosePopup()
+
+		local function search(itemType, query)
+			local base = controls.base
+			base:ResetSearch()
+			controls.type:SetSel(isValueInArray(controls.type.list, itemType))
+			for char in query:gmatch(".") do
+				base:OnSearchChar(char)
+			end
+			local labels = { }
+			for index = 1, base:GetDropCount() do
+				labels[index] = base.list[base:DropIndexToListIndex(index)].label
+			end
+			return labels
+		end
+
+		assert.same({ "Ruby Ring" }, search("Ring", "ruby fire resistance"))
+		assert.same({ "Thawing Charm" }, search("Charm", "immune to freeze"))
+		assert.same({ "Runeforged Ornate Buckler (Level 65)", "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler"))
+		assert.same({ "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler level 54 parry"))
 	end)
 
 	describe("Crafted affix limits", function()
@@ -929,6 +1003,15 @@ Ruby]])
 		end)
 
 		describe("Augments", function ()
+			local function darknessEnthroned()
+				for _, rawUnique in ipairs(data.uniques.belt) do
+					if rawUnique:match("^Darkness Enthroned") then
+						return rawUnique
+					end
+				end
+				error("Darkness Enthroned not found")
+			end
+
 			local rune = "Greater Robust Rune"
 
 			local existingItemText = string.format([[
@@ -1034,7 +1117,7 @@ Ruby]])
 			end)
 
 			it("uses variant socket types for valid augments", function ()
-				for _, itemRaw in ipairs({ data.uniques.belt[6], data.uniques.body[1] }) do
+				for _, itemRaw in ipairs({ darknessEnthroned(), data.uniques.body[1] }) do
 					local item = new("Item"):Item(itemRaw)
 					build.itemsTab:SetDisplayItem(item)
 					build.itemsTab.controls.displayItemVariant:SetSel(1) -- Helmet
@@ -1070,7 +1153,7 @@ Ruby]])
 			end)
 
 			it("restricts augments that cannot be socketed in jewellery", function()
-				local item = new("Item"):Item(data.uniques.belt[6])
+				local item = new("Item"):Item(darknessEnthroned())
 				assert.matches("Darkness Enthroned", item.name, nil, true)
 				item.variant = 2 -- Body Armour
 				item:BuildModList()

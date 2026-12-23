@@ -381,6 +381,7 @@ data.cursePriority = {
 data.keystones = {
 	"Acrobatics",
 	"Ancestral Bond",
+	"Arcane Archery",
 	"Avatar of Fire",
 	"Blackflame Covenant",
 	"Blood Magic",
@@ -391,11 +392,14 @@ data.keystones = {
 	"Dance with Death",
 	"Eldritch Battery",
 	"Elemental Equilibrium",
+	"Embrace the Night",
+	"Emergency Aid",
 	"Eternal Youth",
 	"Giant's Blood",
 	"Glancing Blows",
 	"Heartstopper",
 	"Hollow Palm Technique",
+	"Indomitable Will",
 	"Iron Reflexes",
 	"Lord of the Wilds",
 	"Mind Over Matter",
@@ -414,6 +418,7 @@ data.keystones = {
 	"Walker of the Wilds",
 	"Whispers of Doom",
 	"Wildsurge Incantation",
+	"Withering Disintegration",
 	"Zealot's Oath",
 }
 
@@ -1269,14 +1274,25 @@ for name, list in pairs(data.itemBasesByName) do
 			type = type .. ": " .. base.subType
 		end
 		local label = #visible > 1 and name .. " (" .. data.getItemBaseDistinction(base, visible) .. ")" or name
+		local searchFilter = label
+		if base.implicit then
+			searchFilter = searchFilter .. " " .. base.implicit
+		end
+		local flaskOrCharm = base.flask or base.charm
+		if flaskOrCharm and flaskOrCharm.buff then
+			searchFilter = searchFilter .. " " .. t_concat(flaskOrCharm.buff, " ")
+		end
 		data.itemBaseLists[type] = data.itemBaseLists[type] or { }
-		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base })
+		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base, searchFilter = searchFilter })
 	end
 end
 data.itemBaseTypeList = { }
 for type, list in pairs(data.itemBaseLists) do
 	table.insert(data.itemBaseTypeList, type)
 	table.sort(list, function(a, b)
+		if a.name ~= b.name then
+			return a.name < b.name
+		end
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
 				return a.label < b.label
@@ -1298,10 +1314,20 @@ for oldName, newName in pairs(data.renamedBases) do
 	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
 end
 
+-- Accept the previous base name in saved builds and pasted items.
+data.itemBasesByName["Blessed Claymore"] = data.itemBasesByName["Vampiric Longsword"]
+
 -- Rare templates
 data.rares = LoadModule("Data/Rares")
 
 -- Uniques (loaded after version-specific data because reasons)
+data.renamedUniques = {
+	["Aerisvane's Wings"] = "Pledge of Absolution",
+	["Horns of Bynden"] = "Horns of Brynden",
+	["Infernoclasp"] = "Molten Tenet",
+	["Kingsguard"] = "The Biting Gale",
+	["The Dancing Mirage"] = "Vow of Naoma",
+}
 data.uniques = { }
 for _, type in pairs(itemTypes) do
 	data.uniques[type] = LoadModule("Data/Uniques/"..type)
@@ -1309,8 +1335,6 @@ end
 data.uniques['race'] = LoadModule("Data/Uniques/Special/race")
 LoadModule("Data/Uniques/Special/Generated")
 LoadModule("Data/Uniques/Special/New")
-
-data.questRewards = LoadModule("Data/QuestRewards")
 
 data.flavourText = LoadModule("Data/FlavourText")
 data.worldAreas = {}

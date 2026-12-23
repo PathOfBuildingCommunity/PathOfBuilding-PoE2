@@ -20,6 +20,10 @@ return function(mod, flag, skill)
 	skill("durationTertiary", nil),
 	div = 1000,
 },
+["sand_disk_hit_frequency_ms"] = {
+	skill("hitTimeOverride", nil),
+	div = 1000,
+},
 ["spell_minimum_base_physical_damage"] = {
 	skill("PhysicalMin", nil),
 },
@@ -1735,6 +1739,12 @@ return function(mod, flag, skill)
 ["active_skill_ignite_effect_+%_final"] = {
 	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
 },
+["support_stronger_ignites_hit_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit),
+},
+["support_stronger_ignites_ignite_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+},
 ["base_ignite_effect_+%"] = {
 	mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Ignite),
 },
@@ -1808,8 +1818,11 @@ return function(mod, flag, skill)
 ["base_deal_no_chaos_damage"] = {
 	flag("DealNoChaos"),
 },
+["base_deal_no_damage"] = {
+	flag("DealNoDamage"),
+},
 ["base_deal_no_damage_over_time"] = {
-	flag("DealNoDamage")
+	flag("DealNoDamageOverTime"),
 },
 ["all_damage_can_ignite"] = {
 	flag("PhysicalCanIgnite"),
@@ -2103,9 +2116,11 @@ return function(mod, flag, skill)
 },
 ["number_of_projectiles_cannot_be_modified"] = {
 	flag("NoAdditionalProjectiles"),
+	skill("fixedProjectileCount", true),
 },
 ["base_modifiers_to_projectile_count_do_not_apply"] = {
 	flag("NoAdditionalProjectiles"),
+	skill("fixedProjectileCount", true),
 },
 ["base_number_of_arrows"] = {
 	mod("ProjectileCount", "BASE", nil, 0, KeywordFlag.Arrow),
@@ -2116,6 +2131,7 @@ return function(mod, flag, skill)
 },
 ["base_number_of_projectiles"] = {
 	mod("ProjectileCount", "BASE", nil),
+	skill("extraBaseProjectiles", nil),
 	base = -1,
 },
 ["number_of_additional_projectiles"] = {
@@ -2280,7 +2296,7 @@ return function(mod, flag, skill)
 	mod("Speed", "INC", nil, ModFlag.Attack),
 },
 ["active_skill_attack_speed_+%_final"] = {
-	mod("Speed", "MORE", nil, ModFlag.Attack),
+	skill("attackSpeedFinal", nil),
 },
 ["base_attack_speed_+%_per_frenzy_charge"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "FrenzyCharge" }),
@@ -2918,6 +2934,12 @@ return function(mod, flag, skill)
 ["minion_command_skill_cooldown_speed_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("CooldownRecovery", "INC", nil, 0, 0, {type = "Condition", var = "CommandableSkill"}) }),
 },
+["gain_unholy_might_for_X_ms_on_command"] = {
+	flag("Condition:UnholyMight", { type = "GlobalEffect", effectType = "Buff", effectName = "Kurgal's Leash" }),
+},
+["minion_gain_unholy_might_for_X_ms_on_command"] = {
+	mod("MinionModifier", "LIST", { mod = flag("Condition:UnholyMight") }),
+},
 ["is_resummoning_minion"] = {
 	flag("RevivingMinion")
 },
@@ -3152,7 +3174,7 @@ return function(mod, flag, skill)
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),
 },
-["channel_end_duration_as_%_of_attack_time"] = {
+["channel_end_duration_as_%_of_use_time"] = {
 	skill("channelPercentOfAttackTime", nil),
 	div = 100,
 },
