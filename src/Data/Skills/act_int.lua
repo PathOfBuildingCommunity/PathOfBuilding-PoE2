@@ -25774,6 +25774,9 @@ skills["ClusterTrapPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
+			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
 				{ "inflict_impale_X_times_on_hit", 3 },
@@ -29592,6 +29595,9 @@ skills["PestilentVolleyPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
+			},
 			constantStats = {
 				{ "base_number_of_projectiles", 6 },
 				{ "total_projectile_spread_angle_override", 45 },
@@ -29670,6 +29676,9 @@ skills["PestilentVolleyPlayer"] = {
 				duration = true, -- duration stat with Duration type
 				fakeHit = true, -- display_skill_poisons_without_hit stat
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
 			},
 			constantStats = {
 				{ "total_projectile_spread_angle_override", 45 },
@@ -29750,6 +29759,9 @@ skills["PestilentVolleyPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
 			},
 			constantStats = {
 				{ "total_projectile_spread_angle_override", 45 },

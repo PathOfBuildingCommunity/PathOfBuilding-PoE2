@@ -30889,6 +30889,9 @@ skills["GravenStakesPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
+			},
 			constantStats = {
 				{ "action_required_target_facing_angle_tolerance_degrees", 90 },
 				{ "base_number_of_projectiles", 1 },

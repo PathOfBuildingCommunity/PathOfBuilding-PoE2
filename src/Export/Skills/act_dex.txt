@@ -210,6 +210,7 @@ statMap = {
 #skill ExplosiveSpearPlayer
 #set ExplosiveSpearPlayer
 #flags auto
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set ExplosiveSpearExplodePlayer
 #flags auto
@@ -662,6 +663,7 @@ statMap = {
 	["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = { },
 	["toxic_pustule_max_additional_burst_base_radius_+"] = { },
 },
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set ToxicGrowthBurstPlayer
 #flags auto

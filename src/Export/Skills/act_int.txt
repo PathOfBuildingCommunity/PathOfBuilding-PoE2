@@ -1724,6 +1724,7 @@ statMap = {
 #skill ClusterTrapPlayer
 #set ClusterTrapPlayer
 #flags auto
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set ClusterTrapBombletPlayer
 #flags auto
@@ -1937,6 +1938,7 @@ statMap = {
 		mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
 	},
 },
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set PestilentVolleyGasDegenPlayer
 #flags auto
@@ -1945,6 +1947,7 @@ statMap = {
 		mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
 	},
 },
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set PestilentVolleyGasExplosionPlayer
 #flags auto
@@ -1953,6 +1956,7 @@ statMap = {
 		mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
 	},
 },
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #skillEnd
 

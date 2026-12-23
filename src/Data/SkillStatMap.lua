@@ -960,7 +960,7 @@ return function(mod, flag, skill)
 	mod("DetonationTime", "INC", nil),
 },
 ["support_long_fuse_detonation_damage_+%_final"] = {
-	mod("Damage", "MORE", nil, 0, 0),
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "BeforeDetonation", neg = true }),
 },
 -- Damage
 ["damage_+%"] = {
