@@ -6406,9 +6406,6 @@ skills["TriggeredLivingLightningAttackPlayer"] = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
-				},
 			},
 			baseFlags = {
 				duration = true, -- duration stat on a minion summon, duration stat with Duration type
@@ -6532,9 +6529,6 @@ skills["TriggeredLivingLightningSpellPlayer"] = {
 			statMap = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
-				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -6689,9 +6683,6 @@ skills["TriggeredLivingLightningAttackPlayerTwo"] = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
-				},
 			},
 			baseFlags = {
 				duration = true, -- duration stat on a minion summon, duration stat with Duration type
@@ -6815,9 +6806,6 @@ skills["TriggeredLivingLightningSpellPlayerTwo"] = {
 			statMap = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
-				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
