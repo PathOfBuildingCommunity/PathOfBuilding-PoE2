@@ -327,6 +327,11 @@ statMap = {
 
 #skill SupportBrutalityPlayerThree
 #set SupportBrutalityPlayerThree
+statMap = {
+	["support_brutality_physical_damage_+%_final"] = {
+		mod("PhysicalDamage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
