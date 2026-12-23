@@ -1597,7 +1597,12 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				return
 			end
 		elseif itemData.inventoryId == "PassiveJewels" then
-			slotName = "Jewel ".. self.build.latestTree.jewelSlots[itemData.x + 1]
+			local socketNodeId = itemData.x and self.build.latestTree.jewelSlots[itemData.x + 1]
+			if socketNodeId then
+				slotName = "Jewel " .. socketNodeId
+			else
+				ConPrintf("Unrecognised jewel socket index in imported item: %s", tostring(itemData.x))
+			end
 		elseif itemData.inventoryId == "Flask" then
 			if itemData.x > 1 then
 				slotName = "Charm " .. (itemData.x - 1)
