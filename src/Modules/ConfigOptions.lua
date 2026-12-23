@@ -207,7 +207,7 @@ local configSettings = {
 		-- Placing a Banner uses a Skill that requires Glory, and Banners have a base duration of 10 seconds
 		modList:NewMod("Condition:UsedGlorySkillInPast20Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "bannerValour", type = "count", label = "Banner Valour:", tooltip = "The amount of valour consumed for the placed banner", ifSkill = { "Dread Banner", "War Banner", "Defiance Banner" }, apply = function(val, modList, enemyModList)
+	{ var = "bannerValour", type = "count", label = "Banner Valour (legacy):", tooltip = "Valour consumed by a legacy banner. Current banners use Glory.", ifOption = "bannerValour", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:ValourStacks", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Unbound Avatar:", ifSkill = "Unbound Avatar" },
@@ -940,8 +940,12 @@ Huge sets the radius to 11.
 	{ var = "multiplierDefiance", type = "count", label = "Defiance:", ifMult = "Defiance", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Defiance", "BASE", m_min(val, 10), "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierValour", type = "count", label = "Valour:", ifFlag = "Condition:CanGainValour",
+		tooltip = "Set your current Valour after gains have removed any Rage or Darkness. Each point grants 1% more Armour and Evasion, up to 40 Valour by default.\nWhile you have Valour, you cannot gain Rage or Darkness. Clear Valour to use the configured Rage value.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:Valour", "BASE", val, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainValour" })
+	end },
 	{ var = "multiplierRage", type = "count", label = "^xFF9922Rage:", ifPlayerFlag = "Condition:CanGainRage", tooltip = "Base Maximum ^xFF9922Rage ^7is 30, and inherently grants 1% More Attack Damage per 1 ^xFF9922Rage^7\nYou lose 5 ^xFF9922Rage ^7every second if you have not been Hit or gained ^xFF9922Rage ^7in the last 4 seconds.", apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:RageStack", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainRage" })
+		modList:NewMod("Multiplier:RageStack", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainRage" }, { type = "Condition", var = "HaveValour", neg = true })
 	end },
 	{ var = "multiplierSatiated", type = "count", label = "Satiated Stacks:", ifPlayerFlag = "Condition:CanGainSatiated", tooltip = "Satiated is a Buff that stacks up to 10 times, lasts 8 seconds and grants:\nGain 2% of Damage as Extra Physical Damage\n1% increased maximum Life", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:SatiatedStack", "BASE", val, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainSatiated" })
