@@ -1049,14 +1049,31 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 	end
 
 	-- search all nodes, ignoring ascendancies, sockets, etc.
+	local calcsTab = self.build.calcsTab
+	local selectedWeaponSet = calcsTab:GetPowerWeaponSet()
+	local branchWeaponSet = calcsTab.powerBranchWeaponSet or false
+	local powerPaths = calcsTab.powerPaths and calcsTab.powerPathsWeaponSet == selectedWeaponSet and calcsTab.powerPathsBranchWeaponSet == branchWeaponSet
+		and calcsTab.powerPaths
+		or (self.build.spec.BuildPowerPaths and self.build.spec:BuildPowerPaths(selectedWeaponSet, branchWeaponSet))
+	local grantedPassives = calcsTab.powerGrantedPassives or (calcsTab.mainEnv and calcsTab.mainEnv.grantedPassives)
 	for nodeId, node in pairs(self.build.spec.nodes) do
-		local isAlloc = node.alloc or self.build.calcsTab.mainEnv.grantedPassives[nodeId]
-		if self:IsPowerReportNode(node) then
+		local nodeMode = node.allocMode or 0
+		local activeInWeaponSet = not node.alloc or nodeMode == 0 or nodeMode == selectedWeaponSet
+		local isGranted = grantedPassives and grantedPassives[nodeId]
+		local isAlloc = (node.alloc and activeInWeaponSet) or isGranted
+		-- Nodes allocated only in another weapon set are neither allocated nor candidates in this set.
+		if (not node.alloc or activeInWeaponSet) and self:IsPowerReportNode(node) then
 			local pathDist
 			if isAlloc then
 				pathDist = #(node.depends or { }) == 0 and 1 or #node.depends
 			else
-				pathDist = node.power.distance or #(node.path or {}) == 0 and 1 or #node.path
+				pathDist = node.power.distance
+				if not pathDist and powerPaths then
+					pathDist = powerPaths.pathDist[node]
+				end
+				if not pathDist then
+					pathDist = #(node.path or {}) == 0 and 1 or #node.path
+				end
 			end
 			local nodePower = (node.power.singleStat or 0) * ((displayStat.pc or displayStat.mod) and 100 or 1)
 			local pathPower = not node.power.pathPowerPending and (node.power.pathPower or 0) / pathDist * ((displayStat.pc or displayStat.mod) and 100 or 1) or 0
