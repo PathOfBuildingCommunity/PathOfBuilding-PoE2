@@ -331,10 +331,9 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 		end
 	end
 
-	if hasExplode then
-		if modList:Flag(nil, "CanExplode") then
-			t_insert(env.explodeSources, node)
-		end
+	-- Keep the source available across weapon sets. ExplodeMod gates the damage.
+	if hasExplode and env.mode == "MAIN" then
+		t_insert(env.explodeSources, node)
 	end
 
 	for i, mod in ipairs(modList) do
@@ -746,16 +745,27 @@ local function itemHasResistModifier(item, resist)
 	return false
 end
 
-local thornsStats = { "PhysicalMin", "PhysicalMax", "FireMin", "FireMax", "ColdMin", "ColdMax", "LightningMin", "LightningMax", "ChaosMin", "ChaosMax" }
+local thornsStats = {
+	PhysicalMin = true, PhysicalMax = true,
+	FireMin = true, FireMax = true,
+	ColdMin = true, ColdMax = true,
+	LightningMin = true, LightningMax = true,
+	ChaosMin = true, ChaosMax = true,
+}
+
+local function modListHasThornsDamage(modList)
+	for _, mod in ipairs(modList) do
+		if mod.type == "BASE" and band(mod.flags or 0, ModFlag.Thorns) ~= 0 and thornsStats[mod.name] then
+			return true
+		end
+	end
+end
+
 local function modDBHasThornsDamage(modDB)
-	for _, stat in ipairs(thornsStats) do
+	for stat in pairs(thornsStats) do
 		local mods = modDB.mods[stat]
-		if mods then
-			for _, mod in ipairs(mods) do
-				if mod.type == "BASE" and band(mod.flags or 0, ModFlag.Thorns) ~= 0 then
-					return true
-				end
-			end
+		if mods and modListHasThornsDamage(mods) then
+			return true
 		end
 	end
 	return modDB.parent and modDBHasThornsDamage(modDB.parent)
@@ -1229,6 +1239,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 	end
 
 	-- Build and merge item modifiers, and create list of radius jewels
+	local hasWeaponThorns
 	if not accelerate.requirementsItems then
 		local grantedNodes = env.spec:CollectGrantedPassiveNodesFromItems(build.itemsTab, env.allocNodes, env.configInput.ignoreJewelLimits, override, nodesModsList, env.weaponSet)
 		if mode == "MAIN" then
@@ -1323,8 +1334,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 					t_insert(env.grantedSkillsItems, grantedSkill)
 				end
 			end
-			if item and item.baseModList and item.baseModList:Flag(nil, "CanExplode") then
-				t_insert(env.explodeSources, item)
+			if mode == "MAIN" and item and item.baseModList then
+				if item.baseModList:Flag(nil, "CanExplode") then
+					t_insert(env.explodeSources, item)
+				end
+				if slot.weaponSet and not hasWeaponThorns and modListHasThornsDamage(item.baseModList) then
+					hasWeaponThorns = true
+				end
 			end
 
 			if slot.weaponSet and slot.weaponSet ~= env.weaponSet then
@@ -2201,7 +2217,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			end
 
 			do
-				local hasThornsDamage = modDBHasThornsDamage(env.modDB)
+				local hasThornsDamage = hasWeaponThorns or modDBHasThornsDamage(env.modDB)
 				if not hasThornsDamage then
 					for _, socketGroup in pairs(build.skillsTab.socketGroupList) do
 						if socketGroup.source ~= "Thorns" and socketGroup.enabled ~= false then
