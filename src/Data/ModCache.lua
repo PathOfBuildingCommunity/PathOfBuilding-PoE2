@@ -1934,8 +1934,7 @@ c["10% increased effect of Arcane Surge on you"]={{[1]={flags=0,keywordFlags=0,n
 c["10% increased effect of Archon Buffs on you"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=10}},"  of Archon Buffs on you "}
 c["10% increased effect of Buffs on you"]={{[1]={flags=0,keywordFlags=0,name="BuffEffectOnSelf",type="INC",value=10}},nil}
 c["10% increased effect of Fully Broken Armour"]={{[1]={flags=0,keywordFlags=0,name="FullyBrokenArmourEffect",type="INC",value=10}},nil}
-c["10% increased effect of Intimidate"]={{[1]={[1]={includeTransfigured=true,skillName="Intimidate",type="SkillName"},flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=10}},"  of"}
-c["10% increased effect of Intimidate Empowered Attacks deal 35% increased Damage"]={{[1]={[1]={includeTransfigured=true,skillName="Intimidate",type="SkillName"},flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=10}},"  ofEmpowered Attacks deal 35% increased Damage "}
+c["10% increased effect of Intimidate"]={{[1]={flags=0,keywordFlags=0,name="IntimidateEffect",type="INC",value=10}},nil}
 c["10% increased maximum Energy Shield"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=10}},nil}
 c["10% increased maximum Life"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=10}},nil}
 c["10% increased maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="INC",value=10}},nil}
@@ -3474,8 +3473,7 @@ c["20% increased damage with Shades"]={{[1]={flags=0,keywordFlags=0,name="Damage
 c["20% increased duration of Ailments against enemies with Exposure"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="HasExposure"},flags=0,keywordFlags=0,name="EnemyAilmentDuration",type="INC",value=20}},nil}
 c["20% increased duration of Ailments you inflict against Cursed enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Cursed"},flags=0,keywordFlags=0,name="EnemyAilmentDuration",type="INC",value=20}},nil}
 c["20% increased effect of Fully Broken Armour"]={{[1]={flags=0,keywordFlags=0,name="FullyBrokenArmourEffect",type="INC",value=20}},nil}
-c["20% increased effect of Intimidate"]={{[1]={[1]={includeTransfigured=true,skillName="Intimidate",type="SkillName"},flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=20}},"  of"}
-c["20% increased effect of Intimidate Warcry Skills have 20% increased Area of Effect"]={{[1]={[1]={includeTransfigured=true,skillName="Intimidate",type="SkillName"},flags=0,keywordFlags=4,name="LocalEffect",type="INC",value=20}},"  of Skills have 20% increased Area of Effect "}
+c["20% increased effect of Intimidate"]={{[1]={flags=0,keywordFlags=0,name="IntimidateEffect",type="INC",value=20}},nil}
 c["20% increased effect of Non-Curse Auras from your Skills on your Minions"]={{[1]={flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={skillType=39,type="SkillType"},[2]={neg=true,skillType=69,type="SkillType"},flags=0,keywordFlags=0,name="AuraEffectOnSelf",type="INC",value=20}}}},nil}
 c["20% increased maximum Energy Shield"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=20}},nil}
 c["20% increased maximum Life"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=20}},nil}
@@ -4384,7 +4382,7 @@ c["30% increased effect of Arcane Surge on you"]={{[1]={flags=0,keywordFlags=0,n
 c["30% increased effect of Archon Buffs on you"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=30}},"  of Archon Buffs on you "}
 c["30% increased effect of Buffs on you"]={{[1]={flags=0,keywordFlags=0,name="BuffEffectOnSelf",type="INC",value=30}},nil}
 c["30% increased effect of Fully Broken Armour"]={{[1]={flags=0,keywordFlags=0,name="FullyBrokenArmourEffect",type="INC",value=30}},nil}
-c["30% increased effect of Intimidate inflicted by Boosted Skills"]={{[1]={[1]={includeTransfigured=true,skillName="Intimidate",type="SkillName"},flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=30}},"  ofinflicted by Boosted Skills "}
+c["30% increased effect of Intimidate inflicted by Boosted Skills"]={{[1]={flags=0,keywordFlags=0,name="BoostedIntimidateEffect",type="INC",value=30}},nil}
 c["30% increased maximum Energy Shield"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=30}},nil}
 c["30% increased maximum Energy Shield if you've consumed a Power Charge Recently"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovablePowerCharge"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=30}},nil}
 c["30% increased maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="INC",value=30}},nil}
@@ -5001,9 +4999,9 @@ c["45% increased Energy Shield Recharge Rate if you've Blocked Recently"]={{[1]=
 c["45% increased Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=45}},nil}
 c["45% increased Global Damage"]={{[1]={[1]={type="Global"},flags=0,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
 c["45% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=45}},nil}
-end)();(function()
 c["45% increased Life Regeneration Rate while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=45}},nil}
 c["45% increased Magnitude of Critical Weakness inflicted"]={{}," Magnitude of Critical Weakness inflicted "}
+end)();(function()
 c["45% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",threshold=1,type="MultiplierThreshold",upper=true,var="PoisonStacks"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=45}},nil}
 c["45% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=45}},nil}
 c["45% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=45}},nil}
@@ -7903,9 +7901,8 @@ c["Bolts fired by Crossbow Attacks have 30% chance to not expend Ammunition if y
 c["Bone Spells remove 1 Defiler if able to gain 30% increased Critical Hit Chance"]={nil,"Bone Spells remove 1 Defiler if able to gain 30% increased Critical Hit Chance "}
 c["Boosted Skills deal 15% increased Damage"]={nil,"Boosted Skills deal 15% increased Damage "}
 c["Boosted Skills have 8% increased Area of Effect"]={nil,"Boosted Skills have 8% increased Area of Effect "}
-c["Boosted Skills have a 25% chance to Intimidate on hit"]={nil,"Boosted Skills have a 25% chance to Intimidate on hit "}
-c["Boosted Skills have a 50% chance to Intimidate on hit"]={nil,"Boosted Skills have a 50% chance to Intimidate on hit "}
-c["Boosted Skills have a 50% chance to Intimidate on hit 30% increased effect of Intimidate inflicted by Boosted Skills"]={nil,"Boosted Skills have a 50% chance to Intimidate on hit 30% increased effect of Intimidate inflicted by Boosted Skills "}
+c["Boosted Skills have a 25% chance to Intimidate on hit"]={{[1]={flags=0,keywordFlags=0,name="BoostedIntimidateChance",type="BASE",value=25}},nil}
+c["Boosted Skills have a 50% chance to Intimidate on hit"]={{[1]={flags=0,keywordFlags=0,name="BoostedIntimidateChance",type="BASE",value=50}},nil}
 c["Bow Attacks Sacrifice a random Reviving Minion to fire 3 additional Arrows"]={nil,"Bow Attacks Sacrifice a random Reviving Minion to fire 3 additional Arrows "}
 c["Bow Attacks Sacrifice a random Reviving Minion to fire 3 additional Arrows Bow Attacks that Sacrifice a Minion are Pinning"]={nil,"Bow Attacks Sacrifice a random Reviving Minion to fire 3 additional Arrows Bow Attacks that Sacrifice a Minion are Pinning "}
 c["Bow Attacks consume 10% of your maximum Life Flask Charges if possible to deal added Physical damage equal to 10% of Flask's Life Recovery amount"]={{[1]={[1]={percent="10",stat="LifeFlaskRecovery",type="PercentStat"},flags=131073,keywordFlags=0,name="PhysicalMin",type="BASE",value=1},[2]={[1]={percent="10",stat="LifeFlaskRecovery",type="PercentStat"},flags=131073,keywordFlags=0,name="PhysicalMax",type="BASE",value=1}},nil}
@@ -8574,8 +8571,7 @@ c["Enemies Pinned by you cannot deal Critical Hits"]={nil,"you cannot deal Criti
 c["Enemies Pinned by you deal 25% reduced Damage"]={nil,"you deal 25% reduced Damage "}
 c["Enemies Pinned by you deal 25% reduced Damage Curses on Enemies Pinned by you do not expire"]={nil,"you deal 25% reduced Damage Curses on Enemies Pinned by you do not expire "}
 c["Enemies are Culled on Block"]={nil,"Enemies are Culled on Block "}
-c["Enemies are Intimidated for 4 seconds when you Immobilise them"]={nil,"Enemies are Intimidated for 4 seconds when you Immobilise them "}
-c["Enemies are Intimidated for 4 seconds when you Immobilise them 20% increased Immobilisation Buildup"]={nil,"Enemies are Intimidated for 4 seconds when you Immobilise them 20% increased Immobilisation Buildup "}
+c["Enemies are Intimidated for 4 seconds when you Immobilise them"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="Condition:Intimidated",type="FLAG",value=true}}}},nil}
 c["Enemies are Maimed for 4 seconds after becoming Unpinned"]={nil,"Enemies are Maimed for 4 seconds after becoming Unpinned "}
 c["Enemies do not block your movement for 4 seconds on Rampage"]={nil,"Enemies do not block your movement for 4 seconds on Rampage "}
 c["Enemies have Maximum Concentration equal to 30% of their Maximum Life"]={nil,"Enemies have Maximum Concentration equal to 30% of their Maximum Life "}
@@ -8653,7 +8649,7 @@ c["Enemies you Fully Armour Break cannot Regenerate Life"]={nil,"Enemies you Ful
 c["Enemies you Fully Armour Break cannot Regenerate Life Enemies you Fully Armour Break are Maimed"]={nil,"Enemies you Fully Armour Break cannot Regenerate Life Enemies you Fully Armour Break are Maimed "}
 c["Enemies you Heavy Stun are permanently Crushed"]={nil,"Enemies you Heavy Stun are permanently Crushed "}
 c["Enemies you Heavy Stun are permanently Crushed Enemies you Hinder are Dazed"]={nil,"Enemies you Heavy Stun are permanently Crushed Enemies you Hinder are Dazed "}
-c["Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"]={nil,"Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds "}
+c["Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"]={{[1]={[1]={type="Condition",var="Shapeshifted"},[2]={actor="enemy",type="ActorCondition",var="HeavyStunned"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="Condition:Intimidated",type="FLAG",value=true}}}},nil}
 c["Enemies you Hinder are Dazed"]={nil,"Enemies you Hinder are Dazed "}
 c["Enemies you Kill inflict 20% of their Decay on another enemy within 3 metres"]={nil,"Enemies you Kill inflict 20% of their Decay on another enemy within 3 metres "}
 c["Enemies you Mark cannot deal Critical Hits"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="Marked"},flags=0,keywordFlags=0,name="NeverCrit",type="FLAG",value=true}}},[2]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="Marked"},flags=0,keywordFlags=0,name="Condition:NeverCrit",type="FLAG",value=true}}}},nil}
@@ -10003,11 +9999,11 @@ c["Hits Ignore enemy Cold Resistance"]={{[1]={flags=0,keywordFlags=0,name="Ignor
 c["Hits Ignore enemy Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="IgnoreLightningResistance",type="FLAG",value=true}},nil}
 c["Hits Impale Frozen Enemies 5 times"]={nil,"Hits Impale Frozen Enemies 5 times "}
 c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
-end)();(function()
 c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={nil,"Break Armour equal to 50% of Physical Damage "}
 c["Hits against you Break Armour equal to 60% of Physical Damage"]={nil,"Break Armour equal to 60% of Physical Damage "}
 c["Hits against you have 12% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-12}}}},nil}
+end)();(function()
 c["Hits against you have 15% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
 c["Hits against you have 15% reduced Critical Damage Bonus per Socket filled"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
 c["Hits against you have 18% reduced Critical Damage Bonus per Socket filled"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-18}}}},nil}

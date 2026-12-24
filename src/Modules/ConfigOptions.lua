@@ -1897,8 +1897,12 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyIsolated", type = "check", label = "Is the enemy Isolated?", ifEnemyCond = "Isolated", tooltip = "A target is Isolated if none of its allies are within 6m of it.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Isolated", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "conditionEnemyIntimidated", type = "check", label = "Is the enemy Intimidated?", tooltip = "Intimidate is a Debuff that inflicts 10% increased damage taken and 10% reduced damage dealt.", apply = function(val, modList, enemyModList)
+	{ var = "conditionEnemyIntimidated", type = "check", label = "Is the enemy Intimidated?", tooltip = "Assumes you have Intimidated the enemy. Intimidate is a Debuff that inflicts 10% increased damage taken and 10% reduced damage dealt, before modifiers to its effect.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Intimidated", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		modList:NewMod("InflictedIntimidate", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionIntimidatedByBoostedSkill", type = "check", label = "Intimidated by your Boosted Skill?", ifOption = "conditionEnemyIntimidated", ifMod = { "BoostedIntimidateChance", "BoostedIntimidateEffect" }, tooltip = "Assumes a Boosted Skill successfully inflicted Intimidate. This models the active debuff, not its chance to apply or uptime.", apply = function(val, modList, enemyModList)
+		modList:NewMod("InflictedBoostedIntimidate", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionEnemyCrushed", type = "check", label = "Is the enemy Crushed?", tooltip = "Crushed enemies have 15% reduced Physical Damage Reduction.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Crushed", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
