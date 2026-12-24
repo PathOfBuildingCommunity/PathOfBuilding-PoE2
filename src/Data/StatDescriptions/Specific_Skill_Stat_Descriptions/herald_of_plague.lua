@@ -5,26 +5,6 @@ return {
 	[1]={
 		[1]={
 			[1]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Each Poison affecting enemies you Kill is Spread to an enemy within {0} metres"
-			}
-		},
-		stats={
-			[1]="herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-		}
-	},
-	[2]={
-		[1]={
-			[1]={
 				limit={
 					[1]={
 						[1]="#",
@@ -38,7 +18,84 @@ return {
 			[1]="hinder_chance_%_on_spreading_poioson"
 		}
 	},
-	["herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"]=1,
-	["hinder_chance_%_on_spreading_poioson"]=2,
-	parent="skill_stat_descriptions"
+	[2]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Each Poison affecting enemies you kill is Spread to\nan enemy within {1} metre"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Each Poison affecting enemies you kill is Spread to\nan enemy within {1} metres"
+			},
+			[3]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Each Poison affecting enemies you kill is Spread to\n{0} enemies within {1} metre"
+			},
+			[4]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Each Poison affecting enemies you kill is Spread to\n{0} enemies within {1} metres"
+			}
+		},
+		stats={
+			[1]="skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+			[2]="herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+		}
+	},
+	["herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"]=2,
+	["hinder_chance_%_on_spreading_poioson"]=1,
+	parent="skill_stat_descriptions",
+	["skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"]=2
 }

@@ -1181,9 +1181,22 @@ skills["DetonatingArrowPlayer"] = {
 		[39] = { attackSpeedMultiplier = -55, baseMultiplier = 6.54, levelRequirement = 90, cost = { ManaPerMinute = 8101, }, },
 		[40] = { attackSpeedMultiplier = -55, baseMultiplier = 6.97, levelRequirement = 90, cost = { ManaPerMinute = 8621, }, },
 	},
+	-- Preserve the Arrow's stage selection when the other view shows the Explosion.
+	parts = { { stages = true } },
 	preDamageFunc = function(activeSkill, output)
-		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
-		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+		local effect = activeSkill.activeEffect
+		local selected = effect.statSet or effect.statSetCalcs
+		local arrow = effect.grantedEffect.statSets[1]
+		local stages
+		if selected.statSet == arrow then
+			stages = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+		else
+			-- The explosion only occurs at full charge and has no stage cap of its own.
+			stages = calcLib.buildSkillInstanceStats(effect, effect.grantedEffect, arrow).detonating_arrow_max_number_of_stages
+			activeSkill.skillModList:NewMod("Multiplier:DetonatingArrowStage", "BASE", stages, effect.grantedEffect.modSource)
+		end
+		activeSkill.skillData.hitTimeMultiplier = stages
+		activeSkill.skillData.channelTimeMultiplier = stages
 	end,
 	statSets = {
 		[1] = {
@@ -1192,7 +1205,7 @@ skills["DetonatingArrowPlayer"] = {
 			statDescriptionScope = "detonating_arrow",
 			statMap = {
 				["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
-					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 				},
 				["detonating_arrow_max_number_of_stages"] = {
 					mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
@@ -1268,8 +1281,8 @@ skills["DetonatingArrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "detonating_arrow",
 			statMap = {
-				["detonating_arrow_max_number_of_stages"] = {
-					mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
+				["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 				},
 			},
 			baseFlags = {
@@ -3384,8 +3397,8 @@ skills["HeraldOfPlaguePlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -3455,49 +3468,50 @@ skills["HeraldOfPlaguePlayer"] = {
 			stats = {
 				"herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant",
 				"hinder_chance_%_on_spreading_poioson",
+				"skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
 				"base_deal_no_damage",
 			},
 			levels = {
-				[1] = { 15, 10, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 15, 11, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 15, 12, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 15, 13, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 15, 14, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 16, 15, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 16, 16, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 16, 17, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 16, 18, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 16, 19, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 17, 20, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 17, 21, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 17, 22, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 17, 23, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 17, 24, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 18, 25, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 18, 26, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 18, 27, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 18, 28, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 18, 29, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 19, 30, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 19, 31, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 19, 32, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 19, 33, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 19, 34, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 20, 35, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 20, 36, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 20, 37, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 20, 38, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 20, 39, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 21, 40, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 21, 41, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 21, 42, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 21, 43, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 21, 44, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 22, 45, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 22, 46, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 22, 47, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 22, 48, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 22, 49, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 15, 10, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 1, },
+				[2] = { 15, 11, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 15, 12, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 15, 13, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 15, 14, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 16, 15, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 16, 16, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 16, 17, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 16, 18, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 16, 19, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 17, 20, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 17, 21, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 17, 22, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 17, 23, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 17, 24, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 18, 25, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 18, 26, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 18, 27, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 18, 28, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 18, 29, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 19, 30, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 19, 31, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 19, 32, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 19, 33, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 19, 34, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 20, 35, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 20, 36, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 20, 37, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 20, 38, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 20, 39, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 21, 40, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 21, 41, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 21, 42, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 21, 43, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 21, 44, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 22, 45, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 22, 46, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 22, 47, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 22, 48, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 22, 49, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -3518,8 +3532,8 @@ skills["HeraldOfThunderPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -4098,7 +4112,7 @@ skills["IceTippedArrowsIceFragmentPlayer"] = {
 				{ "base_skill_detonation_time", 2500 },
 				{ "base_number_of_projectiles", 5 },
 				{ "skill_fragment_min_firing_distance", 1 },
-				{ "skill_fragment_max_firing_distance", 35 },
+				{ "skill_fragment_max_firing_distance", 25 },
 				{ "active_skill_projectile_speed_+%_final", 50 },
 			},
 			stats = {
@@ -10165,10 +10179,6 @@ skills["TwisterPlayer"] = {
 				["twister_damage_+%_final_per_whirling_slash_stage"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WhirlwindStages" }),
 				},
-				["twister_hit_interval_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
 			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
@@ -11046,8 +11056,8 @@ skills["WindDancerPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -11182,8 +11192,8 @@ skills["TriggeredWindDancerPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -11528,8 +11538,8 @@ skills["BonespearFieldPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -11967,7 +11977,7 @@ skills["BlazingVortexPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/TheFlameofHope.dds",
 	fromItem = true, -- granted by UniqueBlazingVortexSkill1
 	color = 2,
-	description = "Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices. Returning Projectiles cannot be copied.",
+	description = "Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices. Returning Projectile|Projectiles] cannot be copied.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Area] = true, [SkillType.ProjectileSpeed] = true, [SkillType.ProjectileNumber] = true, [SkillType.Totemable] = true, [SkillType.Triggerable] = true, [SkillType.Rain] = true, [SkillType.Barrageable] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.UsableWhileMoving] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.CannotChain] = true, [SkillType.Bow] = true, [SkillType.ObjectDurability] = true, [SkillType.Wind] = true, [SkillType.Cooldown] = true, },
 	weaponTypes = {
 		["Bow"] = true,

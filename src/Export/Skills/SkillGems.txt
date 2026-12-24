@@ -612,6 +612,7 @@ Rigwald's Ferocity            		----		SupportRigwaldsFerocityPlayer
 Salvo                         		----		SupportSalvoPlayer
 Sand and Death                		----		SupportSandCoatedPlayer
 Sandstorm                     		----		SupportSandstormPlayer
+Scattered Fragments           		----		SupportScatteredFragmentsPlayer
 Second Wind I                 		----		SupportSecondWindPlayer
 Second Wind II                		----		SupportSecondWindPlayerTwo
 Second Wind III               		----		SupportSecondWindPlayerThree
@@ -633,6 +634,7 @@ Swift Affliction I            		----		SupportSwiftAfflictionPlayer
 Swift Affliction II           		----		SupportSwiftAfflictionPlayerTwo
 Tacati's Ire                  		----		SupportTacatisIrePlayer
 Tasalio's Rhythm              		----		SupportTasaliosRhythmPlayer
+Toxic Residue                 		----		SupportToxicResiduePlayer
 Tul's Stillness               		----		SupportTulsStillnessPlayer
 Tumult                        		----		SupportTumultPlayer
 Unerring Power                		----		SupportUnerringPowerPlayer

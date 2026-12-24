@@ -47,7 +47,7 @@ Version: Current
 {tags:elemental_damage,damage,elemental,cold,attack}Adds (8-10) to (15-18) Cold Damage
 {version:2}{tags:elemental,cold,ailment}Hits with this Weapon Impale Frozen Enemies 5 times
 {version:2}{tags:physical,elemental,cold}Treat Cold Damage as though it was Physical for determining Impale Magnitude
-{tags:elemental,cold,ailment}Freezes targets with Opening Blows
+{tags:elemental,cold,ailment}Freezes targets with Opening Blows, no more than once per enemy
 {version:2}{tags:elemental,cold,ailment}(40-50)% less Freeze Duration on Enemies
 ]],
 

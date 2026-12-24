@@ -32,27 +32,31 @@ local itemTypes = {
 	"dagger",
 	"fishing",
 	"flail",
-	"focus",
 	"mace",
+	"sceptre",
 	"spear",
 	"staff",
-	"sceptre",
+	"quarterstaff",
 	"sword",
-	"talisman",
 	"wand",
-	"body",
-	"gloves",
 	"helmet",
+	"body",
+	"focus",
+	"gloves",
 	"boots",
-	"shield",
+	"buckler",
+	"targe",
+	"crestshield",
+	"towershield",
 	"quiver",
+	"traptool",
 	"amulet",
 	"ring",
 	"belt",
 	"jewel",
 	"flask",
+	"talisman",
 	"incursionlimb",
-	"traptool",
 }
 
 local function makeSkillMod(modName, modType, modVal, flags, keywordFlags, ...)
@@ -495,6 +499,7 @@ data.defaultAilmentDamageTypes = {
 -- Used in ModStoreClass:ScaleAddMod(...) to identify high precision modifiers
 data.defaultHighPrecision = 1
 data.modScalability = LoadModule("Data/ModScalability")
+data.keywordPopups = LoadModule("Data/KeywordPopups")
 data.highPrecisionMods = {
 	["CritChance"] = {
 		["BASE"] = 2,
@@ -627,8 +632,8 @@ data.weaponTypeInfo = {
 	["Spear"] = { oneHand = true, melee = true, flag = "Spear" },
 	["Flail"] = { oneHand = true, melee = true, flag = "Flail" },
 	["Trap"] = { oneHand = false, melee = false, flag = "Trap" },
-	["Staff"] = { oneHand = false, melee = true, flag = "Staff", label = "Quarterstaff" },
-	["Warstaff"] = { oneHand = false, melee = true, flag = "Warstaff" },
+	["Staff"] = { oneHand = false, melee = false, flag = "Staff" },
+	["Quarterstaff"] = { oneHand = false, melee = true, flag = "Quarterstaff" },
 	["Wand"] = { oneHand = true, melee = false, flag = "Wand" },
 	["One Hand Axe"] = { oneHand = true, melee = true, flag = "Axe" },
 	["One Hand Mace"] = { oneHand = true, melee = true, flag = "Mace" },
@@ -759,16 +764,18 @@ data.itemMods = {
 	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
+-- Time-lost jewel mod prefixes keyed by node type. These are not a part of the stat descriptor and
+-- need to be added manually
+data.jewelRadiusNodeTypePrefixes = {
+	[1] = "Small Passive Skills in Radius also grant ",
+	[2] = "Notable Passive Skills in Radius also grant ",
+}
 -- update JewelRadius affixes for Time-Lost jewels
 do
 	for _, key in ipairs({ "Jewel", "Desecrated" }) do
 		for index, value in pairs(data.itemMods[key]) do
 			if (index:find("JewelRadius") or index:find("AbyssModRadiusJewel")) and value.nodeType and value[1] then
-				if value.nodeType == 1 then
-					value[1] = "Small Passive Skills in Radius also grant " .. value[1]
-				elseif value.nodeType == 2 then
-					value[1] = "Notable Passive Skills in Radius also grant " .. value[1]
-				end
+				value[1] = (data.jewelRadiusNodeTypePrefixes[value.nodeType] or "") .. value[1]
 			end
 		end
 	end

@@ -388,6 +388,7 @@ minions["RaisedSkeletonWarriors"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	limit = "ActiveSkeletonLimit",
 	baseMovementSpeed = 42,
 	spectreReservation = 50,
@@ -1152,6 +1153,46 @@ minions["LivingLightning"] = {
 		-- set_cannot_be_splashed_from [set_cannot_be_splashed_from = 1]
 		-- hide_buff_visuals [hide_buff_visuals = 1]
 		-- base_hide_mini_life_bar [base_hide_mini_life_bar = 1]
+	},
+}
+
+minions["SkitteringStone"] = {
+	name = "Skittering Stone",
+	monsterTags = { "allows_inc_aoe", "construct", "fast_movement", "fire_affinity", "melee", "not_dex", "not_int", "StaffWood_onhit_audio", "uses_suicide_explode", },
+	life = 1.5,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.6,
+	fireResist = 30,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 30,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 0.67,
+	attackRange = 10,
+	accuracy = 1,
+	critChance = 5,
+	limit = "ActiveSkitteringStoneLimit",
+	baseMovementSpeed = 41,
+	spectreReservation = 50,
+	companionReservation = 30,
+	monsterCategory = "Construct",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+	},
+	modList = {
+		-- set_item_drop_slots [set_item_drop_slots = 0]
+		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
+		mod("StunDuration", "OVERRIDE", 2.444, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2444]
+		-- set_item_drop_slots [set_item_drop_slots = 0]
+		-- set_monster_no_drops_or_experience [set_monster_no_drops_or_experience = 1]
+		-- set_monster_do_not_fracture [set_monster_do_not_fracture = 1]
 	},
 }
 

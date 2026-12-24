@@ -83,7 +83,7 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("MovementSpeed", "INC", -30, "Base", { type = "Condition", var = "Maimed" })
 	modDB:NewMod("Evasion", "INC", -15, "Base", { type = "Condition", var = "Maimed" })
 	modDB:NewMod("MovementSpeed", "INC", -30, "Base", { type = "Condition", var = "Hindered" })
-	modDB:NewMod("AilmentThreshold", "BASE", 50, "Base", { type = "PercentStat", stat = "Life", percent = 1 })
+	modDB:NewMod("AilmentThreshold", "BASE", 50, "Base", { type = "PercentStat", stat = "LifeBeforeChaosInoculation", percent = 1 })
 	modDB:NewMod("PoiseThreshold", "BASE", 50, "Base", { type = "PercentStat", stat = "Life", percent = 1 })
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", { type = "Condition", var = "Intimidated"})
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", { type = "Condition", var = "Intimidated", neg = true}, { type = "Condition", var = "Party:Intimidated"})
@@ -94,7 +94,7 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("Damage", "MORE", -10, "Base", { type = "Condition", var = "Debilitated"})
 	modDB:NewMod("DamageGainAsRandom", "BASE", 2, "Faerie Fire", { type = "Multiplier", var = "FaerieFireStack", limit = 10, actor = "enemy" })
 	modDB:NewMod("Condition:Burning", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "Condition", var = "Ignited" })
-	modDB:NewMod("Condition:Poisoned", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "MultiplierThreshold", var = "PoisonStack", threshold = 1 })
+	modDB:NewMod("Condition:Poisoned", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "MultiplierThreshold", var = "PoisonStacks", threshold = 1 })
 	modDB:NewMod("ShockBase", "BASE", data.gameConstants["BaseShockMagnitude"], "Base", { type = "ActorCondition", actor = "enemy", var = "Shocked" })
 	modDB:NewMod("ChillBase", "BASE", 30, "Base", { type = "ActorCondition", actor = "enemy", var = "Chilled" })
 	modDB:NewMod("Blind", "FLAG", true, "Base", { type = "Condition", var = "Blinded" })
@@ -382,32 +382,32 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 			for _, modCriteria in ipairs(mod) do
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == env.weaponSet then
-						localSmallIncEffect = mod.value
+						localSmallIncEffect = localSmallIncEffect + mod.value
 					end
 					hasWSCondition = true
 				end
 			end
 			if not hasWSCondition then
-				localSmallIncEffect = mod.value
+				localSmallIncEffect = localSmallIncEffect + mod.value
 			end
 		end
 		if mod.name == "JewelNotablePassiveSkillEffect" then
 			for _, modCriteria in ipairs(mod) do
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == env.weaponSet then
-						localNotableIncEffect = mod.value
+						localNotableIncEffect = localNotableIncEffect + mod.value
 					end
 					hasWSCondition = true
 				end
 			end
 			if not hasWSCondition then
-				localNotableIncEffect = mod.value
+				localNotableIncEffect = localNotableIncEffect + mod.value
 			end
 		end
 	end
 
 	-- Apply Inc Node scaling from Hulking Form
-	if (incSmallPassiveSkill + localSmallIncEffect) > 0 and node.type == "Normal" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
+	if (incSmallPassiveSkill + localSmallIncEffect) ~= 0 and node.type == "Normal" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + (incSmallPassiveSkill + localSmallIncEffect) / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
@@ -477,6 +477,9 @@ function calcs.buildModListForNodeList(env, nodeList, finishJewels, includeKeyst
 end
 
 function wipeEnv(env, accelerate)
+	-- Reused skills skip the weapon setup that enables Hollow Palm Technique.
+	local hollowPalm = accelerate.skills and env.modDB.conditions.HollowPalm
+
 	-- Always wipe the below as we will be pushing in the modifiers,
 	-- multipliers and conditions for player and enemy DBs via `parent`
 	-- extensions of those DBs later which allow us to do a table-pointer
@@ -491,6 +494,10 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.minion.modDB.mods)
 		wipeTable(env.minion.modDB.conditions)
 		wipeTable(env.minion.modDB.multipliers)
+	end
+
+	if hollowPalm then
+		env.modDB.conditions.HollowPalm = true
 	end
 
 	if accelerate.everything then
@@ -577,7 +584,7 @@ local function addSocketedMinionSkill(group, effect, index)
 		or calcLib.doesTypeExpressionMatch(support.excludeSkillTypes, granted.skillTypes) then
 		return
 	end
-	if group.source.minionHollowPalm and not (granted.weaponTypes and granted.weaponTypes.Staff) then
+	if group.source.minionHollowPalm and not (granted.weaponTypes and granted.weaponTypes.Quarterstaff) then
 		return
 	end
 	t_insert(group.skills, effect)
@@ -593,27 +600,44 @@ end
 
 function calcs.applyHollowPalm(actor)
 	actor.weaponData1.asThoughUsing = actor.weaponData1.asThoughUsing or {}
-	actor.weaponData1.asThoughUsing.Staff = true
+	actor.weaponData1.asThoughUsing.Quarterstaff = true
 	actor.weaponData2 = copyTable(actor.weaponData1)
 	actor.modDB.conditions.HollowPalm = true
 end
+
+local skillTypeForKeyword = { }
+for name, skillType in pairs(SkillType) do
+	skillTypeForKeyword[name:lower()] = skillType
+end
+
+local function effectIsType(effect, keyword)
+	if effect.gemData then
+		return calcLib.gemIsType(effect, keyword, true)
+	end
+	-- Skills granted without a gem (e.g. by item mods) have no gem tags, so their skill types decide
+	local skillTypes = effect.grantedEffect.skillTypes
+	return keyword == "all" or keyword == "grants_active_skill"
+		or (keyword == "elemental" and (skillTypes[SkillType.Fire] or skillTypes[SkillType.Cold] or skillTypes[SkillType.Lightning]))
+		or (skillTypeForKeyword[keyword] and skillTypes[skillTypeForKeyword[keyword]])
+end
+
 local function applyGemMods(effect, modList)
 	for _, mod in ipairs(modList) do
 		local match = true
 		local value = mod.value
 		if value.keywordList then
 			for _, keyword in ipairs(value.keywordList) do
-				if not calcLib.gemIsType(effect, keyword, true) then
+				if not effectIsType(effect, keyword) then
 					match = false
 					break
 				end
 			end
-		elseif not calcLib.gemIsType(effect, value.keyword, true) then
+		elseif not effectIsType(effect, value.keyword) then
 			match = false
 		end
 		if value.gemRequirements then
 			for req, val in pairs(value.gemRequirements) do
-				match = match and effect.gemData[req] > val
+				match = match and effect.gemData and effect.gemData[req] > val
 			end
 		end
 		if match then
@@ -1114,8 +1138,6 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("MaximumValour", "BASE", 50, "Base")
 		modDB:NewMod("Multiplier:IntensityLimit", "BASE", 3, "Base")
 		modDB:NewMod("Multiplier:DemonFlameMaximum", "BASE", 10, "Base")
-		modDB:NewMod("Damage", "INC", data.characterConstants["damage_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
-		modDB:NewMod("MovementSpeed", "INC", data.characterConstants["movement_velocity_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
 		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"] or data.characterConstants["TrapBaseLimit"] or 0, "Base")
 		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
@@ -1171,11 +1193,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 		end
 	end
 
-	local allocatedNotableCount = env.spec.allocatedNotableCount
-	local allocatedSmithBodyArmourNodeCount = env.spec.allocatedSmithBodyArmourNodeCount
-	local allocatedMasteryCount = env.spec.allocatedMasteryCount
-	local allocatedMasteryTypeCount = env.spec.allocatedMasteryTypeCount
-	local allocatedMasteryTypes = copyTable(env.spec.allocatedMasteryTypes)
+	-- Accelerated Full DPS passes keep env.allocNodes and must use the same adjusted counts.
+	local counts = accelerate.nodeAlloc and env.nodeCounts or env.spec
+	local allocatedNotableCount = counts.allocatedNotableCount
+	local allocatedSmithBodyArmourNodeCount = counts.allocatedSmithBodyArmourNodeCount
+	local allocatedMasteryCount = counts.allocatedMasteryCount
+	local allocatedMasteryTypeCount = counts.allocatedMasteryTypeCount
+	local allocatedMasteryTypes = counts.allocatedMasteryTypes
 
 	-- Resolve the weapon set from the selected skill. Groups assigned to both sets
 	-- intentionally follow the set currently selected on the Items tab.
@@ -1203,6 +1227,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		-- Build list of passive nodes
 		local nodes
 		if override.addNodes or override.removeNodes then
+			allocatedMasteryTypes = copyTable(allocatedMasteryTypes)
 			nodes = { }
 			if override.addNodes then
 				for node in pairs(override.addNodes) do
@@ -1250,7 +1275,15 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 			end
+			env.nodeCounts = {
+				allocatedNotableCount = allocatedNotableCount,
+				allocatedSmithBodyArmourNodeCount = allocatedSmithBodyArmourNodeCount,
+				allocatedMasteryCount = allocatedMasteryCount,
+				allocatedMasteryTypeCount = allocatedMasteryTypeCount,
+				allocatedMasteryTypes = allocatedMasteryTypes,
+			}
 		else
+			env.nodeCounts = nil
 			nodes = copyTable(env.spec.allocNodes, true)
 		end
 		env.allocNodes = nodes
@@ -1372,7 +1405,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
 			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
-			if overrideTwoHand and override.repSlotName and override.repSlotName:match("^Weapon 1") and slotName:match("^Weapon 2") then
+			if overrideTwoHand and override.repSlotName == defaultAttackSlots[env.weaponSet][1] and slotName:match("^Weapon 2") then
 				local allowLordOfTheWilds = lordOfTheWilds and override.repItem.base.type == "Talisman" and item and item.base.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
 				local allowGiantsBlood = giantsBlood and item and item.type ~= "Quiver" and (override.repItem.base.type == "Two Hand Sword" or override.repItem.base.type == "Two Hand Axe" or override.repItem.base.type == "Two Hand Mace")
@@ -1845,10 +1878,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.itemModDB.conditions[item.title:gsub(" ", "")] = item.classRestriction
 				end
 				if item.charmLimit then
-					env.modDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
+					env.itemModDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
 				end
 				if item.spiritValue and not nodesModsList:Flag(nil, "CannotGainSpiritFromEquipment") then
-					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
+					env.itemModDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
 				end
 				calcs.addItemCounts(env.itemModDB, item, slotName)
 			end
@@ -1948,7 +1981,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 	env.modDB:AddList(calcs.buildModListForNodeList(env, env.allocNodes, true))
 
 	if not override or (override and not override.extraJewelFuncs) then
-		override = override or {}
+		-- Copy so that the caller's table does not keep this environment alive through the actor
+		override = copyTable(override or {}, true)
 		override.extraJewelFuncs = new("ModList"):ModList()
 		override.extraJewelFuncs.actor = env.player
 		for _, mod in ipairs(env.modDB:Tabulate("LIST", nil, "ExtraJewelFunc")) do
@@ -1968,7 +2002,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			modDB:ScaleAddMod(modCopy, quiverEffectMod)
 		end
 	end
-	
+
 	if env.player.itemList["Amulet"] and env.player.itemList["Amulet"].type == "Amulet" then
 		local amuletEffectMod = env.modDB:Sum("INC", nil, "EffectOfBonusesFromAmulet") / 100
 		local modList = env.player.itemList["Amulet"]:GetActiveModListForSlotNum(nil, canUseBonded)
@@ -2151,6 +2185,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				group.noSupports = grantedSkill.noSupports
 				activeGemInstance.noReservation = grantedSkill.noReservation
 				activeGemInstance.triggered = grantedSkill.triggered
+				activeGemInstance.useDefaultCurseStats = grantedSkill.useDefaultCurseStats
 				activeGemInstance.triggerChance = grantedSkill.triggerChance
 				group.gemList[1] = activeGemInstance
 				-- Equipment defaults can inherit supports from a different slot, such as off-hand Parry.
@@ -2527,6 +2562,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 										groupCfg.dexterityGems = (groupCfg.dexterityGems or 0) + (gemInstance.gemData.tags.dexterity and 1 or 0)
 										groupCfg.strengthGems = (groupCfg.strengthGems or 0) + (gemInstance.gemData.tags.strength and 1 or 0)
 									end
+								elseif group.sourceItem and #grantedEffect.levels > 1 then
+									-- Item skills without a gem still gain levels from global modifiers; single-level skills have no other level to use
+									applyGemMods(activeEffect, propertyModList)
 								end
 								if env.mode == "MAIN" then
 									gemInstance.displayEffect = activeEffect

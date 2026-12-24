@@ -1104,6 +1104,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4265906483",
+				["text"] = "#% chance to inflict Exposure on Hit",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2614251226",
 				["text"] = "#% chance to inflict Withered with Hits against targets affected by Abyssal Wasting",
 				["type"] = "explicit",
@@ -1899,6 +1904,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4075649078",
+				["text"] = "#% increased Effect of Arcane Surge on you per ten percent missing Mana",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3078574625",
 				["text"] = "#% increased Effect of Expedition Remnants in Map",
 				["type"] = "explicit",
@@ -1921,6 +1931,11 @@ return {
 			{
 				["id"] = "explicit.stat_1443502073",
 				["text"] = "#% increased Effect of Prefixes",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2692607668",
+				["text"] = "#% increased Effect of Puppet Master",
 				["type"] = "explicit",
 			},
 			{
@@ -3719,6 +3734,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_240994661",
+				["text"] = "#% of Damage from Hits is taken from your nearest Shade's Life before you",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2762445213",
 				["text"] = "#% of Damage from Hits is taken from your nearest Totem's Life before you",
 				["type"] = "explicit",
@@ -3764,6 +3784,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_4158776678",
+				["text"] = "#% of Damage with Werewolf and Ice Fragment Skills Converted to Lightning Damage",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2295988214",
 				["text"] = "#% of Elemental Damage Converted to Chaos Damage",
 				["type"] = "explicit",
@@ -3781,6 +3806,11 @@ return {
 			{
 				["id"] = "explicit.stat_289540902",
 				["text"] = "#% of Elemental Damage Converted to Lightning Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2776884566",
+				["text"] = "#% of Elemental Damage is taken from Mana before Life",
 				["type"] = "explicit",
 			},
 			{
@@ -6114,6 +6144,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_678416802",
+				["text"] = "Allies in your Presence Regenerate # Rage per second if you have gained Rage Recently",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3081479811",
 				["text"] = "Allies in your Presence Regenerate #% of their Maximum Life per second",
 				["type"] = "explicit",
@@ -6206,6 +6241,16 @@ return {
 			{
 				["id"] = "explicit.stat_3929993388",
 				["text"] = "Allocates # Sinister Jewel sockets",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|47569",
+				["text"] = "Allocates A Debt to Darkness",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|16330",
+				["text"] = "Allocates A Thirst for More",
 				["type"] = "explicit",
 			},
 			{
@@ -6339,6 +6384,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|2226",
+				["text"] = "Allocates Apostle of Decay",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|46224",
 				["text"] = "Allocates Arcane Alchemy",
 				["type"] = "explicit",
@@ -6434,6 +6484,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|31356",
+				["text"] = "Allocates Avalanche",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|50673",
 				["text"] = "Allocates Avoiding Deflection",
 				["type"] = "explicit",
@@ -6476,6 +6531,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|37846",
 				["text"] = "Allocates Bastion of Light",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|3608",
+				["text"] = "Allocates Battle Dance",
 				["type"] = "explicit",
 			},
 			{
@@ -6531,6 +6591,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|2394",
 				["text"] = "Allocates Blade Flurry",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|49770",
+				["text"] = "Allocates Blade Transistor",
 				["type"] = "explicit",
 			},
 			{
@@ -6789,8 +6854,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|47994",
+				["text"] = "Allocates Careful Planning",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|44005",
 				["text"] = "Allocates Casting Cascade",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|54603",
+				["text"] = "Allocates Cataclysm",
 				["type"] = "explicit",
 			},
 			{
@@ -6801,6 +6876,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|9472",
 				["text"] = "Allocates Catapult",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|54425",
+				["text"] = "Allocates Celestial Concoction",
 				["type"] = "explicit",
 			},
 			{
@@ -6844,6 +6924,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|43370",
+				["text"] = "Allocates Champion of Sarn",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|5410",
 				["text"] = "Allocates Channelled Heritage",
 				["type"] = "explicit",
@@ -6866,6 +6951,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|21213",
 				["text"] = "Allocates Cirel of Tarth's Light",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|1466",
+				["text"] = "Allocates Clawed Hammer",
 				["type"] = "explicit",
 			},
 			{
@@ -7044,6 +7134,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|7706",
+				["text"] = "Allocates Crypt Acolyte",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|4810",
 				["text"] = "Allocates Crypt Keeper",
 				["type"] = "explicit",
@@ -7081,6 +7176,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|32507",
 				["text"] = "Allocates Cut to the Bone",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|64326",
+				["text"] = "Allocates Danger Close",
 				["type"] = "explicit",
 			},
 			{
@@ -7134,6 +7234,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|4914",
+				["text"] = "Allocates Deep Chalice",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|16142",
 				["text"] = "Allocates Deep Freeze",
 				["type"] = "explicit",
@@ -7156,6 +7261,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|32354",
 				["text"] = "Allocates Defiance",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|24387",
+				["text"] = "Allocates Dekhara Swiftness",
 				["type"] = "explicit",
 			},
 			{
@@ -7226,6 +7336,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|58939",
 				["text"] = "Allocates Dispatch Foes",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|5207",
+				["text"] = "Allocates Dissimulation",
 				["type"] = "explicit",
 			},
 			{
@@ -7589,6 +7704,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|2967",
+				["text"] = "Allocates Eternal Agony",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|16256",
 				["text"] = "Allocates Ether Flow",
 				["type"] = "explicit",
@@ -7639,6 +7759,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|27417",
+				["text"] = "Allocates Explosives Expert",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|55835",
 				["text"] = "Allocates Exposed to the Cosmos",
 				["type"] = "explicit",
@@ -7656,6 +7781,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|56112",
 				["text"] = "Allocates Extinguishing Exhalation",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|44914",
+				["text"] = "Allocates Eye for Trouble",
 				["type"] = "explicit",
 			},
 			{
@@ -7819,6 +7949,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|16981",
+				["text"] = "Allocates For Justice",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|5780",
+				["text"] = "Allocates Forager",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|3985",
 				["text"] = "Allocates Forces of Nature",
 				["type"] = "explicit",
@@ -7899,6 +8039,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|20827",
+				["text"] = "Allocates Full Counter",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|37543",
 				["text"] = "Allocates Full Recovery",
 				["type"] = "explicit",
@@ -7931,6 +8076,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|17150",
 				["text"] = "Allocates General's Bindings",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|26278",
+				["text"] = "Allocates Giants Bellow",
 				["type"] = "explicit",
 			},
 			{
@@ -7979,6 +8129,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|14865",
+				["text"] = "Allocates Grandstanding",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|41905",
 				["text"] = "Allocates Gravedigger",
 				["type"] = "explicit",
@@ -7986,6 +8141,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|27687",
 				["text"] = "Allocates Greatest Defence",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|10048",
+				["text"] = "Allocates Greatsword",
 				["type"] = "explicit",
 			},
 			{
@@ -8001,6 +8161,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|20416",
 				["text"] = "Allocates Grit",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|19195",
+				["text"] = "Allocates Grounded Chalice",
 				["type"] = "explicit",
 			},
 			{
@@ -8076,6 +8241,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|35966",
 				["text"] = "Allocates Heart Tissue",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|16820",
+				["text"] = "Allocates Heart of the Brave",
 				["type"] = "explicit",
 			},
 			{
@@ -8156,6 +8326,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|60273",
 				["text"] = "Allocates Hindering Obstacles",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|23935",
+				["text"] = "Allocates Hinekora's Fury",
 				["type"] = "explicit",
 			},
 			{
@@ -8314,6 +8489,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|64037",
+				["text"] = "Allocates Infinite Incantation",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|36085",
 				["text"] = "Allocates Infused Edge",
 				["type"] = "explicit",
@@ -8446,6 +8626,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|3663",
 				["text"] = "Allocates Kaom's Blessing",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|60955",
+				["text"] = "Allocates Kaom's Roar",
 				["type"] = "explicit",
 			},
 			{
@@ -8759,6 +8944,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|15287",
+				["text"] = "Allocates Might of the Ossuary",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|10500",
 				["text"] = "Allocates Mighty Tower",
 				["type"] = "explicit",
@@ -8844,8 +9034,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|14799",
+				["text"] = "Allocates Necrolyte",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|10499",
 				["text"] = "Allocates Necromantic Ward",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|55982",
+				["text"] = "Allocates Necrosectomy",
 				["type"] = "explicit",
 			},
 			{
@@ -9079,6 +9279,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|28195",
+				["text"] = "Allocates Potent Port",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|15083",
 				["text"] = "Allocates Power Conduction",
 				["type"] = "explicit",
@@ -9191,11 +9396,6 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|14559",
 				["text"] = "Allocates Prospero's Due",
-				["type"] = "explicit",
-			},
-			{
-				["id"] = "explicit.stat_2954116742|27417",
-				["text"] = "Allocates Prospero's Pact",
 				["type"] = "explicit",
 			},
 			{
@@ -9484,6 +9684,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|61197",
+				["text"] = "Allocates Sanguine Rite",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|42070",
 				["text"] = "Allocates Saqawal's Guidance",
 				["type"] = "explicit",
@@ -9734,6 +9939,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|29530",
+				["text"] = "Allocates Solaris' Wrath",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|51169",
 				["text"] = "Allocates Soul Bloom",
 				["type"] = "explicit",
@@ -9746,6 +9956,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|14602",
 				["text"] = "Allocates Specialised Shots",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|55114",
+				["text"] = "Allocates Specialty Sapper",
 				["type"] = "explicit",
 			},
 			{
@@ -9844,6 +10059,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|1594",
+				["text"] = "Allocates Spring Forest",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|50362",
 				["text"] = "Allocates Spring Well",
 				["type"] = "explicit",
@@ -9899,6 +10119,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|64321",
+				["text"] = "Allocates Stomped",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|55449",
+				["text"] = "Allocates Stopping Power",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|1603",
 				["text"] = "Allocates Storm Driven",
 				["type"] = "explicit",
@@ -9946,6 +10176,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|63086",
 				["text"] = "Allocates Strike Fast",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|19183",
+				["text"] = "Allocates Strike True",
 				["type"] = "explicit",
 			},
 			{
@@ -10019,6 +10254,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|19391",
+				["text"] = "Allocates Sweeping Flame",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|56806",
 				["text"] = "Allocates Swift Blocking",
 				["type"] = "explicit",
@@ -10076,6 +10316,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|23557",
 				["text"] = "Allocates Tawhoa's Overgrowth",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|56156",
+				["text"] = "Allocates Tempered Chalice",
 				["type"] = "explicit",
 			},
 			{
@@ -10246,6 +10491,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|2843",
 				["text"] = "Allocates Tolerant Equipment",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|18357",
+				["text"] = "Allocates Torturer's Thrill",
 				["type"] = "explicit",
 			},
 			{
@@ -10424,6 +10674,21 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|49467",
+				["text"] = "Allocates Vampiric Embrace",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|40904",
+				["text"] = "Allocates Vastiri Storm",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|36776",
+				["text"] = "Allocates Veil Beyond Death",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|17762",
 				["text"] = "Allocates Vengeance",
 				["type"] = "explicit",
@@ -10461,6 +10726,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|24344",
 				["text"] = "Allocates Viridi's Will",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|31755",
+				["text"] = "Allocates Vivisection",
 				["type"] = "explicit",
 			},
 			{
@@ -10549,6 +10819,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2954116742|26363",
+				["text"] = "Allocates Weary Traveller",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2954116742|58198",
 				["text"] = "Allocates Well of Power",
 				["type"] = "explicit",
@@ -10561,6 +10836,11 @@ return {
 			{
 				["id"] = "explicit.stat_2954116742|37514",
 				["text"] = "Allocates Whirling Assault",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2954116742|21877",
+				["text"] = "Allocates Whispers from the Dark",
 				["type"] = "explicit",
 			},
 			{
@@ -10636,6 +10916,11 @@ return {
 			{
 				["id"] = "explicit.stat_2530234429",
 				["text"] = "Ambushing Hits are Corrupting",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2540310085",
+				["text"] = "Ambushing Hits inflict Poison",
 				["type"] = "explicit",
 			},
 			{
@@ -10936,6 +11221,16 @@ return {
 			{
 				["id"] = "explicit.stat_1049080093",
 				["text"] = "Attacks Gain #% of Damage as Extra Fire Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2707870225",
+				["text"] = "Attacks Gain #% of Damage as Extra Physical Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1288439911",
+				["text"] = "Attacks Gain #% of Damage as extra Chaos Damage",
 				["type"] = "explicit",
 			},
 			{
@@ -11419,6 +11714,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3674114622",
+				["text"] = "Cannot be applied to Hunting Grounds",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_398335579",
 				["text"] = "Cannot be used while Manifested",
 				["type"] = "explicit",
@@ -11724,6 +12024,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_900830418",
+				["text"] = "Contains an additional Shrine to Romira",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1683568809",
 				["text"] = "Convert #% of Fire Damage with Mace Skills to Cold Damage",
 				["type"] = "explicit",
@@ -11806,6 +12111,11 @@ return {
 			{
 				["id"] = "explicit.stat_1550131834",
 				["text"] = "Critical Hits with Spells apply # Stack of Critical Weakness",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3731939127",
+				["text"] = "Critical Hits with this weapon are Corrupting",
 				["type"] = "explicit",
 			},
 			{
@@ -12234,6 +12544,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1027907703",
+				["text"] = "Empowered Spells are Corrupting",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_3119292058",
 				["text"] = "Enemies Chilled by your Hits can be Shattered as though Frozen",
 				["type"] = "explicit",
@@ -12429,6 +12744,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1994321115",
+				["text"] = "Enemy Critical Hit Chance against you is Unlucky",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_793801176",
 				["text"] = "Energy Generation is doubled",
 				["type"] = "explicit",
@@ -12466,6 +12786,11 @@ return {
 			{
 				["id"] = "explicit.stat_2480151124",
 				["text"] = "Equipment has no Attribute Requirements",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1987995822",
+				["text"] = "Essence Monsters in Map are Bloodbound",
 				["type"] = "explicit",
 			},
 			{
@@ -12514,8 +12839,8 @@ return {
 				["type"] = "explicit",
 			},
 			{
-				["id"] = "explicit.stat_175767143",
-				["text"] = "Every 4 seconds, Recover 4 Life for every # Life Recovery per second from Regeneration",
+				["id"] = "explicit.stat_2262081212",
+				["text"] = "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
 				["type"] = "explicit",
 			},
 			{
@@ -12750,7 +13075,7 @@ return {
 			},
 			{
 				["id"] = "explicit.stat_4029077262",
-				["text"] = "Freezes targets with Opening Blows",
+				["text"] = "Freezes targets with Opening Blows, no more than once per enemy",
 				["type"] = "explicit",
 			},
 			{
@@ -12941,6 +13266,11 @@ return {
 			{
 				["id"] = "explicit.stat_3278136794",
 				["text"] = "Gain #% of Damage as Extra Lightning Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1629698196",
+				["text"] = "Gain #% of Damage as Extra Lightning Damage against Frozen targets",
 				["type"] = "explicit",
 			},
 			{
@@ -14104,6 +14434,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3444701933",
+				["text"] = "Hulking Form",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_740421489",
 				["text"] = "Ice Crystals have #% increased maximum Life per 5% Cold Resistance you have",
 				["type"] = "explicit",
@@ -14321,6 +14656,11 @@ return {
 			{
 				["id"] = "explicit.stat_359380213",
 				["text"] = "Inflicts Elemental Exposure when this Weapon Fully Breaks Armour",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1095321948",
+				["text"] = "Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds",
 				["type"] = "explicit",
 			},
 			{
@@ -14854,6 +15194,56 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_1869653754",
+				["text"] = "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2389318376",
+				["text"] = "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_286272493",
+				["text"] = "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3289135505",
+				["text"] = "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1592393706",
+				["text"] = "Map contains The Black Crow and many packs of bramble beasts",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2862642443",
+				["text"] = "Map contains The Crimson Wildwood",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2331158889",
+				["text"] = "Map contains The Sandstrider and many packs aquatic mutations",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2771409108",
+				["text"] = "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1269385073",
+				["text"] = "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_856054164",
+				["text"] = "Map contains a Bloodbound Feeder",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1070816711",
 				["text"] = "Map contains an additional Abyss",
 				["type"] = "explicit",
@@ -14861,6 +15251,11 @@ return {
 			{
 				["id"] = "explicit.stat_775597083",
 				["text"] = "Map contains an additional Azmeri Spirit",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_3289741000",
+				["text"] = "Map contains an additional Bloodbound Rogue Exile",
 				["type"] = "explicit",
 			},
 			{
@@ -15454,8 +15849,18 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2095463804",
+				["text"] = "Non-Channelling Spells Gain #% of Damage as extra Fire damage for each 100 current Mana you have",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1920747151",
 				["text"] = "Non-Channelling Spells cost an additional #% of your maximum Life",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_772107001",
+				["text"] = "Non-Channelling Spells cost an additional #% of your maximum Mana",
 				["type"] = "explicit",
 			},
 			{
@@ -17005,7 +17410,7 @@ return {
 			},
 			{
 				["id"] = "explicit.stat_239702896",
-				["text"] = "Requires no charge to use",
+				["text"] = "Requires no charge to use Cannot be used more than once per second",
 				["type"] = "explicit",
 			},
 			{
@@ -17304,6 +17709,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_7517087",
+				["text"] = "Skills detonated by Detonators deal #% more Damage",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_2638381947",
 				["text"] = "Skills from Corrupted Gems have #% increased Cost Efficiency during any Flask Effect",
 				["type"] = "explicit",
@@ -17390,7 +17800,7 @@ return {
 			},
 			{
 				["id"] = "explicit.stat_4001105802",
-				["text"] = "Skills which Throw Traps have +# Cooldown Use",
+				["text"] = "Skills which Throw Traps have +# Cooldown use",
 				["type"] = "explicit",
 			},
 			{
@@ -17999,6 +18409,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_582172718",
+				["text"] = "Spells which do not already consume Power Charges consume a Power Charge if able to deal #% more Damage",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1350284505",
 				["text"] = "Spells you cast remove #% of your maximum Life from a nearby  Minion to deal #% more Damage",
 				["type"] = "explicit",
@@ -18031,6 +18446,11 @@ return {
 			{
 				["id"] = "explicit.stat_3675300253",
 				["text"] = "Strikes deal Splash Damage",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_2392272770",
+				["text"] = "Strongboxes in Map summon Bloodbound Rare monsters",
 				["type"] = "explicit",
 			},
 			{
@@ -18374,6 +18794,11 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_3509044263",
+				["text"] = "Unaffected by Bleeding",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_1687516250",
 				["text"] = "Undead Minions cannot be killed",
 				["type"] = "explicit",
@@ -18639,6 +19064,16 @@ return {
 				["type"] = "explicit",
 			},
 			{
+				["id"] = "explicit.stat_2635869389",
+				["text"] = "You are Unaffected by Ignite",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1953432004",
+				["text"] = "You are Unaffected by Poison",
+				["type"] = "explicit",
+			},
+			{
 				["id"] = "explicit.stat_356835700",
 				["text"] = "You are considered on Low Life while at #% of maximum Life or below instead",
 				["type"] = "explicit",
@@ -18881,6 +19316,11 @@ return {
 			{
 				["id"] = "explicit.stat_2092597503",
 				["text"] = "Your Sand Disks are Vampiric",
+				["type"] = "explicit",
+			},
+			{
+				["id"] = "explicit.stat_1956823238",
+				["text"] = "Your Skills treat Electrocuted targets as though also Frozen Can Consume Electrocution from targets as though it was Freeze",
 				["type"] = "explicit",
 			},
 			{
@@ -20131,7 +20571,7 @@ return {
 			},
 			{
 				["id"] = "implicit.stat_4001105802",
-				["text"] = "Skills which Throw Traps have +# Cooldown Use",
+				["text"] = "Skills which Throw Traps have +# Cooldown use",
 				["type"] = "implicit",
 			},
 			{
@@ -20531,6 +20971,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_429867172",
+				["text"] = "# to maximum number of Summoned Totems",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_202130147",
 				["text"] = "#% Surpassing Chance to create an additional Fissure",
 				["type"] = "fractured",
@@ -20563,6 +21008,11 @@ return {
 			{
 				["id"] = "fractured.stat_3771516363",
 				["text"] = "#% additional Physical Damage Reduction",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_311641062",
+				["text"] = "#% chance for Flasks you use to not consume Charges",
 				["type"] = "fractured",
 			},
 			{
@@ -20831,6 +21281,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_3350279336",
+				["text"] = "#% increased Cost Efficiency of Attacks",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_3556824919",
 				["text"] = "#% increased Critical Damage Bonus",
 				["type"] = "fractured",
@@ -20998,6 +21453,11 @@ return {
 			{
 				["id"] = "fractured.stat_1443502073",
 				["text"] = "#% increased Effect of Prefixes",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2692607668",
+				["text"] = "#% increased Effect of Puppet Master",
 				["type"] = "fractured",
 			},
 			{
@@ -21886,6 +22346,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_480796730",
+				["text"] = "#% to maximum Block chance",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1484026495",
 				["text"] = "+# maximum stacks of Puppet Master",
 				["type"] = "fractured",
@@ -21953,6 +22418,11 @@ return {
 			{
 				["id"] = "fractured.stat_4010677958",
 				["text"] = "Allies in your Presence Regenerate # Life per second",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_678416802",
+				["text"] = "Allies in your Presence Regenerate # Rage per second if you have gained Rage Recently",
 				["type"] = "fractured",
 			},
 			{
@@ -23376,6 +23846,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.stat_2954116742|44974",
+				["text"] = "Allocates Hail",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_2954116742|15374",
 				["text"] = "Allocates Hale Heart",
 				["type"] = "fractured",
@@ -24283,6 +24758,11 @@ return {
 			{
 				["id"] = "fractured.stat_2954116742|42354",
 				["text"] = "Allocates Quick Sand",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.stat_2954116742|43791",
+				["text"] = "Allocates Rallying Icon",
 				["type"] = "fractured",
 			},
 			{
@@ -25433,6 +25913,11 @@ return {
 			{
 				["id"] = "fractured.stat_731781020",
 				["text"] = "Flasks gain # charges per Second",
+				["type"] = "fractured",
+			},
+			{
+				["id"] = "fractured.forgemarked|4",
+				["text"] = "Forgemark (Armour)",
 				["type"] = "fractured",
 			},
 			{
@@ -27201,6 +27686,11 @@ return {
 				["type"] = "fractured",
 			},
 			{
+				["id"] = "fractured.forgemarked|18",
+				["text"] = "Upgrading Forgemark (Armour)",
+				["type"] = "fractured",
+			},
+			{
 				["id"] = "fractured.stat_1516616862",
 				["text"] = "Walking Calamity remains active in Werewolf and Wyvern Forms",
 				["type"] = "fractured",
@@ -27887,6 +28377,16 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|47569",
+				["text"] = "Allocates A Debt to Darkness",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|16330",
+				["text"] = "Allocates A Thirst for More",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|7338",
 				["text"] = "Allocates Abasement",
 				["type"] = "crafted",
@@ -28017,6 +28517,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|2226",
+				["text"] = "Allocates Apostle of Decay",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|46224",
 				["text"] = "Allocates Arcane Alchemy",
 				["type"] = "crafted",
@@ -28112,6 +28617,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|31356",
+				["text"] = "Allocates Avalanche",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|50673",
 				["text"] = "Allocates Avoiding Deflection",
 				["type"] = "crafted",
@@ -28154,6 +28664,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|37846",
 				["text"] = "Allocates Bastion of Light",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|3608",
+				["text"] = "Allocates Battle Dance",
 				["type"] = "crafted",
 			},
 			{
@@ -28212,6 +28727,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|49770",
+				["text"] = "Allocates Blade Transistor",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|25753",
 				["text"] = "Allocates Blazing Arms",
 				["type"] = "crafted",
@@ -28229,6 +28749,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|57538",
 				["text"] = "Allocates Blighted Barbs",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|4423",
+				["text"] = "Allocates Blighted Blade",
 				["type"] = "crafted",
 			},
 			{
@@ -28462,8 +28987,18 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|47994",
+				["text"] = "Allocates Careful Planning",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|44005",
 				["text"] = "Allocates Casting Cascade",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|54603",
+				["text"] = "Allocates Cataclysm",
 				["type"] = "crafted",
 			},
 			{
@@ -28474,6 +29009,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|9472",
 				["text"] = "Allocates Catapult",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|54425",
+				["text"] = "Allocates Celestial Concoction",
 				["type"] = "crafted",
 			},
 			{
@@ -28517,6 +29057,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|43370",
+				["text"] = "Allocates Champion of Sarn",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|5410",
 				["text"] = "Allocates Channelled Heritage",
 				["type"] = "crafted",
@@ -28539,6 +29084,16 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|21213",
 				["text"] = "Allocates Cirel of Tarth's Light",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|1466",
+				["text"] = "Allocates Clawed Hammer",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|63659",
+				["text"] = "Allocates Clever Construction",
 				["type"] = "crafted",
 			},
 			{
@@ -28712,6 +29267,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|7706",
+				["text"] = "Allocates Crypt Acolyte",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|4810",
 				["text"] = "Allocates Crypt Keeper",
 				["type"] = "crafted",
@@ -28749,6 +29309,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|32507",
 				["text"] = "Allocates Cut to the Bone",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|64326",
+				["text"] = "Allocates Danger Close",
 				["type"] = "crafted",
 			},
 			{
@@ -28802,6 +29367,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|4914",
+				["text"] = "Allocates Deep Chalice",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|16142",
 				["text"] = "Allocates Deep Freeze",
 				["type"] = "crafted",
@@ -28824,6 +29394,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|32354",
 				["text"] = "Allocates Defiance",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|24387",
+				["text"] = "Allocates Dekhara Swiftness",
 				["type"] = "crafted",
 			},
 			{
@@ -28889,6 +29464,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|58939",
 				["text"] = "Allocates Dispatch Foes",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|5207",
+				["text"] = "Allocates Dissimulation",
 				["type"] = "crafted",
 			},
 			{
@@ -29252,6 +29832,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|2967",
+				["text"] = "Allocates Eternal Agony",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|16256",
 				["text"] = "Allocates Ether Flow",
 				["type"] = "crafted",
@@ -29302,6 +29887,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|27417",
+				["text"] = "Allocates Explosives Expert",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|55835",
 				["text"] = "Allocates Exposed to the Cosmos",
 				["type"] = "crafted",
@@ -29319,6 +29909,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|56112",
 				["text"] = "Allocates Extinguishing Exhalation",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|44914",
+				["text"] = "Allocates Eye for Trouble",
 				["type"] = "crafted",
 			},
 			{
@@ -29482,6 +30077,16 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|16981",
+				["text"] = "Allocates For Justice",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|5780",
+				["text"] = "Allocates Forager",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|3985",
 				["text"] = "Allocates Forces of Nature",
 				["type"] = "crafted",
@@ -29562,6 +30167,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|20827",
+				["text"] = "Allocates Full Counter",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|37543",
 				["text"] = "Allocates Full Recovery",
 				["type"] = "crafted",
@@ -29594,6 +30204,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|17150",
 				["text"] = "Allocates General's Bindings",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|26278",
+				["text"] = "Allocates Giants Bellow",
 				["type"] = "crafted",
 			},
 			{
@@ -29642,6 +30257,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|14865",
+				["text"] = "Allocates Grandstanding",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|41905",
 				["text"] = "Allocates Gravedigger",
 				["type"] = "crafted",
@@ -29649,6 +30269,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|27687",
 				["text"] = "Allocates Greatest Defence",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|10048",
+				["text"] = "Allocates Greatsword",
 				["type"] = "crafted",
 			},
 			{
@@ -29664,6 +30289,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|20416",
 				["text"] = "Allocates Grit",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|19195",
+				["text"] = "Allocates Grounded Chalice",
 				["type"] = "crafted",
 			},
 			{
@@ -29742,6 +30372,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|16820",
+				["text"] = "Allocates Heart of the Brave",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|9896",
 				["text"] = "Allocates Heartstopping Presence",
 				["type"] = "crafted",
@@ -29759,6 +30394,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|59589",
 				["text"] = "Allocates Heavy Armour",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|27290",
+				["text"] = "Allocates Heavy Blade",
 				["type"] = "crafted",
 			},
 			{
@@ -29814,6 +30454,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|60273",
 				["text"] = "Allocates Hindering Obstacles",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|23935",
+				["text"] = "Allocates Hinekora's Fury",
 				["type"] = "crafted",
 			},
 			{
@@ -29972,6 +30617,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|64037",
+				["text"] = "Allocates Infinite Incantation",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|36085",
 				["text"] = "Allocates Infused Edge",
 				["type"] = "crafted",
@@ -30104,6 +30754,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|3663",
 				["text"] = "Allocates Kaom's Blessing",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|60955",
+				["text"] = "Allocates Kaom's Roar",
 				["type"] = "crafted",
 			},
 			{
@@ -30417,6 +31072,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|15287",
+				["text"] = "Allocates Might of the Ossuary",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|10500",
 				["text"] = "Allocates Mighty Tower",
 				["type"] = "crafted",
@@ -30502,8 +31162,18 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|14799",
+				["text"] = "Allocates Necrolyte",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|10499",
 				["text"] = "Allocates Necromantic Ward",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|55982",
+				["text"] = "Allocates Necrosectomy",
 				["type"] = "crafted",
 			},
 			{
@@ -30729,6 +31399,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|19125",
 				["text"] = "Allocates Potent Incantation",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|28195",
+				["text"] = "Allocates Potent Port",
 				["type"] = "crafted",
 			},
 			{
@@ -31127,6 +31802,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|61197",
+				["text"] = "Allocates Sanguine Rite",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|42070",
 				["text"] = "Allocates Saqawal's Guidance",
 				["type"] = "crafted",
@@ -31372,6 +32052,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|29530",
+				["text"] = "Allocates Solaris' Wrath",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|51169",
 				["text"] = "Allocates Soul Bloom",
 				["type"] = "crafted",
@@ -31384,6 +32069,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|14602",
 				["text"] = "Allocates Specialised Shots",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|55114",
+				["text"] = "Allocates Specialty Sapper",
 				["type"] = "crafted",
 			},
 			{
@@ -31482,6 +32172,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|1594",
+				["text"] = "Allocates Spring Forest",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|50362",
 				["text"] = "Allocates Spring Well",
 				["type"] = "crafted",
@@ -31537,6 +32232,16 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|64321",
+				["text"] = "Allocates Stomped",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|55449",
+				["text"] = "Allocates Stopping Power",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|1603",
 				["text"] = "Allocates Storm Driven",
 				["type"] = "crafted",
@@ -31584,6 +32289,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|63086",
 				["text"] = "Allocates Strike Fast",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|19183",
+				["text"] = "Allocates Strike True",
 				["type"] = "crafted",
 			},
 			{
@@ -31657,6 +32367,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|19391",
+				["text"] = "Allocates Sweeping Flame",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|56806",
 				["text"] = "Allocates Swift Blocking",
 				["type"] = "crafted",
@@ -31714,6 +32429,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|23557",
 				["text"] = "Allocates Tawhoa's Overgrowth",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|56156",
+				["text"] = "Allocates Tempered Chalice",
 				["type"] = "crafted",
 			},
 			{
@@ -31884,6 +32604,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|2843",
 				["text"] = "Allocates Tolerant Equipment",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|18357",
+				["text"] = "Allocates Torturer's Thrill",
 				["type"] = "crafted",
 			},
 			{
@@ -32062,6 +32787,21 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|49467",
+				["text"] = "Allocates Vampiric Embrace",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|40904",
+				["text"] = "Allocates Vastiri Storm",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|36776",
+				["text"] = "Allocates Veil Beyond Death",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|17762",
 				["text"] = "Allocates Vengeance",
 				["type"] = "crafted",
@@ -32099,6 +32839,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|24344",
 				["text"] = "Allocates Viridi's Will",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|31755",
+				["text"] = "Allocates Vivisection",
 				["type"] = "crafted",
 			},
 			{
@@ -32187,6 +32932,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_2954116742|26363",
+				["text"] = "Allocates Weary Traveller",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2954116742|58198",
 				["text"] = "Allocates Well of Power",
 				["type"] = "crafted",
@@ -32199,6 +32949,11 @@ return {
 			{
 				["id"] = "crafted.stat_2954116742|37514",
 				["text"] = "Allocates Whirling Assault",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_2954116742|21877",
+				["text"] = "Allocates Whispers from the Dark",
 				["type"] = "crafted",
 			},
 			{
@@ -32262,6 +33017,11 @@ return {
 				["type"] = "crafted",
 			},
 			{
+				["id"] = "crafted.stat_3731939127",
+				["text"] = "Critical Hits with this weapon are Corrupting",
+				["type"] = "crafted",
+			},
+			{
 				["id"] = "crafted.stat_2101383955",
 				["text"] = "Damage Penetrates #% Elemental Resistances",
 				["type"] = "crafted",
@@ -32269,6 +33029,11 @@ return {
 			{
 				["id"] = "crafted.stat_541021467",
 				["text"] = "Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree",
+				["type"] = "crafted",
+			},
+			{
+				["id"] = "crafted.stat_1027907703",
+				["text"] = "Empowered Spells are Corrupting",
 				["type"] = "crafted",
 			},
 			{
@@ -34748,6 +35513,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|27417",
+				["text"] = "Allocates Explosives Expert",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|55835",
 				["text"] = "Allocates Exposed to the Cosmos",
 				["type"] = "enchant",
@@ -35228,6 +35998,11 @@ return {
 				["type"] = "enchant",
 			},
 			{
+				["id"] = "enchant.stat_2954116742|16395",
+				["text"] = "Allocates Harmony of Elements",
+				["type"] = "enchant",
+			},
+			{
 				["id"] = "enchant.stat_2954116742|12611",
 				["text"] = "Allocates Harness the Elements",
 				["type"] = "enchant",
@@ -35500,6 +36275,11 @@ return {
 			{
 				["id"] = "enchant.stat_2954116742|61354",
 				["text"] = "Allocates Infernal Limit",
+				["type"] = "enchant",
+			},
+			{
+				["id"] = "enchant.stat_2954116742|64037",
+				["text"] = "Allocates Infinite Incantation",
 				["type"] = "enchant",
 			},
 			{
@@ -36433,7 +37213,7 @@ return {
 				["type"] = "enchant",
 			},
 			{
-				["id"] = "enchant.stat_2954116742|27417",
+				["id"] = "enchant.stat_2954116742|9609",
 				["text"] = "Allocates Prospero's Pact",
 				["type"] = "enchant",
 			},
@@ -38584,6 +39364,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_1482170859",
+				["text"] = "#% increased Damage while on Low Mana",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_3040571529",
 				["text"] = "#% increased Deflection Rating",
 				["type"] = "augment",
@@ -39234,6 +40019,16 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_839061788",
+				["text"] = "Allies in your Presence Regenerate Life equal to #% of your maximum Life per second",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_420762674",
+				["text"] = "Allies in your Presence Regenerate Mana equal to #% of your maximum Mana per second",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_262946222",
 				["text"] = "Allies in your Presence deal # to # added Attack Chaos Damage",
 				["type"] = "augment",
@@ -39594,6 +40389,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_759088670",
+				["text"] = "Bonded: #% increased Critical Hit chance with Ambushing Skills",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_2453678274",
 				["text"] = "Bonded: #% increased Crossbow Reload speed",
 				["type"] = "augment",
@@ -39826,6 +40626,16 @@ return {
 			{
 				["id"] = "rune.stat_3842722415",
 				["text"] = "Bonded: #% increased Movement Speed while Sprinting",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_2140782379",
+				["text"] = "Bonded: #% increased Parry Damage",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_561862007",
+				["text"] = "Bonded: #% increased Parry Hit Area of Effect",
 				["type"] = "augment",
 			},
 			{
@@ -40074,6 +40884,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_3257673347",
+				["text"] = "Bonded: #% to Thorns Critical Hit Chance",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_953010920",
 				["text"] = "Bonded: #% to all Elemental Resistances",
 				["type"] = "augment",
@@ -40284,6 +41099,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_770512872",
+				["text"] = "Bonded: Loads an additional bolt",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_4254029169",
 				["text"] = "Bonded: Meta Skills have #% increased Reservation Efficiency",
 				["type"] = "augment",
@@ -40366,6 +41186,11 @@ return {
 			{
 				["id"] = "rune.stat_1981392722",
 				["text"] = "Bonded: Regenerate #% of maximum Life per second",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_839196018",
+				["text"] = "Bonded: Regenerate #% of maximum Life per second while Sprinting",
 				["type"] = "augment",
 			},
 			{
@@ -40584,6 +41409,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_1931730620",
+				["text"] = "Drop Blood Ground while moving, dealing 25% of your maximum Life per second as Physical Damage",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_426207520",
 				["text"] = "Each Runic Inscription from your Curse Skills causes you to Regenerate Mana per second equal to #% of that Skill's Mana Cost",
 				["type"] = "augment",
@@ -40799,6 +41629,11 @@ return {
 				["type"] = "augment",
 			},
 			{
+				["id"] = "rune.stat_973826230",
+				["text"] = "Hits Daze enemies that are on full life",
+				["type"] = "augment",
+			},
+			{
 				["id"] = "rune.stat_3855016469",
 				["text"] = "Hits against you have #% reduced Critical Damage Bonus",
 				["type"] = "augment",
@@ -40846,6 +41681,11 @@ return {
 			{
 				["id"] = "rune.stat_2091621414",
 				["text"] = "Inflicts Bleeding on Hit",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_3703496511",
+				["text"] = "Intimidate Enemies on Block for # second",
 				["type"] = "augment",
 			},
 			{
@@ -40951,6 +41791,16 @@ return {
 			{
 				["id"] = "rune.stat_98977150",
 				["text"] = "Pain Attunement",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_1156833964",
+				["text"] = "Parried Debuff lasts for an additional # second",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_3848047105",
+				["text"] = "Physical Damage from Hits also Contributes to Shock Chance",
 				["type"] = "augment",
 			},
 			{
@@ -41131,6 +41981,11 @@ return {
 			{
 				["id"] = "rune.stat_1683578560",
 				["text"] = "Unwavering Stance",
+				["type"] = "augment",
+			},
+			{
+				["id"] = "rune.stat_1207517985",
+				["text"] = "Use a Random Charm when you Deflect a Hit",
 				["type"] = "augment",
 			},
 			{
@@ -44806,7 +45661,7 @@ return {
 			},
 			{
 				["id"] = "desecrated.stat_4001105802",
-				["text"] = "Skills which Throw Traps have +# Cooldown Use",
+				["text"] = "Skills which Throw Traps have +# Cooldown use",
 				["type"] = "desecrated",
 			},
 			{
@@ -46737,6 +47592,11 @@ return {
 				["type"] = "skill",
 			},
 			{
+				["id"] = "skill.kinetic_overload",
+				["text"] = "Grants Skill: Level # Kinetic Overload",
+				["type"] = "skill",
+			},
+			{
 				["id"] = "skill.life_remnants",
 				["text"] = "Grants Skill: Level # Life Remnants",
 				["type"] = "skill",
@@ -47144,6 +48004,11 @@ return {
 			{
 				["id"] = "skill.byrnabas_tornado_lightning",
 				["text"] = "Grants Skill: Level # Storm Caster",
+				["type"] = "skill",
+			},
+			{
+				["id"] = "skill.stormhunt",
+				["text"] = "Grants Skill: Level # Stormhunt",
 				["type"] = "skill",
 			},
 			{

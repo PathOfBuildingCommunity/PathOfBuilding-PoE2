@@ -165,6 +165,36 @@ function TooltipClass:CheckForUpdate(...)
 	end
 end
 
+-- Finds which keywords from self.keywords (displayed word -> keyword id) appear in a line.
+-- For one row of a wrapped line, pass the whole line and which part of it the row covers,
+-- so a keyword split over two rows is found on both
+function TooltipClass:FindKeywords(text, rowStart, rowLength)
+	if not self.keywords then
+		return
+	end
+	local plain = StripEscapes(text)
+	rowStart = rowStart or 1
+	local rowEnd = rowStart + (rowLength or #plain) - 1
+	local spans = { }
+	for word, id in pairs(self.keywords) do
+		local popup = data.keywordPopups[id]
+		if popup and popup.description ~= "" then
+			local s, e = plain:find(word, 1, true)
+			while s do
+				-- whole words only, so "Hit" doesn't match inside "White"
+				if not plain:sub(s - 1, s - 1):match("%w") and not plain:sub(e + 1, e + 1):match("%w") then
+					local from, to = m_max(s, rowStart), math.min(e, rowEnd)
+					if from <= to then
+						t_insert(spans, { prefix = plain:sub(rowStart, from - 1), text = plain:sub(from, to), id = id })
+					end
+				end
+				s, e = plain:find(word, e + 1, true)
+			end
+		end
+	end
+	return spans
+end
+
 function TooltipClass:AddLine(size, text, font, background, modLine)
 	if text then
 		local fontToUse
@@ -181,7 +211,9 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 				self.blocks[#self.blocks].height = self.blocks[#self.blocks].height + size + 2
 			end
 			if self.maxWidth then
+				local rowStart = 1
 				for _, wrappedLine in ipairs(main:WrapString(line, size, self.maxWidth - H_PAD)) do
+					local rowLength = #StripEscapes(wrappedLine)
 					if activeColour then wrappedLine = activeColour .. wrappedLine end
 					for pos, code in s_gmatch(wrappedLine, "()%^(.)") do
 						if code == "x" and wrappedLine:sub(pos + 2, pos + 7):match("^%x%x%x%x%x%x$") then
@@ -191,10 +223,11 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 						end
 					end
 					if activeColour then wrappedLine = wrappedLine .. "^7" end
-					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine })
+					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength) })
+					rowStart = rowStart + rowLength + 1
 				end
 			else
-				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine })
+				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line) })
 			end
 		end
 	end
@@ -463,6 +496,7 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 				stackEntry.bounds = { x = x + (H_PAD / 2), y = y, width = ttW - H_PAD, height = data.size + 2 }
 				stackEntry.strikethrough = data.modLine.disabled
 			end
+			stackEntry.keywords = data.keywords
 			t_insert(drawStack, stackEntry)
 			y = y + data.size + 2
 
@@ -539,8 +573,8 @@ end
 ---@param w number|nil optional width of the UI element being hovered over. Tooltip will position itself outside this box (if possible)
 ---@param h number|nil optional height of the UI element being hovered over. Needs to be provided alongside `w`
 ---@param viewPort table A table `{x, y, width, height}` contains active screen boundaries
-
 function TooltipClass:Draw(x, y, w, h, viewPort)
+	self.keywordRects = { }
 	if #self.lines == 0 then
 		return
 	end
@@ -604,6 +638,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 		end
 	end
 
+	self.drawnBounds = { x = ttX, y = ttY, width = totalDrawWidth, height = maxColumnHeight }
 	-- background shading currently must be drawn before text lines.  API change will allow something like the commented lines below
 	SetDrawColor(0, 0, 0, .85)
 	--SetDrawLayer(nil, GetDrawLayer() - 5)
@@ -774,6 +809,19 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 				local strikeX = line[3] == "CENTER_X" and line[1] - textW / 2 or line[1]
 				SetDrawColor(0.75, 0.75, 0.75, 0.35)
 				DrawImage(nil, strikeX, line[2] + line[4] / 2, textW, 1)
+				SetDrawColor(prevR, prevG, prevB, prevA)
+			end
+			if line.keywords and line.keywords[1] then
+				local prevR, prevG, prevB, prevA = GetDrawColor()
+				local textW = DrawStringWidth(line[4], line[5], line[6])
+				local textX = line[3] == "CENTER_X" and line[1] - textW / 2 or line[1]
+				SetDrawColor(0.65, 0.65, 0.65, 0.8)
+				for _, span in ipairs(line.keywords) do
+					local x = textX + DrawStringWidth(line[4], line[5], span.prefix)
+					local width = DrawStringWidth(line[4], line[5], span.text)
+					DrawImage(nil, x, line[2] + line[4], width, 1)
+					t_insert(self.keywordRects, { x = x, y = line[2], width = width, height = line[4] + 2, id = span.id })
+				end
 				SetDrawColor(prevR, prevG, prevB, prevA)
 			end
 		end
