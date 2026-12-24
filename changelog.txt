@@ -1,3 +1,12 @@
+VERSION[0.28.1][2026/12/24]
+
+--- Fixed Bugs ---
+* Fix various 0.28.0 issues (vaisest)
+
+--- Other changes ---
+* Reduce peak RAM usage when calculating path power (vaisest)
+
+
 VERSION[0.28.0][2026/12/24]
 
 --- New to Path of Building ---
