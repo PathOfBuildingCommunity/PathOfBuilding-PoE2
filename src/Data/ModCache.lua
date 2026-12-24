@@ -9907,7 +9907,7 @@ c["Grants Skill: Purity of Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill
 c["Grants Skill: Purity of Ice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PurityOfIcePlayer"}}},nil}
 c["Grants Skill: Purity of Lightning"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PurityOfLightningPlayer"}}},nil}
 c["Grants Skill: Pyromantic Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PyromanticPactPlayer"}}},nil}
-c["Grants Skill: Queen's Procession"]={nil,nil}
+c["Grants Skill: Queen's Procession"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="QueensProcessionReservationPlayer"}}},nil}
 c["Grants Skill: Raise Shield"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ShieldBlockPlayer"}}},nil}
 c["Grants Skill: Remnants of Kalguur"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaRemnantsOfKalguurPlayer"}}},nil}
 c["Grants Skill: Ritual Sacrifice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="RitualSacrificePlayer"}}},nil}

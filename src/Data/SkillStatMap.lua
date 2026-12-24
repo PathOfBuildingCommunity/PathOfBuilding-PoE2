@@ -39,6 +39,7 @@ return function(mod, flag, skill)
 ["batwing_brume_batstorm_hit_interval_ms"] = hitTimeOverride,
 ["lightning_storm_hit_prevention_duration_ms"] = {
 	skill("maxHitRatePerEnemy", nil),
+	div = 1000,
 },
 ["sand_disk_hit_frequency_ms"] = hitTimeOverride,
 ["spell_minimum_base_physical_damage"] = {
