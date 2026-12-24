@@ -2961,6 +2961,14 @@ return function(mod, flag, skill)
 ["base_number_of_earthquakes_allowed"] = {
 	mod("ActiveEarthquakeLimit", "BASE", nil),
 },
+-- Vampirism
+["support_vampiric_strikes_empower_after_x_ms"] = {
+	{
+		mod("VampirismCooldown", "BASE", nil),
+		div = 1000,
+	},
+	flag("Condition:Empowered", { type = "Condition", var = "WarcryMaxHit" }),
+},
 -- Final Strike
 ["final_strike_is_ancestrally_boosted"] = {
 	flag("Condition:AncestrallyBoosted", { type = "Condition", var = "FinalStrike" }),

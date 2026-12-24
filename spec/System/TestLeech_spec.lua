@@ -90,6 +90,44 @@ describe("TestLeech", function()
 	end
 
 	describe("basic functionality", function()
+		it("averages Vampirism over supported Strikes and keeps its own boost interval", function()
+			equipItem("Rarity: Normal\nWooden Club", "Weapon 1")
+			local fire = "Adds 10 to 10 Fire Damage to Attacks"
+			setCustomMods(fire)
+			local normal = addSkill("Armour Breaker 20/0  1")
+			assert.are.equals(0, normal.MainHand.LifeLeechFromPhysical)
+			local avg = addSkill("Armour Breaker 20/0  1\nVampirism 1/0  1")
+			local share = 1 / (6 * avg.Speed)
+			assert.are.near(share * 100, avg.ExertedAttackUptimeRatio, 1e-6)
+			assert.are.near(normal.MainHand.PhysicalHitAverage * (1 + 0.3 * share), avg.MainHand.PhysicalHitAverage, 0.5)
+			assert.are.equals(normal.MainHand.FireHitAverage, avg.MainHand.FireHitAverage)
+			assert.are.equals(0, avg.MainHand.LifeLeechFromFire)
+			assert.are.near(30 * 1.3 * share / (1 + 0.3 * share), avg.MainHand.LifeLeechFromPhysical, 1e-6)
+
+			local fast = setCustomMods(fire .. "\n100% increased Attack Speed")
+			assertLess(fast.ExertedAttackUptimeRatio, avg.ExertedAttackUptimeRatio, "Faster Strikes")
+			assert.are.near(100 / (6 * fast.Speed), fast.ExertedAttackUptimeRatio, 1e-6)
+
+			local slow = setCustomMods(fire .. "\n95% less Attack Speed")
+			assert.are.equals(100, slow.ExertedAttackUptimeRatio)
+			assert.are.equals(30, slow.MainHand.LifeLeechFromPhysical)
+
+			local empowered = setCustomMods(fire .. "\nEmpowered Attacks deal 100% increased Damage")
+			assertGreater(empowered.MainHand.PhysicalHitAverage, avg.MainHand.PhysicalHitAverage, "Empowered damage")
+			local always = setCustomMods(fire .. "\nAll Attacks count as Empowered Attacks")
+			assert.are.equals(100, always.ExertedAttackUptimeRatio)
+			assert.are.equals(avg.MainHand.PhysicalHitAverage, always.MainHand.PhysicalHitAverage)
+			assert.are.equals(avg.MainHand.LifeLeechFromPhysical, always.MainHand.LifeLeechFromPhysical)
+
+			build.configTab.input.warcryMode = "MAX"
+			local boosted = setCustomMods(fire)
+			assert.are.near(normal.MainHand.PhysicalHitAverage * 1.3, boosted.MainHand.PhysicalHitAverage, 0.5)
+			assert.are.equals(30, boosted.MainHand.LifeLeechFromPhysical)
+			local other = addSkill("Armour Breaker 20/0  1")
+			assert.are.equals(normal.MainHand.PhysicalHitAverage, other.MainHand.PhysicalHitAverage)
+			assert.are.equals(0, other.MainHand.LifeLeechFromPhysical)
+		end)
+
 		it("calculates leech for Life, Mana, and Energy Shield on attacks", function()
 			equipItem([[
 				Test Mace
