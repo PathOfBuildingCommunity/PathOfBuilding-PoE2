@@ -75,6 +75,9 @@ local configSettings = {
 	{ var = "conditionFullMana", type = "check", label = "Are you always on Full ^x7070FFMana?", ifCond = "FullMana", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:FullMana", "FLAG", true, "Config")
 	end },
+	{ var = "conditionAbove90Mana", type = "check", label = "Are you above 90% of maximum ^x7070FFMana?", ifCond = "Above90Mana", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Above90Mana", "FLAG", true, "Config")
+	end },
 	{ var = "conditionHighMana", type = "check", label = "Are you always on High ^x7070FFMana?", ifCond = "HighMana", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:HighMana", "FLAG", true, "Config")
 	end },
