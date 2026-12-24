@@ -295,6 +295,8 @@ local minionDisplayStats = {
 	{ stat = "EnergyShield", label = "Energy Shield", fmt = "d", color = colorCodes.ES, compPercent = true, modNames = { "EnergyShield", "Defences" }, ignoredSections = defenseIgnoredSections },
 	{ stat = "EnergyShieldRegenRecovery", label = "ES Recovery", fmt = ".1f", color = colorCodes.ES },
 	{ stat = "EnergyShieldLeechGainRate", label = "ES Leech/On Hit Rate", fmt = ".1f", color = colorCodes.ES, compPercent = true },
+	{ stat = "Ward", label = "Runic Ward", fmt = "d", color = colorCodes.WARD, compPercent = true, modNames = { "Ward", "Defences" }, ignoredSections = defenseIgnoredSections },
+	{ stat = "WardRegenRecovery", label = "Runic Ward Recovery", fmt = ".1f", color = colorCodes.WARD },
 	{ stat = "TotalEHP", label = "Effective Hit Pool", fmt = ".0f", compPercent = true },
 }
 -- Extra stats saved to the xml if not already saved there, mostly for 3rd party tools
