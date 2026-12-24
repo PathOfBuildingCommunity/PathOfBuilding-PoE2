@@ -1248,18 +1248,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 			else
 				item = build.itemsTab.items[slot.selItemId]
 			end
-			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
-			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
-				local mainSlotName = slotName:gsub("^Weapon 2", "Weapon 1")
-				local mainItem
-				if override.repSlotName == mainSlotName then
-					mainItem = override.repItem
-				else
-					mainItem = build.itemsTab.items[build.itemsTab.slots[mainSlotName].selItemId]
-				end
-				if mainItem and mainItem.type == "Bow" then
-					goto continue
-				end
+			-- Check the calculated tree without unequipping anything. Main hand replacements are handled below.
+			if item and slot.weaponSet and baseWeaponSlotName(slotName) == "Weapon 2"
+				and override.repSlotName ~= weaponSetSlotName("Weapon 1", slot.weaponSet)
+				and not build.itemsTab:IsItemValidForSlot(item, slotName, nil, weaponFlagState) then
+				goto continue
 			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
 			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
