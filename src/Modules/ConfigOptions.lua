@@ -470,6 +470,10 @@ local configSettings = {
 			modList:NewMod("Condition:PrideMaxEffect", "FLAG", true, "Config")
 		end
 	end },
+	{ label = "Queen's Procession:", ifSkill = "Queen's Procession" },
+	{ var = "multiplierSwarmsAdvance", type = "countAllowZero", label = "# of Swarm's Advance:", ifSkill = "Queen's Procession", defaultPlaceholderState = 50, tooltip = "The swarm deals 2% more Damage per Swarm's Advance. You gain 1 each time it Hits any targets, up to a maximum of 50.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:SwarmsAdvance", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Rage Vortex:", ifSkill = "Rage Vortex" },
 	{ var = "sacrificedRageCount", type = "count", label = "Amount of ^xFF9922Rage ^7Sacrificed (if not maximum):", ifSkill = "Rage Vortex", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:RageSacrificedStacks", "BASE", val, "Config")

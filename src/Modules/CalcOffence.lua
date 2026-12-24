@@ -151,6 +151,17 @@ local selfHitHandlers = {
 			return dmgBreakdown, totalDmgTaken
 		end
 	end,
+	["Queen's Procession"] = function(activeSkill, output, breakdown)
+		local minDamage, maxDamage = activeSkill.skillData.swarmSelfDamageMin, activeSkill.skillData.swarmSelfDamageMax
+		if minDamage and maxDamage then
+			local averageDamage = (minDamage + maxDamage) / 2
+			local dmgBreakdown, totalDmgTaken = calcs.applyDmgTakenConversion(activeSkill, output, breakdown, "Physical", averageDamage)
+			t_insert(dmgBreakdown, 1, s_format("(%d + %d) / 2 = %.1f ^8(average base Physical damage)", minDamage, maxDamage, averageDamage))
+			t_insert(dmgBreakdown, 2, "")
+			t_insert(dmgBreakdown, s_format("Total Queen's Procession damage taken per hit: %.2f", totalDmgTaken))
+			return dmgBreakdown, totalDmgTaken
+		end
+	end,
 }
 
 local function calcConvertedDamage(activeSkill, output, cfg, damageType)
@@ -3083,7 +3094,10 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList.conditions[condName] = ( output.Accuracy and output.Accuracy or 0 ) > env.player.output.Life
 
 		-- Calculate attack/cast speed
-		if activeSkill.activeEffect.grantedEffect.castTime == 0 and not skillData.castTimeOverride and not skillData.triggered then
+
+		-- Skills without an attack/cast time that hit on their own interval only have a hit rate
+		local hitsWithoutUseTime = activeSkill.skillTypes[SkillType.NoAttackOrCastTime] and skillData.hitTimeOverride
+		if (activeSkill.activeEffect.grantedEffect.castTime == 0 and not skillData.castTimeOverride or hitsWithoutUseTime) and not skillData.triggered then
 			output.Time = 0
 			output.Speed = 0
 		elseif skillData.timeOverride then

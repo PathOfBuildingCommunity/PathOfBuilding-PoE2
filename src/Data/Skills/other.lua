@@ -15145,12 +15145,33 @@ skills["QueensProcessionReservationPlayer"] = {
 		[39] = { baseMultiplier = 1.66, levelRequirement = 90, },
 		[40] = { baseMultiplier = 1.74, levelRequirement = 90, },
 	},
+	preDamageFunc = function(activeSkill, output)
+		-- Hits on a repeat interval affected by cooldown recovery
+		activeSkill.skillData.hitTimeOverride = output.Cooldown
+	end,
 	statSets = {
 		[1] = {
 			label = "Queen's Procession",
 			baseEffectiveness = 2,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "queens_procession_reservation",
+			statMap = {
+				["active_skill_minimum_physical_self_damage_to_take"] = {
+					skill("swarmSelfDamageMin", nil),
+				},
+				["active_skill_maximum_physical_self_damage_to_take"] = {
+					skill("swarmSelfDamageMax", nil),
+				},
+				["locust_dash_damage_+%_final_per_stack"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SwarmsAdvance", limitVar = "SwarmsAdvanceLimit" }),
+				},
+				["maximum_locust_stacks"] = {
+					mod("Multiplier:SwarmsAdvanceLimit", "BASE", nil),
+				},
+				["base_skill_show_average_damage_instead_of_dps"] = {
+					-- Override
+				},
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},

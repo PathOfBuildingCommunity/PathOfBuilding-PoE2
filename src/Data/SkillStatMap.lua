@@ -774,6 +774,9 @@ return function(mod, flag, skill)
 	mod("CooldownRecovery", "BASE", nil),
 	div = 1000,
 },
+["cooldown_recovery_modifiers_also_apply_to_repeat_interval"] = {
+	-- The repeat interval above already scales with cooldown recovery
+},
 ["base_cooldown_speed_+%_final"] = {
 	mod("CooldownRecovery", "MORE", nil),
 },
