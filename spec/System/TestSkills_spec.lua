@@ -428,9 +428,11 @@ describe("TestSkills", function()
 	it("applies temporary minion effects only to minion skills with a duration", function()
 		build.configTab.input.customMods = "Temporary Minion Skills have +2 to Limit of Minions summoned"
 		build.configTab:BuildModList()
-		for _, case in ipairs({ { "Unearth", true }, { "Skeletal Warrior", false } }) do
+		-- Skittering Stone's Minion skill is the second active skill, granted by the Support Gem
+		for _, case in ipairs({ { "Unearth 20/0  1", true }, { "Skeletal Warrior 20/0  1", false }, { "Earthquake 20/0  1\nSkittering Stone II 1/0  1", true, 2 } }) do
 			build.skillsTab.socketGroupList = { }
-			build.skillsTab:PasteSocketGroup(case[1] .. " 20/0  1")
+			build.skillsTab:PasteSocketGroup(case[1])
+			build.skillsTab.socketGroupList[1].mainActiveSkill = case[3] or 1
 			build.mainSocketGroup = 1
 			build.buildFlag = true
 			runCallback("OnFrame")
