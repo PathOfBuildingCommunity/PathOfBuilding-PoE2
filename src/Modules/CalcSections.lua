@@ -778,7 +778,7 @@ return {
 	{ label = "Reserve Uptime", haveOutput = "ReserveDurationUptime", { format = "{2:output:ReserveDurationUptime}%", { breakdown = "ReserveDurationUptime" }, }, },
 	{ label = "Sustainable Trauma", haveOutput = "SustainableTrauma", { format = "{0:output:SustainableTrauma}", { breakdown = "SustainableTrauma" }, { modName = { "ExtraTrauma", "RepeatCount", "Duration", "PrimaryDuration", "SecondaryDuration"}, cfg = "skill" }, }, },
 	{ label = "Detonation Time", haveOutput = "DetonationTime", { format = "{3:output:DetonationTime}s", { breakdown = "DetonationTime" }, { modName = { "DetonationTime" }, cfg = "skill" } }},
-	{ label = "Corrupted Blood", haveOutput = "CorruptedBlood", { format = "{3:output:CorruptedBlood}", { breakdown = "CorruptedBlood" }, { modName = { "CorruptedBlood", "CorruptedBloodMultiplyByMonsterPower" }, cfg = "skill" } }},
+	{ label = "Corrupted Blood", haveOutput = "CorruptedBlood", { format = "{2:output:CorruptedBlood}", { breakdown = "CorruptedBlood" }, { modName = { "CorruptedBlood", "CorruptedBloodMultiplyByMonsterPower", "CorruptedBloodPercentOfHitDamage" }, cfg = "skill" } }},
 	{ label = "Limit", haveOutput = "ActiveEarthquakeLimit", { format = "{0:output:ActiveEarthquakeLimit}", { breakdown = "ActiveEarthquakeLimit" }, { modName = { "ActiveEarthquakeLimit", "SkillLimit" }, cfg = "skill" }, }, },
 	{ label = "Repeat Count", haveOutput = "RepeatCount", { format = "{output:Repeats}", { modName = { "RepeatCount" }, cfg = "skill" }, }, },
 	{ label = "Projectile Count", flag = "projectile", { format = "{output:ProjectileCount}", { modName = { "NoAdditionalProjectiles" , "ProjectileCount", "SurpassingProjectileChance", "TwoAdditionalProjectilesChance" }, cfg = "skill" }, }, },
