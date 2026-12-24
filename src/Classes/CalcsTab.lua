@@ -714,7 +714,7 @@ function CalcsTabClass:GetPowerCalculator(metric)
 	local calculate, base = self:GetMiscCalculator()
 	local full = metric and metric.stat == "FullDPS"
 	if full and base.FullDPS then
-		local options = { fullDPSOnly = true, prepareMeleeHits = true }
+		local options = { fullDPSOnly = true, prepareTriggerHits = true }
 		-- Don't retain the actor attached to extraJewelFuncs in a queued override.
 		return function(override) return calculate(copyTable(override, true), true, options) end, base
 	end
