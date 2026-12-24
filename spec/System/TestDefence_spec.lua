@@ -27,6 +27,22 @@ describe("TestDefence", function()
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
 
+	it("keeps scaled Life for both thresholds under Chaos Inoculation", function()
+		local input = build.configTab.input
+		input.customMods = "+100 to maximum Life\n50% increased maximum Life"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local life = build.calcsTab.mainOutput.Life
+
+		input.customMods = input.customMods .. "\nChaos Inoculation\n+1000 to maximum Energy Shield\nAdd 20% of maximum Energy Shield to your Ailment Threshold\n100% increased Ailment Threshold"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(1, output.Life)
+		assert.are.equal(life, output.StunThreshold)
+		assert.are.equal((math.ceil(life / 2) + 200) * 2, output.AilmentThreshold)
+	end)
+
 	it("keeps reserved Life without granting Low Life under Chaos Inoculation", function()
 		build.configTab.input.customMods = "Chaos Inoculation\nReserves 25% of Life"
 		build.configTab:BuildModList()
@@ -1031,23 +1047,6 @@ describe("TestDefence", function()
 	end)
 
 	describe("energy shield added to defensive thresholds", function()
-		it("parses adding a percentage of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
-			local cases = {
-				{ "Add 8% of maximum Energy Shield to your Stun Threshold", "StunThreshold", 8 },
-				{ "Add 12% of maximum Energy Shield to your Ailment Threshold", "AilmentThreshold", 12 },
-				{ "Add 50% of maximum Energy Shield to your Freeze Threshold", "FreezeThreshold", 50 },
-			}
-			for _, case in ipairs(cases) do
-				local mods, extra = modLib.parseMod(case[1])
-				assert.is_nil(extra)
-				assert.are.equals(1, #mods)
-				assert.are.equals(case[2], mods[1].name)
-				assert.are.equals("BASE", mods[1].type)
-				assert.are.equals(1, mods[1].value)
-				assert.are.same({ type = "PercentStat", stat = "EnergyShield", percent = case[3] }, mods[1][1])
-			end
-		end)
-
 		it("adds percentages of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
 			build.configTab.input.customMods = "+1000 to maximum Energy Shield"
 			build.configTab:BuildModList()

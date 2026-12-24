@@ -883,7 +883,9 @@ function SkillsTabClass:CreateGemSlot(index)
 			if addUndo then
 				self:AddUndoState()
 			end
-			if bufMatchesGem then
+			-- Only rebuild if partial typing changed the gem without rebuilding
+			if bufMatchesGem and slot.unbuiltGemChange then
+				slot.unbuiltGemChange = nil
 				self.build.buildFlag = true
 			end
 			return
@@ -906,7 +908,10 @@ function SkillsTabClass:CreateGemSlot(index)
 			self:AddUndoState()
 		end
 		if bufMatchesGem then
+			slot.unbuiltGemChange = nil
 			self.build.buildFlag = true
+		else
+			slot.unbuiltGemChange = true
 		end
 	end, true)
 	slot.nameSpec.enabled = function()
