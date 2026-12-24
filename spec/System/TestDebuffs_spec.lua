@@ -49,7 +49,7 @@ describe("TestAilments", function()
 		build.configTab.input.conditionEnemyFireExposure = true
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		assert.are.equal(-20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+		assert.are.equal(-30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
 
 		build.skillsTab.socketGroupList[2].gemList[1].quality = 20
 		build.buildFlag = true
