@@ -410,7 +410,7 @@ local function calcCrossbowAmmoStats(actor, activeSkill)
 				end
 			end
 			local ammoSkillStats = {
-				cost = skill.activeEffect.grantedEffectLevel.cost,
+				cost = skill.activeEffect.grantedEffectLevel.cost or activeSkill.activeEffect.grantedEffectLevel.cost,
 				boltCount = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "CrossbowBoltCount"),
 				reloadTime = calcCrossbowReloadTime(actor.weaponData1,  activeSkill)
 			}
@@ -1436,7 +1436,9 @@ function calcs.offence(env, actor, activeSkill)
 	-- Calculate ammo stats for bolt skills
 	if activeSkill.skillTypes[SkillType.CrossbowSkill] and not (activeSkill.skillTypes[SkillType.Grenade] or activeSkill.skillTypes[SkillType.CrossbowAmmoSkill]) then
 		local ammoStats = calcCrossbowAmmoStats(actor, activeSkill)
-		activeSkill.activeEffect.grantedEffectLevel.cost = ammoStats.cost -- inherit base mana cost
+		if ammoStats.cost and ammoStats.cost ~= activeSkill.activeEffect.grantedEffectLevel.cost then
+			activeSkill.activeEffect.grantedEffectLevel.cost = ammoStats.cost -- inherit base mana cost
+		end
 		skillData.boltCount = ammoStats.boltCount
 		skillData.reloadTime = ammoStats.reloadTime
 	end
