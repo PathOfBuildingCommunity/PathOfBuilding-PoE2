@@ -788,6 +788,23 @@ function ConfigTabClass:ConfigTab(build)
 				end
 				local outputCache = {}
 				local outputCacheRevision = nil
+				local function getComparisonOutput(inputs, cur, target)
+					if outputCacheRevision ~= self.build.outputRevision then
+						outputCache = {}
+						outputCacheRevision = self.build.outputRevision
+					end
+					local key = string.format("%s:%s", tostring(target), tostring(cur))
+					if not outputCache[key] then
+						local buildFlag = self.build.buildFlag
+						inputs[varData.var] = target
+						self:BuildModList()
+						outputCache[key] = self.calcFunc()
+						inputs[varData.var] = cur
+						self:BuildModList()
+						self.build.buildFlag = buildFlag
+					end
+					return outputCache[key]
+				end
 				local innerTooltipFunc = control.tooltipFunc
 				control.tooltipFunc = function(tooltip, mode, index, value)
 					tooltip:Clear()
@@ -808,44 +825,43 @@ function ConfigTabClass:ConfigTab(build)
 					if not shown and cur ~= nil and cur ~= def then
 						tooltip:AddLine(14, colorCodes.NEGATIVE.."This config option is conditional with missing source and is invalid.")
 					else
-						-- avoid adding comparisons for number inputs as the
-						-- input gets applied as soon as the user types, which
-						-- means comparisons don't make sense here
 						if not self.calcFunc then
 							self.calcFunc, self.calcBase = self.build.calcsTab:GetMiscCalculator(self.build)
 						end
-						if (varData.type == "check") or (varData.type == "list") then
+						local stat = varData.compareStat
+						if stat then
+							local maximum = self.calcBase["Maximum" .. stat]
+							if not maximum then
+								return
+							end
+							for _, target in ipairs({ 0, maximum }) do
+								local label = target == 0 and "0" or "maximum (" .. maximum .. ")"
+								tooltip:AddSeparator(10)
+								if target == (cur or 0) then
+									tooltip:AddLine(14, "^7" .. stat .. " is already set to " .. label .. ".")
+								else
+									local output = getComparisonOutput(inputs, cur, target)
+									local prefix = "^7Setting " .. stat .. " to " .. label
+									if self.build:AddStatComparesToTooltip(tooltip, self.calcBase, output, prefix .. " will give you:") == 0 then
+										tooltip:AddLine(14, prefix .. " would leave your displayed stats unchanged.")
+									end
+								end
+								if maximum == 0 then
+									break
+								end
+							end
+						elseif varData.type == "check" or varData.type == "list" then
 							local valueMapped
 							if varData.type == "check" then
 								valueMapped = not cur
 							else
 								valueMapped = type(value) == "table" and value.val or value
 							end
-							if (valueMapped ~= cur) then
-								local buildFlag = self.build.buildFlag
+							if valueMapped ~= cur then
 								tooltip:AddSeparator(10)
-								-- clear cache if build has been edited
-								if outputCacheRevision ~= self.build.outputRevision then
-									outputCache = {}
-									outputCacheRevision = self.build.outputRevision
-								end
-								local key = string.format("%s:%s", tostring(valueMapped), tostring(cur))
-								if not outputCache[key] then
-									inputs[varData.var] = valueMapped
-									self:BuildModList()
-
-									outputCache[key] = self.calcFunc()
-
-									inputs[varData.var] = cur
-									self:BuildModList()
-								end
-								-- building the mod lists flags the build for a
-								-- rebuild, but we don't actually want that as
-								-- we restore the previous state if the user
-								-- hasn't actually clicked
-								self.build.buildFlag = buildFlag
+								local output = getComparisonOutput(inputs, cur, valueMapped)
 								local prefix = (varData.type == "check") and "^7Toggling this" or "^7Selecting this"
-								self.build:AddStatComparesToTooltip(tooltip, self.calcBase, outputCache[key], prefix .. " option will give you:")
+								self.build:AddStatComparesToTooltip(tooltip, self.calcBase, output, prefix .. " option will give you:")
 								-- clear tooltip if it only has our separator
 								if #tooltip.lines == 1 then
 									tooltip:Clear()

@@ -292,6 +292,8 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 					local baseFlatVal = values.baseFlat * mult
 					values.reservedFlat = 0
 					if values.more > 0 and values.inc > -100 and baseFlatVal ~= 0 then
+						-- Minion Spirit reservations round to the nearest integer. A player reported 50 / 1.12 as 45 and 50 / 1.37 as 36.
+						-- https://www.pathofexile.com/forum/view-thread/3843484
 						values.reservedFlat = m_max(round(baseFlatVal * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100) / values.efficiencyMore, 0), 0)
 					end
 				end

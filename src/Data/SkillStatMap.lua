@@ -3110,10 +3110,6 @@ return function(mod, flag, skill)
 ["brand_cannot_be_recalled"] = {
 	flag("Condition:CannotRecallBrand"),
 },
--- Banner
-["banner_aura_magnitude_+%_final_per_resource"] = {
-	mod("AuraEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "BannerValour" }, { type = "Condition", var = "BannerPlanted" }),
-},
 
 -- Crossbow
 ["reload_speed_+%"] = {

@@ -26504,6 +26504,10 @@ skills["SupportEnduringLegacyReservationPlayer"] = {
 			},
 			baseFlags = {
 			},
+			baseMods = {
+				flag("Condition:EnduringLegacy"),
+				flag("Condition:BannerAuraActive"),
+			},
 			stats = {
 				"enduring_legacy_banner_area_of_effect_+%_final",
 				"enduring_legacy_aura_effect_+%_final",

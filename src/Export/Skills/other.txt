@@ -1952,6 +1952,8 @@ statMap = {
 
 #skill SupportEnduringLegacyReservationPlayer
 #set SupportEnduringLegacyReservationPlayer
+#baseMod flag("Condition:EnduringLegacy")
+#baseMod flag("Condition:BannerAuraActive")
 statMap =  {
 	["enduring_legacy_banner_area_of_effect_+%_final"] = {
 		mod("AreaOfEffect", "MORE", nil),

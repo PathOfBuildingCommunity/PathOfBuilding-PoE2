@@ -1011,7 +1011,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("TotemLightningResist", "BASE", 40, "Base")
 		modDB:NewMod("TotemChaosResist", "BASE", 20, "Base")
 		modDB:NewMod("MaximumFortification", "BASE", data.characterConstants["base_max_fortification"], "Base")
-		modDB:NewMod("MaximumValour", "BASE", 50, "Base")
+		modDB:NewMod("MaximumValour", "BASE", data.characterConstants["base_maximum_valour"], "Base")
 		modDB:NewMod("SoulEaterMax", "BASE", 45, "Base")
 		modDB:NewMod("Multiplier:IntensityLimit", "BASE", 3, "Base")
 		modDB:NewMod("Multiplier:DemonFlameMaximum", "BASE", 10, "Base")
@@ -2124,7 +2124,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				activeGemInstance.skillId = grantedSkill.skillId
 				activeGemInstance.gemId = nil
 				activeGemInstance.level = grantedSkill.level
-				activeGemInstance.quality = 0
+				activeGemInstance.quality = grantedSkill.sourceItem and grantedSkill.sourceItem.quality or 0
 				activeGemInstance.enabled = true
 				activeGemInstance.count = 1
 				activeGemInstance.corrupted = false
