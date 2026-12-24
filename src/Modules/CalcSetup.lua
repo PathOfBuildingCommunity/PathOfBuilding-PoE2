@@ -2108,6 +2108,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				group.noSupports = grantedSkill.noSupports
 				activeGemInstance.noReservation = grantedSkill.noReservation
 				activeGemInstance.triggered = grantedSkill.triggered
+				activeGemInstance.useDefaultCurseStats = grantedSkill.useDefaultCurseStats
 				activeGemInstance.triggerChance = grantedSkill.triggerChance
 				group.gemList[1] = activeGemInstance
 				-- Equipment defaults can inherit supports from a different slot, such as off-hand Parry.
