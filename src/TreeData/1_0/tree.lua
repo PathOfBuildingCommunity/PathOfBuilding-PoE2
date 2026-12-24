@@ -57658,6 +57658,7 @@ return {
 			},
 			group=1268,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageNode.dds",
+			isQuestFlagNode=true,
 			name="Minion Damage",
 			nodeOverlay={
 				alloc="Blood MageFrameSmallAllocated",
@@ -92742,6 +92743,7 @@ return {
 			},
 			group=2048,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
+			isQuestFlagNode=true,
 			name="Movement Speed",
 			nodeOverlay={
 				alloc="RitualistFrameSmallAllocated",
@@ -102911,6 +102913,7 @@ return {
 			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
+			isQuestFlagNode=true,
 			name="Archon of Chayula",
 			nodeOverlay={
 				alloc="Acolyte of ChayulaFrameLargeAllocated",
@@ -112098,6 +112101,7 @@ return {
 			group=2045,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds",
 			isNotable=true,
+			isQuestFlagNode=true,
 			name="Devotion to the King",
 			nodeOverlay={
 				alloc="RitualistFrameLargeAllocated",
@@ -158038,6 +158042,7 @@ return {
 			},
 			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
+			isQuestFlagNode=true,
 			name="Chaos Damage",
 			nodeOverlay={
 				alloc="Acolyte of ChayulaFrameSmallAllocated",

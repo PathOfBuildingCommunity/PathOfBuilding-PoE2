@@ -792,6 +792,8 @@ for i, group in ipairs(psg.groups) do
 			if dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow) then
 				node["isQuestReward"] = true
 				frameArt = dat("passiveskilltreenodeframeart"):GetRow("Id", passiveRow.VariantType and "BonusMultiChoice" or "Bonus")
+			elseif passiveRow.QuestFlag ~= nil then
+				node["isQuestFlagNode"] = true
 			end
 
 			-- enable custom frameArt by node
