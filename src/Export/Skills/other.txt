@@ -1029,7 +1029,8 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.hitTimeOverride = output.Cooldown
 end,
 #set QueensProcessionReservationPlayer
-#flags auto
+#flags auto area
+#baseMod skill("requiresSprinting", true)
 statMap = {
 	["active_skill_minimum_physical_self_damage_to_take"] = {
 		skill("swarmSelfDamageMin", nil),

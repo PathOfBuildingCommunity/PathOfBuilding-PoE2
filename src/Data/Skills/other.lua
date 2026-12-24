@@ -15173,7 +15173,11 @@ skills["QueensProcessionReservationPlayer"] = {
 				},
 			},
 			baseFlags = {
+				area = true,
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+			},
+			baseMods = {
+				skill("requiresSprinting", true),
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
