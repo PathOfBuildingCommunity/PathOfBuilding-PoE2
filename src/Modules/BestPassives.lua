@@ -777,15 +777,7 @@ local function cachedEvaluator(evaluate)
 	end
 end
 
-return function(spec, granted, budget, evaluate, checkpoint, previous, reference, excluded)
-	local children, parents, total, needsDetour = getBranches(spec, granted, budget, excluded)
-	if needsDetour then
-		-- An excluded parent breaks PoB's default path. Reuse the exchange
-		-- search to find reachable alternatives without changing the live tree.
-		local reachable
-		reachable, parents, children = alternatives(spec, { }, { }, parents, children[spec], budget, function() checkpoint(0) end)
-		total = #reachable
-	end
+local function search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference)
 	-- A custom range can exceed the number of reachable passives.
 	budget = math.min(budget, total)
 	if budget <= 0 then
@@ -897,4 +889,126 @@ return function(spec, granted, budget, evaluate, checkpoint, previous, reference
 		progress = finish
 	end
 	return best.nodes, best.count
+end
+
+local routes = LoadModule("Modules/PassiveRoutes")
+
+-- Treat every valid first step as adjacent to a single, free starting node.
+-- Remotely allocated nodes can be destinations but cannot extend a route.
+local function connectRequired(spec, parents, roots, budget, required, checkpoint, visit)
+	local root = { id = -1 }
+	local links, paid, targets = { [root] = roots }, { }, { }
+	for node, parent in pairs(parents) do
+		paid[node] = true
+		local list = parent == spec and { root } or { }
+		if not isRemote(node) then
+			for _, other in ipairs(node.linked) do
+				if parents[other] and not isRemote(other) then list[#list + 1] = other end
+			end
+		end
+		links[node] = list
+		if required[node.id] then targets[#targets + 1] = node end
+	end
+	return routes.required({ root = root, links = links, travel = paid }, { [root] = true }, budget, targets, checkpoint,
+		function(seed, cost, changes, report)
+			seed[root] = nil
+			visit(seed, cost, report)
+		end)
+end
+
+-- Removing a connector first can disconnect a required branch. Try
+-- inserting its replacement first, including bridges between two clusters.
+local function swapConnector(plan, seed, required, parents, roots, evaluate, report)
+	local first, bridges = { }, { }
+	for _, node in ipairs(roots) do first[node] = true end
+	for _, node in ipairs(adjacent(plan.nodes, parents, roots)) do
+		local links = first[node] and 1 or 0
+		for _, other in ipairs(node.linked) do
+			if plan.nodes[other] and not isRemote(other) then links = links + 1 end
+		end
+		if links >= 2 and not isRemote(node) then bridges[#bridges + 1] = node end
+	end
+	local refund, add
+	for _, node in ipairs(sortedNodes(seed)) do
+		if plan.nodes[node] and not required[node.id] then
+			plan.nodes[node] = nil
+			for _, other in ipairs(bridges) do
+				plan.nodes[other] = true
+				if connected(plan.nodes, plan.count, roots) then
+					local score, defence = evaluate(plan.nodes)
+					if better(score, defence, plan) then
+						plan.score, plan.defence = score, defence
+						refund, add = node, other
+					end
+				end
+				plan.nodes[other] = nil
+				report(0.99)
+			end
+			plan.nodes[node] = true
+		end
+	end
+	if refund then
+		plan.nodes[refund], plan.nodes[add] = nil, true
+	end
+end
+
+return function(spec, granted, budget, evaluate, checkpoint, previous, reference, excluded, required)
+	local children, parents, total, needsDetour = getBranches(spec, granted, budget, excluded)
+	if needsDetour then
+		-- An excluded parent breaks PoB's default path. Reuse the exchange
+		-- search to find reachable alternatives without changing the live tree.
+		local reachable
+		reachable, parents, children = alternatives(spec, { }, { }, parents, children[spec], budget, function() checkpoint(0) end)
+		total = #reachable
+	end
+	if not required or budget <= 0 then
+		return search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference)
+	end
+
+	-- Reserve the cheapest connection before shortlisting stat gains. Even a
+	-- zero-value or detrimental requirement must survive every refund pass.
+	local roots, winner = children[spec], nil
+	local function complete(seed, cost, report)
+		local base, tie = evaluate(seed)
+		local function combine(extra)
+			local nodes = copyTable(seed, true)
+			for node in pairs(extra) do nodes[node] = true end
+			return nodes
+		end
+		local function gain(extra)
+			local primary, defence = evaluate(combine(extra))
+			return primary - base, defence - tie
+		end
+		local nodes, count = copyTable(seed, true), cost
+		if cost < budget then
+			local queue, links, branches = alternatives(spec, seed, seed, parents, roots, budget - cost, function() report(0) end)
+			local extra, used = search(spec, branches, links, #queue, budget - cost, gain, function(p) report(0.9 * p) end)
+			nodes, count = combine(extra), cost + used
+		end
+		local score, defence = evaluate(nodes)
+		local candidate = { nodes = nodes, count = count, score = score, defence = defence }
+
+		-- Let the route change too, provided it still contains the selected
+		-- requirements. A direct path can be worse than one via another cluster.
+		local function keepTargets(trial)
+			for id in pairs(required) do
+				local target = spec.nodes[id]
+				if seed[target] and not trial[target] then return -math.huge, 0 end
+			end
+			return evaluate(trial)
+		end
+		local links = copyTable(parents, true)
+		connected(candidate.nodes, count, roots, links)
+		reroute(candidate, spec, links, keepTargets, report, 0.9)
+		refine(candidate, budget, links, roots, keepTargets, report, 0.91, 0.99)
+		swapConnector(candidate, seed, required, parents, roots, evaluate, report)
+		if not winner or better(candidate.score, candidate.defence, winner) then winner = candidate end
+	end
+	if spec.connectRequired then
+		spec.connectRequired(complete)
+	else
+		connectRequired(spec, parents, roots, budget, required, checkpoint, complete)
+	end
+	if winner then return winner.nodes, winner.count end
+	return search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference)
 end

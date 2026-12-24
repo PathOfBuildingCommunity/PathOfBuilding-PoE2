@@ -1,6 +1,7 @@
 -- Optimise one role at the current point cost. All calculations below are
 -- overrides on the current build. Only ApplyTravelPlan edits the live spec.
 local findBestPassives = LoadModule("Modules/BestPassives")
+local routes = LoadModule("Modules/PassiveRoutes")
 local epsilon = 1e-9
 
 -- Measure a passive in context, including its interactions with other passives.
@@ -84,6 +85,46 @@ local function connected(graph, remove, add)
 	return true
 end
 
+-- For equal-cost swaps every fixed island has to remain connected to
+-- the class. Solve on the live links before translating back to proxies.
+local function connectRequired(graph, fixed, copies, budget, checkpoint, complete, evaluate)
+	local paid, targets = { }, { }
+	for node in pairs(copies) do
+		paid[node] = true
+		if graph.required[node.id] then targets[#targets + 1] = node end
+	end
+	-- Nodes beyond the budget cannot connect the fixed set for free.
+	local links = { }
+	for node, neighbours in pairs(graph.links) do
+		if fixed[node] or paid[node] then
+			local list = { }
+			for _, other in ipairs(neighbours) do
+				if fixed[other] or paid[other] then list[#list + 1] = other end
+			end
+			links[node] = list
+		end
+	end
+	if #targets == 0 then return end
+	local function toProxies(plan)
+		local seed = { }
+		for node in pairs(plan) do
+			if copies[node] then seed[copies[node]] = true end
+		end
+		return seed
+	end
+	local paths = { root = graph.root, links = links, travel = paid }
+	paths.scoreFull = function(plan) evaluate(toProxies(plan)) end
+	return routes.required(paths, fixed, budget, targets, checkpoint, function(plan, cost, changes, report)
+		complete(toProxies(plan), cost, report)
+	end)
+end
+
+local function wins(candidate, tie, best, bestTie)
+	return not best or candidate.included > best.included or candidate.included == best.included and
+		(candidate.gain > best.gain or candidate.gain == best.gain and
+			(tie > bestTie or tie == bestTie and candidate.count < best.count))
+end
+
 local function search(graph, fixed, mode, calculate, checkpoint)
 	local movable, budget = { }, 0
 	for node in pairs(graph.original) do
@@ -107,12 +148,13 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 	local empty, emptyTie = score(movable)
 	local best, bestTie
 	local function evaluate(nodes)
-		local add, remove, count, swaps = { }, { }, 0, 0
+		local add, remove, count, swaps, included = { }, { }, 0, 0, 0
 		for proxy in pairs(nodes) do
 			count = count + 1
 			if not movable[proxy.live] then
 				add[proxy.live] = true
 				swaps = swaps + 1
+				if graph.required and graph.required[proxy.id] then included = included + 1 end
 			end
 		end
 		for node in pairs(movable) do
@@ -122,11 +164,10 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 		local gain, tie = score(remove, add)
 		-- Show Best can prefer leaving points unspent. Retain the best legal
 		-- equal-cost swap encountered during any stage of its search.
-		if count == budget and swaps > 0 and gain > epsilon and
-			(not best or gain > best.gain or gain == best.gain and
-				(tie > bestTie or tie == bestTie and swaps < best.count)) then
-			best = { mode = mode, add = add, remove = remove, saved = 0, gain = gain, count = swaps }
-			bestTie = tie
+		if count == budget and swaps > 0 and (included > 0 or gain > epsilon) then
+			local candidate = { mode = mode, add = add, remove = remove, saved = 0, gain = gain,
+				count = swaps, included = included, required = graph.required }
+			if wins(candidate, tie, best, bestTie) then best, bestTie = candidate, tie end
 		end
 		return gain - empty, tie - emptyTie
 	end
@@ -149,10 +190,16 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 	-- Show Best reserves nearly half its range for optional extra rounds.
 	-- Most swaps finish after the first exchange. Keep a smaller reserve
 	-- here so these searches don't jump from half done straight to Apply.
-	findBestPassives(spec, { }, budget, evaluate, function(progress)
+	local function report(progress)
 		local estimate = math.min(1.75 * progress, 0.90 + 0.10 * progress)
 		checkpoint(0.10 + 0.90 * estimate)
-	end, previous)
+	end
+	if graph.required then
+		spec.connectRequired = function(complete)
+			return connectRequired(graph, fixed, copies, budget, report, complete, evaluate)
+		end
+	end
+	findBestPassives(spec, { }, budget, evaluate, report, previous, nil, nil, graph.required)
 	return best, bestTie
 end
 
@@ -185,7 +232,7 @@ return function(calcs, mode, checkpoint, graph)
 		local node = queue[i]
 		local connector = not roles[node] and graph.eligible[node] and node.type == "Normal"
 			and children[node] and not protected[node]
-		if roles[node] ~= mode and not connector then fixed[node] = true end
+		if graph.required and graph.required[node.id] or roles[node] ~= mode and not connector then fixed[node] = true end
 		children[parent[node]] = true
 		if fixed[node] or protected[node] then protected[parent[node]] = true end
 	end
@@ -217,8 +264,7 @@ return function(calcs, mode, checkpoint, graph)
 	local best, tie = search(graph, fixed, mode, calculate, phase(0.03, split - 0.03))
 	if second > 0 then
 		local other, otherTie = search(graph, anchored, mode, calculate, phase(split, 1 - split))
-		if other and (not best or other.gain > best.gain or other.gain == best.gain and
-			(otherTie > tie or otherTie == tie and other.count < best.count)) then return other end
+		if other and wins(other, otherTie, best, tie) then return other end
 	end
 	return best
 end

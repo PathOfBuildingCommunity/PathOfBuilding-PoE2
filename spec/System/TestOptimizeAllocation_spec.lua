@@ -89,8 +89,8 @@ describe("Reallocate offensive and defensive passives", function()
 		end
 		return n
 	end
-	local function run(mode, excluded)
-		return optimize(spec, env, function() end, mode, excluded)
+	local function run(mode, excluded, required)
+		return optimize(spec, env, function() end, mode, excluded, required)
 	end
 	before_each(function()
 		local calcs = { }
@@ -123,6 +123,37 @@ describe("Reallocate offensive and defensive passives", function()
 		local excluded = { [attack.id] = true, [guard.id] = true }
 		assert.is_nil(run("Offense", excluded))
 		assert.is_nil(run("Defense", excluded))
+	end)
+
+	it("protects allocated requirements and accepts a loss to satisfy another one", function()
+		local held = node(root, 1, 0, true)
+		local old = node(root, 10, 0, true)
+		local guard = node(root, 0, 5, true)
+		local target = node(root, 0, 0, false)
+		local required = { [held.id] = true, [target.id] = true }
+		local attack = run("Offense", nil, required)
+		assert.is_true(attack.remove[old] and attack.add[target])
+		assert.is_nil(attack.remove[held])
+		assert.are.equal(-10, attack.gain)
+		local defense = run("Defense", nil, required)
+		assert.is_true(defense.remove[guard] and defense.add[target])
+		assert.are.equal(-5, defense.gain)
+		required[guard.id] = true
+		assert.is_nil(run("Defense", nil, required))
+	end)
+
+	it("scores equal-cost routes to a protected branch with no spare points", function()
+		local a = node(root, 1, 0, true)
+		local b = node(a, 1, 0, true)
+		local locked = node(b, 4, 0, true)
+		node(locked, 1, 0, true)
+		local target = node(locked, 3, 0, false)
+		local alt = node(node(root, 7, 0, false), 1, 0, false)
+		table.insert(alt.linked, locked)
+		table.insert(locked.linked, alt)
+		local plan = run("Offense", nil, { [locked.id] = true, [target.id] = true })
+		assert.is_true(plan.add[alt] and plan.add[target] and plan.remove[a] and plan.remove[b])
+		assert.are.equal(8, plan.gain)
 	end)
 
 	it("protects travel, other roles, sockets and weapon set anchors", function()

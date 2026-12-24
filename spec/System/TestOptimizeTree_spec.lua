@@ -23,13 +23,26 @@ describe("Optimize tree", function()
 			table.insert(b.linked, a)
 		end
 	end
-	local function search(excluded)
-		return optimize(spec, env, function() end, nil, excluded)
+	local function search(excluded, required)
+		return optimize(spec, env, function() end, nil, excluded, required)
 	end
 	before_each(function()
 		spec = { nodes = { }, allocNodes = { }, hashOverrides = { }, ignoredNodes = { } }
 		env = { grantedPassives = { }, radiusJewelList = { } }
 		start = node("ClassStart")
+	end)
+
+	it("locks required travel and only accepts a zero-saving reroute for a new requirement", function()
+		local old, replacement, goal = travel(), travel(false), node("Notable")
+		link(start, old, goal)
+		link(start, replacement, goal)
+		assert.is_nil(search())
+		local required = { [replacement.id] = true }
+		local plan = search(nil, required)
+		assert.are.equal(0, plan.saved)
+		assert.is_true(plan.add[replacement] and plan.remove[old])
+		required[old.id] = true
+		assert.is_nil(search(nil, required))
 	end)
 
 	it("keeps locked destinations and shares a new junction between branches", function()

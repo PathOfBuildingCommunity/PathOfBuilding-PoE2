@@ -184,8 +184,8 @@ function TreeTabClass:TreeTab(build)
 	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
 
 	local optimizerWidth = m_max(76, DrawStringWidth(16, "VAR", "Cancel 88%") + 12)
-	local exclusionTip = "Right-click an unallocated passive to exclude it or allow it again."
-	local noGainTip = "No improvement found. Right-click a crossed-out passive to allow it again or click to close."
+	local searchTip = "Left-click to add a required node. Right-click to exclude an unallocated node.\nClick again to remove the mark. Required nodes take priority over stat gains."
+	local noGainTip = "No change found. Adjust required or excluded nodes, or click to close."
 	self.controls.optimizeLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 0, 16 }, "^7Optimize:")
 	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.optimizeLabel, "RIGHT" }, { 6, 0, optimizerWidth, 20 }, function()
 		if not self.travel or self.travel.mode then return "Pathing" end
@@ -193,7 +193,7 @@ function TreeTabClass:TreeTab(build)
 	end, function() self:OptimizeTree() end)
 	self.controls.optimizeTree.tooltipText = function()
 		if not self.travel or self.travel.mode then
-			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems.\n" .. exclusionTip
+			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems.\n" .. searchTip
 		elseif not self.travel.plan then
 			return self.travel.thread and "Looking for shorter routes. Click to cancel." or noGainTip
 		end
@@ -216,7 +216,7 @@ function TreeTabClass:TreeTab(build)
 				tooltip:AddLine(14, "Reallocate " .. mode:lower() .. " points to improve " .. objective .. ".")
 				tooltip:AddLine(14, "^8Keeps the same point count and all attribute travel nodes.")
 				tooltip:AddLine(14, "^8Mixed passives follow nearby allocated small passives, defaulting to Offense.")
-				tooltip:AddLine(14, colorCodes.TIP .. exclusionTip)
+				tooltip:AddLine(14, colorCodes.TIP .. searchTip)
 			elseif not plan then
 				tooltip:AddLine(14, running and "Comparing allocations. Click to cancel." or noGainTip)
 			else
@@ -322,9 +322,9 @@ function TreeTabClass:TreeTab(build)
 		return best.count > 0 and "Hide Best" or "No Gain"
 	end, function()
 		local calcs = self.build.calcsTab
-		local excluded = self.travel and self.travel.excluded
+		local previous = self.travel
 		self.travel = nil
-		calcs.best = not calcs.best and { excluded = excluded } or nil
+		calcs.best = not calcs.best and { excluded = previous and previous.excluded, required = previous and previous.required } or nil
 	end)
 	self.controls.showBest.enabled = function()
 		return self.build.calcsTab.best ~= nil or self.build.calcsTab:GetBestPointBudget() > 0
@@ -343,9 +343,8 @@ function TreeTabClass:TreeTab(build)
 		local detail = best and s_format("%d of %d points highlighted in green.", best.count, budget)
 			or s_format("Preview up to %d points in green, including travel nodes.", budget)
 		return detail .. "\n" .. target .. "\nCompares promising combinations without allocating any passives."
-			.. "\nRight-click an unallocated node to exclude it. A red X marks each exclusion."
-			.. "\nRight-click again to allow it."
-			.. "\nExclusions carry over to Optimize and clear when you close or apply the preview."
+			.. "\n" .. searchTip
+			.. "\nMarks carry over to Optimize and clear when you close or apply the preview."
 	end
 
 	local function canAllocateBest(mode)
@@ -578,35 +577,44 @@ function TreeTabClass:OptimizationSummary(plan)
 	if plan.mode == "Offense" then
 		local _, base = self.build.calcsTab:GetMiscCalculator()
 		local dps = base.CombinedDPS + (base.Minion and base.Minion.CombinedDPS or 0)
-		gain = dps == 0 and s_format("Combined DPS +%.2f", plan.gain) or s_format("Combined DPS +%.2f%%", plan.gain * 100)
+		gain = dps == 0 and s_format("Combined DPS %+.2f", plan.gain) or s_format("Combined DPS %+.2f%%", plan.gain * 100)
 	else
-		gain = s_format("Defense score +%.2f", plan.gain * 100)
+		gain = s_format("Defense score %+.2f", plan.gain * 100)
 	end
 	return s_format("Swap %d point%s     %s", plan.count, plan.count == 1 and "" or "s", gain)
 end
 
--- Only the active preview owns exclusions. Carry IDs between searches, but
--- never reuse a running coroutine or an Apply plan after a right-click.
-function TreeTabClass:StartOptimization(mode, excluded)
+-- Only the active preview owns these IDs. Restart from the live tree on
+-- every change so Apply can never use a plan with outdated constraints.
+function TreeTabClass:StartOptimization(mode, excluded, required)
 	local spec = self.build.spec
 	self.build.calcsTab.best = nil
 	self.travel = {
 		spec = spec, revision = self.build.outputRevision, undo = spec.undo[1],
-		thread = coroutine.create(optimizeTree), mode = mode, progress = 0, excluded = excluded,
+		thread = coroutine.create(optimizeTree), mode = mode, progress = 0, excluded = excluded, required = required,
 	}
 end
 
-function TreeTabClass:ToggleSearchExclusion(id)
+function TreeTabClass:ToggleSearchMark(id, mark)
 	local search = self.travel or self.build.calcsTab.best
 	if not search then return end
-	local excluded = search.excluded or { }
-	excluded[id] = not excluded[id] or nil
-	if not next(excluded) then excluded = nil end
-	if self.travel then
-		self:StartOptimization(search.mode, excluded)
-	else
-		self.build.calcsTab.best = { excluded = excluded }
+	local other = mark == "required" and "excluded" or "required"
+	local ids = search[mark] or { }
+	ids[id] = not ids[id] or nil
+	search[mark] = next(ids) and ids or nil
+	if search[other] then
+		search[other][id] = nil
+		if not next(search[other]) then search[other] = nil end
 	end
+	if self.travel then
+		self:StartOptimization(search.mode, search.excluded, search.required)
+	else
+		self.build.calcsTab.best = { excluded = search.excluded, required = search.required }
+	end
+end
+
+function TreeTabClass:ToggleSearchExclusion(id)
+	self:ToggleSearchMark(id, "excluded")
 end
 
 function TreeTabClass:OptimizeTree(mode)
@@ -614,7 +622,7 @@ function TreeTabClass:OptimizeTree(mode)
 	self.travel = nil
 	if not search or search.mode ~= mode then
 		local previous = search or self.build.calcsTab.best
-		self:StartOptimization(mode, previous and previous.excluded)
+		self:StartOptimization(mode, previous and previous.excluded, previous and previous.required)
 	elseif search.plan and currentTravelSearch(self.build, search) then
 		if spec:ApplyTravelPlan(search.plan) then
 			self.build.buildFlag = true
@@ -641,7 +649,7 @@ function TreeTabClass:UpdateTravelSearch()
 				coroutine.yield()
 				start = GetTime()
 			end
-		end, search.mode, search.excluded)
+		end, search.mode, search.excluded, search.required)
 		-- Show Best's planner dispatches independent jobs on the main stack.
 		while ok and type(plan) == "function" do
 			if not coroutine.running() then pcall(plan) end
@@ -652,15 +660,23 @@ function TreeTabClass:UpdateTravelSearch()
 			if launch.devMode then error(plan) end
 			t_insert(main.toastMessages, "Could not optimise this tree.")
 		elseif coroutine.status(search.thread) == "dead" then
-			if plan or search.excluded then
-				-- Keep the crosses clickable even if the last exclusion ruled out every improvement.
-				search.thread, search.plan = nil, plan
-			else
-				self.travel = nil
-				t_insert(main.toastMessages, search.mode and "No " .. search.mode:lower() .. " improvement found." or "No shorter route found.")
-			end
+			-- A search with no improvement must still accept the first mark.
+			search.thread, search.plan = nil, plan
 		end
 	end
+end
+
+function TreeTabClass:RequiredNodeWarning(search)
+	if not search.required then return "" end
+	local plan = search.plan
+	local added = plan and plan.add or search.nodes
+	local missing = 0
+	for id in pairs(search.required) do
+		local node = self.build.spec.nodes[id]
+		if not (node and node.alloc or added and added[node]) then missing = missing + 1 end
+	end
+	if missing == 0 then return "" end
+	return s_format("     ^1%d required node%s unreachable", missing, missing == 1 and "" or "s")
 end
 
 function TreeTabClass:Draw(viewPort, inputEvents)
@@ -834,25 +850,67 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	SetDrawColor(0.85, 0.85, 0.85)
 	DrawImage(nil, viewPort.x, viewPort.y + viewPort.height - (32 + bottomDrawerHeight + linesHeight), viewPort.width, 4)
 
-	local message
-	if self.travel and self.travel.plan then
-		message = "^7" .. self:OptimizationSummary(self.travel.plan) .. "     ^2Green adds     ^1Red refunds     ^7Esc to cancel"
-	elseif controls.allocateBest:IsEnabled() then
-		local preview = self:BestAllocationPreview(self.build.calcsTab.best)
-		message = "^7" .. preview.summary .. "     ^2Green adds     ^7Right-click to exclude     Esc to cancel"
-		if DrawStringWidth(16, "VAR", message) + 24 > treeViewPort.width then
-			message = "^7" .. preview.summary .. "     Esc to cancel"
+	local search = self.travel or self.build.calcsTab.best
+	if search then self:DrawSearchBanner(treeViewPort, search) end
+	self:DrawControls(viewPort)
+end
+
+local searchHints = {
+	{ "Left-click to add a required node", "Right-click to exclude a node" },
+	{ "Required node (left-click)", "Excluded node (right-click)" },
+}
+
+function TreeTabClass:DrawSearchBanner(viewPort, search)
+	local summary, legend = nil, ""
+	if self.travel and search.plan then
+		summary = self:OptimizationSummary(search.plan)
+		legend = "     ^2Green adds     ^1Red refunds"
+	elseif self.controls.allocateBest:IsEnabled() then
+		summary = self:BestAllocationPreview(search).summary
+		legend = "     ^2Green adds"
+	elseif self.travel and not search.thread or search.nodes then
+		summary = "No change found"
+	end
+
+	local status = summary and "^7" .. summary .. self:RequiredNodeWarning(search) or "^7Calculating..."
+	local cancel = "^7Esc to cancel"
+	local cancelWidth = DrawStringWidth(16, "VAR", cancel) + 20
+	local statusWidth = DrawStringWidth(16, "VAR", status .. legend)
+	local width = statusWidth + cancelWidth + 24
+	if width > viewPort.width then
+		legend = ""
+		statusWidth = DrawStringWidth(16, "VAR", status)
+		width = statusWidth + cancelWidth + 24
+	end
+
+	-- Leave room for the result and any unreachable-node warning first.
+	local markSpace = 40 -- gap, symbol and space before the text
+	local hints, leftWidth
+	if not search.plan then
+		for _, pair in ipairs(searchHints) do
+			leftWidth = DrawStringWidth(16, "VAR", pair[1])
+			local total = width + 2 * markSpace + leftWidth + DrawStringWidth(16, "VAR", pair[2])
+			if total <= viewPort.width then
+				hints, width = pair, total
+				break
+			end
 		end
 	end
-	if message then
-		local x, y = viewPort.x + viewPort.width / 2, treeViewPort.y + treeViewPort.height - 32
-		local width = DrawStringWidth(16, "VAR", message) + 24
-		SetDrawColor(0, 0, 0, 0.9)
-		DrawImage(nil, x - width / 2, y, width, 26)
-		SetDrawColor(1, 1, 1)
-		DrawString(x, y + 5, "CENTER_X", 16, "VAR", message)
+
+	local x, y = m_floor(viewPort.x + (viewPort.width - width) / 2), viewPort.y + viewPort.height - 32
+	SetDrawColor(0, 0, 0, 0.9)
+	DrawImage(nil, x, y, width, 26)
+	SetDrawColor(1, 1, 1)
+	DrawString(x + 12, y + 5, "LEFT", 16, "VAR", status .. legend)
+	if hints then
+		local start = x + 12 + statusWidth + markSpace
+		self.viewer:DrawSearchMark(start - 13, y + 13, 6, true)
+		DrawString(start, y + 5, "LEFT", 16, "VAR", "^7" .. hints[1])
+		start = start + leftWidth + markSpace
+		self.viewer:DrawSearchMark(start - 13, y + 13, 6, false)
+		DrawString(start, y + 5, "LEFT", 16, "VAR", "^7" .. hints[2])
 	end
-	self:DrawControls(viewPort)
+	DrawString(x + width - 12, y + 5, "RIGHT_X", 16, "VAR", cancel)
 end
 
 function TreeTabClass:GetSpecList()

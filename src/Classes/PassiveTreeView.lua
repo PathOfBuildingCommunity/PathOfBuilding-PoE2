@@ -74,6 +74,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 	self.showStatDifferences = true
 	self.hoverNode = nil
 	self.connectorQueue = {}
+	self.previewPress = { }
 	return self
 end
 
@@ -227,15 +228,43 @@ function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build
 	return 1, 1, 1
 end
 
-local function canExclude(build, node)
-	return (build.treeTab.travel or build.calcsTab.best) and not node.alloc and not node.ascendancyName and not node.isFreeAllocate
-		and not node.isMultipleChoiceOption and node.type ~= "Mastery" and node.path and #node.path > 0
+local function canMark(build, node)
+	return (build.treeTab.travel or build.calcsTab.best) and not node.ascendancyName and not node.isFreeAllocate
+		and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" and node.type ~= "Mastery"
+		and not node.isMultipleChoiceOption and (node.alloc or node.path and #node.path > 0)
 		and not build.calcsTab.mainEnv.grantedPassives[node.id]
+end
+
+local function drawTick(x, y, radius, width)
+	local left, joint, right = x - radius, x - radius * 0.3, x + radius
+	local bottom, top = y + radius * 0.7, y - radius * 0.8
+	DrawImageQuad(nil, left - width, y + width, left + width, y - width,
+		joint + width, bottom - width, joint - width, bottom + width)
+	DrawImageQuad(nil, joint - width, bottom - width, right - width, top - width,
+		right + width, top + width, joint + width, bottom + width)
 end
 
 local function drawCross(x, y, outer, inner)
 	DrawImageQuad(nil, x - outer, y - inner, x - inner, y - outer, x + outer, y + inner, x + inner, y + outer)
 	DrawImageQuad(nil, x + inner, y - outer, x + outer, y - inner, x - inner, y + outer, x - outer, y + inner)
+end
+
+-- Use the same outlined marks on passives and in the search banner.
+function PassiveTreeViewClass:DrawSearchMark(x, y, radius, required)
+	local outline = m_max(1.5, radius * 0.08)
+	SetDrawColor(0, 0, 0)
+	if required then
+		local width = m_max(0.9, radius * 0.15)
+		drawTick(x, y, radius, width + outline)
+		SetDrawColor(0.2, 1, 0.25)
+		drawTick(x, y, radius, width)
+	else
+		local inner = radius - m_max(1.5, radius * 0.2)
+		drawCross(x, y, radius + outline, inner)
+		SetDrawColor(1, 0.12, 0.12)
+		drawCross(x, y, radius, inner)
+	end
+	SetDrawColor(1, 1, 1)
 end
 
 ---@param build Build
@@ -251,8 +280,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 	-- Process input events
 	local treeClick
+	local searching = build.treeTab.travel ~= nil or build.calcsTab.best ~= nil
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
+			if event.key == "LEFTBUTTON" or event.key == "RIGHTBUTTON" or event.key == "MIDDLEBUTTON" then
+				self.previewPress[event.key] = searching or nil
+			end
 			if event.key == "LEFTBUTTON" then
 				if mOver then
 					-- Record starting coords of mouse drag
@@ -283,7 +316,13 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				itemLib.wiki.open(self.hoverNode.name or self.hoverNode.dn)
 			end
 		elseif event.type == "KeyUp" then
-			if event.key == "LEFTBUTTON" then
+			-- A preview may close between pressing and releasing the mouse.
+			-- Its pending click must never become a manual tree edit.
+			local previewPress = self.previewPress[event.key]
+			self.previewPress[event.key] = nil
+			if previewPress and not searching then
+				if event.key == "LEFTBUTTON" then self.dragX, self.dragY = nil, nil end
+			elseif event.key == "LEFTBUTTON" then
 				if self.dragX and not self.dragging then
 					-- Mouse button went down, but didn't move far enough to trigger drag, so register a normal click
 					treeClick = "LEFT"
@@ -415,6 +454,20 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
+
+	-- Handle search marks before any manual allocation, refund or attribute
+	-- shortcut. Keep Ctrl zoom and Shift + right-click notes available.
+	if searching and treeClick and not (treeClick == "RIGHT" and IsKeyDown("SHIFT")) then
+		if not clickAllocMode and hoverNode and canMark(build, hoverNode) then
+			if treeClick == "LEFT" then
+				build.treeTab:ToggleSearchMark(hoverNode.id, "required")
+			elseif treeClick == "RIGHT" and not hoverNode.alloc then
+				build.treeTab:ToggleSearchExclusion(hoverNode.id)
+			end
+		end
+		treeClick, clickAllocMode = nil, nil
+	end
+
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
 	local hoverPath, hoverDep
 	if self.traceMode then
@@ -528,7 +581,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 	if treeClick == "LEFT" then
 		if hoverNode then
-			-- User left-clicked on a node
 			if hoverNode.alloc and not shouldBlockGlobalNodeDeallocation(hoverNode) then
 				-- Handle deallocation of allocated nodes
 				if hoverNode.isAttribute then
@@ -668,8 +720,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					spec.nodeNotes[nodeId] = text
 					build.modFlag = true
 				end)
-			elseif not hotkeyPressed and canExclude(build, hoverNode) then
-				build.treeTab:ToggleSearchExclusion(hoverNode.id)
 			elseif hoverNode.alloc and hoverNode.isMultipleChoiceVariant then
 				build.treeTab:ModifyVariantPopup(hoverNode)
 			elseif hoverNode.alloc and (hoverNode.type == "Socket" or hoverNode.containJewelSocket) then
@@ -1150,6 +1200,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 
 		-- Determine color for the base artwork
+		local required = search and search.required and search.required[nodeId]
 		local excluded = search and search.excluded and search.excluded[nodeId] and not node.alloc
 		if added and added[node] then
 			SetDrawColor(0, 1, 0)
@@ -1347,24 +1398,21 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 
 		end
-		if excluded and node.size and (base or overlay) then
-			-- Keep the heat map visible. A dark outline separates the X from red offence nodes.
-			local radius = m_max(4, node.size * scale * 0.8)
-			local inner = radius - m_max(1.5, radius * 0.2)
+		if (required or excluded) and node.size and (base or overlay) then
 			SetDrawLayer(nil, 31)
-			SetDrawColor(0, 0, 0)
-			drawCross(scrX, scrY, radius + m_max(1.5, radius * 0.08), inner)
-			SetDrawColor(1, 0.12, 0.12)
-			drawCross(scrX, scrY, radius, inner)
-			SetDrawColor(1, 1, 1)
+			self:DrawSearchMark(scrX, scrY, m_max(4, node.size * scale * 0.8), required)
 		end
 		if node == hoverNode and (not node.unlockConstraint or self:checkUnlockConstraints(build, node)) and (node.type ~= "Socket" or not IsKeyDown("SHIFT")) and not IsKeyDown("CTRL") and not main.popups[1] then
 			-- Draw tooltip
 			SetDrawLayer(nil, 100)
 			local size = m_floor(node.size * scale)
-			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, search ~= nil, excluded) then
+			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, search ~= nil, excluded, required) then
 				self:AddNodeTooltip(self.tooltip, node, build, incSmallPassiveSkillEffect)
-				if canExclude(build, node) then
+				if canMark(build, node) then
+					self.tooltip:AddLine(14, required and "^2Required for this search. Left-click to remove the requirement."
+						or colorCodes.TIP.."Left-click to mark this node as required.")
+				end
+				if not node.alloc and canMark(build, node) then
 					self.tooltip:AddLine(14, excluded and "^1Excluded from this search. Right-click to allow again."
 						or colorCodes.TIP.."Right-click to exclude from this search.")
 				end

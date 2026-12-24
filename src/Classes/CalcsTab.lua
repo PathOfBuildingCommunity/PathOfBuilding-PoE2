@@ -538,7 +538,7 @@ function CalcsTabClass:BuildPower()
 		self.powerBuildFlag = false
 		-- Hide stale results and cancel the search. The last completed selection
 		-- can still compete after its cost, connectivity and score are checked again.
-		self.best = self.best and { previous = self.best.nodes or self.best.previous, excluded = self.best.excluded }
+		self.best = self.best and { previous = self.best.nodes or self.best.previous, excluded = self.best.excluded, required = self.best.required }
 		self.powerMax = nil
 		self.pathPowerQueue = nil
 		self.powerBuilder = coroutine.create(self.PowerBuilder)
@@ -705,14 +705,24 @@ function CalcsTabClass:BuildBestPassives(best)
 	-- The planner ranks two values. Keep a third tie-breaker for complete
 	-- Offence/Defence plans without rounding either DPS or defence.
 	local tied
+	local function coverage(nodes)
+		local count = 0
+		for id in pairs(best.required or { }) do
+			if nodes[self.build.spec.nodes[id]] then count = count + 1 end
+		end
+		return count
+	end
 	local function evaluate(nodes)
 		local primary, defence, reinforcement = score(calcFunc({ addNodes = nodes }), calcBase)
-		if reinforcement and (not tied or primary > tied.primary or primary == tied.primary and
-			(defence > tied.defence or defence == tied.defence and reinforcement > tied.reinforcement)) then
-			local count = 0
-			for _ in pairs(nodes) do count = count + 1 end
-			if count == budget then
-				tied = { nodes = copyTable(nodes, true), primary = primary, defence = defence, reinforcement = reinforcement }
+		if reinforcement then
+			local included = best.required and coverage(nodes) or 0
+			if not tied or included > tied.included or included == tied.included and (primary > tied.primary or primary == tied.primary and
+				(defence > tied.defence or defence == tied.defence and reinforcement > tied.reinforcement)) then
+				local count = 0
+				for _ in pairs(nodes) do count = count + 1 end
+				if count == budget then
+					tied = { nodes = copyTable(nodes, true), primary = primary, defence = defence, reinforcement = reinforcement, included = included }
+				end
 			end
 		end
 		return primary, defence
@@ -720,20 +730,30 @@ function CalcsTabClass:BuildBestPassives(best)
 	local start = GetTime()
 	local function checkpoint(progress)
 		if GetTime() - start >= powerBuilderFrameBudget then
-			best.progress = math.min(99, m_floor(progress * 100))
+			best.progress = math.max(best.progress or 0, math.min(99, m_floor(progress * 100)))
 			coroutine.yield()
 			start = GetTime()
 		end
 	end
+	-- Show Best never refunds allocated nodes. Marking one to protect
+	-- it in Optimize should leave the ordinary All search unchanged.
+	local required
+	for id in pairs(best.required or { }) do
+		local node = self.build.spec.nodes[id]
+		if node and not node.alloc then
+			required = best.required
+			break
+		end
+	end
 	local reference, share
-	if not self.nodePowerMaxDepth and budget > 0 then
+	if not self.nodePowerMaxDepth and budget > 0 and not required then
 		reference, share = self:BestFromClassStart(budget, calcFunc, score, checkpoint, best.excluded)
 	end
 	local function report(progress)
 		checkpoint(share and share + (1 - share) * progress or progress)
 	end
-	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded)
-	if tied and best.count == budget then
+	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded, required)
+	if tied and best.count == budget and (not best.required or tied.included == coverage(best.nodes)) then
 		local primary, defence, reinforcement = score(calcFunc({ addNodes = best.nodes }), calcBase)
 		if primary == tied.primary and defence == tied.defence and reinforcement < tied.reinforcement then
 			best.nodes = tied.nodes

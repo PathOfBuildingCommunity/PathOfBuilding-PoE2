@@ -1209,9 +1209,11 @@ end
 -- Carry the refunded attribute choices onto the new travel nodes where possible.
 function PassiveSpecClass:ApplyTravelPlan(plan)
 	local added, removed, expected, attributes = { }, { }, { }, { }
+	local addsRequired = false
 	local swap = plan.mode == "Offense" or plan.mode == "Defense"
 	for id, node in pairs(self.allocNodes) do expected[id] = node end
 	for node in pairs(plan.remove) do
+		if plan.required and plan.required[node.id] then return false end
 		if expected[node.id] ~= node or swap and (node.isAttribute or node.allocMode ~= 0) then return false end
 		expected[node.id] = nil
 		t_insert(removed, node)
@@ -1219,12 +1221,13 @@ function PassiveSpecClass:ApplyTravelPlan(plan)
 	for node in pairs(plan.add) do
 		if self.nodes[node.id] ~= node or node.alloc or swap and node.isAttribute then return false end
 		expected[node.id] = node
+		if plan.required and plan.required[node.id] then addsRequired = true end
 		t_insert(added, node)
 	end
 	if #removed - #added ~= plan.saved then return false end
 	if swap then
-		if #added == 0 or plan.saved ~= 0 or plan.gain <= 0 then return false end
-	elseif plan.saved < 1 then
+		if #added == 0 or plan.saved ~= 0 or plan.gain <= 0 and not addsRequired then return false end
+	elseif plan.saved < 0 or plan.saved == 0 and not addsRequired then
 		return false
 	end
 	local function byId(a, b) return a.id < b.id end
