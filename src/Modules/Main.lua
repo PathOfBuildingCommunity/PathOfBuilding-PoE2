@@ -50,6 +50,7 @@ local tempTable2 = { }
 main = new("ControlHost"):ControlHost()
 
 local function parsePowerReportWorkers(value)
+	if value == "Auto" then return value end
 	local count = tonumber(value)
 	if count and count >= 1 and count <= 4 and count == m_floor(count) then
 		return count
@@ -157,6 +158,9 @@ function main:Init()
 	-- Sample once so changing the saved option takes effect on the next launch.
 	self.activePowerReportWorkers = POB_POWER_REPORT_CALCULATOR and 1
 		or parsePowerReportWorkers(os.getenv("POB_POWER_REPORT_WORKERS")) or self.powerReportWorkers
+	if self.activePowerReportWorkers == "Auto" then
+		self.activePowerReportWorkers = LoadModule("Modules/PowerReportWorkerCount")
+	end
 	if self.activePowerReportWorkers > 1 then
 		self.powerReportPool = LoadModule("Modules/PowerReportWorker")
 		self.powerReportPool.Warm(self.activePowerReportWorkers - 1)
@@ -1051,15 +1055,15 @@ function main:OpenOptionsPopup(savedState)
 
 	nextRow()
 	controls.powerReportWorkers = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" },
-		{ currentX + defaultLabelPlacementX, currentY, 48, 18 }, { "1", "2", "3", "4" }, function(_, value)
-		self.powerReportWorkers = tonumber(value)
+		{ currentX + defaultLabelPlacementX, currentY, 60, 18 }, { "1", "2", "3", "4", "Auto" }, function(_, value)
+		self.powerReportWorkers = parsePowerReportWorkers(value)
 	end)
 	controls.powerReportWorkers:SelByValue(tostring(self.powerReportWorkers))
 	controls.powerReportWorkersLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.powerReportWorkers, "LEFT" },
 		{ defaultLabelSpacingPx, 0, 0, 16 }, "^7Power Report workers:")
 	controls.powerReportWorkersRestart = new("LabelControl"):LabelControl({ "LEFT", controls.powerReportWorkers, "RIGHT" },
 		{ 8, 0, 0, 16 }, "^7Restart required to take effect")
-	controls.powerReportWorkers.tooltipText = "With 4 workers, 3 calculate scores and 1 handles the interface.\nExtra workers load in the background and can use several GB of RAM.\nApplies to Hit DPS and Full DPS reports when supported."
+	controls.powerReportWorkers.tooltipText = "Auto uses the available CPU cores and memory on 64-bit Windows.\nWith 4 or more workers, one handles the interface.\nExtra workers load in the background and can use several GB of RAM."
 
 	nextRow()
 	controls.colorPositive = new("EditControl"):EditControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, tostring(self.colorPositive:gsub('^(^)', '0')), nil, nil, 8, function(buf)

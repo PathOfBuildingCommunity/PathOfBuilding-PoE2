@@ -39,6 +39,8 @@ local function run()
 
 	POB_POWER_REPORT_CALCULATOR = true
 	dofile("Launch.lua")
+	-- The desktop's high collection threshold scales poorly across many builds.
+	collectgarbage("setpause", 135)
 	launch.devMode = true
 	launch.startTime = GetTime()
 	launch.versionNumber = version
@@ -50,6 +52,7 @@ local function run()
 	function app:ChangeUserPath() end
 	app:Init()
 	app.disableDevAutoSave = true
+	local stats = LoadModule("Modules/PowerReportStats")
 	-- The normal tooltip formatter runs on the desktop. Do not send the
 	-- calculator's live environments, modifier lists or skill references.
 	local function comparisonStats(output)
@@ -76,20 +79,13 @@ local function run()
 		local compare = tab:GetMiscCalculator()
 		local metric
 		for _, entry in ipairs(build.treeTab.powerStatList) do
-			if entry.stat == stat then
+			if entry.stat == stat or (entry.combinedOffDef and stat == "OffenceDefence") then
 				metric = entry
 				break
 			end
 		end
 		assert(metric, "Unknown Power Report metric")
 		local calculate, baseline = tab:GetPowerCalculator(metric)
-		assert(stat ~= "FullDPS" or baseline.FullDPS)
-
-		local function score(output)
-			local value = data.powerStatList.GetFromOutput(output, metric)
-			assert(value == value and math.abs(value) ~= math.huge, "non-finite Power Report score")
-			return string.format("%.17g", value)
-		end
 		local nodes = {}
 		for _, node in pairs(build.spec.tree.clusterNodeMap) do
 			nodes[node.id] = node
@@ -108,7 +104,7 @@ local function run()
 			return restored
 		end
 
-		return score(baseline), function(job, tooltip)
+		return stats.encode(baseline, metric), function(job, tooltip)
 			local override = { addNodes = restore(job.add), removeNodes = restore(job.remove) }
 			if tooltip then
 				if job.granted then
@@ -117,7 +113,7 @@ local function run()
 				-- Stat differences need the complete player and minion outputs.
 				return comparisonStats(compare(override))
 			end
-			return score(calculate(override))
+			return stats.encode(calculate(override), metric)
 		end
 	end
 

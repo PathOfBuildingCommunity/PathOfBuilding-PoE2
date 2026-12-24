@@ -1,5 +1,6 @@
 -- The application owns the helper states. Each report owns its own scores.
 local dkjson = require("dkjson")
+local stats = LoadModule("Modules/PowerReportStats")
 local Pool = { }
 local Report = { }
 Report.__index = Report
@@ -41,13 +42,6 @@ local function send(worker, state, command, phase, first)
 	command.seq = worker.seq
 	worker.command = dkjson.encode(command)
 	worker.pending = { state = state, phase = phase, first = first, count = command.jobs and #command.jobs, time = GetTime() }
-end
-
-local function number(value)
-	local n = tonumber(value)
-	if n and n == n and math.abs(n) ~= math.huge then
-		return n
-	end
 end
 
 -- The worker sends only scalar output fields used for stat comparisons.
@@ -112,7 +106,7 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 	end
 	local phase = pending.phase
 	if not phase then
-		state.ready = number(payload) == state.report.baseline
+		state.ready = payload == state.report.baseline
 		state.failed = not state.ready
 		if state.failed then
 			ConPrintf("Power Report worker %d rejected a mismatched baseline", id)
@@ -125,7 +119,7 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 		return
 	end
 	for index = 1, pending.count do
-		local score = number(values[index])
+		local score = stats.decode(values[index], state.report.stat)
 		if not score then
 			state.failed = true
 			return
@@ -139,7 +133,7 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 end
 
 function Pool.Warm(count)
-	local slots = math.min(count, 3)
+	local slots = count
 	for _, worker in pairs(live) do
 		running(worker)
 		if live[worker.id] then
@@ -218,11 +212,11 @@ end
 function Pool.Start(count, snapshot, stat, baseline)
 	generation = generation + 1
 	local report = setmetatable({
-		workers = { }, generation = generation, snapshot = snapshot, stat = stat, baseline = baseline,
-		started = GetTime(), backgroundOnly = count == 3,
+		workers = { }, generation = generation, snapshot = snapshot, stat = stat, baseline = tostring(baseline),
+		started = GetTime(), backgroundOnly = count >= 3,
 	}, Report)
 	for _, worker in pairs(live) do
-		if running(worker) then
+		if #report.workers < count and running(worker) then
 			local state = { worker = worker, report = report, used = 0 }
 			report.workers[#report.workers + 1] = state
 			available(state)
@@ -292,9 +286,9 @@ function Report:Evaluator(jobs, calculate)
 						size = size + 1
 					end
 				elseif self.backgroundOnly and first <= last then
-					-- In four-worker mode, give helpers the earliest unclaimed jobs so
+					-- Give helpers the earliest unclaimed jobs so
 					-- the heat map can still be populated in traversal order.
-					size = math.min(limit, math.ceil((last - first + 1) / 3))
+					size = math.min(limit, math.ceil((last - first + 1) / #self.workers))
 					start = first
 					first = first + size
 				elseif not self.backgroundOnly and last > ordinal then
@@ -330,7 +324,7 @@ function Report:Evaluator(jobs, calculate)
 		if phase.scores[ordinal] then
 			local state = owners[ordinal]
 			state.used = state.used + 1
-			return { [self.stat] = phase.scores[ordinal] }
+			return phase.scores[ordinal]
 		end
 		if self.backgroundOnly then
 			error("No Power Report workers are available.", 0)

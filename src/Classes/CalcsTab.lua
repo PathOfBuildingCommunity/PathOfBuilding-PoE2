@@ -532,9 +532,11 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	self.miscCalculator = { miscCalcFunc, miscCalcBase }
 end
 
+local reportStats = LoadModule("Modules/PowerReportStats")
+
 function CalcsTabClass:CanUsePowerReportWorkers(metric)
-	return main.powerReportPool and metric and not metric.transform and self.miscCalculator and
-		(metric.stat == "TotalDPS" or (metric.stat == "FullDPS" and self.miscCalculator[2].FullDPS ~= nil))
+	return main.powerReportPool and metric and not metric.ignoreForNodes and self.miscCalculator and
+		(metric.stat ~= nil or metric.combinedOffDef)
 end
 
 local function createPowerBuilder(self, builder)
@@ -558,11 +560,11 @@ local function createPowerBuilder(self, builder)
 		end)
 		if snapshot then
 			local _, base = self:GetMiscCalculator()
-			local baseline = data.powerStatList.GetFromOutput(base, metric)
-			self.powerReportWorker = pool.Start(helpers, snapshot, metric.stat, baseline)
+			local baseline = reportStats.encode(base, metric)
+			self.powerReportWorker = pool.Start(helpers, snapshot, metric.stat or "OffenceDefence", baseline)
 		end
 		self.preparingPowerReport = nil
-		if helpers == 3 and not self.powerReportWorker then
+		if helpers >= 3 and not self.powerReportWorker then
 			error("Could not start Power Report workers.", 0)
 		end
 	end

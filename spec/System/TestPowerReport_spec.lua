@@ -219,6 +219,21 @@ describe("Power Report workers", function()
 		return { override = { addNodes = { [{ id = id }] = true } } }
 	end
 
+	it("preserves minion values and applies damage-taken transforms only once", function()
+		local stats = LoadModule("Modules/PowerReportStats")
+		local output = { Life = 300, Minion = { Life = 70 }, FireTakenHit = 12.25 }
+		local checked = 0
+		for _, metric in ipairs(data.powerStatList) do
+			if metric.stat == "MinionLife" or metric.stat == "FireTakenHit" then
+				local restored = stats.decode(stats.encode(output, metric), metric.stat)
+				assert.are.equal(metric.stat == "MinionLife" and 70 or -12.25,
+					data.powerStatList.GetFromOutput(restored, metric))
+				checked = checked + 1
+			end
+		end
+		assert.are.equal(2, checked)
+	end)
+
 	it("discards a stale hover and retries a lost comparison without counting it as a score", function()
 		pool.Warm(3)
 		warm()
