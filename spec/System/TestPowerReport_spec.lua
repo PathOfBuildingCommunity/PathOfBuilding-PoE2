@@ -302,14 +302,15 @@ describe("Power Report workers", function()
 		assert.is_nil(tab:UpdatePowerReportHover(other))
 	end)
 
-	it("keeps scoring off the UI during startup and after an incomplete batch", function()
+	it("resumes after the local sample and retries an incomplete batch off the UI", function()
 		pool.Warm(3)
 		local report = pool.Start(3, "<build/>", "FullDPS", 100)
-		local jobs = { job(1), job(2), job(3), job(4) }
-		local evaluate, progress = report:Evaluator(jobs, error)
+		local jobs = { job(1), job(2), job(3), job(4), job(5) }
+		local evaluate, progress = report:Evaluator(jobs, error, 1)
+		assert.are.equal(1, progress())
 		local builder = coroutine.create(function()
-			for i, work in ipairs(jobs) do
-				assert.are.equal(i, evaluate(work.override).FullDPS)
+			for i = 2, #jobs do
+				assert.are.equal(i, evaluate(jobs[i].override).FullDPS)
 			end
 		end)
 		assert(coroutine.resume(builder))
@@ -322,6 +323,9 @@ describe("Power Report workers", function()
 				local request, reply = receive(id)
 				if request then
 					received = true
+					for _, task in ipairs(request.jobs or { }) do
+						assert.are_not.equal(1, task.add[1], "the desktop already scored the first node")
+					end
 					if request.snapshot then
 						reply(100)
 					elseif not failedBatch then

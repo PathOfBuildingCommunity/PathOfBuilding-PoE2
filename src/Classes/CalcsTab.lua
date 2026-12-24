@@ -539,18 +539,44 @@ function CalcsTabClass:CanUsePowerReportWorkers(metric)
 		(metric.stat ~= nil or metric.combinedOffDef)
 end
 
+-- Estimate the remaining work from real jobs. Count calculator time only,
+-- excluding frames spent drawing the tree. Keep every result for the report.
+local function samplePowerJobs(jobs, calculate)
+	local elapsed, start = 0, GetTime()
+	for i, job in ipairs(jobs) do
+		job.output = calculate(job.override)
+		local slice = GetTime() - start
+		if slice >= powerBuilderFrameBudget then
+			elapsed = elapsed + slice
+			coroutine.yield()
+			if elapsed >= 150 then
+				return i, elapsed * (#jobs - i) / i
+			end
+			start = GetTime()
+		end
+	end
+	return #jobs, 0
+end
+
 local function createPowerBuilder(self, builder)
 	local metric = self.powerStat
 	if self.powerReportWorker or not self:CanUsePowerReportWorkers(metric) or coroutine.running() then
 		return coroutine.create(builder)
 	end
-	-- Only launch helpers from the main frame. Snapshot preparation can yield
-	-- between items and is cancelled with this builder if the build changes.
-	self.preparingPowerReport = true
 	local helpers = main.activePowerReportWorkers - 1
 	local pool = main.powerReportPool
-	pool.Warm(helpers)
-	local function prepareWorker()
+	local function prepareWorker(jobs, calculate)
+		local completed, remaining = samplePowerJobs(jobs, calculate)
+		-- Small reports can finish before the helpers load the build. Starting
+		-- fresh Lua states also costs more than reusing an existing pool.
+		local ready = pool.Ready()
+		if remaining < (ready == 0 and 5000 or 2500) then
+			return completed
+		end
+		self.preparingPowerReport = true
+		if ready < helpers then
+			coroutine.yield("warm")
+		end
 		local start = GetTime()
 		local snapshot = self.build:SaveDB("power report", function()
 			if GetTime() - start >= 4 then
@@ -567,6 +593,7 @@ local function createPowerBuilder(self, builder)
 		if helpers >= 3 and not self.powerReportWorker then
 			error("Could not start Power Report workers.", 0)
 		end
+		return completed
 	end
 	return coroutine.create(function()
 		return builder(self, prepareWorker)
@@ -677,7 +704,10 @@ function CalcsTabClass:BuildPower()
 			self.build.treeTab:FailPowerReport(errMsg)
 			return
 		end
-		if coroutine.status(self.powerBuilder) == "dead" then
+		if errMsg == "warm" then
+			-- The host can only launch helpers from the main frame.
+			main.powerReportPool.Warm(main.activePowerReportWorkers - 1)
+		elseif coroutine.status(self.powerBuilder) == "dead" then
 			self.powerBuilder = nil
 			self.powerBuilderProgress = nil
 			local pathsPending = self.pathPowerQueue ~= nil and self.pathPowerWanted == true
@@ -755,17 +785,18 @@ local function planPowerReportNodes(self, distanceList)
 	return jobs, entries
 end
 
-local function powerEvaluator(self, jobs, calculate)
-	local completed = 0
+local function powerEvaluator(self, jobs, calculate, prepareWorker)
+	local completed = prepareWorker and prepareWorker(jobs, calculate) or 0
 	local getCompleted
 	if self.powerReportWorker then
-		calculate, getCompleted = self.powerReportWorker:Evaluator(jobs, calculate)
+		calculate, getCompleted = self.powerReportWorker:Evaluator(jobs, calculate, completed)
 	end
 	self.powerBuilderProgress = function()
 		local count = getCompleted and getCompleted() or completed
 		return #jobs > 0 and math.min(99, m_floor(count / #jobs * 100)) or 0
 	end
 	return function(job)
+		if job.output then return job.output end
 		local output = calculate(job.override)
 		completed = completed + 1
 		return output
@@ -819,16 +850,13 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 	distanceMap = nil
 	table.sort(distanceList, function(a, b) return a[1] < b[1] end)
 	local jobs, entries = planPowerReportNodes(self, distanceList)
-	if prepareWorker then
-		prepareWorker()
-	end
-	local evaluate = powerEvaluator(self, jobs, calcFunc)
+	local evaluate = powerEvaluator(self, jobs, calcFunc, prepareWorker)
 	local start = GetTime()
 	for _, entry in ipairs(entries) do
 		local node, distance = entry.node, entry.distance
 		local job = entry.job
-		job.output = job.output or evaluate(job)
-		local output = job.output
+		local output = evaluate(job)
+		job.output = output
 		if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 			node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 			-- Cluster notables have a standalone score but no tree path.
@@ -874,11 +902,8 @@ end
 
 -- Calculate the power of allocating (or removing) the whole path to each node queued by PowerBuilder
 function CalcsTabClass:PathPowerBuilder(prepareWorker)
-	if prepareWorker then
-		prepareWorker()
-	end
 	local queue = self.pathPowerQueue
-	local evaluate = powerEvaluator(self, queue.list, queue.calcFunc)
+	local evaluate = powerEvaluator(self, queue.list, queue.calcFunc, prepareWorker)
 	local start = GetTime()
 	for _, entry in ipairs(queue.list) do
 		local power = entry.node.power

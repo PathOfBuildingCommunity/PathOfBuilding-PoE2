@@ -1,5 +1,5 @@
--- Auto counts the UI as one worker, like the manual settings. Leave scheduling
--- to the OS and avoid loading more private builds than available memory allows.
+-- Count the UI as one worker. Leave scheduling to the OS and avoid loading
+-- more private builds than available memory allows.
 local function windowsCount()
 	local ffi = require("ffi")
 	ffi.cdef[[
@@ -36,5 +36,5 @@ if jit and jit.os == "Windows" and jit.arch == "x64" then
 	local ok, count = pcall(windowsCount)
 	if ok and count then return count end
 end
--- Without memory information, stay within the range of the manual settings.
+-- Limit the pool to four workers when memory information is unavailable.
 return math.max(1, math.min(4, tonumber(os.getenv("NUMBER_OF_PROCESSORS")) or 1))

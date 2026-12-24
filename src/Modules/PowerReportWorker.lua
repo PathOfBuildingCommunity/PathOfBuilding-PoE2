@@ -261,10 +261,11 @@ local function sendHover(state, hover)
 	hover.tried[state] = true
 end
 
-function Report:Evaluator(jobs, calculate)
+function Report:Evaluator(jobs, calculate, completed)
 	local phase = { scores = { }, completed = 0 }
 	local owners = { }
-	local ordinal, first, last, localCount = 0, 1, #jobs, 0
+	local localCount = completed or 0
+	local ordinal, first, last = localCount, localCount + 1, #jobs
 	local function dispatch()
 		local liveHelpers = false
 		for _, state in ipairs(self.workers) do
