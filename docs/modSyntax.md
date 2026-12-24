@@ -54,6 +54,8 @@ Often a mod will only apply under certain conditions, apply multiple times based
     * skillType: An enum value in Global.lua
 * SkillName: Similar to SkillType, but specifies the name of the skill, usually for enchantments
     * skillName: The English name of the skill (e.g. "Decoy Totem")
+* FromNode: Applies only to the skill granted by the specified passive tree node. When the modifier is built for a passive node, `{Node}` is replaced with that node's ID.
+    * nodeId: The passive node ID; `{Node}` is a placeholder resolved during tree-mod construction.
 * GlobalEffect: This is used largely for buffs and curses that affect actors even when it's not the main skill
     * effectType: Can be "Guard", "Buff", "Debuff", "Aura", "AuraDebuff", "Curse".  These apply to you, you, enemies, you + minions, enemies, and enemies, respectively
     * effectName: String to specify where the global effect comes from

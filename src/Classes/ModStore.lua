@@ -928,6 +928,17 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			if not cfg or not cfg.skillGrantedEffect or cfg.skillGrantedEffect.id ~= tag.skillId then
 				return
 			end
+		elseif tag.type == "FromNode" then
+			if not cfg then
+				return
+			end
+			local match = cfg.skillSource == tag.nodeId
+			if tag.neg then
+				match = not match
+			end
+			if not match then
+				return
+			end
 		elseif tag.type == "SkillPart" then
 			if not cfg then
 				return
