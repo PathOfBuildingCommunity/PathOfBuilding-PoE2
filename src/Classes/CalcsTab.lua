@@ -11,6 +11,7 @@ local m_floor = math.floor
 
 -- Milliseconds of power calculations per frame before yielding back to the UI
 local powerBuilderFrameBudget = 16
+local findBestPassives = LoadModule("Modules/BestPassives")
 
 local buffModeDropList = {
 	{ label = "Unbuffed", buffMode = "UNBUFFED" },
@@ -559,7 +560,7 @@ local function samplePowerJobs(jobs, calculate)
 end
 
 local function createPowerBuilder(self, builder)
-	local metric = self.powerStat
+	local metric = self.powerStat or data.powerStatList[1]
 	if self.powerReportWorker or not self:CanUsePowerReportWorkers(metric) or coroutine.running() then
 		return coroutine.create(builder)
 	end
@@ -682,6 +683,9 @@ function CalcsTabClass:BuildPower()
 	if self.powerBuildFlag then
 		self:CancelPowerReportWorker()
 		self.powerBuildFlag = false
+		-- Hide stale results and cancel the search. The last completed selection
+		-- can still compete after its cost, connectivity and score are checked again.
+		self.best = self.best and { previous = self.best.nodes or self.best.previous, excluded = self.best.excluded, required = self.best.required }
 		self.powerMax = nil
 		self.powerBuilderInitialized = nil
 		self.pathPowerQueue = nil
@@ -722,6 +726,26 @@ function CalcsTabClass:BuildPower()
 			-- A coroutine can yield while waiting for the helpers' results.
 			local progress = self.powerBuilderProgress
 			self.build.powerBuilderProgressCallback(progress and progress() or 0, self.buildingPathPower)
+		end
+	elseif self.best and not self.best.nodes then
+		local best = self.best
+		best.builder = best.builder or coroutine.create(self.BuildBestPassives)
+		local ok, result = coroutine.resume(best.builder, self, best)
+		-- SimpleGraphic must launch subscripts on the main Lua stack. A
+		-- normal frame-budget yield returns nothing and ends this frame.
+		while ok and type(result) == "function" do
+			if not coroutine.running() then
+				-- The planner falls back to local work if dispatch fails.
+				pcall(result)
+			end
+			ok, result = coroutine.resume(best.builder)
+		end
+		if not ok then
+			self.best = nil
+			if launch.devMode then
+				error(result)
+			end
+			t_insert(main.toastMessages, "Unable to calculate best passives.")
 		end
 	end
 end
@@ -803,10 +827,157 @@ local function powerEvaluator(self, jobs, calculate, prepareWorker)
 	end
 end
 
+function CalcsTabClass:GetBestPointBudget()
+	-- Only All uses the remaining points. Explicit ranges allow planning past the cap.
+	return self.nodePowerMaxDepth or self.build.remainingPassivePoints or 0
+end
+
+-- With All, allocating part of the winning tree shouldn't change which plans
+-- reach the shortlist. Reproduce the class-start search on a separate spec.
+-- Never change the live tree, even while the coroutine is suspended.
+function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint, excluded)
+	local spec = self.build.spec
+	local spent, remove = 0, { }
+	for id, node in pairs(spec.allocNodes) do
+		if node.type ~= "ClassStart" and not node.ascendancyName and not node.isFreeAllocate then
+			-- A weapon set, chosen variant or socketed jewel changes the starting conditions.
+			if node.allocMode ~= 0 or spec.hashOverrides[id] or spec.jewels[id] then
+				return
+			end
+			spent = spent + 1
+			remove[node] = true
+		end
+	end
+	if spent == 0 then
+		return
+	end
+
+	-- The reference search scores a full tree and its individual passives.
+	-- Reserve the rest of the progress range for the current-tree search.
+	local share = (budget + spent) / (budget + spent + 0.8 * budget)
+	local fresh = new("PassiveSpec")
+	fresh.build = self.build
+	fresh:Init(spec.treeVersion)
+	checkpoint(0)
+	fresh:SelectClass(spec.curClassId)
+	local base = calcFunc({ removeNodes = remove })
+	local function evaluate(nodes)
+		local add = { }
+		for node in pairs(nodes) do
+			add[spec.nodes[node.id]] = true
+		end
+		return score(calcFunc({ removeNodes = remove, addNodes = add }), base)
+	end
+	local cache, candidates = { }, { }
+	local granted = self.mainEnv.grantedPassives
+	for id, node in pairs(fresh.nodes) do
+		if node.path and #node.path > 0 and not node.ascendancyName and not node.isFreeAllocate
+			and not granted[id] and not (excluded and excluded[id]) and node.modKey ~= "" then
+			t_insert(candidates, node)
+		end
+	end
+	for i, node in ipairs(candidates) do
+		local key = powerCacheKey(self.mainEnv, node)
+		if not cache[key] then
+			local stat, defence = evaluate({ [node] = true })
+			cache[key] = { singleStat = stat, defence = defence }
+		end
+		node.power = cache[key]
+		checkpoint(share * 0.20 * i / #candidates)
+	end
+	local plan = findBestPassives(fresh, granted, budget + spent, evaluate, function(progress)
+		checkpoint(share * (0.20 + 0.80 * progress))
+	end, nil, nil, excluded)
+	-- A different branch is already committed. Let the normal search respect it.
+	for node in pairs(remove) do
+		if not plan[fresh.nodes[node.id]] then
+			return nil, share
+		end
+	end
+	local remaining = { }
+	for node in pairs(plan) do
+		local live = spec.nodes[node.id]
+		if not live.alloc then
+			remaining[live] = true
+		end
+	end
+	return remaining, share
+end
+
+function CalcsTabClass:BuildBestPassives(best)
+	local calcFunc, calcBase = self:GetPowerCalculator(self.powerStat)
+	local budget = self:GetBestPointBudget()
+	local function score(output, base)
+		if self.powerStat and self.powerStat.stat then
+			return self:CalculatePowerStat(self.powerStat, output, base), 0
+		end
+		return self:CalculateCombinedOffDefStat(output, base)
+	end
+	-- The planner ranks two values. Keep a third tie-breaker for complete
+	-- Offence/Defence plans without rounding either DPS or defence.
+	local tied
+	local function coverage(nodes)
+		local count = 0
+		for id in pairs(best.required or { }) do
+			if nodes[self.build.spec.nodes[id]] then count = count + 1 end
+		end
+		return count
+	end
+	local function evaluate(nodes)
+		local primary, defence, reinforcement = score(calcFunc({ addNodes = nodes }), calcBase)
+		if reinforcement then
+			local included = best.required and coverage(nodes) or 0
+			if not tied or included > tied.included or included == tied.included and (primary > tied.primary or primary == tied.primary and
+				(defence > tied.defence or defence == tied.defence and reinforcement > tied.reinforcement)) then
+				local count = 0
+				for _ in pairs(nodes) do count = count + 1 end
+				if count == budget then
+					tied = { nodes = copyTable(nodes, true), primary = primary, defence = defence, reinforcement = reinforcement, included = included }
+				end
+			end
+		end
+		return primary, defence
+	end
+	local start = GetTime()
+	local function checkpoint(progress)
+		if GetTime() - start >= powerBuilderFrameBudget then
+			best.progress = math.max(best.progress or 0, math.min(99, m_floor(progress * 100)))
+			coroutine.yield()
+			start = GetTime()
+		end
+	end
+	-- Show Best never refunds allocated nodes. Marking one to protect
+	-- it in Optimize should leave the ordinary All search unchanged.
+	local required
+	for id in pairs(best.required or { }) do
+		local node = self.build.spec.nodes[id]
+		if node and not node.alloc then
+			required = best.required
+			break
+		end
+	end
+	local reference, share
+	if not self.nodePowerMaxDepth and budget > 0 and not required then
+		reference, share = self:BestFromClassStart(budget, calcFunc, score, checkpoint, best.excluded)
+	end
+	local function report(progress)
+		checkpoint(share and share + (1 - share) * progress or progress)
+	end
+	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded, required)
+	if tied and best.count == budget and (not best.required or tied.included == coverage(best.nodes)) then
+		local primary, defence, reinforcement = score(calcFunc({ addNodes = best.nodes }), calcBase)
+		if primary == tied.primary and defence == tied.defence and reinforcement < tied.reinforcement then
+			best.nodes = tied.nodes
+		end
+	end
+	best.previous = nil
+	best.builder = nil
+end
+
 -- Estimate the offensive and defensive power of all unallocated nodes
 function CalcsTabClass:PowerBuilder(prepareWorker)
 	local calcFunc, calcBase = self:GetPowerCalculator(self.powerStat)
-	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder
+	-- Defer paths that are only needed by the report to PathPowerBuilder.
 	local pathQueue = { }
 	local distanceMap = { }
 	local distanceList = { }
@@ -820,7 +991,8 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 	
 	for nodeId, node in pairs(self.build.spec.nodes) do
 		wipeTable(node.power)
-		if node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
+		local needsPath = self.nodePowerPerPoint and not node.alloc
+		if node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] and (not needsPath or (node.path and #node.path > 0)) then
 			local hiddenByLockedAscendancyNode = false
 			if node.unlockConstraint then
 				for _, unlockNodeId in ipairs(node.unlockConstraint.nodes) do
@@ -851,46 +1023,86 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 	table.sort(distanceList, function(a, b) return a[1] < b[1] end)
 	local jobs, entries = planPowerReportNodes(self, distanceList)
 	local evaluate = powerEvaluator(self, jobs, calcFunc, prepareWorker)
+	local perPointJobs = { }
 	local start = GetTime()
+	local function updateMaximum(node)
+		if not node.path or node.ascendancyName then return end
+		local power = node.power
+		if power.heatMapStat then
+			newPowerMax.singleStat = m_max(newPowerMax.singleStat, power.heatMapStat)
+		else
+			newPowerMax.offence = m_max(newPowerMax.offence, power.heatMapOffence)
+			newPowerMax.defence = m_max(newPowerMax.defence, power.heatMapDefence)
+		end
+	end
 	for _, entry in ipairs(entries) do
 		local node, distance = entry.node, entry.distance
-		local job = entry.job
+		local power, job = node.power, entry.job
 		local output = evaluate(job)
 		job.output = output
 		if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
-			node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
+			power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 			-- Cluster notables have a standalone score but no tree path.
 			if distance and node.alloc then
 				if node.depends and self.build.treeTab:IsPowerReportNode(node) then
-					node.power.pathPower = node.power.singleStat
+					power.pathPower = power.singleStat
 					if #node.depends > 1 then
-						node.power.pathPowerPending = true
+						power.pathPowerPending = true
 						t_insert(pathQueue, { node = node, override = pathOverride(node, node.depends) })
 					end
 				end
-			elseif distance and node.path and not node.ascendancyName then
-				newPowerMax.singleStat = m_max(newPowerMax.singleStat, node.power.singleStat)
-				if distance <= 1 then
-					node.power.pathPower = node.power.singleStat
-				elseif node.power.singleStat > 0 and self.build.treeTab:IsPowerReportNode(node) then
-					-- Only positive standalone scores appear in the unallocated report.
-					node.power.pathPowerPending = true
-					t_insert(pathQueue, { node = node, override = pathOverride(node, node.path) })
+			elseif distance then
+				power.heatMapStat = power.singleStat
+				if node.path and not node.ascendancyName then
+					if distance <= 1 then
+						power.pathPower = power.singleStat
+					elseif not self.nodePowerPerPoint and power.singleStat > 0 and self.build.treeTab:IsPowerReportNode(node) then
+						power.pathPowerPending = true
+						t_insert(pathQueue, { node = node, override = pathOverride(node, node.path) })
+					end
 				end
 			end
 		elseif distance and not node.alloc and not (self.powerStat and self.powerStat.ignoreForNodes) then
-			node.power.offence, node.power.defence = self:CalculateCombinedOffDefStat(output, calcBase)
-			node.power.singleStat = node.power.offence
-			if node.path and not node.ascendancyName then
-				newPowerMax.offence = m_max(newPowerMax.offence, node.power.offence)
-				newPowerMax.defence = m_max(newPowerMax.defence, node.power.defence)
-				newPowerMax.offencePerPoint = m_max(newPowerMax.offencePerPoint, node.power.offence / distance)
-				newPowerMax.defencePerPoint = m_max(newPowerMax.defencePerPoint, node.power.defence / distance)
+			power.offence, power.defence = self:CalculateCombinedOffDefStat(output, calcBase)
+			power.singleStat = power.offence
+			power.heatMapOffence, power.heatMapDefence = power.offence, power.defence
+		end
+		if power.heatMapStat or power.heatMapOffence then
+			if self.nodePowerPerPoint and distance > 1 and node.path and (power.singleStat > 0 or (power.defence or 0) > 0) then
+				t_insert(perPointJobs, { node = node, override = pathOverride(node, node.path) })
+			else
+				updateMaximum(node)
 			end
 		end
 		if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 			coroutine.yield()
 			start = GetTime()
+		end
+	end
+
+	-- Identical passives can have different routes. Score each route separately,
+	-- reusing the workers and only colouring stats improved by the node itself.
+	if perPointJobs[1] then
+		self.buildingPathPower = true
+		self.powerBuilderProgress = nil
+		local evaluatePath = powerEvaluator(self, perPointJobs, calcFunc, not self.powerReportWorker and prepareWorker or nil)
+		for _, job in ipairs(perPointJobs) do
+			local node = job.node
+			local power, cost = node.power, #node.path
+			local output = evaluatePath(job)
+			if power.heatMapStat then
+				power.pathPower = self:CalculatePowerStat(self.powerStat, output, calcBase)
+				power.heatMapStat = power.pathPower / cost
+			else
+				local offence, defence = self:CalculateCombinedOffDefStat(output, calcBase)
+				power.heatMapOffence = power.offence > 0 and offence / cost or 0
+				power.heatMapDefence = power.defence > 0 and defence / cost or 0
+			end
+			updateMaximum(node)
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
+				coroutine.yield()
+				start = GetTime()
+			end
 		end
 	end
 	self.powerMax = newPowerMax
@@ -923,6 +1135,36 @@ function CalcsTabClass:CalculatePowerStat(selection, original, modified)
 	return originalValue - modifiedValue
 end
 
+-- Score the fraction of previously incoming damage prevented. Use capped
+-- resistances and the same hit mix as recoup (40% physical, 40% elemental,
+-- 20% chaos). Block only prevents the portion stopped by its block effect.
+local function prevention(after, before)
+	if before >= 100 then return after >= 100 and 0 or -1 end
+	return (after - before) / (100 - before)
+end
+
+local function block(output)
+	return (output.EffectiveAverageBlockChance or 0) * (output.BlockEffect or 100) / 100
+end
+
+local function resist(output, element)
+	if element == "Chaos" and output.ChaosInoculation then return 100 end
+	return output[element.."ResistWhenHit"] or output[element.."Resist"] or 0
+end
+
+local function recoup(output)
+	local life = not output.ChaosInoculation and not output.CannotGainLife and output.LifeRecoupPerSecond or 0
+	local es = (output.EnergyShieldRecoveryCap or output.EnergyShield) > 0 and not output.CannotGainEnergyShield and output.EnergyShieldRecoupPerSecond or 0
+	return (life + es + (output.DefensiveManaRecoup or 0)) / 100
+end
+
+local function existing(after, before, scale)
+	return (after - before) / m_max(scale, before) * math.min(1, before / scale)
+end
+
+-- Both scores are relative to the same starting build. The last return
+-- value only breaks defensive ties, leaving PoB's original weights intact.
+local elements = { "Fire", "Cold", "Lightning" }
 function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 	local defence = (original.LifeUnreserved - modified.LifeUnreserved) / m_max(3000, modified.Life) +
 					(original.Armour - modified.Armour) / m_max(10000, modified.Armour) +
@@ -930,9 +1172,21 @@ function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 					(original.Evasion - modified.Evasion) / m_max(10000, modified.Evasion) +
 					(original.LifeRegenRecovery - modified.LifeRegenRecovery) / 500 +
 					(original.EnergyShieldRegenRecovery - modified.EnergyShieldRegenRecovery) / 1000
+	local res = 0.2 * prevention(resist(original, "Chaos"), resist(modified, "Chaos"))
+	for _, element in ipairs(elements) do
+		res = res + 0.4 / 3 * prevention(resist(original, element), resist(modified, element))
+	end
+	local blocked = prevention(block(original), block(modified))
+	local recovered = recoup(original) - recoup(modified)
+	defence = defence + res + blocked + recovered
+	local reinforcement = existing(original.Armour, modified.Armour, 10000)
+		+ existing(original.Evasion, modified.Evasion, 10000)
+		+ existing(original.EnergyShieldRecoveryCap or original.EnergyShield, modified.EnergyShieldRecoveryCap or modified.EnergyShield, 3000)
+		+ existing(original.LifeUnreserved, modified.LifeUnreserved, 3000)
+		+ (block(modified) > 0 and blocked or 0) + (recoup(modified) > 0 and recovered or 0)
 	local modifiedDps = modified.CombinedDPS + (modified.Minion and modified.Minion.CombinedDPS or 0)
 	local dpsIncr = original.CombinedDPS + (original.Minion and original.Minion.CombinedDPS or 0) - modifiedDps
-	return dpsIncr / modifiedDps, defence
+	return dpsIncr / (modifiedDps ~= 0 and modifiedDps or 1), defence, reinforcement
 end
 
 function CalcsTabClass:GetMiscCalculator()

@@ -7,7 +7,7 @@
 -- This may be user-customisable in the future
 
 local defenseIgnoredSections = { "Base from Gear", "Inc. from Tree" }
----@alias DisplayStatCondFunc fun(value: any, output: table):boolean? Show the row only when this returns truthy (usually receives the value and the actor output; the label-only variant receives output as its first arg)
+---@alias DisplayStatCondFunc fun(value: any, output: table, otherOutput?: table):boolean? The other output is available during comparisons.
 ---@alias DisplayStatWarnFunc fun(value: any, output: table):string|boolean|nil Returns a warning string to surface, or falsy for none
 
 ---@class DisplayStat                    One sidebar stat row (also drives node/item comparisons). An empty `{}` is a separator.
@@ -15,6 +15,7 @@ local defenseIgnoredSections = { "Base from Gear", "Inc. from Tree" }
 ---@field childStat? string              Nested output field when `stat` is a table, e.g. "Accuracy" for MainHand.Accuracy
 ---@field label? string                  Display label shown before the value
 ---@field fmt? string                    C-style format spec applied to the value, e.g. "d", ".1f", ".2f%%", "+d%%"
+---@field formatValue? fun(value:number, output:table):string Custom sidebar formatting for a value or range
 ---@field breakdown? string              Override key for the sidebar breakdown. Should be set if the stat/childStat names don't match up with the breakdown names, or if the breakdown is conditional, but the cell isn't.
 ---@field modNames string[]?             Modifier names to show in the breakdown popup. This should only be used if the breakdown itself doesn't list the mods. E.g. Life doesn't. Additionally, you can set this to { "" } when breakdown is also set to always show the cell info, even if the breakdown itself is nil.
 ---@field ignoredSections string[]?      A list of breakdown sections which shouldn't be shown. Useful to avoid duplicated info.
@@ -39,6 +40,33 @@ local defenseIgnoredSections = { "Base from Gear", "Inc. from Tree" }
 ---@field labelStat? string              Output name rendered inline for a label-only row
 ---@field val? string                    Static parenthesised note for a label-only row
 
+local recoupPrefixes = { Physical = "Phys ", Elemental = "Elem ", Lightning = "Light ", Cold = "Cold ", Fire = "Fire ", Chaos = "Chaos " }
+local function recoupStat(resource, damageType)
+	local suffix = resource .. "RecoupPerSecond"
+	local grouped = damageType == "Elemental"
+	local key = damageType .. suffix
+	local row = {
+		stat = key, fmt = ".2f%%/s",
+		label = recoupPrefixes[damageType] .. (resource == "EnergyShield" and "ES" or resource) .. " Recoup",
+		color = resource == "Life" and colorCodes.LIFE or resource == "Mana" and colorCodes.MANA or colorCodes.ES,
+		formatValue = function(value, output)
+			if output[key.."Min"] then
+				return string.format("^7%.2f-%.2f%%/s", round(output[key.."Min"], 2), round(output[key.."Max"], 2))
+			end
+			return string.format("^7%.2f%%/s", round(value, 2))
+		end,
+	}
+	if grouped or damageType == "Lightning" or damageType == "Cold" or damageType == "Fire" then
+		-- Keep one sidebar row. Only split comparisons when the elements differ.
+		local minKey = "Elemental" .. suffix .. "Min"
+		row.condFunc = function(value, output, other)
+			if not other then return grouped and value > 0 end
+			return value > 0 and grouped == (not (output[minKey] or other[minKey]))
+		end
+	end
+	return row
+end
+
 ---@type DisplayStat[]
 local displayStats = {
 	{ stat = "ActiveMinionLimit", label = "Active Minion Limit", fmt = "d" },
@@ -48,6 +76,7 @@ local displayStats = {
 	{ stat = "AverageDamage", label = "Average Damage", fmt = ".1f", compPercent = true, flag = "monsterExplode", condFunc = function(v,o) return o.HitChance ~= 100 end },
 	{ stat = "AverageBurstDamage", label = "Average Burst Damage", fmt = ".1f", compPercent = true, condFunc = function(v,o) return o.AverageBurstHits and o.AverageBurstHits > 1 and v > 0 end },
 	{ stat = "PvpAverageDamage", label = "PvP Average Damage", fmt = ".1f", compPercent = true, flag = "attackPvP" },
+	{ stat = "Duration", label = "Skill Duration", fmt = ".3fs", compPercent = true, flag = "duration" },
 	{ stat = "Speed", label = "Attack Rate", fmt = ".2f", compPercent = true, flag = "attack", condFunc = function(v, o) return v > 0 and not o.ChannelTime and (o.TriggerTime or 0) == 0 end, breakdown = "Speed", modNames = { "Speed" }, ignoredSections = { "Inc. Cast Speed", "More Cast Speed", } },
 	{ stat = "Speed", label = "Cast Rate", fmt = ".2f", compPercent = true, flag = "spell", condFunc = function(v, o) return v > 0 and not o.ChannelTime and (o.TriggerTime or 0) == 0 end, modNames = { "Speed" } },
 	{ stat = "Speed", label = "Effective Trigger Rate", fmt = ".2f", compPercent = true, condFunc = function(v,o) return (o.TriggerTime or 0) ~= 0 end },
@@ -162,6 +191,12 @@ local displayStats = {
 	{ stat = "LifeUnreservedPercent", label = "Unreserved Life", fmt = "d%%", color = colorCodes.LIFE, condFunc = function(v,o) return v < 100 end, breakdown = "LifeReserved", modNames = { "" } },
 	{ stat = "LifeRegenRecovery", label = "Life Regen", fmt = ".1f", color = colorCodes.LIFE, condFunc = function(v, o) return o.LifeRecovery <= 0 and o.LifeRegenRecovery ~= 0 end, breakdown = "LifeRegenRecovery" },
 	{ stat = "LifeRegenRecovery", label = "Life Recovery", fmt = ".1f", color = colorCodes.LIFE, condFunc = function(v, o) return o.LifeRecovery > 0 and o.LifeRegenRecovery ~= 0 end, breakdown = "LifeRegenRecovery" },
+	recoupStat("Life", "Physical"),
+	recoupStat("Life", "Elemental"),
+	recoupStat("Life", "Lightning"),
+	recoupStat("Life", "Cold"),
+	recoupStat("Life", "Fire"),
+	recoupStat("Life", "Chaos"),
 	{ stat = "LifeLeechGainRate", label = "Life Leech/On Hit Rate", fmt = ".1f", color = colorCodes.LIFE, compPercent = true, breakdown = "LifeLeechGain" },
 	{ stat = "LifeLeechGainPerHit", label = "Life Leech/Gain per Hit", fmt = ".1f", color = colorCodes.LIFE, compPercent = true, breakdown = "LifeLeechGain" },
 	{ stat = "LifeLeechAmountTotal", label = "Life Leech Amount", fmt = ".1f", color = colorCodes.LIFE, compPercent = true, hideStat = true },
@@ -173,6 +208,12 @@ local displayStats = {
 	{ stat = "ManaUnreservedPercent", label = "Unreserved Mana", fmt = "d%%", color = colorCodes.MANA, condFunc = function(v, o) return v < 100 end, breakdown = "ManaReserved" },
 	{ stat = "ManaRegenRecovery", label = "Mana Regen", fmt = ".1f", color = colorCodes.MANA, condFunc = function(v,o) return o.ManaRecovery <= 0 and o.ManaRegenRecovery ~= 0 end },
 	{ stat = "ManaRegenRecovery", label = "Mana Recovery", fmt = ".1f", color = colorCodes.MANA, condFunc = function(v,o) return o.ManaRecovery > 0 and o.ManaRegenRecovery ~= 0 end },
+	recoupStat("Mana", "Physical"),
+	recoupStat("Mana", "Elemental"),
+	recoupStat("Mana", "Lightning"),
+	recoupStat("Mana", "Cold"),
+	recoupStat("Mana", "Fire"),
+	recoupStat("Mana", "Chaos"),
 	{ stat = "ManaLeechGainRate", label = "Mana Leech/On Hit Rate", fmt = ".1f", color = colorCodes.MANA, compPercent = true, breakdown = "ManaLeechGain" },
 	{ stat = "ManaLeechGainPerHit", label = "Mana Leech/Gain per Hit", fmt = ".1f", color = colorCodes.MANA, compPercent = true, breakdown = "ManaLeechGain" },
 	{ stat = "ManaLeechAmountTotal", label = "Mana Leech Amount", fmt = ".1f", color = colorCodes.MANA, compPercent = true, hideStat = true },
@@ -183,6 +224,12 @@ local displayStats = {
 	{ stat = "Spec:EnergyShieldInc", label = "%Inc ES from Tree", color = colorCodes.ES, fmt = "d%%" },
 	{ stat = "EnergyShieldRegenRecovery", label = "ES Regen", color = colorCodes.ES, fmt = ".1f", condFunc = function(v,o) return o.EnergyShieldRecovery <= 0 and o.EnergyShieldRegenRecovery ~= 0 end },
 	{ stat = "EnergyShieldRegenRecovery", label = "ES Recovery", color = colorCodes.ES, fmt = ".1f", condFunc = function(v,o) return o.EnergyShieldRecovery > 0 and o.EnergyShieldRegenRecovery ~= 0 end },
+	recoupStat("EnergyShield", "Physical"),
+	recoupStat("EnergyShield", "Elemental"),
+	recoupStat("EnergyShield", "Lightning"),
+	recoupStat("EnergyShield", "Cold"),
+	recoupStat("EnergyShield", "Fire"),
+	recoupStat("EnergyShield", "Chaos"),
 	{ stat = "EnergyShieldLeechGainRate", label = "ES Leech/On Hit Rate", color = colorCodes.ES, fmt = ".1f", compPercent = true, breakdown = "EnergyShieldLeechGain" },
 	{ stat = "EnergyShieldLeechGainPerHit", label = "ES Leech/Gain per Hit", color = colorCodes.ES, fmt = ".1f", compPercent = true, breakdown = "EnergyShieldLeechGain" },
 	{ stat = "EnergyShieldLeechAmountTotal", label = "ES Leech Amount", fmt = ".1f", color = colorCodes.ES, compPercent = true, hideStat = true },
@@ -240,7 +287,6 @@ local displayStats = {
 	--[[ potentially useful mods
 	{ stat = "QuantityMultiplier", label = "Quantity Multiplier", fmt = "+d%%" },
 	{ stat = "StoredUses", label = "Stored Uses", fmt = "d" },
-	{ stat = "Duration", label = "Skill Duration", fmt = ".2f", flag = "duration" },
 	{ stat = "DurationSecondary", label = "Secondary Duration", fmt = ".2f", flag = "duration" },
 	{ stat = "AuraDuration", label = "Aura Duration", fmt = ".2f" },
 	{ stat = "ReserveDuration", label = "Reserve Duration", fmt = ".2f" },

@@ -74,6 +74,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 	self.showStatDifferences = true
 	self.hoverNode = nil
 	self.connectorQueue = {}
+	self.previewPress = { }
 	return self
 end
 
@@ -227,6 +228,45 @@ function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build
 	return 1, 1, 1
 end
 
+local function canMark(build, node)
+	return (build.treeTab.travel or build.calcsTab.best) and not node.ascendancyName and not node.isFreeAllocate
+		and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" and node.type ~= "Mastery"
+		and not node.isMultipleChoiceOption and (node.alloc or node.path and #node.path > 0)
+		and not build.calcsTab.mainEnv.grantedPassives[node.id]
+end
+
+local function drawTick(x, y, radius, width)
+	local left, joint, right = x - radius, x - radius * 0.3, x + radius
+	local bottom, top = y + radius * 0.7, y - radius * 0.8
+	DrawImageQuad(nil, left - width, y + width, left + width, y - width,
+		joint + width, bottom - width, joint - width, bottom + width)
+	DrawImageQuad(nil, joint - width, bottom - width, right - width, top - width,
+		right + width, top + width, joint + width, bottom + width)
+end
+
+local function drawCross(x, y, outer, inner)
+	DrawImageQuad(nil, x - outer, y - inner, x - inner, y - outer, x + outer, y + inner, x + inner, y + outer)
+	DrawImageQuad(nil, x + inner, y - outer, x + outer, y - inner, x - inner, y + outer, x - outer, y + inner)
+end
+
+-- Use the same outlined marks on passives and in the search banner.
+function PassiveTreeViewClass:DrawSearchMark(x, y, radius, required)
+	local outline = m_max(1.5, radius * 0.08)
+	SetDrawColor(0, 0, 0)
+	if required then
+		local width = m_max(0.9, radius * 0.15)
+		drawTick(x, y, radius, width + outline)
+		SetDrawColor(0.2, 1, 0.25)
+		drawTick(x, y, radius, width)
+	else
+		local inner = radius - m_max(1.5, radius * 0.2)
+		drawCross(x, y, radius + outline, inner)
+		SetDrawColor(1, 0.12, 0.12)
+		drawCross(x, y, radius, inner)
+	end
+	SetDrawColor(1, 1, 1)
+end
+
 ---@param build Build
 ---@param viewPort any
 ---@param inputEvents any
@@ -240,8 +280,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 	-- Process input events
 	local treeClick
+	local searching = build.treeTab.travel ~= nil or build.calcsTab.best ~= nil
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
+			if event.key == "LEFTBUTTON" or event.key == "RIGHTBUTTON" or event.key == "MIDDLEBUTTON" then
+				self.previewPress[event.key] = searching or nil
+			end
 			if event.key == "LEFTBUTTON" then
 				if mOver then
 					-- Record starting coords of mouse drag
@@ -272,7 +316,13 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				itemLib.wiki.open(self.hoverNode.name or self.hoverNode.dn)
 			end
 		elseif event.type == "KeyUp" then
-			if event.key == "LEFTBUTTON" then
+			-- A preview may close between pressing and releasing the mouse.
+			-- Its pending click must never become a manual tree edit.
+			local previewPress = self.previewPress[event.key]
+			self.previewPress[event.key] = nil
+			if previewPress and not searching then
+				if event.key == "LEFTBUTTON" then self.dragX, self.dragY = nil, nil end
+			elseif event.key == "LEFTBUTTON" then
 				if self.dragX and not self.dragging then
 					-- Mouse button went down, but didn't move far enough to trigger drag, so register a normal click
 					treeClick = "LEFT"
@@ -404,6 +454,20 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
+
+	-- Handle search marks before any manual allocation, refund or attribute
+	-- shortcut. Keep Ctrl zoom and Shift + right-click notes available.
+	if searching and treeClick and not (treeClick == "RIGHT" and IsKeyDown("SHIFT")) then
+		if not clickAllocMode and hoverNode and canMark(build, hoverNode) then
+			if treeClick == "LEFT" then
+				build.treeTab:ToggleSearchMark(hoverNode.id, "required")
+			elseif treeClick == "RIGHT" and not hoverNode.alloc then
+				build.treeTab:ToggleSearchExclusion(hoverNode.id)
+			end
+		end
+		treeClick, clickAllocMode = nil, nil
+	end
+
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
 	local hoverPath, hoverDep
 	if self.traceMode then
@@ -517,7 +581,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 	if treeClick == "LEFT" then
 		if hoverNode then
-			-- User left-clicked on a node
 			if hoverNode.alloc and not shouldBlockGlobalNodeDeallocation(hoverNode) then
 				-- Handle deallocation of allocated nodes
 				if hoverNode.isAttribute then
@@ -768,6 +831,22 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
+	-- Update the selection before drawing either the paths or the passives.
+	if self.showHeatMap then
+		build.calcsTab:BuildPower()
+		self.heatMapStat = build.calcsTab.powerStat
+	else
+		build.calcsTab.best = nil
+	end
+	local best = build.calcsTab.best
+	local search = build.treeTab.travel or best
+	local travel = build.treeTab.travel and build.treeTab.travel.plan
+	local added = travel and travel.add or best and best.nodes
+	local removed = travel and travel.remove
+	if travel then
+		-- A hover preview would mix a second route into the proposed changes.
+		hoverPath, hoverDep = nil, nil
+	end
 	local function nodeIsHoverPathEndpoint(node)
 		if node == hoverNode or hoverPath[node] then
 			return true
@@ -808,6 +887,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local brightRed = colorCodes.HIGHLIGHT
 	local brightGreen = "^x00FF00"
 	local white = "^xFFFFFF"
+	local function onNewRoute(node)
+		return added[node] or (node.alloc and not (removed and removed[node]))
+	end
 	local function renderConnector(connector)
 		local node1, node2 = spec.nodes[connector.nodeId1], spec.nodes[connector.nodeId2]
 
@@ -819,7 +901,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		connector.colour = white
 		local state = getState(node1, node2)
 		local baseState = state
-		if self.compareSpec then
+		if removed and (removed[node1] or removed[node2]) then
+			baseState = "Normal"
+		elseif not travel and self.compareSpec then
 			local cNode1, cNode2 = self.compareSpec.nodes[connector.nodeId1], self.compareSpec.nodes[connector.nodeId2]
 			if cNode1 and cNode2 then
 				baseState = getState(cNode1,cNode2)
@@ -840,6 +924,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if allocMode > 0 then
 				connector.colour = colorCodes["WEAPONSET" .. allocMode]
 			end
+		end
+
+		-- Highlight the proposed branch all the way to its existing attachment point.
+		if added and (added[node1] or added[node2]) and onNewRoute(node1) and onNewRoute(node2) then
+			state = "Active"
+			connector.colour = brightGreen
 		end
 
 		-- Convert vertex coordinates to screen-space and add them to the coordinate array
@@ -948,14 +1038,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 
 	local reportHover
-	if self.showHeatMap then
-		-- Build the power numbers if needed
-		build.calcsTab:BuildPower()
-		self.heatMapStat = build.calcsTab.powerStat
-		if build.viewMode == "TREE" and self == build.treeTab.viewer then
-			local compare = self.showStatDifferences and not IsKeyDown("CTRL") and not main.popups[1]
-			reportHover = build.calcsTab:UpdatePowerReportHover(compare and hoverNode, self.tracePath)
-		end
+	if self.showHeatMap and build.viewMode == "TREE" and self == build.treeTab.viewer then
+		local compare = self.showStatDifferences and not IsKeyDown("CTRL") and not main.popups[1]
+		reportHover = build.calcsTab:UpdatePowerReportHover(compare and hoverNode, self.tracePath)
 	end
 
 	-- Update cached node data
@@ -1104,13 +1189,38 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		-- Convert node position to screen-space
 		local scrX, scrY = treeToScreen(node.x, node.y)
 
+		-- Draw the background before choosing the preview colour for the icon and frame.
+		if effect and not launch.devModeAlt and not self.showHeatMap then
+			if node.targetSize and node.targetSize["effect"] then
+				effect.width = node.targetSize["effect"].width
+				effect.height = node.targetSize["effect"].height
+			end
+			SetDrawLayer(nil, 15)
+			if isAlloc or (self.tracePath and isValueInArray(self.tracePath, node)) or (hoverNode and hoverNode.path and isValueInArray(hoverNode.path, node)) then
+				SetDrawColor(1, 1, 1)
+			else
+				SetDrawColor(1, 1, 1, 0.15)
+			end
+			self:DrawAsset(effect, scrX, scrY, scale)
+			SetDrawLayer(nil, 25)
+		end
+
 		-- Determine color for the base artwork
-		if self.showHeatMap then
+		local required = search and search.required and search.required[nodeId]
+		local excluded = search and search.excluded and search.excluded[nodeId] and not node.alloc
+		if added and added[node] then
+			SetDrawColor(0, 1, 0)
+		elseif removed and removed[node] then
+			SetDrawColor(1, 0, 0)
+		elseif travel and not self.showHeatMap then
+			if isAlloc then SetDrawColor(1, 1, 1) else SetDrawColor(0.23, 0.23, 0.23) end
+		elseif self.showHeatMap then
 			if not isAlloc and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
 				if self.heatMapStat and self.heatMapStat.stat then
 					-- Calculate color based on a single stat
-					local stat = m_max(node.power.singleStat or 0, 0)
-					local statCol = (stat / build.calcsTab.powerMax.singleStat * 1.5) ^ 0.5
+					local stat = m_max(node.power.heatMapStat or 0, 0)
+					local maximum = build.calcsTab.powerMax.singleStat
+					local statCol = maximum > 0 and (stat / maximum * 1.5) ^ 0.5 or 0
 					if main.nodePowerTheme == "RED/BLUE" then
 						SetDrawColor(statCol, 0, 0)
 					elseif main.nodePowerTheme == "RED/GREEN" then
@@ -1120,8 +1230,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					end
 				else
 					-- Calculate color based on DPS and defensive powers
-					local offence = m_max(node.power.offence or 0, 0)
-					local defence = m_max(node.power.defence or 0, 0)
+					local offence = m_max(node.power.heatMapOffence or 0, 0)
+					local defence = m_max(node.power.heatMapDefence or 0, 0)
 					local dpsCol = (offence / build.calcsTab.powerMax.offence * 1.5) ^ 0.5
 					local defCol = (defence / build.calcsTab.powerMax.defence * 1.5) ^ 0.5
 					local mixCol = (m_max(dpsCol - 0.5, 0) + m_max(defCol - 0.5, 0)) / 2
@@ -1147,23 +1257,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		else
 			SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build))
-		end
-
-		-- Draw mastery effect artwork
-		if effect and not launch.devModeAlt and not self.showHeatMap then
-			if node.targetSize and node.targetSize["effect"] then
-				effect.width = node.targetSize["effect"].width
-				effect.height = node.targetSize["effect"].height
-			end
-			SetDrawLayer(nil, 15)
-			if isAlloc or (self.tracePath and isValueInArray(self.tracePath, node)) or (hoverNode and hoverNode.path and isValueInArray(hoverNode.path, node))  then
-				SetDrawColor(1, 1, 1)
-			else
-				SetDrawColor(1,1,1, 0.15)
-			end
-			self:DrawAsset(effect, scrX, scrY, scale)
-			SetDrawColor(1, 1, 1)
-			SetDrawLayer(nil, 25)
 		end
 
 		-- Quest reward frames are solid discs, so they are drawn below the icon
@@ -1193,7 +1286,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				self:DrawAsset(base, scrX, scrY, scale)
 			else
 
-				local shouldFadeOut = not self.showHeatMap
+				local shouldFadeOut = not travel and not self.showHeatMap
 					and not launch.devModeAlt
 					and not node.alloc
 					and not (node.name == hoverNode?.name)
@@ -1215,7 +1308,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 			-- Draw overlay
 			if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
-				if hoverNode and hoverNode ~= node then
+				if not travel and hoverNode and hoverNode ~= node then
 					-- Mouse is hovering over a different node
 					if hoverDep and hoverDep[node] and hoverNode.id == 5571 and not hoverNode.alloc then
 						SetDrawColor(0, 1, 0)
@@ -1311,12 +1404,24 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 
 		end
+		if (required or excluded) and node.size and (base or overlay) then
+			SetDrawLayer(nil, 31)
+			self:DrawSearchMark(scrX, scrY, m_max(4, node.size * scale * 0.8), required)
+		end
 		if node == hoverNode and (not node.unlockConstraint or self:checkUnlockConstraints(build, node)) and (node.type ~= "Socket" or not IsKeyDown("SHIFT")) and not IsKeyDown("CTRL") and not main.popups[1] then
 			-- Draw tooltip
 			SetDrawLayer(nil, 100)
 			local size = m_floor(node.size * scale)
-			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, reportHover, reportHover and reportHover.outputs) then
+			if self.tooltip:CheckForUpdate(node, self.showStatDifferences, self.tracePath, launch.devModeAlt, build.outputRevision, build.spec.allocMode, search ~= nil, excluded, required, reportHover, reportHover and reportHover.outputs) then
 				self:AddNodeTooltip(self.tooltip, node, build, incSmallPassiveSkillEffect, reportHover)
+				if canMark(build, node) then
+					self.tooltip:AddLine(14, required and "^2Required for this search. Left-click to remove the requirement."
+						or colorCodes.TIP.."Left-click to mark this node as required.")
+				end
+				if not node.alloc and canMark(build, node) then
+					self.tooltip:AddLine(14, excluded and "^1Excluded from this search. Right-click to allow again."
+						or colorCodes.TIP.."Right-click to exclude from this search.")
+				end
 			end
 			self.tooltip.center = true
 			local ttWidth, ttHeight = self.tooltip:GetDynamicSize(viewPort)

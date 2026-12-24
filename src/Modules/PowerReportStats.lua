@@ -4,6 +4,11 @@ local stats = { }
 local combinedFields = {
 	"LifeUnreserved", "Life", "Armour", "EnergyShield", "Evasion",
 	"LifeRegenRecovery", "EnergyShieldRegenRecovery", "CombinedDPS",
+	"EffectiveAverageBlockChance", "BlockEffect", "LifeRecoupPerSecond",
+	"EnergyShieldRecoupPerSecond", "DefensiveManaRecoup",
+	"FireResistWhenHit", "ColdResistWhenHit", "LightningResistWhenHit", "ChaosResistWhenHit",
+	"FireResist", "ColdResist", "LightningResist", "ChaosResist",
+	"ChaosInoculation", "CannotGainLife", "CannotGainEnergyShield",
 }
 
 local function encode(n)
@@ -21,7 +26,16 @@ function stats.encode(output, metric)
 	-- Preserve the separate minion value so the addition order stays the same.
 	local values = { }
 	for i, field in ipairs(combinedFields) do
-		values[i] = encode(output[field] or 0)
+		-- An absent override falls back to the base resistance or block effect.
+		-- Zero is a real override, and a numeric zero is truthy in Lua.
+		local value = output[field]
+		if value == nil then
+			values[i] = "-"
+		elseif type(value) == "boolean" then
+			values[i] = value and "t" or "f"
+		else
+			values[i] = encode(value)
+		end
 	end
 	values[#values + 1] = encode(output.EnergyShieldRecoveryCap or output.EnergyShield or 0)
 	values[#values + 1] = encode(output.Minion and output.Minion.CombinedDPS or 0)
@@ -40,10 +54,11 @@ function stats.decode(value, stat)
 		if type(value) ~= "string" then return end
 		local output, index = { }, 0
 		for field in value:gmatch("%S+") do
-			local n = number(field)
-			if not n then return end
 			index = index + 1
+			local n = number(field)
+			if not n and (index > #combinedFields or (field ~= "-" and field ~= "t" and field ~= "f")) then return end
 			if index <= #combinedFields then
+				if field == "t" or field == "f" then n = field == "t" end
 				output[combinedFields[index]] = n
 			elseif index == #combinedFields + 1 then
 				output.EnergyShieldRecoveryCap = n
