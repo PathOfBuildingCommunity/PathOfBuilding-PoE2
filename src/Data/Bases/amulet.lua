@@ -173,6 +173,22 @@ itemBases["Metadata/Items/Amulets/FourAmuletB2"] = {
 	implicitModTypes = { {  }, },
 	req = { level = 40, },
 }
+itemBases["Metadata/Items/Amulets/FourAmuletVampire1"] = {
+	name = "Enriched Crimson Amulet",
+	type = "Amulet",
+	tags = { amulet = true, default = true, },
+	implicit = "Regenerate (1.5-3)% of maximum Life per second",
+	implicitModTypes = { { "resource", "life" }, },
+	req = { level = 52, },
+}
+itemBases["Metadata/Items/Amulets/FourAmuletVampire2"] = {
+	name = "Enriched Bloodstone Amulet",
+	type = "Amulet",
+	tags = { amulet = true, default = true, },
+	implicit = "(5-7)% increased maximum Life",
+	implicitModTypes = { { "resource", "life" }, },
+	req = { level = 52, },
+}
 itemBases["Metadata/Items/Amulets/FourAmuletLake1"] = {
 	name = "Dusk Amulet",
 	type = "Amulet",

@@ -402,7 +402,19 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr7VerisiumUnique1"] = {
 	socketLimit = 3,
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_armour = true, },
 	implicitModTypes = { },
-	armour = { Armour = 114, Ward = 49, },
+	armour = { Armour = 114, Ward = 59, },
+	req = { level = 65, str = 80, },
+}
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesStr8VerisiumUnique1"] = {
+	name = "Runemastered Destroyer Mitts",
+	type = "Gloves",
+	subType = "Armour",
+	quality = 20,
+	hidden = true,
+	socketLimit = 3,
+	tags = { armour = true, default = true, gloves = true, runeforged = true, str_armour = true, thebeast_basetype = true, },
+	implicitModTypes = { },
+	armour = { Armour = 195, Ward = 35, },
 	req = { level = 65, str = 80, },
 }
 
@@ -2209,6 +2221,18 @@ itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt6VerisiumUnique1"] = {
 	implicitModTypes = { },
 	armour = { Evasion = 49, EnergyShield = 15, Ward = 56, },
 	req = { level = 65, dex = 44, int = 44, },
+}
+itemBases["Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique2"] = {
+	name = "Runemastered Spiral Wraps",
+	type = "Gloves",
+	subType = "Evasion/Energy Shield",
+	quality = 20,
+	hidden = true,
+	socketLimit = 3,
+	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, runeforged = true, vaal_basetype = true, },
+	implicitModTypes = { },
+	armour = { Evasion = 6, EnergyShield = 2, Ward = 98, },
+	req = { level = 48, dex = 34, int = 34, },
 }
 
 itemBases["Metadata/Items/Armours/Gloves/FourGlovesStrDexInt1"] = {

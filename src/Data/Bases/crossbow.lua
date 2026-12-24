@@ -284,6 +284,17 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium7
 	weapon = { PhysicalMin = 20, PhysicalMax = 94, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 55, str = 54, dex = 54, },
 }
+itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium10"] = {
+	name = "Runeforged Piercing Crossbow",
+	type = "Crossbow",
+	quality = 20,
+	socketLimit = 4,
+	tags = { crossbow = true, default = true, karui_basetype = true, ranged = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
+	implicit = "Bolts Pierce 1 additional target",
+	implicitModTypes = { {  }, },
+	weapon = { PhysicalMin = 27, PhysicalMax = 129, CritChanceBase = 12, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.85, },
+	req = { level = 65, str = 74, dex = 74, },
+}
 itemBases["Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow3Endgame"] = {
 	name = "Stout Crossbow",
 	type = "Crossbow",

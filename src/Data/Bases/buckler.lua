@@ -623,5 +623,18 @@ itemBases["Metadata/Items/Armours/Shields/FourShieldDex12VerisiumUnique1"] = {
 	armour = { BlockChance = 20, Evasion = 103, Ward = 33, },
 	req = { level = 60, dex = 85, },
 }
+itemBases["Metadata/Items/Armours/Shields/FourShieldDex9VerisiumUnique1"] = {
+	name = "Runemastered Laminate Buckler",
+	type = "Buckler",
+	subType = "Evasion",
+	quality = 20,
+	hidden = true,
+	socketLimit = 3,
+	tags = { armour = true, buckler = true, default = true, dex_armour = true, dex_shield = true, karui_basetype = true, runeforged = true, shield = true, },
+	implicit = "Grants Skill: Parry",
+	implicitModTypes = { },
+	armour = { Evasion = 30, Ward = 100, },
+	req = { level = 65, dex = 91, },
+}
 
 end

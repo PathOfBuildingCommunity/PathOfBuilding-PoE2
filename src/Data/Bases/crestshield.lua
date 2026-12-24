@@ -549,5 +549,18 @@ itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisiumUnique
 	armour = { BlockChance = 25, Armour = 78, EnergyShield = 22, Ward = 62, MovementPenalty = 0.015, },
 	req = { level = 65, str = 50, int = 50, },
 }
+itemBases["Metadata/Items/Armours/Shields/FourShieldStrInt11VerisiumUnique1"] = {
+	name = "Runemastered Deified Crest Shield",
+	type = "Crest Shield",
+	subType = "Armour/Energy Shield",
+	quality = 20,
+	hidden = true,
+	socketLimit = 3,
+	tags = { armour = true, crest = true, default = true, runeforged = true, shield = true, str_int_armour = true, str_int_shield = true, thebeast_basetype = true, },
+	implicit = "Grants Skill: Raise Shield",
+	implicitModTypes = { },
+	armour = { Armour = 56, EnergyShield = 16, Ward = 150, MovementPenalty = 0.015, },
+	req = { level = 65, str = 50, int = 50, },
+}
 
 end

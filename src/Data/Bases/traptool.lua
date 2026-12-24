@@ -129,7 +129,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
-	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown Use",
+	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown use",
 	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 31, PhysicalMax = 58, CritChanceBase = 10, AttackRateBase = 1.8, Range = 120, },
 	req = { level = 57, dex = 56, int = 56, },
@@ -228,7 +228,7 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap12Endgame"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, oriath_basetype = true, ranged = true, trap = true, two_hand_weapon = true, twohand = true, weapon = true, },
-	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown Use",
+	implicit = "Grants Skill: Shrapnel Trap\nSkills which Throw Traps have +1 Cooldown use",
 	implicitModTypes = { {  }, {  }, },
 	weapon = { PhysicalMin = 41, PhysicalMax = 75, CritChanceBase = 10, AttackRateBase = 1.75, Range = 120, },
 	req = { level = 79, dex = 93, int = 93, },
@@ -244,5 +244,4 @@ itemBases["Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrap13Endgame"] = {
 	weapon = { PhysicalMin = 43, PhysicalMax = 71, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 78, dex = 86, int = 100, },
 }
-end
 end
