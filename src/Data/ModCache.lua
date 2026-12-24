@@ -179,11 +179,11 @@ c["+1 to maximum Fire Infusions"]={{}," maximum Fire Infusions "}
 c["+1 to maximum Lightning Infusions"]={{}," maximum Lightning Infusions "}
 c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour "}
 c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour "}
-c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation "}
-c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Conductive Runes"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Conductive Runes",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
-c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Fragments Of The Past"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Fragments of the Past",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
-c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Leylines"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Leylines",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
-c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Remnants of Kalguur"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Remnants of Kalguur",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
+c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation "}
+c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Conductive Runes"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Conductive Runes",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
+c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Fragments Of The Past"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Fragments of the Past",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
+c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Leylines"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Leylines",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
+c["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Remnants of Kalguur"]={{[1]={[1]={div=5,stat="Armour",type="PerStat"},[2]={includeTransfigured=true,skillName="Remnants of Kalguur",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=1}},"   and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
 c["+1 to maximum Sockets"]={{}," maximum Sockets "}
 c["+1 to maximum number of Elemental Infusions"]={{}," maximum number of Elemental Infusions "}
 c["+1 to maximum number of Elemental Infusions 200% increased Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=1}}," maximum number of Elemental Infusions 200% increased  "}
@@ -220,7 +220,6 @@ c["+1% to Maximum Fire Resistance while Shapeshifted"]={{[1]={[1]={type="Conditi
 c["+1% to Maximum Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="LightningResistMax",type="BASE",value=1}},nil}
 c["+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed"]={{[1]={[1]={div=3,type="Multiplier",var="GreenSupportGems"},flags=0,keywordFlags=0,name="LightningResistMax",type="BASE",value=1}},nil}
 c["+1% to Maximum Lightning Resistance while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="LightningResistMax",type="BASE",value=1}},nil}
-c["+1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"]={{[1]={flags=0,keywordFlags=0,name="ElementalDamage",type="BASE",value=1}}," Maximum Resistances of each  Type you have been Hit with Recently "}
 c["+1% to all Maximum Elemental Resistances"]={{[1]={flags=0,keywordFlags=0,name="ElementalResistMax",type="BASE",value=1}},nil}
 c["+1% to all Maximum Elemental Resistances if you have at"]={{[1]={flags=0,keywordFlags=0,name="ElementalResistMax",type="BASE",value=1}},"  if you have at "}
 c["+1% to all Maximum Elemental Resistances if you have at least 5 Red, Green and Blue Support Gems Socketed"]={{[1]={[1]={threshold=5,type="MultiplierThreshold",var="RedSupportGems"},[2]={threshold=5,type="MultiplierThreshold",var="GreenSupportGems"},[3]={threshold=5,type="MultiplierThreshold",var="BlueSupportGems"},flags=0,keywordFlags=0,name="ElementalResistMax",type="BASE",value=1}},nil}
@@ -548,11 +547,11 @@ c["+2 to Stun Threshold per Strength"]={{[1]={[1]={stat="Str",type="PerStat"},fl
 c["+2 to Weapon Range"]={{[1]={flags=0,keywordFlags=0,name="WeaponRange",type="BASE",value=2}},nil}
 c["+2 to maximum Defiler"]={{}," maximum Defiler "}
 c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"]={{[1]={flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour "}
-c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"]={{[1]={flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation "}
-c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Conductive Runes"]={{[1]={[1]={includeTransfigured=true,skillName="Conductive Runes",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
-c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Fragments Of The Past"]={{[1]={[1]={includeTransfigured=true,skillName="Fragments of the Past",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
-c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Leylines"]={{[1]={[1]={includeTransfigured=true,skillName="Leylines",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
-c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Remnants of Kalguur"]={{[1]={[1]={includeTransfigured=true,skillName="Remnants of Kalguur",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill:"}
+c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"]={{[1]={flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation "}
+c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Conductive Runes"]={{[1]={[1]={includeTransfigured=true,skillName="Conductive Runes",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
+c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Fragments Of The Past"]={{[1]={[1]={includeTransfigured=true,skillName="Fragments of the Past",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
+c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Leylines"]={{[1]={[1]={includeTransfigured=true,skillName="Leylines",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
+c["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Remnants of Kalguur"]={{[1]={[1]={includeTransfigured=true,skillName="Remnants of Kalguur",type="SkillName"},flags=0,keywordFlags=0,name="Ward",type="BASE",value=2}},"  per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill:"}
 c["+2 to maximum number of Elemental Infusions"]={{}," maximum number of Elemental Infusions "}
 c["+2 to maximum number of Elemental Infusions 116% increased Spell Damage with Spells that cost Life"]={{[1]={[1]={statList={[1]="LifeCost",[2]="LifePerSecondCost"},threshold=1,type="StatThreshold"},flags=2,keywordFlags=131072,name="Damage",type="BASE",value=2}}," maximum number of Elemental Infusions 116% increased    "}
 c["+2 to maximum number of Spectres"]={{[1]={flags=0,keywordFlags=0,name="ActiveSpectreLimit",type="BASE",value=2}},nil}
@@ -568,6 +567,7 @@ c["+2% to Maximum Fire Resistance if you have at least 5 Red Support Gems Socket
 c["+2% to Maximum Fire Resistance while Ignited"]={{[1]={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="FireResistMax",type="BASE",value=2}},nil}
 c["+2% to Maximum Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="LightningResistMax",type="BASE",value=2}},nil}
 c["+2% to Maximum Lightning Resistance if you have at least 5 Green Support Gems Socketed"]={{[1]={[1]={threshold=5,type="MultiplierThreshold",var="GreenSupportGems"},flags=0,keywordFlags=0,name="LightningResistMax",type="BASE",value=2}},nil}
+c["+2% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"]={{[1]={flags=0,keywordFlags=0,name="ElementalDamage",type="BASE",value=2}}," Maximum Resistances of each  Type you have been Hit with Recently "}
 c["+2% to Quality of all Skills"]={{[1]={flags=0,keywordFlags=0,name="GemProperty",type="LIST",value={key="quality",keyOfScaledMod="value",keyword="all",value=2}}},nil}
 c["+2% to all Elemental Resistances per 10 Devotion"]={{[1]={[1]={actor="parent",div=10,stat="Devotion",type="PerStat"},flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=2}},nil}
 c["+2% to all Elemental Resistances per Rune in your Equipment"]={{[1]={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=2}},"  per Rune in your Equipment "}
@@ -1988,6 +1988,7 @@ c["10% reduced Shock duration on you"]={{[1]={flags=0,keywordFlags=0,name="SelfS
 c["10% reduced Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=-10},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=-10},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=-10}},nil}
 c["10% reduced Slowing Potency of Debuffs on You"]={{[1]={flags=0,keywordFlags=0,name="SlowEffectOnSelf",type="INC",value=-10}},nil}
 c["10% reduced Spell Area Damage"]={{[1]={flags=514,keywordFlags=0,name="Damage",type="INC",value=-10}},nil}
+c["10% reduced Trap Detonation Time"]={{[1]={flags=0,keywordFlags=4096,name="DetonationTime",type="INC",value=-10}},nil}
 c["10% reduced Trap Duration"]={{[1]={flags=0,keywordFlags=0,name="TrapDuration",type="INC",value=-10}},nil}
 c["10% reduced additional Life Loss from Corrupted Blood"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=-10}}," additional  Loss from Corrupted Blood "}
 c["10% reduced additional Life Loss from Corrupted Blood 8% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=-10}}," additional  Loss from Corrupted Blood 8% increased Physical Damage "}
@@ -2828,7 +2829,7 @@ c["15% of Fire Damage Converted to Chaos Damage"]={{[1]={flags=0,keywordFlags=0,
 c["15% of Fire damage taken as Cold damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamageTakenAsCold",type="BASE",value=15}},nil}
 c["15% of Leech is Instant"]={{[1]={flags=0,keywordFlags=0,name="InstantEnergyShieldLeech",type="BASE",value=15},[2]={flags=0,keywordFlags=0,name="InstantManaLeech",type="BASE",value=15},[3]={flags=0,keywordFlags=0,name="InstantLifeLeech",type="BASE",value=15}},nil}
 c["15% of Lightning damage taken as Cold damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamageTakenAsCold",type="BASE",value=15}},nil}
-c["15% of Non-Fire Damage is taken as Fire damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamageAsFire",type="BASE",value=15}}," Non- is taken  "}
+c["15% of Non-Fire Damage is taken as Fire damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageTakenAsFire",type="BASE",value=15},[2]={flags=0,keywordFlags=0,name="ColdDamageTakenAsFire",type="BASE",value=15},[3]={flags=0,keywordFlags=0,name="LightningDamageTakenAsFire",type="BASE",value=15},[4]={flags=0,keywordFlags=0,name="ChaosDamageTakenAsFire",type="BASE",value=15}},nil}
 c["15% of Physical Damage Converted to Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageConvertToChaos",type="BASE",value=15}},nil}
 c["15% of Physical Damage Converted to Cold Damage while you have at least 150 Devotion"]={{[1]={[1]={stat="Devotion",threshold=150,type="StatThreshold"},flags=0,keywordFlags=0,name="PhysicalDamageConvertToCold",type="BASE",value=15}},nil}
 c["15% of Physical Damage Converted to Fire Damage while you have at least 150 Devotion"]={{[1]={[1]={stat="Devotion",threshold=150,type="StatThreshold"},flags=0,keywordFlags=0,name="PhysicalDamageConvertToFire",type="BASE",value=15}},nil}
@@ -2853,6 +2854,7 @@ c["15% reduced Skeleton Duration"]={{[1]={[1]={includeTransfigured=true,skillNam
 c["15% reduced Skill Effect Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=-15}},nil}
 c["15% reduced Slowing Potency of Debuffs on You"]={{[1]={flags=0,keywordFlags=0,name="SlowEffectOnSelf",type="INC",value=-15}},nil}
 c["15% reduced Spell Damage"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=-15}},nil}
+c["15% reduced Trap Detonation Time"]={{[1]={flags=0,keywordFlags=4096,name="DetonationTime",type="INC",value=-15}},nil}
 c["15% reduced effect of Chill and Shock on you"]={{[1]={flags=0,keywordFlags=0,name="SelfChillEffect",type="INC",value=-15},[2]={flags=0,keywordFlags=0,name="SelfShockEffect",type="INC",value=-15}},nil}
 c["15% reduced effect of Curses on you"]={{[1]={flags=0,keywordFlags=0,name="CurseEffectOnSelf",type="INC",value=-15}},nil}
 c["15% reduced effect of Shock on you"]={{[1]={flags=0,keywordFlags=0,name="SelfShockEffect",type="INC",value=-15}},nil}
@@ -3523,8 +3525,7 @@ c["20% of Flask Recovery applied Instantly"]={{[1]={flags=0,keywordFlags=0,name=
 c["20% of Lightning Damage taken as Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamageTakenAsFire",type="BASE",value=20}},nil}
 c["20% of Lightning damage taken as Cold damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamageTakenAsCold",type="BASE",value=20}},nil}
 c["20% of Maximum Life Converted to Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="LifeConvertToEnergyShield",type="BASE",value=20}},nil}
-c["20% of Non-Fire Damage is taken as Fire damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamageAsFire",type="BASE",value=20}}," Non- is taken  "}
-c["20% of Non-Fire Damage is taken as Fire damage Enemies in your Presence have +1% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="FireDamageAsFire",type="BASE",value=20}}," Non- is taken  Enemies in your Presence have +1% to Fire Resistance "}
+c["20% of Non-Fire Damage is taken as Fire damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageTakenAsFire",type="BASE",value=20},[2]={flags=0,keywordFlags=0,name="ColdDamageTakenAsFire",type="BASE",value=20},[3]={flags=0,keywordFlags=0,name="LightningDamageTakenAsFire",type="BASE",value=20},[4]={flags=0,keywordFlags=0,name="ChaosDamageTakenAsFire",type="BASE",value=20}},nil}
 c["20% of Physical Damage from Hits taken as Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageFromHitsTakenAsCold",type="BASE",value=20}},nil}
 c["20% of Physical Damage from Hits taken as Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageFromHitsTakenAsFire",type="BASE",value=20}},nil}
 c["20% of Physical Damage taken Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="PhysicalLifeRecoup",type="BASE",value=20}},nil}
@@ -4317,7 +4318,7 @@ c["30% increased Magnitude of Daze 30% increased Armour, Evasion and Energy Shie
 c["30% increased Magnitude of Non-Damaging Ailments you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=30},[2]={flags=0,keywordFlags=0,name="EnemyChillMagnitude",type="INC",value=30},[3]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=30}},nil}
 c["30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=30},[2]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="EnemyChillMagnitude",type="INC",value=30},[3]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=30}},nil}
 c["30% increased Magnitude of Poison you inflict"]={{[1]={flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=30}},nil}
-c["30% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",threshold=1,type="MultiplierThreshold",upper=true,var="PoisonStacks"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=30}},nil}
+c["30% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",neg=true,type="ActorCondition",var="Poisoned"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=30}},nil}
 c["30% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=30}},nil}
 c["30% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},nil}
 c["30% increased Mana Cost Efficiency of Attacks if you've"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},"  if you've "}
@@ -4801,6 +4802,7 @@ c["40% increased Critical Damage Bonus if you've gained a Power Charge Recently"
 c["40% increased Critical Damage Bonus with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},"  with Ambushing Skills "}
 c["40% increased Critical Damage Bonus with Ambushing Skills 8% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},"  with Ambushing Skills 8% increased Movement Speed  "}
 c["40% increased Critical Damage Bonus with Spears"]={{[1]={flags=268435460,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
+c["40% increased Critical Damage Bonus with Traps"]={{[1]={flags=0,keywordFlags=4096,name="CritMultiplier",type="INC",value=40}},nil}
 c["40% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
 c["40% increased Critical Hit Chance against Blinded Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Blinded"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
 c["40% increased Critical Hit Chance for Spells"]={{[1]={flags=2,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
@@ -5001,8 +5003,7 @@ c["45% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="Ai
 c["45% increased Life Regeneration Rate while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=45}},nil}
 end)();(function()
 c["45% increased Magnitude of Critical Weakness inflicted"]={{}," Magnitude of Critical Weakness inflicted "}
-end)();(function()
-c["45% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",threshold=1,type="MultiplierThreshold",upper=true,var="PoisonStacks"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=45}},nil}
+c["45% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",neg=true,type="ActorCondition",var="Poisoned"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=45}},nil}
 c["45% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=45}},nil}
 c["45% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=45}},nil}
 c["45% increased Mana Regeneration Rate while stationary"]={{[1]={[1]={type="Condition",var="Stationary"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=45}},nil}
@@ -5183,6 +5184,7 @@ c["5% reduced Effect of Chill on you"]={{[1]={flags=0,keywordFlags=0,name="SelfC
 c["5% reduced Flask Charges used"]={{[1]={flags=0,keywordFlags=0,name="FlaskChargesUsed",type="INC",value=-5}},nil}
 c["5% reduced Movement Speed Penalty from using Cold Skills while moving"]={{[1]={[1]={skillType=29,type="SkillType"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-5}},nil}
 c["5% reduced Movement Speed Penalty from using Fire Skills while moving"]={{[1]={[1]={skillType=28,type="SkillType"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-5}},nil}
+c["5% reduced Movement Speed Penalty from using Lightning Skills while moving"]={{[1]={[1]={skillType=30,type="SkillType"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-5}},nil}
 c["5% reduced Movement Speed Penalty from using Skills while moving"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-5}},nil}
 c["5% reduced Movement Speed Penalty while Blocking"]={{[1]={[1]={skillType=262,type="SkillType"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-5}},nil}
 c["5% reduced Movement Speed while Cursed"]={{[1]={[1]={type="Condition",var="Cursed"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=-5}},nil}
@@ -5203,7 +5205,7 @@ c["50% chance to Cause Poison on Critical Hit"]={{[1]={[1]={type="Condition",var
 c["50% chance to Intimidate Enemies for 4 seconds on Hit"]={{}," toEnemies   "}
 c["50% chance to Knock Back Bleeding Enemies with Hits"]={{}," to Knock Back Bleeding Enemies  "}
 c["50% chance to Knock Back Bleeding Enemies with Hits 100% increased Thorns damage"]={{[1]={flags=32,keywordFlags=262144,name="Damage",type="BASE",value=50}}," to Knock Back Bleeding Enemies  100% increased  "}
-c["50% chance to Poison on Hit against Enemies that are not Poisoned"]={{[1]={[1]={actor="enemy",threshold=1,type="MultiplierThreshold",upper=true,var="PoisonStacks"},flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=50}},nil}
+c["50% chance to Poison on Hit against Enemies that are not Poisoned"]={{[1]={[1]={actor="enemy",neg=true,type="ActorCondition",var="Poisoned"},flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=50}},nil}
 c["50% chance to Shock"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockChance",type="BASE",value=50}},nil}
 c["50% chance to Trigger Socketed Spells on killing a Shocked enemy"]={{}," to Trigger Socketed s ing a Shocked enemy "}
 c["50% chance to Trigger Socketed Spells when you Spend at least 100 Mana on an Upfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown"]={{[1]={flags=2,keywordFlags=0,name="Mana",type="BASE",value=50}}," to Trigger Socketed s when you Spend at least 100  on an Upfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown "}
@@ -5551,6 +5553,7 @@ c["6% increased Block chance"]={{[1]={flags=0,keywordFlags=0,name="BlockChance",
 c["6% increased Cast Speed"]={{[1]={flags=16,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Cast Speed for each different Non-Instant Spell you've Cast Recently"]={{[1]={[1]={type="Multiplier",var="NonInstantSpellCastRecently"},flags=16,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Cast Speed for each different Spell you've Cast in the last eight seconds"]={{[1]={flags=18,keywordFlags=0,name="Speed",type="INC",value=6}},"  for each different  you've Cast in the last eight seconds "}
+c["6% increased Cast Speed per Spell Echoed Recently, up to 30%"]={{[1]={flags=18,keywordFlags=0,name="Speed",type="INC",value=6}},"  per  Echoed Recently, up to 30% "}
 c["6% increased Cast Speed while you have a Totem"]={{[1]={[1]={type="Condition",var="HaveTotem"},flags=16,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosDamage",type="INC",value=6}},nil}
 c["6% increased Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdDamage",type="INC",value=6}},nil}
@@ -5659,7 +5662,7 @@ c["60% increased Intelligence Requirement"]={{[1]={flags=0,keywordFlags=0,name="
 c["60% increased Life and Mana Recovery from Flasks while you have an active Charm"]={{[1]={[1]={type="Condition",var="UsingCharm"},flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=60},[2]={[1]={type="Condition",var="UsingCharm"},flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=60}},nil}
 c["60% increased Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=60}},nil}
 c["60% increased Magnitude of Chill you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyChillMagnitude",type="INC",value=60}},nil}
-c["60% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",threshold=1,type="MultiplierThreshold",upper=true,var="PoisonStacks"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=60}},nil}
+c["60% increased Magnitude of Poison you inflict on targets that are not Poisoned"]={{[1]={[1]={actor="enemy",neg=true,type="ActorCondition",var="Poisoned"},flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=60}},nil}
 c["60% increased Mana Cost Efficiency of Curses"]={{[1]={flags=0,keywordFlags=2,name="ManaCostEfficiency",type="INC",value=60}},nil}
 c["60% increased Mana Cost Efficiency of Marks"]={{[1]={[1]={skillType=99,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=60}},nil}
 c["60% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=60}},nil}
@@ -6996,6 +6999,7 @@ c["Allocates Exploit"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type=
 c["Allocates Exploit the Elements"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="exploit the elements"}},nil}
 c["Allocates Explosive Empowerment"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="explosive empowerment"}},nil}
 c["Allocates Explosive Impact"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="explosive impact"}},nil}
+c["Allocates Explosives Expert"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="explosives expert"}},nil}
 c["Allocates Exposed to the Cosmos"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="exposed to the cosmos"}},nil}
 c["Allocates Exposed to the Inferno"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="exposed to the inferno"}},nil}
 c["Allocates Exposed to the Storm"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="exposed to the storm"}},nil}
@@ -7092,6 +7096,7 @@ c["Allocates Hale Heart"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",ty
 c["Allocates Hale Traveller"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="hale traveller"}},nil}
 c["Allocates Hallowed"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="hallowed"}},nil}
 c["Allocates Harmonic Generator"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="harmonic generator"}},nil}
+c["Allocates Harmony of Elements"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="harmony of elements"}},nil}
 c["Allocates Harness the Elements"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="harness the elements"}},nil}
 c["Allocates Harsh Winter"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="harsh winter"}},nil}
 c["Allocates Hastening Barrier"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="hastening barrier"}},nil}
@@ -7147,6 +7152,7 @@ c["Allocates In the Thick of It"]={{[1]={flags=0,keywordFlags=0,name="GrantedPas
 c["Allocates Incendiary"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="incendiary"}},nil}
 c["Allocates Inescapable Cold"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="inescapable cold"}},nil}
 c["Allocates Infernal Limit"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="infernal limit"}},nil}
+c["Allocates Infinite Incantation"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="infinite incantation"}},nil}
 c["Allocates Infused Edge"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="infused edge"}},nil}
 c["Allocates Infused Flesh"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="infused flesh"}},nil}
 c["Allocates Infused Limits"]={{[1]={flags=0,keywordFlags=0,name="GrantedPassive",type="LIST",value="infused limits"}},nil}
@@ -8145,11 +8151,11 @@ c["Chill Attackers for 4 seconds on Block"]={nil,"Chill Attackers for 4 seconds 
 c["Chill Effect and Freeze Duration on you are based on 100% of Energy Shield"]={nil,"Chill Effect and Freeze Duration on you are based on 100% of Energy Shield "}
 c["Chill Enemy for 1 second when Hit, reducing their Action Speed by 30%"]={nil,"Chill Enemy for 1 second when Hit, reducing their Action Speed by 30% "}
 c["Choose a culture from which to learn and unlock passive benefits"]={nil,"Choose a culture from which to learn and unlock passive benefits "}
-c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation "}
-c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Conductive Runes"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Conductive Runes "}
-c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Fragments Of The Past"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Fragments Of The Past "}
-c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Leylines"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Leylines "}
-c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Remnants of Kalguur"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation Grants Skill: Remnants of Kalguur "}
+c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation "}
+c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Conductive Runes"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Conductive Runes "}
+c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Fragments Of The Past"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Fragments Of The Past "}
+c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Leylines"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Leylines "}
+c["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Remnants of Kalguur"]={nil,"Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation Grants Skill: Remnants of Kalguur "}
 c["Cold Damage also Contributes to Bleeding Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ColdCanBleed",type="FLAG",value=true}},nil}
 c["Cold Damage from Hits Contributes to Flammability and Ignite Magnitudes instead of Chill Magnitude or Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="ColdCanIgnite",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ColdCannotChill",type="FLAG",value=true},[3]={flags=0,keywordFlags=0,name="ColdCannotFreeze",type="FLAG",value=true}},nil}
 c["Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="ColdCanIgnite",type="FLAG",value=true}},nil}
@@ -8502,6 +8508,7 @@ c["Eat a Soul when you Hit a Unique Enemy, no more than once every 0.5 seconds"]
 c["Eat a Soul when you Hit an enemy with an Open Weakness"]={nil,"Eat a Soul when you Hit an enemy with an Open Weakness "}
 c["Eat a Soul when you Hit an enemy with an Open Weakness 100% of damage taken from enemies with an Open Weakness Recouped as Life"]={nil,"Eat a Soul when you Hit an enemy with an Open Weakness 100% of damage taken from enemies with an Open Weakness Recouped as Life "}
 c["Echoed Spells have 25% increased Area of Effect"]={nil,"Echoed Spells have 25% increased Area of Effect "}
+c["Echoed Spells have 8% increased Area of Effect"]={nil,"Echoed Spells have 8% increased Area of Effect "}
 c["Effect is not removed when Unreserved Life is Filled"]={nil,"Effect is not removed when Unreserved Life is Filled "}
 c["Effect is not removed when Unreserved Life is Filled 30% of Damage taken during effect Recouped as Life"]={nil,"Effect is not removed when Unreserved Life is Filled 30% of Damage taken during effect Recouped as Life "}
 c["Effect is not removed when Unreserved Life is Filled Cannot be Used manually"]={nil,"Effect is not removed when Unreserved Life is Filled Cannot be Used manually "}
@@ -8556,6 +8563,7 @@ c["Enemies Hindered by you take 6% increased Elemental Damage"]={{[1]={flags=0,k
 c["Enemies Hindered by you take 6% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="Hindered"},flags=0,keywordFlags=0,name="PhysicalDamageTaken",type="INC",value=6}}}},nil}
 c["Enemies Hitting you have 10% chance to gain an Endurance, "]={nil,"Enemies Hitting you have 10% chance to gain an Endurance,  "}
 c["Enemies Hitting you have 10% chance to gain an Endurance,  Frenzy or Power Charge"]={nil,"Enemies Hitting you have 10% chance to gain an Endurance,  Frenzy or Power Charge "}
+c["Enemies Ignited by you have -15% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="FireResist",type="BASE",value=-15}}}},nil}
 c["Enemies Ignited by you have -5% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="FireResist",type="BASE",value=-5}}}},nil}
 c["Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10%"]={nil,"you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10% "}
 c["Enemies Ignited or Chilled by you have -20% to Elemental Resistances"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Ignited",[2]="Chilled"}},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=-20}}}},nil}
@@ -9155,7 +9163,6 @@ c["Gain 8% of Cold Damage as Extra Chaos Damage"]={{[1]={flags=0,keywordFlags=0,
 c["Gain 8% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=8}},nil}
 c["Gain 8% of Damage as Extra Cold Damage while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=8}},nil}
 c["Gain 8% of Damage as Extra Damage of a random Element while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="DamageGainAsRandom",type="BASE",value=8}},nil}
-c["Gain 8% of Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=8}},nil}
 c["Gain 8% of Damage as Extra Fire Damage while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=8}},nil}
 c["Gain 8% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=8}},nil}
 c["Gain 8% of Damage as Extra Lightning Damage while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=8}},nil}
@@ -9996,15 +10003,14 @@ c["Hits Daze enemies that are on full life"]={nil,"Hits Daze enemies that are on
 c["Hits Daze enemies that are on full life Recover 33 Mana when you Kill an Enemy with a Critical Hit"]={nil,"Hits Daze enemies that are on full life Recover 33 Mana when you Kill an Enemy with a Critical Hit "}
 c["Hits Ignore enemy Cold Resistance"]={{[1]={flags=0,keywordFlags=0,name="IgnoreColdResistance",type="FLAG",value=true}},nil}
 c["Hits Ignore enemy Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="IgnoreLightningResistance",type="FLAG",value=true}},nil}
+end)();(function()
 c["Hits Impale Frozen Enemies 5 times"]={nil,"Hits Impale Frozen Enemies 5 times "}
 c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
 c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
-end)();(function()
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={nil,"Break Armour equal to 50% of Physical Damage "}
 c["Hits against you Break Armour equal to 60% of Physical Damage"]={nil,"Break Armour equal to 60% of Physical Damage "}
 c["Hits against you have 12% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-12}}}},nil}
 c["Hits against you have 15% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
-end)();(function()
 c["Hits against you have 15% reduced Critical Damage Bonus per Socket filled"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
 c["Hits against you have 18% reduced Critical Damage Bonus per Socket filled"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-18}}}},nil}
 c["Hits against you have 20% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-20}}}},nil}
@@ -10108,7 +10114,6 @@ c["Ignites you inflict with Attacks deal Damage 35% faster"]={{[1]={flags=1,keyw
 c["Ignore Attribute Requirements"]={{[1]={flags=0,keywordFlags=0,name="IgnoreAttributeRequirements",type="FLAG",value=true}},nil}
 c["Ignore Attribute Requirements to equip Gloves"]={nil,"Ignore Attribute Requirements to equip Gloves "}
 c["Ignore Strength Requirements of main hand Weapon"]={{[1]={flags=0,keywordFlags=0,name="IgnoreMainHandStrRequirement",type="FLAG",value=true}},nil}
-c["Ignore Strength Requirements of main hand Weapon Giant's Blood"]={nil,"Ignore Strength Requirements of main hand Weapon Giant's Blood "}
 c["Ignore Strength Requirements to equip Melee Weapons and Melee Skills"]={nil,"Ignore Strength Requirements to equip Melee Weapons and Melee Skills "}
 c["Ignore all Movement Penalties from Armour"]={{[1]={flags=0,keywordFlags=0,name="Condition:IgnoreMovementPenalties",type="FLAG",value=true}},nil}
 c["Immobilise enemies at 50% buildup instead of 100%"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="PoiseThreshold",type="MORE",value=-50}}}},nil}
@@ -10767,9 +10772,9 @@ c["Non-Channelling Spells cost an additional 6% of your maximum Life"]={{[1]={[1
 c["Non-Channelling Spells have 25% chance to cost Double Mana and Critically Hit"]={{[1]={[1]={neg=true,skillType=48,type="SkillType"},flags=2,keywordFlags=0,name="Mana",type="BASE",value=25}}," to cost Double  and Critically Hit "}
 c["Non-Channelling Spells have 3% increased Magnitude of Ailments per 100 maximum Life"]={{[1]={[1]={neg=true,skillType=48,type="SkillType"},[2]={div=100,stat="Life",type="PerStat"},flags=0,keywordFlags=131072,name="AilmentMagnitude",type="INC",value=3}},nil}
 c["Non-Critical Hits deal no Damage"]={{[1]={[1]={neg=true,type="Condition",var="CriticalStrike"},flags=4,keywordFlags=0,name="Damage",type="MORE",value=-100}},nil}
-c["Non-Instant Skills with Cooldowns have +1 Cooldown Use"]={nil,"Non-Instant Skills with Cooldowns have +1 Cooldown Use "}
-c["Non-Instant Skills with Cooldowns have +1 Cooldown Use 30% increased Cooldown Recovery Rate"]={nil,"Non-Instant Skills with Cooldowns have +1 Cooldown Use 30% increased Cooldown Recovery Rate "}
-c["Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="AllocateFromNodeRadius",type="LIST",value={from="Keystone",radiusIndex=2,to={[1]="Notable",[2]="Normal"}}}},nil}
+c["Non-Instant Skills with Cooldowns have +1 Cooldown use"]={nil,"Non-Instant Skills with Cooldowns have +1 Cooldown use "}
+c["Non-Instant Skills with Cooldowns have +1 Cooldown use 30% increased Cooldown Recovery Rate"]={nil,"Non-Instant Skills with Cooldowns have +1 Cooldown use 30% increased Cooldown Recovery Rate "}
+c["Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="AllocateFromNodeRadius",type="LIST",value={from="Keystone",radiusIndex=4,to={[1]="Notable",[2]="Normal"}}}},nil}
 c["Non-Minion Skills have 50% less Reservation Efficiency"]={{[1]={[1]={neg=true,skillType=6,type="SkillType"},flags=0,keywordFlags=0,name="ReservationEfficiency",type="MORE",value=-50}},nil}
 c["Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds"]={nil,"Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds "}
 c["Non-Persistent Area Fire Skills are Detonators"]={nil,"Non-Persistent Area Fire Skills are Detonators "}
@@ -11553,6 +11558,7 @@ c["Skills which Empower an Attack have 15% chance to not count that Attack"]={ni
 c["Skills which Empower an Attack have 20% chance to not count that Attack"]={nil,"Skills which Empower an Attack have 20% chance to not count that Attack "}
 c["Skills which Empower an Attack have 20% chance to not count that Attack 50 to 100 added Physical Thorns damage per Runic Plate"]={nil,"Skills which Empower an Attack have 20% chance to not count that Attack 50 to 100 added Physical Thorns damage per Runic Plate "}
 c["Skills which Throw Traps have +1 Cooldown Use"]={nil,"Skills which Throw Traps have +1 Cooldown Use "}
+c["Skills which Throw Traps have +1 Cooldown use"]={nil,"Skills which Throw Traps have +1 Cooldown use "}
 c["Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground"]={nil,"Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground "}
 c["Skills which create Bells have +2 to Limit"]={nil,"Skills which create Bells have +2 to Limit "}
 c["Skills which create Bells have +2 to Limit Bells you create are Immune to Elemental Ailments"]={nil,"Skills which create Bells have +2 to Limit Bells you create are Immune to Elemental Ailments "}
@@ -11703,7 +11709,7 @@ c["Spells fire an additional Projectile"]={{[1]={flags=2,keywordFlags=0,name="Pr
 c["Spells for which this Sacrifice was fully made deal 30% more Damage"]={{[1]={flags=0,keywordFlags=0,name="EldritchEmpowerment",type="FLAG",value=true},[2]={[1]={type="Condition",var="EldritchEmpowermentSacrifice"},flags=2,keywordFlags=0,name="Damage",type="MORE",value=30}},nil}
 c["Spells have +0.1 seconds to Total Cast Time"]={{[1]={flags=2,keywordFlags=0,name="TotalCastTime",type="BASE",value=0.1}},nil}
 c["Spells have 30% increased Area of Effect if you haven't Cast a Spell Recently"]={{[1]={flags=2,keywordFlags=0,name="AreaOfEffect",type="INC",value=30}},"  if you haven't Cast a  Recently "}
-c["Spells have a 25% chance to inflict Withered for 4 seconds on Hit"]={{}," to inflict Withered   "}
+c["Spells have a 25% chance to inflict Withered for 4 seconds on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanWither",type="FLAG",value=true}},nil}
 c["Spells which cost Life Gain 100% of Damage as Extra Physical Damage"]={{[1]={[1]={statList={[1]="LifeCost",[2]="LifePerSecondCost"},threshold=1,type="StatThreshold"},flags=0,keywordFlags=131072,name="DamageGainAsPhysical",type="BASE",value=100}},nil}
 c["Spells which cost Life Gain 120% of Damage as Extra Physical Damage"]={{[1]={[1]={statList={[1]="LifeCost",[2]="LifePerSecondCost"},threshold=1,type="StatThreshold"},flags=0,keywordFlags=131072,name="DamageGainAsPhysical",type="BASE",value=120}},nil}
 c["Spells which do not already consume Power Charges consume a Power Charge if able to deal 13% more Damage"]={nil,"Spells which do not already consume Power Charges consume a Power Charge if able to deal 13% more Damage "}
@@ -12263,7 +12269,7 @@ c["You have no Spirit"]={{[1]={flags=0,keywordFlags=0,name="Spirit",type="OVERRI
 c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: "}
 c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour "}
 c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour "}
-c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation "}
+c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation "}
 c["You lose 5% of maximum Energy Shield per second"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldDegenPercent",type="BASE",value=5}},nil}
 c["You lose all Endurance Charges on reaching maximum Endurance Charges"]={nil,"You lose all Endurance Charges on reaching maximum Endurance Charges "}
 c["You lose all Spirit Charges when taking a Savage Hit"]={nil,"You lose all Spirit Charges when taking a Savage Hit "}
