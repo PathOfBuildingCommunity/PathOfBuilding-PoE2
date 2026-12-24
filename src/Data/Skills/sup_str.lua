@@ -6295,7 +6295,7 @@ skills["SupportRagingCryPlayer"] = {
 }
 skills["SupportRefractionPlayer"] = {
 	name = "Refraction I",
-	description = "Supports Banner Skills, causing those affected by Auras they create to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
+	description = "Supports Banner Skills, causing those affected by Auras of Banners you place to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Banner, SkillType.Persistent, SkillType.Buff, SkillType.AND, SkillType.AND, },
@@ -6336,7 +6336,7 @@ skills["SupportRefractionPlayer"] = {
 }
 skills["SupportRefractionPlayerTwo"] = {
 	name = "Refraction II",
-	description = "Supports Banner Skills, causing those affected by Auras they create to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
+	description = "Supports Banner Skills, causing those affected by Auras of Banners you place to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Banner, SkillType.Persistent, SkillType.Buff, SkillType.AND, SkillType.AND, },
@@ -6377,7 +6377,7 @@ skills["SupportRefractionPlayerTwo"] = {
 }
 skills["SupportRefractionPlayerThree"] = {
 	name = "Subjugation",
-	description = "Supports Banner Skills, causing enemies within their area to have lowered Elemental Resistances.",
+	description = "Supports Banner Skills, causing enemies within the area of Banners you place to have lowered Elemental Resistances.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Banner, SkillType.Persistent, SkillType.Buff, SkillType.AND, SkillType.AND, },
@@ -10805,7 +10805,7 @@ skills["TriggeredBloodNovaPlayer"] = {
 }
 skills["SupportStunforgedPlayer"] = {
 	name = "Stunforged",
-	description = "Supports Strikes you use yourself, cvausing enemies Heavily Stunned bythose Strikes to grant Forged in Flame when Struck.",
+	description = "Supports Strikes you use yourself, causing enemies Heavily Stunned by those Strikes to grant Forged in Flame when Struck.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Strike, },
