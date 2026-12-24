@@ -189,6 +189,10 @@ return function(mod, flag, skill)
 ["additive_arrow_speed_modifiers_apply_to_area_of_effect"] = {
 	skill("arrowSpeedAppliesToAreaOfEffect", true),
 },
+["additive_modifiers_to_light_radius_also_apply_to_area_of_effect"] = {
+	mod("LightRadiusAppliesToAreaOfEffect", "BASE", nil),
+	value = 100,
+},
 ["modifiers_to_warcry_damage_also_apply_to_this"] = {
 	flag("WarcryDamageAppliesToSkill"),
 },

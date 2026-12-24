@@ -55,6 +55,48 @@ describe("TestAilments", function()
 		assert.are.near(output.IgniteDuration / output.ChannelTime, output.IgniteStackPotential, 1e-9)
 	end)
 
+	it("applies Radiant Grief's light radius to all ignites and only Radiance's area", function()
+		local helmet = new("Item"):Item([[
+			Rarity: UNIQUE
+			Radiant Grief
+			Lace Hood
+			Implicits: 1
+			Grants Skill: Level 20 Radiance
+			30% increased Light Radius
+			Increases and Reductions to Light Radius also
+			apply to Ignite Magnitude
+		]])
+		build.itemsTab:AddItem(helmet)
+		build.itemsTab:EquipItemInSet(helmet, build.itemsTab.activeItemSetId)
+		build.configTab.input.customMods = [[
+			10% reduced Light Radius
+			50% more Light Radius
+			20% increased Area of Effect
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local radiance = build.calcsTab.mainOutput
+		assert.are.equal(0, radiance.AverageHit)
+		assert.are.equal(100, radiance.IgniteChance)
+		assert.is_true(radiance.IgniteDPS > 0)
+		assert.are.equal(radiance.IgniteDPS, radiance.CombinedDPS)
+		assert.are.equal(1.2, radiance.IgniteMagnitudeEffect)
+		assert.are.equal(1.4, radiance.AreaOfEffectMod)
+
+		build.skillsTab:PasteSocketGroup("Firestorm 20/0  1")
+		build.mainSocketGroup = 2
+		runCallback("OnFrame")
+		local firestorm = build.calcsTab.mainOutput
+		assert.are.equal(1.2, firestorm.IgniteMagnitudeEffect)
+		assert.are.equal(1.2, firestorm.AreaOfEffectMod)
+
+		build.configTab.input.customMods = build.configTab.input.customMods .. "\nIncreases and Reductions to Light Radius also apply to Area of Effect at 40% of their value"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equal(1.28, build.calcsTab.mainOutput.AreaOfEffectMod)
+	end)
+
 	it("adds Flammability from other hits in the last 8 seconds to the chance to Ignite", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\n")
 		build.configTab.input.customMods = "Never deal Critical Hits"

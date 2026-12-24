@@ -1243,11 +1243,17 @@ function calcs.offence(env, actor, activeSkill)
 			skillModList:NewMod("Accuracy", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
 		end
 	end
-	if skillModList:Flag(nil, "LightRadiusAppliesToAreaOfEffect") then
-		-- Light Radius conversion from Wreath of Phrecia
-		for i, value in ipairs(skillModList:Tabulate("INC",  { }, "LightRadius")) do
+	local lightRadiusToArea = skillModList:Sum("BASE", skillCfg, "LightRadiusAppliesToAreaOfEffect")
+	local lightRadiusToIgnite = skillModList:Flag(skillCfg, "LightRadiusAppliesToIgniteMagnitude")
+	if lightRadiusToArea ~= 0 or lightRadiusToIgnite then
+		for _, value in ipairs(skillModList:Tabulate("INC", skillCfg, "LightRadius")) do
 			local mod = value.mod
-			skillModList:NewMod("AreaOfEffect", "INC", m_floor(mod.value / 2), mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+			if lightRadiusToArea ~= 0 then
+				skillModList:NewMod("AreaOfEffect", "INC", m_floor(mod.value * lightRadiusToArea / 100), mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+			end
+			if lightRadiusToIgnite then
+				skillModList:NewMod("AilmentMagnitude", "INC", mod.value, mod.source, mod.flags, bor(mod.keywordFlags, KeywordFlag.Ignite), unpack(mod))
+			end
 		end
 	end
 	if skillModList:Flag(nil, "LightRadiusAppliesToDamage") then
