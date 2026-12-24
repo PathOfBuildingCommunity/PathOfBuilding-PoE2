@@ -778,6 +778,13 @@ local function applyEnemyModifiers(actor, clearCache)
 	end
 end
 
+local function addArmourBreakDamageTaken(enemyDB, stat, effectMod, sundered)
+	enemyDB:NewMod(stat, "INC", 25 * effectMod, "Fully Broken Armour", ModFlag.Hit)
+	if sundered then
+		enemyDB:NewMod(stat, "INC", sundered * effectMod, "Sundered Armour", ModFlag.Hit)
+	end
+end
+
 -- Process enemy modifiers and other buffs
 ---@param env Env
 ---@param actor Actor
@@ -943,19 +950,19 @@ local function doActorMisc(env, actor)
 		-- The player and friendly minions share one enemy modifier database.
 		if actor == env.player and enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
 			local sundered = enemyDB:Flag(nil, "Condition:SunderedArmour") and (modDB:Max(nil, "SunderedArmourMagnitude") or data.gameConstants.SunderedArmourIncreasedPhysicalDamageTaken)
-			local effect = (25 + (sundered or 0)) * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
+			local effectMod = 1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100
 			if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then
-				enemyDB:NewMod("DamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
+				addArmourBreakDamageTaken(enemyDB, "DamageTaken", effectMod, sundered)
 			else
-				enemyDB:NewMod("PhysicalDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
+				addArmourBreakDamageTaken(enemyDB, "PhysicalDamageTaken", effectMod, sundered)
 				if modDB:Flag(nil, "ArmourBreakColdDamageTaken") then
-					enemyDB:NewMod("ColdDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
+					addArmourBreakDamageTaken(enemyDB, "ColdDamageTaken", effectMod, sundered)
 				end
 				if modDB:Flag(nil, "ArmourBreakFireDamageTaken") then
-					enemyDB:NewMod("FireDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
+					addArmourBreakDamageTaken(enemyDB, "FireDamageTaken", effectMod, sundered)
 				end
 				if modDB:Flag(nil, "ArmourBreakLightningDamageTaken") then
-					enemyDB:NewMod("LightningDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
+					addArmourBreakDamageTaken(enemyDB, "LightningDamageTaken", effectMod, sundered)
 				end
 			end
 		end
