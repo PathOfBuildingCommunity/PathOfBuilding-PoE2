@@ -43,7 +43,7 @@ describe("TestOffence", function()
 	end)
 
 	it("applies a global conversion on top of a skill conversion to the same type independently of table order", function()
-		build.skillsTab:PasteSocketGroup("Exsanguinate 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ExsanguinatePlayer Exsanguinate 20/0  1")
 		build.configTab.input.customMods = [[
 		20% of Exsanguinate and Reap Physical Damage Converted to Fire Damage
 		75% of Damage Converted to Fire Damage
