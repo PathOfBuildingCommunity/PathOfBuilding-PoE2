@@ -4,6 +4,10 @@
 -- Stat data (c) Grinding Gear Games
 --
 return function(mod, flag, skill)
+	local hitTimeOverride = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	}
 	return {
 --
 -- Skill data modifiers
@@ -20,10 +24,19 @@ return function(mod, flag, skill)
 	skill("durationTertiary", nil),
 	div = 1000,
 },
-["sand_disk_hit_frequency_ms"] = {
-	skill("hitTimeOverride", nil),
-	div = 1000,
+["twister_hit_interval_ms"] = hitTimeOverride,
+["solar_orb_base_pulse_frequency_ms"] = hitTimeOverride,
+["lightning_storm_hit_frequency_ms"] = hitTimeOverride,
+["blade_pillar_beam_frequency_ms"] = hitTimeOverride,
+["archon_of_chayula_tornado_attack_interval_ms"] = hitTimeOverride,
+["active_skill_damage_tick_interval_ms"] = hitTimeOverride,
+["world_cutter_sand_hit_frequency_ms"] = hitTimeOverride,
+["voltaic_barrier_damage_interval_ms"] = hitTimeOverride,
+["batwing_brume_batstorm_hit_interval_ms"] = hitTimeOverride,
+["lightning_storm_hit_prevention_duration_ms"] = {
+	skill("maxHitRatePerEnemy", nil),
 },
+["sand_disk_hit_frequency_ms"] = hitTimeOverride,
 ["spell_minimum_base_physical_damage"] = {
 	skill("PhysicalMin", nil),
 },

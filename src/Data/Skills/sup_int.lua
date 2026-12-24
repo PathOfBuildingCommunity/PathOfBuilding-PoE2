@@ -10992,12 +10992,6 @@ skills["TriggeredLundarasGalePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "hurricane",
-			statMap = {
-				["twister_hit_interval_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
-			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				duration = true, -- duration stat with Duration type

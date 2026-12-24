@@ -1370,12 +1370,6 @@ statMap = {
 #skill SolarOrbPlayer
 #set SolarOrbPlayer
 #flags auto
-statMap = {
-	["solar_orb_base_pulse_frequency_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-},
 #mods
 #set SolarOrbAuraPlayer
 #flags auto
@@ -1865,6 +1859,7 @@ statMap = {
 #skill GeyserPlayer
 #set GeyserPlayer
 #flags auto
+infoMessage = "DPS of one active geyser",
 #mods
 #skillEnd
 
