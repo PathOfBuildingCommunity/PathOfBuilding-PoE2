@@ -444,6 +444,20 @@ local function applyExtraEmpowerMods(activeSkill)
 	end
 end
 
+-- Get the item in the active weapon set of a minion's item set, or the item replacing it in a comparison
+---@param env Env
+---@param itemSet table
+---@param slotName string Base slot name, without the weapon set
+---@return Item?
+local function getMinionItemSetItem(env, itemSet, slotName)
+	local override = env.override.minionItems
+	if override and override.id == itemSet.id and override[slotName] ~= nil then
+		return override[slotName] or nil
+	end
+	local slot = itemSet[weaponSetSlotName(slotName, itemSet.weaponSet)]
+	return slot and env.build.itemsTab.items[slot.selItemId]
+end
+
 -- Build list of modifiers for given active skill
 function calcs.buildActiveSkillModList(env, activeSkill)
 	local skillTypes = activeSkill.skillTypes
@@ -1079,13 +1093,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				for slotName in pairs(minion.uses) do
 					local item
 					if minion.itemSet then
-						local override = env.override.minionItems
-						if override and override.id == minion.itemSet.id and override[slotName] ~= nil then
-							item = override[slotName] or nil
-						else
-							local slot = minion.itemSet[weaponSetSlotName(slotName, minion.itemSet.weaponSet)]
-							item = env.build.itemsTab.items[slot.selItemId]
-						end
+						item = getMinionItemSetItem(env, minion.itemSet, slotName)
 					else
 						item = env.player.itemList[slotName]
 					end
@@ -1093,6 +1101,10 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 						item = nil
 					end
 					minion.itemList[slotName] = item
+					for i = 1, item and minion.itemSet and item.jewelSocketCount or 0 do
+						local jewelSlotName = slotName .. " Jewel Socket " .. i
+						minion.itemList[jewelSlotName] = getMinionItemSetItem(env, minion.itemSet, jewelSlotName)
+					end
 					if item and item.weaponData then
 						local hand = env.build.itemsTab.slots[slotName].slotNum
 						minion["weaponData"..hand] = item.weaponData[hand]

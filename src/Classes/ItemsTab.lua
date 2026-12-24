@@ -2844,7 +2844,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		return true
 	elseif item.type == slotType then
 		return true
-	elseif item.type == "Jewel" and slotName:match("Jewel Socket") and not (item.rarity == "UNIQUE") then
+	elseif item.type == "Jewel" and slotName:match("Jewel Socket") and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
 		local parentSlotName = slotName:gsub(" Jewel Socket %d", "") -- Ring 1 Jewel Socket 1 -> Ring 1
 		local slotItem = itemSet[parentSlotName] and self.items[itemSet[parentSlotName].selItemId]
 		-- Sekhema's Resolve restricts which base jewel can be socketed, other items (Tabula only for now) have no restriction
@@ -3918,11 +3918,19 @@ function ItemsTabClass:AddMinionItemCompareToTooltip(tooltip, item, hoveredSlot,
 		return
 	end
 	local hoveredSlotName = type(hoveredSlot) == "table" and hoveredSlot.slotName or hoveredSlot
+	local slotNames = { }
 	for slotName in pairsSortByKey(minion.uses) do
+		t_insert(slotNames, slotName)
+		local parentItem = minion.itemList[slotName]
+		for i = 1, parentItem and parentItem.jewelSocketCount or 0 do
+			t_insert(slotNames, slotName .. " Jewel Socket " .. i)
+		end
+	end
+	for _, slotName in ipairs(slotNames) do
 		local setSlotName = weaponSetSlotName(slotName, itemSet.weaponSet)
 		-- A slot being hovered belongs to the active item set
 		local affected = not main.slotOnlyTooltips or not hoveredSlot or itemSet.id == self.activeItemSetId and hoveredSlotName == setSlotName
-		local usable = not self.slots[slotName].weaponSet or itemLib.canEquipMinionWeapon(minion.type, item)
+		local usable = item.type == "Jewel" or not self.slots[slotName].weaponSet or itemLib.canEquipMinionWeapon(minion.type, item)
 		if affected and usable and self:IsItemValidForSlot(item, setSlotName, itemSet, {}) then
 			local selItem = self.items[itemSet[setSlotName].selItemId]
 			local minionItems = { id = itemSet.id, [slotName] = item ~= selItem and item or false }

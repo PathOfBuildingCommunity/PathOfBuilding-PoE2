@@ -1335,7 +1335,16 @@ local function initMinionModDB(env, activeSkill)
 		end
 	end
 	for slotName, item in pairs(minion.itemList) do
-		minion.modDB:AddList(item.modList or item.slotModList[env.build.itemsTab.slots[slotName].slotNum])
+		local slot = env.build.itemsTab.slots[slotName]
+		local scale = 1
+		if slot.parentSlot then
+			-- Jewels socketed in the minion's items
+			local parentSlotName = slot.parentSlot.slotName
+			scale = minion.itemList[parentSlotName].socketedJewelEffectModifier
+			local socketedVar = item.baseName:gsub(" ", "") .. "SocketedIn" .. parentSlotName
+			minion.modDB.multipliers[socketedVar] = (minion.modDB.multipliers[socketedVar] or 0) + 1
+		end
+		minion.modDB:ScaleAddList(item.modList or item.slotModList[slot.slotNum], scale)
 	end
 	local group = activeSkill.minionSkillGroup
 	if group then
