@@ -149,6 +149,16 @@ function calcs.resolveStatSetIndex(grantedEffect, selections, key)
 	return index or 1
 end
 
+local function addSupportSkillTypes(activeSkill, grantedEffect)
+	for _, skillType in pairs(grantedEffect.addSkillTypes) do
+		if skillType == SkillType.CreatesBuriedBlades then
+			-- Blade Eruption excludes this type unless it was the sole source.
+			activeSkill.buriedBladeSource = not activeSkill.skillTypes[skillType] and grantedEffect or nil
+		end
+		activeSkill.skillTypes[skillType] = true
+	end
+end
+
 -- Create an active skill using the given active gem and list of support gems
 -- It will determine the base flag set, and check which of the support gems can support this skill
 function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGroup, summonSkill)
@@ -198,16 +208,23 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
 	local rejectedSupportsIndices = {}
+	local bladeEruption
 
 	for index, supportEffect in ipairs(supportList) do
 		-- Pass 1: Add skill types from compatible supports
-		if calcLib.canGrantedEffectSupportActiveSkill(supportEffect.grantedEffect, activeSkill) then
-			for _, skillType in pairs(supportEffect.grantedEffect.addSkillTypes) do
-				activeSkill.skillTypes[skillType] = true
-			end
+		local grantedEffect = supportEffect.grantedEffect
+		if grantedEffect.id == "SupportBladeEruptionPlayer" then
+			bladeEruption = grantedEffect
+		elseif calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill) then
+			addSupportSkillTypes(activeSkill, grantedEffect)
 		else
 			t_insert(rejectedSupportsIndices, index)
 		end
+	end
+
+	-- Resolve proxy and trigger restrictions before Blade Eruption can enable other supports.
+	if bladeEruption and calcLib.canGrantedEffectSupportActiveSkill(bladeEruption, activeSkill) then
+		addSupportSkillTypes(activeSkill, bladeEruption)
 	end
 
 	-- loop over rejected supports until none are added.
@@ -220,9 +237,7 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 			if calcLib.canGrantedEffectSupportActiveSkill(supportEffect.grantedEffect, activeSkill) then
 				notAddedNewSupport = false
 				rejectedSupportsIndices[index] = nil
-				for _, skillType in pairs(supportEffect.grantedEffect.addSkillTypes) do
-					activeSkill.skillTypes[skillType] = true
-				end
+				addSupportSkillTypes(activeSkill, supportEffect.grantedEffect)
 			end
 		end
 	until (notAddedNewSupport)

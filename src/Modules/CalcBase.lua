@@ -144,6 +144,7 @@ return calcs
 ---@field socketGroup? table
 ---@field skillData table<string, any>
 ---@field skillTypes table<number, boolean>
+---@field buriedBladeSource? table
 ---@field minionSkillTypes? table<number, boolean>
 ---@field effectList table[]
 ---@field buffList table[]

@@ -1206,6 +1206,43 @@ describe("TestSkills", function()
 		assert.are.equals(warcryFirstBlood, supportFirstBlood)
 	end)
 
+	it("keeps Blade Eruption linked only when it supplies the Buried Blade type", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Charged Slash 20/0  1\nGalvanising Blades I 1/0  1\nBlade Eruption 1/0  1")
+		local group = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
+		recalculate()
+
+		local gems = group.gemList
+		assert.is_true(gems[3].supportEffect.isSupporting[gems[1]])
+		assert.is_true(gems[2].supportEffect.isSupporting[gems[1]])
+		local picker = build.skillsTab.gemSlots[3].nameSpec
+		picker:UpdateSortCache()
+		assert.is_true(picker.sortCache.canSupport["Default:" .. gems[3].gemId])
+		assert.is_not_nil(selectActiveSkillById(group, "TriggeredBladePillarOnHitPlayer"))
+		assert.are.equals(20, build.calcsTab.mainOutput.GemLevel)
+
+		for _, name in ipairs({ "Earthrend", "Raise Zombie" }) do
+			build.skillsTab:PasteSocketGroup(name .. " 20/0  1\nBlade Eruption 1/0  1")
+			local excluded = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList].gemList
+			recalculate()
+			assert.is_falsy(excluded[2].supportEffect.isSupporting[excluded[1]])
+		end
+	end)
+
+	it("prevents Blade Eruption from enabling other supports on a proxy attack", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Charged Slash 20/0  1\nBlade Eruption 1/0  1\nQuench 1/0  1\nPersistent Ground I 1/0  1\nAnimus Splinters 20/0  1")
+		local gems = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList].gemList
+		recalculate()
+
+		assert.is_true(gems[5].supportEffect.isSupporting[gems[1]])
+		for i = 2, 4 do
+			assert.is_falsy(gems[i].supportEffect.isSupporting[gems[1]])
+		end
+	end)
+
 	it("support-granted active skills inherit from the supported skill regardless of meta gem order", function()
 		local expectedDamage
 		for _, socketGroupText in ipairs({
