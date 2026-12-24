@@ -63,4 +63,51 @@ describe("TestOffence", function()
 		assert.is_true(negativeDPS > normalDPS)
 		assert.are.equal(normalDPS, calcFunc(normalOverride, true, options).FullDPS)
 	end)
+
+	it("uses skill-gained damage for both global conversion and global gain", function()
+		build.skillsTab:PasteSocketGroup("Eye of Winter 20/0  1")
+		build.configTab.input.eyeOfWinterLightning = true
+		build.configTab.input.customMods = [[
+		100% of Lightning Damage Converted to Cold Damage
+		Gain 10% of Cold Damage as Extra Chaos Damage
+		Gain 10% of Lightning Damage as Extra Fire Damage
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		local gainedLightning = output.ColdSummedMaxBase - output.ColdMaxBase
+		assert.is_true(gainedLightning > 0)
+		assert.are.equals(0, output.LightningSummedMaxBase)
+		assert.near(output.ColdMaxBase * 0.1, output.ChaosSummedMaxBase, 0.000001)
+		assert.near(gainedLightning * 0.1, output.FireSummedMaxBase, 0.000001)
+	end)
+
+	it("applies global conversion to both remaining physical and skill-converted lightning damage", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+		New Item
+		Crude Bow
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Electrocuting Arrow 20/0  1")
+		build.configTab.input.customMods = [[
+		50% of Physical Damage Converted to Fire Damage
+		50% of Lightning Damage Converted to Cold Damage
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput.MainHand
+		local skill = build.calcsTab.mainEnv.player.mainSkill
+		local base = output.PhysicalMaxBase
+		local convertedLightning = base * skill.skillConversionTable.Physical.Lightning
+		local remainingPhysical = base - convertedLightning
+		local buffLightning = base * skill.skillModList:Sum("BASE", skill.skillCfg, "DamageGainAsLightning") / 100
+
+		assert.is_true(remainingPhysical > 0 and convertedLightning > 0)
+		assert.near(remainingPhysical / 2, output.PhysicalSummedMaxBase, 0.000001)
+		assert.near(remainingPhysical / 2, output.FireSummedMaxBase, 0.000001)
+		assert.near(convertedLightning / 2, output.ColdSummedMaxBase, 0.000001)
+		assert.near(convertedLightning / 2 + buffLightning, output.LightningSummedMaxBase, 0.000001)
+	end)
 end)
