@@ -12,6 +12,10 @@ return function(mod, flag, skill)
 --
 -- Skill data modifiers
 --
+["ailment_bearer_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+	flag("AllDamageContributesToElementalAilments", { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+},
 ["base_skill_effect_duration"] = {
 	skill("duration", nil),
 	div = 1000,
