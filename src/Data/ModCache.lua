@@ -9926,7 +9926,7 @@ c["Grants effect of Dreaming Gloom Shrine"]={nil,"Grants effect of Dreaming Gloo
 c["Grants effect of Guided Freezing Shrine"]={nil,"Grants effect of Guided Freezing Shrine "}
 c["Grants effect of Guided Meteoric Shrine"]={nil,"Grants effect of Guided Meteoric Shrine "}
 c["Grants effect of Guided Tempest Shrine"]={nil,"Grants effect of Guided Tempest Shrine "}
-c["Grants up to your maximum Rage on use"]={nil,"Grants up to your maximum Rage on use "}
+c["Grants up to your maximum Rage on use"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanGainRage",type="FLAG",value=true}},nil}
 c["Green: 40% less Movement Speed Penalty from using Skills while Moving"]={{[1]={[1]={type="Condition",var="MostNumerousGreenSocketedSupports"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="MORE",value=-40}},nil}
 c["Green: Shock"]={{[1]={[1]={type="Condition",var="MajorityGreenSocketedSupports"},flags=0,keywordFlags=0,name="ShockImmune",type="FLAG",value=true}},nil}
 c["Grenade Skills Fire an additional Projectile"]={{[1]={[1]={skillType=159,type="SkillType"},flags=1024,keywordFlags=0,name="ProjectileCount",type="BASE",value=1}},nil}
@@ -10107,7 +10107,7 @@ c["Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0
 c["Ignites you inflict with Attacks deal Damage 35% faster"]={{[1]={flags=1,keywordFlags=0,name="IgniteFaster",type="INC",value=35}},nil}
 c["Ignore Attribute Requirements"]={{[1]={flags=0,keywordFlags=0,name="IgnoreAttributeRequirements",type="FLAG",value=true}},nil}
 c["Ignore Attribute Requirements to equip Gloves"]={nil,"Ignore Attribute Requirements to equip Gloves "}
-c["Ignore Strength Requirements of main hand Weapon"]={nil,"Ignore Strength Requirements of main hand Weapon "}
+c["Ignore Strength Requirements of main hand Weapon"]={{[1]={flags=0,keywordFlags=0,name="IgnoreMainHandStrRequirement",type="FLAG",value=true}},nil}
 c["Ignore Strength Requirements of main hand Weapon Giant's Blood"]={nil,"Ignore Strength Requirements of main hand Weapon Giant's Blood "}
 c["Ignore Strength Requirements to equip Melee Weapons and Melee Skills"]={nil,"Ignore Strength Requirements to equip Melee Weapons and Melee Skills "}
 c["Ignore all Movement Penalties from Armour"]={{[1]={flags=0,keywordFlags=0,name="Condition:IgnoreMovementPenalties",type="FLAG",value=true}},nil}
