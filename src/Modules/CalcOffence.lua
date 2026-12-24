@@ -2926,12 +2926,6 @@ function calcs.offence(env, actor, activeSkill)
 		local cfg = pass.cfg
 		local breakdown = pass.breakdown
 
-		if skillData.averageBurstHits then
-			output.AverageBurstHits = skillData.averageBurstHits
-		elseif output.Repeats and output.Repeats > 1 then
-			output.AverageBurstHits = output.Repeats
-		end
-
 		-- Calculate hit chance
 		local base = skillModList:Sum("BASE", cfg, "Accuracy")
 		local baseVsEnemy = skillModList:Sum("BASE", cfg, "Accuracy", "AccuracyVsEnemy")
@@ -4933,10 +4927,6 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		output.AverageDamage = output.AverageHit * output.HitChance / 100
-		globalOutput.AverageBurstHits = output.AverageBurstHits or 1
-		local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
-		globalOutput.AverageBurstDamage = output.AverageDamage + output.AverageDamage * (globalOutput.AverageBurstHits - 1) * repeatPenalty or 0
-		globalOutput.ShowBurst = globalOutput.AverageBurstHits > 1
 		output.TotalDPS = output.AverageDamage * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier * quantityMultiplier
 		if breakdown then
 			if output.CritEffect ~= 1 and not skillFlags.fakeHit then
@@ -4960,27 +4950,6 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.AverageDamage, s_format("= %.1f", output.AverageDamage))
 			end
 		end
-		if globalBreakdown and globalOutput.AverageBurstDamage > 0 then
-			globalBreakdown.AverageBurstDamage = { }
-			t_insert(globalBreakdown.AverageBurstDamage, s_format("%.1f ^8(average hit)", output.AverageHit))
-			if output.HitChance < 100 then
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
-			end
-			if repeatPenalty < 1 then
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(number of repeats)", globalOutput.AverageBurstHits - 1))
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(repeat penalty)", repeatPenalty))
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("= %.1f ^8(repeat damage total)", globalOutput.AverageBurstDamage - output.AverageDamage))
-				t_insert(globalBreakdown.AverageBurstDamage, "")
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("+ %.1f ^8(first hit)", output.AverageHit))
-				if output.HitChance < 100 then
-					t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
-				end
-			else
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(number of hits)", globalOutput.AverageBurstHits))
-			end
-			t_insert(globalBreakdown.AverageBurstDamage, s_format("= %.1f ^8(total burst damage)", globalOutput.AverageBurstDamage))
-		end
-
 
 		-- Calculate PvP values
 
@@ -5199,6 +5168,31 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 	end
+
+	output.AverageBurstHits = skillData.averageBurstHits or (output.Repeats > 1 and output.Repeats) or output.AverageBurstHits or 1
+	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
+		-- AverageDamage is the average of both weapons, but each strike hits once with each of them
+		output.AverageBurstHits = output.AverageBurstHits * 2
+	end
+	output.ShowBurst = output.AverageBurstHits > 1
+	local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
+	local repeatDamage = output.AverageDamage * (output.AverageBurstHits - 1) * repeatPenalty
+	output.AverageBurstDamage = output.AverageDamage + repeatDamage
+	if breakdown and output.ShowBurst then
+		local burst = { s_format("%.1f ^8(average damage)", output.AverageDamage) }
+		if repeatPenalty ~= 1 then
+			t_insert(burst, s_format("x %.2f ^8(number of repeats)", output.AverageBurstHits - 1))
+			t_insert(burst, s_format("x %.2f ^8(repeat penalty)", repeatPenalty))
+			t_insert(burst, s_format("= %.1f ^8(repeat damage total)", repeatDamage))
+			t_insert(burst, "")
+			t_insert(burst, s_format("+ %.1f ^8(first hit)", output.AverageDamage))
+		else
+			t_insert(burst, s_format("x %.2f ^8(number of hits)", output.AverageBurstHits))
+		end
+		t_insert(burst, s_format("= %.1f ^8(total burst damage)", output.AverageBurstDamage))
+		breakdown.AverageBurstDamage = burst
+	end
+
 	if env.mode == "CALCS" then
 		if skillData.showAverage then
 			output.DisplayDamage = formatNumSep(s_format("%.1f", output.AverageDamage)) .. " average damage"
