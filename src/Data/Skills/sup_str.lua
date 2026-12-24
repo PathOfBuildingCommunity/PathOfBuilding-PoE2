@@ -1535,6 +1535,11 @@ skills["SupportBrutalityPlayerThree"] = {
 			label = "Pure Brutality",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_brutality_physical_damage_+%_final"] = {
+					mod("PhysicalDamage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7098,6 +7103,9 @@ skills["TriggeredSkitteringStonePlayer"] = {
 	name = "Skittering Stone",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	minionList = {
+		"SkitteringStone",
+	},
 	description = "Creates Skittering Stone Minions from shattered objects created by Supported Skill.",
 	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, },
@@ -7159,7 +7167,8 @@ skills["TriggeredSkitteringStonePlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true, -- duration stat with Duration type
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },
@@ -7248,6 +7257,9 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 	name = "Skittering Stone",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	minionList = {
+		"SkitteringStone",
+	},
 	description = "Creates Skittering Stone Minions from shattered objects created by Supported Skill.",
 	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, },
@@ -7309,7 +7321,8 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 				},
 			},
 			baseFlags = {
-				duration = true, -- duration stat with Duration type
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },

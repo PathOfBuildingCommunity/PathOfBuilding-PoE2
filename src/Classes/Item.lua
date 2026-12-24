@@ -1349,9 +1349,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
-				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
+				-- Items acting as a "Shield" gain the effects for non-parrying shields, which tower shields share
+				if modLine.socketedAugmentTypeOverride == "shield" then
+					modLine.socketedAugmentTypeOverride = "tower shield"
+				end
 				if modLine.socketedSoulCoreType == "shield" then
-					modLine.socketedSoulCoreType = "targe"
+					-- Real shields already gain Soul Core effects through their own subtype
+					modLine.socketedSoulCoreType = not (self.base and self.base.type == "Shield") and "tower shield" or nil
 				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
@@ -2498,13 +2502,20 @@ function ItemClass:Craft()
 				end
 				self.requirements.level = m_max(self.requirements.level, m_floor(mod.level * 0.8))
 				local lineRanges = itemLib.getModLineRanges(mod, affix.range or 0.5)
+
 				for i, line in ipairs(mod) do
 					line = itemLib.applyRange(line, lineRanges[i])
 					local order = mod.statOrder[i]
-					if statOrder[order] then
+					-- Only combine lines with the same wording, as increased and reduced lines
+					-- share an order
+
+					-- This feels like a hack. We should probably be exporting stat values of mods.
+					-- Then they could be summed, scaled, and described like GGG does it
+					local statKey = order .. ":" .. line:gsub("%d+", "#")
+					if statOrder[statKey] then
 						-- Combine stats
 						local start = 1
-						statOrder[order].line = statOrder[order].line:gsub("%d+", function(num)
+						statOrder[statKey].line = statOrder[statKey].line:gsub("%d+", function(num)
 							local s, e, other = line:find("(%d+)", start)
 							start = e + 1
 							return tonumber(num) + tonumber(other)
@@ -2520,7 +2531,7 @@ function ItemClass:Craft()
 								break
 							end
 						end
-						statOrder[order] = modLine
+						statOrder[statKey] = modLine
 					end
 				end
 			end
@@ -2855,7 +2866,7 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		if self.base.flask.life or self.base.flask.mana then
 			-- Recovery flask
 			flaskData.instantPerc = calcLocal(modList, "FlaskInstantRecovery", "BASE", 0)
-			local recoveryMod = 1 + calcLocal(modList, "FlaskRecovery", "INC", 0) / 100
+			local recoveryMod = (1 + calcLocal(modList, "FlaskRecovery", "INC", 0) / 100) * calcLocal(modList, "FlaskRecovery", "MORE", 0)
 			local rateMod = 1 + calcLocal(modList, "FlaskRecoveryRate", "INC", 0) / 100
 			flaskData.duration = round(self.base.flask.duration * (1 + durationInc / 100) / rateMod * durationMore, 1)
 			if self.base.flask.life then
@@ -3124,6 +3135,7 @@ function ItemClass:BuildModList()
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
 				source = self.modSource,
 				triggered = skill.triggered,
+				useDefaultCurseStats = skill.useDefaultCurseStats,
 				triggerChance = skill.triggerChance,
 			})
 		end

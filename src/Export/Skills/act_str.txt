@@ -1381,6 +1381,7 @@ statMap = {
 #mods
 #set BladePlungeSandDisksPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1559,6 +1560,7 @@ statMap = {
 #mods
 #set GladiatorsProwessSandSlashPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1639,12 +1641,6 @@ infoMessage = "Damage of every wave hitting",
 #set PerforateFinalStrikeMiniSandPlayer
 #flags auto
 infoMessage = "DPS of a single disk",
-statMap = {
-	["sand_disk_hit_frequency_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-},
 #mods
 #skillEnd
 
@@ -1675,6 +1671,7 @@ statMap = {
 #mods
 #set ChannelledSandScourSandSlashPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1684,6 +1681,7 @@ statMap = {
 #mods
 #set SandblastSandDiskPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 

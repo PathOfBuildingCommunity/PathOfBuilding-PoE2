@@ -1181,9 +1181,22 @@ skills["DetonatingArrowPlayer"] = {
 		[39] = { attackSpeedMultiplier = -55, baseMultiplier = 6.54, levelRequirement = 90, cost = { ManaPerMinute = 8101, }, },
 		[40] = { attackSpeedMultiplier = -55, baseMultiplier = 6.97, levelRequirement = 90, cost = { ManaPerMinute = 8621, }, },
 	},
+	-- Preserve the Arrow's stage selection when the other view shows the Explosion.
+	parts = { { stages = true } },
 	preDamageFunc = function(activeSkill, output)
-		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
-		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+		local effect = activeSkill.activeEffect
+		local selected = effect.statSet or effect.statSetCalcs
+		local arrow = effect.grantedEffect.statSets[1]
+		local stages
+		if selected.statSet == arrow then
+			stages = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+		else
+			-- The explosion only occurs at full charge and has no stage cap of its own.
+			stages = calcLib.buildSkillInstanceStats(effect, effect.grantedEffect, arrow).detonating_arrow_max_number_of_stages
+			activeSkill.skillModList:NewMod("Multiplier:DetonatingArrowStage", "BASE", stages, effect.grantedEffect.modSource)
+		end
+		activeSkill.skillData.hitTimeMultiplier = stages
+		activeSkill.skillData.channelTimeMultiplier = stages
 	end,
 	statSets = {
 		[1] = {
@@ -1192,7 +1205,7 @@ skills["DetonatingArrowPlayer"] = {
 			statDescriptionScope = "detonating_arrow",
 			statMap = {
 				["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
-					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 				},
 				["detonating_arrow_max_number_of_stages"] = {
 					mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
@@ -1268,8 +1281,8 @@ skills["DetonatingArrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "detonating_arrow",
 			statMap = {
-				["detonating_arrow_max_number_of_stages"] = {
-					mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
+				["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 				},
 			},
 			baseFlags = {

@@ -1942,11 +1942,24 @@ statMap = {
 #skill EnduringLegacyReservationPlayer
 #set EnduringLegacyReservationPlayer
 #flags auto
+statMap = {
+	["enduring_legacy_base_spirit_reservation_per_socketed_banner"] = {
+		mod("SkillData", "LIST", { key = "enduringLegacyReservationFlatSpirit", value = nil })
+	},
+},
 #mods
 #skillEnd
 
 #skill SupportEnduringLegacyReservationPlayer
 #set SupportEnduringLegacyReservationPlayer
+statMap =  {
+	["enduring_legacy_banner_area_of_effect_+%_final"] = {
+		mod("AreaOfEffect", "MORE", nil),
+	},
+	["enduring_legacy_aura_effect_+%_final"] = {
+		mod("AuraEffect", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -2078,6 +2091,9 @@ statMap = {
 	},
 	["passions_rebuke_base_flicker_count"] = {
 		skill("baseFlickers", nil)
+	},
+	["base_skill_show_average_damage_instead_of_dps"] = {
+		-- Override
 	},
 },
 #mods
@@ -2302,7 +2318,13 @@ statMap = {
 
 #skill RadiancePlayer
 #set RadiancePlayer
-#flags auto
+#flags auto fakeHit
+statMap = {
+	["base_skill_show_average_damage_instead_of_dps"] = {
+	},
+},
+#baseMod mod("EnemyIgniteChance", "BASE", 100)
+#baseMod flag("NeverCrit")
 #mods
 #skillEnd
 

@@ -659,6 +659,14 @@ describe("TestLoadouts", function()
 			buildSetService = new("BuildSetService"):BuildSetService(build)
 		end)
 
+		local function assertActiveLoadout(name)
+			assert.are.equals(name, build.controls.buildLoadouts:GetSelValue())
+			assert.are.equals(name, build.treeTab.specList[build.treeTab.activeSpec].title)
+			assert.are.equals(name, build.itemsTab.itemSets[build.itemsTab.activeItemSetId].title)
+			assert.are.equals(name, build.skillsTab.skillSets[build.skillsTab.activeSkillSetId].title)
+			assert.are.equals(name, build.configTab.configSets[build.configTab.activeConfigSetId].title)
+		end
+
 		local function getActiveLoadoutIndex()
 			for i, loadout in ipairs(build.loadoutsList) do
 				if loadout.title == build.treeTab.specList[build.treeTab.activeSpec].title then
@@ -696,6 +704,9 @@ describe("TestLoadouts", function()
 				assert.are.equals(loadoutName, build.loadoutsList[2].title)
 				assert.are.equals(2, getActiveLoadoutIndex())
 				assert.is_true(build.modFlag)
+
+				buildSetService:CopyLoadout("Default", "Copy {1}")
+				assertActiveLoadout("Copy {1}")
 			end)
 		end)
 
@@ -738,6 +749,12 @@ describe("TestLoadouts", function()
 				assert.are.equals(1, #build.loadoutsList)
 				assert.are.equals(1, getActiveLoadoutIndex())
 				assert.are.equals(currentLoadout, build.loadoutsList[getActiveLoadoutIndex()].title)
+
+				buildSetService:NewLoadout("Leveling")
+				buildSetService:NewLoadout("Boss {1}")
+				buildSetService:DeleteLoadout(2, build.loadoutsList, build.loadoutsList[2])
+				assert.is_nil(build:GetLoadoutByName("Leveling"))
+				assertActiveLoadout("Boss {1}")
 			end)
 
 			it("deletes the loadout after the current", function()
@@ -825,6 +842,9 @@ describe("TestLoadouts", function()
 				assert.is_not_nil(build.skillsTab.skillSets[loadout.skillSetId])
 				assert.is_not_nil(build.configTab.configSets[loadout.configSetId])
 				assert.is_true(build.modFlag)
+
+				buildSetService:CustomLoadout(-1, -1, -1, -1, "Custom {1}")
+				assertActiveLoadout("Custom {1}")
 			end)
 
 			it("handles copy with partial existing sets", function()
