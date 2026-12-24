@@ -6142,6 +6142,10 @@ local specialModList = {
 		mod("RageRegen", "BASE", num),
 		flag("Condition:CanGainRage"),
 	} end,
+	["allies in your presence regenerate (%d+) rage per second if you have gained rage recently"] = function(num) return {
+		mod("ExtraAura", "LIST", { onlyAllies = true, mod = mod("RageRegen", "BASE", num) }, { type = "Condition", var = "GainedRageRecently" }),
+		mod("ExtraAura", "LIST", { onlyAllies = true, mod = flag("Condition:CanGainRage") }, { type = "Condition", var = "GainedRageRecently" }),
+	} end,
 	["your maximum energy shield is equal to (%d+)%% of your strength"] = function(n) return { mod("EnergyShield", "OVERRIDE", 1, { type = "PercentStat", stat = "Str", percent = n }), } end,
 	["maximum energy shield cannot be converted"] = { flag("EnergyShieldCannotBeConverted") },
 	["when you lose temporal chains you gain maximum rage"] = { flag("Condition:CanGainRage") },
