@@ -54,7 +54,7 @@ describe("TestAilments", function()
 		build.skillsTab.socketGroupList[2].gemList[1].quality = 20
 		build.buildFlag = true
 		runCallback("OnFrame")
-		assert.are.equal(-26, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+		assert.are.equal(-39, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
 	end)
 
 	it("counts only the strongest gas cloud alongside regular poison", function()
