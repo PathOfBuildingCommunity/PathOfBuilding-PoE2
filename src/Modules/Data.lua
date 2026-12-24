@@ -759,16 +759,18 @@ data.itemMods = {
 	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
+-- Time-lost jewel mod prefixes keyed by node type. These are not a part of the stat descriptor and
+-- need to be added manually
+data.jewelRadiusNodeTypePrefixes = {
+	[1] = "Small Passive Skills in Radius also grant ",
+	[2] = "Notable Passive Skills in Radius also grant ",
+}
 -- update JewelRadius affixes for Time-Lost jewels
 do
 	for _, key in ipairs({ "Jewel", "Desecrated" }) do
 		for index, value in pairs(data.itemMods[key]) do
 			if (index:find("JewelRadius") or index:find("AbyssModRadiusJewel")) and value.nodeType and value[1] then
-				if value.nodeType == 1 then
-					value[1] = "Small Passive Skills in Radius also grant " .. value[1]
-				elseif value.nodeType == 2 then
-					value[1] = "Notable Passive Skills in Radius also grant " .. value[1]
-				end
+				value[1] = (data.jewelRadiusNodeTypePrefixes[value.nodeType] or "") .. value[1]
 			end
 		end
 	end

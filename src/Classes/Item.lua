@@ -2498,13 +2498,20 @@ function ItemClass:Craft()
 				end
 				self.requirements.level = m_max(self.requirements.level, m_floor(mod.level * 0.8))
 				local lineRanges = itemLib.getModLineRanges(mod, affix.range or 0.5)
+
 				for i, line in ipairs(mod) do
 					line = itemLib.applyRange(line, lineRanges[i])
 					local order = mod.statOrder[i]
-					if statOrder[order] then
+					-- Only combine lines with the same wording, as increased and reduced lines
+					-- share an order
+
+					-- This feels like a hack. We should probably be exporting stat values of mods.
+					-- Then they could be summed, scaled, and described like GGG does it
+					local statKey = order .. ":" .. line:gsub("%d+", "#")
+					if statOrder[statKey] then
 						-- Combine stats
 						local start = 1
-						statOrder[order].line = statOrder[order].line:gsub("%d+", function(num)
+						statOrder[statKey].line = statOrder[statKey].line:gsub("%d+", function(num)
 							local s, e, other = line:find("(%d+)", start)
 							start = e + 1
 							return tonumber(num) + tonumber(other)
@@ -2520,7 +2527,7 @@ function ItemClass:Craft()
 								break
 							end
 						end
-						statOrder[order] = modLine
+						statOrder[statKey] = modLine
 					end
 				end
 			end
