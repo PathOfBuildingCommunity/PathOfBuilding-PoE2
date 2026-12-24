@@ -778,7 +778,8 @@ function TradeQueryGeneratorClass:GeneratePassiveNodeWeights(nodesToTest)
 
 		local baseOutput = self.calcContext.baseOutput
 		local output = self.calcContext.calcFunc({ addNodes = { [node] = true } })
-		local meanStatDiff = TradeQueryGeneratorClass.WeightedRatioOutputs(baseOutput, output, self.calcContext.options.statWeights) * 1000 - (self.calcContext.baseStatValue or 0)
+		local statWeights = self.calcContext.options.statWeights
+		local meanStatDiff = (TradeQueryGeneratorClass.WeightedRatioOutputs(baseOutput, output, statWeights) - TradeQueryGeneratorClass.WeightedRatioOutputs(baseOutput, baseOutput, statWeights)) * 1000
 		if meanStatDiff > 0.01 then
 			t_insert(self.modWeights, { tradeModId = entry.tradeMod.id, weight = meanStatDiff, meanStatDiff = meanStatDiff, invert = false })
 		end
@@ -1018,8 +1019,9 @@ function TradeQueryGeneratorClass:FinishQuery()
 		return a.meanStatDiff > b.meanStatDiff
 	end)
 
-	-- A megalomaniac is not being compared to anything and the currentStatDiff will be 0, so just go for an arbitrary min weight - in this case triple the weight of the worst evaluated node.
-	local megalomaniacSpecialMinWeight = self.calcContext.special.itemName == "Megalomaniac" and self.modWeights[#self.modWeights] * 3
+	-- A Megalomaniac replaces the jewel in the chosen socket: half that jewel's value, like other items, and at least the weakest weighted notable
+	local weakest = self.modWeights[#self.modWeights]
+	local megalomaniacSpecialMinWeight = self.calcContext.special.calcNodesInsteadOfMods and weakest and math.max(currentStatDiff * 0.5, weakest.weight)
 	-- This Stat diff value will generally be higher than the weighted sum of the same item, because the stats are all applied at once and can thus multiply off each other.
 	-- So apply a modifier to get a reasonable min and hopefully approximate that the query will start out with small upgrades.
 	local minWeight = megalomaniacSpecialMinWeight or currentStatDiff * 0.5
