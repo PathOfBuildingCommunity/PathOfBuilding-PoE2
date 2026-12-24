@@ -1,0 +1,12 @@
+-- Item data (c) Grinding Gear Games
+return function(itemBases)
+
+#type Targe
+#socketLimit 3
+
+#subType Armour/Evasion
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrDex%d+
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrDexUnique
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrDexVerisiumUnique
+
+end

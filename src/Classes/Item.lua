@@ -1091,7 +1091,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				if modLine.enchant then
 					modLine.implicit = true
 				end
-				if lineIsBaseImplicit then
+				if lineIsBaseImplicit or inGrantedSkillSection then
 					modLine.implicit = true
 				end
 				if modLine.desecrated then
@@ -1349,9 +1349,18 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
-				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
+
+				-- Items acting as a "Shield" gain the effects for non-parrying shields, which tower shields share
+				if modLine.socketedAugmentTypeOverride == "shield" then
+					modLine.socketedAugmentTypeOverride = not (self.base and self.base.type == "Shield") and "tower shield" or nil
+				end
+
 				if modLine.socketedSoulCoreType == "shield" then
-					modLine.socketedSoulCoreType = "targe"
+					if self.base and self.base.tags.shield then
+						modLine.socketedSoulCoreType = nil
+					else
+						modLine.socketedSoulCoreType = "tower shield"
+					end
 				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
@@ -1624,7 +1633,9 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			local broadItemType, specificItemType = self:GetSocketedAugmentTypes()
 			for runeName, runeMods in pairs(data.itemMods.Runes) do
 				for slotType, slotMod in pairs(runeMods) do
-					if slotType == broadItemType or slotType == specificItemType or (slotMod.type == "SoulCore" and self.socketedSoulCoreTypes[slotType]) then
+					local isDirectMatch = slotType == broadItemType or slotType == specificItemType
+					local isSoulCoreMatch = not isDirectMatch and slotMod.type == "SoulCore" and self.socketedSoulCoreTypes[slotType]
+					if isDirectMatch or isSoulCoreMatch then
 						local effectModifier = gameSocketedAugmentEffectModifiers.SocketedAugmentItemEffect + (gameSocketedAugmentEffectModifiers["Socketed" .. slotMod.type .. "Effect"] or 0)
 						local valueScalar = effectModifier ~= 0 and 1 + effectModifier
 						local addModToGroupedRunes = function(modLine)
@@ -2498,13 +2509,20 @@ function ItemClass:Craft()
 				end
 				self.requirements.level = m_max(self.requirements.level, m_floor(mod.level * 0.8))
 				local lineRanges = itemLib.getModLineRanges(mod, affix.range or 0.5)
+
 				for i, line in ipairs(mod) do
 					line = itemLib.applyRange(line, lineRanges[i])
 					local order = mod.statOrder[i]
-					if statOrder[order] then
+					-- Only combine lines with the same wording, as increased and reduced lines
+					-- share an order
+
+					-- This feels like a hack. We should probably be exporting stat values of mods.
+					-- Then they could be summed, scaled, and described like GGG does it
+					local statKey = order .. ":" .. line:gsub("%d+", "#")
+					if statOrder[statKey] then
 						-- Combine stats
 						local start = 1
-						statOrder[order].line = statOrder[order].line:gsub("%d+", function(num)
+						statOrder[statKey].line = statOrder[statKey].line:gsub("%d+", function(num)
 							local s, e, other = line:find("(%d+)", start)
 							start = e + 1
 							return tonumber(num) + tonumber(other)
@@ -2520,7 +2538,7 @@ function ItemClass:Craft()
 								break
 							end
 						end
-						statOrder[order] = modLine
+						statOrder[statKey] = modLine
 					end
 				end
 			end
@@ -2600,29 +2618,21 @@ function ItemClass:GetModLineVariantCount(modLine)
 end
 
 function ItemClass:GetSocketedAugmentTypes()
-	local subType = self.base.subType and self.base.subType:lower()
 	local itemType = self.base.type:lower()
 	local baseType = self.base.weapon and "weapon" or self.base.armour and "armour" or (self.base.tags.wand or self.base.tags.staff or self.base.tags.sceptre) and "caster"
-	local specificType =
-		(subType == "warstaff" and "quarterstaff") or
-		(itemType == "shield" and subType == "armour" and "tower shield") or
-		(itemType == "shield" and subType == "evasion" and "buckler") or
-		(itemType == "shield" and subType == "armour/evasion" and "targe") or
-		(itemType == "shield" and subType == "armour/energy shield" and "crest shield") or
-		itemType
 
 	if self.socketedAugmentTypeOverride then
 		return "armour", self.socketedAugmentTypeOverride
 	end
 
-	return baseType, specificType
+	return baseType, itemType
 end
 
 -- Return the name of the slot this item is equipped in
 function ItemClass:GetPrimarySlot()
 	if self.base.weapon or self.base.type == "Wand" or self.base.type == "Sceptre" or self.base.type == "Staff" then
 		return "Weapon 1"
-	elseif self.type == "Quiver" or self.type == "Shield" then
+	elseif self.type == "Quiver" or self.base.tags.shield then
 		return "Weapon 2"
 	elseif self.type == "Ring" then
 		return "Ring 1"
@@ -2855,7 +2865,7 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		if self.base.flask.life or self.base.flask.mana then
 			-- Recovery flask
 			flaskData.instantPerc = calcLocal(modList, "FlaskInstantRecovery", "BASE", 0)
-			local recoveryMod = 1 + calcLocal(modList, "FlaskRecovery", "INC", 0) / 100
+			local recoveryMod = (1 + calcLocal(modList, "FlaskRecovery", "INC", 0) / 100) * calcLocal(modList, "FlaskRecovery", "MORE", 0)
 			local rateMod = 1 + calcLocal(modList, "FlaskRecoveryRate", "INC", 0) / 100
 			flaskData.duration = round(self.base.flask.duration * (1 + durationInc / 100) / rateMod * durationMore, 1)
 			if self.base.flask.life then
@@ -3124,6 +3134,7 @@ function ItemClass:BuildModList()
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
 				source = self.modSource,
 				triggered = skill.triggered,
+				useDefaultCurseStats = skill.useDefaultCurseStats,
 				triggerChance = skill.triggerChance,
 			})
 		end

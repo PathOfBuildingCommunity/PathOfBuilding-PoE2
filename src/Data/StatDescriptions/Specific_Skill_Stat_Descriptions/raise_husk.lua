@@ -37,12 +37,28 @@ return {
 	},
 	[2]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Husks lose {0}% more Life every second"
+			}
+		},
+		stats={
+			[1]="husk_decay_rate_increase_+%_final"
+		}
+	},
+	[3]={
+		[1]={
 		},
 		stats={
 			[1]="minion_duration"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -62,25 +78,9 @@ return {
 			[1]="zombie_base_decay_rate_permyriad"
 		}
 	},
-	[4]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Husks lose {0}% more Life every second"
-			}
-		},
-		stats={
-			[1]="zombie_decay_rate_increase_+%_final"
-		}
-	},
 	["base_skill_effect_duration"]=1,
-	["minion_duration"]=2,
+	["husk_decay_rate_increase_+%_final"]=2,
+	["minion_duration"]=3,
 	parent="skill_stat_descriptions",
-	["zombie_base_decay_rate_permyriad"]=3,
-	["zombie_decay_rate_increase_+%_final"]=4
+	["zombie_base_decay_rate_permyriad"]=4
 }

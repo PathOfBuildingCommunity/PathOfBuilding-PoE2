@@ -93,6 +93,10 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 		local conv = m_min(modDB:Sum("BASE", nil, res .. "ConvertToEnergyShield", res .. "ConvertToArmour", res .. "ConvertToEvasion"), 100)
 		local override = modDB:Override(nil, res)
 		output[res.."HasOverride"] = override ~= nil
+		-- Override is manually applied later. Some game mechanics use Life even if CI is allocated
+		if res == "Life" and output.ChaosInoculation then
+			override = nil
+		end
 		local minResource = res == "Spirit" and 0 or 1
 		output[res] = override or m_max(round((base * (1 - conv / 100) + extra) * (1 + inc / 100) * more + total), minResource)
 		if breakdown then
@@ -122,8 +126,12 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 			end
 		end
 	end
+	output.LifeBeforeChaosInoculation = output.Life
 	if output.ChaosInoculation then
 		output.Life = 1
+		if breakdown then
+			t_insert(breakdown.Life, s_format("= %g ^8(Chaos Inoculation)", output.Life))
+		end
 		condList["FullLife"] = true
 	end
 	output.LowestOfMaximumLifeAndMaximumMana = m_min(output.Life, output.Mana)
@@ -235,6 +243,23 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				end
 				for name, values in pairs(pool) do
 					values.baseFlat = values.baseFlat + (activeSkill.skillData["blasphemyReservationFlat" .. name] or 0) * instances
+				end
+			end
+			-- No way to match through skill types as they are all generic.
+			if activeSkill.activeEffect.srcInstance?.nameSpec == "Enduring Legacy" and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
+				local instances = 0
+				for _ in pairs(activeSkill.activeEffect.srcInstance.supportEffect.isSupporting) do
+					instances = instances + 1
+				end
+				for name, values in pairs(pool) do
+					values.baseFlat = values.baseFlat + (activeSkill.skillData["enduringLegacyReservationFlat" .. name] or 0) * instances
+				end
+				-- Supported Banners reserve no Spirit of their own. They follow Enduring Legacy in activeSkillList
+				for _, supportedSkill in ipairs(actor.activeSkillList) do
+					if activeSkill.activeEffect.srcInstance.supportEffect.isSupporting[supportedSkill.activeEffect.srcInstance] then
+						supportedSkill.skillData.spiritReservationFlat = 0
+						supportedSkill.skillData.spiritReservationPercent = 0
+					end
 				end
 			end
 			if skillModList:Flag(skillCfg, "BloodMagicReserved") then
@@ -362,7 +387,9 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 end
 
 -- Based on code from FR and BS found in act_*.txt
----@param activeSkill/output/breakdown references table passed in from calc offence
+---@param activeSkill any
+---@param output Output
+---@param breakdown Breakdown
 ---@param sourceType string type of incoming damage - it will be converted (taken as) from this type if applicable
 ---@param baseDmg string for which to calculate the damage
 ---@return table of taken damage parts, and number, sum of damages
@@ -1596,29 +1623,50 @@ function calcs.defence(env, actor)
 					s_format("Average enemy accuracy: %d", enemyAccuracy),
 					s_format("Approximate evade chance: %d%%", output.EvadeChance),
 				}
+				---@class EvasionGraphData
+				breakdown.EvadeChance.graph = {
+					configAccuracy = enemyAccuracy,
+					evasion = output.MeleeEvasion,
+				}
 				breakdown.MeleeEvadeChance = {
 					s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
 					s_format("Average enemy accuracy: %d", enemyAccuracy),
 					s_format("Effective Evasion: %d", output.MeleeEvasion),
 					s_format("Approximate melee evade chance: %d%%", output.MeleeEvadeChance),
+					graph = {
+						configAccuracy = enemyAccuracy,
+						evasion = output.MeleeEvasion,
+					}
 				}
 				breakdown.ProjectileEvadeChance = {
 					s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
 					s_format("Average enemy accuracy: %d", enemyAccuracy),
 					s_format("Effective Evasion: %d", output.ProjectileEvasion),
 					s_format("Approximate projectile evade chance: %d%%", output.ProjectileEvadeChance),
+					graph = {
+						configAccuracy = enemyAccuracy,
+						evasion = output.ProjectileEvasion,
+					}
 				}
 				breakdown.SpellEvadeChance = {
 					s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
 					s_format("Average enemy accuracy: %d", enemyAccuracy),
 					s_format("Effective Evasion: %d", output.SpellEvasion),
 					s_format("Approximate spell evade chance: %d%%", output.SpellEvadeChance),
+					graph = {
+						configAccuracy = enemyAccuracy,
+						evasion = output.SpellEvasion,
+					}
 				}
 				breakdown.SpellProjectileEvadeChance = {
 					s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
 					s_format("Average enemy accuracy: %d", enemyAccuracy),
 					s_format("Effective Evasion: %d", output.SpellProjectileEvasion),
 					s_format("Approximate spell projectile evade chance: %d%%", output.SpellProjectileEvadeChance),
+					graph = {
+						configAccuracy = enemyAccuracy,
+						evasion = output.SpellProjectileEvasion,
+					}
 				}
 			end
 		end
@@ -1635,6 +1683,11 @@ function calcs.defence(env, actor)
 				s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
 				s_format("Average enemy accuracy: %d", enemyAccuracy),
 				s_format("Approximate deflect chance: %d%%", output.DeflectChance),
+				---@class DeflectionGraphData
+				graph = {
+					configAccuracy = enemyAccuracy,
+					deflection = output.DeflectionRating,
+				}
 			}
 		end
 	end
@@ -2048,8 +2101,33 @@ function calcs.defence(env, actor)
 		end
 	end
 
-	-- TODO: Calculate elemental ailment threshold by refactoring calcLib.val to allow for multiple mods, similar to calcLib.mod
-	output.AilmentThreshold = calcLib.val(modDB, "AilmentThreshold")
+	do
+		local base = modDB:Sum("BASE", nil, "AilmentThreshold")
+		local inc, more = calcLib.mods(modDB, nil, "AilmentThreshold")
+		local useMana = modDB:Flag(nil, "IndomitableWill")
+		local pool = useMana and output.Mana or output.EnergyShield
+		local percent = modDB:Sum("BASE", nil, "AilmentThresholdFromEnergyShield")
+		local added = m_floor(pool * percent / 100)
+		output.AilmentThreshold = (base + added) * inc * more
+		if breakdown then
+			local fromLife = modDB:Sum("BASE", { source = "Base" }, "AilmentThreshold")
+			local lines = { s_format("%g ^8(base from %s)", fromLife, output.ChaosInoculation and "Life before Chaos Inoculation" or "Life") }
+			if base ~= fromLife then
+				t_insert(lines, s_format("%+g ^8(from other modifiers)", base - fromLife))
+			end
+			if percent ~= 0 then
+				t_insert(lines, s_format("+ %d ^8(%g%% of %g %s, rounded down)", added, percent, pool, useMana and "Mana" or "Energy Shield"))
+			end
+			if inc ~= 1 then
+				t_insert(lines, s_format("x %.2f ^8(increased/reduced)", inc))
+			end
+			if more ~= 1 then
+				t_insert(lines, s_format("x %.2f ^8(more/less)", more))
+			end
+			t_insert(lines, s_format("= %.2f", output.AilmentThreshold))
+			breakdown.AilmentThreshold = lines
+		end
+	end
 	for _, ailment in ipairs(data.nonElementalAilmentTypeList) do
 		output[ailment.."AvoidChance"] = modDB:Flag(nil, ailment.."Immune") and 100 or m_floor(m_min(modDB:Sum("BASE", nil, "Avoid"..ailment, "AvoidAilments"), 100))
 	end
@@ -2599,6 +2677,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		local reduction = modDB:Flag(nil, "SelfIgnore".."Base"..damageType.."DamageReduction") and 0 or output["Base"..damageType.."DamageReductionWhenHit"] or output["Base"..damageType.."DamageReduction"]
 		local enemyPen = modDB:Flag(nil, "SelfIgnore"..damageType.."Resistance", "EnemyCannotPen"..damageType.."Resistance") and 0 or output[damageType.."EnemyPen"]
 		local enemyOverwhelm = modDB:Flag(nil, "SelfIgnore"..damageType.."DamageReduction") and 0 or output[damageType.."EnemyOverwhelm"]
+		---@type number
 		local damage = output[damageType.."TakenDamage"]
 		local impaleDamage = enemyImpaleChance > 0 and (damageType == "Physical" and (damage * data.misc.ImpaleStoredDamageBase) or 0) or 0
 
@@ -2680,6 +2759,15 @@ function calcs.buildDefenceEstimations(env, actor)
 				else
 					t_insert(breakdown[damageType.."DamageReduction"], s_format("Enemy Hit Damage: %d ^8(total incoming damage)", damage))
 				end
+				---@class ArmourGraphData
+				---@field maxHit number Added later by max hit calcs
+				breakdown[damageType .. "DamageReduction"].graph = {
+					baseDR = reduction,
+					maxDR = output[damageType .. "DamageReductionMax"],
+					overwhelm = enemyOverwhelm,
+					armour = effectiveAppliedArmour,
+					configHit = damage,
+				}
 			end
 			if reduction ~= 0 then
 				t_insert(breakdown[damageType.."DamageReduction"], s_format("Base %s Damage Reduction: %d%%", damageType, reduction))
@@ -2806,22 +2894,21 @@ function calcs.buildDefenceEstimations(env, actor)
 			local stunThresholdMult = modDB:Sum("BASE", nil, "StunThresholdManaPercent")
 			stunThresholdBase = output.Mana * stunThresholdMult / 100
 			stunThresholdSource = stunThresholdMult.."% of Mana"
-		elseif modDB:Flag(nil, "ChaosInoculation") then
-			stunThresholdBase = modDB:Sum("BASE", nil, "Life")
+		elseif output.ChaosInoculation then
+			stunThresholdBase = output.LifeBeforeChaosInoculation
 			stunThresholdSource = "Life before Chaos Inoculation"
 		else
 			stunThresholdBase = output.Life
 			stunThresholdSource = "Life"
 		end
-		if modDB:Flag(nil, "AddESToStunThreshold") then
-			local ESMult = modDB:Sum("BASE", nil, "ESToStunThresholdPercent")
-			stunThresholdBase = stunThresholdBase + output.EnergyShield * ESMult / 100
-			stunThresholdSource = stunThresholdSource.." and "..ESMult.."% of Energy Shield"
-		end
+		local useMana = modDB:Flag(nil, "IndomitableWill")
+		local pool = useMana and output.Mana or output.EnergyShield
+		local percent = modDB:Sum("BASE", nil, "StunThresholdFromEnergyShield")
+		local stunThresholdESBase = m_floor(pool * percent / 100)
 		local StunThresholdInc = 1 + modDB:Sum("INC", nil, "StunThreshold") / 100
 		local StunThresholdMore = modDB:More(nil, "StunThreshold")
 		local StunThresholdModBase = modDB:Sum("BASE", nil, "StunThreshold")
-		output.StunThreshold = (stunThresholdBase + StunThresholdModBase) * StunThresholdInc * StunThresholdMore
+		output.StunThreshold = (stunThresholdBase + StunThresholdModBase + stunThresholdESBase) * StunThresholdInc * StunThresholdMore
 
 		local notAvoidChance = modDB:Flag(nil, "StunImmune") and 0 or 100 - m_min(modDB:Sum("BASE", nil, "AvoidStun"), 100)
 		if output.EnergyShield > output["totalTakenHit"] and not env.modDB:Flag(nil, "EnergyShieldProtectsMana") then
@@ -2836,6 +2923,9 @@ function calcs.buildDefenceEstimations(env, actor)
 				if sourceVal > 0 then
 					t_insert(breakdown.StunThreshold, s_format("+ %d ^8(base from %s)", sourceVal, source))
 				end
+			end
+			if percent ~= 0 then
+				t_insert(breakdown.StunThreshold, s_format("+ %d ^8(%g%% of %g %s, rounded down)", stunThresholdESBase, percent, pool, useMana and "Mana" or "Energy Shield"))
 			end
 			if StunThresholdInc ~= 1 then
 				t_insert(breakdown.StunThreshold, s_format("* %.2f ^8(increased threshold)", StunThresholdInc))
@@ -3918,6 +4008,9 @@ function calcs.buildDefenceEstimations(env, actor)
 
 				t_insert(breakdown[maxHitCurType], "^8Such a hit would drain the following resources:")
 				breakdown[maxHitCurType] = incomingDamageBreakdown(breakdown[maxHitCurType], calcs.reducePoolsByDamage(nil, takenDamages, actor), output)
+				if breakdown[damageType .. "DamageReduction"]?.graph then
+					breakdown[damageType .. "DamageReduction"].graph.maxHit = finalMaxHit
+				end
 			end
 		end
 

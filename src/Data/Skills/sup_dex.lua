@@ -1756,6 +1756,37 @@ skills["SupportDazePlayer"] = {
 		},
 	}
 }
+skills["SupportDazedBreakPlayer"] = {
+	name = "Break Posture",
+	description = "Supports Attacks that Hit, causing them to Daze targets when they fully Break Armour.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "BreakPosture",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Break Posture",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_daze_break_duration_ms", 8000 },
+			},
+			stats = {
+				"support_apply_daze_on_armour_break",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
 skills["SupportDeadlyHeraldsPlayer"] = {
 	name = "Deadly Herald",
 	description = "Supports Herald Skills, causing them to deal more damage.",
@@ -4529,7 +4560,7 @@ skills["SupportPursuitPlayerTwo"] = {
 }
 skills["SupportPursuitPlayerThree"] = {
 	name = "Pursuit III",
-	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile damage.",
+	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last four seconds, but cannot themselves deal Projectile damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
@@ -5350,7 +5381,7 @@ skills["SupportStreamlinedRoundsPlayer"] = {
 	excludeSkillTypes = { },
 	gemFamily = { "StreamlinedRounds",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -5959,8 +5990,8 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -6028,7 +6059,7 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 				{ "base_skill_effect_duration", 8000 },
 				{ "base_secondary_skill_effect_duration", 4000 },
 				{ "active_skill_base_area_of_effect_radius", 10 },
-				{ "base_maximum_number_of_blade_pillars_allowed", 10 },
+				{ "base_maximum_number_of_blade_pillars_allowed", 12 },
 			},
 			stats = {
 				"is_area_damage",
@@ -6091,7 +6122,7 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
 				{ "base_secondary_skill_effect_duration", 4000 },
-				{ "base_maximum_number_of_blade_pillars_allowed", 10 },
+				{ "base_maximum_number_of_blade_pillars_allowed", 12 },
 				{ "blade_pillar_number_of_beams_to_create", 3 },
 				{ "active_skill_base_area_of_effect_radius", 35 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
@@ -6701,7 +6732,7 @@ skills["TriggeredSupportDismemberPlayer"] = {
 				{ "base_skill_detonation_time", 1500 },
 				{ "base_number_of_projectiles", 1 },
 				{ "skill_fragment_min_firing_distance", 1 },
-				{ "skill_fragment_max_firing_distance", 35 },
+				{ "skill_fragment_max_firing_distance", 25 },
 				{ "skill_fragment_auto_aim_roll_fudge", 2 },
 				{ "unique_monster_additional_flesh_chunk_projectiles", 3 },
 				{ "rare_monster_additional_flesh_chunk_projectiles", 2 },
@@ -7041,7 +7072,7 @@ skills["SupportFrenzyOnDismemberPlayer"] = {
 }
 skills["SupportGalvanisingBladesPlayer"] = {
 	name = "Galvanising Blades I",
-	description = "Supports Buried Blade skills, causing you and Allies to gain damage from neaby supported  Buried Blades.",
+	description = "Supports Buried Blade skills, causing you and Allies to gain damage from nearby supported  Buried Blades.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CreatesBuriedBlades, SkillType.BuriedBlade, },
@@ -7610,10 +7641,10 @@ skills["SupportLightningInhibitionPlayer"] = {
 }
 skills["SupportMultiTrapPlayer"] = {
 	name = "Multitrap",
-	description = "Supports Trap Skills, making them throw an additional Trap but deal less damage. Each Trap thrown spends a Cooldown use.",
+	description = "Supports Trap Skills, making them throw additional Traps but have one less Cooldown use. This can cause the Skill to become unusable if it has no Cooldown uses.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.ThrowsTrap, },
+	requireSkillTypes = { SkillType.ThrowsTrap, SkillType.TriggeredByTrap, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Multitrap",},
@@ -7628,8 +7659,9 @@ skills["SupportMultiTrapPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "base_number_of_additional_traps_to_attempt_to_throw", 1 },
-				{ "support_clustertrap_damage_+%_final", -30 },
+				{ "base_number_of_additional_traps_to_attempt_to_throw", 2 },
+				{ "base_added_cooldown_count", -1 },
+				{ "support_multithrow_damage_+%_final", -20 },
 			},
 			stats = {
 			},

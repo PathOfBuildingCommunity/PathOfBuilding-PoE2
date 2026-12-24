@@ -790,6 +790,7 @@ function buildMode:CopyLoadout(copyLoadoutName, loadoutName)
 	local newSkillSet = self.skillsTab:CopySkillSet(loadout.skillSetId or 1, loadoutName)
 	local newConfigSet = self.configTab:CopyConfigSet(loadout.configSetId or 1, loadoutName)
 
+	self:SyncLoadouts()
 	local copyLoadout = self:GetLoadoutByName(loadoutName)
 	self:SetActiveLoadout(copyLoadout)
 
@@ -830,6 +831,7 @@ function buildMode:CustomLoadout(specId, itemSetId, skillSetId, configSetId, nam
 		newConfigSet = self.configTab:CopyConfigSet(configSetId, name)
 	end
 
+	self:SyncLoadouts()
 	local customLoadout = self:GetLoadoutByName(name)
 	self:SetActiveLoadout(customLoadout)
 
@@ -848,8 +850,13 @@ function buildMode:DeleteLoadout(loadoutName, nextLoadoutName)
 	end
 
 	local loadout = self:GetLoadoutByName(loadoutName)
+	-- Resolve links before removing a tree shifts the indices in the link lookup.
+	local nextLoadout = self:GetLoadoutByName(nextLoadoutName)
 	if loadout.specId then
 		t_remove(self.treeTab.specList, loadout.specId)
+		if nextLoadout and nextLoadout.specId and nextLoadout.specId > loadout.specId then
+			nextLoadout.specId = nextLoadout.specId - 1
+		end
 	end
 	if loadout.itemSetId and #self.itemsTab.itemSetOrderList > 1 then
 		local index = reverseLookup(self.itemsTab.itemSetOrderList, loadout.itemSetId)
@@ -865,7 +872,6 @@ function buildMode:DeleteLoadout(loadoutName, nextLoadoutName)
 	end
 	self.modFlag = true
 
-	local nextLoadout = self:GetLoadoutByName(nextLoadoutName)
 	self:SetActiveLoadout(nextLoadout)
 end
 

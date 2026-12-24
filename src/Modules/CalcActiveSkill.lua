@@ -520,12 +520,17 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeEffect.srcInstance.skillPart = nil
 		activeEffect.srcInstance.skillPartCalcs = nil
 	end
-
-	if (skillTypes[SkillType.RequiresShield] or skillFlags.shieldAttack) and not activeSkill.summonSkill and (not activeSkill.actor.itemList["Weapon 2"] or activeSkill.actor.itemList["Weapon 2"].type ~= "Shield") then
+	if (skillTypes[SkillType.RequiresShield] or skillFlags.shieldAttack) and not activeSkill.summonSkill
+		and (not activeSkill.actor.itemList["Weapon 2"] or (activeSkill.actor.itemList["Weapon 2"].type ~= "Targe"
+			and activeSkill.actor.itemList["Weapon 2"].type ~= "Buckler"
+			and activeSkill.actor.itemList["Weapon 2"].type ~= "Crest Shield"
+			and activeSkill.actor.itemList["Weapon 2"].type ~= "Tower Shield")) then
 		-- Skill requires a shield to be equipped
 		skillFlags.disable = true
 		activeSkill.disableReason = "This skill requires a Shield"
 	end
+
+	local skillStats = calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)
 
 	-- initialize weapon flags
 	activeSkill.weapon1Flags = 0
@@ -545,7 +550,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeSkill.weapon2Flags = 0
 	else
 		-- Set weapon flags
-		local weaponTypes = { not useMainHandMartialWeapon and activeGrantedEffect.weaponTypes or nil }
+		local weaponTypes = { not useMainHandMartialWeapon and not skillTypes[SkillType.RequiresShield] and activeGrantedEffect.weaponTypes or nil }
 		for _, skillEffect in pairs(activeSkill.effectList) do
 			if skillEffect.grantedEffect.support and skillEffect.grantedEffect.weaponTypes then
 				t_insert(weaponTypes, skillEffect.grantedEffect.weaponTypes)
@@ -560,8 +565,14 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		local missingMartialWeapon = useMainHandMartialWeapon and not (mainHand and mainHand.base.weapon)
 		if weapon1Flags and not missingMartialWeapon then
 			if skillFlags.attack or skillFlags.dotFromAttack then
-				-- Concoction skills ignore weapon flags
-				activeSkill.weapon1Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon1Flags
+				-- Concoctions require an empty main hand but supply their own damage and attack time.
+				local baseAttackTime = skillStats.main_hand_base_weapon_attack_duration_ms
+				if weapon1Flags == ModFlag.Unarmed and skillStats.replace_main_hand_unarmed_attack_stats_with_nothing_type == 1 and (baseAttackTime or 0) > 0 then
+					skillFlags.replaceUnarmed = true
+					activeSkill.skillData.attackTime = baseAttackTime
+				else
+					activeSkill.weapon1Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon1Flags
+				end
 				skillFlags.weapon1Attack = true
 				if weapon1Info.melee and skillFlags.melee then
 					skillFlags.projectile = nil
@@ -581,7 +592,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					-- Skill requires a different compatible off hand weapon to main hand weapon
 					skillFlags.disable = true
 					activeSkill.disableReason = activeSkill.disableReason or "Weapon Types Need to be Different"
-				elseif skillFlags.attack or skillFlags.dotFromAttack then
+				elseif not skillFlags.replaceUnarmed and (skillFlags.attack or skillFlags.dotFromAttack) then
 					activeSkill.weapon2Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon2Flags
 					skillFlags.weapon2Attack = true
 				end
@@ -600,7 +611,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 
 	-- Apply skill flags from the selected stat set.
-	for stat, statValue in pairs(calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)) do
+	for stat, statValue in pairs(skillStats) do
 		local map = activeGrantedEffect.statMap[stat]
 		if statValue ~= 0 and map then
 			if map.skillFlag then
@@ -956,7 +967,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 
 	-- Hollow Palm Technique added phys for skills that would use Quarterstaff
-	if activeSkill.actor.modDB.conditions.HollowPalm and not (skillModList:Flag(nil, "UseFacebreakerItemDamage") and activeEffect.grantedEffect.weaponTypes and activeEffect.grantedEffect.weaponTypes["One Hand Mace"]) and ((activeEffect.grantedEffect.weaponTypes and activeEffect.grantedEffect.weaponTypes.Staff) or skillModList:Flag(activeSkill.skillCfg, "UseHollowPalmDamage")) then
+	if activeSkill.actor.modDB.conditions.HollowPalm and not (skillModList:Flag(nil, "UseFacebreakerItemDamage") and activeEffect.grantedEffect.weaponTypes and activeEffect.grantedEffect.weaponTypes["One Hand Mace"]) and ((activeEffect.grantedEffect.weaponTypes and activeEffect.grantedEffect.weaponTypes.Quarterstaff) or skillModList:Flag(activeSkill.skillCfg, "UseHollowPalmDamage")) then
 		local gemLevel = activeEffect.level
 		local physMin = data.hollowPalmAddedPhys[gemLevel and gemLevel or 1][1]
 		local physMax = data.hollowPalmAddedPhys[gemLevel and gemLevel or 1][2]

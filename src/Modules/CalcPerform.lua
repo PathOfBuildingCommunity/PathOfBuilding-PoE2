@@ -470,7 +470,7 @@ local function doActorAttribsConditions(env, actor)
 	local condList = modDB.conditions
 
 	-- Set conditions
-	if (actor.itemList["Weapon 2"] and actor.itemList["Weapon 2"].type == "Shield") then
+	if actor.itemList["Weapon 2"] and (actor.itemList["Weapon 2"].type == "Targe" or actor.itemList["Weapon 2"].type == "Buckler" or actor.itemList["Weapon 2"].type == "Crest Shield" or actor.itemList["Weapon 2"].type == "Tower Shield") then
 		condList["UsingShield"] = true
 	elseif (actor.itemList["Weapon 2"] and actor.itemList["Weapon 2"].type == "Focus") then
 		condList["UsingFocus"] = true
@@ -589,6 +589,9 @@ local function doActorAttribsConditions(env, actor)
 			end
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
+			end
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+				condList["UsedGlorySkillInPast20Sec"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
 				condList["Channelling"] = true
@@ -870,6 +873,12 @@ local function doActorMisc(env, actor)
 			local effect = m_floor(30 * (1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100))
 			modDB:NewMod("PhysicalDamageGainAsChaos", "BASE", effect, "Chaotic Might")
 		end
+		if modDB:Flag(nil, "Bloodwell") then
+			local maxCharges = env.itemModDB.multipliers["ManaFlask2MaxCharges"] or 0
+			local charges = m_min(env.modDB:Override(nil, "BloodwellChargesConsumed") or maxCharges, maxCharges)
+			local effectMod = 1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100
+			modDB:NewMod("DamageGainAsPhysical", "BASE", m_floor(charges * data.gameConstants["BloodwellMagnitudePerChargesMultiplier"] * effectMod), "Bloodwell")
+		end
 		if modDB:Flag(nil, "Adrenaline") then
 			local effectMod = 1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100
 			modDB:NewMod("Damage", "INC", m_floor(100 * effectMod), "Adrenaline")
@@ -920,10 +929,15 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
 			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
-			local chaosHitEffect = modDB:Max(nil, "WitherChaosHitEffectStack")
-			if chaosHitEffect then
+			local playerEffect = modDB:Max(nil, "WitherPlayerEffectStack")
+			if playerEffect then
 				local playerStackLimit = enemyDB:Override(nil, "WitheredStacksFromYou") or 10
-				enemyDB:NewMod("ChaosDamageTaken", "INC", chaosHitEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				if modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
+					enemyDB:NewMod("ChaosDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
+				if modDB:Flag(nil, "WitheredAddsFireHitDamageTaken") then
+					enemyDB:NewMod("FireDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
 			end
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
@@ -1481,11 +1495,11 @@ function calcs.perform(env, skipEHP)
 		for _, v in ipairs(conditions) do
 			local conditionName = string.format("Condition:%s", v.condition)
 			if v.applyToEnemy then
-				enemyDB:NewMod(v.condition, "FLAG", true)
-				enemyDB:NewMod(conditionName, "FLAG", true)
+				enemyDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				enemyDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			else
-				modDB:NewMod(v.condition, "FLAG", true)
-				modDB:NewMod(conditionName, "FLAG", true)
+				modDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				modDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			end
 		end
 	end
@@ -1937,13 +1951,17 @@ function calcs.perform(env, skipEHP)
 		for _, item in ipairs(orderedFlasks) do
 			flaskBuffsPerBase[item.baseName] = flaskBuffsPerBase[item.baseName] or {}
 			flaskBuffsPerBaseNonPlayer[item.baseName] = flaskBuffsPerBaseNonPlayer[item.baseName] or {}
-			flaskConditions["UsingFlask"] = true
-			flaskConditions["Using"..item.baseName:gsub("%s+", "")] = true
+			-- Mana flasks without recovery can be used, but never have an active flask effect
+			local hasFlaskEffect = item.flaskData.manaTotal ~= 0
+			if hasFlaskEffect then
+				flaskConditions["UsingFlask"] = true
+				flaskConditions["Using"..item.baseName:gsub("%s+", "")] = true
+			end
 			if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 				flaskConditions["UsingLifeFlask"] = true
 			end
 			if item.base.flask.mana then
-				flaskConditions["UsingManaFlask"] = true
+				flaskConditions[hasFlaskEffect and "UsingManaFlask" or "UsedManaFlaskInPast8Sec"] = true
 			end
 			if not onlyRecovery and not modDB:Flag(nil, "FlasksDoNotApplyToPlayer") then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
@@ -1953,7 +1971,7 @@ function calcs.perform(env, skipEHP)
 					addFlaskGuard("Mana", item)
 				end
 			end
-			
+
 			if onlyRecovery then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 					calcFlaskMods(item, "LifeFlask", calcFlaskRecovery("Life", item), {}, nil, flaskBuffs, flaskBuffsPerBase, onlyRecovery, checkNonRecoveryFlasksForMinions, flaskBuffsNonPlayer, flaskBuffsPerBaseNonPlayer)
@@ -2147,6 +2165,7 @@ function calcs.perform(env, skipEHP)
 			end
 		end
 		local ignoreAttrReq = modDB:Flag(nil, "IgnoreAttributeRequirements")
+		local ignoreMainHandStr = modDB:Flag(nil, "IgnoreMainHandStrRequirement")
 		local strengthSatisfiesMeleeFlag = modDB:Flag(nil, "StrengthSatisfiesMeleeWeaponsAndSkills")
 		for _, attr in ipairs(attrTable) do
 			local breakdownAttr = attr
@@ -2167,7 +2186,9 @@ function calcs.perform(env, skipEHP)
 					local req = 0
 					if reqSource.source == "Item" then
 						if reqSource.sourceItem.base.weapon then
-							req = m_floor(reqSource[attr] * reqMultWeapon)
+							if not (ignoreMainHandStr and attr == "Str" and reqSource.sourceSlot == "Weapon 1") then
+								req = m_floor(reqSource[attr] * reqMultWeapon)
+							end
 						else
 							req = m_floor(reqSource[attr] * reqMultItem)
 						end
@@ -2841,8 +2862,8 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.skillModList:Flag(nil, "Condition:CanWither") or (activeSkill.minion and env.minion and env.minion.modDB:Flag(nil, "Condition:CanWither")) then
 			local effect = activeSkill.minion and 5 or m_floor(5 * (1 + modDB:Sum("INC", nil, "WitherEffect") / 100))
 			modDB:NewMod("WitherEffectStack", "MAX", effect)
-			if not activeSkill.minion and modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
-				modDB:NewMod("WitherChaosHitEffectStack", "MAX", effect)
+			if not activeSkill.minion then
+				modDB:NewMod("WitherPlayerEffectStack", "MAX", effect)
 			end
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
@@ -3220,7 +3241,8 @@ function calcs.perform(env, skipEHP)
 			if grantedEffect then
 				calcs.mergeSkillInstanceMods(env, gemModList, {
 					grantedEffect = grantedEffect,
-					level = value.level,
+					level = value.level or 1,
+					useDefaultCurseStats = not value.level,
 					quality = 0,
 				})
 				local curseModList = { }
@@ -3734,7 +3756,7 @@ function calcs.perform(env, skipEHP)
 		local effect = 0
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
 			if source == "Config" then
-				-- Config exposure is a generic 20% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
+				-- Config exposure is a generic 30% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
 				if activeSkill.skillModList:HasMod("BASE", activeSkill.skillCfg, element.."ExposureChance") or activeSkill.skillModList:HasMod("FLAG", activeSkill.skillCfg, "InflictExposure") then
 					effect = m_max(effect, activeSkill.skillModList:Sum("INC", { source = "Skill" }, element.."ExposureEffect"))
 				end

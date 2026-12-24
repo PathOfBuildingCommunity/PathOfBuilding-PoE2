@@ -13,8 +13,16 @@ itemLib = { }
 
 local function getCharacterMeleeSkillClass(item)
 	local base = item and item.base
-	if base and base.type == "Shield" then
-		return base.tags.buckler and "Buckler" or base.tags.targe and "Targe" or base.tags.crest and "CrestShield" or "TowerShield"
+	if base and base.type == "Buckler" then
+		return "Buckler"
+	elseif base and base.type == "Targe" then
+		return "Targe"
+	elseif base and base.type == "Crest Shield" then
+		return "CrestShield"
+	elseif base and base.type == "Tower Shield" then
+		return "TowerShield"
+	elseif base and base.type == "Quarterstaff" then
+		return "Warstaff"
 	elseif base and base.type == "Trap" then
 		-- CharacterMeleeSkills uses the game's item class ID for traps.
 		return "TrapTool"
@@ -86,7 +94,7 @@ function itemLib.getDefaultSkills(mainItem, offItem)
 	if mainDisplay and (not mainDisplay.offHandOnly or mainGranted) then
 		mainSkills = applyDisplaySkill(mainSkills, mainDisplay, mainDisabled)
 	end
-	if offItem and offItem.type == "Shield" then
+	if offItem and offItem.base.tags.shield then
 		-- Legacy and runemastered shields can override their class's grant.
 		if not offDisplay or offDisabled then
 			offSkills = noDefaultSkills
@@ -388,9 +396,7 @@ end
 
 -- Returns the mods that can be crafted on items of a base
 function itemLib.getAffixPool(base)
-	return (base.subType and data.itemMods[base.type .. base.subType])
-		or data.itemMods[base.type]
-		or data.itemMods.Item
+	return data.itemMods[base.type] or data.itemMods.Item
 end
 
 -- Returns the lines that a mod line can roll as when its value is shown as a name, e.g. "Legacy of (1-14)"

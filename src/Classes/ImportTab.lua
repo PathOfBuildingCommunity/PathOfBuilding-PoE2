@@ -1203,19 +1203,20 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 
 	-- Item-triggered skills are excluded from gemForBaseName because their names can
 	-- overlap with normal gems. Resolve only unambiguous grants from equipped items.
-	local itemTriggeredGems = { }
+	local itemTriggeredSkills = { }
 	for _, slot in pairs(itemsTab.slots) do
 		local item = itemsTab.items[slot.selItemId]
 		for _, grant in ipairs(item and item.grantedSkills or { }) do
 			local effect = self.build.data.skills[grant.skillId]
 			local gemId = effect and self.build.data.gemForSkill[effect]
 			local gem = gemId and self.build.data.gems[gemId]
-			if gem and gem.uniqueTriggered then
-				local name = gem.name:lower()
-				if itemTriggeredGems[name] == nil then
-					itemTriggeredGems[name] = gemId
-				else
-					itemTriggeredGems[name] = false
+			if effect and effect.fromItem and (not gem or gem.uniqueTriggered) then
+				local name = (gem or effect).name:lower()
+				local existing = itemTriggeredSkills[name]
+				if existing == nil then
+					itemTriggeredSkills[name] = grant
+				elseif existing and existing.skillId ~= grant.skillId then
+					itemTriggeredSkills[name] = false
 				end
 			end
 		end
@@ -1224,9 +1225,6 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 	local funcGetGemInstance = function(skillData)
 		local typeLine = sanitiseText(skillData.typeLine) .. (skillData.support and " Support" or "")
 		local gemId = self.build.data.gemForBaseName[typeLine:lower()]
-		if not gemId and not skillData.support then
-			gemId = itemTriggeredGems[typeLine:lower()]
-		end
 
 		if typeLine:match("^Spectre:") then
 			gemId = "Metadata/Items/Gems/SkillGemSummonSpectre"
@@ -1244,7 +1242,13 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			gemId = self.build.data.characterMeleeSkills["One Hand Mace"].Any[1].id
 		end
 
-		if gemId then
+		local grant
+		if not gemId and not skillData.support then
+			-- Some item skills (e.g. Crater) have a skill ID but no gem ID.
+			local support = self.build.data.gems[self.build.data.gemForBaseName[typeLine:lower() .. " support"]]
+			grant = itemTriggeredSkills[(support and support.secondaryEffectName or typeLine):lower()]
+		end
+		if gemId or grant then
 			local gemInstance = { level = 20, quality = 0, enabled = true, enableGlobal1 = true, enableGlobal2 = true, count = 1,  gemId = gemId }
 			gemInstance.support = skillData.support
 			gemInstance.corrupted = skillData.corrupted
@@ -1295,8 +1299,14 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				end
 			end
 
-			gemInstance.nameSpec = self.build.data.gems[gemId].name
-			for _, property in pairs(skillData.properties) do
+			if grant then
+				gemInstance.skillId = grant.skillId
+				gemInstance.nameSpec = self.build.data.skills[grant.skillId].name
+				gemInstance.level = grant.level
+			else
+				gemInstance.nameSpec = self.build.data.gems[gemId].name
+			end
+			for _, property in pairs(skillData.properties or { }) do
 				if property.name == "Level" then
 					if skillData.properties[_ + 1] and skillData.properties[_ + 1].values[1][1]:match("(%d+) Level[s]? from Gem") then
 						gemInstance.level = tonumber(skillData.properties[_ + 1].values[1][1]:match("(%d+) Level[s]? from Gem"))
@@ -1554,6 +1564,12 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 			local mod = findItemMod(itemMod.id)
 			-- Describe the stats as non-advanced lines
 			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local radiusPrefix = mod and data.jewelRadiusNodeTypePrefixes[mod.nodeType]
+			if radiusPrefix then
+				for i, line in ipairs(lines) do
+					lines[i] = radiusPrefix .. line
+				end
+			end
 			local advancedLines, ranges = getAdvancedModLines(mod, lines)
 			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
 			for i, line in ipairs(advancedLines) do
@@ -1597,7 +1613,12 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				return
 			end
 		elseif itemData.inventoryId == "PassiveJewels" then
-			slotName = "Jewel ".. self.build.latestTree.jewelSlots[itemData.x + 1]
+			local socketNodeId = itemData.x and self.build.latestTree.jewelSlots[itemData.x + 1]
+			if socketNodeId then
+				slotName = "Jewel " .. socketNodeId
+			else
+				ConPrintf("Unrecognised jewel socket index in imported item: %s", tostring(itemData.x))
+			end
 		elseif itemData.inventoryId == "Flask" then
 			if itemData.x > 1 then
 				slotName = "Charm " .. (itemData.x - 1)
@@ -1629,17 +1650,16 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		end
 	else
 		item.name = sanitiseText(itemData.typeLine)
-		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
-			local s, e = item.name:find(baseName, 1, true)
-			if s and not self.build.data.renamedBases[baseName] then
-				item.baseName = baseName
-				item.namePrefix = item.name:sub(1, s - 1)
-				item.nameSuffix = item.name:sub(e + 1)
-				item.type = baseList[1].type
-				break
-			end
-		end
+		item.baseName = sanitiseText(itemData.baseType)
 		item.base = self.build.data.getItemBase(item.baseName)
+		if item.base then
+			local s, e = item.name:find(item.baseName, 1, true)
+			item.namePrefix = item.name:sub(1, s - 1)
+			item.nameSuffix = item.name:sub(e + 1)
+			item.type = item.base.type
+		else
+			ConPrintf("Unrecognised base in imported item: %s", item.name)
+		end
 	end
 	if not item.base or not item.rarity then
 		return

@@ -2,6 +2,8 @@
 -- Game data (c) Grinding Gear Games
 
 -- Affinity bonuses in the order they are granted per Equipped Item with a modifier of the given tag.
+
+-- spell-checker: disable
 return {
 	["greater aegis affinity"] = {
 		"15% of Elemental Damage taken Recouped as Energy Shield",
@@ -14,10 +16,10 @@ return {
 		["tag"] = "energy_shield",
 	},
 	["greater agility affinity"] = {
-		"15% increased Slowing Potency of Debuffs on You",
+		"15% reduced Slowing Potency of Debuffs on You",
 		"Debuffs on you expire 20% faster",
 		"4% increased Movement Speed",
-		"Buffs on you expire 20% faster",
+		"Buffs on you expire 10% slower",
 		"Ignore all Movement Penalties from Armour",
 		"6% increased Skill Speed",
 		"When you stop Sprinting, gain Onslaught for 4 seconds if you were Sprinting for at least 4 seconds",
@@ -48,7 +50,7 @@ return {
 		"16% increased Cost Efficiency of Attacks",
 		"20% increased Accuracy Rating",
 		"12% increased Area of Effect for Attacks",
-		"1% increased Attack per Attack used Recently, up to a maximum of 12%",
+		"1% increased Attack Speed per Attack used Recently, up to 12%",
 		"Cannot be Light Stunned while Attacking",
 		"+1 to Level of all Attack Skills",
 		["tag"] = "attack",
@@ -114,7 +116,7 @@ return {
 		["tag"] = "cold",
 	},
 	["greater impact affinity"] = {
-		"50% increased Duration of Bleeding on You",
+		"50% reduced Duration of Bleeding on You",
 		"40% increased Stun Buildup",
 		"20% increased Global Physical Damage",
 		"Gain 10% of Damage as Extra Physical Damage",
@@ -158,7 +160,7 @@ return {
 		"33% reduced Magnitude of Ignite on you",
 		"+1% to Maximum Fire Resistance",
 		"Gain 10% of Damage as Extra Fire Damage",
-		"",
+		"Hits Ignore enemy Fire Resistance",
 		"Fire Skills Cover Enemies in Ash for 4 seconds on Hit",
 		"+1 to Level of all Fire Skills",
 		["tag"] = "fire",
@@ -325,7 +327,7 @@ return {
 	},
 	["moderate agility affinity"] = {
 		"3% increased Movement Speed",
-		"Buffs on you expire 10% faster",
+		"Buffs on you expire 5% slower",
 		"Remove a random Ailment when you start Sprinting",
 		"8% increased Movement Speed while Sprinting",
 		"Cannot be Heavy Stunned while Sprinting if you've been Hit Recently",
@@ -333,7 +335,7 @@ return {
 	},
 	["moderate alacrity affinity"] = {
 		"3% increased Movement Speed",
-		"10% increased Slowing Potency of Debuffs on You",
+		"10% reduced Slowing Potency of Debuffs on You",
 		"10% increased Cooldown Recovery Rate",
 		"5% increased Cooldown Recovery Rate per different Skill with a Cooldown you've used Recently",
 		"10% increased Damage with Hits per different Skill on Cooldown",
@@ -460,7 +462,7 @@ return {
 		["tag"] = "chaos",
 	},
 	["moderate flow affinity"] = {
-		"Skills lose Combo 20% faster",
+		"Skills lose Combo 20% slower",
 		"20% chance to build an additional Combo on Hit",
 		"4% increased Attack Speed",
 		"Skills deal 4% increased Damage per Combo consumed",
@@ -548,7 +550,7 @@ return {
 		["tag"] = "resistance",
 	},
 	["moderate lancing affinity"] = {
-		"Maim targets you Extract Impale from for 0 seconds",
+		"Maim targets you Extract Impale from for 4 seconds",
 		"12% increased Global Physical Damage",
 		"12% increased Impale Magnitude",
 		"You can apply +3 Maximum Impales on targets",
@@ -558,7 +560,7 @@ return {
 	["moderate leadership affinity"] = {
 		"Minions have 12% increased maximum Life",
 		"Minions have 15% additional Physical Damage Reduction",
-		"Minions Regenerate 0.05% of maximum Life per second",
+		"Minions Regenerate 1% of maximum Life per second",
 		"Minions have +11% to Chaos Resistance",
 		"12% increased Reservation Efficiency of Minion Skills",
 		["tag"] = "minion",

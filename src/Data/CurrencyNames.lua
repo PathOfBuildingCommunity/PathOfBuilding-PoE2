@@ -90,6 +90,8 @@ return {
 	["Metadata/Items/Currency/CurrencyBreachUpgradeUniqueLightning"] = "Blessing of Esh",
 	["Metadata/Items/Currency/CurrencyBreachUpgradeUniquePhysical"] = "Blessing of Uul-Netol",
 	["Metadata/Items/Currency/CurrencyConflictOrb"] = "Orb of Conflict",
+	["Metadata/Items/Currency/CurrencyConquerorsBloodboundEssence"] = "Bloodbound Essence",
+	["Metadata/Items/Currency/CurrencyConquerorsSanguarEssence"] = "Essence of the Sanguar",
 	["Metadata/Items/Currency/CurrencyConvertStrongboxToNormal"] = "[DNT-UNUSED] Box Scour",
 	["Metadata/Items/Currency/CurrencyConvertToNormal"] = "Orb of Scouring",
 	["Metadata/Items/Currency/CurrencyCorrupt"] = "Vaal Orb",
