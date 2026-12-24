@@ -425,6 +425,12 @@ describe("TestSkills", function()
 		assert.is_true(#build.controls.mainSkillMinionSkill.list > 0, "minion skill dropdown should have entries")
 	end)
 
+	it("scales the swarm attack's Armour Break with the summoning gem level", function()
+		build.skillsTab:PasteSocketGroup("Ravenous Swarm 20/0  1")
+		recalculate()
+		assert.are.equals(127, build.calcsTab.mainOutput.Minion.ArmourBreakPerHit)
+	end)
+
 	it("applies temporary minion effects only to minion skills with a duration", function()
 		build.configTab.input.customMods = "Temporary Minion Skills have +2 to Limit of Minions summoned"
 		build.configTab:BuildModList()

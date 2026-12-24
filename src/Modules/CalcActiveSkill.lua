@@ -1198,6 +1198,7 @@ function calcs.createMinionSkills(env, activeSkill)
 			t_insert(skillIdList, skillId)
 		end
 	end
+	local builtInSkillCount = #skillIdList
 	for _, skill in ipairs(activeSkill.skillModList:List(activeSkill.skillCfg, "ExtraMinionSkill")) do
 		if not skill.minionList or isValueInArray(skill.minionList, minion.type) then
 			t_insert(skillIdList, skill.skillId)
@@ -1220,8 +1221,16 @@ function calcs.createMinionSkills(env, activeSkill)
 		else
 			activeEffect.statSet = { index = calcs.resolveStatSetIndex(activeEffect.grantedEffect, minionStatSetLookup, skillIndex) }
 		end
-		if #activeEffect.grantedEffect.levels > 1 then
-			for level, levelData in ipairs(activeEffect.grantedEffect.levels) do
+		local summon = activeSkill.activeEffect
+		local levels = activeEffect.grantedEffect.levels
+		-- Some built-in skills have one rank per summon level and no monster level thresholds.
+		-- The monster level lookup would always choose their last rank.
+		if skillIndex <= builtInSkillCount and #levels > 1 and levels[#levels].levelRequirement == 0
+			and #levels == #summon.grantedEffect.levels and summon.grantedEffect.minionList
+			and isValueInArray(summon.grantedEffect.minionList, minion.type) then
+			activeEffect.level = m_min(summon.level, #levels)
+		elseif #levels > 1 then
+			for level, levelData in ipairs(levels) do
 				if levelData.levelRequirement > minion.level then
 					break
 				else
