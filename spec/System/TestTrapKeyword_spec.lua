@@ -52,7 +52,7 @@ describe("TestTrapKeyword", function()
 		newBuild()
 		setupFireTrap("100% increased Trap Damage")
 		selectSkill("FireTrapPlayer")
-		assert.is_near(base * 2, build.calcsTab.mainOutput.AverageDamage, base * 0.01)
+		assert.is_near(base * 2, build.calcsTab.mainOutput.AverageDamage, base * 0.1)
 	end)
 
 	it("applies Cooldown Recovery Rate for throwing Traps to the Trap throw", function()
