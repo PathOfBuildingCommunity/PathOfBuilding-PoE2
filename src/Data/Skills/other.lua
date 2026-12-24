@@ -28701,6 +28701,9 @@ skills["InfernalStepPlayer"] = {
 				["passions_rebuke_base_flicker_count"] = {
 					skill("baseFlickers", nil)
 				},
+				["base_skill_show_average_damage_instead_of_dps"] = {
+					-- Override
+				},
 			},
 			baseFlags = {
 				area = true, -- is_area_damage stat

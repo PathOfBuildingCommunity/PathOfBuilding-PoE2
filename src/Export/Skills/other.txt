@@ -2078,6 +2078,9 @@ statMap = {
 	["passions_rebuke_base_flicker_count"] = {
 		skill("baseFlickers", nil)
 	},
+	["base_skill_show_average_damage_instead_of_dps"] = {
+		-- Override
+	},
 },
 #mods
 #skillEnd
