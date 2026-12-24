@@ -2102,7 +2102,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
 	end
 
-	-- add isQuestFlagNode warning messaje
+	-- add isQuestFlagNode warning message
 	if node.isQuestFlagNode then
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, "^1This node is a quest flag node and may have special allocation requirements in game.")
