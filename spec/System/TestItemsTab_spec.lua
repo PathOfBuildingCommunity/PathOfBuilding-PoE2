@@ -16,6 +16,24 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("counts the reflected ring's corruption for Kalandra's Touch", function()
+		newBuild()
+		local function equipRing(slot, raw)
+			local ring = new("Item"):Item(raw)
+			build.itemsTab:AddItem(ring, true)
+			build.itemsTab.slots[slot]:SetSelItemId(ring.id)
+			build.buildFlag = true
+			runCallback("OnFrame")
+		end
+		equipRing("Ring 1", "Rarity: Unique\nKalandra's Touch\nRing\nReflects opposite Ring\nMirrored")
+		assert.are.equal(0, build.calcsTab.mainEnv.modDB:GetMultiplier("NonCorruptedItem"))
+		equipRing("Ring 2", "Rarity: Normal\nGold Ring")
+		assert.are.equal(2, build.calcsTab.mainEnv.modDB:GetMultiplier("NonCorruptedItem"))
+		equipRing("Ring 2", "Rarity: Normal\nGold Ring\nCorrupted")
+		assert.are.equal(2, build.calcsTab.mainEnv.modDB:GetMultiplier("CorruptedItem"))
+		assert.are.equal(0, build.calcsTab.mainEnv.modDB:GetMultiplier("NonCorruptedItem"))
+	end)
+
 	it("applies a sixth active charm and caps charm capacity at six", function()
 		local itemsTab = build.itemsTab
 		local baseFireResist = build.calcsTab.mainOutput.FireResist
