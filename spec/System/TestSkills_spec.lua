@@ -2529,6 +2529,21 @@ describe("TestSkills", function()
 		})
 	end)
 
+	it("applies skill level modifiers matching its skill types to an item-granted skill without a gem", function()
+		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 19 Elemental Discharge\n+3 to Level of all Spell Skills\n+1 to Level of all Cold Skills")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", item)
+		assert.is_not_nil(grantedGroup)
+		local activeEffect = grantedGroup.displaySkillList[1].activeEffect
+		assert.are.equals("TriggeredElementalDischargeOnConsumeIgnitePlayer", activeEffect.grantedEffect.id)
+		assert.is_nil(activeEffect.gemData)
+		-- Elemental Discharge is a Fire Spell, so only the Spell levels apply
+		assert.are.equals(22, activeEffect.level)
+	end)
+
 	it("does not cache untouched generated skill groups", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball")
 		build.itemsTab:AddItem(item, true)
