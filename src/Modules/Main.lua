@@ -49,6 +49,13 @@ local tempTable2 = { }
 
 main = new("ControlHost"):ControlHost()
 
+local function parsePowerReportWorkers(value)
+	local count = tonumber(value)
+	if count and count >= 1 and count <= 4 and count == m_floor(count) then
+		return count
+	end
+end
+
 function main:Init()
 	self:DetectUnicodeSupport()
 	self.modes = { }
@@ -95,6 +102,7 @@ function main:Init()
 	self.buildSortMode = "NAME"
 	self.connectionProtocol = 0
 	self.nodePowerTheme = "RED/BLUE"
+	self.powerReportWorkers = 1
 	self.colorPositive = defaultColorCodes.POSITIVE
 	self.colorNegative = defaultColorCodes.NEGATIVE
 	self.colorHighlight = defaultColorCodes.HIGHLIGHT
@@ -145,6 +153,13 @@ function main:Init()
 
 	if self.userPath then
 		self:ChangeUserPath(self.userPath, ignoreBuild)
+	end
+	-- Sample once so changing the saved option takes effect on the next launch.
+	self.activePowerReportWorkers = POB_POWER_REPORT_CALCULATOR and 1
+		or parsePowerReportWorkers(os.getenv("POB_POWER_REPORT_WORKERS")) or self.powerReportWorkers
+	if self.activePowerReportWorkers > 1 then
+		self.powerReportPool = LoadModule("Modules/PowerReportWorker")
+		self.powerReportPool.Warm(self.activePowerReportWorkers - 1)
 	end
 
 	---@type ItemDBData
@@ -368,6 +383,9 @@ function main:CanExit()
 end
 
 function main:Shutdown()
+	if self.powerReportPool then
+		self.powerReportPool.Shutdown()
+	end
 	self:CallMode("Shutdown")
 	self:SaveSettings()
 end
@@ -612,6 +630,7 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.nodePowerTheme then
 					self.nodePowerTheme = node.attrib.nodePowerTheme
 				end
+				self.powerReportWorkers = parsePowerReportWorkers(node.attrib.powerReportWorkers) or 1
 				if node.attrib.colorPositive then
 					updateColorCode("POSITIVE", node.attrib.colorPositive)
 					self.colorPositive = node.attrib.colorPositive
@@ -809,6 +828,7 @@ function main:SaveSettings()
 		proxyURL = launch.proxyURL,
 		buildPath = (self.buildPath ~= self.defaultBuildPath and self.buildPath or nil),
 		nodePowerTheme = self.nodePowerTheme,
+		powerReportWorkers = tostring(self.powerReportWorkers),
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
 		colorHighlight = self.colorHighlight,
@@ -896,6 +916,7 @@ function main:OpenOptionsPopup(savedState)
 	-- NOTE: update both this and the `controls.cancel` section below, when adding new options
 	savedState = savedState or {
 		nodePowerTheme = self.nodePowerTheme,
+		powerReportWorkers = self.powerReportWorkers,
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
 		colorHighlight = self.colorHighlight,
@@ -923,7 +944,7 @@ function main:OpenOptionsPopup(savedState)
 	}
 
 	-- NOTE: Height needs to be adjusted if more menu options are added
-	local oneColumnHeightReq = 850 -- Min height required to not split menu into two columns
+	local oneColumnHeightReq = 876 -- Min height required to not split menu into two columns
 	local columnWidth = 600
 
 	local startingY = 20
@@ -1027,6 +1048,18 @@ function main:OpenOptionsPopup(savedState)
 	controls.nodePowerThemeLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.nodePowerTheme, "LEFT" }, { defaultLabelSpacingPx, 0, 0, 16 }, "^7Node Power colours:")
 	controls.nodePowerTheme.tooltipText = "Changes the colour scheme used for the node power display on the passive tree."
 	controls.nodePowerTheme:SelByValue(self.nodePowerTheme, "theme")
+
+	nextRow()
+	controls.powerReportWorkers = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" },
+		{ currentX + defaultLabelPlacementX, currentY, 48, 18 }, { "1", "2", "3", "4" }, function(_, value)
+		self.powerReportWorkers = tonumber(value)
+	end)
+	controls.powerReportWorkers:SelByValue(tostring(self.powerReportWorkers))
+	controls.powerReportWorkersLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.powerReportWorkers, "LEFT" },
+		{ defaultLabelSpacingPx, 0, 0, 16 }, "^7Power Report workers:")
+	controls.powerReportWorkersRestart = new("LabelControl"):LabelControl({ "LEFT", controls.powerReportWorkers, "RIGHT" },
+		{ 8, 0, 0, 16 }, "^7Restart required to take effect")
+	controls.powerReportWorkers.tooltipText = "With 4 workers, 3 calculate scores and 1 handles the interface.\nExtra workers load in the background and can use several GB of RAM.\nApplies to Hit DPS and Full DPS reports when supported."
 
 	nextRow()
 	controls.colorPositive = new("EditControl"):EditControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, tostring(self.colorPositive:gsub('^(^)', '0')), nil, nil, 8, function(buf)
@@ -1249,6 +1282,7 @@ function main:OpenOptionsPopup(savedState)
 	end)
 	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 45, -10, 80, 20 }, "Cancel", function()
 		self.nodePowerTheme = savedState.nodePowerTheme
+		self.powerReportWorkers = savedState.powerReportWorkers
 		self.colorPositive = savedState.colorPositive
 		updateColorCode("POSITIVE", self.colorPositive)
 		self.colorNegative = savedState.colorNegative
