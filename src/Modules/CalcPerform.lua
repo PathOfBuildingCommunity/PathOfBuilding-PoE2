@@ -590,6 +590,9 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
 			end
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+				condList["UsedGlorySkillInPast20Sec"] = true
+			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
 				condList["Channelling"] = true
 			end
@@ -926,10 +929,15 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
 			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
-			local chaosHitEffect = modDB:Max(nil, "WitherChaosHitEffectStack")
-			if chaosHitEffect then
+			local playerEffect = modDB:Max(nil, "WitherPlayerEffectStack")
+			if playerEffect then
 				local playerStackLimit = enemyDB:Override(nil, "WitheredStacksFromYou") or 10
-				enemyDB:NewMod("ChaosDamageTaken", "INC", chaosHitEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				if modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
+					enemyDB:NewMod("ChaosDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
+				if modDB:Flag(nil, "WitheredAddsFireHitDamageTaken") then
+					enemyDB:NewMod("FireDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
 			end
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
@@ -2157,6 +2165,7 @@ function calcs.perform(env, skipEHP)
 			end
 		end
 		local ignoreAttrReq = modDB:Flag(nil, "IgnoreAttributeRequirements")
+		local ignoreMainHandStr = modDB:Flag(nil, "IgnoreMainHandStrRequirement")
 		local strengthSatisfiesMeleeFlag = modDB:Flag(nil, "StrengthSatisfiesMeleeWeaponsAndSkills")
 		for _, attr in ipairs(attrTable) do
 			local breakdownAttr = attr
@@ -2177,7 +2186,9 @@ function calcs.perform(env, skipEHP)
 					local req = 0
 					if reqSource.source == "Item" then
 						if reqSource.sourceItem.base.weapon then
-							req = m_floor(reqSource[attr] * reqMultWeapon)
+							if not (ignoreMainHandStr and attr == "Str" and reqSource.sourceSlot == "Weapon 1") then
+								req = m_floor(reqSource[attr] * reqMultWeapon)
+							end
 						else
 							req = m_floor(reqSource[attr] * reqMultItem)
 						end
@@ -2851,8 +2862,8 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.skillModList:Flag(nil, "Condition:CanWither") or (activeSkill.minion and env.minion and env.minion.modDB:Flag(nil, "Condition:CanWither")) then
 			local effect = activeSkill.minion and 5 or m_floor(5 * (1 + modDB:Sum("INC", nil, "WitherEffect") / 100))
 			modDB:NewMod("WitherEffectStack", "MAX", effect)
-			if not activeSkill.minion and modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
-				modDB:NewMod("WitherChaosHitEffectStack", "MAX", effect)
+			if not activeSkill.minion then
+				modDB:NewMod("WitherPlayerEffectStack", "MAX", effect)
 			end
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
@@ -3230,7 +3241,8 @@ function calcs.perform(env, skipEHP)
 			if grantedEffect then
 				calcs.mergeSkillInstanceMods(env, gemModList, {
 					grantedEffect = grantedEffect,
-					level = value.level,
+					level = value.level or 1,
+					useDefaultCurseStats = not value.level,
 					quality = 0,
 				})
 				local curseModList = { }
@@ -3744,7 +3756,7 @@ function calcs.perform(env, skipEHP)
 		local effect = 0
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
 			if source == "Config" then
-				-- Config exposure is a generic 20% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
+				-- Config exposure is a generic 30% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
 				if activeSkill.skillModList:HasMod("BASE", activeSkill.skillCfg, element.."ExposureChance") or activeSkill.skillModList:HasMod("FLAG", activeSkill.skillCfg, "InflictExposure") then
 					effect = m_max(effect, activeSkill.skillModList:Sum("INC", { source = "Skill" }, element.."ExposureEffect"))
 				end

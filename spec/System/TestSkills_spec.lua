@@ -1605,7 +1605,7 @@ describe("TestSkills", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
 	end)
 
 	it("Test Potent Exposure only scales exposure from supported skills", function()
@@ -1628,7 +1628,7 @@ describe("TestSkills", function()
 		build.configTab.input.conditionEnemyFireExposure = true
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist") < fireResistWithoutPotentExposure)
 	end)
 
@@ -2529,6 +2529,21 @@ describe("TestSkills", function()
 		})
 	end)
 
+	it("applies skill level modifiers matching its skill types to an item-granted skill without a gem", function()
+		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 19 Elemental Discharge\n+3 to Level of all Spell Skills\n+1 to Level of all Cold Skills")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", item)
+		assert.is_not_nil(grantedGroup)
+		local activeEffect = grantedGroup.displaySkillList[1].activeEffect
+		assert.are.equals("TriggeredElementalDischargeOnConsumeIgnitePlayer", activeEffect.grantedEffect.id)
+		assert.is_nil(activeEffect.gemData)
+		-- Elemental Discharge is a Fire Spell, so only the Spell levels apply
+		assert.are.equals(22, activeEffect.level)
+	end)
+
 	it("does not cache untouched generated skill groups", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball")
 		build.itemsTab:AddItem(item, true)
@@ -3016,13 +3031,22 @@ describe("TestSkills", function()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 
-		-- Test general debuff
+		-- Compare damage at full accuracy, then give the enemy enough evasion to avoid attacks.
+		build.configTab.input.enemyEvasion = 0
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.equals(100, build.calcsTab.mainOutput.HitChance)
 		local preParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.is_true(preParryDmg > 0)
+		build.configTab.input.enemyEvasion = 1000
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.is_true(build.calcsTab.mainOutput.HitChance < 100)
 		build.configTab.configSets[1].input.parryActive = true
 		build.configTab:BuildModList()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
+		assert.equals(100, build.calcsTab.mainOutput.HitChance)
 		local postParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.near(preParryDmg * 1.5, postParryDmg, 1e-5)
 		
