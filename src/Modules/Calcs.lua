@@ -196,7 +196,7 @@ local function mergeFullDPSPass(fullDPS, sources, pass)
 					if value > 0 then
 						fullDPS[stat.target] = fullDPS[stat.target] + value * (stat.scaled and actor.count or 1)
 					end
-				elseif stat.mode == "cull" and value > 1 and value > fullDPS[stat.target] then
+				elseif stat.mode == "cull" and (out.TotalDPS or 0) > 0 and value > 1 and value > fullDPS[stat.target] then
 					fullDPS[stat.target] = value
 				end
 			end
