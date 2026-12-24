@@ -1,3 +1,65 @@
+VERSION[0.28.0][2026/12/24]
+
+--- New to Path of Building ---
+* Add support for Cradle of Blood (vaisest)
+* Update 1.0.1 passive tree nodes (trompetin17)
+* Fix Bejewelled 2H Sword Jewel and Rune sockets (liurr90)
+* Add support for various unique lines (vaisest)
+* Add support for Craving Slaughter notable (515k4)
+* Add Skittering Stone minion (515k4)
+* Add support for Waistgate's flask slot modifier (AdamZ-8113)
+* Show DPS for Infernal Step (vaisest)
+* Add support for Enduring Legacy and Ezomyte Standard (Blitz54)
+* Add support for Radiant Grief and Blackflame (vaisest)
+* Add support for Indomitable Will and fix threshold breakdowns (vaisest)
+* Add more support for Treefingers, Ngamahu's Chosen (vaisest)
+* Add support for Unbound Avatar (JoeMarsh)
+* Implement basic breakdown graphs for defences (vaisest)
+
+--- Fixed Crashes ---
+* Fix Abyssal Wasting config crash (vaisest)
+* Fix crash when importing jewel with unknown socket index (MattiaMM)
+* Fix item-granted skill import crashes and preserve socketed supports (AdamZ-8113 and Samusia)
+* Fix crashes when managing linked loadouts (AdamZ-8113)
+
+--- User Interface ---
+* Add Tooltip support for Keywords in Passive Tree (cupkax)
+* Add minimum Runic Ward trade filter (Samusia)
+* Fix pasted item's granted skill showing as an explicit (AdamZ-8113)
+* Fix weapon jewel search (vaisest)
+* Fix resistance breakdown having incorrect numbers (vaisest)
+
+--- Fixed Calculations ---
+* Fix Barrage, Detonating Arrow, Sand Disk skills (AdamZ-8113)
+* Restore Pure Brutality's physical damage multiplier (AdamZ-8113)
+* Update generic Exposure to 30% (JoeMarsh)
+* Fix Full DPS calculations with Hollow Palm Technique (AdamZ-8113)
+* Fix Full DPS calculations losing Charm Slots and Spirit from equipment (AdamZ-8113)
+* Fix default curse values applied by items (AdamZ-8113)
+* Fix Time-lost Jewels with reduced and increased effect (vaisest)
+* Fix incorrect Full DPS previews for builds that scale with the number of allocated passives (AdamZ-8113)
+* Fix skill level modifiers not applying to item-granted skills without a gem (HametAk)
+* Generalize hit frequency mappings for skills that hit at fixed intervals (AdamZ-8113 and rntsza)
+* Fix Swift Affliction I & II, and Acute Affliction duration penalty being applied twice (AdamZ-8113)
+* Fix skills incorrectly missing or having dual wield double hits (vaisest)
+* Fix Avg Burst ignoring main hand and double hits (vaisest)
+* Fix Living Lightning I and II action time and Full DPS calculations (AdamZ-8113)
+* Fix modifiers for targets that are not Poisoned (JoeMarsh)
+* Fix damage conversion result depending on table iteration order (Pyiner)
+
+--- Fixed Behaviours ---
+* Fix Parry to make attacks non-evadeable, fix Pin tooltip (AdamZ-8113)
+* Preserve crossbow skill mana cost when paired ammo skill has no cost (JoeMarsh)
+* Inherently triggered skills without own cost have no cost (HametAk)
+* Fix Shield Darkness Enthroned not working properly (vaisest)
+* Fix Concoction skill damage calculations and add missing skill mechanics (AdamZ-8113)
+
+--- Fixed Bugs ---
+* Fix importing item-triggered skills with socketed supports (Samusia)
+* Fix recalculation bug on skill gem page when dropdown is closed and no skill gems were selected (anycookie112)
+* Fix trade search error for traps due to missing sockets (les0327)
+* Fix importing passive choices not being saved (JoeMarsh)
+
 VERSION[0.27.0][2026/12/20]
 
 --- New to Path of Building ---
