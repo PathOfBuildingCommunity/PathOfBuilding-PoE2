@@ -591,6 +591,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 
 	-- Build calculation output tables
 	self.outputRevision = 1
+	wipeGlobalCache()
 	self.calcsTab:BuildOutput()
 	self:RefreshStatList()
 	self.buildFlag = false
