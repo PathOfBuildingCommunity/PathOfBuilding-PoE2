@@ -30,6 +30,7 @@ describe("TestImportReimport", function()
 			frameType = 0,
 			name = "",
 			typeLine = itemTypeLine,
+			baseType = itemTypeLine,
 			inventoryId = inventoryId,
 			ilvl = DEFAULT_ITEM_LEVEL,
 			properties = {},

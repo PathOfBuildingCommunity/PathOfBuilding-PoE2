@@ -1650,17 +1650,16 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		end
 	else
 		item.name = sanitiseText(itemData.typeLine)
-		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
-			local s, e = item.name:find(baseName, 1, true)
-			if s and not self.build.data.renamedBases[baseName] then
-				item.baseName = baseName
-				item.namePrefix = item.name:sub(1, s - 1)
-				item.nameSuffix = item.name:sub(e + 1)
-				item.type = baseList[1].type
-				break
-			end
-		end
+		item.baseName = sanitiseText(itemData.baseType)
 		item.base = self.build.data.getItemBase(item.baseName)
+		if item.base then
+			local s, e = item.name:find(item.baseName, 1, true)
+			item.namePrefix = item.name:sub(1, s - 1)
+			item.nameSuffix = item.name:sub(e + 1)
+			item.type = item.base.type
+		else
+			ConPrintf("Unrecognised base in imported item: %s", item.name)
+		end
 	end
 	if not item.base or not item.rarity then
 		return
