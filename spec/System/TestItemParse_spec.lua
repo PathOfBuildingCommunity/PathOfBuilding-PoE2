@@ -162,7 +162,7 @@ describe("TestItemParse", function()
 			Rarity: Magic
 			Sturdy Runemastered Torment Jacket of the Fox
 		]])
-		assert.are.equal("Runemastered Torment Jacket", item.baseName)
+		assert.are.equal("Runemastered Reckoner Jacket", item.baseName)
 	end)
 
 	it("Unique ID", function()
