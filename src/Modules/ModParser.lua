@@ -5525,7 +5525,11 @@ local specialModList = {
 		return { mod(firstToUpper(statType) .. "Threshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
 	end,
 	["add (%d+)%% of maximum energy shield to your (%a+) threshold"] = function(num, _, statType)
-		return { mod(firstToUpper(statType) .. "Threshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
+		-- Stun and Ailment are resolved in CalcDefence, as Indomitable Will can make them use Mana instead
+		if statType == "freeze" then
+			return { mod("FreezeThreshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
+		end
+		return { mod(firstToUpper(statType) .. "ThresholdFromEnergyShield", "BASE", num) }
 	end,
 	["(%d+)%% increased maximum life, mana and energy shield"] = function(num) return {
 		mod("Life", "INC", num),
@@ -5608,6 +5612,9 @@ local specialModList = {
 	} end,
 	["phasing while on low life"] = { flag("Condition:Phasing", { type = "Condition", var = "LowLife" }) },
 	["cannot be ignited while on low life"] = { flag("IgniteImmune", { type = "Condition", var = "LowLife" }), },
+	["modifiers which add a percentage of maximum energy shield to your stun or ailment threshold add a percentage of maximum mana to your stun or ailment threshold instead"] = {
+		flag("IndomitableWill"),
+	},
 	["stun threshold is based on energy shield instead of life"] = {
 		flag("StunThresholdBasedOnEnergyShieldInsteadOfLife"),
 		mod("StunThresholdEnergyShieldPercent", "BASE", 100),
@@ -5619,10 +5626,6 @@ local specialModList = {
 	["stun threshold is based on (%d+)%% of your mana instead of life"] = function(num) return {
 		flag("StunThresholdBasedOnManaInsteadOfLife"),
 		mod("StunThresholdManaPercent", "BASE", num),
-	} end,
-	["(%d+)%% of your energy shield is added to your stun threshold"] = function(num) return {
-		flag("AddESToStunThreshold"),
-		mod("ESToStunThresholdPercent", "BASE", num),
 	} end,
 	["gain 1 dark whisper every second there is a cursed enemy in your presence"] = { flag("Condition:CanGainDarkWhispers") },
 	["targets you fully armour break count as on full life"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:FullLife", { type = "Condition", var = "ArmourFullyBroken" }) }) },
