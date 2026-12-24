@@ -63,7 +63,7 @@
 - Fix modifiers for targets that are not Poisoned [\#3059](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3059) ([JoeMarsh](https://github.com/JoeMarsh))
 - Fix damage conversion result depending on table iteration order [\#2588](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2588) ([Pyiner](https://github.com/Pyiner))
 ### Fixed Behaviours
-- Fix Parry to make attacks non-evadeable, fix Pin tooltip [\#3060](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3060) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix Parry to make attacks non-evadable, fix Pin tooltip [\#3060](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3060) ([AdamZ-8113](https://github.com/AdamZ-8113))
 - Preserve crossbow skill mana cost when paired ammo skill has no cost [\#2878](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2878) ([JoeMarsh](https://github.com/JoeMarsh))
 - Inherently triggered skills without own cost have no cost [\#3047](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3047) ([HametAk](https://github.com/HametAk))
 - Fix Shield Darkness Enthroned not working properly [\#3019](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3019) ([vaisest](https://github.com/vaisest))

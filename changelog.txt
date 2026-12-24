@@ -57,7 +57,7 @@ VERSION[0.28.0][2026/12/24]
 * Fix damage conversion result depending on table iteration order (Pyiner)
 
 --- Fixed Behaviours ---
-* Fix Parry to make attacks non-evadeable, fix Pin tooltip (AdamZ-8113)
+* Fix Parry to make attacks non-evadable, fix Pin tooltip (AdamZ-8113)
 * Preserve crossbow skill mana cost when paired ammo skill has no cost (JoeMarsh)
 * Inherently triggered skills without own cost have no cost (HametAk)
 * Fix Shield Darkness Enthroned not working properly (vaisest)
