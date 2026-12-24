@@ -11,6 +11,108 @@ local m_floor = math.floor
 
 itemLib = { }
 
+local function getCharacterMeleeSkillClass(item)
+	local base = item and item.base
+	if base and base.type == "Shield" then
+		return base.tags.buckler and "Buckler" or base.tags.targe and "Targe" or base.tags.crest and "CrestShield" or "TowerShield"
+	elseif base and base.type == "Trap" then
+		-- CharacterMeleeSkills uses the game's item class ID for traps.
+		return "TrapTool"
+	elseif base and base.weapon then
+		return base.subType or base.type
+	end
+	return "Unarmed"
+end
+
+-- The weapon set owns one implicit. Additional distinct grants stay on the item.
+function itemLib.getImplicitDisplaySkill(item, skills)
+	for _, modLine in ipairs(item.implicitModLines) do
+		local display = skills[modLine.line:lower()]
+		if display and item:CheckModLineVariant(modLine) then
+			return display, modLine.disabled
+		end
+	end
+end
+
+local function getDisplaySkill(item)
+	local skills = item and item.base and data.characterSkillDisplayMods[item.base.type]
+	if not skills then return end
+	-- Keep a distinct implicit, but never add the same skill twice or infer a
+	-- missing base grant when a custom item already supplies a replacement.
+	local implicit, disabled = itemLib.getImplicitDisplaySkill(item, skills)
+	for _, skill in ipairs(item.grantedSkills) do
+		local effect = data.skills[skill.skillId]
+		local display = effect and skills["grants skill: " .. effect.name:lower()]
+		if display and (not implicit or display == implicit) then
+			return display, true, true
+		end
+	end
+	if implicit then return implicit, disabled end
+	-- Imports and saved items may omit the built-in skill.
+	for _, line in ipairs(item.base.implicitLines) do
+		local display = skills[line:lower()]
+		if display then return display end
+	end
+end
+
+local noDefaultSkills = { }
+
+-- Never edit the shared lists from CharacterMeleeSkills. A display mod can
+-- suppress a disabled grant or add a skill specific to an individual base.
+local function applyDisplaySkill(skills, display, disabled)
+	if not display.gem then return skills end
+	if disabled then
+		local index = isValueInArray(skills, display.gem)
+		if index then
+			skills = copyTable(skills, true)
+			t_remove(skills, index)
+		end
+	elseif not display.fromWeaponPair then
+		skills = copyTable(skills, true)
+		t_insert(skills, display.gem)
+	end
+	return skills
+end
+
+-- A specific weapon pair replaces the main-hand fallback. The off-hand skill is independent.
+function itemLib.getDefaultSkills(mainItem, offItem)
+	local mainType = getCharacterMeleeSkillClass(mainItem)
+	local offType = getCharacterMeleeSkillClass(offItem)
+	local skills = data.characterMeleeSkills[mainType]
+	local mainSkills = skills and (skills[offType] or skills.Any) or noDefaultSkills
+	local offSkills = data.characterMeleeSkills.Any[offType] or noDefaultSkills
+	local mainDisplay, mainDisabled, mainGranted = getDisplaySkill(mainItem)
+	local offDisplay, offDisabled = getDisplaySkill(offItem)
+	if mainDisplay and (not mainDisplay.offHandOnly or mainGranted) then
+		mainSkills = applyDisplaySkill(mainSkills, mainDisplay, mainDisabled)
+	end
+	if offItem and offItem.type == "Shield" then
+		-- Legacy and runemastered shields can override their class's grant.
+		if not offDisplay or offDisabled then
+			offSkills = noDefaultSkills
+		elseif offDisplay.gem ~= offSkills[1] then
+			offSkills = { offDisplay.gem }
+		end
+	elseif offDisplay then
+		-- Dual-wield skills can belong to the main-hand pair despite appearing on the off hand.
+		if offDisplay.offHandOnly and offDisplay.fromWeaponPair and isValueInArray(mainSkills, offDisplay.gem) then
+			mainSkills = applyDisplaySkill(mainSkills, offDisplay, offDisabled)
+		else
+			offSkills = applyDisplaySkill(offSkills, offDisplay, offDisabled)
+		end
+	end
+	return mainSkills, offSkills, mainDisplay, offDisplay
+end
+
+local runeforgedPrefixes = { "Runeforged", "Runemastered", "Runefather's" }
+function itemLib.getRuneforgedPrefix(baseName)
+	for _, prefix in ipairs(runeforgedPrefixes) do
+		if baseName:sub(1, #prefix + 1) == prefix .. " " then
+			return prefix
+		end
+	end
+end
+
 local function addRuneforgingBaseMappings(item, bases)
 	-- Older records can omit the current variant's base tag and rely on the header.
 	-- Make that fallback explicit so switching back from a crafted base is stable.
@@ -33,10 +135,14 @@ local function addRuneforgingBaseMappings(item, bases)
 		baseLine.baseVariantList = { [1] = true }
 	end
 	item.baseList = { }
+	item.baseTypeIds = { }
 	for baseId, base in ipairs(bases) do
 		t_insert(item.baseList, base.variantName)
+		item.baseTypeIds[baseId] = base.base.id
 		if baseId > 1 then
-			item.baseLines[base.name] = { line = base.name, baseVariantList = { [baseId] = true } }
+			-- Same name crafts share one base line. Parsing resolves them from their implicits
+			item.baseLines[base.name] = item.baseLines[base.name] or { line = base.name, baseVariantList = {} }
+			item.baseLines[base.name].baseVariantList[baseId] = true
 		end
 	end
 end
@@ -46,23 +152,41 @@ local function addRuneforgingImplicits(item, bases)
 	for line in (item.base.implicit or ""):gmatch("[^\n]+") do
 		originalBaseImplicits[line] = true
 	end
-	local existingItemImplicits = { }
+	-- A legacy implicit can match a craft that still needs the line on newer versions.
+	-- An empty set means the item already supplies it on every version.
+	local missingVersions = { }
 	for _, modLine in ipairs(item.implicitModLines) do
-		existingItemImplicits[modLine.line] = true
+		local missing = missingVersions[modLine.line]
+		if not modLine.versionList then
+			missingVersions[modLine.line] = { }
+		else
+			if not missing then
+				missing = { }
+				for version in ipairs(item.versionList) do
+					missing[version] = true
+				end
+				missingVersions[modLine.line] = missing
+			end
+			for version in pairs(modLine.versionList) do
+				missing[version] = nil
+			end
+		end
 	end
 	-- Only update original lines below, not the crafted implicits appended here.
 	local originalImplicitCount = #item.implicitModLines
 	for baseId = 2, #bases do
-		local baseData = data.itemBases[bases[baseId].name]
+		local baseData = bases[baseId].base
 		local craftImplicits = { }
 		local implicitIndex = 0
 		for line in (baseData.implicit or ""):gmatch("[^\n]+") do
 			implicitIndex += 1
 			craftImplicits[line] = true
 			-- Add only new base implicits; keep existing unique overrides intact.
-			if not originalBaseImplicits[line] and not existingItemImplicits[line] then
+			local versions = missingVersions[line]
+			if not originalBaseImplicits[line] and (not versions or next(versions)) then
 				t_insert(item.implicitModLines, {
 					line = line,
+					versionList = versions,
 					range = 1,
 					modTags = baseData.implicitModTypes and baseData.implicitModTypes[implicitIndex],
 					baseVariantList = { [baseId] = true },
@@ -83,20 +207,32 @@ end
 
 -- Add database crafting choices without discarding legacy bases or unique implicits.
 function itemLib.addRuneforgingBaseVariants(item)
-	if item.rarity ~= "UNIQUE" or (item.baseList and next(item.baseList)) then
+	if item.rarity ~= "UNIQUE" or not item.base or (item.baseList and next(item.baseList)) then
 		return
 	end
 	-- Choice 1 always represents the original item, including its legacy bases.
-	local bases = { { name = item.baseName, variantName = "Regular Base" } }
-	local seenBases = { [item.baseName] = true }
+	local bases = { { name = item.baseName, base = item.base, variantName = "Regular Base" } }
+	local seenBases = { [item.base.id] = true }
+	local craftBases = {}
 	for _, craft in ipairs(data.runeforgingCrafts[item.baseName] or { }) do
-		if not seenBases[craft.name] and data.itemBases[craft.name] then
-			seenBases[craft.name] = true
-			t_insert(bases, {
-				name = craft.name,
-				variantName = craft.name:find("Runeforged", 1, true) and "Runeforged" or "Runemastered",
-			})
+		local base = data.itemBases[craft.baseTypeId]
+		if base and not seenBases[base.id] then
+			seenBases[base.id] = true
+			t_insert(craftBases, base)
 		end
+	end
+	for _, base in ipairs(craftBases) do
+		local variantName = itemLib.getRuneforgedPrefix(base.name) or base.name
+		local sameName = {}
+		for _, other in ipairs(craftBases) do
+			if other.name == base.name then
+				t_insert(sameName, other)
+			end
+		end
+		if #sameName > 1 then
+			variantName = variantName .. ": " .. data.getItemBaseDistinction(base, sameName)
+		end
+		t_insert(bases, { name = base.name, base = base, variantName = variantName })
 	end
 	if #bases == 1 then
 		return
@@ -218,6 +354,75 @@ local function checkSubstitutionCombinations(i, numSubstitutions, indices, line,
 		end
 		table.remove(indices)
 	end
+end
+
+-- A number such as 5, -5 or 1.5
+itemLib.numberPattern = "%-?%d+%.?%d*"
+-- A range such as (5-8) or (-10--5)
+itemLib.rangePattern = "%(" .. itemLib.numberPattern .. "%-" .. itemLib.numberPattern .. "%)"
+-- Line flags that are kept on crafted affixes
+itemLib.affixFlags = { "fractured", "desecrated", "crafted" }
+
+-- Returns where a value rolled within its range, from 0 to 1
+function itemLib.getRollRange(value, min, max)
+	value, min, max = tonumber(value), tonumber(min), tonumber(max)
+	return max > min and round((value - min) / (max - min), 6) or 0.5
+end
+
+-- Returns the range of each line of a mod, and the number of values that roll in the mod
+-- A single range applies to every value, while a list of ranges has one range for each value, continuing across the lines
+function itemLib.getModLineRanges(mod, range)
+	local lineRanges = { }
+	local rollCount = 0
+	for i, line in ipairs(mod) do
+		local _, lineRollCount = line:gsub(itemLib.rangePattern, "")
+		if type(range) == "table" then
+			lineRanges[i] = { unpack(range, rollCount + 1, rollCount + lineRollCount) }
+		else
+			lineRanges[i] = range
+		end
+		rollCount = rollCount + lineRollCount
+	end
+	return lineRanges, rollCount
+end
+
+-- Returns the mods that can be crafted on items of a base
+function itemLib.getAffixPool(base)
+	return (base.subType and data.itemMods[base.type .. base.subType])
+		or data.itemMods[base.type]
+		or data.itemMods.Item
+end
+
+-- Returns the lines that a mod line can roll as when its value is shown as a name, e.g. "Legacy of (1-14)"
+-- Each option has the value as index and the line with the name filled in
+function itemLib.getLookupOptions(line)
+	local key = line:gsub(itemLib.rangePattern, "#"):gsub("%d+", "#")
+	local _, count = key:gsub("#", "")
+	local scalability = count == 1 and data.modScalability[key]
+	local formats = scalability and scalability[1] and scalability[1].formats
+	local lookup = formats and data.statLookups[formats[1]]
+	if not lookup then
+		return
+	end
+	local min, max = line:match("%((%d+)%-(%d+)%)")
+	min = tonumber(min or line:match("%d+"))
+	local options = { }
+	for index = min, tonumber(max) or min do
+		local name = lookup[index]
+		if name then
+			t_insert(options, { index = index, line = key:gsub("#", function() return name end) })
+		end
+	end
+	return options
+end
+
+-- Creates a mod line for line number index of a mod
+function itemLib.newModLine(mod, index, line)
+	local modLine = { line = line, order = mod.statOrder[index], type = mod.type, modTags = mod.modTags or { }, unscalable = mod.unscalable }
+	if mod.type == "Prefix" or mod.type == "Suffix" then
+		modLine[mod.type:lower()] = true
+	end
+	return modLine
 end
 
 -- Apply range value (0 to 1) to a modifier that has a range: "(x-x)" or "(x-x) to (x-x)"

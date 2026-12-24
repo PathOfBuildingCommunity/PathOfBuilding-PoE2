@@ -2,13 +2,14 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Fishing Rod"] = {
+itemBases["Metadata/Items/Weapons/TwoHandWeapon/FishingRods/FishingRod1"] = {
+	name = "Fishing Rod",
 	type = "Fishing Rod",
 	quality = 20,
 	socketLimit = 4,
 	tags = { default = true, fishing_rod = true, not_for_sale = true, twohand = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 10, PhysicalMax = 18, CritChanceBase = 5, AttackRateBase = 1.2, Range = 13, },
+	weapon = { PhysicalMin = 9, PhysicalMax = 17, CritChanceBase = 5, AttackRateBase = 1.2, Range = 13, },
 	req = { },
 }
 			end

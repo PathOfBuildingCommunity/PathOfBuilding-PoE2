@@ -127,9 +127,26 @@ return {
 			[1]="skill_effect_duration"
 		}
 	},
+	[7]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="You cannot gain Power Charges while using this Skill"
+			}
+		},
+		stats={
+			[1]="cannot_gain_power_charges_during_skill"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
+	["cannot_gain_power_charges_during_skill"]=7,
 	["electric_spit_empowered_channel_consume_power_charge_per_X_ms"]=4,
 	["never_ignite"]=5,
 	parent="skill_stat_descriptions",

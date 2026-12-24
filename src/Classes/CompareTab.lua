@@ -1490,6 +1490,29 @@ function CompareTabClass:GetJewelComparisonSlots(compareEntry)
 	return result
 end
 
+function CompareTabClass:GetItemJewelComparisonSlots(compareEntry)
+	local pItemsTab = self.primaryBuild.itemsTab
+	local cItemsTab = compareEntry.itemsTab
+	local result = {}
+	if not pItemsTab or not cItemsTab then return result end
+	for _, pSlot in ipairs(pItemsTab.orderedSlots) do
+		local cSlot = pSlot.parentSlot and cItemsTab.slots[pSlot.slotName]
+		local pShown = cSlot and pSlot.shown()
+		local cShown = cSlot and cSlot.shown()
+		if pShown or cShown then
+			t_insert(result, {
+				label = pSlot.label,
+				parentSlotName = pSlot.parentSlot.slotName,
+				slotName = pSlot.slotName,
+				pItem = pShown and pItemsTab.items[pSlot.selItemId] or nil,
+				cItem = cShown and cItemsTab.items[cSlot.selItemId] or nil,
+				slotMissing = not pShown,
+			})
+		end
+	end
+	return result
+end
+
 -- Copy a compared build's item into the primary build
 function CompareTabClass:CopyCompareItemToPrimary(slotName, compareEntry, andUse)
 	local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots and compareEntry.itemsTab.slots[slotName]
@@ -1890,7 +1913,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		elseif self.compareViewMode == "SKILLS" then
 			self:DrawSkills(contentVP, compareEntry)
 		elseif self.compareViewMode == "CALCS" then
-			self:DrawCalcs(contentVP, compareEntry)
+			self:DrawCalcs(contentVP, compareEntry, inputEvents)
 		elseif self.compareViewMode == "CONFIG" then
 			self:DrawConfig(contentVP, compareEntry)
 		end
@@ -1920,12 +1943,10 @@ end
 -- ============================================================
 
 function CompareTabClass:DrawControlList(viewPort, controls)
-	local noTooltip = function(control)
-		return self.selControl and self.selControl.hasFocus and self.selControl ~= control
-	end
+	local blocker = self:GetTooltipBlocker()
 	for _, control in ipairs(controls) do
 		if control:IsShown() and control.Draw then
-			control:Draw(viewPort, noTooltip(control))
+			control:Draw(viewPort, blocker and blocker ~= control)
 		end
 	end
 end
@@ -2605,7 +2626,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 		end
 	end
 	if categories.items then
-		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
+		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6" }
 		if self:ShouldShowRing3(compareEntry) then
 			t_insert(baseSlots, 10, "Ring 3")
 		end
@@ -2766,7 +2787,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 	-- Items
 	-- ==========================================
 	if categories.items then
-		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
+		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6" }
 		if self:ShouldShowRing3(compareEntry) then
 			t_insert(baseSlots, 10, "Ring 3")
 		end
@@ -3410,7 +3431,7 @@ function CompareTabClass:DrawTree(vp, inputEvents, compareEntry)
 	if layout.overlay then
 		-- ========== OVERLAY MODE ==========
 		-- Uses the primary build's viewer with compareSpec set to the compare entry's spec.
-		-- PassiveTreeView automatically renders green (added), red (removed), blue (mastery differs).
+		-- PassiveTreeView automatically renders green (added), red (removed), blue (weapon set, mastery or jewel differs).
 		local treeAbsX = vp.x
 		local treeAbsY = vp.y + headerHeight
 		local treeHeight = vp.height - headerHeight - footerHeight
@@ -3666,15 +3687,44 @@ function CompareTabClass:ShouldShowRing3(compareEntry)
 	return primaryHas or compareHas
 end
 
+function CompareTabClass:ShouldShowProsperosCoins(compareEntry)
+	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab.mainEnv
+	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.mainEnv
+	local primaryHas = primaryEnv and primaryEnv.modDB:Flag(nil, "EnableProsperosCoins")
+	local compareHas = compareEnv and compareEnv.modDB:Flag(nil, "EnableProsperosCoins")
+	return primaryHas or compareHas
+end
+
 function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local baseSlots = { "Weapon 1", "Weapon 2", "Weapon 1 Swap", "Weapon 2 Swap", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
+	local primaryLimit = self.primaryBuild.calcsTab.mainOutput.CharmLimit
+	local compareLimit = compareEntry.calcsTab.mainOutput.CharmLimit
+	for index = 4, m_max(primaryLimit, compareLimit) do
+		t_insert(baseSlots, "Charm " .. index)
+	end
+	local itemIdx = 12
 	if self:ShouldShowRing3(compareEntry) then
-		t_insert(baseSlots, 12, "Ring 3")
+		t_insert(baseSlots, itemIdx, "Ring 3")
+		itemIdx = itemIdx + 1
+	end
+	if self:ShouldShowProsperosCoins(compareEntry) then
+		t_insert(baseSlots, itemIdx, "Prospero's Coin 1")
+		itemIdx = itemIdx + 1
+		t_insert(baseSlots, itemIdx, "Prospero's Coin 2")
+		itemIdx = itemIdx + 1
+	end
+	for _, build in ipairs({ self.primaryBuild, compareEntry }) do
+		if build.itemsTab and build.itemsTab:GetWeaponSetCount() == 3 then
+			t_insert(baseSlots, 5, "Weapon 1 Set 3")
+			t_insert(baseSlots, 6, "Weapon 2 Set 3")
+			break
+		end
 	end
 	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab.mainEnv
 	local primaryHasRing3 = primaryEnv and primaryEnv.modDB:Flag(nil, "AdditionalRingSlot")
 	local lineHeight = 20
 	local jewelSlots = self:GetJewelComparisonSlots(compareEntry)
+	local itemJewelSlots = self:GetItemJewelComparisonSlots(compareEntry)
 
 	-- Pre-compute slot label widths for alignment. Keep base item rows
 	-- independent from long jewel socket labels so the compare columns don't
@@ -3858,7 +3908,13 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 		local pItem, cItem = getSlotItems(slotName)
 
 		local slotMissing = slotName == "Ring 3" and not primaryHasRing3
+			or slotName:match("^Charm") and not pSlots[slotName]:IsShown()
 		drawSlotEntry(slotName, pItem, cItem, slotName, slotName, maxBaseLabelW, nil, nil, slotMissing)
+		for _, jEntry in ipairs(itemJewelSlots) do
+			if jEntry.parentSlotName == slotName then
+				drawSlotEntry(jEntry.label, jEntry.pItem, jEntry.cItem, jEntry.slotName, jEntry.slotName, maxBaseLabelW, nil, nil, jEntry.slotMissing)
+			end
+		end
 	end
 
 	-- === TREE SET DROPDOWNS ===
@@ -3976,7 +4032,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 		SetDrawLayer(nil, 0)
 	end
 
-	self.itemsTotalContentHeight = drawY
+	self.itemsTotalContentHeight = drawY + self.scrollY + 36
 	SetViewport()
 end
 
@@ -4580,7 +4636,7 @@ local function subSectionExtraMatches(subSecData, primaryActor, compareActor)
 	return primaryExtraOk and compareExtraOk and tostring(primaryExtraText or "") == tostring(compareExtraText or "")
 end
 
-function CompareTabClass:DrawCalcs(vp, compareEntry)
+function CompareTabClass:DrawCalcs(vp, compareEntry, inputEvents)
 	-- Use calcsEnv for both values and tooltips (has breakdown data + respects Calcs skill selection)
 	local primaryEnv = self.primaryBuild.calcsTab.calcsEnv
 	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.calcsEnv
@@ -4703,6 +4759,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 	local hoverColData = nil
 	local hoverRowLabel = nil
 	local hoverRowX, hoverRowY, hoverRowW, hoverRowH = 0, 0, 0, 0
+	local pinnedRowLabel, pinnedRowX, pinnedRowY
 
 	-- Draw section cards
 	for _, sec in ipairs(sections) do
@@ -4753,12 +4810,21 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 						and vpCursorY >= lineY and vpCursorY < lineY + 18
 						and vpCursorY >= 0 and vpCursorY < vp.height
 					local rowHovered = isHovered and colData
-					if rowHovered then
+					local rowPinned = colData and colData == self.calcsPinnedColData
+					local rowHighlighted = rowHovered or rowPinned
+					if rowHighlighted then
 						-- Draw green border around hovered row (matching normal CalcsTab style)
 						SetDrawColor(0.25, 1, 0.25)
 						DrawImage(nil, x + 2, lineY, cardWidth - 4, 18)
 						SetDrawColor(rowData.bgCol or "^0")
 						DrawImage(nil, x + 3, lineY + 1, cardWidth - 6, 16)
+					end
+					if rowPinned and lineY + 18 > 0 and lineY < vp.height then
+						pinnedRowLabel = rowData.label
+						pinnedRowX = x
+						pinnedRowY = lineY
+					end
+					if rowHovered then
 						hoverColData = colData
 						hoverRowLabel = rowData.label
 						hoverRowX = x
@@ -4769,7 +4835,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 
 					-- Label background and text
 					local bgCol = rowData.bgCol or "^0"
-					if not rowHovered then
+					if not rowHighlighted then
 						SetDrawColor(bgCol)
 						DrawImage(nil, x + 2, lineY, labelWidth - 2, 18)
 					end
@@ -4777,7 +4843,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 					DrawString(x + labelWidth, lineY + 1, "RIGHT_X", 16, "VAR", textColor .. rowData.label .. "^7:")
 
 					-- Primary value column
-					if not rowHovered then
+					if not rowHighlighted then
 						SetDrawColor(sec.colour)
 						DrawImage(nil, x + valCol1X - sepW, lineY, sepW, 18)
 						SetDrawColor(bgCol)
@@ -4791,7 +4857,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 					end
 
 					-- Compare value column
-					if not rowHovered then
+					if not rowHighlighted then
 						SetDrawColor(sec.colour)
 						DrawImage(nil, x + valCol2X - sepW, lineY, sepW, 18)
 						SetDrawColor(bgCol)
@@ -4811,6 +4877,24 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 				end
 			end
 		end
+	end
+
+	if inputEvents then
+		for id, event in ipairs(inputEvents) do
+			if event.type == "KeyUp" and event.key == "LEFTBUTTON" then
+				if hoverColData then
+					self.calcsPinnedColData = self.calcsPinnedColData ~= hoverColData and hoverColData or nil
+					inputEvents[id] = nil
+				else
+					self.calcsPinnedColData = nil
+				end
+			end
+		end
+	end
+	if pinnedRowY and self.calcsPinnedColData and self.calcsPinnedColData ~= hoverColData then
+		hoverColData = self.calcsPinnedColData
+		hoverRowLabel = pinnedRowLabel
+		hoverRowX, hoverRowY, hoverRowW, hoverRowH = pinnedRowX, pinnedRowY, cardWidth, 18
 	end
 
 	-- Draw hover tooltip for calcs breakdown (reset viewport first so tooltip can extend beyond)

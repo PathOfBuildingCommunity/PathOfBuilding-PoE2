@@ -1,3 +1,291 @@
+VERSION[0.27.0][2026/12/20]
+
+--- New to Path of Building ---
+* Quest nodes can now be found on the tree instead of the Config tab (trompetin17, vaisest)
+* Add and improve skill support (vaisest, TPlant, Blitz54, 515k4, JoeMarsh, Jetttyy777, filipecavalc, APXEOLOG)
+  * Imminent Doom
+  * Necrotic Poison
+  * Toxic Growth
+  * Plague Bearer
+  * Surpassing aftershock chance for Slam skills
+  * Searing Flame hit damage and ignite magnitude modifiers 
+  * Glacial Cascade Final Burst
+  * Trap modifiers
+  * Jagged Edge Shards
+  * Kurgal's Leash Support
+  * Parry damage per ev/armour on shield
+  * Inspiring Leader banner elemental resistances
+  * Trap Limit, Shield Skills, Channelling cost, and totem max resistance wording
+  * And many more!
+* Update unique item templates for PoE2 1.0 (AdamZ-8113, dzikidziki, Fakebl0cks, YayFeminism, generalct83, juddisjudd, JoeMarsh, kylande01)
+* Add support for several 1.0 uniques (vaisest)
+* Add support for multiple unique mods (Blitz54)
+* Add support for Pale Sovereign's Demand (vaisest)
+* Add minimal support for Corrupting Blood (TPlant)
+* Add 1.0 Bloodmarked mods (vaisest)
+* Track Blazing Critical separately from recent critical hits (JoeMarsh)
+* Add mod parsing for "enemies you <verb> have ..." (moxaj)
+* Add support for up to six charm slots (AdamZ-8113)
+* Add support for totem Cost Efficiency and Unaffected by Bleeding wording (filipecavalc)
+* Add option to import .build files (vaisest)
+* Show selected travel attributes in build planner notes (JoeMarsh)
+
+--- User Interface ---
+* Jump to node when clicking calcs breakdown tree cell (vaisest)
+* Fix nodes keeping weapon set colour after undo (Blitz54)
+* Search item bases by modifier and sort alphabetically in Craft Item menu (AdamZ-8113)
+* Add user experience improvements around build saving, item sorting, catalysts, and damage restrictions (AdamZ-8113)
+* Highlight sections on calcs tab if they contain a search result (vaisest)
+* Fix dropped item sets always going to the end of the shared item set list (filipecavalc)
+* Save PoE login tokens refreshed during a character download (filipecavalc)
+* Show element name on weapon tooltip with one elemental damage type (Blitz54)
+* Add item type icons and (equipped) text to items tab (vaisest)
+* Include node ID in Ctrl+C copy text (BaoAL31)
+
+--- Fixed Calculations ---
+* Update Soul Eater to PoE2 value (vaisest)
+* Fix Enfeeble not working (vaisest)
+* Fix stat differences for Shock and Awe, Scrap Collector, and Mud Burrower spectres (filipecavalc)
+* Fix minimum light stun chance being too high (OrsusGames)
+* Fix Flameblast hit rate calculation (AdamZ-8113)
+* Fix Loyalty stacking additively (vaisest)
+* Fix getting Low Life applied with Chaos Inoculation (JoeMarsh)
+* Fix inactive charms counting as unequipped (JoeMarsh)
+* Fix leech breakdown for `useAverage` skills (majochem)
+* Fix channel timing for Snipe, Perfect Strike, and Gathering Storm (JoeMarsh)
+* Fix the base projectile count on skills with a fixed count (JoeMarsh)
+
+--- Fixed Behaviours ---
+* Fix Fox Idol affecting itself and Flame Breath attack speed (Popcorn8493)
+* Fix Presence and aura effects applying to the Artillery Squad (APXEOLOG)
+* Fix banner auras not reaching minions and party members (515k4)
+
+--- Accuracy Improvements ---
+* Fix Perforate, Pestilent Volley, and Ice Nova descriptions (Blitz54)
+* Add source league to new uniques (Blitz54)
+
+--- Fixed Bugs ---
+* Fix several tree-related bugs by exporting from the game data (trompetin17)
+* Fix offhand modifier sorting and previews across item and weapon sets (AdamZ-8113)
+* Export anoint recipes for preview passive tree (APXEOLOG)
+* Fix OAuth callback server failing on requests without code or error_description (filipecavalc)
+* Fix nil in Calcs load and Party import error messages (filipecavalc)
+* Fix incorrect number of augment sockets in certain cases (JoeMarsh)
+
+VERSION[0.26.0][2026/12/14]
+
+--- New to Path of Building ---
+* Update new base types, modifiers, and skills (vaisest, Wires77, TPlant)
+* Add support for updated 1.0 passive wording (soukipedia)
+* Show only the selected Warband's passives on Master at Arms (AdamZ-8113)
+* Add support for Companion Revival Time (Blitz54)
+* Add support for `attack area of effect` and `movement speed penalty per skill type` (Blitz54)
+* Add support for 1.0 capped scaling and 8-second hazard trigger passives (soukipedia)
+* Add support for new Keystone "Withering Disintegration" (AdamZ-8113)
+* Add support for Cat O' Nine Tails thorns damage percent of life parsing (NavroO)
+* Add support for Prospero's Blade and Coins (Wires77)
+* Add support for Guard (cupkax)
+* Add support for flask-based Guard gain sources (cupkax)
+* Add the 1.0 Decay debuff (poikende)
+* Add support for trap crafting and import (Wires77)
+* Fix trade categories for 1.0 (vaisest)
+* Add support for Hand Wraps defences per 2 player levels (juddisjudd)
+* Add support for Knight and Master at Arms ascendancy wording (filipecavalc)
+* Add support for 1.0 Brutality (g3kster)
+
+--- Fixed Crashes ---
+* Fix Bone Shrapnel and Frozen Spite crashing Full DPS calculations (AdamZ-8113)
+* Fix several crashes involving skill gems, searches and Charm Limit (AdamZ-8113)
+* Fix modifiers without sources in breakdowns (AdamZ-8113)
+* Fix crash when loading builds with removed skill stat sets (AdamZ-8113)
+
+--- User Interface ---
+* Report unrecognised skills and supports on character import (Popcorn8493)
+* Show multiple choice description when nothing is selected (vaisest)
+
+--- Fixed Calculations ---
+* Update Twister hit rate to not scale with attack speed (Alzucard)
+* Fix Gem Studded not accepting equally numerous gems and only affecting mana cost (vaisest)
+* Apply additional base attack time to several skills (g3kster)
+
+--- Fixed Behaviours ---
+* Fix support granted skills gaining corruption level of the supported gem (Celteron)
+* Fix Flicker Strike granting attack speed to the first hit (vaisest)
+* Fix charged staff not being limited to quarterstaff attacks (vaisest)
+* Fix runes for new shield types (Blitz54)
+* Fix Living Bomb being an item skill (vaisest)
+* Fix import of multiple choice variant nodes (Wires77)
+
+--- Accuracy Improvements ---
+* Rename Darkness to Nightguard (vaisest)
+
+--- Fixed Bugs ---
+* Fix nil index for gems with Vaal in their id but no secondary effect (tony-stark-eth)
+* Fix .build export using wrong passive IDs (Wires77)
+* Fix `tracePath` being lost when allocating attributes via popup (majochem)
+* Fix calculation failing when trap or remote mine limit constants are missing (tony-stark-eth)
+* Fix unsupported mods being dropped when pasting items with a granted skill section (Jetttyy777)
+* Fix Abyssal Lich nodes missing (vaisest)
+* Fix hyphenated gem names being dropped when pasting (YayFeminism)
+* Keep mod rolls on items with runes when loading a build (Jetttyy777)
+* Fix equipment and character import issues following the 1.0 data export (AdamZ-8113)
+
+VERSION[0.25.0][2026/12/11]
+
+--- 1.0 Updates ---
+* Add 1.0 passive tree (NavroO, trompetin17, soukipedia, and Wires77)
+* Add support for a third weapon set (vaisest)
+* Update Critical Weakness for 1.0 (AdamZ-8113)
+* Update Withered for 1.0 (AdamZ-8113)
+* Update Inevitable Crits for 1.0 (vaisest)
+* Add support for many 1.0 mods and conditions (soukipedia)
+* Update Fully Broken armour to 25% (Blitz54)
+* Add support new Keystone "Arcane Archery" (AdamZ-8113)
+* Add partial support for new Keystone "Trarthan Ingenuity" (AdamZ-8113)
+
+--- New to Path of Building ---
+* Add support for Runeforged items with different stats but the same name (vaisest)
+* Add missing Runeforged quarterstaff bases (vaisest)
+* Add pob.codes build sharing support (AdamZ-8113)
+* Support added attack damage of any type equal to % of maximum Life (JannSchippmann)
+* Support resistances per equipped item with a resistance modifier (JannSchippmann)
+* Add support for elemental and minion damaging ailment magnitude mods (JannSchippmann)
+* Implement support for PoE2 triggers (vaisest)
+* Add support for PoE2 leech calculation, breakdowns, and mod parsing (majochem)
+* Add support for various Unique mods (Blitz54)
+* Add support for Tetzlapokal's Desire Life recharge (Blitz54)
+* Add the Talisman attack to Manifest Weapon (juddisjudd)
+* Support Grasping Mail properly (vaisest)
+* Allow catalysts to be used on unique jewels (vaisest)
+* Add per damage type Max Hit to power stat options (515k4)
+* Add support for Selfless Remnants (DS-Koala)
+* Add Empowered Sparks II (juddisjudd)
+* Add Traveler's Wisdom Support (trompetin17)
+
+--- User Interface ---
+* Compare tab: pin calcs breakdowns, fix items scroll height, show jewels in item sockets (Celteron)
+* Highlight nodes allocated in a different weapon set in tree comparisons (Jetttyy777)
+* Mark config conditions that something else already grants (Celteron)
+* Set gem colour to normal if missing for skill select (Blitz54)
+* Add in-game Ctrl+Shift+Click shortcut for weapon sets (vaisest)
+* Highlight same name nodes like the official site tree (vaisest)
+
+--- Fixed Calculations ---
+* Apply Mana Tempest extra lightning damage to spells (AdamZ-8113)
+* Fix Spell Totem and Ancestral Bond totem limit (AdamZ-8113)
+* Fix Bitter Dead damage not using spell and area flags (Jetttyy777)
+* Fix chill and slow magnitude on bosses (vaisest)
+* Fix some incorrect calculations of More modifiers (vaisest)
+* Fix Node Power giving nodes another node's score (juddisjudd)
+* Fix Mana Cost on Archmage (Blitz54)
+* Fix power report correctness when factoring in Armour Break (AdamZ-8113)
+
+--- Fixed Behaviours ---
+* Fix Innervate and Ice Bite I/II leaking global base Duration (Devlin1991)
+* Fix Herald of Blood explosion ignoring Attack AoE and Attack Area Damage mods (Jetttyy777)
+* Fix stale crafted affixes when affix limits shrink (ooPG233)
+
+--- Accuracy Improvements ---
+* Fix uniques losing their first mod when added from the unique database (Jetttyy777)
+
+--- Fixed Bugs ---
+* Fix gem group count warning persisting on builds with no skills (serg9375)
+* Fix white box appearing when hovering jewels instead of the tree (vaisest)
+* Fix accuracy breakdown crash for distances and hit chances with unexpected length (Celteron)
+* Fix Inspiring Ally permanently tagging the player's skill as CreatesCompanion (rockifanze)
+* Calculate EHP for the Max Hit power stats (juddisjudd)
+
+--- Other changes ---
+* Improve speed of Node Power calculation (AdamZ-8113)
+* Improve tree report performance (vaisest)
+
+VERSION[0.24.0][2026/12/08]
+
+--- New to Path of Building ---
+* Name the weapon set that has points available (lucaskarsten)
+* Add Path of Exile 2 BuildPlanner (.build) export (vaisest)
+* Improve "Buy Similar" matching (vaisest)
+* Use Currency Exchange API instead of poe.ninja in trader (vaisest)
+* Improve stat search with pseudo stats and word order ignore (vaisest)
+* Add NOT filters to trader (vaisest)
+* Add support for increased mod magnitude mods and Unborn Lich (vaisest)
+* Add support for Grip of Kulemak's Abyssal Wasting (vaisest)
+* Add sorting for modifier dropdowns in crafting UI (vaisest)
+* Allow recursive build list search with class filtering (xoxorwr)
+* Add items filter by loadout (xoxorwr)
+* Add Light Radius to weighted trade stats (ZenJediMind)
+* Fix item modifier classification on character import (czarandy)
+* Increase wait time for OAuth login and copy URL to clipboard (kylhuk, apYdr6uxv)
+* Update gem control to lazily sort by DPS (xoxorwr)
+* Implement scoring % breakdown to Trader result dropdown (Lawlzer)
+* Add Minion Rage configuration support (kylande01)
+* Add support for Runic ward (Blitz54)
+* Add support for Idolatry and change how Bonded lines are parsed (LocalIdentity)
+* Add Martial Artist Rune slots (vaisest)
+* Added support for Decree of Loyalty mods (ntcarlson)
+* Add individual skill weapon set handling (LocalIdentity)
+* Parse desecrated flag from imported items (vaisest)
+* Add support for Onslaught on Kill essence (vaisest)
+* Add Rune influenced mods to crafter (vaisest)
+* Add support for Geofri's Sanctuary and Sunken Vessel (vaisest)
+* Add catalyst box for jewels (vaisest)
+* Add gem quality breakdown and break down quality in tooltips (vaisest)
+* Add Runeforged and Runemastered variants for Unique items (vaisest)
+* Add support for various additional rune mods (vaisest)
+* Add support for Baryanic Leylines (Disciple of Varashta) (awlego)
+
+--- Fixed Crashes ---
+* Fix crash when using Adonia's Ego (juddisjudd)
+
+--- User Interface ---
+* Allow calc panes to become overlay windows (xoxorwr)
+* Add breakdowns to the build sidebar on mouseover (vaisest)
+* Add comparisons to config tab tooltips (vaisest)
+* Refactor custom modifiers block into toggleable blocks (vaisest)
+* Fix trader row hiding logic (vaisest)
+* Allow toggling individual item mods just by clicking on them (xoxorwr)
+* Show augmented Armour/Evasion/Ward/Energy Shield in blue on item tooltip (Blitz54)
+* Clarify stat-difference shortcut context (mcagnion)
+* Change "Mirrored" text colour to blue (Blitz54)
+* Allow config tab sections to be collapsed and expanded (vaisest)
+
+--- Fixed Calculations ---
+* Fix Shield block chance calcs (Blitz54)
+* Fix precision of Critical Strike Chance value (LocalIdentity)
+* Fix Mana cost efficiency rounding (LocalIdentity)
+* Fix skill Area of Effect rounding and minion skill AoE values (LocalIdentity)
+* Fix "x to Total Mana Cost" mods not working correctly with Life / ES cost conversion (LocalIdentity)
+* Fix rounding of scaled damage conversion percentages (LocalIdentity)
+* Fix calculation of Rakiatas Flow and sources of "ignore non-negative elemental resistances" (emptywalls)
+* Fix Ancestrally Boosted Strikes incorrectly having a base More Damage Multiplier (Peechey)
+* Fix radius jewel functions accumulating across mod list rebuilds (Rhaki)
+* Fix infinite DPS when using Doedre's Undoing (vaisest)
+* Fix gem level behaviour of support granted skills (vaisest)
+* Apply passive block to blockable spell hits (kylande01)
+
+--- Fixed Behaviours ---
+* Don't count support gems when deciding if a gem group is provided (lucaskarsten)
+* Fix Exposure mod on Whisper Ice not working (lucaskarsten)
+* Fix being unable to set Enemy Resistance to 0 in config tab (cupkax)
+* Fix mirrored items missing "Mirrored" text when using API character import (AdamZ-8113)
+* Fix allocated nodes appearing in unallocated power report list (mcagnion)
+* Fix reimport of skills showing old gem data (vaisest)
+* Fix various issues with advanced copy/paste (LocalIdentity)
+* Fix crash when adding +1 Suffix Rune (sengokudaikon)
+* Fix 2H weapons not removing off-hand items in comparisons (vaisest)
+* Fix Bringer of Rain not importing off hand Shield (LocalIdentity)
+* Fix Turning of the Seasons not applying Exposure (Visp1024)
+* Fix being able to path through sockets with weapon set active (vaisest)
+
+--- Accuracy Improvements ---
+* Parse "+#% to Maximum Quality" (lucaskarsten)
+* Fix several incorrect values on uniques (vaisest)
+* Fix "Buy similar" not working with Megalomaniac (vaisest)
+* Fix Drillneck per-pierce mods not being parsed (rajtik76)
+
+--- Fixed Bugs ---
+* Fix crash and stuck rate limit when the PoE login can't be refreshed (zediir)
+
 VERSION[0.23.1][2026/07/28]
 
 --- Fixed Crashes ---

@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more attack speed while Dual Wielding"
+				text="Breaks {0}% more Armour"
 			},
 			[2]={
 				[1]={
@@ -24,13 +24,13 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less attack speed while Dual Wielding"
+				text="Breaks {0}% less Armour"
 			}
 		},
 		stats={
-			[1]="active_skill_attack_speed_+%_final_while_dual_wielding"
+			[1]="armour_breaker_armour_break_amount_+%_final"
 		}
 	},
-	["active_skill_attack_speed_+%_final_while_dual_wielding"]=1,
+	["armour_breaker_armour_break_amount_+%_final"]=1,
 	parent="skill_stat_descriptions"
 }

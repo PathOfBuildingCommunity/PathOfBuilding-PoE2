@@ -51,6 +51,22 @@ return {
 						[2]="#"
 					}
 				},
+				text="Cannot Contribute to Electrocution Buildup"
+			}
+		},
+		stats={
+			[1]="cannot_electrocute"
+		}
+	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
 				text="Deals Lightning damage equal to {0}% of Corpse's maximum Life"
 			}
 		},
@@ -60,6 +76,7 @@ return {
 	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
+	["cannot_electrocute"]=3,
 	parent="skill_stat_descriptions",
-	["skill_specific_stat_description_mode"]=3
+	["skill_specific_stat_description_mode"]=4
 }

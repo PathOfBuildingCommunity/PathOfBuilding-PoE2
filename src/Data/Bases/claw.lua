@@ -2,7 +2,8 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Crude Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw1"] = {
+	name = "Crude Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -11,7 +12,8 @@ itemBases["Crude Claw"] = {
 	weapon = { PhysicalMin = 4, PhysicalMax = 10, CritChanceBase = 5, AttackRateBase = 1.65, Range = 11, },
 	req = { },
 }
-itemBases["Pict Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw2"] = {
+	name = "Pict Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -20,7 +22,8 @@ itemBases["Pict Claw"] = {
 	weapon = { PhysicalMin = 4, PhysicalMax = 16, CritChanceBase = 5, AttackRateBase = 1.7, Range = 11, },
 	req = { level = 6, dex = 14, },
 }
-itemBases["Wolfbone Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw3"] = {
+	name = "Wolfbone Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -30,7 +33,8 @@ itemBases["Wolfbone Claw"] = {
 	weapon = { PhysicalMin = 7, PhysicalMax = 23, CritChanceBase = 5, AttackRateBase = 1.6, Range = 11, },
 	req = { level = 12, dex = 24, },
 }
-itemBases["Forked Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw4"] = {
+	name = "Forked Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -39,7 +43,8 @@ itemBases["Forked Claw"] = {
 	weapon = { PhysicalMin = 10, PhysicalMax = 26, CritChanceBase = 5, AttackRateBase = 1.55, Range = 11, },
 	req = { level = 16, dex = 31, },
 }
-itemBases["Plated Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw5"] = {
+	name = "Plated Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -48,7 +53,8 @@ itemBases["Plated Claw"] = {
 	weapon = { PhysicalMin = 13, PhysicalMax = 31, CritChanceBase = 5, AttackRateBase = 1.6, Range = 11, },
 	req = { level = 22, dex = 41, },
 }
-itemBases["Edged Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw6"] = {
+	name = "Edged Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -58,7 +64,8 @@ itemBases["Edged Claw"] = {
 	weapon = { PhysicalMin = 11, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.7, Range = 11, },
 	req = { level = 28, dex = 52, },
 }
-itemBases["Arced Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw7"] = {
+	name = "Arced Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -67,7 +74,8 @@ itemBases["Arced Claw"] = {
 	weapon = { PhysicalMin = 12, PhysicalMax = 46, CritChanceBase = 5, AttackRateBase = 1.65, Range = 11, },
 	req = { level = 33, dex = 60, },
 }
-itemBases["Hooked Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw8"] = {
+	name = "Hooked Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -76,7 +84,8 @@ itemBases["Hooked Claw"] = {
 	weapon = { PhysicalMin = 16, PhysicalMax = 49, CritChanceBase = 5, AttackRateBase = 1.55, Range = 11, },
 	req = { level = 36, dex = 65, },
 }
-itemBases["Razorglass Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw9"] = {
+	name = "Razorglass Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -85,7 +94,8 @@ itemBases["Razorglass Claw"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 54, CritChanceBase = 5, AttackRateBase = 1.6, Range = 11, },
 	req = { level = 45, dex = 80, },
 }
-itemBases["Sharktooth Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw10"] = {
+	name = "Sharktooth Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -94,7 +104,8 @@ itemBases["Sharktooth Claw"] = {
 	weapon = { PhysicalMin = 25, PhysicalMax = 52, CritChanceBase = 5, AttackRateBase = 1.7, Range = 11, },
 	req = { level = 49, dex = 87, },
 }
-itemBases["Armoured Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw11"] = {
+	name = "Armoured Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -103,7 +114,8 @@ itemBases["Armoured Claw"] = {
 	weapon = { PhysicalMin = 27, PhysicalMax = 63, CritChanceBase = 5, AttackRateBase = 1.55, Range = 11, },
 	req = { level = 52, dex = 92, },
 }
-itemBases["Piercing Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw12"] = {
+	name = "Piercing Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,
@@ -112,7 +124,8 @@ itemBases["Piercing Claw"] = {
 	weapon = { PhysicalMin = 23, PhysicalMax = 68, CritChanceBase = 5, AttackRateBase = 1.6, Range = 11, },
 	req = { level = 55, dex = 97, },
 }
-itemBases["Talon Claw"] = {
+itemBases["Metadata/Items/Weapons/OneHandWeapons/Claws/FourClaw13"] = {
+	name = "Talon Claw",
 	type = "Claw",
 	quality = 20,
 	socketLimit = 3,

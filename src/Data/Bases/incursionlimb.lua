@@ -3,7 +3,8 @@
 			return function(itemBases)
 
 
-itemBases["Guarding Arm"] = {
+itemBases["Metadata/Items/Incursion/Arm1"] = {
+	name = "Guarding Arm",
 	type = "Transcendent Limb",
 	subType = "Transcendent Arm",
 	tags = { default = true, },
@@ -11,7 +12,8 @@ itemBases["Guarding Arm"] = {
 	implicitModTypes = { { "block" }, },
 	req = { },
 }
-itemBases["Combat Arm"] = {
+itemBases["Metadata/Items/Incursion/Arm2"] = {
+	name = "Combat Arm",
 	type = "Transcendent Limb",
 	subType = "Transcendent Arm",
 	tags = { default = true, },
@@ -19,7 +21,8 @@ itemBases["Combat Arm"] = {
 	implicitModTypes = { { "attack", "speed" }, },
 	req = { },
 }
-itemBases["Caster Arm"] = {
+itemBases["Metadata/Items/Incursion/Arm3"] = {
+	name = "Caster Arm",
 	type = "Transcendent Limb",
 	subType = "Transcendent Arm",
 	tags = { default = true, },
@@ -27,7 +30,8 @@ itemBases["Caster Arm"] = {
 	implicitModTypes = { { "caster_speed", "caster", "speed" }, },
 	req = { },
 }
-itemBases["Decrepifying Arm"] = {
+itemBases["Metadata/Items/Incursion/Arm4"] = {
+	name = "Decrepifying Arm",
 	type = "Transcendent Limb",
 	subType = "Transcendent Arm",
 	tags = { default = true, },
@@ -35,7 +39,8 @@ itemBases["Decrepifying Arm"] = {
 	implicitModTypes = { { "caster", "curse" }, },
 	req = { },
 }
-itemBases["Deflective Arm"] = {
+itemBases["Metadata/Items/Incursion/Arm5"] = {
+	name = "Deflective Arm",
 	type = "Transcendent Limb",
 	subType = "Transcendent Arm",
 	tags = { default = true, },
@@ -43,7 +48,8 @@ itemBases["Deflective Arm"] = {
 	implicitModTypes = { { "defences", "evasion" }, },
 	req = { },
 }
-itemBases["Commanding Arm"] = {
+itemBases["Metadata/Items/Incursion/Arm6"] = {
+	name = "Commanding Arm",
 	type = "Transcendent Limb",
 	subType = "Transcendent Arm",
 	tags = { default = true, },
@@ -51,7 +57,8 @@ itemBases["Commanding Arm"] = {
 	implicitModTypes = { { "aura" }, },
 	req = { },
 }
-itemBases["Evasive Leg"] = {
+itemBases["Metadata/Items/Incursion/Leg1"] = {
+	name = "Evasive Leg",
 	type = "Transcendent Limb",
 	subType = "Transcendent Leg",
 	tags = { default = true, },
@@ -59,7 +66,8 @@ itemBases["Evasive Leg"] = {
 	implicitModTypes = { { "defences", "evasion" }, },
 	req = { },
 }
-itemBases["Sprinters Leg"] = {
+itemBases["Metadata/Items/Incursion/Leg2"] = {
+	name = "Sprinters Leg",
 	type = "Transcendent Limb",
 	subType = "Transcendent Leg",
 	tags = { default = true, },
@@ -67,7 +75,8 @@ itemBases["Sprinters Leg"] = {
 	implicitModTypes = { { "speed" }, },
 	req = { },
 }
-itemBases["Sturdy Leg"] = {
+itemBases["Metadata/Items/Incursion/Leg3"] = {
+	name = "Sturdy Leg",
 	type = "Transcendent Limb",
 	subType = "Transcendent Leg",
 	tags = { default = true, },
@@ -75,7 +84,8 @@ itemBases["Sturdy Leg"] = {
 	implicitModTypes = { {  }, },
 	req = { },
 }
-itemBases["Surefooted Leg"] = {
+itemBases["Metadata/Items/Incursion/Leg4"] = {
+	name = "Surefooted Leg",
 	type = "Transcendent Limb",
 	subType = "Transcendent Leg",
 	tags = { default = true, },
@@ -83,7 +93,8 @@ itemBases["Surefooted Leg"] = {
 	implicitModTypes = { { "speed" }, },
 	req = { },
 }
-itemBases["Calm Leg"] = {
+itemBases["Metadata/Items/Incursion/Leg5"] = {
+	name = "Calm Leg",
 	type = "Transcendent Limb",
 	subType = "Transcendent Leg",
 	tags = { default = true, },
@@ -91,7 +102,8 @@ itemBases["Calm Leg"] = {
 	implicitModTypes = { { "resource", "mana" }, },
 	req = { },
 }
-itemBases["Restorative Leg"] = {
+itemBases["Metadata/Items/Incursion/Leg6"] = {
+	name = "Restorative Leg",
 	type = "Transcendent Limb",
 	subType = "Transcendent Leg",
 	tags = { default = true, },

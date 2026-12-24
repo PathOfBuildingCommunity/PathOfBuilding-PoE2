@@ -61,6 +61,27 @@ describe("TradeQueryRateLimiter", function()
 			local nextTime = limiter:NextRequestTime("test", now)
 			assert.is_true(nextTime > now)
 		end)
+
+		-- Pass: Blocks until the first response arrives and its limits are parsed
+		-- Fail: Allows a second request before the limits are known, risking 429 errors
+		it("blocks while the first request is pending", function()
+			local limiter = new("TradeQueryRateLimiter"):TradeQueryRateLimiter()
+			local now = os.time()
+			limiter:InsertRequest("character-list-request-limit-poe2", now, now)
+			local nextTime = limiter:NextRequestTime("character-list-request-limit-poe2", now)
+			assert.is_true(nextTime > now)
+		end)
+
+		-- Pass: Allows a new request once the first one finished without its response headers being read
+		-- Fail: Blocks the policy until 2032, indicating a finished request is treated as pending
+		it("allows a new request after the first one finished without a response", function()
+			local limiter = new("TradeQueryRateLimiter"):TradeQueryRateLimiter()
+			local now = os.time()
+			local requestId = limiter:InsertRequest("character-list-request-limit-poe2", now, now)
+			limiter:FinishRequest("character-list-request-limit-poe2", requestId)
+			local nextTime = limiter:NextRequestTime("character-list-request-limit-poe2", now)
+			assert.are.equal(now, nextTime)
+		end)
 	end)
 
 	describe("AgeOutRequests", function()

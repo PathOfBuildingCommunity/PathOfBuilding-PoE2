@@ -6,6 +6,86 @@ return {
 		[1]={
 			[1]={
 				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=10,
+						[2]=10
+					}
+				},
+				text="Explosion radius is {0} metre"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Explosion radius is {0} metres"
+			}
+		},
+		stats={
+			[1]="active_skill_base_secondary_area_of_effect_radius"
+		}
+	},
+	[2]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Spore cloud radius is {0} metre"
+			},
+			[2]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Spore cloud radius is {0} metres"
+			}
+		},
+		stats={
+			[1]="active_skill_base_tertiary_area_of_effect_radius"
+		}
+	},
+	[3]={
+		[1]={
+		},
+		stats={
+			[1]="active_skill_secondary_area_of_effect_radius"
+		}
+	},
+	[4]={
+		[1]={
+		},
+		stats={
+			[1]="active_skill_tertiary_area_of_effect_radius"
+		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				[1]={
 					k="milliseconds_to_seconds_2dp_if_required",
 					v=1
 				},
@@ -15,7 +95,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="DNT Spore Cloud duration is {0} second"
+				text="Spore Cloud duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,14 +108,39 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT Spore Cloud duration is {0} seconds"
+				text="Spore Cloud duration is {0} seconds"
 			}
 		},
 		stats={
-			[1]="base_skill_effect_duration"
+			[1]="base_secondary_skill_effect_duration"
 		}
 	},
-	[2]={
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=99
+					}
+				},
+				text="{0}% chance to Hinder Enemies on Hit"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=100,
+						[2]="#"
+					}
+				},
+				text="Hinder Enemies on Hit"
+			}
+		},
+		stats={
+			[1]="fungal_terrain_hinder_on_hit_%"
+		}
+	},
+	[7]={
 		[1]={
 			[1]={
 				[1]={
@@ -48,14 +153,27 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT Spore Cloud deals {0} Chaos damage per second"
+				text="Spore Cloud deals {0} Physical damage per second"
 			}
 		},
 		stats={
-			[1]="fungal_terrain_spore_cloud_chaos_damage_per_minute"
+			[1]="fungal_terrain_spore_cloud_physical_damage_per_minute"
 		}
 	},
-	["base_skill_effect_duration"]=1,
-	["fungal_terrain_spore_cloud_chaos_damage_per_minute"]=2,
-	parent="skill_stat_descriptions"
+	[8]={
+		[1]={
+		},
+		stats={
+			[1]="secondary_skill_effect_duration"
+		}
+	},
+	["active_skill_base_secondary_area_of_effect_radius"]=1,
+	["active_skill_base_tertiary_area_of_effect_radius"]=2,
+	["active_skill_secondary_area_of_effect_radius"]=3,
+	["active_skill_tertiary_area_of_effect_radius"]=4,
+	["base_secondary_skill_effect_duration"]=5,
+	["fungal_terrain_hinder_on_hit_%"]=6,
+	["fungal_terrain_spore_cloud_physical_damage_per_minute"]=7,
+	parent="skill_stat_descriptions",
+	["secondary_skill_effect_duration"]=8
 }

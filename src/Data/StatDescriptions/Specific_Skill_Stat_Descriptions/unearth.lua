@@ -58,6 +58,23 @@ return {
 	[3]={
 		[1]={
 			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% more Minion Attack Speed"
+			}
+		},
+		stats={
+			[1]="active_skill_minion_attack_speed_+%_final"
+		}
+	},
+	[4]={
+		[1]={
+			[1]={
 				[1]={
 					k="milliseconds_to_seconds_2dp_if_required",
 					v=1
@@ -131,14 +148,14 @@ return {
 			[2]="quality_display_base_skill_effect_duration_is_gem"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 		},
 		stats={
 			[1]="minion_duration"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -177,7 +194,7 @@ return {
 			[1]="minion_movement_speed_+%"
 		}
 	},
-	[6]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -195,10 +212,11 @@ return {
 	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
-	["base_skill_effect_duration"]=3,
-	["minion_duration"]=4,
-	["minion_movement_speed_+%"]=5,
+	["active_skill_minion_attack_speed_+%_final"]=3,
+	["base_skill_effect_duration"]=4,
+	["minion_duration"]=5,
+	["minion_movement_speed_+%"]=6,
 	parent="skill_stat_descriptions",
-	["quality_display_base_skill_effect_duration_is_gem"]=3,
-	["skill_specific_stat_description_mode"]=6
+	["quality_display_base_skill_effect_duration_is_gem"]=4,
+	["skill_specific_stat_description_mode"]=7
 }

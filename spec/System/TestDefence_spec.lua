@@ -9,10 +9,7 @@ describe("TestDefence", function()
 	
 	local function pob1and2Compat()
 		build.configTab.input.customMods = build.configTab.input.customMods.."\n\z
-		5% reduced maximum life\n\z
-		5% reduced maximum mana\n\z
-		-2 to life\n\z
-		-10% to elemental resistances\n\z
+		+18 to life\n\z
 		-60% to chaos resistance\n\z
 		+2 to mana\n\z
 		"
@@ -29,6 +26,69 @@ describe("TestDefence", function()
 		local _, takenDamages = takenHitFromTypeMaxHit(type, enemyDamageMulti)
 		return build.calcsTab.calcs.reducePoolsByDamage(nil, takenDamages, build.calcsTab.calcsEnv.player)
 	end
+
+	it("keeps scaled Life for both thresholds under Chaos Inoculation", function()
+		local input = build.configTab.input
+		input.customMods = "+100 to maximum Life\n50% increased maximum Life"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local life = build.calcsTab.mainOutput.Life
+
+		input.customMods = input.customMods .. "\nChaos Inoculation\n+1000 to maximum Energy Shield\nAdd 20% of maximum Energy Shield to your Ailment Threshold\n100% increased Ailment Threshold"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(1, output.Life)
+		assert.are.equal(life, output.StunThreshold)
+		assert.are.equal((math.ceil(life / 2) + 200) * 2, output.AilmentThreshold)
+	end)
+
+	it("keeps reserved Life without granting Low Life under Chaos Inoculation", function()
+		build.configTab.input.customMods = "Chaos Inoculation\nReserves 25% of Life"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		assert.are.equal(1, build.calcsTab.mainOutput.LifeReserved)
+		assert.are.equal(0, build.calcsTab.mainOutput.LifeUnreserved)
+		assert.is_falsy(build.calcsTab.mainEnv.modDB:GetCondition("LowLife"))
+	end)
+
+	it("reserves Nightguard from Embrace the Night independently of Darkness", function()
+		build.characterLevelAutoMode = false
+		build.characterLevel = 50
+		local node = build.spec.nodes[14793]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.configTab.input.customMods = "+5 to Maximum Darkness"
+		build.configTab.input.reservedNightguard = 30
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(100 + 10 * build.characterLevel, output.Nightguard)
+		assert.are.equal(output.Nightguard - 30, output.UnreservedNightguard)
+	end)
+
+	it("requires both Low Life and a recent hit for Pain Attunement's damage buff", function()
+		local input = build.configTab.input
+		input.enemyCritChance = 100
+		input.enemyCritDamage = 100
+		input.customMods = "Pain Attunement\nHits against you have 20% reduced Critical Damage Bonus"
+
+		local function check(lowLife, beenHit, damage)
+			input.conditionLowLife = lowLife
+			input.conditionBeenHitRecently = beenHit
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			assert.are.equal(damage, build.calcsTab.mainEnv.player.modDB:More(nil, "Damage"))
+			assert.are.equal(2.2, build.calcsTab.mainOutput.EnemyCritEffect)
+		end
+
+		check(false, false, 1)
+		check(true, false, 1)
+		check(false, true, 1)
+		check(true, true, 1.2)
+	end)
 
 	it("converts total energy shield modifiers to mana", function()
 		build.configTab.input.customMods = "Convert 100% of maximum Energy Shield to maximum Mana\n100% increased maximum Mana"
@@ -717,7 +777,7 @@ describe("TestDefence", function()
 		assert.are.equals(0, floor(poolsRemaining.OverkillDamage))
 	end)
 	
-	it("uses block chance against projectile spells", function()
+	it("uses ordinary block chance against blockable spell hits", function()
 		build.configTab.input.enemyIsBoss = "None"
 		build.configTab.input.enemyDamageType = "SpellProjectile"
 		build.configTab.input.customMods = [[
@@ -730,13 +790,47 @@ describe("TestDefence", function()
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveProjectileBlockChance)
 		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellProjectileBlockChance)
 		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		build.configTab.input.enemyDamageType = "Spell"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(20, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
+		assert.are.equals(80, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+
+		build.configTab.input.customMods = [[
+			20% chance to block
+			+10% chance to block spells
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(30, build.calcsTab.calcsOutput.EffectiveSpellBlockChance)
+		assert.are.equals(70, build.calcsTab.calcsOutput.ConfiguredDamageChance)
 
 		build.configTab.input.enemyDamageType = "Average"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(15, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
-		assert.are.equals(85, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+		assert.are.equals(25, build.calcsTab.calcsOutput.EffectiveAverageBlockChance)
+		assert.are.equals(75, build.calcsTab.calcsOutput.ConfiguredDamageChance)
+	end)
+
+	it("uses the ordinary block cap and respects unblockable spell hits", function()
+		build.configTab.input.enemyDamageType = "Spell"
+		build.configTab.input.customMods = "+70% to Block chance\n+10% to maximum Block chance"
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+
+		local output = build.calcsTab.calcsOutput
+		assert.are.equals(60, output.EffectiveSpellBlockChance)
+		assert.are.equals(60, output.SpellBlockChanceMax)
+		assert.are.equals(0, output.SpellBlockChanceOverCap)
+		assert.are.equals(40, output.ConfiguredDamageChance)
+
+		build.configTab.enemyModList:NewMod("CannotBeBlocked", "FLAG", true, "Test")
+		build.calcsTab:BuildOutput()
+
+		output = build.calcsTab.calcsOutput
+		assert.are.equals(0, output.EffectiveSpellBlockChance)
+		assert.are.equals(100, output.ConfiguredDamageChance)
 	end)
 
 	it("limits EHP speedup when hit damage is delayed", function()
@@ -773,7 +867,7 @@ describe("TestDefence", function()
 		newBuild()
 
 		assertClose(base.TotalEHP, 17582.417582418)
-		assertClose(block.TotalEHP, 19008.019008019)
+		assertClose(block.TotalEHP, 19536.01953602)
 		assertClose(block.EffectiveBlockChance, 10)
 		assert.is_true(block.TotalEHP > base.TotalEHP)
 	end)
@@ -872,7 +966,7 @@ describe("TestDefence", function()
 			local mainSkillCompanionLife = build.calcsTab.calcsOutput.TotalCompanionLife
 
 			newBuild()
-			build.skillsTab:PasteSocketGroup("Quarterstaff Strike 20/0  1")
+			build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1\nLoyalty 1/0  1")
 			build.mainSocketGroup = 1
 			runCallback("OnFrame")
@@ -882,12 +976,30 @@ describe("TestDefence", function()
 			assert.are.near(mainSkillCompanionLife, output.TotalCompanionLife, 1)
 		end)
 
-		it("stacks Loyalty's redirect from multiple companion skills", function()
+		it("shares Loyalty's redirect across supported companions", function()
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Abomination 20/0  1\nLoyalty 1/0  1")
+			runCallback("OnFrame")
+			local firstLife = build.calcsTab.calcsOutput.TotalCompanionLife
+
 			build.skillsTab:PasteSocketGroup("Companion: Lightless Moray 20/0  1\nLoyalty 1/0  1")
 			runCallback("OnFrame")
 
-			assert.are.equals(20, build.calcsTab.calcsOutput.CompanionAllyDamageMitigation)
+			local output = build.calcsTab.calcsOutput
+			assert.are.equals(10, output.CompanionAllyDamageMitigation)
+			assert.is_true(output.TotalCompanionLife > firstLife)
+
+			build.skillsTab.socketGroupList[2].gemList[2].enabled = false
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equals(firstLife, build.calcsTab.calcsOutput.TotalCompanionLife)
+
+			build.configTab.input.customMods = "5% of Damage from Hits is taken from your Damageable Companion's Life before you"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			output = build.calcsTab.calcsOutput
+			assert.are.equals(15, output.CompanionAllyDamageMitigation)
+			local secondLife = build.calcsTab.calcsEnv.player.companionLifeList[2].life
+			assert.are.near(firstLife + secondLife / 3, output.TotalCompanionLife, 0.001)
 		end)
 
 		it("does not count global companion redirect once per companion skill", function()
@@ -910,6 +1022,69 @@ describe("TestDefence", function()
 
 			assert.are.equals(0, build.calcsTab.calcsOutput.TotalCompanionLife)
 			assert.are.equals(baseMaxHit, build.calcsTab.calcsOutput.PhysicalMaximumHitTaken)
+		end)
+	end)
+
+	it("counts equipped items with a resistance modifier", function()
+		local function equip(slotName, raw)
+			build.itemsTab:CreateDisplayItemFromRaw(raw)
+			local item = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem()
+			build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+		end
+		equip("Ring 1", "Rarity: Rare\nLightning Ring\nTopaz Ring\nImplicits: 0\n+30% to Lightning Resistance")
+		equip("Amulet", "Rarity: Rare\nAll Res Amulet\nJade Amulet\nImplicits: 0\n+10% to all Elemental Resistances")
+		equip("Body Armour", "Rarity: Rare\nChaos Body\nRusted Cuirass\nImplicits: 0\n+13% to Chaos Resistance")
+		runCallback("OnFrame")
+		local baseFire = build.calcsTab.mainOutput.FireResist
+		local baseCold = build.calcsTab.mainOutput.ColdResist
+
+		equip("Ring 2", "Rarity: Rare\nFire Cold Ring\nGold Ring\nImplicits: 0\n+7% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier")
+		runCallback("OnFrame")
+		-- The lightning ring and the all-res amulet count; the chaos body armour and the ring itself do not
+		assert.are.equals(baseFire + 14, build.calcsTab.mainOutput.FireResist)
+		assert.are.equals(baseCold + 14, build.calcsTab.mainOutput.ColdResist)
+	end)
+
+	describe("energy shield added to defensive thresholds", function()
+		it("adds percentages of maximum Energy Shield to Stun, Ailment, and Freeze Thresholds", function()
+			build.configTab.input.customMods = "+1000 to maximum Energy Shield"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local baseOutput = build.calcsTab.calcsOutput
+			local baseStun = baseOutput.StunThreshold
+			local baseAilment = baseOutput.AilmentThreshold
+			assert.are.equals(1000, baseOutput.EnergyShield)
+			assert.are.equals(0, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "FreezeThreshold"))
+
+			build.configTab.input.customMods = "\z
+				+1000 to maximum Energy Shield\n\z
+				Add 8% of maximum Energy Shield to your Stun Threshold\n\z
+				Add 12% of maximum Energy Shield to your Stun Threshold\n\z
+				Add 8% of maximum Energy Shield to your Ailment Threshold\n\z
+				Add 12% of maximum Energy Shield to your Ailment Threshold\n\z
+				Add 15% of maximum Energy Shield to your Freeze Threshold\n\z
+				Add 50% of maximum Energy Shield to your Freeze Threshold\n\z
+			"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local output = build.calcsTab.calcsOutput
+			assert.are.equals(baseStun + 200, output.StunThreshold)
+			assert.are.equals(baseAilment + 200, output.AilmentThreshold)
+			assert.are.equals(650, build.calcsTab.calcsEnv.player.modDB:Sum("BASE", nil, "FreezeThreshold"))
+
+			build.configTab.input.customMods = build.configTab.input.customMods .. "\z
+				100% increased Stun Threshold\n\z
+				100% increased Ailment Threshold\n\z
+			"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			output = build.calcsTab.calcsOutput
+			assert.are.equals((baseStun + 200) * 2, output.StunThreshold)
+			assert.are.equals((baseAilment + 200) * 2, output.AilmentThreshold)
 		end)
 	end)
 end)

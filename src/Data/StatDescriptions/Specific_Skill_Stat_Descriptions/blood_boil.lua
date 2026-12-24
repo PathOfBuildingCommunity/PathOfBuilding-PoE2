@@ -6,7 +6,20 @@ return {
 		[1]={
 			[1]={
 				[1]={
-					k="divide_by_ten_1dp_if_required",
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Blood Boil applies to non-Unique enemies\nin your Presence every second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
 					v=1
 				},
 				limit={
@@ -15,14 +28,50 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spreads Corrupted Blood to targets within@{0}m"
+				text="Blood Boil applies to non-Unique enemies\nin your Presence every {0} seconds"
 			}
 		},
 		stats={
-			[1]="active_skill_area_of_effect_radius"
+			[1]="blood_boil_application_interval_ms"
 		}
 	},
 	[2]={
+		[1]={
+			[1]={
+				[1]={
+					k="per_minute_to_per_second",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Applying Blood Boils cause targets to take {0}% of their Corrupted Blood as Physical damage over 1 second per Blood Boil"
+			}
+		},
+		stats={
+			[1]="blood_boil_phys_damage_per_minute_%_corrupted_blood"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Each Blood Boil on slain enemies pops to inflict\nCorrupted Blood equal to {0}% of slain Enemy Life"
+			}
+		},
+		stats={
+			[1]="blood_boil_%_health_as_corrupted_blood"
+		}
+	},
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -35,7 +84,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Inflicts a stack of Corrupted Blood on targets within {0} metre per Blood Boil on slain Enemy"
+				text="Corrupted Blood infliction radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -48,100 +97,67 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts a stack of Corrupted Blood on targets within {0} metres per Blood Boil on slain Enemy"
+				text="Corrupted Blood infliction radius is {0} metres"
 			}
 		},
 		stats={
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[3]={
+	[5]={
 		[1]={
 			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
 				limit={
 					[1]={
-						[1]=1000,
-						[2]=1000
-					},
-					[2]={
-						[1]=0,
-						[2]=0
+						[1]=1,
+						[2]="#"
 					}
 				},
-				text="{0:+d} second to Corrupted Blood duration"
+				text="{0}% more Corrupted Blood infliction Area of Effect\nper Blood Boil on slain Enemy"
 			},
 			[2]={
 				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
+					k="negate",
 					v=1
 				},
 				limit={
 					[1]={
 						[1]="#",
-						[2]="#"
-					},
-					[2]={
-						[1]=0,
-						[2]=0
+						[2]=-1
 					}
 				},
-				text="{0:+d} seconds to Corrupted Blood duration"
-			},
-			[3]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Corrupted Blood duration is {0} second"
-			},
-			[4]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Corrupted Blood duration is {0} seconds"
+				text="{0}% less Corrupted Blood infliction Area of Effect\nper Blood Boil on slain Enemy"
 			}
 		},
 		stats={
-			[1]="base_skill_effect_duration",
-			[2]="quality_display_base_skill_effect_duration_is_gem"
+			[1]="blood_boil_explosion_area_+%_final_per_boil"
 		}
 	},
-	[4]={
+	[6]={
 		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Corrupted Blood infliction radius@{0}m"
+			}
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=1,
-	["active_skill_base_area_of_effect_radius"]=2,
-	["base_skill_effect_duration"]=3,
-	parent="skill_stat_descriptions",
-	["quality_display_base_skill_effect_duration_is_gem"]=3,
-	["skill_effect_duration"]=4
+	["active_skill_area_of_effect_radius"]=6,
+	["active_skill_base_area_of_effect_radius"]=4,
+	["blood_boil_%_health_as_corrupted_blood"]=3,
+	["blood_boil_application_interval_ms"]=1,
+	["blood_boil_explosion_area_+%_final_per_boil"]=5,
+	["blood_boil_phys_damage_per_minute_%_corrupted_blood"]=2,
+	parent="skill_stat_descriptions"
 }

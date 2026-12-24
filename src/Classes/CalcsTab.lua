@@ -9,6 +9,9 @@ local t_insert = table.insert
 local m_max = math.max
 local m_floor = math.floor
 
+-- Milliseconds of power calculations per frame before yielding back to the UI
+local powerBuilderFrameBudget = 16
+
 local buffModeDropList = {
 	{ label = "Unbuffed", buffMode = "UNBUFFED" },
 	{ label = "Buffed", buffMode = "BUFFED" },
@@ -35,7 +38,7 @@ function CalcsTabClass:CalcsTab(build)
 	self.colWidth = 230
 	self.sectionList = { }
 
-	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", "%c", 100, nil, nil, nil, true)
+	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", nil, 100, nil, nil, nil, true)
 	t_insert(self.controls, self.controls.search)
 
 	-- Special section for skill/mode selection
@@ -194,6 +197,7 @@ Effective DPS: Curses and enemy properties (such as resistances and status condi
 
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { 0, 0, 18, 0 }, 50, "VERTICAL", true)
 	self.powerBuilderInitialized = nil
+	self.nodePowerMaxDepth = 5
 	return self
 end
 
@@ -202,7 +206,7 @@ function CalcsTabClass:Load(xml, dbFileName)
 		if type(node) == "table" then
 			if node.elem == "Input" then
 				if not node.attrib.name then
-					launch:ShowErrMsg("^1Error parsing '%s': 'Input' element missing name attribute", fileName)
+					launch:ShowErrMsg("^1Error parsing '%s': 'Input' element missing name attribute", dbFileName)
 					return true
 				end
 				if node.attrib.number then
@@ -212,12 +216,12 @@ function CalcsTabClass:Load(xml, dbFileName)
 				elseif node.attrib.boolean then
 					self.input[node.attrib.name] = node.attrib.boolean == "true"
 				else
-					launch:ShowErrMsg("^1Error parsing '%s': 'Input' element missing number, string or boolean attribute", fileName)
+					launch:ShowErrMsg("^1Error parsing '%s': 'Input' element missing number, string or boolean attribute", dbFileName)
 					return true
 				end
 			elseif node.elem == "Section" then
 				if not node.attrib.id then
-					launch:ShowErrMsg("^1Error parsing '%s': 'Section' element missing id attribute", fileName)
+					launch:ShowErrMsg("^1Error parsing '%s': 'Section' element missing id attribute", dbFileName)
 					return true
 				end
 				for _, section in ipairs(self.sectionList) do
@@ -503,7 +507,8 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	end
 
 	self.mainEnv = self.calcs.buildOutput(self.build, "MAIN")
-	if self.build.skillsTab:ReconcileSocketGroupWeaponSets(self.mainEnv, validateWeaponSets) then
+	local charmsChanged = self.build.itemsTab:ReconcileCharmSlots(self.mainEnv.player.output.CharmLimit)
+	if self.build.skillsTab:ReconcileSocketGroupWeaponSets(self.mainEnv, validateWeaponSets) or charmsChanged then
 		wipeGlobalCache()
 		self.mainEnv = self.calcs.buildOutput(self.build, "MAIN")
 		self.build.skillsTab:CacheSocketGroupWeaponSetValidity(self.mainEnv)
@@ -531,7 +536,10 @@ function CalcsTabClass:BuildPower()
 	if self.powerBuildFlag then
 		self.powerBuildFlag = false
 		self.powerMax = nil
+		self.pathPowerQueue = nil
 		self.powerBuilder = coroutine.create(self.PowerBuilder)
+	elseif not self.powerBuilder and self.pathPowerQueue and self.pathPowerWanted then
+		self.powerBuilder = coroutine.create(self.PathPowerBuilder)
 	end
 	if self.powerBuilder then
 		local res, errMsg = coroutine.resume(self.powerBuilder, self)
@@ -547,12 +555,37 @@ function CalcsTabClass:BuildPower()
 	end
 end
 
+-- Nodes with the same modKey can still calculate differently: radius jewels only apply to the nodes
+-- in their radius, small, notable and ascendancy passives are scaled separately, and weapon set nodes add a condition
+local function powerCacheKey(env, node)
+	local key = node.modKey .. "|" .. node.type .. (node.isAttribute and "|attribute" or "") .. (node.ascendancyName and "|" .. node.ascendancyName or "") .. "|" .. (node.allocMode or 0)
+	for index, rad in ipairs(env.radiusJewelList) do
+		if rad.nodes[node.id] then
+			key = key .. "|" .. index
+		end
+	end
+	return key
+end
+
 -- Estimate the offensive and defensive power of all unallocated nodes
 function CalcsTabClass:PowerBuilder()
 	-- local timer_start = GetTime()
 	local useFullDPS = self.powerStat and self.powerStat.stat == "FullDPS"
 	local calcFunc, calcBase = self:GetMiscCalculator()
+	if useFullDPS and calcBase.FullDPS then
+		-- Only the Full DPS roll-up is read, so the main skill pass can be skipped
+		local miscCalcFunc = calcFunc
+		local fastCalcOptions = { fullDPSOnly = true }
+		calcFunc = function(override) return miscCalcFunc(override, true, fastCalcOptions) end
+	else
+		-- Only the stats that read EHP pay for its estimations
+		local miscCalcFunc = calcFunc
+		local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
+		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
+	end
 	local cache = { }
+	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder
+	local pathQueue = { }
 	local distanceMap = { }
 	local distanceList = { }
 	local newPowerMax = {
@@ -620,22 +653,26 @@ function CalcsTabClass:PowerBuilder()
 			break
 		end
 		for nodeId, node in pairs(nodes) do
-			if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
-				if not cache[node.modKey] then
-					cache[node.modKey] = calcFunc({ addNodes = { [node] = true } }, useFullDPS)
+			if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] and not (distance == 1000 and node.ascendancyName) then
+				local key = powerCacheKey(self.mainEnv, node)
+				if not cache[key] then
+					cache[key] = calcFunc({ addNodes = { [node] = true } }, useFullDPS)
 				end
-				local output = cache[node.modKey]
+				local output = cache[key]
 				if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 					if node.path and not node.ascendancyName then
 						newPowerMax.singleStat = m_max(newPowerMax.singleStat, node.power.singleStat)
-						node.power.pathPower = node.power.singleStat
-						local pathNodes = { }
-						for _, node in pairs(node.path) do
-							pathNodes[node] = true
-						end
-						if distance > 1 then
-							node.power.pathPower = self:CalculatePowerStat(self.powerStat, calcFunc({ addNodes = pathNodes }, useFullDPS), calcBase)
+						if distance <= 1 then
+							node.power.pathPower = node.power.singleStat
+						elseif node.power.singleStat > 0 and self.build.treeTab:IsPowerReportNode(node) then
+							-- The unallocated report only includes nodes with a positive standalone score.
+							local pathNodes = { }
+							for _, pathNode in pairs(node.path) do
+								pathNodes[pathNode] = true
+							end
+							node.power.pathPowerPending = true
+							t_insert(pathQueue, { node = node, override = { addNodes = pathNodes } })
 						end
 					end
 				elseif not self.powerStat or not self.powerStat.ignoreForNodes then
@@ -649,26 +686,28 @@ function CalcsTabClass:PowerBuilder()
 					end
 				end
 			elseif node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
-				if not cache[node.modKey.."_remove"] then
-					cache[node.modKey.."_remove"] = calcFunc({ removeNodes = { [node] = true } }, useFullDPS)
+				local key = powerCacheKey(self.mainEnv, node).."_remove"
+				if not cache[key] then
+					cache[key] = calcFunc({ removeNodes = { [node] = true } }, useFullDPS)
 				end
-				local output = cache[node.modKey.."_remove"]
+				local output = cache[key]
 				if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
-					if node.depends and not node.ascendancyName then
+					if node.depends and self.build.treeTab:IsPowerReportNode(node) then
 						node.power.pathPower = node.power.singleStat
-						local pathNodes = { }
-						for _, node in pairs(node.depends) do
-							pathNodes[node] = true
-						end
 						if #node.depends > 1 then
-							node.power.pathPower = self:CalculatePowerStat(self.powerStat, calcFunc({ removeNodes = pathNodes }, useFullDPS), calcBase)
+							local pathNodes = { }
+							for _, pathNode in pairs(node.depends) do
+								pathNodes[pathNode] = true
+							end
+							node.power.pathPowerPending = true
+							t_insert(pathQueue, { node = node, override = { removeNodes = pathNodes } })
 						end
 					end
 				end
 			end
 			nodeIndex = nodeIndex + 1
-			if coroutine.running() and GetTime() - start > 100 then
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 				if self.build.powerBuilderProgressCallback then
 					self.build.powerBuilderProgressCallback(m_floor(nodeIndex/total*100))
 				end
@@ -694,7 +733,7 @@ function CalcsTabClass:PowerBuilder()
 				node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 			end
 			nodeIndex = nodeIndex + 1
-			if coroutine.running() and GetTime() - start > 100 then
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 				if self.build.powerBuilderProgressCallback then
 					self.build.powerBuilderProgressCallback(m_floor(nodeIndex/total*100))
 				end
@@ -705,7 +744,29 @@ function CalcsTabClass:PowerBuilder()
 	end
 	self.powerMax = newPowerMax
 	self.powerBuilderInitialized = true
+	if pathQueue[1] then
+		self.pathPowerQueue = { list = pathQueue, calcFunc = calcFunc, calcBase = calcBase, useFullDPS = useFullDPS }
+	end
 	-- ConPrintf("Power Build time: %d ms", GetTime() - timer_start)
+end
+
+-- Calculate the power of allocating (or removing) the whole path to each node queued by PowerBuilder
+function CalcsTabClass:PathPowerBuilder()
+	local queue = self.pathPowerQueue
+	local start = GetTime()
+	for index, entry in ipairs(queue.list) do
+		local power = entry.node.power
+		power.pathPower = self:CalculatePowerStat(self.powerStat, queue.calcFunc(entry.override, queue.useFullDPS), queue.calcBase)
+		power.pathPowerPending = nil
+		if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
+			if self.build.powerBuilderProgressCallback then
+				self.build.powerBuilderProgressCallback(m_floor(index / #queue.list * 100), true)
+			end
+			coroutine.yield()
+			start = GetTime()
+		end
+	end
+	self.pathPowerQueue = nil
 end
 
 function CalcsTabClass:CalculatePowerStat(selection, original, modified)

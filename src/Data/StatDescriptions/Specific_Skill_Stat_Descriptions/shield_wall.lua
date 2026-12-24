@@ -71,7 +71,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} to active Shield Wall Limit"
+				text="{0:+d} to active Earthen Shield Wall Limit"
 			},
 			[2]={
 				limit={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Shield Wall"
+				text="Limit {0} active Earthen Shield Wall"
 			},
 			[3]={
 				limit={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Shield Walls"
+				text="Limit {0} active Earthen Shield Walls"
 			}
 		},
 		stats={

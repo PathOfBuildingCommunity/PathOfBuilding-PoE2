@@ -91,6 +91,31 @@ return {
 						[2]=1
 					}
 				},
+				text="Create {0} Fissure"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Create {0} Fissures"
+			}
+		},
+		stats={
+			[1]="support_fissure_on_landing_create_X_fissures_on_impact"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
 				text="Limit {0} Fissure allowed"
 			},
 			[2]={
@@ -112,5 +137,6 @@ return {
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
 	["skill_effect_duration"]=4,
-	["support_fissure_on_landing_maximum_fissure_count"]=5
+	["support_fissure_on_landing_create_X_fissures_on_impact"]=5,
+	["support_fissure_on_landing_maximum_fissure_count"]=6
 }

@@ -2,53 +2,61 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Ruby"] = {
+itemBases["Metadata/Items/Jewels/JewelStr"] = {
+	name = "Ruby",
 	type = "Jewel",
 	tags = { default = true, jewel = true, strjewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Emerald"] = {
+itemBases["Metadata/Items/Jewels/JewelDex"] = {
+	name = "Emerald",
 	type = "Jewel",
 	tags = { default = true, dexjewel = true, jewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Sapphire"] = {
+itemBases["Metadata/Items/Jewels/JewelInt"] = {
+	name = "Sapphire",
 	type = "Jewel",
 	tags = { default = true, intjewel = true, jewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Diamond"] = {
+itemBases["Metadata/Items/Jewels/JewelDiamond"] = {
+	name = "Diamond",
 	type = "Jewel",
 	tags = { default = true, dexjewel = true, intjewel = true, jewel = true, not_for_sale = true, strjewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
 
-itemBases["Time-Lost Ruby"] = {
+itemBases["Metadata/Items/Jewels/JewelRadiusStr"] = {
+	name = "Time-Lost Ruby",
 	type = "Jewel",
 	subType = "Radius",
 	tags = { default = true, jewel = true, not_for_sale = true, radius_jewel = true, str_radius_jewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Time-Lost Emerald"] = {
+itemBases["Metadata/Items/Jewels/JewelRadiusDex"] = {
+	name = "Time-Lost Emerald",
 	type = "Jewel",
 	subType = "Radius",
 	tags = { default = true, dex_radius_jewel = true, jewel = true, not_for_sale = true, radius_jewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Time-Lost Sapphire"] = {
+itemBases["Metadata/Items/Jewels/JewelRadiusInt"] = {
+	name = "Time-Lost Sapphire",
 	type = "Jewel",
 	subType = "Radius",
 	tags = { default = true, int_radius_jewel = true, jewel = true, not_for_sale = true, radius_jewel = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Time-Lost Diamond"] = {
+itemBases["Metadata/Items/Jewels/JewelRadiusDiamond"] = {
+	name = "Time-Lost Diamond",
 	type = "Jewel",
 	subType = "Radius",
 	tags = { default = true, dex_radius_jewel = true, int_radius_jewel = true, jewel = true, not_for_sale = true, radius_jewel = true, str_radius_jewel = true, },
@@ -56,7 +64,8 @@ itemBases["Time-Lost Diamond"] = {
 	req = { },
 }
 
-itemBases["Timeless Jewel"] = {
+itemBases["Metadata/Items/Jewels/JewelTimeless"] = {
+	name = "Timeless Jewel",
 	type = "Jewel",
 	subType = "Timeless",
 	hidden = true,

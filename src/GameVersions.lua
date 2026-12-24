@@ -8,7 +8,7 @@ liveTargetVersion = "0_1"
 -- Skill tree versions
 ---Added for convenient indexing of skill tree versions.
 ---@type string[]
-treeVersionList = { "0_1", "0_2", "0_3", "0_4", "0_5" }
+treeVersionList = { "0_1", "0_2", "0_3", "0_4", "0_5", "1_0" }
 --- Always points to the latest skill tree version.
 latestTreeVersion = treeVersionList[#treeVersionList]
 ---Tree version where multiple skill trees per build were introduced to PoBC.
@@ -35,5 +35,9 @@ treeVersions = {
 	["0_5"] = {
 		display = "0_5",
 		num = 0.5,
+	},
+	["1_0"] = {
+		display = "1_0",
+		num = 1.0,
 	},
 }

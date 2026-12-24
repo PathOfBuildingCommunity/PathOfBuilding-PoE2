@@ -29,6 +29,88 @@ describe("TestConfig", function()
 		end)
 	end)
 
+	describe("conditions already granted elsewhere", function()
+		local function recalc(customMods)
+			build.configTab.input.customMods = customMods
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+		end
+		local function tooltip(var)
+			return build.configTab.varControls[var].tooltipText() or ""
+		end
+
+		it("names the source when a condition is granted unconditionally", function()
+			local control = build.configTab.varControls.buffOnslaught
+			local plainLabel = control:GetProperty("label")
+			recalc("You have Onslaught")
+			assert.truthy(tooltip("buffOnslaught"):find("Already active from: Custom modifiers", 1, true))
+			assert.are.equal(colorCodes.TIP .. plainLabel, control:GetProperty("label"))
+			recalc("")
+			assert.are.equal(plainLabel, control:GetProperty("label"))
+		end)
+
+		it("names the passive that grants the condition", function()
+			build.spec:SelectClass(build.spec.tree.classNameMap.Sorceress)
+			for ascendClassId, ascendClass in pairs(build.spec.curClass.classes) do
+				if ascendClass.name == "Stormweaver" then
+					build.spec:SelectAscendClass(ascendClassId)
+				end
+			end
+			local constantGale = build.spec.nodes[8867]
+			constantGale.alloc = true
+			build.spec.allocNodes[constantGale.id] = constantGale
+			recalc("")
+			assert.truthy(tooltip("buffArcaneSurge"):find("Already active from: Constant Gale", 1, true))
+		end)
+
+		it("names the item that grants the condition", function()
+			local ring = new("Item"):Item("Rarity: Rare\nOnslaught Loop\nGold Ring\nYou have Onslaught")
+			build.itemsTab:AddItem(ring, true)
+			build.itemsTab.slots["Ring 1"]:SetSelItemId(ring.id)
+			build.itemsTab:PopulateSlots()
+			recalc("")
+			assert.truthy(tooltip("buffOnslaught"):find("Already active from: Onslaught Loop", 1, true))
+		end)
+
+		it("marks an option only when every condition it sets is already granted", function()
+			recalc("Nearby Enemies are Chilled")
+			assert.falsy(tooltip("conditionEnemyOnChilledGround"):find("Already active", 1, true))
+			build.configTab.input.conditionIgnited = true
+			recalc("")
+			assert.falsy(tooltip("conditionOnBurningGround"):find("Already active", 1, true))
+			assert.falsy(tooltip("conditionBurning"):find("Already active", 1, true))
+		end)
+
+		it("does not mark an option whose own modifiers use another source name", function()
+			build.configTab.input.conditionEnemyArmourBroken = true
+			recalc("")
+			assert.falsy(tooltip("conditionEnemyArmourBroken"):find("Already active", 1, true))
+		end)
+
+		it("ignores sources whose own condition is not met, and the option itself", function()
+			recalc("You have Onslaught while on Low Life")
+			assert.falsy(tooltip("buffOnslaught"):find("Already active", 1, true))
+			build.configTab.input.conditionLowLife = true
+			recalc("You have Onslaught while on Low Life")
+			assert.truthy(tooltip("buffOnslaught"):find("Already active from: Custom modifiers", 1, true))
+			build.configTab.input.buffArcaneSurge = true
+			recalc("")
+			assert.falsy(tooltip("buffArcaneSurge"):find("Already active", 1, true))
+		end)
+
+		it("looks up the sources only once per calculation", function()
+			recalc("You have Onslaught")
+			local control = build.configTab.varControls.buffOnslaught
+			control:GetProperty("label")
+			local tabulate = spy.on(build.calcsTab.mainEnv.player.modDB, "Tabulate")
+			control:GetProperty("label")
+			tooltip("buffOnslaught")
+			assert.spy(tabulate).was_not_called()
+			tabulate:revert()
+		end)
+	end)
+
 	describe("ConfigTab", function()
 		describe("NewConfigSet", function()
 			it("Creates a new config set with specified ID", function()

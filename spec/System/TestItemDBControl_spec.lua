@@ -9,7 +9,7 @@ describe("ItemDBControl", function()
 		GetCursorPos = originalGetCursorPos
 	end)
 
-	it("sorts lower-is-better stats below zero", function()
+	it("sorts lower-is-better stats below zero and skips hidden slots", function()
 		local function makeItem(name)
 			return {
 				name = name,
@@ -28,13 +28,16 @@ describe("ItemDBControl", function()
 			[worseItem] = 120,
 		}
 		local itemsTab = {
-			activeItemSet = { useSecondWeaponSet = false },
-			slots = { ["Body Armour"] = {} },
+			activeItemSet = { weaponSet = 1 },
+			slots = {
+				["Ring 1"] = { shown = function() return true end },
+				["Ring 3"] = { shown = function() return false end },
+			},
 			build = {
 				calcsTab = {
 					GetMiscCalculator = function()
 						return function(args)
-							return { PhysicalTakenHit = takenDamage[args.repItem] }
+							return { PhysicalTakenHit = args.repSlotName == "Ring 3" and 100 or takenDamage[args.repItem] }
 						end
 					end,
 				},

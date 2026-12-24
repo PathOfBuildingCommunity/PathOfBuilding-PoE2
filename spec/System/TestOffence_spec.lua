@@ -56,5 +56,26 @@ describe("TestOffence", function()
 		local conversion = build.calcsTab.mainEnv.player.mainSkill.conversionTable.Physical
 		assert.are.equals(0.8, conversion.Fire)
 		assert.is_true(math.abs(conversion.mult - 0.2) < 0.000001)
+  end)
+	it("keeps below-zero armour break within its hypothetical Full DPS calculation", function()
+		build.skillsTab:PasteSocketGroup("Bonestorm 20/0  1")
+		build.skillsTab.socketGroupList[1].includeInFullDPS = true
+		build.mainSocketGroup = 1
+		build.configTab.input.enemyArmour = 1000
+		build.configTab.input.conditionEnemyArmourBroken = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local calcFunc, calcBase = build.calcsTab:GetMiscCalculator()
+		local options = { fullDPSOnly = true }
+		local normalOverride = { }
+		local normalDPS = calcFunc(normalOverride, true, options).FullDPS
+		assert.is_true(normalDPS > 0)
+		assert.are.equal(calcBase.FullDPS, normalDPS)
+
+		local implodingImpacts = build.spec.nodes[36659]
+		local negativeDPS = calcFunc({ addNodes = { [implodingImpacts] = true } }, true, options).FullDPS
+		assert.is_true(negativeDPS > normalDPS)
+		assert.are.equal(normalDPS, calcFunc(normalOverride, true, options).FullDPS)
 	end)
 end)

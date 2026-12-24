@@ -11,8 +11,10 @@ local Domains = {
 	Jewel = 11,
 	UniqueJewel = 22,
 	Veiled = 28,
+	Bloodmarked = 30,
 	-- not actually present on the table, but still referenced by mods
 	IncursionLimb = 37,
+	AssassinCoin = 40,
 }
 
 local GenTypes = {
@@ -235,6 +237,9 @@ end)
 writeMods("../Data/ModIncursionLimb.lua", function(mod)
 	return (mod.Domain == Domains.IncursionLimb and mod.GenerationType == GenTypes.Intrinsic)
 end)
+writeMods("../Data/ModAssassinCoin.lua", function(mod)
+	return (mod.Domain == Domains.AssassinCoin and (mod.GenerationType == GenTypes.Prefix or mod.GenerationType == GenTypes.Suffix))
+end)
 writeMods("../Data/ModItemExclusive.lua",
 	-- contains primarily uniques and items implicits but also other mods only available on a single base or unique.
 	function(mod)
@@ -246,6 +251,9 @@ writeMods("../Data/ModItemExclusive.lua",
 	end)
 writeMods("../Data/ModVeiled.lua", function(mod)
 	return mod.Domain == Domains.Veiled and not mod.Id:match("Map")
+end)
+writeMods("../Data/ModBloodmarked.lua", function(mod)
+	return mod.Domain == Domains.Bloodmarked
 end)
 
 print("Mods exported.")

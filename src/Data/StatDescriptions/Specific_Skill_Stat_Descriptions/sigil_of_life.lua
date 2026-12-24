@@ -201,9 +201,35 @@ return {
 			[1]="virtual_circle_of_power_max_stages"
 		}
 	},
+	[11]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Limit {0} Rite of Restoration"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Limit {0} Rites of Restoration"
+			}
+		},
+		stats={
+			[1]="base_number_of_sigil_of_power_allowed"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=2,
 	["active_skill_base_area_of_effect_radius"]=3,
 	["base_circle_of_power_mana_%_spend_per_upgrade"]=4,
+	["base_number_of_sigil_of_power_allowed"]=11,
 	["base_skill_effect_duration"]=5,
 	["circle_of_power_max_stages"]=6,
 	parent="skill_stat_descriptions",

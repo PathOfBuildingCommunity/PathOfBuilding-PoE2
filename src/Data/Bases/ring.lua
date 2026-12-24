@@ -2,202 +2,231 @@
 -- Item data (c) Grinding Gear Games
 			return function(itemBases)
 
-itemBases["Golden Hoop"] = {
+itemBases["Metadata/Items/Rings/RingDemigods1"] = {
+	name = "Golden Hoop",
 	type = "Ring",
 	tags = { default = true, demigods = true, genesis_tree_caster = true, genesis_tree_minion = true, not_for_sale = true, ring = true, },
 	implicit = "+(8-12) to all Attributes",
 	implicitModTypes = { { "attribute" }, },
 	req = { level = 12, },
 }
-itemBases["Iron Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing1"] = {
+	name = "Iron Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "Adds 1 to 4 Physical Damage to Attacks",
 	implicitModTypes = { { "physical_damage", "damage", "physical", "attack" }, },
 	req = { },
 }
-itemBases["Lazuli Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing2"] = {
+	name = "Lazuli Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(20-30) to maximum Mana",
 	implicitModTypes = { { "resource", "mana" }, },
 	req = { },
 }
-itemBases["Ruby Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing3"] = {
+	name = "Ruby Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(20-30)% to Fire Resistance",
 	implicitModTypes = { { "elemental_resistance", "fire_resistance", "elemental", "fire", "resistance" }, },
 	req = { level = 8, },
 }
-itemBases["Sapphire Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing4"] = {
+	name = "Sapphire Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(20-30)% to Cold Resistance",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "elemental", "cold", "resistance" }, },
 	req = { level = 12, },
 }
-itemBases["Topaz Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing5"] = {
+	name = "Topaz Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(20-30)% to Lightning Resistance",
 	implicitModTypes = { { "elemental_resistance", "lightning_resistance", "elemental", "lightning", "resistance" }, },
 	req = { level = 16, },
 }
-itemBases["Amethyst Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing6"] = {
+	name = "Amethyst Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(7-13)% to Chaos Resistance",
 	implicitModTypes = { { "chaos_resistance", "chaos", "resistance" }, },
 	req = { level = 20, },
 }
-itemBases["Emerald Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing7"] = {
+	name = "Emerald Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(120-160) to Accuracy Rating",
 	implicitModTypes = { { "attack" }, },
 	req = { level = 26, },
 }
-itemBases["Pearl Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing8"] = {
+	name = "Pearl Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "(7-10)% increased Cast Speed",
 	implicitModTypes = { { "caster_speed", "caster", "speed" }, },
 	req = { level = 32, },
 }
-itemBases["Prismatic Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing9"] = {
+	name = "Prismatic Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(7-10)% to all Elemental Resistances",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	req = { level = 35, },
 }
-itemBases["Gold Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing10"] = {
+	name = "Gold Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "(6-15)% increased Rarity of Items found",
 	implicitModTypes = { { "drop" }, },
 	req = { level = 40, },
 }
-itemBases["Unset Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing11"] = {
+	name = "Unset Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "Grants 1 additional Skill Slot",
 	implicitModTypes = { {  }, },
 	req = { level = 44, },
 }
-itemBases["Abyssal Signet"] = {
+itemBases["Metadata/Items/Rings/FourRing12"] = {
+	name = "Abyssal Signet",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "Inflict Abyssal Wasting on Hit",
 	implicitModTypes = { {  }, },
 	req = { },
 }
-itemBases["Two-Stone Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing13a"] = {
+	name = "Two-Stone Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(12-16)% to Fire and Cold Resistances",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "elemental", "fire", "cold", "resistance" }, },
 	req = { },
 }
-itemBases["Two-Stone Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing13b"] = {
+	name = "Two-Stone Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(12-16)% to Fire and Lightning Resistances",
 	implicitModTypes = { { "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "lightning", "resistance" }, },
 	req = { },
 }
-itemBases["Two-Stone Ring"] = {
+itemBases["Metadata/Items/Rings/FourRing13c"] = {
+	name = "Two-Stone Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+(12-16)% to Cold and Lightning Resistances",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "lightning_resistance", "elemental", "cold", "lightning", "resistance" }, },
 	req = { },
 }
-itemBases["Biostatic Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingB1"] = {
+	name = "Biostatic Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+1% to all maximum Resistances",
 	implicitModTypes = { { "resistance" }, },
 	req = { level = 52, },
 }
-itemBases["Vitalic Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingB2"] = {
+	name = "Vitalic Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "(4-6)% increased maximum Life",
 	implicitModTypes = { { "resource", "life" }, },
 	req = { level = 40, },
 }
-itemBases["Mnemonic Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingB3"] = {
+	name = "Mnemonic Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "(4-6)% increased maximum Mana",
 	implicitModTypes = { { "resource", "mana" }, },
 	req = { level = 40, },
 }
-itemBases["Kinetic Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingB4"] = {
+	name = "Kinetic Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "Adds (6-9) to (11-15) Physical Damage to Attacks",
 	implicitModTypes = { { "physical_damage", "damage", "physical", "attack" }, },
 	req = { level = 40, },
 }
-itemBases["Oneiric Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingB5"] = {
+	name = "Oneiric Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "(11-23)% increased Chaos Damage",
 	implicitModTypes = { { "chaos_damage", "damage", "chaos" }, },
 	req = { level = 47, },
 }
-itemBases["Grasping Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingB6"] = {
+	name = "Grasping Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "This item gains bonuses from Socketed Items as though it was Gloves",
 	implicitModTypes = { {  }, },
 	req = { level = 40, },
 }
-itemBases["Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingBase"] = {
+	name = "Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicitModTypes = { },
 	req = { },
 }
-itemBases["Dusk Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingLake1"] = {
+	name = "Dusk Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+1 Prefix Modifier allowed\n-1 Suffix Modifier allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Gloam Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingLake2"] = {
+	name = "Gloam Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "-1 Prefix Modifier allowed\n+1 Suffix Modifier allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Penumbra Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingLake3"] = {
+	name = "Penumbra Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+2 Prefix Modifiers allowed\n-2 Suffix Modifiers allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Tenebrous Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingLake4"] = {
+	name = "Tenebrous Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "-2 Prefix Modifiers allowed\n+2 Suffix Modifiers allowed",
 	implicitModTypes = { {  }, {  }, },
 	req = { },
 }
-itemBases["Breach Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingBreach"] = {
+	name = "Breach Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+20% to Maximum Quality",
 	implicitModTypes = { {  }, },
 	req = { level = 40, },
 }
-itemBases["Refined Breach Ring"] = {
+itemBases["Metadata/Items/Rings/FourRingBreach2"] = {
+	name = "Refined Breach Ring",
 	type = "Ring",
 	tags = { default = true, genesis_tree_caster = true, genesis_tree_minion = true, ring = true, },
 	implicit = "+25% to Maximum Quality",

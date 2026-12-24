@@ -127,7 +127,7 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="skill_ground_effect_duration"
 		}
 	},
 	["active_skill_area_of_effect_radius"]=2,
@@ -135,6 +135,6 @@ return {
 	["base_skill_effect_duration"]=4,
 	parent="specific_skill_stat_descriptions/gas_arrow_statset_0",
 	["quality_display_active_skill_base_area_of_effect_radius_is_gem"]=3,
-	["skill_effect_duration"]=5,
+	["skill_ground_effect_duration"]=5,
 	["total_number_of_projectiles_to_fire_from_stats"]=1
 }

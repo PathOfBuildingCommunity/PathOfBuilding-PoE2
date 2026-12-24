@@ -73,6 +73,10 @@ colorCodes = {
 	MEMORY = "^xBFE2FA",
 	SPIRIT = "^xF5D076",
 }
+colorCodes.WEAPONSET1 = colorCodes.NEGATIVE
+colorCodes.WEAPONSET2 = colorCodes.POSITIVE
+-- Light blue
+colorCodes.WEAPONSET3 = "^x40A0FF"
 colorCodes.STRENGTH = colorCodes.MARAUDER
 colorCodes.DEXTERITY = colorCodes.RANGER
 colorCodes.INTELLIGENCE = colorCodes.WITCH
@@ -260,6 +264,7 @@ ModFlag.Flail =		 0x0000000008000000
 ModFlag.Spear =		 0x0000000010000000
 ModFlag.Warstaff =	 0x0000000020000000
 ModFlag.Talisman =	 0x0000000040000000
+ModFlag.Trap =		 0x0000000080000000
 -- Weapon classes
 ModFlag.WeaponMelee =0x0000000100000000
 ModFlag.WeaponRanged=0x0000000200000000
@@ -623,6 +628,56 @@ SkillType = {
 	SupportedByAbidingHex = 288,
 	SupportedByFrenziedRiposte = 289,
 	SupportedByCreepingChill = 290,
+	-- Renamed in 1.0, sharing the value of the old name
+	Hit = 7,
+	ShieldSkill = 10,
+	Strike = 21,
+	TriggersOtherSkill = 32,
+	TriggeredByTrap = 33,
+	-- Added in 1.0
+	ThrowsTrap = 291,
+	RequiresBothHands = 292,
+	AppliesCoating = 293,
+	ConsumesCoating = 294,
+	ReadiedSkill = 295,
+	RequiresReadiedStance = 296,
+	EntersReadiedStance = 297,
+	ReadiedStance = 298,
+	AffectedByMinionDuration = 299,
+	SupportedByDarkInvocation = 300,
+	SupportedByDemonMagus = 301,
+	CannotHaveCooldown = 302,
+	CannotHaveUsageCondition = 303,
+	OnlyGrantedFromOffhand = 304,
+	CreatesSandDisk = 305,
+	KillingBlowsSliceEnemies = 306,
+	AppliesWindBlades = 307,
+	AppliesParried = 308,
+	AppliesDecay = 309,
+	CanGainGlory = 310,
+	CreatesBuriedBlades = 311,
+	BuriedBlade = 312,
+	Fragment = 313,
+	IceFragment = 314,
+	OverchannelSkill = 315,
+	GrantsStealth = 316,
+	DoesNotBreakStealth = 317,
+	TicksCooldownInStealth = 318,
+	Bone = 319,
+	ChannelSkillCanRequeue = 320,
+	CreatesShades = 321,
+	CreatesPackCompanion = 322,
+	UsedByDemonShade = 323,
+	SupportedByMeginordLineage = 324,
+	SupportedByArmourImplosion = 325,
+	NotUsedByDuplicants = 326,
+	SupportedByDeadRinger = 327,
+	SupportedBySoleraisSpite = 328,
+	SupportedByBrutusBrain = 329,
+	ConsumesInfusion = 330,
+	CreatesGasCloud = 331,
+	IsTempestBell = 332,
+	Merging = 333,
 }
 
 -- build reverse lookup

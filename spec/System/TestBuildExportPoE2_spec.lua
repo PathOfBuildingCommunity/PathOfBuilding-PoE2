@@ -315,6 +315,31 @@ Implicits: 0
 		assert.are.equal("Standalone note", inventoryEntry(exported, "Ring 1").additional_text)
 	end)
 
+	it("exports weapon set 3 slots and passives", function()
+		local staff = new("Item"):Item("New Item\nRazor Quarterstaff")
+		build.itemsTab:AddItem(staff, true)
+		build.itemsTab.slots["Weapon 1 Set 3"]:SetSelItemId(staff.id)
+		build.itemsTab.activeItemSet["Weapon 2 Set 3"].note = "Set 3 note"
+		local node = build.spec.nodes[35660]
+		build.spec.allocMode = 3
+		build.spec:AllocNode(node)
+		local exported = BuildExportPoE2.BuildTable(build, { }, {
+			specIndex = build.treeTab.activeSpec,
+			skillSetId = build.skillsTab.activeSkillSetId,
+			itemSetId = build.itemsTab.activeItemSetId,
+		})
+
+		assert.are.equal("Weapon3", inventoryEntry(exported, "Weapon 1 Set 3").inventory_id)
+		assert.are.equal("Set 3 note", inventoryEntry(exported, "Weapon 2 Set 3").additional_text)
+		local weaponSet
+		for _, passive in ipairs(exported.passives) do
+			if passive.id == node.stringId then
+				weaponSet = passive.weapon_set
+			end
+		end
+		assert.are.equal(3, weaponSet)
+	end)
+
 	it("keeps linked loadout identifiers in filenames", function()
 		local paths = {}
 		BuildExportPoE2.WriteFile = function(_, path)
@@ -357,5 +382,80 @@ Implicits: 0
 		assert.are.equal(0, #written)
 		assert.are.equal(1, #errors)
 		assert.matches("export to the same file", errors[1], nil, true)
+	end)
+
+	it("imports planner passives, weapon sets, attribute choices and the final level interval", function()
+		local planner = {
+			name = "Imported",
+			ascendancy = "Monk3",
+			passives = {
+				"attack_speed25",
+				{ id = "attack_speed27", weapon_set = 1 },
+				{ id = "shadow_monk_notable1", level_interval = { 1, 100 } },
+				{ id = "attack_speed46", level_interval = { 1, 40 } },
+				"attack_speed37",
+				"attack_speed47",
+				{ id = "intelligence10", additional_text = "<b>{Step}\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(134, 189, 163)>{Attribute} is recommended}" },
+				"not_a_passive",
+				123,
+				{ id = "intelligence3", level_interval = { 1, 100 } },
+				{ id = "attack_damage1", level_interval = { "1", "40" }, additional_text = 5 },
+				"AscendancyMonk3Small5",
+			},
+		}
+		local spec = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		local unknown, _, foundAscendancy = BuildExportPoE2.ImportTree(spec, planner)
+		local function node(stringId)
+			return spec.nodes[spec.tree.nodeIdByStringId[stringId]]
+		end
+
+		assert.are.same({ "not_a_passive" }, unknown)
+		assert.is_true(foundAscendancy)
+		assert.are.equal("Acolyte of Chayula", spec.curAscendClassName)
+		assert.is_true(node("intelligence3").alloc)
+		assert.are.equal("Strength", spec.hashOverrides[node("intelligence3").id].dn)
+		assert.is_true(node("AscendancyMonk3Small5").alloc)
+		assert.are.equal(1, node("attack_speed27").allocMode)
+		assert.is_falsy(node("attack_damage1").alloc)
+		assert.are.equal("Dexterity", spec.hashOverrides[node("intelligence10").id].dn)
+		assert.are.equal("Step\nOption:\nAttribute is recommended", spec.nodeNotes[node("intelligence10").id])
+
+		planner.ascendancy = "NotAnAscendancy"
+		spec = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		unknown, _, foundAscendancy = BuildExportPoE2.ImportTree(spec, planner)
+		assert.is_false(foundAscendancy)
+		assert.are.equal(spec.tree.classes[spec.tree.classNameMap["Monk"]].startNodeId, spec.curClass.startNodeId)
+	end)
+
+	it("imports planner skills with their supports, default gem levels and the final level interval", function()
+		local planner = {
+			skills = {
+				{ id = "Metadata/Items/Gems/SkillGemSpellTotem", support_skills = {
+					"Metadata/Items/Gems/SkillGemArc",
+					{ id = "Metadata/Items/Gems/SupportGemFork", level_interval = { 1, 100 } },
+					{ id = "Metadata/Items/Gems/SupportGemSpellEcho", level_interval = { 1, 40 } },
+					"Metadata/Items/Gems/NotAGem",
+				} },
+				{ id = "Metadata/Items/Gems/SkillGemIceNova", level_interval = { 1, 30 } },
+				{ id = "Metadata/Items/Gems/SkillGemFrostBomb", level_interval = { 10, 100 } },
+			},
+		}
+		build.skillsTab.defaultGemLevel = "characterLevel"
+		build.skillsTab.defaultGemQuality = 20
+		build.characterLevel = 30
+		local skillSet = build.skillsTab:NewSkillSet(nil, "Imported")
+		local unknown = BuildExportPoE2.ImportSkills(build.skillsTab, skillSet, planner)
+
+		assert.are.same({ "Metadata/Items/Gems/NotAGem" }, unknown)
+		assert.are.equal(2, #skillSet.socketGroupList)
+		local gemList = skillSet.socketGroupList[1].gemList
+		assert.are.equal(3, #gemList)
+		assert.are.equal("Metadata/Items/Gems/SkillGemSpellTotem", gemList[1].gemData.gameId)
+		assert.are.equal(build.skillsTab:ProcessGemLevel(gemList[1].gemData), gemList[1].level)
+		assert.is_true(gemList[1].level < gemList[1].gemData.naturalMaxLevel)
+		assert.are.equal(20, gemList[1].quality)
+		assert.are.equal(data.gems["Metadata/Items/Gems/SkillGemArc"], gemList[2].gemData)
+		assert.are.equal("Metadata/Items/Gems/SupportGemFork", gemList[3].gemData.gameId)
+		assert.are.equal(data.gems["Metadata/Items/Gems/SkillGemFrostBomb"], skillSet.socketGroupList[2].gemList[1].gemData)
 	end)
 end)
