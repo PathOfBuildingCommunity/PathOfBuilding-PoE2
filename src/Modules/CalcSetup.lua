@@ -41,6 +41,21 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("EnduranceChargesMax", "BASE", data.characterConstants["max_endurance_charges"], "Base")
 	modDB:NewMod("MaximumRage", "BASE", data.gameConstants["BaseMaximumRage"], "Base")
 	modDB:NewMod("WardRegenPercent", "BASE", data.gameConstants["BaseWardRegenerationPercentPerMinute"]/60, "Base")
+	modDB:NewMod("SoulEaterMax", "BASE", 45, "Base")
+	modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
+	modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
+	modDB:NewMod("WarcrySpeed", "INC", 1, "Base", 0, KeywordFlag.Warcry, { type = "Multiplier", var = "SoulEater" })
+	modDB:NewMod("MaximumFortification", "BASE", data.characterConstants["base_max_fortification"], "Base")
+	modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Attack, { type = "Multiplier", var = "Tailwind", limit = 10 })
+	modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Cast, { type = "Multiplier", var = "Tailwind", limit = 10 })
+	modDB:NewMod("MovementSpeed", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
+	modDB:NewMod("DeflectEffect", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
+	modDB:NewMod("Evasion", "INC", 10, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
+	modDB:NewMod("Multiplier:AncestralBoostEffect", "BASE", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
+	modDB:NewMod("AncestralBoostMoreDamage", "BASE", 30, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
+	modDB:NewMod("AncestralBoostAreaOfEffect", "INC", 25, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
+	modDB:NewMod("AdditionalStrikeTarget", "BASE", 2, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
+	modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
 	modDB:NewMod("SiphoningChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("ChallengerChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("BlitzChargesMax", "BASE", 0, "Base")
@@ -760,6 +775,79 @@ local function itemHasResistModifier(item, resist)
 	return false
 end
 
+-- Count an equipped item and the augments in it, for modifiers that scale with or require them
+---@param modDB ModDB
+---@param item Item
+---@param slotName string
+function calcs.addItemCounts(modDB, item, slotName)
+	local socketed = 0
+	for i = 1, item.itemSocketCount do
+		local runeName = item.runes[i]
+		if runeName and runeName ~= "None" then
+			socketed = socketed + 1
+			-- Track Idols vs non-Idol augments (Runes + Soul Cores) across all equipment
+			local runeData = data.itemMods.Runes[runeName]
+			local augType
+			if runeData then
+				for _, baseEntry in pairs(runeData) do
+					if type(baseEntry) == "table" and baseEntry.type then
+						augType = baseEntry.type
+						break
+					end
+				end
+			end
+			if augType == "Idol" then
+				modDB.multipliers["IdolsInEquipment"] = (modDB.multipliers["IdolsInEquipment"] or 0) + 1
+			elseif augType then
+				modDB.multipliers["NonIdolAugmentsInEquipment"] = (modDB.multipliers["NonIdolAugmentsInEquipment"] or 0) + 1
+			end
+		end
+	end
+	modDB.multipliers["RunesSocketedIn"..slotName] = socketed
+
+	if item.type ~= "Jewel" and item.type ~= "Flask" and item.type ~= "Charm" then
+		-- Update item counts
+		local key
+		if item.rarity == "UNIQUE" or item.rarity == "RELIC" then
+			key = "UniqueItem"
+		elseif item.rarity == "RARE" then
+			key = "RareItem"
+		elseif item.rarity == "MAGIC" then
+			key = "MagicItem"
+		else
+			key = "NormalItem"
+		end
+		modDB.multipliers[key] = (modDB.multipliers[key] or 0) + 1
+		modDB.conditions[key .. "In" .. slotName] = true
+		if item["corrupted"] then
+			modDB.multipliers["CorruptedItem"] = (modDB.multipliers["CorruptedItem"] or 0) + 1
+		else
+			modDB.multipliers["NonCorruptedItem"] = (modDB.multipliers["NonCorruptedItem"] or 0) + 1
+		end
+
+		modDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (modDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
+		-- Affinities count each item once per tag
+		local itemTags = { }
+		for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+			for _, modLine in ipairs(modLines) do
+				if item:CheckModLineVariant(modLine) then
+					for _, tag in ipairs(modLine.modTags or { }) do
+						itemTags[tag] = true
+					end
+				end
+			end
+		end
+		for tag in pairs(itemTags) do
+			modDB.multipliers["AffinityItem"..tag] = (modDB.multipliers["AffinityItem"..tag] or 0) + 1
+		end
+		for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
+			if itemHasResistModifier(item, resist) then
+				modDB.multipliers[resist .. "ResistModItem"] = (modDB.multipliers[resist .. "ResistModItem"] or 0) + 1
+			end
+		end
+	end
+end
+
 local thornsStats = { "PhysicalMin", "PhysicalMax", "FireMin", "FireMax", "ColdMin", "ColdMax", "LightningMin", "LightningMax", "ChaosMin", "ChaosMax" }
 local function modDBHasThornsDamage(modDB)
 	for _, stat in ipairs(thornsStats) do
@@ -1023,16 +1111,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("TotemColdResist", "BASE", 40, "Base")
 		modDB:NewMod("TotemLightningResist", "BASE", 40, "Base")
 		modDB:NewMod("TotemChaosResist", "BASE", 20, "Base")
-		modDB:NewMod("MaximumFortification", "BASE", data.characterConstants["base_max_fortification"], "Base")
 		modDB:NewMod("MaximumValour", "BASE", 50, "Base")
-		modDB:NewMod("SoulEaterMax", "BASE", 45, "Base")
 		modDB:NewMod("Multiplier:IntensityLimit", "BASE", 3, "Base")
 		modDB:NewMod("Multiplier:DemonFlameMaximum", "BASE", 10, "Base")
 		modDB:NewMod("Damage", "INC", data.characterConstants["damage_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
 		modDB:NewMod("MovementSpeed", "INC", data.characterConstants["movement_velocity_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
-		modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
-		modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
-		modDB:NewMod("WarcrySpeed", "INC", 1, "Base", 0, KeywordFlag.Warcry, { type = "Multiplier", var = "SoulEater" })
 		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"] or data.characterConstants["TrapBaseLimit"] or 0, "Base")
 		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
@@ -1057,18 +1140,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("ManaDegenPercent", "BASE", 1, "Base", { type = "Multiplier", var = "EffectiveManaBurnStacks" })
 		modDB:NewMod("LifeDegenPercent", "BASE", 1, "Base", { type = "Multiplier", var = "WeepingWoundsStacks" })
 		modDB:NewMod("WeaponSwapSpeed", "BASE", data.characterConstants["base_weapon_swap_duration_ms"], "Base")  -- 250ms
-		modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Attack, { type = "Multiplier", var = "Tailwind", limit = 10 })
-		modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Cast, { type = "Multiplier", var = "Tailwind", limit = 10 })
-		modDB:NewMod("MovementSpeed", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
-		modDB:NewMod("DeflectEffect", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
-		modDB:NewMod("Evasion", "INC", 10, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("SkillSlots", "BASE", 9, "Base")
 		modDB:NewMod("MaxLineageCount", "BASE", 1, "Base")
-		modDB:NewMod("Multiplier:AncestralBoostEffect", "BASE", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("AncestralBoostMoreDamage", "BASE", 30, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("AncestralBoostAreaOfEffect", "INC", 25, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("AdditionalStrikeTarget", "BASE", 2, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
 
 
 		-- Initialise enemy modifier database
@@ -1596,31 +1669,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 					})
 				end
 				-- Rune / Soul Core / Idol Sockets
-				local socketed = 0
 				for i = 1, item.itemSocketCount do
 					local runeName = item.runes[i]
 					if runeName and runeName ~= "None" then
-						augmentCounts[item.runes[i]] = (augmentCounts[item.runes[i]] or 0) + 1
-						socketed = socketed + 1
-						-- Track Idols vs non-Idol augments (Runes + Soul Cores) across all equipment
-						local runeData = data.itemMods.Runes[runeName]
-						local augType
-						if runeData then
-							for _, baseEntry in pairs(runeData) do
-								if type(baseEntry) == "table" and baseEntry.type then
-									augType = baseEntry.type
-									break
-								end
-							end
-						end
-						if augType == "Idol" then
-							env.itemModDB.multipliers["IdolsInEquipment"] = (env.itemModDB.multipliers["IdolsInEquipment"] or 0) + 1
-						elseif augType then
-							env.itemModDB.multipliers["NonIdolAugmentsInEquipment"] = (env.itemModDB.multipliers["NonIdolAugmentsInEquipment"] or 0) + 1
-						end
+						augmentCounts[runeName] = (augmentCounts[runeName] or 0) + 1
 					end
 				end
-				env.itemModDB.multipliers["RunesSocketedIn"..slotName] = socketed
 
 				if item.type == "Jewel" and item.base.subType == "Abyss" then
 					-- Update Abyss Jewel conditions/multipliers
@@ -1796,47 +1850,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				if item.spiritValue and not nodesModsList:Flag(nil, "CannotGainSpiritFromEquipment") then
 					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
 				end
-				if item.type ~= "Jewel" and item.type ~= "Flask" and item.type ~= "Charm" then
-					-- Update item counts
-					local key
-					if item.rarity == "UNIQUE" or item.rarity == "RELIC" then
-						key = "UniqueItem"
-					elseif item.rarity == "RARE" then
-						key = "RareItem"
-					elseif item.rarity == "MAGIC" then
-						key = "MagicItem"
-					else
-						key = "NormalItem"
-					end
-					env.itemModDB.multipliers[key] = (env.itemModDB.multipliers[key] or 0) + 1
-					env.itemModDB.conditions[key .. "In" .. slotName] = true
-					if item["corrupted"] then
-						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
-					else
-						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) + 1
-					end
-
-					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
-					-- Affinities count each item once per tag
-					local itemTags = { }
-					for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
-						for _, modLine in ipairs(modLines) do
-							if item:CheckModLineVariant(modLine) then
-								for _, tag in ipairs(modLine.modTags or { }) do
-									itemTags[tag] = true
-								end
-							end
-						end
-					end
-					for tag in pairs(itemTags) do
-						env.itemModDB.multipliers["AffinityItem"..tag] = (env.itemModDB.multipliers["AffinityItem"..tag] or 0) + 1
-					end
-					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
-						if itemHasResistModifier(item, resist) then
-							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1
-						end
-					end
-				end
+				calcs.addItemCounts(env.itemModDB, item, slotName)
 			end
 		end
 		env.charmEmpowerments = charmEmpowerments

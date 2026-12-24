@@ -1344,7 +1344,10 @@ local function initMinionModDB(env, activeSkill)
 			local socketedVar = item.baseName:gsub(" ", "") .. "SocketedIn" .. parentSlotName
 			minion.modDB.multipliers[socketedVar] = (minion.modDB.multipliers[socketedVar] or 0) + 1
 		end
-		minion.modDB:ScaleAddList(item.modList or item.slotModList[slot.slotNum], scale)
+		calcs.addItemCounts(minion.modDB, item, slotName)
+		-- Items shared with the player keep the modifiers chosen for the player
+		local modList = minion.itemSet and item:GetActiveModListForSlotNum(slot.slotNum) or item.modList or item.slotModList[slot.slotNum]
+		minion.modDB:ScaleAddList(modList, scale)
 	end
 	local group = activeSkill.minionSkillGroup
 	if group then
